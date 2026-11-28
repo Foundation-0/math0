@@ -34,14 +34,14 @@
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `UltrametricExactCompanion.lean` | `23,781` | `89ce75c7f70a630fb234b2d4564bfd2f9dafb061d2d258d14b4072c71631ffcd` |
+| `UltrametricExactCompanion.lean` | `23,781` | `89ce75c7f2020292c49fdecac136c0af3d0b43ef7f666509b97cd443fc3d2c36` |
 | `lakefile.toml` | `131` | `3975670cbf03f3e988c657e84e0e693ddd4596d3a5e307ad4047f43238f5c6b5` |
 | `lean-toolchain` | `25` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `lake-manifest.json` | `139` | `68e7d4bb20e8ef03a680e0c3afc4dc045bbae72b23d40f438770ac7c5f87c720` |
 | `safe_io.py` | `12,363` | `9eec2097da6f093104b85b26d7ab85d96a143e37fa4e3ade5f259fb285aa0e08` |
 | `small_index_mirage_detector.py` | `26,492` | `5fd7f8a7e49631698216a18a43fcd4fc0206c846d72d68572f39b258d5f85415` |
 | `ultrametric_tensor_oracles.py` | `58,874` | `d4e0b276b1e868591174e8014485bd85b7d8d59d5eb41cd81aaebb5f7c14ce37` |
-| `ultrametric_tensor_verify.py` | `16,701` | `607c4e25f0d60a6bc586c17a8e81a1d376b56029c83abf06a91e97a84c6cd09` |
+| `ultrametric_tensor_verify.py` | `16,701` | `607c4e25f0d60a6bc586c17a8e681a1d376b56029c83abf06a91e97a84c6cd09` |
 | `test_ultrametric_tensor.py` | `16,794` | `3f099ba1916a3b2aa446bcddc27df8495634022a57e8cd20851084a2fce66f21` |
 | `ultrametric_tensor_certificate.json` | `20,310` | `b209d8eced2d9da8929b07c97c50f176bbd8b5d711a3c76a65a4d77222aee409` |
 
