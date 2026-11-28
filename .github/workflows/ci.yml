@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Hygiene, zero-assert, zero-float, zero-dup-def, and path-leak audit
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          import re
+
+          slash = chr(47)
+          rx_home = re.compile(slash + "ho" + "me" + slash + r"[A-Za-z0-9._-]+")
+          rx_users = re.compile(slash + "Us" + "ers" + slash + r"[A-Za-z0-9._-]+")
+          rx_secret = re.compile(r"(?:hf_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")
+          targets = [
+              Path("studies/spectral-combinatorial-exact-witnesses"),
+              Path("studies/ultrametric-tensor-rank-witnesses"),
+              Path(".github/workflows"),
+          ]
+          top_defs = {}
+          for root in targets:
+              for p in sorted(root.rglob("*")):
+                  if p.is_symlink():
+                      raise SystemExit(f"Symlink forbidden: {p}")
+                  if p.name == "__pycache__" or p.suffix in (".pyc", ".pyo"):
+                      raise SystemExit(f"Bytecode artifact forbidden: {p}")
+                  if p.is_file():
+                      raw = p.read_bytes()
+                      if b"\r" in raw:
+                          raise SystemExit(f"CRLF forbidden: {p}")
+                      txt = raw.decode("utf-8")
+                      if rx_home.search(txt) or rx_users.search(txt):
+                          raise SystemExit(f"Host path leak in {p}")
+                      if rx_secret.search(txt):
+                          raise SystemExit(f"Secret pattern in {p}")
+                      if p.suffix == ".py":
+                          tree = ast.parse(txt, filename=str(p))
+                          for node in ast.walk(tree):
+                              if isinstance(node, ast.Assert):
+                                  raise SystemExit(f"Bare assert in {p}:{getattr(node, 'lineno', 0)}")
+                              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                                  raise SystemExit(f"Float literal in {p}:{getattr(node, 'lineno', 0)}")
+                          for node in tree.body:
+                              if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                                  if node.name in top_defs:
+                                      raise SystemExit(f"Duplicate top-level def {node.name}: {p} vs {top_defs[node.name]}")
+                                  top_defs[node.name] = str(p)
+          print("CI_HYGIENE_PASS=1")
+          PY
+
+      - name: Run 3x -I isolated verification, live Lean 4.36.0 builds, and unittest suites
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          for dir_pair in \
+            "studies/spectral-combinatorial-exact-witnesses spectral_combinatorial_verify.py test_spectral_combinatorial.py" \
+            "studies/ultrametric-tensor-rank-witnesses ultrametric_tensor_verify.py test_ultrametric_tensor.py"
+          do
+            set -- $dir_pair
+            d="$1"; v="$2"; t="$3"
+            (
+              cd "$d"
+              python3 -I -B "$v" --live-lean --check --json > /tmp/out_1.json
+              python3 -I -O -B "$v" --live-lean --check --json > /tmp/out_2.json
+              python3 -I -B -W error "$v" --live-lean --check --json > /tmp/out_3.json
+              cmp -s /tmp/out_1.json /tmp/out_2.json
+              cmp -s /tmp/out_1.json /tmp/out_3.json
+              rm -f /tmp/out_1.json /tmp/out_2.json /tmp/out_3.json
+              python3 -I -B "$t" -v
+              python3 -I -O -B "$t" -v
+              python3 -I -B -W error "$t" -v
+            )
+          done
+          git status --porcelain --untracked-files=all | grep -q . && { echo "Dirty working tree"; exit 1; } || true
