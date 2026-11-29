@@ -1,0 +1,6 @@
+name = "Coxeter600CellHopfEpiJEPA"
+version = "0.1.0"
+defaultTargets = ["Coxeter600CellHopfEpiJEPA"]
+
+[[lean_lib]]
+name = "Coxeter600CellHopfEpiJEPA"
