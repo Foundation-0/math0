@@ -10,7 +10,7 @@ re-check. It makes no claims about new code records.
 
 **Fields.** q ∈ {2, 3, 4, 5, 7, 8, 9}. Prime fields are residues mod p.
 GF(4), GF(8) and GF(9) use explicit polynomial tables
-(GF(2)[x]/(x²+x+1), GF(2)[x]/(x³+x+1), GF(3)[x]/(x²+1)); elements are the
+(GF(2)[x]/(x²+x+1), GF(2)[x]/(x³+x+1), GF(3)[x]/(x²+2x+2), the Conway polynomials); elements are the
 integers 0..q−1 encoding polynomial coefficients in base p. There is no
 field GF(6), and q=6 is rejected. Zero dependencies (Python ≥ 3.10).
 

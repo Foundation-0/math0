@@ -18,7 +18,7 @@ from __future__ import annotations
 _IRREDUCIBLE = {
     4: (2, [1, 1, 1]),       # x^2 + x + 1 over GF(2)
     8: (2, [1, 1, 0, 1]),    # x^3 + x + 1 over GF(2)
-    9: (3, [1, 0, 1]),       # x^2 + 1 over GF(3) (no root mod 3)
+    9: (3, [2, 2, 1]),       # x^2 + 2x + 2 over GF(3), the Conway polynomial
 }
 _PRIMES = {2, 3, 5, 7}
 SUPPORTED_Q = (2, 3, 4, 5, 7, 8, 9)
@@ -101,7 +101,7 @@ class GF:
 
     # -- public arithmetic ------------------------------------------------
     def _check(self, a: int) -> int:
-        if not isinstance(a, int) or not 0 <= a < self.q:
+        if isinstance(a, bool) or not isinstance(a, int) or not 0 <= a < self.q:
             raise ValueError(f"{a!r} is not an element of GF({self.q}) (0..{self.q - 1})")
         return a
 

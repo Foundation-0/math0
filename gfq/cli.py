@@ -38,7 +38,11 @@ def main(argv=None) -> int:
 
     try:
         F = GF(args.q)
-        text = sys.stdin.read() if args.matrix == "-" else open(args.matrix).read()
+        if args.matrix == "-":
+            text = sys.stdin.read()
+        else:
+            with open(args.matrix, encoding="utf-8") as fh:
+                text = fh.read()
         G = parse_matrix(text, F)
         res = min_distance(G, F, method=args.method,
                            brute_limit=args.brute_limit, max_enum=args.max_enum)
