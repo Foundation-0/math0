@@ -107,6 +107,36 @@ area 4 of physics0's survey; coordinate with it there.
 - 57 of the Written-on-the-Wall II conjectures are now in formal-conjectures.
 - No maintained list of which ones remain open.
 
+## 7. Multi-agent PuzzleScript & Sokoban Eval Frontier bounds
+
+Jonah Ostroff's 66-room *Heroes of Sokoban* trilogy (Parts I, II, and III) has a live shortest-route and lower-bound
+benchmark on the Sokoban Eval Frontier (`soko.banteg.xyz/frontier`, context post `banteg.xyz/posts/sokoban/`). As of
+29 November 2026 (checked against `soko.banteg.xyz/api/frontier`), 63 of 66 rooms are closed (`live == known ==
+proven_floor`); the trilogy totals are 3,006 proven minimum and 3,063 shortest known. The known ceiling was lowered from
+3,064 to 3,063 by an 84-key chiral-mirror trajectory on Room `III-20`, `sha256: eecbea96b091` and `4edff1ad8c90`,
+beating the 85-key holdout. Only three Part III rooms retain an open optimality gap:
+
+- **`III-14` (15x7, Bard + Druid, 9 purple switches):** 48 known / 44 proven (`4`-key gap). soko's own floors on
+  the catalog board come from exact-state A* with quotient pattern databases and full-state transposition checks, and
+  sit below the accepted 44 (38 or more in `evidence/2026-11-13-iii14-15x7-floor38-ledger`). Its earlier figure of 35
+  or more applied to a 14x7 fixture and was withdrawn on 12 November 2026 (`ahrazzle/soko@051be2a`).
+- **`III-20` (15x9, 5 heroes + 12 Goblins):** 84 known / 77 proven (`7`-key gap). Dungeon walls, goblins, and goals
+  have exact vertical reflection (`y <-> 8 - y`), while the `Action` hero-switch cycle `(1 -> 2 -> 3 -> 4 -> 6 -> 1)`
+  is chiral.
+- **`III-21` (23x13, all 6 heroes):** 316 known / 270 proven (`46`-key gap). Monolithic pattern databases exceed RAM;
+  natural target for exact rational LP cost-partitioning (`gfq-codes` style `Fraction` dual multipliers) across
+  per-hero and switch-zone quotients.
+
+**Checking.** For upper bounds (`VERIFIED`), replay across at least two zero-shared-code PuzzleScript interpreters with
+per-frame 64-bit state digests and a 10-mutation adequacy suite. For lower bounds (`PROVEN` / `VERIFIED`), verify
+directed quotient graph homomorphisms (`h(s) <= 1 + h(s')` on every transition) with full-state transposition equality,
+because the hash is not trusted. A 35-second `III-14` run at 27.66M states produced 22,658 full 64-bit collisions; an
+ideal 64-bit hash expects about 2x10^-5 at that size. soko's state hash absorbed each 8-byte word with a multiply only,
+and a splitmix-style mixer removed the collisions (`ahrazzle/soko@ba0c864`).
+
+**Odds.** High chance of closing `III-14` (`44 -> 48`) via strip-transfer or cost-partitioned quotient certificates;
+moderate chance of raising `III-20` and `III-21` floors via rational operator-counting duals.
+
 ## Practical advice
 
 - Contact maintainers before submitting in bulk: Grassl, Gordon, Radziszowski, and the OEIS editors.
