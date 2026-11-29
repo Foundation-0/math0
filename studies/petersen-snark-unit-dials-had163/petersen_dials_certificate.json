@@ -1,0 +1,251 @@
+{
+  "ast_hygiene": {
+    "assert_nodes": 0,
+    "div_nodes": 0,
+    "float_nodes": 0,
+    "pow_nodes": 0
+  },
+  "core_payload_sha256": "c5d191fd9af3f13a814d0540746a542582fc7811c334c3895768e1f4818af36f",
+  "execution_mode": "cpu_only_pure_z_q_and_pure_init_lean436",
+  "kill_gates": {
+    "all_negative_controls_rejected": true,
+    "had16_3_minus_3_7_and_pr27_verified": true,
+    "lean_zero_axioms_35_of_35": true,
+    "p10_mod120_and_4_3_gap_verified": true,
+    "pure_z_q_zero_float_zero_div_zero_assert": true
+  },
+  "negative_controls": {
+    "controls_killed": 35,
+    "controls_total": 35,
+    "killed_names": [
+      "neg_invalid_p10_3coloring",
+      "neg_overweight_dual_matching",
+      "neg_non_matching_claimed",
+      "neg_broken_crt_map",
+      "neg_wrong_prime_factor",
+      "neg_composite_prime_claim",
+      "neg_bad_had16_dual_l1",
+      "neg_bad_sylvester_dual_margin",
+      "neg_deg3_zero_charge_claim",
+      "neg_perturbed_pr27_perm",
+      "neg_poisoned_axiom_log_propext",
+      "neg_poisoned_axiom_log_choice",
+      "neg_dummy_axiom_log_35x",
+      "neg_duplicate_axiom_log",
+      "neg_short_axiom_log",
+      "neg_ast_pow_bypass",
+      "neg_ast_truediv_bypass",
+      "neg_ast_getattr_float_bypass",
+      "neg_ast_fraction_decimal_str",
+      "neg_ast_builtin_pow_bypass",
+      "neg_ast_importlib_bypass",
+      "neg_ast_globals_bypass",
+      "neg_ast_dunder_truediv_bypass",
+      "neg_ast_aliased_fraction_bypass",
+      "neg_ast_dynamic_fraction_bypass",
+      "neg_json_duplicate_key",
+      "neg_bool_as_int_coloring",
+      "neg_bool_as_int_prime_exp",
+      "neg_c5_blossom_cut_violation",
+      "neg_c5_blossom_noncycle",
+      "neg_cochain_broken_cycle",
+      "neg_lean_cross_binding_mismatch",
+      "neg_lean_swapped_arm_label",
+      "neg_lean_char_quote_strip",
+      "neg_stale_report_rejected"
+    ]
+  },
+  "oracle_class": "exact",
+  "overall_pass": true,
+  "part_a_lean_436": {
+    "axiom_audit": {
+      "classical_choice_count": 0,
+      "propext_count": 0,
+      "quot_sound_count": 0,
+      "theorems_audited": 35,
+      "zero_axiom_theorems": 35
+    },
+    "axiom_audit_log_sha256": "8d97bae75fcb1cd9d3d6beed05a114064ee2f05a408ba5be4d7f5ae59b55a0b8",
+    "axiom_verification_mode": "live_lean_kernel_and_pinned_log",
+    "lean_cross_binding_verified": true,
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "petersen_lean_sha256": "88ca3fc56822e2e9f092638c20b24f795782353d05c79aa1c96ae1b5765df53c",
+    "public_theorems": 35,
+    "verify_axioms_sha256": "492c7a333476a53e34707cf6244feea7d7f25de768085c1f1e8488ff2e7ab269"
+  },
+  "part_b_aquarius_and_unit_dials": {
+    "crt_z12_bijection_pairs": 12,
+    "crt_z12_ring_hom_pairs": 144,
+    "junction_nand_bilateral_margin_q": "1/6",
+    "qin_jiushao_coprime_4_5_size": 20,
+    "qin_jiushao_noncoprime_4_6_feasible": 12,
+    "sunzi_105_bijection_size": 105,
+    "taa_coboundary_telescope_verified": true,
+    "trit_lift_reversible_tuples": 27,
+    "unit_dials_mordell_12_q": "1/12"
+  },
+  "part_b_had16_3_and_pr27": {
+    "had16_3_lt_sylvester": true,
+    "had16_3_matrix_sha256": "99d71b4434cc92a66e596b205988f6e40d772cb01196d64c90c22bb584129376",
+    "had16_3_s0_val_d_q": "-3/7",
+    "pr27_even_mirror_positions": [
+      4,
+      6
+    ],
+    "pr27_n17_witness": [
+      8,
+      14,
+      3,
+      15,
+      6,
+      10,
+      2,
+      17,
+      7,
+      12,
+      1,
+      16,
+      5,
+      11,
+      4,
+      13,
+      9
+    ],
+    "pr27_t_value": 798783,
+    "sylvester_dual_verified": true,
+    "sylvester_s0_val_d_q": "-1/3"
+  },
+  "part_b_petersen_and_blanusa": {
+    "blanusa_bt3_nodes": 896,
+    "blanusa_chi_f_q": "3",
+    "blanusa_chi_int": 4,
+    "blanusa_cochain_blossom": {
+      "degree_half_separated_5_2": true,
+      "peeled_c5_sum_q": "5",
+      "x_third_c5_sum_q": "5/3"
+    },
+    "blanusa_edges": 27,
+    "blanusa_five_cycle": [
+      0,
+      8,
+      2,
+      4,
+      9
+    ],
+    "blanusa_girth": 5,
+    "blanusa_integrality_gap_q": "4/3",
+    "blanusa_vertices": 18,
+    "cochain_blossom_gap_verified": true,
+    "p10_bt3_nodes": 129,
+    "p10_chi_f_q": "3",
+    "p10_chi_int": 4,
+    "p10_chrom_poly_coeffs_asc": [
+      0,
+      -704,
+      2606,
+      -4305,
+      4275,
+      -2861,
+      1353,
+      -455,
+      105,
+      -15,
+      1
+    ],
+    "p10_cochain_blossom": {
+      "degree_half_separated_5_2": true,
+      "peeled_c5_sum_q": "5",
+      "x_third_c5_sum_q": "5/3"
+    },
+    "p10_dual_chi_f_q": "3",
+    "p10_edges": 15,
+    "p10_five_cycle": [
+      0,
+      7,
+      3,
+      4,
+      9
+    ],
+    "p10_girth": 5,
+    "p10_integrality_gap_q": "4/3",
+    "p10_mod120_residues": [
+      0
+    ],
+    "p10_poly_monic_rrt": true,
+    "p10_values": {
+      "3": 120,
+      "4": 12960,
+      "5": 332880,
+      "6": 3868080
+    },
+    "p10_vertices": 10,
+    "p10_witness4": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      3,
+      2,
+      3,
+      1,
+      1,
+      2,
+      3
+    ],
+    "pos_root_bracket_q": [
+      "170621726235105/1099511627776",
+      "85310863117553/549755813888"
+    ],
+    "target_n": "7349018265530947712856",
+    "target_n_excluded_from_Z_and_Q": true,
+    "target_n_mod120": 96,
+    "target_n_prime_factors": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        83,
+        1
+      ],
+      [
+        211,
+        1
+      ],
+      [
+        55871,
+        1
+      ],
+      [
+        312947216303,
+        1
+      ]
+    ]
+  },
+  "part_b_winding_geometry": {
+    "w10_deg3_histogram": {
+      "-1": 3,
+      "-3": 1,
+      "1": 3,
+      "3": 1
+    },
+    "w10_global_charge_conservation": true,
+    "w8_d12_distinct_maps": 24,
+    "w9_p97_orbits_total": 2352,
+    "w9_p97_size4_size2": [
+      2304,
+      48
+    ]
+  },
+  "payload_sha256": "4ca3105d601007d1756cbeea21aa8aedbb2f977c458e13cb5bfcf43b0791848c",
+  "schema_version": "math0.petersen_snark_unit_dials_had163.v1",
+  "verifier_script_sha256": "2fa0336264fe94db0214525b7f42255d32f8832baffdd45edb647575a77255b1"
+}
