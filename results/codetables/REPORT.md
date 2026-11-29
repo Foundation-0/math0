@@ -98,7 +98,7 @@ best generators, gfq outputs): `results.json`.
 
 ```sh
 # from the repo root, on top of agent/wave1-gfq-checker
-python3 -m unittest discover -s tests            # 24 tests, OK (no pytest on this machine)
+python3 -m unittest discover -s tests            # 36 tests, OK (no pytest on this machine)
 
 # census regeneration as actually run (direct urllib failed, see below):
 mkdir -p /tmp/codetables_pages
@@ -112,6 +112,7 @@ cd /tmp && python3 /path/to/math0/data/codetables/census.py \
   --from-dir /tmp/codetables_pages --csv /tmp/entries.csv   # csv NOT committed
 
 # the search (pass 1: 7m55s wall; pass 2: 11m38s wall, this machine)
+pip install -r results/codetables/requirements.txt   # numpy, for search.py only
 python3 results/codetables/search.py --seconds 25 --seed 20261018
 python3 results/codetables/search.py --second-pass --seconds 45 --seed 777001
 

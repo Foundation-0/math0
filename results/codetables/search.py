@@ -14,8 +14,9 @@ Search families, per target:
      for message u is #{c in C : u.c != 0}; the minimum over all
      normalised u is the exact minimum distance of that code, provided
      the columns span GF(q)^k, which is checked separately);
-  3. cyclic and constacyclic codes: every monic generator polynomial
-     g of degree n-k with g | x^n - lambda, when q^(n-k) is within budget;
+  3. cyclic and constacyclic codes: every monic check polynomial h of
+     degree k with h | x^n - lambda for some lambda != 0 (generator
+     g = (x^n - lambda)/h), when q^k is within budget;
   4. double-circulant codes [I | Circ(a)] when n = 2k (random a);
   5. shortening / puncturing / parity-extending the classical codes in
      gfq.codes, and (phase 2) the best codes found here for neighbouring
@@ -25,6 +26,9 @@ Every candidate that is *reported* (best per family and best overall per
 target) is re-verified independently with gfq's exact checker
 (gfq.min_distance, and the gfq CLI for the best overall).  The spectrum
 score is used only to guide the search; no claim rests on it alone.
+
+Requires numpy (pip install -r results/codetables/requirements.txt);
+the gfq checker itself has no dependencies.
 
 Usage:
     python3 results/codetables/search.py [--seconds 25] [--seed 20261018]
@@ -404,7 +408,8 @@ def cli_certificate(G, q: int, stem: str):
         [sys.executable, "-m", "gfq", "--q", str(q), "--json", mpath],
         capture_output=True, text=True,
         cwd=os.path.join(HERE, "..", ".."))
-    cert = {"command": f"python3 -m gfq --q {q} --json {stem}.txt",
+    # The command runs from the repository root, as the subprocess does.
+    cert = {"command": f"python3 -m gfq --q {q} --json results/codetables/{stem}.txt",
             "exit_code": proc.returncode, "stdout": proc.stdout,
             "stderr": proc.stderr}
     with open(os.path.join(HERE, stem + ".gfq.json"), "w") as fh:
@@ -615,7 +620,8 @@ def main():
     if args.only:
         want = tuple(int(x) for x in args.only.split(","))
         targets = [t for t in TARGETS if t[:3] == want]
-        assert targets, f"no target {want}"
+        if not targets:
+            raise ValueError(f"no target {want}")
 
     # Phase 0: gfq.codes derivations toward targets.  A seed [n0,k0] can
     # only reach (n0+1,k0), (n0-1,k0/k0-1), (n0-2,k0/k0-1/k0-2) by the
