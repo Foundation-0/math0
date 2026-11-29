@@ -1,0 +1,153 @@
+{
+  "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
+  "expected_negative_controls": 20,
+  "ismi_openiti_heritage": {
+    "al_karaji_ismi_person": 76981,
+    "al_karaji_ismi_text": 97990,
+    "al_samawal_ismi_person": 24831,
+    "al_samawal_ismi_text": 102132,
+    "heritage_test_max_n": 40,
+    "ibn_al_haytham_denom": 30,
+    "ibn_al_haytham_ismi_person": 74095,
+    "ibn_al_haytham_openiti_uri": "0430IbnHaytham.Manazir.ALCorpus00006-ara2"
+  },
+  "kill_gates": {
+    "ismi_openiti_heritage_verified": "Al-Karaji sum-of-cubes, Al-Samaw'al Z-indexed Laurent multiplication, and Ibn al-Haytham sum-of-fourth-powers (denom=30, rejecting mis-scaled denom=15) proved by universal induction in Lean and verified in pure-Q Python",
+    "lean_zero_axioms_21_of_21": "All 21 public theorems compile under leanprover/lean4:v4.36.0 with packages=[], pass leanchecker --fresh RC=0, and print 0 axioms in VerifyAxioms.lean",
+    "luminabench_plus4_witnesses_verified": "All 4 constructive combinatorial solves (unit-diameter-v2, consecutive-cycle-diameter-v2, heisenberg-distance-clt, rank-two-prime-power) verified across Lean algebraic cores + exhaustive pure-Z/Q Python witnesses",
+    "pure_q_ast_and_negative_controls_pass": "0 AST float/div/pow/assert nodes, 20/20 negative controls killed, 3x -I bit-identical --check, and Lean pure-Init hygiene PASS",
+    "sidon_singer_c1a_oqp_verified": "Universal pure-Init Sidon difference counting bound, Singer difference sets q=2,3,4,5,7, C1a step-function upper bounds (1112/675 <= 165/100 in Lean, 1319-bin <= 15032/10000 in Python), and OQP #23 Welch bound verified"
+  },
+  "lean_spec": {
+    "allow_packages": [],
+    "expected_theorem_count": 21,
+    "forbidden_axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound",
+      "sorryAx",
+      "Lean.ofReduceBool",
+      "Lean.ofReduceNat",
+      "Lean.trustCompiler"
+    ],
+    "module": "ConjecturesAndHeritage",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "verify_module": "VerifyAxioms"
+  },
+  "luminabench_plus4": {
+    "consecutive_cycle_max_n": 24,
+    "consecutive_cycle_sample_diam": 3,
+    "consecutive_cycle_sample_k": 5,
+    "consecutive_cycle_sample_n": 10,
+    "heisenberg_d14_m2_diam": 28,
+    "heisenberg_d14_m2_mode": 14,
+    "heisenberg_d7_m4_diam": 42,
+    "heisenberg_d7_m4_mode": 21,
+    "liedahl_a136184_36": 1434,
+    "rank_two_prime_powers": [
+      5,
+      7,
+      25,
+      49
+    ],
+    "rank_two_q5": 5,
+    "rank_two_threshold_q5": 17,
+    "unit_diameter_bfs_small": [
+      1,
+      4,
+      8,
+      12,
+      19
+    ],
+    "unit_diameter_bound36": 1260,
+    "unit_diameter_n36": 36
+  },
+  "oracle_class": "exact",
+  "schema": "math0.sidon_gramian_heritage.spec.v1",
+  "sidon_and_c1a": {
+    "c1a_av2_upper_q": "15032/10000",
+    "c1a_compact_weights_24": [
+      5,
+      6,
+      5,
+      5,
+      6,
+      6,
+      7,
+      6,
+      4,
+      1,
+      1,
+      3,
+      1,
+      2,
+      9,
+      3,
+      2,
+      0,
+      3,
+      1,
+      0,
+      1,
+      0,
+      13
+    ],
+    "c1a_lean_upper_q": "165/100",
+    "c1a_pbv_lower_q": "1292/1000",
+    "erdos_n11_sidon": [
+      0,
+      1,
+      4,
+      9,
+      11
+    ],
+    "oqp23_d": 2,
+    "oqp23_welch_offdiag_q": "1/3",
+    "singer_moduli_q": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "singer_sets": {
+      "2": [
+        0,
+        1,
+        3
+      ],
+      "3": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "4": [
+        0,
+        1,
+        4,
+        14,
+        16
+      ],
+      "5": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        18
+      ],
+      "7": [
+        0,
+        1,
+        3,
+        13,
+        32,
+        36,
+        43,
+        52
+      ]
+    }
+  },
+  "title": "Sidon/Singer Difference Sets, C1a, OQP #23 Bloch ETF, Discrete Diameter/Heisenberg/Rank-Two Cores, and ISMI/OpenITI Classical Heritage in Pure-Init Lean 4.36.0"
+}
