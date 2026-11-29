@@ -5,7 +5,7 @@
     "float_nodes": 0,
     "pow_nodes": 0
   },
-  "core_payload_sha256": "404c30f9d518cf9a190f8b4127a989a0069868080a97b9a9cd6a88257f24b666",
+  "core_payload_sha256": "0aec60be2fb45eb2f908d7256804d3d465ef98b728be6ebacb7d935e6e752953",
   "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
   "kill_gates": {
     "cmhc_km_kashi_exact_verified": true,
@@ -59,7 +59,7 @@
     "axiom_audit_log_sha256": "adf3be125c7f5df5912cccaced11e3bc4285105acc43a2772cc37198d4167eed",
     "axiom_verification_mode": "live_lean_kernel_and_pinned_log",
     "lean_cross_binding_verified": true,
-    "lean_src_sha256": "c373b7a09f2bb199e9ceb2a7ef786eafec76e4556964ae20ce7492f9aaaf4f6b",
+    "lean_src_sha256": "a3d2dd8e5cc9d9e6f55662c87aeca479cbf9f918e9ae18ca8192760253d04edf",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_verification_mode": "live_lean_verified",
     "public_theorems": 20,
@@ -179,8 +179,8 @@
     "vpmaddubsw_worst_clamped": -32768,
     "vpmaddubsw_worst_exact": -65280
   },
-  "payload_sha256": "aa49a469c5294948524e2383bf244825f771658415e6b02f35a9319a79ca7848",
+  "payload_sha256": "62034fb4cd3238bfc23b272d438dd6701e21d92d47a80f039e9f6f2c52cc9820",
   "schema_version": "math0.contractive_birkhoff_kashi_crt.v1",
   "spec_sha256": "daff7ec9ecf63739e5bf4af51dc43c9571bd60db0982b572238d4d551af8a6e4",
-  "verifier_script_sha256": "ed5ee1327e7684a4122a0876dbf8a88ff1fdb61c5245a2c4055eb987017ab077"
+  "verifier_script_sha256": "a740fd44625609a8255afc9a331dee87e3603239b32f50ac51c1022459e1e23c"
 }

@@ -2,7 +2,7 @@
 """
 Zero-Shared-Code Pure-Z/Q Verifier & Lean 4.36.0 Auditor for:
   Contractive Birkhoff Polytope (cmHC), Krasnosel'skii-Mann (eta = 3/8),
-  Al-Kashi 1/625 Contraction Isomorphism, and Coprime INT8 CRT vs BF16 ABFT.
+  Al-Kashi 1/625 Contraction, and Coprime INT8 CRT vs BF16 ABFT.
 
 Pure Python 3 stdlib (`int`, `fractions.Fraction`, `ast`, `json`, `hashlib`, `random`).
 Zero IEEE-754 Python floats, zero `ast.Div` (`/`), zero `ast.Pow` (`**`), zero bare `assert`,
@@ -15,7 +15,7 @@ Covers:
   2. Krasnosel'skii-Mann `eta = 3/8` damped iteration (`[-1, 0]` <= `5/8`, `-1 -> 1/4`),
      quantized loop `K=1`-benign vs `K=2` margin breach, and Al-Kashi `1427`
      (*Risala al-Watar wa-l-Jayb*, `ISMI /text/130763`) `1/625` cubic contraction over exact
-     `int_isqrt` sexagesimal iterates plus 3-way operator isomorphism (`391/625`) & chord wall;
+     `int_isqrt` sexagesimal iterates plus the `KM_{3/8}` damped factor (`391/625`) & chord wall;
   3. `OS2-Xe` coprime INT8 CRT (`{251, 253, 255}`, `{251, 253, 255, 256}`, `{127, 128, 255}`)
      on `64x64` randomized INT8 GEMMs (`0/32,768` mismatches), `VPMADDUBSW` drift witness,
      and pure-integer IEEE-754 BF16 ABFT (ULP-masking false negatives) vs
@@ -738,7 +738,7 @@ def verify_km_and_kashi(study_spec: dict[str, Any]) -> dict[str, Any]:
         rem_l = Fraction(60, 1) * (rem_l - Fraction(dl, 1))
         rem_u = Fraction(60, 1) * (rem_u - Fraction(du, 1))
 
-    # 3-way operator isomorphism: KM_{3/8} on Al-Kashi 1/625
+    # KM_{3/8} damped factor on a 1/625-Lipschitz map
     km_kashi_factor = (Fraction(1, 1) - eta) + eta * kashi_lip
     check_kashi_sexagesimal_and_iso(sexagesimal_digits, km_kashi_factor)
 
@@ -1787,10 +1787,10 @@ def render_report(cert: dict[str, Any], cert_sha256: str) -> str:
         f"1. **`cmHC` Birkhoff Polytope & `1^perp` Contraction (`gamma = {birk['cmhc_gamma_q']}`):**",
         f"   - Exact `4x4` Sinkhorn-free convex permutation mixture (`0` `exp` calls): `max_linf_ratio = {birk['max_linf_ratio_q']} <= 1`, exact `1^perp` contraction `= {birk['perp_contraction_factor_q']}`, `gamma^4 = {birk['gamma_pow4_q']}`, `gamma^6 = {birk['gamma_pow6_q']}` (`spectral_decay_6steps_verified = {birk['spectral_decay_6steps_verified']}`).",
         f"   - Unnormalized `Amax = 3000` contrast: 4-step $\\ell_\\infty$ norm blows up to `{birk['non_birkhoff_amax3000_4step_norm']}` vs `<= 1` under `cmHC`.",
-        f"2. **Krasnosel'skii-Mann (`eta = {kmk['km_eta_q']}`) & Al-Kashi `1/625` Isomorphism:**",
+        f"2. **Krasnosel'skii-Mann (`eta = {kmk['km_eta_q']}`) & Al-Kashi `1/625` Contraction:**",
         f"   - Anti-dissipative mode `lambda = -1` contracts to `{kmk['km_oscillatory_lambda_minus1_q']}` under `KM_{{3/8}}` (vs `1` undamped).",
         f"   - Quantized-Loop `K=1` vs `K=2`: with `eps_q = {kmk['km_quant_eps_q']}` and `margin = {kmk['km_margin_q']}`, `K=1` error `{kmk['km_k1_err_q']}` stays below margin, whereas un-canonicalized `rho = {kmk['km_rho_uncanon_q']}` amplifies `K=2` error to `{kmk['km_k2_uncanon_err_q']} > {kmk['km_margin_q']}`, while canonicalized `rho = {kmk['km_rho_canon_q']}` holds `K=2` at `{kmk['km_k2_canon_err_q']} < {kmk['km_margin_q']}` (`165/20480 = 33/4096`).",
-        f"   - Al-Kashi `1427` (*Risala al-Watar wa-l-Jayb*, `ISMI /text/130763`) `sin 1 deg` (`4` pure-`Q` iterations from `[0, 1/50]`): `L <= {kmk['kashi_lipschitz_q']}`, `KM_{{3/8}}` unified isomorphism factor `= {kmk['kashi_km38_isomorphism_factor_q']}` (and `791/800` for `KM_{{3/8}}` on `cmHC_{{97/100}}`), exact sexagesimal `60*sin(1 deg)` digits `{kmk['kashi_sin1_sexagesimal_r60']}` (`1; 2, 49, 43, 11, 14`).",
+        f"   - Al-Kashi `1427` (*Risala al-Watar wa-l-Jayb*, `ISMI /text/130763`) `sin 1 deg` (`4` pure-`Q` iterations from `[0, 1/50]`): `L <= {kmk['kashi_lipschitz_q']}`, `KM_{{3/8}}` damped factor `= {kmk['kashi_km38_isomorphism_factor_q']}` (and `791/800` for `KM_{{3/8}}` on `cmHC_{{97/100}}`), exact sexagesimal `60*sin(1 deg)` digits `{kmk['kashi_sin1_sexagesimal_r60']}` (`1; 2, 49, 43, 11, 14`). The iterates and digits are computed in Python only. Lean proves the one-step `1/625` bound on `[0, 1/50]` (`kashi_sin1_contraction_factor_625_pure`), the `625^k` decay for any error sequence meeting that per-step bound, and the `391/625` damped bound for any map of slope at most `1/625` on a scaled integer grid, each with a non-constant witness; Lean does not construct the Al-Kashi iterates.",
         f"3. **`OS2-Xe` INT8 CRT (`64x64` GEMM) & `BF16 ABFT` vs `CRT + Freivalds`:**",
         f"   - Pairwise-coprime CRT reconstruction on `8` seeded `64x64` `INT8` GEMMs (`{crt['gemm_64x64_entries_checked']}` entries): `0` mismatches on `[251,253,255]` (`M3={crt['os2_m3_product']}`), `[251,253,255,256]` (`M4={crt['os2_m4_product']}`), and `[127,128,255]` (`M_alt={crt['alt_m3_product']}`), vs `VPMADDUBSW` `n=2` pairwise overflow `{crt['vpmaddubsw_worst_exact']}` clamped to `{crt['vpmaddubsw_worst_clamped']}`.",
         f"   - **Clean BF16 ABFT Baseline:** `{crt['bf16_clean_fp_calibrated']}/{crt['bf16_clean_rows_total']}` (`0%`) clean false positives under calibrated `tau_calibrated = {crt['abft_tau_calibrated_q']}` (uncalibrated FP32-scale `tau_uncalibrated = {crt['abft_tau_uncalibrated_q']}` triggers `{crt['bf16_uncalibrated_clean_fp_rows']}/{crt['bf16_clean_rows_total']}` clean false alarms and is excluded from fault-catch claims).",

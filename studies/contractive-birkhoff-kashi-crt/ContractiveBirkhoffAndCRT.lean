@@ -4,9 +4,10 @@ Pure-`Init` Lean 4.36.0 Zero-Axiom Formalization of:
      exact `gamma P + (1 - gamma) (1/n) J` barycenter polytope preservation, exact `1^perp`
      contraction by `gamma`, and multi-step geometric decay + `n=4, gamma=97/100` witness);
   2. Krasnosel'skii-Mann Damped Iteration (`eta = 3/8` damped spectrum, quantized
-     `K=1` vs `K=2` loop error amplification), Al-Kashi `1/625` cubic Banach contraction
-     (*Risala al-Watar wa-l-Jayb*, `ISMI /text/130763`), exact 3-way operator isomorphism
-     (`cmHC <-> KM_{3/8} <-> Al-Kashi`), and Al-Kashi chord cancellation bit-loss wall (BF16 floor);
+     `K=1` vs `K=2` loop error bounds), Al-Kashi `1/625` cubic Banach contraction
+     (*Risala al-Watar wa-l-Jayb*, `ISMI /text/130763`), `1/625` iterated error decay with a
+     satisfiable-hypothesis witness, combined `cmHC` / `KM_{3/8}` / `1/625` bounds (`391/625`),
+     and Al-Kashi chord cancellation bit-loss wall (BF16 floor);
   3. `OS2-Xe` Pairwise-Coprime INT8 CRT (`{251, 253, 255}` product `16,193,265 > 2^23`,
      `{251, 253, 255, 256}` product `4,145,475,840 > 2^31`, `{127, 128, 255}` product `4,145,280`),
      exact `64x64` INT8 dot-product non-saturation vs `VPMADDUBSW`, 100% deterministic
@@ -1573,44 +1574,70 @@ theorem kashi_sin1_contraction_factor_625_pure (M x y : Int)
     exact hmul
   exact ⟨hmul, hmul2⟩
 
-/-- Theorem 11: Iterated `k`-step Al-Kashi `1/625` contraction:
-`625^k * |g^k(x_0) - x_star| <= |x_0 - x_star|` (`625^4 = 152,587,890,625` at `k = 4`). -/
-theorem kashi_sin1_iterated_625_decay (g : Int → Int) (x0 xstar : Int)
-    (hfix : g xstar = xstar)
-    (hcont : ∀ u v : Int, 625 * intAbs (g u - g v) ≤ intAbs (u - v)) :
-    (∀ k : Nat, powInt 625 k * intAbs (iterStep g k x0 - xstar) ≤ intAbs (x0 - xstar)) ∧
-    (powInt 625 4 = 152587890625) := by
-  have hdec : ∀ k : Nat, powInt 625 k * intAbs (iterStep g k x0 - xstar) ≤ intAbs (x0 - xstar) := by
+/-- Witness error sequence for Theorem 11: `625^4, 625^3, 625^2, 625, 1, 0, 0, ...`.
+It meets the one-step `1/625` bound with equality for `t < 4`. -/
+def kashiDecayWitness : Nat → Int
+  | 0 => 152587890625
+  | 1 => 244140625
+  | 2 => 390625
+  | 3 => 625
+  | 4 => 1
+  | _ + 5 => 0
+
+/-- Theorem 11: Iterated `1/625` error decay. For any integer error sequence `e` with
+`625 * |e (t+1)| <= |e t|` at every step, `625^k * |e k| <= |e 0|` (`625^4 = 152,587,890,625`).
+`e t` stands for the scaled error `|x_t - x*|` of an iteration whose one-step rate is `1/625`,
+which Theorem 10 gives for Al-Kashi's map on `[0, 1/50]`; this file does not construct the
+real-valued Al-Kashi iterates. The last conjunct shows the hypothesis is satisfiable by the
+non-constant `kashiDecayWitness`, which attains the bound at `k = 4`, so the rate `625` cannot
+be raised to `626` there. -/
+theorem kashi_sin1_iterated_625_decay (e : Nat → Int)
+    (hstep : ∀ t : Nat, 625 * intAbs (e (t + 1)) ≤ intAbs (e t)) :
+    (∀ k : Nat, powInt 625 k * intAbs (e k) ≤ intAbs (e 0)) ∧
+    (powInt 625 4 = 152587890625) ∧
+    ((∀ t : Nat, 625 * intAbs (kashiDecayWitness (t + 1)) ≤ intAbs (kashiDecayWitness t)) ∧
+     kashiDecayWitness 0 ≠ kashiDecayWitness 1 ∧
+     powInt 625 4 * intAbs (kashiDecayWitness 4) = intAbs (kashiDecayWitness 0) ∧
+     ¬ (powInt 626 4 * intAbs (kashiDecayWitness 4) ≤ intAbs (kashiDecayWitness 0))) := by
+  have hdec : ∀ k : Nat, powInt 625 k * intAbs (e k) ≤ intAbs (e 0) := by
     intro k
     induction k with
     | zero =>
-      change 1 * intAbs (x0 - xstar) ≤ intAbs (x0 - xstar)
+      change 1 * intAbs (e 0) ≤ intAbs (e 0)
       rw [int_one_mul]
       exact int_le_refl _
     | succ m ih =>
-      change (powInt 625 m * 625) * intAbs (g (iterStep g m x0) - xstar) ≤ intAbs (x0 - xstar)
+      change (powInt 625 m * 625) * intAbs (e (m + 1)) ≤ intAbs (e 0)
       have h625_nn : (0 : Int) ≤ 625 := int_le_of_sub_ofNat (k := 625) (int_sub_zero _)
       have hpm : 0 ≤ powInt 625 m := powInt_nonneg h625_nn m
-      have hstep : 625 * intAbs (g (iterStep g m x0) - xstar) ≤ intAbs (iterStep g m x0 - xstar) := by
-        have ht := hcont (iterStep g m x0) xstar
-        rw [hfix] at ht
-        exact ht
-      have h1 : (powInt 625 m * 625) * intAbs (g (iterStep g m x0) - xstar) ≤
-          powInt 625 m * intAbs (iterStep g m x0 - xstar) := by
+      have h1 : (powInt 625 m * 625) * intAbs (e (m + 1)) ≤ powInt 625 m * intAbs (e m) := by
         rw [int_mul_assoc (powInt 625 m) 625 _]
-        exact int_mul_le_mul_of_nonneg_left hpm hstep
+        exact int_mul_le_mul_of_nonneg_left hpm (hstep m)
       exact int_le_trans h1 ih
-  exact ⟨hdec, by decide⟩
+  have hwit : ∀ t : Nat, 625 * intAbs (kashiDecayWitness (t + 1)) ≤ intAbs (kashiDecayWitness t) := by
+    intro t
+    match t with
+    | 0 => decide
+    | 1 => decide
+    | 2 => decide
+    | 3 => decide
+    | 4 => decide
+    | _ + 5 =>
+      change (625 : Int) * intAbs 0 ≤ intAbs 0
+      decide
+  exact ⟨hdec, by decide, hwit, by decide, by decide, by decide⟩
 
 def cmhcKmStep (a b α D S : Int) (n : Nat) (P : Nat → Nat → Int) (u : Nat → Int) (i : Nat) : Int :=
   kmStep a b (D * S * Int.ofNat n) (fun _ => sumN n (fun j => cmhcEntry α D S n P i j * u j)) (u i)
 
-/-- Theorem 12: Exact 3-way operator isomorphism unifying `cmHC` (`cmhcEntry` doubly-stochastic `1^perp`
-contraction), KM (`eta = 3/8`), and `Al-Kashi 1427` (`L = 1/625`):
+/-- Theorem 12: Combined `cmHC` / KM (`eta = 3/8`) / `1/625` contraction bounds. The parts are
+independent facts stated together, not an operator isomorphism:
 - `KM_{3/8}` on any `cmHC` doubly-stochastic `1^perp` operator contracts by `(5*D + 3*alpha)/(8*D) < 1`
   (`791/800 < 1` at `gamma = 97/100`);
-- `8`-scaled `KM_{3/8}` on `1/625`-contractive `g` satisfies `625 * |8 * KM_{3/8}(g)(x) - 8 * KM_{3/8}(g)(y)| <= (8 * 391) * |x - y|` (`391/625 < 1`);
-- `KM_1` recovers undamped `1/625` Banach contraction. -/
+- for any map `g` on a grid of scale `Q > 0` with `625 * |g p - g q| <= Q * |p - q|`
+  (real slope at most `1/625`), `625 * |KM_{3/8}(g)(x) - KM_{3/8}(g)(y)| <= (8 * 391) * Q * |x - y|`,
+  i.e. the damped step has rate `(5 + 3/625)/8 = 391/625 < 1`;
+- the hypothesis on `g` is satisfiable by a non-constant map: `g = id` at scale `Q = 625`. -/
 theorem kashi_cmhc_km_unified_isomorphism
     (n : Nat) (D α S B : Int) (P : Nat → Nat → Int) (u v : Nat → Int)
     (hD : 0 < D) (hα0 : 0 ≤ α) (hαD : α ≤ D) (hS0 : 0 ≤ S)
@@ -1619,16 +1646,17 @@ theorem kashi_cmhc_km_unified_isomorphism
     (hP_col : ∀ j : Nat, j < n → sumN n (fun i => P i j) = S)
     (huv_zero : sumN n (fun j => u j - v j) = 0)
     (huv_bound : ∀ j : Nat, j < n → intAbs (u j - v j) ≤ B)
-    (g : Int → Int) (x y : Int)
-    (hg : ∀ p q : Int, 625 * intAbs (g p - g q) ≤ intAbs (p - q)) :
+    (g : Int → Int) (Q x y : Int) (hQ : 0 < Q)
+    (hg : ∀ p q : Int, 625 * intAbs (g p - g q) ≤ Q * intAbs (p - q)) :
     (∀ i : Nat, i < n →
       intAbs (cmhcKmStep 3 8 α D S n P u i - cmhcKmStep 3 8 α D S n P v i) ≤
         (5 * D + 3 * α) * (S * Int.ofNat n * B)) ∧
     (α < D → 5 * D + 3 * α < 8 * D) ∧
     (5 * (cmhcGammaDen : Int) + 3 * (cmhcGammaNum : Int) = 791 ∧ (791 : Int) < 8 * (cmhcGammaDen : Int)) ∧
-    (625 * intAbs (kmStep 3 8 1 g x - kmStep 3 8 1 g y) ≤ (8 * 391) * intAbs (x - y)) ∧
+    (625 * intAbs (kmStep 3 8 Q g x - kmStep 3 8 Q g y) ≤ (8 * 391) * Q * intAbs (x - y)) ∧
     (5 * 625 + 3 * 1 = 8 * 391 ∧ (391 : Int) < 625) ∧
-    (625 * intAbs (kmStep 1 1 1 g x - kmStep 1 1 1 g y) ≤ intAbs (x - y)) := by
+    ((∀ p q : Int, 625 * intAbs ((fun z : Int => z) p - (fun z : Int => z) q) ≤ 625 * intAbs (p - q)) ∧
+     (fun z : Int => z) 0 ≠ (fun z : Int => z) 1) := by
   have hcmhc_sub := cmhc_zero_mean_subspace_exact_contraction n D α S B 0 P (fun j => u j - v j)
     hD hα0 hαD hS0 hP_nonneg hP_row hP_col huv_zero huv_bound
   have hcmhc_km : ∀ i : Nat, i < n →
@@ -1687,31 +1715,25 @@ theorem kashi_cmhc_km_unified_isomorphism
     have h8eq : 5 * D + 3 * D = 8 * D := by rw [← int_add_mul]; rfl
     rw [h8eq] at hsum_lt
     exact hsum_lt
-  have hg1 : ∀ p q : Int, 625 * intAbs (g p - g q) ≤ 1 * 1 * intAbs (p - q) := by
+  have hg1 : ∀ p q : Int, 625 * intAbs (g p - g q) ≤ Q * 1 * intAbs (p - q) := by
     intro p q
-    rw [int_one_mul, int_one_mul]
+    rw [int_mul_one]
     exact hg p q
-  have h1 := (km_contractive_step_bound 3 8 1 1 625 g
+  have h1 := (km_contractive_step_bound 3 8 Q 1 625 g
     (int_le_of_sub_ofNat (k := 3) (int_sub_zero _))
     (int_le_of_sub_ofNat (k := 5) (by rfl))
-    (int_le_of_sub_ofNat (k := 0) (by rfl))
+    hQ
     (int_le_of_sub_ofNat (k := 624) (by rfl))
     hg1).1 x y
-  have h8391 : ((8 : Int) - 3) * 625 * 1 + 3 * 1 = 8 * 391 := rfl
   have h1_eq : ((8 : Int) - 3) * 625 + 3 * 1 = 8 * 391 := rfl
-  rw [int_mul_one ((8 - 3) * 625 + 3 * 1), h1_eq] at h1
+  rw [h1_eq] at h1
   have h2 : 5 * 625 + 3 * 1 = 8 * 391 ∧ (391 : Int) < 625 := by decide
   have hcmhc_wit : 5 * (cmhcGammaDen : Int) + 3 * (cmhcGammaNum : Int) = 791 ∧
       (791 : Int) < 8 * (cmhcGammaDen : Int) := by decide
-  have h3 := (km_contractive_step_bound 1 1 1 1 625 g
-    (int_le_of_sub_ofNat (k := 1) (int_sub_zero _))
-    (int_le_refl 1)
-    (int_le_of_sub_ofNat (k := 0) (by rfl))
-    (int_le_of_sub_ofNat (k := 624) (by rfl))
-    hg1).1 x y
-  have hcoef : ((1 : Int) - 1) * 625 + 1 * 1 = 1 := rfl
-  rw [hcoef, int_one_mul, int_one_mul] at h3
-  exact ⟨hcmhc_km, hcmhc_strict, hcmhc_wit, h1, h2, h3⟩
+  have hid : ∀ p q : Int,
+      625 * intAbs ((fun z : Int => z) p - (fun z : Int => z) q) ≤ 625 * intAbs (p - q) :=
+    fun p q => int_le_refl _
+  exact ⟨hcmhc_km, hcmhc_strict, hcmhc_wit, h1, h2, hid, by decide⟩
 
 /-- Theorem 13: Zero-axiom Al-Kashi rationalized chord identity & bit-loss cancellation wall
 explaining why 7-bit BF16 subtraction loses precision under rounding. -/
