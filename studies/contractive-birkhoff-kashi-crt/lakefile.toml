@@ -1,0 +1,6 @@
+name = "ContractiveBirkhoffAndCRT"
+version = "0.1.0"
+defaultTargets = ["ContractiveBirkhoffAndCRT"]
+
+[[lean_lib]]
+name = "ContractiveBirkhoffAndCRT"

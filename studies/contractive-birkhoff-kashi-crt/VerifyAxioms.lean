@@ -1,0 +1,27 @@
+import ContractiveBirkhoffAndCRT
+
+-- Section 1: cmHC Doubly-Stochastic Birkhoff Mixing & Contraction (5 theorems)
+#print axioms ContractiveBirkhoffAndCRT.birkhoff_linf_nonexpansive
+#print axioms ContractiveBirkhoffAndCRT.birkhoff_l1_conservation_and_nonexpansive
+#print axioms ContractiveBirkhoffAndCRT.cmhc_barycenter_mixture_doubly_stochastic
+#print axioms ContractiveBirkhoffAndCRT.cmhc_zero_mean_subspace_exact_contraction
+#print axioms ContractiveBirkhoffAndCRT.cmhc_multi_step_geometric_decay
+
+-- Section 2: KM eta=3/8, Quantized Loop Amplification, & Al-Kashi 1/625 Isomorphism (8 theorems)
+#print axioms ContractiveBirkhoffAndCRT.km_contractive_step_bound
+#print axioms ContractiveBirkhoffAndCRT.km_eta_3_8_contraction_spectrum
+#print axioms ContractiveBirkhoffAndCRT.km_quantized_loop_error_amplification
+#print axioms ContractiveBirkhoffAndCRT.kashi_cubic_banach_contraction_pure
+#print axioms ContractiveBirkhoffAndCRT.kashi_sin1_contraction_factor_625_pure
+#print axioms ContractiveBirkhoffAndCRT.kashi_sin1_iterated_625_decay
+#print axioms ContractiveBirkhoffAndCRT.kashi_cmhc_km_unified_isomorphism
+#print axioms ContractiveBirkhoffAndCRT.kashi_cancellation_chord_wall_pure
+
+-- Section 3: OS2-Xe Coprime INT8 CRT, RRNS Fault Detection, & GF(2^61-1) Freivalds (7 theorems)
+#print axioms ContractiveBirkhoffAndCRT.crt2_general_bijection_and_hom
+#print axioms ContractiveBirkhoffAndCRT.os2_crt3_251_253_255_bijection_and_hom
+#print axioms ContractiveBirkhoffAndCRT.os2_crt4_251_253_255_256_bijection_and_hom
+#print axioms ContractiveBirkhoffAndCRT.os2_alt_127_128_255_bijection_and_hom
+#print axioms ContractiveBirkhoffAndCRT.os2_crt_int8_dot_exact_and_no_vpmaddubsw_sat
+#print axioms ContractiveBirkhoffAndCRT.os2_rrns_251_253_255_256_fault_detection
+#print axioms ContractiveBirkhoffAndCRT.os2_freivalds_gf2p61_clean_complete

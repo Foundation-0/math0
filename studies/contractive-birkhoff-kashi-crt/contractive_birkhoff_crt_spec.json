@@ -1,0 +1,69 @@
+{
+  "birkhoff_km_kashi": {
+    "cmhc_dim": 4,
+    "cmhc_gamma_q": "97/100",
+    "kashi_domain_bound_q": "1/50",
+    "kashi_isqrt_denom": 1000000000000,
+    "kashi_lipschitz_q": "1/625",
+    "kashi_num_iters": 4,
+    "km_canon_lip_q": "1/4",
+    "km_eta_q": "3/8",
+    "km_quant_eps_q": "1/80",
+    "km_quant_margin_q": "1/100",
+    "km_uncanon_lip_q": "9/4"
+  },
+  "crt_and_abft": {
+    "abft_uncalibrated_threshold_q": "3144535556/1000000000000000",
+    "alt_moduli_3": [
+      127,
+      128,
+      255
+    ],
+    "freivalds_mersenne_exp": 61,
+    "freivalds_prime": 2305843009213693951,
+    "gemm_dim": 64,
+    "n_fault_injections": 1200,
+    "n_gemm_trials": 8,
+    "n_ulp_masked_attacks": 200,
+    "os2_moduli_3": [
+      251,
+      253,
+      255
+    ],
+    "os2_moduli_4": [
+      251,
+      253,
+      255,
+      256
+    ],
+    "seed_base": 208105
+  },
+  "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
+  "expected_negative_controls": 24,
+  "kill_gates": {
+    "cmhc_km_kashi_exact_verified": "Birkhoff double-stochasticity & 1^perp gamma-contraction, KM eta=3/8 monotonicity & K=2 quantized-loop amplification, and Al-Kashi 1/625 contraction verified in Lean + pure-Q",
+    "crt_freivalds_100pct_vs_bf16_abft_miss": "RRNS {251,253,255,256} + GF(2^61-1) Freivalds detects 1200/1200 (100%) injected faults AND 200/200 ULP-masked attacks, whereas BF16 ABFT exhibits false negatives (<100% random, 0% ULP-masked)",
+    "lean_zero_axioms_20_of_20": "All 20 public theorems compile under leanprover/lean4:v4.36.0 with packages=[], pass leanchecker --fresh RC=0, and print 0 axioms in VerifyAxioms.lean",
+    "os2_crt_exact_64x64_zero_mismatch": "64x64 INT8 GEMM CRT reconstruction over {251,253,255}, {251,253,255,256}, and {127,128,255} achieves 0 reconstruction mismatches across all 8 seeded trials (32,768/32,768 entries)",
+    "pure_q_ast_and_negative_controls_pass": "0 AST float/div/pow/assert nodes, 24/24 negative controls killed, 3x -I bit-identical --check, and Lean pure-Init hygiene PASS"
+  },
+  "lean_spec": {
+    "allow_packages": [],
+    "expected_theorem_count": 20,
+    "forbidden_axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound",
+      "sorryAx",
+      "Lean.ofReduceBool",
+      "Lean.ofReduceNat",
+      "Lean.trustCompiler"
+    ],
+    "module": "ContractiveBirkhoffAndCRT",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "verify_module": "VerifyAxioms"
+  },
+  "oracle_class": "exact",
+  "schema": "math0.contractive_birkhoff_kashi_crt.spec.v1",
+  "title": "Contractive Birkhoff Polytope, Krasnosel'skii-Mann (eta=3/8), Al-Kashi 1/625 Contraction, & Coprime INT8 CRT vs BF16 ABFT"
+}
