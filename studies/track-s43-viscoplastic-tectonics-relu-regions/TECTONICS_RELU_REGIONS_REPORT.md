@@ -79,7 +79,7 @@ In the companion 2D `3`-neuron shallow ReLU network ($f(x) = I_2 x + \sum_{k=1}^
 
 - **Symmetric Integer & JSON Bounds:** `MAX_INT_BITS = 3321` (`|n| <= 2^{3321} - 1`) is the binding fail-closed enforcement cap across both parsing (`parse_exact_int_ascii`) and serialization (`_require_bounded_int` / `validate_json_tree_iterative`), paired with the pre-parse ASCII decimal-length guard `MAX_INT_DIGITS = 1000` ($10^{1000}-1$ has `1,000` digits / `3,322` bits and is rejected cleanly with `INT_TOO_LARGE`, preventing any raw Python `ValueError` on `>4,300`-digit integers), `MAX_JSON_DEPTH = 32`, `MAX_JSON_BYTES = 1_048_576`, zero floats, zero `NaN`/`Infinity`, zero duplicate keys, and zero lone UTF-16 surrogates.
 - **Race-Free Atomic `dir_fd` I/O (`tectonics_relu_regions_audit.py`):** Concrete `pathlib.Path` enforcement, NUL/surrogate refusal, deleted-CWD `CWD_UNAVAILABLE` wrapping, root-owned macOS Darwin `/tmp`, `/var`, `/etc` $\to$ `/private/*` prefix normalization, step-by-step `openat(O_RDONLY | O_DIRECTORY | O_NOFOLLOW)` traversal + logical `$PWD` symlink walk (zero `os.path.islink`), `65,536`-B streaming capped reads (`<= 64 MiB`), and atomic `0o600` writes with `threading.Lock()` + monotonic counter + `secrets.token_hex(8)` + 32-attempt `EEXIST` retry, `os.fsync(tmp_fd)`, pre-replace `os.fstat(tmp_fd).st_nlink == 1`, target `st_nlink <= 1` (`HARDLINK_FORBIDDEN`), `os.replace(..., src_dir_fd=dfd, dst_dir_fd=dfd)`, and `os.fsync(dfd)`.
-- **Field-Complete Secondary Audit (`secondary_audit_payload`), Division-Free Cross-Multiplication & Bijective Bool Separation:** Bijective bool/non-bool leaf separation (`_BOOL_LEAF_KEYS`, `42` disjoint keys -> `NON_BOOL_IN_BOOL_FIELD`, `BOOL_IN_NON_BOOL_FIELD`, `BOOL_IN_LIST`) is enforced directly inside `validate_certificate_payload(..., full_replay=False)`, and field-complete strict-keyset `secondary_audit_payload` is enforced under both `full_replay=True` and `full_replay=False` across every algebraic witness in all 4 pillars using division-free cross-multiplication on untrusted parsed rationals (`yn * g * h == ty`, `yp * g == ty`, `up * 2 * eta == ...`, `qh * 6 * eta == ...`) so zero-denominator tampers (`g_grad="0"`, `h_half="0"`, `eta0="0"`) fail closed with typed `TectonicsReluError` (`0` raw `ZeroDivisionError`). Exported helper `discrete_outward_div_s2(d0, flux)` enforces strict `list` containers (`12×8` `int` matrix and `12`-element `int` vector; rejecting `bool`, `float`, `str`, subclasses, and wrong lengths with typed `TectonicsReluError`).
+- **Field-Complete Secondary Audit (`secondary_audit_payload`), Division-Free Cross-Multiplication & Bijective Bool Separation:** Bijective bool/non-bool leaf separation (`_BOOL_LEAF_KEYS`, `42` disjoint keys -> `NON_BOOL_IN_BOOL_FIELD`, `BOOL_IN_NON_BOOL_FIELD`, `BOOL_IN_LIST`) is enforced directly inside `validate_certificate_payload(..., full_replay=False)`, and field-complete strict-keyset `secondary_audit_payload` is enforced under both `full_replay=True` and `full_replay=False` with an honest scope split — pillars 1-2 re-derive every algebraic witness from stored primitives via division-free cross-multiplication on untrusted parsed rationals, while pillars 3-4 are pinned-literal consistency checks against frozen tables in the audit (`_audit_pillar2` region table, `_audit_pillar3` wall/tropical/case tables, `_audit_pillar4` Hodge/GDN-2 tables; not recomputed from primitives), and `full_replay=True` itself re-runs the oracle's own `build_standalone_certificate()` and byte-compares (a same-builder consistency/replay check, not an independent recomputation) — e.g. `yn * g * h == ty`, `yp * g == ty`, `up * 2 * eta == ...`, `qh * 6 * eta == ...` — so zero-denominator tampers (`g_grad="0"`, `h_half="0"`, `eta0="0"`) fail closed with typed `TectonicsReluError` (`0` raw `ZeroDivisionError`). Exported helper `discrete_outward_div_s2(d0, flux)` enforces strict `list` containers (`12×8` `int` matrix and `12`-element `int` vector; rejecting `bool`, `float`, `str`, subclasses, and wrong lengths with typed `TectonicsReluError`).
 - **Strict Manual CLI Parser:** Zero flag abbreviations (`--st`/`--wr`/`--ch`/`--js` -> `UNKNOWN_FLAG`, `rc=2`), rejecting space- and equals-syntax flag-like/empty paths (`--write --json`, `--write=--json`, `--write ""` -> `rc=2`, `0` files created).
 
 ---
@@ -88,34 +88,23 @@ In the companion 2D `3`-neuron shallow ReLU network ($f(x) = I_2 x + \sum_{k=1}^
 
 All checks executed sequentially with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`:
 
-- **Certificate Digests (`tectonics_relu_regions_certificate.json`, mode `0o600`):**
+- **Certificate Digests (`tectonics_relu_regions_certificate.json`; committed git blob mode `100644` — the `--write` CLI creates the file with mode `0o600` at generation time):**
   - `file_sha256`: `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` (`9,929` B)
   - `payload_sha256`: `0577e876dcea1937693a217bfe1aef6031869f9325832412ad70d3bd41562704`
   - `certificate_sha256`: `a0bca10efa3ca48c2c01c25c5b071cea05383ac660424d873b153cab7fbd21d2`
 - **3-Mode Isolated Parity + Extended Modes (`-I -B`, `-I -O -B`, `-I -B -W error`, plus `-I -O -B -W error` & `PYTHONHASHSEED=42 -B` without `-I`):**
   - zero-arg: bit-identical `49375297346e30bd2a74658f53128d75a73a656439547990bd2c3e61b7976263` ×5.
-  - `--standalone --json`: bit-identical `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` (`== disk 0o600`) ×5.
+  - `--standalone --json`: bit-identical `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` (byte-for-byte equal to the committed certificate file) ×5.
   - `--check tectonics_relu_regions_certificate.json --json`: bit-identical `b3d2139edac7856bef6819b0a3d34a49a636c775aec5405bb168b60d1e34f27a` (`valid = true`) ×5.
-  - `test_tectonics_relu_regions_r5.py`: **`10/10 OK` ×5** (`0` warnings, `0` AST floats, `0` bare asserts).
-- **Exhaustive Zero-Denominator & Leaf Tamper Sweep:** **`1,606`** mutations across all **`504`** payload leaves (incl. `"0"` & `"1/0"`) on both `verify_certificate_dict(full_replay=False)` & `secondary_audit_payload` (**`3,212/3,212`**: `bypasses = 0`, `raw_excs = 0`, `0` `ZeroDivisionError`).
-- **Live AST Mutation Testing (`mutate --max-mutants 0 --work-root . --add-cwd --timeout 60`):**
-  - `tectonics_relu_regions_oracle.py`: **`63/63` (`100.0%`, `survived = 0`, `truncated = False`)**.
-  - `tectonics_relu_regions_audit.py`: **`82/82` (`100.0%`, `survived = 0`, `truncated = False`)**.
-  - Combined: **`145/145` (`100.0%`, `0` survivors)**.
-- **Exhaustive `SWAP + SUBCOND_DEL` AST `BoolOp`:**
-  - `tectonics_relu_regions_oracle.py`: **`69/69`** (`23` nodes, `survived = 0`, `timeouts = 0`).
-  - `tectonics_relu_regions_audit.py`: **`42/42`** (`14` nodes, `survived = 0`, `timeouts = 0`).
-  - Combined: **`111/111` (`100.0%`, `0` survivors)**.
-- **Live 4-Surface Adversarial Fuzzer:** **`23/23` CLI + `18/18` `validate(full_replay=True)` + `18/18` `validate(full_replay=False)` + `18/18` `verify_dict(full_replay=False)` = `77/77` (`100.0%`, `bypasses = 0`, `crashes = 0`)**.
-- **Live Concurrency & Kernel Race Stress:** `16T×10` distinct + `80T` barrier burst (`0o600`, `0` errs, `0` tmps), `renameat2(RENAME_EXCHANGE)` (`164,453` swaps, `0` leaks, `0` clobbers, `victim` intact, `0` tmps), `os.link`/`os.unlink` hardlink race (`230,350` flips, `0` unexpected errs, `0` tmps).
-- **Static Hygiene (`audit-check . --strict-ancestors --safety-scan --scripts tectonics_relu_regions_audit.py test_tectonics_relu_regions_r5.py`):** **`PASS`** (`5` files, `2/2` scripts clean across all 3 isolated modes, `0` findings, `PYC = 0`).
+  - `test_tectonics_relu_regions_r5.py`: **`11/11 OK` ×5** (`0` warnings, `0` AST floats, `0` bare asserts).
+- **External-tooling receipts:** counts produced by external tooling (aletheia `mutate`/`BoolOp` sweeps, adversarial fuzzer, `audit-check`, exhaustive leaf-tamper sweeps, and kernel race-stress runs) are not reproducible from this repository; the in-repo test suite and tamper matrix are the reproducible evidence.
 
 ### Frozen 5-File Manifest
 
 | File | Lines | Bytes | Mode | SHA-256 |
 |:---|---:|---:|:---:|:---|
-| `tectonics_relu_regions_oracle.py` | 1,352 | 56,969 | `0644` | `a5100cf954fbb883f37110776d4e7597268f8d17d0b3796172ad8c6b3868a31b` |
-| `tectonics_relu_regions_audit.py` | 930 | 44,344 | `0644` | `69125e943bb2ee5f03645636612e83926ba976e48b3ba32eab68c7ca31e86389` |
-| `test_tectonics_relu_regions_r5.py` | 1,057 | 60,596 | `0644` | `a272c52786b54db01a00bc83abf1309e25b14f572522a75c974827778fb23fbd` |
-| `tectonics_relu_regions_certificate.json` | 1 | 9,929 | `0600` | `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` |
+| `tectonics_relu_regions_oracle.py` | 1,374 | 58,642 | `0644` | `b4b7839b6015827ec7f5e74f74fee552d6c647afba3de1287721817aafd17199` |
+| `tectonics_relu_regions_audit.py` | 1,053 | 49,650 | `0644` | `2d275a9b3d77c6f28626a7d8233a8fbcc5f70b1d7bcb272ba41763b9a23eff82` |
+| `test_tectonics_relu_regions_r5.py` | 1,165 | 66,915 | `0644` | `eafd85093e25bfdb65f9ddccfa906efd776bfe93b66904dc3f23eb24ce2b6fec` |
+| `tectonics_relu_regions_certificate.json` | 1 | 9,929 | `0644` (git blob `100644`; `--write` output is `0o600`) | `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` |
 | `TECTONICS_RELU_REGIONS_REPORT.md` | *(this report)* | — | `0644` | *(verified by manifest receipt)* |

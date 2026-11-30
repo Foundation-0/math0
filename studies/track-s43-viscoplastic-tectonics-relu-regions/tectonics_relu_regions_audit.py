@@ -13,7 +13,11 @@ Strict I/O hardening (baked in from line 1):
     temp file in same dir_fd -> bounded 32-attempt EEXIST retry -> os.fsync(tmp_fd)
     -> pre-replace os.fstat(tmp_fd).st_nlink == 1 -> os.replace(..., src_dir_fd=dfd, dst_dir_fd=dfd) -> os.fsync(dfd)
   - Strict manual CLI parser (no flag abbreviations, rejecting space- & equals-syntax flag-like/empty paths -> rc=2)
-  - Full pure-Q replay + field-complete strict-keyset secondary_audit_payload (100% rejection across all 4 fuzzing surfaces)
+  - Full pure-Q replay (consistency check: `full_replay=True` re-runs the oracle's own
+    `build_standalone_certificate()` and byte-compares, it is not an independent recomputation)
+    + field-complete strict-keyset secondary_audit_payload (pillars 1-2 re-derived from stored
+    primitives via division-free cross-multiplication; pillars 3-4 pinned-literal consistency
+    checks against frozen tables, see the `_audit_pillar*` functions)
 """
 from __future__ import annotations
 
@@ -65,12 +69,35 @@ def _next_tmp_name(leaf: str) -> str:
     return f".{leaf}.s43tmp.{os.getpid()}.{threading.get_ident()}.{seq}.{secrets.token_hex(8)}"
 
 
+def _os_exc_name(exc: BaseException | None) -> str:
+    """Type name of a captured OSError (never a raw passthrough)."""
+    return type(exc).__name__ if exc is not None else "OSError"
+
+
+def _cleanup_tmp_file(tmp_name: str, dfd: int) -> str:
+    """Best-effort temp-file unlink on an error path; returns the OSError type name ('' when clean).
+
+    The caller is already raising the primary typed error; this never swallows it silently
+    and never uses a bare `pass`: a failed unlink is reported in the raised message.
+    """
+    if not tmp_name:
+        return ""
+    unlink_exc: OSError | None = None
+    try:
+        os.unlink(tmp_name, dir_fd=dfd)
+    except OSError as exc:
+        unlink_exc = exc
+    if unlink_exc is not None:
+        return _os_exc_name(unlink_exc)
+    return ""
+
+
 # ---------------------------------------------------------------------------
 # Race-Free Strict File I/O (Per-Component dir_fd/openat + Atomic os.replace)
 # ---------------------------------------------------------------------------
 
 def _normalize_darwin_system_prefix(path: Path, *, allow_exact: bool = False) -> Path:
-    """Normalize verified root-owned macOS /tmp, /var, /etc aliases to /private/*."""
+    """Normalize verified root-owned macOS /tmp, /var, /etc aliases to /private/* (fail closed on lstat/readlink OSError)."""
     if sys.platform != "darwin" or not path.is_absolute():
         return path
     parts = path.parts
@@ -82,34 +109,66 @@ def _normalize_darwin_system_prefix(path: Path, *, allow_exact: bool = False) ->
     if not allow_exact and len(parts) == 2:
         return path
     alias = f"/{head}"
+    st: Any = None
+    lstat_ok = False
+    lstat_exc: OSError | None = None
     try:
         st = os.lstat(alias)
-        if not stat.S_ISLNK(st.st_mode) or st.st_uid != 0:
-            return path
-        if os.readlink(alias) != f"private/{head}":
-            return path
-    except OSError:
+        lstat_ok = True
+    except OSError as exc:
+        lstat_exc = exc
+    if not lstat_ok:
+        raise TectonicsReluError("PATH_STAT_ERROR", f"cannot lstat darwin alias: {_os_exc_name(lstat_exc)}") from lstat_exc
+    if not stat.S_ISLNK(st.st_mode) or st.st_uid != 0:
+        return path
+    target: Any = None
+    readlink_ok = False
+    readlink_exc: OSError | None = None
+    try:
+        target = os.readlink(alias)
+        readlink_ok = True
+    except OSError as exc:
+        readlink_exc = exc
+    if not readlink_ok:
+        raise TectonicsReluError("PATH_STAT_ERROR", f"cannot readlink darwin alias: {_os_exc_name(readlink_exc)}") from readlink_exc
+    if target != f"private/{head}":
         return path
     return Path("/private", *parts[1:])
 
 
 def _open_dir_chain(anchor: str, parts: Sequence[str]) -> int:
-    """Walk directory components atomically via `openat(..., O_DIRECTORY | O_NOFOLLOW)`."""
+    """Walk directory components atomically via `openat(..., O_DIRECTORY | O_NOFOLLOW)`.
+
+    Every OSError path is fail-closed by a post-handler check outside the `except` body,
+    so the typed error is raised even if the handler body were removed.
+    """
+    dfd = -1
+    anchor_ok = False
+    anchor_exc: OSError | None = None
     try:
         dfd = os.open(anchor, _DIR_OPEN_FLAGS)
+        anchor_ok = True
     except OSError as exc:
-        raise TectonicsReluError("PATH_STAT_ERROR", f"cannot open anchor dir: {type(exc).__name__}") from exc
+        anchor_exc = exc
+    if not anchor_ok:
+        raise TectonicsReluError("PATH_STAT_ERROR", f"cannot open anchor dir: {_os_exc_name(anchor_exc)}") from anchor_exc
 
     for part in parts:
+        nxt = -1
+        part_ok = False
+        part_exc: OSError | None = None
         try:
             nxt = os.open(part, _DIR_OPEN_FLAGS, dir_fd=dfd)
+            part_ok = True
         except OSError as exc:
+            part_exc = exc
+        if not part_ok:
             os.close(dfd)
-            if exc.errno in (errno.ELOOP, errno.ENOTDIR):
-                raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink or non-dir forbidden in path") from exc
-            if exc.errno == errno.ENOENT:
-                raise TectonicsReluError("PATH_NOT_FOUND", "directory component not found") from exc
-            raise TectonicsReluError("PATH_STAT_ERROR", f"cannot traverse dir: {type(exc).__name__}") from exc
+            if part_exc is not None and part_exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink or non-dir forbidden in path") from part_exc
+            if part_exc is not None and part_exc.errno == errno.ENOENT:
+                raise TectonicsReluError("PATH_NOT_FOUND", "directory component not found") from part_exc
+            raise TectonicsReluError("PATH_STAT_ERROR", f"cannot traverse dir: {_os_exc_name(part_exc)}") from part_exc
         os.close(dfd)
         dfd = nxt
     return dfd
@@ -137,10 +196,15 @@ def _validate_path_and_split(path: Any) -> tuple[str, list[str]]:
         raise TectonicsReluError("INVALID_PATH", "path contains NUL byte")
 
     if not path.is_absolute():
+        cwd_ok = False
+        cwd_exc: OSError | None = None
         try:
             Path.cwd()
+            cwd_ok = True
         except OSError as exc:
-            raise TectonicsReluError("CWD_UNAVAILABLE", f"cannot resolve cwd: {type(exc).__name__}") from exc
+            cwd_exc = exc
+        if not cwd_ok:
+            raise TectonicsReluError("CWD_UNAVAILABLE", f"cannot resolve cwd: {_os_exc_name(cwd_exc)}") from cwd_exc
         _check_pwd_no_symlinks()
         rel_parts = [p for p in path.parts if p not in ("", ".")]
         return ".", rel_parts
@@ -156,12 +220,20 @@ def require_safe_path(path: Any) -> Path:
         return path
     dfd = _open_dir_chain(anchor, parts[:-1])
     try:
+        st: Any = None
+        lstat_ok = False
+        leaf_exc: OSError | None = None
         try:
             st = os.lstat(parts[-1], dir_fd=dfd)
+            lstat_ok = True
         except FileNotFoundError:
-            return path
+            lstat_ok = True  # missing leaf is not an error for this validator
         except OSError as exc:
-            raise TectonicsReluError("PATH_STAT_ERROR", f"cannot lstat leaf: {type(exc).__name__}") from exc
+            leaf_exc = exc
+        if not lstat_ok or leaf_exc is not None:
+            raise TectonicsReluError("PATH_STAT_ERROR", f"cannot lstat leaf: {_os_exc_name(leaf_exc)}") from leaf_exc
+        if st is None:
+            return path
         if stat.S_ISLNK(st.st_mode):
             raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink forbidden at leaf")
     finally:
@@ -175,12 +247,19 @@ def _open_leaf_for_read(path: Path) -> int:
         raise TectonicsReluError("NON_REGULAR_FILE", "target path refers to a directory")
     dfd = _open_dir_chain(anchor, parts[:-1])
     try:
+        fd = -1
+        open_ok = False
+        open_exc: OSError | None = None
         try:
-            return os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dfd)
+            fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dfd)
+            open_ok = True
         except OSError as exc:
-            if exc.errno == errno.ELOOP:
-                raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink forbidden at leaf") from exc
-            raise TectonicsReluError("FILE_READ_ERROR", f"cannot open file: {type(exc).__name__}") from exc
+            open_exc = exc
+        if not open_ok:
+            if open_exc is not None and open_exc.errno == errno.ELOOP:
+                raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink forbidden at leaf") from open_exc
+            raise TectonicsReluError("FILE_READ_ERROR", f"cannot open file: {_os_exc_name(open_exc)}") from open_exc
+        return fd
     finally:
         os.close(dfd)
 
@@ -189,6 +268,8 @@ def read_regular_bytes_capped(path: Path, max_bytes: Any = MAX_JSON_BYTES) -> by
     """Read regular file bytes via atomic dir_fd + O_NOFOLLOW|O_NONBLOCK in bounded 64 KiB streaming chunks."""
     cap = require_exact_int(max_bytes, "max_bytes", min_val=1, max_val=MAX_ALLOWED_CAP_BYTES)
     fd = _open_leaf_for_read(path)
+    read_exc: OSError | None = None
+    result: bytes | None = None
     try:
         st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode):
@@ -205,13 +286,18 @@ def read_regular_bytes_capped(path: Path, max_bytes: Any = MAX_JSON_BYTES) -> by
             if total > cap:
                 raise TectonicsReluError("FILE_TOO_LARGE", f"file exceeds {cap} bytes")
             chunks.append(chunk)
-        return b"".join(chunks)
+        result = b"".join(chunks)
     except TectonicsReluError:
         raise
     except OSError as exc:
-        raise TectonicsReluError("FILE_READ_ERROR", f"failed reading file: {type(exc).__name__}") from exc
+        read_exc = exc
     finally:
         os.close(fd)
+    if read_exc is not None:
+        raise TectonicsReluError("FILE_READ_ERROR", f"failed reading file: {_os_exc_name(read_exc)}") from read_exc
+    if result is None:
+        raise TectonicsReluError("FILE_READ_ERROR", "failed reading file: unspecified error")
+    return result
 
 
 def write_regular_file_bytes(path: Path, data: bytes) -> None:
@@ -224,12 +310,19 @@ def write_regular_file_bytes(path: Path, data: bytes) -> None:
     leaf = parts[-1]
     dfd = _open_dir_chain(anchor, parts[:-1])
     try:
+        st: Any = None
+        lstat_ok = False
+        lstat_exc: OSError | None = None
         try:
             st = os.lstat(leaf, dir_fd=dfd)
+            lstat_ok = True
         except FileNotFoundError:
+            lstat_ok = True  # missing target is the normal create-new-file case
             st = None
         except OSError as exc:
-            raise TectonicsReluError("FILE_WRITE_ERROR", f"cannot lstat target: {type(exc).__name__}") from exc
+            lstat_exc = exc
+        if not lstat_ok or lstat_exc is not None:
+            raise TectonicsReluError("FILE_WRITE_ERROR", f"cannot lstat target: {_os_exc_name(lstat_exc)}") from lstat_exc
         if st is not None:
             if stat.S_ISLNK(st.st_mode):
                 raise TectonicsReluError("SYMLINK_FORBIDDEN", "symlink forbidden at leaf")
@@ -240,24 +333,35 @@ def write_regular_file_bytes(path: Path, data: bytes) -> None:
 
         tmp_fd: int | None = None
         tmp_name = ""
+        create_exc: OSError | None = None
         for _ in range(32):
             cand = _next_tmp_name(leaf)
+            attempt_exc: OSError | None = None
+            got_fd = -1
             try:
-                tmp_fd = os.open(
+                got_fd = os.open(
                     cand,
                     os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK,
                     0o600,
                     dir_fd=dfd,
                 )
-                tmp_name = cand
-                break
             except FileExistsError:
                 continue
             except OSError as exc:
-                raise TectonicsReluError("FILE_WRITE_ERROR", f"cannot create temp file: {type(exc).__name__}") from exc
+                attempt_exc = exc
+            if attempt_exc is not None:
+                create_exc = attempt_exc
+                break
+            tmp_fd = got_fd
+            tmp_name = cand
+            break
+        if create_exc is not None:
+            raise TectonicsReluError("FILE_WRITE_ERROR", f"cannot create temp file: {_os_exc_name(create_exc)}") from create_exc
         if tmp_fd is None:
             raise TectonicsReluError("TEMP_RETRY_EXHAUSTED", "temp file collision limit exceeded")
 
+        write_ok = False
+        write_exc: OSError | None = None
         try:
             try:
                 view = memoryview(data)
@@ -271,18 +375,18 @@ def write_regular_file_bytes(path: Path, data: bytes) -> None:
                 os.close(tmp_fd)
             os.replace(tmp_name, leaf, src_dir_fd=dfd, dst_dir_fd=dfd)
             os.fsync(dfd)
+            write_ok = True
         except TectonicsReluError:
-            try:
-                os.unlink(tmp_name, dir_fd=dfd)
-            except OSError:
-                pass
+            _cleanup_tmp_file(tmp_name, dfd)
             raise
         except OSError as exc:
-            try:
-                os.unlink(tmp_name, dir_fd=dfd)
-            except OSError:
-                pass
-            raise TectonicsReluError("FILE_WRITE_ERROR", f"failed writing file: {type(exc).__name__}") from exc
+            write_exc = exc
+        if not write_ok:
+            cleanup_note = _cleanup_tmp_file(tmp_name, dfd)
+            suffix = f" (temp cleanup failed: {cleanup_note})" if cleanup_note else ""
+            raise TectonicsReluError(
+                "FILE_WRITE_ERROR", f"failed writing file: {_os_exc_name(write_exc)}{suffix}"
+            ) from write_exc
     finally:
         os.close(dfd)
 
@@ -588,6 +692,9 @@ def _audit_pillar2(p2: dict[str, Any]) -> None:
         raise TectonicsReluError("AUDIT_P2_R2_VAL", "shallow 2D ReLU summary mismatch")
 
     regs = _require_list_len(r2, "regions", 7, "AUDIT_P2_REGS")
+    # Pinned-literal consistency check: the region patterns/probes/jacobians/dets below are a
+    # frozen pin table (the neuron weights are not part of the payload, so they are not
+    # recomputed here); the det_j == det(jacobian) identity is re-derived per row.
     exp_regs = (
         ((0, 0, 0), (Fraction(-1, 1), Fraction(-1, 1)), ((1, 0), (0, 1)), 1),
         ((1, 0, 0), (Fraction(1, 1), Fraction(-1, 1)), ((3, 0), (1, 1)), 3),
@@ -626,6 +733,7 @@ def _audit_pillar3(p3: dict[str, Any]) -> None:
         raise TectonicsReluError("AUDIT_P3_RTF_VAL", "triple junction point/omega mismatch")
 
     walls = _require_list_len(rtf, "walls", 3, "AUDIT_P3_WALLS")
+    # Pinned-literal consistency check: frozen wall table (pillars 3-4 are pins, not recomputed).
     exp_walls = (
         ("AB", (p1, z0, z0), (p1, z0, z0), (z0, -p1, z0), p1, z0, "divergent_ridge"),
         ("BC", (-p1, -p1, z0), (p1, p1, z0), (p1, -p1, z0), Fraction(-2, 1), z0, "convergent_subduction_trench"),
@@ -646,6 +754,7 @@ def _audit_pillar3(p3: dict[str, Any]) -> None:
             raise TectonicsReluError("AUDIT_P3_WALL_VAL", f"walls[{idx}] mismatch")
 
     tr = _require_dict_exact_keys(p3, "tropical_3region_relu_hinge", _TROP_KEYS, "AUDIT_P3_TROP")
+    # Pinned-literal consistency check: frozen tropical gradient/weight/ray table.
     for fk in (
         "gradient_jump_cocycle_zero", "weighted_tropical_balancing_zero",
         "unweighted_ray_sum_nonzero", "two_layer_relu_equals_max_all_probes", "interior_gradients_exact",
@@ -673,6 +782,7 @@ def _audit_pillar3(p3: dict[str, Any]) -> None:
     jc = _require_dict_exact_keys(p3, "relu_2d_rtf_jacobian_contrast", _JAC_CONTRAST_KEYS, "AUDIT_P3_JC")
     _require_flag(jc, "dead_subduction_collision_exact", True, "AUDIT_P3_JC_FLAG")
     cases = _require_list_len(jc, "cases", 4, "AUDIT_P3_JCASES")
+    # Pinned-literal consistency check: frozen jacobian-contrast case table.
     exp_jc = (
         ("ridge_expanding", (Fraction(2, 1), z0), p1, Fraction(3, 1), 2, "expanding_ridge"),
         ("trench_contractive", (Fraction(-1, 2), z0), p1, Fraction(1, 2), 2, "contractive_trench"),
@@ -694,6 +804,9 @@ def _audit_pillar3(p3: dict[str, Any]) -> None:
 
 
 def _audit_pillar4(p4: dict[str, Any]) -> None:
+    # Pillar 4 is a pinned-literal consistency check throughout: ranks, betti numbers,
+    # obstruction vectors and GDN-2 values are compared against the frozen tables below
+    # (the cell complex / GDN-2 primitives are not stored in the payload).
     cube = _require_dict_exact_keys(p4, "discrete_s2_cube_hodge_complex", _CUBE_KEYS, "AUDIT_P4_CUBE")
     for fk in ("d1_d0_identically_zero", "closed_oriented_s2_boundary_zero", "betti_euler_matches"):
         _require_flag(cube, fk, True, "AUDIT_P4_CUBE_FLAG")
@@ -779,7 +892,13 @@ def _audit_pillar4(p4: dict[str, Any]) -> None:
 
 
 def secondary_audit_payload(payload: Any) -> dict[str, Any]:
-    """Field-complete strict-keyset independent algebraic audit enforced under both replay modes."""
+    """Field-complete strict-keyset secondary audit, enforced under both replay modes.
+
+    Honest scope label: pillars 1-2 are re-derived from stored primitives via division-free
+    cross-multiplication on untrusted parsed rationals; pillars 3-4 are pinned-literal
+    consistency checks (compared against the frozen `exp_*` tables in `_audit_pillar2` /
+    `_audit_pillar3` / `_audit_pillar4`, not recomputed from primitives).
+    """
     if type(payload) is not dict or frozenset(payload.keys()) != _PAYLOAD_KEYS:
         raise TectonicsReluError("AUDIT_INVALID_PAYLOAD", "payload must be exact schema dict")
     if (
@@ -813,7 +932,11 @@ def secondary_audit_payload(payload: Any) -> dict[str, Any]:
 
 
 def verify_certificate_dict(cert: Any, *, full_replay: bool = True) -> dict[str, Any]:
-    """Validate an in-memory certificate dict with digests, schema, secondary audit & optional full replay."""
+    """Validate an in-memory certificate dict with digests, schema, secondary audit & optional full replay.
+
+    `full_replay=True` rebuilds via the oracle's own `build_standalone_certificate()` and
+    byte-compares: a same-builder consistency (replay) check, not an independent recomputation.
+    """
     res = validate_certificate_payload(cert, full_replay=full_replay)
     sec = secondary_audit_payload(cert["payload"])
     res["secondary_audit"] = sec

@@ -409,7 +409,8 @@ def build_pillar1_bingham_relu_poiseuille() -> dict[str, Any]:
     sample_taus = frozenset({Fraction(-5, 1), Fraction(-2, 1), Fraction(0, 1), Fraction(2, 1), Fraction(5, 1)})
     sample_witnesses: list[dict[str, Any]] = []
 
-    for k in range(-20, 21):
+    grid = range(-20, 21)
+    for k in grid:
         tau = Fraction(k, 4)
         e_star = bingham_strain_rate_relu(tau, tau_y, eta0)
         if e_star > 0:
@@ -486,7 +487,7 @@ def build_pillar1_bingham_relu_poiseuille() -> dict[str, Any]:
         "variational_proximal_identity": {
             "eta0": format_exact_rational(eta0),
             "tau_y": format_exact_rational(tau_y),
-            "grid_points": 41,
+            "grid_points": len(grid),
             "plug_points": plug_count,
             "positive_shear_points": pos_shear_count,
             "negative_shear_points": neg_shear_count,
@@ -717,24 +718,30 @@ def build_pillar2_yield_phase_and_2d_relu() -> dict[str, Any]:
         if not all((on_wall, lim_hi == fw, lim_lo == fw)):
             all_walls_continuous = False  # pragma: no cover
 
+    # The unique activation pattern among all 8 that no certified region probe realizes
+    # (pattern [0,0,1] would need x1 <= 0, x2 <= 0 yet x1 + x2 > 2, which is impossible).
+    all_patterns = tuple((a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    realized_patterns = frozenset(pat for pat, _ in region_probes)
+    impossible_pat = next(pat for pat in all_patterns if pat not in realized_patterns)
+
     return {
         "yield_phase_diagram": {
             "g_grad": format_exact_rational(g),
             "h_half": format_exact_rational(h),
             "eta0": format_exact_rational(eta),
             "yield_points_count": len(sweep),
-            "newtonian_count": 1,
-            "mobile_lid_count": 4,
-            "stagnant_lid_count": 3,
+            "newtonian_count": sum(1 for row in sweep if row["tectonic_regime"] == "newtonian_magma_ocean"),
+            "mobile_lid_count": sum(1 for row in sweep if row["tectonic_regime"] == "mobile_lid_plate_tectonics"),
+            "stagnant_lid_count": sum(1 for row in sweep if row["tectonic_regime"] == "stagnant_lid"),
             "flux_strictly_decreasing_to_y1": strict_dec,
             "stagnant_lid_exact_zero_flux": stagnant_zero,
             "all_dissipation_balances_exact": all_diss_ok,
             "sweep": sweep,
         },
         "shallow_2d_relu_regions": {
-            "neuron_count": 3,
+            "neuron_count": len(_RELU2D_NEURONS),
             "linear_region_count": len(regions_out),
-            "impossible_pattern": [0, 0, 1],
+            "impossible_pattern": list(impossible_pat),
             "codim1_wall_count": len(wall_specs),
             "piecewise_constant_jacobian_all_regions": all_jac_piecewise_const,
             "all_walls_exact_rank1_jump": all_walls_rank1,
@@ -902,13 +909,15 @@ def build_pillar3_triple_junction_tropical_rtf() -> dict[str, Any]:
 
     # 2D piecewise-linear ReLU wall F(x) = x + c * ReLU(x1), J_- = I_2, J_+ = I_2 + c e_1^T
     def _jac_case(label: str, c1: Fraction, c2: Fraction, regime: str) -> dict[str, Any]:
+        j_minus = [[Fraction(1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(1, 1)]]
         j_plus = [[Fraction(1, 1) + c1, Fraction(0, 1)], [c2, Fraction(1, 1)]]
+        det_m = j_minus[0][0] * j_minus[1][1] - j_minus[0][1] * j_minus[1][0]
         det_p = j_plus[0][0] * j_plus[1][1] - j_plus[0][1] * j_plus[1][0]
         rank_p = 2 if det_p != 0 else 1
         return {
             "case": label,
             "c_vec": [format_exact_rational(c1), format_exact_rational(c2)],
-            "det_j_minus": "1",
+            "det_j_minus": format_exact_rational(det_m),
             "det_j_plus": format_exact_rational(det_p),
             "rank_j_plus": rank_p,
             "regime": regime,
@@ -1151,9 +1160,16 @@ def build_pillar4_s2_hodge_obstructions() -> dict[str, Any]:
     ridge_sum = sum(x for x in div_asym if x > 0)
     trench_sum = sum(x for x in div_asym if x < 0)
 
-    # Unconstrained 2D ReLU F_dead(x1,x2) = (ReLU(x1), ReLU(x2)) on [-1,1]^2 (4 unit quadrants)
-    quad_dets = [1, 0, 0, 0]
-    quad_disp_divs = [0, -1, -1, -2]
+    # Unconstrained 2D ReLU F_dead(x1,x2) = (ReLU(x1), ReLU(x2)) on [-1,1]^2 (4 unit quadrants):
+    # per-quadrant Jacobian diag(a, b) with a = 1 iff x1 > 0, b = 1 iff x2 > 0, and
+    # displacement u = F(x) - x has divergence (a - 1) + (b - 1).
+    quad_dets: list[int] = []
+    quad_disp_divs: list[int] = []
+    for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        a = 1 if sx > 0 else 0
+        b = 1 if sy > 0 else 0
+        quad_dets.append(a * b)
+        quad_disp_divs.append((a - 1) + (b - 1))
     relu_img_area = sum(quad_dets)
     relu_dom_area = 4
     relu_area_ratio = Fraction(relu_img_area, relu_dom_area)
@@ -1177,6 +1193,7 @@ def build_pillar4_s2_hodge_obstructions() -> dict[str, Any]:
 
     wall_x_0 = -b0_bias / w_eff_0[0]
     wall_x_1 = -b0_bias / w_eff_1[0]
+    static_wall_x_t1 = -b0_bias / w_eff_0[0]  # static inference: weights frozen between turns, wall unchanged
     static_pre_t0 = w0[0] * q_pt[0] + w0[1] * q_pt[1] + b0_bias
     static_pre_t1 = static_pre_t0
     gdn2_pre_t0 = w_eff_0[0] * q_pt[0] + w_eff_0[1] * q_pt[1] + b0_bias
@@ -1184,10 +1201,10 @@ def build_pillar4_s2_hodge_obstructions() -> dict[str, Any]:
 
     return {
         "discrete_s2_cube_hodge_complex": {
-            "vertices": 8,
-            "edges": 12,
-            "faces": 6,
-            "euler_characteristic": 8 - 12 + 6,
+            "vertices": len(d0[0]),
+            "edges": len(d0),
+            "faces": len(d1),
+            "euler_characteristic": len(d0[0]) - len(d0) + len(d1),
             "d1_d0_identically_zero": d1_d0_zero,
             "closed_oriented_s2_boundary_zero": closed_s2_orient,
             "rank_d0": r0,
@@ -1222,8 +1239,8 @@ def build_pillar4_s2_hodge_obstructions() -> dict[str, Any]:
         },
         "obstruction_c_static_feedforward_vs_gdn2_advection": {
             "static_wall_x_t0": format_exact_rational(wall_x_0),
-            "static_wall_x_t1": format_exact_rational(wall_x_0),
-            "static_wall_displacement": "0",
+            "static_wall_x_t1": format_exact_rational(static_wall_x_t1),
+            "static_wall_displacement": format_exact_rational(static_wall_x_t1 - wall_x_0),
             "static_pre_t0": format_exact_rational(static_pre_t0),
             "static_pre_t1": format_exact_rational(static_pre_t1),
             "static_inference_frozen": (static_pre_t0 == static_pre_t1),
@@ -1303,7 +1320,12 @@ def _validate_payload_bool_separation(payload: dict[str, Any]) -> None:
 
 
 def validate_certificate_payload(cert: Any, *, full_replay: bool = True) -> dict[str, Any]:
-    """Validate certificate envelope, keysets, dual SHA-256 digests, and optional full pure-Q replay."""
+    """Validate certificate envelope, keysets, dual SHA-256 digests, and optional full pure-Q replay.
+
+    `full_replay=True` re-runs this module's own `build_standalone_certificate()` and
+    byte-compares the canonical serialization: a self-consistency (replay) check against
+    the same builder, not an independent recomputation.
+    """
     if type(cert) is not dict:
         raise TectonicsReluError("INVALID_CERT_TYPE", "certificate must be a JSON object")
     validate_json_tree_iterative(cert)

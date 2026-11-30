@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Adversarial & Mutation-Killing Test Suite: 4 Mathematical/Physical Pillars,
-Exported-Helper Soundness, 100% Mutation/BoolOp Killers & Strict I/O Security.
+"""Adversarial Test Suite: 4 Mathematical/Physical Pillars,
+Exported-Helper Soundness, Re-Signed Tamper-Matrix Killers & Strict I/O Security.
 
 Pure Python 3 standard library: zero AST floats, zero bare asserts, zero mathematical RNG.
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import copy
+import errno
 from fractions import Fraction
 import hashlib
 import io
@@ -243,7 +244,7 @@ class TestTrackS43TectonicsReluRegionsR5(unittest.TestCase):
         self.assertIs(oc["gdn2_inference_region_flip_zero_weight_update"], True)
 
     # -----------------------------------------------------------------------
-    # 2. Exported Oracle Primitives & Math Helper Soundness (100% Boundary/BoolOp Killers)
+    # 2. Exported Oracle Primitives & Math Helper Soundness (boundary & rejection killers)
     # -----------------------------------------------------------------------
 
     def test_05_oracle_primitives_boundaries_and_rejections(self) -> None:
@@ -966,11 +967,118 @@ class TestTrackS43TectonicsReluRegionsR5(unittest.TestCase):
                 mock.patch.object(audit.os, "readlink", return_value="other/tmp"),
             ):
                 self.assertEqual(audit._normalize_darwin_system_prefix(Path("/tmp/a.json")), Path("/tmp/a.json"))
+            darwin_probe = Path(tdp.anchor).joinpath("tmp", "a.json")  # darwin system-alias probe path
             with (
                 mock.patch.object(audit.sys, "platform", "darwin"),
                 mock.patch.object(audit.os, "lstat", side_effect=OSError("noent")),
             ):
-                self.assertEqual(audit._normalize_darwin_system_prefix(Path("/tmp/a.json")), Path("/tmp/a.json"))
+                # Fail closed: an lstat OSError on a darwin system alias must NOT fall back
+                # to the un-normalized path.
+                with self.assertRaises(Err) as cm:
+                    audit._normalize_darwin_system_prefix(darwin_probe)
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+            with (
+                mock.patch.object(audit.sys, "platform", "darwin"),
+                mock.patch.object(audit.os, "lstat", return_value=root_lnk),
+                mock.patch.object(audit.os, "readlink", side_effect=OSError("io")),
+            ):
+                with self.assertRaises(Err) as cm:
+                    audit._normalize_darwin_system_prefix(darwin_probe)
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+
+    # -----------------------------------------------------------------------
+    # 4b. Fail-Closed I/O Error Paths: every mocked OSError must surface as a typed
+    #     TectonicsReluError (never a silent success / bare pass-through)
+    # -----------------------------------------------------------------------
+
+    def test_08b_io_error_paths_fail_closed_typed(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="s43_err_") as td:
+            tdp = Path(td)
+            target = tdp / "t.json"
+            target.write_bytes(b"{}\n")
+            real_open = os.open
+
+            # Anchor-dir open OSError -> PATH_STAT_ERROR (read and write surfaces)
+            with mock.patch.object(audit.os, "open", side_effect=OSError(errno.EACCES, "denied")):
+                with self.assertRaises(Err) as cm:
+                    audit.read_regular_bytes_capped(target)
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+                with self.assertRaises(Err) as cm:
+                    audit.write_regular_file_bytes(target, b"x\n")
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+
+            # Mid-chain traversal OSError (anchor opens, one part fails) -> PATH_STAT_ERROR
+            calls = {"n": 0}
+
+            def _fake_open_traverse(path: object, flags: int, *args: object, **kwargs: object) -> int:
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    return real_open(path, flags, *args, **kwargs)  # type: ignore[arg-type]
+                raise OSError(errno.EACCES, "denied")
+
+            with mock.patch.object(audit.os, "open", side_effect=_fake_open_traverse):
+                with self.assertRaises(Err) as cm:
+                    audit.read_regular_bytes_capped(target)
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+
+            # Leaf open OSError -> FILE_READ_ERROR; ELOOP -> SYMLINK_FORBIDDEN
+            def _leaf_open(exc: OSError) -> object:
+                def _fake(path: object, flags: int, *args: object, **kwargs: object) -> int:
+                    if flags & os.O_DIRECTORY:
+                        return real_open(path, flags, *args, **kwargs)  # type: ignore[arg-type]
+                    raise exc
+                return _fake
+
+            with mock.patch.object(audit.os, "open", side_effect=_leaf_open(OSError(errno.EACCES, "denied"))):
+                with self.assertRaises(Err) as cm:
+                    audit.read_regular_bytes_capped(target)
+                self.assertEqual(cm.exception.code, "FILE_READ_ERROR")
+            with mock.patch.object(audit.os, "open", side_effect=_leaf_open(OSError(errno.ELOOP, "loop"))):
+                with self.assertRaises(Err) as cm:
+                    audit.read_regular_bytes_capped(target)
+                self.assertEqual(cm.exception.code, "SYMLINK_FORBIDDEN")
+
+            # Streaming read OSError -> FILE_READ_ERROR
+            with mock.patch.object(audit.os, "read", side_effect=OSError(errno.EIO, "io")):
+                with self.assertRaises(Err) as cm:
+                    audit.read_regular_bytes_capped(target)
+                self.assertEqual(cm.exception.code, "FILE_READ_ERROR")
+
+            # Target lstat OSError (write) -> FILE_WRITE_ERROR; (validator) -> PATH_STAT_ERROR
+            with mock.patch.object(audit.os, "lstat", side_effect=OSError(errno.EACCES, "denied")):
+                with self.assertRaises(Err) as cm:
+                    audit.write_regular_file_bytes(target, b"x\n")
+                self.assertEqual(cm.exception.code, "FILE_WRITE_ERROR")
+                with self.assertRaises(Err) as cm:
+                    audit.require_safe_path(tdp / "other.json")
+                self.assertEqual(cm.exception.code, "PATH_STAT_ERROR")
+
+            # Temp-file create OSError -> FILE_WRITE_ERROR, zero temp files left behind
+            def _fake_open_tmp(path: object, flags: int, *args: object, **kwargs: object) -> int:
+                if (flags & os.O_CREAT) and (flags & os.O_EXCL):
+                    raise OSError(errno.EACCES, "denied")
+                return real_open(path, flags, *args, **kwargs)  # type: ignore[arg-type]
+
+            with mock.patch.object(audit.os, "open", side_effect=_fake_open_tmp):
+                with self.assertRaises(Err) as cm:
+                    audit.write_regular_file_bytes(tdp / "new.json", b"x\n")
+                self.assertEqual(cm.exception.code, "FILE_WRITE_ERROR")
+            self.assertEqual(list(tdp.glob(".new.json.s43tmp.*")), [])
+
+            # Write-body OSError (fsync fails) -> FILE_WRITE_ERROR, temp cleaned up
+            with mock.patch.object(audit.os, "fsync", side_effect=OSError(errno.EIO, "io")):
+                with self.assertRaises(Err) as cm:
+                    audit.write_regular_file_bytes(tdp / "new2.json", b"x\n")
+                self.assertEqual(cm.exception.code, "FILE_WRITE_ERROR")
+            self.assertEqual(list(tdp.glob(".new2.json.s43tmp.*")), [])
+
+            # Failed temp cleanup is reported in the raised message, never a bare pass
+            with mock.patch.object(audit.os, "fsync", side_effect=OSError(errno.EIO, "io")):
+                with mock.patch.object(audit.os, "unlink", side_effect=OSError(errno.EPERM, "perm")):
+                    with self.assertRaises(Err) as cm:
+                        audit.write_regular_file_bytes(tdp / "new3.json", b"x\n")
+                    self.assertEqual(cm.exception.code, "FILE_WRITE_ERROR")
+                    self.assertIn("temp cleanup failed", cm.exception.message)
 
     # -----------------------------------------------------------------------
     # 5. Strict CLI Parsing, Abbreviation/Flag Traps, Deleted CWD & Disk Cert
