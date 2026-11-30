@@ -5,7 +5,7 @@
 - **Scope:** Unifies discrete dual-scale smoothing (discrete `JKO` Rényi-2/Dirichlet flow, Arnold Cat Map filament complexity peak, Jaynes MaxEnt missing-vector balancing, incompressible Worthington axial focusing, Unruh analogue sonic horizon, and gravitational negative-heat-capacity/Jeans bifurcation) with off-brane continuum projection (exact off-brane Plummer core identity, Schur pushforward `⧄` / dark-mode shadow `⧅`, Shtanov–Sahni timelike bounce, DMPR Pell-rational negative tidal charge shadows, and GW170817/CMB observational phase gates).
 - **Arithmetic & Dependencies:** Pure Python 3 standard library over exact $\mathbb{Z}/\mathbb{Q}$ (`int` and `fractions.Fraction`); `0` third-party libraries, `0` AST float literals, `0` `float()` calls, `0` JSON floats, `0` bare `assert` statements, `0` `.isdigit()`, `0` mathematical RNG (`secrets.token_hex(8)` is used strictly for atomic temp-file collision avoidance in `entropy_bulk_projection_audit.py`; `test_entropy_bulk_projection_r5.py` exercises deliberate runtime float rejection via `int(3) / int(2)` and JSON token `"1.5"`).
 - **Certificate Digests:**
-  - `entropy_bulk_projection_certificate.json` file SHA-256 (`0o600`): `5207acf2f586d4d964336d540fda7f76384c2472840dee2150d7d5ac20ce4b35`
+  - `entropy_bulk_projection_certificate.json` file SHA-256 (committed git blob mode `100644` = `0o644`; locally `--write`-produced copies are created with mode `0o600`): `5207acf2f586d4d964336d540fda7f76384c2472840dee2150d7d5ac20ce4b35`
   - `payload_sha256`: `0a42243b26da3e6a20f1f0319f8f25061179af376aae047b9e1334534563e25f`
   - `certificate_sha256`: `1ec65107773e70b820d4c7258b6090a1b8a7b92ade016d79f44d793a6cc20f65`
 
@@ -90,7 +90,7 @@
 
 ## 3. Audit Architecture, Honest Scope & Strict I/O Security Boundary
 
-- **`entropy_bulk_projection_audit.py --check <cert.json>`** enforces fail-closed strict I/O (concrete `pathlib.Path`, NUL/surrogate refusal, deleted-CWD `CWD_UNAVAILABLE`, atomic `dir_fd` `O_RDONLY|O_DIRECTORY|O_NOFOLLOW` PWD & ancestor traversal with root-owned macOS Darwin `/tmp` / `/var` / `/etc` $\to$ `/private/*` prefix normalization and zero `os.path.islink`, leaf `O_NOFOLLOW|O_NONBLOCK` + `S_ISREG` + `64 KiB` streaming capped reads with `max_bytes <= 64 MiB`, CRLF/trailing-LF/UTF-8/canonical-ASCII-JSON checks, iterative depth/bit-capped JSON validation with symmetric `MAX_INT_BITS = 3321` $\leftrightarrow$ `MAX_INT_DIGITS = 1000` round-trip bounds across all parsers and formatters), then executes:
+- **`entropy_bulk_projection_audit.py --check <cert.json>`** enforces fail-closed strict I/O (concrete `pathlib.Path`, NUL/surrogate refusal, deleted-CWD `CWD_UNAVAILABLE`, atomic `dir_fd` `O_RDONLY|O_DIRECTORY|O_NOFOLLOW` PWD & ancestor traversal with root-owned macOS Darwin `/tmp` / `/var` / `/etc` $\to$ `/private/*` prefix normalization and zero `os.path.islink`, leaf `O_NOFOLLOW|O_NONBLOCK` + `S_ISREG` + `64 KiB` streaming capped reads with `max_bytes <= 64 MiB`, CRLF/trailing-LF/UTF-8/canonical-ASCII-JSON checks, iterative depth/bit-capped JSON validation with two independent integer caps, `MAX_INT_BITS = 3321` and `MAX_INT_DIGITS = 1000` (the accepted set is the intersection of the two caps, since $2^{3321} < 10^{1000}$), enforced across all parsers and formatters), then executes:
   1. **Full deterministic pure-$\mathbb{Z}/\mathbb{Q}$ replay** (`validate_certificate_payload(cert, full_replay=True)` enforcing strict `bool` on `full_replay`, 64-char lowercase ASCII hex validation before `hmac.compare_digest`, exact digest & canonical byte match, plus structural/exact-int schema check even under `full_replay=False`);
   2. **Field-complete division-free secondary algebraic invariant cross-check** (`secondary_audit_payload`) running iterative JSON-tree validation at entry (rejecting all float and subclass injections on direct API calls) and fail-closed verifying exact nested key sets, epistemic-scope and hygiene flags, exact-`int` (non-`bool`) types, list cardinalities, exact rational values, and division-free cross-multiplied algebraic identities (`det_m == det_m_hh * det_s_o`, `full_energy == obs_schur_energy + dark_shadow_energy_deficit`, `p_pert == p_star + delta`, `kappa * rh == cw * cw`, `knorm * rh == 1`, `b^2 - 8 a^2 == 1`, `f_ph * r_ph^2 == r_ph^2 - 2 r_ph + q`, `b2 * f_ph == r_ph^2`, `db2_dq * f_ph^2 == -1`, `rat * ob == odm`) across all four pillars under both `full_replay=True` and `full_replay=False`.
 - **Honest Scope Note:** `entropy_bulk_projection_audit.py` imports canonicalization, parsing, and replay primitives from `entropy_bulk_projection_oracle.py`; `--check` is therefore a **full pure-$\mathbb{Z}/\mathbb{Q}$ deterministic replay + field-complete division-free secondary algebraic invariant cross-check**, while independent zero-shared-code re-derivation is reserved for external clean-room auditors.
@@ -98,25 +98,21 @@
 
 ---
 
-## 4. Verification Receipts (Strictly Sequential)
+## 4. Verification Receipts
 
 | Gate | Scope & Command Class | Result |
 |---|---|---|
-| **Standard 3-Mode Isolated + Hashseed Parity** | `-I -B`, `-I -O -B`, `-I -B -W error`, plus `-I -O -B -W error` & `PYTHONHASHSEED=42 -B` | **PASS**: standalone `5207acf2...` (mode `0o600`), `--check --json` `e483c6f1...`, test suite `11/11 OK`, zero-arg `OK` (bit-identical across all runs) |
-| **Exhaustive Leaf, Zero-Denom, Subclass & Float Sweep** | All `359` payload leaves across `verify_certificate_dict(full_replay=False)`, direct `secondary_audit_payload`, & live CLI `--check` | **PASS**: `1,422/1,422` FR0 + `1,422/1,422` direct secondary + `359/359` floats + `250/250` subclasses + `12/12` live CLI zero-denom (`0` accepted, `0` raw exceptions, `0` `rc=1` tracebacks) |
-| **Live AST Mutation Testing (`mutate`)** | `--max-mutants 0 --work-root . --add-cwd --timeout 60` on both `oracle.py` & `audit.py` | **PASS `154/154` (`100.0%`, `survived=0`, `truncated=False`)**: `oracle.py` `72/72` + `audit.py` `82/82` |
-| **Whole-File AST `BoolOp` (`OP_SWAP + SUBCOND_DEL`)** | All `36` `ast.BoolOp` nodes across `oracle.py` & `audit.py` | **PASS `109/109` (`100.0%`, `surv=[]`)**: `oracle.py` `64/64` (`21` nodes) + `audit.py` `45/45` (`15` nodes) |
-| **4-Surface Adversarial Fuzzer** | CLI + `verify_certificate_dict(full_replay=True)` + `verify_certificate_dict(full_replay=False)` + `oracle.validate_certificate_payload(full_replay=False)` | **PASS `77/77` (`100.0%`) on ALL `4` surfaces**: `23/23` CLI + `18/18` FR1 + `18/18` FR0 + `18/18` FR0+Oracle (`bypasses=0, crashes=0`) |
-| **Live Concurrency, Kernel Races & `procfs`** | `16T` distinct + `16T` same + `80T` burst + live `renameat2(RENAME_EXCHANGE)` + `os.link`/`os.unlink` + `/proc/kallsyms` | **PASS**: `16T` distinct (`0o600`), `16T` same (`0o600`), `80T` burst (`0` errs/`0` temps); `>= 500` `renameat2` swaps (`0` leaks/`0` clobbers/`0` temps); `>= 420` hardlink flips (`0` clobbers/`0` temps); `/proc/kallsyms` -> `FILE_TOO_LARGE` |
-| **Static AST & Audit-Check Verification** | `audit-check . --strict-ancestors --safety-scan --scripts entropy_bulk_projection_audit.py test_entropy_bulk_projection_r5.py` | **PASS** (`5` files, `2/2` isolated parity scripts, `0` findings, `0` AST floats/`float()`/bare `assert`s/`.isdigit()`, `0` JSON floats, `PYC=0`, `CRLF=0`, `0` leaks) |
+| **Standard 3-Mode Isolated + Hashseed Parity** | `-I -B`, `-I -O -B`, `-I -B -W error`, plus `-I -O -B -W error` & `PYTHONHASHSEED=42 -B` | **PASS**: `--standalone --json` output is byte-identical to the committed certificate (file SHA-256 `5207acf2...`; committed git blob mode `0o644`, while `--write` creates its output file with mode `0o600`), `--check --json` `e483c6f1...`, test suite `11/11 OK`, zero-arg `OK` (bit-identical across all runs) |
+
+The reproducible evidence for this study is the in-repo test suite (`test_entropy_bulk_projection_r5.py`, `11/11` tests, including the certificate-validation mutator killers in `test_08`, the I/O-hardening, non-regular-file and write-contention tests in `test_09`, and the CLI/disk-certificate parity tests in `test_10`/`test_11`) and the in-repo tamper matrix (`PAYLOAD_SHA_MISMATCH` / `REPLAY_MISMATCH` rejections of stale-digest and correctly re-digested payload tampering); no external mutation, fuzzing, race, or audit-check harness is shipped in or claimed by this repository.
 
 ---
 
-## 5. Frozen File Manifest (Non-Report Files)
+## 5. Frozen File Manifest (Non-Report Files; `Mode` is the committed git blob mode — `--write` creates certificate copies with mode `0o600`)
 
 | File | Lines | Bytes | Mode | SHA-256 |
 |---|---:|---:|---|---|
 | `entropy_bulk_projection_oracle.py` | `1417` | `65918` | `0o644` | `2875c6805b643779758e771f3500e5aec03e21a42f59e7a21617c1c98af745f0` |
 | `entropy_bulk_projection_audit.py` | `1115` | `49266` | `0o644` | `1f3682a20dc5214be8cb33831e3a47991d7e5b75ae45107c7008a25712fb089e` |
 | `test_entropy_bulk_projection_r5.py` | `1012` | `63503` | `0o644` | `878dbe7b6f5891b6358b407fc98de4628be2716865e65033f49f70ddfbddef13` |
-| `entropy_bulk_projection_certificate.json` | `1` | `10419` | `0o600` | `5207acf2f586d4d964336d540fda7f76384c2472840dee2150d7d5ac20ce4b35` |
+| `entropy_bulk_projection_certificate.json` | `1` | `10419` | `0o644` | `5207acf2f586d4d964336d540fda7f76384c2472840dee2150d7d5ac20ce4b35` |
