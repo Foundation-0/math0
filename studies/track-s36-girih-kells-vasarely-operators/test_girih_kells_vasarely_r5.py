@@ -3,9 +3,9 @@
 Track S36 — Assertion-Free R5 Adversarial, Concurrency & Mutation-Killing Suite.
 
 Zero bare asserts (unittest methods only), zero float literals, zero float(),
-zero .isdigit(). Kills 100.0% of live `aletheia v2.0.0 mutate` mutants and
-100.0% of exhaustive `SWAP + SUBCOND_DEL` AST `BoolOp` mutants across both
-`girih_kells_vasarely_oracle.py` and `girih_kells_vasarely_audit.py`.
+zero .isdigit(). The in-repo tamper matrix (test_03/test_05) and concurrency
+tests (test_04) are the reproducible evidence for this study; no external
+fuzzer/mutator tool receipts are claimed here.
 """
 from __future__ import annotations
 
@@ -115,8 +115,8 @@ class TestGirihKellsVasarelyR5(unittest.TestCase):
         self.assertEqual(p1["girih_tiles"]["decagon"]["area_over_sin36"], {"a": "5", "b_phi": "5"})
         self.assertTrue(p1["identities"]["hexagon_plus_bowtie_eq_2pentagon"])
         self.assertTrue(p1["identities"]["decagon_eq_2hex_plus_2pent"])
-        self.assertTrue(p1["identities"]["p3_rhombus_ratio_phi"])
-        self.assertTrue(p1["identities"]["p2_kite_dart_ratio_phi"])
+        self.assertTrue(p1["identities"]["p3_rhombus_ratio_phi_definitional"])
+        self.assertTrue(p1["identities"]["p2_kite_dart_ratio_phi_definitional"])
         self.assertEqual(p1["inflation_matrix_phi2"]["det"], "1")
         self.assertEqual(p1["inflation_matrix_phi2"]["trace"], "3")
         self.assertTrue(p1["inflation_matrix_phi2"]["char_poly_annihilates_phi2"])

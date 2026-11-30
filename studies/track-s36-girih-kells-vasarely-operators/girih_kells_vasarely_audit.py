@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Track S36: Zone-B Hardened Atomic dir_fd CLI & Secondary Algebraic Auditor.
+Track S36: Zone-B Hardened Atomic dir_fd CLI & Secondary Consistency Auditor
+(pin + hardcoded expectation tables; NOT an algebraic re-derivation -- the
+full_replay=True path of --check / validate_certificate_payload re-derives
+the mathematics).
 
 Zero external dependencies, zero AST floats, zero bare asserts, zero .isdigit(),
 zero mathematical RNG (`secrets.token_hex(8)` used strictly for atomic temp
@@ -280,13 +283,19 @@ def write_regular_file_bytes(path: Path, payload: bytes) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Independent Secondary Algebraic Audit Across All 4 Pillars
+# Secondary Consistency Audit Across All 4 Pillars (tables + exact pin; no algebra re-derived)
 # ---------------------------------------------------------------------------
 
 def secondary_audit_payload(payload: Any) -> dict[str, Any]:
-    """Independent secondary exact-int/exact-Q audit over all 4 mathematical pillars."""
+    """Non-replay secondary consistency check over all 4 pillars.
+
+    Compares the payload against hardcoded expectation tables and then enforces the
+    exact 42-dict/30-list/211-leaf pin via pin_payload_exact. It is a consistency/pin
+    check, not an algebraic re-derivation; full_replay=True in validate_certificate_payload
+    (used by --check) is what re-derives the mathematics from scratch.
+    """
     # Entry-point Zone-B gate: reject runtime floats, cycles, depth blowups, oversized
-    # ints and any dict/list/str/int subclass before a single algebraic re-derivation runs.
+    # ints and any dict/list/str/int subclass before a single table comparison runs.
     validate_json_tree_iterative(payload)
     if type(payload) is not dict:
         raise GirihKellsVasarelyError("AUDIT_PAYLOAD_TYPE", "payload must be strict dict")

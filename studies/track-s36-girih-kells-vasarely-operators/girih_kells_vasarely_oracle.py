@@ -68,8 +68,8 @@ _ALLOWED_BOOL_KEYS = frozenset({
     "e8_ip_histogram_exact",
     "hexagon_plus_bowtie_eq_2pentagon",
     "hyperbolic_metric_det_exact",
-    "p2_kite_dart_ratio_phi",
-    "p3_rhombus_ratio_phi",
+    "p2_kite_dart_ratio_phi_definitional",
+    "p3_rhombus_ratio_phi_definitional",
     "pillar_verified",
     "radius_ratio_is_phi",
     "self_crossing_splits_and_preserves",
@@ -158,8 +158,8 @@ _PAYLOAD_LEAF_PINS: dict[tuple[Any, ...], Any] = {
     ('pillar1_girih_qphi_e8', 'girih_tiles', 'rhombus', 'n_edges'): 4,
     ('pillar1_girih_qphi_e8', 'identities', 'decagon_eq_2hex_plus_2pent'): True,
     ('pillar1_girih_qphi_e8', 'identities', 'hexagon_plus_bowtie_eq_2pentagon'): True,
-    ('pillar1_girih_qphi_e8', 'identities', 'p2_kite_dart_ratio_phi'): True,
-    ('pillar1_girih_qphi_e8', 'identities', 'p3_rhombus_ratio_phi'): True,
+    ('pillar1_girih_qphi_e8', 'identities', 'p2_kite_dart_ratio_phi_definitional'): True,
+    ('pillar1_girih_qphi_e8', 'identities', 'p3_rhombus_ratio_phi_definitional'): True,
     ('pillar1_girih_qphi_e8', 'inflation_matrix_phi2', 'char_poly_annihilates_phi2'): True,
     ('pillar1_girih_qphi_e8', 'inflation_matrix_phi2', 'det'): '1',
     ('pillar1_girih_qphi_e8', 'inflation_matrix_phi2', 'matrix', 0, 0): 2,
@@ -180,8 +180,8 @@ _PAYLOAD_LEAF_PINS: dict[tuple[Any, ...], Any] = {
     ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'distinct_merge_6x6_V', 1): 5,
     ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_H_split', 0): 1,
     ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_H_split', 1): 2,
-    ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_V_orient_flip', 0): 1,
-    ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_V_orient_flip', 1): 1,
+    ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_V_preserve', 0): 1,
+    ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_2x3_V_preserve', 1): 1,
     ('pillar2_kells_plait_kirchhoff', 'breakline_surgery', 'self_crossing_splits_and_preserves'): True,
     ('pillar2_kells_plait_kirchhoff', 'kirchhoff_tait_determinants', 'celtic_plaits_dual_tait', '2x2', 'black_vertices'): 2,
     ('pillar2_kells_plait_kirchhoff', 'kirchhoff_tait_determinants', 'celtic_plaits_dual_tait', '2x2', 'crossings'): 4,
@@ -299,7 +299,7 @@ _PAYLOAD_LEAF_PINS: dict[tuple[Any, ...], Any] = {
     ('pillar4_cross_domain_unification', 'shared_exact_operators', 'bareiss_determinant_bridges', 'p2_kells_3x4_kirchhoff_det'): 2415,
     ('pillar4_cross_domain_unification', 'shared_exact_operators', 'bareiss_determinant_bridges', 'p3_vasarely_rho_12_13_metric_det'): '169/25',
     ('pillar4_cross_domain_unification', 'shared_exact_operators', 'finite_group_orbits'): 'D4 Burnside orbit grammar (order 8) governs Vasarely Unite Plastique alongside S_n cycle decomposition on Celtic plait crossings.',
-    ('pillar4_cross_domain_unification', 'shared_exact_operators', 'qphi_e8_bridge'): 'Elser-Sloane trace form tau(a+b*phi)=2a lifts 240 H4 icosians directly to unimodular E8 (det=1), linking siliquant E8 to Girih Q(phi).',
+    ('pillar4_cross_domain_unification', 'shared_exact_operators', 'qphi_e8_bridge'): 'Elser-Sloane 2*Re coordinate form (twice the phi^0 projection of the icosian product, 2a; the Q(phi) field trace is 2a+b, not 2a) lifts 240 H4 icosians directly to unimodular E8 (det=1), linking siliquant E8 to Girih Q(phi).',
     ('zero_floats_exact_arithmetic',): True,
 }
 
@@ -729,10 +729,14 @@ def certify_pillar1_girih_qphi_e8() -> dict[str, Any]:
         areas["decagon"] == QPhi(2, 0) * areas["elongated_hexagon"] + QPhi(2, 0) * areas["pentagon"]
     )
 
-    # Penrose P3 thick/thin rhombus & P2 kite/dart area ratios (both exact phi)
-    thin_rhombus_area = QP1  # 1 * 1 * sin(36) / sin(36) = 1
+    # Penrose P3 thick/thin rhombus & P2 kite/dart area ratios (both exact phi).
+    # Definitional checks, not certified geometric ratios: the thin-rhombus area is 1 by
+    # construction (unit edges, area/sin36 = 1) and the P2 kite/dart areas are assigned
+    # algebraically, so p2_ratio_ok reduces to phi^2 == phi*phi. The P3 thick-rhombus area
+    # itself is genuinely computed from vertices by the shoelace formula above.
+    thin_rhombus_area = QP1  # definitional: 1 * 1 * sin(36) / sin(36) = 1
     p3_ratio_ok = areas["rhombus"] == QPHI * thin_rhombus_area
-    # P2 kite = 2*(1/2 * phi * 1 * sin(72)) = phi^2; dart = 2*(1/2 * 1 * 1 * sin(72)) = phi -> ratio = phi
+    # P2 kite = 2*(1/2 * phi * 1 * sin(72)) = phi^2; dart = 2*(1/2 * 1 * 1 * sin(72)) = phi -> ratio = phi (definitional identity)
     p2_kite_area = QPHI * QPHI
     p2_dart_area = QPHI
     p2_ratio_ok = p2_kite_area == QPHI * p2_dart_area
@@ -770,6 +774,8 @@ def certify_pillar1_girih_qphi_e8() -> dict[str, Any]:
     all_240 = sorted(icos_1 | icos_phi, key=lambda v: tuple((c.a, c.b) for c in v))
 
     def _e8_dot(u: tuple[QPhi, QPhi, QPhi, QPhi], v: tuple[QPhi, QPhi, QPhi, QPhi]) -> Fraction:
+        """Exact icosian E8 inner product: the 2a coordinate form (twice the phi^0 projection
+        of sum_i u_i*v_i). This is NOT the Q(phi) field trace, which is 2a+b for a+b*phi."""
         acc = QP0
         for idx in range(4):
             acc = acc + u[idx] * v[idx]
@@ -780,12 +786,21 @@ def certify_pillar1_girih_qphi_e8() -> dict[str, Any]:
     radius_ratio_ok = all((inner_sq_set == {QP1}, outer_sq_set == {phi2}))
     all_e8_norms_2 = all(_e8_dot(v, v) == Fraction(2, 1) for v in all_240)
 
-    r0 = all_240[0]
+    # Root inner-product histogram: verified from EVERY one of the 240 roots (the payload
+    # pins the histogram of the first root); each of the 240 roots must give the exact E8
+    # histogram {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}.
+    expected_ip_hist = {"-2": 1, "-1": 56, "0": 126, "1": 56, "2": 1}
     ip_hist: dict[str, int] = {}
-    for v in all_240:
-        k = str(int(_e8_dot(r0, v)))
-        ip_hist[k] = ip_hist.get(k, 0) + 1
-    ip_hist_ok = ip_hist == {"-2": 1, "-1": 56, "0": 126, "1": 56, "2": 1}
+    ip_hist_ok = True
+    for r_idx, r in enumerate(all_240):
+        hist_r: dict[str, int] = {}
+        for v in all_240:
+            k = str(int(_e8_dot(r, v)))
+            hist_r[k] = hist_r.get(k, 0) + 1
+        if r_idx == 0:
+            ip_hist = hist_r
+        if hist_r != expected_ip_hist:
+            ip_hist_ok = False
 
     # Extract 8 simple roots via generic Weyl chamber and verify unimodularity det(G8) == 1
     chamber = (100003, 7919, 3571, 1009, 521, 197, 53, 11)
@@ -841,8 +856,8 @@ def certify_pillar1_girih_qphi_e8() -> dict[str, Any]:
         "identities": {
             "hexagon_plus_bowtie_eq_2pentagon": hex_bow_eq_2pent,
             "decagon_eq_2hex_plus_2pent": dec_eq_2hex_2pent,
-            "p3_rhombus_ratio_phi": p3_ratio_ok,
-            "p2_kite_dart_ratio_phi": p2_ratio_ok,
+            "p3_rhombus_ratio_phi_definitional": p3_ratio_ok,
+            "p2_kite_dart_ratio_phi_definitional": p2_ratio_ok,
         },
         "inflation_matrix_phi2": {
             "matrix": M_inf,
@@ -1022,7 +1037,8 @@ def certify_pillar2_kells_plait_kirchhoff() -> dict[str, Any]:
             if (m, n) in ((2, 3), (3, 4), (4, 6), (6, 6)):
                 witness_pairs[f"{m}x{n}"] = res["strand_count"]
 
-    # Breakline surgery witnesses (distinct-component merge vs self-crossing split/orient-flip)
+    # Breakline surgery witnesses (distinct-component merge vs self-crossing split/preserve;
+    # only the strand COUNT is certified -- cycle counting cannot detect a loop-orientation reversal)
     b_22_base = trace_celtic_plait_strands(2, 2)["strand_count"]
     b_22_v = trace_celtic_plait_strands(2, 2, [((1, 2), "V")])["strand_count"]
     b_22_h = trace_celtic_plait_strands(2, 2, [((1, 2), "H")])["strand_count"]
@@ -1099,7 +1115,7 @@ def certify_pillar2_kells_plait_kirchhoff() -> dict[str, Any]:
             "distinct_merge_4x6_V": [b_46_base, b_46_v],
             "distinct_merge_6x6_V": [b_66_base, b_66_v],
             "self_crossing_2x3_H_split": [b_23_base, b_23_h],
-            "self_crossing_2x3_V_orient_flip": [b_23_base, b_23_v],
+            "self_crossing_2x3_V_preserve": [b_23_base, b_23_v],
             "both_merge_distinct_components": both_merge_ok,
             "self_crossing_splits_and_preserves": self_split_ok,
         },
@@ -1273,7 +1289,7 @@ def certify_pillar4_unification(
                 "p2_kells_3x4_kirchhoff_det": tau_3x4,
                 "p3_vasarely_rho_12_13_metric_det": k2_12_13,
             },
-            "qphi_e8_bridge": "Elser-Sloane trace form tau(a+b*phi)=2a lifts 240 H4 icosians directly to unimodular E8 (det=1), linking siliquant E8 to Girih Q(phi).",
+            "qphi_e8_bridge": "Elser-Sloane 2*Re coordinate form (twice the phi^0 projection of the icosian product, 2a; the Q(phi) field trace is 2a+b, not 2a) lifts 240 H4 icosians directly to unimodular E8 (det=1), linking siliquant E8 to Girih Q(phi).",
             "finite_group_orbits": "D4 Burnside orbit grammar (order 8) governs Vasarely Unite Plastique alongside S_n cycle decomposition on Celtic plait crossings.",
         },
         "law5_honest_obstructions": {
@@ -1477,8 +1493,10 @@ def validate_certificate_payload(cert: Any, full_replay: bool = True) -> dict[st
         if canonical_json_bytes(cert) != canonical_json_bytes(expected):
             raise GirihKellsVasarelyError("ORACLE_REPLAY_MISMATCH", "certificate diverges from exact oracle replay")
     else:
-        # Non-replay mode carries the full second-audit burden: algebraic re-derivation,
-        # entry-point JSON-tree exactness, and the 42-dict/30-list/211-leaf exact pin.
+        # Non-replay mode carries the full second-audit burden: entry-point JSON-tree
+        # exactness, hardcoded expectation-table consistency checks, and the
+        # 42-dict/30-list/211-leaf exact pin. No algebra is re-derived here; the
+        # full_replay=True path above is what re-derives the mathematics.
         secondary = _invoke_secondary_audit(payload)
 
     result: dict[str, Any] = {

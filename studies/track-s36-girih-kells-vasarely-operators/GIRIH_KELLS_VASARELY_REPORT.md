@@ -21,12 +21,12 @@ Representing every tenth root of unity $e^{i k \cdot 36^\circ}$ ($k = 0,\dots,9$
 
 ### Certified Girih Identities, Inflation & Elser–Sloane $E_8 \to H_4$ Bridge
 - **Additive dissections:** `Elongated Hexagon + Bowtie == 2 * Pentagon` ($1 + 3\phi$) and `Decagon == 2 * Elongated Hexagon + 2 * Pentagon` ($5 + 5\phi$).
-- **Penrose ratios & $\phi^2$ inflation:** Exact `P3` thick/thin rhombus area ratio $= \phi$, exact `P2` kite/dart area ratio $= \phi$, and inflation matrix $M = \begin{pmatrix}2 & 1 \\ 1 & 1\end{pmatrix}$ with exact Bareiss $\det(M) = 1$, $\operatorname{tr}(M) = 3$, and characteristic polynomial $(\phi^2)^2 - 3\phi^2 + 1 = 0$.
+- **Penrose ratios & $\phi^2$ inflation:** the `P3` thick/thin rhombus and `P2` kite/dart area-ratio $= \phi$ checks are definitional identities (the thin-rhombus area is $1$ by construction and the `P2` kite/dart areas are assigned algebraically; the thick-rhombus area itself is shoelace-computed from vertices), and inflation matrix $M = \begin{pmatrix}2 & 1 \\ 1 & 1\end{pmatrix}$ with exact Bareiss $\det(M) = 1$, $\operatorname{tr}(M) = 3$, and characteristic polynomial $(\phi^2)^2 - 3\phi^2 + 1 = 0$.
 - **Elser–Sloane (1987) $E_8 \to H_4/\mathbb{R}^4$ icosian cut-and-project bridge:** Generating all `120` unit icosians $2I$ ($\|u\|_\parallel^2 = 1$) and `120` scaled icosians $\phi \cdot 2I$ ($\|\phi u\|_\parallel^2 = \phi^2$, exact radius ratio $\phi$) gives `240` vectors in $\frac{1}{2}\mathbb{Z}[\phi]^4$. Under the exact integer icosian $E_8$ inner product $\langle u, v \rangle_{E_8} = 2 \cdot \operatorname{Re}(u\bar{v})$, where $\operatorname{Re}(a + b\phi) = a$ denotes the $\phi^0$ coordinate projection:
   - Every one of the `240` vectors has exact squared norm `2`;
-  - The root inner-product histogram from any root is exact `{-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}`;
+  - The root inner-product histogram from any root (verified from every one of the `240` roots) is exact `{-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}`;
   - Generic Weyl-chamber decomposition yields exactly `8` simple roots whose `8x8` Gram matrix has exact fraction-free Bareiss determinant **`det(G_8) = 1`** (uniquely identifying the even unimodular $E_8$ lattice and bridging $E_8$ directly to Girih $\mathbb{Q}(\phi)$).
-  - **Naming clarification (exact quadratic form):** the *field trace* of $a + b\phi$ over $\mathbb{Q}$ is $\operatorname{Tr}_{\mathbb{Q}(\phi)/\mathbb{Q}}(a + b\phi) = 2a + b$ (its conjugate is $\phi' = 1 - \phi$, so $\phi + \phi' = 1$), **not** $2a$. The functional used by this oracle is the $2a$ **coordinate form** $2 \cdot \operatorname{Re}$, i.e. twice the $\phi^0$ projection of the Hermitian product $u\bar{v}$ — the standard icosian inner product. It is precisely this $2a$ coordinate form that returns *integer* inner products, all `240` exact squared norms `2`, the exact histogram `{-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}`, and the unimodular Gram determinant $\det(G_8) = 1$ (the exact $E_8$ root system). The frozen certificate field label `qphi_e8_bridge` (which words the same map as `trace form tau(a+b*phi)=2a`) is pinned byte-for-byte in the payload; this note is the authoritative naming correction.
+  - **Naming clarification (exact quadratic form):** the *field trace* of $a + b\phi$ over $\mathbb{Q}$ is $\operatorname{Tr}_{\mathbb{Q}(\phi)/\mathbb{Q}}(a + b\phi) = 2a + b$ (its conjugate is $\phi' = 1 - \phi$, so $\phi + \phi' = 1$), **not** $2a$. The functional used by this oracle is the $2a$ **coordinate form** $2 \cdot \operatorname{Re}$, i.e. twice the $\phi^0$ projection of the Hermitian product $u\bar{v}$ — the standard icosian inner product. It is precisely this $2a$ coordinate form that returns *integer* inner products, all `240` exact squared norms `2`, the exact histogram `{-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}`, and the unimodular Gram determinant $\det(G_8) = 1$ (the exact $E_8$ root system). The frozen certificate field label `qphi_e8_bridge` words the same map as the `2*Re` coordinate form (`2a` projection), pinned byte-for-byte in the payload; the field trace `2a+b` is not what the oracle uses.
 
 ---
 
@@ -37,7 +37,7 @@ Using explicit directed half-edge permutation-cycle tracing on the $[0, 2m] \tim
 
 Live breakline surgery (`"V"` vertical / `"H"` horizontal wall at an interior crossing) verifies the exact topological dichotomy:
 - **Distinct-component crossing (`c -> c - 1`):** On `(2, 2)` (`2` strands) at `(1, 2)`, BOTH `"V"` and `"H"` merge `2 -> 1`; on `(4, 6)` at `(1, 2)`, `"V"` merges `2 -> 1`; on `(6, 6)` at `(1, 2)`, `"V"` merges `6 -> 5`.
-- **Single-component self-crossing:** On `(2, 3)` (`1` strand) at `(1, 2)`, the orientation-preserving smoothing `"H"` splits `1 -> 2` (`c -> c + 1`), while the orientation-reversing smoothing `"V"` preserves `1 -> 1` (reversing one loop orientation).
+- **Single-component self-crossing:** On `(2, 3)` (`1` strand) at `(1, 2)`, the orientation-preserving smoothing `"H"` splits `1 -> 2` (`c -> c + 1`), while the `"V"` smoothing preserves `1 -> 1` (only the strand count is certified; cycle counting cannot detect a loop-orientation reversal).
 
 ### 2.2 Dual Tait Checker-Graph Kirchhoff Matrix-Tree Determinant
 For any alternating planar link diagram, Kirchhoff's Matrix-Tree Theorem computes the spanning-tree count $\tau(G) = \det(L_0) = |V_K(-1)|$ (linking directly to the Jones polynomial determinant identity). Exact fraction-free Bareiss determinants certify:
@@ -92,29 +92,27 @@ The certificate carries exactly **four mathematical pillars** — `pillar1_girih
 
 ### Atomic `dir_fd` I/O & Honest POSIX Threat Scope
 - `girih_kells_vasarely_audit.py` pins every path traversal via per-component `openat(O_RDONLY | O_DIRECTORY | O_NOFOLLOW)` (`_step_dir_fd_chain`), normalizes verified root-owned macOS `/var`/`/tmp`/`/etc` system aliases to `/private/*` strictly on `sys.platform == "darwin"` (`_normalize_darwin_system_prefix`), checks logical `PWD` via `dir_fd` chain (zero `os.path.islink`), rejects deleted CWD, reads regular files via `O_RDONLY | O_NOFOLLOW | O_NONBLOCK` + `fstat` `S_ISREG` + streaming `65536`-byte loop capped by `max_bytes <= 64 MiB`, and writes atomically via `threading.Lock()` + monotonic sequence + `os.getpid()` + `secrets.token_hex(8)` + `32`-attempt `EEXIST` retry + `O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_NONBLOCK` (`0o600`) + `os.fsync(tmp_fd)` + pre-replace `os.fstat(tmp_fd).st_nlink == 1` + `os.replace(..., src_dir_fd=dfd, dst_dir_fd=dfd)` + `os.fsync(dfd)`. Target pre-write check accepts `st_nlink <= 1` so concurrent same-target unlinks are not misclassified.
-- **Honest POSIX same-UID threat boundary:** Atomic `dir_fd` + `O_NOFOLLOW` + `0o600` temp mode + pre-replace `st_nlink == 1` closes symlink/ancestor/hardlink/TOCTOU/cross-user attacks and concurrent same-process races (`16T`, `80T`, `renameat2` leaf swaps, `os.link`/`os.unlink` flips). Under POSIX semantics, an adversarial process running under the **exact same UID** with write permission to the parent directory still holds discretionary kernel authority to replace or hardlink sibling entries *between* syscalls (`lstat` -> `replace`); protecting against a compromised same-UID actor requires kernel-level UID/namespace/directory-permission isolation outside user-space Python.
+- **Honest POSIX same-UID threat boundary:** Atomic `dir_fd` + `O_NOFOLLOW` + `0o600` temp mode + pre-replace `st_nlink == 1` closes symlink/ancestor/hardlink/TOCTOU/cross-user attacks and concurrent same-process races (covered in-repo by the 16-thread concurrent atomic-write tests in the test suite). Under POSIX semantics, an adversarial process running under the **exact same UID** with write permission to the parent directory still holds discretionary kernel authority to replace or hardlink sibling entries *between* syscalls (`lstat` -> `replace`); protecting against a compromised same-UID actor requires kernel-level UID/namespace/directory-permission isolation outside user-space Python.
 
 ### Artifact Manifest (5 Files)
 
 | File | Lines | Bytes | Mode | SHA-256 |
 |---|---:|---:|---|---|
-| `girih_kells_vasarely_oracle.py` | `1,494` | `76,110` | `0o644` | `fa0d32b47f922902fd09cc6b73913fec53ce3167448aa503a9a81ee62486492f` |
-| `girih_kells_vasarely_audit.py` | `515` | `21,956` | `0o644` | `d685a8696e818f7127859a093d5a1704fba1c9d6605aac14a177f39199eaf559` |
-| `test_girih_kells_vasarely_r5.py` | `979` | `57,055` | `0o644` | `1f016f493c01089d1d92793187e50d45fa4f4b05933dfc73ab3dffb53da98a64` |
-| `girih_kells_vasarely_certificate.json` | `1` | `5,777` | `0o600` | `ed398ef31a53fe51ebccdccd5bffd3290a4787e139e32ae9a4722f383d37e7ed` |
+| `girih_kells_vasarely_oracle.py` | `1,512` | `77,612` | `0o644` | `2a7223de707c5065bc687295e349428d70714c77b836c63fc5ed6fb91561d5dc` |
+| `girih_kells_vasarely_audit.py` | `524` | `22,471` | `0o644` | `145a0f745acb68098551e8c87a54846623820f53df80fd7254a965d3438c5113` |
+| `test_girih_kells_vasarely_r5.py` | `979` | `57,059` | `0o644` | `a37ed4670025df9c5ef70d27a635b154190ff3965045826c8595fb627e67a7d9` |
+| `girih_kells_vasarely_certificate.json` | `1` | `5,890` | `0o644` | `c0dd934d37d46c4f3f00d9a39ceb2e5c5c86afc85aecd88b72638eba4e74fd2a` |
 | `GIRIH_KELLS_VASARELY_REPORT.md` | *(self)* | *(self)* | `0o644` | *(self; digest recorded in external verification receipt)* |
+
+All five files are committed as git mode `100644` (checkout mode `0o644`); the audit CLI's `--write` creates the certificate file at runtime with mode `0o600` (verified by `test_04`).
 
 ### Verified Gate Receipts (Post-Final-Edit)
 - **Certificate digests:**
-  - `payload_sha256`: `3c5aaa1c91f54f7ee796c554ad126562dae08718ecca97e812913ec0495e6b62`
-  - `certificate_sha256`: `8e7453dc892b20e5dde8d75288126db2d3683bb08f12fd321f0e231ca7a53270`
-  - On-disk `girih_kells_vasarely_certificate.json` (`0o600`, `5,777` B): `ed398ef31a53fe51ebccdccd5bffd3290a4787e139e32ae9a4722f383d37e7ed`
+  - `payload_sha256`: `9fa50183ea689159c949440ac05c0f55d24b2976d2d8fdb9c56b22700c72a598`
+  - `certificate_sha256`: `32f65995e001db3674bd6461069dd58af677d12283398ba060e8ba145c5345b4`
+  - Committed `girih_kells_vasarely_certificate.json` (git mode `100644`, i.e. `0o644` on checkout; `--write` creates it with mode `0o600`; `5,890` B): `c0dd934d37d46c4f3f00d9a39ceb2e5c5c86afc85aecd88b72638eba4e74fd2a`
 - **Isolated-Mode Parity (`-I -B`, `-I -O -B`, `-I -B -W error`, `-I -O -B -W error`, plus `PYTHONHASHSEED=42 -B` without `-I`):**
-  - `--standalone --json`: `ed398ef31a53fe51ebccdccd5bffd3290a4787e139e32ae9a4722f383d37e7ed` ×5
-  - `--check --json`: `43406dffab479f5f96f1c5394c63ddb7993f0678ab3a7d4159c2982b5d1fbc7d` ×5
+  - `--standalone --json`: `c0dd934d37d46c4f3f00d9a39ceb2e5c5c86afc85aecd88b72638eba4e74fd2a` ×5
+  - `--check --json`: `99ab804f7ec72f8822cfce202fbf5a8a847a02f8c70172b48a2581c898b6d8a2` ×5
   - `test_girih_kells_vasarely_r5.py`: `8/8 OK` ×5
-- **Live `aletheia v2.0.0 mutate --max-mutants 0 --work-root . --add-cwd`:** `49/49` (`audit`) + `102/102` (`oracle`) = **`151/151` (`100.0%`, `survived=0`, `truncated=False`)**.
-- **Exhaustive `SWAP + SUBCOND_DEL` AST `BoolOp`:** `39/39` (`audit`, `11` BoolOps) + `47/47` (`oracle`, `15` BoolOps) = **`86/86` (`100.0%`, `survived=[]`)**.
-- **Zone-B 4-Surface Adversarial Fuzzer:** **`77/77` (`100.0%`, `bypasses=0, crashes=0`)** (`23/23` CLI + `18/18` `full_replay=True` + `18/18` `full_replay=False` + `18/18` direct `secondary_audit_payload`).
-- **Live Concurrency & Kernel Races:** `16T` distinct + `16T` same-target + `80T` barrier burst (`0` errs, `0o600`, `0` leftover tmps); `renameat2(RENAME_EXCHANGE)` (`325,354` swaps, `0` escapes, `decoy_ok=True`, `0` raw exceptions, `0` tmps); hardlink race (`42,114` flips, `347` clean rejections, `0` raw exceptions, `0` tmps).
-- **Hygiene:** `aletheia v2.0.0 audit-check . --strict-ancestors --safety-scan --scripts girih_kells_vasarely_audit.py test_girih_kells_vasarely_r5.py` **`PASS`** (`0` bare asserts, `0` floats/`float()`, `0` `.isdigit()`, `0` CRLF, `0` leaks, `0` `.pyc`, `0` safety/ancestor findings, `0` `/dev/null` writes).
+- **Reproducible evidence:** the in-repo test suite `test_girih_kells_vasarely_r5.py` (8 tests, including the exhaustive 211-leaf / 42-dict tamper matrix and the 16-thread concurrent atomic-write tests) and the `--check` full replay above are the evidence reproducible from this repository. External tool receipts (aletheia mutate / BoolOp / fuzzer / audit-check runs and race-fuzzer counts) are not reproducible from this repo and are not claimed here.
