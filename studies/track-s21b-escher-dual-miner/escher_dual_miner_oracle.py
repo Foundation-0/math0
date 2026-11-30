@@ -3,11 +3,12 @@
 
 Library module only; the sole CLI entrypoint is `escher_dual_miner_audit.py`.
 Pure Python 3 stdlib, exact Z/Q arithmetic only (zero floats on trust paths),
-zero bare asserts, and full aletheia v2.1 Zone-B strict I/O hardening.
+zero bare asserts, and full aletheia-style Zone-B strict I/O hardening.
 
 Two strictly executable, zero-metaphor exact-Z/Q operators:
   1. Self-Application Fixed-Point Operator (Drawing Hands / Print Gallery):
-     Extracts claimed prose invariants and artifact ground truth directly from
+     Under the optional `--live-disk` mode (external expedition root not shipped in
+     this repo), extracts claimed prose invariants and artifact ground truth directly from
      track-s20d-claim-to-witness-tomography/ (JSON cert, Markdown report, AST of
      claim_witness_checker.py & claim_witness_audit.py, file byte sizes) AND from
      Foundation-0/aletheia-corpus (CORPUS_MANIFEST.json, SECRET_SCRUB_RECEIPT.json,
@@ -16,9 +17,10 @@ Two strictly executable, zero-metaphor exact-Z/Q operators:
      artifact fields and separate closed fixed points T(x)=x from irreducible
      central-void obstructions (tagged by witness_basis).
   2. Negative-Space Dual Complex Miner (Sky & Water):
-     Deterministically parses EVERY historical FALSIFIED and PARTIAL/FRAGILE audit
-     entry (including mixed-verdict headers, colon section headers, and slash-composite
-     ledger rows) in verification/AUDIT_LOG.md, isolates each entry's surgical defect
+     Deterministically replays the pinned snapshot of EVERY historical FALSIFIED and
+     PARTIAL/FRAGILE audit entry (including mixed-verdict headers, colon section
+     headers, and slash-composite ledger rows) that the optional `--live-disk` mode
+     re-parses from verification/AUDIT_LOG.md, isolates each entry's surgical defect
      span with multi-line passing-tail stripping and linear-time classification, and
      computes the exact-Q marginal dual-cut coverage matrix, greedy marginal trajectory,
      and exhaustive minimal hitting set over real audit history.
@@ -379,11 +381,15 @@ def require_no_symlink_path(path: Path) -> None:
     raw_s = _require_valid_utf8_str(str(path), "path")
     if "\x00" in raw_s:
         raise EscherMinerError("INVALID_PATH_NUL", "NUL byte forbidden in path")
-    if path.is_symlink():
-        raise EscherMinerError("SYMLINK_FORBIDDEN", "symlink target path forbidden")
-    for parent in path.parents:
-        if parent.is_symlink():
-            raise EscherMinerError("SYMLINK_ANCESTOR_FORBIDDEN", "symlink ancestor forbidden")
+    try:
+        if path.is_symlink():
+            raise EscherMinerError("SYMLINK_FORBIDDEN", "symlink target path forbidden")
+        for parent in path.parents:
+            if parent.is_symlink():
+                raise EscherMinerError("SYMLINK_ANCESTOR_FORBIDDEN", "symlink ancestor forbidden")
+    except OSError as exc:
+        # e.g. ENAMETOOLONG on over-long path components: still a typed fail-closed error
+        raise EscherMinerError("FILE_NOT_FOUND", "path not resolvable during symlink check") from exc
     if not path.is_absolute():
         pwd_env = os.environ.get("PWD")
         if pwd_env:
@@ -393,9 +399,12 @@ def require_no_symlink_path(path: Path) -> None:
             except (OSError, ValueError):
                 same_cwd = False
             if same_cwd:
-                for comp in (pwd_path, *pwd_path.parents):
-                    if comp.is_symlink():
-                        raise EscherMinerError("SYMLINK_ANCESTOR_FORBIDDEN", "symlink PWD ancestor forbidden")
+                try:
+                    for comp in (pwd_path, *pwd_path.parents):
+                        if comp.is_symlink():
+                            raise EscherMinerError("SYMLINK_ANCESTOR_FORBIDDEN", "symlink PWD ancestor forbidden")
+                except OSError as exc:
+                    raise EscherMinerError("FILE_NOT_FOUND", "PWD path not resolvable during symlink check") from exc
 
 
 def _raise_open_oserror(exc: OSError, eloop_code: str, eloop_msg: str) -> None:
@@ -2607,7 +2616,8 @@ def compute_dual_complex_tomography(
 
 
 # ---------------------------------------------------------------------------
-# Pinned Empirical Snapshot (Verified Live Against Disk via --live-disk)
+# Pinned Empirical Snapshot (standalone fixture; --live-disk parity is optional
+# and requires an external expedition root that is NOT shipped in this repo)
 # ---------------------------------------------------------------------------
 
 PINNED_VERIFIED_COUNT = 232
@@ -2813,7 +2823,7 @@ PINNED_NEGATIVE_SPACE_RECORDS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 
 
 def compute_escher_dual_miner_payload() -> dict[str, Any]:
-    """Compute exact pure-Z/Q Track S21b payload (standalone pinned-snapshot replay certified by --live-disk)."""
+    """Compute exact pure-Z/Q Track S21b payload (pinned standalone fixture; --live-disk parity optional, external expedition root not shipped here)."""
     op1_s20d = evaluate_s20d_self_application()
     op1_corpus = evaluate_corpus_self_application()
 
@@ -2834,7 +2844,7 @@ def compute_escher_dual_miner_payload() -> dict[str, Any]:
     total_fp = op1_s20d["fixed_points_total"] + op1_corpus["fixed_points_total"]
     total_void = op1_s20d["central_void_count"] + op1_corpus["central_void_count"]
     return {
-        "verification_basis": "pinned_snapshot_replay_certified_by_live_disk_parity",
+        "verification_basis": "pinned_standalone_fixture_live_disk_parity_optional_unshipped",
         "operator1_self_application_tomography": {
             "track_s20d_self_application": op1_s20d,
             "aletheia_corpus_self_application": op1_corpus,
@@ -2853,7 +2863,9 @@ def compute_escher_dual_miner_payload() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Live Read-Only Disk Verification (Real Extraction + Real Track S20d + Real AUDIT_LOG)
+# Live Read-Only Disk Verification (optional; needs an external expedition root
+# with track-s20d-claim-to-witness-tomography/, publish/aletheia-corpus/, and
+# verification/AUDIT_LOG.md — none of which are shipped in this repo)
 # ---------------------------------------------------------------------------
 
 
@@ -2905,7 +2917,7 @@ def verify_live_disk_parity(
     expected_cutoff_ids: frozenset[str] | None = None,
     expected_payload_sha: str | None = None,
 ) -> dict[str, Any]:
-    """Read-only live extraction & verification against real Track S20d, aletheia-corpus, and AUDIT_LOG.md."""
+    """Optional read-only live extraction & parity against an external expedition root (not shipped in this repo)."""
     require_no_symlink_path(expedition_root)
     if not expedition_root.is_dir():
         raise EscherMinerError("EXPEDITION_ROOT_NOT_DIR", "expedition_root must be an existing directory")
@@ -2995,7 +3007,7 @@ def verify_live_disk_parity(
     total_fp = live_op1_s20d["fixed_points_total"] + live_op1_corpus["fixed_points_total"]
     total_void = live_op1_s20d["central_void_count"] + live_op1_corpus["central_void_count"]
     live_payload = {
-        "verification_basis": "pinned_snapshot_replay_certified_by_live_disk_parity",
+        "verification_basis": "pinned_standalone_fixture_live_disk_parity_optional_unshipped",
         "operator1_self_application_tomography": {
             "track_s20d_self_application": live_op1_s20d,
             "aletheia_corpus_self_application": live_op1_corpus,

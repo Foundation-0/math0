@@ -2,11 +2,12 @@
 
 - **Study ID:** `track-s21b-escher-self-application-dual-miner`
 - **Oracle Class:** `exact+empirical-corpus` (pure-$\mathbb{Z}/\mathbb{Q}$ exact verification arithmetic over the claim-to-witness tomography reference study, the frozen `Foundation-0/aletheia-corpus` archive snapshot, and the `329`-entry / `333`-atomic-ID historical audit ledger cutoff)
-- **Novelty Tier:** `N1` (two strictly executable, zero-metaphor pure-$\mathbb{Z}/\mathbb{Q}$ reflexive verification operators with live read-only disk + `.git` extraction, atomic `dir_fd` `O_DIRECTORY | O_NOFOLLOW` Zone-B I/O hardening, and privacy-clean public redaction of two private-repository ledger identifiers via one-way SHA-256 placeholders)
-- **Pinned Certificate (`escher_dual_miner_certificate.json`, `0o600`):**
-  - File SHA-256: `a33da6e06e78b33ce65da7c30532713de954e5c1c02dd2969ac10915e783e747`
-  - `payload_sha256`: `232a2ba0bdd30d17bbd6bb3350899e46a9a904d03d7510592541f359a3eaa628`
-  - `certificate_sha256`: `d9bd7a301919ac636088786048fe77fb386328d9db82d3547016b653a939efb9`
+- **Novelty Tier:** `N1` (two strictly executable, zero-metaphor pure-$\mathbb{Z}/\mathbb{Q}$ reflexive verification operators over a pinned standalone snapshot — with optional `--live-disk` read-only re-extraction from an external expedition root not shipped in this repo, atomic `dir_fd` `O_DIRECTORY | O_NOFOLLOW` Zone-B I/O hardening, and redaction-by-kind of two private-repository ledger identifiers via one-way SHA-256 placeholders)
+- **Pinned Standalone Certificate Fixture (`escher_dual_miner_certificate.json`, committed git mode `100644`):**
+  - File SHA-256: `22488f0d1a09eb642341f298a18ad0cb503fcf35f4d329825cb072a5db11ec50`
+  - `payload_sha256`: `f29bea3b41499aeee5bfbf378441f503f97d3dc390739516c3929bcacb0887a2`
+  - `certificate_sha256`: `1ab85c749db6cb2849dec5dccc40b08e495eeede6cde66eb6009bebc871578d1`
+  - The certificate is a pinned standalone fixture: `--standalone` / `--check` recompute the hardcoded `PINNED_*` snapshot literals, so they certify determinism and internal consistency of the pinned snapshot (a consistency check), not the external ledger. The optional `--live-disk` parity mode needs an external expedition root (`track-s20d-claim-to-witness-tomography/`, `publish/aletheia-corpus/`, `verification/AUDIT_LOG.md`) that is not shipped in this repo.
 
 ---
 
@@ -15,11 +16,11 @@
 This study implements and certifies two strictly executable, zero-metaphor, pure-$\mathbb{Z}/\mathbb{Q}$ operators (zero floats on trust paths, zero bare `assert`s, full Zone-B strict I/O hardening with atomic `dir_fd` `O_DIRECTORY | O_NOFOLLOW` ancestor walks and bounded streaming reads) operating read-only over the claim-to-witness tomography reference study, `Foundation-0/aletheia-corpus`, and the historical audit ledger:
 
 1. **Operator 1 — Self-Application Fixed-Point Tomography (*Drawing Hands* / *Print Gallery*):**
-   - Live-extracts distinct **`claimed`** (report and `README.md` prose invariants) and **`artifact`** (parsed JSON certificates with verified internal `payload_sha256`/`certificate_sha256`, Python AST of the claim-to-witness checker & auditor, `CORPUS_MANIFEST.json`, `SECRET_SCRUB_RECEIPT.json`, `SHA256SUMS`, embedded torus-knot certificates, and file byte counts) directly from disk — failing closed on `{}` stubs even under matching pins — and applies the Claim-to-Witness Binding Operator ($P_{\mathrm{CTW}}$, Pillars 1–3) across separate `claimed` vs. `artifact` inputs.
+   - Under the optional `--live-disk` mode (external expedition root not shipped here), live-extracts distinct **`claimed`** (report and `README.md` prose invariants) and **`artifact`** (parsed JSON certificates with verified internal `payload_sha256`/`certificate_sha256`, Python AST of the claim-to-witness checker & auditor, `CORPUS_MANIFEST.json`, `SECRET_SCRUB_RECEIPT.json`, `SHA256SUMS`, embedded torus-knot certificates, and file byte counts) directly from disk — failing closed on `{}` stubs even under matching pins — and applies the Claim-to-Witness Binding Operator ($P_{\mathrm{CTW}}$, Pillars 1–3) across separate `claimed` vs. `artifact` inputs.
    - Certifies **`11 / 11`** executable internal claim-to-witness fixed points ($T(x) = x$: **`5/5`** on the claim-to-witness study + **`6/6`** on `aletheia-corpus`, including `0` hollow survivals under Pillar 3 semantic destruction vs `4/5` and `2/3` survivals on hollow self-hash foils, exact `8/8` half-ULP $\mathbb{Q}$ verification of every `README.md` MiB figure, and exact cross-study union closure of the `336` multi-continent runs against the embedded activity-tomography certificate).
    - Enumerates **`8`** irreducible residual singularities ("central void" $\bigcap_k \ker(P_k)$: **`4`** on the claim-to-witness study + **`4`** on `aletheia-corpus`), each tagged by `witness_basis` (`cryptographic_preimage_impossibility`, `constructive_set_difference`, `external_oracle_boundary`, or `law4_epistemic_scope_note`), yielding exact rational partition **`11/19` (`57.89%`)** internally closable fixed points vs **`8/19` (`42.11%`)** irreducible central void (`5/9` vs `4/9` on the claim-to-witness study; `3/5` vs `2/5` on `aletheia-corpus`).
 2. **Operator 2 — Negative-Space Dual Complex Miner (*Sky & Water*):**
-   - Deterministically parses ALL **`329`** historical audit ledger entries at the pinned cutoff (**`333`** atomic audit IDs across **`3`** slash-composite rows), preserving mixed-verdict headers and colon section headers: **`232` `VERIFIED`** (`232/329` = `70.52%`), **`96` `PARTIAL/FRAGILE`** (`96/329`), and **`1` `FALSIFIED`** (`1/329`) -> **`97 / 329` (`29.48%`)** negative entries. Two private-repository `VERIFIED` review IDs are redacted to clean public placeholders (`AUDIT-REV-ASMA77-F060-REDACTED1` and `AUDIT-REV-GRAVITY29-CONTINUUM1-REDACTED2`) and matched during live disk parsing strictly through one-way SHA-256 digests so zero private-organization identifiers appear anywhere in source, tests, or certificates.
+   - Deterministically replays the pinned snapshot of ALL **`329`** historical audit ledger entries at the pinned cutoff (**`333`** atomic audit IDs across **`3`** slash-composite rows; re-parsed live from `verification/AUDIT_LOG.md` only under the optional, unshipped `--live-disk` mode), preserving mixed-verdict headers and colon section headers: **`232` `VERIFIED`** (`232/329` = `70.52%`), **`96` `PARTIAL/FRAGILE`** (`96/329`), and **`1` `FALSIFIED`** (`1/329`) -> **`97 / 329` (`29.48%`)** negative entries. Two private-repository `VERIFIED` review IDs are redacted to public placeholders (`AUDIT-REV-ASMA77-F060-REDACTED1` and `AUDIT-REV-GRAVITY29-CONTINUUM1-REDACTED2`) and matched strictly through one-way SHA-256 digests. The placeholders retain distinctive fragments and the digest map lets anyone confirm a guessed plaintext offline, so this is redaction-by-kind — not a literal proof that zero private tokens exist.
    - Isolates each negative entry's surgical defect span with bounded linear-time classification (`MAX_EVIDENCE_CHARS = 32_768`, lowercased C literal scans + anchor-guarded `re.ASCII` regexes, inline passing-clause stripping, and multi-line passing-tail stripping across `\n`), classifying **`97 / 97` (`100.0%`, `0` unclassified)** into **`6`** exact algebraic/Zone-B obstruction families (`162` total assignments; exact multiplicity **`162/97` = `1.6701`** families per rejected audit).
    - Computes the exact-$\mathbb{Q}$ **`6 x 6` marginal dual-cut coverage matrix**, pairwise union/intersection matrices, deterministic greedy marginal trajectory (`54/97 -> 75/97 -> 85/97 -> 93/97 -> 96/97 -> 1`), and runs an exhaustive minimal hitting set solver over all $2^6 - 1 = 63$ non-empty family subsets — proving the **UNIQUE minimal hitting set has cardinality `6`** (all `6` obstruction families are strictly irreducible; removing ANY single family drops coverage strictly below `1`).
 
@@ -29,7 +30,7 @@ This study implements and certifies two strictly executable, zero-metaphor, pure
 
 - **Atomic TOCTOU-Safe Zone-B File I/O (`read_strict_utf8_file`):** Walks every ancestor directory via `os.open(..., O_RDONLY | O_DIRECTORY | O_NOFOLLOW, dir_fd=...)`, opens the leaf atomically via `O_RDONLY | O_NOFOLLOW | O_NONBLOCK`, verifies `stat.S_ISREG(os.fstat(fd).st_mode)` (refusing directories, FIFOs, sockets, and devices without blocking), enforces a bounded `65,536`-byte streaming `os.read` loop that never reads more than `max_bytes + 1` bytes (blocking `st_size == 0` virtual procfs bypasses such as `/proc/kallsyms`), rejects symlinked relative `PWD` ancestors, rejects CR/CRLF and invalid UTF-8, and wraps all `OSError` / `PermissionError` failures into typed `EscherMinerError` codes (`FILE_READ_ERROR`, `FILE_NOT_FOUND`, `FILE_TOO_LARGE`, `SYMLINK_FORBIDDEN`, `SYMLINK_ANCESTOR_FORBIDDEN`).
 - **Strict Pure-$\mathbb{Z}/\mathbb{Q}$ & Input-Domain Enforcement:** Zero floats on trust paths, zero bare `assert`s, zero `.isdigit()` calls (explicit ASCII digit set), strict canonical lowest-terms rational grammar (`NON_CANONICAL_RATIONAL`), explicit `bit_length() <= 2048` and `620`-digit bounds, strict `type()` checks rejecting `bool`/`int`/`str`/`dict`/`list`/`Path` subclasses, strict CLI `argv` validation (`validate_cli_argv`), required-key validation on public snapshot evaluators (`MISSING_REQUIRED_KEY`), and exact `list`/`tuple` enforcement on `expand_atomic_audit_ids`.
-- **Honest Live Git Metadata & Privacy Redaction:** Reads live `git rev-parse HEAD`, `HEAD^{tree}`, and `git ls-files -z` when `.git` is present (with symlink-safe `.git` check) and returns `"unavailable_no_git_dir"` with `None` fields when `.git` is absent (never fabricating `layer3`). Maps the two redacted private-repository review IDs strictly via one-way SHA-256 digests (`_REDACTED_AUDIT_ID_SHA256_MAP`) with zero private-organization strings anywhere in the study.
+- **Honest Live Git Metadata & Privacy Redaction:** Reads live `git rev-parse HEAD`, `HEAD^{tree}`, and `git ls-files -z` when `.git` is present (with symlink-safe `.git` check) and returns `"unavailable_no_git_dir"` with `None` fields when `.git` is absent (never fabricating `layer3`). Maps the two redacted private-repository review IDs strictly via one-way SHA-256 digests (`_REDACTED_AUDIT_ID_SHA256_MAP`) so no private plaintext appears in the study; the placeholders keep distinctive fragments and the digest map permits offline confirmation of a guess (redaction-by-kind, not literal zero-token).
 
 ---
 
@@ -119,33 +120,22 @@ This study implements and certifies two strictly executable, zero-metaphor, pure
 
 *(Note: By SHA-256 preimage resistance, this report itself is the 5th file in the study directory and cannot embed its own SHA-256 digest.)*
 
-| File | Lines | Bytes | Mode | SHA-256 |
-| :--- | ---: | ---: | ---: | :--- |
-| `escher_dual_miner_oracle.py` | `3,033` | `146,185` | `0o644` | `3ab6f2af343a2e1d9bd094b810fecf9f354f285d13d168b0983b3cabb80d757d` |
-| `escher_dual_miner_audit.py` | `174` | `7,068` | `0o644` | `29928c0054322618ddc3e1e30e11148b531c3437e460e65ea7f45ad7b1136d45` |
-| `test_escher_dual_miner_r5.py` | `1,457` | `90,743` | `0o644` | `475a35363703a4bcb46d15cb469171fa6b1249f55b5d36cb6146939d1a9025bb` |
-| `escher_dual_miner_certificate.json` | `1` | `16,090` | `0o600` | `a33da6e06e78b33ce65da7c30532713de954e5c1c02dd2969ac10915e783e747` |
+| File | Lines | Bytes | Git Mode | SHA-256 |
+| :--- | ---: | ---: | :--- | :--- |
+| `escher_dual_miner_oracle.py` | `3,045` | `147,088` | `100644` | `0a95d6e476232c8fe1f78fb3f0edd3c85a71a546065570b323eff90757317d4f` |
+| `escher_dual_miner_audit.py` | `174` | `7,198` | `100644` | `eac9205e52b9e0f0df786633a315467e2e1e2ed0cde9dfa0efccc88da9b5a2e5` |
+| `test_escher_dual_miner_r5.py` | `1,457` | `90,752` | `100644` | `ceeb7985a64b83565e0ca000d876616f3a40d3280af2bfacd8626d6037b6fbd4` |
+| `escher_dual_miner_certificate.json` | `1` | `16,099` | `100644` | `22488f0d1a09eb642341f298a18ad0cb503fcf35f4d329825cb072a5db11ec50` |
 
 ### 5.2 Independent Verification Receipts
 
-All verification checks passed with zero `__pycache__`, zero bare `assert`s, zero AST float literals across all Python files (`oracle`, `audit`, and `test`), zero `.isdigit()` calls, zero CRLF, zero private-organization identifiers (enforced strictly via one-way SHA-256 token-hash checks in both oracle and test suite), and zero personal path leaks:
+All in-repo verification checks passed with zero `__pycache__`, zero bare `assert`s, zero AST float literals across all Python files (`oracle`, `audit`, and `test`), zero `.isdigit()` calls, zero CRLF, and zero personal path leaks (redaction is redaction-by-kind via one-way SHA-256 placeholders, see §1–§2):
 
 - **3-Mode Isolated `-I` Parity (`-I -B`, `-I -O -B`, `-I -B -W error`) + `-I -O -B -W error` + `PYTHONHASHSEED=42 -B` (`5/5` bit-identical):**
-  - `escher_dual_miner_audit.py --standalone --json`: bit-identical across all `5` modes (`a33da6e06e78b33ce65da7c30532713de954e5c1c02dd2969ac10915e783e747`, matching committed `escher_dual_miner_certificate.json`, `0o600`).
-  - `escher_dual_miner_audit.py --check escher_dual_miner_certificate.json`: `OK` across all `5` modes.
-  - `test_escher_dual_miner_r5.py`: **`8/8 OK`** across all `5` modes (including scratch `os.mkfifo` refusal, `chmod 000` `FILE_READ_ERROR`, `/proc/kallsyms` streaming read cap, symlinked & surrogate/NUL `PWD`, fail-closed snapshot list validation, and one-way SHA-256 privacy-clean checks).
-- **Live `renameat2(RENAME_EXCHANGE)` Atomic TOCTOU Symlink Race:**
-  - `911` live concurrent atomic swaps across `1,500` reads -> **`0` decoy escapes, `0` raw exceptions**.
-- **Live `aletheia v2.0.0 mutate --max-mutants 0 --work-root . --add-cwd` (`-I -O -B -W error`):**
-  - `escher_dual_miner_oracle.py`: **`146 / 146` (`100.0%`, `survived=0`, `truncated=False`) KILLED**
-  - `escher_dual_miner_audit.py`: **`8 / 8` (`100.0%`, `survived=0`, `truncated=False`) KILLED**
-  - Combined: **`154 / 154` (`100.0%`, `0` survivors) KILLED**
-- **Exhaustive Whole-File DFS AST `BoolOp` Sweep (`OP_SWAP` + `SUBCOND_DEL`, `-I -O -B -W error`):**
-  - `escher_dual_miner_oracle.py`: **`40 / 40` `OP_SWAP` (`100.0%`, `surv=[]`)** + **`90 / 90` `SUBCOND_DEL` (`100.0%`, `surv=[]`)** = **`130 / 130` (`100.0%`) KILLED**
-  - `escher_dual_miner_audit.py`: **`0 / 0`** (`0` `BoolOp` nodes, `surv=[]`)
-- **Live Zone-B Fuzzer (`zone_b_fuzzer.py`):**
-  - **`23 / 23` CLI + `18 / 18` Memory = `41 / 41` (`100.0%`, `bypasses=0`, `crashes=0`) PASS**
-- **`aletheia v2.0.0 audit-check . --strict-ancestors --safety-scan --scripts escher_dual_miner_audit.py test_escher_dual_miner_r5.py`:** `PASS` (`5` files, `2/2` R4, `0` findings, `0` leaks, `0` CRLF, `0` bare asserts).
+  - `escher_dual_miner_audit.py --standalone --json`: bit-identical across all `5` modes (`22488f0d1a09eb642341f298a18ad0cb503fcf35f4d329825cb072a5db11ec50`, matching committed `escher_dual_miner_certificate.json`, git mode `100644`).
+  - `escher_dual_miner_audit.py --check escher_dual_miner_certificate.json`: `OK` across all `5` modes. This is a consistency check: it recomputes the pinned `PINNED_*` snapshot from the same module constants, so it certifies determinism of the pinned fixture, not the external ledger.
+  - `test_escher_dual_miner_r5.py`: **`8/8 OK`** across all `5` modes (including scratch `os.mkfifo` refusal, `chmod 000` `FILE_READ_ERROR`, `/proc/kallsyms` streaming read cap, over-long-path `ENAMETOOLONG` mapped to typed `FILE_NOT_FOUND`, symlinked & surrogate/NUL `PWD`, fail-closed snapshot list validation, and one-way SHA-256 redaction checks).
+- **Reproducible evidence:** the in-repo test suite (`test_escher_dual_miner_r5.py`, `8` tests) and the certificate tamper matrix inside that suite (mutated payload, flipped digests, non-canonical bytes, truncated/garbage JSON, invalid `argv`, symlinked-`PWD` subprocess) are the reproducible evidence for this study. External `aletheia` CLI mutate / whole-file AST `BoolOp` / `audit-check` runs, `zone_b_fuzzer.py`, and `renameat2` race-swap counts are not reproducible from this repository and are not claimed here.
 
 ```bash
 cd studies/track-s21b-escher-dual-miner

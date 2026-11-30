@@ -1044,7 +1044,7 @@ class TestLiveDiskExtractionAndCLI(unittest.TestCase):
             atomic_id_summary=emo.expand_atomic_audit_ids(["AUDIT-M1", "AUDIT-M2", "AUDIT-M3"]),
         )
         mini_payload = {
-            "verification_basis": "pinned_snapshot_replay_certified_by_live_disk_parity",
+            "verification_basis": "pinned_standalone_fixture_live_disk_parity_optional_unshipped",
             "operator1_self_application_tomography": {
                 "track_s20d_self_application": op1_s20d,
                 "aletheia_corpus_self_application": op1_corp,

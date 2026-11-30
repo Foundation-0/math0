@@ -8,7 +8,7 @@ Track S21b: Escher Self-Application Fixed-Point Tomography (Drawing Hands / Prin
 Usage:
   python3 -I -B escher_dual_miner_audit.py --standalone --json
   python3 -I -B escher_dual_miner_audit.py --check escher_dual_miner_certificate.json
-  python3 -I -B escher_dual_miner_audit.py --live-disk .. --json
+  python3 -I -B escher_dual_miner_audit.py --live-disk .. --json   # optional; needs external expedition root not shipped in this repo
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ REQUIRED_CERT_KEYS = frozenset((
 
 
 def build_certificate() -> dict[str, Any]:
-    """Deterministically build the pinned exact Z/Q Track S21b certificate."""
+    """Deterministically build the pinned standalone exact Z/Q Track S21b certificate fixture."""
     payload = compute_escher_dual_miner_payload()
     payload_sha = canonical_sha256(payload)
     body: dict[str, Any] = {
@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group(required=False)
     mode.add_argument("--standalone", action="store_true", help="Compute and emit certificate")
     mode.add_argument("--check", type=Path, help="Verify a committed canonical certificate JSON file")
-    mode.add_argument("--live-disk", type=Path, help="Verify live read-only parity against expedition root")
+    mode.add_argument("--live-disk", type=Path, help="Optional live read-only parity against an external expedition root (not shipped in this repo)")
     parser.add_argument("--json", action="store_true", help="Emit canonical JSON output")
     args = parser.parse_args(clean_argv)
 
