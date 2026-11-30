@@ -7,7 +7,7 @@
     "pow_nodes": 0,
     "unix_home_leaks": 0
   },
-  "core_payload_sha256": "dcfd8a8ed8a58f886fb00ebd0b0c1b5413d6edf8fda50eeaf51f1e6bbf79b7f7",
+  "core_payload_sha256": "911c65cf1934dae148a7192e86599cab11e91e6b5e2ec34bf234a92de574ae59",
   "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
   "kill_gates": {
     "ismi_openiti_heritage_verified": true,
@@ -264,11 +264,11 @@
     "ibn_al_haytham_denom": 30,
     "ibn_al_haytham_denom15_rejected": true,
     "ibn_al_haytham_ismi_person": 74095,
-    "ibn_al_haytham_openiti_uri": "0430IbnHaytham.Manazir.ALCorpus00006-ara2",
+    "ibn_al_haytham_treatise": "Maqala fi misahat al-mujassam al-mukafi (Treatise on the Measurement of the Paraboloid)",
     "ibn_al_haytham_verified_count": 41
   },
-  "payload_sha256": "663fbc04dae12cb1852744de3714c98a14d824e300847e21373f928d9f3643de",
+  "payload_sha256": "8b77ea3a86e66a56aafeb268b98b0897be578f7dcdfbe9b179eaf0f8df3cdc35",
   "schema_version": "math0.sidon_gramian_heritage.v1",
-  "spec_sha256": "6293d9d00757b4616ae12feffe3c648fbb2b76d9587703676e19603ea75beb81",
-  "verifier_script_sha256": "8aa2f8650d32df1e8c8ec53063b8c45613e77892037885fd7f78c2ff47f73202"
+  "spec_sha256": "49d7ea6a42e345de3aef2bba2fba0b0b12a8fcdb69e141093aed8955eb1e8d57",
+  "verifier_script_sha256": "ba3ae7d50ffe9e226b54f265a5deecfd0bbd8a7e33b331ab7e21ef5662b8f416"
 }

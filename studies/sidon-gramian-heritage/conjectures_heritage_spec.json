@@ -9,7 +9,7 @@
     "heritage_test_max_n": 40,
     "ibn_al_haytham_denom": 30,
     "ibn_al_haytham_ismi_person": 74095,
-    "ibn_al_haytham_openiti_uri": "0430IbnHaytham.Manazir.ALCorpus00006-ara2"
+    "ibn_al_haytham_treatise": "Maqala fi misahat al-mujassam al-mukafi (Treatise on the Measurement of the Paraboloid)"
   },
   "kill_gates": {
     "ismi_openiti_heritage_verified": "Al-Karaji sum-of-cubes, Al-Samaw'al Z-indexed Laurent multiplication, and Ibn al-Haytham sum-of-fourth-powers (denom=30, rejecting mis-scaled denom=15) proved by universal induction in Lean and verified in pure-Q Python",

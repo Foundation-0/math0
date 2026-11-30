@@ -41,7 +41,7 @@ SCHEMA_SPEC = "math0.sidon_gramian_heritage.spec.v1"
 SCHEMA_CERT = "math0.sidon_gramian_heritage.v1"
 EXECUTION_MODE = "cpu_only_pure_q_and_pure_init_lean436"
 ORACLE_CLASS = "exact"
-PINNED_SPEC_SHA256 = "6293d9d00757b4616ae12feffe3c648fbb2b76d9587703676e19603ea75beb81"
+PINNED_SPEC_SHA256 = "49d7ea6a42e345de3aef2bba2fba0b0b12a8fcdb69e141093aed8955eb1e8d57"
 
 EXPECTED_NEGATIVE_CONTROLS = 20
 EXPECTED_LEAN_THEOREMS = 21
@@ -483,7 +483,7 @@ def validate_spec_schema(data: dict[str, Any]) -> None:
         "ibn_al_haytham_denom",
     ):
         require_strict_int(s3.get(int_k), "SPEC_S3_INT", f"{int_k} must be strict int")
-    require_ok(type(s3.get("ibn_al_haytham_openiti_uri")) is str, "SPEC_S3_URI", "openiti uri must be str")
+    require_ok(type(s3.get("ibn_al_haytham_treatise")) is str and len(s3["ibn_al_haytham_treatise"]) > 0, "SPEC_S3_TREATISE", "ibn_al_haytham_treatise must be non-empty str")
 
 
 def load_and_verify_spec(study_dir: Path, raw_override: str | None = None) -> tuple[dict[str, Any], str]:
@@ -1283,7 +1283,7 @@ def verify_pillar3_heritage(study_spec: dict[str, Any]) -> dict[str, Any]:
         "al_samawal_ismi_text": sec["al_samawal_ismi_text"],
         "al_samawal_verified_cases": samawal_cnt,
         "ibn_al_haytham_ismi_person": sec["ibn_al_haytham_ismi_person"],
-        "ibn_al_haytham_openiti_uri": sec["ibn_al_haytham_openiti_uri"],
+        "ibn_al_haytham_treatise": sec["ibn_al_haytham_treatise"],
         "ibn_al_haytham_denom": denom,
         "ibn_al_haytham_verified_count": haytham_cnt,
         "ibn_al_haytham_denom15_rejected": True,
@@ -1688,7 +1688,7 @@ def render_report(cert: dict[str, Any], cert_sha256: str) -> str:
         f"- **Singer Difference Sets Verified (`Z/(q^2+q+1)Z`):** `q in {p1['singer_q_verified']}`",
         f"- **Erdős-Turán `N=11` Sharpness:** `{p1['erdos_n11_sidon']}` (`erdos_turan_gap_sharp_at_n11={p1['erdos_turan_gap_sharp_at_n11']}`)",
         f"- **`C1a` 24-bin Lean Witness:** `C_1a <= {p1['c1a_24bin_q']}` (`<= {p1['c1a_24bin_upper_q']}`)",
-        f"- **`C1a` 1319-bin AlphaEvolve V2 (`10^6` exact Q):** `{p1['c1a_av2_1319_q']}` (`{p1['c1a_pbv_lower_q']} < C1a <= {p1['c1a_av2_1319_upper_q']}`)",
+        f"- **`C1a` 1319-bin AlphaEvolve V2 (`10^6` exact Q) witness ratio:** `{p1['c1a_av2_1319_q']}`; verified `C_1a <= {p1['c1a_av2_1319_q']} <= {p1['c1a_av2_1319_upper_q']}`. The value `{p1['c1a_pbv_lower_q']}` (`1.292`) is an unverified external 2026 preprint (PBV2026) lower-bound claim (`>=`, not strict `<`); the independently verified literature lower bound is `>= 1.2802` (IX2026). This head does not prove a lower bound on `C_1a`.",
         f"- **`OQP #23` (`d={p1['oqp23_d']}` Bloch Tetrahedral ETF):** off-diagonal `|<psi_i|psi_j>|^2 = {p1['oqp23_offdiag_q']}` (`Welch = 1/3`, frame potential `{p1['oqp23_frame_potential_q']}`, cleared sum `{p1['oqp23_cleared_sq_sum']}`)",
         "",
         "## Part C — Constructive Combinatorial Cores (`LuminaBench +4`, 2026-11-28)",
@@ -1700,14 +1700,14 @@ def render_report(cert: dict[str, Any], cert_sha256: str) -> str:
         "## Part D — `ISMI` / `OpenITI` Classical Algebraic Heritage",
         f"- **Al-Karajī (`ISMI /person/{p3['al_karaji_ismi_person']}`, `/text/{p3['al_karaji_ismi_text']}`):** `sum(k^3) = (sum k)^2` verified `n=0..{p3['heritage_test_max_n']}` (`{p3['al_karaji_verified_count']}` cases + universal Lean induction)",
         f"- **Al-Samawʾal (`ISMI /person/{p3['al_samawal_ismi_person']}`, `/text/{p3['al_samawal_ismi_text']}`):** `Z`-indexed Laurent table multiplication (`{p3['al_samawal_verified_cases']}` eval points + universal Lean theorem)",
-        f"- **Ibn al-Haytham (`ISMI /person/{p3['ibn_al_haytham_ismi_person']}`, `OpenITI {p3['ibn_al_haytham_openiti_uri']}`):** `{p3['ibn_al_haytham_denom']} * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` verified `n=0..{p3['heritage_test_max_n']}` (`ibn_al_haytham_denom15_rejected={p3['ibn_al_haytham_denom15_rejected']}`)",
+        f"- **Ibn al-Haytham (`ISMI /person/{p3['ibn_al_haytham_ismi_person']}`, `{p3['ibn_al_haytham_treatise']}`):** `{p3['ibn_al_haytham_denom']} * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` verified `n=0..{p3['heritage_test_max_n']}` (`ibn_al_haytham_denom15_rejected={p3['ibn_al_haytham_denom15_rejected']}`)",
         "",
         "## Verifier Hygiene, Negative Controls & Scope Boundaries",
         f"- **AST & Safety Hygiene:** `float={ast_h['float_nodes']}`, `div={ast_h['div_nodes']}`, `pow={ast_h['pow_nodes']}`, `assert={ast_h['assert_nodes']}`, `banned_imports={ast_h['banned_imports']}`, `unix_home_leaks={ast_h['unix_home_leaks']}`",
         f"- **Negative Controls Killed:** `{neg['killed']}/{neg['expected']}` adversarial mutants fail closed with exact typed error codes.",
         "- **Fourth-Power Sum Denominator Check (`denom = 30`):** Enforces `30 * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` universally in Lean and in pure `Q`, while negative control `neg_ibn_al_haytham_denom15_rejected` (`IBN_HAYTHAM_CLOSED`) and schema guard `IBN_HAYTHAM_BAD_DENOM` fail closed on denominator `15`.",
         "- **Scope Limitations:** Open asymptotic conjectures (`B_2[1]` `k <= sqrt(N) + O(N^(1/4))`, true infimum `C_1a in [1.292, 1.50286286]`, Zauner `d`-dimensional SIC-POVM existence) are NOT claimed; verified artifacts establish zero-axiom universal algebraic cores and finite constructive bounds.",
-        "- **Cross-Repository Provenance:** Classical algebraic heritage theorems (`al_karaji_*`, `al_samawal_*`, `ibn_al_haytham_*`) are anchored to primary `ISMI` / `OpenITI` identifiers for cross-reference with `Foundation-0/bayt-al-hikma`.",
+        "- **Cross-Repository Provenance:** Al-Karaji and Al-Samawal identities (`al_karaji_*`, `al_samawal_*`) are anchored to primary `ISMI` identifiers for cross-reference with `Foundation-0/bayt-al-hikma`. The Ibn al-Haytham identities (`ibn_al_haytham_*`) are cited to the paraboloid-measurement treatise via `ISMI /person/74095`; no OpenITI text identifier is claimed.",
     ])
     return "\n".join(lines) + "\n"
 
@@ -2071,8 +2071,8 @@ class TestConjecturesHeritageExact(unittest.TestCase):
         m_sk["sidon_and_c1a"]["singer_sets"] = {123: [0]}
         self.assertFailsCode("SPEC_S1_KEY", lambda: validate_spec_schema(m_sk))
         m_uri = loads_strict_json(canonical_json(self.study_spec))
-        m_uri["ismi_openiti_heritage"]["ibn_al_haytham_openiti_uri"] = 123
-        self.assertFailsCode("SPEC_S3_URI", lambda: validate_spec_schema(m_uri))
+        m_uri["ismi_openiti_heritage"]["ibn_al_haytham_treatise"] = 123
+        self.assertFailsCode("SPEC_S3_TREATISE", lambda: validate_spec_schema(m_uri))
         with tempfile.TemporaryDirectory() as td_miss:
             self.assertFailsCode("MISSING_SPEC", lambda: load_and_verify_spec(Path(td_miss)))
 

@@ -5,10 +5,10 @@
 - **Oracle Class / Mode:** `exact` (`cpu_only_pure_q_and_pure_init_lean436`)
 - **Lean Verification Mode:** `live_lean_verified` (`axiom_verification_mode = live_lean_kernel_and_pinned_log`, `live_lean_executed = True`)
 - **Overall Pass:** `True` (`20/20` negative controls killed)
-- **Spec SHA-256:** `6293d9d00757b4616ae12feffe3c648fbb2b76d9587703676e19603ea75beb81`
-- **Core Payload SHA-256:** `dcfd8a8ed8a58f886fb00ebd0b0c1b5413d6edf8fda50eeaf51f1e6bbf79b7f7`
-- **Certificate File SHA-256:** `0aa4b299ba40d21704701c97039e4c6dc1b209b57a2eb8a407b858a4ed6fd6ca` (`payload_sha256 = 663fbc04dae12cb1852744de3714c98a14d824e300847e21373f928d9f3643de`)
-- **Verifier Script SHA-256:** `8aa2f8650d32df1e8c8ec53063b8c45613e77892037885fd7f78c2ff47f73202`
+- **Spec SHA-256:** `49d7ea6a42e345de3aef2bba2fba0b0b12a8fcdb69e141093aed8955eb1e8d57`
+- **Core Payload SHA-256:** `911c65cf1934dae148a7192e86599cab11e91e6b5e2ec34bf234a92de574ae59`
+- **Certificate File SHA-256:** `cc24b56a9f6d45582b333fa46712aaeb5de6f6a6f7e067feeef677e56bddf0c3` (`payload_sha256 = 8b77ea3a86e66a56aafeb268b98b0897be578f7dcdfbe9b179eaf0f8df3cdc35`)
+- **Verifier Script SHA-256:** `ba3ae7d50ffe9e226b54f265a5deecfd0bbd8a7e33b331ab7e21ef5662b8f416`
 
 ## Verification Scorecard
 | Gate | Status |
@@ -31,7 +31,7 @@
 - **Singer Difference Sets Verified (`Z/(q^2+q+1)Z`):** `q in [2, 3, 4, 5, 7]`
 - **Erdős-Turán `N=11` Sharpness:** `[0, 1, 4, 9, 11]` (`erdos_turan_gap_sharp_at_n11=True`)
 - **`C1a` 24-bin Lean Witness:** `C_1a <= 1112/675` (`<= 33/20`)
-- **`C1a` 1319-bin AlphaEvolve V2 (`10^6` exact Q):** `23131646967312383/15388639436412025` (`323/250 < C1a <= 1879/1250`)
+- **`C1a` 1319-bin AlphaEvolve V2 (`10^6` exact Q) witness ratio:** `23131646967312383/15388639436412025`; verified `C_1a <= 23131646967312383/15388639436412025 <= 1879/1250`. The value `323/250` (`1.292`) is an unverified external 2026 preprint (PBV2026) lower-bound claim (`>=`, not strict `<`); the independently verified literature lower bound is `>= 1.2802` (IX2026). This head does not prove a lower bound on `C_1a`.
 - **`OQP #23` (`d=2` Bloch Tetrahedral ETF):** off-diagonal `|<psi_i|psi_j>|^2 = 1/3` (`Welch = 1/3`, frame potential `8/1`, cleared sum `192`)
 
 ## Part C — Constructive Combinatorial Cores (`LuminaBench +4`, 2026-11-28)
@@ -43,11 +43,11 @@
 ## Part D — `ISMI` / `OpenITI` Classical Algebraic Heritage
 - **Al-Karajī (`ISMI /person/76981`, `/text/97990`):** `sum(k^3) = (sum k)^2` verified `n=0..40` (`41` cases + universal Lean induction)
 - **Al-Samawʾal (`ISMI /person/24831`, `/text/102132`):** `Z`-indexed Laurent table multiplication (`26` eval points + universal Lean theorem)
-- **Ibn al-Haytham (`ISMI /person/74095`, `OpenITI 0430IbnHaytham.Manazir.ALCorpus00006-ara2`):** `30 * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` verified `n=0..40` (`ibn_al_haytham_denom15_rejected=True`)
+- **Ibn al-Haytham (`ISMI /person/74095`, `Maqala fi misahat al-mujassam al-mukafi (Treatise on the Measurement of the Paraboloid)`):** `30 * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` verified `n=0..40` (`ibn_al_haytham_denom15_rejected=True`)
 
 ## Verifier Hygiene, Negative Controls & Scope Boundaries
 - **AST & Safety Hygiene:** `float=0`, `div=0`, `pow=0`, `assert=0`, `banned_imports=0`, `unix_home_leaks=0`
 - **Negative Controls Killed:** `20/20` adversarial mutants fail closed with exact typed error codes.
 - **Fourth-Power Sum Denominator Check (`denom = 30`):** Enforces `30 * sum(k^4) = n(n+1)(2n+1)(3n^2+3n-1)` universally in Lean and in pure `Q`, while negative control `neg_ibn_al_haytham_denom15_rejected` (`IBN_HAYTHAM_CLOSED`) and schema guard `IBN_HAYTHAM_BAD_DENOM` fail closed on denominator `15`.
 - **Scope Limitations:** Open asymptotic conjectures (`B_2[1]` `k <= sqrt(N) + O(N^(1/4))`, true infimum `C_1a in [1.292, 1.50286286]`, Zauner `d`-dimensional SIC-POVM existence) are NOT claimed; verified artifacts establish zero-axiom universal algebraic cores and finite constructive bounds.
-- **Cross-Repository Provenance:** Classical algebraic heritage theorems (`al_karaji_*`, `al_samawal_*`, `ibn_al_haytham_*`) are anchored to primary `ISMI` / `OpenITI` identifiers for cross-reference with `Foundation-0/bayt-al-hikma`.
+- **Cross-Repository Provenance:** Al-Karaji and Al-Samawal identities (`al_karaji_*`, `al_samawal_*`) are anchored to primary `ISMI` identifiers for cross-reference with `Foundation-0/bayt-al-hikma`. The Ibn al-Haytham identities (`ibn_al_haytham_*`) are cited to the paraboloid-measurement treatise via `ISMI /person/74095`; no OpenITI text identifier is claimed.
