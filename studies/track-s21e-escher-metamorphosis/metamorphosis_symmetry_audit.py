@@ -6,6 +6,12 @@ Commands:
   --standalone [--json]   Run exact-Q oracle and print summary or canonical JSON
   --write <path>          Write canonical zero-float certificate (fail-closed path checks)
   --check <path>          Verify canonical certificate bytes, digests, and full oracle replay
+
+Note: this CLI imports `metamorphosis_symmetry_oracle` directly, so `--check` is
+a fail-closed determinism replay of the oracle (same code path) against the
+byte-pinned certificate, not an independent second checker. The reproducible
+evidence in this repository is the R5 test suite plus its tamper matrix, together
+with this certificate replay.
 """
 from __future__ import annotations
 
@@ -19,6 +25,8 @@ _HERE = str(Path(__file__).resolve().parent)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
+# The audit reuses the oracle implementation on purpose: --check replays the
+# oracle deterministically and compares against the byte-pinned certificate.
 from metamorphosis_symmetry_oracle import (  # noqa: E402
     SymmetryBridgeError,
     build_certificate,

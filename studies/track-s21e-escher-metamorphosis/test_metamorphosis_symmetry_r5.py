@@ -2,10 +2,10 @@
 """
 Track S21e — Assertion-Free R5 Adversarial & Mutation-Killing Test Suite.
 
-Zero bare `assert`s (unittest methods only), zero float literals, fast (< 2s)
-for full live `aletheia v2.0.0 mutate --max-mutants 0` and exhaustive AST BoolOp
-verification on both `metamorphosis_symmetry_oracle.py` and
-`metamorphosis_symmetry_audit.py`.
+Zero bare `assert`s (unittest methods only), zero float literals, fast (< 2s).
+The in-repo test suite and its tamper matrix (below) are the reproducible
+evidence for robustness claims; no external mutation or fuzzer run is claimed
+here.
 """
 from __future__ import annotations
 
@@ -68,6 +68,11 @@ class TestMetamorphosisSymmetryR5(unittest.TestCase):
         self.assertTrue(f1["intertwiner_A_in_W_E8"])
         self.assertEqual(f1["std_e8_root_support_weights"], {"2": 112, "8": 128})
         self.assertEqual(f1["had_e8_root_support_weights"], {"1": 16, "4": 224})
+        self.assertEqual(f1["axis_1sparse_root_counts_std_to_had"], [0, 16])
+        self.assertEqual(f1["min_support_weight_std_to_had"], [2, 1])
+        self.assertEqual(f1["root_max_coord_sq_std_to_had"], ["1", "2"])
+        self.assertEqual(f1["bh2_frame_alone_support_weights"], {"1": 16, "4": 224})
+        self.assertEqual(f1["intertwiner_A_alone_support_weights"], {"2": 112, "8": 128})
         self.assertEqual(f1["steiner_3_8_4_1_quad_count"], 14)
         self.assertEqual(f1["steiner_probe_min_d2"], "9801/20000")
         self.assertEqual(f1["steiner_probe_unique_nearest_count"], 1)
@@ -121,7 +126,11 @@ class TestMetamorphosisSymmetryR5(unittest.TestCase):
         self.assertEqual(sq["degenerate_B2u_wall"]["inertia"], [1, 1, 1])
         self.assertEqual(sq["broken_D2h_post_pitchfork"]["diag"], ["10", "-2", "-8"])
         self.assertEqual(sq["broken_D2h_post_pitchfork"]["inertia"], [1, 2, 0])
-        self.assertTrue(f2["n4_c1_fold_poincare_hopf"]["poincare_hopf_preserved"])
+        fold = f2["n4_c1_fold_quoted_counts"]
+        self.assertEqual(fold["provenance"], "quoted_not_computed")
+        self.assertEqual(fold["pre_fold"], {"total": 11, "m1": 4, "m2": 7, "euler_index": 3, "provenance": "quoted_not_computed"})
+        self.assertEqual(fold["post_fold"], {"total": 9, "m1": 3, "m2": 6, "euler_index": 3, "provenance": "quoted_not_computed"})
+        self.assertTrue(fold["m2_minus_m1_consistency_check"])
 
         # Frontier 3: aska-physical Voigt coupling, Z_2 truss & 6-spoke prestress
         f3 = p["frontier3_aska_physical_voigt_truss"]

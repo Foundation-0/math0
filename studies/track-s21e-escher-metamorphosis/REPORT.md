@@ -12,7 +12,7 @@
 
 Track S21e unifies three distinct mathematical-physics and lattice-coding domains under one exact rational operator framework: finite orthogonal group verification ($G \subset O(n, \mathbb{Q})$), character-derived isotypic orthogonal projectors ($P_\rho = \frac{d_\rho}{|G|} \sum_{g \in G} \chi_\rho(g) g$ with $P_\rho^2 = P_\rho = P_\rho^\top$, $\sum_\rho P_\rho = I_n$, $P_\rho P_\sigma = 0$ for $\rho \neq \sigma$), exact Schur equivariance and cross-irrep coupling Frobenius norms ($\|P_\rho A P_\sigma\|_F^2$), and exact rational Sylvester inertia $(n_+, n_-, n_0)$ via Bunch-Kaufman congruence over $\mathbb{Q}$.
 
-Every theorem, group closure check, projector partition, Hessian spectrum, Schur-complement homogenized elasticity tensor, and Voronoi shift invariant is recomputed from scratch in `metamorphosis_symmetry_oracle.py` and bound cryptographically to `metamorphosis_symmetry_certificate.json` (`payload_sha256 = eab0b4b167ec4f0a1cc14cfee2b250380031c82eaee0cddc49c2e8dfcdce457b`, `certificate_sha256 = 72039ed901655749312c83cf80d51155ab104099be285e00accf189096bb81fe`).
+Every theorem, group closure check, projector partition, Hessian spectrum, Schur-complement homogenized elasticity tensor, and Voronoi shift invariant is recomputed from scratch in `metamorphosis_symmetry_oracle.py`, with one explicit exception: the $n = 4$ $C_1$ fold equilibrium counts (`11` -> `9`, $m_2 - m_1 = 3$) are quoted pins labelled `quoted_not_computed` in the payload (no in-repo witness exists; only a definitional consistency check runs on them). All computed results, plus the quoted pins, are bound cryptographically to `metamorphosis_symmetry_certificate.json` (`payload_sha256 = f97b423768593aa4ddbeba2ceb505562f3311a3369c44c44a71daea2b9e63ec2`, `certificate_sha256 = fd1a240040409c4723832764b1dc7233547eaa18262d4d84a1c9d786ce454cd4`).
 
 ---
 
@@ -22,8 +22,8 @@ Every theorem, group closure check, projector partition, Hessian spectrum, Schur
 |---|---|---|
 | $E_8$ root count | `240` | Verified in both standard (`BH2`) and Hadamard (`WHT8`) frames |
 | Basis intertwiner $A = \frac{1}{2}(H_4 \otimes I_2)$ | $A^\top A = I_8$, $U_{\mathrm{WHT8}} = U_{\mathrm{BH2}} A$, $A \in W(E_8)$ | Exact orthogonal Weyl-group intertwiner preserving $E_8$ |
-| Root support weight distribution (`std` -> `had`) | `{2: 112, 8: 128}` -> `{1: 16, 4: 224}` | Axis-aligned 1-sparse roots jump from `0` to `16` |
-| 1-sparse axis $d^2_{\max}$ / gain$^2$ (`std` -> `had`) | `1` -> `1/2` / `1` -> `2` | Exact $2\times$ squared-distance sharpening on axis spikes |
+| Root support weight distribution (`std` -> `had`) | `{2: 112, 8: 128}` -> `{1: 16, 4: 224}` | Axis-aligned 1-sparse roots jump from `0` to `16`; the lift comes from the `BH2` frame alone ($A$ alone leaves `{2: 112, 8: 128}` unchanged) |
+| 1-sparse axis root count / min support weight / max squared root coordinate (`std` -> `had`) | `0` -> `16` / `2` -> `1` / `1` -> `2` | Computed from the root sets; the support lift is a property of the `BH2` frame alone |
 | Steiner $3$-$(8, 4, 1)$ quad count in $E_8^{\mathrm{Had}}$ | `14` | Exact Hamming-code parity quads on weight-4 roots |
 | Steiner 3-active probe bleed | `min_d2 = 9801/20000`, `unique_nearest = 1`, `forced_coord4_nonzero = true` | Symmetry forces exact non-zero bleed onto the 4th Steiner coordinate |
 | Antipodal symmetry $\{-I_8\}$ | `order = 2`, `triv_projector_rank = 0` | Unbroken $\{-I_8\}$ forces mean Voronoi bias $\mu = 0$ |
@@ -61,7 +61,7 @@ Crossing the unbroken $T_d$ wall flips $(-1)^{\mathrm{ind}(H)}$ between $+1$ (in
 | Degenerate $B_{2u}$ pitchfork wall ($q_x = 2$) | `[6, 0, -6]` | `[1, 1, 1]` | $D_{4h}$ broken, zero mode along $y$ |
 | Broken $D_{2h}$ post-pitchfork ($q_x = 3$) | `[10, -2, -8]` | `[1, 2, 0]` (index `2`) | $D_{2h}$-split |
 
-In the generic $C_1$ $n = 4$ fold transition (`n4_c1_fold_poincare_hopf`), total equilibria drop from `11` (`m2 = 7, m1 = 4`) to `9` (`m2 = 6, m1 = 3`) while preserving the exact Euler-index difference $m_2 - m_1 = 3$.
+In the generic $C_1$ $n = 4$ fold transition (`n4_c1_fold_quoted_counts`), the equilibrium counts drop from `11` (`m2 = 7, m1 = 4`) to `9` (`m2 = 6, m1 = 3`). These integers are quoted pins labelled `quoted_not_computed`: enumerating the equilibria of 4 point charges requires solving a polynomial system, which is out of scope for this exact-Q oracle, and no witness lives in this repository. The only in-repo check is the definitional consistency check $m_2 - m_1 = 3$ on both sides of the quoted counts.
 
 ---
 
@@ -78,7 +78,7 @@ The faithful action of $D_{2h}$ on symmetric 3D strain tensors has order `4` ($D
 | `half_2_opp` | `21 / 6` | `31/55` | `29/110` | `1/4` | `0` | `1/24` | `[6, 0, 0]` | `0` (equivariant) | `true` |
 | `full_4` | `27 / 12` | `1` | `1/2` | `1/2` | `0` | `1/24` | `[6, 0, 0]` | `0` (equivariant) | `true` |
 
-Breaking $D_{2h} \to C_3$ via chiral single-diagonal bracing (`one_per_plane`) opens parasitic axial-shear coupling $C_{14} = -26/253$ and lowers shear efficiency to `34/759` per tie; restoring $D_{2h}$ (`half_2_opp`, `6` ties) annihilates $C_{14} = 0$ identically and achieves the optimal `1/24` shear stiffness per tie (matching `full_4` at half the tie budget).
+Breaking the $D_{2h}$ reflections while keeping the body-diagonal $C_3$ via chiral single-diagonal bracing (`one_per_plane`) opens parasitic axial-shear coupling $C_{14} = -26/253$ and lowers shear efficiency to `34/759` per tie ($C_3$ is not a subgroup of $D_{2h}$; the braced cells are $D_{2h}$-invariant together with the body-diagonal $C_3$, and `one_per_plane` keeps $C_3$ while losing the $D_{2h}$ reflections); restoring $D_{2h}$ (`half_2_opp`, `6` ties) annihilates $C_{14} = 0$ identically and achieves the best `1/24` shear stiffness per tie of the four modes tested (matching `full_4` at half the tie budget).
 
 ### 4.2 Exact $Z_2$ 2-Bar Truss ($\mathbb{Q}^2 = A_1 \oplus B_1$) and 6-Spoke Unilateral Prestress
 
@@ -98,18 +98,20 @@ Breaking $D_{2h} \to C_3$ via chiral single-diagonal bracing (`one_per_plane`) o
 
 ---
 
-## 6. Artifact Manifest & Independent Verification Receipts
+## 6. Artifact Manifest & Verification Receipts
 
 ### 6.1 Companion File SHA-256 Manifest
 
 | File | Lines | Bytes | SHA-256 |
 |---|---:|---:|---|
-| `metamorphosis_symmetry_oracle.py` | `1350` | `55794` | `077f9833826cb0dd085f466f64752aa1874e901e59e55a5640ce75610c33a4fa` |
-| `metamorphosis_symmetry_audit.py` | `137` | `4784` | `730e09cefdfb663c0e0462a59233132998b70d99cee2f987c61faaacfdcd0807` |
-| `metamorphosis_symmetry_certificate.json` | `1` | `7372` | `6db040e4699644f58294a12c03e3ff57a2b7f6a56b33c8fd7004f1b611061a3e` |
-| `test_metamorphosis_symmetry_r5.py` | `594` | `33000` | `309b5b1faf3be7305a4b09acb37dff10410af695b05952684b40f0f95ef044e9` |
+| `metamorphosis_symmetry_oracle.py` | `1392` | `58302` | `8fc2737f4e1d451c9376a749b678c9d7cf4ef29a2b4c173763675247b46c651b` |
+| `metamorphosis_symmetry_audit.py` | `145` | `5285` | `8e9b252abb9c61666999246eff619279c0bd60b332edda65964e01ee78870db6` |
+| `metamorphosis_symmetry_certificate.json` | `1` | `7770` | `e4008e9ece820862102289e9b32f2f2df61cdf0e37be1b6aefdabc6b43958ff8` |
+| `test_metamorphosis_symmetry_r5.py` | `603` | `33734` | `657d9c864091959b1ebc5d2dc1f4868365862b4007d257f5dd81067b25aa3029` |
 
 ### 6.2 Reproduction Commands (Verified Live)
+
+Note: `metamorphosis_symmetry_audit.py` imports the oracle directly, so `--check` is a fail-closed determinism replay of the oracle against the byte-pinned certificate, not an independent second checker. The reproducible evidence in this repository is the in-repo R5 test suite and its tamper matrix, together with this certificate replay.
 
 ```bash
 # 1. Zero-skip R5 unit + adversarial Zone-B test suite across all three isolated modes
@@ -122,7 +124,7 @@ python3 -I -B -W error test_metamorphosis_symmetry_r5.py
 python3 -I -B metamorphosis_symmetry_audit.py --check metamorphosis_symmetry_certificate.json
 python3 -I -O -B metamorphosis_symmetry_audit.py --check metamorphosis_symmetry_certificate.json
 python3 -I -B -W error metamorphosis_symmetry_audit.py --check metamorphosis_symmetry_certificate.json
-# Expected: OK TRACK-S21E-ESCHER-METAMORPHOSIS-SYMMETRY-BRIDGE certificate_sha256=72039ed901655749312c83cf80d51155ab104099be285e00accf189096bb81fe
+# Expected: OK TRACK-S21E-ESCHER-METAMORPHOSIS-SYMMETRY-BRIDGE certificate_sha256=fd1a240040409c4723832764b1dc7233547eaa18262d4d84a1c9d786ce454cd4
 
 # 3. Standalone oracle replay & byte-for-byte canonical JSON parity
 python3 -I -B metamorphosis_symmetry_audit.py --standalone

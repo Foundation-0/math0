@@ -8,9 +8,12 @@ zero RNG calls. Unifies three live symmetry frontiers through one pure-Q
 finite-group isotypic-projector & Schur-obstruction calculus:
 
   1. `siliquant` (E8 / W(E8)):
-     - Basis metamorphosis U_WHT8 = U_BH2 * A with A = (1/2)(H4 kron I2) in W(E8)
-       lifting 1-sparse coordinate-axis root count 0 -> 16 and creating the 14
-       Steiner 3-(8,4,1) quads with exact forced bleed 9801/20000.
+     - Basis metamorphosis U_WHT8 = U_BH2 * A with A = (1/2)(H4 kron I2) in W(E8).
+       A preserves the E8 root set (support weights unchanged, {2:112, 8:128}),
+       so the 1-sparse coordinate-axis root count lift 0 -> 16 comes from the
+       BH2 block frame U_BH2 = (I4 kron H2)/sqrt(2) itself ({1:16, 4:224}), and
+       U_WHT8 creates the 14 Steiner 3-(8,4,1) quads with exact forced bleed
+       9801/20000.
      - Antipodal symmetry breaking {-I_8} -> {I_8} via two Weyl chambers
        (siliquant default & lexicographic), universally yielding
        ||mu_inf||^2 = 31/45, max(mu_inf . r) = 29/30 < 1, and 52/240 shifted
@@ -24,17 +27,19 @@ finite-group isotypic-projector & Schur-obstruction calculus:
        an exact 2-unit Poincare-Hopf sign jump across the T_d wall.
      - Exact D_4h -> D_2h square family q=(q_x,q_x,1,1):
        q_x=1 -> diag(2,2,-4) (2,1,0), q_x=2 -> diag(6,0,-6) (1,1,1) exact B_2u
-       pitchfork wall, q_x=3 -> diag(10,-2,-8) (1,2,0); plus C_1 n=4 fold
-       parity conservation m_2 - m_1 = 3 across 11 -> 9 equilibria.
+       pitchfork wall, q_x=3 -> diag(10,-2,-8) (1,2,0); plus C_1 n=4 fold with
+       QUOTED (not computed) equilibrium counts 11 -> 9 and the definitional
+       consistency check m_2 - m_1 = 3 on those quoted integers.
 
   3. `aska-physical` (`fibral-rigidity` Voigt Coupling, Z_2 Truss & D_6 Prestress):
      - Exact D_2h (order 8) on 6D Voigt space Q^6 = A_g(3) + B_1g + B_2g + B_3g
        acting on exact periodic Schur-complement homogenization of F_3(t=3/5):
        D_2h-symmetric bracing (`none`, `half_2_opp`, `full_4`) forces
        P_{Ag} C P_{shear} = 0 (C14 = 0); chiral `one_per_plane` (3 ties) breaks
-       D_2h -> C_3, opening parasitic coupling C14 = -26/253 (C44 = 34/253);
+       the D_2h reflections while keeping the body-diagonal C_3, opening
+       parasitic coupling C14 = -26/253 (C44 = 34/253);
        `half_2_opp` (6 ties) restores D_2h, locking C44 = 1/4, C14 = 0, PD (6,0,0),
-       optimal efficiency 1/24.
+       with the best shear-per-tie 1/24 of the four modes tested.
      - Exact Z_2 (y -> -y) decomposition Q^2 = A_1 + B_1 on the 2-bar truss:
        singular diagonal (9/10, 11/10) -> H = diag(200/99, 0) with positive
        quartic transverse potential 257500/970299 y^4 vs saddle diag(200/99, -2000/209)
@@ -663,6 +668,20 @@ def analyze_frontier1_siliquant_e8() -> dict[str, Any]:
     for r in had_roots2:
         k = str(sum(1 for x in r if x != 0))
         had_wt[k] = had_wt.get(k, 0) + 1
+
+    # Support-weight attribution, computed (not pinned): the BH2 block frame
+    # U_BH2 = (I4 kron H2)/sqrt(2) alone already yields {1: 16, 4: 224}, while
+    # A in W(E8) alone preserves {2: 112, 8: 128}. The 0 -> 16 lift of 1-sparse
+    # axis roots is therefore a property of the U_BH2 frame, not of A.
+    bh2_wt: dict[str, int] = {}
+    for r in roots2:
+        br = tuple(sum(B_bh2[i][j] * r[j] for j in range(8)) // 2 for i in range(8))
+        k = str(sum(1 for x in br if x != 0))
+        bh2_wt[k] = bh2_wt.get(k, 0) + 1
+    a_wt: dict[str, int] = {}
+    for r in a_roots2:
+        k = str(sum(1 for x in r if x != 0))
+        a_wt[k] = a_wt.get(k, 0) + 1
     steiner_quads = sorted(
         {tuple(i for i, x in enumerate(r) if x != 0) for r in had_roots2 if sum(1 for x in r if x != 0) == 4}
     )
@@ -727,8 +746,14 @@ def analyze_frontier1_siliquant_e8() -> dict[str, Any]:
         "std_e8_root_support_weights": std_wt,
         "had_e8_root_support_weights": had_wt,
         "steiner_3_8_4_1_quad_count": len(steiner_quads),
-        "axis_1sparse_d2_max_std_to_had": ["1", "1/2"],
-        "axis_1sparse_gain_sq_std_to_had": ["1", "2"],
+        "axis_1sparse_root_counts_std_to_had": [std_wt.get("1", 0), had_wt.get("1", 0)],
+        "min_support_weight_std_to_had": [min(int(k) for k in std_wt), min(int(k) for k in had_wt)],
+        "root_max_coord_sq_std_to_had": [
+            fmt_q(Fraction(max(max(x * x for x in r) for r in roots2), 4)),
+            fmt_q(Fraction(max(max(x * x for x in r) for r in had_roots2), 8)),
+        ],
+        "bh2_frame_alone_support_weights": bh2_wt,
+        "intertwiner_A_alone_support_weights": a_wt,
         "steiner_probe_min_d2": fmt_q(best_d2),
         "steiner_probe_unique_nearest_count": len(best_cands),
         "steiner_probe_forced_coord4_nonzero": best_cands[0][3] != 0,
@@ -903,9 +928,14 @@ def analyze_frontier2_point_charges() -> dict[str, Any]:
         res["d2h_schur_xy"] = schur_d2h
         square_cases[label] = res
 
-    # Poincare-Hopf topological fold conservation for n=4 C_1 fold (11 -> 9)
-    n4_fold_pre = {"total": 11, "m1": 4, "m2": 7, "euler_index": 7 - 4}
-    n4_fold_post = {"total": 9, "m1": 3, "m2": 6, "euler_index": 6 - 3}
+    # n=4 C_1 fold equilibrium counts are QUOTED PINS, not computed in this repo:
+    # enumerating the equilibria of 4 point charges requires solving a polynomial
+    # system, which is out of scope for this exact-Q oracle, and no witness lives
+    # in this repository. They are labelled "quoted_not_computed" and the only
+    # in-repo check is the definitional consistency check m2 - m1 = 3 on the
+    # quoted integers below.
+    n4_fold_pre = {"total": 11, "m1": 4, "m2": 7, "euler_index": 7 - 4, "provenance": "quoted_not_computed"}
+    n4_fold_post = {"total": 9, "m1": 3, "m2": 6, "euler_index": 6 - 3, "provenance": "quoted_not_computed"}
 
     return {
         "group_orders": {
@@ -921,16 +951,23 @@ def analyze_frontier2_point_charges() -> dict[str, Any]:
         "pyramid_Td_to_C3v": pyramid_cases,
         "pyramid_poincare_hopf_sign_jump": ph_sign_comp - ph_sign_ext,
         "square_D4h_to_D2h": square_cases,
-        "n4_c1_fold_poincare_hopf": {
+        "n4_c1_fold_quoted_counts": {
             "pre_fold": n4_fold_pre,
             "post_fold": n4_fold_post,
-            "poincare_hopf_preserved": n4_fold_pre["euler_index"] == n4_fold_post["euler_index"] == 3,
+            "provenance": "quoted_not_computed",
+            "source_note": (
+                "Quoted n=4 point-charge fold counts (total 11 -> 9 with m2 - m1 = 3); "
+                "not enumerated in this repo and no in-repo witness exists."
+            ),
+            "m2_minus_m1_consistency_check": (
+                n4_fold_pre["m2"] - n4_fold_pre["m1"] == n4_fold_post["m2"] - n4_fold_post["m1"] == 3
+            ),
         },
     }
 
 
 # ---------------------------------------------------------------------------
-# Frontier 3: `aska-physical` — D_2h -> C_3 Voigt Stiffness, Z_2 Truss, Prestress
+# Frontier 3: `aska-physical` — D_2h vs C_3 Voigt Stiffness, Z_2 Truss, Prestress
 # ---------------------------------------------------------------------------
 
 def _build_voigt_groups_6d() -> tuple[list[list[list[Fraction]]], list[list[list[Fraction]]]]:
@@ -1235,6 +1272,11 @@ def build_payload() -> dict[str, Any]:
             f1["intertwiner_U_WHT8_equals_U_BH2_A"],
             f1["intertwiner_A_in_W_E8"],
             f1["steiner_3_8_4_1_quad_count"] == 14,
+            f1["axis_1sparse_root_counts_std_to_had"] == [0, 16],
+            f1["min_support_weight_std_to_had"] == [2, 1],
+            f1["root_max_coord_sq_std_to_had"] == ["1", "2"],
+            f1["bh2_frame_alone_support_weights"] == {"1": 16, "4": 224},
+            f1["intertwiner_A_alone_support_weights"] == {"2": 112, "8": 128},
             f1["steiner_probe_min_d2"] == "9801/20000",
             f1["steiner_probe_unique_nearest_count"] == 1,
             f1["steiner_probe_forced_coord4_nonzero"],
@@ -1249,7 +1291,7 @@ def build_payload() -> dict[str, Any]:
             f2["square_D4h_to_D2h"]["unbroken_D4h"]["inertia"] == [2, 1, 0],
             f2["square_D4h_to_D2h"]["degenerate_B2u_wall"]["inertia"] == [1, 1, 1],
             f2["square_D4h_to_D2h"]["broken_D2h_post_pitchfork"]["inertia"] == [1, 2, 0],
-            f2["n4_c1_fold_poincare_hopf"]["poincare_hopf_preserved"],
+            f2["n4_c1_fold_quoted_counts"]["m2_minus_m1_consistency_check"],
             f3["f3_periodic_modes"]["none"]["d2h_schur"]["coupling_vanishes"],
             not f3["f3_periodic_modes"]["one_per_plane"]["d2h_schur"]["equivariant"],
             f3["f3_periodic_modes"]["one_per_plane"]["c3_equivariant"],
