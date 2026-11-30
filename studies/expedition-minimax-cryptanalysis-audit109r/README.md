@@ -9,12 +9,12 @@ All seven study files are checksummed in [`SHA256SUMS`](SHA256SUMS) (`sha256sum 
 
 | File | SHA-256 | Role |
 |---|---|---|
-| [`minimax_cryptanalysis_oracle.py`](minimax_cryptanalysis_oracle.py) | `516ae0fc6b27b0731b0c433e69ffa007da820d85536c03ab782f718b62547a0f` | Pure-$\mathbb{Z}/\mathbb{F}_2/\mathbb{F}_{2^m}/\mathbb{Q}$ verifier for all 3 computational pillars (7 mechanisms), strict type/depth/bit-cap guards, and separate `declared_upstream_inputs` reporting outside `all_gates_passed` |
+| [`minimax_cryptanalysis_oracle.py`](minimax_cryptanalysis_oracle.py) | `7b4a6d07b01d4bb2a856b07ad9dce69b5829d361e5711266bdb512b30e15acdd` | Pure-$\mathbb{Z}/\mathbb{F}_2/\mathbb{F}_{2^m}/\mathbb{Q}$ verifier for all 3 computational pillars (7 mechanisms), strict type/depth/bit-cap guards, and separate `declared_upstream_inputs` reporting outside `all_gates_passed` |
 | [`minimax_cryptanalysis_audit.py`](minimax_cryptanalysis_audit.py) | `9b45e2419abacb3296494a8a01dac125eb8e96fead77e54204b8ccb40e97b3fe` | Offline `--standalone` certifier, pin-enforcing `--live --research-dir <path>` inspector (with Lean 4 lexical scanner covering `r"..."`/`r#"..."#`, `s!"..."`/`m!"..."`/`f!"..."`, and `decide +native`/`DecideConfig`), and strict `--verify FILE` validator |
-| [`test_minimax_cryptanalysis_r5.py`](test_minimax_cryptanalysis_r5.py) | `e4936017baec1a78ae66801febdbf0e7ac4309df61d72e6de0599751e891634f` | Assertion-free R5 adversarial, wrong-value (`72/72` computational check entries), Lean 4 raw/interpolated-string/`DecideConfig` bypass, live-pin, and `--verify FILE` forgery test suite (`4/4` groups OK) |
-| [`minimax_cryptanalysis_certificate.json`](minimax_cryptanalysis_certificate.json) | `f32bdeb9015f48a323a40e954d04c27a14549aedaf4018d6c4d5662ca7564866` | Offline `--standalone --json` canonical LF JSON certificate (`live_portal_inspected: false`, inner `certificate_sha256: 6c54dbad534a929d...`), reproducible byte-for-byte offline and verified by `--verify` |
-| [`MINIMAX_CRYPTANALYSIS_REPORT.md`](MINIMAX_CRYPTANALYSIS_REPORT.md) | `3c7ecd2ea4d9c6e88ec83d1577028d7ba4e91aba3d12e12cfc99cc6aa5757998` | Full 3-pillar technical report with `exact`/`sampled`/`definitional`/`anchor` scope tags and conditional upstream issue notes |
-| [`PROVENANCE.md`](PROVENANCE.md) | `6c1118c47eb453d8f9598730f97ed276e80c89e4a19ddd27fbf5ffee2ba8abe7` | Provenance record, commands run, unchecked claims boundary, and post-review change log |
+| [`test_minimax_cryptanalysis_r5.py`](test_minimax_cryptanalysis_r5.py) | `b2b54b07f05827dcb7fedfff83c0c5d627802bcd99bffdedc5d011bdde6ae095` | Assertion-free R5 adversarial, wrong-value (`72/72` computational check entries), Lean 4 raw/interpolated-string/`DecideConfig` bypass, live-pin, and `--verify FILE` forgery test suite (`4/4` groups OK) |
+| [`minimax_cryptanalysis_certificate.json`](minimax_cryptanalysis_certificate.json) | `795c5e914921076f6212737496ec462da9a23e41e79d280937233190f63f0094` | Offline `--standalone --json` canonical LF JSON certificate (`live_portal_inspected: false`, inner `certificate_sha256: 3b93af496622b33a...`), reproducible byte-for-byte offline and verified by `--verify` |
+| [`MINIMAX_CRYPTANALYSIS_REPORT.md`](MINIMAX_CRYPTANALYSIS_REPORT.md) | `1367bf3d6c9afd4fa0bab8e15cd36e36a6590b5d421c2cc6f9bf76cae99a025d` | Full 3-pillar technical report with `exact`/`sampled`/`definitional`/`anchor` scope tags and conditional upstream issue notes |
+| [`PROVENANCE.md`](PROVENANCE.md) | `0ef9050653e2827bda45c650111dfc1a198e1b56c07af08bf690a968f93936c9` | Provenance record, commands run, unchecked claims boundary, and post-review change log |
 
 ## 2. Three Computational Pillars (+ Certification & `--verify` Wrapper)
 
@@ -28,14 +28,14 @@ Declared upstream fixture constants (5-file Lean manifest, Blender SNF witness c
   - `Blender-256` (`2 sampled` + `4 exact` from standard IV): Theorem 2 8-cycle invariants `p_4 = p_0 ^ 1, p_5 = p_1 ^ 1` (`sampled` over `24`-step stream from **standard Blender-256 IV only**), clean-room 12-step entry obeying Theorem 2, and from-IV 2-adic SNF closure `[0, 0, 1, 1, 2, 2, 3, 3] -> [0, 0, 1, 1, 1, 1, 1, 1]`. Upstream Issue `#1` & `#2` rulings are stated conditionally in `declared_upstream_inputs`.
 - **Pillar 3 (Background Algebraic Identities Verified in This Audit — `exact`, zero external-repo integration):**
   - Binary Goppa shortening (`TII-McEliece`, `8 exact`): clean-room binary (`GF(2)` subfield subcode over $\mathbb{F}_{2^5}$; distinct from `math0`'s $\mathbb{F}_3..\mathbb{F}_9$ code tables) Goppa $(24, 9, 7)$ Theorem 1 checks on all `13` weight-7 words, plus explicit **full-code set equality** verifying the $n'=21$ shortened code (`64` codewords, dim `6`, `6` weight-7 words) equals $\Gamma(L[:21], g)$ on the shorter support (`TII-125`/`TII-250` `F(d)` ratios stored as `anchor`).
-  - Rank-8 parity-sublattice & Gram-conditioning identities (`HAWK`, `11 exact`): explicit check that $H$ generates $2\mathbb{Z}^8 + \mathbb{Z} u_{\text{parity}}$ ($|\det H| = 128$, rejecting non-parity index-128 matrices) with $\det(H G H^\top) = 2^{14}\det(G)$, planted unimodular inverse check, **plus blind exact pure-$\mathbb{Q}$ LLL reduction** directly on $B_{\text{raw}}$ (without $B_{\text{good}}$) recovering max Gram diagonal `41` (`|det U_LLL| = 1`; published BKZ drops & Hermite ratio stored as `anchor`).
+  - Rank-8 parity-sublattice & Gram-conditioning identities (`HAWK`, `10 exact` + `1 definitional` consistency): explicit check that $H$ generates $2\mathbb{Z}^8 + \mathbb{Z} u_{\text{parity}}$ ($|\det H| = 128$, rejecting non-parity index-128 matrices) with $\det(H G H^\top) = 2^{14}\det(G)$ (definitional scaling law: holds for any $H$ with $\det H = 128$, kept as a consistency check of the exact determinant code), planted unimodular inverse check, **plus blind exact pure-$\mathbb{Q}$ LLL reduction** directly on $B_{\text{raw}}$ (without $B_{\text{good}}$) recovering max Gram diagonal `41` (`|det U_LLL| = 1`; published BKZ drops & Hermite ratio stored as `anchor`).
 
 ## 3. Exact Offline Reproduction
 
 From this directory (100% offline, Python 3 standard library only):
 
 ```bash
-# 1. Offline standalone certificate generation (4-mode bit-identical f32bdeb9015f48a3...):
+# 1. Offline standalone certificate generation (4-mode bit-identical 795c5e914921076f...):
 python3 -I -B minimax_cryptanalysis_audit.py --standalone --json | sha256sum
 python3 -I -O -B minimax_cryptanalysis_audit.py --standalone --json | sha256sum
 python3 -I -B -W error minimax_cryptanalysis_audit.py --standalone --json | sha256sum

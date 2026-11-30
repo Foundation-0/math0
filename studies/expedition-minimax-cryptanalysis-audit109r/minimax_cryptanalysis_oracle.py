@@ -1883,12 +1883,17 @@ def _audit_hawk_lattice_identity_exact(
     }
     return {
         "claim_scope": "exact",
-        "check_scopes": {k: "exact" for k in checks},
+        "check_scopes": {
+            k: ("definitional" if k == "gram_prime_det_scaling" else "exact") for k in checks
+        },
         "scope_note": (
-            "Background parity-sublattice and Gram-determinant identities verified in this audit "
-            "(det(H G H^T) = (det H)^2 det(G) is a standard algebraic identity; h_generates_parity_sublattice "
-            "additionally verifies H Z^8 = 2 Z^8 + Z u_parity, and exact LLL recovers max diagonal 41 from "
-            "B_raw without B_good). No code in this study targets external quantization codebases."
+            "Background parity-sublattice and Gram-determinant identities verified in this audit. "
+            "gram_prime_det_scaling is a definitional consistency check of the exact Bareiss determinant "
+            "code, not an independent gate: det(H G H^T) = (det H)^2 det(G) holds for every H, and with "
+            "det H = 128 (checked separately by parity_sublattice_index_128) it equals 2^14 det(G). "
+            "h_generates_parity_sublattice additionally verifies H Z^8 = 2 Z^8 + Z u_parity, and exact "
+            "LLL recovers max diagonal 41 from B_raw without B_good. No code in this study targets "
+            "external quantization codebases."
         ),
         "rank_n": 8,
         "unimodular_planted_inverse_exact": u_rec_exact,

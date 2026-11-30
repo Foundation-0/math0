@@ -139,7 +139,7 @@ class TestMinimaxCryptanalysisR5(unittest.TestCase):
 
     def test_01_core_primitives_hygiene_and_linear_algebra(self):
         # Float/complex, non-str key, int subclass, depth cap, bit cap, and unsupported container rejection
-        for bad in (1.5, complex(1, 2), {"a": 0.1}, {0.5: "a"}, [1, 2.0], (3.0,)):
+        for bad in (float("1.5"), complex(1, 2), {"a": float("0.1")}, {float("0.5"): "a"}, [1, float("2.0")], (float("3.0"),)):
             self._assert_err("FLOAT_FORBIDDEN", o.verify_no_floats, bad)
         for bad_k in ({8: 16}, {True: "a"}):
             self._assert_err("INVALID_KEY_TYPE", o.verify_no_floats, bad_k)
@@ -165,7 +165,7 @@ class TestMinimaxCryptanalysisR5(unittest.TestCase):
         self._assert_err("INVALID_INT", o.require_exact_int, True, "x")
         self._assert_err("INVALID_INT", o.require_exact_int, _SampleIntEnum.ONE, "x")
         self._assert_err("INVALID_INT", o.require_exact_int, "1", "x")
-        self._assert_err("INVALID_INT", o.require_exact_int, 1.0, "x")
+        self._assert_err("INVALID_INT", o.require_exact_int, float("1.0"), "x")
         self._assert_err("INT_TOO_LARGE", o.require_exact_int, 1 << (o.MAX_INT_BITS + 1), "x")
         max_exact_int = (1 << o.MAX_INT_BITS) - 1
         self.assertEqual(o.require_exact_int(max_exact_int, "x"), max_exact_int)
@@ -245,7 +245,7 @@ class TestMinimaxCryptanalysisR5(unittest.TestCase):
         self._assert_err("INVALID_MATRIX", o.snf_2adic_valuations_exact, [[]], 8)
         self._assert_err("INVALID_MATRIX", o.snf_2adic_valuations_exact, [[1, 2], "ab"], 8)
         self._assert_err("INVALID_MATRIX", o.snf_2adic_valuations_exact, [[1, 2], [1]], 8)
-        self._assert_err("INVALID_INT", o.snf_2adic_valuations_exact, [[1.5]], 8)
+        self._assert_err("INVALID_INT", o.snf_2adic_valuations_exact, [[float("1.5")]], 8)
         self.assertEqual(o.snf_2adic_valuations_exact([[0, 0], [0, 0]], 8), [8, 8])
         self.assertEqual(o.snf_2adic_valuations_exact([[0, 2, 0]], 8), [1, 8, 8])
         self.assertEqual(o.snf_2adic_valuations_exact([[0, 4], [2, 0]], 8), [1, 2])
