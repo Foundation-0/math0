@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pure-Z/Q Adversarial & Mutation-Complete Test Suite for
+Pure-Z/Q Adversarial & Tamper Test Suite for
 SU(2)_k Chern-Simons, Jones Polynomials, Poincare-Disk SL(2,Z), Exact NTT+CRT.
 
 Zero bare `assert`s; independent Laurent Skein cross-checks on `kauffman_jones_from_pd`
@@ -566,6 +566,63 @@ class TestA_ConstantsAndZoneBPrimitives(unittest.TestCase):
                     unreadable.chmod(0o600)
                     ro_dir.chmod(0o700)
 
+    def test_oserror_injection_raises_typed_errors(self) -> None:
+        """Forced OSError paths fail closed with typed errors (no silent swallow)."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            real_file = root / "ok.json"
+            oracle.safe_write_bytes(real_file, b'{"k":1}\n')
+
+            # Temp-open OSError inside the pinned dir_fd -> FILE_WRITE_ERROR
+            dfd = os.open(str(root), os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                with mock.patch.object(os, "open", side_effect=PermissionError("temp open denied")):
+                    with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                        oracle._open_unique_temp_in_dir(dfd, "out")
+                self.assertEqual(ctx.exception.code, "FILE_WRITE_ERROR")
+            finally:
+                os.close(dfd)
+
+            # Root-anchor open OSError -> CWD_UNAVAILABLE
+            with mock.patch.object(os, "open", side_effect=PermissionError("root open denied")):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.require_safe_path(root / "ok.json")
+            self.assertEqual(ctx.exception.code, "CWD_UNAVAILABLE")
+
+            # Relative path with open(".") denied -> CWD_UNAVAILABLE
+            with mock.patch.object(os, "open", side_effect=PermissionError("dot open denied")):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.require_safe_path(Path("rel.json"))
+            self.assertEqual(ctx.exception.code, "CWD_UNAVAILABLE")
+
+            # getcwd() OSError on a relative path -> CWD_UNAVAILABLE
+            with mock.patch.object(os, "getcwd", side_effect=OSError("cwd gone")):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.require_safe_path(Path("rel.json"))
+            self.assertEqual(ctx.exception.code, "CWD_UNAVAILABLE")
+
+            # Read OSError -> FILE_READ_ERROR
+            with mock.patch.object(os, "read", side_effect=OSError("read boom")):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.load_safe_bytes(real_file)
+            self.assertEqual(ctx.exception.code, "FILE_READ_ERROR")
+
+            # Write OSError -> FILE_WRITE_ERROR, temp cleaned up, original bytes intact
+            with mock.patch.object(os, "write", side_effect=OSError("write boom")):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.safe_write_bytes(real_file, b'{"k":2}\n')
+            self.assertEqual(ctx.exception.code, "FILE_WRITE_ERROR")
+            self.assertEqual([p.name for p in root.glob(".s23b.*.tmp")], [])
+            self.assertEqual(oracle.load_safe_bytes(real_file), b'{"k":1}\n')
+
+            # Cleanup-unlink failure is best-effort only: the typed error still propagates
+            with mock.patch.object(os, "write", side_effect=OSError("write boom")), mock.patch.object(
+                os, "unlink", side_effect=OSError("unlink boom")
+            ):
+                with self.assertRaises(oracle.JonesPoincareNTTError) as ctx:
+                    oracle.safe_write_bytes(real_file, b'{"k":3}\n')
+            self.assertEqual(ctx.exception.code, "FILE_WRITE_ERROR")
+
     def test_darwin_system_root_alias_normalization(self) -> None:
         root_lnk = SimpleNamespace(st_mode=stat.S_IFLNK | 0o777, st_uid=0)
         root_dir = SimpleNamespace(st_mode=stat.S_IFDIR | 0o755, st_uid=0)
@@ -1070,7 +1127,7 @@ class TestC_CertificateValidationAndCLI(unittest.TestCase):
                 audit_cli.build_certificate = orig_builder
                 audit_cli.DEFAULT_CERT_PATH = orig_default
 
-            # Isolated -I -O -B subprocess from foreign cwd kills sys.path & __main__ mutants
+            # Isolated -I -O -B subprocess from foreign cwd guards sys.path & __main__ confusion
             proc = subprocess.run(
                 [sys.executable, "-I", "-O", "-B", str(_HERE / "jones_cs_poincare_ntt_audit.py"), "--check", str(cert_path), "--no-replay"],
                 cwd=td,

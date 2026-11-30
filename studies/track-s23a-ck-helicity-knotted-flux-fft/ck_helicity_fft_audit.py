@@ -258,6 +258,9 @@ def write_regular_file_bytes(path: Path, data: bytes) -> None:
             try:
                 os.unlink(tmp_name, dir_fd=dfd)
             except OSError:
+                # Best-effort temp cleanup only: the outcome was already decided above by a
+                # typed CKHelicityError or by the successful os.replace, so an unlink
+                # failure here cannot change the result and is intentionally ignored.
                 pass
         os.close(dfd)
 

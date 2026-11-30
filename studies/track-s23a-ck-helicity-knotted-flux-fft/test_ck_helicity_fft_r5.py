@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Adversarial & Mutation-Kill Test Suite for CK Helicity & Spectral FFT/NTT.
+"""Adversarial & Tamper Test Suite for CK Helicity & Spectral FFT/NTT.
 
 Zero external dependencies, zero bare asserts (100% python3 -O parity).
 Fast Zone-B, TOCTOU, deleted-CWD, surrogate, hardlink, and tamper tests run first
-to maximize mutation kill speed.
+to maximize guard coverage.
 """
 from __future__ import annotations
 
@@ -416,6 +416,61 @@ class Test03ZoneBFileIOHardlinksTOCTOUAndCLI(unittest.TestCase):
             self.assertEqual(out_f.read_bytes(), b"hello_world\n")
             audit.write_regular_file_bytes(out_f, b"hi\n")
             self.assertEqual(out_f.read_bytes(), b"hi\n")
+            self.assertEqual([p.name for p in td.glob(".ck_s23a_tmp_*")], [])
+
+    def test_oserror_injection_raises_typed_errors(self) -> None:
+        """Forced OSError paths fail closed with typed errors (no silent swallow)."""
+        with tempfile.TemporaryDirectory(prefix="s23a_oserr_") as tmp:
+            td = Path(tmp)
+            ok_file = td / "ok.json"
+            ok_file.write_bytes(b"{}\n")
+
+            # os.open("/") failure inside the logical-PWD walk -> CWD_UNAVAILABLE
+            old_pwd = os.environ.get("PWD")
+            try:
+                os.environ["PWD"] = str(td)
+                with mock.patch.object(os, "open", side_effect=PermissionError("root open denied")):
+                    self._expect_err("CWD_UNAVAILABLE", audit._check_logical_pwd_no_symlinks)
+            finally:
+                if old_pwd is None:
+                    os.environ.pop("PWD", None)
+                else:
+                    os.environ["PWD"] = old_pwd
+
+            # Absolute root-anchor open OSError -> FILE_IO_ERROR
+            with mock.patch.object(os, "open", side_effect=PermissionError("anchor open denied")):
+                self._expect_err("FILE_IO_ERROR", audit.require_safe_path, td / "no_such_dir" / "f.json")
+
+            # Relative path with open(".") denied -> CWD_UNAVAILABLE
+            with mock.patch.object(os, "open", side_effect=PermissionError("dot open denied")):
+                self._expect_err("CWD_UNAVAILABLE", audit.require_safe_path, Path("rel.json"))
+
+            # getcwd() OSError on a relative path -> CWD_UNAVAILABLE
+            with mock.patch.object(os, "getcwd", side_effect=OSError("cwd gone")):
+                self._expect_err("CWD_UNAVAILABLE", audit.require_safe_path, Path("rel.json"))
+
+            # Leaf lstat OSError -> PATH_STAT_ERROR
+            with mock.patch.object(os, "lstat", side_effect=OSError("lstat boom")):
+                self._expect_err("PATH_STAT_ERROR", audit.require_safe_path, ok_file)
+
+            # Read OSError -> FILE_READ_ERROR
+            with mock.patch.object(os, "read", side_effect=OSError("read boom")):
+                self._expect_err("FILE_READ_ERROR", audit.read_regular_file_bytes, ok_file)
+
+            # Write-path lstat OSError -> FILE_WRITE_ERROR
+            with mock.patch.object(os, "lstat", side_effect=OSError("lstat boom")):
+                self._expect_err("FILE_WRITE_ERROR", audit.write_regular_file_bytes, ok_file, b"x")
+
+            # Temp-open OSError -> FILE_WRITE_ERROR, no leftover temp files
+            real_open = os.open
+
+            def _deny_temp_open(name: object, *args: object, **kwargs: object) -> int:
+                if isinstance(name, str) and name.startswith(".ck_s23a_tmp_"):
+                    raise PermissionError("temp open denied")
+                return real_open(name, *args, **kwargs)  # type: ignore[arg-type]
+
+            with mock.patch.object(os, "open", side_effect=_deny_temp_open):
+                self._expect_err("FILE_WRITE_ERROR", audit.write_regular_file_bytes, ok_file, b"y")
             self.assertEqual([p.name for p in td.glob(".ck_s23a_tmp_*")], [])
 
     def test_deleted_cwd_and_renameat2_toctou_resistance(self) -> None:
