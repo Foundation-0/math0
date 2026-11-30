@@ -387,7 +387,7 @@ class TestParsersAuditAndTamperKills(unittest.TestCase):
 
         # bool-vs-int type mismatch (1 == True in Python -> kills exact type(act) is type(exp) check!)
         p_bool_int = copy.deepcopy(cert["payload"])
-        p_bool_int["pillar1_uccello_gauss_bonnet_stellated"]["all_verified"] = 1
+        p_bool_int["pillar1_uccello_torus_stellated"]["all_verified"] = 1
         with self.assertRaises(orc.GeometricLineageError) as cm_bi:
             aud.secondary_audit_payload(p_bool_int)
         self.assertEqual(cm_bi.exception.code, "INVALID_SCHEMA_TYPE")
@@ -400,8 +400,8 @@ class TestParsersAuditAndTamperKills(unittest.TestCase):
         self.assertEqual(cm_ek.exception.code, "INVALID_SCHEMA_KEYS")
 
         p_extra_l = copy.deepcopy(cert["payload"])
-        p_extra_l["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"].append(
-            copy.deepcopy(p_extra_l["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0])
+        p_extra_l["pillar1_uccello_torus_stellated"]["mazzocchio_tori"].append(
+            copy.deepcopy(p_extra_l["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0])
         )
         with self.assertRaises(orc.GeometricLineageError) as cm_el:
             aud.secondary_audit_payload(p_extra_l)
@@ -409,9 +409,9 @@ class TestParsersAuditAndTamperKills(unittest.TestCase):
 
         # Coordinated semantic mega-forgery rejected under full_replay=False
         p_mega = copy.deepcopy(cert["payload"])
-        p_mega["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0].update({"V": 0, "E": 0, "F": 0, "chi": 0})
-        p_mega["pillar1_uccello_gauss_bonnet_stellated"]["small_stellated_dodecahedron"].update({"V": 0, "E": 6, "F": 0})
-        p_mega["pillar1_uccello_gauss_bonnet_stellated"]["all_verified"] = False
+        p_mega["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0].update({"V": 0, "E": 0, "F": 0, "chi": 0})
+        p_mega["pillar1_uccello_torus_stellated"]["small_stellated_dodecahedron"].update({"V": 0, "E": 6, "F": 0})
+        p_mega["pillar1_uccello_torus_stellated"]["all_verified"] = False
         p_mega["pillar4_mondrian_oeis_a276523"]["optimal_tilings_n3_to_n10"] = []
         p_mega["pillar4_mondrian_oeis_a276523"]["exhaustive_bb_lower_bounds_n3_to_n5"][0].update({"n": -999, "bb_nodes_explored": -1})
         p_mega["pillar5_riley_structure_tensor_moire"]["structure_tensor_cases"][2]["Jxy"] = 1
@@ -514,15 +514,15 @@ class TestParsersAuditAndTamperKills(unittest.TestCase):
                 aud.secondary_audit_payload(p)
             self.assertEqual(cm_t.exception.code, code)
 
-        _tamper(lambda p: p.pop("pillar1_uccello_gauss_bonnet_stellated"), "MISSING_FIELD")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"].__setitem__(0, "bad"), "INVALID_SCHEMA_DICT")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0].__setitem__("chi", False), "INVALID_INT")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0].__setitem__("chi", 1), "AUDIT_P1_TORUS_CHI")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0].__setitem__("V", 99), "AUDIT_P1_TORUS_CHI")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["mazzocchio_tori"][0].__setitem__("gauss_bonnet_sum_over_2pi", "1"), "AUDIT_P1_GB")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["small_stellated_dodecahedron"].__setitem__("V", 13), "AUDIT_P1_SSD")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["small_stellated_dodecahedron"].__setitem__("genus", 3), "AUDIT_P1_SSD")
-        _tamper(lambda p: p["pillar1_uccello_gauss_bonnet_stellated"]["platonic_dodecahedron_contrast"].__setitem__("genus", 1), "AUDIT_P1_DOD")
+        _tamper(lambda p: p.pop("pillar1_uccello_torus_stellated"), "MISSING_FIELD")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["mazzocchio_tori"].__setitem__(0, "bad"), "INVALID_SCHEMA_DICT")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0].__setitem__("chi", False), "INVALID_INT")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0].__setitem__("chi", 1), "AUDIT_P1_TORUS_CHI")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0].__setitem__("V", 99), "AUDIT_P1_TORUS_CHI")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["mazzocchio_tori"][0].__setitem__("assigned_defect_sum_over_2pi", "1"), "AUDIT_P1_DEF")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["small_stellated_dodecahedron"].__setitem__("V", 13), "AUDIT_P1_SSD")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["small_stellated_dodecahedron"].__setitem__("genus", 3), "AUDIT_P1_SSD")
+        _tamper(lambda p: p["pillar1_uccello_torus_stellated"]["platonic_dodecahedron_contrast"].__setitem__("genus", 1), "AUDIT_P1_DOD")
         _tamper(lambda p: p["pillar2_piero_cayley_menger_cross_ratio"]["cayley_menger"].__setitem__("unit_tetrahedron_det", "5"), "AUDIT_P2_UNIT")
         _tamper(lambda p: p["pillar2_piero_cayley_menger_cross_ratio"]["cayley_menger"].__setitem__("orthogonal_345_det", "1"), "AUDIT_P2_ORTH")
         _tamper(lambda p: p["pillar2_piero_cayley_menger_cross_ratio"]["cayley_menger"].__setitem__("coplanar_control_det", "1"), "AUDIT_P2_COP")

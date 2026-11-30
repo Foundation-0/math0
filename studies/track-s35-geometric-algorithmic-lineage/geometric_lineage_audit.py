@@ -423,31 +423,31 @@ def _req_bool_field(obj: dict[str, Any], key: str, label: str) -> bool:
 _EXPECTED_PAYLOAD: dict[str, Any] = {
     "lineage_arc": "Uccello -> Piero -> Durer -> Mondrian -> Riley -> Sol LeWitt",
     "portal_id": "Portal-32",
-    "pillar1_uccello_gauss_bonnet_stellated": {
+    "pillar1_uccello_torus_stellated": {
         "all_verified": True,
         "embedded_4x4_torus_verified": True,
         "mazzocchio_tori": [
             {
                 "E": 32, "F": 16, "M": 4, "N": 4, "V": 16, "chi": 0,
-                "gauss_bonnet_matches_chi": True, "gauss_bonnet_sum_over_2pi": "0",
+                "definitional_consistency_check": True, "assigned_defect_sum_over_2pi": "0",
                 "inner_vertex_defect_over_pi": "-1/2", "outer_vertex_defect_over_pi": "1/2",
                 "total_inner_defect_over_pi": "-4", "total_outer_defect_over_pi": "4",
             },
             {
                 "E": 64, "F": 32, "M": 4, "N": 8, "V": 32, "chi": 0,
-                "gauss_bonnet_matches_chi": True, "gauss_bonnet_sum_over_2pi": "0",
+                "definitional_consistency_check": True, "assigned_defect_sum_over_2pi": "0",
                 "inner_vertex_defect_over_pi": "-1/4", "outer_vertex_defect_over_pi": "1/4",
                 "total_inner_defect_over_pi": "-4", "total_outer_defect_over_pi": "4",
             },
             {
                 "E": 192, "F": 96, "M": 8, "N": 12, "V": 96, "chi": 0,
-                "gauss_bonnet_matches_chi": True, "gauss_bonnet_sum_over_2pi": "0",
+                "definitional_consistency_check": True, "assigned_defect_sum_over_2pi": "0",
                 "inner_vertex_defect_over_pi": "-1/12", "outer_vertex_defect_over_pi": "1/12",
                 "total_inner_defect_over_pi": "-4", "total_outer_defect_over_pi": "4",
             },
             {
                 "E": 384, "F": 192, "M": 16, "N": 12, "V": 192, "chi": 0,
-                "gauss_bonnet_matches_chi": True, "gauss_bonnet_sum_over_2pi": "0",
+                "definitional_consistency_check": True, "assigned_defect_sum_over_2pi": "0",
                 "inner_vertex_defect_over_pi": "-1/24", "outer_vertex_defect_over_pi": "1/24",
                 "total_inner_defect_over_pi": "-4", "total_outer_defect_over_pi": "4",
             },
@@ -685,7 +685,7 @@ def secondary_audit_payload(payload: Any) -> dict[str, Any]:
     _validate_json_tree(payload, "payload")
 
     # Pillar 1: Uccello
-    p1 = _require_dict_key(payload, "pillar1_uccello_gauss_bonnet_stellated", "payload")
+    p1 = _require_dict_key(payload, "pillar1_uccello_torus_stellated", "payload")
     tori = _require_list_key(p1, "mazzocchio_tori", "p1", min_len=4)
     for row in tori:
         oracle.require_ok(type(row) is dict, "INVALID_SCHEMA_DICT", "p1.torus")
@@ -694,7 +694,10 @@ def secondary_audit_payload(payload: Any) -> dict[str, Any]:
         f_i = _req_int_field(row, "F", "p1.torus")
         chi_i = _req_int_field(row, "chi", "p1.torus")
         oracle.require_ok(v_i - e_i + f_i == 0 and chi_i == 0, "AUDIT_P1_TORUS_CHI", "Mazzocchio Euler != 0")
-        oracle.require_ok(parse_exact_rational(row.get("gauss_bonnet_sum_over_2pi"), "p1.gb") == 0, "AUDIT_P1_GB", "Gauss-Bonnet != 0")
+        # Per-vertex defects are model-assigned (no angles computed), so this row's sum == 0
+        # and its consistency flag are a definitional check, not a derived Gauss-Bonnet sum.
+        oracle.require_ok(parse_exact_rational(row.get("assigned_defect_sum_over_2pi"), "p1.def") == 0, "AUDIT_P1_DEF", "assigned defect sum over 2pi != 0")
+        oracle.require_ok(_req_bool_field(row, "definitional_consistency_check", "p1.torus"), "AUDIT_P1_DEF_CHK", "definitional consistency check false")
     ssd = _require_dict_key(p1, "small_stellated_dodecahedron", "p1")
     oracle.require_ok(
         _req_int_field(ssd, "V", "p1.ssd") - _req_int_field(ssd, "E", "p1.ssd") + _req_int_field(ssd, "F", "p1.ssd") == -6
@@ -773,6 +776,9 @@ def secondary_audit_payload(payload: Any) -> dict[str, Any]:
     oracle.require_ok(_req_int_field(summ, "bare_assert_count", "summary") == 0, "AUDIT_SUMMARY_ASS", "bare_assert_count != 0")
     oracle.require_ok(_req_int_field(summ, "rng_calls", "summary") == 0, "AUDIT_SUMMARY_RNG", "rng_calls != 0")
 
+    # Pinned-value diff on top of replay: _EXPECTED_PAYLOAD is a frozen copy of the payload
+    # (report section 5 discloses this), so --check = deterministic oracle replay + this
+    # pinned tree diff, not an independent zero-shared-code oracle.
     _verify_exact_payload_tree(payload, _EXPECTED_PAYLOAD, "payload")
 
     return {

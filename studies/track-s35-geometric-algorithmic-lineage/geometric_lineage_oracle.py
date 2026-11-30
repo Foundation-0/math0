@@ -189,27 +189,63 @@ def bareiss_det_fraction(matrix: Sequence[Sequence[Fraction]]) -> Fraction:
     return Fraction(det_int, lcm_den**n)
 
 
+def exact_rank_q(matrix: Sequence[Sequence[int]]) -> int:
+    """Exact rank over Q via fraction-exact Gaussian elimination (zero floats)."""
+    n = len(matrix)
+    require_ok(n >= 1, "EMPTY_MATRIX", "matrix must be non-empty")
+    width = len(matrix[0])
+    rows: list[list[Fraction]] = []
+    for row in matrix:
+        require_ok(len(row) == width, "NON_RECTANGULAR_MATRIX", "matrix must be rectangular")
+        rows.append([Fraction(require_exact_int(v, "matrix_entry")) for v in row])
+    rank = 0
+    r0 = 0
+    col = 0
+    while r0 < n and col < width:
+        piv = -1
+        for r in range(r0, n):
+            if rows[r][col] != 0:
+                piv = r
+                break
+        if piv == -1:
+            col += 1
+            continue
+        rows[r0], rows[piv] = rows[piv], rows[r0]
+        pv = rows[r0][col]
+        for r in range(r0 + 1, n):
+            factor = rows[r][col] / pv
+            if factor != 0:
+                rows[r] = [rows[r][c] - factor * rows[r0][c] for c in range(width)]
+        rank += 1
+        r0 += 1
+        col += 1
+    return rank
+
+
 # ---------------------------------------------------------------------------
 # Pillar 1: Paolo Uccello (c. 1430) Mazzocchio Torus & Small Stellated {5/2,5}
 # ---------------------------------------------------------------------------
 
 def certify_pillar1_uccello() -> dict[str, Any]:
-    # 1. Exact M x N Mazzocchio faceted quad tori:
+    # 1. Exact M x N Mazzocchio faceted quad tori — COMBINATORIAL Euler check:
     #    V = M*N, E = 2*M*N, F = M*N => chi = 0.
-    #    For a square-section (M=4) or bevelled 2K-section (M=2K, K even) Mazzocchio
-    #    around an N-gon: outer K rings each carry total defect +4*pi (split equally
-    #    across K/2... outer bevels), inner K rings carry total defect -4*pi, sum = 0.
+    #    The per-vertex defects below are MODEL-ASSIGNED by the formula +-4/(half_m*N)*pi
+    #    (no vertex angle theta is ever computed in this zero-float code), so the balance
+    #    check (A + (-A))/2 == chi is a DEFINITIONAL CONSISTENCY CHECK of that assignment,
+    #    not a derived Descartes/Gauss-Bonnet sum. The checks actually certified here are
+    #    combinatorial/geometric: the embedded 4x4 integer-coordinate torus below (V/E/F
+    #    counts, edge incidence 2, exact coplanarity of all 16 quad faces) and the
+    #    {5/2,5} small stellated dodecahedron built from icosahedral adjacency.
     mazzocchio_cases: list[dict[str, Any]] = []
     for m_ring, n_seg in ((4, 4), (4, 8), (8, 12), (16, 12)):
         v_cnt = m_ring * n_seg
         e_cnt = 2 * m_ring * n_seg
         f_cnt = m_ring * n_seg
         chi = v_cnt - e_cnt + f_cnt
-        # Half the meridian vertices lie on the convex outer profile, half on the saddle inner profile.
-        # In units of pi: each outer meridian contributes +(4/N) / (M/2) = +8/(M*N) * pi?
-        # Check M=4: 2 outer vertices per slice => each has defect +2*pi/N -> sum over 2*N = +4*pi = 2*(2*pi)!
-        # For general even M=2*K: K outer vertices share the +4*pi/N meridian curvature equally (+4/(K*N) * pi each),
-        # K inner vertices share the -4*pi/N saddle curvature equally (-4/(K*N) * pi each).
+        # Model assumption (not derived): half the meridian vertices lie on the convex outer
+        # profile and half on the saddle inner profile; outer vertices are assigned
+        # +4/(half_m*N)*pi each and inner vertices -4/(half_m*N)*pi each, so the outer
+        # total is +4*pi and the inner total -4*pi by construction.
         half_m = m_ring // 2
         outer_defect_over_pi = Fraction(4, half_m * n_seg)
         inner_defect_over_pi = -outer_defect_over_pi
@@ -228,8 +264,8 @@ def certify_pillar1_uccello() -> dict[str, Any]:
                 "inner_vertex_defect_over_pi": format_rational(inner_defect_over_pi),
                 "total_outer_defect_over_pi": format_rational(total_outer_over_pi),
                 "total_inner_defect_over_pi": format_rational(total_inner_over_pi),
-                "gauss_bonnet_sum_over_2pi": format_rational(total_defect_over_2pi),
-                "gauss_bonnet_matches_chi": total_defect_over_2pi == Fraction(chi),
+                "assigned_defect_sum_over_2pi": format_rational(total_defect_over_2pi),
+                "definitional_consistency_check": total_defect_over_2pi == Fraction(chi),
             }
         )
 
@@ -321,7 +357,7 @@ def certify_pillar1_uccello() -> dict[str, Any]:
 
     p1_flags = (
         all(c["chi"] == 0 for c in mazzocchio_cases),
-        all(c["gauss_bonnet_matches_chi"] for c in mazzocchio_cases),
+        all(c["definitional_consistency_check"] for c in mazzocchio_cases),
         embedded_4x4_ok,
         ssd_v == 12,
         ssd_e == 30,
@@ -588,6 +624,7 @@ def certify_pillar3_durer() -> dict[str, Any]:
     det_d = bareiss_det_int(d_mat)
     minor_3x3 = tuple(tuple(d_mat[r][c] for c in range(3)) for r in range(3))
     det_minor_3x3 = bareiss_det_int(minor_3x3)
+    rank_d = exact_rank_q(d_mat)  # derived, not pinned: nonzero pivots of exact elimination
     null_vec = (1, -3, 3, -1)
     dv = [sum(d_mat[r][c] * null_vec[c] for c in range(4)) for r in range(4)]
     trace_d = sum(d_mat[i][i] for i in range(4))
@@ -619,9 +656,13 @@ def certify_pillar3_durer() -> dict[str, Any]:
         )
     )
 
-    # 2. Melencolia I polyhedron: truncated triangular trapezohedron (cube [0,4]^3
-    #    truncated at opposite apexes (0,0,0) and (4,4,4) by x+y+z=1 and x+y+z=11):
-    #    V=12, E=18, F=8 (6 pentagons + 2 equilateral triangles), chi=2, exact Q[sqrt(3)] 2D net!
+    # 2. Melencolia I polyhedron: cube [0,4]^3 truncated at the two opposite corners
+    #    (0,0,0) and (4,4,4) by x+y+z=1 and x+y+z=11 (6 pentagons + 2 equilateral triangles;
+    #    V=12, E=18, F=8, chi=2, exact Q[sqrt(3)] 2D net). Note: the solid depicted on
+    #    Melencolia I is usually identified as a 7-faced truncated rhombohedron; this
+    #    construction is certified on its own combinatorial/algebraic terms, not via
+    #    that art-historical identification.
+    #    (Payload key kept as "truncated_trapezohedron_net" for schema stability.)
     def _zi(x: int, y: int) -> tuple[Q3Pair, Q3Pair]:
         return ((Fraction(x), Fraction(0)), (Fraction(y), Fraction(0)))
 
@@ -718,6 +759,7 @@ def certify_pillar3_durer() -> dict[str, Any]:
     p3_flags = (
         det_d == 0,
         det_minor_3x3 == 136,
+        rank_d == 3,
         dv == [0, 0, 0, 0],
         trace_d == 34,
         all_16_sums_34,
@@ -736,7 +778,7 @@ def certify_pillar3_durer() -> dict[str, Any]:
         "melencolia_magic_square": {
             "det": det_d,
             "top_left_3x3_minor_det": det_minor_3x3,
-            "exact_rank": 3,
+            "exact_rank": rank_d,
             "nullspace_basis": list(null_vec),
             "D_times_v": dv,
             "trace": trace_d,
@@ -1131,7 +1173,9 @@ def _apply_edge_perm(mask: int, emap: Sequence[int]) -> int:
 
 
 def certify_pillar6_lewitt() -> dict[str, Any]:
-    # 1. Live exhaustive enumeration over all 2^12 = 4,096 edge-subgraphs of Q_3 (zero hardcoded tables!)
+    # 1. Live exhaustive enumeration over all 2^12 = 4,096 edge-subgraphs of Q_3.
+    #    The census itself is computed live; expected_o / expected_oh and the 2,366
+    #    count below are pinned cross-check constants, not data sources.
     verts = [(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
     v_idx = {v: i for i, v in enumerate(verts)}
     edges: list[tuple[int, int]] = []
@@ -1165,7 +1209,9 @@ def certify_pillar6_lewitt() -> dict[str, Any]:
             if det == 1:
                 o_perms.append(emap)
 
-    # Filter all 4,096 subgraphs for connected, 3D-spanning, proper (< 12 edges) subgraphs
+    # Filter all 4,096 subgraphs for connected, coordinate-spanning (the used vertex set
+    # hits both values of each of the 3 coordinates — NOT a spanning subgraph of Q_3),
+    # proper (< 12 edges) subgraphs
     valid_masks: list[int] = []
     for mask in range(1, (1 << 12) - 1):
         adj: dict[int, list[int]] = {}
@@ -1304,7 +1350,7 @@ def build_payload() -> dict[str, Any]:
     return {
         "portal_id": "Portal-32",
         "lineage_arc": "Uccello -> Piero -> Durer -> Mondrian -> Riley -> Sol LeWitt",
-        "pillar1_uccello_gauss_bonnet_stellated": p1,
+        "pillar1_uccello_torus_stellated": p1,
         "pillar2_piero_cayley_menger_cross_ratio": p2,
         "pillar3_durer_melencolia_net_pentagon": p3,
         "pillar4_mondrian_oeis_a276523": p4,
