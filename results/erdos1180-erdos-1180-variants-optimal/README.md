@@ -21,6 +21,8 @@ Erdős and Graham, Old and new problems and results in combinatorial number theo
 
 (Abridged; the manuscript discusses the literature in full.)
 
+Upstream status (checked 30 Nov 2026): formal-conjectures corrected this statement in PR #7217 (commit `8b443249`, merged 22 Oct 2026). `erdos_1180.variants.optimal` now asks for the bound only for all sufficiently large primes (`∃ P, ∀ p ≥ P`), so the small-prime obstruction used here no longer applies. The refutation above is checked only against the pinned commit `c77fdd4`; it does not apply to the corrected statement, which is the genuine open question, and it settles nothing about Erdős Problem 1180.
+
 ## Manuscript
 
 [paper.pdf](paper.pdf) ([source](paper.tex))

@@ -20,6 +20,8 @@ Erdős Problem 319 (erdosproblems.com/319). problems.yaml lists it as status ope
 
 (Abridged; the manuscript discusses the literature in full.)
 
+Upstream status (checked 30 Nov 2026): formal-conjectures corrected this statement in PR #7990 (commit `c55b4a31`, merged 23 Nov 2026): the unknown is now `erdos_319.answer (N : ℕ) : ℕ`, so it may depend on N. The refutation above is checked only against the pinned commit `c77fdd4`; it does not apply to the corrected statement, which is the genuine open question, and it settles nothing about Erdős Problem 319.
+
 ## Manuscript
 
 [paper.pdf](paper.pdf) ([source](paper.tex))

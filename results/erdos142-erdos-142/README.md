@@ -32,6 +32,8 @@ Upstream formal-conjectures history (google-deepmind/formal-conjectures):
 
 (Abridged; the manuscript discusses the literature in full.)
 
+Upstream status (checked 30 Nov 2026): formal-conjectures corrected this statement in PR #7990 (commit `c55b4a31`, merged 23 Nov 2026): the unknown `erdos_142.answer` now takes `k : ℕ`, so it may depend on k. The refutation above is checked only against the pinned commit `c77fdd4`; it does not apply to the corrected statement, which is the genuine open question, and it settles nothing about Erdős Problem 142.
+
 ## Manuscript
 
 [paper.pdf](paper.pdf) ([source](paper.tex))
