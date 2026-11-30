@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "1803a7cb025601c37a0b7113347b51d2f2a2e72781e018c46eae5f8e1f35bf6f",
+  "canonical_sha256": "6c9f88f40f3fc2ee67361a96f780d2a2a8c2fc53ed96f92c649d73cb92b18669",
   "commutator_discovery_probes": {
     "C1": {
       "all_defects_strictly_PSD_even_for_asymmetric_K3": true,
@@ -347,7 +347,7 @@
   },
   "glyph_registry_verification": {
     "all_category_Sm_and_lexer_bound": true,
-    "external_collision_scan_scope": "0/227,540 Lean 4 collision count is recorded from external AUDIT-051 scan; scan script and third-party Lean 4 corpora are not vendored in math0.",
+    "external_collision_scan_scope": "External Lean 4 corpus collision scan is an external AUDIT-051 record; the scan script and third-party Lean 4 corpora are not vendored in math0, so it is not recomputed in tree; the in-repo test suite and tamper matrix are the reproducible evidence.",
     "external_corpus_scan_not_recomputed_in_tree": true,
     "glyph_count": 8,
     "glyphs": [

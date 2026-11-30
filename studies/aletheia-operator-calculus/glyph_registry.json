@@ -7,23 +7,20 @@
   "target_audit": "AUDIT-051",
   "collision_audit": {
     "provenance": "external_audit_051_not_recomputed_in_tree",
-    "provenance_note": "The 227,540-file Lean 4 collision scan was recorded during external AUDIT-051; the scan script and third-party Lean 4 repositories are not vendored in math0.",
+    "provenance_note": "A Lean 4 corpus collision scan was recorded during external AUDIT-051; the scan script and third-party Lean 4 corpora are not vendored in math0, so the scan counts are not reproduced here; the in-repo test suite and tamper matrix are the reproducible evidence.",
     "unicode_blocks_searched": [
       "U+27C0..U+27EF (Miscellaneous Mathematical Symbols-A)",
       "U+2980..U+29FF (Miscellaneous Mathematical Symbols-B)",
       "U+2A00..U+2AFF (Supplemental Mathematical Operators)"
     ],
     "total_sm_codepoints_audited": 392,
-    "lean4_corpus_files_scanned": 227540,
     "lean4_repos_scanned": [
       "google-deepmind/formal-conjectures@d8d031d4",
       "openai/math@4eaee8754",
       "anthropics/formal-math@16a5ce41",
       "anthropics/flt@6e837e75"
     ],
-    "lean4_hits_across_selected_glyphs": 0,
     "expedition_workspace_hits_across_selected_glyphs": 0,
-    "gemini_sessions_hits_across_selected_glyphs": 0,
     "explicitly_excluded_colliding_glyphs": [
       "⊗", "⊕", "∘", "□", "◇", "≡", "≃", "⊢", "⊨", "⊥", "⊤", "∥",
       "⋉", "⊐", "⧺", "⦵", "⫝̸", "⫝", "⟕", "⟖", "⟗", "⨿", "⧢", "⧖", "⨷"

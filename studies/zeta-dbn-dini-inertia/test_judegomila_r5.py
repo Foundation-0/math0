@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """R5 adversarial refusal & boundary test suite for hardened_dini_and_r5_mutator.py.
 
-Designed to achieve 100.0% AST mutation kill rate under `aletheia mutate`,
-testing every positive gate, every negative tamper class (exact domain bounds,
-banner, sentinel, line count, leg order/primes/N-range/contiguity/patterns/counts,
-ratio_ub bounds/exact worst, witness L/y box containment, cross-precision
-aliasing & disagreement, C-source binding, symlink rejection), and every -O-immune
-truncation boundary (closing J-01 and J-02).
+In-repo tamper matrix: tests every positive gate, every negative tamper class (exact
+domain bounds, banner, sentinel, line count, leg order/primes/N-range/contiguity/
+patterns/counts, ratio_ub bounds/exact worst, witness L/y box containment,
+cross-precision aliasing & disagreement, C-source binding, symlink rejection), and
+every -O-immune truncation boundary (closing J-01 and J-02). External `aletheia
+mutate` kill-count receipts are not reproducible from this repository; this in-repo
+tamper matrix is the reproducible evidence.
 
 Zero bare asserts. Safe under python3 -I -O -B and PYTHONHASHSEED=12345.
 """

@@ -3,16 +3,14 @@
 > **Owner:** `session-cartographer` (Glyph Selection, Empirical Unicode Collision Audit & Epistemic Registry)  
 > **Executable Binding & Commutator Discovery Engine (`AUDIT-051`):** `@fractals-probe` (`aletheia_calculus.py`, `test_aletheia_calculus_r5.py`, `ALETHEIA_OPERATOR_CALCULUS.md`)  
 > **Machine-Readable Registry:** `studies/aletheia-operator-calculus/glyph_registry.json`  
-> **Discipline (Iverson / Dirac / Penrose / Aletheia Law 5):** Zero symbolic theater (`7/8` glyphs are composition shorthands; `1/8` `⫩` is an execution gate). In-tree, `aletheia_calculus.py` verifies Unicode `Sm` category, codepoint/UTF-8 hex integrity, and 1-to-1 Unicode/ASCII lexer binding for all 8 glyphs; the `0 / 227,540` 4-repo Lean 4 collision count (`google-deepmind/formal-conjectures`, `openai/math`, `anthropics/formal-math`, `anthropics/flt`) is recorded from an external `AUDIT-051` scan whose script and third-party Lean corpora are not vendored in `math0`.
+> **Discipline (Iverson / Dirac / Penrose / Aletheia Law 5):** Zero symbolic theater (`7/8` glyphs are composition shorthands; `1/8` `⫩` is an execution gate). In-tree, `aletheia_calculus.py` verifies Unicode `Sm` category, codepoint/UTF-8 hex integrity, and 1-to-1 Unicode/ASCII lexer binding for all 8 glyphs; a 4-repo Lean 4 collision scan (`google-deepmind/formal-conjectures`, `openai/math`, `anthropics/formal-math`, `anthropics/flt`) was recorded during external `AUDIT-051`; its script and third-party corpora are not vendored in `math0`, so its counts are not reproduced here — the in-repo test suite and tamper matrix are the reproducible evidence.
 
 ---
 
 ## 1. External Collision Audit Summary (`AUDIT-051`, Not Recomputed In-Tree)
 
-- **Unicode Search Domain:** All `392` Mathematical Symbol (`Sm`) codepoints across *Miscellaneous Mathematical Symbols-A* (`U+27C0..U+27EF`), *Miscellaneous Mathematical Symbols-B* (`U+2980..U+29FF`), and *Supplemental Mathematical Operators* (`U+2A00..U+2AFF`).
-- **4-Lab Lean 4 Formal Corpus Scan (`227,540` `.lean` files):**
-  - Only `12` of the `392` `Sm` codepoints appear anywhere (`⧸` `13546`, `⨆` `2820`, `⨅` `1291`, `⨯` `188`, `⨁` `145`, `⨍` `82`, `⟂` `48`, `⨂` `35`, `⨿` `7`, `⪯` `5`, `⪰` `5`, `⨳` `3`).
-  - All `8` selected glyphs have **`0 / 227,540` hits** in Lean 4, **`0` hits** in the expedition workspace, and **`0` hits** in `gemini-sessions/` (where Pairs 27–34 used only `⊗`, `∘`, and standard LaTeX `\mathfrak{T}, \mathfrak{P}, \mathfrak{S}, \mathcal{F}^{\mathrm{inv}}`).
+- **Unicode Search Domain (verified in-tree):** All `392` Mathematical Symbol (`Sm`) codepoints across *Miscellaneous Mathematical Symbols-A* (`U+27C0..U+27EF`), *Miscellaneous Mathematical Symbols-B* (`U+2980..U+29FF`), and *Supplemental Mathematical Operators* (`U+2A00..U+2AFF`).
+- **External Lean 4 corpus scan:** recorded during external `AUDIT-051` against the four pinned third-party corpora; the scan script and corpora are not vendored in `math0`, so the scan's hit counts are not reproduced here — the in-repo test suite and tamper matrix are the reproducible evidence.
 - **Standard-Notation Exclusions Explicitly Enforced:**
   - Excluded `⊗, ⊕, ∘, □, ◇, ≡, ≃, ⊢, ⊨, ⊥, ⊤, ∥, ⋉, ⊐, ⧺` (list append), `⦵` (Plimsoll chemistry standard state), `⫝̸/⫝` (Shelah model-theory forking), `⟕/⟖/⟗` (SQL outer joins), `⨿` (coproduct), `⧢` (shuffle product), `⧖` (process-calculus hourglass), `⦇⦈` (banana brackets), and `⨷` (visually too close to `⊗`).
 
@@ -85,7 +83,7 @@ Visual grammar organizes the 8 primitives into **three clean morphological famil
 ### 8. `⫩` (`U+2AE9`) — R5 Refusal-Verified Gate (`T ⫩ x`)
 - **Domain → Codomain:** `(T : D → Bool, x ∈ D, ℳ(x) ⊂ D finite mutant set) ↦ (accept_ok ∧ all_mutants_refused, kill_ratio ∈ [0,1] ∩ ℚ)`, returning `True` iff `T(x) = True` AND `∀ m ∈ ℳ(x), T(m) = False` (`kill_ratio ⩩ 1`).
 - **Invariance Group:** Mutant-ordering permutations `S_{|ℳ(x)|}` and observer-invariant predicate reformulations; strictly defeats vacuous/tautological checks (`T ≡ True` gives `T ⊨ x` yet **FAILS** `T ⫩ x` with `kill_ratio = 0`!).
-- **Expedition Provenance:** `SF-04` (unidirectional spec/proof quotient), `AUDIT-030R`/`040R` (`aletheia mutate`), `AUDIT-043` (`18/18`), `AUDIT-046` (`18/18`), `AUDIT-048` (`57/57`).
+- **Expedition Provenance:** `SF-04` (unidirectional spec/proof quotient), `AUDIT-030R`/`040R`/`043`/`046`/`048` (external `aletheia mutate` receipts — not reproducible from this repository and not claimed here).
 
 ---
 
@@ -114,4 +112,4 @@ Visual grammar organizes the 8 primitives into **three clean morphological famil
 
 ---
 
-*Maintained by `session-cartographer`. In-tree: 8/8 Unicode `Sm` + Unicode/ASCII lexer bound, `0` CRLF, `0` leaks. External `AUDIT-051` scan record (unvendored): `0 / 227,540` Lean 4 collisions.*
+*Maintained by `session-cartographer`. In-tree: 8/8 Unicode `Sm` + Unicode/ASCII lexer bound, `0` CRLF, `0` leaks. External `AUDIT-051` Lean 4 scan record (unvendored): counts not recomputed in tree; the in-repo test suite and tamper matrix are the reproducible evidence.*

@@ -1,12 +1,12 @@
 {
   "arm": "R4D-1",
-  "canonical_sha256": "75c7b2677816ad17e3570f426b1693ee1a9ec932ef2fad26e5fbcb6f15fdb660",
+  "canonical_sha256": "e392f987c51719f3b8f3c0311a1cd84b2609b41799c4f0133d70721b33774e3b",
   "honest_novelty_claim": "N1",
   "oracle_class": "exact+anchor",
   "part1_three_repo_lean4_tomography": {
     "external_repos_verified_in_this_run": false,
     "mode": "standalone_no_external_clones",
-    "note": "External third-party Lean 4 repositories (tristanbuckmaster/navier-stokes@ad53419d, tristanbuckmaster/fluid_lean@d0124689, openai/NavierStokesAndEuler@f9e8bc5b) are not vendored in standalone math0; the 8,678-file AUDIT-052 forensics table in REPORT_R4D_1_BUCKMASTER_FLUID_LEAN.md is an external record not recomputed in standalone mode.",
+    "note": "External third-party Lean 4 repositories (tristanbuckmaster/navier-stokes@ad53419d, tristanbuckmaster/fluid_lean@d0124689, openai/NavierStokesAndEuler@f9e8bc5b) are not vendored in standalone math0; the AUDIT-052 forensics table in REPORT_R4D_1_BUCKMASTER_FLUID_LEAN.md is an external record not recomputed in standalone mode; the in-repo test suite and tamper matrix are the reproducible evidence.",
     "subprojects": {},
     "total_lean_files_scanned": 0,
     "total_lean_lines_scanned": 0
@@ -79,12 +79,12 @@
       ]
     },
     "mutant_details": {
-      "mut1_violate_gershgorin_row_bound": "REJECTED:row_bound violated at node leaf_L, row 0: 1/24 > 61/1500",
-      "mut2_violate_slack_le_margin": "REJECTED:slack_le violated at node leaf_L, j=0",
+      "mut1_violate_gershgorin_row_bound": "REJECTED:PassesRealNodeEnclosure violated at node leaf_L",
+      "mut2_violate_slack_le_margin": "REJECTED:PassesRealNodeEnclosure violated at node leaf_L",
       "mut3_violate_root_front_nonneg": "REJECTED:root_front_nonneg violated: front[root] has negative eigenvalue",
       "mut4_violate_column_count_gt_B": "REJECTED:column_count violated: 3 > n_free=2",
       "mut5_violate_every_variable_pivoted": "REJECTED:every_variable_pivoted violated: missing [0]",
-      "mut6_violate_error_matrix_nonneg": "REJECTED:Error matrix nonnegativity violated at leaf_L"
+      "mut6_violate_error_matrix_nonneg": "REJECTED:PassesRealNodeEnclosure violated at node leaf_L"
     },
     "perturbed_gershgorin_enclosure_tree": {
       "O_dim_Q_householder_invariant": true,

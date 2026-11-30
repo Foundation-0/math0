@@ -2,17 +2,20 @@
 """Read-only Aletheia tomography & cross-domain operator audit of judegomila/{zeta-explorer,dbn-audit}.
 
 AUDIT-049 (Wave 2 Round 4B, Arm R4B-1):
-  1. Pinned read-only git SHA + dirty-tree + SHA256SUMS seal verification (443/443 + 27/27).
-  2. Complete aletheia v1.2.0 --lean-audit census across all 326 .lean files (25 dbn-audit +
-     301 zeta-explorer) + in-memory reproduction of aletheia/cli.py:94 --allow-project-import
-     overwrite bug.
+  1. Pinned read-only git SHA + dirty-tree + SHA256SUMS seal verification (external clones).
+  2. Complete aletheia v1.2.0 --lean-audit census across the external clones' .lean files
+     + in-memory reproduction of aletheia/cli.py:94 --allow-project-import overwrite bug.
   3. Independent exact-rational Polymath 15 Thm 1.2 re-verification + live read-only replay
-     of all 10 stdlib dbn-audit verifiers + hardened Dini audit (J-01) + AST bare-assert &
+     of the stdlib dbn-audit verifiers + hardened Dini audit (J-01) + AST bare-assert &
      global-RNG hygiene census (J-02, J-03) + live -O negative-truncation defect demo.
   4. Pure-Q and pure-Q[i] (zero-float, zero-SymPy) cross-domain operator isomorphism proofs
      bridging zeta-explorer (frozen-rung/Inertia.lean, geometric-compression/check_frame_geometry.py,
-     flow_blindness/Main.lean, engine/ROADMAP.md 10 negative controls) to SF-01, SF-04,
+     flow_blindness/Main.lean, engine/ROADMAP.md negative controls) to SF-01, SF-04,
      AUDIT-002, AUDIT-027, AUDIT-039, AUDIT-041, and AUDIT-043.
+
+External-clone sections (1-3 partial) are recorded as external evidence only: they are not
+vendored in math0 and are not recomputed in standalone mode; the in-repo test suite and
+tamper matrix are the reproducible evidence.
 
 Strictly read-only on all external repositories. Zero floating-point arithmetic on trust paths.
 Zero bare asserts. Safe under: python3 -I -B, python3 -I -O -B, PYTHONHASHSEED=12345.
@@ -108,7 +111,7 @@ def _git_info(repo: Path, expected_sha: str) -> dict[str, object]:
     ).strip()
     _require(sha == expected_sha, f"{repo.name} SHA {sha} != expected {expected_sha}")
     _require(dirty == "", f"{repo.name} working tree is not clean/read-only")
-    return {"repo": repo.name, "head_sha": sha, "clean_read_only": True}
+    return {"repo": repo.name, "head_sha": sha, "clean_read_only": dirty == ""}
 
 
 def _verify_sha256sums(base_dir: Path, sums_file: Path) -> dict[str, object]:
@@ -150,8 +153,9 @@ def audit_part1_provenance(require_live_repos: bool = False) -> dict[str, object
             },
             "note": (
                 "External third-party repositories are not vendored in standalone math0; "
-                "see JUDEGOMILA_ZETA_DBN_AUDIT_REPORT.md for the externally recorded 443/443 + 27/27 "
-                "SHA256SUMS record (not recomputed in standalone mode)."
+                "see JUDEGOMILA_ZETA_DBN_AUDIT_REPORT.md for the externally recorded SHA256SUMS "
+                "seal record (not recomputed in standalone mode); the in-repo test suite and "
+                "tamper matrix are the reproducible evidence."
             ),
         }
     dbn_git = _git_info(DBN_REPO, EXPECTED_DBN_SHA)
@@ -175,7 +179,7 @@ def audit_part1_provenance(require_live_repos: bool = False) -> dict[str, object
 
 
 # ---------------------------------------------------------------------------
-# Part 2: Complete aletheia v1.2.0 Lean 4 audit across all 326 .lean files
+# Part 2: Complete aletheia v1.2.0 Lean 4 audit across the external clones' .lean files
 # ---------------------------------------------------------------------------
 def _bucket_zeta_lean(rel: str) -> str:
     if rel.startswith("formalization/lean-aristotle/"):
@@ -245,15 +249,16 @@ def audit_part2_lean_and_cli(
     if aletheia_mod is None or not _external_clones_available():
         if require_live_repos:
             raise FileNotFoundError(
-                "External clones or aletheia are absent; cannot run live 326-file Lean 4 audit under --require-live-repos."
+                "External clones or aletheia are absent; cannot run live Lean 4 audit under --require-live-repos."
             )
         return {
             "mode": "standalone_no_external_clones",
             "external_repos_verified_in_this_run": False,
             "note": (
-                "Live 326-file Lean 4 audit and aletheia v1.2.0 cli.py check require external "
+                "Live Lean 4 audit and aletheia v1.2.0 cli.py check require external "
                 "read-only clones and aletheia v1.2.0; see JUDEGOMILA_ZETA_DBN_AUDIT_REPORT.md "
-                "for the externally recorded AUDIT-049 census (not recomputed in standalone mode)."
+                "for the externally recorded AUDIT-049 census (not recomputed in standalone mode); "
+                "the in-repo test suite and tamper matrix are the reproducible evidence."
             ),
         }
     dbn_lean = _audit_lean_tree(
@@ -321,7 +326,7 @@ def audit_part2_lean_and_cli(
 
 
 # ---------------------------------------------------------------------------
-# Part 3: Polymath 15 exact arithmetic + 10/10 stdlib replays + J-01..J-03
+# Part 3: Polymath 15 exact arithmetic + stdlib replays (external clones) + J-01..J-03
 # ---------------------------------------------------------------------------
 def _scan_bare_asserts(directory: Path) -> list[tuple[str, int]]:
     hits: list[tuple[str, int]] = []
@@ -401,8 +406,10 @@ def audit_part3_dbn_and_hygiene(hardened_mod) -> dict[str, object]:
                 "safe_floor_trunc_rejected_negative": patched_rejected,
             },
             "note": (
-                "Live 10/10 stdlib dbn-audit subprocess replays and external AST scans require "
-                "read-only clones; all exact rational Polymath 15 and J-02 proofs above ran live."
+                "Live stdlib dbn-audit subprocess replays and external AST scans require "
+                "read-only clones (not vendored; not recomputed in standalone mode); all exact "
+                "rational Polymath 15 and J-02 proofs above ran live; the in-repo test suite "
+                "and tamper matrix are the reproducible evidence."
             ),
         }
 
@@ -424,7 +431,7 @@ def audit_part3_dbn_and_hygiene(hardened_mod) -> dict[str, object]:
         )
         ok = proc.returncode == 0 and sentinel in proc.stdout
         _require(ok, f"stdlib dbn verifier failed: {rel_script} rc={proc.returncode}")
-        replay_results.append({"script": rel_script, "returncode": proc.returncode, "sentinel_matched": True})
+        replay_results.append({"script": rel_script, "returncode": proc.returncode, "sentinel_matched": ok})
 
     # 3C. Hardened J-01 Dini audit on live sealed logs
     hardened_dini = hardened_mod.audit_dini_repo_files(DBN_REPO)

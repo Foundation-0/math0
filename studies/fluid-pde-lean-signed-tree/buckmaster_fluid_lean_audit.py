@@ -325,9 +325,9 @@ _HARD_ESCAPE_PREFILTER_RE = re.compile(
 
 def run_three_repo_lean4_tomography(require_live_repos: bool = False) -> dict[str, Any]:
     """Commit-pinned live aletheia v1.2.0 tomography across:
-      1. tristanbuckmaster/navier-stokes (2,271 Lean files + 6 comparator*.json + paper/)
-      2. tristanbuckmaster/fluid_lean ({affinecore, boussinesq-blowup, euler-blowup}, 3,748 Lean files + 3 comparator.json)
-      3. openai/NavierStokesAndEuler (2,659 Lean files + 2 ComparatorChallenges/*.json)
+      1. tristanbuckmaster/navier-stokes (comparator*.json + paper/)
+      2. tristanbuckmaster/fluid_lean ({affinecore, boussinesq-blowup, euler-blowup}, comparator.json)
+      3. openai/NavierStokesAndEuler (ComparatorChallenges/*.json)
     Resolves all paths relative to __file__ (zero personal path leaks).
     Pass require_live_repos=True (--require-live-repos) to fail closed when external clones are absent.
     """
@@ -359,8 +359,9 @@ def run_three_repo_lean4_tomography(require_live_repos: bool = False) -> dict[st
             "note": (
                 "External third-party Lean 4 repositories (tristanbuckmaster/navier-stokes@ad53419d, "
                 "tristanbuckmaster/fluid_lean@d0124689, openai/NavierStokesAndEuler@f9e8bc5b) are not "
-                "vendored in standalone math0; the 8,678-file AUDIT-052 forensics table in "
-                "REPORT_R4D_1_BUCKMASTER_FLUID_LEAN.md is an external record not recomputed in standalone mode."
+                "vendored in standalone math0; the AUDIT-052 forensics table in "
+                "REPORT_R4D_1_BUCKMASTER_FLUID_LEAN.md is an external record not recomputed in standalone "
+                "mode; the in-repo test suite and tamper matrix are the reproducible evidence."
             ),
             "total_lean_files_scanned": 0,
             "total_lean_lines_scanned": 0,
@@ -712,50 +713,49 @@ def verify_signed_tree_certificate(tree: dict[str, Any]) -> dict[str, Any]:
         E_mat = [[require_exact_rational(x, "E") for x in row] for row in nd_data["E"]]
         F_mat = [[require_exact_rational(x, "F") for x in row] for row in nd_data["F"]]
 
-        if not (is_symmetric(D_input) and is_symmetric(D_base) and is_symmetric(E_mat) and is_symmetric(F_mat)):
-            raise ValueError(f"Symmetry violated in node enclosure at {v}")
-        if any(w <= 0 for w in D_weight):
-            raise ValueError(f"weight_pos violated at {v}")
-        if any(E_mat[i][j] < 0 or F_mat[i][j] < 0 for i in range(dim) for j in range(dim)):
-            raise ValueError(f"Error matrix nonnegativity violated at {v}")
+        symmetry_ok = is_symmetric(D_input) and is_symmetric(D_base) and is_symmetric(E_mat) and is_symmetric(F_mat)
+        weight_ok = all(w > 0 for w in D_weight)
+        nonneg_ok = all(E_mat[i][j] >= 0 and F_mat[i][j] >= 0 for i in range(dim) for j in range(dim))
 
         # input_lower: nodeInput - D_input + E(|x|) >= 0
-        if not check_abs_quad_bound(mat_sub(node_inputs[v], D_input), E_mat):
-            raise ValueError(f"input_lower violated at node {v}")
+        input_lower_ok = check_abs_quad_bound(mat_sub(node_inputs[v], D_input), E_mat)
 
         # row_bound (weighted Gershgorin): w_i * sum_j (|R_{ij}| + E_{ij} + F_{ij}) / w_j <= radius_i
         neg_cols_v = [[require_exact_rational(x, "Fm") for x in c["vec"]] for c in columns if c["node"] == v]
         R_mat = slack_remainder(D_input, D_base, pivots_map[v], D_piv_val, pos_cols, neg_cols_v)
         max_row_ratio = Fraction(0)
-        for i in range(dim):
-            lhs = D_weight[i] * sum(
-                ((abs(R_mat[i][j]) + E_mat[i][j] + F_mat[i][j]) / D_weight[j] for j in range(dim)),
-                Fraction(0),
-            )
-            if lhs > D_radius[i]:
-                raise ValueError(f"row_bound violated at node {v}, row {i}: {lhs} > {D_radius[i]}")
-            if D_radius[i] > 0:
-                ratio = lhs / D_radius[i]
-                if ratio > max_row_ratio:
-                    max_row_ratio = ratio
+        row_bound_ok = weight_ok  # row_bound divides by D_weight, so it is only defined for positive weights
+        if weight_ok:
+            for i in range(dim):
+                lhs = D_weight[i] * sum(
+                    ((abs(R_mat[i][j]) + E_mat[i][j] + F_mat[i][j]) / D_weight[j] for j in range(dim)),
+                    Fraction(0),
+                )
+                if lhs > D_radius[i]:
+                    row_bound_ok = False
+                if D_radius[i] > 0:
+                    ratio = lhs / D_radius[i]
+                    if ratio > max_row_ratio:
+                        max_row_ratio = ratio
 
         # front_upper: (D_base - diag_{j not in piv}(radius)) - front(v) + F(|x|) >= 0
         non_piv = set(range(dim)) - pivots_map[v]
         D_base_shrunk = mat_sub(D_base, pivot_diagonal(dim, non_piv, D_radius))
-        if not check_abs_quad_bound(mat_sub(D_base_shrunk, fronts[v]), F_mat):
-            raise ValueError(f"front_upper violated at node {v}")
+        front_upper_ok = check_abs_quad_bound(mat_sub(D_base_shrunk, fronts[v]), F_mat)
 
         # slack_le: forall j in piv, slack(v, j) <= pivotValue(j) - radius(j)
-        for j in pivots_map[v]:
-            if slack_map[v][j] > D_piv_val[j] - D_radius[j]:
-                raise ValueError(f"slack_le violated at node {v}, j={j}")
+        slack_le_ok = all(slack_map[v][j] <= D_piv_val[j] - D_radius[j] for j in pivots_map[v])
+
+        node_ok = all((symmetry_ok, weight_ok, nonneg_ok, input_lower_ok, row_bound_ok, front_upper_ok, slack_le_ok))
+        if not node_ok:
+            raise ValueError(f"PassesRealNodeEnclosure violated at node {v}")
 
         node_diags[v] = {
             "pivots": sorted(pivots_map[v]),
             "pos_col_count": len(pos_cols),
             "neg_col_count": len(neg_cols_v),
             "max_gershgorin_ratio": frac_str(max_row_ratio),
-            "passes_node_enclosure": True,
+            "passes_node_enclosure": node_ok,
         }
 
     all_nodes_ok = len(node_diags) == len(nodes) and all(
@@ -1148,9 +1148,11 @@ def run_patch_weight_and_sperner_box_check() -> dict[str, Any]:
     for ix in range(p_grid + 1):
         for iy in range(p_grid + 1):
             l0, l1 = lab(ix, iy)
-            if (ix == 0 and l0) or (iy == 0 and l1) or (ix == p_grid and not l0) or (iy == p_grid and not l1):
-                boundary_ok = False
-                raise RuntimeError(f"Boundary h0/h1 violated at ({ix}, {iy})")
+            boundary_ok = boundary_ok and not (
+                (ix == 0 and l0) or (iy == 0 and l1) or (ix == p_grid and not l0) or (iy == p_grid and not l1)
+            )
+    if not boundary_ok:
+        raise RuntimeError("Boundary h0/h1 violated on the grid")
 
     # Enumerate all 2 * p_grid^2 Kuhn simplices in [0..p_grid]^2:
     # A 2D simplex (v0, v1, v2) is complete (FixedPointBox.lean:88) iff for each i in {0, 1}

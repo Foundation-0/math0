@@ -961,8 +961,9 @@ def verify_glyph_registry() -> dict[str, Any]:
         "unicode_ascii_lexer_bound": all_ok,
         "external_corpus_scan_not_recomputed_in_tree": True,
         "external_collision_scan_scope": (
-            "0/227,540 Lean 4 collision count is recorded from external AUDIT-051 scan; "
-            "scan script and third-party Lean 4 corpora are not vendored in math0."
+            "External Lean 4 corpus collision scan is an external AUDIT-051 record; the scan "
+            "script and third-party Lean 4 corpora are not vendored in math0, so it is not "
+            "recomputed in tree; the in-repo test suite and tamper matrix are the reproducible evidence."
         ),
         "glyphs": rows,
     }
