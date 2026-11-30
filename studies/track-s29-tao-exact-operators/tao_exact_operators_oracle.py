@@ -1185,7 +1185,7 @@ def _probe_open_seam_4slope_2page() -> dict[str, Any]:
         "four_slope_2page_rank3_glues_probed": len(glue_receipts),
         "four_slope_2page_best_achieved": best_achieved,
         "all_glues_tight_at_7_4": all_tight,
-        "beats_7_4_in_2page_rank3_cone": not all_tight,
+        "not_all_glues_tight": not all_tight,
         "per_glue_receipts": glue_receipts,
         "honest_novelty_grade": "N1",
     }
@@ -1346,16 +1346,19 @@ def is_primitive_antichain(nums: list[int]) -> bool:
 
 
 def verify_pillar2_von_mangoldt_chains() -> dict[str, Any]:
-    """Certify Pillar 2 (arXiv:2605.00301v1): generalized von Mangoldt kernel identity,
-    210 saturation vs. 180 leap slack, perfect & primitive-abundant antichains,
-    pure-Q Taylor log enclosures, Odd Banks-Martin monotonicity & (6.2) sub-invariance,
-    and the 2 in Q obstruction."""
+    """Certify Pillar 2 (arXiv:2605.00301v1): generalized von Mangoldt kernel consistency
+    check (definitional given Lambda_L(p^e) = L(p), so the loop only cross-checks
+    factorize_small), 210 saturation vs. 180 leap slack, perfect & primitive-abundant
+    antichains, pure-Q Taylor log enclosures, Odd Banks-Martin monotonicity & (6.2)
+    sub-invariance, and the 2 in Q obstruction."""
     l_unif = {p: Fraction(1, 1) for p in (2, 3, 5, 7)}
     l_dec = RATIONAL_LOG_APPROX
 
-    # 2a. Verify sum_{q | n} Lambda_L(q) == L(n) across ALL {2,3,5,7}-smooth 2 <= n <= 120
+    # 2a. Consistency check (definitional): sum_{q | n} Lambda_L(q) == L(n) holds by
+    # construction since Lambda_L(p^e) = L(p) once per prime power; this loop only
+    # cross-checks factorize_small across ALL {2,3,5,7}-smooth 2 <= n <= 120
     smooth_nums: list[int] = []
-    kernel_id_ok = True
+    kernel_consistency_ok = True
     for n in range(2, 121):
         fac = factorize_small(n)
         if all(p in (2, 3, 5, 7) for p in fac):
@@ -1370,7 +1373,7 @@ def verify_pillar2_von_mangoldt_chains() -> dict[str, Any]:
                             p_only = next(iter(df))
                             lam_sum += l_map[p_only]
                 if lam_sum != l_n:
-                    kernel_id_ok = False
+                    kernel_consistency_ok = False
 
     # 2b. Squarefree 210 saturation == 1 vs. 180 prime-power leap slack < 1 (Omega = 2)
     divs_210 = [d for d in range(2, 211) if 210 % d == 0]
@@ -1441,7 +1444,7 @@ def verify_pillar2_von_mangoldt_chains() -> dict[str, Any]:
     all_verified = all(
         (
             len(smooth_nums) == 49,
-            kernel_id_ok,
+            kernel_consistency_ok,
             len(a210_om2) == 6,
             len(a180_om2) == 5,
             h210_unif == Fraction(1, 1),
@@ -1464,7 +1467,7 @@ def verify_pillar2_von_mangoldt_chains() -> dict[str, Any]:
     return {
         "all_verified": all_verified,
         "smooth_2_to_120_count": len(smooth_nums),
-        "von_mangoldt_kernel_identity_ok": kernel_id_ok,
+        "von_mangoldt_kernel_factorize_consistency_ok": kernel_consistency_ok,
         "hit_210_omega2_uniform": format_fraction(h210_unif),
         "hit_210_omega2_log_approx": format_fraction(h210_dec),
         "hit_180_omega2_uniform": format_fraction(h180_unif),
@@ -1966,7 +1969,9 @@ def verify_dptz_rational_matrix(u_vec: tuple[int, ...], eigenvalues: tuple[int, 
 
 
 def verify_magma_laws(table: list[list[int]]) -> dict[str, Any]:
-    """Exhaustively evaluate canonical ETP magma laws on a finite Cayley table."""
+    """Exhaustively evaluate canonical ETP magma laws on a finite Cayley table
+    (E168 central groupoid x = (y*x)*(x*z), associativity, commutativity,
+    idempotence, mediality)."""
     require_ok(type(table) is list and len(table) >= 1, "INVALID_CAYLEY", "table must be non-empty list")
     m = len(table)
     for row in table:
@@ -1974,7 +1979,8 @@ def verify_magma_laws(table: list[list[int]]) -> dict[str, Any]:
         for v in row:
             require_exact_int(v, "cayley_entry", lo=0, hi=m - 1)
 
-    def _find_witness_law1689() -> list[int] | None:
+    def _find_witness_law_e168() -> list[int] | None:
+        # ETP E168 (central groupoid law): x == (y*x)*(x*z)
         for x in range(m):
             for y in range(m):
                 for z in range(m):
@@ -2012,15 +2018,15 @@ def verify_magma_laws(table: list[list[int]]) -> dict[str, Any]:
                             return [x, y, z, w]
         return None
 
-    w1689 = _find_witness_law1689()
+    w_e168 = _find_witness_law_e168()
     w_assoc = _find_witness_assoc()
     w_comm = _find_witness_comm()
     w_idem = _find_witness_idem()
     w_med = _find_witness_medial()
     return {
         "order": m,
-        "law1689_central_groupoid": w1689 is None,
-        "law1689_refutation": w1689,
+        "law_e168_central_groupoid": w_e168 is None,
+        "law_e168_refutation": w_e168,
         "associative": w_assoc is None,
         "associative_refutation": w_assoc,
         "commutative": w_comm is None,
@@ -2091,7 +2097,7 @@ def verify_pillar5_dyadic_ns_dptz_etp() -> dict[str, Any]:
             dptz_3["adjugate_schur_crosscheck_exact"],
             dptz_4["dptz_all_exact"],
             dptz_4["adjugate_schur_crosscheck_exact"],
-            etp_cg["law1689_central_groupoid"],
+            etp_cg["law_e168_central_groupoid"],
             not etp_cg["associative"],
             etp_lp["associative"],
             etp_lp["idempotent"],

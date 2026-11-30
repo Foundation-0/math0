@@ -104,7 +104,7 @@ class TrackS29Tests(unittest.TestCase):
         probe = p1["open_seam_probe_honest_status"]
         _check(probe["p0_primal_closed_sets_verified"] == 100 and probe["p0_primal_lower_bound"] == "7/4", "P1 P0 primal")
         _check(probe["four_slope_2page_rank3_glues_probed"] == 8 and probe["all_glues_tight_at_7_4"] is True, "P1 8 glues")
-        _check(probe["four_slope_2page_best_achieved"] == "7/4" and probe["beats_7_4_in_2page_rank3_cone"] is False, "P1 probe")
+        _check(probe["four_slope_2page_best_achieved"] == "7/4" and probe["not_all_glues_tight"] is False, "P1 probe")
         _check(len(probe["per_glue_receipts"]) == 8 and all(r["tight_at_7_4"] is True for r in probe["per_glue_receipts"]), "P1 receipts")
 
         # Pillar 2
@@ -149,7 +149,7 @@ class TrackS29Tests(unittest.TestCase):
         _check(p5["dptz_eigenvector_eigenvalue"]["matrix_3x3"]["eigenpair_minor_pairs_checked"] == 9, "P5 DPTZ 3x3")
         _check(p5["dptz_eigenvector_eigenvalue"]["matrix_4x4"]["eigenpair_minor_pairs_checked"] == 16, "P5 DPTZ 4x4")
         etp = p5["etp_magma_countermodels"]
-        _check(etp["central_groupoid_order4"]["law1689_central_groupoid"] is True and etp["central_groupoid_order4"]["associative"] is False, "P5 ETP CG")
+        _check(etp["central_groupoid_order4"]["law_e168_central_groupoid"] is True and etp["central_groupoid_order4"]["associative"] is False, "P5 ETP CG")
         _check(etp["left_projection_order3"]["associative"] is True and etp["left_projection_order3"]["commutative"] is False, "P5 ETP LP")
         _check(etp["affine_medial_order3"]["medial"] is True and etp["affine_medial_order3"]["associative"] is False, "P5 ETP AM")
 
@@ -688,7 +688,7 @@ class TrackS29Tests(unittest.TestCase):
             ("str_receipts", lambda d: d["pillar1_katz_tao_entropy"]["open_seam_probe_honest_status"].__setitem__("per_glue_receipts", "12345678")),
             ("garbage_receipts", lambda d: d["pillar1_katz_tao_entropy"]["open_seam_probe_honest_status"].__setitem__("per_glue_receipts", [0] * 8)),
             ("p2_beta_zero_denom", lambda d: d["pillar2_von_mangoldt_chains"]["odd_banks_martin_Q357"]["beta_weights"].__setitem__("3", "1/0")),
-            ("p2_kernel_false", lambda d: d["pillar2_von_mangoldt_chains"].__setitem__("von_mangoldt_kernel_identity_ok", False)),
+            ("p2_kernel_consistency_false", lambda d: d["pillar2_von_mangoldt_chains"].__setitem__("von_mangoldt_kernel_factorize_consistency_ok", False)),
             ("p3_pi9_zero_denom", lambda d: d["pillar3_syracuse_and_gilbreath"]["syracuse_3adic_mod9"]["stationary_pi_mod9"].__setitem__("1", "1/0")),
             ("p3_pi9_bad_sum", lambda d: d["pillar3_syracuse_and_gilbreath"]["syracuse_3adic_mod9"]["stationary_pi_mod9"].__setitem__("1", "0")),
             ("p3_m9_min_zero", lambda d: d["pillar3_syracuse_and_gilbreath"]["syracuse_3adic_mod9"].__setitem__("stationary_min", "0")),
@@ -745,8 +745,8 @@ class TrackS29Tests(unittest.TestCase):
         contradictions.append(("extra_top_key", c_inj))
         contradictions.append(("extra_nested_key", bad_xchk_extra_nested))
         c_beats = _pl_copy()
-        c_beats["pillar1_katz_tao_entropy"]["open_seam_probe_honest_status"]["beats_7_4_in_2page_rank3_cone"] = True
-        contradictions.append(("beats_7_4_contradiction", c_beats))
+        c_beats["pillar1_katz_tao_entropy"]["open_seam_probe_honest_status"]["not_all_glues_tight"] = True
+        contradictions.append(("not_all_glues_tight_contradiction", c_beats))
         c_rec0 = _pl_copy()
         c_rec0["pillar1_katz_tao_entropy"]["open_seam_probe_honest_status"]["per_glue_receipts"] = [0] * 8
         contradictions.append(("garbage_receipts", c_rec0))
@@ -755,9 +755,9 @@ class TrackS29Tests(unittest.TestCase):
         c_res["pillar1_katz_tao_entropy"]["katz_tao_11_6_certificate"]["cl_ring_equals_cl_Q"] = False
         contradictions.append(("p1_residual_false", c_res))
         c_p2 = _pl_copy()
-        c_p2["pillar2_von_mangoldt_chains"]["von_mangoldt_kernel_identity_ok"] = False
+        c_p2["pillar2_von_mangoldt_chains"]["von_mangoldt_kernel_factorize_consistency_ok"] = False
         c_p2["pillar2_von_mangoldt_chains"]["odd_banks_martin_Q357"]["subinvariance_eq62_max_upper_bound_le_1"] = False
-        contradictions.append(("p2_kernel_false", c_p2))
+        contradictions.append(("p2_kernel_consistency_false", c_p2))
         c_p3 = _pl_copy()
         c_p3["pillar3_syracuse_and_gilbreath"]["two_adic_parity_bijection_k1_to_8"] = False
         c_p3["pillar3_syracuse_and_gilbreath"]["syracuse_3adic_mod27"]["stationary_residual_zero"] = False
@@ -1043,7 +1043,7 @@ class TrackS29Tests(unittest.TestCase):
                 os.symlink(real_sub, real_sub / "local_sym")
                 os.environ["PWD"] = str(sym_dir / "nested")
                 _expect_err(lambda: audit.verify_certificate_file(Path("c.json")), "SYMLINK_ANCESTOR_FORBIDDEN", "symlink PWD")
-                os.environ["PWD"] = "/tmp/bad_\udcff_pwd"
+                os.environ["PWD"] = "/bad_\udcff_pwd"
                 _expect_err(lambda: audit.read_regular_bytes_capped(Path("c.json"), "spwd"), "INVALID_UTF8_SURROGATE", "surrogate PWD")
                 os.environ["PWD"] = "rel/" + str(sym_dir).lstrip("/")
                 _check(audit.read_regular_bytes_capped(Path(".") / "c.json", "relpwd") == cert_bytes, "relative PWD")
