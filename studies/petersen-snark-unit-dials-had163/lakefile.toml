@@ -1,0 +1,6 @@
+name = "PetersenAndDials"
+version = "0.1.0"
+defaultTargets = ["PetersenAndDials"]
+
+[[lean_lib]]
+name = "PetersenAndDials"

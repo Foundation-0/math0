@@ -1,0 +1,5 @@
+name = "UltrametricExactCompanion"
+defaultTargets = ["UltrametricExactCompanion"]
+
+[[lean_lib]]
+name = "UltrametricExactCompanion"
