@@ -474,9 +474,9 @@ _EXPECTED_S27_PAYLOAD: dict[str, Any] = {
         },
     },
     "pillar2_alien_bridge_stokes": {
-        "alien_leibniz_rule_exact": True,
+        "alien_leibniz_rule_polynomial_consistency_check": True,
         "all_verified": True,
-        "linear_euler_bridge_and_stokes_exact": True,
+        "linear_euler_bridge_stokes_binomial_consistency_check": True,
         "riccati_c1_exact_polynomial_control": True,
         "riccati_c_half": {
             "a0_first_8": ["1", "-1/2", "1/2", "-7/8", "19/8", "-143/16", "689/16", "-32299/128"],
@@ -494,7 +494,7 @@ _EXPECTED_S27_PAYLOAD: dict[str, Any] = {
             "richardson_R1_n30_6dp": "0.495277",
             "stokes_C_est_n30_6dp": "0.318310",
             "stokes_C_matches_inv_pi_within_1e5": True,
-            "stokes_automorphism_3sector_exact": True,
+            "stokes_automorphism_3sector_binomial_consistency_check": True,
         },
     },
     "pillar3_bernoulli_stirling_eisenstein": {
@@ -584,7 +584,9 @@ def _exact_json_tree_equal(actual: Any, expected: Any) -> bool:
 
 
 def secondary_audit_payload(payload: Any) -> None:
-    """Schema-safe fail-closed full-keyset & full-leaf secondary cross-check (bool/float/subclass-proof)."""
+    """Schema-safe fail-closed full-keyset & full-leaf secondary cross-check (bool/float/subclass-proof).
+    The frozen `_EXPECTED_S27_PAYLOAD` is a tamper pin on the bundled oracle's own output,
+    not an independent audit."""
     oracle.require_ok(type(payload) is dict, "ALGEBRAIC_CROSSCHECK_FAILED", "payload must be exact dict")
     _validate_json_tree(payload, "payload")
     oracle.require_ok(

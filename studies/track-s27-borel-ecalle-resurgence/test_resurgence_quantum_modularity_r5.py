@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Borel-Ecalle Resurgence & Zagier Quantum Modularity Verification Test Suite.
 
-Pure Python 3 stdlib, zero bare asserts, zero AST float literals.
+Pure Python 3 stdlib, zero bare asserts, zero AST float literals, zero runtime float
+arithmetic (negative controls use exact Fraction values and float JSON text only as
+fail-closed parse-rejection controls).
 Covers:
   - Test 1: Full 4-pillar exact Z/Q mathematical verification & certificate match
   - Test 2: Exported helper soundness, exact algebra & domain negative controls
@@ -123,10 +125,10 @@ class TrackS27Tests(unittest.TestCase):
 
         # Pillar 2
         p2 = pl["pillar2_alien_bridge_stokes"]
-        _check(p2["all_verified"] is True and p2["linear_euler_bridge_and_stokes_exact"] is True, "P2 Euler")
-        _check(p2["alien_leibniz_rule_exact"] is True and p2["riccati_c1_exact_polynomial_control"] is True, "P2 Leibniz/c1")
+        _check(p2["all_verified"] is True and p2["linear_euler_bridge_stokes_binomial_consistency_check"] is True, "P2 Euler consistency")
+        _check(p2["alien_leibniz_rule_polynomial_consistency_check"] is True and p2["riccati_c1_exact_polynomial_control"] is True, "P2 Leibniz consistency/c1")
         ric = p2["riccati_c_half"]
-        _check(ric["all_3_sector_ode_residuals_zero"] is True and ric["stokes_automorphism_3sector_exact"] is True, "P2 Riccati")
+        _check(ric["all_3_sector_ode_residuals_zero"] is True and ric["stokes_automorphism_3sector_binomial_consistency_check"] is True, "P2 Riccati")
         _check(ric["a0_first_8"][:4] == ["1", "-1/2", "1/2", "-7/8"] and ric["psi1_first_6"][:3] == ["1", "-1/2", "3/8"], "P2 coeffs")
         _check(ric["monotone_convergence_verified"] is True and ric["stokes_C_matches_inv_pi_within_1e5"] is True, "P2 large-order")
 
@@ -306,7 +308,7 @@ class TrackS27Tests(unittest.TestCase):
             (lambda p: p["pillar1_borel_euler"].__setitem__("euler_order_N", _IntSub(20)), "INVALID_JSON_VALUE", "IntSub order"),
             (lambda p: p.__setitem__("pillar1_borel_euler", _DictSub(p["pillar1_borel_euler"])), "INVALID_JSON_VALUE", "DictSub p1"),
             (lambda p: p["pillar4_zagier_quantum_modularity"].__setitem__("fishburn_A022493_0_to_10", _ListSub(p["pillar4_zagier_quantum_modularity"]["fishburn_A022493_0_to_10"])), "INVALID_JSON_VALUE", "ListSub fish"),
-            (lambda p: p["pillar1_borel_euler"].__setitem__("borel_pole_location", 3 / 2), "INVALID_JSON_VALUE", "float pole"),
+            (lambda p: p["pillar1_borel_euler"].__setitem__("borel_pole_location", Fraction(3, 2)), "INVALID_JSON_VALUE", "Fraction pole"),
             (lambda p: p["pillar4_zagier_quantum_modularity"].__setitem__("fishburn_A022493_0_to_10", tuple(p["pillar4_zagier_quantum_modularity"]["fishburn_A022493_0_to_10"])), "INVALID_JSON_VALUE", "tuple fish"),
             (lambda p: p["pillar4_zagier_quantum_modularity"].__setitem__("fishburn_A022493_0_to_10", [1]), "ALGEBRAIC_CROSSCHECK_FAILED", "short fish"),
             (lambda p: p["pillar4_zagier_quantum_modularity"]["fishburn_A022493_0_to_10"].__setitem__(8, 0), "ALGEBRAIC_CROSSCHECK_FAILED", "bad fish[8]"),
@@ -343,8 +345,8 @@ class TrackS27Tests(unittest.TestCase):
         _expect_err(lambda: audit.parse_strict_json_text('{"k":"' + ("a" * audit.MAX_JSON_BYTES) + '"}', "over_1mb"), "JSON_TOO_LARGE", ">1 MiB default")
         _expect_err(lambda: audit._validate_json_tree({1: "x"}, "k"), "INVALID_JSON_KEY", "int key")
         _expect_err(lambda: audit._validate_json_tree({"n": 1 << oracle.MAX_INT_BITS}, "b"), "INT_BIT_LIMIT", "3323-bit int")
-        _expect_err(lambda: audit._validate_json_tree({"f": 3 / 2}, "f"), "INVALID_JSON_VALUE", "float in tree")
-        _expect_err(lambda: audit.canonical_json_bytes({"f": 3 / 2}), "INVALID_JSON_VALUE", "float canonical")
+        _expect_err(lambda: audit._validate_json_tree({"f": Fraction(3, 2)}, "f"), "INVALID_JSON_VALUE", "Fraction in tree")
+        _expect_err(lambda: audit.canonical_json_bytes({"f": Fraction(3, 2)}), "INVALID_JSON_VALUE", "Fraction canonical")
         _expect_err(lambda: audit.canonical_json_bytes({"n": 10**4300}), "INT_BIT_LIMIT", "10**4300 canonical")
         cyc: dict[str, Any] = {}
         cyc["self"] = cyc
