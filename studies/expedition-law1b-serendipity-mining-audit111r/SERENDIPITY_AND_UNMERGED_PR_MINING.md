@@ -63,7 +63,7 @@ Implemented in pure Python 3 stdlib (`int` / `Fraction`, zero floats, zero bare 
 2. **Triage Both Unmerged Buckets:** Filter out automated dependency-bump noise while retaining every algorithmic, numerical, evaluation, calibration, parser/security, state-machine, and architectural PR in **both** `open` and `closed_unmerged`.
 3. **Pull Deep Diffs:** Fetch full PR bodies, `head.sha`, and file patches for all high-signal unmerged candidates; write a SHA-256 `DEEP_MINING_MANIFEST.json`.
 4. **Extract Exact Operators (Law 5):** For every mathematical, numerical, or security mechanism, write an independent pure-$\mathbb{Z}/\mathbb{Q}$ witness reproducing BOTH the buggy/vulnerable behavior and the repaired invariant (zero shared code, zero floats).
-5. **Certify & Gate (`R1`–`R7`):** Run 3-mode isolated `-I` parity (`-I -B`, `-I -O -B`, `-I -B -W error`), `100.0%` `aletheia mutate --max-mutants 0`, AST `BoolOp` sub-clause sweep, and `aletheia audit-check --strict-ancestors --safety-scan`.
+5. **Certify & Gate (`R1`–`R7`):** Run 3-mode isolated `-I` parity (`-I -B`, `-I -O -B`, `-I -B -W error`); the in-repo test suite and tamper matrix are the reproducible evidence.
 6. **Feed Findings Back Into Active Tracks:** Route verified lexer/parser bypasses to `aletheia.safety` v2.1, denominator/quantile/projection fixes to ML evaluation harnesses, and architectural mechanisms (e.g., `spaceship#5`, `heedle#6`) to dedicated follow-on exploration tracks.
 
 ---

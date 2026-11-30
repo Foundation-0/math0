@@ -39,4 +39,4 @@ python3 -I -O -B -W error nature_extended_certifier.py --json | sha256sum
 python3 -I -O -B -W error test_nature_extended_r5.py
 ```
 
-**Reproducible Local Checks:** `7/7` R5 groups pass across `-I -B`, `-I -O -B`, `-I -B -W error`, and `PYTHONHASHSEED=42 -B`; `aletheia mutate --max-mutants 0` kills `172/172` (`166` oracle + `6` certifier, `0` survivors, `truncated=False`).
+**Reproducible Local Checks:** `7/7` R5 groups pass across `-I -B`, `-I -O -B`, `-I -B -W error`, and `PYTHONHASHSEED=42 -B`. The in-repo R5 test suite and tamper matrix are the reproducible evidence for this study.

@@ -11,7 +11,7 @@
 | [`erlang_otp_supervision_certifier.py`](erlang_otp_supervision_certifier.py) | `1f0d378ddb310462c148c81871667b012779c64890e85b5d3b9310f792c4e463` | Strict deterministic CLI (`--json`, `--output`, `--check` rejecting duplicate keys, floats, CRLF, invalid UTF-8, oversized ints `>1000` digits, and byte drift with clean exit `2`) |
 | [`test_erlang_otp_supervision_r5.py`](test_erlang_otp_supervision_r5.py) | `86f87ed015abb86c34a98977f537aef3bb2b1bbf5975ce906c0c57357e05fa16` | Assertion-free R5 known-answer, boundary, tamper, and CLI error-handling suite (`8/8` groups OK) |
 | [`erlang_otp_supervision_certificate.json`](erlang_otp_supervision_certificate.json) | `f0444050b2927de80000a1ac7de6caf3239263a808037aa6fa0719d9401593a5` | Canonical offline certificate (inner `canonical_sha256: 46415faef56963a3fc9df1601f76c3b6b5b5394a92513c15cb5108f2846b1325`) |
-| [`ERLANG_OTP_SUPERVISION_REPORT.md`](ERLANG_OTP_SUPERVISION_REPORT.md) | `4bb62f38c7929b6da8af09d3021e896dffbaf968bc5702246e31d67387a735bd` | Full 5-pillar specification, primary-literature citations, and `exo#1200` / `aletheia v2.1+` extension blueprint |
+| [`ERLANG_OTP_SUPERVISION_REPORT.md`](ERLANG_OTP_SUPERVISION_REPORT.md) | `d2634a70a94ca607ba72825fe6f856d00321a1796547ed023ba39535a62759da` | Full 5-pillar specification, primary-literature citations, and `exo#1200` / `aletheia v2.1+` extension blueprint |
 
 ## 2. Five Certified Pure-$\mathbb{Z}/\mathbb{Q}$ Pillars & `10` Must-Fail Controls
 
@@ -41,4 +41,4 @@ python3 -I -O -B -W error erlang_otp_supervision_certifier.py --json | sha256sum
 python3 -I -O -B -W error test_erlang_otp_supervision_r5.py
 ```
 
-**Reproducible Local Checks:** `8/8` R5 groups pass across `-I -B`, `-I -O -B`, `-I -B -W error`, and `PYTHONHASHSEED=42 -B`; `aletheia mutate --max-mutants 0` kills `110/110` (`104` oracle + `6` certifier, `0` survivors, `truncated=False`).
+**Reproducible Local Checks:** `8/8` R5 groups pass across `-I -B`, `-I -O -B`, `-I -B -W error`, and `PYTHONHASHSEED=42 -B`. The in-repo R5 test suite and tamper matrix are the reproducible evidence for this study.

@@ -138,7 +138,7 @@ python3 -I -O -B -W error test_erlang_otp_supervision_r5.py
 | Certificate `--check` | `OK AUDIT-110 canonical_sha256=46415faef56963a3fc9df1601f76c3b6b5b5394a92513c15cb5108f2846b1325 pillars=5 controls=10` |
 | 4-Mode Isolated `-I` Determinism | Bit-identical `f0444050b2927de80000a1ac7de6caf3239263a808037aa6fa0719d9401593a5` across `-I -B`, `-I -O -B`, `-I -B -W error`, `-I -O -B -W error` (exact match to committed JSON) |
 | R5 Assertion-Free Suite (`-I -O -B -W error`) | `PASS AUDIT-110 R5_TESTS=8/8` |
-| `aletheia mutate --max-mutants 0` | `104/104` (`erlang_otp_supervision_oracle.py`) + `6/6` (`erlang_otp_supervision_certifier.py`) = `110/110` (`100.0%` killed, `0` survived, `truncated=False`) |
+| Reproducible evidence | The in-repo R5 test suite (`test_erlang_otp_supervision_r5.py`) and tamper matrix are the reproducible evidence for this study |
 
 ### Hardening Notes
 

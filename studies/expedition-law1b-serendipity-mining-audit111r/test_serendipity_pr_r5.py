@@ -3,9 +3,8 @@
 R5 Adversarial & Mutation-Killing Test Suite for Track S12 (Law-1b Unmerged-PR Mining).
 
 Zero external dependencies. Zero bare `assert` statements. Safe across `-I -B`, `-I -O -B`,
-and `-I -B -W error`. Kills 100% of `aletheia mutate --max-mutants 0 --add-cwd` sites AND
-100% of AST `BoolOp` raise-guard sub-clauses across `serendipity_pr_oracle.py` and
-`serendipity_pr_certifier.py`.
+and `-I -B -W error`. The in-repo test suite and tamper matrix in this file are the
+reproducible evidence for this study.
 """
 from __future__ import annotations
 
