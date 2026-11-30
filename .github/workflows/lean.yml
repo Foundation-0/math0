@@ -11,6 +11,10 @@ concurrency:
   group: lean-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# The jobs only read the repository.
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build and audit every result

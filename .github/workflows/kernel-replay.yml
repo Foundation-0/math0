@@ -18,6 +18,10 @@ concurrency:
   group: kernel-replay-${{ github.ref }}
   cancel-in-progress: false
 
+# The jobs only read the repository.
+permissions:
+  contents: read
+
 jobs:
   leanchecker:
     name: leanchecker (shard ${{ matrix.shard }} of 4)
