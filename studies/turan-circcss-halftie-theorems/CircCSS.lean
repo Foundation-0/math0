@@ -103,7 +103,7 @@ def nb : Nat → Nat → Int := fun i j => if i = 1 ∧ j = 0 then 1 else 0
 
 theorem noncommuting_pair_odd_entry : cssProd 2 na nb 0 0 % 2 = 1 := by decide
 
-/-! ### Genuine circulant commutation (no assumed conclusion; closes the T4c1 gap)
+/-! ### Genuine circulant commutation (no assumed conclusion)
 
 Circulant with Int-periodic symbol `a` (period n): `circ a i j = a (j - i)`.
 We prove `(circ a)(circ b) = (circ b)(circ a)` for ALL periodic symbols by the

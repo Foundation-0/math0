@@ -3,7 +3,13 @@ name: Turan CircCSS HalfTie Exact CI
 on:
   push:
     branches: [main]
+    paths:
+      - "studies/turan-circcss-halftie-theorems/**"
+      - ".github/workflows/turan-circcss-halftie-ci.yml"
   pull_request:
+    paths:
+      - "studies/turan-circcss-halftie-theorems/**"
+      - ".github/workflows/turan-circcss-halftie-ci.yml"
   workflow_dispatch:
 
 permissions:

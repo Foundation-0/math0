@@ -73,6 +73,29 @@ def hasse_ap(p: int) -> int:
     return ap
 
 
+def _paley_eigen_cert(A: list, p: int) -> tuple:
+    """Exact-integer eigenvalue certificate for a Paley adjacency matrix.
+
+    Checks symmetry, k-regularity, and the entrywise identity
+    (2A+I)^2 = p*I + (p-1)*J. Since J annihilates 1^perp, this certifies that
+    every nontrivial eigenvalue theta of A satisfies theta^2 + theta - (p-1)/4 = 0
+    (discriminant 1 + 4*mu = p), i.e. theta = (-1 +/- sqrt(p))/2.
+    """
+    n = len(A)
+    k = (p - 1) // 2
+    symmetric = all(A[i][j] == A[j][i] for i in range(n) for j in range(n))
+    regular = all(sum(row) == k for row in A)
+    B = [[2 * A[i][j] + (1 if i == j else 0) for j in range(n)] for i in range(n)]
+    eigen_quadratic = True
+    for i in range(n):
+        for j in range(n):
+            acc = 0
+            for m in range(n):
+                acc += B[i][m] * B[m][j]
+            eigen_quadratic = eigen_quadratic and acc == (p if i == j else 0) + (p - 1)
+    return symmetric and regular, eigen_quadratic
+
+
 def paley_report(p: int) -> dict:
     if p < 5 or p % 4 != 1 or any(p % d == 0 for d in range(2, p)):
         raise ExactMathFail("NOT_PALEY_MODULUS", str(p))
@@ -82,15 +105,17 @@ def paley_report(p: int) -> dict:
     mu = (p - 1) // 4
     A2 = [[sum(A[i][m] * A[m][j] for m in range(p)) for j in range(p)] for i in range(p)]
     srg = all(A2[i][j] + A[i][j] - (mu if i == j else 0) == mu for i in range(p) for j in range(p))
-    v = [1, -1] + [0] * (p - 2)
-    Av = [sum(A[i][j] * v[j] for j in range(p)) for i in range(p)]
-    rayleigh_ok = sum(x * x for x in Av) <= 4 * (k - 1) * sum(x * x for x in v)
+    symmetric_regular, eigen_quadratic = _paley_eigen_cert(A, p)
+    # Ramanujan bound |theta| <= 2*sqrt(k-1) for theta = (-1 +/- sqrt(p))/2:
+    # (1+sqrt(p))/2 <= 2*sqrt(k-1) <=> (1+sqrt(p))^2 <= 16*(k-1)
+    # <=> 2*sqrt(p) <= gap <=> gap >= 0 and 4*p <= gap*gap (exact integers).
     gap = 16 * (k - 1) - p - 1
     return {
         "k": k,
         "srg_identity": srg,
-        "rayleigh_ok": rayleigh_ok,
-        "ramanujan": srg and rayleigh_ok and gap >= 0 and 4 * p <= gap * gap,
+        "symmetric_regular": symmetric_regular,
+        "eigen_quadratic_identity": eigen_quadratic,
+        "ramanujan": srg and symmetric_regular and eigen_quadratic and gap >= 0 and 4 * p <= gap * gap,
     }
 
 
@@ -182,8 +207,10 @@ def rhu(q: int, x: int) -> int:
 
 
 def half_tie_scan(q: int) -> dict:
-    if q % 2 == 0 or q < 3:
+    if q % 2 == 0:
         raise ExactMathFail("EVEN_MODULUS", str(q))
+    if q < 3:
+        raise ExactMathFail("BAD_MODULUS", str(q))
     witnesses = [x for x in range(q) if naive(q, x) != plus(q, x)]
     return {
         "witnesses": witnesses,
@@ -252,17 +279,23 @@ def _paley_oracle(p: int) -> dict:
     for d in range(1, p):
         common = sum(1 for s in qr if (s - d) % p in qrs)
         ok = ok and common == (lam if d in qrs else mu)
-    av_sq = 0
-    for i in range(p):
-        diff = (1 if (-i) % p in qrs else 0) - (1 if (1 - i) % p in qrs else 0)
-        av_sq += diff * diff
-    rayleigh_ok = av_sq <= 8 * (k - 1)
+    A = [[1 if i != j and _legendre(j - i, p) == 1 else 0 for j in range(p)] for i in range(p)]
+    symmetric = all(A[i][j] == A[j][i] for i in range(p) for j in range(p))
+    regular = all(sum(row) == k for row in A)
+    B = [[2 * A[i][j] + (1 if i == j else 0) for j in range(p)] for i in range(p)]
+    BT = [[B[m][j] for m in range(p)] for j in range(p)]
+    eig_ok = all(
+        sum(x * y for x, y in zip(B[i], BT[j])) == (p if i == j else 0) + (p - 1)
+        for i in range(p)
+        for j in range(p)
+    )
     rhs = 16 * (k - 1) - p - 1
     return {
         "k": len(qr),
         "srg_identity": ok and len(qr) == k,
-        "rayleigh_ok": rayleigh_ok,
-        "ramanujan": ok and rayleigh_ok and rhs >= 0 and 4 * p <= rhs * rhs,
+        "symmetric_regular": symmetric and regular,
+        "eigen_quadratic_identity": eig_ok,
+        "ramanujan": ok and len(qr) == k and symmetric and regular and eig_ok and rhs >= 0 and 4 * p <= rhs * rhs,
     }
 
 
@@ -320,8 +353,10 @@ def _bb144_oracle() -> dict:
 
 
 def _half_tie_oracle(q: int) -> dict:
-    if q % 2 == 0 or q < 3:
+    if q % 2 == 0:
         raise ExactMathFail("EVEN_MODULUS", str(q))
+    if q < 3:
+        raise ExactMathFail("BAD_MODULUS", str(q))
     wit = sorted(x for x in {(q - 1) >> 2, (3 * q - 1) >> 2} if 4 * x + 1 in (q, 3 * q) and x < q)
 
     def rnd(x: int) -> int:

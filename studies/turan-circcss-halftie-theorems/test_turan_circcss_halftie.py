@@ -35,8 +35,25 @@ class TestTuranCircCSSHalfTie(unittest.TestCase):
         self.assertTrue(t["ceiling_ok"])
         self.assertEqual(v.hasse_ap(13), -4)
         v.require_ramanujan(1, 2)
-        p13 = v.paley_report(13)
-        self.assertTrue(p13["ramanujan"])
+        for p in v.PALEY_PRIMES:
+            rep = v.paley_report(p)
+            self.assertTrue(rep["srg_identity"])
+            self.assertTrue(rep["symmetric_regular"])
+            self.assertTrue(rep["eigen_quadratic_identity"])
+            self.assertTrue(rep["ramanujan"])
+            self.assertTrue(v.strict_json_eq(rep, v._paley_oracle(p)))
+
+    def test_refuses_corrupted_paley_eigen_certificate(self) -> None:
+        p = 13
+        qr = {(x * x) % p for x in range(1, p)}
+        A = [[1 if (j - i) % p in qr else 0 for j in range(p)] for i in range(p)]
+        sym_reg, eig = v._paley_eigen_cert(A, p)
+        self.assertTrue(sym_reg)
+        self.assertTrue(eig)
+        A[0][1] ^= 1
+        sym_reg_bad, eig_bad = v._paley_eigen_cert(A, p)
+        self.assertFalse(sym_reg_bad)
+        self.assertFalse(eig_bad)
 
     def test_bb144_css_and_halftie_3329(self) -> None:
         bb = v.bb144_report()
@@ -69,11 +86,15 @@ class TestTuranCircCSSHalfTie(unittest.TestCase):
         HX[0][0] ^= 1
         self._expect_fail("CSS_COMMUTATION_FAIL", v.require_css, HX, HZ)
 
-    def test_refuses_shifted_halftie_witness_and_even_modulus(self) -> None:
+    def test_refuses_shifted_halftie_witness_and_bad_modulus(self) -> None:
         self._expect_fail("NOT_HALF_TIE_WITNESS", v.require_half_tie_witness, 3329, 831)
         self._expect_fail("NOT_HALF_TIE_WITNESS", v.require_half_tie_witness, 3329, 833)
         self._expect_fail("EVEN_MODULUS", v.half_tie_scan, 3328)
         self._expect_fail("EVEN_MODULUS", v._half_tie_oracle, 3328)
+        self._expect_fail("BAD_MODULUS", v.half_tie_scan, 1)
+        self._expect_fail("BAD_MODULUS", v._half_tie_oracle, 1)
+        self._expect_fail("BAD_MODULUS", v.half_tie_scan, -1)
+        self._expect_fail("BAD_MODULUS", v._half_tie_oracle, -1)
 
     def test_strict_json_eq_rejects_bool_int_confusion(self) -> None:
         self.assertFalse(v.strict_json_eq({"a": True}, {"a": 1}))
