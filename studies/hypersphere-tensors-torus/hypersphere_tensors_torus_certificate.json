@@ -1,0 +1,133 @@
+{
+  "payload": {
+    "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
+    "gate_verification_scope": {
+      "external_cli_gates_required": [
+        "3x_python3_I_bit_identical_check",
+        "direct_lean_kernel_and_leanchecker_fresh",
+        "ci_hygiene_and_ast_audit"
+      ],
+      "in_script_checks": [
+        "spec_md_sha256_and_strict_schema",
+        "python_ast_and_home_hygiene",
+        "pure_q_pillar1_beyond_2d_tensors",
+        "pure_q_pillar2_hopf_cayley_and_wavegrid_cpu",
+        "pure_q_pillar3_klein_v4_codon_torus",
+        "pure_q_pillar4_biruni_stereographic",
+        "r5_20_must_fail_controls",
+        "lean_static_ast_cross_bind_and_axiom_audit"
+      ],
+      "live_lean_executed": true
+    },
+    "lean_audit": {
+      "audit_log_sha256": "dbef1b4244b234e88ffea8db3e0d20c80c84e835e7cd5feba2f2ecacfe4411f7",
+      "constants_bound": 32,
+      "lean_sha256": "f28ce140a0dd3bb86ab8f765579b9720257ed7f266b9d5a082548d860cc72bae",
+      "module": "HypersphereTensorsTorus",
+      "theorem_count": 22,
+      "verify_sha256": "2b14c25c916a1b1e6d876f131b318b1b3c0f767652f6622de9259d21985b76f9"
+    },
+    "lean_live": {
+      "lake_build_rc": 0,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "leanchecker_rc": 0,
+      "verified_theorems": 22,
+      "verify_axioms_rc": 0
+    },
+    "lean_verification_mode": "live_lean_verified",
+    "overall_pass": true,
+    "pillar1": {
+      "a8_cubed_det": 1,
+      "a8_cubed_glue_order": 27,
+      "a8_cubed_roots": 216,
+      "cl30_quat_iso_verified": true,
+      "leech_kissing": 196560,
+      "leech_norm2_roots": 0,
+      "monarch2_compression_ratio_q": "1/8",
+      "octonion_nonassoc_2e7_verified": true,
+      "octonion_scan_1247_verified": true,
+      "su2_so3_double_cover_verified": true,
+      "tt_rank2_kronecker_sum_verified": true
+    },
+    "pillar2": {
+      "cayley_10k_drift_q": "0",
+      "euler_1step_factor_q": "5/4",
+      "fp32_10k_norm2_drift_q": "143215904337/281474976710656",
+      "wavegrid": {
+        "active_pixel_count_total": 373,
+        "duty_cycle_q": "373/8192",
+        "grid_n": 16,
+        "isotropy_gain_q": "2",
+        "spatial_energy0_q": "1/4",
+        "spatial_max_energy_drift_q": "0",
+        "spatial_max_lap_sum_q": "0",
+        "spectral_parseval0_q": "64",
+        "spectral_parseval_drift_q": "0",
+        "steps": 32
+      }
+    },
+    "pillar3": {
+      "isotropy_ceiling_q": "447/512",
+      "palindromic_quantum_q": "1/32",
+      "pi_env_idempotent_verified": true,
+      "pi_env_v4_commutation_verified": true,
+      "statistical_quarantined": true,
+      "u_debias_diag_removed": 896,
+      "wobble_norm_q": "705/256"
+    },
+    "pillar4": {
+      "biruni_manifest_sha256": "aa2fb25ebeef0e869d69d23d0047f1057945547138d06f7038c92f1778d1ea4f",
+      "biruni_text_id": "biruni_asturlab",
+      "biruni_tokens": 15907,
+      "pell_pairs_checked": 5,
+      "pole_duality_verified": true
+    },
+    "python_hygiene": {
+      "assert_nodes": 0,
+      "banned_imports": [],
+      "complex_nodes": 0,
+      "div_nodes": 0,
+      "float_nodes": 0,
+      "pow_nodes": 0,
+      "script_sha256": "1fe7e1a713d659679716118fd57d5fac8b92288b6ad223aad2aa2f09481ae401"
+    },
+    "r5_killed_count": 20,
+    "r5_killed_names": [
+      "r5_01_broken_monarch_dense_permutation",
+      "r5_02_tt_rank1_overcompression",
+      "r5_03_quaternion_commutative_flip",
+      "r5_04_so3_sign_flip",
+      "r5_05_octonion_fano_orientation_flip",
+      "r5_06_octonion_associative_assumption",
+      "r5_07_niemeier_cartan_det_mismatch",
+      "r5_08_clifford_torus_imbalanced_radii",
+      "r5_09_hopf_broken_phase_sign",
+      "r5_10_cayley_antipodal_and_obtuse",
+      "r5_11_euler_non_isometric_step",
+      "r5_12_fp32_rot2_norm_drift",
+      "r5_13_wavegrid_open_boundary_leak",
+      "r5_14_wavegrid_euler_blowup_and_inverted_metric",
+      "r5_15_klein_v4_missing_sector_or_broken_mir",
+      "r5_16_klein_isotropy_overclaim_and_pal_leak",
+      "r5_17_klein_wobble_unbalanced_or_biased_u",
+      "r5_18_klein_statistical_quarantine_breach",
+      "r5_19_biruni_flat_diagonal_2_to_1",
+      "r5_20_lean_forbidden_axiom_and_sorry_rejection"
+    ],
+    "schema": "math0.hypersphere_tensors_torus.v1",
+    "spec_md_sha256": "658035e28d0db59cf423a875494bc304a44d2ae9f5c61d19de4f145caa2408b9",
+    "spec_notes_reconciled": {
+      "biruni_pole_convention": "North-pole r^2=(1+z)/(1-z) (stereoInvProj, Lean Thm 14) and Al-Biruni south-pole r^2=(1-z)/(1+z) (asturlabSpherePt, Lean Thm 20) satisfy z_S = -z_N; both poles are verified exact duals.",
+      "octonion_scan_parenthesization": "Theorem 6 and verify_octonions_and_scan prove both ((e_1 e_2) e_4) e_7 = -1 != +1 = (e_1(e_2 e_4))e_7 and (e_1 e_2)(e_4 e_7) = -1, plus non-associative [1,2,4,6] scan obstruction.",
+      "wavegrid_spatial_vs_spectral": "Spatial wave-grid uses cyclic (Z/16)^2 5-point Verlet leapfrog (0 energy drift), whereas spectral comparator uses (Z/2)^8 Walsh-Hadamard H_16 diagonalizing the 8-cube XOR Laplacian with Cayley 2x2 mode phases (0 Parseval drift)."
+    },
+    "study": "hypersphere-tensors-torus",
+    "verification_gates": {
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true
+    }
+  },
+  "payload_sha256": "98af5615f8d332d0742e0ec026c7056c1eaf192100334293abd580461e2ebda3"
+}
