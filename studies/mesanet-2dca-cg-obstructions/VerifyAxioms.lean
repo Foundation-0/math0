@@ -1,0 +1,27 @@
+import MesaNetAnd2DCA
+
+-- Pillar 1: MesaNet SPD, Conjugate Gradient & fla-org Bug Witnesses (10 theorems)
+#print axioms MesaNetAnd2DCA.mesanet_outer_product_psd_universal
+#print axioms MesaNetAnd2DCA.mesanet_recurrence_preserves_spd_universal
+#print axioms MesaNetAnd2DCA.mesanet_spd_unique_solution_and_energy_min_universal
+#print axioms MesaNetAnd2DCA.mesanet_kappa_spectral_floor_bound_universal
+#print axioms MesaNetAnd2DCA.mesanet_cg_step_energy_descent_and_orthogonality_universal
+#print axioms MesaNetAnd2DCA.mesanet_cg_krylov_inductive_orthogonality_universal
+#print axioms MesaNetAnd2DCA.orthogonal_nonzero_dim_termination_universal
+#print axioms MesaNetAnd2DCA.fla_bug1_fixed_truncation_residual_floor_witness
+#print axioms MesaNetAnd2DCA.fla_bug2_bf16_spd_drift_and_cholesky_guard_witness
+#print axioms MesaNetAnd2DCA.fla_bug3_nocap_singular_and_screaming_bgamma_bound
+
+-- Pillar 2: 2-DCA Eckart-Young Rank Obstructions, GRN Thms 4.1-4.3 & Lemma C.1 (6 theorems)
+#print axioms MesaNetAnd2DCA.dca_orthogonal_frobenius_invariance_and_bessel_universal
+#print axioms MesaNetAnd2DCA.dca_eckart_young_diagonal_lower_bound_universal
+#print axioms MesaNetAnd2DCA.dca_eckart_young_rank_collapse_and_exact_regime
+#print axioms MesaNetAnd2DCA.dca_grn_excess_risk_compensation_universal
+#print axioms MesaNetAnd2DCA.dca_lemma_c1_iso_parameter_rank_bounds_universal
+#print axioms MesaNetAnd2DCA.dca_theorem_4_3_and_prop_4_4_tradeoff_universal
+
+-- Pillar 3: Algebraic & Precision Bridges (CUES/Cochain, HoloSphere S_fast, BF16/U8U8 Freivalds, Weft/Al-Kashi) (4 theorems)
+#print axioms MesaNetAnd2DCA.bridge_cues_cochain_whitened_gram_equivalence_universal
+#print axioms MesaNetAnd2DCA.bridge_holosphere_sfast_vs_mesanet_exact_separation
+#print axioms MesaNetAnd2DCA.bridge_bf16_fp32_precision_floor_and_freivalds_u8u8
+#print axioms MesaNetAnd2DCA.bridge_weft_rollback_and_al_kashi_contraction

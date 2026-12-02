@@ -1,0 +1,6 @@
+name = "MesaNetAnd2DCA"
+version = "0.1.0"
+defaultTargets = ["MesaNetAnd2DCA"]
+
+[[lean_lib]]
+name = "MesaNetAnd2DCA"
