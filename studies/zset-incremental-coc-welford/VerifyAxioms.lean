@@ -1,0 +1,31 @@
+import ZSetIncrementalAndCoC
+
+-- Family 1: DDlog / DBSP Z-Set Algebra (10 Theorems)
+#print axioms ZSetIncrementalAndCoC.zset_abelian_group_laws_universal
+#print axioms ZSetIncrementalAndCoC.zset_retraction_inverse_exact
+#print axioms ZSetIncrementalAndCoC.zset_equijoin_bilinear_delta_universal
+#print axioms ZSetIncrementalAndCoC.zset_relational_join_sum_bilinear_universal
+#print axioms ZSetIncrementalAndCoC.zset_filter_and_projection_linear_universal
+#print axioms ZSetIncrementalAndCoC.zset_distinct_nonlinearity_and_ddlog_neg_bug
+#print axioms ZSetIncrementalAndCoC.zset_distinct_incremental_delta_retraction_safe
+#print axioms ZSetIncrementalAndCoC.ddlog_i64_overflow_vs_pr1081_unbounded
+#print axioms ZSetIncrementalAndCoC.ddlog_unstratified_negative_cycle_oscillation
+#print axioms ZSetIncrementalAndCoC.ddlog_stratified_dag_exact_convergence
+
+-- Family 2: 0hq/mean CoC Kernel, PR#1 & Rational/Welford Invariants (9 Theorems)
+#print axioms ZSetIncrementalAndCoC.mean_partition_sum_splitting_and_assoc_exact
+#print axioms ZSetIncrementalAndCoC.variance_shift_invariant_decomposition_exact
+#print axioms ZSetIncrementalAndCoC.variance_nonneg_and_cancellation_wall_witness
+#print axioms ZSetIncrementalAndCoC.welford_chan_parallel_merge_exact
+#print axioms ZSetIncrementalAndCoC.mean_pr1_truncating_div_vs_carry_conservation
+#print axioms ZSetIncrementalAndCoC.mean_coc_two_sort_no_type_in_type
+#print axioms ZSetIncrementalAndCoC.mean_coc_open_scopes_zero_axiom_isolation
+#print axioms ZSetIncrementalAndCoC.mean_coc_debruijn_shift_zero_and_scope_bound
+#print axioms ZSetIncrementalAndCoC.mean_pr1_checked_int_overflow_soundness
+
+-- Family 3: Historical Corpus & Relational/Algebraic Bridges (5 Theorems)
+#print axioms ZSetIncrementalAndCoC.khwarizmi_al_jabr_muqabala_group_completion_iff
+#print axioms ZSetIncrementalAndCoC.kashi_sexagesimal_positional_carry_exact
+#print axioms ZSetIncrementalAndCoC.kashi_fixed_radix_truncation_remainder_wall
+#print axioms ZSetIncrementalAndCoC.auto_ontology_fk_containment_and_dense_id_trap
+#print axioms ZSetIncrementalAndCoC.zset_filter_join_incremental_commutes
