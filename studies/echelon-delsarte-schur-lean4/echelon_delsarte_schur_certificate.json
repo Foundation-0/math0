@@ -1,0 +1,323 @@
+{
+  "ast_hygiene": {
+    "ann_assigns": 0,
+    "asserts": 0,
+    "banned_calls": [],
+    "banned_imports": [],
+    "complex_consts": 0,
+    "divs": 0,
+    "float_consts": 0,
+    "named_exprs": 0,
+    "pows": 0
+  },
+  "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
+  "family1_hexagon": {
+    "app_g_row8": {
+      "i0_lb_q": "19484529637/5604318720",
+      "l2_q": "53056/76545",
+      "target_q": "869/250",
+      "u3_q": "25337363/23063040"
+    },
+    "checks": {
+      "app_g_row8_enclosed": true,
+      "cutoff_four_thirds_exact": true,
+      "delsarte_e8_240_and_s3_132": true,
+      "eighth_turn_r4_r8_ortho": true,
+      "gauss_paley_p7_p11_kron192": true,
+      "hex_a2_shells_exact": true,
+      "pt13_schur_scheme_inv": true,
+      "scope_boundary_clean": true,
+      "zsqrt3_hagedorn_exact": true
+    },
+    "cutoff_counterterm": {
+      "counterterm_q": "-4/3",
+      "final_residual_q": "-4/51",
+      "final_sum_q": "64/51",
+      "max_j": 16
+    },
+    "delsarte_lp": {
+      "e8_bound": 240,
+      "s3_v120_bound_q": "28800/217",
+      "s3_v120_floor": 132,
+      "s3_v120_s_q": "17/21",
+      "v720_card": 720,
+      "v720_excluded_at_17_21": true
+    },
+    "eighth_turn": {
+      "r4_neg_id": true,
+      "r8_id": true,
+      "z2_r4_scale": -16,
+      "z2_r8_scale": 256
+    },
+    "gauss_paley": {
+      "h16_ortho": true,
+      "kron_width": 192,
+      "kronecker_192_verified": true,
+      "p11_ortho": true,
+      "p7_ortho": true,
+      "primes": [
+        7,
+        11
+      ]
+    },
+    "hawking_page_zsqrt3": {
+      "norm_y": 1,
+      "sqrt3_scaled_1e6": 1732050,
+      "x_h": [
+        7,
+        -4
+      ],
+      "y_h": [
+        2,
+        -1
+      ],
+      "z_single_letter_exact": true
+    },
+    "hex_a2_lattice": {
+      "shells": {
+        "1": 6,
+        "3": 6,
+        "4": 6,
+        "7": 12
+      }
+    },
+    "pt13_schur": {
+      "scheme_invariant_scaled": 317,
+      "schur_lhs": -655
+    }
+  },
+  "family2_echelon": {
+    "bareiss_elimination": {
+      "bareiss_op_const": 3,
+      "bareiss_ops_16_24_8": 6276,
+      "bareiss_stage2_num": -12,
+      "det3_exact": -6
+    },
+    "checks": {
+      "bareiss_row_ops_and_mnr_bound": true,
+      "cost_o_slr_and_ns5_speedup": true,
+      "headtail_tail_perp_gram_align": true,
+      "rank_deficiency_adjugate_nullspace": true
+    },
+    "cost_model": {
+      "bench_4096_16384_32_factor": 400,
+      "bench_4096_16_factor": 1000,
+      "speedup_4096_16384_32_floor": 452,
+      "speedup_4096_16_floor": 1151
+    },
+    "headtail": {
+      "align_scaled": 78,
+      "frob_tt": 66
+    },
+    "rank_deficiency": {
+      "det3": 0,
+      "first_nonzero_2x2_minor": 2,
+      "nonzero_2x2_minor_count": 9,
+      "null_vec": [
+        1,
+        -2,
+        1
+      ],
+      "rank_witness": 2
+    }
+  },
+  "family3_heritage": {
+    "bahir_quot": [
+      7,
+      5,
+      3
+    ],
+    "bahir_rem": 11,
+    "checks": {
+      "kashi_horner_and_cubic_polish": true,
+      "samawal_poly_table_and_ruffini": true,
+      "samawal_pyramidal_sum_and_backsub": true
+    },
+    "polish_sqrt2_bracket_pass": true,
+    "polish_zsqrt2_witness_verified": true,
+    "pyramidal_n": 10,
+    "sum_sq_n": 385
+  },
+  "gates": {
+    "echelon_headtail_cost_bareiss_exact": true,
+    "heritage_ast_r5_28_parity_audit": true,
+    "hexagon_rational_qsqrt3_delsarte_paley": true,
+    "lean_zero_axioms_24_of_24": true
+  },
+  "lean_audit": {
+    "axiom_audit_sha256": "8d88aa6ee689836cffbe895b6add4c28bc86c4f7a57e445e0730434c7485e4fc",
+    "expected_theorem_count": 24,
+    "module": "EchelonDelsarteSchur",
+    "public_theorem_count": 24,
+    "theorem_count": 24,
+    "zero_axioms_confirmed": true
+  },
+  "r5_negative_controls": {
+    "controls": {
+      "r5_app_g_row8_overclaimed_bound": {
+        "killed": true,
+        "reason": "APP_G_ROW8_BOUND_FAIL"
+      },
+      "r5_cutoff_omit_four_thirds_counterterm": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:cutoff_counterterm:['additive_cancel', 'mult_kernel_cancel', 'uv_residual_o1j']"
+      },
+      "r5_cutoff_wrong_counterterm_coeff": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:cutoff_counterterm:['additive_cancel', 'mult_kernel_cancel', 'uv_residual_o1j']"
+      },
+      "r5_delsarte_e8_exceed_240_claim": {
+        "killed": true,
+        "reason": "DELSARTE_E8_EXCEEDS_240"
+      },
+      "r5_delsarte_negative_gegenbauer_coeff": {
+        "killed": true,
+        "reason": "DELSARTE_E8_NEG_COEFF"
+      },
+      "r5_delsarte_v720_claimed_at_v120_angle": {
+        "killed": true,
+        "reason": "DELSARTE_S3_EXCEEDS_CEILING"
+      },
+      "r5_echelon_bareiss_wrong_pivot_divisor": {
+        "killed": true,
+        "reason": "ECHELON_BAREISS_COND_MISMATCH"
+      },
+      "r5_echelon_cost_invalid_rank_exceeds_s": {
+        "killed": true,
+        "reason": "ECHELON_COST_DOMAIN"
+      },
+      "r5_echelon_non_orthonormal_u_gram_split": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:echelon_headtail:['align', 'frob_tail', 'gram_split', 'tail_perp', 'u_orthonormal']"
+      },
+      "r5_echelon_rank1_matrix_rejected": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:echelon_rank_deficiency:['nonzero_2x2_minor']"
+      },
+      "r5_echelon_row_scale_zero_multiplier": {
+        "killed": true,
+        "reason": "ECHELON_ZERO_SCALE_FORBIDDEN"
+      },
+      "r5_echelon_singular_matrix_claimed_invertible": {
+        "killed": true,
+        "reason": "ECHELON_SINGULAR_CLAIMED_INVERTIBLE"
+      },
+      "r5_eighth_turn_non_orthogonal_perturbation": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:eighth_turn:['dots_ok', 'gram_eq', 'r4_eq', 'r8_eq']"
+      },
+      "r5_eighth_turn_wrong_r4_sign": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:eighth_turn:['r4_eq']"
+      },
+      "r5_gauss_paley_h16_corrupted": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:gauss_paley:['h16_ortho', 'kron_192_and_16_ortho']"
+      },
+      "r5_gauss_sum_corrupted_legendre_symbol": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:gauss_paley:['p7_legendre', 'p7_paley_ortho']"
+      },
+      "r5_hex_lattice_wrong_norm_sign": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:hex_lattice:['eisenstein_mult', 'norm_identity']"
+      },
+      "r5_kashi_cubic_polish_overshoot_domain": {
+        "killed": true,
+        "reason": "KASHI_POLISH_DOMAIN_OUT_OF_RANGE"
+      },
+      "r5_lean_custom_interp_string_tamper": {
+        "killed": true,
+        "reason": "LEAN_BANNED_TOKEN:interp_string"
+      },
+      "r5_lean_forbidden_axiom_classical_choice": {
+        "killed": true,
+        "reason": "AXIOM_LOG_FORBIDDEN:Classical.choice"
+      },
+      "r5_lean_forbidden_sorry_token": {
+        "killed": true,
+        "reason": "LEAN_BANNED_TOKEN:sorry"
+      },
+      "r5_lean_protected_theorem_tamper": {
+        "killed": true,
+        "reason": "LEAN_UNEXPECTED_THEOREM_COUNT"
+      },
+      "r5_lean_theorem_count_tamper": {
+        "killed": true,
+        "reason": "LEAN_UNEXPECTED_THEOREM_COUNT"
+      },
+      "r5_paley_p11_broken_orthogonality": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:gauss_paley:['p11_paley_ortho']"
+      },
+      "r5_pt13_schur_scheme_tamper": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:pt13_schur:['scheme_invariance']"
+      },
+      "r5_samawal_bad_ruffini_quotient": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:heritage_samawal_kashi:['bahir_witness', 'ruffini_horner']"
+      },
+      "r5_scope_al_farisi_numerology_smuggle": {
+        "killed": true,
+        "reason": "SCOPE_FORBIDDEN_SMUGGLE:al_farisi_rainbow_4_3_isomorphic_to_coulomb"
+      },
+      "r5_zsqrt3_wrong_hagedorn_root": {
+        "killed": true,
+        "reason": "PILLAR_CHECKS_FAILED:zsqrt3_hawking_page:['physical_root_range', 'q4a_bracket', 'x_h_match']"
+      }
+    },
+    "killed": 28,
+    "spec_expected": 24,
+    "survived": 0,
+    "total": 28
+  },
+  "repo_hygiene": {
+    "crlf_count": 0,
+    "leak_count": 0,
+    "pycache_count": 0,
+    "scanned_inputs": [
+      "echelon_delsarte_schur_spec.md",
+      "verify_echelon_delsarte_schur.py",
+      "lean-toolchain",
+      "lakefile.toml",
+      "lake-manifest.json",
+      "EchelonDelsarteSchur.lean",
+      "VerifyAxioms.lean",
+      "axiom_audit.log"
+    ]
+  },
+  "schema": "math0.echelon_delsarte_schur_certificate.v1",
+  "spec_sha256": "b84b6f15f1e7c3573b2ab4076bc67782682bf78eff2328bdad47e793a1190099",
+  "study": "echelon-delsarte-schur-lean4",
+  "verdict": "PASS_VERIFIED_CPU_PURE_Q_ZERO_AXIOMS",
+  "verification_scope": {
+    "gate_verification_scope": {
+      "external_cli_gates_executed_by_script": false,
+      "external_cli_gates_required": [
+        "3x -I --check --json and --live-lean --check --json bit-identical parity",
+        "3x -I --test full unit and negative-control suite",
+        "clean git status, zero .lake, zero __pycache__, zero CRLF, zero host-path leaks"
+      ],
+      "in_script_checks": {
+        "family1_hexagon_exact_q": true,
+        "family2_echelon_exact_q": true,
+        "family3_heritage_exact_q": true,
+        "lean_live_kernel_and_leanchecker": true,
+        "lean_static_audit": true,
+        "python_ast_and_repo_hygiene": true,
+        "r5_negative_controls": true,
+        "spec_lock_and_schema": true
+      }
+    },
+    "lean_static_verified": true,
+    "lean_verification_mode": "live_lean",
+    "leanchecker_fresh_executed": true,
+    "live_lean_exit_codes": {
+      "lake_build": 0,
+      "leanchecker_fresh": 0,
+      "verify_axioms": 0
+    },
+    "live_lean_verified_by_this_run": true
+  }
+}

@@ -1,0 +1,31 @@
+import EchelonDelsarteSchur
+
+-- Family 1: hexagonmath.org 2611.00174v1 & 2611.00175v1 Exact Rational & Q(sqrt(3)) Certificates (12 Theorems)
+#print axioms EchelonDelsarteSchur.eighth_turn_r4_neg_id_and_r8_id
+#print axioms EchelonDelsarteSchur.eighth_turn_preserves_inner_product_and_norm
+#print axioms EchelonDelsarteSchur.zsqrt3_ring_norm_multiplicative_and_hagedorn_unit
+#print axioms EchelonDelsarteSchur.hawking_page_hagedorn_single_letter_exact
+#print axioms EchelonDelsarteSchur.pt13_schur_elimination_and_scheme_invariance
+#print axioms EchelonDelsarteSchur.app_g_table4_row8_and_hex_shell_bounds
+#print axioms EchelonDelsarteSchur.cutoff_counterterm_four_thirds_exact_cancellation
+#print axioms EchelonDelsarteSchur.cutoff_discrete_uv_sum_telescoping_and_omission_obstruction
+#print axioms EchelonDelsarteSchur.delsarte_zonal_p2_psd_and_cross_polytope_bound
+#print axioms EchelonDelsarteSchur.delsarte_e8_and_s3_v120_rational_certificates
+#print axioms EchelonDelsarteSchur.gauss_sum_legendre_orthogonality_p7_and_p11
+#print axioms EchelonDelsarteSchur.paley_conference_orthogonality_p7_p11_and_kronecker
+
+-- Family 2: evolving-machines-lab/echelon-lean Pure-Init Zero-Axiom Reconstruction (9 Theorems)
+#print axioms EchelonDelsarteSchur.echelon_headtail_tail_perp_universal
+#print axioms EchelonDelsarteSchur.echelon_headtail_gram_split_universal
+#print axioms EchelonDelsarteSchur.echelon_headtail_frob_tail_and_align_universal
+#print axioms EchelonDelsarteSchur.echelon_cost_ht_le_and_ns5_speedup_universal
+#print axioms EchelonDelsarteSchur.echelon_row_swap_preserves_solutions_and_det
+#print axioms EchelonDelsarteSchur.echelon_row_scale_preserves_solutions_and_det
+#print axioms EchelonDelsarteSchur.echelon_row_elim_and_bareiss_condensation_exact
+#print axioms EchelonDelsarteSchur.echelon_bareiss_op_count_mnr_bound
+#print axioms EchelonDelsarteSchur.echelon_rank_deficiency_and_adjugate_singularity
+
+-- Family 3: Historical-Corpus Interposition (Al-Samaw'al & Al-Kashi, 3 Theorems)
+#print axioms EchelonDelsarteSchur.samawal_poly_table_algebra_and_ruffini_division
+#print axioms EchelonDelsarteSchur.kashi_horner_table_and_cubic_polish_contraction
+#print axioms EchelonDelsarteSchur.samawal_pyramidal_sum_and_triangular_backsub_unique
