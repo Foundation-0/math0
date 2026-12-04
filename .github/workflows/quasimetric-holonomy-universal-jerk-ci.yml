@@ -1,0 +1,62 @@
+name: Quasimetric Holonomy & Universal Jerk CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/quasimetric-holonomy-universal-jerk/**"
+      - ".github/workflows/quasimetric-holonomy-universal-jerk-ci.yml"
+  pull_request:
+    paths:
+      - "packages/quasimetric-holonomy-universal-jerk/**"
+      - ".github/workflows/quasimetric-holonomy-universal-jerk-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean-and-python:
+    name: Lean 4.36.0 Kernel Replay & 3-Mode Fraction Verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan & Lean 4.36.0 toolchain
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat packages/quasimetric-holonomy-universal-jerk/lean-toolchain)"
+
+      - name: Build Lean package, audit literal [] axioms, and run leanchecker --fresh
+        working-directory: packages/quasimetric-holonomy-universal-jerk
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -I -B verify_holonomy_jerk.py --live-lean
+
+      - name: Run 3-mode isolated Python Fraction verifier parity
+        working-directory: packages/quasimetric-holonomy-universal-jerk
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          out_b="$(mktemp)"
+          out_ob="$(mktemp)"
+          out_we="$(mktemp)"
+          trap 'rm -f "$out_b" "$out_ob" "$out_we"' EXIT
+          python3 -I -B verify_holonomy_jerk.py > "$out_b"
+          python3 -I -O -B verify_holonomy_jerk.py > "$out_ob"
+          python3 -I -B -W error verify_holonomy_jerk.py > "$out_we"
+          cmp -s "$out_b" "$out_ob"
+          cmp -s "$out_b" "$out_we"
+          cat "$out_b"
