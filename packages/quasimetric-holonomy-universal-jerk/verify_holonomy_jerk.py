@@ -19,6 +19,7 @@ from fractions import Fraction
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -191,7 +192,7 @@ def verify_universal_jerk_exact() -> dict[str, object]:
         _check(d6(flash_hogan, t) == 0, f"Flash-Hogan d6 nonzero at t={t}")
 
     # 2. Exact discrete Euler-Lagrange summation-by-parts: <d3 u, d3 v> == <-d6 u, v_int>
-    # Choose arbitrary non-polynomial test sequence u and compactly-supported interior test v
+    # Choose degree-6 test sequence u (outside ker d6) and compactly-supported interior test v
     u_vals = [Fraction((k * k * k * k * k * k) + 7 * k - 3, 5) for k in range(20)]
     v_vals = [Fraction(0)] * 20
     for k in range(3, 17):
@@ -227,8 +228,146 @@ def verify_universal_jerk_exact() -> dict[str, object]:
     }
 
 
+_LEAN_SOURCE_FILES: tuple[str, ...] = (
+    "IntRingZeroAxiom.lean",
+    "QuasimetricHolonomy.lean",
+    "UniversalJerkConservation.lean",
+)
+
+_EXPECTED_PUBLIC_DECL_COUNT = 127
+
+_DECL_RE = re.compile(
+    r"^\s*(?:@\[[^\]]+\]\s*)*"
+    r"(?:(?:private|protected|noncomputable|partial)\s+)*"
+    r"(theorem|def|lemma|abbrev|inductive|structure|class|instance|axiom|opaque)\s+"
+    r"([A-Za-z0-9_'.]+)"
+)
+_PRIVATE_RE = re.compile(r"^\s*(?:@\[[^\]]+\]\s*)*private\b")
+_NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)\b")
+_END_RE = re.compile(r"^\s*end\s+([A-Za-z0-9_.]+)\b")
+_PRINT_AXIOMS_RE = re.compile(r"^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)\s*$")
+_EMPTY_AXIOM_OUT_RE = re.compile(r"^'([A-Za-z0-9_.']+)' does not depend on any axioms$")
+
+
+def _strip_lean_comments_and_strings(src: str) -> str:
+    """Character-by-character Lean 4 nested block-comment, line-comment, and string stripper."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    block_depth = 0
+    in_string = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                out.append("  ")
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                out.append("  ")
+                i += 2
+            else:
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+            continue
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                out.append("  ")
+                i += 2
+            elif ch == '"':
+                in_string = False
+                out.append(" ")
+                i += 1
+            else:
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            out.append("  ")
+            i += 2
+        elif ch == "-" and nxt == "-":
+            while i < n and src[i] != "\n":
+                out.append(" ")
+                i += 1
+        elif ch == '"':
+            in_string = True
+            out.append(" ")
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    _check(block_depth == 0, "unterminated Lean block comment")
+    _check(not in_string, "unterminated Lean string literal")
+    return "".join(out)
+
+
+def _discover_public_lean_declarations(pkg_dir: Path) -> list[str]:
+    """Enumerate every non-private top-level/namespaced Lean declaration across all package modules."""
+    decls: list[str] = []
+    for fname in _LEAN_SOURCE_FILES:
+        src_path = pkg_dir / fname
+        _check(src_path.is_file() and not src_path.is_symlink(), f"missing Lean source: {fname}")
+        cleaned = _strip_lean_comments_and_strings(src_path.read_text(encoding="utf-8"))
+        ns_stack: list[str] = []
+        for line in cleaned.splitlines():
+            m_ns = _NS_RE.match(line)
+            if m_ns:
+                ns_stack.append(m_ns.group(1))
+                continue
+            m_end = _END_RE.match(line)
+            if m_end:
+                if ns_stack and ns_stack[-1] == m_end.group(1):
+                    ns_stack.pop()
+                continue
+            m_decl = _DECL_RE.match(line)
+            if m_decl and not _PRIVATE_RE.match(line):
+                name = m_decl.group(2)
+                full_name = ".".join(ns_stack + [name]) if ns_stack else name
+                decls.append(full_name)
+    _check(len(decls) == len(set(decls)), "duplicate public Lean declaration discovered")
+    _check(
+        len(decls) == _EXPECTED_PUBLIC_DECL_COUNT,
+        f"expected {_EXPECTED_PUBLIC_DECL_COUNT} public Lean declarations, discovered {len(decls)}",
+    )
+    return decls
+
+
+def verify_axioms_static_coverage(pkg_dir: Path) -> dict[str, object]:
+    """Statically verify VerifyAxioms.lean lists every public Lean declaration (127/127) with exact name parity."""
+    expected_decls = _discover_public_lean_declarations(pkg_dir)
+    verify_path = pkg_dir / "VerifyAxioms.lean"
+    _check(verify_path.is_file() and not verify_path.is_symlink(), "missing VerifyAxioms.lean")
+    cleaned = _strip_lean_comments_and_strings(verify_path.read_text(encoding="utf-8"))
+    listed: list[str] = []
+    for line in cleaned.splitlines():
+        m = _PRINT_AXIOMS_RE.match(line)
+        if m:
+            listed.append(m.group(1))
+    _check(len(listed) == len(set(listed)), "duplicate #print axioms entries in VerifyAxioms.lean")
+    expected_set = set(expected_decls)
+    listed_set = set(listed)
+    missing = sorted(expected_set - listed_set)
+    extra = sorted(listed_set - expected_set)
+    _check(not missing, f"VerifyAxioms.lean missing public declarations: {missing[:5]}")
+    _check(not extra, f"VerifyAxioms.lean has unexpected declarations: {extra[:5]}")
+    _check(len(listed) == _EXPECTED_PUBLIC_DECL_COUNT, f"expected {_EXPECTED_PUBLIC_DECL_COUNT} entries, got {len(listed)}")
+    return {
+        "pass": True,
+        "scope": "static_declaration_coverage_only",
+        "public_declarations_discovered": len(expected_decls),
+        "verify_axioms_entries": len(listed),
+        "exact_name_parity": True,
+    }
+
+
 def verify_live_lean_package(pkg_dir: Path) -> dict[str, object]:
-    """Run isolated lake build, VerifyAxioms literal-[] audit, and leanchecker --fresh RC=0."""
+    """Run isolated lake build, VerifyAxioms literal-[] audit (127/127 exact names), and leanchecker --fresh RC=0."""
+    expected_decls = _discover_public_lean_declarations(pkg_dir)
+    verify_axioms_static_coverage(pkg_dir)
+
     env = dict(os.environ)
     elan_bin = Path.home() / ".elan" / "bin"
     if elan_bin.is_dir():
@@ -261,9 +400,26 @@ def verify_live_lean_package(pkg_dir: Path) -> dict[str, object]:
         )
         _check(ax_res.returncode == 0, f"VerifyAxioms.lean failed: {ax_res.stderr or ax_res.stdout}")
         ax_lines = [ln.strip() for ln in ax_res.stdout.splitlines() if ln.strip()]
-        _check(len(ax_lines) >= 45, f"expected >= 45 axiom lines, got {len(ax_lines)}")
-        bad_lines = [ln for ln in ax_lines if "does not depend on any axioms" not in ln]
-        _check(len(bad_lines) == 0, f"non-empty axiom declarations found: {bad_lines[:5]}")
+        audited_names: list[str] = []
+        bad_lines: list[str] = []
+        for ln in ax_lines:
+            m = _EMPTY_AXIOM_OUT_RE.match(ln)
+            if m:
+                audited_names.append(m.group(1))
+            else:
+                bad_lines.append(ln)
+        _check(len(bad_lines) == 0, f"non-empty or malformed axiom output lines: {bad_lines[:5]}")
+        _check(len(audited_names) == len(set(audited_names)), "duplicate declarations in VerifyAxioms output")
+        expected_set = set(expected_decls)
+        audited_set = set(audited_names)
+        missing = sorted(expected_set - audited_set)
+        extra = sorted(audited_set - expected_set)
+        _check(not missing, f"live VerifyAxioms missing declarations: {missing[:5]}")
+        _check(not extra, f"live VerifyAxioms extra declarations: {extra[:5]}")
+        _check(
+            len(audited_names) == _EXPECTED_PUBLIC_DECL_COUNT,
+            f"expected {_EXPECTED_PUBLIC_DECL_COUNT} audited declarations, got {len(audited_names)}",
+        )
 
         modules = (
             "IntRingZeroAxiom",
@@ -285,7 +441,9 @@ def verify_live_lean_package(pkg_dir: Path) -> dict[str, object]:
     return {
         "pass": True,
         "lake_build_rc": 0,
-        "axiom_lines_audited": len(ax_lines),
+        "expected_public_declarations": len(expected_decls),
+        "axiom_lines_audited": len(audited_names),
+        "all_public_declarations_covered": True,
         "all_literal_empty_axioms": True,
         "leanchecker_fresh_rc": 0,
         "modules_checked": list(modules),
@@ -297,13 +455,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live-lean", action="store_true", help="Also run lake build + VerifyAxioms + leanchecker --fresh.")
     args = parser.parse_args(argv)
 
+    pkg_dir = Path(__file__).resolve().parent
     checks: dict[str, object] = {
         "hodge_curl_exact": verify_hodge_curl_exact(),
         "snowflake_beta_055_exact": verify_snowflake_beta_055_exact(),
         "universal_jerk_exact": verify_universal_jerk_exact(),
+        "verify_axioms_static_coverage": verify_axioms_static_coverage(pkg_dir),
     }
     if args.live_lean:
-        checks["live_lean"] = verify_live_lean_package(Path(__file__).resolve().parent)
+        checks["live_lean"] = verify_live_lean_package(pkg_dir)
 
     overall = all(bool(v.get("pass")) for v in checks.values() if isinstance(v, dict))
     _check(overall, "one or more verification checks failed")
