@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "SumOrGapUlas18"
+version = "0.1.0"
+defaultTargets = ["SumOrGap", "UlasStern18", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "SumOrGap"
+
+[[lean_lib]]
+name = "UlasStern18"
+
+[[lean_lib]]
+name = "VerifyAxioms"
