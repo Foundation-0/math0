@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "GaugeSterbenzFrobenius"
+version = "0.1.0"
+defaultTargets = ["GaugeSterbenzFrobenius"]
+
+[[lean_lib]]
+name = "GaugeSterbenzFrobenius"
