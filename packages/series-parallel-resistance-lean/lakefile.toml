@@ -1,0 +1,6 @@
+name = "SeriesParallelResistance"
+version = "0.1.0"
+defaultTargets = ["SeriesParallelResistance"]
+
+[[lean_lib]]
+name = "SeriesParallelResistance"
