@@ -134,10 +134,10 @@ theorem wishart_kappa_diff_factor (lmax lmin a1 a2 : Int) :
     rfl
 
 /-- Universal strict condition-number contraction (cross-multiplied exact `Int` inequality):
-for all `lmax > lmin >= 0` and `0 < a1 < a2`,
-`(lmax + a2)/(lmin + a2) < (lmax + a1)/(lmin + a1)`. -/
+for all `lmin < lmax` and `a1 < a2`,
+`(lmax + a2) * (lmin + a1) < (lmax + a1) * (lmin + a2)`. -/
 theorem wishart_kappa_strict_contraction (lmax lmin a1 a2 : Int)
-    (_hlmin : 0 ≤ lmin) (hgap : lmin < lmax) (_ha1 : 0 < a1) (ha : a1 < a2) :
+    (hgap : lmin < lmax) (ha : a1 < a2) :
     (lmax + a2) * (lmin + a1) < (lmax + a1) * (lmin + a2) := by
   apply int_lt_of_sub_pos
   rw [wishart_kappa_diff_factor]
@@ -149,7 +149,7 @@ theorem wishart_kappa_strict_contraction_rat (lmax lmin a1 a2 : Int)
     let d1 : 0 < lmin + a1 := int_pos_of_nonneg_add_pos hlmin ha1
     let d2 : 0 < lmin + a2 := int_pos_of_nonneg_add_pos hlmin (int_lt_trans ha1 ha)
     RatZ.lt ⟨lmax + a2, lmin + a2, d2⟩ ⟨lmax + a1, lmin + a1, d1⟩ :=
-  wishart_kappa_strict_contraction lmax lmin a1 a2 hlmin hgap ha1 ha
+  wishart_kappa_strict_contraction lmax lmin a1 a2 hgap ha
 
 /-- Universal improvement over unregularized `a = 0` when `0 < lmin < lmax` and `0 < a`. -/
 theorem wishart_kappa_beats_unreg (lmax lmin a : Int)
@@ -166,10 +166,10 @@ theorem wishart_kappa_beats_unreg (lmax lmin a : Int)
   exact int_pos_mul_pos (int_sub_pos_of_lt hgap) ha
 
 /-- Universal spectral-contrast decay (over-smoothing wall, cross-multiplied exact `Int` inequality):
-for all `lmax > lmin >= 0` and `0 < a1 < a2`,
-`(lmax - lmin)/(lmax + lmin + 2*a2) < (lmax - lmin)/(lmax + lmin + 2*a1)`. -/
+for all `lmin < lmax` and `a1 < a2`,
+`(lmax - lmin) * (lmax + lmin + 2 * a1) < (lmax - lmin) * (lmax + lmin + 2 * a2)`. -/
 theorem wishart_contrast_strict_decay (lmax lmin a1 a2 : Int)
-    (_hlmin : 0 ≤ lmin) (hgap : lmin < lmax) (_ha1 : 0 < a1) (ha : a1 < a2) :
+    (hgap : lmin < lmax) (ha : a1 < a2) :
     (lmax - lmin) * (lmax + lmin + 2 * a1) < (lmax - lmin) * (lmax + lmin + 2 * a2) := by
   apply int_lt_of_sub_pos
   have heq : (lmax - lmin) * (lmax + lmin + 2 * a2) - (lmax - lmin) * (lmax + lmin + 2 * a1) =
@@ -197,12 +197,12 @@ theorem wishart_contrast_strict_decay_rat (lmax lmin a1 a2 : Int)
       int_pos_of_pos_add_nonneg s0
         (int_le_of_lt (int_pos_mul_pos (int_pos_of_nat_succ 1) (int_lt_trans ha1 ha)))
     RatZ.lt ⟨lmax - lmin, lmax + lmin + 2 * a2, d2⟩ ⟨lmax - lmin, lmax + lmin + 2 * a1, d1⟩ :=
-  wishart_contrast_strict_decay lmax lmin a1 a2 hlmin hgap ha1 ha
+  wishart_contrast_strict_decay lmax lmin a1 a2 hgap ha
 
-/-- Arbitrary contrast erasure wall: for any target inverse contrast `K > 0`,
-choosing `a >= K * (lmax - lmin)` forces `contrast(a) < 1 / (2 * K)`. -/
+/-- Arbitrary contrast erasure wall: for any `0 ≤ lmin < lmax`, integer `K`, and
+`a >= K * (lmax - lmin)`, `2 * K * (lmax - lmin) < lmax + lmin + 2 * a`. -/
 theorem wishart_contrast_vanishes (lmax lmin a K : Int)
-    (hlmin : 0 ≤ lmin) (hgap : lmin < lmax) (_hK : 0 < K)
+    (hlmin : 0 ≤ lmin) (hgap : lmin < lmax)
     (ha_big : K * (lmax - lmin) ≤ a) :
     2 * K * (lmax - lmin) < lmax + lmin + 2 * a := by
   have hs0 : 0 < lmax + lmin := int_pos_of_pos_add_nonneg (int_lt_of_le_of_lt hlmin hgap) hlmin
@@ -269,9 +269,7 @@ theorem witness_gi4_oversmoothing_wall :
     200 * den1 < den2 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, ?_, Int.NonNeg.mk 399800⟩
   exact wishart_contrast_strict_decay 1000000 1 1500 100000000
-    (int_le_of_lt (int_pos_of_nat_succ 0))
     (int_pos_of_nat_succ 999998)
-    (int_pos_of_nat_succ 1499)
     (int_pos_of_nat_succ 99998499)
 
 end GeodesicInterp
