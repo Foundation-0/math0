@@ -1,0 +1,10 @@
+name = "GraphRayleigh"
+version = "0.1.0"
+defaultTargets = ["GraphRayleigh"]
+
+[[lean_lib]]
+name = "GraphRayleigh"
+
+[[require]]
+name = "ContinuumWaveAlgebra"
+path = "../continuum-wave-algebra-lean"
