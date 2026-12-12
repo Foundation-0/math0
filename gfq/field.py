@@ -15,6 +15,10 @@ from __future__ import annotations
 
 
 # Irreducible polynomials, coefficients low -> high over GF(p).
+# Note: GF(9) uses x^2 + 1 over GF(3) (where x has order 4, not primitive;
+# primitive_element() returns 4 = x + 1). Magma, GAP, and Sage default to
+# the Conway polynomial x^2 + 2x + 2, so integer-encoded GF(9) matrices
+# exported from those systems must be converted to the x^2 + 1 basis.
 _IRREDUCIBLE = {
     4: (2, [1, 1, 1]),       # x^2 + x + 1 over GF(2)
     8: (2, [1, 1, 0, 1]),    # x^3 + x + 1 over GF(2)

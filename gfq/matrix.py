@@ -45,33 +45,39 @@ def parse_matrix(text: str, F: GF) -> Matrix:
 
     rows: Matrix = []
     for idx, line in enumerate(lines):
+        has_brackets_or_commas = any(ch in line for ch in "[],")
         s = line.strip().strip("[]")
-        if re.fullmatch(r"[0-9]+", s) and len(s) > 1 and (rows or len(lines) > 1):
-            # compact row, unless it is a lone header candidate handled below
+        if re.fullmatch(r"[0-9]+", s) and len(s) > 1:
+            # Compact digit string (unambiguous for q <= 9), including lone one-line rows.
             vals = [int(ch) for ch in s]
-            # Heuristic: a first line like "3 6 11" never reaches here (spaces),
-            # and a single compact line is one row. Keep it as a row.
         else:
             toks = [t for t in re.split(r"[\s,\[\]]+", s) if t != ""]
             if not toks:
                 continue
-            if idx == 0 and len(toks) in (2, 3) and len(lines) > 1:
-                # Possible header "k n" / "q k n": only treat as header when
-                # the numbers are inconsistent with being a matrix row of the
-                # width determined by the second line.
+            if (
+                idx == 0
+                and not has_brackets_or_commas
+                and len(toks) in (2, 3)
+                and len(lines) > 1
+                and all(t.isdigit() for t in toks)
+            ):
+                # Possible header "k n" / "q k n": only treat as header when the
+                # line cannot be a valid matrix row of the width determined by
+                # line 2 over F (and brackets/commas are absent).
                 second = lines[1].strip().strip("[]")
-                if re.fullmatch(r"[0-9]+", second):
+                if re.fullmatch(r"[0-9]+", second) and len(second) > 1:
                     width2 = len(second)
                 else:
                     width2 = len([t for t in re.split(r"[\s,\[\]]+", second) if t])
                 hdr = [int(t) for t in toks]
-                # Header only when the values read as (q,k,n)/(k,n)
-                # consistent with the remaining rows; otherwise the line
-                # is a matrix row (and raggedness is reported as such).
+                valid_as_row = (
+                    len(hdr) == width2 and all(0 <= v < F.q for v in hdr)
+                )
                 consistent = (
                     (len(hdr) == 3 and hdr[1] == len(lines) - 1 and hdr[2] == width2)
-                    or (len(hdr) == 2 and hdr[0] == len(lines) - 1 and hdr[1] == width2))
-                if consistent:
+                    or (len(hdr) == 2 and hdr[0] == len(lines) - 1 and hdr[1] == width2)
+                )
+                if consistent and not valid_as_row:
                     if len(hdr) == 3 and hdr[0] != F.q:
                         raise ValueError(
                             f"header says q={hdr[0]} but --q is {F.q}")
@@ -79,7 +85,7 @@ def parse_matrix(text: str, F: GF) -> Matrix:
             try:
                 vals = [int(t) for t in toks]
             except ValueError as e:
-                raise ValueError(f"cannot parse matrix line {idx + 1}: {raw!r}") from e
+                raise ValueError(f"cannot parse matrix line {idx + 1}: {line!r}") from e
         rows.append(vals)
     validate_matrix(rows, F)
     return rows
