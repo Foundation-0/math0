@@ -3458,31 +3458,493 @@ theorem v120_tetrahedral_cell_and_circumcenter_covering_radius :
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hwstar_all, hwstar_cnt, rfl,
     hv600Cells_len, hv600Verts_len, hcells_all_valid, hcells_map_verts, hv600Verts_nodup, hv600Verts_tight, hglobal_cov⟩
 
--- Theorem 6: Exact covering-vs-packing obstruction in Z[phi] (refuting C7 18.6 deg & C8 18 deg + >23% chord underestimate)
-theorem v120_covering_strictly_exceeds_packing_obstruction :
-    ZPhi.sub { a := 4, b := 2 } { a := 2, b := 3 } = { a := 2, b := -1 } ∧
-    ZPhiPos { a := 2, b := -1 } ∧
-    ZPhiPos (ZPhi.sub (ZPhi.scale 10000 { a := 2, b := 3 }) (ZPhi.scale (8 * covV120Cos2LoNum) ZPhi.one)) ∧
-    ZPhiPos (ZPhi.sub (ZPhi.scale (8 * covV120Cos2HiNum) ZPhi.one) (ZPhi.scale 10000 { a := 2, b := 3 })) ∧
-    ZPhiPos (ZPhi.sub (ZPhi.scale 10000 { a := 2, b := 1 }) (ZPhi.scale (4 * pack18Cos2LoNum) ZPhi.one)) ∧
-    ZPhiPos (ZPhi.sub (ZPhi.scale (4 * pack18Cos2HiNum) ZPhi.one) (ZPhi.scale 10000 { a := 2, b := 1 })) ∧
-    (85680000 < 9257 * 9257) ∧
-    (9510 * 9510 < 90450000) ∧
-    (490 * (chordUnderestimateMinPct * chordUnderestimateMinPct) < 743 * cos2BracketDen) := by
-  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact Or.inr (Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 2) rfl,
-                                  Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 3) rfl⟩))
-  · exact Or.inr (Or.inr (Or.inr ⟨Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 29999) rfl,
-                                  Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 1346815) rfl⟩))
-  · exact Or.inr (Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 67087) rfl,
-                                  Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 799743) rfl⟩))
-  · exact Or.inr (Or.inr (Or.inr ⟨Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 9999) rfl,
-                                  Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 30399) rfl⟩))
-  · exact Or.inr (Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 22367) rfl,
-                                  Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 327423) rfl⟩))
-  · exact Nat.le_add_right 85680001 12048
-  · exact Nat.le_add_right 90440101 9899
-  · exact Nat.le_add_right 7413211 16789
+-- Theorem 6: Universal V120 covering-vs-packing obstruction in Z[phi] over all 600 dual centers V600, all 120 vertices V120,
+-- arbitrary nonzero integer scalings k, and all rational thresholds p/q >= covV120Cos2HiNum / cos2BracketDen (8568/10000)
+theorem v120_covering_strictly_exceeds_packing_obstruction
+    (u v : Q4ZPhi) (hu : u ∈ v600Verts) (hv : v ∈ v120Verts) :
+    ZPhiLe (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))
+           (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v))) ∧
+    ZPhiLe (ZPhi.mul { a := 2, b := -1 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+           (ZPhi.sub (ZPhi.mul { a := 4, b := 2 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                     (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))) ∧
+    (∀ k : Int, k ≠ 0 →
+      let uk := Q4ZPhi.scaleInt k u
+      ZPhiPos (ZPhi.sub (ZPhi.mul { a := 4, b := 2 } (ZPhi.mul (Q4ZPhi.normSq uk) (Q4ZPhi.normSq v)))
+                        (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot uk v) (Q4ZPhi.dot uk v))))) ∧
+    (∀ p q : Nat, 0 < q → covV120Cos2HiNum * q ≤ cos2BracketDen * p →
+      ZPhiPos (ZPhi.sub (ZPhi.scale (Int.ofNat p) (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                        (ZPhi.scale (Int.ofNat q) (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))) := by
+  have hzb := fun a b => (zphi_ring_laws_and_golden_identity a b ZPhi.zero).2.2.2.2.2.2.2.2.2.2
+  have hznn_add := fun a b => (zphi_ring_laws_and_golden_identity a b ZPhi.zero).2.2.2.2.2.2.1
+  have hznn_mul := fun a b => (zphi_ring_laws_and_golden_identity a b ZPhi.zero).2.2.2.2.2.2.2.1
+  have hznn_true := fun a => (zphi_ring_laws_and_golden_identity a ZPhi.zero ZPhi.zero).2.2.2.2.2.2.2.2.1
+  rcases v120_cardinality_strata_and_unit_norm with
+    ⟨_, _, _, _, _, _, _, hnorm_all, hanti_all, _, _, hiff_v120, _⟩
+  rcases v120_tetrahedral_cell_and_circumcenter_covering_radius with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hv600_tight, _⟩
+  have hnorm_v : Q4ZPhi.normSq v = { a := 4, b := 0 } :=
+    (hzb _ _).mp (Coxeter600CellHopfEpiJEPA.Poly.list_all_mem hnorm_all v hv)
+  have hneg_v : Q4ZPhi.neg v ∈ v120Verts := by
+    have ha := Coxeter600CellHopfEpiJEPA.Poly.list_all_mem hanti_all v hv
+    cases h1 : isV120Vert v with
+    | false => rw [h1] at ha; cases ha
+    | true =>
+      rw [h1] at ha
+      exact (hiff_v120 (Q4ZPhi.neg v)).mp ha
+  rcases hv600_tight u hu with ⟨hnorm_u, hdot_all, _⟩
+  have hdot_le_b : ZPhi.leBool (Q4ZPhi.dot u v) { a := 2, b := 2 } = true := hdot_all v hv
+  have hdot_neg_le_b : ZPhi.leBool (Q4ZPhi.dot u (Q4ZPhi.neg v)) { a := 2, b := 2 } = true := hdot_all (Q4ZPhi.neg v) hneg_v
+  have hsub_nn : ZPhiNonneg (ZPhi.sub { a := 2, b := 2 } (Q4ZPhi.dot u v)) := hznn_true _ hdot_le_b
+  have hadd_nn : ZPhiNonneg (ZPhi.add { a := 2, b := 2 } (Q4ZPhi.dot u v)) := by
+    have hneg_nn : ZPhiNonneg (ZPhi.sub { a := 2, b := 2 } (Q4ZPhi.dot u (Q4ZPhi.neg v))) := hznn_true _ hdot_neg_le_b
+    have hdot_neg_eq : Q4ZPhi.dot u (Q4ZPhi.neg v) = ZPhi.neg (Q4ZPhi.dot u v) := by
+      let env : Nat → Int := fun
+        | 0 => u.w.a | 1 => u.w.b | 2 => u.x.a | 3 => u.x.b
+        | 4 => u.y.a | 5 => u.y.b | 6 => u.z.a | 7 => u.z.b
+        | 8 => v.w.a | 9 => v.w.b | 10 => v.x.a | 11 => v.x.b
+        | 12 => v.y.a | 13 => v.y.b | 14 => v.z.a | _ => v.z.b
+      have hma : ∀ a0 b0 c0 d0 : Int, a0 * (-c0) + b0 * (-d0) = -(a0 * c0 + b0 * d0) := by
+        intro a0 b0 c0 d0
+        let e : Nat → Int := fun | 0 => a0 | 1 => b0 | 2 => c0 | _ => d0
+        exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pm (pv 0) (pn (pv 2))) (pm (pv 1) (pn (pv 3))))
+          (pn (pa (pm (pv 0) (pv 2)) (pm (pv 1) (pv 3)))) rfl
+      have hmb : ∀ a0 b0 c0 d0 : Int, a0 * (-d0) + b0 * (-c0) + b0 * (-d0) = -(a0 * d0 + b0 * c0 + b0 * d0) := by
+        intro a0 b0 c0 d0
+        let e : Nat → Int := fun | 0 => a0 | 1 => b0 | 2 => c0 | _ => d0
+        exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pa (pm (pv 0) (pn (pv 3))) (pm (pv 1) (pn (pv 2)))) (pm (pv 1) (pn (pv 3))))
+          (pn (pa (pa (pm (pv 0) (pv 3)) (pm (pv 1) (pv 2))) (pm (pv 1) (pv 3)))) rfl
+      have hm : ∀ p q : ZPhi, ZPhi.mul p (ZPhi.neg q) = ZPhi.neg (ZPhi.mul p q) := by
+        intro p q
+        exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk (hma p.a p.b q.a q.b) (hmb p.a p.b q.a q.b)
+      have ha_neg : ∀ p q : ZPhi, ZPhi.add (ZPhi.neg p) (ZPhi.neg q) = ZPhi.neg (ZPhi.add p q) := by
+        intro p q
+        exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+          (Coxeter600CellHopfEpiJEPA.Poly.int_neg_add p.a q.a).symm
+          (Coxeter600CellHopfEpiJEPA.Poly.int_neg_add p.b q.b).symm
+      unfold Q4ZPhi.dot Q4ZPhi.neg
+      rw [hm u.w v.w, hm u.x v.x, hm u.y v.y, hm u.z v.z, ha_neg, ha_neg, ha_neg]
+    have hsub_neg : ∀ c d : ZPhi, ZPhi.sub c (ZPhi.neg d) = ZPhi.add c d := by
+      intro c d
+      let e1 : Nat → Int := fun | 0 => c.a | _ => d.a
+      let e2 : Nat → Int := fun | 0 => c.b | _ => d.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1 (ps (pv 0) (pn (pv 1))) (pa (pv 0) (pv 1)) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e2 (ps (pv 0) (pn (pv 1))) (pa (pv 0) (pv 1)) rfl)
+    rw [hdot_neg_eq, hsub_neg] at hneg_nn
+    exact hneg_nn
+  have hsq_bound_nn : ZPhiNonneg (ZPhi.sub { a := 8, b := 12 } (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))) := by
+    have hprod := hznn_mul _ _ hsub_nn hadd_nn
+    have hdiff_sq : ZPhi.mul (ZPhi.sub { a := 2, b := 2 } (Q4ZPhi.dot u v)) (ZPhi.add { a := 2, b := 2 } (Q4ZPhi.dot u v)) =
+        ZPhi.sub { a := 8, b := 12 } (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)) := by
+      let da := (Q4ZPhi.dot u v).a
+      let db := (Q4ZPhi.dot u v).b
+      let e : Nat → Int := fun | 0 => da | _ => db
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pm (ps (pl 2) (pv 0)) (pa (pl 2) (pv 0))) (pm (ps (pl 2) (pv 1)) (pa (pl 2) (pv 1))))
+          (ps (pl 8) (pa (pm (pv 0) (pv 0)) (pm (pv 1) (pv 1)))) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pa (pm (ps (pl 2) (pv 0)) (pa (pl 2) (pv 1))) (pm (ps (pl 2) (pv 1)) (pa (pl 2) (pv 0))))
+              (pm (ps (pl 2) (pv 1)) (pa (pl 2) (pv 1))))
+          (ps (pl 12) (pa (pa (pm (pv 0) (pv 1)) (pm (pv 1) (pv 0))) (pm (pv 1) (pv 1)))) rfl)
+    rw [hdiff_sq] at hprod
+    exact hprod
+  have hscale_nn : ∀ (c : Int) (z : ZPhi), 0 ≤ c → ZPhiNonneg z → ZPhiNonneg (ZPhi.scale c z) := by
+    intro c z hc hz
+    have hs := Coxeter600CellHopfEpiJEPA.Poly.nonnegSqrt5_scale_nonneg hc hz
+    have hx : c * (2 * z.a + z.b) = 2 * (c * z.a) + c * z.b := by
+      let e : Nat → Int := fun | 0 => c | 1 => z.a | _ => z.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+        (pm (pv 0) (pa (pm (pl 2) (pv 1)) (pv 2)))
+        (pa (pm (pl 2) (pm (pv 0) (pv 1))) (pm (pv 0) (pv 2))) rfl
+    rw [hx] at hs
+    exact hs
+  have hcov_nn : ZPhiNonneg (ZPhi.sub
+      (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+      (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))) := by
+    have h8 := hscale_nn 8 _ (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 8) rfl) hsq_bound_nn
+    have h8eq : ZPhi.scale 8 (ZPhi.sub { a := 8, b := 12 } (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))) =
+        ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                 (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))) := by
+      rw [hnorm_u, hnorm_v]
+      let p := ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)
+      let e1 : Nat → Int := fun _ => p.a
+      let e2 : Nat → Int := fun _ => p.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1 (pm (pl 8) (ps (pl 8) (pv 0))) (ps (pl 64) (pm (pl 8) (pv 0))) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e2 (pm (pl 8) (ps (pl 12) (pv 0))) (ps (pl 96) (pm (pl 8) (pv 0))) rfl)
+    rw [h8eq] at h8
+    exact h8
+  have hpos_of_add_int : ∀ (c : Int) (z : ZPhi), 0 < c → ZPhiNonneg z →
+      ZPhiPos (ZPhi.add { a := c, b := 0 } z) := by
+    intro c z hc hz
+    have hc2 : 0 < 2 * c := Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos
+      (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 1) rfl) hc
+    have hxeq : 2 * (c + z.a) + (0 + z.b) = 2 * c + (2 * z.a + z.b) := by
+      let e : Nat → Int := fun | 0 => c | 1 => z.a | _ => z.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+        (pa (pm (pl 2) (pa (pv 0) (pv 1))) (pa (pl 0) (pv 2)))
+        (pa (pm (pl 2) (pv 0)) (pa (pm (pl 2) (pv 1)) (pv 2))) rfl
+    have hyeq : (0 : Int) + z.b = z.b := Coxeter600CellHopfEpiJEPA.Poly.int_zero_add z.b
+    unfold ZPhiPos
+    change (0 < 2 * (c + z.a) + (0 + z.b) ∧ 0 ≤ 0 + z.b) ∨
+           (0 ≤ 2 * (c + z.a) + (0 + z.b) ∧ 0 < 0 + z.b) ∨
+           (0 < 2 * (c + z.a) + (0 + z.b) ∧ 5 * ((0 + z.b) * (0 + z.b)) < (2 * (c + z.a) + (0 + z.b)) * (2 * (c + z.a) + (0 + z.b))) ∨
+           (0 < 0 + z.b ∧ (2 * (c + z.a) + (0 + z.b)) * (2 * (c + z.a) + (0 + z.b)) < 5 * ((0 + z.b) * (0 + z.b)))
+    rw [hxeq, hyeq]
+    rcases hz with ⟨hx, hy⟩ | ⟨hx, hy, hsq⟩ | ⟨hx, hy, hsq⟩
+    · exact Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_add_pos_of_pos_of_nonneg hc2 hx, hy⟩
+    · refine Or.inr (Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_add_pos_of_pos_of_nonneg hc2 hx, ?_⟩))
+      have hsq_lt : (2 * z.a + z.b) * (2 * z.a + z.b) < (2 * c + (2 * z.a + z.b)) * (2 * c + (2 * z.a + z.b)) := by
+        apply Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_pos
+        have hdiff : (2 * c + (2 * z.a + z.b)) * (2 * c + (2 * z.a + z.b)) - (2 * z.a + z.b) * (2 * z.a + z.b) =
+            (2 * c) * (2 * c) + 2 * (2 * c) * (2 * z.a + z.b) := by
+          let e : Nat → Int := fun | 0 => c | _ => 2 * z.a + z.b
+          exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+            (ps (pm (pa (pm (pl 2) (pv 0)) (pv 1)) (pa (pm (pl 2) (pv 0)) (pv 1))) (pm (pv 1) (pv 1)))
+            (pa (pm (pm (pl 2) (pv 0)) (pm (pl 2) (pv 0))) (pm (pm (pl 2) (pm (pl 2) (pv 0))) (pv 1))) rfl
+        rw [hdiff]
+        exact Coxeter600CellHopfEpiJEPA.Poly.int_add_pos_of_pos_of_nonneg
+          (Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos hc2 hc2)
+          (Coxeter600CellHopfEpiJEPA.Poly.int_mul_nonneg
+            (Coxeter600CellHopfEpiJEPA.Poly.int_mul_nonneg
+              (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 2) rfl)
+              (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_lt hc2)) hx)
+      exact Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_le_of_lt hsq hsq_lt
+    · rcases Coxeter600CellHopfEpiJEPA.Poly.int_lt_or_le 0 (2 * c + (2 * z.a + z.b)) with hpos | hnonpos
+      · exact Or.inl ⟨hpos, hy⟩
+      · have hxneg : 2 * z.a + z.b < 0 := by
+          apply Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_pos
+          have h1 : 0 - (2 * z.a + z.b) = 2 * c + (0 - (2 * c + (2 * z.a + z.b))) := by
+            let e : Nat → Int := fun | 0 => c | _ => 2 * z.a + z.b
+            exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e (ps (pl 0) (pv 1)) (pa (pm (pl 2) (pv 0)) (ps (pl 0) (pa (pm (pl 2) (pv 0)) (pv 1)))) rfl
+          rw [h1]
+          exact Coxeter600CellHopfEpiJEPA.Poly.int_add_pos_of_pos_of_nonneg hc2
+            (Coxeter600CellHopfEpiJEPA.Poly.int_nonneg_of_sub_le hnonpos)
+        have hsq_lt : (2 * c + (2 * z.a + z.b)) * (2 * c + (2 * z.a + z.b)) < (2 * z.a + z.b) * (2 * z.a + z.b) := by
+          apply Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_pos
+          have hdiff : (2 * z.a + z.b) * (2 * z.a + z.b) - (2 * c + (2 * z.a + z.b)) * (2 * c + (2 * z.a + z.b)) =
+              (2 * c) * (-(2 * c + (2 * z.a + z.b)) + -(2 * z.a + z.b)) := by
+            let e : Nat → Int := fun | 0 => c | _ => 2 * z.a + z.b
+            exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+              (ps (pm (pv 1) (pv 1)) (pm (pa (pm (pl 2) (pv 0)) (pv 1)) (pa (pm (pl 2) (pv 0)) (pv 1))))
+              (pm (pm (pl 2) (pv 0)) (pa (pn (pa (pm (pl 2) (pv 0)) (pv 1))) (pn (pv 1)))) rfl
+          rw [hdiff]
+          have hn1 : 0 ≤ -(2 * c + (2 * z.a + z.b)) := by
+            have h1 := Coxeter600CellHopfEpiJEPA.Poly.int_nonneg_of_sub_le hnonpos
+            have h2 : (0 : Int) - (2 * c + (2 * z.a + z.b)) = -(2 * c + (2 * z.a + z.b)) := by
+              let e : Nat → Int := fun | 0 => c | _ => 2 * z.a + z.b
+              exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e (ps (pl 0) (pa (pm (pl 2) (pv 0)) (pv 1))) (pn (pa (pm (pl 2) (pv 0)) (pv 1))) rfl
+            rw [h2] at h1; exact h1
+          have hn2 : 0 < -(2 * z.a + z.b) := by
+            have h1 := Coxeter600CellHopfEpiJEPA.Poly.int_pos_of_sub_lt hxneg
+            have h2 : (0 : Int) - (2 * z.a + z.b) = -(2 * z.a + z.b) := by
+              let e : Nat → Int := fun _ => 2 * z.a + z.b
+              exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e (ps (pl 0) (pv 0)) (pn (pv 0)) rfl
+            rw [h2] at h1; exact h1
+          have hn12 : 0 < -(2 * c + (2 * z.a + z.b)) + -(2 * z.a + z.b) := by
+            rw [Coxeter600CellHopfEpiJEPA.Poly.int_add_comm]
+            exact Coxeter600CellHopfEpiJEPA.Poly.int_add_pos_of_pos_of_nonneg hn2 hn1
+          exact Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos hc2 hn12
+        have hy_pos : 0 < z.b := by
+          rcases Coxeter600CellHopfEpiJEPA.Poly.int_lt_or_le 0 z.b with hlt | hle
+          · exact hlt
+          · exfalso
+            have hy0 : z.b = 0 := Coxeter600CellHopfEpiJEPA.Poly.int_le_antisymm hle hy
+            rw [hy0] at hsq
+            have hx2pos : 0 < (2 * z.a + 0) * (2 * z.a + 0) := by
+              have hnx : 0 < -(2 * z.a + 0) := by
+                rw [hy0] at hxneg
+                have h1 := Coxeter600CellHopfEpiJEPA.Poly.int_pos_of_sub_lt hxneg
+                have h2 : (0 : Int) - (2 * z.a + 0) = -(2 * z.a + 0) := by
+                  let e : Nat → Int := fun _ => 2 * z.a + 0
+                  exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e (ps (pl 0) (pv 0)) (pn (pv 0)) rfl
+                rw [h2] at h1; exact h1
+              rw [← Coxeter600CellHopfEpiJEPA.Poly.int_neg_sq (2 * z.a + 0)]
+              exact Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos hnx hnx
+            exact Coxeter600CellHopfEpiJEPA.Poly.int_not_lt_of_le hsq hx2pos
+        exact Or.inr (Or.inr (Or.inr ⟨hy_pos, Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_lt_of_le hsq_lt hsq⟩))
+  have hpos_of_scale_pos : ∀ (c : Int) (z : ZPhi), 0 < c → ZPhiPos (ZPhi.scale c z) → ZPhiPos z := by
+    intro c z hc hz
+    have hlt_cancel : ∀ (k a b : Int), 0 < k → k * a < k * b → a < b := by
+      intro k a b hkp hab
+      rcases Coxeter600CellHopfEpiJEPA.Poly.int_lt_or_le a b with hlt | hge
+      · exact hlt
+      · exfalso
+        have hm := Coxeter600CellHopfEpiJEPA.Poly.int_mul_le_mul_of_nonneg_left (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_lt hkp) hge
+        exact Coxeter600CellHopfEpiJEPA.Poly.int_not_lt_of_le hm hab
+    have hxeq : 2 * (c * z.a) + c * z.b = c * (2 * z.a + z.b) := by
+      let e : Nat → Int := fun | 0 => c | 1 => z.a | _ => z.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+        (pa (pm (pl 2) (pm (pv 0) (pv 1))) (pm (pv 0) (pv 2)))
+        (pm (pv 0) (pa (pm (pl 2) (pv 1)) (pv 2))) rfl
+    have hc2 : 0 < c * c := Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos hc hc
+    unfold ZPhiPos at hz
+    change (0 < 2 * (c * z.a) + c * z.b ∧ 0 ≤ c * z.b) ∨
+           (0 ≤ 2 * (c * z.a) + c * z.b ∧ 0 < c * z.b) ∨
+           (0 < 2 * (c * z.a) + c * z.b ∧ 5 * (c * z.b * (c * z.b)) < (2 * (c * z.a) + c * z.b) * (2 * (c * z.a) + c * z.b)) ∨
+           (0 < c * z.b ∧ (2 * (c * z.a) + c * z.b) * (2 * (c * z.a) + c * z.b) < 5 * (c * z.b * (c * z.b))) at hz
+    rw [hxeq] at hz
+    have hcz0 : c * (0 : Int) = 0 := Coxeter600CellHopfEpiJEPA.Poly.int_mul_zero c
+    have h5eq : 5 * (c * z.b * (c * z.b)) = (c * c) * (5 * (z.b * z.b)) := by
+      let e : Nat → Int := fun | 0 => c | _ => z.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+        (pm (pl 5) (pm (pm (pv 0) (pv 1)) (pm (pv 0) (pv 1))))
+        (pm (pm (pv 0) (pv 0)) (pm (pl 5) (pm (pv 1) (pv 1)))) rfl
+    have hx2eq : (c * (2 * z.a + z.b)) * (c * (2 * z.a + z.b)) = (c * c) * ((2 * z.a + z.b) * (2 * z.a + z.b)) := by
+      let e : Nat → Int := fun | 0 => c | _ => 2 * z.a + z.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+        (pm (pm (pv 0) (pv 1)) (pm (pv 0) (pv 1)))
+        (pm (pm (pv 0) (pv 0)) (pm (pv 1) (pv 1))) rfl
+    rcases hz with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · rw [← hcz0] at h1 h2
+      exact Or.inl ⟨hlt_cancel c 0 (2 * z.a + z.b) hc h1, Coxeter600CellHopfEpiJEPA.Poly.int_le_of_mul_le_mul_left_pos hc h2⟩
+    · rw [← hcz0] at h1 h2
+      exact Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_le_of_mul_le_mul_left_pos hc h1, hlt_cancel c 0 z.b hc h2⟩)
+    · rw [← hcz0] at h1; rw [h5eq, hx2eq] at h2
+      exact Or.inr (Or.inr (Or.inl ⟨hlt_cancel c 0 (2 * z.a + z.b) hc h1, hlt_cancel (c * c) _ _ hc2 h2⟩))
+    · rw [← hcz0] at h1; rw [h5eq, hx2eq] at h2
+      exact Or.inr (Or.inr (Or.inr ⟨hlt_cancel c 0 z.b hc h1, hlt_cancel (c * c) _ _ hc2 h2⟩))
+  refine ⟨hcov_nn, ?_, ?_, ?_⟩
+  · have hgap_eq : ZPhi.sub
+        (ZPhi.sub (ZPhi.mul { a := 4, b := 2 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                  (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))
+        (ZPhi.mul { a := 2, b := -1 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v))) =
+        ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                 (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))) := by
+      rw [hnorm_u, hnorm_v]
+      have h1 : ZPhi.mul { a := 4, b := 2 } (ZPhi.mul { a := 8, b := 0 } { a := 4, b := 0 }) = { a := 128, b := 64 } := rfl
+      have h2 : ZPhi.mul { a := 2, b := -1 } (ZPhi.mul { a := 8, b := 0 } { a := 4, b := 0 }) = { a := 64, b := -32 } := rfl
+      have h3 : ZPhi.mul { a := 2, b := 3 } (ZPhi.mul { a := 8, b := 0 } { a := 4, b := 0 }) = { a := 64, b := 96 } := rfl
+      rw [h1, h2, h3]
+      let p := ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)
+      let e1 : Nat → Int := fun _ => p.a
+      let e2 : Nat → Int := fun _ => p.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1 (ps (ps (pl 128) (pm (pl 8) (pv 0))) (pl 64)) (ps (pl 64) (pm (pl 8) (pv 0))) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e2 (ps (ps (pl 64) (pm (pl 8) (pv 0))) (pl (-32))) (ps (pl 96) (pm (pl 8) (pv 0))) rfl)
+    unfold ZPhiLe
+    rw [hgap_eq]
+    exact hcov_nn
+  · intro k hk
+    have hk2pos : 0 < k * k := by
+      cases k with
+      | ofNat n =>
+        cases n with
+        | zero => exfalso; exact hk rfl
+        | succ m =>
+          exact Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos
+            (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := m) rfl)
+            (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := m) rfl)
+      | negSucc m =>
+        rw [← Coxeter600CellHopfEpiJEPA.Poly.int_neg_sq]
+        have hpos : 0 < -(Int.negSucc m) := Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := m) rfl
+        exact Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos hpos hpos
+    have hrem_nn : ZPhiNonneg { a := 52, b := -32 } :=
+      Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 72) rfl,
+                      Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 32) rfl,
+                      Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 64) rfl⟩)
+    have htot_nn : ZPhiNonneg (ZPhi.add { a := 52, b := -32 }
+        (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                  (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))) :=
+      hznn_add _ _ hrem_nn hcov_nn
+    have hscale_k2 : ZPhiPos (ZPhi.add { a := 12 * (k * k), b := 0 }
+        (ZPhi.scale (k * k) (ZPhi.add { a := 52, b := -32 }
+          (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                    (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))))) :=
+      hpos_of_add_int (12 * (k * k)) _
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos
+          (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 11) rfl) hk2pos)
+        (hscale_nn (k * k) _ (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_lt hk2pos) htot_nn)
+    have hsc_dot : ∀ (c : Int) (p q : Q4ZPhi), Q4ZPhi.dot (Q4ZPhi.scaleInt c p) q = ZPhi.scale c (Q4ZPhi.dot p q) := by
+      intro c p q
+      have hsm : ∀ s t : ZPhi, ZPhi.mul (ZPhi.scale c s) t = ZPhi.scale c (ZPhi.mul s t) := by
+        intro s t
+        let e1 : Nat → Int := fun | 0 => c | 1 => s.a | 2 => s.b | 3 => t.a | _ => t.b
+        exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+          (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1
+            (pa (pm (pm (pv 0) (pv 1)) (pv 3)) (pm (pm (pv 0) (pv 2)) (pv 4)))
+            (pm (pv 0) (pa (pm (pv 1) (pv 3)) (pm (pv 2) (pv 4)))) rfl)
+          (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1
+            (pa (pa (pm (pm (pv 0) (pv 1)) (pv 4)) (pm (pm (pv 0) (pv 2)) (pv 3))) (pm (pm (pv 0) (pv 2)) (pv 4)))
+            (pm (pv 0) (pa (pa (pm (pv 1) (pv 4)) (pm (pv 2) (pv 3))) (pm (pv 2) (pv 4)))) rfl)
+      have hsa : ∀ s t : ZPhi, ZPhi.add (ZPhi.scale c s) (ZPhi.scale c t) = ZPhi.scale c (ZPhi.add s t) := by
+        intro s t
+        exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+          (Coxeter600CellHopfEpiJEPA.Poly.int_mul_add c s.a t.a).symm
+          (Coxeter600CellHopfEpiJEPA.Poly.int_mul_add c s.b t.b).symm
+      unfold Q4ZPhi.dot Q4ZPhi.scaleInt
+      rw [hsm p.w q.w, hsm p.x q.x, hsm p.y q.y, hsm p.z q.z, hsa, hsa, hsa]
+    have hsc_dot_r : ∀ (c : Int) (p q : Q4ZPhi), Q4ZPhi.dot p (Q4ZPhi.scaleInt c q) = ZPhi.scale c (Q4ZPhi.dot p q) := by
+      intro c p q
+      have hcomm : ∀ a b : Q4ZPhi, Q4ZPhi.dot a b = Q4ZPhi.dot b a := by
+        intro a b
+        have hm := fun s t => (zphi_ring_laws_and_golden_identity s t ZPhi.zero).2.2.1
+        unfold Q4ZPhi.dot
+        rw [hm a.w b.w, hm a.x b.x, hm a.y b.y, hm a.z b.z]
+      rw [hcomm, hsc_dot, hcomm]
+    have hnorm_uk : Q4ZPhi.normSq (Q4ZPhi.scaleInt k u) = ZPhi.scale (k * k) (Q4ZPhi.normSq u) := by
+      unfold Q4ZPhi.normSq
+      rw [hsc_dot, hsc_dot_r]
+      let r := Q4ZPhi.dot u u
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_assoc k k r.a).symm
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_assoc k k r.b).symm
+    have hdot_uk_sq : ZPhi.mul (Q4ZPhi.dot (Q4ZPhi.scaleInt k u) v) (Q4ZPhi.dot (Q4ZPhi.scaleInt k u) v) =
+        ZPhi.scale (k * k) (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)) := by
+      rw [hsc_dot]
+      let d := Q4ZPhi.dot u v
+      let e : Nat → Int := fun | 0 => k | 1 => d.a | _ => d.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pm (pm (pv 0) (pv 1)) (pm (pv 0) (pv 1))) (pm (pm (pv 0) (pv 2)) (pm (pv 0) (pv 2))))
+          (pm (pm (pv 0) (pv 0)) (pa (pm (pv 1) (pv 1)) (pm (pv 2) (pv 2)))) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pa (pm (pm (pv 0) (pv 1)) (pm (pv 0) (pv 2))) (pm (pm (pv 0) (pv 2)) (pm (pv 0) (pv 1))))
+              (pm (pm (pv 0) (pv 2)) (pm (pv 0) (pv 2))))
+          (pm (pm (pv 0) (pv 0)) (pa (pa (pm (pv 1) (pv 2)) (pm (pv 2) (pv 1))) (pm (pv 2) (pv 2)))) rfl)
+    have hEq_k : ZPhi.add { a := 12 * (k * k), b := 0 }
+        (ZPhi.scale (k * k) (ZPhi.add { a := 52, b := -32 }
+          (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                    (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))))) =
+        ZPhi.sub (ZPhi.mul { a := 4, b := 2 } (ZPhi.mul (Q4ZPhi.normSq (Q4ZPhi.scaleInt k u)) (Q4ZPhi.normSq v)))
+                 (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot (Q4ZPhi.scaleInt k u) v) (Q4ZPhi.dot (Q4ZPhi.scaleInt k u) v))) := by
+      rw [hnorm_uk, hdot_uk_sq, hnorm_u, hnorm_v]
+      let p := ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)
+      let e1 : Nat → Int := fun | 0 => k | _ => p.a
+      let e2 : Nat → Int := fun | 0 => k | _ => p.b
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e1
+          (pa (pm (pl 12) (pm (pv 0) (pv 0)))
+              (pm (pm (pv 0) (pv 0)) (pa (pl 52) (ps (pl 64) (pm (pl 8) (pv 1))))))
+          (ps (pa (pm (pl 4) (pa (pm (pm (pm (pv 0) (pv 0)) (pl 8)) (pl 4)) (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 0))))
+                  (pm (pl 2) (pa (pa (pm (pm (pm (pv 0) (pv 0)) (pl 8)) (pl 0)) (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 4)))
+                                 (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 0)))))
+              (pm (pl 8) (pm (pm (pv 0) (pv 0)) (pv 1)))) rfl)
+        (Coxeter600CellHopfEpiJEPA.Poly.poly_eq e2
+          (pa (pl 0)
+              (pm (pm (pv 0) (pv 0)) (pa (pl (-32)) (ps (pl 96) (pm (pl 8) (pv 1))))))
+          (ps (pa (pa (pm (pl 4) (pa (pa (pm (pm (pm (pv 0) (pv 0)) (pl 8)) (pl 0)) (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 4)))
+                                     (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 0))))
+                      (pm (pl 2) (pa (pm (pm (pm (pv 0) (pv 0)) (pl 8)) (pl 4)) (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 0)))))
+                  (pm (pl 2) (pa (pa (pm (pm (pm (pv 0) (pv 0)) (pl 8)) (pl 0)) (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 4)))
+                                 (pm (pm (pm (pv 0) (pv 0)) (pl 0)) (pl 0)))))
+              (pm (pl 8) (pm (pm (pv 0) (pv 0)) (pv 1)))) rfl)
+    rw [hEq_k] at hscale_k2
+    exact hscale_k2
+  · intro p q hq hpq
+    rcases Coxeter600CellHopfEpiJEPA.Poly.nat_exists_add_of_le hpq with ⟨gap, hgap⟩
+    have hq_pos : (0 : Int) < Int.ofNat q := by
+      cases q with
+      | zero => cases hq
+      | succ m => exact Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := m) rfl
+    have hq_nn : (0 : Int) ≤ Int.ofNat q := Coxeter600CellHopfEpiJEPA.Poly.int_le_of_lt hq_pos
+    have hgap_nn : ZPhiNonneg { a := 256 * Int.ofNat gap, b := 0 } := by
+      have h1 : (0 : Int) ≤ 512 * Int.ofNat gap :=
+        Coxeter600CellHopfEpiJEPA.Poly.int_mul_nonneg
+          (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 512) rfl)
+          (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := gap) rfl)
+      have h2 : 2 * (256 * Int.ofNat gap) + 0 = 512 * Int.ofNat gap := by
+        let e : Nat → Int := fun _ => Int.ofNat gap
+        exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (pa (pm (pl 2) (pm (pl 256) (pv 0))) (pl 0)) (pm (pl 512) (pv 0)) rfl
+      refine Or.inl ⟨?_, Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 0) rfl⟩
+      change 0 ≤ 2 * (256 * Int.ofNat gap) + 0
+      rw [h2]
+      exact h1
+    have hhi_nn : ZPhiNonneg { a := 48543, b := -30000 } :=
+      Or.inr (Or.inl ⟨Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 67086) rfl,
+                      Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 30000) rfl,
+                      Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 531396) rfl⟩)
+    have hq_hi_nn : ZPhiNonneg (ZPhi.scale (32 * Int.ofNat q) { a := 48543, b := -30000 }) :=
+      hscale_nn (32 * Int.ofNat q) _
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_nonneg (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 32) rfl) hq_nn)
+        hhi_nn
+    have hq_cov_nn : ZPhiNonneg (ZPhi.scale (10000 * Int.ofNat q)
+        (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                  (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))) :=
+      hscale_nn (10000 * Int.ofNat q) _
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_nonneg (Coxeter600CellHopfEpiJEPA.Poly.int_le_of_sub_ofNat (k := 10000) rfl) hq_nn)
+        hcov_nn
+    have hsum_nn := hznn_add _ _ hgap_nn (hznn_add _ _ hq_hi_nn hq_cov_nn)
+    have hscaled_pos : ZPhiPos (ZPhi.add { a := 32 * Int.ofNat q, b := 0 }
+        (ZPhi.add { a := 256 * Int.ofNat gap, b := 0 }
+          (ZPhi.add (ZPhi.scale (32 * Int.ofNat q) { a := 48543, b := -30000 })
+                    (ZPhi.scale (10000 * Int.ofNat q)
+                      (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                                (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))))))) :=
+      hpos_of_add_int (32 * Int.ofNat q) _
+        (Coxeter600CellHopfEpiJEPA.Poly.int_mul_pos (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 31) rfl) hq_pos)
+        hsum_nn
+    have hgap_int : (10000 : Int) * Int.ofNat p = 8568 * Int.ofNat q + Int.ofNat gap := by
+      have h1 : Int.ofNat (10000 * p) = Int.ofNat (8568 * q + gap) := congrArg Int.ofNat hgap
+      exact h1
+    have hscaled_eq : ZPhi.add { a := 32 * Int.ofNat q, b := 0 }
+        (ZPhi.add { a := 256 * Int.ofNat gap, b := 0 }
+          (ZPhi.add (ZPhi.scale (32 * Int.ofNat q) { a := 48543, b := -30000 })
+                    (ZPhi.scale (10000 * Int.ofNat q)
+                      (ZPhi.sub (ZPhi.mul { a := 2, b := 3 } (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                                (ZPhi.scale 8 (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v))))))) =
+        ZPhi.scale 80000 (ZPhi.sub (ZPhi.scale (Int.ofNat p) (ZPhi.mul (Q4ZPhi.normSq u) (Q4ZPhi.normSq v)))
+                                   (ZPhi.scale (Int.ofNat q) (ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)))) := by
+      rw [hnorm_u, hnorm_v]
+      let dp := ZPhi.mul (Q4ZPhi.dot u v) (Q4ZPhi.dot u v)
+      have ha_eq : 32 * Int.ofNat q + (256 * Int.ofNat gap + (32 * Int.ofNat q * 48543 + 10000 * Int.ofNat q * (64 - 8 * dp.a))) =
+          80000 * (Int.ofNat p * 32 - Int.ofNat q * dp.a) := by
+        have hc1 : (80000 : Int) * 32 = 256 * 10000 := rfl
+        have hc2 : (32 : Int) + 32 * 48543 + 10000 * 64 = 256 * 8568 := rfl
+        have hc3 : (10000 : Int) * 8 = 80000 := rfl
+        have hrhs : 80000 * (Int.ofNat p * 32 - Int.ofNat q * dp.a) =
+            ((80000 : Int) * 32) * Int.ofNat p - 80000 * (Int.ofNat q * dp.a) := by
+          let e : Nat → Int := fun | 0 => 80000 | 1 => 32 | 2 => Int.ofNat p | 3 => Int.ofNat q | _ => dp.a
+          exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+            (pm (pv 0) (ps (pm (pv 2) (pv 1)) (pm (pv 3) (pv 4))))
+            (ps (pm (pm (pv 0) (pv 1)) (pv 2)) (pm (pv 0) (pm (pv 3) (pv 4)))) rfl
+        have hrhs2 : (256 * 10000) * Int.ofNat p - 80000 * (Int.ofNat q * dp.a) =
+            256 * (10000 * Int.ofNat p) - 80000 * (Int.ofNat q * dp.a) := by
+          let e : Nat → Int := fun | 0 => 256 | 1 => 10000 | 2 => Int.ofNat p | 3 => 80000 | 4 => Int.ofNat q | _ => dp.a
+          exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+            (ps (pm (pm (pv 0) (pv 1)) (pv 2)) (pm (pv 3) (pm (pv 4) (pv 5))))
+            (ps (pm (pv 0) (pm (pv 1) (pv 2))) (pm (pv 3) (pm (pv 4) (pv 5)))) rfl
+        have hlhs : 32 * Int.ofNat q + (256 * Int.ofNat gap + (32 * Int.ofNat q * 48543 + 10000 * Int.ofNat q * (64 - 8 * dp.a))) =
+            ((32 : Int) + 32 * 48543 + 10000 * 64) * Int.ofNat q + 256 * Int.ofNat gap - ((10000 : Int) * 8) * (Int.ofNat q * dp.a) := by
+          let e : Nat → Int := fun
+            | 0 => 32 | 1 => Int.ofNat q | 2 => 256 | 3 => Int.ofNat gap
+            | 4 => 48543 | 5 => 10000 | 6 => 64 | 7 => 8 | _ => dp.a
+          exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+            (pa (pm (pv 0) (pv 1))
+                (pa (pm (pv 2) (pv 3))
+                    (pa (pm (pm (pv 0) (pv 1)) (pv 4))
+                        (pm (pm (pv 5) (pv 1)) (ps (pv 6) (pm (pv 7) (pv 8)))))))
+            (ps (pa (pm (pa (pa (pv 0) (pm (pv 0) (pv 4))) (pm (pv 5) (pv 6))) (pv 1)) (pm (pv 2) (pv 3)))
+                (pm (pm (pv 5) (pv 7)) (pm (pv 1) (pv 8)))) rfl
+        rw [hlhs, hc2, hc3, hrhs, hc1, hrhs2, hgap_int]
+        let e : Nat → Int := fun | 0 => 256 | 1 => 8568 | 2 => Int.ofNat q | 3 => Int.ofNat gap | 4 => 80000 | _ => dp.a
+        exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (ps (pa (pm (pm (pv 0) (pv 1)) (pv 2)) (pm (pv 0) (pv 3))) (pm (pv 4) (pm (pv 2) (pv 5))))
+          (ps (pm (pv 0) (pa (pm (pv 1) (pv 2)) (pv 3))) (pm (pv 4) (pm (pv 2) (pv 5)))) rfl
+      have hb_eq : (0 : Int) + (0 + (32 * Int.ofNat q * (-30000) + 10000 * Int.ofNat q * (96 - 8 * dp.b))) =
+          80000 * (Int.ofNat p * 0 - Int.ofNat q * dp.b) := by
+        have hcb1 : (32 : Int) * (-30000) + 10000 * 96 = 0 := rfl
+        have hcb2 : (10000 : Int) * 8 = 80000 := rfl
+        have hlhs : (0 : Int) + (0 + (32 * Int.ofNat q * (-30000) + 10000 * Int.ofNat q * (96 - 8 * dp.b))) =
+            ((32 : Int) * (-30000) + 10000 * 96) * Int.ofNat q - ((10000 : Int) * 8) * (Int.ofNat q * dp.b) := by
+          let e : Nat → Int := fun | 0 => 32 | 1 => Int.ofNat q | 2 => -30000 | 3 => 10000 | 4 => 96 | 5 => 8 | _ => dp.b
+          exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+            (pa (pl 0) (pa (pl 0) (pa (pm (pm (pv 0) (pv 1)) (pv 2))
+                                      (pm (pm (pv 3) (pv 1)) (ps (pv 4) (pm (pv 5) (pv 6)))))))
+            (ps (pm (pa (pm (pv 0) (pv 2)) (pm (pv 3) (pv 4))) (pv 1))
+                (pm (pm (pv 3) (pv 5)) (pm (pv 1) (pv 6)))) rfl
+        rw [hlhs, hcb1, hcb2]
+        let e : Nat → Int := fun | 0 => Int.ofNat q | 1 => 80000 | 2 => Int.ofNat p | _ => dp.b
+        exact Coxeter600CellHopfEpiJEPA.Poly.poly_eq e
+          (ps (pm (pl 0) (pv 0)) (pm (pv 1) (pm (pv 0) (pv 3))))
+          (pm (pv 1) (ps (pm (pv 2) (pl 0)) (pm (pv 0) (pv 3)))) rfl
+      exact Coxeter600CellHopfEpiJEPA.Poly.mk_eq2 ZPhi.mk ha_eq hb_eq
+    rw [hscaled_eq] at hscaled_pos
+    exact hpos_of_scale_pos 80000 _ (Coxeter600CellHopfEpiJEPA.Poly.int_lt_of_sub_succ (k := 79999) rfl) hscaled_pos
 
 -- Theorem 7: Explicit V720 = V120 U V600 disjointness, constructive Voronoi corner qStarV720 verified across all 720 points,
 -- direct normSq bracket 9423/10000 < cos^2(theta_cov(q*)) < 9424/10000 (13.8923 deg), & Machin+Taylor certification of 9447/10000 < cos^2(13.6 deg)
@@ -3735,89 +4197,278 @@ theorem v720_dual_union_covering_refinement_and_1389_corner_witness :
 -- (4 Pure-Init Zero-Axiom Theorems)
 -- ===========================================================================
 
--- Theorem 8: C4 Table 1 66-byte packet cache-line misalignment obstruction
-theorem c4_table1_66b_cacheline_misalignment_obstruction :
-    16 + 32 * 4 + 32 * 12 = c4Table1Bits ∧
-    c4Table1Bits = c4Table1Bytes * 8 ∧
-    c4Table1Bytes % cacheLineBytes = 2 ∧
-    c4Table1Bytes % cacheLineBytes ≠ 0 ∧
-    (c4Table1Bytes + cacheLineBytes - 1) / cacheLineBytes = 2 ∧
-    ([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31].all
-      (fun k => (c4Table1Bytes * k) % cacheLineBytes != 0)) = true ∧
-    (c4Table1Bytes * 32) % cacheLineBytes = 0 := by
-  refine ⟨rfl, rfl, rfl, ?_, rfl, rfl, rfl⟩
-  intro h
-  cases h
+-- Theorem 8: Universal C4 Table 1 66-byte packet cache-line misalignment obstruction (over all strides k, offsets, and oversized payloads)
+theorem c4_table1_66b_cacheline_misalignment_obstruction (k offset : Nat) :
+    ((∃ m : Nat, c4Table1Bytes * k = cacheLineBytes * m) ↔ (∃ t : Nat, k = 32 * t)) ∧
+    ((∀ t : Nat, k ≠ 32 * t) → ∀ m : Nat, c4Table1Bytes * k ≠ cacheLineBytes * m) ∧
+    (∀ (q1 r1 q2 r2 : Nat),
+      offset = cacheLineBytes * q1 + r1 → r1 < cacheLineBytes →
+      offset + c4Table1Bytes - 1 = cacheLineBytes * q2 + r2 → r2 < cacheLineBytes →
+      q1 < q2) ∧
+    (∀ (payloadBytes q1 r1 q2 r2 : Nat), cacheLineBytes < payloadBytes →
+      offset = cacheLineBytes * q1 + r1 → r1 < cacheLineBytes →
+      offset + payloadBytes - 1 = cacheLineBytes * q2 + r2 → r2 < cacheLineBytes →
+      q1 < q2) := by
+  have hmul_cancel : ∀ (c a b : Nat), 0 < c → c * a = c * b → a = b := by
+    intro c a b hc hab
+    rcases Nat.le_total a b with hle | hge
+    · rcases Nat.eq_or_lt_of_le hle with heq | hlt
+      · exact heq
+      · exfalso
+        have hltm : a * c < b * c := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_lt_mul_of_pos_right hlt hc
+        rw [Nat.mul_comm a c, Nat.mul_comm b c, hab] at hltm
+        exact Nat.not_lt_of_ge (Nat.le_refl _) hltm
+    · rcases Nat.eq_or_lt_of_le hge with heq | hlt
+      · exact heq.symm
+      · exfalso
+        have hltm : b * c < a * c := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_lt_mul_of_pos_right hlt hc
+        rw [Nat.mul_comm b c, Nat.mul_comm a c, hab] at hltm
+        exact Nat.not_lt_of_ge (Nat.le_refl _) hltm
+  have hiff : (∃ m : Nat, c4Table1Bytes * k = cacheLineBytes * m) ↔ (∃ t : Nat, k = 32 * t) := by
+    constructor
+    · rintro ⟨m, hm⟩
+      have h2eq : 2 * (33 * k) = 2 * (32 * m) := by
+        rw [← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc, ← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc]
+        exact hm
+      have h33 : 33 * k = 32 * m := hmul_cancel 2 (33 * k) (32 * m) (Nat.zero_lt_succ 1) h2eq
+      have h32k : 32 * k + k = 32 * m := by
+        have hsplit : (32 + 1) * k = 32 * k + 1 * k := Coxeter600CellHopfEpiJEPA.Poly.nat_add_mul 32 1 k
+        rw [Nat.one_mul] at hsplit
+        rw [← hsplit]
+        exact h33
+      have hkm : k ≤ m := by
+        rcases Nat.le_total k m with hle | hge
+        · exact hle
+        · rcases Nat.eq_or_lt_of_le hge with heq | hlt
+          · rw [heq]; exact Nat.le_refl _
+          · exfalso
+            have h1 : 32 * m < 32 * k := by
+              rw [Nat.mul_comm 32 m, Nat.mul_comm 32 k]
+              exact Coxeter600CellHopfEpiJEPA.Poly.nat_mul_lt_mul_of_pos_right hlt (Nat.zero_lt_succ 31)
+            have h2 : 32 * k ≤ 32 * k + k := Nat.le_add_right (32 * k) k
+            rw [h32k] at h2
+            exact Nat.not_lt_of_ge h2 h1
+      rcases Coxeter600CellHopfEpiJEPA.Poly.nat_exists_add_of_le hkm with ⟨t, ht⟩
+      refine ⟨t, ?_⟩
+      rw [ht, Nat.mul_add] at h32k
+      rw [Nat.add_comm (32 * k) k, Nat.add_comm (32 * k) (32 * t)] at h32k
+      exact Coxeter600CellHopfEpiJEPA.Poly.nat_add_right_cancel h32k
+    · rintro ⟨t, ht⟩
+      refine ⟨33 * t, ?_⟩
+      rw [ht, ← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc, ← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc]
+      rfl
+  have hspan : ∀ (payloadBytes q1 r1 q2 r2 : Nat), cacheLineBytes < payloadBytes →
+      offset = cacheLineBytes * q1 + r1 → r1 < cacheLineBytes →
+      offset + payloadBytes - 1 = cacheLineBytes * q2 + r2 → r2 < cacheLineBytes →
+      q1 < q2 := by
+    intro payloadBytes q1 r1 q2 r2 hgt ho _ hend hr2
+    rcases Coxeter600CellHopfEpiJEPA.Poly.nat_exists_add_of_le hgt with ⟨t, ht⟩
+    have hsub : offset + payloadBytes - 1 = offset + (cacheLineBytes + t) := by
+      rw [ht]
+      have h1 : offset + (cacheLineBytes + 1 + t) = (offset + (cacheLineBytes + t)) + 1 := by
+        rw [Nat.add_assoc cacheLineBytes 1 t, Nat.add_comm 1 t, ← Nat.add_assoc cacheLineBytes t 1,
+            ← Nat.add_assoc offset (cacheLineBytes + t) 1]
+      change offset + (cacheLineBytes + 1 + t) - 1 = offset + (cacheLineBytes + t)
+      rw [h1]
+      rfl
+    have hlow : cacheLineBytes * (q1 + 1) ≤ cacheLineBytes * q2 + r2 := by
+      rw [← hend, hsub, ho, Nat.mul_add, Nat.mul_one]
+      have h1 : cacheLineBytes * q1 + cacheLineBytes ≤ cacheLineBytes * q1 + r1 + cacheLineBytes := by
+        rw [Nat.add_assoc (cacheLineBytes * q1) r1 cacheLineBytes, Nat.add_comm r1 cacheLineBytes,
+            ← Nat.add_assoc (cacheLineBytes * q1) cacheLineBytes r1]
+        exact Nat.le_add_right (cacheLineBytes * q1 + cacheLineBytes) r1
+      have h2 : cacheLineBytes * q1 + r1 + cacheLineBytes ≤ cacheLineBytes * q1 + r1 + (cacheLineBytes + t) := by
+        rw [← Nat.add_assoc (cacheLineBytes * q1 + r1) cacheLineBytes t]
+        exact Nat.le_add_right (cacheLineBytes * q1 + r1 + cacheLineBytes) t
+      exact Nat.le_trans h1 h2
+    have hhigh : cacheLineBytes * q2 + r2 < cacheLineBytes * (q2 + 1) := by
+      rw [Nat.mul_add, Nat.mul_one]
+      exact Coxeter600CellHopfEpiJEPA.Poly.nat_add_lt_add_left hr2 (cacheLineBytes * q2)
+    have hprod : cacheLineBytes * (q1 + 1) < cacheLineBytes * (q2 + 1) := Nat.lt_of_le_of_lt hlow hhigh
+    rcases Nat.le_total q2 q1 with hle | hge
+    · exfalso
+      have hm : cacheLineBytes * (q2 + 1) ≤ cacheLineBytes * (q1 + 1) :=
+        Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_left (Nat.add_le_add_right hle 1) cacheLineBytes
+      exact Nat.not_lt_of_ge hm hprod
+    · rcases Nat.eq_or_lt_of_le hge with heq | hlt
+      · exfalso
+        rw [heq] at hprod
+        exact Nat.not_lt_of_ge (Nat.le_refl _) hprod
+      · exact hlt
+  refine ⟨hiff, ?_, fun q1 r1 q2 r2 => hspan c4Table1Bytes q1 r1 q2 r2 (Nat.le_add_right 65 1), hspan⟩
+  intro hno m hm
+  rcases hiff.mp ⟨m, hm⟩ with ⟨t, ht⟩
+  exact hno t ht
 
--- Theorem 9: V720 uint16_t 64-byte exact cache-line alignment, 4x compression, & exact C3 32k KV VRAM identities
-theorem v720_uint16_64b_exact_cacheline_alignment_and_vram_4x :
-    32 * (v720IndexBits + v720RadiusBits) = v720PacketBits ∧
-    v720PacketBits = v720PacketBytes * 8 ∧
-    v720PacketBytes % cacheLineBytes = 0 ∧
-    (v720PacketBytes + cacheLineBytes - 1) / cacheLineBytes = 1 ∧
-    v720PacketBits / 128 = 4 ∧
-    128 * 16 = 4 * v720PacketBits ∧
-    v720UnionCount ≤ 2 ^ v720IndexBits ∧
-    32 * 2 * 8 * 32768 * 256 = 4 * 1073741824 ∧
-    32 * 2 * 8 * 32768 * v720PacketBytes = 1 * 1073741824 ∧
-    36 * 2 * 2 * 32768 * 256 = 1152 * 1048576 ∧
-    36 * 2 * 2 * 32768 * v720PacketBytes = 288 * 1048576 := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ?_, rfl, rfl, rfl, rfl⟩
-  exact Nat.le_add_right 720 304
-
--- Theorem 10: 60-axis warp-shuffle LUT axis-major spill (60 > 48) vs token-transposed tiling (2 regs/lane, 30x cut)
-theorem lut60_axis_major_spill_vs_token_transposed_30x_register_bound :
-    warpLanes * v120AntipodalAxes = 1920 ∧
-    1920 * 4 = 7680 ∧
-    silikernelsRegCap < lutAxisMajorRegs ∧
-    lutAxisMajorRegs - silikernelsRegCap = 12 ∧
-    (v120AntipodalAxes + warpLanes - 1) / warpLanes = lutTransposedRegs ∧
-    1 * warpLanes < v120AntipodalAxes ∧
-    v120AntipodalAxes ≤ lutTransposedRegs * warpLanes ∧
-    lutAxisMajorRegs = lutPressureFactor * lutTransposedRegs ∧
-    lutTransposedRegs ≤ silikernelsRegCap ∧
-    (∀ (axes width q r : Nat), 0 < width → axes ≤ 2 * width →
-      axes + width - 1 = q * width + r → q ≤ 2) := by
-  refine ⟨rfl, rfl, Nat.le_add_right 49 11, rfl, rfl, Nat.le_add_right 33 27,
-          Nat.le_add_right 60 4, rfl, Nat.le_add_right 2 46, ?_⟩
-  intro axes width q r hw hle hdiv
-  cases width with
-  | zero => cases hw
-  | succ w =>
-    have hnum : axes + (w + 1) - 1 = axes + w := by
+-- Theorem 9: Universal V720 uint16_t 64-byte single-cache-line alignment, codebook bit-packing capacity, & exact 4x KV-cache VRAM scaling
+theorem v720_uint16_64b_exact_cacheline_alignment_and_vram_4x
+    (k base layers kvHeads seqLen : Nat) :
+    v720PacketBytes * k = cacheLineBytes * k ∧
+    (∀ (q q2 r2 : Nat), base = cacheLineBytes * q →
+      base + v720PacketBytes - 1 = cacheLineBytes * q2 + r2 → r2 < cacheLineBytes →
+      q2 = q ∧ r2 = cacheLineBytes - 1) ∧
+    (∀ (codebookSize idxBits radBits idx rad : Nat),
+      codebookSize ≤ 2 ^ idxBits → idx < codebookSize → rad < 2 ^ radBits →
+      idx + (2 ^ idxBits) * rad < 2 ^ (idxBits + radBits)) ∧
+    (∀ (idx rad : Nat), idx < v720UnionCount → rad < 2 ^ v720RadiusBits →
+      idx + (2 ^ v720IndexBits) * rad < 2 ^ (v720IndexBits + v720RadiusBits)) ∧
+    layers * 2 * kvHeads * seqLen * 256 = 4 * (layers * 2 * kvHeads * seqLen * v720PacketBytes) ∧
+    (0 < layers → 0 < kvHeads → 0 < seqLen →
+      layers * 2 * kvHeads * seqLen * v720PacketBytes < layers * 2 * kvHeads * seqLen * 256) := by
+  have hpow_add : ∀ (a b : Nat), 2 ^ a * 2 ^ b = 2 ^ (a + b) := by
+    intro a b
+    induction b with
+    | zero =>
+      rw [Nat.add_zero]
+      change 2 ^ a * 1 = 2 ^ a
+      exact Nat.mul_one (2 ^ a)
+    | succ m ih =>
+      have hstep : a + (m + 1) = (a + m) + 1 := (Nat.add_assoc a m 1).symm
+      rw [hstep]
+      change 2 ^ a * (2 ^ m * 2) = 2 ^ (a + m) * 2
+      rw [← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc, ih]
+  have hpack_gen : ∀ (codebookSize idxBits radBits idx rad : Nat),
+      codebookSize ≤ 2 ^ idxBits → idx < codebookSize → rad < 2 ^ radBits →
+      idx + (2 ^ idxBits) * rad < 2 ^ (idxBits + radBits) := by
+    intro codebookSize idxBits radBits idx rad hcb hidx hrad
+    have hidx_lt : idx < 2 ^ idxBits := Nat.lt_of_lt_of_le hidx hcb
+    have h1 : idx + (2 ^ idxBits) * rad < (2 ^ idxBits) + (2 ^ idxBits) * rad :=
+      Coxeter600CellHopfEpiJEPA.Poly.nat_add_lt_add_right hidx_lt ((2 ^ idxBits) * rad)
+    have h2 : (2 ^ idxBits) + (2 ^ idxBits) * rad = (2 ^ idxBits) * (rad + 1) := by
+      rw [Nat.mul_add, Nat.mul_one, Nat.add_comm]
+    have h3 : (2 ^ idxBits) * (rad + 1) ≤ (2 ^ idxBits) * (2 ^ radBits) :=
+      Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_left hrad (2 ^ idxBits)
+    rw [h2] at h1
+    rw [hpow_add idxBits radBits] at h3
+    exact Nat.lt_of_lt_of_le h1 h3
+  refine ⟨rfl, ?_, hpack_gen, ?_, ?_, ?_⟩
+  · intro q q2 r2 hbase hend hr2
+    have hsub : base + v720PacketBytes - 1 = cacheLineBytes * q + 63 := by
+      rw [hbase]
+      change cacheLineBytes * q + (63 + 1) - 1 = cacheLineBytes * q + 63
       rw [← Nat.add_assoc]
       rfl
-    rw [hnum] at hdiv
-    have hbound : axes + w < 3 * (w + 1) := by
-      have h1 : axes + w ≤ 2 * (w + 1) + w := Nat.add_le_add_right hle w
-      have h2 : (2 * (w + 1) + w) + 1 = 3 * (w + 1) := by
-        rw [Nat.add_assoc, Nat.mul_add, Nat.mul_add]
-        change (2 * w + 2) + (w + 1) = 3 * w + 3
-        rw [Coxeter600CellHopfEpiJEPA.Poly.nat_add_4]
-        have h3w : 2 * w + w = 3 * w := by
-          have h1s : 3 * w = (2 + 1) * w := rfl
-          rw [h1s, Coxeter600CellHopfEpiJEPA.Poly.nat_add_mul, Nat.one_mul]
-        rw [h3w]
-      have hlt : 2 * (w + 1) + w < 3 * (w + 1) := by
-        change (2 * (w + 1) + w) + 1 ≤ 3 * (w + 1)
-        rw [h2]
-        exact Nat.le_refl _
-      exact Nat.lt_of_le_of_lt h1 hlt
-    rcases Nat.le_total 3 q with hge | hle3
-    · exfalso
-      have hm : 3 * (w + 1) ≤ q * (w + 1) := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_right hge (w + 1)
-      have hd : q * (w + 1) ≤ axes + w := by
-        rw [hdiv]
-        exact Nat.le_add_right (q * (w + 1)) r
-      exact Nat.not_lt_of_ge (Nat.le_trans hm hd) hbound
-    · rcases Nat.eq_or_lt_of_le hle3 with heq | hstrict
+    have heq_both : cacheLineBytes * q + 63 = cacheLineBytes * q2 + r2 := by
+      rw [← hsub, hend]
+    have hq_eq : q2 = q := by
+      rcases Nat.le_total q2 q with hle | hge
+      · rcases Nat.eq_or_lt_of_le hle with heq | hlt
+        · exact heq
+        · exfalso
+          have h1 : cacheLineBytes * q2 + r2 < cacheLineBytes * (q2 + 1) := by
+            rw [Nat.mul_add, Nat.mul_one]
+            exact Coxeter600CellHopfEpiJEPA.Poly.nat_add_lt_add_left hr2 (cacheLineBytes * q2)
+          have h2 : cacheLineBytes * (q2 + 1) ≤ cacheLineBytes * q :=
+            Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_left hlt cacheLineBytes
+          have h3 : cacheLineBytes * q ≤ cacheLineBytes * q + 63 := Nat.le_add_right _ 63
+          rw [heq_both] at h3
+          exact Nat.not_lt_of_ge (Nat.le_trans h2 h3) h1
+      · rcases Nat.eq_or_lt_of_le hge with heq | hlt
+        · exact heq.symm
+        · exfalso
+          have h1 : cacheLineBytes * q + 63 < cacheLineBytes * (q + 1) := by
+            rw [Nat.mul_add, Nat.mul_one]
+            exact Coxeter600CellHopfEpiJEPA.Poly.nat_add_lt_add_left (Nat.le_refl 64) (cacheLineBytes * q)
+          have h2 : cacheLineBytes * (q + 1) ≤ cacheLineBytes * q2 :=
+            Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_left hlt cacheLineBytes
+          have h3 : cacheLineBytes * q2 ≤ cacheLineBytes * q2 + r2 := Nat.le_add_right _ r2
+          rw [← heq_both] at h3
+          exact Nat.not_lt_of_ge (Nat.le_trans h2 h3) h1
+    refine ⟨hq_eq, ?_⟩
+    rw [hq_eq, Nat.add_comm (cacheLineBytes * q) 63, Nat.add_comm (cacheLineBytes * q) r2] at heq_both
+    exact (Coxeter600CellHopfEpiJEPA.Poly.nat_add_right_cancel heq_both).symm
+  · intro idx rad hidx hrad
+    exact hpack_gen v720UnionCount v720IndexBits v720RadiusBits idx rad (Nat.le_add_right 720 304) hidx hrad
+  · have h256 : (256 : Nat) = 4 * v720PacketBytes := rfl
+    rw [h256, ← Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc, Nat.mul_comm (layers * 2 * kvHeads * seqLen) 4,
+        Coxeter600CellHopfEpiJEPA.Poly.nat_mul_assoc]
+  · intro hl hh hs
+    have h1 : 0 < layers * 2 := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_pos hl (Nat.zero_lt_succ 1)
+    have h2 : 0 < layers * 2 * kvHeads := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_pos h1 hh
+    have h3 : 0 < layers * 2 * kvHeads * seqLen := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_pos h2 hs
+    rw [Nat.mul_comm (layers * 2 * kvHeads * seqLen) v720PacketBytes,
+        Nat.mul_comm (layers * 2 * kvHeads * seqLen) 256]
+    exact Coxeter600CellHopfEpiJEPA.Poly.nat_mul_lt_mul_of_pos_right (Nat.le_add_right 65 191) h3
+
+-- Theorem 10: Universal warp-tiling LUT register upper/lower bounds, spill-vs-fit separation, & register-pressure reduction
+theorem lut60_axis_major_spill_vs_token_transposed_30x_register_bound :
+    (∀ (axes width k q r : Nat), 0 < width → axes ≤ k * width →
+      axes + width - 1 = q * width + r → q ≤ k) ∧
+    (∀ (axes width k q r : Nat), 0 < width → k * width < axes →
+      axes + width - 1 = q * width + r → r < width → k < q) ∧
+    (∀ (axes width cap k q r : Nat), 0 < width → cap < axes → k ≤ cap → axes ≤ k * width →
+      axes + width - 1 = q * width + r → q ≤ cap ∧ cap < axes) ∧
+    (∀ (axes factor q : Nat), axes = factor * q → 1 < factor → 0 < q → q < axes) := by
+  have hub : ∀ (axes width k q r : Nat), 0 < width → axes ≤ k * width →
+      axes + width - 1 = q * width + r → q ≤ k := by
+    intro axes width k q r hw hle hdiv
+    cases width with
+    | zero => cases hw
+    | succ w =>
+      have hnum : axes + (w + 1) - 1 = axes + w := by
+        rw [← Nat.add_assoc]
+        rfl
+      rw [hnum] at hdiv
+      have hbound : axes + w < (k + 1) * (w + 1) := by
+        have h1 : axes + w ≤ k * (w + 1) + w := Nat.add_le_add_right hle w
+        have h2 : (k * (w + 1) + w) + 1 = (k + 1) * (w + 1) := by
+          rw [Nat.add_assoc, Coxeter600CellHopfEpiJEPA.Poly.nat_add_mul, Nat.one_mul]
+        have hlt : k * (w + 1) + w < (k + 1) * (w + 1) := by
+          change (k * (w + 1) + w) + 1 ≤ (k + 1) * (w + 1)
+          rw [h2]
+          exact Nat.le_refl _
+        exact Nat.lt_of_le_of_lt h1 hlt
+      rcases Nat.le_total (k + 1) q with hge | hle_k1
       · exfalso
-        have hm : 3 * (w + 1) ≤ q * (w + 1) := by rw [← heq]; exact Nat.le_refl _
+        have hm : (k + 1) * (w + 1) ≤ q * (w + 1) := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_right hge (w + 1)
         have hd : q * (w + 1) ≤ axes + w := by
           rw [hdiv]
           exact Nat.le_add_right (q * (w + 1)) r
         exact Nat.not_lt_of_ge (Nat.le_trans hm hd) hbound
-      · exact Nat.le_of_lt_succ hstrict
+      · rcases Nat.eq_or_lt_of_le hle_k1 with heq | hstrict
+        · exfalso
+          have hm : (k + 1) * (w + 1) ≤ q * (w + 1) := by rw [← heq]; exact Nat.le_refl _
+          have hd : q * (w + 1) ≤ axes + w := by
+            rw [hdiv]
+            exact Nat.le_add_right (q * (w + 1)) r
+          exact Nat.not_lt_of_ge (Nat.le_trans hm hd) hbound
+        · exact Nat.le_of_lt_succ hstrict
+  refine ⟨hub, ?_, ?_, ?_⟩
+  · intro axes width k q r hw hgt hdiv hr
+    cases width with
+    | zero => cases hw
+    | succ w =>
+      have hnum : axes + (w + 1) - 1 = axes + w := by
+        rw [← Nat.add_assoc]
+        rfl
+      rw [hnum] at hdiv
+      have hlow : (k + 1) * (w + 1) ≤ axes + w := by
+        have h1 : k * (w + 1) + 1 + w ≤ axes + w := Nat.add_le_add_right hgt w
+        have h2 : k * (w + 1) + 1 + w = (k + 1) * (w + 1) := by
+          rw [Coxeter600CellHopfEpiJEPA.Poly.nat_add_mul, Nat.one_mul, Nat.add_assoc, Nat.add_comm 1 w]
+        rw [h2] at h1
+        exact h1
+      have hhigh : axes + w < (q + 1) * (w + 1) := by
+        rw [hdiv, Coxeter600CellHopfEpiJEPA.Poly.nat_add_mul, Nat.one_mul]
+        exact Coxeter600CellHopfEpiJEPA.Poly.nat_add_lt_add_left hr (q * (w + 1))
+      have hprod : (k + 1) * (w + 1) < (q + 1) * (w + 1) := Nat.lt_of_le_of_lt hlow hhigh
+      rcases Nat.le_total q k with hle_q | hge_q
+      · exfalso
+        have hm : (q + 1) * (w + 1) ≤ (k + 1) * (w + 1) :=
+          Coxeter600CellHopfEpiJEPA.Poly.nat_mul_le_mul_right (Nat.add_le_add_right hle_q 1) (w + 1)
+        exact Nat.not_lt_of_ge hm hprod
+      · rcases Nat.eq_or_lt_of_le hge_q with heq | hlt_q
+        · exfalso
+          rw [heq] at hprod
+          exact Nat.not_lt_of_ge (Nat.le_refl _) hprod
+        · exact hlt_q
+  · intro axes width cap k q r hw hcap hk hle hdiv
+    exact ⟨Nat.le_trans (hub axes width k q r hw hle hdiv) hk, hcap⟩
+  · intro axes factor q hax hf hq
+    rw [hax]
+    have h1 : 1 * q < factor * q := Coxeter600CellHopfEpiJEPA.Poly.nat_mul_lt_mul_of_pos_right hf hq
+    rw [Nat.one_mul] at h1
+    exact h1
 
 -- Pure-Init Structural 16-Bit Bitwise OR (Zero Axioms)
 def natBitOrAux : Nat → Nat → Nat → Nat

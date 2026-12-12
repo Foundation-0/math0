@@ -4,7 +4,7 @@
 - **Verdict:** `PASS` (`overall_pass=True`)
 - **Lean Verification Mode:** live_lean_verified (`24` zero-axiom theorems, `lake_build_rc=0`, `leanchecker_rc=0`, `verify_axioms_rc=0`)
 - **Spec SHA-256:** `2096eb5e8f0e4011b41c2cffcc76db177462495198a4f482c7f6501de72f35aa`
-- **Payload SHA-256:** `f0665499ff4f3ff97bf0ba9e40e777ef002515bcef138abb021a397bd18d4127`
+- **Payload SHA-256:** `cdd545f64e34c518f2e908474f5bcaf77dfb06f72f8cd50928e4016ef435207e`
 
 ## Verification Gates
 

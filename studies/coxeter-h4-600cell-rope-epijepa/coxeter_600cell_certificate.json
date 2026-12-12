@@ -83,7 +83,7 @@
     "lean_audit": {
       "audit_log_sha256": "a3c7fbc43fe6310ed284dc08b8cc56458d874a14911f7218c1086396bc6e8135",
       "constants_bound": 32,
-      "lean_sha256": "a341f928c70644c212ebd599aa3bfb402702f2e565514d37e48c0e341530bfae",
+      "lean_sha256": "a032372e7dd9548277df442d145116325733a788dbd2fecdbc4fdba2d174d6f1",
       "module": "Coxeter600CellHopfEpiJEPA",
       "poly_sha256": "00f72243dec428bee441d5c675ad6789c159a096e7739a050677113bcffeed75",
       "theorem_count": 24,
@@ -155,5 +155,5 @@
       "G4": true
     }
   },
-  "payload_sha256": "f0665499ff4f3ff97bf0ba9e40e777ef002515bcef138abb021a397bd18d4127"
+  "payload_sha256": "cdd545f64e34c518f2e908474f5bcaf77dfb06f72f8cd50928e4016ef435207e"
 }
