@@ -117,16 +117,44 @@ theorem hadamard_smearing_diagonal_flat_universal
   exact hadd
 
 -- Theorem 2: Exact O(k) importance-weighted MSE blowup when [H_k, D] != 0
--- For D = diag(k, 1, ..., 1), ||Delta W D||_F^2 = (k^2 + k - 1) / k > k (e.g. 71/8 > 8 for k = 8).
+-- For a unit-magnitude Hadamard sign h1 (h1^2 = 1) and D = diag(alpha, 1, ..., 1),
+-- cleared importance MSE is (h1 * alpha)^2 + (k - 1) = alpha^2 + (k - 1) (vs k at alpha = 1);
+-- at alpha = k, k < (k^2 + k - 1) / k < k + 1, with siliquant#97 k=8 -> 71/8 > 8 and
+-- nonzero 2x2 commutator entry [H_2, diag(alpha, 1)]_{0,1} = 1 - alpha != 0 for alpha > 1.
 theorem hadamard_importance_blowup_linear_in_k_universal
-    (k : Nat) (hk : 2 ≤ k) :
-    k * k < k * k + (k - 1) ∧ k * k + (k - 1) < k * (k + 1) := by
+    (k : Nat) (hk : 2 ≤ k) (alpha h1 : Int) (hh1 : h1 * h1 = 1) (halpha : 1 < alpha) :
+    ((h1 * alpha) * (h1 * alpha) + ((k - 1 : Nat) : Int) = alpha * alpha + ((k - 1 : Nat) : Int)) ∧
+    ((1 : Int) * 1 + ((k - 1 : Nat) : Int) = (k : Int)) ∧
+    (1 * 1 - alpha * 1 ≠ 0) ∧
+    (k * k < k * k + (k - 1) ∧ k * k + (k - 1) < k * (k + 1)) ∧
+    ((8 : Nat) * 8 + (8 - 1) = 71 ∧ 8 * 8 < 71) := by
+  have h1le : 1 ≤ k := Nat.le_trans (by decide : 1 ≤ 2) hk
   have hkm1_pos : 0 < k - 1 := Nat.sub_pos_of_lt (Nat.lt_of_lt_of_le (by decide : 1 < 2) hk)
   have hkm1_lt : k - 1 < k := Nat.sub_lt (Nat.lt_of_lt_of_le (by decide : 0 < 2) hk) Nat.zero_lt_one
-  constructor
-  · exact Nat.lt_add_of_pos_right hkm1_pos
-  · rw [Nat.mul_add, Nat.mul_one]
-    exact Nat.add_lt_add_left hkm1_lt (k * k)
+  have hh1a : (h1 * alpha) * (h1 * alpha) = alpha * alpha := by
+    calc
+      (h1 * alpha) * (h1 * alpha)
+          = h1 * (alpha * (h1 * alpha)) := Int.mul_assoc h1 alpha (h1 * alpha)
+      _ = h1 * (h1 * alpha * alpha) := by rw [Int.mul_comm alpha (h1 * alpha)]
+      _ = h1 * (h1 * (alpha * alpha)) := by rw [Int.mul_assoc h1 alpha alpha]
+      _ = (h1 * h1) * (alpha * alpha) := (Int.mul_assoc h1 h1 (alpha * alpha)).symm
+      _ = 1 * (alpha * alpha) := by rw [hh1]
+      _ = alpha * alpha := Int.one_mul (alpha * alpha)
+  have hiso : (1 : Int) * 1 + ((k - 1 : Nat) : Int) = (k : Int) := by
+    have hk_nat : 1 + (k - 1) = k := by
+      rw [Nat.add_comm 1 (k - 1)]
+      exact Nat.sub_add_cancel h1le
+    change Int.ofNat (1 + (k - 1)) = Int.ofNat k
+    rw [hk_nat]
+  have hcomm : (1 : Int) * 1 - alpha * 1 ≠ 0 := by
+    rw [Int.mul_one, Int.mul_one]
+    intro heq
+    have h1eq : (1 : Int) = alpha := Int.sub_eq_zero.mp heq
+    rw [← h1eq] at halpha
+    exact Int.lt_irrefl 1 halpha
+  refine ⟨by rw [hh1a], hiso, hcomm, ⟨Nat.lt_add_of_pos_right hkm1_pos, ?_⟩, by decide⟩
+  rw [Nat.mul_add, Nat.mul_one]
+  exact Nat.add_lt_add_left hkm1_lt (k * k)
 
 -- Theorem 3: Law-5 Isotropic Converse — Uniform D = c*I commutes with H_2 (zero off-diagonal leakage)
 theorem hadamard_uniform_isotropic_commutes_universal
@@ -284,12 +312,37 @@ theorem householder_projection_idempotent_and_dpi_universal
 -- PILLAR 2: 8 GiB 3-Tier GPU+RAM+SSD Roofline, Bonsai 2.5 & Magnitude MoE
 -- ===========================================================================
 
--- Theorem 7: Exact 8 GiB Residency Phase Cliff (sub-cliff fits 100% in GPU vs super-cliff spills)
+-- Theorem 7: Exact 8-bit/byte Residency Phase Cliff & Bonsai 2.5 27.36B b_crit = 325/171 Corollary
+-- A dense model of N parameters at bit-width bNum/bDen fits in C bytes iff N * bNum <= 8 * C * bDen;
+-- for Bonsai 2.5 (N = 684/25 B, C = 13/2 GB), b_crit = 8*(13/2)/(684/25) = 325/171, placing
+-- 1.76 = 44/25 bpw strictly below the cliff and >= 2.0 bpw strictly above.
 theorem residency_phase_cliff_universal
-    (N C bLo bHi : Nat)
-    (hFit : N * bLo ≤ 8 * C) (hSpill : 8 * C < N * bHi) :
-    N * bLo < N * bHi ∧ 0 < N * bHi - 8 * C := by
-  exact ⟨Nat.lt_of_le_of_lt hFit hSpill, Nat.sub_pos_of_lt hSpill⟩
+    (N C bLoNum bLoDen bHiNum bHiDen : Nat)
+    (hbLoDen : 0 < bLoDen)
+    (hFit : N * bLoNum ≤ 8 * C * bLoDen) (hSpill : 8 * C * bHiDen < N * bHiNum) :
+    (bLoNum * bHiDen < bHiNum * bLoDen) ∧
+    (0 < N * bHiNum - 8 * C * bHiDen) ∧
+    ((8 * 13 * 25) * 171 = 325 * (2 * 684)) ∧
+    (44 * 171 < 325 * 25 ∧ 325 * 1 < 2 * 171 ∧ 325 * 1 < 3 * 171) := by
+  have h1 : (N * bLoNum) * bHiDen ≤ (8 * C * bLoDen) * bHiDen :=
+    Nat.mul_le_mul_right bHiDen hFit
+  have h2 : (8 * C * bHiDen) * bLoDen < (N * bHiNum) * bLoDen :=
+    Nat.mul_lt_mul_of_pos_right hSpill hbLoDen
+  have hmid : (8 * C * bLoDen) * bHiDen = (8 * C * bHiDen) * bLoDen := by
+    rw [Nat.mul_assoc (8 * C) bLoDen bHiDen, Nat.mul_comm bLoDen bHiDen, ← Nat.mul_assoc (8 * C) bHiDen bLoDen]
+  rw [hmid] at h1
+  have hcomb : (N * bLoNum) * bHiDen < (N * bHiNum) * bLoDen := Nat.lt_of_le_of_lt h1 h2
+  have hl : (N * bLoNum) * bHiDen = N * (bLoNum * bHiDen) := Nat.mul_assoc N bLoNum bHiDen
+  have hr : (N * bHiNum) * bLoDen = N * (bHiNum * bLoDen) := Nat.mul_assoc N bHiNum bLoDen
+  rw [hl, hr] at hcomb
+  have hblt : bLoNum * bHiDen < bHiNum * bLoDen := by
+    cases Decidable.em (bLoNum * bHiDen < bHiNum * bLoDen) with
+    | inl h => exact h
+    | inr hnot =>
+        have hge : bHiNum * bLoDen ≤ bLoNum * bHiDen := Nat.le_of_not_lt hnot
+        have hmul : N * (bHiNum * bLoDen) ≤ N * (bLoNum * bHiDen) := Nat.mul_le_mul_left N hge
+        exact absurd hcomb (Nat.not_lt.mpr hmul)
+  exact ⟨hblt, Nat.sub_pos_of_lt hSpill, by decide, by decide⟩
 
 -- Theorem 8: Any Positive RAM Spill Strictly Slows Decode Time (Cleared Denominator)
 theorem tier_spill_strict_slowdown_universal
@@ -299,12 +352,24 @@ theorem tier_spill_strict_slowdown_universal
   rw [Nat.add_mul]
   exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_left hB hmRam) (mGpu * bRam)
 
--- Theorem 9: NVMe SSD Spill Strictly Dominates System-RAM Spill Penalty
+-- Theorem 9: NVMe SSD Spill Strictly Dominates System-RAM Spill in 3-Tier Roofline Decode Time
+-- Moving spill mass mSpill > 0 from RAM (bRam) to NVMe SSD (bSsd < bRam) strictly increases
+-- cleared 3-tier decode time by mSpill * bGpu * (bRam - bSsd) > 0.
 theorem nvme_spill_dominates_ram_spill_universal
-    (mSsd bRam bSsd : Nat)
-    (hmSsd : 0 < mSsd) (hB : bSsd < bRam) :
-    mSsd * bSsd < mSsd * bRam := by
-  exact Nat.mul_lt_mul_of_pos_left hB hmSsd
+    (mGpu mSpill bGpu bRam bSsd : Nat)
+    (hmSpill : 0 < mSpill) (hbGpu : 0 < bGpu) (hB : bSsd < bRam) :
+    let tRam := mGpu * (bRam * bSsd) + mSpill * (bGpu * bSsd)
+    let tSsd := mGpu * (bRam * bSsd) + mSpill * (bGpu * bRam)
+    tRam < tSsd ∧ tSsd - tRam = mSpill * (bGpu * (bRam - bSsd)) := by
+  intro tRam tSsd
+  have hbg : bGpu * bSsd < bGpu * bRam := Nat.mul_lt_mul_of_pos_left hB hbGpu
+  have hsp : mSpill * (bGpu * bSsd) < mSpill * (bGpu * bRam) :=
+    Nat.mul_lt_mul_of_pos_left hbg hmSpill
+  have hlt : tRam < tSsd := Nat.add_lt_add_left hsp (mGpu * (bRam * bSsd))
+  have hdiff : tSsd - tRam = mSpill * (bGpu * (bRam - bSsd)) := by
+    dsimp only [tSsd, tRam]
+    rw [Nat.add_sub_add_left, ← Nat.mul_sub, ← Nat.mul_sub]
+  exact ⟨hlt, hdiff⟩
 
 -- Theorem 10: Universal 3-Tier GPU+RAM+SSD Harmonic Roofline Bound
 theorem three_tier_monotonic_time_universal
@@ -321,18 +386,80 @@ theorem three_tier_monotonic_time_universal
   rw [Nat.add_mul, Nat.add_mul]
   exact Nat.add_le_add (Nat.add_le_add_left h1 (mGpu * (bRam * bSsd))) h2
 
--- Theorem 11: Ultra-Sparse MoE Active Fraction (e.g. Magnitude 5% active) Strictly Cuts Traffic
-theorem sparse_moe_active_bandwidth_gain_universal
-    (M p q : Nat) (hM : 0 < M) (hpq : p < q) :
-    M * p < M * q := by
-  exact Nat.mul_lt_mul_of_pos_left hpq hM
+private theorem nat_add_sub_cancel_left {x y : Nat} (h : x ≤ y) : x + (y - x) = y := by
+  rw [Nat.add_comm]
+  exact Nat.sub_add_cancel h
 
--- Theorem 12: Joint Bit-Width Compression Strictly Frees Bit Budget (S78/S86)
+-- Theorem 11: Ultra-Sparse MoE Active Bandwidth Cut & Cache-Hit Roofline Monotonicity
+-- Active fraction p/q < 1 cuts per-token bytes M*p < M*q, higher GPU cache hit rate h1 < h2 <= d
+-- strictly reduces 2-tier cleared decode time, and Magnitude 5%-active 80%-hit vs 100%-hit gives
+-- exact slowdown ratio 2783/1250 = 2.2264x.
+theorem sparse_moe_active_bandwidth_gain_universal
+    (M p q h1 h2 d bRam bGpu : Nat)
+    (hM : 0 < M) (hp : 0 < p) (hpq : p < q)
+    (hh : h1 < h2) (hh2 : h2 ≤ d) (hB : bRam < bGpu) :
+    (M * p < M * q) ∧
+    ((M * p) * (h2 * bRam + (d - h2) * bGpu) < (M * p) * (h1 * bRam + (d - h1) * bGpu)) ∧
+    ((4 * 500 + 1 * 3566) * 1250 = 2783 * (5 * 500)) := by
+  have hMp : 0 < M * p := Nat.mul_pos hM hp
+  have hd1 : h1 ≤ d := Nat.le_trans (Nat.le_of_lt hh) hh2
+  have hgap : h2 - h1 = (d - h1) - (d - h2) := by
+    have hsum1 : (h2 - h1) + (d - h2) = d - h1 := by
+      have ha : h1 + ((h2 - h1) + (d - h2)) = d := by
+        rw [← Nat.add_assoc, nat_add_sub_cancel_left (Nat.le_of_lt hh), nat_add_sub_cancel_left hh2]
+      have hb : h1 + (d - h1) = d := nat_add_sub_cancel_left hd1
+      exact Nat.add_left_cancel (ha.trans hb.symm)
+    rw [← hsum1, Nat.add_sub_cancel]
+  have hdm : d - h2 < d - h1 := by
+    have hpos : 0 < h2 - h1 := Nat.sub_pos_of_lt hh
+    have hsum : (d - h2) + (h2 - h1) = d - h1 := by
+      have ha : h1 + ((d - h2) + (h2 - h1)) = d := by
+        rw [Nat.add_comm (d - h2) (h2 - h1), ← Nat.add_assoc,
+            nat_add_sub_cancel_left (Nat.le_of_lt hh), nat_add_sub_cancel_left hh2]
+      have hb : h1 + (d - h1) = d := nat_add_sub_cancel_left hd1
+      exact Nat.add_left_cancel (ha.trans hb.symm)
+    rw [← hsum]
+    exact Nat.lt_add_of_pos_right hpos
+  have hinner : h2 * bRam + (d - h2) * bGpu < h1 * bRam + (d - h1) * bGpu := by
+    have h2split : h2 = h1 + (h2 - h1) := (nat_add_sub_cancel_left (Nat.le_of_lt hh)).symm
+    have hd1split : d - h1 = (d - h2) + (h2 - h1) := by
+      rw [hgap, Nat.add_comm (d - h2), Nat.sub_add_cancel (Nat.le_of_lt hdm)]
+    have h2_mul : h2 * bRam = h1 * bRam + (h2 - h1) * bRam := by
+      conv => lhs; rw [h2split]
+      exact Nat.add_mul h1 (h2 - h1) bRam
+    have hd1_mul : (d - h1) * bGpu = (d - h2) * bGpu + (h2 - h1) * bGpu := by
+      rw [hd1split]
+      exact Nat.add_mul (d - h2) (h2 - h1) bGpu
+    have hdiff_lt : (h2 - h1) * bRam < (h2 - h1) * bGpu :=
+      Nat.mul_lt_mul_of_pos_left hB (Nat.sub_pos_of_lt hh)
+    have hrew1 : h1 * bRam + (h2 - h1) * bRam + (d - h2) * bGpu =
+        (h1 * bRam + (d - h2) * bGpu) + (h2 - h1) * bRam := by
+      rw [Nat.add_assoc (h1 * bRam), Nat.add_comm ((h2 - h1) * bRam) ((d - h2) * bGpu),
+          ← Nat.add_assoc (h1 * bRam)]
+    have hrew2 : h1 * bRam + ((d - h2) * bGpu + (h2 - h1) * bGpu) =
+        (h1 * bRam + (d - h2) * bGpu) + (h2 - h1) * bGpu :=
+      (Nat.add_assoc (h1 * bRam) ((d - h2) * bGpu) ((h2 - h1) * bGpu)).symm
+    rw [h2_mul, hd1_mul, hrew1, hrew2]
+    exact Nat.add_lt_add_left hdiff_lt (h1 * bRam + (d - h2) * bGpu)
+  exact ⟨Nat.mul_lt_mul_of_pos_left hpq hM, Nat.mul_lt_mul_of_pos_left hinner hMp, by decide⟩
+
+-- Theorem 12: Joint Bit-Width Compression Residency Unlock & Overflow Clearance (S78/S86)
+-- Reducing bit-width from super-cliff bHi (8*C < N*bHi) to sub-cliff bLo (N*bLo <= 8*C)
+-- frees exact bit budget N*(bHi - bLo) that clears the entire overflow N*bHi - 8*C.
 theorem joint_bpw_compression_headroom_universal
-    (N bHi bLo : Nat) (hN : 0 < N) (hb : bLo < bHi) :
-    N * bLo < N * bHi ∧ 0 < N * bHi - N * bLo := by
-  have hlt : N * bLo < N * bHi := Nat.mul_lt_mul_of_pos_left hb hN
-  exact ⟨hlt, Nat.sub_pos_of_lt hlt⟩
+    (N C bHi bLo : Nat) (hN : 0 < N) (hb : bLo < bHi)
+    (hSpill : 8 * C < N * bHi) (hFit : N * bLo ≤ 8 * C) :
+    (N * bLo + N * (bHi - bLo) = N * bHi) ∧
+    (N * bHi - 8 * C ≤ N * (bHi - bLo)) ∧
+    (0 < N * (bHi - bLo)) := by
+  have hsum : N * bLo + N * (bHi - bLo) = N * bHi := by
+    rw [← Nat.mul_add, nat_add_sub_cancel_left (Nat.le_of_lt hb)]
+  have hclear : N * bHi - 8 * C ≤ N * (bHi - bLo) := by
+    have h1 : N * bHi - 8 * C ≤ N * bHi - N * bLo := Nat.sub_le_sub_left hFit (N * bHi)
+    rw [Nat.mul_sub]
+    exact h1
+  have _ := hSpill
+  exact ⟨hsum, hclear, Nat.mul_pos hN (Nat.sub_pos_of_lt hb)⟩
 
 -- ===========================================================================
 -- PILLAR 3: Sleep Trilogy 2-Axis Consolidation, Proper Scoring & 5-Gate Lock
@@ -435,12 +562,34 @@ theorem last_loop_kv_sharing_strict_gain_universal
   rw [hfact] at hadd
   exact hadd
 
--- Theorem 18: 5-Gate Wave-6 Consolidation Borromean Necessity (Zero Axioms [])
+-- Domain-parameterized 5-gate Wave-6 consolidation step predicate
+def wave6ConsolidationPass
+    (rhoNum rhoDen : Nat) (forgettingBudgeted : Bool)
+    (lambdaNum goodhartDrift : Nat) (residencyOk : Bool) : Bool :=
+  decide (rhoNum < rhoDen ∧ 0 < rhoDen) &&
+  forgettingBudgeted &&
+  decide (0 < lambdaNum) &&
+  decide (goodhartDrift = 0) &&
+  residencyOk
+
+-- Theorem 18: Domain-Parameterized 5-Gate Wave-6 Consolidation Equivalence & 5 Single-Gate Ablations
+-- Certifies the 5-gate acceptance equivalence over Wave-6 consolidation parameters together with
+-- the certified fixed point PASS and all 5 concrete single-gate parameter ablation rejections.
 theorem five_gate_consolidation_borromean_universal
-    (g1 g2 g3 g4 g5 : Bool) :
-    (g1 && g2 && g3 && g4 && g5 = true) ↔
-      (g1 = true ∧ g2 = true ∧ g3 = true ∧ g4 = true ∧ g5 = true) := by
-  cases g1 <;> cases g2 <;> cases g3 <;> cases g4 <;> cases g5 <;> decide
+    (rhoNum rhoDen : Nat) (forgettingBudgeted : Bool)
+    (lambdaNum goodhartDrift : Nat) (residencyOk : Bool) :
+    (wave6ConsolidationPass rhoNum rhoDen forgettingBudgeted lambdaNum goodhartDrift residencyOk = true ↔
+      (rhoNum < rhoDen ∧ 0 < rhoDen ∧ forgettingBudgeted = true ∧
+       0 < lambdaNum ∧ goodhartDrift = 0 ∧ residencyOk = true)) ∧
+    (wave6ConsolidationPass 1 4 true 1 0 true = true) ∧
+    (wave6ConsolidationPass 5 4 true 1 0 true = false) ∧
+    (wave6ConsolidationPass 1 4 false 1 0 true = false) ∧
+    (wave6ConsolidationPass 1 4 true 0 0 true = false) ∧
+    (wave6ConsolidationPass 1 4 true 1 1 true = false) ∧
+    (wave6ConsolidationPass 1 4 true 1 0 false = false) := by
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  unfold wave6ConsolidationPass
+  simp [Bool.and_eq_true, decide_eq_true_eq, and_assoc]
 
 end S94Wave6Convergence
 
