@@ -1,0 +1,7 @@
+certificate 16430 bytes 1a1c659500a02e3ee7ab6f85c10307487378a13a1d5019c6bd13fd5642bef52e
+3 byte-identical isolated replays, 2 independent C builds
+verified 832 records
+passed 24 unit tests
+accepted 7 controls, rejected 1064 damaged documents
+killed 152/152 arithmetic mutants c2723bba1e495fb5129d4fb10b410d8527dc75ce8e7eda2776254695b1e5d3a0
+killed 6/6 guard mutants with matched forgeries
