@@ -1,6 +1,6 @@
-# Unified Positive-Kernel Moment Cones, Schur-Complement Inertia Transfer, and Signed-Cone Dual Obstructions
+# Positive-Kernel Moment Cones, Schur-Complement Inertia Transfer, and Signed-Cone Dual Obstructions
 
-Three seemingly distinct positivity walls — trace-free degeneracy of harmonic Schur-complement operators built from unsigned pair-sum Gramians $Q = M^\top M$, failure of $q$-fold inverse-shortening lifts inside orthogonal Krawtchouk moment cones $K^\top D K = q^n D$, and near-origin sign reversal of spherical extrinsic-curvature traces across dimension $d = s + 2$ — are concrete realizations of a single algebraic mechanism: **when a positive quadratic or moment cone is parameterized by a two-channel or degree-lifted family, positivity persists until a signed boundary fiber pairs negatively with an extremal nonnegative dual functional**. Stripping away physical and coding-theoretic labels exposes the shared convex-cone skeleton, formalised here in Lean `4.36.0`'s bare `Init` kernel (`packages: []`, `warningAsError = true`, `102/102` public theorems and `112/112` total user theorems at **literal `[]` axioms**, verified cold via `leanchecker --fresh`).
+Three positivity walls — trace-free degeneracy of harmonic Schur-complement operators built from unsigned pair-sum Gramians $Q = M^\top M$, failure of $q$-fold inverse-shortening lifts inside orthogonal Krawtchouk moment cones $K^\top D K = q^n D$, and near-origin sign reversal of spherical extrinsic-curvature traces across dimension $d = s + 2$ — share a recurring **structural analogy** (interpretation, not a single quantified abstract cone model): in each case, positivity persists across a family until a signed boundary pairing evaluates negatively against a nonnegative dual witness. Here we formalise both standalone abstract signed-cone / Schur-eigenmode lemmas (§1) and the three domain theorems with exact rational witnesses (§2) in Lean `4.36.0`'s bare `Init` kernel (`packages: []`, `warningAsError = true`, `102/102` public theorems and `112/112` total user theorems at **literal `[]` axioms**, verified cold via `leanchecker --fresh`); `master_positive_kernel_obstruction_cone_theorem` packages the three proved domain statements as a conjunction rather than quantifying over a single common cone model.
 
 ## 1. Abstract Signed-Cone Dual Obstruction and Schur-Complement Inertia Transfer
 
@@ -12,7 +12,9 @@ $$(k_1 \mu + \gamma)\bigl(k_1 \mu \eta^2 + \gamma(c - \eta)^2\bigr) = k_1 \gamma
 
 Relaxing $y$ transfers strict positivity and kernel inertia identically (`abstract_schur_kernel_inertia_transfer`, `abstract_schur_resolvent_monotonicity`):
 
-$$\min_y E(x, y) = 0 \iff \bigl(x = y \;\land\; M x = 0\bigr), \qquad \mu_1 < \mu_2 \implies \frac{k_1 \gamma \mu_1}{k_1 \mu_1 + \gamma} < \frac{k_1 \gamma \mu_2}{k_1 \mu_2 + \gamma}.$$
+$$\min_y E(x, y) = 0 \iff M x = 0 \quad (\text{attained uniquely at } y = x), \qquad \text{equivalently } E(x, y) = 0 \iff \bigl(y = x \;\land\; M x = 0\bigr),$$
+
+$$\mu_1 < \mu_2 \implies \frac{k_1 \gamma \mu_1}{k_1 \mu_1 + \gamma} < \frac{k_1 \gamma \mu_2}{k_1 \mu_2 + \gamma}.$$
 
 ## 2. Three Sharp Breakdown Walls as Signed-Cone Dual Obstructions
 
@@ -22,12 +24,14 @@ $$\min_y E(x, y) = 0 \iff \bigl(x = y \;\land\; M x = 0\bigr), \qquad \mu_1 < \m
    forcing the $n = 56$ cone optimum strictly below $7 \cdot \mu(55)$ (`6688465500717 / 505 < 7 * 889630678664 / 277`).
 3. **Barycentric Two-Channel Curvature Cone ($\tau_{d, s}(\rho) = (s + 2 - d)(4 - \rho) + d \rho$ on $\rho \in (0, 4]$):** Homogeneous rearrangement transforms $4(s + 1 - d) - ((s + 2)\rho - 4) + 2 d \rho$ into the two-channel barycentric combination $(s + 2 - d)(4 - \rho) + d \rho$ (`barycentric_two_channel_trace_identity`). Because $4 - \rho \ge 0$ and $d \rho > 0$ on $(0, 4]$, $\tau_{d, s}(\rho) > 0$ holds universally whenever $d \le s + 2$ (`barycentric_cone_strict_pos_below_threshold`). Once $d \ge s + 3$, the first channel turns negative ($\alpha = s + 2 - d < 0$) and crosses zero at $\rho_* = \frac{4(d - s - 2)}{2d - s - 2} \in (0, 4)$, reversing cone positivity across $0 < \rho < \rho_*$ (`barycentric_cone_critical_zero_and_reversal_above_threshold`), certified on rational unit-sphere vectors in $S^4(\mathbb{Q})$ at $(d, s) = (4, 1)$ ($\rho_* = 4/5$) with traces $-2 < 0$ at $(4/5, 3/5, 0, 0, 0)$, $0$ at $(3/5, 4/5, 0, 0, 0)$, and $+6 > 0$ at $(0, 1, 0, 0, 0)$ (`s4q_unit_sphere_curvature_reversal_certificate`, `master_positive_kernel_obstruction_cone_theorem`).
 
-## 3. Recursive Mechanism Analysis: Why All Three Positivity Walls Share One Root
+## 3. Structural Analogy Across the Three Positivity Walls
+
+The cross-domain parallel below is an interpretive synthesis linking the three separately proved domain theorems (the formal master theorem is their conjunction, not a single meta-theorem quantifying over all three models):
 
 1. **Surface transitions:** Trace-free quadratic rigidity vanishes on bipartite graphs, $q^s$ moment growth breaks after $s = 2$ steps at $n = 56$, and spherical trace positivity fails at $d = 4$ for $s = 1$.
 2. **Structural decomposition:** Each system is governed by a competition or lift across nonnegative basis channels: pair sums $(x_u + x_v)^2$ modulo $\mathbf{1}^\perp$, lifted low-degree weights $\frac{n+1}{n+1-w} u_w$ against total $q$-scaled mass, and boundary chord slack $(4 - \rho)$ against radial curvature $\rho$.
 3. **Convex-cone geometry:** Global positivity requires the generator coefficients in an extremal positive basis ($M x$, orthant coordinates $u_w$, or interval endpoints $\rho \to 0^+$ vs $\rho = 4$) to remain simultaneously nonnegative.
-4. **Bedrock hidden assumption and unifying dual law:** Extrapolating positivity across graph topologies, length extensions $n \to n + 1$, or ambient dimensions $d \to d + 1$ tacitly assumes invariance of the dual cone pairing. The exact threshold in all three settings is the point where an extremal dual functional ($\pm 1$ parity mode, top-coordinate functional $e_{n+1}$, or $\rho \to 0^+$ endpoint limit $4(s + 2 - d)$) evaluates $\le 0$.
+4. **Shared dual pattern:** Extrapolating positivity across graph topologies, length extensions $n \to n + 1$, or ambient dimensions $d \to d + 1$ breaks down at the threshold where an extremal dual functional ($\pm 1$ parity mode, top-coordinate functional $e_{n+1}$, or $\rho \to 0^+$ endpoint limit $4(s + 2 - d)$) evaluates $\le 0$.
 
 ## 4. Explicit Falsifiers
 
