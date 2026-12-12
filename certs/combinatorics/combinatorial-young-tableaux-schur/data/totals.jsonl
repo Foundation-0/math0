@@ -1,0 +1,12 @@
+{"diagonal_pairs":1,"factorial":1,"involutions":1,"involutions_enumerated":1,"n":1,"partitions":1,"sum_f":1,"sum_f_squared":1}
+{"diagonal_pairs":2,"factorial":2,"involutions":2,"involutions_enumerated":2,"n":2,"partitions":2,"sum_f":2,"sum_f_squared":2}
+{"diagonal_pairs":4,"factorial":6,"involutions":4,"involutions_enumerated":4,"n":3,"partitions":3,"sum_f":4,"sum_f_squared":6}
+{"diagonal_pairs":10,"factorial":24,"involutions":10,"involutions_enumerated":10,"n":4,"partitions":5,"sum_f":10,"sum_f_squared":24}
+{"diagonal_pairs":26,"factorial":120,"involutions":26,"involutions_enumerated":26,"n":5,"partitions":7,"sum_f":26,"sum_f_squared":120}
+{"diagonal_pairs":76,"factorial":720,"involutions":76,"involutions_enumerated":76,"n":6,"partitions":11,"sum_f":76,"sum_f_squared":720}
+{"diagonal_pairs":232,"factorial":5040,"involutions":232,"involutions_enumerated":232,"n":7,"partitions":15,"sum_f":232,"sum_f_squared":5040}
+{"factorial":40320,"involutions":764,"n":8,"partitions":22,"sum_f":764,"sum_f_squared":40320}
+{"factorial":362880,"involutions":2620,"n":9,"partitions":30,"sum_f":2620,"sum_f_squared":362880}
+{"factorial":3628800,"involutions":9496,"n":10,"partitions":42,"sum_f":9496,"sum_f_squared":3628800}
+{"factorial":39916800,"involutions":35696,"n":11,"partitions":56,"sum_f":35696,"sum_f_squared":39916800}
+{"factorial":479001600,"involutions":140152,"n":12,"partitions":77,"sum_f":140152,"sum_f_squared":479001600}
