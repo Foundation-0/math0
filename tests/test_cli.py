@@ -60,6 +60,40 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertIn("INCOMPLETE", out)
 
+    def test_parse_matrix_compact_single_line(self):
+        from gfq import GF
+        from gfq.matrix import parse_matrix
+        self.assertEqual(parse_matrix("102\n", GF(3)), [[1, 0, 2]])
+        self.assertEqual(parse_matrix("20121\n", GF(3)), [[2, 0, 1, 2, 1]])
+
+    def test_parse_matrix_header_disambiguation(self):
+        from gfq import GF
+        from gfq.matrix import parse_matrix
+        # Valid first rows must never be dropped or rejected as headers.
+        self.assertEqual(
+            parse_matrix("1 2\n0 1\n", GF(3)),
+            [[1, 2], [0, 1]],
+        )
+        self.assertEqual(
+            parse_matrix("[1,2]\n[0,1]\n", GF(3)),
+            [[1, 2], [0, 1]],
+        )
+        self.assertEqual(
+            parse_matrix("1 2 3\n0 1 0\n0 0 1\n", GF(4)),
+            [[1, 2, 3], [0, 1, 0], [0, 0, 1]],
+        )
+        # Unambiguous headers (inconsistent with row width / field) still parse.
+        self.assertEqual(
+            parse_matrix("2 5\n1 0 1 2 1\n0 1 2 0 1\n", GF(3)),
+            [[1, 0, 1, 2, 1], [0, 1, 2, 0, 1]],
+        )
+        self.assertEqual(
+            parse_matrix("3 2 5\n1 0 1 2 1\n0 1 2 0 1\n", GF(3)),
+            [[1, 0, 1, 2, 1], [0, 1, 2, 0, 1]],
+        )
+        with self.assertRaises(ValueError):
+            parse_matrix("5 2 5\n1 0 1 2 1\n0 1 2 0 1\n", GF(3))
+
 
 if __name__ == "__main__":
     unittest.main()

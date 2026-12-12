@@ -68,8 +68,11 @@ re-check. It makes no claims about new code records.
 **Fields.** q ∈ {2, 3, 4, 5, 7, 8, 9}. Prime fields are residues mod p.
 GF(4), GF(8) and GF(9) use explicit polynomial tables
 (GF(2)[x]/(x²+x+1), GF(2)[x]/(x³+x+1), GF(3)[x]/(x²+1)); elements are the
-integers 0..q−1 encoding polynomial coefficients in base p. There is no
-field GF(6), and q=6 is rejected. Zero dependencies (Python ≥ 3.10).
+integers 0..q−1 encoding polynomial coefficients in base p. Note that
+GF(9) uses x²+1 rather than the Conway polynomial x²+2x+2 defaulted by
+Magma/GAP/Sage, so integer-encoded GF(9) matrices from those tools need
+basis conversion before checking. There is no field GF(6), and q=6 is
+rejected. Zero dependencies (Python ≥ 3.10).
 
 **Use.**
 
