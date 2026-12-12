@@ -1,0 +1,15 @@
+{"bezout":[2,-1],"kind":"order","primes":[2,3],"q":6,"zero_divisors":[2,3]}
+{"bezout":[3,-1],"kind":"order","primes":[2,5],"q":10,"zero_divisors":[2,5]}
+{"bezout":[2,-1],"kind":"order","primes":[2,3],"q":12,"zero_divisors":[2,6]}
+{"bezout":[4,-1],"kind":"order","primes":[2,7],"q":14,"zero_divisors":[2,7]}
+{"bezout":[2,-1],"kind":"order","primes":[3,5],"q":15,"zero_divisors":[3,5]}
+{"kind":"composite","lhs":0,"m":4,"pair":[1,1],"rhs":2}
+{"kind":"composite","lhs":4,"m":6,"pair":[1,1],"rhs":2}
+{"kind":"composite","lhs":0,"m":8,"pair":[1,1],"rhs":2}
+{"kind":"composite","lhs":8,"m":9,"pair":[1,1],"rhs":2}
+{"kind":"composite","lhs":4,"m":10,"pair":[1,1],"rhs":2}
+{"kind":"composite","lhs":8,"m":15,"pair":[1,1],"rhs":2}
+{"binomial":[2],"integer_defect":2,"kind":"prime","p":2}
+{"binomial":[3,3],"integer_defect":6,"kind":"prime","p":3}
+{"binomial":[5,10,10,5],"integer_defect":30,"kind":"prime","p":5}
+{"binomial":[7,21,35,35,21,7],"integer_defect":126,"kind":"prime","p":7}
