@@ -46,7 +46,7 @@ GIB_BYTES = 1073741824
 
 # Pinned Lean 4.36.0 companion (`ClassicalHeritageAtlas.lean`)
 LEAN_FILE_NAME = "ClassicalHeritageAtlas.lean"
-LEAN_FILE_SHA256 = "243cb2cfd4b4aee181c481d2f6f154e304bfcd1e3d11eb399ee3a3cc2df4b437"
+LEAN_FILE_SHA256 = "8bd06d2c71eed3a732af45c47be6fb8702e57ccb4059e441f380065d8f97c0a5"
 LEAN_THEOREMS: tuple[str, ...] = (
     "ClassicalHeritageAtlas.kn_silo_cut_edges_exact",
     "ClassicalHeritageAtlas.k10_silo_cut_five_five_ladder",
@@ -159,7 +159,13 @@ def canonical_json_bytes(obj: Any) -> bytes:
 
 
 # ---------------------------------------------------------------------------
-# Pillar 1: Full-Corpus Inventory & Downloaded Text Layer Census
+# Pillar 1: Pinned Corpus Inventory & Downloaded Text Layer Census Tables
+# Note: These literal tables pin the census captured from an external read-only
+# checkout of `hozifa1/islamic-scientific-heritage` @ `4698695f...` (23.43 GiB,
+# not shipped in this repository). `--check` verifies internal arithmetic
+# consistency and digests against these pinned tables; `--verify-corpus <dir>
+# --inventory <file_inventory.json>` against a local dataset checkout is the
+# only live verification of the corpus itself.
 # ---------------------------------------------------------------------------
 
 INVENTORY_BY_TOP_DIR: tuple[dict[str, Any], ...] = (

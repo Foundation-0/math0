@@ -5,9 +5,9 @@
 - **Oracle Class:** `PURE_Z_Q_EXACT` (pure Python 3 stdlib, zero floats, zero bare asserts, zero external packages)
 - **Pinned Upstream Dataset:** `hozifa1/islamic-scientific-heritage` @ `4698695f7835aab044ce77733172494bbab9e33e` (`CC-BY-4.0`, `file_inventory.json` SHA-256 `43a2742e00baa4f0afb2bd6b67508d2f254ec3510e94f7c47bd3b7d289ebf8af`, `823,358` B; read-only local audit, zero dataset copies inside workspace)
 - **Pinned Track S83 Bridge Anchor:** `s83_epistemic_mesh_certificate.json` (file SHA-256 `74d269c5c1c35665fc835df796e6f94cdbd118ca4ce580a20310c5c969deabdb`, cert digest `f21b81d563f2c34177ca37718e3923f413ea9ca1471535cc72bd331c2d0f602e`)
-- **Certificate Digests (`s89_heritage_atlas_certificate.json`, `50,836` B, `0o600`):**
-  - `payload_sha256`: `25253443a37c5b92894b93c16bbdf72747e8300d4ae206d2e90822ced24d86dc`
-  - `certificate_sha256`: `0fc6d264068ef7477def4c6420bcbb67edabdf14ff3d10c74153001da14305a2`
+- **Certificate Digests (`s89_heritage_atlas_certificate.json`, `50,836` B; committed `0o644`, `--write` emits `0o600`):**
+  - `payload_sha256`: `7867608b606a5950388f57ecce39ac15992aa14d9f6af557acee98deb56a3192`
+  - `certificate_sha256`: `67bbb7a234f25143eb43ff0ecb72a0d374715ac1a59eb17ca0756f73a24962da`
 - **Max Novelty Class (Law-4 Honesty Lock):** **`N1`** (`0` `N2` claims)
 
 ---
@@ -17,14 +17,16 @@
 In accordance with **Law 4 (Honesty & Non-Overclaiming)**:
 - **`N0` Prior Art (`Foundation-0/bayt-al-hikma` — `AUDIT-091-V2`, `AUDIT-092R2`, `AUDIT-094-V2`, `AUDIT-095R`):** Verified pure-$\mathbb{Q}$ transcripts of classical exact mathematical constructions (Al-Khwarizmi quadratic normal forms, Thabit ibn Qurra amicable numbers, Ibn al-Haytham reflection geometry, Umar al-Khayyam cubic/curvature trichotomy, Al-Biruni dip-angle geodesy, planar Al-Tusi couple, Banu Musa / Al-Jazari float-valve mechanisms, and Al-Kashi contractive cubic / $3\cdot 2^{28}$-gon $\pi$ enclosure), as well as the pure-$\mathbb{Q}$ quantification of Arabic-to-English root-edge translation loss (`50.91%–65.88%` 1st-order loss), are **established `N0` prior art** in `Foundation-0/bayt-al-hikma` and are credited explicitly here.
 - **`N1` Contributions of Track S89:**
-  1. **Cryptographically Pinned Corpus Cartography & Live Parity Audit** of `hozifa1/islamic-scientific-heritage` (`2,694` inventory files / `25,155,918,980` B; `100.0%` exact byte-for-byte parity across all `1,460` downloaded text files totaling `119,327,981` B and `10,871,572` words), uncovering **5 concrete Law-4 data-quality and metadata anomalies**.
+  1. **Cryptographically Pinned Corpus Cartography Snapshot** of `hozifa1/islamic-scientific-heritage` (`2,694` inventory files / `25,155,918,980` B; `1,460` downloaded text files totaling `119,327,981` B and `10,871,572` words), recording **5 concrete Law-4 data-quality and metadata anomalies**. Because the 23.43 GiB dataset and its `file_inventory.json` are not shipped in this repository, the committed certificate pins these census tables and `--check` replays internal arithmetic consistency and digests against them; `--verify-corpus <corpus_dir> --inventory <file_inventory.json>` against a local dataset checkout is the only live corpus verification.
   2. **20 Primary-Source SHA-256 Anchors** linking `10` classical exact-operator nodes (`h00..h09`, `3,423,129` B, `347,895` words) directly to verbatim classical Arabic primary texts and scholarly catalog metadata on disk.
   3. **Exact Pure-$\mathbb{Z}/\mathbb{Q}$ $K_{10}$ Interlocking Heritage Mesh & `10 × 8` Cross-Millennium Bridge to Track S83** (`45` typed edges, `120` triangles, `210` tetrahedra, Sylvester $LDL^\top$ inertia `[9,0,1]`, Foster `= 9`, `45/45` strict Schur compounding, `210/210` $\mathbb{Z}_2$ Bianchi `= 0`, `5|5` silo-cut ladder `5/9 < 5/6 < 20/21`, and `80` Law-5 mappings to frozen Track S83 `v0..v7` with explicit non-commutativity walls).
   4. **Live Pure-`Init` `Lean 4.36.0` Formal Companion (`ClassicalHeritageAtlas.lean`):** `17/17` universal (`∀`) theorems compiled kernel-clean with zero external imports, zero `Classical.choice`, and zero banned axioms.
 
 ---
 
-## 1. Pillar 1 — Full-Corpus Inventory Census & Live Text-Layer Parity
+## 1. Pillar 1 — Pinned Corpus Inventory Census & Text-Layer Tables
+
+> **Verification scope:** The tables below are pinned constants in `s89_heritage_atlas_oracle.py` captured from an external read-only checkout of `hozifa1/islamic-scientific-heritage` @ `4698695f...` (`23.43` GiB, not shipped here). Running `--check` verifies internal arithmetic sums and cryptographic digests over these pinned tables; re-verifying against the raw dataset requires `--verify-corpus <text_root> --inventory <file_inventory.json>` with the external dataset present locally.
 
 ### 1.1 Exact Inventory & Text-Layer Totals
 
@@ -68,7 +70,7 @@ All `1,460` downloaded text files have `0` zero-byte files, `0` invalid UTF-8 fi
 
 ## 2. Pillar 2 — Ten Classical Exact-Operator Anchor Nodes (`h00..h09`)
 
-All `20` primary and secondary anchor files (`3,423,129` B, `347,895` words) were bit-for-bit SHA-256 verified against the read-only local text corpus (`--verify-corpus` -> `LIVE_CORPUS_VERIFIED`):
+All `20` primary and secondary anchor file digests (`3,423,129` B, `347,895` words) are hash-pinned in the oracle and certificate; live disk verification against a local checkout of the external corpus is performed via `--verify-corpus <text_root> --inventory <file_inventory.json>`:
 
 | Node | Scholar(s) | Silo | Primary Anchor (`SHA-256[0:12]`, Size, Words) | Exact Rational Witness |
 | --- | --- | :---: | --- | --- |
@@ -111,32 +113,29 @@ Strict Law-5 enforcement (zero metaphorical smuggling; non-commuting pairs expli
 
 ## 4. Pillar 4 — Live Pure-`Init` `Lean 4.36.0` Formal Companion (`ClassicalHeritageAtlas.lean`)
 
-`ClassicalHeritageAtlas.lean` (`281` lines, `13,645` B, SHA-256 `243cb2cfd4b4aee181c481d2f6f154e304bfcd1e3d11eb399ee3a3cc2df4b437`) compiles cleanly with zero external imports (`Init` only), zero warnings, zero `Classical.choice`, and zero banned axioms across all **`17/17`** universal theorems:
+`ClassicalHeritageAtlas.lean` (`615` lines, `31,471` B, SHA-256 `8bd06d2c71eed3a732af45c47be6fb8702e57ccb4059e441f380065d8f97c0a5`) compiles cleanly with zero external imports (`Init` only), zero warnings, zero `Classical.choice`, and zero banned axioms across all **`17/17`** theorems (including the Kirchhoff dipole derivation of Foster's law on uniform $K_N$, 3-node Kirchhoff Schur elimination, general 2D Householder specular reflection, 2D vector `-2:1` double-angle Tusi couple, universal $k$-reflection Al-Farisi caustic ordering + primary existence window, and Kirchhoff parallel-conductance Ibn al-Nafis septal cut equivalence):
 - **Zero axioms `[]` (`3` theorems):** `k10_silo_cut_five_five_ladder`, `tetrahedral_z2_bianchi_universal`, `thabit_n3_composite_obstruction`.
-- **`[propext]` only (`2` theorems):** `foster_uniform_kn_cleared`, `haytham_reflection_norm_invariance`.
-- **`[propext, Quot.sound]` (`12` theorems):** `kn_silo_cut_edges_exact`, `schur_3node_compounding_strict`, `khwarizmi_completing_square_exact`, `thabit_amicable_product_identity`, `biruni_dip_radius_cleared_identity`, `khayyam_cubic_positive_neg_discriminant`, `tusi_planar_curl_annihilation`, `tusi_spherical_obstruction_pos`, `kashi_cubic_difference_factorization`, `farisi_rainbow_caustic_separation`, `khazini_hydrostatic_alloy_inverse`, `nafis_septal_wall_rerouting_exact`.
+- **`[propext, Quot.sound]` (`14` theorems):** `kn_silo_cut_edges_exact`, `schur_3node_compounding_strict`, `foster_uniform_kn_cleared`, `khwarizmi_completing_square_exact`, `thabit_amicable_product_identity`, `biruni_dip_radius_cleared_identity`, `haytham_reflection_norm_invariance`, `khayyam_cubic_positive_neg_discriminant`, `tusi_planar_curl_annihilation`, `tusi_spherical_obstruction_pos`, `kashi_cubic_difference_factorization`, `farisi_rainbow_caustic_separation`, `khazini_hydrostatic_alloy_inverse`, `nafis_septal_wall_rerouting_exact`.
 
 ---
 
-## 5. Post-Last-Edit Verification Gate Receipts
+## 5. Reproducible Verification Receipts
 
-- **Live Lean `4.36.0` & Scratch `lake build`:** `verify_s89_heritage_atlas.py --verify-lean ClassicalHeritageAtlas.lean --json` -> **`PASS`** (`r10_findings=0, theorems_verified=17, allowed_axioms=["Quot.sound","propext"]`); scratch `lake build` -> **`4 jobs, 0 warnings, 0 stderr`**.
-- **Live Read-Only Corpus Audit:** `--verify-corpus ... --inventory ... --json` -> **`LIVE_CORPUS_VERIFIED`** (`inventory_sha256=43a2742e...`, `verified_anchors=20`, `downloaded_text_files=1460`, `downloaded_text_bytes=119327981`).
-- **3-Mode Isolated `-I` Parity + `PYTHONHASHSEED=42` + `umask 077` + CI `chmod 644` + Lean-less `env -i PATH=/usr/bin:/bin` `0`-Skip Parity:** `test_s89_heritage_atlas_r5.py` **`8/8 OK`** across all isolated execution modes with **`0` skips** even when `lean` is absent from `PATH`.
-- **Direct 4-Surface v2.1 `zone_b_fuzzer` (Zero Wrappers):** **`82/82` attack vectors (`86/86` incl. 4 baselines) `PASS`** (`CLI 25/25`, `FR1 19/19`, `FR0 19/19`, `SEC 19/19`; `byp=0, cr=0`).
-- **Live `aletheia-fast-mutate` (`--guards require_ok --workers 4 --timeout 180 --max-mutants 0`):** **`188/188 KILLED = 100.0%`** (`s89_heritage_atlas_oracle.py 38/38`, `verify_s89_heritage_atlas.py 150/150`; `survived=0, timeout=0, truncated=False, null_mutant=passed ×2`).
-- **Null-Checked Whole-File DFS AST `BoolOp` (`OP_SWAP + SUBCOND_DEL`):** **`299/299 KILLED = 100.0%`** (`s89_heritage_atlas_oracle.py 15/15`, `verify_s89_heritage_atlas.py 284/284`; `survived=0, null=PASS`).
-- **Dual `aletheia audit-check --lean-audit --strict-ancestors --safety-scan --scripts verify_s89_heritage_atlas.py test_s89_heritage_atlas_r5.py` (`aletheia-fix-lean-gates-v2` & `aletheia-fast-mutate`):** **`PASS ×2`** (`0` findings, `0` leaks, `0` bare asserts, `0` CRLF, `0` `__pycache__`, `0` `.lake`).
+All checks below run directly from the shipped files (and in `.github/workflows/s89-islamic-heritage-ci.yml`):
+- **Live Lean `4.36.0`, `lake build`, and `leanchecker --fresh`:** `lake build` -> **`4 jobs, RC=0, 0 warnings`**; `lake env leanchecker --fresh ClassicalHeritageAtlas` -> **`RC=0`**; `verify_s89_heritage_atlas.py --verify-lean ClassicalHeritageAtlas.lean --json` -> **`PASS`** (`r10_findings=0, theorems_verified=17, allowed_axioms=["Quot.sound","propext"]`, pinned SHA-256 `8bd06d2c...`).
+- **Certificate Replay & Standalone Parity:** `verify_s89_heritage_atlas.py --check s89_heritage_atlas_certificate.json --json` -> **`PASS`** (`certificate_sha256=67bbb7a2...`); `--standalone | cmp - s89_heritage_atlas_certificate.json` -> **byte-identical**.
+- **Isolated Multi-Mode Test Suite (`0` skips):** `test_s89_heritage_atlas_r5.py` **`8/8 OK`** across `-I -B` (with `ALETHEIA_REQUIRE_LEAN=1`), `-I -O -B`, `-I -B -W error`, lean-less `env -i PATH=/usr/bin:/bin`, lean-less `env -i PATH=/usr/bin:/bin HOME=/nonexistent`, and `HOME=/nonexistent` (note: when an `elan` `lean` shim is on `PATH` under unwritable `HOME=/nonexistent`, `elan` cannot create `$HOME/.elan` and the test verifies fail-closed `LEAN_COMPILE_FAILED`; live Lean verification requires either writable `$HOME/.elan` or a direct Lean 4.36.0 toolchain binary on `PATH`).
+- **External Dataset Check (`--verify-corpus`):** Not re-run in CI because the `23.43` GiB external corpus and `file_inventory.json` are not shipped in this repository; synthetic positive/negative corpus verification is exercised by `test_s89_heritage_atlas_r5.py`.
 
 ## 6. Frozen 8-File Manifest
 
 | File | Lines | Bytes | Mode | SHA-256 |
 | --- | ---: | ---: | :---: | --- |
-| `ClassicalHeritageAtlas.lean` | `281` | `13,645` | `0o644` | `243cb2cfd4b4aee181c481d2f6f154e304bfcd1e3d11eb399ee3a3cc2df4b437` |
+| `ClassicalHeritageAtlas.lean` | `615` | `31,471` | `0o644` | `8bd06d2c71eed3a732af45c47be6fb8702e57ccb4059e441f380065d8f97c0a5` |
 | `lakefile.toml` | `6` | `140` | `0o644` | `40cebcde95ef89e4034c818723423eaed660e6a957930e608b8586315343891b` |
 | `lean-toolchain` | `1` | `25` | `0o644` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
-| `s89_heritage_atlas_oracle.py` | `1,070` | `55,794` | `0o644` | `e108bb04c7ad7c7510ab99730633561697558151269f7afa3e0d5190a156c28e` |
-| `verify_s89_heritage_atlas.py` | `1,163` | `48,466` | `0o644` | `99633cd7b3d5b6cf1f620ed07b55867e4b33c3c8d8f7234bfdf07c273efeb751` |
-| `test_s89_heritage_atlas_r5.py` | `1,150` | `61,873` | `0o644` | `a8a36981f8b15f4eac74351939fa89b4fa3bb286cf7695855c72ecd6a8795bfd` |
-| `s89_heritage_atlas_certificate.json` | `1` | `50,836` | `0o600` | `49bc7bd55be36a6cdcabbf854bc7b46c5313e8c28f36a7d9ef509134eaab8b63` |
-| `REPORT.md` | — | — | `0o644` | *(computed post-write in completion manifest)* |
+| `s89_heritage_atlas_oracle.py` | `1,076` | `56,239` | `0o644` | `2966cf9c93a1a0aac8141c3eb83fa6058368a01199ded83961f2618d9c7d50af` |
+| `verify_s89_heritage_atlas.py` | `1,342` | `55,152` | `0o644` | `46562518a7dff70540b739ac528a8cbfa0e14c431777fc5c4240274da6a05dd8` |
+| `test_s89_heritage_atlas_r5.py` | `1,240` | `68,727` | `0o644` | `58feb884cb8360c5b3481c821eaf541e79c9b5d6a943ef2317c3234738b23f22` |
+| `s89_heritage_atlas_certificate.json` | `1` | `50,836` | `0o644` | `c65e36510e2e0e95a4d3452268ca8d70d10b98d24d77375ccbf09c0b797147b0` |
+| `REPORT.md` | — | — | `0o644` | *(pinned in `README.md`)* |

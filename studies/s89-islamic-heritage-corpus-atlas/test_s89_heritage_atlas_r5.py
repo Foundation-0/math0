@@ -1150,14 +1150,20 @@ def test_07_lean_file_and_live_or_nolean_parity() -> None:
         sorry_f.write_bytes(b"theorem t : 1 = 2 := by sorry\n")
         expect_s89_error(lambda: v89.verify_lean_file(sorry_f, check_pinned_sha=False), "LEAN_R10_STATIC_FINDING", "lean r10 fail")
 
-        # Live Lean vs no-Lean 0-skip parity (respects $HOME so env -i PATH=/usr/bin:/bin is true no-Lean)
+        # Live Lean vs no-Lean 0-skip parity (respects $HOME so env -i PATH=/usr/bin:/bin is true no-Lean,
+        # and handles elan shims gracefully when HOME is unwritable e.g. HOME=/nonexistent)
         home_env = os.environ.get("HOME")
-        elan_ok = bool(home_env) and (Path(home_env) / ".elan" / "bin" / "lean").is_file()
-        lean_avail = shutil.which("lean") is not None or elan_ok
+        elan_lean = Path(home_env) / ".elan" / "bin" / "lean" if home_env else None
+        elan_ok = elan_lean is not None and elan_lean.is_file()
+        lean_bin = shutil.which("lean") or (str(elan_lean) if elan_ok else None)
+        lean_usable = False
+        if lean_bin is not None:
+            probe = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, timeout=15, check=False)
+            lean_usable = probe.returncode == 0
         require_lean = os.environ.get("ALETHEIA_REQUIRE_LEAN") == "1"
-        if require_lean and not lean_avail:
-            raise TestFailure("ALETHEIA_REQUIRE_LEAN=1 set, but lean binary not found")
-        if lean_avail:
+        if require_lean and not lean_usable:
+            raise TestFailure("ALETHEIA_REQUIRE_LEAN=1 set, but usable lean binary not found")
+        if lean_usable:
             live_res = v89.verify_lean_file(LEAN_PATH, check_pinned_sha=True)
             check(live_res["theorems_verified"] == 17 and live_res["r10_findings"] == 0, "live lean 17/17")
             ok_tmp = base / "ok.lean"
@@ -1176,6 +1182,9 @@ def test_07_lean_file_and_live_or_nolean_parity() -> None:
             false_f = base / "false.lean"
             false_f.write_bytes(b"theorem bad : 1 = 2 := rfl\n#print axioms bad\n")
             expect_s89_error(lambda: v89.verify_lean_file(false_f, check_pinned_sha=False), "LEAN_COMPILE_FAILED", "live bad proof")
+        elif lean_bin is not None:
+            # Unusable shim on PATH (e.g. elan shim with unwritable HOME=/nonexistent): must fail closed
+            expect_s89_error(lambda: v89.verify_lean_file(LEAN_PATH, check_pinned_sha=True), "LEAN_COMPILE_FAILED", "unusable lean fail-closed")
         else:
             # Explicit no-Lean path (0 skips!): verifies fail-closed LEAN_BINARY_NOT_FOUND
             expect_s89_error(lambda: v89.verify_lean_file(LEAN_PATH, check_pinned_sha=True), "LEAN_BINARY_NOT_FOUND", "no-lean fail-closed")
