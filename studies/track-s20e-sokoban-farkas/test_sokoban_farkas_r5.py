@@ -6,6 +6,7 @@ Zero external dependencies, zero bare asserts, runs under `-I -B`, `-I -O -B`,
 from __future__ import annotations
 
 import copy
+import errno
 from fractions import Fraction
 import io
 import json
@@ -206,6 +207,10 @@ class TestZoneBHardening(unittest.TestCase):
         with self.assertRaises(oracle.AletheiaError) as ctx:
             oracle.read_strict_utf8_file(Path("a" * 5000))
         self.assertEqual(ctx.exception.code, "FILE_NOT_FOUND")
+        with patch.object(Path, "is_symlink", side_effect=OSError(errno.ENAMETOOLONG, "File name too long")):
+            with self.assertRaises(oracle.AletheiaError) as ctx:
+                oracle.read_strict_utf8_file(Path("a" * 5000))
+            self.assertEqual(ctx.exception.code, "FILE_NOT_FOUND")
         with patch.object(Path, "is_symlink", side_effect=OSError("stat_err")):
             with self.assertRaises(oracle.AletheiaError) as ctx:
                 oracle.require_no_symlink_path(Path("x"))
@@ -619,6 +624,7 @@ class TestFarkasLPAndDeadlockEngine(unittest.TestCase):
                 audit.verify_deadlock_cut_certificate(bad)
             self.assertEqual(ctx.exception.code, code)
 
+        _tamper_dl(lambda d: d.update(goals=[]), "EMPTY_DEADLOCK_GOALS")
         _tamper_dl(lambda d: d.update(reachable_cut_set=[1]), "START_NOT_IN_CUT")
         _tamper_dl(lambda d: d.update(reachable_cut_set=[0, 1, 2]), "GOAL_IN_CUT")
         _tamper_dl(lambda d: d.update(edges=[[0]]), "EDGE_ARITY")
@@ -789,6 +795,8 @@ class TestZZFrontierRoomsAndCLI(unittest.TestCase):
                 self.assertLessEqual(p["concrete_room_checks"][rid]["max_1step_drop"], 1)
                 self.assertTrue(p["concrete_room_checks"][rid]["route_exact_win"])
                 self.assertTrue(p["deadlock_independent_checks"][rid]["verified"])
+            for dw_key in ("iii14_bard_2crate_deadlock", "iii20_goblin_ring_deadlock", "iii21_wizard_alcove_deadlock"):
+                self.assertGreaterEqual(len(p["deadlock_witnesses"][dw_key]["goals"]), 1)
 
             buf_out = io.StringIO()
             with patch("sys.stdout", buf_out):
