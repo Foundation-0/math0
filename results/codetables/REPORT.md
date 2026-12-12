@@ -98,7 +98,9 @@ best generators, gfq outputs): `results.json`.
 
 ```sh
 # from the repo root, on top of agent/wave1-gfq-checker
-python3 -m unittest discover -s tests            # 24 tests, OK (no pytest on this machine)
+# gfq itself has zero dependencies; results/codetables/search.py requires numpy:
+python3 -m pip install -r results/codetables/requirements.txt  # or: pip install numpy
+python3 -m unittest discover -s tests            # 26 tests, OK (no pytest needed)
 
 # census regeneration as actually run (direct urllib failed, see below):
 mkdir -p /tmp/codetables_pages

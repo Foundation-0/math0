@@ -14,8 +14,9 @@ Search families, per target:
      for message u is #{c in C : u.c != 0}; the minimum over all
      normalised u is the exact minimum distance of that code, provided
      the columns span GF(q)^k, which is checked separately);
-  3. cyclic and constacyclic codes: every monic generator polynomial
-     g of degree n-k with g | x^n - lambda, when q^(n-k) is within budget;
+  3. cyclic and constacyclic codes: every monic check polynomial h of
+     degree k with h | x^n - lambda (q^k candidates), when q^k is within
+     budget;
   4. double-circulant codes [I | Circ(a)] when n = 2k (random a);
   5. shortening / puncturing / parity-extending the classical codes in
      gfq.codes, and (phase 2) the best codes found here for neighbouring
@@ -404,7 +405,7 @@ def cli_certificate(G, q: int, stem: str):
         [sys.executable, "-m", "gfq", "--q", str(q), "--json", mpath],
         capture_output=True, text=True,
         cwd=os.path.join(HERE, "..", ".."))
-    cert = {"command": f"python3 -m gfq --q {q} --json {stem}.txt",
+    cert = {"command": f"python3 -m gfq --q {q} --json results/codetables/{stem}.txt",
             "exit_code": proc.returncode, "stdout": proc.stdout,
             "stderr": proc.stderr}
     with open(os.path.join(HERE, stem + ".gfq.json"), "w") as fh:
