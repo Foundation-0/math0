@@ -1,0 +1,27 @@
+import StronglyPolyLPAndParity
+
+-- Pillar 1: Strongly-Polynomial LP (D_+ D_- = I & Sparse Farkas)
+#print axioms StronglyPolyLPAndParity.q_eqv_and_ring_laws_universal
+#print axioms StronglyPolyLPAndParity.reciprocal_scaling_product_eq_identity_universal
+#print axioms StronglyPolyLPAndParity.reciprocal_scaling_dot_invariance_universal
+#print axioms StronglyPolyLPAndParity.row_scaling_preserves_feasibility_universal
+#print axioms StronglyPolyLPAndParity.col_scaling_preserves_lp_and_obj_universal
+#print axioms StronglyPolyLPAndParity.farkas_weak_duality_dichotomy_universal
+#print axioms StronglyPolyLPAndParity.farkas_scaling_invariance_universal
+#print axioms StronglyPolyLPAndParity.caratheodory_conic_pivot_reduction_universal
+
+-- Pillar 2: Constructive Rational ParityGamesInPtime Oracle
+#print axioms StronglyPolyLPAndParity.parity_discount_contraction_bounds_universal
+#print axioms StronglyPolyLPAndParity.parity_bigR_pos_and_monotone_universal
+#print axioms StronglyPolyLPAndParity.parity_dichotomy_gap_universal
+#print axioms StronglyPolyLPAndParity.parity_bellman_contraction_universal
+#print axioms StronglyPolyLPAndParity.parity_point_unit_interval_universal
+#print axioms StronglyPolyLPAndParity.parity_bellman_sign_oracle_equivalence_universal
+#print axioms StronglyPolyLPAndParity.parity_coupled_game_fixed_point_dichotomy
+#print axioms StronglyPolyLPAndParity.parity_even_and_odd_progress_measures_certified
+
+-- Pillar 3: Cross-Pollination Bridges & Barrier Quarantines
+#print axioms StronglyPolyLPAndParity.quotient_lp_cochain_gauge_telescoping_universal
+#print axioms StronglyPolyLPAndParity.quotient_lp_farkas_pruned_witness_certified
+#print axioms StronglyPolyLPAndParity.frank_tardos_galactic_degree_quarantine
+#print axioms StronglyPolyLPAndParity.parity_bigR_vs_universal_tree_crossover
