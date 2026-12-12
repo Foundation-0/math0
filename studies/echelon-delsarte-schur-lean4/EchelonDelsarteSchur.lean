@@ -1175,16 +1175,107 @@ def mat2Z2Scalar (c : Int) : Mat2Z2 :=
     m11 := { a := c, b := 0 } }
 
 -- Theorem 1
-theorem eighth_turn_r4_neg_id_and_r8_id :
-    expectedTheoremCount = 24 ∧
+theorem eighth_turn_r4_neg_id_and_r8_id (k : Nat) :
     mat4Pow r8Mat 4 = mat4NegId ∧
     mat4Pow r8Mat 8 = mat4Id ∧
     mat4Mul (mat4Transpose r8Mat) r8Mat = mat4Id ∧
+    mat4Pow r8Mat (k + 4) = mat4Mul (mat4Pow r8Mat k) mat4NegId ∧
+    mat4Pow r8Mat (k + 8) = mat4Pow r8Mat k ∧
     (let r2 := mat2Z2Mul rPi4Scaled2 rPi4Scaled2
      let r4 := mat2Z2Mul r2 r2
      let r8 := mat2Z2Mul r4 r4
      r4 = mat2Z2Scalar (-16) ∧ r8 = mat2Z2Scalar 256) := by
-  exact ⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl⟩⟩
+  have hmul_r8_neg : ∀ M : Mat4, mat4Mul r8Mat (mat4Mul M mat4NegId) = mat4Mul (mat4Mul r8Mat M) mat4NegId := by
+    have hv : ∀ (a b c d : Int),
+        (a * -1 + b * 0 + c * 0 + d * 0 = -a) ∧
+        (a * 0 + b * -1 + c * 0 + d * 0 = -b) ∧
+        (a * 0 + b * 0 + c * -1 + d * 0 = -c) ∧
+        (a * 0 + b * 0 + c * 0 + d * -1 = -d) ∧
+        (0 * a + 0 * b + 0 * c + -1 * d = -d) ∧
+        (1 * a + 0 * b + 0 * c + 0 * d = a) ∧
+        (0 * a + 1 * b + 0 * c + 0 * d = b) ∧
+        (0 * a + 0 * b + 1 * c + 0 * d = c) := by
+      intro a b c d
+      let env : Nat → Int := fun | 0 => a | 1 => b | 2 => c | _ => d
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.v 0) (PE.c (-1))) (PE.mul (PE.v 1) (PE.c 0))) (PE.mul (PE.v 2) (PE.c 0))) (PE.mul (PE.v 3) (PE.c 0))) (PE.neg (PE.v 0)) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.v 0) (PE.c 0)) (PE.mul (PE.v 1) (PE.c (-1)))) (PE.mul (PE.v 2) (PE.c 0))) (PE.mul (PE.v 3) (PE.c 0))) (PE.neg (PE.v 1)) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.v 0) (PE.c 0)) (PE.mul (PE.v 1) (PE.c 0))) (PE.mul (PE.v 2) (PE.c (-1)))) (PE.mul (PE.v 3) (PE.c 0))) (PE.neg (PE.v 2)) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.v 0) (PE.c 0)) (PE.mul (PE.v 1) (PE.c 0))) (PE.mul (PE.v 2) (PE.c 0))) (PE.mul (PE.v 3) (PE.c (-1)))) (PE.neg (PE.v 3)) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.c 0) (PE.v 0)) (PE.mul (PE.c 0) (PE.v 1))) (PE.mul (PE.c 0) (PE.v 2))) (PE.mul (PE.c (-1)) (PE.v 3))) (PE.neg (PE.v 3)) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.c 1) (PE.v 0)) (PE.mul (PE.c 0) (PE.v 1))) (PE.mul (PE.c 0) (PE.v 2))) (PE.mul (PE.c 0) (PE.v 3))) (PE.v 0) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.c 0) (PE.v 0)) (PE.mul (PE.c 1) (PE.v 1))) (PE.mul (PE.c 0) (PE.v 2))) (PE.mul (PE.c 0) (PE.v 3))) (PE.v 1) rfl
+      · exact pe_eq_of_norm env (PE.add (PE.add (PE.add (PE.mul (PE.c 0) (PE.v 0)) (PE.mul (PE.c 0) (PE.v 1))) (PE.mul (PE.c 1) (PE.v 2))) (PE.mul (PE.c 0) (PE.v 3))) (PE.v 2) rfl
+    have hvec : ∀ (u0 u1 u2 u3 v0 v1 v2 v3 : Int), u0 = v0 → u1 = v1 → u2 = v2 → u3 = v3 →
+        ({ x0 := u0, x1 := u1, x2 := u2, x3 := u3 } : Vec4) = { x0 := v0, x1 := v1, x2 := v2, x3 := v3 } := by
+      intro u0 u1 u2 u3 v0 v1 v2 v3 h0 h1 h2 h3; rw [h0, h1, h2, h3]
+    have hmat : ∀ (a0 a1 a2 a3 b0 b1 b2 b3 : Vec4), a0 = b0 → a1 = b1 → a2 = b2 → a3 = b3 →
+        ({ r0 := a0, r1 := a1, r2 := a2, r3 := a3 } : Mat4) = { r0 := b0, r1 := b1, r2 := b2, r3 := b3 } := by
+      intro a0 a1 a2 a3 b0 b1 b2 b3 h0 h1 h2 h3; rw [h0, h1, h2, h3]
+    have hneg_row : ∀ r : Vec4,
+        ({ x0 := dot4 r { x0 := -1, x1 := 0, x2 := 0, x3 := 0 },
+           x1 := dot4 r { x0 := 0, x1 := -1, x2 := 0, x3 := 0 },
+           x2 := dot4 r { x0 := 0, x1 := 0, x2 := -1, x3 := 0 },
+           x3 := dot4 r { x0 := 0, x1 := 0, x2 := 0, x3 := -1 } } : Vec4) =
+        { x0 := -r.x0, x1 := -r.x1, x2 := -r.x2, x3 := -r.x3 } := by
+      intro r
+      rcases hv r.x0 r.x1 r.x2 r.x3 with ⟨h0, h1, h2, h3, _, _, _, _⟩
+      exact hvec _ _ _ _ _ _ _ _ h0 h1 h2 h3
+    have hmul_neg : ∀ M : Mat4, mat4Mul M mat4NegId =
+        { r0 := { x0 := -M.r0.x0, x1 := -M.r0.x1, x2 := -M.r0.x2, x3 := -M.r0.x3 },
+          r1 := { x0 := -M.r1.x0, x1 := -M.r1.x1, x2 := -M.r1.x2, x3 := -M.r1.x3 },
+          r2 := { x0 := -M.r2.x0, x1 := -M.r2.x1, x2 := -M.r2.x2, x3 := -M.r2.x3 },
+          r3 := { x0 := -M.r3.x0, x1 := -M.r3.x1, x2 := -M.r3.x2, x3 := -M.r3.x3 } } := by
+      intro M
+      exact hmat _ _ _ _ _ _ _ _ (hneg_row M.r0) (hneg_row M.r1) (hneg_row M.r2) (hneg_row M.r3)
+    have hmul_r8 : ∀ M : Mat4, mat4Mul r8Mat M =
+        { r0 := { x0 := -M.r3.x0, x1 := -M.r3.x1, x2 := -M.r3.x2, x3 := -M.r3.x3 },
+          r1 := M.r0, r2 := M.r1, r3 := M.r2 } := by
+      intro M
+      exact hmat _ _ _ _ _ _ _ _
+        (hvec _ _ _ _ _ _ _ _
+          (hv M.r0.x0 M.r1.x0 M.r2.x0 M.r3.x0).2.2.2.2.1
+          (hv M.r0.x1 M.r1.x1 M.r2.x1 M.r3.x1).2.2.2.2.1
+          (hv M.r0.x2 M.r1.x2 M.r2.x2 M.r3.x2).2.2.2.2.1
+          (hv M.r0.x3 M.r1.x3 M.r2.x3 M.r3.x3).2.2.2.2.1)
+        (hvec _ _ _ _ _ _ _ _
+          (hv M.r0.x0 M.r1.x0 M.r2.x0 M.r3.x0).2.2.2.2.2.1
+          (hv M.r0.x1 M.r1.x1 M.r2.x1 M.r3.x1).2.2.2.2.2.1
+          (hv M.r0.x2 M.r1.x2 M.r2.x2 M.r3.x2).2.2.2.2.2.1
+          (hv M.r0.x3 M.r1.x3 M.r2.x3 M.r3.x3).2.2.2.2.2.1)
+        (hvec _ _ _ _ _ _ _ _
+          (hv M.r0.x0 M.r1.x0 M.r2.x0 M.r3.x0).2.2.2.2.2.2.1
+          (hv M.r0.x1 M.r1.x1 M.r2.x1 M.r3.x1).2.2.2.2.2.2.1
+          (hv M.r0.x2 M.r1.x2 M.r2.x2 M.r3.x2).2.2.2.2.2.2.1
+          (hv M.r0.x3 M.r1.x3 M.r2.x3 M.r3.x3).2.2.2.2.2.2.1)
+        (hvec _ _ _ _ _ _ _ _
+          (hv M.r0.x0 M.r1.x0 M.r2.x0 M.r3.x0).2.2.2.2.2.2.2
+          (hv M.r0.x1 M.r1.x1 M.r2.x1 M.r3.x1).2.2.2.2.2.2.2
+          (hv M.r0.x2 M.r1.x2 M.r2.x2 M.r3.x2).2.2.2.2.2.2.2
+          (hv M.r0.x3 M.r1.x3 M.r2.x3 M.r3.x3).2.2.2.2.2.2.2)
+    intro M
+    rw [hmul_neg, hmul_r8, hmul_r8, hmul_neg]
+  have hpow4 : ∀ n : Nat, mat4Pow r8Mat (n + 4) = mat4Mul (mat4Pow r8Mat n) mat4NegId := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ m ih =>
+      have hstep : (m + 1) + 4 = (m + 4) + 1 := by
+        rw [Nat.add_assoc m 1 4, Nat.add_comm 1 4, ← Nat.add_assoc m 4 1]
+      rw [hstep]
+      change mat4Mul r8Mat (mat4Pow r8Mat (m + 4)) = mat4Mul (mat4Mul r8Mat (mat4Pow r8Mat m)) mat4NegId
+      rw [ih, hmul_r8_neg]
+  have hpow8 : ∀ n : Nat, mat4Pow r8Mat (n + 8) = mat4Pow r8Mat n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ m ih =>
+      have hstep : (m + 1) + 8 = (m + 8) + 1 := by
+        rw [Nat.add_assoc m 1 8, Nat.add_comm 1 8, ← Nat.add_assoc m 8 1]
+      rw [hstep]
+      change mat4Mul r8Mat (mat4Pow r8Mat (m + 8)) = mat4Mul r8Mat (mat4Pow r8Mat m)
+      rw [ih]
+  exact ⟨rfl, rfl, rfl, hpow4 k, hpow8 k, ⟨rfl, rfl⟩⟩
 
 private def peZ2NormALhs : PE :=
   let a1 := PE.v 0; let b1 := PE.v 1; let a2 := PE.v 2; let b2 := PE.v 3
@@ -1336,16 +1427,347 @@ theorem zsqrt3_ring_norm_multiplicative_and_hagedorn_unit (u v : ZSqrt3) :
     exact pe_eq_of_norm env lhs rhs rfl
   exact ⟨hmult, rfl, rfl, rfl, rfl⟩
 
--- Theorem 4
-theorem hawking_page_hagedorn_single_letter_exact :
-    z3Mul (z3Scale 2 (z3Mul yHagedorn yHagedorn)) (z3Sub (z3OfInt 3) yHagedorn) =
-      z3Pow3 (z3Sub z3One yHagedorn) ∧
-    z3Add
-      (z3Sub (z3Add (z3Scale 6 xHagedorn) (z3Scale 12 (z3Mul xHagedorn xHagedorn)))
-             (z3Scale 2 (z3Pow3 xHagedorn)))
-      (z3Scale 16 (z3Mul xHagedorn yHagedorn)) =
-      z3Pow3 (z3Sub z3One xHagedorn) := by
-  exact ⟨rfl, rfl⟩
+-- Theorem 4: Universal Z[sqrt(3)] factorization & unique-root classification for the Hawking-Page Hagedorn single-letter equations
+theorem hawking_page_hagedorn_single_letter_exact (y : ZSqrt3) :
+    let qPoly := z3Add (z3Sub (z3Mul y y) (z3Scale 4 y)) z3One
+    let yPlus1 := z3Add y z3One
+    let yPlus1Sq := z3Mul yPlus1 yPlus1
+    let x := z3Mul y y
+    z3Sub (z3Pow3 (z3Sub z3One y)) (z3Mul (z3Scale 2 (z3Mul y y)) (z3Sub (z3OfInt 3) y)) =
+      z3Mul yPlus1 qPoly ∧
+    z3Sub (z3Pow3 (z3Sub z3One x))
+          (z3Add
+            (z3Sub (z3Add (z3Scale 6 x) (z3Scale 12 (z3Mul x x)))
+                   (z3Scale 2 (z3Pow3 x)))
+            (z3Scale 16 (z3Mul x y))) =
+      z3Mul (z3Mul yPlus1Sq yPlus1Sq) qPoly ∧
+    (qPoly = { a := 0, b := 0 } ↔ (y = yHagedorn ∨ y = yHagedornInv)) ∧
+    (qPoly = { a := 0, b := 0 } →
+      z3Mul (z3Scale 2 (z3Mul y y)) (z3Sub (z3OfInt 3) y) = z3Pow3 (z3Sub z3One y) ∧
+      z3Add
+        (z3Sub (z3Add (z3Scale 6 x) (z3Scale 12 (z3Mul x x)))
+               (z3Scale 2 (z3Pow3 x)))
+        (z3Scale 16 (z3Mul x y)) =
+        z3Pow3 (z3Sub z3One x)) := by
+  have hz3_mul_comm : ∀ u v : ZSqrt3, z3Mul u v = z3Mul v u := by
+    intro u v; unfold z3Mul
+    let env : Nat → Int := fun | 0 => u.a | 1 => u.b | 2 => v.a | _ => v.b
+    exact congr (congrArg ZSqrt3.mk
+      (pe_eq_of_norm env (PE.add (PE.mul (PE.v 0) (PE.v 2)) (PE.mul (PE.c 3) (PE.mul (PE.v 1) (PE.v 3))))
+                         (PE.add (PE.mul (PE.v 2) (PE.v 0)) (PE.mul (PE.c 3) (PE.mul (PE.v 3) (PE.v 1)))) rfl))
+      (pe_eq_of_norm env (PE.add (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.v 1) (PE.v 2)))
+                         (PE.add (PE.mul (PE.v 2) (PE.v 1)) (PE.mul (PE.v 3) (PE.v 0))) rfl)
+  have hz3_mul_assoc : ∀ u v w : ZSqrt3, z3Mul (z3Mul u v) w = z3Mul u (z3Mul v w) := by
+    intro u v w; unfold z3Mul
+    let env : Nat → Int := fun | 0 => u.a | 1 => u.b | 2 => v.a | 3 => v.b | 4 => w.a | _ => w.b
+    let pMul (p q : PE × PE) : PE × PE :=
+      (PE.add (PE.mul p.1 q.1) (PE.mul (PE.c 3) (PE.mul p.2 q.2)),
+       PE.add (PE.mul p.1 q.2) (PE.mul p.2 q.1))
+    let pL := pMul (pMul (PE.v 0, PE.v 1) (PE.v 2, PE.v 3)) (PE.v 4, PE.v 5)
+    let pR := pMul (PE.v 0, PE.v 1) (pMul (PE.v 2, PE.v 3) (PE.v 4, PE.v 5))
+    exact congr (congrArg ZSqrt3.mk (pe_eq_of_norm env pL.1 pR.1 rfl)) (pe_eq_of_norm env pL.2 pR.2 rfl)
+  have hz3_mul_add : ∀ u v w : ZSqrt3, z3Mul u (z3Add v w) = z3Add (z3Mul u v) (z3Mul u w) := by
+    intro u v w; unfold z3Mul z3Add
+    let env : Nat → Int := fun | 0 => u.a | 1 => u.b | 2 => v.a | 3 => v.b | 4 => w.a | _ => w.b
+    exact congr (congrArg ZSqrt3.mk
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (PE.v 0) (PE.add (PE.v 2) (PE.v 4))) (PE.mul (PE.c 3) (PE.mul (PE.v 1) (PE.add (PE.v 3) (PE.v 5)))))
+        (PE.add (PE.add (PE.mul (PE.v 0) (PE.v 2)) (PE.mul (PE.c 3) (PE.mul (PE.v 1) (PE.v 3))))
+                (PE.add (PE.mul (PE.v 0) (PE.v 4)) (PE.mul (PE.c 3) (PE.mul (PE.v 1) (PE.v 5))))) rfl))
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (PE.v 0) (PE.add (PE.v 3) (PE.v 5))) (PE.mul (PE.v 1) (PE.add (PE.v 2) (PE.v 4))))
+        (PE.add (PE.add (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.v 1) (PE.v 2)))
+                (PE.add (PE.mul (PE.v 0) (PE.v 5)) (PE.mul (PE.v 1) (PE.v 4)))) rfl)
+  have hz3_add_mul : ∀ u v w : ZSqrt3, z3Mul (z3Add u v) w = z3Add (z3Mul u w) (z3Mul v w) := by
+    intro u v w; rw [hz3_mul_comm, hz3_mul_add, hz3_mul_comm w u, hz3_mul_comm w v]
+  have hz3_sub_mul : ∀ u v w : ZSqrt3, z3Mul (z3Sub u v) w = z3Sub (z3Mul u w) (z3Mul v w) := by
+    intro u v w; unfold z3Mul z3Sub
+    let env : Nat → Int := fun | 0 => u.a | 1 => u.b | 2 => v.a | 3 => v.b | 4 => w.a | _ => w.b
+    repeat rw [int_sub_eq_add_neg]
+    exact congr (congrArg ZSqrt3.mk
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (peSub (PE.v 0) (PE.v 2)) (PE.v 4)) (PE.mul (PE.c 3) (PE.mul (peSub (PE.v 1) (PE.v 3)) (PE.v 5))))
+        (peSub (PE.add (PE.mul (PE.v 0) (PE.v 4)) (PE.mul (PE.c 3) (PE.mul (PE.v 1) (PE.v 5))))
+               (PE.add (PE.mul (PE.v 2) (PE.v 4)) (PE.mul (PE.c 3) (PE.mul (PE.v 3) (PE.v 5))))) rfl))
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (peSub (PE.v 0) (PE.v 2)) (PE.v 5)) (PE.mul (peSub (PE.v 1) (PE.v 3)) (PE.v 4)))
+        (peSub (PE.add (PE.mul (PE.v 0) (PE.v 5)) (PE.mul (PE.v 1) (PE.v 4)))
+               (PE.add (PE.mul (PE.v 2) (PE.v 5)) (PE.mul (PE.v 3) (PE.v 4)))) rfl)
+  have hz3_mul_sub : ∀ u v w : ZSqrt3, z3Mul u (z3Sub v w) = z3Sub (z3Mul u v) (z3Mul u w) := by
+    intro u v w; rw [hz3_mul_comm, hz3_sub_mul, hz3_mul_comm v u, hz3_mul_comm w u]
+  have hz3_mul_one : ∀ u : ZSqrt3, z3Mul u z3One = u := by
+    intro u; unfold z3Mul z3One
+    change { a := u.a * 1 + 3 * (u.b * 0), b := u.a * 0 + u.b * 1 } = u
+    rw [int_mul_one, int_mul_zero, int_mul_zero, int_mul_one, int_mul_zero, int_add_zero, int_zero_add]
+  have hz3_one_mul : ∀ u : ZSqrt3, z3Mul z3One u = u := by
+    intro u; rw [hz3_mul_comm, hz3_mul_one]
+  have hz3_scale_scale : ∀ (c d : Int) (u : ZSqrt3), z3Scale c (z3Scale d u) = z3Scale (c * d) u := by
+    intro c d u; unfold z3Scale
+    exact congr (congrArg ZSqrt3.mk (int_mul_assoc c d u.a).symm) (int_mul_assoc c d u.b).symm
+  have hz3_mul_ofInt : ∀ (u : ZSqrt3) (c : Int), z3Mul u (z3OfInt c) = z3Scale c u := by
+    intro u c; unfold z3Mul z3OfInt z3Scale
+    rw [int_mul_zero, int_mul_zero, int_mul_zero, int_add_zero, int_zero_add, int_mul_comm u.a c, int_mul_comm u.b c]
+  have hz3_scale_mul_l : ∀ (c : Int) (u v : ZSqrt3), z3Mul (z3Scale c u) v = z3Scale c (z3Mul u v) := by
+    intro c u v; unfold z3Mul z3Scale
+    let env : Nat → Int := fun | 0 => c | 1 => u.a | 2 => u.b | 3 => v.a | _ => v.b
+    exact congr (congrArg ZSqrt3.mk
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 1)) (PE.v 3)) (PE.mul (PE.c 3) (PE.mul (PE.mul (PE.v 0) (PE.v 2)) (PE.v 4))))
+        (PE.mul (PE.v 0) (PE.add (PE.mul (PE.v 1) (PE.v 3)) (PE.mul (PE.c 3) (PE.mul (PE.v 2) (PE.v 4))))) rfl))
+      (pe_eq_of_norm env
+        (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 1)) (PE.v 4)) (PE.mul (PE.mul (PE.v 0) (PE.v 2)) (PE.v 3)))
+        (PE.mul (PE.v 0) (PE.add (PE.mul (PE.v 1) (PE.v 4)) (PE.mul (PE.v 2) (PE.v 3)))) rfl)
+  have hz3_scale_mul_r : ∀ (c : Int) (u v : ZSqrt3), z3Mul u (z3Scale c v) = z3Scale c (z3Mul u v) := by
+    intro c u v; rw [hz3_mul_comm, hz3_scale_mul_l, hz3_mul_comm]
+  have h1m_pow3 : ∀ u : ZSqrt3, z3Pow3 (z3Sub z3One u) =
+      z3Sub (z3Add (z3Sub z3One (z3Scale 3 u)) (z3Scale 3 (z3Mul u u))) (z3Mul u (z3Mul u u)) := by
+    intro u
+    unfold z3Pow3
+    repeat rw [hz3_sub_mul]
+    repeat rw [hz3_mul_sub]
+    repeat rw [hz3_one_mul]
+    repeat rw [hz3_mul_one]
+    unfold z3Add z3Sub z3Scale
+    have hcomb : ∀ o a b c : Int,
+        ((o - a) - (a - b)) - ((a - b) - (b - c)) = (((o - 3 * a) + 3 * b) - c) := by
+      intro o a b c
+      repeat rw [int_sub_eq_add_neg]
+      exact pe_eq_of_norm (fun | 0 => o | 1 => a | 2 => b | _ => c)
+        (peSub (peSub (peSub (PE.v 0) (PE.v 1)) (peSub (PE.v 1) (PE.v 2)))
+               (peSub (peSub (PE.v 1) (PE.v 2)) (peSub (PE.v 2) (PE.v 3))))
+        (peSub (PE.add (peSub (PE.v 0) (PE.mul (PE.c 3) (PE.v 1))) (PE.mul (PE.c 3) (PE.v 2))) (PE.v 3)) rfl
+    exact congr (congrArg ZSqrt3.mk (hcomb z3One.a u.a (z3Mul u u).a (z3Mul u (z3Mul u u)).a))
+                (hcomb z3One.b u.b (z3Mul u u).b (z3Mul u (z3Mul u u)).b)
+  have hfac1 :
+      z3Sub (z3Pow3 (z3Sub z3One y)) (z3Mul (z3Scale 2 (z3Mul y y)) (z3Sub (z3OfInt 3) y)) =
+        z3Mul (z3Add y z3One) (z3Add (z3Sub (z3Mul y y) (z3Scale 4 y)) z3One) := by
+    rw [h1m_pow3 y, hz3_scale_mul_l, hz3_mul_sub, hz3_mul_ofInt, hz3_mul_comm (z3Mul y y) y,
+        hz3_add_mul, hz3_mul_add, hz3_mul_sub, hz3_mul_one, hz3_one_mul, hz3_scale_mul_r]
+    unfold z3Add z3Sub z3Scale
+    have hcomb : ∀ o a b c : Int,
+        (((o - 3 * a) + 3 * b) - c) - 2 * (3 * b - c) =
+        ((c - 4 * b) + a) + ((b - 4 * a) + o) := by
+      intro o a b c
+      repeat rw [int_sub_eq_add_neg]
+      exact pe_eq_of_norm (fun | 0 => o | 1 => a | 2 => b | _ => c)
+        (peSub (peSub (PE.add (peSub (PE.v 0) (PE.mul (PE.c 3) (PE.v 1))) (PE.mul (PE.c 3) (PE.v 2))) (PE.v 3))
+               (PE.mul (PE.c 2) (peSub (PE.mul (PE.c 3) (PE.v 2)) (PE.v 3))))
+        (PE.add (PE.add (peSub (PE.v 3) (PE.mul (PE.c 4) (PE.v 2))) (PE.v 1))
+                (PE.add (peSub (PE.v 2) (PE.mul (PE.c 4) (PE.v 1))) (PE.v 0))) rfl
+    exact congr (congrArg ZSqrt3.mk (hcomb z3One.a y.a (z3Mul y y).a (z3Mul y (z3Mul y y)).a))
+                (hcomb z3One.b y.b (z3Mul y y).b (z3Mul y (z3Mul y y)).b)
+  have hfac2 :
+      z3Sub (z3Pow3 (z3Sub z3One (z3Mul y y)))
+            (z3Add
+              (z3Sub (z3Add (z3Scale 6 (z3Mul y y)) (z3Scale 12 (z3Mul (z3Mul y y) (z3Mul y y))))
+                     (z3Scale 2 (z3Pow3 (z3Mul y y))))
+              (z3Scale 16 (z3Mul (z3Mul y y) y))) =
+        z3Mul (z3Mul (z3Mul (z3Add y z3One) (z3Add y z3One)) (z3Mul (z3Add y z3One) (z3Add y z3One)))
+              (z3Add (z3Sub (z3Mul y y) (z3Scale 4 y)) z3One) := by
+    let x := z3Mul y y
+    let x2 := z3Mul x x
+    let x3 := z3Mul x x2
+    let xy := z3Mul x y
+    have hy2_eq : z3Mul (z3Add y z3One) (z3Add y z3One) = z3Add (z3Add x (z3Scale 2 y)) z3One := by
+      rw [hz3_add_mul, hz3_mul_add, hz3_mul_add, hz3_mul_one, hz3_one_mul]
+      unfold z3Add z3Scale
+      have ha : (x.a + y.a) + (y.a + z3One.a) = (x.a + 2 * y.a) + z3One.a :=
+        pe_eq_of_norm (fun | 0 => x.a | 1 => y.a | _ => z3One.a)
+          (PE.add (PE.add (PE.v 0) (PE.v 1)) (PE.add (PE.v 1) (PE.v 2)))
+          (PE.add (PE.add (PE.v 0) (PE.mul (PE.c 2) (PE.v 1))) (PE.v 2)) rfl
+      have hb : (x.b + y.b) + (y.b + z3One.b) = (x.b + 2 * y.b) + z3One.b :=
+        pe_eq_of_norm (fun | 0 => x.b | 1 => y.b | _ => z3One.b)
+          (PE.add (PE.add (PE.v 0) (PE.v 1)) (PE.add (PE.v 1) (PE.v 2)))
+          (PE.add (PE.add (PE.v 0) (PE.mul (PE.c 2) (PE.v 1))) (PE.v 2)) rfl
+      exact congr (congrArg ZSqrt3.mk ha) hb
+    have hy4_eq : z3Mul (z3Add (z3Add x (z3Scale 2 y)) z3One) (z3Add (z3Add x (z3Scale 2 y)) z3One) =
+        z3Add (z3Add (z3Add (z3Add x2 (z3Scale 4 xy)) (z3Scale 6 x)) (z3Scale 4 y)) z3One := by
+      repeat rw [hz3_add_mul]
+      repeat rw [hz3_mul_add]
+      repeat rw [hz3_mul_one]
+      repeat rw [hz3_one_mul]
+      repeat rw [hz3_scale_mul_l]
+      repeat rw [hz3_scale_mul_r]
+      repeat rw [hz3_scale_scale]
+      rw [hz3_mul_comm y x]
+      unfold z3Add z3Scale
+      have hcomb : ∀ a b c d e : Int,
+          (((a + 2 * b) + c) + ((2 * b + (2 * 2) * c) + 2 * d)) + ((c + 2 * d) + e) =
+          (((a + 4 * b) + 6 * c) + 4 * d) + e := by
+        intro a b c d e
+        exact pe_eq_of_norm (fun | 0 => a | 1 => b | 2 => c | 3 => d | _ => e)
+          (PE.add (PE.add (PE.add (PE.add (PE.v 0) (PE.mul (PE.c 2) (PE.v 1))) (PE.v 2))
+                          (PE.add (PE.add (PE.mul (PE.c 2) (PE.v 1)) (PE.mul (PE.mul (PE.c 2) (PE.c 2)) (PE.v 2))) (PE.mul (PE.c 2) (PE.v 3))))
+                  (PE.add (PE.add (PE.v 2) (PE.mul (PE.c 2) (PE.v 3))) (PE.v 4)))
+          (PE.add (PE.add (PE.add (PE.add (PE.v 0) (PE.mul (PE.c 4) (PE.v 1))) (PE.mul (PE.c 6) (PE.v 2))) (PE.mul (PE.c 4) (PE.v 3))) (PE.v 4)) rfl
+      exact congr (congrArg ZSqrt3.mk (hcomb x2.a xy.a x.a y.a z3One.a))
+                  (hcomb x2.b xy.b x.b y.b z3One.b)
+    have hrhs_exp :
+        z3Mul (z3Add (z3Add (z3Add (z3Add x2 (z3Scale 4 xy)) (z3Scale 6 x)) (z3Scale 4 y)) z3One)
+              (z3Add (z3Sub x (z3Scale 4 y)) z3One) =
+        z3Sub (z3Add (z3Sub (z3Sub x3 (z3Scale 9 x2)) (z3Scale 9 x)) z3One) (z3Scale 16 xy) := by
+      have hx2_x : z3Mul x2 x = x3 := hz3_mul_comm x2 x
+      have hxy_x : z3Mul xy x = z3Mul x2 y := by
+        change z3Mul (z3Mul x y) x = z3Mul (z3Mul x x) y
+        rw [hz3_mul_comm (z3Mul x y) x, ← hz3_mul_assoc]
+      have hxy_y : z3Mul xy y = x2 := by
+        change z3Mul (z3Mul x y) y = z3Mul x x
+        rw [hz3_mul_assoc]
+      rw [hz3_mul_add, hz3_mul_sub, hz3_mul_one, hz3_scale_mul_r]
+      repeat rw [hz3_add_mul]
+      repeat rw [hz3_scale_mul_l]
+      rw [hx2_x, hxy_x, hxy_y, hz3_mul_comm y x, hz3_one_mul]
+      have hyy : z3Mul y y = x := rfl
+      rw [hyy]
+      have hmul_o : z3Mul z3One y = y := hz3_one_mul y
+      rw [hmul_o]
+      unfold z3Add z3Sub z3Scale
+      have hcomb : ∀ a b c d e f g : Int,
+          (((((a + 4 * b) + 6 * c) + 4 * d) + e) -
+           4 * ((((b + 4 * c) + 6 * d) + 4 * e) + f)) +
+          ((((c + 4 * d) + 6 * e) + 4 * f) + g) =
+          (((a - 9 * c) - 9 * e) + g) - 16 * d := by
+        intro a b c d e f g
+        repeat rw [int_sub_eq_add_neg]
+        exact pe_eq_of_norm (fun | 0 => a | 1 => b | 2 => c | 3 => d | 4 => e | 5 => f | _ => g)
+          (PE.add (peSub (PE.add (PE.add (PE.add (PE.add (PE.v 0) (PE.mul (PE.c 4) (PE.v 1))) (PE.mul (PE.c 6) (PE.v 2))) (PE.mul (PE.c 4) (PE.v 3))) (PE.v 4))
+                         (PE.mul (PE.c 4) (PE.add (PE.add (PE.add (PE.add (PE.v 1) (PE.mul (PE.c 4) (PE.v 2))) (PE.mul (PE.c 6) (PE.v 3))) (PE.mul (PE.c 4) (PE.v 4))) (PE.v 5))))
+                  (PE.add (PE.add (PE.add (PE.add (PE.v 2) (PE.mul (PE.c 4) (PE.v 3))) (PE.mul (PE.c 6) (PE.v 4))) (PE.mul (PE.c 4) (PE.v 5))) (PE.v 6)))
+          (peSub (PE.add (peSub (peSub (PE.v 0) (PE.mul (PE.c 9) (PE.v 2))) (PE.mul (PE.c 9) (PE.v 4))) (PE.v 6))
+                 (PE.mul (PE.c 16) (PE.v 3))) rfl
+      exact congr (congrArg ZSqrt3.mk (hcomb x3.a (z3Mul x2 y).a x2.a xy.a x.a y.a z3One.a))
+                  (hcomb x3.b (z3Mul x2 y).b x2.b xy.b x.b y.b z3One.b)
+    have hlhs_exp :
+        z3Sub (z3Pow3 (z3Sub z3One x))
+              (z3Add
+                (z3Sub (z3Add (z3Scale 6 x) (z3Scale 12 x2))
+                       (z3Scale 2 x3))
+                (z3Scale 16 xy)) =
+        z3Sub (z3Add (z3Sub (z3Sub x3 (z3Scale 9 x2)) (z3Scale 9 x)) z3One) (z3Scale 16 xy) := by
+      rw [h1m_pow3 x]
+      unfold z3Add z3Sub z3Scale
+      have hcomb : ∀ o a b c d : Int,
+          ((((o - 3 * a) + 3 * b) - c) - (((6 * a + 12 * b) - 2 * c) + 16 * d)) =
+          ((((c - 9 * b) - 9 * a) + o) - 16 * d) := by
+        intro o a b c d
+        repeat rw [int_sub_eq_add_neg]
+        exact pe_eq_of_norm (fun | 0 => o | 1 => a | 2 => b | 3 => c | _ => d)
+          (peSub (peSub (PE.add (peSub (PE.v 0) (PE.mul (PE.c 3) (PE.v 1))) (PE.mul (PE.c 3) (PE.v 2))) (PE.v 3))
+                 (PE.add (peSub (PE.add (PE.mul (PE.c 6) (PE.v 1)) (PE.mul (PE.c 12) (PE.v 2))) (PE.mul (PE.c 2) (PE.v 3)))
+                         (PE.mul (PE.c 16) (PE.v 4))))
+          (peSub (PE.add (peSub (peSub (PE.v 3) (PE.mul (PE.c 9) (PE.v 2))) (PE.mul (PE.c 9) (PE.v 1))) (PE.v 0))
+                 (PE.mul (PE.c 16) (PE.v 4))) rfl
+      exact congr (congrArg ZSqrt3.mk (hcomb z3One.a x.a x2.a x3.a xy.a))
+                  (hcomb z3One.b x.b x2.b x3.b xy.b)
+    rw [hy2_eq, hy4_eq, hrhs_exp]
+    exact hlhs_exp
+  have hroots : z3Add (z3Sub (z3Mul y y) (z3Scale 4 y)) z3One = { a := 0, b := 0 } ↔
+      (y = yHagedorn ∨ y = yHagedornInv) := by
+    constructor
+    · intro hq
+      have hqa : (y.a * y.a + 3 * (y.b * y.b) - 4 * y.a) + 1 = 0 := congrArg ZSqrt3.a hq
+      have hqb : (y.a * y.b + y.b * y.a - 4 * y.b) + 0 = 0 := congrArg ZSqrt3.b hq
+      have hqb_fac : 2 * (y.b * (y.a - 2)) = 0 := by
+        have heq : 2 * (y.b * (y.a - 2)) = (y.a * y.b + y.b * y.a - 4 * y.b) + 0 := by
+          let env : Nat → Int := fun i => match i with | 0 => y.a | _ => y.b
+          repeat rw [int_sub_eq_add_neg]
+          exact pe_eq_of_norm env
+            (PE.mul (PE.c 2) (PE.mul (PE.v 1) (peSub (PE.v 0) (PE.c 2))))
+            (PE.add (peSub (PE.add (PE.mul (PE.v 0) (PE.v 1)) (PE.mul (PE.v 1) (PE.v 0))) (PE.mul (PE.c 4) (PE.v 1))) (PE.c 0)) rfl
+        rw [heq]; exact hqb
+      have h2ne : (2 : Int) ≠ 0 := fun h => by cases h
+      have hba0 : y.b * (y.a - 2) = 0 := by
+        rcases int_mul_eq_zero_or hqb_fac with h2 | hrest
+        · exact absurd h2 h2ne
+        · exact hrest
+      rcases int_mul_eq_zero_or hba0 with hb0 | ha2
+      · exfalso
+        rw [hb0] at hqa
+        have hsq3 : (y.a - 2) * (y.a - 2) = 3 := by
+          have hdiff : (y.a - 2) * (y.a - 2) - 3 = (y.a * y.a + 3 * (0 * 0) - 4 * y.a) + 1 := by
+            let env : Nat → Int := fun _ => y.a
+            repeat rw [int_sub_eq_add_neg]
+            exact pe_eq_of_norm env
+              (peSub (PE.mul (peSub (PE.v 0) (PE.c 2)) (peSub (PE.v 0) (PE.c 2))) (PE.c 3))
+              (PE.add (peSub (PE.add (PE.mul (PE.v 0) (PE.v 0)) (PE.mul (PE.c 3) (PE.mul (PE.c 0) (PE.c 0)))) (PE.mul (PE.c 4) (PE.v 0))) (PE.c 1)) rfl
+          apply int_eq_zero_of_sub_eq_zero
+          rw [hdiff]; exact hqa
+        have hno_sq3 : ∀ n2 : Nat, (n2 + 2) * (n2 + 2) ≠ 3 := by
+          intro n2 hnat
+          have hge4 : 4 ≤ (n2 + 2) * (n2 + 2) := by
+            have h1 : (n2 + 2) * (n2 + 2) = 4 + (n2 * n2 + n2 * 2 + 2 * n2) := by
+              rw [Nat.mul_add, nat_add_mul, nat_add_mul]
+              change (n2 * n2 + 2 * n2) + (n2 * 2 + 4) = 4 + (n2 * n2 + n2 * 2 + 2 * n2)
+              rw [Nat.add_comm (n2 * 2) 4, Nat.add_comm (n2 * n2 + 2 * n2), ← Nat.add_assoc,
+                  Nat.add_assoc 4 (n2 * 2), Nat.add_comm (n2 * 2) (n2 * n2), Nat.add_assoc]
+            rw [h1]
+            exact Nat.le_add_right 4 _
+          rw [hnat] at hge4
+          exact Nat.not_lt_zero 0 (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hge4)))
+        cases hm : y.a - 2 with
+        | ofNat n =>
+          rw [hm] at hsq3
+          cases n with
+          | zero => exact Nat.noConfusion (Int.ofNat.inj hsq3)
+          | succ n1 =>
+            cases n1 with
+            | zero => exact Nat.noConfusion (Nat.succ.inj (Int.ofNat.inj hsq3))
+            | succ n2 => exact hno_sq3 n2 (Int.ofNat.inj hsq3)
+        | negSucc n =>
+          rw [hm] at hsq3
+          cases n with
+          | zero => exact Nat.noConfusion (Nat.succ.inj (Int.ofNat.inj hsq3))
+          | succ n2 => exact hno_sq3 n2 (Int.ofNat.inj hsq3)
+      · have hya : y.a = 2 := int_eq_zero_of_sub_eq_zero ha2
+        rw [hya] at hqa
+        have hb2 : 3 * ((y.b - 1) * (y.b + 1)) = 0 := by
+          have heq : 3 * ((y.b - 1) * (y.b + 1)) = (2 * 2 + 3 * (y.b * y.b) - 4 * 2) + 1 := by
+            let env : Nat → Int := fun _ => y.b
+            repeat rw [int_sub_eq_add_neg]
+            exact pe_eq_of_norm env
+              (PE.mul (PE.c 3) (PE.mul (peSub (PE.v 0) (PE.c 1)) (PE.add (PE.v 0) (PE.c 1))))
+              (PE.add (peSub (PE.add (PE.mul (PE.c 2) (PE.c 2)) (PE.mul (PE.c 3) (PE.mul (PE.v 0) (PE.v 0)))) (PE.mul (PE.c 4) (PE.c 2))) (PE.c 1)) rfl
+          rw [heq]; exact hqa
+        have h3ne : (3 : Int) ≠ 0 := fun h => by cases h
+        have hbp : (y.b - 1) * (y.b + 1) = 0 := by
+          rcases int_mul_eq_zero_or hb2 with h3 | hr
+          · exact absurd h3 h3ne
+          · exact hr
+        rcases int_mul_eq_zero_or hbp with hbm1 | hbp1
+        · have hyb : y.b = 1 := int_eq_zero_of_sub_eq_zero hbm1
+          exact Or.inr (by cases y; exact congr (congrArg ZSqrt3.mk hya) hyb)
+        · have hyb : y.b = -1 := by
+            apply int_eq_zero_of_sub_eq_zero
+            have heq : y.b - (-1) = y.b + 1 := by
+              rw [int_sub_eq_add_neg, int_neg_neg]
+            rw [heq]; exact hbp1
+          exact Or.inl (by cases y; exact congr (congrArg ZSqrt3.mk hya) hyb)
+    · rintro (rfl | rfl) <;> rfl
+  have himp : z3Add (z3Sub (z3Mul y y) (z3Scale 4 y)) z3One = { a := 0, b := 0 } →
+      z3Mul (z3Scale 2 (z3Mul y y)) (z3Sub (z3OfInt 3) y) = z3Pow3 (z3Sub z3One y) ∧
+      z3Add
+        (z3Sub (z3Add (z3Scale 6 (z3Mul y y)) (z3Scale 12 (z3Mul (z3Mul y y) (z3Mul y y))))
+               (z3Scale 2 (z3Pow3 (z3Mul y y))))
+        (z3Scale 16 (z3Mul (z3Mul y y) y)) =
+        z3Pow3 (z3Sub z3One (z3Mul y y)) := by
+    intro hq
+    have hmul0 : ∀ u : ZSqrt3, z3Mul u { a := 0, b := 0 } = { a := 0, b := 0 } := by
+      intro u
+      unfold z3Mul
+      rw [int_mul_zero, int_mul_zero, int_mul_zero]
+      rfl
+    have hsub0 : ∀ u v : ZSqrt3, z3Sub u v = { a := 0, b := 0 } → v = u := by
+      intro u v h
+      have ha : u.a - v.a = 0 := congrArg ZSqrt3.a h
+      have hb : u.b - v.b = 0 := congrArg ZSqrt3.b h
+      cases u; cases v
+      exact congr (congrArg ZSqrt3.mk (int_eq_zero_of_sub_eq_zero ha).symm) (int_eq_zero_of_sub_eq_zero hb).symm
+    have h1 := hfac1
+    rw [hq, hmul0] at h1
+    have h2 := hfac2
+    rw [hq, hmul0] at h2
+    exact ⟨hsub0 _ _ h1, hsub0 _ _ h2⟩
+  exact ⟨hfac1, hfac2, hroots, himp⟩
 
 -- 2.3 PT-13 Schur Complement Elimination & Scheme Invariance (175v1 Sec. 4-5)
 -- Theorem 5
@@ -1508,16 +1930,100 @@ theorem app_g_table4_row8_and_hex_shell_bounds (u v : HexZ) :
     decide
   exact ⟨hrow8, hhex4, hhexnn, hmult, hbox, hshells⟩
 
--- 2.5 Cutoff Counterterm -4/3 h_2^Coul Exact Cancellation & Discrete UV Telescoping (175v1 Sec. 9 U-4)
+-- 2.5 Cutoff Counterterm Uniqueness (k = -c iff O(g^4)/O(g^2) cancellation) & -4/3 U-4 Witness (175v1 Sec. 9 U-4)
 -- Theorem 7
-theorem cutoff_counterterm_four_thirds_exact_cancellation (h2 h4 g : Int) :
-    (cutoffCountertermDen * h2 * (g * g) +
+theorem cutoff_counterterm_four_thirds_exact_cancellation (d c k h2 h4 g : Int) :
+    ((∀ t : Int, (d * h2 * (t * t) + (d * h4 + c * h2) * ((t * t) * (t * t))) +
+          k * h2 * ((t * t) * (t * t)) =
+        d * h2 * (t * t) + d * h4 * ((t * t) * (t * t))) ↔ (h2 = 0 ∨ k = -c)) ∧
+    (d ≠ 0 →
+      ((∀ t : Int, (d + c * (t * t)) * (d + k * (t * t)) =
+          d * d + (c * k) * ((t * t) * (t * t))) ↔ k = -c)) ∧
+    ((cutoffCountertermDen * h2 * (g * g) +
       (cutoffCountertermDen * h4 + 4 * h2) * ((g * g) * (g * g))) +
       (cutoffCountertermNum * h2 * ((g * g) * (g * g))) =
-      cutoffCountertermDen * h2 * (g * g) + cutoffCountertermDen * h4 * ((g * g) * (g * g)) ∧
-    (cutoffCountertermDen + 4 * (g * g)) * (cutoffCountertermDen + cutoffCountertermNum * (g * g)) =
-      9 - 16 * ((g * g) * (g * g)) := by
-  have hadd :
+      cutoffCountertermDen * h2 * (g * g) + cutoffCountertermDen * h4 * ((g * g) * (g * g))) ∧
+    ((∀ t : Int, (cutoffCountertermDen + 4 * (t * t)) * (cutoffCountertermDen + k * (t * t)) =
+        9 + (4 * k) * ((t * t) * (t * t))) ↔ k = cutoffCountertermNum) := by
+  have hadd_iff :
+      (∀ t : Int, (d * h2 * (t * t) + (d * h4 + c * h2) * ((t * t) * (t * t))) +
+            k * h2 * ((t * t) * (t * t)) =
+          d * h2 * (t * t) + d * h4 * ((t * t) * (t * t))) ↔ (h2 = 0 ∨ k = -c) := by
+    constructor
+    · intro hall
+      have h1 := hall 1
+      have hdiff : (c + k) * h2 =
+          ((d * h2 * (1 * 1) + (d * h4 + c * h2) * ((1 * 1) * (1 * 1))) + k * h2 * ((1 * 1) * (1 * 1))) -
+          (d * h2 * (1 * 1) + d * h4 * ((1 * 1) * (1 * 1))) := by
+        let env : Nat → Int := fun | 0 => d | 1 => c | 2 => k | 3 => h2 | _ => h4
+        rw [int_sub_eq_add_neg]
+        exact pe_eq_of_norm env
+          (PE.mul (PE.add (PE.v 1) (PE.v 2)) (PE.v 3))
+          (peSub
+            (PE.add (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.c 1) (PE.c 1)))
+                            (PE.mul (PE.add (PE.mul (PE.v 0) (PE.v 4)) (PE.mul (PE.v 1) (PE.v 3)))
+                                    (PE.mul (PE.mul (PE.c 1) (PE.c 1)) (PE.mul (PE.c 1) (PE.c 1)))))
+                    (PE.mul (PE.mul (PE.v 2) (PE.v 3)) (PE.mul (PE.mul (PE.c 1) (PE.c 1)) (PE.mul (PE.c 1) (PE.c 1)))))
+            (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.c 1) (PE.c 1)))
+                    (PE.mul (PE.mul (PE.v 0) (PE.v 4)) (PE.mul (PE.mul (PE.c 1) (PE.c 1)) (PE.mul (PE.c 1) (PE.c 1)))))) rfl
+      rw [h1, int_sub_self] at hdiff
+      rcases int_mul_eq_zero_or hdiff with hck | hh2
+      · refine Or.inr ?_
+        apply int_eq_zero_of_sub_eq_zero
+        have heq : k - (-c) = c + k := by
+          rw [int_sub_eq_add_neg, int_neg_neg, int_add_comm]
+        rw [heq]; exact hck
+      · exact Or.inl hh2
+    · rintro (hh2 | hk) t
+      · rw [hh2]
+        let env : Nat → Int := fun | 0 => d | 1 => c | 2 => k | 3 => h4 | _ => t
+        let t2 := PE.mul (PE.v 4) (PE.v 4); let t4 := PE.mul t2 t2
+        exact pe_eq_of_norm env
+          (PE.add (PE.add (PE.mul (PE.mul (PE.v 0) (PE.c 0)) t2)
+                          (PE.mul (PE.add (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.v 1) (PE.c 0))) t4))
+                  (PE.mul (PE.mul (PE.v 2) (PE.c 0)) t4))
+          (PE.add (PE.mul (PE.mul (PE.v 0) (PE.c 0)) t2) (PE.mul (PE.mul (PE.v 0) (PE.v 3)) t4)) rfl
+      · rw [hk]
+        let env : Nat → Int := fun | 0 => d | 1 => c | 2 => h2 | 3 => h4 | _ => t
+        let t2 := PE.mul (PE.v 4) (PE.v 4); let t4 := PE.mul t2 t2
+        exact pe_eq_of_norm env
+          (PE.add (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 2)) t2)
+                          (PE.mul (PE.add (PE.mul (PE.v 0) (PE.v 3)) (PE.mul (PE.v 1) (PE.v 2))) t4))
+                  (PE.mul (PE.mul (PE.neg (PE.v 1)) (PE.v 2)) t4))
+          (PE.add (PE.mul (PE.mul (PE.v 0) (PE.v 2)) t2) (PE.mul (PE.mul (PE.v 0) (PE.v 3)) t4)) rfl
+  have hmul_iff : d ≠ 0 →
+      ((∀ t : Int, (d + c * (t * t)) * (d + k * (t * t)) =
+          d * d + (c * k) * ((t * t) * (t * t))) ↔ k = -c) := by
+    intro hd
+    constructor
+    · intro hall
+      have h1 := hall 1
+      have hdiff : d * (c + k) =
+          ((d + c * (1 * 1)) * (d + k * (1 * 1))) - (d * d + (c * k) * ((1 * 1) * (1 * 1))) := by
+        let env : Nat → Int := fun | 0 => d | 1 => c | _ => k
+        rw [int_sub_eq_add_neg]
+        exact pe_eq_of_norm env
+          (PE.mul (PE.v 0) (PE.add (PE.v 1) (PE.v 2)))
+          (peSub
+            (PE.mul (PE.add (PE.v 0) (PE.mul (PE.v 1) (PE.mul (PE.c 1) (PE.c 1))))
+                    (PE.add (PE.v 0) (PE.mul (PE.v 2) (PE.mul (PE.c 1) (PE.c 1)))))
+            (PE.add (PE.mul (PE.v 0) (PE.v 0))
+                    (PE.mul (PE.mul (PE.v 1) (PE.v 2)) (PE.mul (PE.mul (PE.c 1) (PE.c 1)) (PE.mul (PE.c 1) (PE.c 1)))))) rfl
+      rw [h1, int_sub_self] at hdiff
+      rcases int_mul_eq_zero_or hdiff with hd0 | hck
+      · exact absurd hd0 hd
+      · apply int_eq_zero_of_sub_eq_zero
+        have heq : k - (-c) = c + k := by
+          rw [int_sub_eq_add_neg, int_neg_neg, int_add_comm]
+        rw [heq]; exact hck
+    · intro hk t
+      rw [hk]
+      let env : Nat → Int := fun | 0 => d | 1 => c | _ => t
+      let t2 := PE.mul (PE.v 2) (PE.v 2); let t4 := PE.mul t2 t2
+      exact pe_eq_of_norm env
+        (PE.mul (PE.add (PE.v 0) (PE.mul (PE.v 1) t2)) (PE.add (PE.v 0) (PE.mul (PE.neg (PE.v 1)) t2)))
+        (PE.add (PE.mul (PE.v 0) (PE.v 0)) (PE.mul (PE.mul (PE.v 1) (PE.neg (PE.v 1))) t4)) rfl
+  have hwit_add :
       (cutoffCountertermDen * h2 * (g * g) +
         (cutoffCountertermDen * h4 + 4 * h2) * ((g * g) * (g * g))) +
         (cutoffCountertermNum * h2 * ((g * g) * (g * g))) =
@@ -1532,18 +2038,39 @@ theorem cutoff_counterterm_four_thirds_exact_cancellation (h2 h4 g : Int) :
       (PE.mul (PE.mul (PE.c (-4)) v2) g4)
     let rhs := PE.add (PE.mul (PE.mul (PE.c 3) v2) g2) (PE.mul (PE.mul (PE.c 3) v4) g4)
     exact pe_eq_of_norm env lhs rhs rfl
-  have hmul :
-      (cutoffCountertermDen + 4 * (g * g)) * (cutoffCountertermDen + cutoffCountertermNum * (g * g)) =
-        9 - 16 * ((g * g) * (g * g)) := by
+  have hwit_uniq :
+      (∀ t : Int, (cutoffCountertermDen + 4 * (t * t)) * (cutoffCountertermDen + k * (t * t)) =
+          9 + (4 * k) * ((t * t) * (t * t))) ↔ k = cutoffCountertermNum := by
     unfold cutoffCountertermDen cutoffCountertermNum
-    let env : Nat → Int := fun _ => g
-    let vg := PE.v 0; let g2 := PE.mul vg vg; let g4 := PE.mul g2 g2
-    let lhs := PE.mul (PE.add (PE.c 3) (PE.mul (PE.c 4) g2))
-                      (PE.add (PE.c 3) (PE.mul (PE.c (-4)) g2))
-    let rhs := peSub (PE.c 9) (PE.mul (PE.c 16) g4)
-    rw [int_sub_eq_add_neg]
-    exact pe_eq_of_norm env lhs rhs rfl
-  exact ⟨hadd, hmul⟩
+    constructor
+    · intro hall
+      have h1 := hall 1
+      have hdiff : 3 * (4 + k) =
+          ((3 + 4 * (1 * 1)) * (3 + k * (1 * 1))) - (9 + (4 * k) * ((1 * 1) * (1 * 1))) := by
+        let env : Nat → Int := fun _ => k
+        rw [int_sub_eq_add_neg]
+        exact pe_eq_of_norm env
+          (PE.mul (PE.c 3) (PE.add (PE.c 4) (PE.v 0)))
+          (peSub
+            (PE.mul (PE.add (PE.c 3) (PE.mul (PE.c 4) (PE.mul (PE.c 1) (PE.c 1))))
+                    (PE.add (PE.c 3) (PE.mul (PE.v 0) (PE.mul (PE.c 1) (PE.c 1)))))
+            (PE.add (PE.c 9) (PE.mul (PE.mul (PE.c 4) (PE.v 0)) (PE.mul (PE.mul (PE.c 1) (PE.c 1)) (PE.mul (PE.c 1) (PE.c 1)))))) rfl
+      rw [h1, int_sub_self] at hdiff
+      have h3ne : (3 : Int) ≠ 0 := fun h => by cases h
+      rcases int_mul_eq_zero_or hdiff with h30 | h4k
+      · exact absurd h30 h3ne
+      · apply int_eq_zero_of_sub_eq_zero
+        have heq : k - (-4) = 4 + k := by
+          rw [int_sub_eq_add_neg, int_neg_neg, int_add_comm]
+        rw [heq]; exact h4k
+    · intro hk t
+      rw [hk]
+      let env : Nat → Int := fun _ => t
+      let t2 := PE.mul (PE.v 0) (PE.v 0); let t4 := PE.mul t2 t2
+      exact pe_eq_of_norm env
+        (PE.mul (PE.add (PE.c 3) (PE.mul (PE.c 4) t2)) (PE.add (PE.c 3) (PE.mul (PE.c (-4)) t2)))
+        (PE.add (PE.c 9) (PE.mul (PE.mul (PE.c 4) (PE.c (-4))) t4)) rfl
+  exact ⟨hadd_iff, hmul_iff, hwit_add, hwit_uniq⟩
 
 structure RatPair where
   num : Int
@@ -2315,8 +2842,7 @@ theorem paley_conference_orthogonality_p7_p11_and_kronecker
     (∀ i, i < 12 → ∀ j, j < 12 → matMulEntry 12 (matT (paleyConf 11 leg11)) (paleyConf 11 leg11) i j = paleyP11 * delta i j) ∧
     (∀ i, i < 12 → ∀ j, j < 12 → matMulEntry 12 (matT (paleyHad 11 leg11)) (paleyHad 11 leg11) i j = 12 * delta i j) ∧
     (∀ u1, u1 < m → ∀ u2, u2 < n → ∀ v1, v1 < m → ∀ v2, v2 < n →
-      kronGramEntry m n A B (u1, u2) (v1, v2) = (c * d) * (delta u1 v1 * delta u2 v2)) ∧
-    (12 * 16 = 192) := by
+      kronGramEntry m n A B (u1, u2) (v1, v2) = (c * d) * (delta u1 v1 * delta u2 v2)) := by
   have hc7 : ∀ i, i < 8 → ∀ j, j < 8 → matMulEntry 8 (matT (paleyConf 7 leg7)) (paleyConf 7 leg7) i j = paleyP7 * delta i j := by
     have hchk : allNat 8 (fun i => allNat 8 (fun j => decide (matMulEntry 8 (matT (paleyConf 7 leg7)) (paleyConf 7 leg7) i j = paleyP7 * delta i j))) = true := by decide
     intro i hi j hj
@@ -2357,7 +2883,7 @@ theorem paley_conference_orthogonality_p7_p11_and_kronecker
     exact pe_eq_of_norm env
       (PE.mul (PE.mul (PE.v 0) (PE.v 1)) (PE.mul (PE.v 2) (PE.v 3)))
       (PE.mul (PE.mul (PE.v 0) (PE.v 2)) (PE.mul (PE.v 1) (PE.v 3))) rfl
-  exact ⟨hc7, hh8, hc11, hh12, hkron, rfl⟩
+  exact ⟨hc7, hh8, hc11, hh12, hkron⟩
 
 -- ===========================================================================
 -- Section 3: Family 2 — evolving-machines-lab/echelon-lean Pure-Init (9 Theorems)
