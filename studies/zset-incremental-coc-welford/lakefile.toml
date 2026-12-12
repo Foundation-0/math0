@@ -1,0 +1,6 @@
+name = "ZSetIncrementalAndCoC"
+version = "0.1.0"
+defaultTargets = ["ZSetIncrementalAndCoC"]
+
+[[lean_lib]]
+name = "ZSetIncrementalAndCoC"
