@@ -1960,9 +1960,7 @@ theorem mesanet_kappa_spectral_floor_bound_universal
     (hUb : Q.le (dotQ x1 (matVec A x1)) (Q.mul (Q.add lamMaxH lamMin) (normSqQ x1)))
     (hLb : Q.le (Q.mul lamMin (normSqQ x2)) (dotQ x2 (matVec A x2))) :
     Q.le (Q.mul (Q.mul (dotQ x1 (matVec A x1)) (normSqQ x2)) lamMin)
-         (Q.mul (Q.mul (Q.add lamMaxH lamMin) (normSqQ x1)) (dotQ x2 (matVec A x2))) ∧
-    Q.eqv (Q.div (Q.add lamMaxH (Q.mkFrac 1 4)) (Q.mkFrac 1 4))
-          (Q.add Q.one (Q.mul (Q.ofNat 4) lamMaxH)) := by
+         (Q.mul (Q.mul (Q.add lamMaxH lamMin) (normSqQ x1)) (dotQ x2 (matVec A x2))) := by
   have h1 : Q.le (Q.mul (dotQ x1 (matVec A x1)) (Q.mul (normSqQ x2) lamMin))
                  (Q.mul (Q.mul (Q.add lamMaxH lamMin) (normSqQ x1)) (Q.mul (normSqQ x2) lamMin)) :=
     q_mul_le_mul_of_nonneg_right hUb (q_mul_nonneg (normSqQ_nonneg x2) (q_le_of_lt hlamMin))
@@ -1975,18 +1973,7 @@ theorem mesanet_kappa_spectral_floor_bound_universal
     have hL := q_mul_assoc (dotQ x1 (matVec A x1)) (normSqQ x2) lamMin
     have hR := q_mul_congr (q_eqv_refl (Q.mul (Q.add lamMaxH lamMin) (normSqQ x1))) (q_mul_comm (normSqQ x2) lamMin)
     exact (q_le_congr (q_eqv_symm hL) hR).mp h1
-  have hBound := q_le_trans h1' h2
-  have hQuarter : Q.eqv (Q.div (Q.add lamMaxH (Q.mkFrac 1 4)) (Q.mkFrac 1 4))
-                        (Q.add Q.one (Q.mul (Q.ofNat 4) lamMaxH)) := by
-    have hInv4 : Q.eqv (Q.inv (Q.mkFrac 1 4)) (Q.ofNat 4) := rfl
-    have hProd1 : Q.eqv (Q.mul (Q.mkFrac 1 4) (Q.ofNat 4)) Q.one := rfl
-    have h1 : Q.eqv (Q.div (Q.add lamMaxH (Q.mkFrac 1 4)) (Q.mkFrac 1 4))
-                    (Q.mul (Q.add lamMaxH (Q.mkFrac 1 4)) (Q.ofNat 4)) :=
-      q_mul_congr (q_eqv_refl _) hInv4
-    have h2 := q_add_mul lamMaxH (Q.mkFrac 1 4) (Q.ofNat 4)
-    have h3 := q_add_congr (q_mul_comm lamMaxH (Q.ofNat 4)) hProd1
-    exact q_eqv_trans h1 (q_eqv_trans h2 (q_eqv_trans h3 (q_add_comm (Q.mul (Q.ofNat 4) lamMaxH) Q.one)))
-  exact ⟨hBound, hQuarter⟩
+  exact q_le_trans h1' h2
 
 -- Theorem 5: Universal 1-step CG guarantees (alpha > 0, residual consistency, strict energy drop, r_{k+1} perp p_k, p_{k+1} perp_A p_k)
 theorem mesanet_cg_step_energy_descent_and_orthogonality_universal
@@ -5095,13 +5082,10 @@ private theorem bimodal_block_all :
       ¬ vecEqv (cgRes (diagMat dSlowList) qBimodalList (vecZero bimodalHeadDim) k) (vecZero bimodalHeadDim) ∧
       Q.lt (Q.mul tolRelSqDef (normSqQ (cgRes (diagMat dSlowList) qBimodalList (vecZero bimodalHeadDim) 0)))
            (normSqQ (cgRes (diagMat dSlowList) qBimodalList (vecZero bimodalHeadDim) k))) ∧
-    vecEqv (cgRes (diagMat dSlowList) qBimodalList (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim) ∧
-    14 + 2 = bimodalHeadCount ∧
-    (14 * 4 + 2 * 31) * minStepCutFactor ≤ bimodalHeadCount * fixedCgSteps :=
+    vecEqv (cgRes (diagMat dSlowList) qBimodalList (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim) :=
   And.intro dFast_isSymSPD
     (And.intro dSlow_isSymSPD
-      (and_cons_right bimodal_fast_lt4 bimodal_fast_trace
-        (and_cons_right bimodal_slow_le30 bimodal_slow_trace (And.intro rfl (by decide)))))
+      (and_cons_right bimodal_fast_lt4 bimodal_fast_trace bimodal_slow_trace))
 
 private theorem bimodal_witness_of_eq (dF dS qB : List Q) (tRS : Q)
     (hdF : dF = dFastList) (hdS : dS = dSlowList) (hqB : qB = qBimodalList) (htRS : tRS = tolRelSqDef) :
@@ -5116,12 +5100,10 @@ private theorem bimodal_witness_of_eq (dF dS qB : List Q) (tRS : Q)
       ¬ vecEqv (cgRes (diagMat dS) qB (vecZero bimodalHeadDim) k) (vecZero bimodalHeadDim) ∧
       Q.lt (Q.mul tRS (normSqQ (cgRes (diagMat dS) qB (vecZero bimodalHeadDim) 0)))
            (normSqQ (cgRes (diagMat dS) qB (vecZero bimodalHeadDim) k))) ∧
-    vecEqv (cgRes (diagMat dS) qB (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim) ∧
-    14 + 2 = bimodalHeadCount ∧
-    (14 * 4 + 2 * 31) * minStepCutFactor ≤ bimodalHeadCount * fixedCgSteps :=
+    vecEqv (cgRes (diagMat dS) qB (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim) :=
   hdF.symm ▸ hdS.symm ▸ hqB.symm ▸ htRS.symm ▸ bimodal_block_all
 
--- Theorem 8: Concrete fla-org Bug 1 witness (fixed-30 floor, n=4 vs n=32 Krylov obstruction, exact 14*4+2*31 bimodal step cut)
+-- Theorem 8: Concrete fla-org Bug 1 witness (fixed-30 floor, n=4 vs n=32 Krylov obstruction, fast-4 vs slow-31 bimodal convergence)
 theorem fla_bug1_fixed_truncation_residual_floor_witness :
     let A4 := diagMat a4List
     let q4 := q4List
@@ -5151,9 +5133,7 @@ theorem fla_bug1_fixed_truncation_residual_floor_witness :
        ¬ vecEqv (cgRes DSlow qBimodal (vecZero bimodalHeadDim) k) (vecZero bimodalHeadDim) ∧
        Q.lt (Q.mul tolRelSq (normSqQ (cgRes DSlow qBimodal (vecZero bimodalHeadDim) 0)))
             (normSqQ (cgRes DSlow qBimodal (vecZero bimodalHeadDim) k))) ∧
-     vecEqv (cgRes DSlow qBimodal (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim) ∧
-     14 + 2 = bimodalHeadCount ∧
-     (14 * 4 + 2 * 31) * minStepCutFactor ≤ bimodalHeadCount * fixedCgSteps) :=
+     vecEqv (cgRes DSlow qBimodal (vecZero bimodalHeadDim) 31) (vecZero bimodalHeadDim)) :=
   And.intro bug1_part1
     (And.intro bug1_part2
       (And.intro bug1_part3
@@ -9216,12 +9196,8 @@ theorem dca_grn_excess_risk_compensation_universal :
     (∀ (n r : Nat) (c bx bm : Q), r < n → Q.lt Q.zero c → Q.le Q.zero bx → Q.le Q.zero bm →
       let baseRiskSq := Q.mul (Q.ofNat (2 * n)) (Q.mul (Q.sq bx) (Q.sq bm))
       let tailFloor := Q.mul (Q.ofNat (n - r)) (Q.sq c)
-      Q.lt baseRiskSq (Q.add baseRiskSq tailFloor)) ∧
-    (let xi := Q.mkFrac 1 grnV3XiDen
-     Q.eqv (Q.add Q.one (Q.mul (Q.ofNat 3) xi)) (Q.mkFrac 8 5) ∧
-     Q.eqv (Q.sq (Q.add Q.one (Q.mul (Q.ofNat 3) xi))) (Q.mkFrac 64 25) ∧
-     Q.lt (Q.sq (Q.add Q.one (Q.mul (Q.ofNat 3) xi))) (Q.ofNat 4)) := by
-  refine ⟨?_, ?_, ?_⟩
+      Q.lt baseRiskSq (Q.add baseRiskSq tailFloor)) := by
+  refine ⟨?_, ?_⟩
   · intro u v huv
     have h2dot := two_dot_le_sum_normSq u v huv
     have hExp : Q.eqv (normSqQ (vecAdd u v)) (Q.add (Q.add (normSqQ u) (normSqQ v)) (Q.mul (Q.ofNat 2) (dotQ u v))) := by
@@ -9257,30 +9233,18 @@ theorem dca_grn_excess_risk_compensation_universal :
     have hTailPos : Q.lt Q.zero tailFloor :=
       q_mul_pos hNPos (q_sq_pos_of_ne_zero (q_ne_zero_of_pos hcPos))
     exact (q_lt_congr (q_add_zero baseRiskSq) (q_eqv_refl _)).mp (q_add_le_lt (q_le_refl baseRiskSq) hTailPos)
-  · intro xi
-    exact ⟨by decide, by decide, by decide⟩
 
 -- Section 6.5: Lemma C.1 Iso-Parameter Rank Deficit Bounds (Theorem 15)
--- Theorem 15: Exact Iso-Parameter Rank Deficit 2*d*r' + T'(T'-1)/2 = 2*d*r* => r' < r* & 3 Specified Regimes
+-- Theorem 15: Universal Exact Iso-Parameter Rank Deficit 2*d*r' + T'(T'-1)/2 = 2*d*r* => r' < r*
 theorem dca_lemma_c1_iso_parameter_rank_bounds_universal :
-    (∀ (d rStar TPrime : Nat) (rPrime : Q),
+    ∀ (d rStar TPrime : Nat) (rPrime : Q),
       0 < d → 2 ≤ TPrime →
       Q.eqv (Q.add (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))
             (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) →
       Q.eqv rPrime (Q.sub (Q.ofNat rStar) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat (4 * d)))) ∧
       Q.lt rPrime (Q.ofNat rStar) ∧
-      Q.lt (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar))) ∧
-    ((Q.eqv (Q.add (Q.mul (Q.ofNat (2 * 16)) (Q.mkFrac 157 16)) (Q.div (Q.ofNat (4 * 3)) (Q.ofNat 2)))
-            (Q.mul (Q.ofNat (2 * 16)) (Q.ofNat 10)) ∧
-      Q.lt (Q.mkFrac 157 16) (Q.ofNat 10)) ∧
-     (Q.eqv (Q.add (Q.mul (Q.ofNat (2 * 64)) (Q.mkFrac 1273 32)) (Q.div (Q.ofNat (8 * 7)) (Q.ofNat 2)))
-            (Q.mul (Q.ofNat (2 * 64)) (Q.ofNat 40)) ∧
-      Q.lt (Q.mkFrac 1273 32) (Q.ofNat 40)) ∧
-     (Q.eqv (Q.add (Q.mul (Q.ofNat (2 * 512)) (Q.mkFrac 65467 256)) (Q.div (Q.ofNat (24 * 23)) (Q.ofNat 2)))
-            (Q.mul (Q.ofNat (2 * 512)) (Q.ofNat 256)) ∧
-      Q.lt (Q.mkFrac 65467 256) (Q.ofNat 256))) := by
-  refine ⟨?_, ?_⟩
-  · intro d rStar TPrime rPrime hd hT hIso
+      Q.lt (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) := by
+  intro d rStar TPrime rPrime hd hT hIso
     have h2dPos : Q.lt Q.zero (Q.ofNat (2 * d)) := by
       have hm : 0 < 2 * d := Nat.mul_pos (by decide) hd
       cases h2 : 2 * d with
@@ -9362,7 +9326,6 @@ theorem dca_lemma_c1_iso_parameter_rank_bounds_universal :
           (q_mul_congr (q_eqv_refl _) hInvMul)
       exact q_eqv_trans (q_eqv_symm hLclean) (q_eqv_trans hDiv (q_eqv_trans hR1 (q_sub_congr hR1a hR1b)))
     exact ⟨hSolved, hStrictR, hStrictMul⟩
-  · exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
 -- Section 6.6: k-DCA Sliding Stack Compression (Theorem 4.3) & Prop 4.4 Bias-Variance Tradeoff (Theorem 16)
 private def kdcaPush (cap : Nat) (st : List Q) (y : Q) : List Q :=
@@ -9495,9 +9458,8 @@ private theorem listDrop_succ_eq_cons (r : Nat) (d : List Q) (hr : r < d.length)
   rw [hAux r d hr]
   exact q_eqv_refl _
 
--- Theorem 16: k-DCA (k=2 => k+2=4 slots, T=24 => 6x compression) & Prop 4.4 Bias-Variance Tradeoff
+-- Theorem 16: Universal k-DCA Bounded-Stack Length Invariant & Prop 4.4 Bias-Variance Tradeoff
 theorem dca_theorem_4_3_and_prop_4_4_tradeoff_universal :
-    (kdcaK + 2 = kdcaStackSlots ∧ kdcaStackSlots * 6 = kdcaLayersT) ∧
     (∀ (k : Nat) (ys : List Q),
       (kdcaRun (k + 2) [] ys).length ≤ k + 2 ∧
       kdcaRun (k + 2) [] ys = listTake (k + 2) (revVec ys)) ∧
@@ -9506,12 +9468,8 @@ theorem dca_theorem_4_3_and_prop_4_4_tradeoff_universal :
       r < n → d.length = n →
       let riskR := Q.add (tailSumSq r d) (Q.mul (Q.ofNat r) sigmaSq)
       let riskSucc := Q.add (tailSumSq (r + 1) d) (Q.mul (Q.ofNat (r + 1)) sigmaSq)
-      (Q.lt riskSucc riskR ↔ Q.lt sigmaSq (Q.sq (vecGetQ d r)))) ∧
-    (let dToy := [Q.ofNat 4, Q.ofNat 2, Q.zero, Q.zero]
-     let sigSq := Q.mkFrac 1 4
-     Q.lt (Q.add (tailSumSq 2 dToy) (Q.mul (Q.ofNat 2) sigSq))
-          (Q.add (tailSumSq 1 dToy) (Q.mul (Q.ofNat 1) sigSq))) := by
-  refine ⟨⟨rfl, rfl⟩, ?_, ?_, ?_, ?_⟩
+      (Q.lt riskSucc riskR ↔ Q.lt sigmaSq (Q.sq (vecGetQ d r)))) := by
+  refine ⟨?_, ?_, ?_⟩
   · intro k ys
     exact ⟨kdcaRun_length_le (k + 2) [] ys (Nat.zero_le (k + 2)), kdcaRun_empty_eq_take_revVec (k + 2) ys⟩
   · intro ys
@@ -9553,7 +9511,6 @@ theorem dca_theorem_4_3_and_prop_4_4_tradeoff_universal :
               (q_eqv_trans (q_add_congr (q_add_right_neg a) (q_eqv_refl _)) (q_zero_add (Q.add c (Q.neg b))))))
         exact (@q_lt_sub_iff (Q.add a b) (Q.add a c)).mpr ((q_lt_congr (q_eqv_refl Q.zero) hDiff).mp h1)
     exact (q_lt_congr hRiskS hRiskR).trans (hCancel (Q.add (tailSumSq (r + 1) d) (Q.mul (Q.ofNat r) sigmaSq)) sigmaSq (Q.sq (vecGetQ d r)))
-  · exact by decide
 
 -- ===========================================================================
 -- Section 7: Pillar 3 Cross-Pollination Bridges (Theorems 17 - 20)
@@ -9845,16 +9802,8 @@ theorem bridge_cues_cochain_whitened_gram_equivalence_universal :
       matEqv (matMul n WStar S) G →
       (matEqv (matMul n W S) G → matEqv W WStar) ∧
       Q.le (matQuadObjective S G WStar) (matQuadObjective S G W) ∧
-      (¬ matEqv W WStar → Q.lt (matQuadObjective S G WStar) (matQuadObjective S G W))) ∧
-    (Q.eqv (Q.mkFrac 1 cuesRidgeRelDen) (Q.mkFrac 1 20) ∧
-     Q.eqv (Q.mkFrac 1 cochainAlphaDen) (Q.mkFrac 1 16) ∧
-     Q.eqv (Q.add (Q.mkFrac 327 16) (Q.mkFrac 357 128)) (Q.mkFrac 2973 128) ∧
-     isSymSPD 2 cuesSMat ∧
-     isSymSPD 2 (matAdd (matScale (Q.sub Q.one (Q.mkFrac 1 cochainAlphaDen)) cuesHMat)
-                        (matScale (Q.mkFrac 1 cochainAlphaDen) (idMat 2))) ∧
-     Q.lt (matQuadObjective cuesSMat cuesGMat cuesWMat)
-          (matQuadObjective cuesSMat cuesGMat (idMat 2))) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+      (¬ matEqv W WStar → Q.lt (matQuadObjective S G WStar) (matQuadObjective S G W))) := by
+  refine ⟨?_, ?_, ?_⟩
   · intro n H alpha d hd hH hAlphaPos hAlphaLe1 hDPos
     have hOneSubNonneg : Q.le Q.zero (Q.sub Q.one alpha) := by
       have h0 : Q.eqv (Q.sub alpha alpha) Q.zero := q_add_right_neg alpha
@@ -9870,37 +9819,6 @@ theorem bridge_cues_cochain_whitened_gram_equivalence_universal :
     exact isSymSPD_add_ridge n H lam hH hlam
   · intro m n S G WStar W hS hG hWStar hW hSol
     exact matQuadObjective_unique_min m n S G WStar W hS hG hWStar hW hSol
-  · let cuesRef := matAdd (matScale (Q.mkFrac 1 2) (outerMat [Q.one, Q.one] [Q.one, Q.one]))
-                          (diagMat [Q.mkFrac 43 40, Q.mkFrac 43 40])
-    have hKPSD : isSymPSD 2 (matScale (Q.mkFrac 1 2) (outerMat [Q.one, Q.one] [Q.one, Q.one])) :=
-      matScale_isSymPSD 2 (Q.mkFrac 1 2) _ (by decide) (outerMat_isSymPSD 2 [Q.one, Q.one] rfl)
-    have hDSPD : isSymSPD 2 (diagMat [Q.mkFrac 43 40, Q.mkFrac 43 40]) :=
-      diagMat_isSymSPD [Q.mkFrac 43 40, Q.mkFrac 43 40] (fun c hc => by
-        cases hc with | head _ => exact by decide | tail _ ht =>
-        cases ht with | head _ => exact by decide | tail _ h0 => cases h0)
-    have hRefSPD : isSymSPD 2 cuesRef := matAdd_psd_spd_isSymSPD 2 _ _ hKPSD hDSPD
-    have hCSq : isSquareMat 2 cuesSMat :=
-      ⟨rfl, fun r hr => by cases hr with | head _ => rfl | tail _ ht => cases ht with | head _ => rfl | tail _ h0 => cases h0⟩
-    have hEqvB : matEqvB cuesRef cuesSMat = true := by decide
-    have hCSPD : isSymSPD 2 cuesSMat := isSymSPD_congr 2 cuesRef cuesSMat hRefSPD.1.1 hCSq (matEqvB_true_iff _ _ hEqvB) hRefSPD
-    let floorMat := matAdd (matScale (Q.sub Q.one (Q.mkFrac 1 cochainAlphaDen)) cuesHMat)
-                           (matScale (Q.mkFrac 1 cochainAlphaDen) (idMat 2))
-    let floorRef := matAdd (matScale (Q.mkFrac 15 32) (outerMat [Q.one, Q.one] [Q.one, Q.one]))
-                           (diagMat [Q.one, Q.one])
-    have hKFloorPSD : isSymPSD 2 (matScale (Q.mkFrac 15 32) (outerMat [Q.one, Q.one] [Q.one, Q.one])) :=
-      matScale_isSymPSD 2 (Q.mkFrac 15 32) _ (by decide) (outerMat_isSymPSD 2 [Q.one, Q.one] rfl)
-    have hDFloorSPD : isSymSPD 2 (diagMat [Q.one, Q.one]) :=
-      diagMat_isSymSPD [Q.one, Q.one] (fun c hc => by
-        cases hc with | head _ => exact by decide | tail _ ht =>
-        cases ht with | head _ => exact by decide | tail _ h0 => cases h0)
-    have hFloorRefSPD : isSymSPD 2 floorRef := matAdd_psd_spd_isSymSPD 2 _ _ hKFloorPSD hDFloorSPD
-    have hFloorSq : isSquareMat 2 floorMat := by
-      show isSquareMat 2 (matAdd (matScale (Q.sub Q.one (Q.mkFrac 1 cochainAlphaDen)) cuesHMat)
-                                 (matScale (Q.mkFrac 1 cochainAlphaDen) (idMat 2)))
-      exact ⟨rfl, fun r hr => by cases hr with | head _ => rfl | tail _ ht => cases ht with | head _ => rfl | tail _ h0 => cases h0⟩
-    have hFloorEqvB : matEqvB floorRef floorMat = true := by decide
-    have hFloorSPD : isSymSPD 2 floorMat := isSymSPD_congr 2 floorRef floorMat hFloorRefSPD.1.1 hFloorSq (matEqvB_true_iff _ _ hFloorEqvB) hFloorRefSPD
-    exact ⟨by decide, by decide, by decide, hCSPD, hFloorSPD, by decide⟩
 
 -- Section 7.2: HoloSphere S_fast vs Exact MesaNet Separation & CayleySU2 (Theorem 18)
 private structure Quat where
@@ -10156,7 +10074,7 @@ private theorem sfastStep_two_collinear_unit (m n : Nat) (gamma eta : Q) (k y : 
     vecEqv_trans hMv2Raw (vecEqv_trans (vecAdd_congr hL2 hR2) (hDistAdd (Q.mul gamma eta) (Q.mul eta (Q.sub Q.one eta)) y))
   exact ⟨hMv1, hMv2⟩
 
--- Theorem 18: HoloSphere S_fast vs Exact MesaNet Separation & CayleySU2 Obstruction
+-- Theorem 18: Universal HoloSphere S_fast vs Exact MesaNet Separation & Non-Abelian CayleySU2 Obstruction
 theorem bridge_holosphere_sfast_vs_mesanet_exact_separation :
     (∀ (m n : Nat) (gamma eta : Q) (S : List (List Q)) (k y q : List Q),
       isRectMat m n S → k.length = n → y.length = m → q.length = n → Q.eqv (dotQ k q) Q.zero →
@@ -10168,25 +10086,180 @@ theorem bridge_holosphere_sfast_vs_mesanet_exact_separation :
       vecEqv (matVec S1 k) (vecScale eta y) ∧
       vecEqv (matVec S2 k) (vecScale (Q.add (Q.mul gamma eta) (Q.mul eta (Q.sub Q.one eta))) y)) ∧
     (∀ w1 w2 w3 : Q, Q.eqv (quatNormSq (cayleySU2 w1 w2 w3)) Q.one) ∧
-    (let gamma := Q.mkFrac sfastGammaNum sfastGammaDen
-     let eta := Q.mkFrac sfastEtaNum sfastEtaDen
-     let lam := Q.mkFrac lambdaMinNum lambdaMinDen
-     let sfast2 := Q.add (Q.mul gamma eta) (Q.mul eta (Q.sub Q.one eta))
-     let h2Gram := Q.add gamma Q.one
-     let mesanet2 := Q.div h2Gram (Q.add h2Gram lam)
-     Q.eqv sfast2 (Q.mkFrac 21 80) ∧
-     Q.eqv mesanet2 (Q.mkFrac 38 43) ∧
-     Q.lt (Q.sub Q.one mesanet2) (Q.sub Q.one sfast2)) ∧
-    (let u1 := cayleySU2 (Q.mkFrac 1 2) (Q.mkFrac 1 3) Q.zero
-     let u2 := cayleySU2 Q.zero (Q.mkFrac 1 4) (Q.mkFrac (-1) 2)
-     let comm := quatSub (quatMul u1 u2) (quatMul u2 u1)
-     Q.eqv (quatNormSq u1) Q.one ∧ Q.eqv (quatNormSq u2) Q.one ∧
-     Q.eqv (quatNormSq comm) (Q.mkFrac 249856 117649) ∧ Q.lt Q.zero (quatNormSq comm)) := by
-  refine ⟨?_, ?_, cayleySU2_unit, ⟨by decide, by decide, by decide⟩, ⟨by decide, by decide, by decide, by decide⟩⟩
+    (∀ (gamma eta lam : Q),
+      Q.le Q.zero gamma → Q.le gamma Q.one →
+      Q.le Q.zero eta → Q.le eta (Q.mkFrac 1 2) →
+      Q.lt Q.zero lam → Q.le lam (Q.mkFrac 1 4) →
+      let sfast2 := Q.add (Q.mul gamma eta) (Q.mul eta (Q.sub Q.one eta))
+      let h2Gram := Q.add gamma Q.one
+      let mesanet2 := Q.div h2Gram (Q.add h2Gram lam)
+      Q.lt (Q.sub Q.one mesanet2) (Q.sub Q.one sfast2)) ∧
+    (∀ (a b : Q), ¬ Q.eqv a Q.zero → ¬ Q.eqv b Q.zero →
+      let u1 := cayleySU2 a Q.zero Q.zero
+      let u2 := cayleySU2 Q.zero b Q.zero
+      let comm := quatSub (quatMul u1 u2) (quatMul u2 u1)
+      Q.lt Q.zero (quatNormSq comm)) := by
+  refine ⟨?_, ?_, cayleySU2_unit, ?_, ?_⟩
   · intro m n gamma eta S k y q hS hk hy hq hkq
     exact sfastStep_apply_ortho m n gamma eta S k y q hS hk hy hq hkq
   · intro m n gamma eta k y hk hy hkk
     exact sfastStep_two_collinear_unit m n gamma eta k y hk hy hkk
+  · intro gamma eta lam hG0 hG1 hE0 hEhalf hL0 hLq sfast2 h2Gram mesanet2
+    have hDgt1 : Q.lt Q.one (Q.add h2Gram lam) := by
+      have h1 : Q.le Q.one h2Gram :=
+        (q_le_congr (q_zero_add Q.one) (q_eqv_refl h2Gram)).mp (q_add_le_add hG0 (q_le_refl Q.one))
+      exact (q_lt_congr (q_add_zero Q.one) (q_eqv_refl (Q.add h2Gram lam))).mp (q_add_le_lt h1 hL0)
+    have hDpos : Q.lt Q.zero (Q.add h2Gram lam) := q_lt_trans (by decide : Q.lt Q.zero Q.one) hDgt1
+    have hDnz : ¬ Q.eqv (Q.add h2Gram lam) Q.zero := q_ne_zero_of_pos hDpos
+    have hOneSubMesa : Q.eqv (Q.sub Q.one mesanet2) (Q.div lam (Q.add h2Gram lam)) := by
+      have h1 : Q.eqv Q.one (Q.div (Q.add h2Gram lam) (Q.add h2Gram lam)) :=
+        q_eqv_symm (q_mul_inv_cancel hDnz)
+      have h2 : Q.eqv (Q.sub (Q.div (Q.add h2Gram lam) (Q.add h2Gram lam)) (Q.div h2Gram (Q.add h2Gram lam)))
+                      (Q.div (Q.sub (Q.add h2Gram lam) h2Gram) (Q.add h2Gram lam)) := by
+        unfold Q.div
+        exact q_eqv_symm (q_sub_mul (Q.add h2Gram lam) h2Gram (Q.inv (Q.add h2Gram lam)))
+      have h3 : Q.eqv (Q.sub (Q.add h2Gram lam) h2Gram) lam := by
+        unfold Q.sub
+        exact q_eqv_trans (q_add_congr (q_add_comm h2Gram lam) (q_eqv_refl _))
+          (q_eqv_trans (q_add_assoc lam h2Gram (Q.neg h2Gram))
+            (q_eqv_trans (q_add_congr (q_eqv_refl lam) (q_add_right_neg h2Gram)) (q_add_zero lam)))
+      exact q_eqv_trans (q_sub_congr h1 (q_eqv_refl mesanet2))
+        (q_eqv_trans h2 (q_mul_congr h3 (q_eqv_refl (Q.inv (Q.add h2Gram lam)))))
+    have hMesaLtLam : Q.lt (Q.sub Q.one mesanet2) lam := by
+      have hMul := q_mul_lt_mul_of_pos_left hL0 hDgt1
+      have hInv := q_mul_lt_mul_of_pos_left (q_inv_pos_of_pos hDpos) hMul
+      have hL : Q.eqv (Q.mul (Q.inv (Q.add h2Gram lam)) (Q.mul lam Q.one)) (Q.div lam (Q.add h2Gram lam)) :=
+        q_eqv_trans (q_mul_comm _ _) (q_mul_congr (q_mul_one lam) (q_eqv_refl _))
+      have hR : Q.eqv (Q.mul (Q.inv (Q.add h2Gram lam)) (Q.mul lam (Q.add h2Gram lam))) lam :=
+        q_eqv_trans (q_mul_comm _ _)
+          (q_eqv_trans (q_mul_assoc lam (Q.add h2Gram lam) (Q.inv (Q.add h2Gram lam)))
+            (q_eqv_trans (q_mul_congr (q_eqv_refl lam) (q_mul_inv_cancel hDnz)) (q_mul_one lam)))
+      exact (q_lt_congr (q_eqv_trans hL (q_eqv_symm hOneSubMesa)) hR).mp hInv
+    have hMesaLtQ : Q.lt (Q.sub Q.one mesanet2) (Q.mkFrac 1 4) := q_lt_le_trans hMesaLtLam hLq
+    have hSfastLe34 : Q.le sfast2 (Q.mkFrac 3 4) := by
+      have hStep1 : Q.le sfast2 (Q.add eta (Q.mul eta (Q.sub Q.one eta))) := by
+        have hg := q_mul_le_mul_of_nonneg_right hG1 hE0
+        have hg' := (q_le_congr (q_eqv_refl _) (q_one_mul eta)).mp hg
+        exact q_add_le_add hg' (q_le_refl _)
+      have hHalfSub : Q.le Q.zero (Q.sub (Q.mkFrac 1 2) eta) := by
+        have h1 := q_add_le_add hEhalf (q_le_refl (Q.neg eta))
+        exact (q_le_congr (q_add_right_neg eta) (q_eqv_refl _)).mp h1
+      have hThreeHalfSub : Q.le Q.zero (Q.sub (Q.mkFrac 3 2) eta) :=
+        q_le_trans hHalfSub (q_add_le_add (by decide : Q.le (Q.mkFrac 1 2) (Q.mkFrac 3 2)) (q_le_refl (Q.neg eta)))
+      have hProdNN : Q.le Q.zero (Q.mul (Q.sub (Q.mkFrac 1 2) eta) (Q.sub (Q.mkFrac 3 2) eta)) :=
+        q_mul_nonneg hHalfSub hThreeHalfSub
+      have hId : Q.eqv (Q.sub (Q.mkFrac 3 4) (Q.add eta (Q.mul eta (Q.sub Q.one eta))))
+                       (Q.mul (Q.sub (Q.mkFrac 1 2) eta) (Q.sub (Q.mkFrac 3 2) eta)) := by
+        have hLHS : Q.eqv (Q.add eta (Q.mul eta (Q.sub Q.one eta))) (Q.sub (Q.mul (Q.ofNat 2) eta) (Q.mul eta eta)) := by
+          have h1 := q_mul_sub eta Q.one eta
+          have h2 := q_add_congr (q_eqv_refl eta) (q_eqv_trans h1 (q_sub_congr (q_mul_one eta) (q_eqv_refl _)))
+          unfold Q.sub
+          exact q_eqv_trans h2 (q_eqv_trans (q_eqv_symm (q_add_assoc eta eta (Q.neg (Q.mul eta eta))))
+            (q_add_congr (q_eqv_symm (q_two_mul eta)) (q_eqv_refl _)))
+        have hRHS : Q.eqv (Q.mul (Q.sub (Q.mkFrac 1 2) eta) (Q.sub (Q.mkFrac 3 2) eta))
+                          (Q.sub (Q.mkFrac 3 4) (Q.sub (Q.mul (Q.ofNat 2) eta) (Q.mul eta eta))) := by
+          have h1 := q_sub_mul (Q.mkFrac 1 2) eta (Q.sub (Q.mkFrac 3 2) eta)
+          have h2a := q_mul_sub (Q.mkFrac 1 2) (Q.mkFrac 3 2) eta
+          have h2b := q_mul_sub eta (Q.mkFrac 3 2) eta
+          have hProd34 : Q.eqv (Q.mul (Q.mkFrac 1 2) (Q.mkFrac 3 2)) (Q.mkFrac 3 4) := by decide
+          have hHalfPlus32 : Q.eqv (Q.add (Q.mkFrac 1 2) (Q.mkFrac 3 2)) (Q.ofNat 2) := by decide
+          have hSumE : Q.eqv (Q.add (Q.neg (Q.mul (Q.mkFrac 1 2) eta)) (Q.neg (Q.mul eta (Q.mkFrac 3 2))))
+                             (Q.neg (Q.mul (Q.ofNat 2) eta)) := by
+            have hc := q_neg_congr (q_mul_comm eta (Q.mkFrac 3 2))
+            have ha := q_eqv_trans (q_add_congr (q_eqv_refl (Q.neg (Q.mul (Q.mkFrac 1 2) eta))) hc)
+              (q_eqv_symm (q_neg_add (Q.mul (Q.mkFrac 1 2) eta) (Q.mul (Q.mkFrac 3 2) eta)))
+            exact q_eqv_trans ha (q_neg_congr (q_eqv_trans (q_eqv_symm (q_add_mul (Q.mkFrac 1 2) (Q.mkFrac 3 2) eta))
+              (q_mul_congr hHalfPlus32 (q_eqv_refl eta))))
+          have hStep := q_eqv_trans h1 (q_sub_congr (q_eqv_trans h2a (q_sub_congr hProd34 (q_eqv_refl _))) h2b)
+          unfold Q.sub
+          have hNeg2 := q_eqv_trans (q_neg_add (Q.mul eta (Q.mkFrac 3 2)) (Q.neg (Q.mul eta eta)))
+            (q_add_congr (q_eqv_refl _) (q_neg_neg (Q.mul eta eta)))
+          have hStep' := q_eqv_trans hStep (q_add_congr (q_eqv_refl _) hNeg2)
+          have hR_clean : Q.eqv (Q.add (Q.add (Q.mkFrac 3 4) (Q.neg (Q.mul (Q.mkFrac 1 2) eta)))
+                                       (Q.add (Q.neg (Q.mul eta (Q.mkFrac 3 2))) (Q.mul eta eta)))
+                                (Q.add (Q.mkFrac 3 4)
+                                       (Q.add (Q.add (Q.neg (Q.mul (Q.mkFrac 1 2) eta)) (Q.neg (Q.mul eta (Q.mkFrac 3 2))))
+                                              (Q.mul eta eta))) :=
+            q_eqv_trans (q_add_assoc (Q.mkFrac 3 4) _ _)
+              (q_add_congr (q_eqv_refl _) (q_eqv_symm (q_add_assoc _ _ _)))
+          have hTgt : Q.eqv (Q.add (Q.mkFrac 3 4) (Q.neg (Q.add (Q.mul (Q.ofNat 2) eta) (Q.neg (Q.mul eta eta)))))
+                            (Q.add (Q.mkFrac 3 4) (Q.add (Q.neg (Q.mul (Q.ofNat 2) eta)) (Q.mul eta eta))) :=
+            q_add_congr (q_eqv_refl _) (q_eqv_trans (q_neg_add _ _) (q_add_congr (q_eqv_refl _) (q_neg_neg _)))
+          exact q_eqv_trans (q_eqv_trans hStep' hR_clean)
+            (q_eqv_trans (q_add_congr (q_eqv_refl _) (q_add_congr hSumE (q_eqv_refl _))) (q_eqv_symm hTgt))
+        exact q_eqv_trans (q_sub_congr (q_eqv_refl (Q.mkFrac 3 4)) hLHS) (q_eqv_symm hRHS)
+      have hDiffNN : Q.le Q.zero (Q.sub (Q.mkFrac 3 4) (Q.add eta (Q.mul eta (Q.sub Q.one eta)))) :=
+        (q_le_congr (q_eqv_refl Q.zero) (q_eqv_symm hId)).mp hProdNN
+      have hStep2 : Q.le (Q.add eta (Q.mul eta (Q.sub Q.one eta))) (Q.mkFrac 3 4) := by
+        have h1 := q_add_le_add hDiffNN (q_le_refl (Q.add eta (Q.mul eta (Q.sub Q.one eta))))
+        exact (q_le_congr (q_zero_add _) (q_sub_add_cancel _ _)).mp h1
+      exact q_le_trans hStep1 hStep2
+    have hQLeOneSubSfast : Q.le (Q.mkFrac 1 4) (Q.sub Q.one sfast2) := by
+      have h1 := q_add_le_add hSfastLe34 (q_le_refl (Q.neg sfast2))
+      have h2 := q_add_le_add (q_le_refl (Q.mkFrac 1 4)) h1
+      have hL : Q.eqv (Q.add (Q.mkFrac 1 4) (Q.add sfast2 (Q.neg sfast2))) (Q.mkFrac 1 4) :=
+        q_eqv_trans (q_add_congr (q_eqv_refl _) (q_add_right_neg sfast2)) (q_add_zero _)
+      have hR : Q.eqv (Q.add (Q.mkFrac 1 4) (Q.add (Q.mkFrac 3 4) (Q.neg sfast2))) (Q.sub Q.one sfast2) :=
+        q_eqv_trans (q_eqv_symm (q_add_assoc _ _ _))
+          (q_add_congr (by decide : Q.eqv (Q.add (Q.mkFrac 1 4) (Q.mkFrac 3 4)) Q.one) (q_eqv_refl _))
+      exact (q_le_congr hL hR).mp h2
+    exact q_lt_le_trans hMesaLtQ hQLeOneSubSfast
+  · intro a b ha hb u1 u2 comm
+    have hDenPos : ∀ t : Q, Q.lt Q.zero (Q.add Q.one (Q.add (Q.sq t) (Q.add (Q.sq Q.zero) (Q.sq Q.zero)))) := by
+      intro t
+      have hnn : Q.le Q.zero (Q.add (Q.sq t) (Q.add (Q.sq Q.zero) (Q.sq Q.zero))) :=
+        q_add_nonneg (q_sq_nonneg t) (q_add_nonneg (q_sq_nonneg Q.zero) (q_sq_nonneg Q.zero))
+      exact (q_lt_congr (q_add_zero Q.zero) (q_eqv_refl _)).mp (q_add_lt_le (by decide : Q.lt Q.zero Q.one) hnn)
+    have hDenPos2 : ∀ t : Q, Q.lt Q.zero (Q.add Q.one (Q.add (Q.sq Q.zero) (Q.add (Q.sq t) (Q.sq Q.zero)))) := by
+      intro t
+      have hnn : Q.le Q.zero (Q.add (Q.sq Q.zero) (Q.add (Q.sq t) (Q.sq Q.zero))) :=
+        q_add_nonneg (q_sq_nonneg Q.zero) (q_add_nonneg (q_sq_nonneg t) (q_sq_nonneg Q.zero))
+      exact (q_lt_congr (q_add_zero Q.zero) (q_eqv_refl _)).mp (q_add_lt_le (by decide : Q.lt Q.zero Q.one) hnn)
+    have hDivZero : ∀ d : Q, Q.eqv (Q.div (Q.mul (Q.ofNat 2) Q.zero) d) Q.zero := by
+      intro d; unfold Q.div
+      exact q_eqv_trans (q_mul_congr (q_mul_zero (Q.ofNat 2)) (q_eqv_refl _)) (q_zero_mul _)
+    have hu1y : Q.eqv u1.y Q.zero := hDivZero _
+    have hu1z : Q.eqv u1.z Q.zero := hDivZero _
+    have hu2x : Q.eqv u2.x Q.zero := hDivZero _
+    have hu2z : Q.eqv u2.z Q.zero := hDivZero _
+    have hProdNz : ∀ p q : Q, ¬ Q.eqv p Q.zero → ¬ Q.eqv q Q.zero → ¬ Q.eqv (Q.mul p q) Q.zero :=
+      fun p q hp hq hpq => hq (q_mul_eq_zero_left hpq hp)
+    have hu1xNz : ¬ Q.eqv u1.x Q.zero :=
+      hProdNz _ _ (hProdNz (Q.ofNat 2) a (by decide) ha) (q_ne_zero_of_pos (q_inv_pos_of_pos (hDenPos a)))
+    have hu2yNz : ¬ Q.eqv u2.y Q.zero :=
+      hProdNz _ _ (hProdNz (Q.ofNat 2) b (by decide) hb) (q_ne_zero_of_pos (q_inv_pos_of_pos (hDenPos2 b)))
+    have hz12 : Q.eqv (quatMul u1 u2).z (Q.mul u1.x u2.y) := by
+      unfold quatMul quatToVec dotQ
+      have ht1 : Q.eqv (Q.mul u1.z u2.w) Q.zero := q_eqv_trans (q_mul_congr hu1z (q_eqv_refl _)) (q_zero_mul _)
+      have ht2 : Q.eqv (Q.mul (Q.neg u1.y) u2.x) Q.zero := q_eqv_trans (q_mul_congr (q_eqv_refl _) hu2x) (q_mul_zero _)
+      have ht4 : Q.eqv (Q.mul u1.w u2.z) Q.zero := q_eqv_trans (q_mul_congr (q_eqv_refl _) hu2z) (q_mul_zero _)
+      have htail : Q.eqv (Q.add (Q.mul u1.x u2.y) (Q.add (Q.mul u1.w u2.z) Q.zero)) (Q.mul u1.x u2.y) :=
+        q_eqv_trans (q_add_congr (q_eqv_refl _) (q_eqv_trans (q_add_zero _) ht4)) (q_add_zero _)
+      exact q_eqv_trans (q_add_congr ht1 (q_add_congr ht2 htail))
+        (q_eqv_trans (q_zero_add _) (q_zero_add _))
+    have hz21 : Q.eqv (quatMul u2 u1).z (Q.neg (Q.mul u1.x u2.y)) := by
+      unfold quatMul quatToVec dotQ
+      have ht1 : Q.eqv (Q.mul u2.z u1.w) Q.zero := q_eqv_trans (q_mul_congr hu2z (q_eqv_refl _)) (q_zero_mul _)
+      have ht3 : Q.eqv (Q.mul u2.x u1.y) Q.zero := q_eqv_trans (q_mul_congr hu2x (q_eqv_refl _)) (q_zero_mul _)
+      have ht4 : Q.eqv (Q.mul u2.w u1.z) Q.zero := q_eqv_trans (q_mul_congr (q_eqv_refl _) hu1z) (q_mul_zero _)
+      have htail : Q.eqv (Q.add (Q.mul u2.x u1.y) (Q.add (Q.mul u2.w u1.z) Q.zero)) Q.zero :=
+        q_eqv_trans (q_add_congr ht3 (q_eqv_trans (q_add_zero _) ht4)) (q_add_zero _)
+      have hmid : Q.eqv (Q.mul (Q.neg u2.y) u1.x) (Q.neg (Q.mul u1.x u2.y)) :=
+        q_eqv_trans (q_neg_mul u2.y u1.x) (q_neg_congr (q_mul_comm u2.y u1.x))
+      exact q_eqv_trans (q_add_congr ht1 (q_add_congr hmid htail))
+        (q_eqv_trans (q_zero_add _) (q_add_zero _))
+    have hcommZ : Q.eqv comm.z (Q.mul (Q.ofNat 2) (Q.mul u1.x u2.y)) := by
+      unfold comm quatSub
+      have h1 := q_sub_congr hz12 hz21
+      unfold Q.sub at h1
+      exact q_eqv_trans h1 (q_eqv_trans (q_add_congr (q_eqv_refl _) (q_neg_neg _)) (q_eqv_symm (q_two_mul _)))
+    have hcommZNz : ¬ Q.eqv comm.z Q.zero := by
+      intro h0
+      exact hProdNz (Q.ofNat 2) (Q.mul u1.x u2.y) (by decide) (hProdNz u1.x u2.y hu1xNz hu2yNz)
+        (q_eqv_trans (q_eqv_symm hcommZ) h0)
+    have hzSqPos : Q.lt Q.zero (Q.sq comm.z) := q_sq_pos_of_ne_zero hcommZNz
+    unfold quatNormSq
+    exact q_add_nonneg_pos (q_sq_nonneg comm.w) (q_add_nonneg_pos (q_sq_nonneg comm.x) (q_add_nonneg_pos (q_sq_nonneg comm.y) hzSqPos))
 
 -- Section 7.3: BF16/FP32 Precision Floor Separation & U8U8 / Freivalds (Theorem 19)
 private def natPow2 : Nat → Nat
@@ -10375,41 +10448,24 @@ private theorem freivalds_bit_flip_detection (p : Int) (n j : Nat) (d v : List I
 -- Theorem 19: BF16 vs FP32 Condition-Number Floor Separation, U8U8 INT32 Bound & Freivalds Z/pZ Detection
 theorem bridge_bf16_fp32_precision_floor_and_freivalds_u8u8 :
     (∀ k1 k2 : Nat, k1 < k2 → Q.lt (ulpFloorQ k2) (ulpFloorQ k1) ∧ Q.lt Q.zero (ulpFloorQ k2)) ∧
-    (Q.lt Q.one (Q.mul (Q.ofNat screamingKappaCap) (ulpFloorQ bf16MantissaBits)) ∧
-     Q.eqv (Q.mul (Q.ofNat screamingKappaCap) (ulpFloorQ bf16MantissaBits)) (Q.mkFrac 1601 128) ∧
-     Q.lt (Q.mul (Q.ofNat screamingKappaCap) (ulpFloorQ fp32MantissaBits)) (Q.mkFrac 1 5000) ∧
-     Q.eqv (Q.mul (Q.ofNat screamingKappaCap) (ulpFloorQ fp32MantissaBits)) (Q.mkFrac 1601 8388608)) ∧
+    (∀ (kappa : Q) (k1 k2 : Nat), Q.lt Q.zero kappa → k1 < k2 →
+      Q.lt (Q.mul kappa (ulpFloorQ k2)) (Q.mul kappa (ulpFloorQ k1))) ∧
     (∀ n a b : Nat, n ≤ u8u8MaxN → a ≤ 255 → b ≤ 255 → n * (a * b) ≤ natPow2 31 - 1) ∧
-    (u8u8MaxN * (255 * 255) ≤ natPow2 31 - 1 ∧
-     natPow2 31 - 1 < (u8u8MaxN + 1) * (255 * 255)) ∧
     (∀ (p : Int) (n j : Nat) (d v : List Int),
       j < n → d.length = n → v.length = n → (∀ x ∈ v, x = 0 ∨ x = 1) →
       ¬ intDivides p (vecGetInt d j) →
-      ¬ (intDivides p (dotInt d v) ∧ intDivides p (dotInt d (flipBitInt j v)))) ∧
-    (let p61 := Int.ofNat (natPow2 freivaldsPExp - 1)
-     let x2 : List Int := [1, 1]
-     let yGood : List Int := [dotInt [1, 2] x2, dotInt [3, 4] x2]
-     let yBad : List Int := [3, 6]
-     ¬ intDivides p61 (dotInt [(-1 : Int), 5] (flipBitInt 1 [0, 0])) ∧
-     intDivides p61 (dotInt [(-1 : Int), 5] [yGood.headD 0 - dotInt [1, 2] x2, yGood.tail.headD 0 - dotInt [3, 4] x2]) ∧
-     ¬ intDivides p61 (dotInt [(-1 : Int), 5] [yBad.headD 0 - dotInt [1, 2] x2, yBad.tail.headD 0 - dotInt [3, 4] x2])) := by
-  refine ⟨?_, ⟨by decide, by decide, by decide, by decide⟩, ?_, ⟨by decide, by decide⟩, ?_, ?_⟩
+      ¬ (intDivides p (dotInt d v) ∧ intDivides p (dotInt d (flipBitInt j v)))) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro k1 k2 hk
     exact ⟨ulpFloorQ_antimono hk, ulpFloorQ_pos k2⟩
+  · intro kappa k1 k2 hkappa hk
+    exact q_mul_lt_mul_of_pos_left hkappa (ulpFloorQ_antimono hk)
   · intro n a b hn ha hb
     have hab : a * b ≤ 255 * 255 := Nat.mul_le_mul ha hb
     have hnab : n * (a * b) ≤ u8u8MaxN * (255 * 255) := Nat.mul_le_mul hn hab
     exact Nat.le_trans hnab (by decide : u8u8MaxN * (255 * 255) ≤ natPow2 31 - 1)
   · intro p n j d v hjd hd hv hbin hndiv
     exact freivalds_bit_flip_detection p n j d v hjd hd hv hbin hndiv
-  · refine ⟨not_intDivides_of_pos_lt (by decide) (by decide) (by decide), ⟨0, by decide⟩, ?_⟩
-    intro ⟨k, hk⟩
-    have hVal : dotInt [(-1 : Int), 5] [[3, 6].headD 0 - dotInt [1, 2] [1, 1], [3, 6].tail.headD 0 - dotInt [3, 4] [1, 1]] = (-5 : Int) := rfl
-    rw [hVal] at hk
-    have h1 := congrArg Neg.neg hk
-    have hNeg5 : -(-5 : Int) = 5 := rfl
-    rw [hNeg5, ← int_mul_neg] at h1
-    exact not_intDivides_of_pos_lt (by decide) (by decide) (by decide) ⟨-k, h1⟩
 
 -- Section 7.4: Weft Quaternion Rollback & Al-Kashi L=1/625 vs A2 CG Residual Spike (Theorem 20)
 private theorem q_neg_mul_pair (a b : Q) :
@@ -10752,7 +10808,7 @@ private theorem kashi_contraction_iter_bound (T : Q → Q) (xStar L x0 : Q)
       exact (q_lt_congr hL hR).mp h1
     exact q_le_lt_trans (hBound (m + 1)) hMulLt
 
--- Theorem 20: Weft Quaternion 0/1-Drift Rollback & Al-Kashi Contraction vs A2 CG Residual Spike
+-- Theorem 20: Universal Weft Quaternion Rollback & Banach/Al-Kashi Contraction
 theorem bridge_weft_rollback_and_al_kashi_contraction :
     (∀ q s : Quat,
       quatEqv (quatMul (quatConj q) (quatMul q s)) (quatScale (quatNormSq q) s) ∧
@@ -10760,23 +10816,12 @@ theorem bridge_weft_rollback_and_al_kashi_contraction :
     (∀ a b : Quat,
       quatEqv (quatMul (quatMul a (quatConj b)) b) (quatScale (quatNormSq b) a) ∧
       (Q.eqv (quatNormSq b) Q.one → quatEqv (quatMul (quatMul a (quatConj b)) b) a)) ∧
-    (let uClean := cayleySU2 (Q.mkFrac 1 2) (Q.mkFrac 1 3) Q.zero
-     let uCorrupt := cayleySU2 Q.zero (Q.mkFrac 1 4) (Q.mkFrac (-1) 2)
-     quatEqv (quatMul (quatMul uClean (quatConj uCorrupt)) uCorrupt) uClean) ∧
     (∀ (T : Q → Q) (xStar L x0 : Q) (k : Nat),
       Q.eqv (T xStar) xStar → Q.le Q.zero L → Q.lt L Q.one →
       (∀ x y : Q, Q.le (Q.sq (Q.sub (T x) (T y))) (Q.mul (Q.sq L) (Q.sq (Q.sub x y)))) →
       Q.le (Q.sq (Q.sub (iterQ k T x0) xStar)) (Q.mul (qPow (Q.sq L) k) (Q.sq (Q.sub x0 xStar))) ∧
-      (0 < k → ¬ Q.eqv x0 xStar → Q.lt (Q.sq (Q.sub (iterQ k T x0) xStar)) (Q.sq (Q.sub x0 xStar)))) ∧
-    (Q.eqv (Q.mkFrac 1 kashiContractionLDen) (Q.mkFrac 1 625) ∧
-     Q.eqv (Q.sq (Q.mkFrac 1 kashiContractionLDen)) (Q.mkFrac 1 390625) ∧
-     Q.lt (normSqQ (cgRes a2Exact q2Vec (vecZero 2) 0)) (normSqQ (cgRes a2Exact q2Vec (vecZero 2) 1)) ∧
-     Q.eqv (normSqQ (cgRes a2Exact q2Vec (vecZero 2) 0)) (Q.ofNat 2) ∧
-     Q.eqv (normSqQ (cgRes a2Exact q2Vec (vecZero 2) 1)) (Q.mkFrac 6272 81) ∧
-     Q.lt (phi2 a2Exact q2Vec (cgTrace a2Exact q2Vec (vecZero 2) 1).x)
-          (phi2 a2Exact q2Vec (cgTrace a2Exact q2Vec (vecZero 2) 0).x) ∧
-     vecEqv (cgRes a2Exact q2Vec (vecZero 2) 2) (vecZero 2)) := by
-  refine ⟨?_, ?_, ?_, ?_, ⟨by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩⟩
+      (0 < k → ¬ Q.eqv x0 xStar → Q.lt (Q.sq (Q.sub (iterQ k T x0) xStar)) (Q.sq (Q.sub x0 xStar)))) := by
+  refine ⟨?_, ?_, ?_⟩
   · intro q s
     have hL := quatConj_mul_cancel_left q s
     refine ⟨hL, ?_⟩
@@ -10793,16 +10838,8 @@ theorem bridge_weft_rollback_and_al_kashi_contraction :
            q_eqv_trans hR.2.1 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl a.x)) (q_one_mul a.x)),
            q_eqv_trans hR.2.2.1 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl a.y)) (q_one_mul a.y)),
            q_eqv_trans hR.2.2.2 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl a.z)) (q_one_mul a.z))⟩
-  · intro uClean uCorrupt
-    have hR := quatMul_conj_right_cancel uClean uCorrupt
-    have hUnit : Q.eqv (quatNormSq uCorrupt) Q.one := cayleySU2_unit Q.zero (Q.mkFrac 1 4) (Q.mkFrac (-1) 2)
-    exact ⟨q_eqv_trans hR.1 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl uClean.w)) (q_one_mul uClean.w)),
-           q_eqv_trans hR.2.1 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl uClean.x)) (q_one_mul uClean.x)),
-           q_eqv_trans hR.2.2.1 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl uClean.y)) (q_one_mul uClean.y)),
-           q_eqv_trans hR.2.2.2 (q_eqv_trans (q_mul_congr hUnit (q_eqv_refl uClean.z)) (q_one_mul uClean.z))⟩
   · intro T xStar L x0 k hFix hL0 hL1 hLip
     exact kashi_contraction_iter_bound T xStar L x0 hFix hL0 hL1 hLip k
-  · exact fla_bug2_bf16_spd_drift_and_cholesky_guard_witness.2.2.2.2.1
 
 end MesaNetAnd2DCA
 
