@@ -6,12 +6,15 @@ and the [three-edge star calculation](../unified-schur-cayley-lean/) to finite
 undirected multigraphs. All statements use exact integers after clearing rational
 denominators. A second result solves an inverse problem for these networks.
 
-**Four vertices suffice, and three sometimes fail.** Given a base graph,
-a bundle of added conductances and fixed boundary voltages, take three scalar
-observations at bundle scales 0 and 1. For one chosen positive rational scale
-the possible gains fill an explicit closed rational interval. Every value has
-a realization on a two-terminal network with at most four vertices, up to a
-common positive scale on the observations and gain.
+**Four vertices suffice, and three sometimes fail (at one rational contrast).**
+Given a base graph, a bundle of added conductances and fixed boundary voltages,
+take three scalar observations at bundle scales 0 and 1. For **one chosen
+positive rational contrast** $t = n/m$, the possible gains fill an explicit
+closed rational interval. Every value has a realization on a two-terminal
+network with at most four vertices (allowing floating/disconnected components),
+up to a common positive scale on the observations and gain; simultaneous
+realizability across multiple contrasts or sharpness restricted to connected
+base graphs is outside this result.
 
 ## Measurements and criterion
 
@@ -126,7 +129,9 @@ connected base graphs is outside this result.
 
 ## Reproduction
 
-Run from this directory in a repository checkout. The only Lean dependency
+Run from this directory in a repository checkout (also automated in
+[`.github/workflows/graph-rayleigh-ci.yml`](../../.github/workflows/graph-rayleigh-ci.yml)).
+The only Lean dependency
 is the sibling pure-`Init` [integer arithmetic module](../continuum-wave-algebra-lean/ContinuumWaveAlgebra/ZeroAxiomArith.lean).
 [Ring.lean](GraphRayleigh/Ring.lean) reifies polynomial identities into that
 module's proved normalizer. The pinned toolchain is Lean 4.36.0.
