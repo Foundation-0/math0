@@ -1,0 +1,13 @@
+OT1 cycle2 2 2
+mu 1/2 1/2
+nu 1/2 1/2
+cost 0 4 4 0
+plan 1/2 0 0 1/2
+f 0 0
+g 0 0
+value 0
+bad 0 1/2 1/2 0
+rows 0 1
+cols 1 0
+amount 1/2
+drop 4
