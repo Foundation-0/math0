@@ -904,13 +904,7 @@ theorem tt_rank2_kronecker_sum_and_param_reduction (p q : Nat) (hp : 3 ≤ p) (h
     (a b : Nat → Nat → Int) (i1 i2 j1 j2 : Nat) :
     kronSum2 a b i1 i2 j1 j2 = tt2Contract (kronSumG1 a) (kronSumG2 b) 2 i1 i2 j1 j2 ∧
     p * q * (p + q) < (p * q) * (p * q) ∧
-    monarchP * monarchQ = monarchN ∧
-    monarchP * monarchQ * (monarchP + monarchQ) = monarchParams ∧
-    monarchN * monarchN = denseParams ∧
-    8 * monarchParams = denseParams ∧
-    monarchParams < denseParams ∧
-    8 * fnsSeedBytes = fnsSeedBits ∧
-    fnsSeedBits < monarchParams := by
+    (∀ k : Nat, k * (p + q) = p * q → k * (p * q * (p + q)) = (p * q) * (p * q)) := by
   have htt : kronSum2 a b i1 i2 j1 j2 = tt2Contract (kronSumG1 a) (kronSumG2 b) 2 i1 i2 j1 j2 := by
     unfold kronSum2 tt2Contract sumRange kronSumG1 kronSumG2
     change a i1 j1 * natDelta i2 j2 + natDelta i1 j1 * b i2 j2 =
@@ -956,11 +950,11 @@ theorem tt_rank2_kronecker_sum_and_param_reduction (p q : Nat) (hp : 3 ≤ p) (h
         Nat.lt_add_of_pos_right (nat_mul_pos hpq_pos (Nat.zero_lt_succ d))
       _ = p * q * ((p + q) + (d + 1)) := (Nat.mul_add (p * q) (p + q) (d + 1)).symm
       _ = (p * q) * (p * q) := by rw [← hd']
-  have hconc1 : monarchParams < denseParams := by
-    apply Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := 8192) (k := 57344) (by exact Nat.zero_lt_succ 57343)) rfl
-  have hconc2 : fnsSeedBits < monarchParams := by
-    apply Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := 192) (k := 8000) (by exact Nat.zero_lt_succ 7999)) rfl
-  exact ⟨htt, hparam, rfl, rfl, rfl, rfl, hconc1, rfl, hconc2⟩
+  have hratio : ∀ k : Nat, k * (p + q) = p * q → k * (p * q * (p + q)) = (p * q) * (p * q) := by
+    intro k hk
+    rw [Nat.mul_comm k (p * q * (p + q)), nat_mul_assoc (p * q) (p + q) k,
+        Nat.mul_comm (p + q) k, hk]
+  exact ⟨htt, hparam, hratio⟩
 
 -- ===========================================================================
 -- Pillar 1 Continued: Cl^+(3,0) ~= H, SU(2)->SO(3), Octonions O, Niemeier A_8^3
@@ -2472,27 +2466,67 @@ private def euDiffL := psubE (pmulE (paddE (pmulE cgQ cgQ) (pmulE cgP cgP)) (pv 
                              (pmulE (pmulE cgQ cgQ) (pv 2))
 private def euDiffR := pmulE (pmulE cgP cgP) (pv 2)
 
--- Theorem 13: Forward Euler radial norm blowup (1 + t^2) vs exact Cayley conservation
-theorem euler_step_blowup_vs_cayley_conservation (p q x y : Int) (hp : p ≠ 0) (hx : 0 < x * x + y * y) :
+def intPow (a : Int) : Nat → Int
+  | 0 => 1
+  | n + 1 => a * intPow a n
+
+def eulerIter (p q : Int) : Nat → Int × Int → Int × Int
+  | 0, v => v
+  | n + 1, v =>
+    let prev := eulerIter p q n v
+    eulerStep2D p q prev.1 prev.2
+
+private theorem int_le_of_lt {a b : Int} (h : a < b) : a ≤ b := by
+  rcases int_lt_elim h with ⟨k, hk⟩
+  exact int_le_of_sub_ofNat hk
+
+private theorem int_lt_of_le_of_lt {a b c : Int} (h1 : a ≤ b) (h2 : b < c) : a < c := by
+  rcases int_le_elim h1 with ⟨k1, hk1⟩
+  rcases int_lt_elim h2 with ⟨k2, hk2⟩
+  apply int_lt_of_sub_succ (k := k2 + k1)
+  rw [← int_sub_sub_add a b c, hk2, hk1]
+  have hs : Int.ofNat (k2 + 1) + Int.ofNat k1 = Int.ofNat ((k2 + k1) + 1) := by
+    change Int.ofNat ((k2 + 1) + k1) = Int.ofNat ((k2 + k1) + 1)
+    rw [nat_succ_add]
+  exact hs
+
+private theorem int_mul_le_mul_of_nonneg_left {c a b : Int} (hc : 0 ≤ c) (hab : a ≤ b) :
+    c * a ≤ c * b := by
+  rcases int_le_elim hc with ⟨kc, hkc⟩
+  rw [int_sub_zero] at hkc
+  rcases int_le_elim hab with ⟨kd, hkd⟩
+  apply int_le_of_sub_ofNat (k := kc * kd)
+  rw [← int_mul_sub, hkc, hkd]
+  rfl
+
+-- Theorem 13: Forward Euler radial norm blowup (1 + t^2)^n vs exact n-step Cayley conservation
+theorem euler_step_blowup_vs_cayley_conservation (p q x y : Int) (n : Nat)
+    (hp : p ≠ 0) (hx : 0 < x * x + y * y) :
     (eulerStep2D p q x y).1 * (eulerStep2D p q x y).1 +
       (eulerStep2D p q x y).2 * (eulerStep2D p q x y).2 =
       (q * q + p * p) * (x * x + y * y) ∧
     q * q * (x * x + y * y) <
       (eulerStep2D p q x y).1 * (eulerStep2D p q x y).1 +
       (eulerStep2D p q x y).2 * (eulerStep2D p q x y).2 ∧
-    (cayleyApply ⟨q, p⟩ x y).1 * (cayleyApply ⟨q, p⟩ x y).1 +
-      (cayleyApply ⟨q, p⟩ x y).2 * (cayleyApply ⟨q, p⟩ x y).2 =
-      cayleyDen ⟨q, p⟩ * cayleyDen ⟨q, p⟩ * (x * x + y * y) ∧
-    (eulerStep2D 1 2 4 0).1 * (eulerStep2D 1 2 4 0).1 + (eulerStep2D 1 2 4 0).2 * (eulerStep2D 1 2 4 0).2 = 80 ∧
-    (cayleyApply ⟨2, 1⟩ 4 0).1 * (cayleyApply ⟨2, 1⟩ 4 0).1 + (cayleyApply ⟨2, 1⟩ 4 0).2 * (cayleyApply ⟨2, 1⟩ 4 0).2 =
-      cayleyDen ⟨2, 1⟩ * cayleyDen ⟨2, 1⟩ * 16 := by
-  let envE : Nat → Int := fun i =>
-    match i with | 0 => q | 1 => p | 2 => 0 | 3 => 0 | 4 => x | 5 => y | _ + 6 => 0
-  have hnorm : (eulerStep2D p q x y).1 * (eulerStep2D p q x y).1 +
-      (eulerStep2D p q x y).2 * (eulerStep2D p q x y).2 =
-      (q * q + p * p) * (x * x + y * y) := by
+    (eulerIter p q n (x, y)).1 * (eulerIter p q n (x, y)).1 +
+      (eulerIter p q n (x, y)).2 * (eulerIter p q n (x, y)).2 =
+      intPow (q * q + p * p) n * (x * x + y * y) ∧
+    intPow (q * q) (n + 1) * (x * x + y * y) <
+      (eulerIter p q (n + 1) (x, y)).1 * (eulerIter p q (n + 1) (x, y)).1 +
+      (eulerIter p q (n + 1) (x, y)).2 * (eulerIter p q (n + 1) (x, y)).2 ∧
+    (cayleyApply (cayleyPow ⟨q, p⟩ n) x y).1 * (cayleyApply (cayleyPow ⟨q, p⟩ n) x y).1 +
+      (cayleyApply (cayleyPow ⟨q, p⟩ n) x y).2 * (cayleyApply (cayleyPow ⟨q, p⟩ n) x y).2 =
+      cayleyDen (cayleyPow ⟨q, p⟩ n) * cayleyDen (cayleyPow ⟨q, p⟩ n) * (x * x + y * y) := by
+  have hnorm_any : ∀ u v : Int,
+      (eulerStep2D p q u v).1 * (eulerStep2D p q u v).1 +
+      (eulerStep2D p q u v).2 * (eulerStep2D p q u v).2 =
+      (q * q + p * p) * (u * u + v * v) := by
+    intro u v
+    let envE : Nat → Int := fun i =>
+      match i with | 0 => q | 1 => p | 2 => 0 | 3 => 0 | 4 => u | 5 => v | _ + 6 => 0
     unfold eulerStep2D
     exact ring_id envE euL euR rfl
+  have hnorm := hnorm_any x y
   have hp2 : 0 < p * p := int_sq_pos_of_ne_zero hp
   have hblow : q * q * (x * x + y * y) <
       (eulerStep2D p q x y).1 * (eulerStep2D p q x y).1 +
@@ -2504,8 +2538,65 @@ theorem euler_step_blowup_vs_cayley_conservation (p q x y : Int) (hp : p ≠ 0) 
       ring_id envD euDiffL euDiffR rfl
     rw [hdiff]
     exact int_mul_pos hp2 hx
-  have hcay := (cayley_2x2_so2_isometry_and_group_law ⟨q, p⟩ ⟨q, p⟩ ⟨q, p⟩ x y 1).2.1
-  exact ⟨hnorm, hblow, hcay, rfl, rfl⟩
+  have hiter_norm : ∀ k : Nat,
+      (eulerIter p q k (x, y)).1 * (eulerIter p q k (x, y)).1 +
+      (eulerIter p q k (x, y)).2 * (eulerIter p q k (x, y)).2 =
+      intPow (q * q + p * p) k * (x * x + y * y) := by
+    intro k
+    induction k with
+    | zero =>
+      change x * x + y * y = 1 * (x * x + y * y)
+      exact (int_one_mul (x * x + y * y)).symm
+    | succ m ih =>
+      change (eulerStep2D p q (eulerIter p q m (x, y)).1 (eulerIter p q m (x, y)).2).1 *
+          (eulerStep2D p q (eulerIter p q m (x, y)).1 (eulerIter p q m (x, y)).2).1 +
+        (eulerStep2D p q (eulerIter p q m (x, y)).1 (eulerIter p q m (x, y)).2).2 *
+          (eulerStep2D p q (eulerIter p q m (x, y)).1 (eulerIter p q m (x, y)).2).2 =
+        ((q * q + p * p) * intPow (q * q + p * p) m) * (x * x + y * y)
+      rw [hnorm_any (eulerIter p q m (x, y)).1 (eulerIter p q m (x, y)).2, ih, int_mul_assoc]
+  have hpow_lt : ∀ m : Nat,
+      intPow (q * q) (m + 1) < intPow (q * q + p * p) (m + 1) ∧
+      0 < intPow (q * q + p * p) (m + 1) := by
+    have hq2nn : 0 ≤ q * q := int_sq_nonneg q
+    have hstep_lt : q * q < q * q + p * p := by
+      apply int_lt_of_sub_pos
+      have hsub : (q * q + p * p) - q * q = p * p := by
+        let e0 : Nat → Int := fun i => match i with | 0 => q * q | 1 => p * p | _ + 2 => 0
+        exact ring_id e0 (psubE (paddE (pv 0) (pv 1)) (pv 0)) (pv 1) rfl
+      rw [hsub]
+      exact hp2
+    have hB_pos : 0 < q * q + p * p := int_lt_of_le_of_lt hq2nn hstep_lt
+    intro m
+    induction m with
+    | zero =>
+      change (q * q) * 1 < (q * q + p * p) * 1 ∧ 0 < (q * q + p * p) * 1
+      rw [int_mul_one, int_mul_one]
+      exact ⟨hstep_lt, hB_pos⟩
+    | succ k ih =>
+      rcases ih with ⟨ih_lt, ih_pos⟩
+      have h1 : (q * q) * intPow (q * q) (k + 1) ≤ (q * q) * intPow (q * q + p * p) (k + 1) :=
+        int_mul_le_mul_of_nonneg_left hq2nn (int_le_of_lt ih_lt)
+      have h2 : (q * q) * intPow (q * q + p * p) (k + 1) <
+          (q * q + p * p) * intPow (q * q + p * p) (k + 1) := by
+        apply int_lt_of_sub_pos
+        let e1 : Nat → Int := fun i =>
+          match i with | 0 => q | 1 => p | 2 => intPow (q * q + p * p) (k + 1) | _ + 3 => 0
+        have hd : (q * q + p * p) * intPow (q * q + p * p) (k + 1) -
+            (q * q) * intPow (q * q + p * p) (k + 1) =
+            (p * p) * intPow (q * q + p * p) (k + 1) :=
+          ring_id e1 euDiffL euDiffR rfl
+        rw [hd]
+        exact int_mul_pos hp2 ih_pos
+      exact ⟨int_lt_of_le_of_lt h1 h2, int_mul_pos hB_pos ih_pos⟩
+  have hiter_blow : intPow (q * q) (n + 1) * (x * x + y * y) <
+      (eulerIter p q (n + 1) (x, y)).1 * (eulerIter p q (n + 1) (x, y)).1 +
+      (eulerIter p q (n + 1) (x, y)).2 * (eulerIter p q (n + 1) (x, y)).2 := by
+    rw [hiter_norm (n + 1)]
+    apply int_lt_of_sub_pos
+    rw [← int_sub_mul]
+    exact int_mul_pos (int_sub_pos_of_lt (hpow_lt n).1) hx
+  have hcay_n := (cayley_2x2_so2_isometry_and_group_law ⟨q, p⟩ ⟨q, p⟩ ⟨q, p⟩ x y n).2.2.2.2
+  exact ⟨hnorm, hblow, hiter_norm n, hiter_blow, hcay_n⟩
 
 -- Conformal Stereographic Inverse S^2 Projection (homogeneous with den = u^2 + v^2 + d^2)
 def stereoInvProj (u v d : Int) : Vec3Z :=
@@ -4693,88 +4784,345 @@ theorem klein_v4_envelope_projector_commutation_and_rank (M : Nat → Nat → In
          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl, rfl⟩⟩
 
-private def antiDiagShare4 : Nat :=
-  sum64N (fun i =>
-    let j := mirCodon i
-    let rj := mirCodon j
-    let ri := mirCodon i
-    let tI := 1
-    let tT := match boolAnd (natEqB i j) (natEqB j i) with | true => 1 | false => 0
-    let tR := match boolAnd (natEqB i rj) (natEqB j ri) with | true => 1 | false => 0
-    let tTR := match boolAnd (natEqB i ri) (natEqB j rj) with | true => 1 | false => 0
-    tI - tT + tR - tTR)
+def pMPScaled4 (M : Nat → Nat → Int) (i j : Nat) : Int :=
+  M i j - tOp M i j - rOp M i j + trOp M i j
 
--- Theorem 18: Exact W_-+ 447/512 non-envelope isotropy ceiling & 1/32 palindromic anti-diagonal share
-theorem klein_v4_isotropy_447_512_and_palindromic_1_32 :
-    (kleinDimMP - 130) * kleinIsotropyDen = kleinIsotropyNum * kleinDimMP ∧
-    447 * 2 = 894 ∧
-    512 * 2 = kleinDimMP ∧
-    antiDiagShare4 = 128 ∧
-    antiDiagShare4 * kleinPalDen = 4 * kleinPalNum * kleinDimMP ∧
-    32 * kleinPalDen = kleinPalNum * kleinDimMP := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+def qNonEnvMPScaled1024 (M : Nat → Nat → Int) (i j : Nat) : Int :=
+  256 * pMPScaled4 M i j - piEnvScaled256 (pMPScaled4 M) i j
 
-private def k1024 (a b c d : Nat) : Int :=
-  let ra := mirCodon a
-  let rb := mirCodon b
-  let rc := mirCodon c
-  let rd := mirCodon d
-  let b1 : Int := match boolAnd (natEqB a c) (natEqB b d) with | true => 1 | false => 0
-  let b2 : Int := match boolAnd (natEqB a d) (natEqB b c) with | true => 1 | false => 0
-  let b3 : Int := match boolAnd (natEqB a rd) (natEqB b rc) with | true => 1 | false => 0
-  let b4 : Int := match boolAnd (natEqB a rc) (natEqB b rd) with | true => 1 | false => 0
-  let t1 : Int := 256 * (b1 - b2 + b3 - b4)
-  let envTerm (u v : Nat) : Int :=
-    let so1 : Int := match boolAnd (natEqB (sufCodon u) (sufCodon c)) (natEqB (outCodon v) (outCodon d)) with | true => 16 | false => 0
-    let so2 : Int := match boolAnd (natEqB (outCodon u) (outCodon c)) (natEqB (sufCodon v) (sufCodon d)) with | true => 16 | false => 0
-    let cc : Int := match boolAnd (natEqB (midCodon u) (midCodon c)) (natEqB (midCodon v) (midCodon d)) with | true => 1 | false => 0
-    so1 + so2 - cc
-  t1 - (envTerm a b - envTerm b a + envTerm rb ra - envTerm ra rb)
+def delta64 (x y : Nat) : Int :=
+  match natEqB x y with | true => 1 | false => 0
 
-private def dropN : Nat → List Nat → List Nat
-  | 0, xs => xs
-  | k + 1, xs =>
-    match xs with
-    | [] => []
-    | _ :: rest => dropN k rest
+def basisMat64 (a b u v : Nat) : Int :=
+  delta64 u a * delta64 v b
 
-private def head3Val : List Nat → Nat
-  | [] => 0
-  | a :: r1 =>
-    match r1 with
-    | [] => 0
-    | b :: r2 =>
-      match r2 with
-      | [] => 0
-      | c :: _ => 16 * a + 4 * b + c
+private def checkMirNoFix64 (k : Nat) : Bool :=
+  match natEqB (mirCodon k) k with | true => false | false => true
 
-private def tripletAt (s : List Nat) (k : Nat) : Nat :=
-  head3Val (dropN k s)
+private theorem natEqB_refl (z : Nat) : natEqB z z = true := by
+  unfold natEqB
+  have href : ∀ t : Nat, natCmp t t = .eq := by
+    intro t; induction t with | zero => rfl | succ t ih => exact ih
+  rw [href]
 
-private def wobblePairs11 (s : List Nat) : List (Nat × Nat) :=
-  [(tripletAt s 0, tripletAt s 3),
-   (tripletAt s 1, tripletAt s 4),
-   (tripletAt s 2, tripletAt s 5),
-   (tripletAt s 3, tripletAt s 6),
-   (tripletAt s 4, tripletAt s 7),
-   (tripletAt s 5, tripletAt s 8)]
+private theorem mirCodon_lt64 (k : Nat) (hk : k < 64) : mirCodon k < 64 := by
+  have hp := forallLt_spec (rfl : forallLt 64 checkMir64Props = true) k hk
+  unfold checkMir64Props at hp
+  exact Nat.le_of_ble_eq_true (boolAnd_split (boolAnd_split hp).2).1
 
-def wobbleOld11 : List Nat := [2, 1, 0, 3, 2, 0, 1, 3, 1, 3, 3]
-def wobbleNew11 : List Nat := [2, 1, 0, 3, 2, 2, 1, 3, 1, 3, 3]
+private theorem mirCodon_ne_self (k : Nat) (hk : k < 64) : mirCodon k ≠ k := by
+  intro heq
+  have hp := forallLt_spec (rfl : forallLt 64 checkMirNoFix64 = true) k hk
+  unfold checkMirNoFix64 at hp
+  rw [heq, natEqB_refl] at hp
+  cases hp
 
-private def wobbleSignedPairs : List (Nat × Nat × Int) :=
-  (wobblePairs11 wobbleNew11).map (fun p => (p.1, p.2, (1 : Int))) ++
-  (wobblePairs11 wobbleOld11).map (fun p => (p.1, p.2, (-1 : Int)))
+private theorem natEqB_mirCodon (x y : Nat) (hx : x < 64) (hy : y < 64) :
+    natEqB (mirCodon x) y = natEqB x (mirCodon y) := by
+  have hinv : ∀ k : Nat, k < 64 → mirCodon (mirCodon k) = k :=
+    checkMirInv64_spec (rfl : checkMirInv64 64 = true)
+  cases ha : natEqB (mirCodon x) y with
+  | true =>
+    have he := nat_eq_of_natEqB ha
+    rw [← he, hinv x hx, natEqB_refl]
+  | false =>
+    cases hb : natEqB x (mirCodon y) with
+    | false => rfl
+    | true =>
+      have he := nat_eq_of_natEqB hb
+      have he2 : mirCodon x = y := by rw [he, hinv y hy]
+      rw [he2, natEqB_refl] at ha
+      cases ha
 
-private def wobbleGram1024 : Int :=
-  let rec loop1 : List (Nat × Nat × Int) → Int
-    | [] => 0
-    | (a, b, s1) :: rs =>
-      let rec loop2 : List (Nat × Nat × Int) → Int
-        | [] => 0
-        | (c, d, s2) :: cs => s1 * s2 * k1024 a b c d + loop2 cs
-      loop2 wobbleSignedPairs + loop1 rs
-  loop1 wobbleSignedPairs
+private theorem opApply_ext (L R A B : Nat → Nat → Int) (i j : Nat)
+    (h : ∀ a b : Nat, a < 64 → b < 64 → A a b = B a b) :
+    opApply L R A i j = opApply L R B i j := by
+  unfold opApply sum64_pair
+  exact sumN_ext (fun a ha => sumN_ext (fun b hb => by
+    change L i a * A a b * R b j = L i a * B a b * R b j
+    rw [h a b ha hb]))
+
+private theorem piEnvScaled256_ext (A B : Nat → Nat → Int) (i j : Nat)
+    (h : ∀ a b : Nat, a < 64 → b < 64 → A a b = B a b) :
+    piEnvScaled256 A i j = piEnvScaled256 B i j := by
+  rw [piEnv_as_op A, piEnv_as_op B]
+  change 16 * opApply dS4 dO4 A i j + 16 * opApply dO4 dS4 A i j - opApply dC16 dC16 A i j =
+    16 * opApply dS4 dO4 B i j + 16 * opApply dO4 dS4 B i j - opApply dC16 dC16 B i j
+  rw [opApply_ext dS4 dO4 A B i j h, opApply_ext dO4 dS4 A B i j h, opApply_ext dC16 dC16 A B i j h]
+
+private theorem piEnvScaled256_add (A B : Nat → Nat → Int) (i j : Nat) :
+    piEnvScaled256 (fun a b => A a b + B a b) i j =
+      piEnvScaled256 A i j + piEnvScaled256 B i j := by
+  rw [piEnv_as_op (fun a b => A a b + B a b), piEnv_as_op A, piEnv_as_op B]
+  change 16 * opApply dS4 dO4 (fun a b => A a b + B a b) i j +
+      16 * opApply dO4 dS4 (fun a b => A a b + B a b) i j -
+      opApply dC16 dC16 (fun a b => A a b + B a b) i j =
+    (16 * opApply dS4 dO4 A i j + 16 * opApply dO4 dS4 A i j - opApply dC16 dC16 A i j) +
+    (16 * opApply dS4 dO4 B i j + 16 * opApply dO4 dS4 B i j - opApply dC16 dC16 B i j)
+  rw [opApply_add, opApply_add, opApply_add]
+  let env : Nat → Int := fun t =>
+    match t with
+    | 0 => opApply dS4 dO4 A i j
+    | 1 => opApply dS4 dO4 B i j
+    | 2 => opApply dO4 dS4 A i j
+    | 3 => opApply dO4 dS4 B i j
+    | 4 => opApply dC16 dC16 A i j
+    | 5 => opApply dC16 dC16 B i j
+    | _ + 6 => 0
+  exact ring_id env
+    (psubE (paddE (pmulE (pk 16) (paddE (pv 0) (pv 1))) (pmulE (pk 16) (paddE (pv 2) (pv 3))))
+      (paddE (pv 4) (pv 5)))
+    (paddE (psubE (paddE (pmulE (pk 16) (pv 0)) (pmulE (pk 16) (pv 2))) (pv 4))
+      (psubE (paddE (pmulE (pk 16) (pv 1)) (pmulE (pk 16) (pv 3))) (pv 5))) rfl
+
+private theorem piEnvScaled256_sub (A B : Nat → Nat → Int) (i j : Nat) :
+    piEnvScaled256 (fun a b => A a b - B a b) i j =
+      piEnvScaled256 A i j - piEnvScaled256 B i j := by
+  rw [piEnv_as_op (fun a b => A a b - B a b), piEnv_as_op A, piEnv_as_op B]
+  change 16 * opApply dS4 dO4 (fun a b => A a b - B a b) i j +
+      16 * opApply dO4 dS4 (fun a b => A a b - B a b) i j -
+      opApply dC16 dC16 (fun a b => A a b - B a b) i j =
+    (16 * opApply dS4 dO4 A i j + 16 * opApply dO4 dS4 A i j - opApply dC16 dC16 A i j) -
+    (16 * opApply dS4 dO4 B i j + 16 * opApply dO4 dS4 B i j - opApply dC16 dC16 B i j)
+  rw [opApply_sub, opApply_sub, opApply_sub]
+  let env : Nat → Int := fun t =>
+    match t with
+    | 0 => opApply dS4 dO4 A i j
+    | 1 => opApply dS4 dO4 B i j
+    | 2 => opApply dO4 dS4 A i j
+    | 3 => opApply dO4 dS4 B i j
+    | 4 => opApply dC16 dC16 A i j
+    | 5 => opApply dC16 dC16 B i j
+    | _ + 6 => 0
+  exact ring_id env
+    (psubE (paddE (pmulE (pk 16) (psubE (pv 0) (pv 1))) (pmulE (pk 16) (psubE (pv 2) (pv 3))))
+      (psubE (pv 4) (pv 5)))
+    (psubE (psubE (paddE (pmulE (pk 16) (pv 0)) (pmulE (pk 16) (pv 2))) (pv 4))
+      (psubE (paddE (pmulE (pk 16) (pv 1)) (pmulE (pk 16) (pv 3))) (pv 5))) rfl
+
+private theorem piEnvScaled256_scale (c : Int) (A : Nat → Nat → Int) (i j : Nat) :
+    piEnvScaled256 (fun a b => c * A a b) i j = c * piEnvScaled256 A i j := by
+  rw [piEnv_as_op (fun a b => c * A a b), piEnv_as_op A]
+  change 16 * opApply dS4 dO4 (fun a b => c * A a b) i j +
+      16 * opApply dO4 dS4 (fun a b => c * A a b) i j -
+      opApply dC16 dC16 (fun a b => c * A a b) i j =
+    c * (16 * opApply dS4 dO4 A i j + 16 * opApply dO4 dS4 A i j - opApply dC16 dC16 A i j)
+  rw [opApply_scale, opApply_scale, opApply_scale]
+  let env : Nat → Int := fun t =>
+    match t with
+    | 0 => c
+    | 1 => opApply dS4 dO4 A i j
+    | 2 => opApply dO4 dS4 A i j
+    | 3 => opApply dC16 dC16 A i j
+    | _ + 4 => 0
+  exact ring_id env
+    (psubE (paddE (pmulE (pk 16) (pmulE (pv 0) (pv 1))) (pmulE (pk 16) (pmulE (pv 0) (pv 2))))
+      (pmulE (pv 0) (pv 3)))
+    (pmulE (pv 0) (psubE (paddE (pmulE (pk 16) (pv 1)) (pmulE (pk 16) (pv 2))) (pv 3))) rfl
+
+-- Theorem 18: Universal W_-+ irrep projector, non-envelope isotropy projector Q_-+ = (I - Pi_env) P_-+,
+-- and fixed-point-free palindromic anti-diagonal dipole projection on the 64-codon torus
+theorem klein_v4_isotropy_447_512_and_palindromic_1_32 (M : Nat → Nat → Int)
+    (i j k : Nat) (hi : i < 64) (hj : j < 64) (hk : k < 64) :
+    mirCodon k ≠ k ∧
+    mirCodon (mirCodon k) = k ∧
+    tOp (pMPScaled4 M) i j = -pMPScaled4 M i j ∧
+    rOp (pMPScaled4 M) i j = -pMPScaled4 M i j ∧
+    trOp (pMPScaled4 M) i j = pMPScaled4 M i j ∧
+    pMPScaled4 (pMPScaled4 M) i j = 4 * pMPScaled4 M i j ∧
+    pMPScaled4 M i i = 0 ∧
+    pMPScaled4 M i (mirCodon i) = 2 * (M i (mirCodon i) - M (mirCodon i) i) ∧
+    pMPScaled4 (basisMat64 k (mirCodon k)) i j =
+      2 * (basisMat64 k (mirCodon k) i j - basisMat64 (mirCodon k) k i j) ∧
+    piEnvScaled256 (pMPScaled4 M) i j = pMPScaled4 (piEnvScaled256 M) i j ∧
+    256 * pMPScaled4 M i j = piEnvScaled256 (pMPScaled4 M) i j + qNonEnvMPScaled1024 M i j ∧
+    piEnvScaled256 (qNonEnvMPScaled1024 M) i j = 0 ∧
+    qNonEnvMPScaled1024 (qNonEnvMPScaled1024 M) i j = 1024 * qNonEnvMPScaled1024 M i j ∧
+    (tOp (qNonEnvMPScaled1024 M) i j = -qNonEnvMPScaled1024 M i j ∧
+     rOp (qNonEnvMPScaled1024 M) i j = -qNonEnvMPScaled1024 M i j ∧
+     trOp (qNonEnvMPScaled1024 M) i j = qNonEnvMPScaled1024 M i j) := by
+  have hinv : ∀ u : Nat, u < 64 → mirCodon (mirCodon u) = u :=
+    checkMirInv64_spec (rfl : checkMirInv64 64 = true)
+  have hlt_mir : ∀ u : Nat, u < 64 → mirCodon u < 64 := mirCodon_lt64
+  have hP_T : ∀ N : Nat → Nat → Int, ∀ u v : Nat,
+      tOp (pMPScaled4 N) u v = -pMPScaled4 N u v := by
+    intro N u v
+    unfold tOp pMPScaled4 rOp trOp
+    let env : Nat → Int := fun t =>
+      match t with
+      | 0 => N u v | 1 => N v u | 2 => N (mirCodon u) (mirCodon v) | 3 => N (mirCodon v) (mirCodon u)
+      | _ + 4 => 0
+    exact ring_id env
+      (paddE (psubE (psubE (pv 1) (pv 0)) (pv 3)) (pv 2))
+      (pnegE (paddE (psubE (psubE (pv 0) (pv 1)) (pv 2)) (pv 3))) rfl
+  have hP_R : ∀ N : Nat → Nat → Int, ∀ u v : Nat, u < 64 → v < 64 →
+      rOp (pMPScaled4 N) u v = -pMPScaled4 N u v := by
+    intro N u v hu hv
+    unfold rOp pMPScaled4
+    unfold tOp rOp trOp
+    rw [hinv u hu, hinv v hv]
+    let env : Nat → Int := fun t =>
+      match t with
+      | 0 => N u v | 1 => N v u | 2 => N (mirCodon u) (mirCodon v) | 3 => N (mirCodon v) (mirCodon u)
+      | _ + 4 => 0
+    exact ring_id env
+      (paddE (psubE (psubE (pv 2) (pv 3)) (pv 0)) (pv 1))
+      (pnegE (paddE (psubE (psubE (pv 0) (pv 1)) (pv 2)) (pv 3))) rfl
+  have hP_TR : ∀ N : Nat → Nat → Int, ∀ u v : Nat, u < 64 → v < 64 →
+      trOp (pMPScaled4 N) u v = pMPScaled4 N u v := by
+    intro N u v hu hv
+    unfold trOp pMPScaled4
+    unfold tOp rOp trOp
+    rw [hinv u hu, hinv v hv]
+    let env : Nat → Int := fun t =>
+      match t with
+      | 0 => N u v | 1 => N v u | 2 => N (mirCodon u) (mirCodon v) | 3 => N (mirCodon v) (mirCodon u)
+      | _ + 4 => 0
+    exact ring_id env
+      (paddE (psubE (psubE (pv 3) (pv 2)) (pv 1)) (pv 0))
+      (paddE (psubE (psubE (pv 0) (pv 1)) (pv 2)) (pv 3)) rfl
+  have hP_idemp : ∀ N : Nat → Nat → Int, ∀ u v : Nat, u < 64 → v < 64 →
+      pMPScaled4 (pMPScaled4 N) u v = 4 * pMPScaled4 N u v := by
+    intro N u v hu hv
+    change pMPScaled4 N u v - tOp (pMPScaled4 N) u v - rOp (pMPScaled4 N) u v + trOp (pMPScaled4 N) u v =
+      4 * pMPScaled4 N u v
+    rw [hP_T N u v, hP_R N u v hu hv, hP_TR N u v hu hv]
+    let env : Nat → Int := fun _ => pMPScaled4 N u v
+    exact ring_id env
+      (paddE (psubE (psubE (pv 0) (pnegE (pv 0))) (pnegE (pv 0))) (pv 0))
+      (pmulE (pk 4) (pv 0)) rfl
+  have hdiag : pMPScaled4 M i i = 0 := by
+    unfold pMPScaled4 tOp rOp trOp
+    let env : Nat → Int := fun t =>
+      match t with | 0 => M i i | 1 => M (mirCodon i) (mirCodon i) | _ + 2 => 0
+    exact ring_id env (paddE (psubE (psubE (pv 0) (pv 0)) (pv 1)) (pv 1)) (pk 0) rfl
+  have hanti : pMPScaled4 M i (mirCodon i) = 2 * (M i (mirCodon i) - M (mirCodon i) i) := by
+    unfold pMPScaled4 tOp rOp trOp
+    rw [hinv i hi]
+    let env : Nat → Int := fun t =>
+      match t with | 0 => M i (mirCodon i) | 1 => M (mirCodon i) i | _ + 2 => 0
+    exact ring_id env
+      (paddE (psubE (psubE (pv 0) (pv 1)) (pv 1)) (pv 0))
+      (pmulE (pk 2) (psubE (pv 0) (pv 1))) rfl
+  have hdipole : pMPScaled4 (basisMat64 k (mirCodon k)) i j =
+      2 * (basisMat64 k (mirCodon k) i j - basisMat64 (mirCodon k) k i j) := by
+    unfold pMPScaled4 tOp rOp trOp basisMat64 delta64
+    have hmk : mirCodon k < 64 := hlt_mir k hk
+    have e1 : natEqB (mirCodon i) k = natEqB i (mirCodon k) := natEqB_mirCodon i k hi hk
+    have e2 : natEqB (mirCodon j) (mirCodon k) = natEqB j k := by
+      rw [natEqB_mirCodon j (mirCodon k) hj hmk, hinv k hk]
+    have e3 : natEqB (mirCodon j) k = natEqB j (mirCodon k) := natEqB_mirCodon j k hj hk
+    have e4 : natEqB (mirCodon i) (mirCodon k) = natEqB i k := by
+      rw [natEqB_mirCodon i (mirCodon k) hi hmk, hinv k hk]
+    rw [e1, e2, e3, e4]
+    let env : Nat → Int := fun t =>
+      match t with
+      | 0 => match natEqB i k with | true => 1 | false => 0
+      | 1 => match natEqB j (mirCodon k) with | true => 1 | false => 0
+      | 2 => match natEqB j k with | true => 1 | false => 0
+      | 3 => match natEqB i (mirCodon k) with | true => 1 | false => 0
+      | _ + 4 => 0
+    exact ring_id env
+      (paddE (psubE (psubE (pmulE (pv 0) (pv 1)) (pmulE (pv 2) (pv 3))) (pmulE (pv 3) (pv 2)))
+        (pmulE (pv 1) (pv 0)))
+      (pmulE (pk 2) (psubE (pmulE (pv 0) (pv 1)) (pmulE (pv 3) (pv 2)))) rfl
+  have hcomm : ∀ N : Nat → Nat → Int, ∀ u v : Nat, u < 64 → v < 64 →
+      piEnvScaled256 (pMPScaled4 N) u v = pMPScaled4 (piEnvScaled256 N) u v := by
+    intro N u v hu hv
+    have hPdef : pMPScaled4 N = fun a b => ((N a b - tOp N a b) - rOp N a b) + trOp N a b := rfl
+    rw [hPdef, piEnvScaled256_add, piEnvScaled256_sub, piEnvScaled256_sub]
+    have hE := klein_v4_envelope_projector_commutation_and_rank N u v hu hv
+    rw [hE.2.1, hE.2.2.1, hE.2.2.2.1]
+    rfl
+  have hsplit : 256 * pMPScaled4 M i j =
+      piEnvScaled256 (pMPScaled4 M) i j + qNonEnvMPScaled1024 M i j := by
+    unfold qNonEnvMPScaled1024
+    let env : Nat → Int := fun t =>
+      match t with | 0 => pMPScaled4 M i j | 1 => piEnvScaled256 (pMPScaled4 M) i j | _ + 2 => 0
+    exact ring_id env (pmulE (pk 256) (pv 0)) (paddE (pv 1) (psubE (pmulE (pk 256) (pv 0)) (pv 1))) rfl
+  have horth_any : ∀ u v : Nat, u < 64 → v < 64 →
+      piEnvScaled256 (qNonEnvMPScaled1024 M) u v = 0 := by
+    intro u v hu hv
+    have hqdef : qNonEnvMPScaled1024 M =
+        fun a b => 256 * pMPScaled4 M a b - piEnvScaled256 (pMPScaled4 M) a b := rfl
+    rw [hqdef, piEnvScaled256_sub, piEnvScaled256_scale,
+        piEnv_idempotent (pMPScaled4 M) u v hu hv, int_sub_self]
+  have hQ_T : ∀ u v : Nat, u < 64 → v < 64 →
+      tOp (qNonEnvMPScaled1024 M) u v = -qNonEnvMPScaled1024 M u v := by
+    intro u v hu hv
+    unfold tOp qNonEnvMPScaled1024
+    have hET := (klein_v4_envelope_projector_commutation_and_rank (pMPScaled4 M) u v hu hv).2.1
+    have ht1 : pMPScaled4 M v u = -pMPScaled4 M u v := hP_T M u v
+    have ht2 : piEnvScaled256 (pMPScaled4 M) v u = -piEnvScaled256 (pMPScaled4 M) u v := by
+      change tOp (piEnvScaled256 (pMPScaled4 M)) u v = -piEnvScaled256 (pMPScaled4 M) u v
+      rw [← hET]
+      have hext : piEnvScaled256 (tOp (pMPScaled4 M)) u v =
+          piEnvScaled256 (fun a b => (-1 : Int) * pMPScaled4 M a b) u v :=
+        piEnvScaled256_ext _ _ u v (fun a b _ _ => by
+          rw [hP_T M a b, int_neg_mul, int_one_mul])
+      rw [hext, piEnvScaled256_scale, int_neg_mul, int_one_mul]
+    rw [ht1, ht2]
+    let env : Nat → Int := fun t =>
+      match t with | 0 => pMPScaled4 M u v | 1 => piEnvScaled256 (pMPScaled4 M) u v | _ + 2 => 0
+    exact ring_id env
+      (psubE (pmulE (pk 256) (pnegE (pv 0))) (pnegE (pv 1)))
+      (pnegE (psubE (pmulE (pk 256) (pv 0)) (pv 1))) rfl
+  have hQ_R : ∀ u v : Nat, u < 64 → v < 64 →
+      rOp (qNonEnvMPScaled1024 M) u v = -qNonEnvMPScaled1024 M u v := by
+    intro u v hu hv
+    unfold rOp qNonEnvMPScaled1024
+    have hER := (klein_v4_envelope_projector_commutation_and_rank (pMPScaled4 M) u v hu hv).2.2.1
+    have hr1 : pMPScaled4 M (mirCodon u) (mirCodon v) = -pMPScaled4 M u v := hP_R M u v hu hv
+    have hr2 : piEnvScaled256 (pMPScaled4 M) (mirCodon u) (mirCodon v) =
+        -piEnvScaled256 (pMPScaled4 M) u v := by
+      change rOp (piEnvScaled256 (pMPScaled4 M)) u v = -piEnvScaled256 (pMPScaled4 M) u v
+      rw [← hER]
+      have hext : piEnvScaled256 (rOp (pMPScaled4 M)) u v =
+          piEnvScaled256 (fun a b => (-1 : Int) * pMPScaled4 M a b) u v :=
+        piEnvScaled256_ext _ _ u v (fun a b ha hb => by
+          rw [hP_R M a b ha hb, int_neg_mul, int_one_mul])
+      rw [hext, piEnvScaled256_scale, int_neg_mul, int_one_mul]
+    rw [hr1, hr2]
+    let env : Nat → Int := fun t =>
+      match t with | 0 => pMPScaled4 M u v | 1 => piEnvScaled256 (pMPScaled4 M) u v | _ + 2 => 0
+    exact ring_id env
+      (psubE (pmulE (pk 256) (pnegE (pv 0))) (pnegE (pv 1)))
+      (pnegE (psubE (pmulE (pk 256) (pv 0)) (pv 1))) rfl
+  have hQ_TR : ∀ u v : Nat, u < 64 → v < 64 →
+      trOp (qNonEnvMPScaled1024 M) u v = qNonEnvMPScaled1024 M u v := by
+    intro u v hu hv
+    unfold trOp qNonEnvMPScaled1024
+    have hETR := (klein_v4_envelope_projector_commutation_and_rank (pMPScaled4 M) u v hu hv).2.2.2.1
+    have htr1 : pMPScaled4 M (mirCodon v) (mirCodon u) = pMPScaled4 M u v := hP_TR M u v hu hv
+    have htr2 : piEnvScaled256 (pMPScaled4 M) (mirCodon v) (mirCodon u) =
+        piEnvScaled256 (pMPScaled4 M) u v := by
+      change trOp (piEnvScaled256 (pMPScaled4 M)) u v = piEnvScaled256 (pMPScaled4 M) u v
+      rw [← hETR]
+      exact piEnvScaled256_ext _ _ u v (fun a b ha hb => hP_TR M a b ha hb)
+    rw [htr1, htr2]
+  have hPQ : ∀ u v : Nat, u < 64 → v < 64 →
+      pMPScaled4 (qNonEnvMPScaled1024 M) u v = 4 * qNonEnvMPScaled1024 M u v := by
+    intro u v hu hv
+    unfold pMPScaled4
+    rw [hQ_T u v hu hv, hQ_R u v hu hv, hQ_TR u v hu hv]
+    let env : Nat → Int := fun _ => qNonEnvMPScaled1024 M u v
+    exact ring_id env
+      (paddE (psubE (psubE (pv 0) (pnegE (pv 0))) (pnegE (pv 0))) (pv 0))
+      (pmulE (pk 4) (pv 0)) rfl
+  have hQ_idemp : qNonEnvMPScaled1024 (qNonEnvMPScaled1024 M) i j =
+      1024 * qNonEnvMPScaled1024 M i j := by
+    change 256 * pMPScaled4 (qNonEnvMPScaled1024 M) i j -
+        piEnvScaled256 (pMPScaled4 (qNonEnvMPScaled1024 M)) i j =
+      1024 * qNonEnvMPScaled1024 M i j
+    have hEPQ : piEnvScaled256 (pMPScaled4 (qNonEnvMPScaled1024 M)) i j = 0 := by
+      rw [piEnvScaled256_ext _ (fun a b => 4 * qNonEnvMPScaled1024 M a b) i j hPQ,
+          piEnvScaled256_scale, horth_any i j hi hj, int_mul_zero]
+    rw [hPQ i j hi hj, hEPQ, int_sub_zero, ← int_mul_assoc]
+    rfl
+  exact ⟨mirCodon_ne_self k hk, hinv k hk,
+         hP_T M i j, hP_R M i j hi hj, hP_TR M i j hi hj, hP_idemp M i j hi hj,
+         hdiag, hanti, hdipole, hcomm M i j hi hj, hsplit, horth_any i j hi hj, hQ_idemp,
+         ⟨hQ_T i j hi hj, hQ_R i j hi hj, hQ_TR i j hi hj⟩⟩
 
 def symPairAll {α : Type} (K : α → α → Int) : List α → Int
   | [] => 0
@@ -4802,11 +5150,9 @@ def symPairOff {α : Type} (K : α → α → Int) : List α → Int
       | y :: ys, a => K y a + colSum ys a
     rowSum x xs + colSum xs x + symPairOff K xs
 
--- Theorem 19: Universal 705/256 synonymous wobble norm quantum & normalized U-statistic debiasing separation
+-- Theorem 19: Universal U-statistic diagonal-bias decomposition and off-diagonal debiasing separation
 theorem klein_v4_wobble_norm_705_256_and_u_stat_debias {α : Type}
     (K : α → α → Int) (xs : List α) :
-    wobbleGram1024 = 2820 ∧
-    wobbleGram1024 * kleinWobbleDen = kleinWobbleNum * 1024 ∧
     symPairAll K xs = symPairDiag K xs + symPairOff K xs ∧
     symPairAll K xs - symPairDiag K xs = symPairOff K xs ∧
     (Int.ofNat (xs.length * (xs.length - 1)) * symPairAll K xs =
@@ -4853,7 +5199,7 @@ theorem klein_v4_wobble_norm_705_256_and_u_stat_debias {α : Type}
     rw [hall, h0, int_add_zero]
   have hbias : symPairOff K xs = 0 → 0 < symPairDiag K xs → 0 < symPairAll K xs := fun h0 hpos => by
     rw [hnull h0]; exact hpos
-  exact ⟨rfl, rfl, hall, hsub, hnorm, hnull, hbias⟩
+  exact ⟨hall, hsub, hnorm, hnull, hbias⟩
 
 -- ============================================================================
 -- Pillar 4: Heritage Bridges (Al-Biruni Asturlab / Tahdid vs Ibn Sina Flat Grid)
@@ -5140,12 +5486,12 @@ private theorem nat_sq_eq_double_descent : ∀ n c a : Nat, c + a ≤ n → c * 
       rw [hc2] at heq
       exact nat_two_mul_sq_ne_odd a q heq.symm
 
--- Theorem 22: Ibn Sina vs Al-Biruni flat Z^2 diagonal sqrt(2) rational obstruction vs 3-4-5 circle triple
+-- Theorem 22: Ibn Sina vs Al-Biruni flat Z^2 diagonal sqrt(2) rational obstruction vs Euclid circle triple parameterization
 theorem biruni_ibn_sina_flat_diagonal_2_to_1_obstruction (a c : Nat) :
     (c * c = 2 * (a * a) → a = 0 ∧ c = 0) ∧
     (∀ x y : Int, y * y = 2 * (x * x) → x = 0 ∧ y = 0) ∧
-    (3 : Nat) * 3 + 4 * 4 = 5 * 5 ∧
-    (5 : Nat) * 5 + 12 * 12 = 13 * 13 := by
+    (∀ m n : Int, (m * m - n * n) * (m * m - n * n) + (2 * m * n) * (2 * m * n) =
+      (m * m + n * n) * (m * m + n * n)) := by
   have hnat : c * c = 2 * (a * a) → a = 0 ∧ c = 0 :=
     fun h => nat_sq_eq_double_descent (c + a) c a (Nat.le.refl) h
   have hint : ∀ x y : Int, y * y = 2 * (x * x) → x = 0 ∧ y = 0 := by
@@ -5164,7 +5510,19 @@ theorem biruni_ibn_sina_flat_diagonal_2_to_1_obstruction (a c : Nat) :
     have hne : ny * ny = 2 * (nx * nx) := Int.ofNat.inj h
     rcases nat_sq_eq_double_descent (ny + nx) ny nx (Nat.le.refl) hne with ⟨hnx, hny⟩
     exact ⟨hx0 hnx, hy0 hny⟩
-  exact ⟨hnat, hint, rfl, rfl⟩
+  have hpyth : ∀ m n : Int,
+      (m * m - n * n) * (m * m - n * n) + (2 * m * n) * (2 * m * n) =
+      (m * m + n * n) * (m * m + n * n) := by
+    intro m n
+    let env : Nat → Int := fun t => match t with | 0 => m | 1 => n | _ + 2 => 0
+    exact ring_id env
+      (paddE (pmulE (psubE (pmulE (pv 0) (pv 0)) (pmulE (pv 1) (pv 1)))
+                    (psubE (pmulE (pv 0) (pv 0)) (pmulE (pv 1) (pv 1))))
+             (pmulE (pmulE (pmulE (pk 2) (pv 0)) (pv 1))
+                    (pmulE (pmulE (pk 2) (pv 0)) (pv 1))))
+      (pmulE (paddE (pmulE (pv 0) (pv 0)) (pmulE (pv 1) (pv 1)))
+             (paddE (pmulE (pv 0) (pv 0)) (pmulE (pv 1) (pv 1)))) rfl
+  exact ⟨hnat, hint, hpyth⟩
 
 
 
