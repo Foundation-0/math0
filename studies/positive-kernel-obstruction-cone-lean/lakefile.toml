@@ -1,0 +1,11 @@
+name = "positive_kernel_obstruction_cone"
+defaultTargets = ["PositiveKernelObstructionCone", "VerifyAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "PositiveKernelObstructionCone"
+
+[[lean_lib]]
+name = "VerifyAxioms"
