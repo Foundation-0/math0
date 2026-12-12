@@ -1,0 +1,10 @@
+{"bad":0,"balanced":1,"chung_feller":[1],"collisions":0,"good":1,"missed":0,"n":0,"targets":0}
+{"bad":1,"balanced":2,"chung_feller":[1,1],"collisions":0,"good":1,"missed":0,"n":1,"targets":1}
+{"bad":4,"balanced":6,"chung_feller":[2,2,2],"collisions":0,"good":2,"missed":0,"n":2,"targets":4}
+{"bad":15,"balanced":20,"chung_feller":[5,5,5,5],"collisions":0,"good":5,"missed":0,"n":3,"targets":15}
+{"bad":56,"balanced":70,"chung_feller":[14,14,14,14,14],"collisions":0,"good":14,"missed":0,"n":4,"targets":56}
+{"bad":210,"balanced":252,"chung_feller":[42,42,42,42,42,42],"collisions":0,"good":42,"missed":0,"n":5,"targets":210}
+{"bad":792,"balanced":924,"chung_feller":[132,132,132,132,132,132,132],"collisions":0,"good":132,"missed":0,"n":6,"targets":792}
+{"bad":3003,"balanced":3432,"chung_feller":[429,429,429,429,429,429,429,429],"collisions":0,"good":429,"missed":0,"n":7,"targets":3003}
+{"bad":11440,"balanced":12870,"chung_feller":[1430,1430,1430,1430,1430,1430,1430,1430,1430],"collisions":0,"good":1430,"missed":0,"n":8,"targets":11440}
+{"bad":43758,"balanced":48620,"chung_feller":[4862,4862,4862,4862,4862,4862,4862,4862,4862,4862],"collisions":0,"good":4862,"missed":0,"n":9,"targets":43758}
