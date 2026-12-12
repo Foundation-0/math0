@@ -1158,14 +1158,19 @@ class TestS87LeanR10AndLiveOrCiVerification(unittest.TestCase):
         self.assertEqual(ver.audit_lean4_source_r10(lean_file.read_text(encoding="utf-8")), [])
         self.assertEqual(hashlib.sha256(lean_file.read_bytes()).hexdigest(), s87.LEAN_FILE_SHA256)
 
-        has_lean = True
+        lean_bin: str | None = None
         try:
-            ver._find_lean_binary()
+            lean_bin = ver._find_lean_binary()
         except s87.S87Error:
-            has_lean = False
+            lean_bin = None
+
+        has_lean = False
+        if lean_bin is not None:
+            probe = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, timeout=15, check=False)
+            has_lean = probe.returncode == 0
 
         if os.environ.get("ALETHEIA_REQUIRE_LEAN") == "1":
-            self.assertTrue(has_lean, "ALETHEIA_REQUIRE_LEAN=1 requires live lean binary")
+            self.assertTrue(has_lean, "ALETHEIA_REQUIRE_LEAN=1 requires usable live lean binary")
 
         if has_lean:
             out_buf = io.BytesIO()
@@ -1178,6 +1183,13 @@ class TestS87LeanR10AndLiveOrCiVerification(unittest.TestCase):
             self.assertEqual(res["allowed_axioms"], ["propext"])
             self.assertEqual(res["sha256"], s87.LEAN_FILE_SHA256)
             self.assertEqual(ver.main(["--verify-lean", str(lean_file)]), 0)
+        elif lean_bin is not None:
+            # Unusable lean shim on PATH (e.g. elan shim with unwritable HOME=/nonexistent): must fail closed
+            err_buf = io.StringIO()
+            with mock.patch.object(sys, "stderr", err_buf):
+                rc_nl = ver.main(["--verify-lean", str(lean_file)])
+            self.assertEqual(rc_nl, 2)
+            self.assertIn("LEAN_COMPILE_FAILED", err_buf.getvalue())
         else:
             # Lean-less CI: verify CLI fails closed with LEAN_BINARY_NOT_FOUND (rc=2) with 0 skips!
             err_buf = io.StringIO()

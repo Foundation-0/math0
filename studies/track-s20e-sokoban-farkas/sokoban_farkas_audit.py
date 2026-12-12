@@ -1,11 +1,15 @@
-"""Independent Zero-Shared-Code Verifier & Standalone Certifier for Track S20e.
+"""Farkas LP / Deadlock-Cut Verifier & Replay Harness for Track S20e.
 
-Independently checks every coupled Farkas LP certificate (primal Bellman inequalities,
-goal zero-potentials, cost-partition capacity sum <= 1, dual unit-flow conservation,
-dual action capacity inequalities, exact primal == dual zero duality gap), every
-non-separable multi-entity deadlock cut-set witness (membership, goal disjointness,
-outgoing-edge closure, and finite 1-entity projection distances), and all 3 open
-Sokoban Part III Frontier rooms (`III-14`, `III-20`, `III-21`).
+Separate exact-`Fraction` verification code (`verify_coupled_farkas_certificate` and
+`verify_deadlock_cut_certificate`) checks every serialized LP inequality (primal Bellman
+inequalities, goal zero-potentials, cost-partition capacity sum <= 1, dual unit-flow
+conservation, dual action capacity inequalities, exact primal == dual zero duality gap)
+and every deadlock cut-set witness (start membership, non-empty goal set disjoint from
+the closed cut-set, outgoing-edge closure, and finite 1-entity projection distances).
+
+Architecture note: concrete room checks and full certificate replay import `Part3Oracle`,
+`FRONTIER_CATALOG`, `eval_iii*_coupled`, `verify_concrete_room_bound`, and the builders
+from `sokoban_farkas_oracle.py`, so this module is NOT a zero-shared-code verifier.
 
 Zone-B fail-closed CLI:
   python3 -I -B sokoban_farkas_audit.py --standalone --json
@@ -69,7 +73,7 @@ def _require_strict_list(val: Any, label: str) -> List[Any]:
 
 
 def verify_coupled_farkas_certificate(cert: Dict[str, Any]) -> Dict[str, Any]:
-    """Zero-shared-code independent verifier for a coupled action-class Farkas LP certificate.
+    """Separate exact-Fraction verifier for a serialized coupled action-class Farkas LP certificate.
 
     Verifies every primal and dual LP inequality in exact `Fraction` arithmetic:
       1. `w_{m,a} >= 0` and `sum_m w_{m,a} <= 1` for every action class `a`,
@@ -205,11 +209,13 @@ def verify_coupled_farkas_certificate(cert: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def verify_deadlock_cut_certificate(witness: Dict[str, Any]) -> Dict[str, Any]:
-    """Zero-shared-code verifier for a Farkas infeasibility cut-set deadlock witness."""
+    """Separate verifier for a serialized Farkas infeasibility cut-set deadlock witness."""
     w = _require_strict_dict(witness, "deadlock_witness")
     n = require_int(w.get("num_vertices"), "num_vertices", lo=1)
     s0 = require_int(w.get("start"), "start", lo=0, hi=n - 1)
     goals_raw = _require_strict_list(w.get("goals"), "goals")
+    if not goals_raw:
+        raise AletheiaError("EMPTY_DEADLOCK_GOALS", "deadlock witness goals must be non-empty")
     goals = {require_int(g, "goal", lo=0, hi=n - 1) for g in goals_raw}
     cut_raw = _require_strict_list(w.get("reachable_cut_set"), "reachable_cut_set")
     cut_set = {require_int(v, "cut_v", lo=0, hi=n - 1) for v in cut_raw}
@@ -322,25 +328,26 @@ def build_standalone_certificate() -> Dict[str, Any]:
             "N0_classical_and_prior_art": [
                 "Farkas lemma (1902), LP strong duality, shortest-path Bellman potentials, and optimal cost partitioning",
                 "Heroes of Sokoban Part III puzzle mechanics and catalog rooms III-14, III-20, III-21 (ahrazzle/soko)",
-                "Prior root bounds: III-14 h_dir=11 and h_vault=21; III-20 soko#53 C2 h_OC=3; III-21 soko#53 C2 h_OC=21",
+                "Prior 1-box/1-hero root bounds: III-14 h_dir=11 and h_vault=21; III-20 soko#53 C2 h_OC=3; III-21 soko#53 C2 h_OC=21",
+                "Stronger existing ahrazzle/soko bounds: III-14 PDB >= 34 (14x7) / >= 38 (15x7, frontier-dossier.md); III-20 search >= 48 (soko README)",
                 "Prior global search floors: III-14 >= 44 (known 48), III-20 >= 77 (known 84), III-21 >= 270 (known 316)",
             ],
             "N1_new_in_track_s20e": [
-                "Exact pure-Z/Q action-class cost-partitioned multi-quotient Farkas LP certificates (primal == dual) lifting all 3 open Frontier root bounds strictly: III-14 (21 -> 24), III-20 (3 -> 9), III-21 (21 -> 30)",
-                "Exact Bard displacement-conservation + 9-switch supply coupled potential on III-14 (24, 0 Bellman violations)",
-                "Exact Wizard-swap-invariant Moveable-occupancy frontier + 2-barrier + post-breach A-switch coupled potential on III-20 (9, 3x prior C2)",
-                "Exact 4-pairwise-disjoint-barrier + pre-release Druid maze tour + post-breach A-switch coupled potential on III-21 (30, +42.9% over prior C2)",
-                "3 concrete non-separable multi-entity Farkas deadlock cut-set witnesses (III-14 5x5 rigid 2-crate blow-off, III-20 Goblin-ring no-Priest escort, III-21 2-thick Wizard alcove) vs finite 1-entity projections",
+                "Pure-Z/Q action-class cost-partitioned multi-quotient Farkas LP solver & serialized LP verifier (exact primal == dual on quotient graphs; 11/14 room components are chain abstractions from eval_iii*_coupled, plus 2 cyclic switch automata and III-21's 569-vertex concrete Druid maze)",
+                "Empirically 1-step-consistent coupled potentials lifting 1-box/1-hero LP baselines (III-14: 21->24, III-20: 3->9, III-21: 21->30; conditional on unproven global quotient-homomorphism soundness of eval_iii*_coupled, sample-checked on 296/284/571 transitions with 0 violations)",
+                "3 concrete non-separable multi-entity Farkas deadlock cut-set witnesses (III-14 43-state rigid 2-crate blow-off, III-20 5-state Goblin-ring no-Priest escort + 9-step Priest restoration, III-21 3-state 2-thick Wizard alcove) vs finite 1-entity projections",
             ],
         },
         "law2b_scope_and_residual_gaps": {
             "closes_global_frontier_optimality": False,
+            "global_homomorphism_soundness_proved": False,
             "reason": (
-                "Root coupled Farkas bounds strictly lift prior 1-box/1-hero LP bounds across all 3 open Frontier rooms "
-                "(21->24, 3->9, 21->30), yet leave honest residual gaps below global search floors (20 on III-14, 68 on "
-                "III-20, 240 on III-21) because full closure requires coupling Bard 5x5 crate-blow-off petrification "
-                "orderings (III-14), Wizard non-local swap cycles with 12-Goblin clearing (III-20), and all 6 heroes + "
-                "8 crates + 6 Goblins simultaneously (III-21)."
+                "LP certificates verify exact strong duality on the quotient graphs (where 11/14 room quotients are "
+                "chains sized by eval_iii*_coupled); global concrete lower-bound soundness of 24/9/30 on Part3Oracle "
+                "remains conditional on per-component quotient-homomorphism soundness (empirically consistent with 0 "
+                "violations across reference routes plus 16x16 seeded off-route random walks: 296/284/571 sampled "
+                "edges). Stronger existing soko baselines (III-14 PDB >= 34/38, III-20 search >= 48) and global "
+                "search floors (44/77/270) remain strictly tighter than these root coupled potentials."
             ),
         },
         "summary_table": summary_table,

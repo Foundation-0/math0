@@ -2,14 +2,14 @@
 
 - **Track ID:** `TRACK-S94-NEURON-BASIS-BONSAI-SLEEP-CONVERGENCE`
 - **Schema Version:** `aletheia.track_s94.wave6_neuron_bonsai_sleep.certificate.v1`
-- **Oracle Class / Novelty Tier (Law 4 Honesty):** `exact` / **`N1`** — Pure-$\mathbb{Z}/\mathbb{Q}$ exact algebraic synthesis (`0` floats, `0` bare `assert`s, `0` RNG, `0` dataset copies into `expedition/`) + **`18/18` universally quantified (`∀`) pure-`Init` Lean `4.36.0` theorems**, unifying `12` read-only Wave-6 primary snapshots (`Portals 98–100`) with `10` frozen upstream expedition certificates (`S31`, `S50`, `S59`, `S70`, `S73`, `S76`, `S78`, `S79`, `S80`, `S86`). All classical results (`N0`) are explicitly attributed; **`0` `N2` claims**.
-- **Canonical Certificate (`s94_wave6_convergence_certificate.json`, `0o600`):**
-  - `payload_sha256`: `ac7ef28717eb2d7940f908013416faf6495ada82a4c115a67b8ca710640edfab`
-  - `certificate_sha256`: `b21f0fba7aef4739cd1a246644bc32a997352d43685246e148c357e1e2055f60`
-  - File SHA-256 (`15,197` B, LF-terminated canonical JSON): `1ad705c23646b65df0dc9ac928d3a4070deef61f5d17f8e8f249b4f75f51335b`
+- **Oracle Class / Novelty Tier (Law 4 Honesty):** `exact` / **`N1`** — Pure-$\mathbb{Z}/\mathbb{Q}$ exact algebraic synthesis (`0` floats, `0` bare `assert`s, `0` RNG, `0` dataset/snapshot copies shipped) + **`18/18` universally quantified (`∀`) pure-`Init` Lean `4.36.0` theorems**, hash-pinning `12` external read-only Wave-6 primary snapshots (`Portals 98–100`) and `10` upstream expedition certificates (`1/10` [`S76`] present and re-verified in-repo at this head; `9/10` external/cross-repo pins). All classical results (`N0`) are explicitly attributed; **`0` `N2` claims**.
+- **Canonical Certificate (`s94_wave6_convergence_certificate.json`; committed `0o644`, `--write` emits `0o600`):**
+  - `payload_sha256`: `1bdeb9f9281ef2b1a8dca55c5e008cf6be4f0713098ed36b3d80298bcdbb6ecc`
+  - `certificate_sha256`: `06fb80acfc0613a245e8054058bd33aa13b8e06b3a6d4650fd58a94ff46ba341`
+  - File SHA-256 (`15,191` B, LF-terminated canonical JSON): `c95dea08ca3420f61e9b77f41ec6a8fe1a9f2fc7a8f346d6a820d37e69a4a726`
 - **Lean `4.36.0` Companion (`Wave6ConvergenceOperators.lean`):**
-  - SHA-256: `ac3c812972562a68a5d14b635e265d7d79d66ceac14bd3a0d0ef1898b648a940`
-  - **`18/18` universally quantified (`∀`) pure-`Init` theorems** (`4` with `[]` zero axioms, `14` with `[propext]` only; `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`, `0` warnings; `lake build` clean `RC=0`).
+  - SHA-256: `85ab4ec041afbb7677fee1c2354f938e602475210bcc7e829af252f3254d54c1`
+  - **`18/18` universally quantified (`∀`) pure-`Init` theorems** (`1` with `[]` zero axioms, `17` with `[propext]` only; `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`, `0` warnings; `lake build` and `leanchecker --fresh` clean `RC=0`).
 
 ---
 
@@ -20,8 +20,8 @@ Before uniting Wave-6's three flagship frontiers — **Privileged Neuron Interpr
 > **Steelman Skeptical Critique:** *These three clusters operate in distinct regimes with sharp incompatibilities: (i) `Bonsai 2.5 27B` explicitly uses blockwise Hadamard rotations (`g128`, `1.76 bpw`) to achieve `99.4%` of FP16 tool-calling accuracy, so claiming Hadamard rotations always destroy privileged neurons is false; (ii) `Magnitude` runs `50+ GB` models smoothly on consumer machines by exploiting `~5%` ultra-sparse MoE activation, so a dense-model NVMe streaming wall does not invalidate sparse MoE engines; and (iii) Zero-$\Delta W$ KV-Refinement Sleep (`2611`) has zero weight forgetting ONLY because it forgets everything across sessions once the KV cache resets, whereas real long-term skill acquisition (e.g., `Thinking Machines` Forecasting RL and `Harvey Tenet`) requires weight updates.*
 
 **Response in Exact Operators & Explicit Law-5 Domain Boundaries:**
-- **Pillar 1** proves the exact `[H_k, D] != 0` importance-smearing law **paired with its isotropic converse (`Thm 3`)**: smearing triggers *precisely* when diagonal neuron importance $D$ is skewed AND scaling is placed *inside* rather than *outside* the orthogonal transform (`siliquant#97` `71/8 = 8.875×`), whereas uniform/isotropic weights ($D = c I_k$) commute identically (`[H_k, c I_k] = 0`, `1×`), explaining why `Bonsai 2.5` succeeds with blockwise Hadamard ternary weights while importance-weighted `hHBG128` blows up KL by `2.89–4.81×`.
-- **Pillar 2** proves the exact `8 GiB` dense-27B residency cliff (`b_crit = 325/171 = 1.9006 bpw`, `Thm 7`) **paired with the sparse-MoE active-fraction law (`Thm 11`)**: `Bonsai 2.5` (`1.76 bpw`, `5.93 GB`) sits strictly below the dense residency cliff (`60.13 tok/s`, `1.00×` slowdown), while `Magnitude` succeeds on `53.8 GB` models precisely when ultra-sparse MoE activation (`1/20 = 5%`, `2.69 GB` active/token) keeps the hot working set inside the `6.5 GB` GPU cache (`132.57 tok/s` at 100% hit, `59.54 tok/s` at 80% hit vs. `0.30 tok/s` dense FP16).
+- **Pillar 1** proves the exact `[H_k, D] != 0` importance-smearing law **paired with its isotropic converse (`Thm 3`)**: smearing triggers *precisely* when diagonal neuron importance $D$ is skewed AND scaling is placed *inside* rather than *outside* the orthogonal transform (`siliquant#97` `71/8 = 8.875×`), whereas uniform/isotropic weights ($D = c I_k$) commute identically (`[H_k, c I_k] = 0`, `1×`), explaining why `Bonsai 2.5` succeeds with blockwise Hadamard ternary weights while importance-weighted `hHBG128` had `2.89–4.81×` worse KL than the `hEBG128` baseline in `siliquant#97` due to the diagnosed `[H_8, D]` scale-placement bug.
+- **Pillar 2** proves the exact `8 GiB` dense-27B residency cliff (`b_crit = 325/171 = 1.9006 bpw`, `Thm 7`) **paired with the sparse-MoE active-fraction & cache-hit roofline law (`Thm 11`)**: under the analytical 3-tier roofline model (projections, not measured GPU benchmarks), `Bonsai 2.5` (`1.76 bpw`, `5.93 GB`) sits strictly below the dense residency cliff (projected `60.13 tok/s`, `1.00×` slowdown), while `Magnitude` succeeds on `53.8 GB` models precisely when ultra-sparse MoE activation (`1/20 = 5%`, `2.69 GB` active/token) keeps the hot working set inside the `6.5 GB` GPU cache (projected `132.57 tok/s` at 100% hit, `59.54 tok/s` at 80% hit vs. `0.30 tok/s` dense FP16 model projection).
 - **Pillar 3** proves an exact **2-axis consolidation phase diagram**: Axis 1 (**Zero-$\Delta W$ KV-Refinement Sleep**, `2.10×`/`2.39×` token efficiency, `0` wake latency, `0` weight forgetting, `0` cross-session persistence, bounded by `S76` $\rho < 1$ & `S79` last-loop KV sharing) vs. Axis 2 (**Weight-Modifying Consolidation**, cross-session persistence bounded by `S78` `Forgetting/Learning = 1`, `Thinking Machines` Brier/reference-bias theorem `Thms 13–15`, and `S80` / `Harvey Tenet` anti-Goodhart hold-out ratchet), unified under a 5-gate Borromean fixed point (`Thm 18`).
 
 ---
@@ -60,14 +60,16 @@ Anchored verbatim to `bonsai25_gguf_README.md`, `prismml_bonsai25_27b.txt`, `mag
   $$b_{\text{crit}}(N = 27.36\text{B},\, C_{\text{gpu}} = 6.5\text{ GB}) = \frac{8 \cdot C_{\text{gpu}}}{N} = \frac{325}{171} = \mathbf{1.9006\text{ bpw}}$$
   `Bonsai 2.5`'s `1.76 bpw < 1.9006 bpw` sits strictly below the cliff, while every $\ge 2.0\text{ bpw}$ dense 27B quant spills (`Thms 8–10`):
 
-| Model / Regime (`27.36B` Base) | Weight Size | $(f_{\text{gpu}}, f_{\text{ram}}, f_{\text{ssd}})$ | Spill Slowdown | Exact Roofline Decode |
+> **Model projection note:** Every `tok/s` and slowdown ratio in the table below is an **analytical 3-tier roofline model projection** computed from the stated bandwidth constants (`356.6 / 50 / 6 GB/s`), **not** a measured GPU or FP16 benchmark.
+
+| Model / Regime (`27.36B` Base) | Weight Size | $(f_{\text{gpu}}, f_{\text{ram}}, f_{\text{ssd}})$ | Projected Spill Slowdown (Model) | Analytical Roofline Decode Projection (Not Measured) |
 |---|---:|:---:|---:|---:|
-| **`Bonsai 2.5 PTQ1_0` (`1.76 bpw`, Dense)** | `5.93 GB` | **`(1, 0, 0)`** | **`1.0000×`** | **`35660/593 = 60.1349 tok/s`** |
-| `A_16 QuadSnake` (`3.0 bpw`, Dense) | `10.26 GB` | `(325/513, 188/513, 0)` | `69409/21375 = 3.2472×` | `2228750/208227 = 10.7035 tok/s` |
-| `4.5 bpw` (Dense) | `15.39 GB` | `(650/1539, 889/1539, 0)` | `582529/128250 = 4.5421×` | `8915000/1747587 = 5.1013 tok/s` |
-| `FP16` (`16.0 bpw`, Dense) | `53.80 GB` | `(65/538, 155/269, 163/538)` | `1794533/80700 = 22.2371×` | `534900/1794533 = 0.2981 tok/s` |
-| **`Magnitude` Sparse MoE (`5%` Active, `h=1.0`)** | `2.69 GB` active | `100%` hot GPU cache | **`1.0000×`** | **`35660/269 = 132.5651 tok/s`** |
-| **`Magnitude` Sparse MoE (`5%` Active, `h=0.8`)** | `2.69 GB` active | `80%` GPU / `20%` RAM | **`2783/1250 = 2.2264×`** | **`44575000/748627 = 59.5423 tok/s`** |
+| **`Bonsai 2.5 PTQ1_0` (`1.76 bpw`, Dense)** | `5.93 GB` | **`(1, 0, 0)`** | **`1.0000×`** | **`35660/593 = 60.1349 tok/s`** *(model projection)* |
+| `A_16 QuadSnake` (`3.0 bpw`, Dense) | `10.26 GB` | `(325/513, 188/513, 0)` | `69409/21375 = 3.2472×` | `2228750/208227 = 10.7035 tok/s` *(model projection)* |
+| `4.5 bpw` (Dense) | `15.39 GB` | `(650/1539, 889/1539, 0)` | `582529/128250 = 4.5421×` | `8915000/1747587 = 5.1013 tok/s` *(model projection)* |
+| `FP16` (`16.0 bpw`, Dense — *model, not measured FP16 baseline*) | `53.80 GB` | `(65/538, 155/269, 163/538)` | `1794533/80700 = 22.2371×` *(model)* | `534900/1794533 = 0.2981 tok/s` *(model, not measured)* |
+| **`Magnitude` Sparse MoE (`5%` Active, `h=1.0`)** | `2.69 GB` active | `100%` hot GPU cache | **`1.0000×`** | **`35660/269 = 132.5651 tok/s`** *(model projection)* |
+| **`Magnitude` Sparse MoE (`5%` Active, `h=0.8`)** | `2.69 GB` active | `80%` GPU / `20%` RAM | **`2783/1250 = 2.2264×`** | **`44575000/748627 = 59.5423 tok/s`** *(model projection)* |
 
 ---
 
@@ -82,55 +84,64 @@ Anchored verbatim to `bonsai25_gguf_README.md`, `prismml_bonsai25_27b.txt`, `mag
   - Persistent across sessions (`cross_session_persistence: true`), governed by `S78` unit forgetting conservation (`Forgetting/Learning = 1`, `229/5` kB) and `S80` unguarded `songe` FWER (`39/400` per night $\implies$ `0.8715` over 20 nights vs. `aletheia` ratchet `5` clean / `0` Goodhart accepts).
   - **Exact Brier Strict Proper-Scoring & Single-Draw Overconfidence Paradox (`Thms 13, 15`):** For $q = 3/5$, calibrated $p_1 = 3/5$ vs. overconfident $p_2 = 4/5$: on $Y=1$ (occurring `60%` of the time!), $p_2$ wins single-draw error (`1/25 < 4/25`), yet in expectation $p_1$ strictly dominates (`6/25 < 7/25`, excess penalty `(p_2 - q)^2 = 1/25`).
   - **Exact Reference-Mixture Calibration Bias (`Thm 14`, `Thinking Machines` $\lambda$-mixture):** For $q = 3/5, r = 4/5$: $\lambda = 1/2 \implies p^* = 7/10$ (`bias = 1/10`, excess error `1/100`); pure reference $\lambda = 0 \implies p^* = 4/5$ (`bias = 1/5`, excess error `1/25`, `4×` worse); pure outcome $\lambda = 1 \implies p^* = 3/5$ (`bias = 0`).
-- **Borromean 5-Gate Consolidation Fixed Point (`Thm 18`):** All `5/5` single-gate ablations (`rho = 5/4`, `forgetting_budgeted = False`, `lambda = 0`, `goodhart_drift = 0.8715`, `residency_ok = False`) are strictly rejected (`all_five_ablations_rejected: true`).
+- **Borromean 5-Gate Consolidation Fixed Point (`Thm 18` + `s94_wave6_convergence_oracle.py`):** `Thm 18` formalizes the domain-parameterized 5-gate acceptance predicate `wave6ConsolidationPass` over `(rhoNum, rhoDen, forgettingBudgeted, lambdaNum, goodhartDrift, residencyOk)` together with the certified fixed point PASS and all 5 concrete single-gate parameter ablation rejections in Lean, while the full rational multi-step sleep/Brier/FWER calculations live in `s94_wave6_convergence_oracle.py` (`all_five_ablations_rejected: true`).
 
 ---
 
 ## 4. Lean `4.36.0` Formalization (`18/18` Universal `∀` Theorems)
 
-All `18/18` theorems in `Wave6ConvergenceOperators.lean` are universally quantified (`∀`), pure-`Init` (`0` external imports, `0` warnings, `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`):
+All `18/18` theorems in `Wave6ConvergenceOperators.lean` are universally quantified (`∀`), pure-`Init` (`0` external imports, `0` warnings, `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`; `1` `[]` + `17` `[propext]`):
 
 | # | Theorem (`S94Wave6Convergence.*`) | Pillar | Kernel Axioms |
 | :---: | :--- | :---: | :--- |
 | 1 | `hadamard_smearing_diagonal_flat_universal` | 1 | `[propext]` |
-| 2 | `hadamard_importance_blowup_linear_in_k_universal` | 1 | `[propext]` |
+| 2 | `hadamard_importance_blowup_linear_in_k_universal` | 1 (sign-squared `D`, `[H_2, D]≠0`, `71/8` & `α=1` control) | `[propext]` |
 | 3 | `hadamard_uniform_isotropic_commutes_universal` | 1 | `[propext]` |
 | 4 | `householder_reflection_isometry_universal` | 1 | `[propext]` |
 | 5 | `householder_reflection_involution_universal` | 1 | `[propext]` |
 | 6 | `householder_projection_idempotent_and_dpi_universal` | 1 | `[propext]` |
-| 7 | `residency_phase_cliff_universal` | 2 | `[propext]` |
+| 7 | `residency_phase_cliff_universal` | 2 (universal `8`-bit cliff + exact `b_crit = 325/171` corollary) | `[propext]` |
 | 8 | `tier_spill_strict_slowdown_universal` | 2 | `[propext]` |
-| 9 | `nvme_spill_dominates_ram_spill_universal` | 2 | **`[]` (zero axioms)** |
+| 9 | `nvme_spill_dominates_ram_spill_universal` | 2 (3-tier cleared time & exact excess `mSpill·bGpu·(bRam-bSsd)`) | `[propext]` |
 | 10 | `three_tier_monotonic_time_universal` | 2 | `[propext]` |
-| 11 | `sparse_moe_active_bandwidth_gain_universal` | 2 | **`[]` (zero axioms)** |
-| 12 | `joint_bpw_compression_headroom_universal` | 2 | `[propext]` |
+| 11 | `sparse_moe_active_bandwidth_gain_universal` | 2 (active cut + hit-rate monotonicity + `2783/1250` witness) | `[propext]` |
+| 12 | `joint_bpw_compression_headroom_universal` | 2 (overflow clearance `N·bHi - 8C ≤ N·(bHi - bLo)`) | `[propext]` |
 | 13 | `brier_strict_proper_scoring_universal` | 3 | `[propext]` |
 | 14 | `reference_mixture_bias_variance_universal` | 3 | `[propext]` |
 | 15 | `single_draw_overconfidence_paradox_universal` | 3 | `[propext]` |
 | 16 | `sleep_loop_contraction_vs_divergence_universal` | 3 | **`[]` (zero axioms)** |
 | 17 | `last_loop_kv_sharing_strict_gain_universal` | 3 | `[propext]` |
-| 18 | `five_gate_consolidation_borromean_universal` | 3 | **`[]` (zero axioms)** |
+| 18 | `five_gate_consolidation_borromean_universal` | 3 (`wave6ConsolidationPass` iff + 5 parameter ablations) | `[propext]` |
 
 ---
 
-## 5. Cryptographic Provenance Manifest (`12` Wave-6 Snapshots + `10` Upstream Certs)
+## 5. Cryptographic Provenance Manifest (`12` External Wave-6 Snapshots + `10` Upstream Cert Pins)
 
-All `12` read-only Wave-6 primary snapshots (`Portals 98–100`, stored outside `expedition/`) and all `10` frozen upstream expedition certificates (`S31`–`S86`) are pinned by exact byte length and SHA-256 in `s94_wave6_convergence_certificate.json` and verified live via `--verify-pins --expedition-root .. --wave6-root <wave6-dir>`:
+**Pin availability at this head:** `12` read-only Wave-6 primary snapshots (`Portals 98–100`, external — not shipped in this repository) and `10` upstream expedition certificates are pinned by exact byte length and SHA-256 in `s94_wave6_convergence_certificate.json`. At this `Foundation-0/math0` head, **`1/10`** upstream cert (`S76`, `studies/s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json`) exists in-repo and is re-verified byte-for-byte in CI; **`2/10`** (`S31`, `S80`) live in sibling repo `Foundation-0/aletheia`; **`7/10`** (`S50`, `S59`, `S70`, `S73`, `S78`, `S79`, `S86`) live in external archives; and **`12/12`** Wave-6 snapshots are external. Running `--verify-pins --expedition-root <dir> --wave6-root <dir>` requires external directories holding those pinned files and fails closed (`RC=2`) when absent.
 
-- **12 Wave-6 Snapshots (`P98–P100`):** `anthropic_neuron_basis_theory.txt` (`ae5697d3...`), `anthropic_neuron_basis_apps.txt` (`405f3622...`), `stdlogits_neuron_lens_README.md` (`4027688a...`), `stdlogits_neuron_reflection_README.md` (`c88103c6...`), `prismml_bonsai25_27b.txt` (`edf79d57...`), `bonsai25_gguf_README.md` (`85d142d0...`), `magnitude_README.md` (`c3357b7d...`), `arxiv_2504_13171.txt` (`d1ca566b...`), `arxiv_2605_26099.txt` (`12608e2b...`), `alphaxiv_2611_sleep_report.txt` (`905caa37...`), `thinkingmachines_forecasting.txt` (`82346e5b...`), `harvey_tenet.txt` (`97871ce2...`).
-- **10 Frozen Upstream Certificates:** `S31` (`f4f7f8ab...`), `S50` (`1316eede...`), `S59` (`914a8451...`), `S70` (`5cdce98d...`), `S73` (`33dfb415...`), `S76` (`d30805fc...`), `S78` (`3b8341ef...`), `S79` (`9c30539e...`), `S80` (`95681a29...`), `S86` (`675bf68c...`).
+- **12 External Wave-6 Snapshots (`P98–P100`, not in repo):** `anthropic_neuron_basis_theory.txt` (`ae5697d3...`), `anthropic_neuron_basis_apps.txt` (`405f3622...`), `stdlogits_neuron_lens_README.md` (`4027688a...`), `stdlogits_neuron_reflection_README.md` (`c88103c6...`), `prismml_bonsai25_27b.txt` (`edf79d57...`), `bonsai25_gguf_README.md` (`85d142d0...`), `magnitude_README.md` (`c3357b7d...`), `arxiv_2504_13171.txt` (`d1ca566b...`), `arxiv_2605_26099.txt` (`12608e2b...`), `alphaxiv_2611_sleep_report.txt` (`905caa37...`), `thinkingmachines_forecasting.txt` (`82346e5b...`), `harvey_tenet.txt` (`97871ce2...`).
+- **10 Pinned Upstream Certificates:**
+  - In-repo (`Foundation-0/math0/studies/`): `S76` (`s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json`, `d30805fc...`).
+  - Cross-repo (`Foundation-0/aletheia`): `S31` (`f4f7f8ab...`), `S80` (`95681a29...`).
+  - External archives: `S50` (`1316eede...`), `S59` (`914a8451...`), `S70` (`5cdce98d...`), `S73` (`33dfb415...`), `S78` (`3b8341ef...`), `S79` (`9c30539e...`), `S86` (`675bf68c...`).
 
 ---
 
-## 6. Prior-Art Attribution (`N0`) & Reproducibility Commands
+## 6. Prior-Art Attribution (`N0`), Verifier Architecture & Reproducibility Commands
 
 - **`N0` Classical Foundations:** Sylvester–Hadamard matrices (1867), Householder reflections (1958), Brier proper scoring rule (1950), Williams–Waterman–Patterson Roofline model (2009), Banach Contraction Principle (1922), and primary Wave-6 sources (Anthropic 2026, `stdlogits`, PrismML, Magnitude, Lin et al. 2025, Lee et al. 2026, Thinking Machines / Mantic, Harvey Research).
-- **`N1` Verified Contribution:** Pure-$\mathbb{Z}/\mathbb{Q}$ cross-cluster synthesis and `18`-theorem pure-`Init` Lean `4.36.0` formalization unifying `Portals 98–100` with `10` frozen expedition tracks under explicit Law-5 boundaries (`n2_claims = 0`).
+- **`N1` Verified Contribution:** Pure-$\mathbb{Z}/\mathbb{Q}$ cross-cluster synthesis and `18`-theorem pure-`Init` Lean `4.36.0` formalization hash-pinning `Portals 98–100` and `10` upstream expedition tracks under explicit Law-5 boundaries (`n2_claims = 0`).
+- **Verifier Independence Scope (`verify_s94_wave6_convergence.py`):** `audit_payload_semantics()` / `secondary_audit_payload()` / `verify_certificate_dict(..., full_replay=False)` (`FR0`/`SEC`) independently re-derive every mathematical invariant (Hadamard smearing, Householder isometry/DPI, 3-tier roofline formulas, Brier decomposition, and 5-gate ablations) from the parsed JSON inputs without calling `build_certificate_envelope()`. `--check` (`FR1`, `full_replay=True`) runs `audit_payload_semantics()` first and then also checks exact equality against `build_certificate_envelope()` imported from the oracle.
 
 ```bash
 python3 -I -B verify_s94_wave6_convergence.py --standalone --json | cmp - s94_wave6_convergence_certificate.json
 python3 -I -B verify_s94_wave6_convergence.py --check s94_wave6_convergence_certificate.json --json
 python3 -I -B verify_s94_wave6_convergence.py --verify-lean Wave6ConvergenceOperators.lean --json
-python3 -I -B verify_s94_wave6_convergence.py --verify-pins --expedition-root .. --json
+# Optional external pin audit (requires directories holding all 10 upstream certs / 12 external snapshots):
+python3 -I -B verify_s94_wave6_convergence.py --verify-pins --expedition-root /path/to/all_10_tracks --wave6-root /path/to/wave6_snapshots --json
 python3 -I -B test_s94_wave6_convergence_r5.py -v
+python3 -I -O -B test_s94_wave6_convergence_r5.py -v
+python3 -I -B -W error test_s94_wave6_convergence_r5.py -v
+env -i PATH=/usr/bin:/bin HOME=/nonexistent python3 -I -B test_s94_wave6_convergence_r5.py -v
 ```
+*(Note: running with `HOME=/nonexistent` when an `elan` shim is on `PATH` causes `elan` to fail creating `$HOME/.elan`; `test_s94_wave6_convergence_r5.py` probes `lean --version` and verifies fail-closed `LEAN_COMPILE_FAILED`, while live Lean checks require writable `$HOME/.elan` or a direct Lean 4.36.0 toolchain binary on `PATH`.)*

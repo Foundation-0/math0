@@ -1,9 +1,9 @@
 # Universal Higher-Order Cross-Domain Meta-Convergence Atlas (`S1–S83`)
 
 - **Track ID:** `S87` (`aletheia.track_s87.universal_higher_order_atlas.v1`)
-- **Arithmetic & Proof Discipline:** Pure-$\mathbb{Z}/\mathbb{Q}$ Python 3 standard library only (`int`, `fractions.Fraction`; zero production floats, zero bare `assert`s, zero external dependencies, zero weights or datasets shipped) paired with **`20/20` pure-`Init` `Lean 4.36.0` theorems** (`19` universally quantified `∀` theorems + `1` exact ground corpus-anchor witness suite `Thm 20`; `0` external imports, `0` warnings, `4` `[]` zero-axiom + `16` `[propext]` only, `0` `Quot.sound`, `0` `Classical.choice`, `0` banned axioms).
-- **Canonical Certificate:** [`s87_higher_order_atlas_certificate.json`](s87_higher_order_atlas_certificate.json) (`14,972` bytes; file SHA-256 `735c93b5a7bb4244e15068cd75371cb228fbf560a5837ca05d7e0a1fa30dcec2`; `payload_sha256 = 6aace3653ddf56d065457d236d690df8796448c69246f7168560944988e29ca0`, `certificate_sha256 = 009244ec641d494b0282d527b2912a745a2d16d17d58006af650ad4447c26c36`).
-- **Pinned Upstream Provenance (`24/24` Certificates):** Cryptographically anchors `24` frozen upstream expedition certificates (`S22c` through `S83`, enumerated with full SHA-256 digests in [`REPORT.md`](REPORT.md) §6); optional `--verify-upstream <parent-dir>` re-hashes all `24/24` sibling certificates on disk when available, while standalone certificate verification (`--check`), live Lean auditing (`--verify-lean`), and the full test suite (`test_s87_r5.py`) execute self-contained with zero external files.
+- **Arithmetic & Proof Discipline:** Pure-$\mathbb{Z}/\mathbb{Q}$ Python 3 standard library only (`int`, `fractions.Fraction`; zero production floats, zero bare `assert`s, zero external dependencies, zero weights or datasets shipped) paired with **`20/20` pure-`Init` `Lean 4.36.0` theorems** (`19` universally quantified / existential-independence theorems + `1` exact ground corpus-anchor witness suite `Thm 20`; `0` external imports, `0` warnings, `1` `[]` zero-axiom + `19` `[propext]` only, `0` `Quot.sound`, `0` `Classical.choice`, `0` banned axioms).
+- **Canonical Certificate:** [`s87_higher_order_atlas_certificate.json`](s87_higher_order_atlas_certificate.json) (`14,956` bytes; file SHA-256 `a7b7a4e01e2d2fcc170878de1860467b84a5f2cf453eae60c7f890288b47f1b5`; `payload_sha256 = e1e82e7f9238d004b409dcc76920a8fad7ef1b63c802d5b2ce777e2f2fc573d3`, `certificate_sha256 = 3f9839fb227a430a532ac22739caea852781733df249b927e38080a5afd88719`).
+- **Pinned Upstream Provenance (`24` Hash-Pinned; `10/24` Re-Verifiable In-Repo at This Head):** Hash-pins `24` upstream expedition certificates (`S22c` through `S83`, enumerated with full SHA-256 digests and locations in [`REPORT.md`](REPORT.md) §6): `10/24` (`S22c, S28, S33, S40, S41, S43, S75, S76, S81, S82`) exist directly under `studies/` and are re-hashed in CI; `14/24` are external/cross-repo pins (`7` in `Foundation-0/aletheia`, `7` in external archives). `--verify-upstream <dir>` requires a parent directory containing all `24` tracks; standalone certificate verification (`--check`), live Lean auditing (`--verify-lean`), and `test_s87_r5.py` execute self-contained with zero external files.
 
 ---
 
@@ -20,7 +20,7 @@
 
 ## Live `Lean 4.36.0` Formalization (`20/20` Pure-`Init` Theorems)
 
-All `20` theorems in [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtlas.lean) (`19` universally quantified `∀` theorems + `1` exact ground corpus-anchor witness suite `Thm 20`) compile directly under `Lean 4.36.0` (`Init` only, zero warnings, `4` literal `[]` zero-axiom + `16` `[propext]` only, `0` `Quot.sound`, `0` `Classical.choice`):
+All `20` theorems in [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtlas.lean) (`19` universal / existential-independence theorems + `1` exact ground corpus-anchor witness suite `Thm 20`) compile directly under `Lean 4.36.0` (`Init` only, zero warnings, `1` literal `[]` zero-axiom + `19` `[propext]` only, `0` `Quot.sound`, `0` `Classical.choice`):
 
 | # | Theorem (`S87UniversalHigherOrderAtlas.*`) | Scope / Quantifier Form | Kernel Axioms |
 | :-: | :--- | :--- | :--- |
@@ -28,21 +28,21 @@ All `20` theorems in [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtla
 | 2 | `sylvester_quadform_three_regimes` | Meta-A (`∀`): exact Sylvester $2 \times 2$ completing-the-square identity | `[propext]` |
 | 3 | `sylvester_regime_separation_witness` | Meta-A (`∀`): Law-5 3-regime separation (`det > 0` / `= 0` / `< 0`) | `[propext]` |
 | 4 | `lowbit_stratification_amplification_universal` | Meta-A (`∀`): low-bit stratification amplification monotonicity | `[propext]` |
-| 5 | `rosen_cusp_cardinality_obstruction_universal` | Meta-A (`∀`): Rosen cusp root-cardinality obstruction (`1 != 3`) | `[propext]` |
-| 6 | `ambient_lift_orthogonality_escape_universal` | Meta-B (`∀`): ambient-dimension lift orthogonality escape | `[propext]` |
+| 5 | `rosen_cusp_cardinality_obstruction_universal` | Meta-A (`∀`): unique root (`{0}`) of $x^3+ax$ vs. exact 3 distinct roots (`{-k, 0, k}`) of $x^3-k^2x$ | `[propext]` |
+| 6 | `ambient_lift_orthogonality_escape_universal` | Meta-B (`∀`): general 4D cross-term iff (`‖u+g‖²=‖u‖²+‖g‖² ↔ u·g=0`) + nonzero witness (`‖u+g‖²=15`) | `[propext]` |
 | 7 | `single_proxy_iso_norm_blindness_universal` | Meta-B (`∀`): single-proxy iso-Frobenius / iso-MDL dark-mode blindness | `[propext]` |
-| 8 | `zero_dw_rank1_state_transport_phase_flip_universal` | Meta-B (`∀`): Zero-$\Delta W$ rank-1 state transport flip & orthogonal blindness | `[propext]` |
+| 8 | `zero_dw_rank1_state_transport_phase_flip_universal` | Meta-B (`∀`): 2D rank-1 state flip & invariance on every orthogonal probe (`v·q = 0`) | `[propext]` |
 | 9 | `multisegment_holonomy_and_cutoff_sign_flip_universal` | Meta-B (`∀`): multi-segment holonomy DOF & `CS-08` cutoff sign flip | `[propext]` |
 | 10 | `dual_oracle_ppv_strict_dominance_universal` | Meta-B (`∀`): orthogonal dual-oracle Bayes PPV strict dominance | `[propext]` |
-| 11 | `wall1_f2_carry_fracture_universal` | Meta-C (`∀`): Wall 1 exact $\mathbb{F}_2 \to \mathbb{Z}$ carry defect | `[]` |
-| 12 | `wall2_real_shear_non_orthogonality_universal` | Meta-C (`∀`): Wall 2 elementary real-shear non-orthogonality ($\kappa_2 > 1$) | `[propext]` |
+| 11 | `wall1_f2_carry_fracture_universal` | Meta-C (`∀`): exact binary-word adder `bitsVal xs + bitsVal ys = bitsVal (xs⊕ys) + 2·bitsVal (xs∧ys)` & iff | `[propext]` |
+| 12 | `wall2_real_shear_non_orthogonality_universal` | Meta-C (`∀`): shear Gram `det G(t) = 1`, `tr G(t) > 2`, and `p_t(1) = -t² < 0` eigenvalue straddling | `[propext]` |
 | 13 | `wall2_rational_orthogonal_hadamard_isometry_universal` | Meta-C (`∀`): Wall 2 rational orthogonal $4 \times 4$ Hadamard isometry | `[propext]` |
 | 14 | `wall3_cs21_classical_offload_mirage_universal` | Meta-C (`∀`): Wall 3 `CS-21` classical offload mirage reversal | `[propext]` |
-| 15 | `three_wall_mutual_independence_universal` | Meta-C (`∀`): Law-5 strict mutual independence of Walls 1–3 | `[]` |
+| 15 | `three_wall_mutual_independence_universal` | Meta-C (`∃`): concrete algebraic witnesses for `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, and `(0,0,0)` | `[propext]` |
 | 16 | `ceer_loop_schur_strict_contraction_universal` | Meta-D (`∀`): Loop-Schur strict geometric contraction ($\rho < 1$) | `[propext]` |
-| 17 | `ceer_law3_firewall_zero_contagion_universal` | Meta-D (`∀`): Law-3 firewall zero-contagion & clean core preservation | `[propext]` |
-| 18 | `ceer_anti_goodhart_ratchet_vs_fwer_universal` | Meta-D (`∀`): anti-Goodhart ratchet zero drift vs. unguarded FWER | `[propext]` |
-| 19 | `ceer_five_gate_borromean_necessity_universal` | Meta-D (`∀`): Borromean 5-gate joint necessity (`g1..g5`) | `[]` |
+| 17 | `ceer_law3_firewall_zero_contagion_universal` | Meta-D (`∀`): $K_N \to K_{N-1}$ quarantine edge partition & $\ge 50\%$ clean-core retention ($N \ge 4$) | `[propext]` |
+| 18 | `ceer_anti_goodhart_ratchet_vs_fwer_universal` | Meta-D (`∀`): unguarded survival decay & strict monotone FWER growth ($n \to n+1$) | `[propext]` |
+| 19 | `ceer_five_gate_borromean_necessity_universal` | Meta-D (`∀`): domain-parameterized 5-gate predicate `ceerStepPass` iff + 5 single-gate parameter ablations | `[propext]` |
 | 20 | `s87_corpus_anchored_witness_suite` | Meta A–D (ground): exact pure-`Init` corpus-anchor witness suite | `[]` |
 
 ---
@@ -52,14 +52,14 @@ All `20` theorems in [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtla
 | File | SHA-256 | Role |
 | :--- | :--- | :--- |
 | [`README.md`](README.md) | *(this file)* | Public overview, `N0`/`N1` boundary, exact `20`-theorem index, and quickstart commands |
-| [`REPORT.md`](REPORT.md) | `9c954e6766ea12ae3a41641ea914fa940206894c75fd7a7f7344bc2b59938a57` | Complete synthesis tables across Meta-Convergences A–D, `24`-track provenance manifest, and reproducibility commands |
-| [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtlas.lean) | `fbf5f8f35970923e01f7f31029fc01c8658a0e56aac1f4f19b56728393c918fc` | `20/20` pure-`Init` `Lean 4.36.0` theorems (`19` universal `∀` + `1` ground witness suite; `0` imports, `0` warnings) |
+| [`REPORT.md`](REPORT.md) | `1d53c6f8bf879906cde875d310269687b9b40152a2d29e33c392eda27927ee70` | Complete synthesis tables across Meta-Convergences A–D, `24`-track provenance manifest, and reproducibility commands |
+| [`UniversalHigherOrderAtlas.lean`](UniversalHigherOrderAtlas.lean) | `8ee483512ad7ef3e2969e69a9f9adf1c75db4f206ed755c7349f4f320a0e486b` | `20/20` pure-`Init` `Lean 4.36.0` theorems (`0` imports, `0` warnings, `0` `Quot.sound`) |
 | [`lakefile.toml`](lakefile.toml) | `b2db860e34ba3760f2844b2c4eb78c3fefc9f34d1463ecc9c1b59ff3124adf92` | Lean 4 `lake` package configuration |
 | [`lean-toolchain`](lean-toolchain) | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` | Pinned `leanprover/lean4:v4.36.0` toolchain |
-| [`s87_higher_order_atlas_oracle.py`](s87_higher_order_atlas_oracle.py) | `89bd62da9646ee200ef35e92010ae5c536694c8b88c5b864c0bb0c93268c3d71` | Pure-$\mathbb{Z}/\mathbb{Q}$ reference oracle and canonical certificate builder (`0` floats, `0` bare asserts) |
+| [`s87_higher_order_atlas_oracle.py`](s87_higher_order_atlas_oracle.py) | `c8b0ca54e175d1c982c70a1fd6385d02bd4e5652b0217aa50cda013f7decdcec` | Pure-$\mathbb{Z}/\mathbb{Q}$ reference oracle and canonical certificate builder (`0` floats, `0` bare asserts) |
 | [`verify_s87_higher_order_atlas.py`](verify_s87_higher_order_atlas.py) | `c6bc0f908c636fae28264fe39b4578ce8284f7c7eb02561ce6574ee55a595735` | Zone-B hardened standalone verifier, independent secondary auditor, static + live `Lean 4` kernel checker, and optional `--verify-upstream` auditor |
-| [`s87_higher_order_atlas_certificate.json`](s87_higher_order_atlas_certificate.json) | `735c93b5a7bb4244e15068cd75371cb228fbf560a5837ca05d7e0a1fa30dcec2` | Committed canonical zero-float JSON certificate (`14,972` bytes) |
-| [`test_s87_r5.py`](test_s87_r5.py) | `abbe19461ff36dbbcdf523cae8951ffc0cb13d5f1d2732ef24c8ed48550d4397` | Assertion-free verification, tamper, filesystem, static Lean gate, and live/Lean-less test suite (`9/9 OK`, `0` skips) |
+| [`s87_higher_order_atlas_certificate.json`](s87_higher_order_atlas_certificate.json) | `a7b7a4e01e2d2fcc170878de1860467b84a5f2cf453eae60c7f890288b47f1b5` | Committed canonical zero-float JSON certificate (`14,956` bytes) |
+| [`test_s87_r5.py`](test_s87_r5.py) | `74a8a12e9e6b857307bd0c740209c691157c06241dd5d0e2b53ed17203afa923` | Assertion-free verification, tamper, filesystem, static Lean gate, and live/Lean-less test suite (`9/9 OK`, `0` skips) |
 
 ---
 

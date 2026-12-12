@@ -31,7 +31,7 @@ ORACLE_CLASS = "exact"
 NOVELTY_TIER = "N1"
 LEAN_TOOLCHAIN = "leanprover/lean4:v4.36.0"
 LEAN_FILE_NAME = "Wave6ConvergenceOperators.lean"
-EXPECTED_LEAN_SHA256 = "ac3c812972562a68a5d14b635e265d7d79d66ceac14bd3a0d0ef1898b648a940"
+EXPECTED_LEAN_SHA256 = "85ab4ec041afbb7677fee1c2354f938e602475210bcc7e829af252f3254d54c1"
 
 EXPECTED_LEAN_THEOREMS: tuple[str, ...] = (
     "S94Wave6Convergence.hadamard_smearing_diagonal_flat_universal",
@@ -130,7 +130,12 @@ WAVE6_SNAPSHOT_PINS: tuple[dict[str, Any], ...] = (
     },
 )
 
-# 10 frozen upstream expedition certificate pins
+# 10 frozen upstream expedition certificate pins:
+# - 1/10 exists in-repo under Foundation-0/math0/studies/ (S76)
+# - 2/10 are cross-repo pins in Foundation-0/aletheia (S31, S80)
+# - 7/10 are external archive pins (S50, S59, S70, S73, S78, S79, S86)
+# Full `--verify-pins --expedition-root <dir> --wave6-root <dir>` requires external
+# directories containing all pinned files and fails closed when absent.
 UPSTREAM_CERT_PINS: tuple[dict[str, Any], ...] = (
     {
         "track_id": "S31",
@@ -164,7 +169,7 @@ UPSTREAM_CERT_PINS: tuple[dict[str, Any], ...] = (
     },
     {
         "track_id": "S76",
-        "relative_ref": "track-s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json",
+        "relative_ref": "s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json",
         "bytes": 7006,
         "sha256": "d30805fcb876de096d9b387a8274ecd8063b7906f4feb36124b38a05aefadc95",
     },

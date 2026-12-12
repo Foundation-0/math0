@@ -55,12 +55,18 @@ def _resign(env: dict) -> dict:
     }
 
 
-def _lean_available() -> bool:
+def _resolve_usable_lean() -> tuple[str | None, bool]:
     try:
-        verifier.resolve_lean_binary()
-        return True
+        lean_bin = verifier.resolve_lean_binary()
     except ValueError:
-        return False
+        return None, False
+    probe = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, timeout=15, check=False)
+    return lean_bin, probe.returncode == 0
+
+
+def _lean_available() -> bool:
+    _, usable = _resolve_usable_lean()
+    return usable
 
 
 class TestS94Wave6ConvergenceR5(unittest.TestCase):
@@ -829,12 +835,19 @@ class TestS94Wave6ConvergenceR5(unittest.TestCase):
             self.assertTrue(any(f.startswith(code) for f in r["findings"]), msg=f"{snippet!r} -> {r}")
 
         lean_file = TRACK_DIR / oracle.LEAN_FILE_NAME
-        if _lean_available():
+        lean_bin, lean_usable = _resolve_usable_lean()
+        if os.environ.get("ALETHEIA_REQUIRE_LEAN") == "1":
+            self.assertTrue(lean_usable, "ALETHEIA_REQUIRE_LEAN=1 requires usable live lean binary")
+        if lean_usable:
             live = verifier.verify_lean_proof(lean_file, enforce_sha256=True)
             self.assertTrue(live["static_clean"])
             self.assertEqual(live["theorems_verified"], 18)
-            self.assertEqual(live["zero_axiom_theorems"], 4)
+            self.assertEqual(live["zero_axiom_theorems"], 1)
             self.assertEqual(live["axioms_used"], ["propext"])
+        elif lean_bin is not None:
+            # Unusable shim on PATH (e.g. elan shim with unwritable HOME=/nonexistent): must fail closed
+            with self.assertRaisesRegex(ValueError, "LEAN_COMPILE_FAILED"):
+                verifier.verify_lean_proof(lean_file, enforce_sha256=True)
         else:
             with self.assertRaisesRegex(ValueError, "LEAN_BINARY_UNAVAILABLE"):
                 verifier.verify_lean_proof(lean_file, enforce_sha256=True)

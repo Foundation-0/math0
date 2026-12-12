@@ -6,11 +6,15 @@ zero bare asserts, zero external dependencies, Zone-B fail-closed boundaries).
 Attacks the 3 open Heroes of Sokoban Part III Frontier rooms (`III-14`, `III-20`,
 `III-21`) with:
   1. Exact rational action-class cost-partitioned multi-quotient Farkas LP solver
-     (`primal == dual` exact in Q, globally 1-step consistent `h(s) - h(s') <= 1`),
+     (`primal == dual` exact in Q on the constructed quotient graphs; note that 11/14
+     room quotients are chains whose lengths come from `eval_iii*_coupled`, so concrete
+     board lower-bound soundness is conditional on those heuristic components being
+     sound 1-step-consistent quotient homomorphisms, not certified by the LP alone),
   2. Exact non-separable multi-entity Farkas deadlock-infeasibility cut-set certifier
-     (finite 1-entity projections vs exact coupled infinity / strict coupling gap),
+     (finite 1-entity projections vs exact coupled closed cut-set disjoint from winning states),
   3. Standalone Part III concrete engine verified on all 3 catalog reference routes
-     (`48`, `84`, `316` keys) and off-route random transitions (`0` Bellman violations),
+     (`48`, `84`, `316` keys) plus deterministic off-route random-walk samples
+     (`16` walks x `16` steps: `296` / `284` / `571` sampled edges, `0` Bellman violations),
   4. Explicit Law-2b falsification controls (naive unpartitioned sum `must_fail`
      control + residual gap diagnostics below global search floors).
 """
@@ -18,6 +22,7 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
+import errno
 from fractions import Fraction
 import hashlib
 import heapq
@@ -252,6 +257,16 @@ def canonical_sha256(obj: Any) -> str:
     return hashlib.sha256(canonical_json_bytes(obj)).hexdigest()
 
 
+def _safe_is_symlink(path: Path) -> bool:
+    """Return True if path is a symlink; map ENOENT/ENOTDIR/ENAMETOOLONG to False across Py 3.11-3.14."""
+    try:
+        return path.is_symlink()
+    except OSError as exc:
+        if exc.errno in (errno.ENOENT, errno.ENOTDIR, errno.ENAMETOOLONG):
+            return False
+        raise
+
+
 def require_no_symlink_path(path: Path) -> None:
     if type(path) is not _EXACT_PATH_TYPE:
         raise AletheiaError("INVALID_PATH_TYPE", "path must be exact pathlib.Path")
@@ -259,7 +274,7 @@ def require_no_symlink_path(path: Path) -> None:
     if "\x00" in raw_s:
         raise AletheiaError("INVALID_PATH_NUL", "NUL byte forbidden in path")
     try:
-        if path.is_symlink():
+        if _safe_is_symlink(path):
             raise AletheiaError("SYMLINK_FORBIDDEN", "symlink target path forbidden")
         cur = Path("/") if path.is_absolute() else Path.cwd()
         ancestors: List[Path] = list(cur.parents) + [cur]
@@ -267,7 +282,7 @@ def require_no_symlink_path(path: Path) -> None:
             if part not in ("", "/"):
                 cur = cur / part
                 ancestors.append(cur)
-        if any(p.is_symlink() for p in ancestors):
+        if any(_safe_is_symlink(p) for p in ancestors):
             raise AletheiaError("SYMLINK_ANCESTOR_FORBIDDEN", "symlink ancestor forbidden")
     except OSError as exc:
         raise AletheiaError("PATH_OS_ERROR", f"path access error: {type(exc).__name__}") from exc
@@ -1082,7 +1097,12 @@ def _max_match_9(adj: List[List[int]]) -> int:
 
 
 def eval_iii14_coupled(ps: Part3Oracle) -> Tuple[int, Dict[str, int]]:
-    """Globally 1-step-consistent coupled Farkas potential on `III-14` (`h0 = 24`)."""
+    """Coupled multi-entity heuristic potential on `III-14` (`h0 = 24`).
+
+    Empirically 1-step-consistent on sampled transitions (reference route + seeded random walks);
+    global concrete lower-bound soundness is conditional on each component (`w2c`, `a_sw`,
+    `bard_druid_move`) being a sound quotient homomorphism of `Part3Oracle` transitions.
+    """
     if type(ps) is not Part3Oracle:
         raise AletheiaError("INVALID_ORACLE_STATE", "ps must be Part3Oracle")
     if ps.check_win():
@@ -1195,7 +1215,12 @@ def _h_dir_pts(cand_pts: Sequence[Tuple[int, int]], goals: Sequence[Tuple[int, i
 
 
 def eval_iii20_coupled(ps: Part3Oracle) -> Tuple[int, Dict[str, int]]:
-    """Globally 1-step-consistent coupled Farkas potential on `III-20` (`h0 = 9`)."""
+    """Coupled multi-entity heuristic potential on `III-20` (`h0 = 9`).
+
+    Empirically 1-step-consistent on sampled transitions (reference route + seeded random walks);
+    global concrete lower-bound soundness is conditional on each component (`cut_l`, `cut_r`,
+    `a_sw`, `occ_frontier`) being a sound quotient homomorphism of `Part3Oracle` transitions.
+    """
     if type(ps) is not Part3Oracle:
         raise AletheiaError("INVALID_ORACLE_STATE", "ps must be Part3Oracle")
     if ps.check_win():
@@ -1245,7 +1270,12 @@ def eval_iii20_coupled(ps: Part3Oracle) -> Tuple[int, Dict[str, int]]:
 
 
 def eval_iii21_coupled(ps: Part3Oracle) -> Tuple[int, Dict[str, int]]:
-    """Globally 1-step-consistent coupled Farkas potential on `III-21` (`h0 = 30`)."""
+    """Coupled multi-entity heuristic potential on `III-21` (`h0 = 30`).
+
+    Empirically 1-step-consistent on sampled transitions (reference route + seeded random walks);
+    global concrete lower-bound soundness is conditional on each component (`cut_*`, `a_sw`,
+    `pre_maze`, `wiz_post`) being a sound quotient homomorphism of `Part3Oracle` transitions.
+    """
     if type(ps) is not Part3Oracle:
         raise AletheiaError("INVALID_ORACLE_STATE", "ps must be Part3Oracle")
     if ps.check_win():
@@ -1459,7 +1489,12 @@ def _build_iii21_concrete_maze_quotient(ps: Part3Oracle, cut_bg: int) -> Quotien
 
 
 def build_iii14_farkas_certificate() -> Dict[str, Any]:
-    """Build board-derived coupled action-class Farkas LP certificate for `III-14` (`primal == dual == 24`)."""
+    """Build action-class Farkas LP certificate for `III-14` (`primal == dual == 24`).
+
+    Note: All 3 quotients (`q_supply`, `q_switch`, `q_move`) are chain abstractions whose lengths
+    are taken from `eval_iii14_coupled(ps0)`. Thus `primal == dual == 24` holds by construction on
+    these chains; board-level lower-bound soundness rests on `eval_iii14_coupled`, not on the LP.
+    """
     ps0 = Part3Oracle(FRONTIER_CATALOG["III-14"]["grid"])
     _, comp = eval_iii14_coupled(ps0)
     actions = ("D_W2C", "A_SW", "MOVE_BD")
@@ -1494,7 +1529,12 @@ def require_pairwise_disjoint(sets: Sequence[Any]) -> None:
 
 
 def build_iii20_farkas_certificate() -> Dict[str, Any]:
-    """Build board-derived coupled action-class Farkas LP certificate for `III-20` (`primal == dual == 9`)."""
+    """Build action-class Farkas LP certificate for `III-20` (`primal == dual == 9`).
+
+    Note: `q_a` is a 6-state cyclic switch automaton while `q_l`, `q_r`, and `q_m` are chain
+    abstractions whose lengths come from `eval_iii20_coupled(ps0)`; board-level lower-bound
+    soundness rests on `eval_iii20_coupled`, not on the chain LPs.
+    """
     ps0 = Part3Oracle(FRONTIER_CATALOG["III-20"]["grid"])
     _, comp = eval_iii20_coupled(ps0)
     heroes, active = _require_active_slot(ps0)
@@ -1524,8 +1564,12 @@ def build_iii20_farkas_certificate() -> Dict[str, Any]:
 
 
 def build_iii21_farkas_certificate() -> Dict[str, Any]:
-    """Build board-derived coupled action-class Farkas LP certificate for `III-21` (`primal == dual == 30`),
-    including the full-board `23x13` pre-release Druid maze quotient and `7`-state cyclic switch automaton.
+    """Build action-class Farkas LP certificate for `III-21` (`primal == dual == 30`).
+
+    Includes the full-board `23x13` concrete `569`-vertex / `1,709`-edge pre-release Druid maze
+    quotient and `7`-state cyclic switch automaton; the remaining 5 components (`q_dru`, `q_bard`,
+    `q_bg`, `q_wiz`, `q_post`) are chain abstractions from `eval_iii21_coupled(ps0)`, so overall
+    board-level soundness rests on `eval_iii21_coupled`, not on the chain LPs alone.
     """
     ps0 = Part3Oracle(FRONTIER_CATALOG["III-21"]["grid"])
     _, comp = eval_iii21_coupled(ps0)
@@ -1698,6 +1742,10 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
         "#######",
     )
     n20, s20, g20, e20 = _build_concrete_subproblem_graph(iii20_no_priest_grid)
+    if g20:
+        raise AletheiaError("DEADLOCK_SLICE_SOLVABLE", "III-20 no-priest slice unexpectedly reached win")
+    # Append explicit unreachable winning-state target vertex `n20` outside the closed reachable set `[0..n20-1]`
+    n20_aug, g20_aug = n20 + 1, [n20]
     iii20_1ent_grid = (
         "#######",
         "#.....#",
@@ -1708,9 +1756,9 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
     n20_1, s20_1, g20_1, e20_1 = _build_concrete_subproblem_graph(iii20_1ent_grid)
     dl_iii20 = certify_farkas_deadlock(
         witness_id="III-20_goblin_ring_no_priest_deadlock",
-        num_vertices=n20,
+        num_vertices=n20_aug,
         start=s20,
-        goals=g20,
+        goals=g20_aug,
         edges=e20,
         one_entity_projections=[{
             "name": "fighter_goblin_blind_1entity",
@@ -1740,6 +1788,9 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
         "#########",
     )
     n21, s21, g21, e21 = _build_concrete_subproblem_graph(iii21_alcove_grid)
+    if g21:
+        raise AletheiaError("DEADLOCK_SLICE_SOLVABLE", "III-21 alcove slice unexpectedly reached win")
+    n21_aug, g21_aug = n21 + 1, [n21]
     iii21_1ent_grid = (
         "#########",
         "#.......#",
@@ -1750,9 +1801,9 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
     n21_1, s21_1, g21_1, e21_1 = _build_concrete_subproblem_graph(iii21_1ent_grid)
     dl_iii21 = certify_farkas_deadlock(
         witness_id="III-21_wizard_sealed_alcove_deadlock",
-        num_vertices=n21,
+        num_vertices=n21_aug,
         start=s21,
-        goals=g21,
+        goals=g21_aug,
         edges=e21,
         one_entity_projections=[{
             "name": "wizard_wall_blind_1entity",
@@ -1765,7 +1816,7 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
 
     # 3. III-14 Coupled 2-Crate Bard 5x5 Rigid-Aura Blow-Off Deadlock (exact 7x7 chamber slice without Druid):
     #    Each 1-crate projection reaches its switch & opens G in exactly 8 steps, yet the coupled 2-crate state
-    #    is 100% Farkas-infeasible (43-state closed cut-set disjoint from goals)!
+    #    is 100% Farkas-infeasible (43-state closed cut-set disjoint from the unreachable win target vertex)!
     iii14_rigid_2crate_grid = (
         "#######",
         "#.#####",
@@ -1776,6 +1827,9 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
         "#######",
     )
     n14, s14, g14, e14 = _build_concrete_subproblem_graph(iii14_rigid_2crate_grid)
+    if g14:
+        raise AletheiaError("DEADLOCK_SLICE_SOLVABLE", "III-14 rigid 2-crate slice unexpectedly reached win")
+    n14_aug, g14_aug = n14 + 1, [n14]
     iii14_1c_a_grid = (
         "#######",
         "#.#####",
@@ -1798,9 +1852,9 @@ def build_deadlock_and_coupling_witnesses() -> Dict[str, Any]:
     n14_b, s14_b, g14_b, e14_b = _build_concrete_subproblem_graph(iii14_1c_b_grid)
     dl_iii14 = certify_farkas_deadlock(
         witness_id="III-14_bard_5x5_rigid_2crate_blowoff_deadlock",
-        num_vertices=n14,
+        num_vertices=n14_aug,
         start=s14,
-        goals=g14,
+        goals=g14_aug,
         edges=e14,
         one_entity_projections=[
             {
@@ -1841,8 +1895,10 @@ def verify_concrete_room_bound(
     walk_len: int = 16,
     seed: int = 20261122,
 ) -> Dict[str, Any]:
-    """Verify exact route replay, admissibility (`h(s) <= remaining`), and 1-step Bellman
-    consistency (`h(s) - h(s') <= 1`) across the entire catalog route and off-route random walks.
+    """Sample-check route replay, admissibility (`h(s) <= remaining`), and 1-step Bellman
+    consistency (`h(s) - h(s') <= 1`) across the catalog route plus `random_walks x walk_len`
+    seeded off-route transitions. Note: this is a deterministic empirical sample check, not an
+    exhaustive proof over the full reachable concrete state space.
     """
     if type(room_id) is not str or room_id not in FRONTIER_CATALOG:
         raise AletheiaError("UNKNOWN_ROOM", "room_id must be in FRONTIER_CATALOG")

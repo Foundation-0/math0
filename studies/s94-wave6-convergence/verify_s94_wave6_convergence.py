@@ -10,6 +10,14 @@ Supports:
   --verify-pins             Verify all 10 upstream certs (--expedition-root) and/or 12 Wave-6
                             snapshots (--wave6-root) strictly read-only on disk
 
+Architecture note on oracle independence:
+  - Surface SEC (`secondary_audit_payload`) and Surface FR0 (`verify_certificate_dict(..., full_replay=False)`)
+    run `audit_payload_semantics()`, which independently re-derives every mathematical invariant
+    (Hadamard smearing, Householder reflection/DPI, 3-tier roofline formulas, Brier decomposition,
+    and 5-gate ablations) directly from the parsed JSON inputs without calling `build_certificate_envelope()`.
+  - Surface FR1 (`--check`, `full_replay=True`) runs `audit_payload_semantics()` first and then
+    additionally checks exact equality against `build_certificate_envelope()` imported from the oracle.
+
 Zero floats, zero bare asserts, zero external dependencies, zero RNG.
 """
 from __future__ import annotations
@@ -35,6 +43,9 @@ _SCRIPT_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPT_DIR not in sys.path:
     sys.path.insert(0, _SCRIPT_DIR)
 
+# Note: `build_certificate_envelope` is invoked only in `--standalone`, `--write`, and `full_replay=True`
+# (FR1). All semantic checks in `audit_payload_semantics()` / `secondary_audit_payload()` / `full_replay=False`
+# (FR0) operate directly on the parsed certificate JSON without calling the oracle generator.
 from s94_wave6_convergence_oracle import (
     EXPECTED_LEAN_SHA256,
     EXPECTED_LEAN_THEOREMS,

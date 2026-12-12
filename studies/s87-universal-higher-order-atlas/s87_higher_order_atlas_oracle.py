@@ -27,7 +27,7 @@ MAX_JSON_DEPTH = 48
 MAX_INT_BITS = 2048
 
 LEAN_FILE_NAME = "UniversalHigherOrderAtlas.lean"
-LEAN_FILE_SHA256 = "fbf5f8f35970923e01f7f31029fc01c8658a0e56aac1f4f19b56728393c918fc"
+LEAN_FILE_SHA256 = "8ee483512ad7ef3e2969e69a9f9adf1c75db4f206ed755c7349f4f320a0e486b"
 LEAN_THEOREMS: tuple[str, ...] = (
     "S87UniversalHigherOrderAtlas.competing_potential_threshold_sign_flip",
     "S87UniversalHigherOrderAtlas.sylvester_quadform_three_regimes",
@@ -51,7 +51,11 @@ LEAN_THEOREMS: tuple[str, ...] = (
     "S87UniversalHigherOrderAtlas.s87_corpus_anchored_witness_suite",
 )
 
-# 24 frozen upstream certificates anchored by relative expedition path & SHA-256
+# 24 frozen upstream certificates hash-pinned by track & SHA-256:
+# - 10/24 exist in-repo under Foundation-0/math0/studies/ (S22c, S28, S33, S40, S41, S43, S75, S76, S81, S82)
+# - 7/24 are cross-repo pins in Foundation-0/aletheia (S31, S34, S38, S44, S77, S80, S83)
+# - 7/24 are external archive pins (S42, S50, S54, S59, S71, S73, S73b)
+# Full `--verify-upstream <dir>` requires a parent directory containing all 24 sibling tracks.
 UPSTREAM_CERT_MANIFEST: tuple[tuple[str, str, str], ...] = (
     (
         "S22c",
@@ -140,12 +144,12 @@ UPSTREAM_CERT_MANIFEST: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "S75",
-        "track-s75-vp-vnp-formal-audit/s75_vp_vnp_certificate.json",
+        "s75-vp-vnp-mechanism-tomography/s75_vp_vnp_certificate.json",
         "7e383c1cfe04937277be7f8f4ff4305984d51ecd81858eebdd67e45238823224",
     ),
     (
         "S76",
-        "track-s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json",
+        "s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json",
         "d30805fcb876de096d9b387a8274ecd8063b7906f4feb36124b38a05aefadc95",
     ),
     (
@@ -160,12 +164,12 @@ UPSTREAM_CERT_MANIFEST: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "S81",
-        "track-s81-motifbench-esmfold-grafting-duality/s81_motifbench_certificate.json",
+        "s81-motifbench-esmfold-grafting-duality/s81_motifbench_certificate.json",
         "bc3b9222c47b2ab93c4b5256501d87f8b6483186766e03dba6f1501670936fe0",
     ),
     (
         "S82",
-        "track-s82-vpvnp-cross-field-propagation/s82_vpvnp_propagation_certificate.json",
+        "s82-vpvnp-cross-field-propagation/s82_vpvnp_propagation_certificate.json",
         "10c1203cd9c9f80d4082f4cdbbd09f60624aa1d4fd6b49c70ec5d622f0d2f76b",
     ),
     (
@@ -475,6 +479,9 @@ def build_pillar1_competing_potential() -> dict[str, Any]:
     s71_quartic = eval_s71_quartic_barrier_flip(11, 12, a=10, b=60, c=1)
     # Universal linearized threshold model companion (Thm 1)
     linear_model = competing_potential_flip(Fraction(1, 1), Fraction(12, 1), Fraction(11, 1), Fraction(13, 1))
+    # Note: ww8_ratio, rd8_ratio, and the S59/S73/S73b/S31/S42/S50/S77/S80/S83 anchors below are
+    # hardcoded frozen rational citations from the pinned upstream tracks (10/24 present in-repo;
+    # 14/24 external/cross-repo), not dynamically parsed from absent files.
     ww8_ratio = Fraction(1024543903, 60363413)
     rd8_ratio = Fraction(61542544, 22957355)
 

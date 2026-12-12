@@ -2,14 +2,14 @@
 
 - **Track ID:** `S87` (`aletheia.track_s87.universal_higher_order_atlas.v1`)
 - **Methodology:** Aletheia Method v2.0.0 + Law 1b (Exact Pure-$\mathbb{Z}/\mathbb{Q}$ + Live Pure-`Init` Lean `4.36.0` + Law 5 Non-Commutativity Obstructions)
-- **Novelty Classification (Law 4 Honesty):** **`N1`** — Exact pure-$\mathbb{Z}/\mathbb{Q}$ and kernel-checked `Lean 4.36.0` higher-order synthesis unifying 24 frozen expedition certificates (`S22c–S83`) under four structural laws with explicit non-commutativity boundaries. All classical mathematical theorems (`N0`) are explicitly attributed; **`0` `N2` claims**.
+- **Novelty Classification (Law 4 Honesty):** **`N1`** — Exact pure-$\mathbb{Z}/\mathbb{Q}$ and kernel-checked `Lean 4.36.0` higher-order synthesis hash-pinning `24` upstream expedition certificates (`S22c–S83`; `10/24` present and re-verified in-repo at this head, `14/24` external/cross-repo pins) under four structural laws with explicit non-commutativity boundaries. All classical mathematical theorems (`N0`) are explicitly attributed; **`0` `N2` claims**.
 - **Canonical Certificate (`s87_higher_order_atlas_certificate.json`):**
-  - `payload_sha256`: `6aace3653ddf56d065457d236d690df8796448c69246f7168560944988e29ca0`
-  - `certificate_sha256`: `009244ec641d494b0282d527b2912a745a2d16d17d58006af650ad4447c26c36`
-  - File SHA-256 (LF-terminated canonical JSON, `0o600`): `735c93b5a7bb4244e15068cd75371cb228fbf560a5837ca05d7e0a1fa30dcec2`
+  - `payload_sha256`: `e1e82e7f9238d004b409dcc76920a8fad7ef1b63c802d5b2ce777e2f2fc573d3`
+  - `certificate_sha256`: `3f9839fb227a430a532ac22739caea852781733df249b927e38080a5afd88719`
+  - File SHA-256 (LF-terminated canonical JSON, `14,956` B; committed `0o644`, `--write` emits `0o600`): `a7b7a4e01e2d2fcc170878de1860467b84a5f2cf453eae60c7f890288b47f1b5`
 - **Lean 4.36.0 Companion (`UniversalHigherOrderAtlas.lean`):**
-  - SHA-256: `fbf5f8f35970923e01f7f31029fc01c8658a0e56aac1f4f19b56728393c918fc`
-  - **`20/20` pure-`Init` theorems** (`19` universally quantified `∀` theorems + `1` exact ground corpus-anchor witness suite `Thm 20`; `4` with `[]` zero axioms, `16` with `[propext]` only; `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`, `0` warnings; `lake build` clean `RC=0`).
+  - SHA-256: `8ee483512ad7ef3e2969e69a9f9adf1c75db4f206ed755c7349f4f320a0e486b`
+  - **`20/20` pure-`Init` theorems** (`19` universally quantified `∀` / existential-independence theorems + `1` exact ground corpus-anchor witness suite `Thm 20`; `1` with `[]` zero axioms, `19` with `[propext]` only; `0` `Quot.sound`, `0` `Classical.choice`, `0` `sorryAx`, `0` warnings; `lake build` and `leanchecker --fresh` clean `RC=0`).
 
 ---
 
@@ -29,7 +29,7 @@ Before claiming higher-order unity across 24 independent expedition tracks spann
 
 ## 1. Meta-Convergence A (3rd → 4th Order): Universal Competing-Potential Signature-Flip Law
 
-Across hardware microarchitecture (`S71`), lattice quantization (`S59`, `S73`, `S73b`), relativistic energy conditions (`S28`), dynamical stability (`S33`), catastrophe geometry (`S34`), and metric curvature (`S75`, `S81`), opposing linear or quadratic terms produce sharp exact-rational **signature flips** across a critical threshold $r^*$ or discriminant $\det G = 0$:
+Across hardware microarchitecture (`S71`), lattice quantization (`S59`, `S73`, `S73b`), relativistic energy conditions (`S28`), dynamical stability (`S33`), catastrophe geometry (`S34`), and metric curvature (`S75`, `S81`), opposing linear or quadratic terms produce sharp exact-rational **signature flips** across a critical threshold $r^*$ or discriminant $\det G = 0$. *(Provenance note: numerical anchor constants such as `ww8_ratio`, `rd8_ratio`, and the S59/S73/S73b/S31/S42/S50/S77/S80/S83 metrics in `s87_higher_order_atlas_oracle.py` are hardcoded frozen rational citations from the pinned upstream tracks — `10/24` certificates are present in-repo and `14/24` are external/cross-repo pins, as itemized in §6 — not dynamically parsed from absent files.)*
 
 | Domain / Track | Exact-$\mathbb{Z}/\mathbb{Q}$ Quantity | Below / Before Threshold | Above / After Threshold | Law-5 Classification |
 | :--- | :--- | :--- | :--- | :--- |
@@ -83,12 +83,13 @@ Closing any two walls still leaves the third wall active: `(Carry, Shear, Offloa
 Composing five independently verified epistemic gates from the expedition corpus forms a strictly contractive, zero-contagion, non-Goodhart closed-loop discovery operator `evaluate_ceer_five_gate_step`:
 
 1. **Gate 1 (`S76` Loop-Schur Contraction, `Thm 16`):** Spectral radius $\rho = 1/4 < 1$ ($\det G_{\mathrm{loop}} = 599/360 > 0$, GD cliff $\eta < 8/9$), driving error geometrically to $e_4 = (1/4)^4 = 1/256$.
-2. **Gate 2 (`S83` Law-3 Firewall, `Thm 17`):** Cuts direct contaminated flux `4 -> 0` with `0` interior leakage while retaining `21/28 = 3/4` (`75%`) clean pathways and `35/56 = 5/8` (`62.5%`) clean triangles on $K_8 \to K_7$.
-3. **Gate 3 (`S80` Anti-Goodhart Ratchet, `Thm 18`):** Blocks unguarded `songe` FWER inflation (`39/400 = 9.75%` per night $\to 1 - (361/400)^{20} = 0.8715$ = `87.15%` over 20 nights), preserving `5` clean outside accepts and `0` Goodhart accepts.
+2. **Gate 2 (`S83` Law-3 Quarantine Core Retention, `Thm 17`):** Cuts direct contaminated flux `4 -> 0` in the Python gate predicate (`evaluate_ceer_five_gate_step`), while `Thm 17` certifies the exact $K_N \to K_{N-1}$ quarantine edge partition (`N(N-1) = (N-1)(N-2) + 2(N-1)`), $\ge 50\%$ clean-edge retention for $N \ge 4$ (`21/28 = 3/4` on $K_8 \to K_7$), and positive clean triangle core (`35/56 = 5/8` on $K_8 \to K_7$).
+3. **Gate 3 (`S80` Anti-Goodhart Ratchet vs. FWER Growth, `Thm 18`):** `Thm 18` proves unguarded survival `((b-a)/b)^(n+1)` is strictly `< 1` and strictly decreasing at every step `n -> n + 1`, matching the Python `songe` FWER calculation (`39/400 = 9.75%` per night $\to 1 - (361/400)^{20} = 0.8715$ over 20 nights).
 4. **Gate 4 (`S82` `T-13..T-15` Dual-Kernel Gate):** Kills `6/6` negative controls (`0` semantic-drift leaks).
 5. **Gate 5 (`S54` `CS-21` Boundary-Cost Gate):** Blocks `600/401` offload mirages and accepts `102/401` genuine uncomputation.
 
-### Borromean 5-Way Necessity Proof (`Thm 19` + 5 Single-Gate Ablations)
+### Borromean 5-Way Ablation Matrix (`Thm 19` + `s87_higher_order_atlas_oracle.py`)
+`Thm 19` (`ceer_five_gate_borromean_necessity_universal`) formalizes the domain-parameterized 5-gate acceptance predicate `ceerStepPass` over `(rhoNum, rhoDen, fwLeak, goodhartDrift, dkLeaks, netCostNum, netCostDen)` together with the certified fixed point PASS and all 5 single-gate parameter ablation rejections in Lean, while the full multi-step rational error trajectory and 20-night FWER arithmetic are computed in `s87_higher_order_atlas_oracle.py`:
 | Configuration | $\rho$ | Firewall Leak | Goodhart Drift | Dual-Kernel Leaks | Net Cost Ratio | Verdict | Failure Mode Exposed |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Certified 5-Gate Fixed Point** | `1/4` | `0` | `0` | `0` | `102/401` | **PASS** | $e_4 = 1/256$, `0` contagion, `0` drift |
@@ -102,7 +103,7 @@ Composing five independently verified epistemic gates from the expedition corpus
 
 ## 5. Lean `4.36.0` Pure-`Init` Formalization (`UniversalHigherOrderAtlas.lean`, 20 Theorems)
 
-All `20/20` theorems (`19` universal `∀` theorems + `1` exact ground corpus-anchor suite `Thm 20`) compile with `lean UniversalHigherOrderAtlas.lean` (`RC=0`, `stderr=""`, `0` warnings) AND clean `lake build` (`RC=0`) with **zero external imports**, **zero `Quot.sound`**, **zero `Classical.choice`**, and **zero `sorryAx`**:
+All `20/20` theorems (`19` universally quantified / existential-independence theorems + `1` exact ground corpus-anchor suite `Thm 20`) compile with `lean UniversalHigherOrderAtlas.lean` (`RC=0`, `stderr=""`, `0` warnings), clean `lake build` (`RC=0`), and `lake env leanchecker --fresh UniversalHigherOrderAtlas` (`RC=0`) with **zero external imports**, **zero `Quot.sound`**, **zero `Classical.choice`**, and **zero `sorryAx`** (`1` `[]` + `19` `[propext]`):
 
 | # | Theorem (`S87UniversalHigherOrderAtlas.*`) | Meta-Convergence | Axioms Reported by Kernel |
 | :---: | :--- | :---: | :--- |
@@ -110,69 +111,69 @@ All `20/20` theorems (`19` universal `∀` theorems + `1` exact ground corpus-an
 | 2 | `sylvester_quadform_three_regimes` | A | `[propext]` |
 | 3 | `sylvester_regime_separation_witness` | A (Law-5 3-Regime) | `[propext]` |
 | 4 | `lowbit_stratification_amplification_universal` | A | `[propext]` |
-| 5 | `rosen_cusp_cardinality_obstruction_universal` | A | `[propext]` |
-| 6 | `ambient_lift_orthogonality_escape_universal` | B | `[propext]` |
+| 5 | `rosen_cusp_cardinality_obstruction_universal` | A (1 root vs 3 distinct roots) | `[propext]` |
+| 6 | `ambient_lift_orthogonality_escape_universal` | B (4D iff + nonzero `‖u+g‖²=15`) | `[propext]` |
 | 7 | `single_proxy_iso_norm_blindness_universal` | B | `[propext]` |
-| 8 | `zero_dw_rank1_state_transport_phase_flip_universal` | B | `[propext]` |
+| 8 | `zero_dw_rank1_state_transport_phase_flip_universal` | B (2D `v·q=0` orthogonal probe) | `[propext]` |
 | 9 | `multisegment_holonomy_and_cutoff_sign_flip_universal` | B | `[propext]` |
 | 10 | `dual_oracle_ppv_strict_dominance_universal` | B | `[propext]` |
-| 11 | `wall1_f2_carry_fracture_universal` | C | **`[]` (zero axioms)** |
-| 12 | `wall2_real_shear_non_orthogonality_universal` | C | `[propext]` |
+| 11 | `wall1_f2_carry_fracture_universal` | C (exact `bitsVal` adder + iff) | `[propext]` |
+| 12 | `wall2_real_shear_non_orthogonality_universal` | C (`det=1`, `tr>2`, `p_t(1)=-t²<0`) | `[propext]` |
 | 13 | `wall2_rational_orthogonal_hadamard_isometry_universal` | C | `[propext]` |
 | 14 | `wall3_cs21_classical_offload_mirage_universal` | C | `[propext]` |
-| 15 | `three_wall_mutual_independence_universal` | C (Law-5) | **`[]` (zero axioms)** |
+| 15 | `three_wall_mutual_independence_universal` | C (concrete `(1,0,0)..(0,0,0)` witnesses) | `[propext]` |
 | 16 | `ceer_loop_schur_strict_contraction_universal` | D | `[propext]` |
-| 17 | `ceer_law3_firewall_zero_contagion_universal` | D | `[propext]` |
-| 18 | `ceer_anti_goodhart_ratchet_vs_fwer_universal` | D | `[propext]` |
-| 19 | `ceer_five_gate_borromean_necessity_universal` | D (Borromean) | **`[]` (zero axioms)** |
+| 17 | `ceer_law3_firewall_zero_contagion_universal` | D ($K_N \to K_{N-1}$ partition/retention) | `[propext]` |
+| 18 | `ceer_anti_goodhart_ratchet_vs_fwer_universal` | D (strict monotone FWER growth) | `[propext]` |
+| 19 | `ceer_five_gate_borromean_necessity_universal` | D (`ceerStepPass` iff + 5 ablations) | `[propext]` |
 | 20 | `s87_corpus_anchored_witness_suite` | A–D Ground Anchors | **`[]` (zero axioms)** |
 
 ---
 
 ## 6. Pinned 24-Track Upstream Corpus Provenance Manifest (`S22c–S83`)
 
-All 24 frozen upstream certificates are verified byte-for-byte via `verify_s87_higher_order_atlas.py --verify-upstream .. --json`:
+**In-repo vs. external pin availability:** `24` upstream certificates are SHA-256 hash-pinned below. At this `Foundation-0/math0` head, **`10/24`** certificates exist directly under `studies/` and are re-verified byte-for-byte in CI (`S22c, S28, S33, S40, S41, S43, S75, S76, S81, S82`); the remaining **`14/24`** are cross-repo (`Foundation-0/aletheia`) or external archive pins. Running `verify_s87_higher_order_atlas.py --verify-upstream <parent-dir>` requires a parent directory holding all 24 sibling tracks and fails closed (`RC=2`) when external tracks are absent.
 
-| Track | Relative Certificate Path | Pinned SHA-256 |
-| :---: | :--- | :--- |
-| `S22c` | `track-s22c-f2x-perfect-polynomials-frontier/f2x_perfect_poly_certificate.json` | `5969b8ca5ca45db4c502eec153040c21b932a75d9dcb344821bbf25e6d8ea7dc` |
-| `S28` | `track-s28-alcubierre-adm-slemma-tomography/alcubierre_adm_certificate.json` | `6d5579f52d176f39d6f160a405873843ff616ca7d1d76c95f1a3d340237bbc9f` |
-| `S31` | `track-s31-aletheia-v22-society-misfolding-tomography/aletheia_v22_misfolding_certificate.json` | `f4f7f8abff0c7eae0d5678016c1041ab34870ef2de57a2f83e4cbb9a529f8a9b` |
-| `S33` | `track-s33-leonardo-codices-exact-operators/leonardo_codices_certificate.json` | `9eec31665b5e4b96e7b486fde40f21813f161924d64c04e7155cf459db587438` |
-| `S34` | `track-s34-mdl-rosen-similarity-obstruction/mdl_rosen_similarity_certificate.json` | `ad03c2fb0977f8fae30849eb18e86b9050d03c4793cbb9e6295891d28b67d242` |
-| `S38` | `track-s38-silq-nested-boundary-calculus/silq_boundary_calculus_certificate.json` | `4d924ecbad830f49298488c46f792d828101e1c66d4cab27e0cb6b09b2cc9a21` |
-| `S40` | `track-s40-mozart-perfect-numbers-bridge/mozart_perfect_bridge_certificate.json` | `3c6b226b43804befdd102a4f02800421087ed851009967bc20b2e72479ce336e` |
-| `S41` | `track-s41-praxis-witness-encryption-tomography/praxis_we_tomography_certificate.json` | `006e0eb496188cf7c603e70ecb388838ab1112ece30481717856dd0cc9f67902` |
-| `S42` | `track-s42-fisher-waterfilling-kintsugi-margins/fisher_kintsugi_memt_certificate.json` | `ba44be55ca16873671b41f7e0cac32cf5c43361a07cff7c4ff7b04fcc917cee7` |
-| `S43` | `track-s43-viscoplastic-tectonics-relu-regions/tectonics_relu_regions_certificate.json` | `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` |
-| `S44` | `track-s44-formal-agent-quantum-hodge-tomography/formal_agent_quantum_hodge_certificate.json` | `214a1824a7d1705b49e01b6ada6a2a737d83fe74b35ab1133b7db20bd32e6015` |
-| `S50` | `track-s50-zero-dw-state-transport-tomography/zero_dw_state_transport_certificate.json` | `1316eede91b66c309c427fec60e36374350d65b6649eba7154de8e4ea4431320` |
-| `S54` | `track-s54-silq-cs21-boundary-compiler/silq_cs21_compiler_certificate.json` | `94b9c34f196afc031e6169032eb42d2fe2ddd120d2dc137bc52c0ee2bebf3850` |
-| `S59` | `track-s59-exact-e8-vs-a16-hadamard-law/e8_vs_a16_hadamard_certificate.json` | `914a84512d7026b23af0672d4b175128534a7d3c8a0fbc9152b28bc38ea8f1ed` |
-| `S71` | `track-s71-proximity-barrier-silicon-unlock/s71_proximity_certificate.json` | `7774fedfd575f48451aae0722cdbaf8015673585786dc43dc8e35402580efe6d` |
-| `S73` | `track-s73-lowbit-and-sharednorm-quad-snake/rtx3080_s73_certificate.json` | `33dfb4153fe974e9ef13120190c14ada6dda63ffbee6caa46047d274f32d36cf` |
-| `S73b` | `track-s73b-heavy-tail-lpt-starvation-lean4/s73b_certificate.json` | `0890bcafa0893913db6cd46f762acf28a61ee31689af86c96da8d48b61a63766` |
-| `S75` | `track-s75-vp-vnp-formal-audit/s75_vp_vnp_certificate.json` | `7e383c1cfe04937277be7f8f4ff4305984d51ecd81858eebdd67e45238823224` |
-| `S76` | `track-s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json` | `d30805fcb876de096d9b387a8274ecd8063b7906f4feb36124b38a05aefadc95` |
-| `S77` | `track-s77-mellin-glu-wsp-quantization-tomography/s77_mellin_wsp_certificate.json` | `d1b9121c435331053b7ab28b915a2062ae7c93b4197d203c63dba42cce5dd74d` |
-| `S80` | `track-s80-rocket-songe-unsloth-optimizations/s80_certificate.json` | `95681a29ca577c4e3040f8ba63f8516b1cbb2bf1ebfdcda06277f21bb2aa2cb7` |
-| `S81` | `track-s81-motifbench-esmfold-grafting-duality/s81_motifbench_certificate.json` | `bc3b9222c47b2ab93c4b5256501d87f8b6483186766e03dba6f1501670936fe0` |
-| `S82` | `track-s82-vpvnp-cross-field-propagation/s82_vpvnp_propagation_certificate.json` | `10c1203cd9c9f80d4082f4cdbbd09f60624aa1d4fd6b49c70ec5d622f0d2f76b` |
-| `S83` | `track-s83-all-to-all-epistemic-mesh/s83_epistemic_mesh_certificate.json` | `74d269c5c1c35665fc835df796e6f94cdbd118ca4ce580a20310c5c969deabdb` |
+| Track | Relative Certificate Path | Location at This Head | Pinned SHA-256 |
+| :---: | :--- | :---: | :--- |
+| `S22c` | `track-s22c-f2x-perfect-polynomials-frontier/f2x_perfect_poly_certificate.json` | in-repo (`math0`) | `5969b8ca5ca45db4c502eec153040c21b932a75d9dcb344821bbf25e6d8ea7dc` |
+| `S28` | `track-s28-alcubierre-adm-slemma-tomography/alcubierre_adm_certificate.json` | in-repo (`math0`) | `6d5579f52d176f39d6f160a405873843ff616ca7d1d76c95f1a3d340237bbc9f` |
+| `S31` | `track-s31-aletheia-v22-society-misfolding-tomography/aletheia_v22_misfolding_certificate.json` | external (`aletheia`) | `f4f7f8abff0c7eae0d5678016c1041ab34870ef2de57a2f83e4cbb9a529f8a9b` |
+| `S33` | `track-s33-leonardo-codices-exact-operators/leonardo_codices_certificate.json` | in-repo (`math0`) | `9eec31665b5e4b96e7b486fde40f21813f161924d64c04e7155cf459db587438` |
+| `S34` | `track-s34-mdl-rosen-similarity-obstruction/mdl_rosen_similarity_certificate.json` | external (`aletheia`) | `ad03c2fb0977f8fae30849eb18e86b9050d03c4793cbb9e6295891d28b67d242` |
+| `S38` | `track-s38-silq-nested-boundary-calculus/silq_boundary_calculus_certificate.json` | external (`aletheia`) | `4d924ecbad830f49298488c46f792d828101e1c66d4cab27e0cb6b09b2cc9a21` |
+| `S40` | `track-s40-mozart-perfect-numbers-bridge/mozart_perfect_bridge_certificate.json` | in-repo (`math0`) | `3c6b226b43804befdd102a4f02800421087ed851009967bc20b2e72479ce336e` |
+| `S41` | `track-s41-praxis-witness-encryption-tomography/praxis_we_tomography_certificate.json` | in-repo (`math0`) | `006e0eb496188cf7c603e70ecb388838ab1112ece30481717856dd0cc9f67902` |
+| `S42` | `track-s42-fisher-waterfilling-kintsugi-margins/fisher_kintsugi_memt_certificate.json` | external archive | `ba44be55ca16873671b41f7e0cac32cf5c43361a07cff7c4ff7b04fcc917cee7` |
+| `S43` | `track-s43-viscoplastic-tectonics-relu-regions/tectonics_relu_regions_certificate.json` | in-repo (`math0`) | `3f9b7424def5c2dd0af5c397aeca64d3ced326f950a5e62dc24296bb235b5018` |
+| `S44` | `track-s44-formal-agent-quantum-hodge-tomography/formal_agent_quantum_hodge_certificate.json` | external (`aletheia`) | `214a1824a7d1705b49e01b6ada6a2a737d83fe74b35ab1133b7db20bd32e6015` |
+| `S50` | `track-s50-zero-dw-state-transport-tomography/zero_dw_state_transport_certificate.json` | external archive | `1316eede91b66c309c427fec60e36374350d65b6649eba7154de8e4ea4431320` |
+| `S54` | `track-s54-silq-cs21-boundary-compiler/silq_cs21_compiler_certificate.json` | external archive | `94b9c34f196afc031e6169032eb42d2fe2ddd120d2dc137bc52c0ee2bebf3850` |
+| `S59` | `track-s59-exact-e8-vs-a16-hadamard-law/e8_vs_a16_hadamard_certificate.json` | external archive | `914a84512d7026b23af0672d4b175128534a7d3c8a0fbc9152b28bc38ea8f1ed` |
+| `S71` | `track-s71-proximity-barrier-silicon-unlock/s71_proximity_certificate.json` | external archive | `7774fedfd575f48451aae0722cdbaf8015673585786dc43dc8e35402580efe6d` |
+| `S73` | `track-s73-lowbit-and-sharednorm-quad-snake/rtx3080_s73_certificate.json` | external archive | `33dfb4153fe974e9ef13120190c14ada6dda63ffbee6caa46047d274f32d36cf` |
+| `S73b` | `track-s73b-heavy-tail-lpt-starvation-lean4/s73b_certificate.json` | external archive | `0890bcafa0893913db6cd46f762acf28a61ee31689af86c96da8d48b61a63766` |
+| `S75` | `s75-vp-vnp-mechanism-tomography/s75_vp_vnp_certificate.json` | in-repo (`math0`) | `7e383c1cfe04937277be7f8f4ff4305984d51ecd81858eebdd67e45238823224` |
+| `S76` | `s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json` | in-repo (`math0`) | `d30805fcb876de096d9b387a8274ecd8063b7906f4feb36124b38a05aefadc95` |
+| `S77` | `track-s77-mellin-glu-wsp-quantization-tomography/s77_mellin_wsp_certificate.json` | external (`aletheia`) | `d1b9121c435331053b7ab28b915a2062ae7c93b4197d203c63dba42cce5dd74d` |
+| `S80` | `track-s80-rocket-songe-unsloth-optimizations/s80_certificate.json` | external (`aletheia`) | `95681a29ca577c4e3040f8ba63f8516b1cbb2bf1ebfdcda06277f21bb2aa2cb7` |
+| `S81` | `s81-motifbench-esmfold-grafting-duality/s81_motifbench_certificate.json` | in-repo (`math0`) | `bc3b9222c47b2ab93c4b5256501d87f8b6483186766e03dba6f1501670936fe0` |
+| `S82` | `s82-vpvnp-cross-field-propagation/s82_vpvnp_propagation_certificate.json` | in-repo (`math0`) | `10c1203cd9c9f80d4082f4cdbbd09f60624aa1d4fd6b49c70ec5d622f0d2f76b` |
+| `S83` | `track-s83-all-to-all-epistemic-mesh/s83_epistemic_mesh_certificate.json` | external (`aletheia`) | `74d269c5c1c35665fc835df796e6f94cdbd118ca4ce580a20310c5c969deabdb` |
 
 ---
 
 ## 7. Prior-Art Attribution (`N0`) & Law-4 Scope Honesty
 
 - **`N0` Classical Foundations:** Sylvester's Law of Inertia (1852), Bayes' Theorem (1763), Pólya's Permanent-to-Determinant Obstruction (1913), Banach Contraction Principle (1922), Krein Space Stability (1950), Landauer's Principle (1961), Rosen's Anticipatory / Catastrophe Modeling (1972), and the golden-ratio shear spectrum $\phi^2 = (3+\sqrt{5})/2$.
-- **`N1` Verified Contribution:** Self-contained pure-$\mathbb{Z}/\mathbb{Q}$ computational atlas and `20`-theorem pure-`Init` Lean `4.36.0` formalization unifying 24 cryptographically pinned expedition certificates into four exact higher-order laws with explicit Law-5 non-commutativity obstructions and 5-gate Borromean ablation witnesses.
+- **`N1` Verified Contribution:** Self-contained pure-$\mathbb{Z}/\mathbb{Q}$ computational atlas and `20`-theorem pure-`Init` Lean `4.36.0` formalization hash-pinning 24 upstream certificates (`10/24` in-repo, `14/24` external/cross-repo) into four exact higher-order laws with explicit Law-5 non-commutativity obstructions and 5-gate Borromean ablation witnesses.
 - **`N2` Claims:** `0` (`n2_claims = 0`). No new physical measurements, GPU benchmarks, or empirical wet-lab claims are introduced in Track S87.
 
 ---
 
 ## 8. Reproducibility & Verification Commands
 
-Run inside `track-s87-universal-higher-order-atlas/` (zero external Python dependencies; stdlib only):
+Run inside `studies/s87-universal-higher-order-atlas/` (zero external Python dependencies; stdlib only):
 
 ```bash
 # 1. Regenerate certificate in memory and verify byte-for-byte parity with disk
@@ -184,12 +185,14 @@ python3 -I -B verify_s87_higher_order_atlas.py --check s87_higher_order_atlas_ce
 # 3. Live Lean 4.36.0 R10+ static + kernel axiom verification (requires lean on PATH, LEAN_BIN, or $HOME/.elan/bin)
 python3 -I -B verify_s87_higher_order_atlas.py --verify-lean UniversalHigherOrderAtlas.lean --json
 
-# 4. Verify all 24 pinned upstream certificates on disk (from expedition parent directory)
-python3 -I -B verify_s87_higher_order_atlas.py --verify-upstream .. --json
+# 4. Full upstream verification (requires a parent directory holding all 24 sibling tracks; 10/24 are in-repo here)
+python3 -I -B verify_s87_higher_order_atlas.py --verify-upstream /path/to/all_24_tracks --json
 
-# 5. Full assertion-free R5 test suite (0 skips both with live Lean 4.36.0 and in Lean-less CI)
+# 5. Full assertion-free R5 test suite (9/9 OK, 0 skips with live Lean 4.36.0, lean-less PATH, or unwritable HOME)
 python3 -I -B test_s87_r5.py -v
 python3 -I -O -B test_s87_r5.py -v
 python3 -I -B -W error test_s87_r5.py -v
+env -i PATH=/usr/bin:/bin HOME=/nonexistent python3 -I -B test_s87_r5.py -v
 PYTHONHASHSEED=42 python3 -I -B test_s87_r5.py -v
 ```
+*(Note: running with `HOME=/nonexistent` when an `elan` shim is on `PATH` causes `elan` to fail creating `$HOME/.elan`; `test_s87_r5.py` probes `lean --version` and verifies fail-closed `LEAN_COMPILE_FAILED`, while live Lean checks require writable `$HOME/.elan` or a direct Lean 4.36.0 toolchain binary on `PATH`.)*
