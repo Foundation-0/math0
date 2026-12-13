@@ -1,0 +1,17 @@
+{"products":[0,0,0,0],"ratios":[0,0,0],"type":"A1"}
+{"products":[0,24,0,0],"ratios":[24,0,0],"type":"A2"}
+{"products":[24,96,0,0],"ratios":[120,0,0],"type":"A3"}
+{"products":[120,240,0,0],"ratios":[360,0,0],"type":"A4"}
+{"products":[360,480,0,0],"ratios":[840,0,0],"type":"A5"}
+{"products":[16,0,32,0],"ratios":[16,32,0],"type":"B2"}
+{"products":[96,96,96,0],"ratios":[144,144,0],"type":"B3"}
+{"products":[384,384,192,0],"ratios":[576,384,0],"type":"B4"}
+{"products":[16,0,32,0],"ratios":[16,32,0],"type":"C2"}
+{"products":[96,96,96,0],"ratios":[144,144,0],"type":"C3"}
+{"products":[384,384,192,0],"ratios":[576,384,0],"type":"C4"}
+{"products":[144,384,0,0],"ratios":[528,0,0],"type":"D4"}
+{"products":[24,48,0,48],"ratios":[48,0,72],"type":"G2"}
+{"products":[864,768,576,0],"ratios":[1056,1152,0],"type":"F4"}
+{"products":[2160,2880,0,0],"ratios":[5040,0,0],"type":"E6"}
+{"products":[7560,8064,0,0],"ratios":[15624,0,0],"type":"E7"}
+{"products":[30240,26880,0,0],"ratios":[57120,0,0],"type":"E8"}
