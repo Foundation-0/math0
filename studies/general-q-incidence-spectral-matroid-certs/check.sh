@@ -43,7 +43,7 @@ done
 mkdir "$work/lean"
 cp lean/{GeneralQIncidenceMatroidCert.lean,lean-toolchain,lakefile.toml} "$work/lean/"
 cd "$work/lean"
-flock /tmp/aletheia_lean_build.lock python3 -I -B - <<'PY'
+flock "${LEAN_BUILD_LOCK:-/tmp/lean_build.lock}" python3 -I -B - <<'PY'
 import os
 from pathlib import Path
 import re
