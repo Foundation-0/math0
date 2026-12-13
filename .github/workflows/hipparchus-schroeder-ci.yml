@@ -1,0 +1,97 @@
+name: Hipparchus Schroeder Instance Exact CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-hipparchus-schroeder-instance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Hygiene, zero-assert, zero-float, zero-div, zero-pow, and path-leak audit
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          import re
+
+          slash = chr(47)
+          rx_home = re.compile(slash + "ho" + "me" + slash + r"[A-Za-z0-9._-]+")
+          rx_users = re.compile(slash + "Us" + "ers" + slash + r"[A-Za-z0-9._-]+")
+          rx_secret = re.compile(r"(?:hf_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")
+          targets = [
+              Path("studies/hipparchus-schroeder-instance"),
+              Path(".github/workflows/hipparchus-schroeder-ci.yml"),
+          ]
+          for root in targets:
+              paths = [root] if root.is_file() else sorted(root.rglob("*"))
+              for p in paths:
+                  if p.is_symlink():
+                      raise SystemExit(f"Symlink forbidden: {p}")
+                  if p.name == "__pycache__" or p.suffix in (".pyc", ".pyo"):
+                      raise SystemExit(f"Bytecode artifact forbidden: {p}")
+                  if p.is_file():
+                      raw = p.read_bytes()
+                      if raw.startswith(b"\x7fELF"):
+                          raise SystemExit(f"ELF binary forbidden: {p}")
+                      if b"\r" in raw:
+                          raise SystemExit(f"CRLF forbidden: {p}")
+                      txt = raw.decode("utf-8")
+                      if rx_home.search(txt) or rx_users.search(txt):
+                          raise SystemExit(f"Host path leak in {p}")
+                      if rx_secret.search(txt):
+                          raise SystemExit(f"Secret pattern in {p}")
+                      if p.suffix == ".py":
+                          tree = ast.parse(txt, filename=str(p))
+                          for node in ast.walk(tree):
+                              if isinstance(node, ast.Assert):
+                                  raise SystemExit(f"Bare assert in {p}:{getattr(node, 'lineno', 0)}")
+                              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                                  raise SystemExit(f"Float literal in {p}:{getattr(node, 'lineno', 0)}")
+                              if isinstance(node, (ast.Div, ast.Pow)):
+                                  raise SystemExit(f"Disallowed Div/Pow in {p}:{getattr(node, 'lineno', 0)}")
+          print("HIPPARCHUS_SCHROEDER_CI_HYGIENE_PASS=1")
+          PY
+
+      - name: Run 3x -I isolated verification and the silent test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          (
+            cd studies/hipparchus-schroeder-instance
+            python3 -I -B hipparchus_schroeder_verify.py --check
+            python3 -I -B hipparchus_schroeder_verify.py --json > "$RUNNER_TEMP/hs_out_1.json"
+            python3 -I -O -B hipparchus_schroeder_verify.py --json > "$RUNNER_TEMP/hs_out_2.json"
+            python3 -I -B -W error hipparchus_schroeder_verify.py --json > "$RUNNER_TEMP/hs_out_3.json"
+            cmp -s "$RUNNER_TEMP/hs_out_1.json" "$RUNNER_TEMP/hs_out_2.json"
+            cmp -s "$RUNNER_TEMP/hs_out_1.json" "$RUNNER_TEMP/hs_out_3.json"
+            cmp -s "$RUNNER_TEMP/hs_out_1.json" hipparchus_schroeder_certificate.json
+            rm -f "$RUNNER_TEMP/hs_out_1.json" "$RUNNER_TEMP/hs_out_2.json" "$RUNNER_TEMP/hs_out_3.json"
+            for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+              python3 ${flags} hipparchus_schroeder_verify.py --check
+              python3 ${flags} test_hipparchus_schroeder.py > "$RUNNER_TEMP/hs_test.out" 2>&1 || { cat "$RUNNER_TEMP/hs_test.out"; exit 1; }
+              [ ! -s "$RUNNER_TEMP/hs_test.out" ] || { echo "test suite printed output"; cat "$RUNNER_TEMP/hs_test.out"; exit 1; }
+              rm -f "$RUNNER_TEMP/hs_test.out"
+            done
+          )
+          git status --porcelain --untracked-files=all | grep -q . && { echo "Dirty working tree"; exit 1; } || true
