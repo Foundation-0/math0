@@ -11,6 +11,7 @@ Foundation-0's home for machine-checkable mathematics. As of 14 Nov 2026 ([owner
 What is here today:
 
 - **[Stepanov and Padé auxiliary polynomials](studies/stepanov/README.md)** — exact Python synthesis and independent replay for 72 finite-field curves, effective binomial irrationality measures and a sharp bivariate index obstruction. [Comparison tables](studies/stepanov/RESULTS.md).
+- **[What the December 2026 claims would unlock](studies/dec12-unlocks/README.md)** — exploration of PR #97 and the 12 December `openai/math` manuscripts against all Foundation-0 repositories and open pull requests. Nothing in it verifies the claims.
 - **[AREAS.md](AREAS.md)** — survey of where Foundation-0 can make progress in mathematics.
 - **[data/codetables/](data/codetables/)** — census snapshot and script for open entries on [codetables.de](data/codetables/README.md) (see that README for files and how to re-run the census).
 - **[RESULTS.md](RESULTS.md)**, [`lean/`](lean/), and [`results/`](results/) — Lean-verified OEIS conjectures and formal-conjectures statements. Formally verified by the Lean kernel; manuscripts not peer reviewed. Catalogue: [CONTENTS.md](CONTENTS.md).

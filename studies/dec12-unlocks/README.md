@@ -226,7 +226,7 @@ searched and found empty, is in [`surveys/`](surveys/).
 | math0 | `studies/stepanov` | Add a comparison row for effective Roth; do not replace the table |
 | math0 | PR #92 primality, class-group, Galois, Chebyshev suites; `results/oeis-a335012`; `studies/zeta-dbn-dini-inertia` | ERH, as tabulated above |
 | math0 | PR #92 `diophantine/docs/torsion.md` | Uniform torsion bound would justify extending Mazur's 15 groups to number fields; the constant is Ackermann-sized, so no list follows |
-| math0 | `studies/integer-mult/carbon-2026-11-13/cubic-general-frames-and-2adic-obstruction/PROOF.md`, Open Question 1 | Asks for an S-unit bound over ℚ(√1257) without a fixed prime set. abc over number fields has that shape. Not checked whether the equation reduces to three terms |
+| math0 | `studies/integer-mult/carbon-2026-11-13/cubic-general-frames-and-2adic-obstruction/PROOF.md`, Open Question 1 | Asks for an S-unit bound over ℚ(√1257) without a fixed prime set. Probably a surface question (Vojta) more than three-term abc; see next steps |
 | math0 | `formal-claims-audit` project, `lean/Math0/Audit.lean`, `review/fidelity/` | The tool for auditing the 41 statements |
 | continuum | `packages/pi-packing-covering-dichotomy`, PR #33, PR #35 | Schanuel: irrational angles become algebraically independent of π |
 | continuum | `studies/galactic-shadow-duality` | ERH: deterministic Miller row |
@@ -291,6 +291,12 @@ precedence is our reading. Details per file in
 4. **State the cheap conditional corollaries** as labelled results: the angle
    independence theorem for continuum, the density for A335012, the
    deterministic-Miller row.
-5. **Look at integer-mult Open Question 1** against abc over number fields.
-   It is the one place where a claim might answer a question we posed.
+5. **Look at integer-mult Open Question 1.** It is the one place where a
+   claim might answer a question we posed. A first reading, not checked:
+   after the apolarity relation the three directions have two free
+   parameters, and the requirement that the weights q_j lie in ℤ[1/2] is a
+   {2}-integrality condition. That is a question about integral points on a
+   surface, which is the territory of the Vojta and Bombieri–Lang claims
+   (integral points are not dense) more than of three-term abc. Non-density
+   alone would not show that r = 15 has no solution.
 6. **Do not** rebase any certificate onto these claims yet.
