@@ -1,0 +1,7 @@
+name = "HammingH34Equitable"
+version = "0.1.0"
+defaultTargets = ["HammingH34Equitable"]
+
+[[lean_lib]]
+name = "HammingH34Equitable"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,7 @@
+.lake/
+__pycache__/
+*.pyc
+*.o
+hamming_h34_cert
+hamming_h34_cert_asan
+!axiom_audit.log
