@@ -1,0 +1,31 @@
+import HypersphereTensorsTorus
+
+-- Pillar 1: Beyond-2D Tensor Algebras & Obstructions (8 theorems)
+#print axioms HypersphereTensorsTorus.monarch2_factorization_eq_dense
+#print axioms HypersphereTensorsTorus.tt_rank2_kronecker_sum_and_param_reduction
+#print axioms HypersphereTensorsTorus.clifford_even_cl30_iso_quaternion
+#print axioms HypersphereTensorsTorus.su2_to_so3_double_cover_homomorphism
+#print axioms HypersphereTensorsTorus.octonion_degen_eight_square_norm
+#print axioms HypersphereTensorsTorus.octonion_fano_nonassoc_and_scan_obstruction
+#print axioms HypersphereTensorsTorus.niemeier_a8_cartan_and_216_roots
+#print axioms HypersphereTensorsTorus.niemeier_a8_cubed_glue_unimodular_and_even
+
+-- Pillar 2: Active-Pixel 2D Silicon -> Fluid Hypersphere (7 theorems)
+#print axioms HypersphereTensorsTorus.clifford_torus_s3_embedding_exact
+#print axioms HypersphereTensorsTorus.hopf_s3_to_s2_rational_and_clifford_equator
+#print axioms HypersphereTensorsTorus.cayley_2x2_so2_isometry_and_group_law
+#print axioms HypersphereTensorsTorus.cayley_acute_cone_and_antipodal_obstruction
+#print axioms HypersphereTensorsTorus.euler_step_blowup_vs_cayley_conservation
+#print axioms HypersphereTensorsTorus.conformal_stereographic_metric_positivity
+#print axioms HypersphereTensorsTorus.torus_laplacian_zero_sum_and_discrete_wave_energy
+
+-- Pillar 3: Klein V4 Codon Torus Steelman (4 theorems)
+#print axioms HypersphereTensorsTorus.klein_v4_group_and_irrep_dimensions
+#print axioms HypersphereTensorsTorus.klein_v4_envelope_projector_commutation_and_rank
+#print axioms HypersphereTensorsTorus.klein_v4_isotropy_447_512_and_palindromic_1_32
+#print axioms HypersphereTensorsTorus.klein_v4_wobble_norm_705_256_and_u_stat_debias
+
+-- Pillar 4: Historical-Corpus Al-Biruni Stereographic Anchor (3 theorems)
+#print axioms HypersphereTensorsTorus.biruni_asturlab_stereographic_sphere_invariant
+#print axioms HypersphereTensorsTorus.biruni_stereographic_circle_line_and_rim_blowup
+#print axioms HypersphereTensorsTorus.biruni_ibn_sina_flat_diagonal_2_to_1_obstruction
