@@ -1,0 +1,5 @@
+{"den":[-1,1],"inverse":[[1,1,0]],"kind":"growth","naive":0,"num":[1]}
+{"den":[1,0,1],"kind":"oscillation","naive":0,"num":[1],"omega":1,"phases":["1/2","3/2"],"values":[1,-1]}
+{"den":["25/9",0,1],"kind":"oscillation","naive":0,"num":["5/3"],"omega":"5/3","phases":["1/2","3/2"],"values":[1,-1]}
+{"den":[1,1],"impulse":1,"kind":"feedthrough","limit":"+infinity","num":[2,1],"regular":[[1,-1,0]],"right":1}
+{"kind":"binary32","witness":{"common_exp_bits":"3f7fc008","correct_bits":"3a7fc008","gap":"1/100000","naive_bits":"00000000","residues":["100000","-100000"],"response_bounds":["0.0009756092864296183810030","0.0009756092864296183810031"],"t":"1/1024","taylor_bits":"3a7fc008"}}
