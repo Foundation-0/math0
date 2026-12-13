@@ -711,3 +711,540 @@ P holds with `H = (dim A/2 + 1/(n+1))·( (Σ_{w∈S} log N(w) + log|disc K|)/[K:
    `ForAllVarieties`, `StableNeronHeightWith`, `AllVarietiesOccurInFamilies`, `GroupScheme`, `baseChange`, `splitTorus`, `IsTorus`, `IsSemiabelian`, `HasSemiabelianComponent`, `IsLaw`,
    `HasSemiabelianReduction`, `bounds`, `stableHeight`, `DegreeIsStable`, `StableHeightWith`, `SlopeSharp`.
 
+## BogomolovMiyaokaYau.lean (331 lines)
+
+Setting: arithmetic surfaces. `SmoothCurve` and `genus` as elsewhere. `IsModel C f i`: 𝒳 → Spec R is proper, flat, geometrically reduced, with generic fibre C, and every point
+has a chart on which a "dualising derivation" exists and is nodal (i.e. a nodal/semistable model). `IsStable`: a model on which some power of the relative dualising sheaf is
+locally generated with affine non-vanishing loci (ampleness of ω; stable model). `GlobalSections C f i m` = the O_E-lattice H⁰(𝒳, ω^{⊗m}) inside m-fold differentials of the
+function field. `IsFrame`: a basis ξ of that lattice written as s_j·(dt)^{⊗m}. Archimedean sizes: `integral`/`wedgeNorm` use ∫|s|^{2/m} with measure a·Lebesgue and an infimum over
+determinant-one changes of basis; `detDegree a ξ s t = log[Λ^n lattice : ξ-span] − Σ_σ log wedgeNorm` (an Arakelov-type degree of det H⁰(ω^m) in this specific normalisation).
+Nodes: `IsNode f y b` (étale-locally xy = b), `IsThick … m` (xy = π^m, thickness m), `Node f P` = geometric nodes in the fibre at P with thickness;
+`nodeSum f = Σ_P Σ_nodes thickness·log N(P)` (the discriminant δ of the model). For a prime l of F: `nu C l` = minimum over nodal models over the local ring at l of the number
+of nodes (⊤ if no nodal model exists; 0 iff good reduction); `rho g s = 3s if 3s ≤ g−1 else 2g−2−(g−1)²/(3s)`;
+`tau C l` = inf of `2g−2` and of `rho g (Σ_nodes 1/thickness)` over local nodal models.
+
+1. **Statement** = `ComputableBounds` ∧ six structural clauses.
+   - `ComputableBounds`: there is a computable `A : ℕ×ℕ×ℕ → ℕ` such that for all g ≥ 2, d, n and real ε ≥ 1/(n+1), `BoundsWith g d ε (A(g,d,n))` holds, where
+     `BoundsWith g d ε A` says: for all number fields F ⊂ E with [F:ℚ] ≤ d, curves C/F of genus g, and stable models of C_E over O_E, with
+     `κ := (detDegree(ω²) − detDegree(ω))/[E:F]` (metric parameter a = 2), `δ := nodeSum/[E:F]`, `Δ := log|disc F|`, `N_l := log N(l)`:
+     - the set of primes l of F with `nu C l ≠ 0` is finite;
+     - `κ ≤ (2g−2+ε)·Δ + (1+ε)·Σ_l min(2g−2, 3·nu C l)·N_l + A`;
+     - `δ ≤ (4g+2+ε)·(Δ + Σ_{l : nu ≠ 0} N_l) + A`;
+     - `κ ≤ (2g−2+ε)·Δ + Σ_{l : nu ≠ 0} (tau C l + ε)·N_l + A`;
+     - `δ ≤ (4g+2+ε)·Δ + Σ_{l : nu ≠ 0} ((2g+1)/(g−1)·tau C l + ε)·N_l + A`.
+   - `SectionIdentities`, `DegreeIdentities`, `NodeIdentities`, `RankEq`, `FibreIdentities`: consistency lemmas about the definitions (global sections form a finite lattice spanning
+     the regular m-differentials; frames exist; indices/integrals are finite and positive; behaviour under rescaling the metric; thickness is well defined and there are finitely many
+     nodes; rank H⁰(ω) = g and rank H⁰(ω^m) = (2m−1)(g−1); `IsModel` ⟺ proper flat with geometrically nodal fibres). `GlobalModel`: some curve over ℚ of genus ≥ 2 has a stable
+     model over ℤ (non-vacuity).
+2. **Constants.** Slopes `2g−2+ε`, `1+ε` (with weights `min(2g−2, 3ν)`), `4g+2+ε`, `(2g+1)/(g−1)`; additive constant A(g,d,n) only asserted computable — no explicit expression or
+   bound is given in this file.
+3. **Effectivity.** Effective in the sense "∃ computable A"; uniform over all curves of genus g over fields of degree ≤ d. The bad primes of C over F enter through their radical
+   (with weights ≤ 2g−2 or tau).
+4. **Caveats.**
+   - This is an arithmetic Bogomolov–Miyaoka–Yau / Parshin-type inequality: κ plays the role of the self-intersection ω² (via det H⁰(ω²) − det H⁰(ω), Mumford/Noether style) and δ is the
+     stable discriminant. The archimedean metrics are the file's own (L^{2/m}-type norms and an infimum over unimodular frames), not the Arakelov or Faltings metrics;
+     I did not check how they compare, so "κ = ω²" should be read as "in this normalisation".
+   - Δ = log|disc F| is not divided by [F:ℚ]; κ and δ are normalised per F (divided by [E:F]).
+   - The δ-inequality has slope 4g+2 (= 6 for g = 1, the Szpiro exponent), but the file is only for g ≥ 2.
+   - The constant is not explicit (contrast with most other files).
+5. **Definitions.** `SmoothCurve` etc., `power`, `pluriformsOn`, `HasValue`, `pluriforms`, `mass`, `IsBaseChange`, `jacobianWith`, `IsDualising`, `IsNodal`, `PlaneRing`, `IsChart`, `restrict`,
+   `IsModel`, `IsGenerator`, `IsStable`, `integral`, `wedgeNorm`, `GlobalSections`, `IsFrame`, `wedgeIndex`, `detDegree`, `ForModels`, `NodeRing`, `IsNode`, `IsThick`, `Node`, `Local`, `nu`,
+   `rho`, `tau`, `nodeSum`, `ForCurves`, `BoundsWith`.
+
+## ShafarevichVarieties.lean (245 lines)
+
+Auxiliary: `IsSmoothForm F` (a form over a ring whose zero locus is smooth at every field-valued point of the base); `subst g F` = F∘g;
+`GoodReduction v F`: some `a·F∘g` (a ∈ K^×, g ∈ GL_n(K)) has v-integral coefficients and is a smooth form over O_v;
+`cond S = 1 + Σ_{v∈S} log N(v) + log|disc K|` (not normalised by degree).
+For varieties: ideals I ⊂ K[X_1..X_N]; `IsSmooth n I` (geometrically integral, non-degenerate, smooth of dimension n), `IsGeneral n d I` (smooth, I is the saturation of its
+degree-d part, and the function field is of `GeneralType` — the same hand-made birational definition as in UniformBombieriLang), `GoodOutside n S I` (for v ∉ S some GL_N(K)-translate
+of I has a smooth O_v-model inside the same projective space), `Birational`, `Isomorphic` (same function field and same local rings), `IsCanonicallyPolarised`, `IsMinimalSurface`,
+`IsRigid n d I` := canonically polarised, or (n = 2 and minimal surface of general type).
+
+1. **Statement** = `(Count ∧ Szpiro) ∧ General`, each of the three with its own `∃ G : ℕ → ℕ, Computable G`:
+   - `Szpiro`: for n, d ≥ 3, number field K, finite S, and F homogeneous of degree d in n variables with good reduction outside S: some equivalent form `a·F∘g` has all coefficients of
+     `logHeight₁ ≤ (2[K:ℚ])^G(n+d) · cond S`.
+   - `Count`: for n, d ≥ 3, K, S there is a finite set T of forms with `|T| ≤ exp((2[K:ℚ])^G(n+d) · cond S)` containing a representative of every such F.
+   - `General`: with `κ = (2[K:ℚ])^G(N+d)`: (i) every `IsGeneral n d` variety with good reduction outside S becomes, over an extension L with [L:ℚ] ≤ κ, birational to a hypersurface
+     χ = 0 with χ ∈ K[T_0..T_n], deg χ ≤ κ and coefficient heights ≤ κ·cond S; (ii) these varieties fall into at most `exp(κ·cond S)` K-birational classes;
+     (iii) the `IsRigid` ones (canonically polarised, or minimal surfaces of general type) with good reduction outside S fall into at most `exp(κ·cond S)` isomorphism classes.
+2. **Constants.** `(2·[K:ℚ])^G(n+d)` with G only asserted computable (no explicit G). The *shape* is notable: height bound linear in `cond S`, hence a count that is polynomial in
+   `N(S)·|disc K|` with exponent `(2[K:ℚ])^G`.
+3. **Effectivity.** "∃ computable G"; uniform in K (polynomial in the degree for fixed n, d) and in S.
+4. **Caveats.**
+   - Good reduction is *embedded* good reduction: a smooth model in the same projective space up to GL_N(K) (resp. as a hypersurface up to GL_n and scaling). This is a stronger
+     hypothesis than abstract good reduction, so the statement is weaker than the usual Shafarevich conjecture in that respect.
+   - Everything is for a fixed projective embedding type (N, n, d); heights are `logHeight₁` (field-relative, not divided by the degree).
+   - `Szpiro` here is a name for the height bound for hypersurfaces; it is not Szpiro's conjecture for elliptic curves. d ≥ 3 but n is unrestricted (n = 2 gives binary forms).
+   - Abelian varieties are not covered (general type / hypersurfaces only).
+   - "General type", "canonically polarised", "minimal surface" are hand-made definitions that I did not verify.
+5. **Definitions.** `IsSmoothForm`, `subst`, `GoodReduction`, `cond`, `Szpiro`, `Count`, `Regular`, `GeneralType`, `IsSaturated`, `tangent`, `move`, `IsSmooth`, `IsFunctionField`, `Birational`,
+   `Smooth`, `GoodOutside`, `IsGeneral`, `Local`, `SameModel`, `Generate`, `Isomorphic`, `IsCanonicallyPolarised`, `IsMinimalSurface`, `IsRigid`, `General`.
+
+## VojtaConjecture.lean (390 lines)
+
+Setting (scheme-theoretic): `Variety k` = integral scheme, proper and smooth of relative dimension `dim` over a field k (not assumed projective). `Point F` = F-valued point.
+`Place F` = infinite ⊕ finite places with normalised absolute values `norm`; `logNorm` = log N(v) (0 at infinite places); `bound w N = max(‖N‖_w, ‖N‖_w^{-1})`.
+`Divisor` = Cartier divisor given by local equations; `support`; `IsSection m f` (f ∈ H⁰(mD)); `IsBig` (h⁰(mD) ≥ c·m^dim for infinitely many m); `IsCanonical` (divisor of a top form);
+`IsNormalCrossings` (at closed points, after a formally smooth local extension and completion, the equation is a product of part of a regular system of parameters).
+`LocalHeight`; `IsWeilFunction D l` (l is a system of local Weil functions for D); `height l P = Σ_w l(P,w)/[F:k]`;
+`truncatedCount l P S = Σ_{w not above S} min(l(P,w), log N(w))/[F:k]` (truncated counting function N^(1)).
+`Inequality lK lD lA S ε P err` :=  `h_K(P)/[k:ℚ] + h_D(P)/[k:ℚ] ≤ N^(1)_S(D,P)/[k:ℚ] + ε·h_A(P)/[k:ℚ] + err`. `logRoot F = log|disc F|/[F:ℚ]`.
+Explicit data: `Atlas q s` (q+1 affine charts with s coordinate functions each), `Data K D A g` (atlas, a top form, local equations of K, D, A, and sections witnessing bigness of A,
+all algebraic of size ≤ g over a transcendence basis τ); `Data.exceptional e` = supports of K, D, A ∪ points missing some chart ∪ zeros/poles of σ_0 ∪ points where some nonzero
+integer polynomial of size ≤ e in τ fails to be a unit; `IsModulus` (explicit M_K-constant N for the Weil functions).
+
+1. **Statement** = `vojtaExplicit ∧ vojtaBothDegrees`.
+   - `VojtaBothDegrees` (qualitative): for every number field k, smooth proper V/k, canonical divisor K, normal crossings divisor D, big divisor A, and ε > 0:
+     (a) for each r there is a proper closed Z ⊇ supp K ∪ supp D ∪ supp A such that for every finite S and Weil functions there is C with, for all F with [F:k] ≤ r and
+     P ∈ V(F) ∖ Z: `Inequality … (logRoot F + C)`;
+     (b) there are a proper closed Z and B ∈ ℕ (independent of the degree) such that for all S and Weil functions there is C with, for all number fields F ⊇ k and P ∈ V(F) ∖ Z:
+     `Inequality … (C·log(2[F:ℚ])^B·(1 + logRoot F))`.
+   - `VojtaExplicitWith G T` with `G = fiveExponentials`, `T = threeFold`: for all such (k, V, K, D, A): data of some size exist; and for every `Data` Δ of size g: every
+     `Δ.exceptional e` is closed and proper; for all ε > 0 and local heights, Weil functions admit a modulus N; and for every modulus N, finite S, F ⊇ k, P ∈ V(F), B with
+     `P ∉ Δ.exceptional (max (G g) B)`:
+     (i) for every r ≥ [F:k], if `B = T (g + r·[k:ℚ]) ⌊1/ε⌋` then `Inequality … (logRoot F + B + weilTerm)`;
+     (ii) if `B = T g ⌊1/ε⌋` then `Inequality … (2^B·(B + weilTerm)·log(2[F:ℚ])^B·(1 + logRoot F))`;
+     where `weilTerm S ε N = (8+ε)·log N + 2·(log 2 + Σ_{v∈S} log N(v))`.
+2. **Constants.** `fiveExponentials b = tower 5 (10^16 * (b+1)^5)`; `threeFold b j = tower 3 ((j+2) ^ 2 ^ (2 * 10^15 * (b+1)^5))`. Astronomical.
+3. **Effectivity.** `vojtaExplicit` is fully explicit in terms of the size g of a presentation, ε, the degree bound r, S and the Weil-function modulus N: explicit exceptional set
+   (points satisfying an integer relation of bounded size in the coordinates τ) and explicit error term. ε is an arbitrary positive real here (enters via ⌊1/ε⌋).
+4. **Caveats.**
+   - This is Vojta's conjecture in a strong form: for algebraic points of bounded degree, with the *truncated* counting function, coefficient 1 on the discriminant term d(P) = logRoot F,
+     arbitrary big A (not just ample), on smooth proper varieties of every dimension. Part (b)/(ii) additionally treats points of unbounded degree with coefficient
+     `C·log(2[F:ℚ])^B` on (1 + logRoot F).
+   - The exceptional set in (a)/(i) depends on r (through B); in (b)/(ii) it does not depend on the degree.
+   - For V = P¹, D = (0)+(1)+(∞) the inequality has the shape of the abc inequality for number fields with radical and root discriminant (cf. AbcInequalityFields);
+     this is my remark, there is no formal link.
+   - Cartier divisors, Weil functions, normal crossings and bigness are formalised by hand; I did not verify them against standard definitions. D is effective and reduced by
+     construction of `IsNormalCrossings`; D = 0 is allowed.
+5. **Definitions.** `tower`, `Bounded`, `Exceptional`, `AlgOfSize`, `generatedField`, `IsRegularAt`, `Place` (+ `norm`, `logNorm`, `bound`, `LiesOver`), `IsPartOfParameters`, `HasNormalCrossings`,
+   `Variety`, `Point`, `Point.value`, `IsUnitAt`, `IsCoordinates`, `wedge`, `IsRegularFormAt`, `Divisor` (+ `IsEquationOn`, `support`, `IsSection`, `IsBig`, `IsDivisorOf`, `IsCanonical`,
+   `IsNormalCrossings`, `IsWeilFunction`, `IsBigBy`), `LocalHeight` (+ `height`, `truncatedCount`), `Atlas` (+ `τ`, `Size`, `IsEquation`), `fiveExponentials`, `threeFold`, `HasModulus`, `Data`
+   (+ `exceptional`, `IsModulus`), `Inequality`, `weilTerm`, `logRoot`, `VojtaExplicitWith`, `VojtaBothDegrees`.
+
+## BombieriLangHeights.lean (428 lines)
+
+Setting: base field ℚ, everything presented by integer polynomials; hand-made birational definitions as in BombieriLangConjecture (`IsGeneralType`, `IsDivisorial`, `IsLogGeneralType`,
+`Bounded`, `Exceptional`, `AlgOfSize`, `QuotOfSize`), plus `Specialises w w'` (every integer relation among w holds for w').
+`Pair` = a finitely generated field K = ℚ(x_0 = 1, x_1, …, x_M) (all x_b ≠ 0) with a basis of derivations and boundary forms g_j ∈ ℤ[X] (homogeneous, not all vanishing): a projective
+variety over ℚ with a boundary. `IsLogForm m k f` / `IsDivisorialForm P m k f`: f is (the coefficient of) a log m-pluricanonical form twisted by O(k).
+`truncCount y = (1/[F:ℚ])·Σ log N(v)` over primes v at which y reduces into the boundary (truncated counting function). `Site M` = a similar presentation with a chosen transcendence
+basis x∘T and dual derivations; `count B e y` = the same sum NOT divided by the degree.
+Complex hyperbolicity: `NoEntireCurve S` (every holomorphic ℂ → S ⊂ ℂ^N is projectively constant); `Chain`/`HyperbolicModulo S Δ` (a Kobayashi-type pseudo-distance built from chains
+of holomorphic discs vanishes only on proportional pairs or inside Δ).
+
+1. **Statement** = `WithForms ∧ FromEquations ∧ ExplicitlyComputed`.
+   - `WithForms`: (a) `LangVojtaWith (g ↦ ack 17 (g+5))`: given a `Pair` and n+1 log pluricanonical forms f_i (divisorial log forms, k = 0) with algebraically independent ratios,
+     all of size ≤ g: for every number field F and every F-point y of the variety, either (y∘T) satisfies an integer relation of size ≤ `ack 17 (g+5)` or
+     `logHeight y/[F:ℚ] ≤ ack 17 (g+5)·truncCount y + ack 17 (g+[F:ℚ]+5)·(1 + log|disc F|)`. (b) `LogFormsAreDivisorial`: `IsLogForm ⇒ IsDivisorialForm` (bridging lemma).
+   - `FromEquations` (heights and counts here are NOT divided by [F:ℚ]); d := [F:ℚ], L := 1 + log|disc F|:
+     - `ProjectiveHeights.Level` (G = ack 19 (·+5)): as (a) in the `Site` formulation: exceptional of size G g, or `logHeight y ≤ G g·count + G(g+d)·L`.
+     - `ProjectiveHeights.General` (ack 19 (·+5)): for a `Site` of size g of general type: exceptional of size G g, or `logHeight y ≤ G(g+d)·L`.
+     - `ProjectiveHeights.Special` (ack 21 (·+5)): for every g, M ≤ g, number field F and y ∈ F^(M+1) with y_0 = 1: either `logHeight y ≤ G(g+d)·L`, or there is a positive-dimensional
+       `Site` X of size ≤ G g, not of general type, through y, on which every integer relation of size ≤ g satisfied by y holds.
+     - `ProjectiveHeights.Hyperbolic` (ack 21 (·+6)): for forms E of size ≤ g with a parameter θ ∈ F algebraic of size ≤ g, an embedding σ : F → ℂ, and y ∈ F^(M+1) ∖ 0 a zero of E:
+       if the complex zero cone at σ(θ) has no entire curves — or is hyperbolic modulo {h = 0} for some form h with h(y) ≠ 0 — then `logHeight y ≤ G(g+d)·L`.
+     - `LogarithmicHeights.General` (ack 19 (·+5)), `.Special` (ack 21 (·+5)), `.Hyperbolic` (ack 21 (·+5)): the same three statements for pairs (variety, boundary), with the extra
+       term `G g·count` (truncated boundary count) on the right; the hyperbolic one requires θ ∈ O_F.
+   - `ExplicitlyComputed` = `HyperbolicAlgorithm`: there is a partial recursive f which, given an encoding of the minimal polynomial of θ, of homogeneous equations G and H, and a degree d,
+     halts whenever zeros(G) ∖ 0 is hyperbolic modulo zeros(H) (at a complex root θ) and returns C with `logHeight y ≤ C·(1 + log|disc F|)` for all number fields F of degree d
+     and all F-points y of zeros(G) ∖ zeros(H).
+2. **Constants.** `ack 17 (g+5)`, `ack 19 (g+5)`, `ack 21 (g+5)`, `ack 21 (g+6)`. Astronomical.
+3. **Effectivity.** Explicit height bounds depending only on the *size of the equations* g and on [F:ℚ], linear in log|disc F| and in the truncated boundary count; plus a
+   computability statement for hyperbolic varieties.
+4. **Caveats.**
+   - These are effective/uniform forms of Bombieri–Lang, Lang–Vojta (integral points, log general type) and Lang's hyperbolicity conjecture ("hyperbolic ⇒ bounded height"), all with
+     bounds uniform in the variety once its presentation size is bounded. The `Special` clauses are statements about *all* points of projective space.
+   - Hyperbolicity is assumed only at one embedding σ.
+   - Normalisation differs inside the file: (a) uses height/[F:ℚ] and the normalised `truncCount`; `FromEquations` uses un-normalised `logHeight` and `count`. log|disc F| is never
+     divided by the degree.
+   - Hand-made notions (general type, log forms, Kobayashi chains) not verified by me.
+   - `ProjectiveHeights.General` is the base-ℚ analogue of `BombieriLangHypersurface.GeneralOver` (there: base ℚ(θ), ack 19 (g+6)).
+5. **Definitions.** `Bounded`, `Exceptional`, `AlgOfSize`, `QuotOfSize`, `Specialises`, `wedgeD`, `PluriForm`, `IsRegularOn`, `HasTrdeg`, `IsDivisorial`, `IndependentRatios`, `IsGeneralType`,
+   `Pair` (+ `chart`, `RegularAt`, `UnitOff`, `logJacobian`, `IsLogForm`, `truncCount`), `PairBounded`, `FormsBounded`, `LangBound`, `IsDivisorialForm`, `LangVojtaWith`, `Site` (+ `Size`, `volume`,
+   `IsSection`), `count`, `Data`, `Space`, `NoEntireCurve`, `Chain`, `HyperbolicModulo`, `OffBoundary`, `IsLogOn`, `IsLogGeneralType`, `value`, `IsForm`, `cone`, `boundary`, `zerosAt`,
+   `LevelWith`, `GeneralWith`, `SpecialWith`, `HyperbolicWith` (two namespaces), `LogGeneral`, `SearchProcedure`, `zerosOf`, `HyperbolicAlgorithm`, `LogFormsAreDivisorial`.
+
+## EffectiveFaltingsCosets.lean (433 lines)
+
+Contains everything in EffectiveFaltings (`AbelianVariety`, `Charts`, `IsLawOn`, `OffCosetsWith`, `AdditionLawsExist`) plus a second, purely polynomial setting:
+`LogForms ρ` = a projective variety {ρ = 0} ⊂ P^r with a family of logarithmic 1-forms given by homogeneous coefficient polynomials and boundary index sets Λ; `Spanning` (the forms
+span the cotangent space at interior points), `Closed` (dω = 0), `GroupLaw` (commutative group structure on interior points with polynomial subtraction laws, forms translation
+invariant) — i.e. a commutative algebraic group with a compactification (abelian or semiabelian-type); `boundaryCount z = Σ log N(v)` over primes where z reduces to the boundary
+(not divided by degree); `SizedSubgroup g H` (H is the set of specialisations of a generic point of size ≤ g, i.e. an algebraic subgroup of bounded complexity).
+`jump G b = G^[G^[99] b] b`. `vojtaConst = jump^[7] (baseBound constantZero blockSize)` with
+`baseBound B bs k = (k+2)^(k+2) + Σ_{j ≤ k} (B(bs j)+1)·(bs j + 1)` and `constantZero`, `blockSize` the same nested constants as in FueterPolyaConjecture
+(`constantSizeC k = 2^2^2^(k+4)`, `auxiliaryConstant m = 2^2^(100000*m+100000)`, `comparisonConstant`, …).
+
+1. **Statement** = `ExplicitWith vojtaConst ∧ AckermannBounds ∧ CutOutInWeight`.
+   - `ExplicitWith V` (V = vojtaConst):
+     (1) `jump^[j] V` is computable for every j; (2) `jump^[j] V b ≤ ack (12+j) (b+5)` for all j, b (a purely arithmetic claim about these explicit functions);
+     (3) `AdditionLawsExist`; (4) `OffCosetsWith (jump^[5] V) (g,d ↦ jump^[5] V (g+d))` (the statement of EffectiveFaltings with this explicit a);
+     (5) `CosetsUniform (jump^[4] V) (…)`: in the `LogForms` setting over a number field F, with complexity g bounding the numbers of equations, r, and all degrees: an F-rational
+     interior point P on the subvariety {σ = 0} either has P + H ⊂ {σ = 0} for an infinite subgroup H, or
+     `logHeight z ≤ A g·(boundaryCount z + Σ coefficient heights of ρ, σ and the forms) + A(g + [F:ℚ])·(1 + log|disc F|)`;
+     (6) `CosetListWith (jump^[6] V) (…)`: (data of size g over k = ℚ(θ)) for every F-rational point P on {σ = 0} there are an algebraic subgroup H of size ≤ A g, a point Q defined
+     over an extension F'/F of degree ≤ A g, with P − Q ∈ H, Q + H ⊂ {σ = 0}, and
+     `logHeight(Q) ≤ A g·boundaryCount z + A(g + [F:ℚ])·(1 + log|disc F|)`.
+   - `AckermannBounds`: `OffCosetsWith (ack 17 (g+5)) (ack 17 (g+d+5))` and `CosetListWith (ack 18 (g+5)) (ack 18 (g+d+5))`.
+   - `CutOutInWeight`: `OffCutCosetsWith` with the same ack 17 constants: as `OffCosetsWith`, but the infinite subgroup H and the coset P·H can be taken cut out by homogeneous
+     equations of degree ≤ `(g+2)^(2*(g+2)^2)`.
+2. **Constants.** `jump^[j] vojtaConst` (explicit closed terms, beyond any fixed tower; asserted ≤ `ack (12+j) (b+5)`), `ack 17`, `ack 18`; degree bound `(g+2)^(2(g+2)^2)` for the
+   exceptional subgroups (this last one is of ordinary size: g = 1 gives 3^18). Height constants astronomical.
+3. **Effectivity.** Explicit and computable; effective Mordell–Lang-type statements for subvarieties of abelian varieties (rational points) and, in the `LogForms` setting, with a
+   boundary term (integral points on semiabelian-type groups): every rational point lies on a coset, contained in the subvariety, of an algebraic subgroup of bounded complexity whose
+   representative has bounded height.
+4. **Caveats.**
+   - `AckermannBounds` appears to be implied by `ExplicitWith` (4), (6) together with (2) (all occurrences of the constants are monotone); it is stated separately.
+   - `EffectiveFaltings.Statement` appears to be implied by this file (take a = jump^[5] vojtaConst).
+   - Heights are field-relative (`logHeight`, `coeffHeight`), log|disc F| not divided by the degree.
+   - No bound on the *number* of cosets is stated; the subgroup H in (6) depends on the point P.
+   - The `LogForms`/`GroupLaw` structure is a hand-made encoding of a commutative group variety with log forms; not verified by me against semiabelian varieties.
+5. **Definitions.** as EffectiveFaltings plus `jump`, `Bounded`, `Exceptional`, `AlgOfSize`, `Tangent`, `specialise`, `Interior`, `logValue`, `LogForms` (+ `InChart`, `value`, `Spanning`, `Closed`,
+   `boundaryCount`, `Point`, `Has`, `On`, `GroupLaw`, `IsGenericPoint`, `Specialises`, `SizedSubgroup`, `LawsOfSize`), `Sized`, `DataOfSize`, `CosetListWith`, `coeffHeight`, `CosetsUniform`,
+   `OffCosetsWith`, `AdditionLawsExist`, the constants (`constantSizeC`, `comparisonConstant`, `auxiliaryConstant`, `constantM/C/H`, `derivativeConstant`, `constantZero`,
+   `primitiveElementConstant`, `normFormConstant`, `cRel`, `blockSize`, `baseBound`, `vojtaBound`, `vojtaConst`), `IsCutOut`, `OffCutCosetsWith`, `ExplicitWith`, `AckermannBounds`, `CutOutInWeight`.
+
+## LangSilvermanConjecture.lean (381 lines)
+
+Auxiliary: the abelian-variety and Faltings-height infrastructure of HeightConjecture (`AbelianVariety`, `TopFormModel`, `archSqNorm`, `SmoothModel`, `IsNeron`, `DegreeBelow`,
+`smoothMultipliers`, `Eventually`, `HasGoodReductionAt`), plus `relFaltingsHeight` (a height over the ground field defined through local "log lattices"), `IsSemistable` (smooth model,
+surjective onto the base, on which every multiplication-by-n extends to a quasi-finite map).
+`Embedding A m` = projective embedding data (charts and coordinate ratios, injective on points). `RationalPoint A = A(K)`.
+`height P` = (sup over charts of `logHeight` of the coordinate vector)/[K:ℚ]; `canon P = lim h(nP)/n²` (canonical height attached to the embedding, absolute);
+`reg P` = determinant of the associated pairing matrix. `module S` = subgroup generated by images of S under all endomorphisms of A; `Generates S` := for some n ≠ 0 every nonempty open
+of A contains a point Q with nQ ∈ module S (the saturated End(A)-module generated by S is Zariski dense).
+`Below A H` := `1 ≤ H`, and the sum of log norms of some set containing all bad primes is ≤ H, and for every regular top form: the stable Faltings height is ≤ H,
+`relFaltingsHeight ≤ [K:ℚ]·H`, and the height computed on every semistable or proper smooth model over O_K is ≤ H.
+`Over A H` := `1 ≤ H` and the (non-stable) height over K computed from smooth places and from the Néron model is ≤ H.
+All three conjuncts are instances of `ForAllData`: for every number field K ⊂ ℚ̄, abelian variety A/K, and **every** projective embedding c, with `B = (2·[K:ℚ])^(ack 32 (dim A))`.
+
+1. **Statement** = `LangSilverman ∧ OverGround ∧ HeightGap`.
+   - `LangSilverman`: if dim A ≠ 0, for every P ∈ A(K) with `Generates {P}`: `Below A (B·ĥ(P))`. In particular `ĥ(P) ≥ 1/B`, `Σ_{bad} log N(w) ≤ B·ĥ(P)` and
+     `h_Faltings(A) ≤ B·ĥ(P)` (stable, relative and model versions as in `Below`).
+   - `OverGround`: if dim A ≠ 0: (i) same with `Over` for generating P; (ii) if the points of canonical height ≤ t generate, then `Over A (B·t)`; (iii) for ℤ-linearly independent
+     P_1..P_r generating: `Over A ((B·r)^r · reg(P))` (Faltings height bounded by the regulator).
+   - `HeightGap`: (i) every non-torsion P ∈ A(K) has `ĥ(P) ≥ 1/B` (no generating hypothesis); (ii) for every subgroup Γ ≤ A(K) of rank ≤ r and every T ∈ ℕ:
+     `#{P ∈ Γ : ĥ(P) ≤ T} ≤ B·(⌊√(B·T)⌋ + 1)^r`.
+2. **Constants.** `B = (2 * finrank ℚ K) ^ ack 32 A.dim`: polynomial in the degree of K with exponent `ack 32 (dim A)`. Astronomical.
+3. **Effectivity.** Explicit; uniform over all abelian varieties of a given dimension, all number fields of a given degree, and all projective embeddings (the constant does not depend
+   on the embedding or on the discriminant of K).
+4. **Caveats.**
+   - Stronger than the usual Lang–Silverman conjecture in several ways: the constant depends on K only through [K:ℚ] and polynomially; the hypothesis is density of the saturated
+     End(A)-orbit of P (weaker than density of ℤP); it also bounds the bad primes; and `HeightGap` (i) is a uniform Lehmer-type lower bound for all non-torsion rational points.
+   - `HeightGap` (ii) with r = 0, T = 0 gives `#A(K)_tors ≤ B`, a uniform torsion bound (with a much larger constant than TorsionConjecture's `ack 6`).
+   - Only K-rational points (not points over extensions).
+   - The canonical height is taken with respect to an arbitrary embedding (not assumed symmetric); `canon` is defined with `limUnder`.
+   - Faltings-height formalisation is the file's own (see HeightConjecture); not verified by me.
+5. **Definitions.** as HeightConjecture, plus `placeOrder`, `IsAbovePlace`, `normalizedLogAbs`, `InLogLattice`, `logNormSet`, `finLogNorm`, `finLogNormSum`, `relFaltingsHeight`, `sectionValue`,
+   `IsSemistable`, `HeightBelow`, `IsMember`, `Embedding` (+ `height`, `canon`, `reg`), `RationalPoint`, `module`, `Generates`, `Below`, `ForAllData`, `Over`.
+
+## ZilberPinkConjecture.lean (315 lines)
+
+Setting: Shimura varieties are encoded by Lie-algebra data, not schemes.
+Pure case: `LieLattice n` = integer structure constants of a Lie algebra on ℤ^n; `periodPoints` = {J ∈ g_ℝ : ad(J)³ = −ad(J) and −(Killing·(1 + 2·ad(J)²)) positive definite};
+`hermitianDomain` = connected component of J₀; `complexDimension = rank(ad J₀)/2`; frames = bases of the i-eigenspace of ad J. `IsAut γ` (γ ∈ GL_n(ℤ) a Lie automorphism preserving
+the domain); `Arithmetic Γ` (Γ of finite index in the group of all such γ). `IsForm k f` = automorphic forms of weight k on frames (holomorphic, Γ-invariant, bounded Petersson norm);
+`Closed` = common zero sets of such forms; `Subvariety` = nonempty irreducible closed set; `krullDimension` via chains;
+`Special S` := S = Γ·(domain ∩ U_ℝ) for a ℚ-Lie subalgebra U; `defect W` = (least dimension of a special set containing W) − dim W;
+`Optimal V W` := W ⊆ V and every strictly larger subvariety of V has strictly larger defect; `Atypical S V W` := W is a component of V ∩ T, T ⊆ S special, with
+dim V + dim T < dim W + dim S.
+Mixed case: `Datum` = Lie lattice with a weight element w (ad w has eigenvalues 0, 1, 2) and a rational subspace u of the weight-2 part; analogous complex period domain, forms with
+characters, orbit equivalence including translations by u_ℂ, special sets from ℚ-Lie subalgebras containing u; generic `OptimalSubvarieties` versions of the notions above.
+
+1. **Statement** = conjunction of four:
+   - `PureShimura.ZilberPink`: for every Lie lattice L, J₀ ∈ periodPoints, arithmetic Γ: (a) `WellDefined` (Γ-orbits of points and special sets are subvarieties, the dimension
+     is as expected, every subvariety has a smallest special set containing it); (b) every subvariety V has only finitely many optimal subvarieties; (c) for every special S and
+     subvariety V ⊆ S there is a finite set of atypical subvarieties containing every atypical subvariety.
+   - `MixedShimura.ZilberPink`: the same three assertions for every mixed datum (dimension `complexDimension − dim u`).
+   - `PureShimuraBounds.EffectiveBound`: if n ≤ s, all structure constants have absolute value ≤ s and Γ has index ≤ s in the integral automorphism group, then with
+     `C δ = ack 22 (δ+s+1)`: every closed V is cut out by forms of some weight ≤ δ, and for every such δ the number of optimal subvarieties of V is ≤ C δ and each is a component of a
+     set cut out by forms of weight ≤ C δ.
+   - `MixedShimuraBounds.EffectiveBound`: the same for mixed data (with additionally the heights of w, of generators of u and of the characters bounded) with `C δ = ack 26 (δ+s+1)`.
+2. **Constants.** `ack 22 (δ+s+1)`, `ack 26 (δ+s+1)`. Astronomical.
+3. **Effectivity.** The first two conjuncts are qualitative (finiteness). The last two are explicit and uniform: the number and the "degree" (weight of defining forms) of optimal
+   subvarieties are bounded in terms of the weight δ cutting out V and the size s of the datum only — in particular independent of any field of definition of V.
+4. **Caveats.**
+   - This is the Zilber–Pink conjecture in the "finitely many optimal subvarieties" form for pure and mixed Shimura varieties (it contains André–Oort-type statements as the
+     zero-dimensional optimal case), for complex subvarieties. Shimura varieties appear as quotients of Hermitian domains attached to integral Lie algebras (adjoint-type presentation),
+     with the algebraic structure defined through automorphic forms. I did not verify these hand-made encodings against the standard definitions.
+   - Subvarieties are Γ-stable subsets of the domain rather than subsets of the quotient.
+   - `Special` is defined with the full intersection `domain ∩ U_ℝ`; irreducibility of special sets is asserted inside `WellDefined` rather than built into the definition.
+   - Semiabelian varieties / tori (the multiplicative Zilber–Pink) are not treated in this file's pure part; the mixed part covers what mixed Shimura data of this shape give.
+5. **Definitions.** `LieLattice`, `adjointMatrix`, `killingMatrix`, `periodPoints`, `hermitianDomain`, `complexDimension`, `FrameMatrix`, `IsFrame`, `arithmeticAction`, `IsAut`, `Arithmetic`,
+   `IsForm`, `Closed`, `Subvariety`, `chains`, `krullDimension`, `domain`, `Special`, `defect`, `Optimal`, `Atypical`, `AtypFinite`, `WellDefined`, `ZilberPink`; generic
+   `OptimalSubvarieties.*` (`OptFinite`, `hull`, `ZilberPinkHolds`, `exponentialCharacter`, `spanOver`); `MixedShimura.*` (`gradedPart`, `Datum`, `Pure`, `periodPoints`, `forms`,
+   `OrbitEquivalent`, …); `Small`, `Index`, `Comp`, `CutOutInWeight`, `OptimalBound`, `EffectiveBound` (pure and mixed), `HeightAtMost`, `formsLe`, `OptimalWithin`.
+
+
+## ZilberPinkHeights.lean (397 lines)
+
+Setting: the same hand-made `PureShimura` / `MixedShimura` / `OptimalSubvarieties` definitions as in ZilberPinkConjecture.lean (Lie lattices, period points, Hermitian domain,
+forms, closed sets, subvarieties, special sets, defect, optimal subvarieties; mixed data), but this file contains none of the qualitative `ZilberPink` propositions. It adds
+quantitative statements about explicit projective models and about fields of definition and heights.
+
+1. **Statement** = `PureShimuraBounds.ModelHeights ∧ PureShimuraBounds.AnyModelBounds ∧ MixedShimuraBounds.Models.Heights`.
+   Common quantification `ForAllData P` := ∀ n, Lie lattice L of rank n, J₀ ∈ periodPoints, M, s with `Small L s` (n ≤ s and all structure constants |c i j k| ≤ s),
+   `0 < M`, `3 ∣ M`, `M ≤ s`: P L J₀ M s. Abbreviations: `A(s) := ackermannBound s = ack 20 (s+9)`.
+   - `ModelHeights` (ForAllData): for every arithmetic Γ of index ≤ s there exist r, forms θ_1..θ_r and a complex number ζ such that
+     (i) `ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup M) (A s) ζ`: r ≤ A(s); the θ_i are forms of one common weight k ≤ A(s) for the group Γ ∩ Γ(M); they generate all forms of
+     weights k·j locally as ratios; the cone over the image does not contain 0; they separate orbits; ζ is algebraic of size ≤ A(s); and the cone of the whole domain is defined by
+     integer polynomial equations and inequations of size ≤ A(s) (`SizeAtMost R P`: total degree ≤ R and all |coefficients| ≤ R). In words: an explicit quasi-projective model,
+     defined over ℚ(ζ), with all data of size ≤ `ack 20 (s+9)`.
+     (ii) `ModelBound L J₀ θ Γ ζ C κ` with `κ = A(A(s))` and `C δ e = towerBound n κ δ e = iteratedTower (n^2+99) (δ+e+κ)`: every closed V is cut out over some finitely generated
+     field K ∋ ζ in some degree δ; and for all δ, D, e > 0 and every K ∋ ζ which is `FinitelyGeneratedOfDegree D` (finite of degree ≤ D over a purely transcendental extension
+     ℚ(t), t ⊂ ℂ finite and algebraically independent) such that V is cut out over K in degree ≤ δ: `FewOptimal K (C δ e · D^(1/e)) ((C δ 1 · D)^κ) V`, i.e. V has finitely many
+     optimal subvarieties, at most `C δ e · D^(1/e)` of them, each a component of a set cut out over K in degree ≤ `C δ e · D^(1/e)`, and the smallest special set containing each
+     has complexity ≤ `(C δ 1 · D)^κ` (`ComplexityAtMost ω S`: S comes from a ℚ-Lie subalgebra spanned by integer vectors with entries ≤ ω).
+     (iii) `OptimalHeights L J₀ θ Γ c` with `c b = A^[12] (b + s)` (12-fold iterate of `ack 20 (·+9)`): if V is cut out by integer polynomials of size ≤ b in the θ's and an
+     algebraic number η of size ≤ b (`CutOutOverIntegers b`), then V has finitely many optimal subvarieties, at most c(b); each optimal W is cut out over the integers with size
+     ≤ c(b); and each zero-dimensional optimal W has all coordinate ratios θ_i/θ_j algebraic of size ≤ c(b).
+   - `AnyModelBounds` (ForAllData): for every arithmetic Γ of index ≤ s and ANY given projective model θ of size s (with its ζ), there is ξ such that `ProjectiveModel` holds at size
+     `A(s)` with ξ, and the same `ModelBound` (same C, κ) and `OptimalHeights` (same c) hold for that model.
+   - `MixedShimuraBounds.Models.Heights`: with `A'(s) := ack 26 (s+1)`: ∀ n, mixed datum D, μ₀ ∈ periodPoints, N, s with `Small D s`, 0 < N ≤ s: there exist an arithmetic Λ, an
+     index set κ and forms θ with: index of Λ ≤ A'(s); Λ ≡ 1 mod N; `Model` at size A'(s) (card κ ≤ R, forms with characters of height ≤ R, non-vanishing, separation, closedness,
+     equations of size ≤ R); `Eqns (ω ↦ A'(ω+s))` (special sets from subalgebras of height ≤ ω are cut out over the integers with size ≤ A'(ω+s)); `HeightsAtMost (b ↦ A'(b+s))` (for
+     arithmetic Γ ⊇ Λ and V cut out with size b: at most A'(b+s) optimal subvarieties, each cut out with size ≤ A'(b+s)).
+2. **Constants.** `ack 20 (s+9)`; its 2-fold iterate (as κ) and 12-fold iterate (`ackermannBound^[12] (b+s)`); `iteratedTower (n^2+99) (δ+e+κ)` (a tower of 2's of HEIGHT n²+99
+   whose top exponent already contains κ = ack 20 (ack 20 (s+9)+9)); `ack 26 (s+1)`, `ack 26 (ω+s+1)`, `ack 26 (b+s+1)`. All astronomical.
+   The only "usable" feature is the shape of the dependence on the field of definition: the number and degree of optimal subvarieties are ≤ `C(δ,e)·D^(1/e)` for every e > 0
+   (sub-polynomial in the degree D of the field of definition) and the complexity of their special closures is ≤ `(C(δ,1)·D)^κ` (polynomial in D, with astronomical exponent κ).
+3. **Effectivity.** Fully explicit in the size s of the datum, the level M (N), the defining degree δ, the degree D of the field of definition, and the size b of integer equations.
+   Includes explicit bounds on the heights of zero-dimensional optimal subvarieties (special points and isolated atypical points) in the given model.
+4. **Caveats.**
+   - Same hand-made encodings as ZilberPinkConjecture.lean (not verified against standard definitions). New encodings: projective models through generators of rings of forms,
+     "size" as max of total degree and coefficient absolute values, "algebraic of size ≤ R" as a root of an integer polynomial of size ≤ R.
+   - Pure case requires the auxiliary level M to be divisible by 3 (`3 ∣ M`) and ≤ s; the model is for Γ ∩ Γ(M) while the optimality statements are for Γ.
+   - `D^(1/e)` is a real power (the exponent `1/e` is a real number, not natural-number division, as the bound is real-valued; read by inspection).
+   - The mixed statement asserts existence of one sufficiently small Λ with a model (no "any model" version, no field-of-definition version).
+   - The finiteness of optimal subvarieties (qualitative Zilber–Pink) is re-asserted inside `FewOptimal` / `OptimalHeights` / `HeightsAtMost`, so this file implies the finiteness
+     parts of ZilberPinkConjecture.lean for the varieties covered, though not literally its `WellDefined`/`Atypical` conjuncts.
+5. **Definitions.** All of ZilberPinkConjecture's basic ones, plus `iteratedTower`, `Small`, `Index`, `Comp`, `congruenceSubgroup`, `SizeAtMost`, `cone`, `CutOutOverField`,
+   `FinitelyGeneratedOfDegree`, `ComplexityAtMost`, `FewOptimal`, `ackermannBound` (two different ones: `ack 20 (s+9)` pure, `ack 26 (s+1)` mixed), `towerBound`, `ForAllData`,
+   `CutOutOverIntegers`, `ProjectiveModel`, `ModelBound`, `OptimalHeights`, `ModelHeights`, `AnyModelBounds`; mixed: `HeightAtMost`, `OptimalWithin`, `Models.SizeAtMost`,
+   `AlgebraicOfSize`, `Model`, `Eqns`, `HeightsAtMost`, `Heights`.
+
+## SharpMordellConjecture.lean (787 lines)
+
+The largest file. Its subject is a "sharp Mordell" inequality that is UNIFORM OVER MODULI: a height of a pointed curve with a marked divisor `(C, x, Δ)` is bounded by
+`(1+ε)·(log of the bad primes + log|disc F|)` plus a constant. It is not literally "h(P) ≤ (1+ε)d(P) + C_C on a fixed curve C".
+
+Objects.
+- `SmoothCurve F`: scheme X smooth of relative dimension 1, proper, geometrically integral over Spec F. `genus` = dim of global regular differentials (defined via Kähler
+  differentials of the function field regular at every point). `Point` = F-rational section. `HasGoodReduction O` = smooth proper model over the valuation ring O.
+- `Pair F` = (C, x, Δ): curve, F-rational point x, finite set Δ of closed points not containing x. `degree` = Σ of residue degrees of points of Δ. `IsGoodAt O` = there is a smooth
+  proper model over O and a closed subscheme Z of it, étale over O, whose generic fibre is {x} ∪ Δ ("the marked points stay distinct and unramified mod the prime").
+  `bad` = set of primes where this fails; `conductor P = ( Σ_{l bad} log N(l) + log|disc F| ) / [F:ℚ]`.
+- Second, ring-theoretic language (namespace `MilnorWood`): a pointed curve is a subalgebra `A ⊂ F((X))` (functions regular away from x, expanded at x) with `IsPointedCurve g A`
+  := A smooth over F, every element has order ≤ 0, and exactly g natural numbers k are not pole orders (Weierstrass gap count = g). `IsDisc g v ι μ`: a re-expansion ι of A over E
+  with leading coefficients rescaled by powers of μ ≠ 0 such that for each k ∈ [2g, 4g] some element of the E-span of ι(A) has order −k, leading coefficient 1 and all
+  coefficients of v-absolute value ≤ 1. `HeightLe g A h`: over some finite extension E there are such μ_v (infinite v) and ν_v (finite v, almost all of absolute value 1) with
+  `−( Σ_{v|∞} mult(v)·log|μ_v|_v + Σ_{v finite} log|ν_v|_v ) ≤ [E:F]·h`. Variants with marked points (`IsMarkedDisc`, `MarkedHeightLe`: the functions must also be integral at the
+  marked points χ_i) and with a divisor given by a radical ideal I (`IsDivisorDisc`, `DivisorHeightLe`). `regularOff j` translates a scheme-theoretic curve with an expansion j at x
+  into such a subalgebra.
+- Heights through forms: `FormsLe m A h`, `PolarFormsLe m χ h`, `CanonicalLe x T m h`: for families of m-fold (log-)pluricanonical forms regular at x and not vanishing there,
+  normalised at each infinite place by an L^(2/m)-mass ≤ 1 and at each finite place by an integrality/logarithmicity condition, `Σ_v log|value at x|_v ≤ h`.
+- Genus 0: `Pair.IsPolynomial u f` (the function field is F(u), u has its pole at x, f monic with zero set Δ); `diffHeight α = logHeight of the vector (α_i − α_j)_{i,j}` for
+  the roots α of f.
+- `Pair.DiscLe P h` := (genus-0 clause) for all u, f, E and roots α as above, `diffHeight α ≤ [E:ℚ]·h`; and (genus > 0 clause) for every expansion j and ideal I of Δ,
+  `DivisorHeightLe genus I ([F:ℚ]·h)`. (The first clause is vacuous if genus > 0 since it needs F(u) = function field; the second is restricted to genus > 0.)
+  `discHeight F P := sInf {h | P.DiscLe h}`.
+- Families: `NodalFamily` (integral X, proper π : X → T with geometrically connected fibres, T proper over ℚ, a relative differential θ with local "dualising/nodal" charts and
+  local generators c), `PointedFamily` (adds a closed Z ⊂ X étale over T with local equations f); `log y = c y / f y` (local generator of the log relative dualising sheaf);
+  `IsAmple`; `IsPresentation log s r k` (families of rational functions s, r presenting the k-th power of that sheaf as a difference of globally generated ones);
+  `WeilFamily` (a PointedFamily with such s, r, k and ampleness). `Pair.Split E n` (base change to E in which Δ splits into n rational points);
+  `Φ.HasHeight s r k n P w` := over some E, the split pair is a fibre of Φ with marked points = Z and `w = (logHeight a − logHeight b)/(k·[E:ℚ])`, a, b the images of x under s, r.
+  So w is the Weil height of the point x of the total space with respect to the log relative dualising sheaf (a "ψ-class height" on the moduli of pointed curves).
+  `IsPsiHeight γ n h`: one family with `FiniteModuli (n−1)` contains every pair of genus γ and degree n−1 and h is within O(1) of its height.
+  `IsHeightOfPsi γ n h`: for EVERY Weil family, h is within O(1) of its height wherever that is defined.
+
+1. **Statement** = `ExplicitInequalities ∧ SharpInequality ∧ Comparisons ∧ ExplicitConstantsForm ∧ AckermannBounds ∧ AuxiliaryInequalities ∧ Families ∧ Rings`.
+   Throughout n counts ALL marked points (x and Δ), so pairs have `degree = n − 1`; the range is `1 ≤ n`, `3 < 2γ + n` (i.e. 2γ − 2 + n ≥ 2: (0,≥4), (1,≥2), (γ≥2, ≥1)).
+   - **ExplicitInequalities**:
+     (a) `SharpMordellExplicit (s ↦ ack 19 (s+5))`: for all such γ, n: `discHeight` is a height of ψ (`IsHeightOfPsi γ n discHeight`), and for all r, s, real ε with r ≤ s,
+     γ + n ≤ s + 1, 1 ≤ ε(s+1): for every number field F with [F:ℚ] ≤ r and every pair P over F of genus γ and degree n − 1:
+     `discHeight F P ≤ (1+ε)·conductor(P) + ack 19 (s+5)`.
+     (b) `SharpMordellAllWith (s ↦ ack 19 (s+5))`: for every h with `IsHeightOfPsi γ n h` there is a real c (depending on h only) such that for all s, F with [F:ℚ] ≤ s,
+     γ + n ≤ s + 1 and all pairs: `h F P ≤ (1 + 1/(s+1))·conductor(P) + ack 19 (s+5) + c`.
+   - **SharpInequality**: `PsiExists` (for each (γ,n) a height of ψ exists and the heights of ψ are exactly the functions within bounded distance of it on pairs of that type);
+     `SharpMordellAll` (∀ γ, n, r ≥ 1, ε > 0, every height of ψ h: ∃ C, ∀ F of degree ≤ r, ∀ pairs: `h F P ≤ (1+ε)·conductor(P) + C`); `FiniteBad` (every pair has finitely many
+     bad primes).
+   - **Comparisons**: `Complete` (for 2 < 2g + m finitely many Weil families give a height to every pair of genus g, degree m over every number field); `Comparable` (heights of
+     the same pair from two Weil families differ by a bounded amount); `PsiOfOne` (`IsPsiHeight → IsHeightOfPsi`); `SharpMordellAllWith (nestedBound 24)`.
+   - **ExplicitConstantsForm**: `DiscIsPsi`; `SharpMordellDisc (nestedBound 24)`: ∀ s, F with [F:ℚ] ≤ s, pairs with 2 < 2g + deg and g + deg ≤ s:
+     `discHeight F P ≤ (1 + 1/(s+1))·conductor(P) + nestedBound 24 s`; `DiscsOfWeil` (for every ample presented family: ∃ c, `P.DiscLe (w + c)` whenever P has height w);
+     `Least` (for 2 < 2g + deg, `discHeight` is the greatest lower bound of {h | DiscLe h}, so that set is nonempty and bounded below).
+   - **AckermannBounds**:
+     `SharpMordellWith (ack 19 (s+5))` (as (b) but for `IsPsiHeight` h);
+     `DiscMordell (ack 19 (s+5))`: ∀ s, F of degree ≤ s, pairs with g + deg ≤ s: `P.DiscLe ((1 + 1/(s+1))·conductor(P) + ack 19 (s+5))` — NO hyperbolicity hypothesis here;
+     `HeightAckermannBounds`: ∀ s: [genus 0] ∀ n ≤ s, `LineHeightWith n s (1+1/(s+1)) (1+1/(s+1)) (ack 16 (s+5))`, i.e. for F of degree ≤ s, a genus-0 pair whose Δ has n geometric
+     points with u-coordinates α_1..α_n ∈ E, and S ⊇ bad primes: `diffHeight α / [E:F] ≤ (1+1/(s+1))·Σ_{l∈S} log N(l) + (1+1/(s+1))·log|disc F| + ack 16 (s+5)`;
+     [genus g > 0, g ≤ s] `DiscHeightAt g s (1/(s+1)) (ack 19 (s+5))` (pointed curve (C,x), C good outside S ⇒ `HeightLe g (regularOff j) ((1+ε)ΣS + (1+ε)log|disc F| + B)`) and
+     `HeightWith … (ack 19 (s+5) + 4*s)` (the same for the pluricanonical-form height, every m > 0, bound multiplied by m·[E:F]); [g > 0, g + n ≤ s] `PairHeightAt` (divisor-disc
+     height of a pair of degree n, constant `ack 19 (s+5)`) and `PoleHeightAt` (polar-form height, constant `ack 19 (s+5) + 4*s`);
+     `CanonicalAckermannBounds`: g > 0, g + n ≤ s: `CanonicalHeightWith g n s (1+1/(s+1)) (1+1/(s+1)) (ack 19 (s+5) + 4*s)`;
+     `DivisorAckermannBounds`: `DivisorFormsAt 0 n s (1/(s+1)) (ack 16 (s+5) + 4*s)` for 2 ≤ n ≤ s, and `DivisorFormsAt g n s (1/(s+1)) (ack 19 (s+5) + 4*s)` for g > 0, g + n ≤ s.
+   - **AuxiliaryInequalities**: `WeilOfDiscs` (∃ c: w ≤ h + c for every h with `DiscLe h`), `PsiFibre` (∃ h, `IsPsiHeight 0 4 h`), `SharpMordell` (as `SharpMordellAll` but for
+     `IsPsiHeight` h).
+   - **Families**: `PointedHeight g n` for all 2 < 2g + n (for every pointed family Φ with ample log sheaf, `FiniteModuli n` and a presentation: ∀ d, ε > 0 ∃ B: for all F of
+     degree ≤ d, all splittings and all fibres identified with the pair: `logHeight a − logHeight b ≤ k·[E:F]·((1+ε)ΣS + (1+ε)log|disc F| + B)`); `DivisorForms` (as
+     `DivisorAckermannBounds` but with constants `nestedBound 24 s + 4*s` (g = 0) and `nestedBound 23 s + 4*s` (g > 0)); `SplittingProperties` (Δ splits into exactly `degree`
+     points, and does so over some finite extension of any E).
+   - **Rings**: `PointHeightDiagonal` := `Computable (nestedBound 22)` ∧ ∀ s, 0 < g ≤ s: `PointHeightAt g s (1/(s+1)) (nestedBound 22 s)` (ring-language pointed curves A over F of
+     degree ≤ s with `GoodReduction` outside S: `HeightLe g A ((1+ε)(Σ_{w∈S} log N(w) + log|disc F|) + B)`); `PairHeightDiagonal` := `Computable (nestedBound 23)` ∧
+     ∀ s g n, 0 < g, g + n ≤ s: `MarkedHeightAt g n s (1/(s+1)) (nestedBound 23 s)` ∧ `DivisorHeightAt g n s (1/(s+1)) (nestedBound 23 s)`.
+2. **Constants.** `ack 16 (s+5)` (genus 0), `ack 19 (s+5)` (general), the same `+ 4*s` for the form-heights; `nestedBound n = jump^[n] (b ↦ ack (4*b+21) (b+5))` with
+   `jump G b = G^[G^[99] b] b`, used with n = 22, 23, 24. All astronomical (Ackermann level 16–19 in the "good" versions; the `nestedBound` versions are far larger still, since
+   already the base function has Ackermann level 4b+21 growing with the argument). The multiplicative constants are sharp and small: exactly `1 + ε` on BOTH the bad-prime term and
+   the discriminant term, with ε any real ≥ 1/(s+1) in (a), where s ≥ max([F:ℚ], γ + n − 1).
+3. **Effectivity.** (a), `SharpMordellDisc`, `DiscMordell`, `HeightAckermannBounds`, `CanonicalAckermannBounds`, `DivisorAckermannBounds`, `DivisorForms`, `Rings` are completely
+   explicit (no unspecified constant), uniform over all curves of the given genus, all number fields of degree ≤ s, and all marked divisors of the given degree; the additive
+   constant depends only on s (which bounds the degree, the genus + number of points, and 1/ε). `SharpMordellAll`, `SharpMordell`, `PointedHeight` are of the form "∃ C".
+   Dependence on the degree of F is through s only (the constant grows with the degree; this is not an all-degrees statement).
+4. **Caveats.**
+   - Shape versus the usual conjecture. The usual sharp Mordell / Vojta inequality fixes a curve C and bounds `h_K(P) ≤ (1+ε)d(P) + O_C(1)`. Here the curve varies; the height is
+     a ψ-class height of (C, x, Δ) on the moduli of pointed curves; the right side contains the bad primes of the pointed curve with coefficient (1+ε) (a truncated/conductor term)
+     in addition to the discriminant; and the constant is uniform in C. So it is at the same time a sharp abc-type and Szpiro/Shafarevich-type statement. For a fixed curve C of
+     genus ≥ 2 and Δ = ∅ (γ ≥ 2, n = 1) the bad set should reduce to the bad primes of C (my reading: a rational point always extends over a smooth proper model), which gives
+     heights of F-rational points bounded by `(1+ε)·conductor(C, F) + const` — the file does not state this corollary.
+   - (γ, n) = (0, 4) (three points plus x = ∞ on P¹) is an abc inequality over number fields with exponent 1 + ε: `LineHeightWith 3 …` reads
+     `h(α_i − α_j) / [E:F] ≤ (1+1/(s+1))(Σ_S log N(l) + log|disc F|) + ack 16 (s+5)`, S the primes where the three points collide/degenerate. The heights there are relative to F
+     (`Height.logHeight` over E divided by [E:F], right side not divided by [F:ℚ]); in the `conductor` versions both sides are divided by [F:ℚ].
+   - `DiscMordell`, `DiscHeightAt`, `PointHeightAt`, `PairHeightAt`, `MarkedHeightAt`, `DivisorHeightAt` carry no hyperbolicity hypothesis: they include genus 1 with x only
+     (pointed elliptic curves; a Szpiro-type inequality in this file's own normalisation of the "disc" height, which I did not match against Faltings height or minimal
+     discriminant) and, in `DiscMordell`, genus 0 with ≤ 2 further points (where `diffHeight` is the height of a vector with at most one nonzero entry up to sign).
+   - `discHeight` is a real `sInf`; in Lean it is 0 if the set is empty or unbounded below. `Least` asserts it is a genuine greatest lower bound in the hyperbolic range.
+   - `SharpMordellAllWith (nestedBound 24)`, `SharpMordellDisc (nestedBound 24)` and `DivisorForms` have the same shape as (b), (a) and `DivisorAckermannBounds` but with the larger
+     `nestedBound` constants; assuming `nestedBound k s ≥ ack 19 (s+5)` (monotonicity of `ack`; my derivation, not in the file) they are implied by the `ack` versions, i.e. the
+     file states each bound twice at two strengths. `SharpMordell` follows from `SharpMordellAll` + `PsiOfOne`; `SharpMordellWith` from (b) + `PsiOfOne`.
+   - In (b)/`SharpMordellWith` the constant c depends on the chosen height function h (unavoidable, heights are defined up to O(1)); the constant-free content is in the
+     `discHeight` versions.
+   - `IsPsiHeight γ n` requires a single family with finite moduli containing all pairs of that type; its existence is asserted only for (0,4) (`PsiFibre`). For other (γ,n)
+     statements quantified over `IsPsiHeight` could be vacuous; the `IsHeightOfPsi` versions together with `PsiExists`/`Complete` are the non-vacuous forms.
+   - Number fields only; x must be F-rational; Δ may consist of non-rational closed points. Constants depend on a bound for [F:ℚ].
+   - `Computable (nestedBound 22)`, `Computable (nestedBound 23)` are asserted as part of the statement (computability of an explicitly defined recursive function).
+   - All geometric notions (genus, good reduction with marked divisor, nodal families, log dualising sheaf, ampleness, presentations, mass-normalised and integral pluricanonical
+     forms, discs) are hand-made, long, and unverified by me against the standard notions; nothing was compiled.
+5. **Definitions.** `jump`, `nestedBound`; MilnorWood: `primeSum`, `diffHeight`, `IsPointedCurve`, `IsDisc`, `GoodReduction`, `HeightLe`, `PointHeightAt`, `PointHeightDiagonal`,
+   `IsPluriform`, `IsIntegralForm`, `HasUnitMass`, `FormsLe`, `extend`, `regularOff`, `IsMarkedDisc`, `MarkedReduction`, `MarkedHeightLe`, `MarkedHeightAt`, `IsDivisorDisc`,
+   `DivisorReduction`, `DivisorHeightLe`, `DivisorHeightAt`, `PairHeightWith`, `PairHeightDiagonal`, `IsPolarForm`, `PolarFormsLe`, `SamePoints`; SmoothCurve: `formsOn`,
+   `constants`, `localRing`, structure `SmoothCurve`, `forms`, `genus`, `Point`, `HasGoodReduction`, `IsGoodOutside`, `IsExpansion`, `HeightWith`, `VanishesAt`,
+   `HasEtaleReduction`, structure `Pair` (`degree`, `IsGoodAt`, `IsIdeal`, `IsPolynomial`, `IsGoodOutside`, `bad`, `conductor`, `DiscLe`, `Split`), `IsValue`, `bound`,
+   `DiscHeightAt`, `PairHeightAt`, `PoleHeightAt`, `LineHeightWith`, `power`, `pluriformsOn`, `IsLogarithmic`, `HasValue`, `pluriforms`, `mass`, `IsParameter`, `IsSection`,
+   `CanonicalLe`, `IsBaseChange`, `CanonicalHeightWith`, `jacobianWith`, `IsDualising`, `IsNodal`, `IsUnitAt`, `Value`, `IsFrame`, `IsImage`, `IsPresentation`, `Base`,
+   `IsNodalChart`, structures `NodalFamily`, `PointedFamily`, `WeilFamily`, `IsAmple`, `ForSplits`, `log`, `FiniteModuli`, `HeightAt`, `PointedHeight`, `SplittingProperties`,
+   `DivisorFormsAt`, `DivisorForms`, `PairFunction`, `HasHeight`, `IsPsiHeight`, `FiniteBad`, `SharpMordell`, `PsiFibre`, `ForHeights`, `WeilOfDiscs`, `DiscsOfWeil`, `DiscMordell`,
+   `SharpMordellWith`, `HeightAckermannBounds`, `CanonicalAckermannBounds`, `DivisorAckermannBounds`, `Complete`, `IsHeightOfPsi`, `PsiExists`, `SharpMordellAll`, `Comparable`,
+   `SharpMordellAllWith`, `PsiOfOne`, `discHeight`, `DiscIsPsi`, `SharpMordellDisc`, `SharpMordellExplicit`, and the eight top-level conjuncts.
+
+---
+
+# Summary table
+
+"Usable?" = are the explicit constants of a size one could use in a numerical argument. Where the answer is "no", the note says what, if anything, is small.
+Nothing was compiled; "caveats" are abbreviations of point 4 of the sections above.
+
+| File | Named result | Scope | Explicit constants usable in practice? | Caveats |
+|---|---|---|---|---|
+| AbcInequalityRationals | abc, exponent 1+ε | coprime naturals a+b=c (ℚ) | No: `K = tower 3 (12n+90)`, ε = 1/(n+1) | none noticed |
+| AbcInequalityFields | abc over number fields (sharp slope 1+ε on rad; disc term) | all number fields; fixed-degree and all-degree forms | No: `2^2^((d+3)!^160 (n+2)^2)`, `tower 2 (2^16(t+2))` | conjunct (a) weaker than (b) (redundant); in (c) the disc term has a huge coefficient, not 1+ε |
+| AbcInequalityRelative | abc relative to a base field; slope-1 and slope-2 all-degree forms | extensions F/k of number fields | No: `2^2^((r+3)!^160(n+2)^2)`, `2^((4096(t+1))^864)`, exponent `2^60` | (a) with k = ℚ gives Fields (b); precedence of `2^(4096(t+1))^864` read by inspection |
+| ArtinHolomorphy | Artin holomorphy conjecture | Galois extensions of number fields, nontrivial irreducible complex reps | n/a (qualitative) | Euler factors and L-function hand-defined; only entire continuation of the Euler product (no functional equation) |
+| DedekindConjecture | Dedekind conjecture ζ_K/ζ_k entire | arbitrary extensions of number fields | n/a | adds a `Compositum` statement beyond the usual conjecture; identities asserted on Re s > 1 |
+| ExtendedRiemannHypothesis | RH for Dedekind zeta functions | all number fields | n/a | Dedekind zeta only (no Hecke/Artin/automorphic L); zeros with Re s > 0 |
+| EffectiveRoth | effective Roth | real algebraic α, rational x/y | No: needs `log y ≥ 2^(2^64 (n+1)^6 (…)^5)(1+log‖f‖₁)` | real roots, ℚ only |
+| EffectiveRidout | effective Ridout (Roth with S-adic weights) | real algebraic α, coprime integers x, y, finite set S of rational primes (ℚ only) | No: `2^((d+t+2)^(2d+4)^(24(t+1)^2+2)+2)^16000` | precedence of the constant read by inspection; with S = ∅ gives Roth's inequality with a worse threshold |
+| EffectiveSubspace | effective Schmidt–Schlickewei subspace theorem (single small hyperplane beyond a height threshold) | number fields, finite place sets, forms over K | Threshold no (`singleBound`, `2^(2^490)`-size); conclusion `h(y) ≤ 4^r (r+1)^2 (1+h(L))` yes | one hyperplane per large solution, small solutions not covered; forms have coefficients in K |
+| ErdosSzemeredi | sum-product, exponent 2−ε (and h-fold) | finite subsets of number fields of degree ≤ d | No: `tower 9 (…)` | not for ℝ/ℂ; three-set asymmetric form |
+| FourTermEquation | height bound for 4-term generalised Fermat equations | number fields, exponent N ≥ 7, N ≠ 8 | No: `ack 13 28`, `ack 13 ([F:ℚ]+29)` | N = 8 excluded; no vanishing 2-term subsums; heights not normalised by degree |
+| FueterPolyaExplicit | injectivity of x^n + 3y^n on ℚ² | odd n ≥ `tower 6 421` | No | not the Fueter–Pólya conjecture itself |
+| MordellPlaneCurves | effective Mordell for plane curves | number fields; plane curves of geometric genus ≥ 2 | No: `(15δd)^(2·10^9 d)(1+η+log|disc|) + (15δd)^(4·10^16 d)` | "small" compared with the Ackermann files but still far beyond computation |
+| PolynomialValues | values of polynomials on ℤ² (few values; sector pairings are quadratic) | ℚ[X,Y], ℝ[X,Y] | n/a (existential C) | `DegreeTwo` at s=0, t=π/2 contains the degree part of Fueter–Pólya |
+| ClassGroupsAndFields | counting number fields, discriminant multiplicity, Malle-type bound, ℓ-torsion ε-conjecture | number fields of degree d over ℚ | No: `tower 5 (2^(7(d+4)^4)(g+1)^6)`, `tower 6 ((g+2)^27)` | upper bounds only; l need not be prime; five-exponential bundle implies the six-exponential one |
+| EffectiveFaltings | effective Faltings (Mordell–Lang for rational points on subvarieties of abelian varieties) | abelian varieties over number fields, F-rational points | No: `a ≤ ack 17 (b+5)` (a itself existential, computable) | constant existential with Ackermann bound; hand-made abelian varieties, charts, addition laws |
+| EffectiveMordell | effective Mordell (plane form + genus lemma) | as MordellPlaneCurves | No (same constants) | `JointStatement`/`HasModel` defined but unused |
+| EffectiveMordellSharp | effective Mordell for smooth plane curves (degree ≥ 4) and superelliptic curves; all-degree Mordell; all-degree Siegel for S-integral points | number fields | No: `(15Nd)^(2·10^8 d)`, `(15Nd)^(4·10^15 d)`, `δ^(2^420)`, `(1+log d)^(2^55)` | fixed-degree part only for smooth plane and restricted superelliptic curves (m ≡ 0, −1 mod N) |
+| EffectiveShafarevich | effective Shafarevich for curves | curves of genus ≥ 2 over number fields | No: `ack 28 (g+[F:ℚ]+5)`; model degree ≤ 8g−8 is small | bound for one birational plane model, linear in conductor |
+| TorsionConjecture | uniform boundedness of torsion, polynomial in degree; also over K·ℚ^CM | abelian varieties over number fields | No: `(ack 6 (g+9)·d)^(ack 6 (g+9))` | part (i) much stronger than the usual conjecture |
+| UniformBombieriLang | uniform Bombieri–Lang (Caporaso–Harris–Mazur type) | projective varieties over number fields, size σ | No: `ack 23 (σ+1)` | hand-made general type; σ also bounds field data (see section) |
+| UniformMordellCount | uniform bound for #C(K) | curves of genus ≥ 2 | No: `jump^[16](ack (4b+21)(b+5))` | implied by UniformMordellCountSharp.Count |
+| UniformMordellCountSharp | uniform Mordell count; bound in genus alone outside curves with a small model | curves of genus ≥ 2 over number fields | No: `ack 11 (g+[F:ℚ]+5)`, `ack 18 (g+5)` | none noticed |
+| SerreUniformityQuestion | Serre uniformity (surjectivity of mod-p Galois for non-CM elliptic curves) | elliptic curves over number fields of degree d; ℚ | No: `2^2^2^20·d^4`, `2^2^(252500·2^d+8)(2+log₂|D|)^120`, ℚ: `p > 2^2^161` | one conjunct redundant; not the conjectural p > 37 |
+| SkolemProblem | Skolem problem decidable; effective Skolem–Mahler–Lech; Positivity for simple LRS | integer linear recurrences, all orders | No: `tower 6 (2N+N!+440)`·poly(M), `tower 7 (k!+H+490)` | Positivity only for simple recurrences |
+| SkolemPositivity | Positivity in restricted cases | simple / order ≤ 5 / tame recurrences | No | not full Positivity |
+| SzpiroConjecture | Szpiro (conductor–discriminant) with explicit exponent and constant | elliptic curves over ℚ and number fields | No: field constant `7·tower (100(d+1)) (d+36m+40)+72` (tower HEIGHT grows with degree) | hand-made conductor (tame part); ℚ exponent 6(1+ε)/(1−5ε) form |
+| SzpiroConjectureSharp | same, better constants | same | No: `7·2^2^((d+3)!^160 (36m+42)^2)+72` | implies the non-sharp file |
+| FueterPolyaConjecture | Fueter–Pólya (no degree restriction) plus no-pairing statements over ℤ, ℚ and injectivity of x^n+3y^n | ℝ[X,Y], ℚ[X,Y] | No (threshold `24 + 2·termsConst`, built from ~45 nested constants) | first conjunct is the true conjecture; qualitative |
+| BombieriLangConjecture | Bombieri–Lang; effective version; Lang–Vojta; hyperbolic finiteness | varieties of general type, number fields / f.g. fields | No: `ack 17 (g+5)` | hand-made general type via explicit forms |
+| BombieriLangHypersurface | Bombieri–Lang with one hypersurface for all fields of bounded degree and discriminant | same | No: `ack 17`, `ack 19`, doubly exponential expressions in them | in `FromEquations` (i) the height is not divided by [F:ℚ] |
+| HeightConjecture | height conjecture: h_Fal ≤ (g/2+ε)·(log conductor + log disc) + C; slope sharp | abelian varieties over number fields | Slope g/2+ε usable; constant `ack 28 (g+n+d+5)` no | radical of bad primes instead of conductor; own Faltings height |
+| BogomolovMiyaokaYau | arithmetic BMY-type inequalities | arithmetic surfaces / curves over number fields | n/a for the constant (only "∃ computable A"); slopes 2g−2+ε, 4g+2+ε explicit | own metrics; constant not explicit |
+| ShafarevichVarieties | Shafarevich for varieties (count of models with good reduction) | embedded smooth varieties over number fields | n/a for G ("∃ computable G"); shape `exp((2d)^G·cond S)` | embedded good reduction notion |
+| VojtaConjecture | Vojta with truncated counting, explicit | smooth proper varieties over number fields, normal crossings D, points over fields of degree ≤ r | No: `tower 5 (10^16 (b+1)^5)`, `tower 3 ((j+2)^2^(2·10^15 (b+1)^5))` | coefficient 1 on d(P); hand-made setup |
+| BombieriLangHeights | Lang–Vojta / Bombieri–Lang with height bounds | (log) general type varieties, all number fields | No: `ack 17/19/21` | some heights not divided by [F:ℚ] |
+| EffectiveFaltingsCosets | effective Mordell–Lang with cosets | subvarieties of abelian varieties | No: `ack (12+j)(b+5)`-type; coset degree `(g+2)^(2(g+2)^2)` moderately small | implies EffectiveFaltings; `AckermannBounds` conjunct redundant |
+| LangSilvermanConjecture | Lang–Silverman; uniform Lehmer-type gap; point counting; torsion | abelian varieties over number fields | No: `B = (2[K:ℚ])^(ack 32 (dim A))` | includes much more than Lang–Silverman (bad primes and Faltings height ≤ B·ĥ) |
+| ZilberPinkConjecture | Zilber–Pink (finitely many optimal subvarieties) + explicit bound | pure and mixed Shimura varieties, complex subvarieties | No: `ack 22 (δ+s+1)`, `ack 26 (δ+s+1)` | hand-made Shimura varieties via Lie lattices and forms |
+| ZilberPinkHeights | Zilber–Pink with models, fields of definition, heights | same | No: `ack 20 (s+9)` and iterates, `iteratedTower (n^2+99) (…)`, `ack 26` | only the D^(1/e) dependence on degree of definition is "clean"; 3 ∣ M |
+| SharpMordellConjecture | sharp Mordell (Vojta for curves) uniform over moduli of pointed curves | pointed curves with marked divisor over number fields of degree ≤ s | Coefficient 1+ε (on bad primes and on disc) clean; constants `ack 16 (s+5)`, `ack 19 (s+5)`, `nestedBound 22–24` no | not the fixed-curve formulation; (0,4) case is abc; some conjuncts have no hyperbolicity hypothesis (include pointed elliptic curves); several conjuncts stated twice at two strengths |
+
+Overall: no file has an additive/threshold constant usable in a numerical argument. Usable pieces are only structural: slopes/exponents (1+ε, g/2+ε, 2g−2+ε, …), the linear dependence
+on conductor and discriminant, and a few small auxiliary bounds (subspace conclusion `4^r (r+1)^2 (1+h(L))`, Shafarevich model degree `8g−8`, coset degree `(g+2)^(2(g+2)^2)`).
+
+# Logical dependencies visible between the statements
+
+"⇒" means implied by direct specialisation or monotonicity of the constants, as read from the formal text (not machine-checked). "~" marks informal/expected relations that
+would need an argument not contained in the files.
+
+Within / between the abc files
+- AbcInequalityFields (b) ⇒ AbcInequalityFields (a) (smaller constant, same shape).
+- AbcInequalityRelative (a) with k = ℚ ⇒ AbcInequalityFields (b) (same constant `2^2^((d+3)!^160 (n+2)^2)`; the k-terms become a constant).
+- AbcInequalityRelative `SlopeOneExplicit` ⇒ AbcInequalityFields (c).
+- AbcInequalityFields over F = ℚ ~ AbcInequalityRationals (same conjecture, different constants; neither constant dominates by direct substitution).
+- SharpMordellConjecture, case (γ, n) = (0, 4) / `LineHeightWith 3`, is an abc inequality over number fields of bounded degree with slope 1+ε on both rad and disc
+  (constant `ack 16 (s+5)`): same shape as AbcInequalityFields (b) but with a worse constant; ~ equivalent conjecture.
+
+Szpiro
+- SzpiroConjectureSharp ⇒ SzpiroConjecture (same statements, smaller constants).
+- The Szpiro ℚ constant equals the abc-ℚ constant at shifted n (`tower 3 (12(n+5)+90)`-type) and the SzpiroSharp field constant is `7·(abc Fields (b) constant)+72`: the Szpiro
+  files are visibly derived from the abc files (~ abc ⇒ Szpiro with the stated exponents).
+- HeightConjecture for g = 1 ~ Szpiro; SharpMordellConjecture's pointed genus-1 cases (`DiscMordell`, `PointHeightAt` with g = 1) ~ Szpiro-type.
+
+Mordell / Faltings / Shafarevich
+- EffectiveMordell.`Plane` ≡ MordellPlaneCurves (identical statement); EffectiveMordell adds a plane-model genus lemma.
+- EffectiveMordellSharp ~ EffectiveMordell / MordellPlaneCurves: ten times smaller exponents but for smooth plane curves of degree ≥ 4 (and superelliptic curves) rather than all
+  plane curves of geometric genus ≥ 2, so no literal implication either way; its all-degree `Mordell` conjunct (`δ^(2^420)`) is a different regime.
+- UniformMordellCountSharp.`Count` (`ack 11 (b+5)`) ⇒ UniformMordellCount (`jump^[16] (ack (4b+21)(b+5))`), by monotonicity.
+- UniformBombieriLang.`Count` in dimension 1 ~ UniformMordellCount (different parametrisation of "size").
+- EffectiveFaltingsCosets ⇒ EffectiveFaltings (the coset version specialises); inside EffectiveFaltingsCosets the `AckermannBounds` conjunct is implied by the `jump`-free form.
+- EffectiveFaltings applied to a curve in its Jacobian ~ effective Mordell (with Ackermann-type constants; the plane-curve files have far smaller constants).
+- EffectiveShafarevich (curves) ~ special case of ShafarevichVarieties (dimension 1), but the two use different notions (birational small model vs embedded good reduction) and
+  different constant regimes (`ack 28` vs "∃ computable G").
+- SharpMordellConjecture with γ ≥ 2, n = 1 ~ effective Mordell uniform in the curve with slope 1+ε; ~ VojtaConjecture for curves.
+
+Bombieri–Lang / Vojta
+- BombieriLangHypersurface.`SizedDataExist` + the explicit bounds ⇒ qualitative `BombieriLang` of BombieriLangConjecture.
+- BombieriLangConjecture.`BombieriLangWith (ack 17)` and BombieriLangHypersurface.`WithForms` use the same data and constant; the hypersurface form is the uniform-in-(d, D) version.
+- BombieriLangHeights.`WithForms`(a) (Lang–Vojta with truncated counting) ⇒ the general-type case with empty boundary ~ BombieriLangConjecture.`BombieriLangWith`.
+- VojtaConjecture ~ implies Bombieri–Lang/Lang–Vojta height bounds and, on P¹ minus three points, abc over number fields.
+- UniformBombieriLang ~ uniform version of BombieriLangConjecture (bounds depending only on size σ).
+
+Abelian varieties
+- LangSilvermanConjecture.`HeightGap` ⇒ a uniform torsion bound of the type in TorsionConjecture (ii) (count of points of height 0 in a rank-0 subgroup ≤ B), with a different constant.
+- LangSilvermanConjecture (Faltings height ≤ B·ĥ(P)) and HeightConjecture are independent in shape (lower bound for ĥ vs upper bound for h_Fal).
+- TorsionConjecture (ii) for g = 1 ~ consistent with, but not implied by or implying, SerreUniformityQuestion.
+- SerreUniformityQuestion: its `2^2^2^(360d²+13)` conjunct is implied by the `2^2^2^20·d^4` conjunct; the ℚ form (`2^2^161`) is a sharpening of the d = 1 case.
+
+Others
+- ZilberPinkHeights ⇒ the finiteness-of-optimal-subvarieties parts of ZilberPinkConjecture (re-asserted inside its bounds); the explicit `EffectiveBound`s of ZilberPinkConjecture
+  (`ack 22`, `ack 26` in terms of weight δ) are a different parametrisation and not literally implied.
+- ExtendedRiemannHypothesis, ArtinHolomorphy, DedekindConjecture: Artin holomorphy for all Galois extensions ~ implies Dedekind's `Quotient` in the Galois-closure sense (classical
+  argument, not in the files); no formal link.
+- EffectiveRidout over ℚ with no finite places ~ EffectiveRoth; EffectiveSubspace with r = 2 ~ Roth/Ridout-type (different constants and shape: hyperplane conclusion).
+- FueterPolyaExplicit (odd n ≥ `tower 6 421`) and FueterPolyaConjecture.`RatInjective (24 + 2·termsConst)`: same statement with different thresholds (no direct implication
+  without comparing the constants); FueterPolyaConjecture.`NoRatPairing` is independent of them (injectivity of x^n + 3y^n gives an injection ℚ² → ℚ, not a bijection).
+- PolynomialValues.`FewIfBelow` ⇒ `NotOntoNat` of FueterPolyaConjecture (a polynomial with image ℕ would have ≫ N values up to N); PolynomialValues.`DegreeTwo` (s = 0, t = π/2)
+  reduces Fueter–Pólya to the known quadratic case.
+- SkolemPositivity.`positivitySimple` = SkolemProblem.`positivityDecision` (same statement); the remaining SkolemPositivity conjuncts cover non-simple cases of order ≤ 5 / tame.
+- ClassGroupsAndFields: five-exponential bundle ⇒ six-exponential bundle (after comparing constants for d ≤ g).

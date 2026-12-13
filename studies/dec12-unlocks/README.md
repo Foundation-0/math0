@@ -264,6 +264,16 @@ precedence is our reading. Details per file in
   positivity problem.
 - `TorsionConjecture` (i) bounds torsion over the compositum with all CM
   fields, which is stronger than the usual conjecture.
+- `SharpMordellConjecture` (787 lines) is not the fixed-curve form
+  h(P) ≤ (1+ε)d(P) + C. It bounds a height of a pointed curve uniformly over
+  moduli; its genus 0, four-point case is an abc inequality.
+- Several files use Mathlib's field-relative height without dividing by the
+  degree (`FourTermEquation`, parts of the Bombieri–Lang files, the `*At`
+  statements of `SharpMordellConjecture`). Compare constants with care.
+- The largest unchecked risk is the long hand-made definitions: genus by
+  Riemann–Roch, abelian varieties as group objects, general type by
+  pluricanonical forms, Faltings height, Shimura varieties by Lie lattices.
+  None was compared with the standard notion.
 - `EffectiveMordellSharp.Siegel` covers genus 0 with three points at
   infinity, so it contains an S-unit bound linear in the log of the product
   of the primes in S: an abc-type inequality with exponent 3^(2^420) in
