@@ -6,12 +6,12 @@ and searches a finite range for a violation.  A violation would refute the
 claimed proofs of ERH for Dedekind zeta functions; none is expected, and
 passing proves nothing about ERH.  Standard library only.
 
-  A  Bach 1990, Thm 2-3: integers below 2 ln^2 m meet the complement of every
+  A  Bach 1990: integers below 2 ln^2 m meet the complement of every
      proper subgroup of (Z/mZ)*.  Checked for prime m as "the integers below
      2 ln^2 p generate (Z/pZ)*".
   B  Miller's test with all bases below 2 ln^2 n is a primality proof.
   C  Hooley 1967: the density of primes with primitive root a.
-  D  Bach 1990, Thm 4: prime ideals of norm below 6 ln^2 |D| generate the
+  D  Bach 1990: prime ideals of norm below 6 ln^2 |D| generate the
      class group of a quadratic field of discriminant D (imaginary case).
 """
 import json
