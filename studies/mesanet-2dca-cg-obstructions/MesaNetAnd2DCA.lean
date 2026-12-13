@@ -9245,87 +9245,87 @@ theorem dca_lemma_c1_iso_parameter_rank_bounds_universal :
       Q.lt rPrime (Q.ofNat rStar) ∧
       Q.lt (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) := by
   intro d rStar TPrime rPrime hd hT hIso
-    have h2dPos : Q.lt Q.zero (Q.ofNat (2 * d)) := by
-      have hm : 0 < 2 * d := Nat.mul_pos (by decide) hd
-      cases h2 : 2 * d with
-      | zero => rw [h2] at hm; exact False.elim (Nat.lt_irrefl 0 hm)
+  have h2dPos : Q.lt Q.zero (Q.ofNat (2 * d)) := by
+    have hm : 0 < 2 * d := Nat.mul_pos (by decide) hd
+    cases h2 : 2 * d with
+    | zero => rw [h2] at hm; exact False.elim (Nat.lt_irrefl 0 hm)
+    | succ m => unfold Q.lt Q.zero Q.ofNat Q.den; change 0 * 1 < Int.ofNat (m + 1) * 1; rw [int_zero_mul, int_mul_one]; exact int_lt_of_exists (k := m) (int_zero_add _).symm
+  have h2dNz : ¬ Q.eqv (Q.ofNat (2 * d)) Q.zero := q_ne_zero_of_pos h2dPos
+  have hAttPos : Q.lt Q.zero (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)) := by
+    have hTPos : 0 < TPrime * (TPrime - 1) := by
+      cases TPrime with
+      | zero => exact False.elim (Nat.not_lt_zero 1 hT)
+      | succ m =>
+        cases m with
+        | zero => exact False.elim (Nat.lt_irrefl 1 hT)
+        | succ j => exact Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos j)
+    have hNumPos : Q.lt Q.zero (Q.ofNat (TPrime * (TPrime - 1))) := by
+      cases hp : TPrime * (TPrime - 1) with
+      | zero => rw [hp] at hTPos; exact False.elim (Nat.lt_irrefl 0 hTPos)
       | succ m => unfold Q.lt Q.zero Q.ofNat Q.den; change 0 * 1 < Int.ofNat (m + 1) * 1; rw [int_zero_mul, int_mul_one]; exact int_lt_of_exists (k := m) (int_zero_add _).symm
-    have h2dNz : ¬ Q.eqv (Q.ofNat (2 * d)) Q.zero := q_ne_zero_of_pos h2dPos
-    have hAttPos : Q.lt Q.zero (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)) := by
-      have hTPos : 0 < TPrime * (TPrime - 1) := by
-        cases TPrime with
-        | zero => exact False.elim (Nat.not_lt_zero 1 hT)
-        | succ m =>
-          cases m with
-          | zero => exact False.elim (Nat.lt_irrefl 1 hT)
-          | succ j => exact Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos j)
-      have hNumPos : Q.lt Q.zero (Q.ofNat (TPrime * (TPrime - 1))) := by
-        cases hp : TPrime * (TPrime - 1) with
-        | zero => rw [hp] at hTPos; exact False.elim (Nat.lt_irrefl 0 hTPos)
-        | succ m => unfold Q.lt Q.zero Q.ofNat Q.den; change 0 * 1 < Int.ofNat (m + 1) * 1; rw [int_zero_mul, int_mul_one]; exact int_lt_of_exists (k := m) (int_zero_add _).symm
-      exact q_div_pos_of_pos hNumPos (by decide)
-    have hStrictMul : Q.lt (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) := by
-      have h1 := (q_lt_congr (q_add_zero _) (q_eqv_refl _)).mp (q_add_le_lt (q_le_refl (Q.mul (Q.ofNat (2 * d)) rPrime)) hAttPos)
-      exact (q_lt_congr (q_eqv_refl _) hIso).mp h1
-    have hStrictR : Q.lt rPrime (Q.ofNat rStar) := by
-      have hMulInv := q_mul_lt_mul_of_pos_left (q_inv_pos_of_pos h2dPos) hStrictMul
-      have hLeft : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime)) rPrime :=
+    exact q_div_pos_of_pos hNumPos (by decide)
+  have hStrictMul : Q.lt (Q.mul (Q.ofNat (2 * d)) rPrime) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) := by
+    have h1 := (q_lt_congr (q_add_zero _) (q_eqv_refl _)).mp (q_add_le_lt (q_le_refl (Q.mul (Q.ofNat (2 * d)) rPrime)) hAttPos)
+    exact (q_lt_congr (q_eqv_refl _) hIso).mp h1
+  have hStrictR : Q.lt rPrime (Q.ofNat rStar) := by
+    have hMulInv := q_mul_lt_mul_of_pos_left (q_inv_pos_of_pos h2dPos) hStrictMul
+    have hLeft : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime)) rPrime :=
+      q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
+        (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
+    have hRight : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar))) (Q.ofNat rStar) :=
+      q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
+        (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
+    exact (q_lt_congr hLeft hRight).mp hMulInv
+  have hSolved : Q.eqv rPrime (Q.sub (Q.ofNat rStar) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat (4 * d)))) := by
+    have hIsoDiff : Q.eqv (Q.mul (Q.ofNat (2 * d)) rPrime)
+                          (Q.sub (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2))) :=
+      q_eqv_trans (q_eqv_symm (q_add_zero _))
+        (q_eqv_trans (q_add_congr (q_eqv_refl _) (q_eqv_symm (q_add_right_neg (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))))
+          (q_eqv_trans (q_eqv_symm (q_add_assoc _ _ _)) (q_sub_congr hIso (q_eqv_refl _))))
+    have hDiv : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime))
+                      (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.sub (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))) :=
+      q_mul_congr (q_eqv_refl _) hIsoDiff
+    have hLclean : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime)) rPrime :=
+      q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
+        (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
+    have hR1 := q_mul_sub (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2))
+    have hR1a : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar))) (Q.ofNat rStar) :=
+      q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
+        (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
+    have h2_inv : Q.eqv (Q.mul (Q.ofNat (2 * d)) (Q.ofNat 2)) (Q.ofNat (4 * d)) := by
+      unfold Q.eqv Q.mul Q.ofNat Q.den
+      change (Int.ofNat (2 * d) * Int.ofNat 2) * 1 = Int.ofNat (4 * d) * 1
+      rw [int_mul_one, int_mul_one]
+      change Int.ofNat (2 * d * 2) = Int.ofNat (4 * d)
+      exact congrArg Int.ofNat (nat_mul_right_comm 2 d 2)
+    have h4dNz : ¬ Q.eqv (Q.ofNat (4 * d)) Q.zero := by
+      intro h0
+      unfold Q.eqv Q.ofNat Q.zero Q.den at h0
+      cases h4 : 4 * d with
+      | zero =>
+        have : 0 < 4 * d := Nat.mul_pos (by decide) hd
+        rw [h4] at this; exact Nat.lt_irrefl 0 this
+      | succ k => rw [h4] at h0; cases h0
+    have hInvMul : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2))) (Q.inv (Q.ofNat (4 * d))) := by
+      have hEq1 : Q.eqv (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))) Q.one :=
+        q_eqv_trans (q_mul_congr (q_eqv_symm h2_inv) (q_eqv_refl _))
+          (q_eqv_trans (q_mul_4 (Q.ofNat (2 * d)) (Q.ofNat 2) (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))
+            (q_eqv_trans (q_mul_congr (q_mul_inv_cancel h2dNz) (q_mul_inv_cancel (by decide))) (q_one_mul Q.one)))
+      have h2 : Q.eqv (Q.mul (Q.inv (Q.ofNat (4 * d))) (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))))
+                      (Q.mul (Q.inv (Q.ofNat (4 * d))) Q.one) :=
+        q_mul_congr (q_eqv_refl (Q.inv (Q.ofNat (4 * d)))) hEq1
+      have hLHS : Q.eqv (Q.mul (Q.inv (Q.ofNat (4 * d))) (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))))
+                        (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2))) :=
         q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
-          (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
-      have hRight : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar))) (Q.ofNat rStar) :=
-        q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
-          (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
-      exact (q_lt_congr hLeft hRight).mp hMulInv
-    have hSolved : Q.eqv rPrime (Q.sub (Q.ofNat rStar) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat (4 * d)))) := by
-      have hIsoDiff : Q.eqv (Q.mul (Q.ofNat (2 * d)) rPrime)
-                            (Q.sub (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2))) :=
-        q_eqv_trans (q_eqv_symm (q_add_zero _))
-          (q_eqv_trans (q_add_congr (q_eqv_refl _) (q_eqv_symm (q_add_right_neg (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))))
-            (q_eqv_trans (q_eqv_symm (q_add_assoc _ _ _)) (q_sub_congr hIso (q_eqv_refl _))))
-      have hDiv : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime))
-                        (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.sub (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))) :=
-        q_mul_congr (q_eqv_refl _) hIsoDiff
-      have hLclean : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) rPrime)) rPrime :=
-        q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
-          (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
-      have hR1 := q_mul_sub (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar)) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2))
-      have hR1a : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.mul (Q.ofNat (2 * d)) (Q.ofNat rStar))) (Q.ofNat rStar) :=
-        q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
-          (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h2dNz)) (q_eqv_refl _)) (q_one_mul _))
-      have h2_inv : Q.eqv (Q.mul (Q.ofNat (2 * d)) (Q.ofNat 2)) (Q.ofNat (4 * d)) := by
-        unfold Q.eqv Q.mul Q.ofNat Q.den
-        change (Int.ofNat (2 * d) * Int.ofNat 2) * 1 = Int.ofNat (4 * d) * 1
-        rw [int_mul_one, int_mul_one]
-        change Int.ofNat (2 * d * 2) = Int.ofNat (4 * d)
-        exact congrArg Int.ofNat (nat_mul_right_comm 2 d 2)
-      have h4dNz : ¬ Q.eqv (Q.ofNat (4 * d)) Q.zero := by
-        intro h0
-        unfold Q.eqv Q.ofNat Q.zero Q.den at h0
-        cases h4 : 4 * d with
-        | zero =>
-          have : 0 < 4 * d := Nat.mul_pos (by decide) hd
-          rw [h4] at this; exact Nat.lt_irrefl 0 this
-        | succ k => rw [h4] at h0; cases h0
-      have hInvMul : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2))) (Q.inv (Q.ofNat (4 * d))) := by
-        have hEq1 : Q.eqv (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))) Q.one :=
-          q_eqv_trans (q_mul_congr (q_eqv_symm h2_inv) (q_eqv_refl _))
-            (q_eqv_trans (q_mul_4 (Q.ofNat (2 * d)) (Q.ofNat 2) (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))
-              (q_eqv_trans (q_mul_congr (q_mul_inv_cancel h2dNz) (q_mul_inv_cancel (by decide))) (q_one_mul Q.one)))
-        have h2 : Q.eqv (Q.mul (Q.inv (Q.ofNat (4 * d))) (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))))
-                        (Q.mul (Q.inv (Q.ofNat (4 * d))) Q.one) :=
-          q_mul_congr (q_eqv_refl (Q.inv (Q.ofNat (4 * d)))) hEq1
-        have hLHS : Q.eqv (Q.mul (Q.inv (Q.ofNat (4 * d))) (Q.mul (Q.ofNat (4 * d)) (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2)))))
-                          (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.inv (Q.ofNat 2))) :=
-          q_eqv_trans (q_eqv_symm (q_mul_assoc _ _ _))
-            (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h4dNz)) (q_eqv_refl _)) (q_one_mul _))
-        exact q_eqv_trans (q_eqv_symm hLHS) (q_eqv_trans h2 (q_mul_one _))
-      have hR1b : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))
-                        (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat (4 * d))) := by
-        unfold Q.div
-        exact q_eqv_trans (q_mul_left_comm (Q.inv (Q.ofNat (2 * d))) (Q.ofNat (TPrime * (TPrime - 1))) (Q.inv (Q.ofNat 2)))
-          (q_mul_congr (q_eqv_refl _) hInvMul)
-      exact q_eqv_trans (q_eqv_symm hLclean) (q_eqv_trans hDiv (q_eqv_trans hR1 (q_sub_congr hR1a hR1b)))
-    exact ⟨hSolved, hStrictR, hStrictMul⟩
+          (q_eqv_trans (q_mul_congr (q_eqv_trans (q_mul_comm _ _) (q_mul_inv_cancel h4dNz)) (q_eqv_refl _)) (q_one_mul _))
+      exact q_eqv_trans (q_eqv_symm hLHS) (q_eqv_trans h2 (q_mul_one _))
+    have hR1b : Q.eqv (Q.mul (Q.inv (Q.ofNat (2 * d))) (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat 2)))
+                      (Q.div (Q.ofNat (TPrime * (TPrime - 1))) (Q.ofNat (4 * d))) := by
+      unfold Q.div
+      exact q_eqv_trans (q_mul_left_comm (Q.inv (Q.ofNat (2 * d))) (Q.ofNat (TPrime * (TPrime - 1))) (Q.inv (Q.ofNat 2)))
+        (q_mul_congr (q_eqv_refl _) hInvMul)
+    exact q_eqv_trans (q_eqv_symm hLclean) (q_eqv_trans hDiv (q_eqv_trans hR1 (q_sub_congr hR1a hR1b)))
+  exact ⟨hSolved, hStrictR, hStrictMul⟩
 
 -- Section 6.6: k-DCA Sliding Stack Compression (Theorem 4.3) & Prop 4.4 Bias-Variance Tradeoff (Theorem 16)
 private def kdcaPush (cap : Nat) (st : List Q) (y : Q) : List Q :=
