@@ -6,7 +6,7 @@ In the [Dittert certificate](dittert.json) the loss disappears during arithmetic
 
 ## Reproduce
 
-Run from this directory on Linux with Python 3.10 or later, a C11 compiler supporting `__int128` and both sanitisers, and Lean 4.36.0 with `leanchecker`.
+Run from this directory on Linux or macOS with Python 3.10 or later, a C11 compiler supporting `__int128` and both sanitisers, and Lean 4.36.0 with `leanchecker`.
 
 ```sh
 python3 -I -B verify.py

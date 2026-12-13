@@ -1,4 +1,4 @@
-"""Run the exact replays, negative controls, kernel audits and timing checks on Linux."""
+"""Run the exact replays, negative controls, kernel audits and timing checks."""
 
 import ast
 import hashlib
@@ -109,7 +109,7 @@ def engine_checks(tmp, certificates):
 
 
 def measured(command):
-    # wait4 reports this child's own peak resident set in KiB on Linux.
+    # wait4 reports this child's own peak resident set in bytes on macOS and KiB on Linux.
     with tempfile.TemporaryFile() as log:
         actions = [(os.POSIX_SPAWN_DUP2, log.fileno(), 1)]
         pid = os.posix_spawnp(command[0], command, os.environ, file_actions=actions)
@@ -117,8 +117,9 @@ def measured(command):
         log.seek(0)
         output = log.read().decode()
     ensure(status == 0, f"{command} failed with wait status {status}\n{output}")
-    ensure(usage.ru_maxrss < 250*1024, f"RSS limit exceeded by {command}")
-    return output, usage.ru_maxrss
+    rss_kib = (usage.ru_maxrss + 1023) // 1024 if sys.platform == "darwin" else usage.ru_maxrss
+    ensure(rss_kib < 250*1024, f"RSS limit exceeded by {command}")
+    return output, rss_kib
 
 
 def kernel_checks(tmp):
