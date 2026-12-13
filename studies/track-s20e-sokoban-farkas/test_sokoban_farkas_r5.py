@@ -295,10 +295,15 @@ class TestZoneBHardening(unittest.TestCase):
                 with self.assertRaises(oracle.AletheiaError) as ctx:
                     oracle.read_strict_utf8_file(unreadable)
                 self.assertEqual(ctx.exception.code, "FILE_READ_ERROR")
+            with patch.object(audit, "require_no_symlink_path", return_value=None):
+                with patch.object(Path, "lstat", side_effect=PermissionError("stat_denied")):
+                    with self.assertRaises(oracle.AletheiaError) as ctx:
+                        audit.write_certificate_file(root / "w_stat.json")
+                    self.assertEqual(ctx.exception.code, "FILE_WRITE_ERROR")
             with patch.object(Path, "lstat", side_effect=PermissionError("stat_denied")):
                 with self.assertRaises(oracle.AletheiaError) as ctx:
                     audit.write_certificate_file(root / "w_stat.json")
-                self.assertEqual(ctx.exception.code, "FILE_WRITE_ERROR")
+                self.assertIn(ctx.exception.code, {"PATH_OS_ERROR", "FILE_WRITE_ERROR"})
             with patch.object(Path, "write_bytes", side_effect=PermissionError("denied")):
                 with patch.object(audit, "build_standalone_certificate", return_value={"ok": True}):
                     with self.assertRaises(oracle.AletheiaError) as ctx:
