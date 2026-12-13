@@ -1,0 +1,249 @@
+{
+ "made": "2026-12-13",
+ "status": "exploration; every claim is unverified",
+ "claims": [
+  {
+   "id": "erh-dedekind",
+   "statement": "ERH for all Dedekind zeta functions",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 ExtendedRiemannHypothesis.lean",
+    "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+   ],
+   "status": "source_claim",
+   "regime": "no constant"
+  },
+  {
+   "id": "artin-holomorphy",
+   "statement": "Artin holomorphy conjecture",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 ArtinHolomorphy.lean"
+   ],
+   "status": "source_claim",
+   "regime": "no constant"
+  },
+  {
+   "id": "abc-q",
+   "statement": "abc over Q with explicit constant",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 AbcInequalityRationals.lean",
+    "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "abc-fields",
+   "statement": "abc over number fields",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 AbcInequalityFields.lean, AbcInequalityRelative.lean"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "szpiro",
+   "statement": "Szpiro conjecture, explicit",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 SzpiroConjecture.lean, SzpiroConjectureSharp.lean"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "roth",
+   "statement": "effective Roth, Ridout and subspace theorems",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 EffectiveRoth.lean, EffectiveRidout.lean, EffectiveSubspace.lean"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "mordell",
+   "statement": "effective Mordell and Siegel",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 EffectiveMordell.lean, EffectiveMordellSharp.lean"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "torsion",
+   "statement": "uniform torsion bound for abelian varieties",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 TorsionConjecture.lean"
+   ],
+   "status": "source_claim",
+   "regime": "out of reach"
+  },
+  {
+   "id": "skolem",
+   "statement": "Skolem problem decidable with explicit bound",
+   "sources": [
+    "https://github.com/Foundation-0/math0/pull/97 SkolemProblem.lean, SkolemPositivity.lean"
+   ],
+   "status": "source_claim",
+   "regime": "decidable in principle"
+  },
+  {
+   "id": "schanuel",
+   "statement": "Schanuel's conjecture",
+   "sources": [
+    "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+   ],
+   "status": "source_claim",
+   "regime": "decidable in principle"
+  },
+  {
+   "id": "odd-zeta",
+   "statement": "algebraic independence of odd zeta values and pi",
+   "sources": [
+    "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+   ],
+   "status": "source_claim",
+   "regime": "no constant"
+  }
+ ],
+ "links": [
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/{number-theoretic-sieve,primality-lucas-lehmer-pocklington,quadratic-reciprocity-jacobi}",
+   "strength": "plausible",
+   "effect": "Bach's bound proves primality beyond the fixed-base cap of 3.3e24"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/{algebraic-number-rings,modular,elliptic}",
+   "strength": "plausible",
+   "effect": "Bach's class-group bound beats Minkowski only above |D| = 5.0e6"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/galois",
+   "strength": "plausible",
+   "effect": "effective Chebotarev bounds the prime search"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/analytic-number-theory-chebyshev-mertens",
+   "strength": "plausible",
+   "effect": "Schoenfeld-type bounds become assertable"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "results/oeis-a335012",
+   "strength": "plausible",
+   "effect": "a(n) = n-1 infinitely often with Hooley density for base 10"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/math0",
+   "where": "studies/zeta-dbn-dini-inertia",
+   "strength": "direct",
+   "effect": "de Bruijn-Newman constant equals 0; the audited bound is superseded"
+  },
+  {
+   "claim": "erh-dedekind",
+   "repository": "Foundation-0/continuum",
+   "where": "studies/galactic-shadow-duality",
+   "strength": "plausible",
+   "effect": "deterministic Miller enters the primality comparison"
+  },
+  {
+   "claim": "abc-q",
+   "repository": "Foundation-0/math0",
+   "where": "dec12_engines/abc",
+   "strength": "direct",
+   "effect": "second symbolic threshold; implies the OpenAI form"
+  },
+  {
+   "claim": "abc-q",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/diophantine",
+   "strength": "direct",
+   "effect": "19 abc and Szpiro certificates are a ready checker; constants untestable"
+  },
+  {
+   "claim": "szpiro",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/diophantine",
+   "strength": "direct",
+   "effect": "rational clause uses c4, c6, discriminant and conductor already computed"
+  },
+  {
+   "claim": "abc-fields",
+   "repository": "Foundation-0/math0",
+   "where": "studies/integer-mult/carbon-2026-11-13/cubic-general-frames-and-2adic-obstruction/PROOF.md",
+   "strength": "plausible",
+   "effect": "Open Question 1 asks for an S-unit bound without a fixed prime set; reduction unchecked"
+  },
+  {
+   "claim": "roth",
+   "repository": "Foundation-0/math0",
+   "where": "studies/stepanov",
+   "strength": "direct",
+   "effect": "comparison row only; threshold log q >= 2^(2^85) for the cube root of 2"
+  },
+  {
+   "claim": "torsion",
+   "repository": "Foundation-0/math0",
+   "where": "PR #92 certs/number-theory/diophantine/docs/torsion.md",
+   "strength": "direct",
+   "effect": "would justify extending Mazur's list to number fields; no list follows"
+  },
+  {
+   "claim": "abc-q",
+   "repository": "Foundation-0/hist0ria",
+   "where": "atlas/operators.md section 5; excavations/jing-fang-table",
+   "strength": "none",
+   "effect": "Baker-type bounds are stronger for two primes"
+  },
+  {
+   "claim": "abc-q",
+   "repository": "Foundation-0/bayt-al-hikma",
+   "where": "studies/exact-classical-harmonic-optical-contraction-witnesses",
+   "strength": "none",
+   "effect": "same as above over {2, 3, 11}"
+  },
+  {
+   "claim": "abc-q",
+   "repository": "Foundation-0/continuum",
+   "where": "periodic-table-invariants",
+   "strength": "none",
+   "effect": "same as above"
+  },
+  {
+   "claim": "schanuel",
+   "repository": "Foundation-0/math0",
+   "where": "dec12_engines/real",
+   "strength": "direct",
+   "effect": "already assumed in differential_rank"
+  },
+  {
+   "claim": "schanuel",
+   "repository": "Foundation-0/continuum",
+   "where": "packages/pi-packing-covering-dichotomy; PR #33; PR #35",
+   "strength": "plausible",
+   "effect": "irrational angles with algebraic cosine become algebraically independent of pi"
+  },
+  {
+   "claim": "schanuel",
+   "repository": "Foundation-0/cave-expedition",
+   "where": "PR #40 item 409.1",
+   "strength": "plausible",
+   "effect": "same angle table"
+  },
+  {
+   "claim": "odd-zeta",
+   "repository": "Foundation-0/physics0",
+   "where": "PR #21 certs/thermal-statistical/blackbody-planck-wien-stefan",
+   "strength": "plausible",
+   "effect": "odd moments have no closed form in pi"
+  }
+ ]
+}
