@@ -1,0 +1,144 @@
+{
+ "bach_generators": {
+  "ok": true,
+  "primes": 216814,
+  "limit": 3000000,
+  "tightest": {
+   "p": 7,
+   "k": 3,
+   "k_over_bound": 0.396137
+  }
+ },
+ "miller": {
+  "ok": true,
+  "limit": 3000000,
+  "largest_least_witness": {
+   "a": 5,
+   "n": 1373653
+  },
+  "records": [
+   {
+    "k": 1,
+    "n": 2047,
+    "least_witness": 3,
+    "erh_cap": 116
+   },
+   {
+    "k": 2,
+    "n": 1373653,
+    "least_witness": 5,
+    "erh_cap": 399
+   },
+   {
+    "k": 3,
+    "n": 25326001,
+    "least_witness": 7,
+    "erh_cap": 581
+   },
+   {
+    "k": 4,
+    "n": 3215031751,
+    "least_witness": 11,
+    "erh_cap": 958
+   },
+   {
+    "k": 5,
+    "n": 2152302898747,
+    "least_witness": 13,
+    "erh_cap": 1612
+   },
+   {
+    "k": 6,
+    "n": 3474749660383,
+    "least_witness": 17,
+    "erh_cap": 1667
+   },
+   {
+    "k": 8,
+    "n": 341550071728321,
+    "least_witness": 23,
+    "erh_cap": 2239
+   },
+   {
+    "k": 11,
+    "n": 3825123056546413051,
+    "least_witness": 37,
+    "erh_cap": 3661
+   },
+   {
+    "k": 12,
+    "n": 318665857834031151167461,
+    "least_witness": 14,
+    "erh_cap": 5857
+   },
+   {
+    "k": 13,
+    "n": 3317044064679887385961981,
+    "least_witness": 22,
+    "erh_cap": 6375
+   }
+  ]
+ },
+ "artin_hooley": {
+  "ok": true,
+  "primes": 216810,
+  "limit": 3000000,
+  "artin_constant": 0.373955839,
+  "rows": [
+   {
+    "a": 2,
+    "observed": 0.37406,
+    "hooley": 0.373956,
+    "z": 0.1
+   },
+   {
+    "a": 3,
+    "observed": 0.373737,
+    "hooley": 0.373956,
+    "z": -0.21
+   },
+   {
+    "a": 5,
+    "observed": 0.394096,
+    "hooley": 0.393638,
+    "z": 0.44
+   },
+   {
+    "a": 6,
+    "observed": 0.373871,
+    "hooley": 0.373956,
+    "z": -0.08
+   },
+   {
+    "a": 7,
+    "observed": 0.374222,
+    "hooley": 0.373956,
+    "z": 0.26
+   },
+   {
+    "a": 10,
+    "observed": 0.374877,
+    "hooley": 0.373956,
+    "z": 0.89
+   },
+   {
+    "a": 13,
+    "observed": 0.377021,
+    "hooley": 0.376368,
+    "z": 0.63
+   }
+  ]
+ },
+ "class_groups": {
+  "ok": true,
+  "fields": 30392,
+  "limit": 100000,
+  "tightest": {
+   "D": -30067,
+   "h": 14,
+   "norm": 67,
+   "norm_over_bound": 0.105028
+  }
+ },
+ "ok": true
+}
