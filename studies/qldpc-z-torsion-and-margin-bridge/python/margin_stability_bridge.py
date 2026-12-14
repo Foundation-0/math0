@@ -135,13 +135,11 @@ def verify_chalice_bridge() -> dict[str, object]:
     require(abs(diff_exact) < b_spec < b_abs == b_gersh, "ordering check failed")
 
     # Wilkinson-tube isomorphism on threshold tau = -eps = -1:
-    # Surrogate margin to threshold: m_sur = -eps - ~Delta F(d)
-    # Here ~Delta F(d) = 2*(-11) + (7 + 10) = -22 + 17 = -5; exact Delta F_P = -5 + 8 = +3 > -1.
-    # For a shifted linear term r_s2 = (-8, -8, 0): ~Delta F = -32 + 17 = -15, m_sur = 14.
-    # Better: pick ~Delta F = -12 => m_sur = -1 - (-12) = 11:
-    #   b_spec = 10 < m_sur = 11 < 14 = b_abs = b_gersh.
-    # So CHALICE spectral CERTIFIES safe accept (~Delta F + b_spec = -2 < -1),
-    # whereas coordinate-abs & Gershgorin leave the move in the ambiguous tube (-12 + 14 = +2 >= -1)!
+    # Surrogate margin to threshold: m_sur = -eps - ~Delta F(d).
+    # With r_s_sep = (-19/2, -5, 0), ~Delta F(d) = -12, exact Delta F_P(d) = -4,
+    # and m_sur = -1 - (-12) = 11, giving b_spec = 10 < m_sur = 11 < 14 = b_abs = b_gersh.
+    # Thus CHALICE spectral certifies safe acceptance (~Delta F + b_spec = -2 < -1),
+    # whereas coordinate-abs and Gershgorin leave the move ambiguous (-12 + 14 = +2 >= -1).
     r_s_sep = (Fraction(-19, 2), Fraction(-5, 1), Fraction(0))
     # 2 * (-19/2 - 5) = -29; +17 = -12
     df_sur_sep = Fraction(2) * vec_dot(d_full, r_s_sep) + quad_form(d_full, P_tilde)
@@ -313,32 +311,19 @@ def verify_zenmargin_bridge() -> dict[str, object]:
     require(eps_adv - eta_adv[j_adv] == Fraction(1, 1000) > Fraction(0), "Thm 1(a) exact violation check failed")
 
     # 6. Strict ZenMargin Lemma 1 superset chain (arXiv:2611.39144 Eq. 2):
-    #    ~R^{key-global}_{Delta,r} (strictly c) ~R^{stage-global}_{Delta,r}
-    #      (strictly c) ~R^{online}_{Delta,r} (strictly c) ~R^{warp-online}_{Delta}
-    #    Two query rows r=0, r=1 in one warp; 4 keys partitioned into 2 stages:
-    #      Stage 0 = {key 0, key 1}, Stage 1 = {key 2, key 3}; threshold Delta = 2.
-    #    Row r=0 scores ~s[0] = (5, 7, 10, 6):
-    #      key-global max = 10 -> retains {k : ~s >= 8} = {2}
-    #      stage-global: stage 0 max = 7 (retains stage-0 keys >= 5 -> {0,1}? Wait: stage-global compares
-    #                    stage-max against global max: stage 0 max is 7 < 10 - 2 = 8? No: ZenMargin Lemma 1
-    #                    defines:
-    #                      key-global:   ~s_{r,j} >= ~s_{r,max} - Delta
-    #                      stage-global: ~m_{r,s(j)} >= ~s_{r,max} - Delta (keeps whole stage s if stage max passes!)
-    #                      online:       ~m_{r,s(j)} >= ~m^{ref}_r(t_{s(j)}) - Delta (prefix running max <= global max)
-    #                      warp-online:  exists r' in warp with ~m_{r',s(j)} >= ~m^{ref}_{r'}(t_{s(j)}) - Delta.
-    #    Let Delta = 2, 3 stages of 2 keys each: S0={0,1}, S1={2,3}, S2={4,5}.
-    #    Row r=0: S0=(6, 9), S1=(10, 10), S2=(1, 1) -> global max = 10, threshold = 8:
-    #      - key-global (r=0):   {1 (9>=8), 2 (10>=8), 3 (10>=8)} -> {1, 2, 3}
-    #      - stage-global (r=0): S0 max=9>=8 (keeps ALL of S0={0,1}), S1 max=10>=8 (keeps S1={2,3}), S2 max=1<8 -> {0, 1, 2, 3}
-    #        (strictly adds key 0!)
-    #      Now add stage order S0 -> S1 -> S2 where S0 has moderate max BEFORE a later larger stage S2!
-    #      Try Row r=0 with 4 stages of 2 keys each: S0={0,1}, S1={2,3}, S2={4,5}, S3={6,7}, Delta = 2:
-    #        S0 = (5, 5)   -> stage max = 5, prefix ref max = 5  (passes online: 5 >= 3!)
-    #        S1 = (6, 9)   -> stage max = 9, prefix ref max = 9  (passes stage-global & online; key 2=6 < 8 fails key-global!)
-    #        S2 = (10, 10) -> stage max = 10, prefix ref max = 10 (passes key-global: 10 >= 8!)
-    #        S3 = (1, 1)   -> stage max = 1, prefix ref max = 10 (fails online for r=0: 1 < 8!)
-    #      Row r=1 in same warp:
-    #        S0=(0,0), S1=(0,0), S2=(0,0), S3=(10,10) -> passes S3 online for r=1!
+    #      ~R^{key-global}_{Delta,r} (strictly c) ~R^{stage-global}_{Delta,r}
+    #        (strictly c) ~R^{online}_{Delta,r} (strictly c) ~R^{warp-online}_{Delta}.
+    #    Retention predicates for shortlist slack Delta:
+    #      key-global:   ~s_{r,j} >= ~s_{r,max} - Delta
+    #      stage-global: ~m_{r,s(j)} >= ~s_{r,max} - Delta (retains full stage s)
+    #      online:       ~m_{r,s(j)} >= ~m^{ref}_r(t_{s(j)}) - Delta (prefix running max)
+    #      warp-online:  exists r' in warp with ~m_{r',s(j)} >= ~m^{ref}_{r'}(t_{s(j)}) - Delta.
+    #    Witness: Delta = 2, two warp rows (r=0, r=1), four two-key stages S0..S3:
+    #      Row r=0: S0=(5,5), S1=(6,9), S2=(10,10), S3=(1,1) -> global max 10 (threshold 8):
+    #        key-global   = {3, 4, 5} (size 3)
+    #        stage-global = {2, 3, 4, 5} (size 4; S1 max=9>=8 retains key 2)
+    #        online       = {0, 1, 2, 3, 4, 5} (size 6; S0 max=5>=5-2 passes prefix max)
+    #      Row r=1: S0=S1=S2=(0,0), S3=(10,10) -> passes S3 online, so warp-online = {0..7} (size 8).
     delta_l1 = Fraction(2)
     stages = ((0, 1), (2, 3), (4, 5), (6, 7))
     row0 = (

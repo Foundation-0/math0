@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adversarial mutation suite (>=18 mutants) for the qLDPC Z-torsion audit
+"""Adversarial mutation suite (20 mutants) for the qLDPC Z-torsion audit
 and CHALICE / ZenMargin / Wilkinson-tube exact-operator bridge.
 
 Zero floats, zero bare asserts, passes byte-identically under:

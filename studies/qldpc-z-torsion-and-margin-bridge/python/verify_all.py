@@ -58,8 +58,7 @@ def verify_static_hygiene(study_root: Path) -> int:
 
 def verify_sha256sums(study_root: Path) -> int:
     sums_path = study_root / "SHA256SUMS"
-    if not sums_path.exists():
-        return 0
+    require(sums_path.is_file(), f"missing SHA256SUMS at {sums_path}")
     count = 0
     for line in sums_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -73,6 +72,7 @@ def verify_sha256sums(study_root: Path) -> int:
         actual_hex = hashlib.sha256(target.read_bytes()).hexdigest()
         require(actual_hex == expected_hex, f"SHA-256 mismatch for {rel_path}")
         count += 1
+    require(count >= 1, "SHA256SUMS contains no entries")
     return count
 
 
@@ -86,6 +86,7 @@ def main(argv: list[str]) -> int:
     oracle_out = run_independent_oracle(audit_out, pfl_mat)
     bridge_out = run_margin_stability_bridge()
     sha_count = verify_sha256sums(study_root)
+    require(sha_count >= 9, f"expected >= 9 SHA256SUMS entries, got {sha_count}")
 
     catalog: list[dict[str, object]] = audit_out["catalog"]  # type: ignore[assignment]
     high_codes = [r for r in catalog if r["fom"] > Fraction(12)]
@@ -148,10 +149,9 @@ def main(argv: list[str]) -> int:
             f"p_MW_Holm={format_fraction_dec(row['p_mw_holm'], 6)}, "
             f"p_perm_Holm={format_fraction_dec(row['p_perm_holm'], 6)}"
         )
-    print("  PFL77 mother complex (arXiv:2612.10466 Eq. 23-24): 206 units, torsion [23, 23], free rank 2 (dim mod p: 2 vs 4 at p=23)")
+    print("  PFL77 homology-profile witness (arXiv:2612.10466 Eq. 23-24): 206 units, torsion [23, 23], free rank 2 (dim mod p: 2 vs 4 at p=23)")
     print("  CHALICE / ZenMargin / Wilkinson-tube operator bridge: PASS (bidirectional tightness, DC invariance, Lemma 1 chain [3, 4, 6, 8], adversarial flip)")
-    if sha_count > 0:
-        print(f"  SHA256SUMS verified: {sha_count} files")
+    print(f"  SHA256SUMS verified: {sha_count} files")
     return 0
 
 
