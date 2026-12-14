@@ -35,7 +35,10 @@ theorem zi_cayley_passivity_identity (y : Zi) :
     ⟨2 * (y.re + y.re), 0⟩ := by
   cases y with
   | mk r i =>
-      simp only [Zi.add, Zi.sub, Zi.mul, Zi.conj, Zi.one, Zi.mk.injEq]
+      simp only [Zi.add, Zi.sub, Zi.mul, Zi.conj, Zi.one, Zi.mk.injEq,
+                 Int.zero_add, Int.zero_sub, Int.neg_neg, Int.mul_neg, Int.neg_mul,
+                 Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_one]
+      have hcomm : i * r = r * i := Int.mul_comm i r
       constructor <;> omega
 
 /-- Exact cleared-denominator integer entries of the active-defect 2x2 parasitic block
