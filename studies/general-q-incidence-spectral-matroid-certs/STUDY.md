@@ -7,6 +7,12 @@ and fresh kernel replay. The shell also checks the small rounding rows. Only
 [the certificate](certificate.json). Python requires version 3.10 or newer.
 The C compiler must support 128-bit unsigned integers and the two sanitizers.
 
+## Claim block
+
+* **Class.** The Lean theorems are exact: universal integer and operator statements, kernel-checked with empty axiom sets. The incidence matrices at orders 2, 3, 4, 5, 7 and 17 are finite witnesses, constructed and checked one order at a time. The rounding rows are numeric controls and prove nothing.
+* **Scope.** The Lean statements hold for every integer $q$ (the Gram action is a hypothesis, supplied for projective geometry by the finite-field counting argument). The matrix checks cover only the six listed orders. The Fano and non-Fano characteristic criteria hold over a field, as proved in the Lean module.
+* **Novelty: N0 (known).** The gap identity and the Fano and non-Fano characteristic criteria are classical. No prior-art record supports a higher label.
+
 ## Incidence and mixing
 
 Write $s_0=0$, $s_{t+1}=1+qs_t$. Then
