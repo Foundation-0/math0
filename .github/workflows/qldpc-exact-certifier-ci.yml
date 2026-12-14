@@ -171,6 +171,7 @@ jobs:
         env:
           CUDA_VISIBLE_DEVICES: ""
           PYTHONDONTWRITEBYTECODE: "1"
+          PYTHON_VERSION: ${{ matrix.python-version }}
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS
@@ -185,7 +186,7 @@ jobs:
             python3 $flags test_qldpc_exact.py > "${RUNNER_TEMP}/mut.out" 2> "${RUNNER_TEMP}/mut.err"
             test ! -s "${RUNNER_TEMP}/mut.out"
             test ! -s "${RUNNER_TEMP}/mut.err"
-            echo "Python ${matrix.python-version} [$flags]: parity=OK mutants=30/30 stdout=0B"
+            echo "Python ${PYTHON_VERSION} [$flags]: parity=OK mutants=30/30 stdout=0B"
           done
           test ! -e .lake
           test ! -e __pycache__
