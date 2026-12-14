@@ -138,10 +138,27 @@ static inline bool bitsn_equals(const BitsN *a, const BitsN *b) {
     return true;
 }
 
+static inline int u64_popcount(uint64_t x) {
+    x = x - ((x >> 1) & UINT64_C(0x5555555555555555));
+    x = (x & UINT64_C(0x3333333333333333)) + ((x >> 2) & UINT64_C(0x3333333333333333));
+    x = (x + (x >> 4)) & UINT64_C(0x0f0f0f0f0f0f0f0f);
+    return (int)((x * UINT64_C(0x0101010101010101)) >> 56);
+}
+
+static inline int u64_parity(uint64_t x) {
+    x ^= x >> 32;
+    x ^= x >> 16;
+    x ^= x >> 8;
+    x ^= x >> 4;
+    x ^= x >> 2;
+    x ^= x >> 1;
+    return (int)(x & 1U);
+}
+
 static inline int bitsn_dot(const BitsN *a, const BitsN *b) {
     int p = 0;
     for (int i = 0; i < N_WORDS; ++i) {
-        p ^= __builtin_parityll(a->w[i] & b->w[i]);
+        p ^= u64_parity(a->w[i] & b->w[i]);
     }
     return p;
 }
@@ -164,7 +181,7 @@ static inline void bitsm_xor(BitsM *dst, const BitsM *src) {
 
 static inline int bitsm_popcount(const BitsM *a) {
     int c = 0;
-    for (int i = 0; i < M_WORDS; ++i) c += __builtin_popcountll(a->w[i]);
+    for (int i = 0; i < M_WORDS; ++i) c += u64_popcount(a->w[i]);
     return c;
 }
 

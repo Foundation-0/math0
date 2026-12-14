@@ -190,22 +190,29 @@ def run_all_tests(study_dir: Path) -> int:
                        if int(r["osd0_n01_worse"]) + int(r["osd0_n10_better"]) > 0)
             o["llr_wilkinson_audit"][idx]["mcnemar_p_osd0"] = 0.123456
         check_cert_mutant("M22_forge_mcnemar_p", m22)
+        # M23: Forge underflowed exact log10(Fisher p) value
+        def m23(o: dict[str, Any]) -> None:
+            idx = next(i for i, r in enumerate(o["head_to_head_vs_ibm_gross"])
+                       if float(r["fisher_log10_p"]) < -300.0)
+            o["head_to_head_vs_ibm_gross"][idx]["fisher_log10_p"] = (
+                float(o["head_to_head_vs_ibm_gross"][idx]["fisher_log10_p"]) + 0.5
+            )
+        check_cert_mutant("M23_forge_fisher_log10_p", m23)
 
-    # M23: Direct algebraic CSS orthogonality violation mutant
+    # M24: Direct algebraic CSS orthogonality violation mutant
     gross = built["IBM_GROSS_144_12_12"]
     bad_hx = list(gross["hx"])
     bad_hx[0] ^= 1
     bad_ortho = all(((rx & rz).bit_count() & 1) == 0 for rx in bad_hx for rz in gross["hz"])
-    require_ok(not bad_ortho, "M23_css_ortho_mutant_survived")
+    require_ok(not bad_ortho, "M24_css_ortho_mutant_survived")
     mutants_killed += 1
 
-    # M24: Direct Wilkinson-tube theorem edge test (gap > 2e cannot invert; gap = 2e-1 can)
+    # Direct Wilkinson-tube boundary sanity check (not counted toward mutant tally)
     for eps in (1, 4, 16):
         li, lj = 100, 100 + 2 * eps + 1
-        require_ok(li + eps < lj - eps, "M24_tube_interior_failed")
+        require_ok(li + eps < lj - eps, "tube_interior_sanity_failed")
         li2, lj2 = 100, 100 + 2 * eps - 1
-        require_ok(li2 + eps > lj2 - eps, "M24_tube_sharpness_failed")
-    mutants_killed += 1
+        require_ok(li2 + eps > lj2 - eps, "tube_sharpness_sanity_failed")
 
     print(json.dumps({
         "status": "PASS",
