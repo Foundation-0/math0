@@ -1,0 +1,12 @@
+name = "QldpcExactCertifier"
+version = "0.1.0"
+defaultTargets = ["GroupAlgebra2BGA", "LogicalDistanceTheory", "CouplerSchurQi"]
+
+[[lean_lib]]
+name = "GroupAlgebra2BGA"
+
+[[lean_lib]]
+name = "LogicalDistanceTheory"
+
+[[lean_lib]]
+name = "CouplerSchurQi"
