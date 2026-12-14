@@ -1,6 +1,8 @@
 # Circulant Butson–Hadamard obstructions and cyclotomic constructions
 
-Restricting a circulant orthogonal matrix to real signs $\{\pm 1\}$ shuts down almost every order—forcing $n = 1$ or $n = 4k^2$, killing $n = 16$ outright, and collapsing $n = 36$ against a cyclotomic coefficient ceiling—whereas widening the alphabet to fourth roots of unity or $p$th roots of unity immediately unlocks finite orders $2, 8, 16$ and an infinite odd-prime family with completely flat Fourier spectra.
+**Novelty label: N0 (known results).** The $n = 16$ non-existence, Ryser's $4k^2$ condition, the $n \equiv 3 \pmod 4$ exclusion for $q = 4$, and the odd-prime quadratic-phase construction are all known. The new part is the self-contained pure-`Init` Lean proof of them. The order-36 exclusion additionally rests on Turyn's external step $6 \mid C(\zeta_{36})$ (see below), which is not formalised here.
+
+Restricting a circulant orthogonal matrix to real signs $\{\pm 1\}$ shuts down almost every order—forcing $n = 1$ or $n = 4k^2$, killing $n = 16$ outright, and collapsing $n = 36$ against a cyclotomic coefficient ceiling (this order-36 exclusion rests on Turyn's external step $6 \mid C(\zeta_{36})$, cited and not formalised)—whereas widening the alphabet to fourth roots of unity or $p$th roots of unity immediately unlocks finite orders $2, 8, 16$ and an infinite odd-prime family with completely flat Fourier spectra.
 
 A circulant matrix with first row $c$ has entries $C_{ak} = c_{k-a}$, indices modulo $n$. A Butson Hadamard matrix $BH(n, q)$ takes entries in the $q$th roots of unity and satisfies $CC^* = nI_n$; writing the periodic autocorrelation as $R(d) = \sum_{j=0}^{n-1} c_j \overline{c_{j+d}}$ and substituting $j = k - a$ gives $(CC^*)_{ab} = R(a - b)$, so a single zero-autocorrelation word fixes the entire matrix.
 
@@ -83,7 +85,7 @@ Each line of [certificate.json](certificate.json) between the braces holds one s
 
 | Section | Contents |
 | --- | --- |
-| `ryser_census_1_to_36` | $[n, \text{exists}, \text{count}, \text{reason}]$ for $1 \le n \le 36$; reason codes `0` witness, `1` $n \ne 4k^2$ barrier, `2` symbolic/exhaustive $n = 16$ exclusion, `3` Turyn $n = 36$ exclusion. |
+| `ryser_census_1_to_36` | $[n, \text{exists}, \text{count}, \text{reason}]$ for $1 \le n \le 36$; reason codes `0` witness, `1` $n \ne 4k^2$ barrier, `2` symbolic/exhaustive $n = 16$ exclusion, `3` Turyn $n = 36$ exclusion (conditional on Turyn's external step $6 \mid C(\zeta_{36})$, not formalised). |
 | `n16_exhaustion` | Full $2^{16}$ scan totals, $S = +4$ slice ($8{,}008$ words), minimum peak ($4$), and $[\text{peak}, \text{count}]$ histogram. |
 | `turyn_cyclotomic_bounds` | $\Phi_{16}$ and $\Phi_{36}$ ceilings, monomial targets, sharpness witness masks, and self-conjugacy residues $[8, 3]$. |
 | `bh4_census_and_witnesses` | Exact $BH(n, 4)$ word counts for $1 \le n \le 8$, Frank $n = 16$ DFT power bins, and $[n, \text{exponents}, |S|^2]$ witnesses. |
