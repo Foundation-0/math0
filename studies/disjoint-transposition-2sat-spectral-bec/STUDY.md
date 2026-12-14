@@ -7,6 +7,19 @@ Exact, zero-float verification in pure-`Init` Lean 4.36.0 (`63/63` theorems with
 
 The point of keeping both pieces in one exact kernel is that the same binary-vs-ternary and exact-vs-asymptotic fault lines govern both: once a local constraint leaves the majority-closed 2-CNF clone, or once a host graph carries a disconnected clique lift, no local repair rescues the bound—and floating-point approximations misclassify sharp Rayleigh boundaries unless the spectral inequality is certified over $\mathbb{Z}$.
 
+## Novelty and claim classes
+
+**Novelty label: N0 (known).** These are results from [`1337isnot1337/solved-conjectures`](https://github.com/1337isnot1337/solved-conjectures), re-checked here in a new pure-`Init` kernel. No prior-art record supports a higher label.
+
+| Claim | Class | Scope |
+|---|---|---|
+| Universal Lean theorems (`DTBEC`, 63 theorems, empty axiom sets) | Exact, kernel-checked | Every statement is universal over its stated quantifiers (e.g. all $k$, all $d$, all $m \ge 2$, $b \ge 2$), including 2-SAT soundness, the Hall threshold, `maj3` closure and the clique-lift obstruction |
+| 2-SAT dichotomy sweep, `30/30` | Sampled check: 4 structured gadgets plus 26 instances from the seeded LCG below | Only these 30 instances ($2 \le n \le 12$); it does not establish the dichotomy, which is the Lean theorems |
+| Hall campaigns, `8/8` | Exhaustive at $d = 1, 2$; deterministic sampled patterns (4,096 each) at $d = 3, 4$ | $d \le 4$ only; the universal statement is the Lean theorem |
+| Spectral hosts (6 graphs), binary64 trap, mutant battery | Finite witnesses and controls | The listed graphs and forged certificates only; `Paley(13)` bound is also a universal Lean theorem |
+
+LCG generator: `LCG(20261213)` in `python/verify_dt_2sat_bec.py` (`s -> 6364136223846793005 s + 1442695040888963407 mod 2^64`, shared bit-for-bit with the C11 verifier).
+
 ---
 
 ## 1. Mathematical Scope & Verified Claims
@@ -18,7 +31,7 @@ When each block chooses between two disjoint transpositions, pairwise collisions
   - `evalLit_neg`, `clauseHolds_swap`, `clause_force`, `implPath_truth`, `unsat_of_impl_cycle_universal`, and `unsat_of_impl_cycle` prove that any implication cycle $x \leadsto \neg x \leadsto x$ certifies unsatisfiability for every truth assignment (and empties `satAssigns`).
   - `collision_sound_complete_universal` proves for **all** $k \in \mathbb{N}$ and all assignments $a$ that `collisionClauses k` holds if and only if the chosen transpositions are pairwise disjoint (`choicesDisjoint k a`).
   - `odd_cycle_paths` / `odd_cycle_unsat_cert` certify the 3-variable odd implication cycle; `c8_anchor_unsat` and `c8_anchor_sat` certify the $C_8$ four-block anchored contradiction (`CYCLE-LIST-ANCHORED.md:25`) versus its satisfiable flip.
-- **Exhaustive Python + C11 sweep:** `30/30` 2-SAT instances ($2 \le n \le 12$, up to 32 clauses: the 4 structured collision/anchor gadgets plus 26 deterministic LCG instances; 28 SAT, 2 UNSAT) checked via linear-time implication-graph solving with explicit SAT/UNSAT certificates against brute-force truth tables, with `0` counterexamples.
+- **Sampled Python + C11 check (not an exhaustive sweep of $2 \le n \le 12$):** `30/30` 2-SAT instances ($2 \le n \le 12$, up to 32 clauses: the 4 structured collision/anchor gadgets plus 26 instances drawn from a deterministic 64-bit LCG, `x -> 6364136223846793005 x + 1442695040888963407 mod 2^64`, class `LCG` in `python/verify_dt_2sat_bec.py`, seed `20261213`; 28 SAT, 2 UNSAT) checked via linear-time implication-graph solving with explicit SAT/UNSAT certificates against brute-force truth tables, with `0` counterexamples.
 
 ### B. Hall Deletion Threshold on $K_{d, 2d}$ vs Sharp Boundary at $q = 2d - 1$
 For a $d$-row list system where an adversary deletes at most $d$ entries per row, $q \ge 2d$ preserves a system of distinct representatives (`d ≤ q - d`), whereas $q = 2d - 1$ admits a tight counterexample with degree $2d - 1$, column multiplicity at most $d$, and Hall deficit $1$.
