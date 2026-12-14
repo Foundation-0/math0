@@ -174,6 +174,7 @@ The response problem is related to [Milton and Golden on two-component
 conductivity bounds](https://www.math.utah.edu/~golden/docs/publications/Golden_Milton_ITCC_1983.pdf)
 and [Prasolov and Skopenkov on rational network synthesis, §2.5](https://arxiv.org/abs/1002.1356).
 The contribution here is the constructive formalization, sharp finite
-synthesis and independent tests in this repository (N1). No literature
+synthesis and independent tests in this repository (N0; no
+prior-art record is kept, so no N1 claim is made). No literature
 priority or external peer review is claimed. Developed with OpenAI Codex.
 Covered by the repository's [Apache 2.0 license](../../LICENSE).
