@@ -1,0 +1,73 @@
+{
+  "c11_oracle": {
+    "asan_ubsan_flags": "-std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror -pedantic",
+    "asan_ubsan_sha256": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+    "banned_constructs": [
+      "float",
+      "double",
+      "math.h",
+      "__int128",
+      "__float128"
+    ],
+    "o3_flags": "-std=c11 -O3 -Wall -Wextra -Werror -pedantic",
+    "o3_sha256": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+    "stderr_bytes": 0
+  },
+  "certificate_sha256": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+  "lean_verification": {
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "audited_declarations": 206,
+    "axioms_breakdown": {
+      "empty": 21,
+      "forbidden": 0,
+      "propext_and_quot_sound": 128,
+      "propext_only": 57,
+      "quot_sound_only": 0
+    },
+    "classical_choice_count": 0,
+    "leanchecker_fresh_rc": 0,
+    "library_modules": 5,
+    "mathlib_dependencies": 0,
+    "of_reduce_bool_count": 0,
+    "public_defs_and_abbrevs": 110,
+    "public_theorems": 204,
+    "sorry_count": 0,
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "mutation_testing": {
+    "kill_rate_percent": 100,
+    "killed": 24,
+    "modes_verified": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "stderr_bytes": 0,
+    "total": 24
+  },
+  "parity": {
+    "byte_identical_5way": true,
+    "modes": [
+      "python3 -I -B",
+      "python3 -I -O -B",
+      "python3 -I -B -W error",
+      "c11 -O3",
+      "c11 ASan/UBSan"
+    ],
+    "sha256": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281"
+  },
+  "python_oracle": {
+    "ast_assert_count": 0,
+    "ast_div_count": 0,
+    "ast_float_literal_count": 0,
+    "ast_pow_count": 0,
+    "sha256_i_b": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+    "sha256_i_b_w_error": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+    "sha256_i_o_b": "9639073025227ef1ad06f8e03d2ba1c3b6070ade9d16d139d858c167342c9281",
+    "stderr_bytes": 0
+  },
+  "schema_version": "strassen-positivstellensatz-converse-receipt-v1"
+}
