@@ -88,6 +88,6 @@ The three Lean files use only `Init` submodules. The audit counts 22 theorems in
 * Test one equal three-cell degree triple, cycling through the full range 2,048 times.
 * Sum all 17 squared sidelobes of one length-18 pair.
 
-The floor of five million checks per second applies separately to these kernels. It excludes certificate generation and kernel replay.
+The rate is printed separately for each kernel against a reference of five million checks per second. It is informational only and never fails the run. It excludes certificate generation and kernel replay.
 
-**N0** covers the established inequalities and exclusions cited above. **N1** covers the explicit local boxes, finite quotient counts and reproducible diagnostic failures. There is no **N2** priority claim.
+**N0** covers the established inequalities and exclusions cited above. The explicit local boxes, finite quotient counts and reproducible diagnostic failures are also labelled **N0**: no prior-art record is kept for them, so no **N1** claim is made. There is no **N2** priority claim.
