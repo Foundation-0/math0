@@ -29,7 +29,8 @@ for exe in fast sanitised; do
     done
 done
 "$d/fast" --bench < "$d/bench.txt" | tee "$d/benchmark"
-awk '$1 != $3 || $5 < 20000000 {exit 1}' "$d/benchmark"
+# The equality check fails the run. Throughput is only printed: it depends on the machine.
+awk '$1 != $3 {exit 1}' "$d/benchmark"
 
 module=AlpogeOaiTowerBridge
 cp lean/"$module.lean" lean/lean-toolchain "$d/"

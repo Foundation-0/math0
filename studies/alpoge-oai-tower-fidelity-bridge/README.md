@@ -10,6 +10,18 @@ This is a comparison of statements. [The Lean proofs](lean/AlpogeOaiTowerBridge.
 establish the inequalities between constants and the implications with
 their hypotheses explicit. They leave the underlying $abc$ inequalities open.
 
+**Novelty label: N0.** The ordering of the three towers is new bookkeeping
+on public statements. No proof of any $abc$ inequality is claimed or supplied.
+
+**Dependency on #97.** The links labelled "Alpöge" point into the
+`statements_only/` directory at commit `2e8a9f6a9c2e280b448530402d148d9451bfcdba`,
+the head of #97. They resolve only if #97 merges first with that commit in its
+history. The statements are not vendored here: all 41 files are in the archive
+`https://alpo.ge/statements_only.tar.gz`, SHA-256
+`8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`.
+If #97 does not land with that commit, use the archive and its hash.
+Redistribution permission for those files is not confirmed.
+
 ## What changes when the increment is fixed?
 
 Write $B_0(t)=t$ and $B_{j+1}(t)=2^{B_j(t)}$. The four-storey expression is
@@ -170,7 +182,8 @@ python3 -I -B verify.py > verification.json
 The first command runs three isolated Python modes, both C builds and the
 named fresh Lean check in a temporary directory. It checks [the hashes](data/SHA256SUMS),
 compares every axiom report with the theorem list and enforces 250 MiB
-for each Lean process. Set `TIME_BIN` to point to GNU time if needed.
+for each Lean process. It prints the C throughput without enforcing a floor. Set `TIME_BIN` to point to GNU time if needed. The path-scoped workflow
+`.github/workflows/alpoge-oai-tower-fidelity-bridge-ci.yml` runs `check.sh` on pull requests.
 The second command saves the full report. Two further checks are optional.
 
 ```sh

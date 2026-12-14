@@ -97,6 +97,14 @@ hashes and rebuilds the list of challenges from the scope notes. No Lean
 source is extracted to disk or executed. An edited PR body or a replacement
 archive will fail the digest check.
 
+The `[source]`, `[artin]`, `[erh]`, `[abc]`, `[explicit]` and `[pairing]` links
+above point into #97 at commit `2e8a9f6a9c2e280b448530402d148d9451bfcdba`. They
+resolve only if #97 merges first with that commit in its history. The
+statements are not vendored here. The authority is the archive
+`https://alpo.ge/statements_only.tar.gz` with SHA-256
+`8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`, which
+`ledger.py --audit` checks member by member.
+
 [source]: https://github.com/Foundation-0/math0/tree/2e8a9f6a9c2e280b448530402d148d9451bfcdba/statements_only
 [artin]: https://github.com/Foundation-0/math0/blob/2e8a9f6a9c2e280b448530402d148d9451bfcdba/statements_only/ArtinHolomorphy.lean#L42-L51
 [erh]: https://github.com/Foundation-0/math0/blob/2e8a9f6a9c2e280b448530402d148d9451bfcdba/statements_only/ExtendedRiemannHypothesis.lean#L8-L12
