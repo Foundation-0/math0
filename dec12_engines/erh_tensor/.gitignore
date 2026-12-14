@@ -1,0 +1,7 @@
+.lake/
+__pycache__/
+*.pyc
+*.o
+erh_tensor_cert
+erh_tensor_cert_asan
+!axiom_audit.log
