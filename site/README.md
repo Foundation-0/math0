@@ -21,3 +21,17 @@ python scripts/build_site.py            # reads open PRs through the GitHub API 
 python scripts/build_site.py --no-prs   # offline: the checked-out tree only
 python -m http.server -d site 8000      # then open http://localhost:8000
 ```
+
+## Link previews
+
+`index.html` carries Open Graph and Twitter card tags pointing at `og.jpg` (1200 × 630) and
+`apple-touch-icon.png` (180 × 180). Both are rendered from `og/card.html`, which reuses the
+page's own shader and 600-cell code, and show no counts, so they do not go stale. To re-render:
+
+```sh
+python -m http.server -d site 8765 &
+node scripts/render_previews.js      # needs Playwright with Chromium
+```
+
+The preview tags use absolute URLs on `https://foundation-0.github.io/math0/`; update them if the
+site moves to a custom domain.

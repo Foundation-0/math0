@@ -5,6 +5,7 @@
   "use strict";
   const canvas = document.getElementById("bg");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FIX = window.M0BG_FIXED || null; // {scale, time, scene, dim, mouse} for still renders
   const gl = canvas && (canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }) ||
     canvas.getContext("experimental-webgl"));
   if (!gl) { document.documentElement.classList.add("no-webgl"); return; }
@@ -173,7 +174,7 @@ void main(){
   // ---------------------------------------------------------------- state shared with main.js
   const state = (window.M0BG = {
     scene: 0, target: 0, dim: 0.72, dimTarget: 0.72,
-    mouse: [0.3, 0.2], mouseTarget: [0.3, 0.2], scale: 0.5,
+    mouse: [0.3, 0.2], mouseTarget: [0.3, 0.2], scale: FIX && FIX.scale ? FIX.scale : 0.5,
     names: [
       ["phase portrait", "f(z) = (z³−1)(z−m) / (z²+a)"],
       ["Poincaré disk {7,3}", "z ↦ (z−a)/(1−āz)"],
@@ -186,7 +187,7 @@ void main(){
 
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
-    const s = Math.min(state.scale, 1400 / Math.max(w, h));
+    const s = FIX ? state.scale : Math.min(state.scale, 1400 / Math.max(w, h));
     canvas.width = Math.max(2, Math.round(w * s));
     canvas.height = Math.max(2, Math.round(h * s));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -200,11 +201,16 @@ void main(){
   }, { passive: true });
 
   // adaptive resolution: keep the frame time reasonable on modest GPUs
-  let t0 = performance.now(), frames = 0, acc = 0, last = t0, time = 7.0;
+  let t0 = performance.now(), frames = 0, acc = 0, last = t0, time = FIX && FIX.time != null ? FIX.time : 7.0;
+  if (FIX) {
+    if (FIX.scene != null) state.scene = state.target = FIX.scene;
+    if (FIX.dim != null) state.dim = state.dimTarget = FIX.dim;
+    if (FIX.mouse) state.mouse = state.mouseTarget = FIX.mouse.slice();
+  }
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!reduce) time += dt;
+    if (!reduce && !FIX) time += dt;
     state.scene += (state.target - state.scene) * Math.min(1, dt * 2.2);
     state.dim += (state.dimTarget - state.dim) * Math.min(1, dt * 2);
     state.mouse[0] += (state.mouseTarget[0] - state.mouse[0]) * Math.min(1, dt * 3);
@@ -217,7 +223,7 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     frames++; acc += dt;
-    if (frames === 40) {
+    if (frames === 40 && !FIX) {
       const avg = acc / frames;
       if (avg > 1 / 40 && state.scale > 0.26) { state.scale *= 0.8; resize(); }
       else if (avg < 1 / 58 && state.scale < 0.6) { state.scale *= 1.1; resize(); }
