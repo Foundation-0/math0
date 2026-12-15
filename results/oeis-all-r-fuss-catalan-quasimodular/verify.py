@@ -23,7 +23,7 @@ Verifies:
      against Delta(q) = q prod(1 - q^m)^24 = sum tau(n) q^n.
   5. Root-collapse dichotomy: beta_k(r)-monomial collapse for all
      positive-weight divisor-sum coefficients (k = 5..9) contrasted with the
-     k - 1 distinct simple roots of the weight-0 Fuss-Catalan polynomials.
+     k - 1 distinct simple roots of the Fuss-Catalan diagonal (E_2 = E_4 = E_6 = 1).
   6. OEIS A355350 (r = 0) and OEIS A355360 (r = 1) integer coefficients.
   7. Weierstrass-Eisenstein exponential identity log H(w) = sum (B_{2m}/(2m(2m)!)) E_{2m} w^m,
      closed non-recursive Master Formula, all-primes p >= 5 modulo-p^2 congruence
@@ -1105,7 +1105,7 @@ def verify_root_collapse_and_oeis() -> Dict[str, object]:
         Fraction(35, 2) ** 2 - Fraction(4, 1) * Fraction(25, 2) * Fraction(49, 8) == ZERO,
         "k=5 discriminant nonzero",
     )
-    # Weight-0 Fuss-Catalan distinct simple roots contrast for k = 2..9
+    # Fuss-Catalan diagonal (E_2 = E_4 = E_6 = 1) distinct simple roots contrast for k = 2..9
     for k in range(2, 10):
         roots = [Fraction(s, k) - ONE for s in range(k - 1)]
         require(len(set(roots)) == k - 1, f"Fuss-Catalan roots not distinct at k={k}")
@@ -1115,9 +1115,9 @@ def verify_root_collapse_and_oeis() -> Dict[str, object]:
         r_star = Fraction(-(k + 2), 2 * k)
         require(beta_k(r_star, k) == ZERO, f"beta_k root check failed at k={k}")
         if k % 2 == 0:
-            require(fuss_catalan(r_star, k) == ZERO, f"Even k={k} weight-0 should vanish at r_star")
+            require(fuss_catalan(r_star, k) == ZERO, f"Even k={k} Fuss-Catalan diagonal should vanish at r_star")
         else:
-            require(fuss_catalan(r_star, k) != ZERO, f"Odd k={k} weight-0 should not vanish at r_star")
+            require(fuss_catalan(r_star, k) != ZERO, f"Odd k={k} Fuss-Catalan diagonal should not vanish at r_star")
 
     # Verify k = 9 positive-weight divisor-sum monomial structure directly from Master Formula
     psi_table = build_psi_table(9, 4)

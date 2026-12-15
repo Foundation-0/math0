@@ -3507,7 +3507,7 @@ theorem binomQ_neg_half (n : Nat) :
               (RatQ.inv (RatQ.ofNat (4 ^ n)) * RatQ.inv (RatQ.ofNat 4))) := by
             simp only [RatQ.mul_assoc, RatQ.mul_comm, RatQ.mul_left_comm]
 
-/-- Coefficientwise constant-term projection `QMod[[w]] → ℚ[[w]]`. -/
+/-- Coefficientwise `q`-series constant-term evaluation (`E₂ = E₄ = E₆ = 1`) `QMod[[w]] → ℚ[[w]]`. -/
 def evalConstFPS (F : FPS QMod) : FPS RatQ := fun n => QMod.evalConst (F n)
 
 theorem evalConst_finSum (n : Nat) (f : Nat → QMod) :

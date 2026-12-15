@@ -153,12 +153,18 @@ status:
     modules, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound
     only; the five internal computational modules RatQ through ColumnsK1ToK8 imported by
     Solution, together with the companion WeierstrassPadic module exported by AllRFussCatalan,
-    depend at most on propext). The Ramanujan derivation laws (the differential system for
-    (E₂, E₄, E₆) and the covariant ladder) hold on the completed algebra
-    QPoly = ℚ[[E₂, E₄, E₆]], including formal series with unbounded weight support, and the
-    threshold law holds over arbitrary commutative ℚ-algebras (CommQAlgOps + IsCommQAlg). The
-    Master Formula columns and all polynomial identities have bounded weight: every element
-    occurring in those statements lies in the polynomial ring ℚ[E₂, E₄, E₆]. What is NOT formalised
+    depend at most on propext). Three scopes are distinguished. (a) The Ramanujan derivation
+    laws of Theorem 2a (additivity, ℚ-linearity, and Leibniz rule for QPoly.theta, and the
+    differential system for E₂, E₄, E₆) quantify over every coefficient map in the full formal
+    completion QPoly = ℚ[[E₂, E₄, E₆]], including formal series with unbounded weight support
+    such as the series with coefficient 1 at every monomial E₂ⁿ. (b) The explicit Master
+    Formula columns F_{r,k}, the closed forms for k = 1..8, and the elements Σ₁, Σ₃, Σ₅, E₁₂,
+    Δ, and Ψ_{k,j} have bounded weight, i.e. finite support in the polynomial ring
+    ℚ[E₂, E₄, E₆]; the weight-10 elements quantified in Theorems 4c and 4d are bounded by
+    their homogeneity hypotheses. (c) The Lagrange flow existence and group law, the threshold
+    law, and the abstract covariant ladder hold over any commutative ℚ-algebra
+    (CommQAlgOps + IsCommQAlg) satisfying the stated derivation and recurrence hypotheses.
+    What is NOT formalised
     here: the analytic/formal q-series evaluation homomorphism mapping E_{2k} to Eisenstein
     q-series in ℚ⟦q⟧, Jacobi's 1829 cube identity linking ∑ (-1)^m q^(m(m+1)/2) to (q; q)_∞³,
     and bivariate power-series extraction of T_r(n, k) from Hanna's defining equation. Instead,
@@ -325,17 +331,24 @@ fidelity:
   divergences: >-
     (1) Formal differential algebra scope vs. analytic q-series: Challenge.lean defines QPoly :=
     (Nat × Nat × Nat) → Rat as the formal power-series completion ℚ[[E₂, E₄, E₆]] equipped with
-    the explicit derivation QPoly.theta, rather than q-series in ℚ⟦q⟧. Every element occurring
-    in a theorem statement has bounded weight and therefore lies in the polynomial subring
-    ℚ[E₂, E₄, E₆]; all identities transfer to q-series via the standard Eisenstein evaluation
-    homomorphism on ℚ[E₂, E₄, E₆], while that homomorphism, Ramanujan's differential system on
-    q-series, and Jacobi's 1829 cube identity are not formalised here.
+    the explicit derivation QPoly.theta, rather than q-series in ℚ⟦q⟧. Not every element in
+    the theorem statements has bounded weight: the derivation laws of Theorem 2a quantify over
+    all coefficient maps in the full completion, including series with unbounded weight support
+    (for example coefficient 1 at every E₂ⁿ). The explicit Master Formula columns F_{r,k} and
+    the closed forms for k = 1..8 have bounded weight and lie in the polynomial subring
+    ℚ[E₂, E₄, E₆]; these polynomial identities transfer to q-series via the standard
+    Eisenstein evaluation homomorphism on ℚ[E₂, E₄, E₆], while that homomorphism, Ramanujan's
+    differential system on q-series, and Jacobi's 1829 cube identity are not formalised here.
+    The Fuss-Catalan diagonal C_k(r) is the q-series constant term of F_{r,k}, obtained by
+    setting E₂ = E₄ = E₆ = 1 (q = 0); it is not the formal weight-zero projection weightProj 0,
+    which keeps only the constant monomial E₂⁰E₄⁰E₆⁰ (at k = 3, r = 0 these are 1 and 25/24).
     (2) Abstract covariant ladder hypothesis: covariant_ladder_from_diff_alg takes the
-    logarithmic-derivative relation 8 θ J₀ = (E₂ - 1) J₀ as an explicit hypothesis over an
-    arbitrary commutative ℚ-algebra with derivation θ, isolating the algebraic recurrence from
+    logarithmic-derivative relation 8 θ J₀ = (E₂ - 1) J₀ and the recurrence
+    J_{m+1} = 8 θ J_m + J_m as explicit hypotheses over any commutative ℚ-algebra with a
+    ℚ-linear Leibniz derivation θ, isolating the algebraic recurrence from
     the classical Euler-product identity for (q; q)_∞³.
     (3) Proof-free public interface vs. normalised internal kernel: to keep Challenge.lean
-    self-contained, proof-free, and strictly pure-Init (295 lines, 21 KiB), public statements
+    self-contained, proof-free, and strictly pure-Init (299 lines, 21 KiB), public statements
     use Lean's core Rat and QPoly := Mon → Rat, while internal modules in AllRFussCatalan/
     compute over normalised finite sparse representations (RatQ and QMod) and lift every result
     across the injective ℚ-algebra homomorphism qModToQPoly (compatible with θ) in

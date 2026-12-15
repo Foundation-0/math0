@@ -13,9 +13,13 @@ Pure Lean 4 (`Init` only; zero external dependencies) specification of: (1) Lagr
 spectral-gap threshold law; (2) Ramanujan derivation on `ℚ[[E₂, E₄, E₆]]`, abstract covariant
 ladder, and universal all-`k`, all-`r` Master Formula `F_{r,k}`; (3) all-`r` Columns `1..8`,
 `k = 6` Burgers completion, seed gap `g = 3`, universal `Σ₁`-law, and exact Fuss–Catalan root
-dichotomy; and (4) sharp `k = 13` Ramanujan `Δ` onset and direct-sum uniqueness. Every element
-in these statements has bounded weight (`ℚ[E₂, E₄, E₆]`); `q`-series evaluation and Jacobi's
-cube identity lie outside this formalisation.
+dichotomy; and (4) sharp `k = 13` Ramanujan `Δ` onset and direct-sum uniqueness. Scope: the
+derivation laws of Theorem 2a quantify over every coefficient map in the full completion
+`QPoly = ℚ[[E₂, E₄, E₆]]`, including series of unbounded weight such as `∑ₙ E₂ⁿ`; the Master
+Formula columns `F_{r,k}` (and the `k = 1..8` closed forms) have bounded weight, i.e. finite
+support in `ℚ[E₂, E₄, E₆]`; Theorems 1a, 1b, and the abstract ladder 2b hold over any commutative
+`ℚ`-algebra satisfying the stated derivation and recurrence hypotheses. `q`-series evaluation
+and Jacobi's cube identity lie outside this formalisation.
 -/
 
 namespace FussCatalanQuasimodular

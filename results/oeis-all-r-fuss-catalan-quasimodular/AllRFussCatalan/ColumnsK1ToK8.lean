@@ -1544,11 +1544,11 @@ theorem k6_sigma1_coeff_exact_cube (r : RatQ) :
   rw [← h43]
   simp only [RatQ.mul_assoc, RatQ.mul_comm, RatQ.mul_left_comm]
 
-/-- **Weight-0 Contrast (Fuss-Catalan Simple Roots):**
+/-- **Fuss-Catalan Diagonal Contrast (Simple Roots):**
     Unlike every positive-weight divisor-sum coefficient (which collapses to a single multiple
-    root at `r = -(k+2)/(2k)` by `masterFormula_weight_slice`), the weight-0 Fuss-Catalan
-    polynomial `C_k^{(r+1)}` vanishes at all `k - 1` distinct simple roots `r = -1 + s/k`
-    for `s = 0, 1, ..., k - 2`! -/
+    root at `r = -(k+2)/(2k)` by `masterFormula_weight_slice`), the Fuss-Catalan diagonal
+    `C_k^{(r+1)}` (the `q`-series constant term, `E₂ = E₄ = E₆ = 1`; not `weightProj 0`)
+    vanishes at all `k - 1` distinct simple roots `r = -1 + s/k` for `s = 0, 1, ..., k - 2`. -/
 theorem fallingFact_eq_zero_of_lt (s n : Nat) (h : s < n) :
     fallingFact (RatQ.ofNat s) n = 0 := by
   induction n with
