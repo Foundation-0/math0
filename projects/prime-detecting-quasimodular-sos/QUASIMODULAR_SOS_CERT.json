@@ -1,0 +1,15 @@
+{
+  "all_checks_passed": true,
+  "arithmetic": "exact Z/Q: int, fractions.Fraction, math.gcd (zero floats)",
+  "checks_run": 4417,
+  "failure_count": 0,
+  "failures": [],
+  "pillars": [
+    "prime-detecting b_k(n) n in [2,120], k in {6,8,10,12,14}",
+    "exact pairwise-divisor positivity decomposition b6/b8",
+    "Cor 1.4 counterexamples p=3,31,127 and repaired universal law",
+    "Thm 3.7 ball SOS identity r=1..12 + Gram bounds",
+    "Thm 3.8 box tensor partition of unity n<=3, r<=3"
+  ],
+  "suite": "QUASIMODULAR_SOS"
+}
