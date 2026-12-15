@@ -160,6 +160,10 @@ All modules compile under Lean `4.36.0` (`module` system, `Init` only, `-Dwarnin
 
 | File | Role | Key Declarations |
 | :--- | :--- | :--- |
+| `Challenge.lean` | Self-contained, proof-free Palomar specification (`295` lines, `21` KiB, zero imports) | Shared definitions (byte-identical to `Defs.lean`) plus the 16 audited theorem statements in `FussCatalanQuasimodular` |
+| `Solution.lean` | Comparator solution module discharging all 16 `Challenge.lean` theorems without `sorry` | All 16 theorems in `FussCatalanQuasimodular` (lifted via `Bridge` and `Sharpness`) |
+| `comparator.json` | Palomar comparator manifest binding `Challenge` and `Solution` across all 16 theorems | `theorem_names` (16), `permitted_axioms` (`propext`, `Classical.choice`, `Quot.sound`) |
+| `formalization.yaml` | Palomar v0.4 formalisation metadata, provenance, scope boundaries, and alignment table | All 16 `main_results` and `alignment.statements` |
 | `AllRFussCatalan/Defs.lean` | Proof-free public definitions over Lean core `Rat` and `QPoly := (Nat × Nat × Nat) → Rat` | `CommQAlgOps`, `IsCommQAlg`, `QPoly`, `QPoly.theta`, `IsPhiQM`, `masterFormula`, `E12`, `Delta` |
 | `AllRFussCatalan/RatQ.lean` | Constructive normalised rational arithmetic (`DecidableEq`, `<= [propext]`) | `RatQ.mul_inv_cancel`, `RatQ.left_distrib` |
 | `AllRFussCatalan/FPS.lean` | Formal power series, $\exp$, $\ln$, rational powers, composition, Lagrange–Bürmann | `FPS.exp_log`, `FPS.comp_assoc`, `FPS.lagrange_inversion` |
@@ -168,9 +172,10 @@ All modules compile under Lean `4.36.0` (`module` system, `Init` only, `-Dwarnin
 | `AllRFussCatalan/ColumnsK1ToK8.lean` | Exact all-$r$ Columns $k = 1..8$, $k = 6$ cube completion, root dichotomy, $k = 13$ $\Delta$ onset certificates (`<= [propext]`) | `sigma1_sq_closure`, `column1_all_r` .. `column8_divisor_all_r`, `k6_burgers_cube_completion`, `k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, `a355350_columns_1_to_6`, `a355360_columns_1_to_6` |
 | `AllRFussCatalan/Bridge.lean` | Injective $\mathbb{Q}$-algebra homomorphism `qModToQPoly` (intertwining $\theta$) lifting constructive theorems onto `Defs.lean` | `qModToQPoly`, `qModToQPoly_injective`, `qModToQPoly_theta`, public proof lifts in `FussCatalanBridge` |
 | `AllRFussCatalan/Sharpness.lean` | Direct-sum uniqueness, parameter-free 4a/4b, sharp $k = 13$ onset, universal $\Sigma_1$-law, exact $g = 3$ seed gap, exact `↔` Fuss–Catalan roots | `weight12_decompositions_unique_proof`, `k13_delta_onset_sharp_proof`, `k13_ramanujan_delta_decomp1_rfree_proof`, `k13_ramanujan_delta_decomp2_rfree_proof`, `sigma1_coefficient_all_columns_proof`, `quasimodular_seed_spectral_gap_proof`, `root_collapse_dichotomy_vs_fussCatalan_iff_proof` |
-| `AllRFussCatalan/WeierstrassPadic.lean` | Weierstrass–Eisenstein exponential identity, closed Master Formula, all-primes $p \ge 5$ modulo-$p^2$ congruence, witnesses $k \in \{13, 15, 17, 19, 21\}$ (`<= [propext]`) | `hQM_eq_exp_weierstrassLog`, `masterFormula_closed_exp_all_r`, `all_primes_p2_congruence`, `kaneko_zagier_pk_splitting`, `all_primes_cusp_eisenstein_p2_gap`, `witness_{13,17,19}_padic_valuations`, `composite_k21_counterexample` |
+| `AllRFussCatalan/WeierstrassPadic.lean` | Companion module (kept `module`-clean alongside the 16-theorem Palomar surface): Weierstrass–Eisenstein exponential identity, closed Master Formula, all-primes $p \ge 5$ modulo-$p^2$ congruence, witnesses $k \in \{13, 15, 17, 19, 21\}$ (`<= [propext]`) | `hQM_eq_exp_weierstrassLog`, `masterFormula_closed_exp_all_r`, `all_primes_p2_congruence`, `kaneko_zagier_pk_splitting`, `all_primes_cusp_eisenstein_p2_gap`, `witness_{13,17,19}_padic_valuations`, `composite_k21_counterexample` |
 | `AllRFussCatalan.lean` | Umbrella module re-exporting all nine submodules | `public import` of all nine modules |
 | `VerifyAxioms.lean` | Constructive-core `#print axioms` audit (107 core theorems) | Matched verbatim against `axiom_audit.log` (`[]` or `[propext]` only) |
+| `scripts/check.sh` | One-command end-to-end verification (build, hygiene, `Challenge`/`Solution`/metadata parity, kernel statement & axiom audit, `leanchecker --fresh Solution`, exact-$\mathbb{Q}$ Python check) | `LAKE_SERIAL=1 ./scripts/check.sh` |
 
 ---
 
@@ -180,17 +185,18 @@ All modules compile under Lean `4.36.0` (`module` system, `Init` only, `-Dwarnin
 # 1. Verify file checksums
 sha256sum -c SHA256SUMS
 
-# 2. Build Lean 4.36.0 package, audit constructive axioms, and replay fresh kernel check
-lake build
+# 2. Run full Palomar-surface verification (build, hygiene, statement/kernel parity,
+#    full axiom audit across Solution and all 6 constructive core modules,
+#    leanchecker --fresh Solution, and verification/verify.py)
+./scripts/check.sh
+
+# 3. Also audit VerifyAxioms.lean, replay AllRFussCatalan, and run standalone exact-Q suite
 lake env lean VerifyAxioms.lean | diff -u axiom_audit.log -
 lake env leanchecker --fresh AllRFussCatalan
-
-# 3. Run independent exact-Q Python verifiers (3-mode parity, zero floats, zero bare asserts)
 python3 -I -B verify.py --json --selftest
 python3 -I -O -B verify.py --json --selftest
 python3 -I -B -W error verify.py --json --selftest
 python3 -I -B test_verify.py
-python3 -I -B verification/verify.py
 ```
 
 ---

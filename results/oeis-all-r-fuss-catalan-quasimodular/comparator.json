@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FussCatalanQuasimodular.lagrangeFlow_exists_unique_and_group",
+    "FussCatalanQuasimodular.lagrangeFlow_spectral_gap_threshold",
+    "FussCatalanQuasimodular.qpoly_commQAlg_and_ramanujan_derivation",
+    "FussCatalanQuasimodular.covariant_ladder_from_diff_alg",
+    "FussCatalanQuasimodular.masterFormula_eq_lagrangeFlow",
+    "FussCatalanQuasimodular.masterFormula_weight_grading_and_critical_parity",
+    "FussCatalanQuasimodular.columns_1_to_5_all_r",
+    "FussCatalanQuasimodular.columns_6_to_8_all_r",
+    "FussCatalanQuasimodular.k6_burgers_cube_completion",
+    "FussCatalanQuasimodular.root_collapse_dichotomy_vs_fussCatalan",
+    "FussCatalanQuasimodular.sigma1_coefficient_all_columns",
+    "FussCatalanQuasimodular.quasimodular_seed_spectral_gap",
+    "FussCatalanQuasimodular.k13_ramanujan_delta_decomp1",
+    "FussCatalanQuasimodular.k13_ramanujan_delta_decomp2",
+    "FussCatalanQuasimodular.weight12_decompositions_unique",
+    "FussCatalanQuasimodular.k13_delta_onset_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
