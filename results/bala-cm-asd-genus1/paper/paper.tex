@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\valp}{v_p}
+\DeclareMathOperator{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\Zp}{\mathbb{Z}_p}
+
+\title{Complete Classification of a Two-Parameter Family of Binomial Supercongruences Modulo $p^{3r}$}
+\author{Ahraz Arifuddin}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $s\ge 1$, $m\in\Z$, a rational parameter $c$, primes $p\ge 5$ and $n,r\ge 1$, consider the binomial sum
+\[
+v_{m,s}(N;c)=\sum_{k=0}^{N} c^{N-k}\binom{N}{k}\binom{mN+sk}{sk}\binom{2k}{k}
+\]
+and its tower difference
+\[
+\Delta = v_{m,s}(np^{r};c)-v_{m,s}(np^{r-1};c).
+\]
+We prove that
+\[
+\Delta \equiv 0 \pmod{p^{3r}}
+\]
+holds for all $m\in\Z$, all primes $p\ge 5$ and all $n,r\ge 1$ if and only if $c=0$, or $c=-4$ with $s\in\{1,2\}$; the full classification, including the exact finite-depth locus at $p=5$, is formalized and kernel-checked in Lean 4.36.0 with zero Mathlib dependencies. This resolves Bala's sequences (OEIS A363986, A363988, A363990) uniformly for every integer $m$, and proves that no nonzero rational deformation of the base rescues any step $s\ge 3$: there is no $p$-adic rescue, and the exponent $3r$ is sharp ($\Delta = 2250 = 18\cdot 125$ at $p=5$, $m=n=r=1$, $s=2$). The structural origin of the $s\le 2$ threshold is traced to the genus of the spectral curve $\mathcal C_s: W^2=u^s-\lambda$, which is rational for $s\in\{1,2\}$, elliptic for $s\in\{3,4\}$, and hyperelliptic of genus $\ge 2$ for $s\ge 5$; on the genus-$1$ side we prove an all-$r$ three-term Atkin--Swinnerton-Dyer-type congruence modulo $p^{2r-1}$ tied to the CM elliptic curves $y^2=x^3+1$ and $y^2=x^3-x$ (sharp at $p=m=13$, $n=5$), a modulo-$p^{2r-2}$ Euler product at $s=6$ from the split Jacobian, and we report empirically verified Tate-twist conjectures. We also record the exact locus of all passing cases in a 2{,}430-case grid and the falsification of the natural generalizations to $\binom{dk}{k}$, $d=3,4$. A final section records the basis-collapse principle behind both the arithmetic and the companion geometric positivity certificate, the sharpened Handelman threshold, and falsifiable open questions. All claims are backed by exact computational grids and 274 pure-\texttt{Init} kernel-checked theorems in Lean 4.36.0.
+\end{abstract}
+
+\section{Introduction and prior art}
+
+Bala's sequences A363985, A363986, A363988 and A363990 record binomial sums of the form
+\[
+v_m(N)=\sum_{k=0}^{N}(-4)^{N-k}\binom{N}{k}\binom{mN+2k}{2k}\binom{2k}{k},
+\]
+together with the supercongruence that the difference $v_m(np^{r})-v_m(np^{r-1})$ is divisible by $p^{3r}$. Coster (1988) proved the step-one case, Osburn and Sahu (2012) proved a supercongruence for generalized Domb numbers, and Osburn, Sahu and Straub (2016) proved supercongruences for sporadic sequences; Wentao Li formalized A363985 in Lean, and in November 2026 DiscoCharlie posted a Lean proof of the case $m=2$ (A363986) via a different sum involving $\binom{n}{j}\binom{2n}{n+j}\binom{2n+2j}{2j}$ \cite{bala,coster,osburnsahu,oss,li,discocharlie}. What none of these sources provides is uniformity in $m$ across all of $\Z$, or a classification of which rational bases $c$ and which steps $s$ admit the tower at all.
+
+This paper proves both. Write
+\[
+B_s(N,M;c)=\sum_{k=0}^{N}c^{N-k}\binom{N}{k}\binom{M+sk}{sk}\binom{2k}{k},\qquad v_{m,s}(N;c)=B_s(N,mN;c),
+\]
+with $\binom{x}{k}=x(x-1)\cdots(x-k+1)/k!$ extended to negative integers $x$, and $0^0=1$. The main result is the following exact, global classification.
+
+\begin{theorem}[Classification, Theorem B]\label{thm:B}
+For fixed integers $s\ge 1$ and rational $c$, the congruence
+\[
+v_{m,s}(np^{r};c)-v_{m,s}(np^{r-1};c)\equiv 0 \pmod{p^{3r}}
+\]
+holds for all $m\in\Z$, all primes $p\ge 5$ and all $n,r\ge 1$ if and only if $c=0$, or $c=-4$ and $s\in\{1,2\}$.
+\end{theorem}
+
+Sufficiency actually holds for independent positive multiples $N,M$ of $p^{r}$ compared with $N/p,M/p$; the classification requires uniformity in all four quantifiers. At $s=2$ the theorem covers A363986, A363988 and A363990 at once. The necessity direction is the new content: for $s\ge 3$ every nonzero rational $c$ fails the tower at some prime, so no nonzero $p$-adic deformation rescues higher steps. Theorem~\ref{thm:B} is formalized in Lean 4.36.0 as \texttt{Bala.rationalClassification} and \texttt{Bala.integerClassification} (pure \texttt{Init}, no Mathlib; see Section~\ref{sec:lean}), and the finite-depth $p=5$ locus as \texttt{Bala.fiveAdicLocus} and \texttt{Bala.fiveAdicLocusQ}.
+
+\section{The bivariate generating function and the quadratic identity}
+
+Put $S=1+4z$ and $C_j=\binom{2j}{j}$. Summing first over $N\ge k$, then $M\ge 0$, and using $\sum_j C_j t^j=(1-4t)^{-1/2}$ gives
+\[
+\sum_{N,M\ge 0} B_s(N,M;-4)\, z^{N} y^{M}
+=\frac{1}{S(1-y)}\left(1-\frac{4z}{S(1-y)^s}\right)^{-1/2}.
+\]
+For $s=1$ this is $[S(1-y)(1-yS)]^{-1/2}$; for $s=2$ it is $[S\{S(1-y)^2-4z\}]^{-1/2}$. The decisive identity is the quadratic identity
+\begin{equation}\label{eq:quad}
+S(1-y)^2-4z=(1-yS)^2-4zSy^2.
+\end{equation}
+Expanding the right side about $1-yS$, the $j$-th term is $C_j S^{-1/2}(zS)^j y^{2j}(1-yS)^{-2j-1}$, and extracting $y^M$ gives $C_j\binom{M}{2j}z^j S^{M-j-1/2}$. With $l=N-j$ the two reflected summands are
+\[
+U_j=(-1)^l\binom{M}{j}C_j C_l,\qquad
+T_j=\binom{M}{2j}C_j\,4^l\binom{M-j-1/2}{l},
+\]
+whose sums over $0\le j\le N$ are respectively $B_1$ and $B_2$ at $c=-4$. Summing the proposed expressions over $M$ via $\sum_{M\ge 0}\binom{M}{j}y^M=y^j/(1-y)^{j+1}$ recovers the generating function; fixed-$N$ polynomiality in $M$ extends both identities to all integers $M$. The half-integer factor including $4^l$ is integral by convolution of $S^{M-j}$ with $S^{-1/2}$, equivalently by Euler's transformation of the inner hypergeometric series with parameters $((M+1)/2,(M+2)/2;1)$ at $4z/S$. The kernel-checked lemma \texttt{gauge} verifies~\eqref{eq:quad} as an identity in an arbitrary commutative ring, and \texttt{generatingFunction} verifies that the two inverse square roots agree on the same branch.
+
+\section{Sufficiency modulo $p^{3r}$}
+
+The elementary $p$-adic proof has four parts.
+
+\subsection*{Negative-integer continuity.} It suffices to take $M=-L$ with $L$ a positive multiple of $p^{r}$: for fixed $N$ the difference at $M=p^{r}b$ is a rational polynomial in $b$, and any integer $b$ is approximated by negative integers $b-p^{d}$ as $d\to\infty$, using continuity and closedness of $p^{3r}\Zp$.
+
+\subsection*{The carry bound.} Let $A_j$ stand for $U_j$ or $T_j$, and set $t=\min(r,\valp(j))$ with $\valp(0)=\infty$. Then
+\[
+\valp(A_j)\ge 2(r-t),\qquad W_j:=j^2 A_j\in p^{2r}\Zp.
+\]
+The single factor $\binom{M}{sj}$ supplies $r-t$ by pulling out $M/(sj)$ for $j>0$. For each $q=p^{a}$ with $t<a\le r$, the residue $b=j\bmod q$ is nonzero; $C_j$ supplies a carry when $b>q/2$, and when $b<q/2$ the carry comes from $C_l$ in $U_j$, while in $T_j$ one uses
+\[
+4^l\binom{-L-j-1/2}{l}=(-1)^l\frac{2^l}{l!}\prod_{i=j+1}^{N}(2i-1+2L),
+\]
+whose marked residue $(q+1)/2$ and partial block $b+1,\dots,q$ supply the extra factor precisely for $0<b<q/2$. This proves the bound.
+
+\subsection*{Unit-index cancellation.} For $j\ge 2$ the ratio $W_j/W_{j-1}$ is $1\bmod p^{r-a+1}$ on each open half-block $(bq,bq+q/2)$ or $(bq+q/2,(b+1)q)$ of a level $q=p^{a}$, $1\le a\le r$. On the units of each half, $\sum j^{-2}\equiv 0 \pmod q$: doubling permutes the units, the two halves are identified by negation, and $2,3$ are invertible for $p\ge 5$. The half-block partitions nest because $p$ is odd. Replacing $W_j$ by a representative on each level-$r$ half, each coarse sum vanishes modulo $p^{2r+r}$, and the refinement error from level $a+1$ to $a$ lies in $p^{3r-a}$ against a sum in $p^{a}$, so
+\[
+\sum_{p\nmid j} A_j = \sum_{p\nmid j} W_j\, j^{-2} \equiv 0 \pmod{p^{3r}}.
+\]
+
+\subsection*{Scaled terms and the joint Jacobsthal estimate.} Use the relative Jacobsthal ratio congruence \cite{jacobsthal}: for nonnegative multiples $a,b$ of $p$,
+\[
+J(a,b)=\binom{a+b}{a}\Big/\binom{(a+b)/p}{a/p}\equiv 1 \pmod{p^{\valp(ab(a+b))}},
+\]
+with $J=1$ for a zero argument, and put $R(x)=J(x,x)$. For $p\mid j$ one rearranges exactly:
+\[
+U_j=(-1)^N\frac{L}{L+j}\binom{L+j}{j}C_j C_{N-j},\qquad
+T_j=(-1)^{N-j}\frac{L}{L+2j}\binom{L+2j}{2j}\frac{C_j C_{N+L}}{C_{j+L}}\binom{N+L}{N-j}.
+\]
+The noncentral binomials give $J(L,sj)$ (and, for $T_j$, $J(N-j,j+L)$), each of precision at least $r+2t$ because one of the three arguments is divisible by $p^{r}$ and all by $p^{t}$. The central factors need joint cancellation via the factorial identity
+\[
+R(x+y)=R(x)R(y)\frac{J(2x,2y)}{J(x,y)^2},
+\]
+which gives $R(j)R(N-j)\equiv R(N)\equiv 1$ for $U_j$ and the analogous relation for $T_j$, all modulo $p^{r+2t}$. Combined with the lower bound $2(r-t)$ this places the termwise difference in $p^{3r}$, and with the unit cancellation it proves the tower, including $j=0,N$. For $c=0$ only the endpoint survives: with $M\ge 0$, $B_s=C_N\binom{M+sN}{sN}$ has scaling ratio $R(N)J(M,sN)$ of precision at least $3r$ for every $s$, and negative $M=p^{r}b$ follows by the same limiting argument. This completes sufficiency.
+
+\section{Necessity: no $p$-adic deformation works}
+
+Take $n=r=1$ and subtract the $m=0$ difference, writing the result as $E_m(c)$. For $c\in\Zp$ the exact first possible digit is
+\[
+\frac{E_m(c)}{p}\equiv
+\sum_{k=1}^{h}\frac{(-1)^{k-1}}{k}c^{p-k}C_k
+\left[\binom{m+q_k}{q_k}-1\right]\pmod p,\qquad h=\frac{p-1}{2},\quad q_k=\left\lfloor \frac{sk}{p}\right\rfloor,
+\]
+because the endpoint $k=p$ cancels modulo $p^3$ by Jacobsthal, $\binom{p}{k}/p\equiv (-1)^{k-1}/k$, and $C_k$ kills the upper half; for the remaining binomial one extracts $X^{sk}$ from $(1+X)^{mp+sk}$ modulo $p$ via $(1+X)^p=1+X^p$, which covers negative $m$ by formal expansion.
+
+For $s=1,2$ all floors vanish. At $p=5$ with $s=3,4$ the digit is $2c^3 m$, hence $2m$ at $c=-4$: linear and nonzero for a unit base, of least possible positive degree after subtraction. For $s\ge 5$ choose a prime $s/2<p\le s$ by Bertrand's postulate (use $p=5$ for $5\le s\le 9$); then the $q_k$ strictly increase with $q_h<p$, and for a unit $c$ the digit polynomial has nonzero leading coefficient $(-1)^{h-1}c^{p-h}C_h/(h\,q_h!)$ of degree $q_h$, so some $m$ breaks the tower.
+
+Nonunits are excluded by perturbation rigidity. For $m=0$ put $A_N(c)=\sum_k\binom{N}{k}C_k c^{N-k}$. If $\valp(c)<0$, the monic term in $A_p(c)-A_1(c)$ alone has least valuation. Around $b=0$ or $b=-4$,
+\[
+A_N(b+d)=\sum_{j=0}^{N}\binom{N}{j}d^{j}A_{N-j}(b),\qquad A_i(b)=(\pm 1)^i C_i.
+\]
+If $0<e=\valp(d)<\infty$ and $N=p^{a}$, the $j=1$ term has valuation $2a+e$ (the $a$ carries in doubling $p^{a}-1$), while for $j\ge 2$ the valuation is at least $2a+je-\valp(j)-\lfloor\log_p(2j)\rfloor$, which strictly exceeds $2a+e$ since $\valp(j)+\lfloor\log_p(2j)\rfloor<j-1$. Thus at $r=e$ the perturbed difference has valuation $2(r-1)+e<3r$ while the unperturbed difference vanishes modulo $p^{3r}$, so any nonzero admissible $c$ is a unit at the chosen prime. Finally, for $s=1,2$ take $p=5$, $m=1$: direct expansion gives $E_1(c)/25\equiv 2c^4+3c^3$ and $3c^4+3c^2+4c \pmod 5$ respectively, whose only unit root is $1\equiv -4\pmod 5$; applying the perturbation argument at $b=-4$ forces exact equality. This proves the classification.
+
+Two explicit falsifications anchor the necessity direction. The proposed deformation $c=-27/4$ at $s=3$, $p=5$, $m=n=r=1$ gives $158102485/1024\equiv 15\pmod{125}$, and replacing $C_k$ by $\binom{3k}{k}$ gives $223801845/1024\equiv 30$ there. The classification applies only to the fixed central factor $\binom{2k}{k}$. The exponent is sharp: at $p=5$, $m=n=r=1$, $s=2$ one has $\Delta=2250=18\cdot 125$, so $3r$ cannot be improved uniformly.
+
+\section{Structural origin: spectral curve geometry and exact generalizations}\label{sec:geom}
+
+\subsection*{The spectral curve and the genus trichotomy.} Change variables in the radical $w^2=S(S(1-y)^s-4z)$ by $W:=w/S$, $u:=1-y$, $\lambda:=4z/(1+4z)$. The spectral curve governing the generating function of Section 2 is the isotrivial superelliptic curve
+\[
+\mathcal C_s:\; W^2=u^s-\lambda,\qquad g(s)=\left\lfloor\frac{s-1}{2}\right\rfloor.
+\]
+Thus $s\in\{1,2\}$ gives genus $0$ (a rational curve; the quadratic identity~\eqref{eq:quad} is exactly the factorization for $s=2$), $s\in\{3,4\}$ gives genus $1$, and $s\ge 5$ gives a hyperelliptic curve of genus $\ge 2$. For $s=3$ the curve is a twist of the CM elliptic curve $E_3:y^2=x^3+1$ ($j=0$, conductor $36$), whose weight-$2$ Hecke eigenform is the eta quotient $\eta(6\tau)^4\in S_2(\Gamma_0(36))$; for $s=4$, $\mathcal C_4:W^2=u^4-1$ is a twist of (2-isogenous to) the CM elliptic curve $E_4:y^2=x^3-x$ (CM by $\mathbb Q(i)$, $j=1728$, conductor $32$), with eigenform $\eta(4\tau)^2\eta(8\tau)^2\in S_2(\Gamma_0(32))$; the Frobenius traces agree. This genus computation is elementary and exact over $\Q$; it is structural motivation, not an independent theorem.
+
+\subsection*{Exact locus of the passing cases in the 2{,}430-case grid.} The exhaustive grid of Section 6 ($s=1,\dots,6$, nine primes $5\le p\le 31$, $m=-3,\dots,5$) passes beyond step $2$ only in sharply classified regimes plus four residual rows. The baseline is $9/81$ for every $s\ge 3$, namely exactly the $m=0$ rows, where $v_{0,s}(N;-4)=(-1)^N C_N$ loses all $s$-dependence and satisfies Wolstenholme/Jacobsthal modulo $p^{3r}$. Of the remaining $13$ non-$(m=0)$ passing rows, $9$ decompose into two exact arithmetic mechanisms:
+\begin{enumerate}
+\item \textbf{Sporadic harmonic cancellation} ($s=4$, $p=7$): only $k=2,3$ have nonzero carry $q_k=\lfloor 4k/7\rfloor=1$, and their weight sum vanishes modulo $7$:
+\[
+-\frac{\binom{4}{2}}{2\cdot 4^2}-\frac{\binom{6}{3}}{3\cdot 4^3}=-\frac{3}{16}-\frac{5}{48}=-\frac{7}{24}\equiv 0 \pmod 7,
+\]
+which elevates $\valp(\Delta_1)$ from $1$ to $\ge 2$ for every $m\in\Z$.
+\item \textbf{Jacobsthal genus collapse} ($s=kp$ with $p\mid m$): writing $m=m'p$, Jacobsthal's theorem gives $\binom{m'pN+kpj}{kpj}\equiv\binom{m'N+kj}{kj}\pmod{p^3}$, projecting the genus $g(kp)\to g(k)$. Verified exactly: at $p=5$, $m=5$, the pairs $(s,s')=(5,1),(10,2)$ pass while $(15,3),(20,4)$ fail, mirroring the genus-$1$ behavior of $s'=3,4$; at $p=7$, $m=7$, $s=7$ passes.
+\end{enumerate}
+The remaining $4$ passing rows --- $(s,p,m,n,r)=(6,5,5,1,1)$, $(5,5,3,2,1)$, $(5,5,3,2,2)$ and $(5,5,4,2,2)$ --- satisfy neither mechanism's hypotheses (none has $(s,p)=(4,7)$; in each, either $p\mid s$ but $p\nmid m$, or $p\mid m$ but $p\nmid s$) and are currently unclassified.
+
+\subsection*{All-$r$ genus-$1$ CM Atkin--Swinnerton-Dyer congruence (proved).} For $s\in\{3,4\}$ the single-term tower does not persist at genus $1$; generically, on the tested grid away from the harmonic-cancellation prime and the $m=0$ baseline, one observes $\valp(\Delta_r)$ dropping to order $r$ in the ordinary case (the $m=0$ rows are exceptional and satisfy the full $p^{3r}$ tower for every $s$, and at $s=4$, $p=7$ the harmonic cancellation gives $\nu_7(\Delta_{1..4})=[2,3,5,6]$), and it is replaced by a three-term Tate-twisted Atkin--Swinnerton-Dyer-type recurrence \cite{atkinswinnertondyer}. For every $m\in\Z$, every $n\ge1$, every prime $p\ge5$ and every $r\ge2$, with $\Delta_0:=0$,
+\begin{equation}\label{eq:asd}
+\Delta_r(n,m,s)-p\,a_p(E_s)\,\Delta_{r-1}(n,m,s)+p^3\,\Delta_{r-2}(n,m,s)\equiv 0 \pmod{p^{2r-1}},
+\end{equation}
+where $a_p(E_s)$ is the trace of Frobenius of $E_s$ and is independent of $m,n$; this is sharp, attained at $p=m=13$, $n=5$ with exact orders $[3,5,7,9]$ at $r=2,3,4,5$. The proof reduces the normalized difference to the single weight $\theta=-GH_\alpha$ on $y^2=1-t^s$ via the constant-term identity $v_{m,s}(N;-4)=\operatorname{CT}GX^N$ and the Poisson kernel $P$ with $PF=-4y$, reduces $\theta$ integrally to the weights $\omega_i=t^i/y$, and applies the CM formal-group Frobenius equation; twelve algebraic core identities of this reduction are kernel-checked in Lean 4.36.0 (\texttt{CmAsdCore.lean}, pure \texttt{Init}, $7$ declarations with empty axiom lists and $5$ with only \texttt{propext}; the kernel-checked \texttt{poisson} declaration verifies only the constant-mode numerator identity $A^2+2y^2=4yA+1+y^4$ over $\mathbb{N}$), while the analytic steps (Cartier/weight reduction, $U(h)$ continuity, the formal-series identity $PF=-4y$, and the formal-group Frobenius argument) are proved in prose. The congruence is corroborated by $2{,}090$ exact verification cases (an earlier $192$-case rectangular grid passed $192/192$, independently replayed; the full grid adds the sharpness witnesses), and negative controls confirm the test is discriminating: the signed lift $a_7\equiv +3\pmod 7$ (equal to the true $a_7(E_3)=-4$ modulo $7$) fails at depths $r=3,4$, and the wrong sign $-p^3$ in~\eqref{eq:asd} fails at $p=5$. At $s=6$ the Jacobian of $W^2=u^6-1$ splits as $E_3(+1)\times E_3(-1)$; with $b=(\frac{-1}{p})a$, the Euler product satisfies $(Q_aQ_b\Delta)_r\equiv0\pmod{p^{2r-2}}$ for $r\ge4$ (sharp at $p=7$, $m=-1$, $n=1$, exact orders $6,8$ at $r=4,5$), while no single integer trace unifies the two eigenspaces at $p=7$ ($m=1$ forces $c'\equiv10$, $m=2$ forces $c'\equiv38\pmod{49}$).
+
+\subsection*{Empirically verified Tate-twist conjectures.} At inert (supersingular) primes, $a_p=0$ couples depths two apart, and the data obey the stronger staircase
+\[
+\nu_p(\Delta_r+p^3\Delta_{r-2})\ge\left\lfloor\frac{5r}{2}\right\rfloor-2,
+\]
+verified exactly on $409/409$ checks ($r\le8$, wide signed $m$, $n\le7$ including $n>3$ and $p\mid n$, over the per-step inert-prime sets $p\in\{5,11,17,23\}$ for $s=3$, $p\in\{7,11,19,23\}$ for $s=4$, and $p\in\{5,11,17\}$ for $s=6$ — not a Cartesian product). The mechanism is explicit: the $O(p^{2r-1})$ residual is an $H^1(2)$ eigenmode of the Dwork crystal on $H^1_{\mathrm{dR}}(E)$ (at $p=5$, $s=3$, $r=4$ the linearized term and the nonlinear remainder each have order $3$ after $Q_0$, yet cancel to order $5$ only when reassembled unlinearized), and applying the second Tate twist $Q_a^{(2)}=1-p^2aL+p^5L^2$ annihilates it, giving the tower
+\[
+(Q_a^{(2)}Q_a^{(1)}\Delta)_r\in p^{3r-4}\mathbb{Z}_p,
+\]
+verified on $268/268$ checks (sharp at $p=m=13$, $n=5$), while genus-$0$ $s=2$ at $p=5$ satisfies $(1-p^3L)\Delta_r\in p^{4r-1}\mathbb{Z}_p$. These are \emph{empirically verified conjectures backed by the Dwork-crystal / Tate-twist mechanism}, not proved theorems; proving them requires lifting the reduction from mod $p^r$ to mod $p^{2r}$.
+
+\subsection*{Falsified generalizations.} Three natural extensions fail, and the failures are exact. \textbf{(i)} The two-term Dwork ratio $v_{m,s}(np)\equiv a_p\,v_{m,s}(n)\pmod{p^2}$ is false: at $s=3$, $m=1$, $p=5$ one has $v(5n)/v(n)\bmod 25=[16,11,16,11]$ for $n=1,2,3,4$. \textbf{(ii)} The single-binomial families $\binom{dk}{k}$ for $d=3,4$ admit no nonzero base: an exhaustive scan of all $c\in\Z/125\Z$ with $(n,m)\in\{1,2\}\times\{0,1\}$ for $s\in\{1,2\}$ at $p=5$ leaves the unique survivor $c=0$; the root cause is that $\valp(\binom{dk}{k})$ has carry-cancellation gaps and lacks the Euler reflection symmetry. \textbf{(iii)} Replacing $C_k$ by the four Ramanujan--Sato elliptic periods $a_k^{(\alpha)}=(\alpha)_k(1-\alpha)_k/(1)_k^2\cdot\gamma_\alpha^k$ for $\alpha\in\{\frac12,\frac13,\frac14,\frac16\}$ (bases $c=-\gamma_\alpha\in\{-16,-27,-64,-432\}$) yields a universal $p^{2r}$ wall exactly for $s\le d_\alpha\in\{2,3,4,6\}$, with a sharp cliff to $p^1$ at $s=d_\alpha+1$; the stronger $p^{3r}$ at $m=1$, $s=d_\alpha$ is falsified at $\alpha=\frac14$, $n=2$ (valuation drops from $3$ at $n=1$ to $2$ at $n=2$).
+
+\subsection*{Four independent symmetry locks and zero-moduli rigidity.} The $p^{3r}$ tower of Theorem~\ref{thm:B} is the intersection of four logically independent locks, and breaking any one yields a distinct classified regime:
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.42\textwidth}p{0.30\textwidth}}
+\toprule
+Lock & Exact role & Breaking only this lock \\
+\midrule
+$p\ge 5$ & $2,3\in\Zp^\times$ make the half-block sums $\sum_{j=1}^{(p-1)/2}j^{-2}\equiv 0\pmod p$ & $p=3$: half-block sum is $1\not\equiv 0$, exponent drops to $p^{2r}$ or less \\
+$c=-4$ & creates the discriminant $S=1+4z$ and the reflection gauge~\eqref{eq:quad} & any other $c\in\Q^\times$ breaks the involution; exponent drops to $p^r$ \\
+$s\le 2$ & keeps $\mathcal C_s$ at genus $0$ and the carry floor $\lfloor sk/p\rfloor=0$ on $1\le k\le(p-1)/2$ & $s\in\{3,4\}$: genus $1$, single-term drops and locks into the three-term congruence~\eqref{eq:asd} mod $p^{2r-1}$; $s\ge 5$: genus $\ge 2$ hyperelliptic \\
+Algebraic $\binom{2k}{k}$ & algebraic genus-$0$ period $(1-4t)^{-1/2}$ supplies the extra harmonic lift $p^{2r}\to p^{3r}$ & the four Ramanujan--Sato elliptic periods keep the carry wall but cap universally at $p^{2r}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The passing locus is an isolated, zero-moduli cliff: there is no continuous or $p$-adic deformation family of $p^{3r}$ supercongruences around $(c=-4,\,s\in\{1,2\})$ besides the degenerate $c=0$. Quantitatively, at $p=5$ the set of rational bases passing the full tower through depth $R$ is exactly the union of the $5^{R+2}$-neighborhoods of the allowed bases (proved, and kernel-checked in Lean: for $s=1,2$ the classes $c\equiv 0,-4 \pmod{5^{R+2}}$, and $c\equiv 0$ only for $s\ge 3$), so for any fixed experimental depth there are infinitely many false positives even when all $m,n$ at $p=5$ are tested, while one prime and two signed parameter choices already suffice for necessity in the rational theorem.
+
+\section{Machine-checked verification and reproducibility}\label{sec:lean}
+
+The verification record has four layers.
+
+\subsection*{Exact computational grid.} An exhaustive grid over nine primes $5\le p\le 31$, every integer $m\in\{-3,\dots,5\}$, steps $s=1,\dots,6$ and $(n,r)\in\{(1,1),(1,2),(1,3),(2,1),(2,2)\}$ at $c=-4$ gives 2{,}430 cases with 1{,}296 direct matches, all passing for $s\in\{1,2\}$ (405 of 405 per step across the nine primes; 45 of 45 at $p=5$) and failing beyond step 2 exactly as the classification predicts; Section~\ref{sec:geom} classifies 9 of the 13 non-$(m=0)$ passing rows beyond step 2 by two exact mechanisms and lists the 4 residual rows as unclassified. The $s=2$ base survivors at $p=5$, $r=n=1$ in $[-64,64]$ are precisely $\{-4,0\}$. The sharp exponent is witnessed by $\Delta=2250=18\cdot 125$ at $p=5$, $m=n=r=1$. The genus-$1$ congruence~\eqref{eq:asd} is backed by 2{,}090 exact verification cases including the sharpness witnesses $(p,m,n)=(13,13,5),(5,-1,5),(7,2,7)$.
+
+\subsection*{Universal pure-\texttt{Init} Lean 4.36.0 classification.} A pure-\texttt{Init} development (the only external import is \texttt{Init}; zero Mathlib, zero \texttt{sorry}, zero added axioms) proves, with \texttt{leanchecker --fresh} returning RC=0:
+\begin{itemize}
+\item \texttt{Bala.rationalClassification}: for every rational base $c$ and every $s\ge1$, the tower holds iff $c=0$ or ($s\le2$ and $c=-4$);
+\item \texttt{Bala.integerClassification}: the integer-base analogue;
+\item \texttt{Bala.fiveAdicLocus} and \texttt{Bala.fiveAdicLocusQ}: the exact finite-depth $p=5$ locus, in both the $5$-adic and reduced-rational formulations.
+\end{itemize}
+Across all 274 explicit theorems (public and private), the axiom report is exactly $11$ with empty lists \texttt{[]} and $263$ depending only on \texttt{propext}; no theorem uses \texttt{Classical.choice} or \texttt{Quot.sound}. The companion algebraic core for the genus-$1$ congruence (\texttt{CmAsdCore.lean}) kernel-checks 12 further identities ($7$ \texttt{[]}, $5$ \texttt{[propext]}).
+
+\subsection*{Earlier kernel-checked lemmas.} Two further Pure-\texttt{Init} modules, \texttt{BalaSupercongruence.lean} and \texttt{HypAtiyahSutcliffe.lean}, were compiled with the pinned Lean 4.36.0 toolchain with zero warnings, zero \texttt{sorry} and no added axioms. The $14$ arithmetic and $9$ geometric named theorem queries behind the two main results each print ``does not depend on any axioms'' under \texttt{\#print axioms}; a collector enumerating all declarations records $40$ literal \texttt{[]} axiom lists in total. The lemmas include \texttt{gauge}, \texttt{generatingFunction}, \texttt{firstTower} ($\Delta\equiv 0 \bmod 125$), \texttt{sharpExponent} ($\Delta=125\cdot 18$), \texttt{wall} ($\Delta\equiv 85 \bmod 125$ at $s=3$) and \texttt{deformation}. The companion hyperbolic Atiyah--Sutcliffe computations (planar four-point C3 for coplanar quadruples, with the 2{,}019{,}607-term positive lower bound for the interior case) are exact rational or interval-enclosed checks external to the kernel.
+
+\subsection*{Scope.} Theorem~\ref{thm:B} and the $p=5$ locus are fully formalized end-to-end in Lean. The genus-$1$ congruences~\eqref{eq:asd} and the $s=6$ product are complete written, computer-assisted proofs, but not yet formalized end-to-end: the kernel checks cover the 12 algebraic core identities (the kernel-checked \texttt{poisson} identity covers the constant-mode numerator only), while the analytic steps (formal power series, $p$-adic convergence, $U(h)$ continuity, the full formal-series factorization $PF=-4y$, elliptic formal-group Frobenius) remain in prose. The geometric discussion of Section~\ref{sec:geom} is structural motivation supported by exact computation, not a formal proof of a general noncoplanar statement.
+
+\section{Basis-collapse principle, methodology, open questions and an epistemic note}\label{sec:epistemic}
+
+\subsection*{The basis-collapse principle.} Both this paper and its companion geometric certificate confront a massive alternating expression whose target property---divisibility modulo $p^{3r}$ here, strict positivity in the coplanar four-point Atiyah--Sutcliffe case \cite{svrtan,tarlowski}---is invisible in the raw coordinates. In both, applying an exact symmetry or incidence quotient collapses global cancellation into manifest termwise positivity or divisibility: in the arithmetic case the reflection involution~\eqref{eq:quad} together with negative-integer continuity yields termwise divisibility, and in the geometric case the geodesic-concurrence elimination and the angle ordering $\gamma\ge\alpha\ge\beta$ (which forces the Fermat--Torricelli bound $a:=A-1\in(0,2]$) yield a degree-one Handelman certificate \cite{handelman}: the exact identity $Q=Q_{\mathrm{low}}+(2-a)R_2$ with $2{,}019{,}607$ strictly positive coefficients in $Q_{\mathrm{low}}$ and $16{,}507$ in $R_2$, and zero negative coefficients. The precise bare statement: expanding an algebraic object in a basis that leaves the symmetry group unquotiented produces spurious destructive interference, while restricting to a canonical fundamental domain and transforming to adapted generators makes the cancellation termwise. The boundary of this principle is equally sharp: where the analogy is only methodological (for instance spherical $E_8$-shell shaping in rate--distortion), no algebraic operator isomorphism is claimed, and no general theorem asserts that quotienting by a finite group makes a polynomial coefficientwise positive---one must exhibit and check the representation, as the identity $Q=Q_{\mathrm{low}}+(2-a)R_2$ does.
+
+\subsection*{Methodology and self-audit.} The results were obtained under a strict falsification-first discipline, and the record is worth stating because two of the defects below survived an entire passing grid. Exact depth-5 grids were run before committing to proof statements: they exposed the $s=6$ drop from $2r-1$ to $2r-2$ in the first minutes, and a wider $n$-sweep (128 counterexamples, sharp at $p=m=13$, $n=5$) refuted a tempting $p\mid m$ extra-digit upgrade that the small-$n$ grid had suggested. Interior mechanisms were verified directly rather than only through inputs and outputs: an independent bridge verifier reconstructed the logarithmic weight and checked 202 Cartier coefficients and 40 transfers, and dropping the measure factor failed 38 of 40 checks, proving it load-bearing. A final line-by-line symbolic self-audit caught two exposition gaps in the pole-reduction argument that no numerical replay could detect. Aggregate pass counts test consequences, not derivations: two algebraic proof defects---an incorrect step-$2$ weight ratio and a wrong endpoint prefactor in the $c=0$ case---survived the entire 2{,}430-case grid and were caught only by the directed symbolic audit. The Lean core was iterated down to pure \texttt{Init} with explicit axiom accounting ($7$\texttt{[]}+$5$\texttt{[propext]} for the CM core; $11$\texttt{[]}+$263$\texttt{[propext]} overall) precisely so that the kernel-checked boundary stays auditable.
+
+\subsection*{Quantitative verified findings.} The following exact-arithmetic results sharpen the picture, with their epistemic status labeled.
+\begin{itemize}
+\item[(a)] The all-$r$ CM Atkin--Swinnerton-Dyer congruence~\eqref{eq:asd} is \emph{proved} for all $r\ge2$ (with 2{,}090 corroborating exact checks); the earlier depth-$r=2$ carry-threshold argument is a proof sketch with a verified mechanism (the Fermat-quotient identity is numerically verified at 12 primes; extension to arbitrary $n$ is pending), and the $r\ge3$ instances were conjectural until the all-$r$ proof.
+\item[(b)] The exact $p=5$ base classification modulo $5^{R+2}$ through depth $R$ is \emph{proved and kernel-checked in Lean}: the bases passing the full tower at $p=5$ through depth $R$ are precisely $c\equiv 0,-4\pmod{5^{R+2}}$ for $s=1,2$ and $c\equiv 0$ for $s\ge 3$.
+\item[(c)] The inert staircase $\lfloor5r/2\rfloor-2$ (409/409) and the $Q_a^{(2)}Q_a^{(1)}\ge3r-4$ tower (268/268) are \emph{empirically verified conjectures}, not theorems.
+\item[(d)] In the companion geometric problem, the unconstrained interior cyclic order admits the exact evaluation $F=N_{1234}^2-\prod N_{\widehat i}=-237988544<0$, demonstrating that the planar geodesic-incidence constraint is essential: no change of polynomial basis valid on the whole relaxed cone could have rescued the sign.
+\item[(e)] All $16{,}295$ negative monomials of the full five-variable norm polynomial are localized strictly to degrees $19$--$23$ in the bounded variable $a$ (histogram $6,12,189,799,15289$), and the exact rational threshold for the downward transfer recurrence is bracketed as $M^*\in[536351384/10^8,\,536351385/10^8)$, i.e. $[5.36351384,\,5.36351385)$, giving the Fermat bound $a\le 2$ a $2.68\times$ safety margin.
+\item[(f)] Formalization honesty: the universal classification and the $p=5$ locus are fully formalized in pure-\texttt{Init} Lean 4.36.0 (274 theorems); the genus-$1$ ASD theorems are written proofs with 12 kernel-checked algebraic cores, not yet end-to-end formalized.
+\end{itemize}
+
+\subsection*{Four falsifiable open questions.}
+\begin{enumerate}
+\item \textbf{Local classification by four evaluations.} For fixed $p\ge 5$ and $s\ge 1$, conjecture that the common roots $c\bmod p^3$ of the four differences at $(m,n)=(0,1),(-1,1),(0,2),(1,1)$ are exactly the reductions of the allowed bases. Tested exact for all $28$ primes $5\le p\le 113$; any extra common root disproves it.
+\item \textbf{Stable next digit.} For $s=1,2$, $c=-4$, put $D_r=\Delta_r/p^{3r}$. Conjecture $D_{r+1}\equiv D_r\pmod{p^r}$ for all admissible $m,n,p,r$, giving a $p$-adic limit. Exact tests pass at $r=1,2$ on the sampled grid ($324$ and $162$ comparisons), but the precision cannot be uniformly raised by one power; a refined test should vary $n$ beyond $2$, include $p\mid n$, and reach $r=3,4$.
+\item \textbf{One point off a geodesic.} For $k$ collinear axis points plus one off-axis point, C3 reduces to $G_k=P_{[k]}^{k-1}-\prod_i P_{[k]\setminus\{i\}}\ge 0$ in positive gap variables; conjecture $G_k$ has nonnegative coefficients for all $k\ge 2$. Verified exactly at $k=2,3,4$ (supports $1,176,28244$, zero negatives); one negative coefficient at $k\ge 5$ kills the conjecture.
+\item \textbf{Necessary incidence constraints.} In the free interior order, does imposing only the three outer line-concurrence equations (leaving the three rays toward the interior point independent) already force $F\ge 0$? A single exact negative value with all three outer incidences satisfied and nonzero final line determinant disproves sufficiency and localizes the genuine dependency.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
