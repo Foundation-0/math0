@@ -1,0 +1,460 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-Profile Catalytic Strassen Positivstellensatz Converse and Constructive Rational Farkas Duality"
+  description: >-
+    A pure-Init Lean 4.36.0 formalisation (zero external dependencies, zero Mathlib) establishing
+    exact finite-profile, finite-move-cone, and fixed finite-power catalytic Strassen
+    Positivstellensatz converses together with constructive rational Farkas duality, concrete
+    matrix-multiplication and Boolean Kronecker-additivity benchmarks, and five sharpness
+    obstructions. Every public theorem in Challenge.lean is stated solely over Lean's core Init
+    types (Nat, Int, Rat, Fin, Bool) with zero custom-number trust gap; an internal constructive
+    core over unreduced rationals RatQ (four proof modules, 260 authored theorems / 1,016 kernel
+    declarations) proves all results using strictly [propext, Quot.sound] with zero
+    Classical.choice, and a verified ordered-field isomorphism bridges RatQ to standard Init Rat
+    (where Lean's core Rat operations introduce Classical.choice on 19 of the 20 exported
+    theorems). The formalisation covers four coupled components: (1) general rational spectral
+    soundness for catalytic, single-power, and asymptotically amortised domination on arbitrary
+    preordered semirings; (2) certified Fourier-Motzkin elimination over Q giving the strong
+    Farkas dichotomy, nonnegative conic duality, and denominator-cleared natural-cone duality;
+    (3) complete rational spectral classifications and Positivstellensatz converses on
+    Z2Semiring (N[Z/2Z]), TensorProfile (N^4), arbitrary finite catalytic move cones on
+    TensorProfile, and arbitrary fixed finite Kronecker powers r : Nat; and (4) kernel-verified
+    rank-7 (Strassen) and rank-8 (naive) 2 x 2 matrix-multiplication decompositions with strict
+    power separation 7^k < 8^k, exact Boolean rectangle-partition sum-rank additivity under
+    block-diagonal Kronecker products I_N (x) B instantiated at derange3 = J_3 - I_3, a sharp
+    two-move Pareto boundary characterisation, and five counterexamples showing failure whenever
+    the catalyst, catalyst positivity, nonnegativity, submultiplicativity, or rational scaling
+    hypothesis is dropped. Scope boundary: every converse is strictly for finite-dimensional
+    profiles, finite rational move cones, and fixed finite powers; Strassen's infinite-dimensional
+    real-valued asymptotic spectrum theorem for general abstract tensor semirings is not proved.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.AC"
+    - "math.CO"
+    - "math.OC"
+    - "cs.CC"
+  msc2020:
+    - "15A39"
+    - "15A69"
+    - "16Y60"
+    - "68Q17"
+    - "90C05"
+    - "68V20"
+
+sources:
+  - title: "The asymptotic spectrum of tensors"
+    authors:
+      - "Volker Strassen"
+    id: "https://doi.org/10.1515/crll.1988.384.102"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik (Crelle's Journal) 384 (1988), 102-152"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the asymptotic spectrum of a preordered commutative semiring and Strassen's
+      asymptotic Positivstellensatz over the reals. This formalisation adapts the soundness
+      direction for general preordered semirings to rational spectral points and proves exact
+      constructive converses strictly for finite-dimensional profiles (N[Z/2Z], N^4), finite
+      catalytic move cones, and fixed finite Kronecker powers; the infinite-dimensional real
+      asymptotic spectrum theorem for arbitrary abstract tensor semirings is not formalised.
+  - title: "Theorie der einfachen Ungleichungen"
+    authors:
+      - "Gyula Farkas"
+    id: "https://doi.org/10.1515/crll.1902.124.1"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik (Crelle's Journal) 124 (1902), 1-27"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Classical Farkas lemma for linear inequalities. Proved constructively here over Q via
+      certified rational Fourier-Motzkin elimination (zero Classical.choice in the internal proof
+      core), yielding strong primal-dual dichotomy, nonnegative conic duality, and
+      denominator-cleared natural-cone duality.
+  - title: "Gaussian elimination is not optimal"
+    authors:
+      - "Volker Strassen"
+    id: "https://doi.org/10.1007/BF02165411"
+    type: "paper"
+    location: "Numerische Mathematik 13 (1969), 354-356"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical rank-7 bilinear factorisation for 2 x 2 matrix multiplication. Formalised here as
+      a kernel-checked 64-entry integer tensor certificate MatMul22RankCert 7 together with the
+      universal evaluation identity c.eval a b k = mm222Eval a b k and strict power separation
+      7^k < 8^k against the rank-8 naive factorisation.
+  - title: "Lectures on Polytopes"
+    authors:
+      - "Günter M. Ziegler"
+    id: "https://doi.org/10.1007/978-1-4613-8431-1"
+    type: "book"
+    location: "Graduate Texts in Mathematics 152, Springer (1995), Chapter 1 (Fourier-Motzkin Elimination and Farkas Lemma)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Standard reference for Fourier-Motzkin elimination and its algorithmic proof of Farkas's
+      lemma over ordered fields.
+  - title: "Algebraic complexity, asymptotic spectra and entanglement polytopes"
+    authors:
+      - "Jeroen Zuiddam"
+    id: "arXiv:1807.00165"
+    type: "thesis"
+    location: "Ph.D. thesis, University of Amsterdam (2018), Chapter 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Modern exposition of Strassen's theory of asymptotic spectra, preordered semirings,
+      catalytic preorders, and tensor rank applications.
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/math0/commit/f4331b22e0d04e86fdf0863d43276fcff5f7b0ec"
+    relationship: "builds-on"
+    note: >-
+      Direct ancestor commit on Foundation-0/math0 (PR #106) containing the original four-module
+      Lean 4 development over RatQ, exact Python verifier, ISO C11 verifier, and certificate.json.
+      This submission branch preserves the complete git commit history back to that ancestor while
+      migrating every module to Lean 4.36.0's module system with autoImplicit = false, exposing a
+      pure-Init Challenge.lean review surface over standard Rat/Nat/Int with a verified RatQ <-> Rat
+      bridge (eliminating any custom-number trust gap), tightening unused semiring hypotheses on
+      the three soundness theorems, and adding the exact universal two-move Pareto boundary theorem.
+
+status:
+  scope: >-
+    comparator.json audits all 20 theorems exported in Challenge.lean against Solution.lean
+    (pure Lean 4.36.0 Init, zero external dependencies, zero sorry in Solution and all internal
+    modules, zero native_decide, zero set_option). Across the four internal constructive core
+    modules (RatQ, FarkasStrong, StrassenConverse, SumOrGapStrassenBraid; 260 authored theorems
+    and 1,016 kernel declarations), every declaration depends strictly on a subset of
+    [propext, Quot.sound] with literally zero Classical.choice (enforced by scripts/check.sh).
+    At the public Challenge/Solution interface, StrassenConverse.concrete_semirings_valid uses
+    [propext, Quot.sound], while the other 19 theorems use [propext, Classical.choice, Quot.sound]
+    solely because standard Lean 4 Init Rat arithmetic and comparisons invoke Classical.choice
+    internally in Init.Data.Rat. Every converse theorem is strictly scoped to finite-dimensional
+    profiles (Z2Semiring = N[Z/2Z], TensorProfile = N^4), finite rational move cones, and
+    arbitrary fixed finite Kronecker powers r : Nat. What is NOT formalised: Strassen's general
+    infinite-dimensional real-valued asymptotic spectrum theorem (which requires Zorn's lemma or
+    Hahn-Banach separation over R), tensor rank lower bounds for general n x n matrix
+    multiplication or the asymptotic matrix-multiplication exponent omega, and submultiplicative
+    Kronecker collapse for arbitrary non-block-diagonal Boolean matrices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "StrassenConverse.concrete_semirings_valid"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.catalytic_obstruction_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.single_power_catalyst_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.asymptotic_amortization_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.farkas_strong_dichotomy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.farkas_iff_not_dual"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.conic_farkas_duality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.nat_cone_farkas_duality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.z2_spectral_classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.z2_catalytic_positivstellensatz_converse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.tensor_spectral_classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.tensor_positivstellensatz_converse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.catalytic_cone_positivstellensatz"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.finite_power_catalytic_positivstellensatz"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.mm222_rank_certificates_and_powers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.boolean_kron_id_rank_additive_and_derange3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.two_move_pareto_boundary"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.z2_parity_and_zero_catalyst_obstructions"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.signed_and_nonsubmult_obstructions"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StrassenConverse.farkas_scaling_necessity_and_boundary_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Automated Lean 4.36.0 pure-Init formalisation, certified Fourier-Motzkin proof construction,
+        RatQ-to-Init-Rat bridge engineering, sharpness witness verification, and kernel/axiom
+        auditing conducted under the direction of the human author.
+  notes: >-
+    Automated tools assisted with Lean 4.36.0 module refactoring, bridge proofs between RatQ and
+    standard Init Rat, sharpness audits, and independent Python/C11 cross-verification. Ahraz
+    Arifuddin directed the work, verified all theorem statements and scope boundaries, and assumes
+    sole human authorship and maintenance responsibility.
+
+fidelity:
+  divergences: >-
+    (1) Finite-profile and finite-move-cone scope vs. Strassen's general real asymptotic spectrum:
+    Strassen (1988) characterises the asymptotic preorder of an arbitrary preordered commutative
+    semiring via real-valued spectral points constructed non-constructively. Here, spectral points
+    are rational-valued (RatSpectralPoint) and the exact converses are proved for finite-dimensional
+    coordinate profiles (Z2Semiring = N[Z/2Z], TensorProfile = N^4), arbitrary finite rational move
+    cones on TensorProfile (catalytic_cone_positivstellensatz), and their fixed finite Kronecker
+    powers r : Nat (finite_power_catalytic_positivstellensatz, which applies the move-cone converse
+    to the lifted power family (u_k)^r <= (v_k)^r).
+    (2) Public Init Rat interface vs. internal constructive RatQ core: Challenge.lean exposes only
+    standard Lean 4 Init types (Nat, Int, Rat, Fin, Bool) so reviewers audit zero custom numeric
+    types. Internally, all 260 theorems in RatQ, FarkasStrong, StrassenConverse, and
+    SumOrGapStrassenBraid are proved over unreduced rationals RatQ with zero Classical.choice
+    (axioms strictly within [propext, Quot.sound]). StrassenPositivstellensatz/Bridge.lean proves
+    an exact ordered-field isomorphism between RatQ and Init Rat; Lean 4's Init.Data.Rat operations
+    introduce Classical.choice into the 19 exported theorems that mention Rat.
+    (3) Minimal soundness hypotheses: catalytic_obstruction_sound, single_power_catalyst_sound, and
+    asymptotic_amortization_sound take only PreorderedSemiringOps and RatSpectralPoint without
+    requiring an unused IsPreorderedCommSemiring witness (since RatSpectralPoint already packages
+    map_zero, map_one, map_add, map_mul, nonneg, and monotone); IsPreorderedCommSemiring is proved
+    separately for both concrete semirings in concrete_semirings_valid.
+    (4) TensorProfile as an abstract 4-tuple of natural numbers: TensorProfile models three
+    flattening-rank coordinates and one bilinear rank bound as N^4 with coordinatewise operations.
+    Connection to concrete 2 x 2 matrix multiplication is witnessed via the kernel-checked 64-entry
+    integer tensor decompositions MatMul22RankCert 7 and MatMul22RankCert 8 in
+    mm222_rank_certificates_and_powers rather than constructing the full ambient category of
+    trilinear tensors over an arbitrary field.
+    (5) Boolean sum-rank additivity: boolean_kron_id_rank_additive_and_derange3 formalises exact
+    disjoint Boolean rectangle partitions (IsRectPartition, HasSumRankLe) under block-diagonal
+    Kronecker products I_N (x) B, contrasting strictly linear scaling on I_N (x) (J_3 - I_3) with
+    exponential 7^k vs 8^k separation on mm222.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on Lean v4.36.0 with zero external dependencies via scripts/check.sh (lake build,
+    source hygiene, Challenge/Solution/comparator/formalization.yaml parity, exact kernel Expr and
+    levelParams equivalence across all 20 exported theorems and transitive local dependencies,
+    axiom audit verifying zero Classical.choice across all 1,016 declarations in the 4 internal
+    constructive core modules and exact axiom sets on all 20 exported theorems, lake env
+    leanchecker --fresh Solution, 3-mode exact-rational Python verification with 24/24 semantic
+    mutants killed, and ISO C11 -O3 plus ASan/UBSan byte-identical parity against certificate.json),
+    together with Palomar's full preflight pipeline. No independent external human peer review has
+    taken place yet.
+
+alignment:
+  namespace: "StrassenConverse"
+  statements:
+    - source: "Both concrete semirings Z2Semiring (N[Z/2Z]) and TensorProfile (N^4) satisfy all preordered commutative semiring axioms."
+      lean: "StrassenConverse.concrete_semirings_valid"
+      module: "Solution"
+      status: "proved"
+    - source: "Catalytic obstruction soundness: x * z <= y * z with phi(z) > 0 implies phi(x) <= phi(y) for every rational spectral point."
+      lean: "StrassenConverse.catalytic_obstruction_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Single-power catalytic soundness: x^n * z <= y^n * z (n >= 1) with phi(z) > 0 implies phi(x) <= phi(y)."
+      lean: "StrassenConverse.single_power_catalyst_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Asymptotic amortised soundness: x^n * z <= y^n * w for all n >= 1 with phi(z) > 0 implies phi(x) <= phi(y) via rational Bernoulli-Archimedean elimination."
+      lean: "StrassenConverse.asymptotic_amortization_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Constructive rational Farkas strong dichotomy: for any A in Q^{m x n} and b in Q^m, either A w <= b is feasible or a dual certificate exists, and never both."
+      lean: "StrassenConverse.farkas_strong_dichotomy"
+      module: "Solution"
+      status: "proved"
+    - source: "Farkas primal-dual equivalence: FarkasPrimal A b <-> not FarkasDual A b over Q."
+      lean: "StrassenConverse.farkas_iff_not_dual"
+      module: "Solution"
+      status: "proved"
+    - source: "Nonnegative conic Farkas duality over Q: ConicCertificate M c <-> not ConicSeparator M c, with constructive disjunction."
+      lean: "StrassenConverse.conic_farkas_duality"
+      module: "Solution"
+      status: "proved"
+    - source: "Denominator-cleared natural-cone Farkas duality: NatCatalyticCert u v x y <-> not NatConeSeparator u v x y, with constructive disjunction."
+      lean: "StrassenConverse.nat_cone_farkas_duality"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact rational spectral classification on N[Z/2Z]: the augmentation map (a, b) |-> a + b is the unique rational spectral point."
+      lean: "StrassenConverse.z2_spectral_classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact catalytic Positivstellensatz converse on N[Z/2Z]: spectral domination <-> one-step catalytic domination with (1, 1) <-> all-powers catalytic domination."
+      lean: "StrassenConverse.z2_catalytic_positivstellensatz_converse"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact rational spectral classification on TensorProfile (N^4): the rational spectral points are precisely the four coordinate projections."
+      lean: "StrassenConverse.tensor_spectral_classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact Positivstellensatz converse on TensorProfile: spectral domination <-> coordinatewise order <-> amortised power domination with spectrally positive catalyst."
+      lean: "StrassenConverse.tensor_positivstellensatz_converse"
+      module: "Solution"
+      status: "proved"
+    - source: "Finite-move-cone catalytic Positivstellensatz converse on TensorProfile: universal spectral cone domination <-> CatalyticConeDom, with exact separator dichotomy."
+      lean: "StrassenConverse.catalytic_cone_positivstellensatz"
+      module: "Solution"
+      status: "proved"
+    - source: "Fixed finite-power catalytic Positivstellensatz converse at arbitrary Kronecker power r : Nat over a finite move family on TensorProfile."
+      lean: "StrassenConverse.finite_power_catalytic_positivstellensatz"
+      module: "Solution"
+      status: "proved"
+    - source: "Kernel-checked rank-7 (Strassen) and rank-8 (naive) 2 x 2 matrix-multiplication certificates, universal evaluation identity, spectral bound <= 7, and strict power gap 7^k < 8^k."
+      lean: "StrassenConverse.mm222_rank_certificates_and_powers"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact Boolean Kronecker weight and rectangle-partition sum-rank additivity for I_N (x) B, instantiated at derange3 = J_3 - I_3 with exact rank 3N and spectral linearity."
+      lean: "StrassenConverse.boolean_kron_id_rank_additive_and_derange3"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharp two-move Pareto boundary on TensorProfile: CatalyticConeDom move2U move2V <0,0,1,1> <a,b,0,0> <-> 19 <= a and 19 <= b, with feasible and separator witnesses."
+      lean: "StrassenConverse.two_move_pareto_boundary"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharpness obstructions 1 and 2: catalyst necessity on N[Z/2Z] (odd powers fail without (1, 1)) and spectral positivity necessity (zero-rank catalyst collapses naive to Strassen)."
+      lean: "StrassenConverse.z2_parity_and_zero_catalyst_obstructions"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharpness obstructions 3 and 4: signed character breaks nonnegativity, monotonicity, and squaring; non-submultiplicative average functional flips ranking at power k = 4."
+      lean: "StrassenConverse.signed_and_nonsubmult_obstructions"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharpness obstruction 5: unit scaling D = 1 impossible under move1 while D = 2 catalytic domination holds, paired with a tight boundary separator refuting CatalyticConeDom."
+      lean: "StrassenConverse.farkas_scaling_necessity_and_boundary_obstruction"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 (v4.36.0); Volker Strassen (asymptotic spectrum of tensors and rank-7 matrix
+  multiplication); Gyula Farkas (linear inequality duality); Günter M. Ziegler (Lectures on
+  Polytopes); and Jeroen Zuiddam (asymptotic spectra and algebraic complexity).

@@ -1,15 +1,20 @@
 /-
-SPDX-License-Identifier: MIT
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
 
 Concrete exact `mm222` bilinear rank-7 Strassen vs rank-8 naive certificates, power
 amplification (`7^k < 8^k` with `343 < 512`, `2401 < 4096`, `16807 < 32768`), exact
-`SumOrGap` Boolean Kronecker additivity (`I_N ⊗ B`) embedded into `TensorProfile`, and
-five formal sharpness / obstruction counterexamples.
+Boolean Kronecker rectangle-partition additivity (`I_N ⊗ B`) embedded into `TensorProfile`,
+a two-move Pareto boundary characterisation, and five formal sharpness / obstruction
+counterexamples.
 
 Zero `Classical.choice`, zero `sorry`, pure Lean 4 `Init`.
 -/
+module
 
-import StrassenPositivstellensatz.StrassenConverse
+public import StrassenPositivstellensatz.StrassenConverse
+
+@[expose] public section
 
 namespace StrassenPositivstellensatz
 
@@ -552,7 +557,7 @@ theorem rank_sum_id_kron_upper {m n N r : Nat} (B : BoolMat m n)
     have hne : px.val ≠ py.val := fun hv => hxy (Fin.ext hv)
     simp only [kronBool, idBoolMat, px, py, natEqb_false_of_ne hne, Bool.false_and, b2n]
 
-/-- Constructive block-activity indicator matching `SumOrGap.lean`. -/
+/-- Constructive block-activity indicator for rectangle partitions of `I_N ⊗ B`. -/
 private def hasTrue {n : Nat} (f : Fin n → Bool) : Bool :=
   decide (0 < sumNat n (fun i => b2n (f i)))
 
@@ -1012,4 +1017,80 @@ theorem farkas_scaling_necessity_and_boundary_obstruction :
   have hrk : 1 + (0 + q ⟨0, by decide⟩ * 5) ≤ 0 + (0 + q ⟨0, by decide⟩ * 7) := hle.2.2.2
   omega
 
+/-- Two-move catalytic cone combining the `mm222` profile `⟨4, 4, 4, 7⟩ ⪯ ⟨7, 7, 7, 5⟩`
+with the `derange3` profile `⟨3, 3, 6, 3⟩ ⪯ ⟨5, 5, 4, 4⟩`. -/
+def move2U : Fin 2 → TensorProfile
+  | ⟨0, _⟩ => mm222Profile
+  | ⟨1, _⟩ => ⟨3, 3, 6, 3⟩
+
+def move2V : Fin 2 → TensorProfile
+  | ⟨0, _⟩ => ⟨7, 7, 7, 5⟩
+  | ⟨1, _⟩ => ⟨5, 5, 4, 4⟩
+
+def paretoWeights0 : Fin 4 → RatQ
+  | ⟨0, _⟩ => RatQ.ofNat 1
+  | ⟨1, _⟩ => RatQ.zero
+  | ⟨2, _⟩ => RatQ.ofNat 7
+  | ⟨3, _⟩ => RatQ.ofNat 12
+
+def paretoWeights1 : Fin 4 → RatQ
+  | ⟨0, _⟩ => RatQ.zero
+  | ⟨1, _⟩ => RatQ.ofNat 1
+  | ⟨2, _⟩ => RatQ.ofNat 7
+  | ⟨3, _⟩ => RatQ.ofNat 12
+
+/-- **Exact Two-Move Pareto Boundary Characterisation**:
+relative to `move2U ⪯ move2V`, target `⟨0, 0, 1, 1⟩` is catalytically cone-dominated by
+`⟨a, b, 0, 0⟩` IF AND ONLY IF `19 ≤ a ∧ 19 ≤ b`. In particular, `⟨19, 19, 0, 0⟩` is
+dominated via `(D = 1, q = [3, 5])`, while `⟨18, 18, 0, 0⟩` is strictly separated by
+the tight boundary measure `w = (0, 1, 7, 12)`. -/
+theorem two_move_pareto_boundary :
+    (∀ a b : Nat,
+      TensorProfile.CatalyticConeDom move2U move2V ⟨0, 0, 1, 1⟩ ⟨a, b, 0, 0⟩ ↔
+      19 ≤ a ∧ 19 ≤ b) ∧
+    TensorProfile.CatalyticConeDom move2U move2V ⟨0, 0, 1, 1⟩ ⟨19, 19, 0, 0⟩ ∧
+    TensorProfile.SpectralConeSeparator move2U move2V ⟨0, 0, 1, 1⟩ ⟨18, 18, 0, 0⟩ := by
+  have hiff : ∀ a b : Nat,
+      TensorProfile.CatalyticConeDom move2U move2V ⟨0, 0, 1, 1⟩ ⟨a, b, 0, 0⟩ ↔
+      19 ≤ a ∧ 19 ≤ b := by
+    intro a b
+    constructor
+    · intro hDom
+      have hAll := (TensorProfile.catalytic_cone_positivstellensatz move2U move2V
+        ⟨0, 0, 1, 1⟩ ⟨a, b, 0, 0⟩).mpr hDom
+      have ha : RatQ.le (TensorProfile.weightedSpectral paretoWeights0 ⟨0, 0, 1, 1⟩)
+                        (TensorProfile.weightedSpectral paretoWeights0 ⟨a, b, 0, 0⟩) :=
+        hAll paretoWeights0 (by decide) (by decide)
+      have hb : RatQ.le (TensorProfile.weightedSpectral paretoWeights1 ⟨0, 0, 1, 1⟩)
+                        (TensorProfile.weightedSpectral paretoWeights1 ⟨a, b, 0, 0⟩) :=
+        hAll paretoWeights1 (by decide) (by decide)
+      have ha_eq : RatQ.eqv (TensorProfile.weightedSpectral paretoWeights0 ⟨a, b, 0, 0⟩) (RatQ.ofNat a) := by
+        show ((((0 * 1 + 1 * (a : Int) * 1) * 1 + 0 * (b : Int) * 1) * 1 +
+              7 * (0 : Int) * 1) * 1 + 12 * (0 : Int) * 1) * 1 = (a : Int) * 1
+        omega
+      have ha19 : RatQ.eqv (TensorProfile.weightedSpectral paretoWeights0 ⟨0, 0, 1, 1⟩) (RatQ.ofNat 19) := by
+        decide
+      have ha_nat : 19 ≤ a :=
+        (RatQ.ofNat_le_ofNat 19 a).mp (RatQ.le_of_eqv_right ha_eq (RatQ.le_of_eqv_left ha19 ha))
+      have hb_eq : RatQ.eqv (TensorProfile.weightedSpectral paretoWeights1 ⟨a, b, 0, 0⟩) (RatQ.ofNat b) := by
+        show ((((0 * 1 + 0 * (a : Int) * 1) * 1 + 1 * (b : Int) * 1) * 1 +
+              7 * (0 : Int) * 1) * 1 + 12 * (0 : Int) * 1) * 1 = (b : Int) * 1
+        omega
+      have hb19 : RatQ.eqv (TensorProfile.weightedSpectral paretoWeights1 ⟨0, 0, 1, 1⟩) (RatQ.ofNat 19) := by
+        decide
+      have hb_nat : 19 ≤ b :=
+        (RatQ.ofNat_le_ofNat 19 b).mp (RatQ.le_of_eqv_right hb_eq (RatQ.le_of_eqv_left hb19 hb))
+      exact ⟨ha_nat, hb_nat⟩
+    · rintro ⟨ha, hb⟩
+      refine ⟨1, by decide, fun k => match k with | ⟨0, _⟩ => 3 | ⟨1, _⟩ => 5, ?_⟩
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · show 1 * 0 + (0 + 3 * 7 + 5 * 5) ≤ 1 * a + (0 + 3 * 4 + 5 * 3); omega
+      · show 1 * 0 + (0 + 3 * 7 + 5 * 5) ≤ 1 * b + (0 + 3 * 4 + 5 * 3); omega
+      · show 1 * 1 + (0 + 3 * 7 + 5 * 4) ≤ 1 * 0 + (0 + 3 * 4 + 5 * 6); omega
+      · show 1 * 1 + (0 + 3 * 5 + 5 * 4) ≤ 1 * 0 + (0 + 3 * 7 + 5 * 3); omega
+  refine ⟨hiff, (hiff 19 19).mpr ⟨Nat.le_refl 19, Nat.le_refl 19⟩, ?_⟩
+  exact ⟨paretoWeights1, by decide, by decide, by decide⟩
+
 end StrassenPositivstellensatz
+
+end

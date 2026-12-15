@@ -1,5 +1,5 @@
 /*
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Independent ISO C11 exact integer/rational verification oracle for the
  * finite-power catalytic Strassen Positivstellensatz converse, constructive

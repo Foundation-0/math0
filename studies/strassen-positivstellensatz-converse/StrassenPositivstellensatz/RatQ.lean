@@ -1,5 +1,6 @@
 /-
-SPDX-License-Identifier: MIT
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
 
 Exact unreduced rational arithmetic (`RatQ`, `num / den` with `den > 0`), finite-sum
 calculus, exact inner products, denominator clearing, and finite list extrema using
@@ -7,6 +8,9 @@ only the Lean 4 core library (`Init`; no Mathlib).
 
 Every case split is on a decidable proposition (`0` `Classical.choice`).
 -/
+module
+
+@[expose] public section
 
 namespace StrassenPositivstellensatz
 
@@ -904,15 +908,15 @@ theorem prodDen_pos : ∀ (n : Nat) (f : Fin n → RatQ), 0 < prodDen n f
   | n + 1, f => Nat.mul_pos (prodDen_pos n _) (f (Fin.last n)).den_pos
 
 /-- Constructive `Fin (n + 1)` snoc avoiding `Fin.lastCases_castSucc` (which pulls in `Classical.choice`). -/
-def finSnoc {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) (i : Fin (n + 1)) : α :=
+def finSnoc.{u} {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) (i : Fin (n + 1)) : α :=
   if h : i.val < n then init ⟨i.val, h⟩ else lastVal
 
-theorem finSnoc_last {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) :
+theorem finSnoc_last.{u} {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) :
     finSnoc init lastVal (Fin.last n) = lastVal := by
   unfold finSnoc
   exact dite_eq_right (Nat.lt_irrefl n)
 
-theorem finSnoc_castSucc {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) (j : Fin n) :
+theorem finSnoc_castSucc.{u} {n : Nat} {α : Sort u} (init : Fin n → α) (lastVal : α) (j : Fin n) :
     finSnoc init lastVal j.castSucc = init j := by
   unfold finSnoc
   exact dite_eq_left j.isLt
@@ -1030,3 +1034,5 @@ theorem minOf_le_mem {x z : RatQ} {xs : List RatQ} (hz : z ∈ xs) : le (minOf x
 end RatQ
 
 end StrassenPositivstellensatz
+
+end

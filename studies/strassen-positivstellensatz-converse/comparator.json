@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StrassenConverse.concrete_semirings_valid",
+    "StrassenConverse.catalytic_obstruction_sound",
+    "StrassenConverse.single_power_catalyst_sound",
+    "StrassenConverse.asymptotic_amortization_sound",
+    "StrassenConverse.farkas_strong_dichotomy",
+    "StrassenConverse.farkas_iff_not_dual",
+    "StrassenConverse.conic_farkas_duality",
+    "StrassenConverse.nat_cone_farkas_duality",
+    "StrassenConverse.z2_spectral_classification",
+    "StrassenConverse.z2_catalytic_positivstellensatz_converse",
+    "StrassenConverse.tensor_spectral_classification",
+    "StrassenConverse.tensor_positivstellensatz_converse",
+    "StrassenConverse.catalytic_cone_positivstellensatz",
+    "StrassenConverse.finite_power_catalytic_positivstellensatz",
+    "StrassenConverse.mm222_rank_certificates_and_powers",
+    "StrassenConverse.boolean_kron_id_rank_additive_and_derange3",
+    "StrassenConverse.two_move_pareto_boundary",
+    "StrassenConverse.z2_parity_and_zero_catalyst_obstructions",
+    "StrassenConverse.signed_and_nonsubmult_obstructions",
+    "StrassenConverse.farkas_scaling_necessity_and_boundary_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

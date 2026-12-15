@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: Apache-2.0
 
 Independent verification & semantic mutation test suite for the finite-power
 catalytic Strassen Positivstellensatz converse study.
@@ -83,58 +83,59 @@ def strip_lean_comments(text: str) -> str:
 
 
 def audit_lean_sources(study_dir: pathlib.Path) -> None:
-    lean_files = sorted(study_dir.joinpath("StrassenPositivstellensatz").glob("*.lean"))
-    lean_files.append(study_dir.joinpath("StrassenPositivstellensatz.lean"))
-    require(len(lean_files) == 5, f"expected 5 Lean library files, got {len(lean_files)}")
+    core_files = [
+        study_dir.joinpath("StrassenPositivstellensatz", name)
+        for name in (
+            "RatQ.lean",
+            "FarkasStrong.lean",
+            "StrassenConverse.lean",
+            "SumOrGapStrassenBraid.lean",
+        )
+    ]
+    lib_files = sorted(study_dir.joinpath("StrassenPositivstellensatz").glob("*.lean"))
+    proof_files = lib_files + [
+        study_dir.joinpath("StrassenPositivstellensatz.lean"),
+        study_dir.joinpath("Solution.lean"),
+    ]
+    challenge_file = study_dir.joinpath("Challenge.lean")
+    require(len(lib_files) == 6, f"expected 6 Lean submodule files, got {len(lib_files)}")
+    require(challenge_file.is_file(), "missing Challenge.lean")
 
-    banned = [
+    banned_all_proofs = [
         (r"\bsorry\b", "sorry"),
         (r"\badmit\b", "admit"),
-        (r"^\s*axiom\b", "axiom declaration"),
+        (r"^\s*(?:private |protected |public )?axiom\b", "axiom declaration"),
         (r"\bnative_decide\b", "native_decide"),
-        (r"\bClassical\.", "Classical.*"),
         (r"\bofReduceBool\b", "ofReduceBool"),
         (r"\btrustCompiler\b", "trustCompiler"),
         (r"\bimplemented_by\b", "implemented_by"),
         (r"\bextern\b", "extern"),
     ]
 
-    public_thms: List[str] = []
-    for lf in lean_files:
+    authored_thms: List[str] = []
+    for lf in proof_files:
+        require(lf.is_file(), f"missing Lean proof file {lf.name}")
         code = strip_lean_comments(lf.read_text(encoding="utf-8"))
-        for pat, label in banned:
+        for pat, label in banned_all_proofs:
             require(
                 re.search(pat, code, flags=re.M) is None,
                 f"banned Lean construct {label} in {lf.name}",
             )
-        if lf.parent.name == "StrassenPositivstellensatz":
-            ns_stack: List[str] = []
-            for line in code.splitlines():
-                s = line.strip()
-                m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
-                if m_ns:
-                    ns_stack.append(m_ns.group(1))
-                    continue
-                m_end = re.match(r"^end\s+([A-Za-z0-9_.]+)", s)
-                if m_end:
-                    if ns_stack and ns_stack[-1] == m_end.group(1):
-                        ns_stack.pop()
-                    continue
-                if s.startswith("private "):
-                    continue
-                m_t = re.match(r"^theorem\s+([A-Za-z0-9_.']+)", s)
-                if m_t:
-                    public_thms.append(".".join(ns_stack + [m_t.group(1)]))
+        if lf in core_files:
+            require(
+                re.search(r"\bClassical\.", code, flags=re.M) is None,
+                f"banned Classical.* reference in constructive core {lf.name}",
+            )
+        for line in code.splitlines():
+            s = line.strip()
+            m_t = re.match(r"^(?:private\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_.']+)", s)
+            if m_t:
+                authored_thms.append(f"{lf.name}:{m_t.group(1)}")
 
-    require(len(public_thms) >= 200, f"expected >=200 public Lean theorems, found {len(public_thms)}")
-    verify_file = study_dir.joinpath("VerifyAxioms.lean")
-    require(verify_file.is_file(), "missing VerifyAxioms.lean")
-    vtext = verify_file.read_text(encoding="utf-8")
-    for thm in public_thms:
-        require(
-            f"#print axioms {thm}" in vtext,
-            f"VerifyAxioms.lean missing #print axioms for {thm}",
-        )
+    require(
+        len(authored_thms) >= 250,
+        f"expected >=250 authored Lean theorems across proof files, found {len(authored_thms)}",
+    )
 
 
 # ============================================================================

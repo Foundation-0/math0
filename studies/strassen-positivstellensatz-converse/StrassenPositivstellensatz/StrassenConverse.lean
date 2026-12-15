@@ -1,9 +1,10 @@
 /-
-SPDX-License-Identifier: MIT
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
 
-Exact Strassen Positivstellensatz Converse on `TensorProfile`, `Z2Semiring`, and finite
-catalytic move cones, braiding `StrassenSpectrum` with constructive rational Farkas
-duality (`FarkasStrong`).
+Exact Strassen Positivstellensatz converse on `TensorProfile`, `Z2Semiring`, and finite
+catalytic move cones, combining preordered-semiring spectral theory with constructive
+rational Farkas duality (`FarkasStrong`).
 
 Honest scope: every converse theorem below is an exact theorem over finite-dimensional
 coordinate profiles (`TensorProfile = ℕ^4`), `Z2Semiring = ℕ[ℤ/2ℤ]`, and finite rational
@@ -12,14 +13,17 @@ spectrum theorem.
 
 Zero `Classical.choice`, zero `sorry`, pure Lean 4 `Init`.
 -/
+module
 
-import StrassenPositivstellensatz.FarkasStrong
+public import StrassenPositivstellensatz.FarkasStrong
+
+@[expose] public section
 
 namespace StrassenPositivstellensatz
 
 /-! ### Part 1: Preordered Commutative Semirings & Rational Spectral Points -/
 
-/-- A preordered commutative semiring (compatible with `StrassenSpectrum.lean`). -/
+/-- A preordered commutative semiring. -/
 structure PreorderedCommSemiring (α : Type) where
   zero : α
   one : α
@@ -428,7 +432,7 @@ end Z2Semiring
 
 /-! ### Part 3: `TensorProfile = ℕ^4` — Spectral Classification & Strassen Converse -/
 
-/-- Exact 4-coordinate tensor profile `(r1, r2, r3, rankBound)` (matching `StrassenSpectrum.lean`). -/
+/-- Exact 4-coordinate tensor profile `(r1, r2, r3, rankBound)`. -/
 structure TensorProfile where
   r1 : Nat
   r2 : Nat
@@ -765,7 +769,7 @@ theorem positivstellensatz_converse_amortized (x y : TensorProfile) :
   · rintro ⟨z, w, hz, hamort⟩ φ
     exact asymptotic_amortization_sound φ (hz φ) hamort
 
-/-! ### Part 4: The Braid — Catalytic Move-Cone Positivstellensatz (`StrassenSpectrum × FarkasStrong`) -/
+/-! ### Part 4: Catalytic Move-Cone Positivstellensatz -/
 
 /-- Exact finite sum of `TensorProfile` elements over `Fin m`. -/
 def sumProfile : (m : Nat) → (Fin m → TensorProfile) → TensorProfile
@@ -911,7 +915,7 @@ theorem catalytic_cone_positivstellensatz {m : Nat}
         (fun hSep => catalytic_cone_weak_duality hSep hDom)
 
 /-- **Finite-Power Catalytic Strassen Positivstellensatz Converse on `TensorProfile`**:
-at any fixed finite Kronecker power `r ≥ 1`, universal spectral-measure dominance on `r`-th
+at any fixed finite Kronecker power `r : Nat`, universal spectral-measure dominance on `r`-th
 powers relative to the `r`-th-power move cone `u_k^r ⪯ v_k^r` is equivalent to an exact
 denominator-cleared catalytic certificate `D·x^r + ∑ q_k·v_k^r ≤ D·y^r + ∑ q_k·u_k^r`. -/
 theorem finite_power_catalytic_positivstellensatz {m : Nat} (r : Nat)
@@ -927,3 +931,5 @@ theorem finite_power_catalytic_positivstellensatz {m : Nat} (r : Nat)
 end TensorProfile
 
 end StrassenPositivstellensatz
+
+end

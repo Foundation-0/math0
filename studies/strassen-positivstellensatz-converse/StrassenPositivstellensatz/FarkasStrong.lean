@@ -1,18 +1,22 @@
 /-
-SPDX-License-Identifier: MIT
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
 
 Constructive rational Farkas strong dichotomy (certified Fourier-Motzkin elimination over
 `RatQ`), conic nonnegative Farkas duality, denominator-cleared natural cone duality, and
-integer-list Farkas infeasibility (compatible with `CoreInit/Farkas.lean`).
+integer-list Farkas infeasibility.
 
 Zero `Classical.choice`, zero `sorry`, pure Lean 4 `Init`.
 -/
+module
 
-import StrassenPositivstellensatz.RatQ
+public import StrassenPositivstellensatz.RatQ
+
+@[expose] public section
 
 namespace StrassenPositivstellensatz
 
-/-! ### Part 1: Integer-list Farkas infeasibility (`CoreInit/Farkas` bridge) -/
+/-! ### Part 1: Integer-list Farkas infeasibility -/
 
 /-- Exact dot product of two integer lists (stops at shorter list). -/
 def listDot : List Int → List Int → Int
@@ -53,7 +57,7 @@ theorem listDot_add_right : ∀ (xs ys zs : List Int),
     rw [ih, Int.mul_add]
     omega
 
-/-- Integer-list Farkas soundness (`CoreInit/Farkas` compatible):
+/-- Integer-list Farkas soundness:
 if `y` and `r` are entrywise nonnegative integer lists, `listDot y r < 0` is impossible. -/
 theorem farkas_infeasible_list {y r : List Int} (hy : ListNonneg y) (hr : ListNonneg r)
     (hneg : listDot y r < 0) : False := by
@@ -1407,3 +1411,5 @@ theorem nat_cone_farkas_iff {m n : Nat}
         (fun hSep => nat_cone_weak_duality hSep hCert)
 
 end StrassenPositivstellensatz
+
+end

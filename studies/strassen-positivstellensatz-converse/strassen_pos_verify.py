@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: Apache-2.0
 
 Independent exact rational/integer Python verifier for the finite-power
 catalytic Strassen Positivstellensatz converse study.
