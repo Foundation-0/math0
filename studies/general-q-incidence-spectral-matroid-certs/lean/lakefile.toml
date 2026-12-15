@@ -1,6 +1,0 @@
-name = "GeneralQIncidenceMatroidCert"
-defaultTargets = ["GeneralQIncidenceMatroidCert"]
-moreLeanArgs = ["-DElab.async=false"]
-
-[[lean_lib]]
-name = "GeneralQIncidenceMatroidCert"

@@ -1,4 +1,0 @@
-{"counts":[0,1],"kind":"triangular_site","n":1,"probability_half":"1/2","sites":1}
-{"counts":[0,0,3,4,1],"kind":"triangular_site","n":2,"probability_half":"1/2","sites":4}
-{"counts":[0,0,0,8,42,84,76,36,9,1],"kind":"triangular_site","n":3,"probability_half":"1/2","sites":9}
-{"counts":[0,0,0,0,20,228,1158,3420,6435,8020,6850,4140,1800,560,120,16,1],"kind":"triangular_site","n":4,"probability_half":"1/2","sites":16}

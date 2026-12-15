@@ -1,0 +1,15 @@
+name = "q_incidence_matroid"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "QIncidenceMatroid"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "QIncidenceMatroid"

@@ -1,14 +1,12 @@
 # Lean / Lake
-lean/.lake/
-# LaTeX build products
-*.aux
-*.log
-*.out
-*.toc
-*.fdb_latexmk
-*.fls
-*.synctex.gz
-*.bbl
-*.blg
+.lake/
+*.olean
+*.ilean
+
 # Python
 __pycache__/
+*.pyc
+*.pyo
+
+# Scratch check directories
+.check.*/

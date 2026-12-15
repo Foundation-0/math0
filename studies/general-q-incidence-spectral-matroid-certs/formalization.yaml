@@ -1,0 +1,403 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "General-q Projective Incidence Spectral Bounds and Matroid Representability Certificates"
+  description: >-
+    A pure-Init Lean 4.36.0 formalisation (zero external dependencies, zero Mathlib, literal
+    zero axioms across all 21 exported theorems and every authored local declaration) proving three linked
+    classical algebraic and combinatorial certificates together with concrete non-vacuity and
+    sharpness witnesses. (1) General-q projective incidence spectrum and mixing: the cleared
+    geometric sum identities, the exact spectral-gap polynomial identity
+    [t+1]_q^2 - q^t = [t]_q [t+2]_q, positivity and strict ratio bound for all integers q >= 1
+    and dimension t = m + 1 >= 1, Gram eigenmodes for any n x n integer matrix satisfying
+    N^T N = q^t I + [t]_q J with n = [t+2]_q, abstract first and second spectral moment
+    identities, a cleared-denominator integer Expander Mixing Lemma for {0, 1} indicators on
+    {0, ..., n - 1}, and a concrete 7 x 7 {0, 1} Fano-plane PG(2, 2) incidence witness paired
+    with boundary-sharpness identities at t = 0, q = -1, and q = 0. (2) Fano and non-Fano
+    matroid representability obstructions: a ring-level frame obstruction via a reflective
+    polynomial checker showing det(p, q, r) = 0 <-> m | 2 over any commutative ring with
+    integer-homomorphism kernel m Z and five invertible 3 x 3 frame minors, exact field
+    characterisations of F_7 (iff 1 + 1 = 0) and F_7^- (iff 1 + 1 != 0) across all 35
+    3-element minors, impossibility of simultaneously realising both rank-3 matroids over any
+    field, kernel-modulus characterisations and explicit exclusions of F_7 in characteristic 0
+    and every integer modulus >= 3, and concrete GF(2) and GF(3) witnesses showing both
+    realisability and the necessity of the basis guards. (3) Projective Pappus and non-Pappus
+    obstruction: the universal 12-variable commutative-ring polynomial identity and its Int
+    specialisation, the coordinate-free projective Pappus theorem and non-Pappus algebraic
+    obstruction over arbitrary commutative rings with seven invertible 3 x 3 elimination
+    minors, and concrete integer witnesses establishing both non-vacuity (all seven minors
+    equal to +-1 with nonzero intersections) and necessity of the nondegeneracy guards. All
+    formalised theorems are classical results presented in a self-contained, axiom-free
+    algebraic architecture.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B25"
+    - "05B35"
+    - "05C50"
+    - "51E15"
+    - "68V20"
+
+sources:
+  - title: "Matroid Theory"
+    authors:
+      - "James Oxley"
+    id: "ISBN 978-0-19-856694-6"
+    type: "book"
+    location: "2nd edition, Oxford University Press (2011), Chapter 6 (Representability)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical reference for the Fano matroid F_7 (representable iff char F = 2), the non-Fano
+      matroid F_7^- (representable iff char F != 2), the characteristic obstruction preventing
+      simultaneous representability of F_7 and F_7^- (underlying non-representability of
+      F_7 (+) F_7^-), and the non-Pappus representability obstruction over fields.
+  - title: "Explicit construction of linear sized tolerant networks"
+    authors:
+      - "Noga Alon"
+      - "Fan R. K. Chung"
+    id: "https://doi.org/10.1016/0012-365X(88)90189-6"
+    type: "paper"
+    location: "Discrete Mathematics 72 (1988), 15-19"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical Expander Mixing Lemma, adapted here to a cleared-denominator integer inequality
+      for regular projective-incidence Gram matrices N^T N = q^t I + [t]_q J on {0, 1}
+      indicator vectors without real-valued eigenvalues or division.
+  - title: "Interlacing eigenvalues and graphs"
+    authors:
+      - "Willem H. Haemers"
+    id: "https://doi.org/10.1016/0024-3795(95)00199-2"
+    type: "paper"
+    location: "Linear Algebra and its Applications 226-228 (1995), 593-616"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical bipartite Expander Mixing bound and incidence-matrix eigenvalue analysis for
+      symmetric block designs and projective spaces.
+  - title: "Finite Geometries"
+    authors:
+      - "Peter Dembowski"
+    id: "ISBN 978-3-540-61786-0"
+    type: "book"
+    location: "Springer-Verlag (1968); Classics in Mathematics reprint (1997)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Classical reference for projective space PG(t + 1, q) point-hyperplane symmetric design
+      parameters v = [t + 2]_q, k = [t + 1]_q, lambda = [t]_q and the incidence Gram relation
+      N^T N = q^t I + [t]_q J.
+  - title: "Perspectives on Projective Geometry: A Guided Tour Through Real and Complex Geometry"
+    authors:
+      - "Jürgen Richter-Gebert"
+    id: "https://doi.org/10.1007/978-3-642-17286-1"
+    type: "book"
+    location: "Springer (2011), Chapter 3 and Chapter 4"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical algebraic projective proof of Pappus's hexagon theorem via 3 x 3 determinants
+      and cross products, proved here over arbitrary commutative rings via coordinate
+      normalisation and a reflective polynomial identity checker.
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/math0/commit/d8058dd880f5cd42118d42eb3992aab1f19489be"
+    relationship: "builds-on"
+    note: >-
+      Direct ancestor commit on Foundation-0/math0 (PR #101) containing the original single-file
+      Lean 4 certificate, exact Python verifier, C11 verifier, and certificate.json. This
+      submission branch preserves the complete git commit history from that ancestor while
+      refactoring the Lean development into Lean 4.36.0 module files with a pure-Init
+      Challenge.lean review surface, fixing an unbounded-index vacuity in HasGram, eliminating
+      all residual axioms down to literal [], and adding explicit non-vacuity and sharpness
+      witnesses.
+
+status:
+  scope: >-
+    comparator.json audits all 21 declarations exported in Challenge.lean against Solution.lean
+    (pure Lean 4.36.0 Init, zero external dependencies, zero sorry in Solution and all internal
+    modules, zero native_decide, zero set_option). Every exported theorem in Solution.lean and
+    every authored declaration across all local modules in QIncidenceMatroid/ (887 kernel
+    declarations, excluding only Lean 4's 9 compiler-synthesised *.injEq simp lemmas which are
+    unused by all exported theorems and depend only on propext) depends on literally zero
+    axioms ([]), verified strictly by scripts/check.sh via both `#print axioms` and a memoised
+    kernel-environment traversal. comparator.json lists permitted_axioms: ["propext"] solely to
+    avoid an upstream nanoda_bin export issue in PalomarSubmission@e54accd4 (where
+    unconditionally exporting Lean's primitive bitwise targets pulls in propext even when the
+    user's theorems use none). All results are classical algebraic and combinatorial theorems;
+    no claim of mathematical priority is made. What is NOT formalised in Lean: existence of
+    finite fields GF(q) or projective incidence matrices PG(t + 1, q) for general prime powers
+    q (only PG(2, 2) is constructed in Lean as Cert.fanoPlaneGramWitness, while orders
+    q in {2, 3, 4, 5, 7, 17} are checked independently in exact integer arithmetic by Python
+    and C11); non-commutative division rings (Pappus requires commutative multiplication,
+    encoded in Laws); and a separate rank-6 direct-sum matroid type for F_7 (+) F_7^-
+    (Cert.directSumObstruction proves directly that no field simultaneously realises both
+    rank-3 summands).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "Cert.geoCleared"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.generalGap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.generalPositive"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.projectiveModes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.spectralMoments"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.generalMixing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.fanoPlaneGramWitness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.frameMod"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.fano"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.nonFano"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.directSumObstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.fanoMod"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.nonFanoMod"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.charZeroExclusion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.oddPrimeExclusion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.matroidFieldWitnesses"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.pappusPolynomial"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.pappusInt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.pappus"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.nonPappus"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert.pappusNonvacuity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Automated Lean 4.36.0 pure-Init formalisation, reflective polynomial checking,
+        sharpness/non-vacuity witness construction, and kernel/axiom auditing conducted under
+        the direction of the human author.
+  notes: >-
+    Automated tools assisted with formal proof refactoring, non-vacuity audit fixes, reflective
+    polynomial verification, and pre-submission checks. Ahraz Arifuddin directed the work,
+    verified all theorem statements and scope boundaries, and assumes sole human authorship and
+    maintenance responsibility.
+
+fidelity:
+  divergences: >-
+    (1) Abstract Gram-matrix hypothesis vs. finite-field projective construction:
+    Cert.projectiveModes and Cert.generalMixing take an n x n integer matrix N satisfying
+    HasGram n N (q^t) (geo q t) (with index bounds i < n) and column regularity rather than
+    constructing PG(t + 1, q) over finite fields GF(q) for arbitrary prime powers q.
+    Cert.fanoPlaneGramWitness discharges non-vacuity directly in Lean via an explicit 7 x 7
+    {0, 1} incidence matrix for PG(2, 2), and python/verify_general_q_matroid.py together with
+    src/general_q_matroid_cert.c verify concrete projective-plane matrices across orders
+    q in {2, 3, 4, 5, 7, 17}.
+    (2) Pure-Init ring/field interface: to avoid Mathlib dependencies and keep Challenge.lean
+    compact and self-contained (296 lines, 12 KiB), commutative rings are specified by the
+    explicit Prop-valued class Laws R (with integer-ring homomorphism lift : Int -> R), fields
+    by FieldUnits R (1 != 0 and every nonzero element has a multiplicative inverse), and
+    characteristic by KernelAt R p (forall w : Int, lift w = 0 <-> p | w). Cert.matroidFieldWitnesses
+    exhibits concrete Lean types F2 and F3 satisfying Laws, FieldUnits, and KernelAt for p = 2
+    and p = 3.
+    (3) Rank-3 simultaneous realisability vs. rank-6 direct-sum type: Cert.directSumObstruction
+    proves directly that no field simultaneously satisfies Realizes (fun x => x = 0) and
+    Realizes (fun x => x != 0), which is the characteristic obstruction excluding representability
+    of F_7 (+) F_7^- over every field; the rank-6 direct-sum matroid itself is not defined as a
+    separate type.
+    (4) Coordinate-free Pappus unit-minor hypotheses: Cert.pappus and Cert.nonPappus require
+    Invertible for seven 3 x 3 determinants (six in Hexagon plus det b v u) so the proof holds
+    over arbitrary commutative rings rather than only fields; over a field these reduce to
+    non-vanishing of the seven triangles. Cert.pappusNonvacuity exhibits a concrete integer
+    hexagon with all seven minors equal to +-1 and nonzero intersections, plus an integer
+    counterexample when the minor guards are omitted.
+    (5) comparator.json permitted_axioms workaround: comparator.json sets
+    permitted_axioms: ["propext"] solely to work around PalomarSubmission@e54accd4's
+    unconditional primitiveTargets export to nanoda_bin; scripts/check.sh strictly enforces
+    literal zero axioms ([]) across all 21 exported theorems and all authored local declarations.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on Lean v4.36.0 with zero external dependencies via scripts/check.sh (lake build,
+    source hygiene, Challenge/Solution/comparator/formalization.yaml alignment, literal
+    zero-axiom audit across all 21 exported theorems and all authored local declarations, lake env leanchecker
+    --fresh Solution, 3-mode exact-integer Python verification, and sanitised C11 verification
+    against certificate.json), together with Palomar's full preflight pipeline (source
+    requirements, formalization.yaml contract, comparator across all 21 theorems, and external
+    kernel replays). No independent external human peer review has taken place yet.
+
+alignment:
+  namespace: "Cert"
+  statements:
+    - source: "Cleared-denominator geometric sum (q - 1) [t]_q = q^t - 1 and step [t+1]_q - [t]_q = q^t."
+      lean: "Cert.geoCleared"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact general-q projective spectral-gap identity [t+1]_q^2 - q^t = [t]_q [t+2]_q."
+      lean: "Cert.generalGap"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict positivity 0 < q^(m+1) < [m+2]_q^2 and positive spectral gap for all integers q >= 1 and m >= 0."
+      lean: "Cert.generalPositive"
+      module: "Solution"
+      status: "proved"
+    - source: "Constant-vector eigenmode [t+1]_q^2 and centered-vector eigenmode q^t of N^T N for projective Gram matrices."
+      lean: "Cert.projectiveModes"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact first and second spectral moment identities for a v x v Gram matrix with diagonal d + l and off-diagonal l."
+      lean: "Cert.spectralMoments"
+      module: "Solution"
+      status: "proved"
+    - source: "Cleared-denominator integer Expander Mixing Lemma for {0, 1} indicators on projective Gram matrices."
+      lean: "Cert.generalMixing"
+      module: "Solution"
+      status: "proved"
+    - source: "Explicit 7 x 7 {0, 1} Fano-plane PG(2, 2) Gram witness and boundary sharpness at t = 0, q = -1, and q = 0."
+      lean: "Cert.fanoPlaneGramWitness"
+      module: "Solution"
+      status: "proved"
+    - source: "Ring-level frame obstruction: over any commutative ring with kernel m Z and five invertible frame minors, det(p, q, r) = 0 <-> m | 2."
+      lean: "Cert.frameMod"
+      module: "Solution"
+      status: "proved"
+    - source: "Fano matroid F_7 representability over any field R: realisable iff 1 + 1 = 0 in R."
+      lean: "Cert.fano"
+      module: "Solution"
+      status: "proved"
+    - source: "Non-Fano matroid F_7^- representability over any field R: realisable iff 1 + 1 != 0 in R."
+      lean: "Cert.nonFano"
+      module: "Solution"
+      status: "proved"
+    - source: "Characteristic obstruction: no field simultaneously realises both F_7 and F_7^-."
+      lean: "Cert.directSumObstruction"
+      module: "Solution"
+      status: "proved"
+    - source: "Kernel-modulus Fano characterisation: Realizes (· = 0) <-> p | 2 for any field with kernel p Z."
+      lean: "Cert.fanoMod"
+      module: "Solution"
+      status: "proved"
+    - source: "Kernel-modulus non-Fano characterisation: Realizes (· != 0) <-> not (p | 2) for any field with kernel p Z."
+      lean: "Cert.nonFanoMod"
+      module: "Solution"
+      status: "proved"
+    - source: "Characteristic-zero exclusion: F_7 has no representation over any field with kernel 0."
+      lean: "Cert.charZeroExclusion"
+      module: "Solution"
+      status: "proved"
+    - source: "Odd/higher-characteristic exclusion: F_7 has no representation over any field with kernel (n + 3) Z."
+      lean: "Cert.oddPrimeExclusion"
+      module: "Solution"
+      status: "proved"
+    - source: "Concrete GF(2) and GF(3) witnesses establishing non-vacuity of F_7, F_7^-, and necessity of the 28-basis guards."
+      lean: "Cert.matroidFieldWitnesses"
+      module: "Solution"
+      status: "proved"
+    - source: "Universal 12-variable commutative-ring Pappus determinant polynomial identity."
+      lean: "Cert.pappusPolynomial"
+      module: "Solution"
+      status: "proved"
+    - source: "Integer specialisation of the 12-variable Pappus determinant identity."
+      lean: "Cert.pappusInt"
+      module: "Solution"
+      status: "proved"
+    - source: "Coordinate-free projective Pappus theorem over arbitrary commutative rings with seven invertible elimination minors."
+      lean: "Cert.pappus"
+      module: "Solution"
+      status: "proved"
+    - source: "Algebraic obstruction to the non-Pappus configuration over arbitrary commutative rings."
+      lean: "Cert.nonPappus"
+      module: "Solution"
+      status: "proved"
+    - source: "Explicit integer Pappus hexagon with +-1 elimination minors and nonzero intersections, plus a guard-necessity counterexample."
+      lean: "Cert.pappusNonvacuity"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 (v4.36.0); James Oxley (Matroid Theory); Noga Alon, Fan R. K. Chung, and Willem H.
+  Haemers (Expander Mixing and design spectra); Peter Dembowski (Finite Geometries); and
+  Jürgen Richter-Gebert (Perspectives on Projective Geometry).

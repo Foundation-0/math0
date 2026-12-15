@@ -1,6 +1,0 @@
-name = "ConjecturesAndHeritage"
-version = "0.1.0"
-defaultTargets = ["ConjecturesAndHeritage"]
-
-[[lean_lib]]
-name = "ConjecturesAndHeritage"

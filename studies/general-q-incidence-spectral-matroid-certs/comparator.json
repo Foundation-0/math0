@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Cert.geoCleared",
+    "Cert.generalGap",
+    "Cert.generalPositive",
+    "Cert.projectiveModes",
+    "Cert.spectralMoments",
+    "Cert.generalMixing",
+    "Cert.fanoPlaneGramWitness",
+    "Cert.frameMod",
+    "Cert.fano",
+    "Cert.nonFano",
+    "Cert.directSumObstruction",
+    "Cert.fanoMod",
+    "Cert.nonFanoMod",
+    "Cert.charZeroExclusion",
+    "Cert.oddPrimeExclusion",
+    "Cert.matroidFieldWitnesses",
+    "Cert.pappusPolynomial",
+    "Cert.pappusInt",
+    "Cert.pappus",
+    "Cert.nonPappus",
+    "Cert.pappusNonvacuity"
+  ],
+  "permitted_axioms": [
+    "propext"
+  ]
+}
