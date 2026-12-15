@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Foundation-0 / math0 contributors.
+Copyright (c) 2026 Ahraz Arifuddin.
 Released under Apache 2.0 license.
 
 Weierstrass–Eisenstein Exponential Identity, Closed Non-Recursive Master Formula,
@@ -9,7 +9,11 @@ All theorems in this file are proved strictly in Pure-`Init` Lean 4.36.0
 under default kernel limits (zero `Mathlib`, zero `sorry`, zero `native_decide`,
 zero `set_option maxRecDepth`, axioms strictly `[]` or `[propext]`).
 -/
-import AllRFussCatalan.ColumnsK1ToK8
+module
+
+public import AllRFussCatalan.ColumnsK1ToK8
+
+@[expose] public section
 
 namespace AllRFussCatalan
 namespace WeierstrassPadic
@@ -19,26 +23,23 @@ open Columns
 
 /-! ### 0. Elementary Helpers on `Nat`, `Int`, `RatQ`, and `QMod` -/
 
-private def qLit (n : Int) (d : Nat) (hd : 0 < d := by decide)
-    (hg : myGcd n.natAbs d = 1 := by decide) : RatQ := ⟨n, d, hd, hg⟩
-
-private theorem nat_two_mul_mod (m : Nat) : (2 * m) % 2 = 0 :=
+theorem nat_two_mul_mod (m : Nat) : (2 * m) % 2 = 0 :=
   Nat.mul_mod_right 2 m
 
-private theorem nat_two_mul_div (m : Nat) : (2 * m) / 2 = m :=
+theorem nat_two_mul_div (m : Nat) : (2 * m) / 2 = m :=
   Nat.mul_div_right m (by decide)
 
-private theorem nat_two_mul_add_one_mod (m : Nat) : (2 * m + 1) % 2 = 1 := by
+theorem nat_two_mul_add_one_mod (m : Nat) : (2 * m + 1) % 2 = 1 := by
   rw [Nat.add_mod, Nat.mul_mod_right]
 
-private theorem nat_two_mul_add_one_mod_ne (m : Nat) : (2 * m + 1) % 2 ≠ 0 := by
+theorem nat_two_mul_add_one_mod_ne (m : Nat) : (2 * m + 1) % 2 ≠ 0 := by
   rw [nat_two_mul_add_one_mod]; decide
 
-private theorem nat_two_mul_add_one_div (m : Nat) : (2 * m + 1) / 2 = m := by
+theorem nat_two_mul_add_one_div (m : Nat) : (2 * m + 1) / 2 = m := by
   have h1 : (2 * m + 1) / 2 = (1 + 2 * m) / 2 := by rw [Nat.add_comm]
   rw [h1, Nat.add_mul_div_left 1 m (by decide)]; exact Nat.zero_add m
 
-private theorem nat_mod_two_eq_one_of_ne_zero {n : Nat} (h : n % 2 ≠ 0) : n % 2 = 1 := by
+theorem nat_mod_two_eq_one_of_ne_zero {n : Nat} (h : n % 2 ≠ 0) : n % 2 = 1 := by
   have hlt : n % 2 < 2 := Nat.mod_lt n (by decide)
   cases hm : n % 2 with
   | zero => exact False.elim (h hm)
@@ -49,17 +50,17 @@ private theorem nat_mod_two_eq_one_of_ne_zero {n : Nat} (h : n % 2 ≠ 0) : n % 
       rw [hm] at hlt
       exact False.elim (Nat.not_lt_zero j (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt)))
 
-private theorem nat_eq_two_mul_div_of_even {n : Nat} (h : n % 2 = 0) : n = 2 * (n / 2) := by
+theorem nat_eq_two_mul_div_of_even {n : Nat} (h : n % 2 = 0) : n = 2 * (n / 2) := by
   have hd := Nat.div_add_mod n 2
   rw [h, Nat.add_zero] at hd
   exact hd.symm
 
-private theorem nat_eq_two_mul_div_add_one_of_odd {n : Nat} (h : n % 2 ≠ 0) : n = 2 * (n / 2) + 1 := by
+theorem nat_eq_two_mul_div_add_one_of_odd {n : Nat} (h : n % 2 ≠ 0) : n = 2 * (n / 2) + 1 := by
   have hd := Nat.div_add_mod n 2
   rw [nat_mod_two_eq_one_of_ne_zero h] at hd
   exact hd.symm
 
-private theorem nat_succ_div_two_of_even {k : Nat} (h : (k + 1) % 2 = 0) :
+theorem nat_succ_div_two_of_even {k : Nat} (h : (k + 1) % 2 = 0) :
     (k + 1) / 2 = k / 2 + 1 := by
   by_cases hk : k % 2 = 0
   · have heq := nat_eq_two_mul_div_of_even hk
@@ -72,7 +73,7 @@ private theorem nat_succ_div_two_of_even {k : Nat} (h : (k + 1) % 2 = 0) :
         _ = 2 * (k / 2 + 1) := (Nat.mul_succ 2 (k / 2)).symm
     rw [hk1, nat_two_mul_div]
 
-private theorem nat_succ_div_two_of_odd {k : Nat} (h : (k + 1) % 2 ≠ 0) :
+theorem nat_succ_div_two_of_odd {k : Nat} (h : (k + 1) % 2 ≠ 0) :
     (k + 1) / 2 = k / 2 := by
   by_cases hk : k % 2 = 0
   · have heq := nat_eq_two_mul_div_of_even hk
@@ -86,7 +87,7 @@ private theorem nat_succ_div_two_of_odd {k : Nat} (h : (k + 1) % 2 ≠ 0) :
     have hbad : (k + 1) % 2 = 0 := by rw [hk1]; exact nat_two_mul_mod _
     exact False.elim (h hbad)
 
-private theorem nat_add_two_le_of_lt_sub_three {i k N : Nat} (hk : k ≤ N + 1) (h4 : 4 ≤ k)
+theorem nat_add_two_le_of_lt_sub_three {i k N : Nat} (hk : k ≤ N + 1) (h4 : 4 ≤ k)
     (hi : i < k - 3) : i + 2 ≤ N := by
   have hle1 : i + 1 ≤ k - 3 := hi
   have hle2 : (i + 1) + 3 ≤ (k - 3) + 3 := Nat.add_le_add_right hle1 3
@@ -95,29 +96,29 @@ private theorem nat_add_two_le_of_lt_sub_three {i k N : Nat} (hk : k ≤ N + 1) 
     rw [Nat.add_assoc, Nat.add_assoc]; exact Nat.add_le_add_left (by decide) i
   exact Nat.le_of_succ_le_succ (Nat.le_trans hle3 (Nat.le_trans hle2 hk))
 
-private theorem nat_sub_add_two_le {i k N : Nat} (hk : k ≤ N + 1) : k - (i + 2) ≤ N := by
+theorem nat_sub_add_two_le {i k N : Nat} (hk : k ≤ N + 1) : k - (i + 2) ≤ N := by
   have h1 : k - (i + 2) ≤ k - 1 := Nat.sub_le_sub_left (Nat.succ_le_succ (Nat.zero_le _)) k
   have h2 : k - 1 ≤ (N + 1) - 1 := Nat.sub_le_sub_right hk 1
   rw [Nat.add_sub_cancel] at h2
   exact Nat.le_trans h1 h2
 
-private theorem nat_add_two_le_of_lt_sub_three_self {i k : Nat} (h4 : 4 ≤ k)
+theorem nat_add_two_le_of_lt_sub_three_self {i k : Nat} (h4 : 4 ≤ k)
     (hi : i < k - 3) : i + 2 ≤ k := by
   have h1 : (i + 1) + 3 ≤ (k - 3) + 3 := Nat.add_le_add_right hi 3
   rw [Nat.sub_add_cancel (Nat.le_trans (by decide : 3 ≤ 4) h4)] at h1
   have h2 : i + 2 ≤ (i + 1) + 3 := by rw [Nat.add_assoc]; exact Nat.add_le_add_left (by decide) i
   exact Nat.le_trans h2 h1
 
-private theorem nat_le_of_not_le_succ {n N : Nat} (hn : n ≤ N + 1) (h : ¬ (n ≤ N)) : n = N + 1 :=
+theorem nat_le_of_not_le_succ {n N : Nat} (hn : n ≤ N + 1) (h : ¬ (n ≤ N)) : n = N + 1 :=
   (Nat.lt_or_eq_of_le hn).resolve_left (fun hlt => h (Nat.le_of_lt_succ hlt))
 
-private theorem int_ofNat_pos_of_pos {d : Nat} (hd : 0 < d) : (d : Int) > 0 :=
+theorem int_ofNat_pos_of_pos {d : Nat} (hd : 0 < d) : (d : Int) > 0 :=
   Int.ofNat_lt.mpr hd
 
-private theorem int_ofNat_ne_zero_of_pos {d : Nat} (hd : 0 < d) : (d : Int) ≠ 0 :=
+theorem int_ofNat_ne_zero_of_pos {d : Nat} (hd : 0 < d) : (d : Int) ≠ 0 :=
   Int.ofNat_ne_zero.mpr (Nat.ne_of_gt hd)
 
-private theorem ratQ_ofNat_sub_ofNat (a b : Nat) (h : b ≤ a) :
+theorem ratQ_ofNat_sub_ofNat (a b : Nat) (h : b ≤ a) :
     RatQ.ofNat (a - b) = RatQ.ofNat a - RatQ.ofNat b := by
   have hadd : RatQ.ofNat (a - b) + RatQ.ofNat b = RatQ.ofNat a := by
     rw [← RatQ.ofNat_add, Nat.sub_add_cancel h]
@@ -128,38 +129,38 @@ private theorem ratQ_ofNat_sub_ofNat (a b : Nat) (h : b ≤ a) :
       rw [RatQ.add_assoc]
     _ = RatQ.ofNat a - RatQ.ofNat b := by rw [hadd]; rfl
 
-private theorem ratQ_smulQ_eq_zero_of_ne_zero {q : RatQ} {x : QMod}
+theorem ratQ_smulQ_eq_zero_of_ne_zero {q : RatQ} {x : QMod}
     (hq : q ≠ 0) (hx : QMod.smulQ q x = QMod.zero) : x = QMod.zero := by
   have h1 : QMod.smulQ (RatQ.inv q) (QMod.smulQ q x) = QMod.smulQ (RatQ.inv q) QMod.zero :=
     congrArg (QMod.smulQ (RatQ.inv q)) hx
   rw [← QMod.mul_smulQ, RatQ.inv_mul_cancel q hq, QMod.one_smulQ, QMod.smulQ_zero] at h1
   exact h1
 
-private theorem ratQ_ofInt_ne_zero {z : Int} (hz : z ≠ 0) : RatQ.ofInt z ≠ 0 := by
+theorem ratQ_ofInt_ne_zero {z : Int} (hz : z ≠ 0) : RatQ.ofInt z ≠ 0 := by
   intro h
   have hnum : (RatQ.ofInt z).num = (0 : RatQ).num := congrArg RatQ.num h
   exact hz hnum
 
-private theorem qmod_smulQ_neg (q : RatQ) (a : QMod) :
+theorem qmod_smulQ_neg (q : RatQ) (a : QMod) :
     QMod.smulQ (-q) a = QMod.neg (QMod.smulQ q a) := CommQAlg.smulQ_neg q a
 
-private theorem qmod_neg_eq_smulQ (a : QMod) :
+theorem qmod_neg_eq_smulQ (a : QMod) :
     QMod.neg a = QMod.smulQ (-1) a := CommQAlg.neg_eq_smulQ a
 
-private theorem qmod_neg_neg (a : QMod) :
+theorem qmod_neg_neg (a : QMod) :
     QMod.neg (QMod.neg a) = a := CommQAlg.neg_neg a
 
-private theorem qmod_add_neg (a : QMod) :
+theorem qmod_add_neg (a : QMod) :
     QMod.add a (QMod.neg a) = QMod.zero := CommQAlg.add_neg a
 
-private theorem qmod_neg_add (a : QMod) :
+theorem qmod_neg_add (a : QMod) :
     QMod.add (QMod.neg a) a = QMod.zero := CommQAlg.neg_add a
 
-private theorem fps_smulQ_eq {q1 q2 : RatQ} (hq : q1 = q2) (A : FPS QMod) :
+theorem fps_smulQ_eq {q1 q2 : RatQ} (hq : q1 = q2) (A : FPS QMod) :
     FPS.Eqv (FPS.smulQ q1 A) (FPS.smulQ q2 A) := fun n => by
   change QMod.smulQ q1 (A n) = QMod.smulQ q2 (A n); rw [hq]
 
-private theorem ratQ_ofFrac_eq_mul_inv (n : Int) (d : Nat) (hd : 0 < d) :
+theorem ratQ_ofFrac_eq_mul_inv (n : Int) (d : Nat) (hd : 0 < d) :
     RatQ.ofFrac n d = RatQ.ofInt n * RatQ.inv (RatQ.ofNat d) := by
   apply RatQ.ext_equiv
   have h1 := RatQ.mkNorm_cross n d hd
@@ -283,7 +284,7 @@ theorem isHolomorphic_finSum (n : Nat) (f : Nat → QMod) (hf : ∀ i, i < n →
     · exact ih (fun i hi => hf i (Nat.lt_succ_of_lt hi))
     · exact hf k (Nat.lt_succ_self k)
 
-private theorem finSum_eq_zero_of_all_zero_rat (n : Nat) (f : Nat → RatQ)
+theorem finSum_eq_zero_of_all_zero_rat (n : Nat) (f : Nat → RatQ)
     (h : ∀ i, i < n → f i = 0) : CommQAlg.finSum n f = 0 := by
   induction n with
   | zero => rfl
@@ -327,7 +328,7 @@ theorem isHolomorphic_mul {f g : QMod} (hf : IsHolomorphic f) (hg : IsHolomorphi
 /-- Prefix table for the algebraic Weierstrass `℘`-coefficients `d_m ∈ ℚ[E₄, E₆]_{2m}`:
     `d_0 = d_1 = 0`, `d_2 = (1/240) E₄`, `d_3 = (-1/6048) E₆`, and for `m ≥ 4`,
     `d_m = (3 / ((2m+1)(m-3))) ∑_{j=2}^{m-2} d_j d_{m-j}`. -/
-private def weierstrassDPrefix : Nat → (Nat → QMod)
+def weierstrassDPrefix : Nat → (Nat → QMod)
   | 0 => fun _ => QMod.zero
   | n + 1 =>
     let prev := weierstrassDPrefix n
@@ -344,7 +345,7 @@ private def weierstrassDPrefix : Nat → (Nat → QMod)
 /-- Algebraic Weierstrass coefficients `d_m ∈ ℚ[E₄, E₆]_{2m}` (`℘(z) = z⁻² + ∑_{m≥2} d_m z^{2m-2}`). -/
 def weierstrassD (m : Nat) : QMod := weierstrassDPrefix m m
 
-private theorem weierstrassDPrefix_eq_of_le {k n : Nat} (h : k ≤ n) :
+theorem weierstrassDPrefix_eq_of_le {k n : Nat} (h : k ≤ n) :
     weierstrassDPrefix n k = weierstrassD k := by
   induction n with
   | zero =>
@@ -519,7 +520,7 @@ theorem thetaFPS_euler (F : FPS QMod) :
     FPS.Eqv (thetaFPS (FPS.euler F)) (FPS.euler (thetaFPS F)) := fun n =>
   QMod.theta_smulQ (RatQ.ofNat n) (F n)
 
-private theorem theta_finSum (n : Nat) (f : Nat → QMod) :
+theorem theta_finSum (n : Nat) (f : Nat → QMod) :
     QMod.theta (CommQAlg.finSum n f) = CommQAlg.finSum n (fun i => QMod.theta (f i)) := by
   induction n with
   | zero => rfl
@@ -764,11 +765,11 @@ theorem shift2_const (c : QMod) :
 
 /-! #### Algebraic Helper Lemmas on `FPS QMod` -/
 
-private theorem fps_smulQ_add (q : RatQ) (F G : FPS QMod) :
+theorem fps_smulQ_add (q : RatQ) (F G : FPS QMod) :
     FPS.Eqv (FPS.smulQ q (FPS.add F G)) (FPS.add (FPS.smulQ q F) (FPS.smulQ q G)) := fun n =>
   QMod.smulQ_add q (F n) (G n)
 
-private theorem fps_smulQ_sub (q : RatQ) (F G : FPS QMod) :
+theorem fps_smulQ_sub (q : RatQ) (F G : FPS QMod) :
     FPS.Eqv (FPS.smulQ q (FPS.sub F G)) (FPS.sub (FPS.smulQ q F) (FPS.smulQ q G)) := fun n => by
   change QMod.smulQ q (QMod.add (F n) (QMod.neg (G n))) =
     QMod.add (QMod.smulQ q (F n)) (QMod.neg (QMod.smulQ q (G n)))
@@ -778,70 +779,70 @@ private theorem fps_smulQ_sub (q : RatQ) (F G : FPS QMod) :
     CommQAlg.neg_eq_smulQ _
   rw [h1, h2, ← QMod.mul_smulQ, ← QMod.mul_smulQ, RatQ.mul_comm]
 
-private theorem fps_add_smulQ (p q : RatQ) (F : FPS QMod) :
+theorem fps_add_smulQ (p q : RatQ) (F : FPS QMod) :
     FPS.Eqv (FPS.add (FPS.smulQ p F) (FPS.smulQ q F)) (FPS.smulQ (p + q) F) := fun n =>
   (QMod.add_smulQ p q (F n)).symm
 
-private theorem fps_mul_smulQ (p q : RatQ) (F : FPS QMod) :
+theorem fps_mul_smulQ (p q : RatQ) (F : FPS QMod) :
     FPS.Eqv (FPS.smulQ p (FPS.smulQ q F)) (FPS.smulQ (p * q) F) := fun n =>
   (QMod.mul_smulQ p q (F n)).symm
 
-private theorem fps_smulQ_zero (q : RatQ) :
+theorem fps_smulQ_zero (q : RatQ) :
     FPS.Eqv (FPS.smulQ q (FPS.zero : FPS QMod)) FPS.zero := fun _ => QMod.smulQ_zero q
 
-private theorem fps_zero_smulQ (F : FPS QMod) :
+theorem fps_zero_smulQ (F : FPS QMod) :
     FPS.Eqv (FPS.smulQ 0 F) FPS.zero := fun n => QMod.zero_smulQ (F n)
 
-private theorem fps_one_smulQ (F : FPS QMod) :
+theorem fps_one_smulQ (F : FPS QMod) :
     FPS.Eqv (FPS.smulQ 1 F) F := fun n => QMod.one_smulQ (F n)
 
-private theorem fps_neg_eq_smulQ (F : FPS QMod) :
+theorem fps_neg_eq_smulQ (F : FPS QMod) :
     FPS.Eqv (FPS.neg F) (FPS.smulQ (-1) F) := fun n => CommQAlg.neg_eq_smulQ (F n)
 
-private theorem fps_sub_eq_add_smulQ (F G : FPS QMod) :
+theorem fps_sub_eq_add_smulQ (F G : FPS QMod) :
     FPS.Eqv (FPS.sub F G) (FPS.add F (FPS.smulQ (-1) G)) :=
   FPS.add_congr (FPS.Eqv.refl F) (fps_neg_eq_smulQ G)
 
-private theorem fps_shift2_congr {F G : FPS QMod} (h : FPS.Eqv F G) :
+theorem fps_shift2_congr {F G : FPS QMod} (h : FPS.Eqv F G) :
     FPS.Eqv (shift2 F) (shift2 G) := fun n => by
   match n with
   | 0 => rfl
   | 1 => rfl
   | k + 2 => exact h k
 
-private theorem fps_shift2_add (F G : FPS QMod) :
+theorem fps_shift2_add (F G : FPS QMod) :
     FPS.Eqv (shift2 (FPS.add F G)) (FPS.add (shift2 F) (shift2 G)) := fun n => by
   match n with
   | 0 => exact (QMod.add_zero QMod.zero).symm
   | 1 => exact (QMod.add_zero QMod.zero).symm
   | k + 2 => rfl
 
-private theorem fps_shift2_neg (F : FPS QMod) :
+theorem fps_shift2_neg (F : FPS QMod) :
     FPS.Eqv (shift2 (FPS.neg F)) (FPS.neg (shift2 F)) := fun n => by
   match n with
   | 0 => rfl
   | 1 => rfl
   | k + 2 => rfl
 
-private theorem fps_shift2_sub (F G : FPS QMod) :
+theorem fps_shift2_sub (F G : FPS QMod) :
     FPS.Eqv (shift2 (FPS.sub F G)) (FPS.sub (shift2 F) (shift2 G)) :=
   (fps_shift2_add F (FPS.neg G)).trans (FPS.add_congr (FPS.Eqv.refl _) (fps_shift2_neg G))
 
-private theorem fps_shift2_smulQ (q : RatQ) (F : FPS QMod) :
+theorem fps_shift2_smulQ (q : RatQ) (F : FPS QMod) :
     FPS.Eqv (shift2 (FPS.smulQ q F)) (FPS.smulQ q (shift2 F)) := fun n => by
   match n with
   | 0 => exact (QMod.smulQ_zero q).symm
   | 1 => exact (QMod.smulQ_zero q).symm
   | k + 2 => rfl
 
-private theorem fps_theta_shift2 (F : FPS QMod) :
+theorem fps_theta_shift2 (F : FPS QMod) :
     FPS.Eqv (thetaFPS (shift2 F)) (shift2 (thetaFPS F)) :=
   (thetaFPS_shift (FPS.shift F)).trans (fun n => by
     cases n with
     | zero => rfl
     | succ k => exact thetaFPS_shift F k)
 
-private theorem fps_const_mul_const (a b : QMod) :
+theorem fps_const_mul_const (a b : QMod) :
     FPS.Eqv (FPS.mul (FPS.const a) (FPS.const b)) (FPS.const (QMod.mul a b)) := fun n => by
   cases n with
   | zero => exact QMod.zero_add _
@@ -858,7 +859,7 @@ private theorem fps_const_mul_const (a b : QMod) :
         exact QMod.zero_mul _
     exact (CommQAlg.finSum_congr h0).trans (CommQAlg.finSum_zero_fn (k + 2))
 
-private theorem shiftOp_const_zero (c : QMod) :
+theorem shiftOp_const_zero (c : QMod) :
     FPS.Eqv (shiftOp 0 (FPS.const c)) FPS.zero := fun n => by
   rw [shiftOp_coeff]
   cases n with
@@ -867,7 +868,7 @@ private theorem shiftOp_const_zero (c : QMod) :
     rw [h0]; exact QMod.zero_smulQ _
   | succ k => exact QMod.smulQ_zero _
 
-private theorem shiftOp_shift2_const (c : QMod) :
+theorem shiftOp_shift2_const (c : QMod) :
     FPS.Eqv (shiftOp 2 (shift2 (FPS.const c))) FPS.zero :=
   (shiftOp_shift2 0 (FPS.const c)).trans
     ((fps_shift2_congr (shiftOp_const_zero c)).trans (fun n => by
@@ -876,7 +877,7 @@ private theorem shiftOp_shift2_const (c : QMod) :
       | 1 => rfl
       | k + 2 => rfl))
 
-private theorem shiftOp_shift4_const (c : QMod) :
+theorem shiftOp_shift4_const (c : QMod) :
     FPS.Eqv (shiftOp 4 (shift2 (shift2 (FPS.const c)))) FPS.zero :=
   (shiftOp_shift2 2 (shift2 (FPS.const c))).trans
     ((fps_shift2_congr (shiftOp_shift2_const c)).trans (fun n => by
@@ -885,7 +886,7 @@ private theorem shiftOp_shift4_const (c : QMod) :
       | 1 => rfl
       | k + 2 => rfl))
 
-private theorem shiftOp_shift6_const (c : QMod) :
+theorem shiftOp_shift6_const (c : QMod) :
     FPS.Eqv (shiftOp 6 (shift2 (shift2 (shift2 (FPS.const c))))) FPS.zero :=
   (shiftOp_shift2 4 (shift2 (shift2 (FPS.const c)))).trans
     ((fps_shift2_congr (shiftOp_shift4_const c)).trans (fun n => by
@@ -896,30 +897,30 @@ private theorem shiftOp_shift6_const (c : QMod) :
 
 /-! #### 6-Step Pure-`Init` Proof of `H_qm(w) = exp(weierstrassLog(w))` -/
 
-private def g2QM : QMod := QMod.smulQ (RatQ.ofFrac 1 12) QMod.E4
-private def g3QM : QMod := QMod.smulQ (RatQ.ofFrac (-1) 216) QMod.E6
+def g2QM : QMod := QMod.smulQ (RatQ.ofFrac 1 12) QMod.E4
+def g3QM : QMod := QMod.smulQ (RatQ.ofFrac (-1) 216) QMod.E6
 
-private theorem theta_g2QM :
+theorem theta_g2QM :
     QMod.theta g2QM =
       QMod.add (QMod.smulQ (RatQ.ofFrac 1 3) (QMod.mul QMod.E2 g2QM)) (QMod.smulQ 6 g3QM) := by
   decide
 
-private theorem theta_g3QM :
+theorem theta_g3QM :
     QMod.theta g3QM =
       QMod.add (QMod.smulQ (RatQ.ofFrac 1 2) (QMod.mul QMod.E2 g3QM))
         (QMod.smulQ (RatQ.ofFrac 1 3) (QMod.mul g2QM g2QM)) := by
   decide
 
-private def U_ser : FPS QMod := FPS.add FPS.one (embedEven weierstrassD)
-private def V_ser : FPS QMod := shiftOp 2 U_ser
-private def Leven_ser : FPS QMod := embedEven weierstrassLog
-private def G_ser : FPS QMod := FPS.add FPS.one (FPS.euler Leven_ser)
-private def E2t2 : FPS QMod := shift2 (FPS.const QMod.E2)
-private def g2t4 : FPS QMod := shift2 (shift2 (FPS.const g2QM))
-private def g3t6 : FPS QMod := shift2 (shift2 (shift2 (FPS.const g3QM)))
-private def Q12_ser : FPS QMod := FPS.sub (FPS.smulQ 12 (FPS.mul U_ser U_ser)) g2t4
+def U_ser : FPS QMod := FPS.add FPS.one (embedEven weierstrassD)
+def V_ser : FPS QMod := shiftOp 2 U_ser
+def Leven_ser : FPS QMod := embedEven weierstrassLog
+def G_ser : FPS QMod := FPS.add FPS.one (FPS.euler Leven_ser)
+def E2t2 : FPS QMod := shift2 (FPS.const QMod.E2)
+def g2t4 : FPS QMod := shift2 (shift2 (FPS.const g2QM))
+def g3t6 : FPS QMod := shift2 (shift2 (shift2 (FPS.const g3QM)))
+def Q12_ser : FPS QMod := FPS.sub (FPS.smulQ 12 (FPS.mul U_ser U_ser)) g2t4
 
-private theorem U_ser_even (m : Nat) :
+theorem U_ser_even (m : Nat) :
     U_ser (2 * m) = if m = 0 then QMod.one else weierstrassD m := by
   cases m with
   | zero =>
@@ -934,19 +935,19 @@ private theorem U_ser_even (m : Nat) :
     have hdiv : (2 * (k + 1)) / 2 = k + 1 := nat_two_mul_div (k + 1)
     simp only [hmod, ↓reduceIte, hdiv]
 
-private theorem U_ser_odd (m : Nat) : U_ser (2 * m + 1) = QMod.zero := by
+theorem U_ser_odd (m : Nat) : U_ser (2 * m + 1) = QMod.zero := by
   change QMod.add QMod.zero (embedEven weierstrassD (2 * m + 1)) = QMod.zero
   rw [QMod.zero_add]
   unfold embedEven
   have hmod : (2 * m + 1) % 2 ≠ 0 := nat_two_mul_add_one_mod_ne m
   simp only [hmod, ↓reduceIte]
 
-private theorem U_ser_0 : U_ser 0 = QMod.one := U_ser_even 0
-private theorem U_ser_2 : U_ser 2 = QMod.zero := U_ser_even 1
-private theorem U_ser_4 : U_ser 4 = weierstrassD 2 := U_ser_even 2
-private theorem U_ser_6 : U_ser 6 = weierstrassD 3 := U_ser_even 3
+theorem U_ser_0 : U_ser 0 = QMod.one := U_ser_even 0
+theorem U_ser_2 : U_ser 2 = QMod.zero := U_ser_even 1
+theorem U_ser_4 : U_ser 4 = weierstrassD 2 := U_ser_even 2
+theorem U_ser_6 : U_ser 6 = weierstrassD 3 := U_ser_even 3
 
-private theorem U_ser_sq_even (m : Nat) :
+theorem U_ser_sq_even (m : Nat) :
     FPS.mul U_ser U_ser (2 * m) =
       CommQAlg.finSum (m + 1) (fun j => QMod.mul (U_ser (2 * j)) (U_ser (2 * (m - j)))) := by
   have hUeq : FPS.Eqv U_ser (embedEven (fun j => if j = 0 then QMod.one else weierstrassD j)) := by
@@ -975,7 +976,7 @@ private theorem U_ser_sq_even (m : Nat) :
   intro j _
   rw [U_ser_even j, U_ser_even (m - j)]
 
-private theorem U_ser_sq_odd (m : Nat) : FPS.mul U_ser U_ser (2 * m + 1) = QMod.zero := by
+theorem U_ser_sq_odd (m : Nat) : FPS.mul U_ser U_ser (2 * m + 1) = QMod.zero := by
   have hUeq : FPS.Eqv U_ser (embedEven (fun j => if j = 0 then QMod.one else weierstrassD j)) := by
     intro n
     by_cases hev : n % 2 = 0
@@ -998,7 +999,7 @@ private theorem U_ser_sq_odd (m : Nat) : FPS.mul U_ser U_ser (2 * m + 1) = QMod.
   simp only [hmod, ↓reduceIte]
 
 /-- Step 1: `D₃(V) = 6 U² - (1/2) g₂ t⁴` (equivalent to the Weierstrass recursion for `d_m`). -/
-private theorem step1_D3_V :
+theorem step1_D3_V :
     FPS.Eqv (shiftOp 3 V_ser)
       (FPS.sub (FPS.smulQ 6 (FPS.mul U_ser U_ser)) (FPS.smulQ (RatQ.ofFrac 1 2) g2t4)) := by
   intro n
@@ -1213,7 +1214,7 @@ private theorem step1_D3_V :
     rw [U_ser_sq_odd m, hg0, QMod.smulQ_zero, QMod.smulQ_zero]
     rfl
 
-private theorem shiftOp_eq_zero_of_all_ne {k : Nat} {W : FPS QMod}
+theorem shiftOp_eq_zero_of_all_ne {k : Nat} {W : FPS QMod}
     (hD : FPS.Eqv (shiftOp k W) FPS.zero) (hk : W k = QMod.zero) : FPS.Eqv W FPS.zero := by
   intro n
   by_cases hnk : n = k
@@ -1235,7 +1236,7 @@ private theorem shiftOp_eq_zero_of_all_ne {k : Nat} {W : FPS QMod}
     exact ratQ_smulQ_eq_zero_of_ne_zero hne h
 
 /-- Step 2: Weierstrass cubic ODE `V² = 4 U³ - g₂ t⁴ U - g₃ t⁶` in `FPS QMod`. -/
-private theorem step2_weierstrass_ode :
+theorem step2_weierstrass_ode :
     FPS.Eqv (FPS.mul V_ser V_ser)
       (FPS.sub (FPS.sub (FPS.smulQ 4 (FPS.mul U_ser (FPS.mul U_ser U_ser))) (FPS.mul g2t4 U_ser)) g3t6) := by
   let RHS := FPS.sub (FPS.sub (FPS.smulQ 4 (FPS.mul U_ser (FPS.mul U_ser U_ser))) (FPS.mul g2t4 U_ser)) g3t6
@@ -1379,7 +1380,7 @@ private theorem step2_weierstrass_ode :
     decide
 
 /-- Step 3: `D₁(G) = (1/12) E₂ t² - U`. -/
-private theorem step3_D1_G :
+theorem step3_D1_G :
     FPS.Eqv (shiftOp 1 G_ser) (FPS.sub (FPS.smulQ (RatQ.ofFrac 1 12) E2t2) U_ser) := by
   intro n
   by_cases hev : n % 2 = 0
@@ -1469,15 +1470,15 @@ private theorem step3_D1_G :
 
 /-! #### Step 4: `F̃ = 2 t² θU - 4 U² - 2 G V - (1/3) E₂ t² U + (2/3) g₂ t⁴ ≈ 0` -/
 
-private def F_A1 : FPS QMod := FPS.smulQ 2 (shift2 (thetaFPS U_ser))
-private def F_A2 : FPS QMod := FPS.smulQ (-2) (FPS.mul G_ser V_ser)
-private def F_A3 : FPS QMod :=
+def F_A1 : FPS QMod := FPS.smulQ 2 (shift2 (thetaFPS U_ser))
+def F_A2 : FPS QMod := FPS.smulQ (-2) (FPS.mul G_ser V_ser)
+def F_A3 : FPS QMod :=
   FPS.add (FPS.smulQ (-4) (FPS.mul U_ser U_ser))
     (FPS.add (FPS.smulQ (RatQ.ofFrac (-1) 3) (FPS.mul E2t2 U_ser))
       (FPS.smulQ (RatQ.ofFrac 2 3) g2t4))
-private def F_tilde : FPS QMod := FPS.add F_A1 (FPS.add F_A2 F_A3)
+def F_tilde : FPS QMod := FPS.add F_A1 (FPS.add F_A2 F_A3)
 
-private theorem thetaFPS_g2t4 :
+theorem thetaFPS_g2t4 :
     FPS.Eqv (FPS.smulQ 2 (shift2 (thetaFPS g2t4)))
       (FPS.add (FPS.smulQ (RatQ.ofFrac 2 3) (FPS.mul E2t2 g2t4)) (FPS.smulQ 12 g3t6)) := by
   have h1 : FPS.Eqv (thetaFPS g2t4) (shift2 (shift2 (FPS.const (QMod.theta g2QM)))) :=
@@ -1512,7 +1513,7 @@ private theorem thetaFPS_g2t4 :
     change QMod.smulQ 2 QMod.zero = QMod.add (QMod.smulQ (RatQ.ofFrac 2 3) QMod.zero) (QMod.smulQ 12 QMod.zero)
     decide
 
-private theorem thetaFPS_g3t6 :
+theorem thetaFPS_g3t6 :
     FPS.Eqv (FPS.smulQ 2 (shift2 (thetaFPS g3t6)))
       (FPS.add (FPS.mul E2t2 g3t6) (FPS.smulQ (RatQ.ofFrac 2 3) (FPS.mul g2t4 g2t4))) := by
   have h1 : FPS.Eqv (thetaFPS g3t6) (shift2 (shift2 (shift2 (FPS.const (QMod.theta g3QM))))) :=
@@ -1553,7 +1554,7 @@ private theorem thetaFPS_g3t6 :
     change QMod.smulQ 2 QMod.zero = QMod.add QMod.zero (QMod.smulQ (RatQ.ofFrac 2 3) QMod.zero)
     decide
 
-private theorem step4_block_A1 :
+theorem step4_block_A1 :
     FPS.Eqv (FPS.mul (FPS.smulQ 2 V_ser) (shiftOp 4 F_A1))
       (FPS.sub (FPS.sub (FPS.mul Q12_ser F_A1)
           (FPS.mul (FPS.add (FPS.smulQ (RatQ.ofFrac 2 3) (FPS.mul E2t2 g2t4)) (FPS.smulQ 12 g3t6)) U_ser))
@@ -1646,7 +1647,7 @@ private theorem step4_block_A1 :
         ((FPS.smulQ_mul_left 2 _ U_ser).symm.trans (FPS.mul_congr thetaFPS_g2t4 (FPS.Eqv.refl U_ser))))
   · exact thetaFPS_g3t6
 
-private theorem step4_block_A2 :
+theorem step4_block_A2 :
     FPS.Eqv (FPS.mul (FPS.smulQ 2 V_ser) (shiftOp 4 F_A2))
       (FPS.add (FPS.mul Q12_ser F_A2)
         (FPS.sub (FPS.smulQ 4 (FPS.mul U_ser (FPS.mul V_ser V_ser)))
@@ -1713,7 +1714,7 @@ private theorem step4_block_A2 :
             ((fps_smulQ_eq (by decide : (2 : RatQ) * RatQ.ofFrac 1 6 = RatQ.ofFrac 1 3) _).trans
               (FPS.smulQ_congr (RatQ.ofFrac 1 3) (FPS.mul_left_comm V_ser E2t2 V_ser)))))
 
-private theorem step4_block_A3 :
+theorem step4_block_A3 :
     FPS.Eqv (FPS.mul (FPS.smulQ 2 V_ser) (shiftOp 4 F_A3))
       (FPS.add (FPS.smulQ (-16) (FPS.mul U_ser (FPS.mul V_ser V_ser)))
         (FPS.smulQ (RatQ.ofFrac (-2) 3) (FPS.mul E2t2 (FPS.mul V_ser V_ser)))) := by
@@ -1754,12 +1755,12 @@ private theorem step4_block_A3 :
           ((fps_smulQ_eq (by decide : (2 : RatQ) * RatQ.ofFrac (-1) 3 = RatQ.ofFrac (-2) 3) _).trans
             (FPS.smulQ_congr (RatQ.ofFrac (-2) 3) (FPS.mul_left_comm V_ser E2t2 V_ser)))))
 
-private def lin7Q (c1 c2 c3 c4 c5 c6 c7 : RatQ) (m1 m2 m3 m4 m5 m6 m7 : QMod) : QMod :=
+def lin7Q (c1 c2 c3 c4 c5 c6 c7 : RatQ) (m1 m2 m3 m4 m5 m6 m7 : QMod) : QMod :=
   QMod.add (QMod.smulQ c1 m1) (QMod.add (QMod.smulQ c2 m2) (QMod.add (QMod.smulQ c3 m3)
     (QMod.add (QMod.smulQ c4 m4) (QMod.add (QMod.smulQ c5 m5)
       (QMod.add (QMod.smulQ c6 m6) (QMod.smulQ c7 m7))))))
 
-private theorem qmod_add_four (a b c d : QMod) :
+theorem qmod_add_four (a b c d : QMod) :
     QMod.add (QMod.add a b) (QMod.add c d) = QMod.add (QMod.add a c) (QMod.add b d) := by
   calc
     QMod.add (QMod.add a b) (QMod.add c d) = QMod.add a (QMod.add b (QMod.add c d)) := QMod.add_assoc _ _ _
@@ -1767,7 +1768,7 @@ private theorem qmod_add_four (a b c d : QMod) :
     _ = QMod.add a (QMod.add c (QMod.add b d)) := by rw [QMod.add_assoc c b d]
     _ = QMod.add (QMod.add a c) (QMod.add b d) := (QMod.add_assoc _ _ _).symm
 
-private theorem lin7Q_add (a1 a2 a3 a4 a5 a6 a7 b1 b2 b3 b4 b5 b6 b7 : RatQ)
+theorem lin7Q_add (a1 a2 a3 a4 a5 a6 a7 b1 b2 b3 b4 b5 b6 b7 : RatQ)
     (m1 m2 m3 m4 m5 m6 m7 : QMod) :
     QMod.add (lin7Q a1 a2 a3 a4 a5 a6 a7 m1 m2 m3 m4 m5 m6 m7)
       (lin7Q b1 b2 b3 b4 b5 b6 b7 m1 m2 m3 m4 m5 m6 m7) =
@@ -1781,20 +1782,20 @@ private theorem lin7Q_add (a1 a2 a3 a4 a5 a6 a7 b1 b2 b3 b4 b5 b6 b7 : RatQ)
       qmod_add_four, ← QMod.add_smulQ,
       qmod_add_four, ← QMod.add_smulQ, ← QMod.add_smulQ]
 
-private theorem lin7Q_zero (m1 m2 m3 m4 m5 m6 m7 : QMod) :
+theorem lin7Q_zero (m1 m2 m3 m4 m5 m6 m7 : QMod) :
     lin7Q 0 0 0 0 0 0 0 m1 m2 m3 m4 m5 m6 m7 = QMod.zero := by
   unfold lin7Q
   rw [QMod.zero_smulQ, QMod.zero_smulQ, QMod.zero_smulQ, QMod.zero_smulQ,
       QMod.zero_smulQ, QMod.zero_smulQ, QMod.zero_smulQ,
       QMod.add_zero, QMod.add_zero, QMod.add_zero, QMod.add_zero, QMod.add_zero, QMod.add_zero]
 
-private def lin7 (c1 c2 c3 c4 c5 c6 c7 : RatQ) (m1 m2 m3 m4 m5 m6 m7 : FPS QMod) : FPS QMod :=
+def lin7 (c1 c2 c3 c4 c5 c6 c7 : RatQ) (m1 m2 m3 m4 m5 m6 m7 : FPS QMod) : FPS QMod :=
   fun n => lin7Q c1 c2 c3 c4 c5 c6 c7 (m1 n) (m2 n) (m3 n) (m4 n) (m5 n) (m6 n) (m7 n)
 
 /-- Pure polynomial cancellation in `FPS QMod` closing Step 4:
     `-(12 U + E2t2)(4 U³ - g2t4 U - g3t6) - (12 U² - g2t4)(-4 U² - (1/3) E2t2 U + (2/3) g2t4)
      - ((2/3) E2t2 g2t4 + 12 g3t6) U - (E2t2 g3t6 + (2/3) g2t4²) ≈ 0`. -/
-private theorem step4_poly_cancel (u e a b : FPS QMod) :
+theorem step4_poly_cancel (u e a b : FPS QMod) :
     FPS.Eqv
       (FPS.add
         (FPS.add
@@ -1992,7 +1993,7 @@ private theorem step4_poly_cancel (u e a b : FPS QMod) :
   rw [s1, s2, s3, s4, s5, s6, s7]
   exact lin7Q_zero _ _ _ _ _ _ _
 
-private theorem step4_F_tilde_ode :
+theorem step4_F_tilde_ode :
     FPS.Eqv (FPS.mul (FPS.smulQ 2 V_ser) (shiftOp 4 F_tilde))
       (FPS.mul Q12_ser F_tilde) := by
   apply FPS.eqv_of_sub_eqv_zero
@@ -2086,7 +2087,7 @@ private theorem step4_F_tilde_ode :
   exact step4_poly_cancel U_ser E2t2 g2t4 g3t6 n
 
 /-- Step 4 conclusion: `F̃ ≈ 0` identically by strong induction (leading coeff `-4(n-1) ≠ 0` for `n ≥ 2`). -/
-private theorem step4_F_tilde_zero : FPS.Eqv F_tilde FPS.zero := by
+theorem step4_F_tilde_zero : FPS.Eqv F_tilde FPS.zero := by
   have hV0 : V_ser 0 = QMod.smulQ (-2) QMod.one := by
     rw [show V_ser 0 = shiftOp 2 U_ser 0 from rfl, shiftOp_coeff, U_ser_0]; decide
   have hQ0 : Q12_ser 0 = QMod.smulQ 12 QMod.one := by
@@ -2254,16 +2255,16 @@ private theorem step4_F_tilde_zero : FPS.Eqv F_tilde FPS.zero := by
 
 /-! #### Step 5: `K = 2 t² θ(L_even) + U - G² + (1/6) E₂ t² ≈ 0` -/
 
-private def K_ser : FPS QMod :=
+def K_ser : FPS QMod :=
   FPS.add (FPS.sub (FPS.add (FPS.smulQ 2 (shift2 (thetaFPS Leven_ser))) U_ser) (FPS.mul G_ser G_ser))
     (FPS.smulQ (RatQ.ofFrac 1 6) E2t2)
 
-private def M_ser : FPS QMod :=
+def M_ser : FPS QMod :=
   FPS.sub
     (FPS.add (FPS.add (FPS.smulQ 2 (shift2 (thetaFPS G_ser))) V_ser) (FPS.smulQ 2 (FPS.mul G_ser U_ser)))
     (FPS.smulQ (RatQ.ofFrac 1 6) (FPS.mul E2t2 G_ser))
 
-private theorem step5_D2_K : FPS.Eqv (shiftOp 2 K_ser) M_ser := by
+theorem step5_D2_K : FPS.Eqv (shiftOp 2 K_ser) M_ser := by
   have h1 : FPS.Eqv (shiftOp 2 (FPS.smulQ 2 (shift2 (thetaFPS Leven_ser))))
       (FPS.smulQ 2 (shift2 (thetaFPS G_ser))) := by
     have hD0 : FPS.Eqv (shiftOp 0 (thetaFPS Leven_ser)) (thetaFPS G_ser) := by
@@ -2307,7 +2308,7 @@ private theorem step5_D2_K : FPS.Eqv (shiftOp 2 K_ser) M_ser := by
   change QMod.add a (QMod.neg (QMod.add b (QMod.neg c))) = QMod.add (QMod.add a c) (QMod.neg b)
   rw [QMod.neg_add_distrib, qmod_neg_neg, QMod.add_comm (QMod.neg b) c, ← QMod.add_assoc]
 
-private theorem step5_D3_M : FPS.Eqv (shiftOp 3 M_ser) (FPS.neg F_tilde) := by
+theorem step5_D3_M : FPS.Eqv (shiftOp 3 M_ser) (FPS.neg F_tilde) := by
   -- Term 1: `D₃(2 t² θG) = 2 t² θ(D₁ G) = 2 t² θ((1/12) E₂ t² - U) = (1/72)(E₂² - E₄) t⁴ - 2 t² θU`
   have hE2sq : FPS.Eqv (FPS.mul E2t2 E2t2) (shift2 (shift2 (FPS.const (QMod.mul QMod.E2 QMod.E2)))) :=
     (shift2_mul_left (FPS.const QMod.E2) E2t2).trans
@@ -2477,7 +2478,7 @@ private theorem step5_D3_M : FPS.Eqv (shiftOp 3 M_ser) (FPS.neg F_tilde) := by
   exact hL.trans hR.symm
 
 /-- Step 5 conclusion: `K = 2 t² θ(L_even) + U - G² + (1/6) E₂ t² ≈ 0` identically! -/
-private theorem step5_K_zero : FPS.Eqv K_ser FPS.zero := by
+theorem step5_K_zero : FPS.Eqv K_ser FPS.zero := by
   have hD3D2 : FPS.Eqv (shiftOp 3 (shiftOp 2 K_ser)) FPS.zero :=
     (shiftOp_congr 3 step5_D2_K).trans (step5_D3_M.trans
       ((FPS.neg_congr step4_F_tilde_zero).trans (fun _ => rfl)))
@@ -2547,7 +2548,7 @@ private theorem step5_K_zero : FPS.Eqv K_ser FPS.zero := by
 
 /-! #### Step 6: Heat Equation -> `H_qm(w) = exp(weierstrassLog(w))` & Closed Master Formula -/
 
-private theorem deriv_embedEven (A : FPS QMod) :
+theorem deriv_embedEven (A : FPS QMod) :
     FPS.Eqv (FPS.deriv (embedEven A)) (FPS.smulQ 2 (FPS.shift (embedEven (FPS.deriv A)))) := by
   intro n
   by_cases hev : n % 2 = 0
@@ -3048,33 +3049,33 @@ theorem isHomog_E4SqDelta : QMod.isHomog 20 E4SqDelta :=
   QMod.isHomog_mul (QMod.isHomog_mono (0, 2, 0) 1) isHomog_Delta
 
 -- Step-by-step exact literals for `weierstrassD 2..10` (fast default-`maxRecDepth` evaluation):
-private def d2_lit : QMod := ⟨[((0, 1, 0), qLit 1 240)], by decide⟩
-private def d3_lit : QMod := ⟨[((0, 0, 1), qLit (-1) 6048)], by decide⟩
-private def d4_lit : QMod := ⟨[((0, 2, 0), qLit 1 172800)], by decide⟩
-private def d5_lit : QMod := ⟨[((0, 1, 1), qLit (-1) 5322240)], by decide⟩
-private def d6_lit : QMod := ⟨[((0, 0, 2), qLit 1 475517952), ((0, 3, 0), qLit 1 269568000)], by decide⟩
-private def d7_lit : QMod := ⟨[((0, 2, 1), qLit (-1) 5748019200)], by decide⟩
-private def d8_lit : QMod := ⟨[((0, 1, 2), qLit 1 355687428096), ((0, 4, 0), qLit 1 439934976000)], by decide⟩
-private def d9_lit : QMod := ⟨[((0, 0, 3), qLit (-1) 54642718900224), ((0, 3, 1), qLit (-29) 227161718784000)], by decide⟩
-private def d10_lit : QMod := ⟨[((0, 2, 2), qLit 97 33804533166243840), ((0, 5, 0), qLit 1 791882956800000)], by decide⟩
+def d2_lit : QMod := ⟨[((0, 1, 0), qLit 1 240)], by decide⟩
+def d3_lit : QMod := ⟨[((0, 0, 1), qLit (-1) 6048)], by decide⟩
+def d4_lit : QMod := ⟨[((0, 2, 0), qLit 1 172800)], by decide⟩
+def d5_lit : QMod := ⟨[((0, 1, 1), qLit (-1) 5322240)], by decide⟩
+def d6_lit : QMod := ⟨[((0, 0, 2), qLit 1 475517952), ((0, 3, 0), qLit 1 269568000)], by decide⟩
+def d7_lit : QMod := ⟨[((0, 2, 1), qLit (-1) 5748019200)], by decide⟩
+def d8_lit : QMod := ⟨[((0, 1, 2), qLit 1 355687428096), ((0, 4, 0), qLit 1 439934976000)], by decide⟩
+def d9_lit : QMod := ⟨[((0, 0, 3), qLit (-1) 54642718900224), ((0, 3, 1), qLit (-29) 227161718784000)], by decide⟩
+def d10_lit : QMod := ⟨[((0, 2, 2), qLit 97 33804533166243840), ((0, 5, 0), qLit 1 791882956800000)], by decide⟩
 
-private theorem weierstrassD_2_lit : weierstrassD 2 = d2_lit := by rw [weierstrassD_2]; decide
-private theorem weierstrassD_3_lit : weierstrassD 3 = d3_lit := by rw [weierstrassD_3]; decide
-private theorem weierstrassD_4_lit : weierstrassD 4 = d4_lit := by
+theorem weierstrassD_2_lit : weierstrassD 2 = d2_lit := by rw [weierstrassD_2]; decide
+theorem weierstrassD_3_lit : weierstrassD 3 = d3_lit := by rw [weierstrassD_3]; decide
+theorem weierstrassD_4_lit : weierstrassD 4 = d4_lit := by
   rw [weierstrassD_rec 4 (by decide)]
   change QMod.smulQ _ (QMod.add QMod.zero (QMod.mul (weierstrassD 2) (weierstrassD 2))) = d4_lit
   rw [weierstrassD_2_lit]; decide
-private theorem weierstrassD_5_lit : weierstrassD 5 = d5_lit := by
+theorem weierstrassD_5_lit : weierstrassD 5 = d5_lit := by
   rw [weierstrassD_rec 5 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add QMod.zero (QMod.mul (weierstrassD 2) (weierstrassD 3)))
     (QMod.mul (weierstrassD 3) (weierstrassD 2))) = d5_lit
   rw [weierstrassD_2_lit, weierstrassD_3_lit]; decide
-private theorem weierstrassD_6_lit : weierstrassD 6 = d6_lit := by
+theorem weierstrassD_6_lit : weierstrassD 6 = d6_lit := by
   rw [weierstrassD_rec 6 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add (QMod.add QMod.zero (QMod.mul (weierstrassD 2) (weierstrassD 4)))
     (QMod.mul (weierstrassD 3) (weierstrassD 3))) (QMod.mul (weierstrassD 4) (weierstrassD 2))) = d6_lit
   rw [weierstrassD_2_lit, weierstrassD_3_lit, weierstrassD_4_lit]; decide
-private theorem weierstrassD_7_lit : weierstrassD 7 = d7_lit := by
+theorem weierstrassD_7_lit : weierstrassD 7 = d7_lit := by
   rw [weierstrassD_rec 7 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add (QMod.add (QMod.add QMod.zero
     (QMod.mul (weierstrassD 2) (weierstrassD 5)))
@@ -3082,7 +3083,7 @@ private theorem weierstrassD_7_lit : weierstrassD 7 = d7_lit := by
     (QMod.mul (weierstrassD 4) (weierstrassD 3)))
     (QMod.mul (weierstrassD 5) (weierstrassD 2))) = d7_lit
   rw [weierstrassD_2_lit, weierstrassD_3_lit, weierstrassD_4_lit, weierstrassD_5_lit]; decide
-private theorem weierstrassD_8_lit : weierstrassD 8 = d8_lit := by
+theorem weierstrassD_8_lit : weierstrassD 8 = d8_lit := by
   rw [weierstrassD_rec 8 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add QMod.zero
     (QMod.mul (weierstrassD 2) (weierstrassD 6)))
@@ -3091,7 +3092,7 @@ private theorem weierstrassD_8_lit : weierstrassD 8 = d8_lit := by
     (QMod.mul (weierstrassD 5) (weierstrassD 3)))
     (QMod.mul (weierstrassD 6) (weierstrassD 2))) = d8_lit
   rw [weierstrassD_2_lit, weierstrassD_3_lit, weierstrassD_4_lit, weierstrassD_5_lit, weierstrassD_6_lit]; decide
-private theorem weierstrassD_9_lit : weierstrassD 9 = d9_lit := by
+theorem weierstrassD_9_lit : weierstrassD 9 = d9_lit := by
   rw [weierstrassD_rec 9 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add QMod.zero
     (QMod.mul (weierstrassD 2) (weierstrassD 7)))
@@ -3102,7 +3103,7 @@ private theorem weierstrassD_9_lit : weierstrassD 9 = d9_lit := by
     (QMod.mul (weierstrassD 7) (weierstrassD 2))) = d9_lit
   rw [weierstrassD_2_lit, weierstrassD_3_lit, weierstrassD_4_lit, weierstrassD_5_lit,
       weierstrassD_6_lit, weierstrassD_7_lit]; decide
-private theorem weierstrassD_10_lit : weierstrassD 10 = d10_lit := by
+theorem weierstrassD_10_lit : weierstrassD 10 = d10_lit := by
   rw [weierstrassD_rec 10 (by decide)]
   change QMod.smulQ _ (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add (QMod.add QMod.zero
     (QMod.mul (weierstrassD 2) (weierstrassD 8)))
@@ -3138,24 +3139,24 @@ theorem bernoulliFull_recurrence_2_to_21 :
   | 1 => exact False.elim (Nat.not_le_of_gt (by decide : 1 < 2) hlo)
   | k + 22 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 21 < 22) (Nat.le_add_left 22 k)) hhi)
 
-private theorem weierstrassLog_eq_be_1 :
+theorem weierstrassLog_eq_be_1 :
     weierstrassLog 1 = QMod.smulQ (bernoulliEven 1 * RatQ.inv (RatQ.ofNat (2 * 1 * fact (2 * 1)))) (eisensteinEven 1) := by decide
-private theorem weierstrassLog_eq_be_2 :
+theorem weierstrassLog_eq_be_2 :
     weierstrassLog 2 = QMod.smulQ (bernoulliEven 2 * RatQ.inv (RatQ.ofNat (2 * 2 * fact (2 * 2)))) (eisensteinEven 2) := by
   change QMod.smulQ _ (weierstrassD 2) = _; rw [weierstrassD_2_lit]; decide
-private theorem weierstrassLog_eq_be_3 :
+theorem weierstrassLog_eq_be_3 :
     weierstrassLog 3 = QMod.smulQ (bernoulliEven 3 * RatQ.inv (RatQ.ofNat (2 * 3 * fact (2 * 3)))) (eisensteinEven 3) := by
   change QMod.smulQ _ (weierstrassD 3) = _; rw [weierstrassD_3_lit]; decide
-private theorem weierstrassLog_eq_be_4 :
+theorem weierstrassLog_eq_be_4 :
     weierstrassLog 4 = QMod.smulQ (bernoulliEven 4 * RatQ.inv (RatQ.ofNat (2 * 4 * fact (2 * 4)))) (eisensteinEven 4) := by
   change QMod.smulQ _ (weierstrassD 4) = _; rw [weierstrassD_4_lit]; decide
-private theorem weierstrassLog_eq_be_5 :
+theorem weierstrassLog_eq_be_5 :
     weierstrassLog 5 = QMod.smulQ (bernoulliEven 5 * RatQ.inv (RatQ.ofNat (2 * 5 * fact (2 * 5)))) (eisensteinEven 5) := by
   change QMod.smulQ _ (weierstrassD 5) = _; rw [weierstrassD_5_lit]; decide
-private theorem ratQ_mul_right_comm (a b c : RatQ) : a * b * c = a * c * b := by
+theorem ratQ_mul_right_comm (a b c : RatQ) : a * b * c = a * c * b := by
   rw [RatQ.mul_assoc, RatQ.mul_comm b c, ← RatQ.mul_assoc]
 
-private theorem weierstrassLog_eq_be_6 :
+theorem weierstrassLog_eq_be_6 :
     weierstrassLog 6 = QMod.smulQ (bernoulliEven 6 * RatQ.inv (RatQ.ofNat (2 * 6 * fact (2 * 6)))) (eisensteinEven 6) := by
   change QMod.smulQ _ (weierstrassD 6) = QMod.smulQ _ E12
   rw [weierstrassD_6_lit]; unfold E12
@@ -3165,10 +3166,10 @@ private theorem weierstrassLog_eq_be_6 :
   have hc1 : bernoulliEven 6 * RatQ.ofFrac 441 691 = qLit (-21) 130 := by decide
   have hc2 : bernoulliEven 6 * RatQ.ofFrac 250 691 = qLit (-25) 273 := by decide
   rw [hc1, hc2]; decide
-private theorem weierstrassLog_eq_be_7 :
+theorem weierstrassLog_eq_be_7 :
     weierstrassLog 7 = QMod.smulQ (bernoulliEven 7 * RatQ.inv (RatQ.ofNat (2 * 7 * fact (2 * 7)))) (eisensteinEven 7) := by
   change QMod.smulQ _ (weierstrassD 7) = _; rw [weierstrassD_7_lit]; decide
-private theorem weierstrassLog_eq_be_8 :
+theorem weierstrassLog_eq_be_8 :
     weierstrassLog 8 = QMod.smulQ (bernoulliEven 8 * RatQ.inv (RatQ.ofNat (2 * 8 * fact (2 * 8)))) (eisensteinEven 8) := by
   change QMod.smulQ _ (weierstrassD 8) = QMod.smulQ _ E16
   rw [weierstrassD_8_lit]; unfold E16
@@ -3178,7 +3179,7 @@ private theorem weierstrassLog_eq_be_8 :
   have hc1 : bernoulliEven 8 * qLit 1617 3617 = qLit (-539) 170 := by decide
   have hc2 : bernoulliEven 8 * qLit 2000 3617 = qLit (-200) 51 := by decide
   rw [hc1, hc2]; decide
-private theorem weierstrassLog_eq_be_9 :
+theorem weierstrassLog_eq_be_9 :
     weierstrassLog 9 = QMod.smulQ (bernoulliEven 9 * RatQ.inv (RatQ.ofNat (2 * 9 * fact (2 * 9)))) (eisensteinEven 9) := by
   change QMod.smulQ _ (weierstrassD 9) = QMod.smulQ _ E18
   rw [weierstrassD_9_lit]; unfold E18
@@ -3188,7 +3189,7 @@ private theorem weierstrassLog_eq_be_9 :
   have hc1 : bernoulliEven 9 * qLit 38367 43867 = qLit 1827 38 := by decide
   have hc2 : bernoulliEven 9 * qLit 5500 43867 = qLit 2750 399 := by decide
   rw [hc1, hc2]; decide
-private theorem weierstrassLog_eq_be_10 :
+theorem weierstrassLog_eq_be_10 :
     weierstrassLog 10 = QMod.smulQ (bernoulliEven 10 * RatQ.inv (RatQ.ofNat (2 * 10 * fact (2 * 10)))) (eisensteinEven 10) := by
   change QMod.smulQ _ (weierstrassD 10) = QMod.smulQ _ E20
   rw [weierstrassD_10_lit]; unfold E20
@@ -3223,15 +3224,15 @@ theorem weierstrassLog_eq_bernoulli_eisenstein_1_to_10 :
 /-! ### 3. All-`n` Exact Constant-Term Closed Form via Lagrange–Bürmann Inversion -/
 
 /-- Pascal-recurrence binomial coefficient on `Nat`, proved equal to `binomNat`. -/
-private def binomPascal : Nat → Nat → Nat
+def binomPascal : Nat → Nat → Nat
   | _, 0 => 1
   | 0, _ + 1 => 0
   | n + 1, k + 1 => binomPascal n k + binomPascal n (k + 1)
 
-private theorem binomPascal_zero_right (n : Nat) : binomPascal n 0 = 1 := by
+theorem binomPascal_zero_right (n : Nat) : binomPascal n 0 = 1 := by
   cases n <;> rfl
 
-private theorem binomPascal_eq_zero_of_lt {n k : Nat} (h : n < k) : binomPascal n k = 0 := by
+theorem binomPascal_eq_zero_of_lt {n k : Nat} (h : n < k) : binomPascal n k = 0 := by
   induction n generalizing k with
   | zero =>
     cases k with
@@ -3246,14 +3247,14 @@ private theorem binomPascal_eq_zero_of_lt {n k : Nat} (h : n < k) : binomPascal 
       have h2 : n < k + 1 := Nat.lt_trans h1 (Nat.lt_succ_self k)
       rw [ih h1, ih h2]
 
-private theorem binomPascal_self (n : Nat) : binomPascal n n = 1 := by
+theorem binomPascal_self (n : Nat) : binomPascal n n = 1 := by
   induction n with
   | zero => rfl
   | succ n ih =>
     unfold binomPascal
     rw [ih, binomPascal_eq_zero_of_lt (Nat.lt_succ_self n)]
 
-private theorem binomPascal_mul_fact (n k : Nat) (hk : k ≤ n) :
+theorem binomPascal_mul_fact (n k : Nat) (hk : k ≤ n) :
     binomPascal n k * (fact k * fact (n - k)) = fact n := by
   induction n generalizing k with
   | zero =>
@@ -3387,7 +3388,7 @@ theorem altSign_succ (n : Nat) : altSign (n + 1) = -altSign n := by
     simp only [h, h1, ↓reduceIte]
     decide
 
-private theorem ratQ_inv_mul_of_ne_zero {a b : RatQ} (ha : a ≠ 0) (hb : b ≠ 0) :
+theorem ratQ_inv_mul_of_ne_zero {a b : RatQ} (ha : a ≠ 0) (hb : b ≠ 0) :
     RatQ.inv (a * b) = RatQ.inv a * RatQ.inv b := by
   have hab : a * b ≠ 0 := by
     intro h
@@ -3408,19 +3409,19 @@ private theorem ratQ_inv_mul_of_ne_zero {a b : RatQ} (ha : a ≠ 0) (hb : b ≠ 
     _ = 1 * (RatQ.inv a * RatQ.inv b) := by rw [RatQ.inv_mul_cancel _ hab]
     _ = RatQ.inv a * RatQ.inv b := RatQ.one_mul _
 
-private theorem ratQ_mul_left_cancel {a b c : RatQ} (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
+theorem ratQ_mul_left_cancel {a b c : RatQ} (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
   have h1 := congrArg (RatQ.inv a * ·) h
   rw [← RatQ.mul_assoc, ← RatQ.mul_assoc, RatQ.inv_mul_cancel a ha, RatQ.one_mul, RatQ.one_mul] at h1
   exact h1
 
-private theorem pow_pos_of_pos (a n : Nat) (ha : 0 < a) : 0 < a ^ n := by
+theorem pow_pos_of_pos (a n : Nat) (ha : 0 < a) : 0 < a ^ n := by
   induction n with
   | zero => exact Nat.zero_lt_one
   | succ n ih =>
     rw [Nat.pow_succ]
     exact Nat.mul_pos ih ha
 
-private theorem pow_four_mul_four (n : Nat) : 4 ^ n * 4 ^ n = 16 ^ n := by
+theorem pow_four_mul_four (n : Nat) : 4 ^ n * 4 ^ n = 16 ^ n := by
   induction n with
   | zero => rfl
   | succ n ih =>
@@ -3509,7 +3510,7 @@ theorem binomQ_neg_half (n : Nat) :
 /-- Coefficientwise constant-term projection `QMod[[w]] → ℚ[[w]]`. -/
 def evalConstFPS (F : FPS QMod) : FPS RatQ := fun n => QMod.evalConst (F n)
 
-private theorem evalConst_finSum (n : Nat) (f : Nat → QMod) :
+theorem evalConst_finSum (n : Nat) (f : Nat → QMod) :
     QMod.evalConst (CommQAlg.finSum n f) = CommQAlg.finSum n (fun i => QMod.evalConst (f i)) := by
   induction n with
   | zero => exact QMod.evalConst_zero
@@ -3519,12 +3520,12 @@ private theorem evalConst_finSum (n : Nat) (f : Nat → QMod) :
       CommQAlg.finSum k (fun i => QMod.evalConst (f i)) + QMod.evalConst (f k)
     rw [QMod.evalConst_add, ih]
 
-private theorem evalConstFPS_one : FPS.Eqv (evalConstFPS (FPS.one : FPS QMod)) (FPS.one : FPS RatQ) := fun n => by
+theorem evalConstFPS_one : FPS.Eqv (evalConstFPS (FPS.one : FPS QMod)) (FPS.one : FPS RatQ) := fun n => by
   cases n with
   | zero => exact QMod.evalConst_one
   | succ _ => exact QMod.evalConst_zero
 
-private theorem evalConstFPS_mul (F G : FPS QMod) :
+theorem evalConstFPS_mul (F G : FPS QMod) :
     FPS.Eqv (evalConstFPS (FPS.mul F G)) (FPS.mul (evalConstFPS F) (evalConstFPS G)) := fun n => by
   unfold evalConstFPS
   change QMod.evalConst (CommQAlg.finSum (n + 1) (fun i => QMod.mul (F i) (G (n - i)))) =
@@ -3534,14 +3535,14 @@ private theorem evalConstFPS_mul (F G : FPS QMod) :
   intro i _
   exact QMod.evalConst_mul (F i) (G (n - i))
 
-private theorem evalConstFPS_pow (F : FPS QMod) (k : Nat) :
+theorem evalConstFPS_pow (F : FPS QMod) (k : Nat) :
     FPS.Eqv (evalConstFPS (FPS.pow F k)) (FPS.pow (evalConstFPS F) k) := by
   induction k with
   | zero => exact evalConstFPS_one
   | succ k ih =>
     exact (evalConstFPS_mul F (FPS.pow F k)).trans (FPS.mul_congr (FPS.Eqv.refl _) ih)
 
-private theorem evalConstFPS_invUnit (F : FPS QMod) (hF0 : F 0 = QMod.one) :
+theorem evalConstFPS_invUnit (F : FPS QMod) (hF0 : F 0 = QMod.one) :
     FPS.Eqv (evalConstFPS (FPS.invUnit F)) (FPS.invUnit (evalConstFPS F)) := by
   have he0 : evalConstFPS F 0 = 1 := by
     unfold evalConstFPS; rw [hF0]; exact QMod.evalConst_one
@@ -3570,10 +3571,10 @@ theorem evalConst_psiCoeff_eq_hConst (k j : Nat) :
   exact FPS.pow_congr (evalConstFPS_invUnit hQM hQM_zero_at) k j
 
 /-- Even-index embedding on `FPS RatQ`. -/
-private def embedEvenQ (F : FPS RatQ) : FPS RatQ := fun n =>
+def embedEvenQ (F : FPS RatQ) : FPS RatQ := fun n =>
   if n % 2 = 0 then F (n / 2) else 0
 
-private theorem embedEvenQ_one : FPS.Eqv (embedEvenQ (FPS.one : FPS RatQ)) FPS.one := fun n => by
+theorem embedEvenQ_one : FPS.Eqv (embedEvenQ (FPS.one : FPS RatQ)) FPS.one := fun n => by
   cases n with
   | zero => rfl
   | succ k =>
@@ -3587,7 +3588,7 @@ private theorem embedEvenQ_one : FPS.Eqv (embedEvenQ (FPS.one : FPS RatQ)) FPS.o
       | succ _ => rfl
     · simp only [h, ↓reduceIte]; rfl
 
-private theorem embedEvenQ_mul (F G : FPS RatQ) :
+theorem embedEvenQ_mul (F G : FPS RatQ) :
     FPS.Eqv (embedEvenQ (FPS.mul F G)) (FPS.mul (embedEvenQ F) (embedEvenQ G)) := fun n => by
   unfold embedEvenQ
   by_cases hmod : n % 2 = 0
@@ -3644,13 +3645,13 @@ private theorem embedEvenQ_mul (F G : FPS RatQ) :
       · simp only [hj0, ↓reduceIte, RatQ.zero_mul])]
     exact CommQAlg.finSum_zero_fn (n + 1)
 
-private theorem embedEvenQ_pow (F : FPS RatQ) (k : Nat) :
+theorem embedEvenQ_pow (F : FPS RatQ) (k : Nat) :
     FPS.Eqv (embedEvenQ (FPS.pow F k)) (FPS.pow (embedEvenQ F) k) := by
   induction k with
   | zero => exact embedEvenQ_one
   | succ k ih => exact (embedEvenQ_mul F (FPS.pow F k)).trans (FPS.mul_congr (FPS.Eqv.refl _) ih)
 
-private theorem invUnit_embedEvenQ (F : FPS RatQ) (hF0 : F 0 = 1) :
+theorem invUnit_embedEvenQ (F : FPS RatQ) (hF0 : F 0 = 1) :
     FPS.Eqv (FPS.invUnit (embedEvenQ F)) (embedEvenQ (FPS.invUnit F)) := by
   have he0 : embedEvenQ F 0 = 1 := hF0
   apply FPS.eqv_of_unit_mul_eqv he0
@@ -3664,11 +3665,11 @@ private theorem invUnit_embedEvenQ (F : FPS RatQ) (hF0 : F 0 = 1) :
   exact (FPS.mul_invUnit (embedEvenQ F) he0).trans hprod.symm
 
 /-- `2 sinh(t/2) = exp(t/2) - exp(-t/2) ∈ ℚ[[t]]`. -/
-private def expHalfP : FPS RatQ := FPS.expFPS (FPS.smulQ (RatQ.ofFrac 1 2) FPS.X)
-private def expHalfM : FPS RatQ := FPS.expFPS (FPS.smulQ (-(RatQ.ofFrac 1 2)) FPS.X)
-private def sinhHalf : FPS RatQ := FPS.sub expHalfP expHalfM
+def expHalfP : FPS RatQ := FPS.expFPS (FPS.smulQ (RatQ.ofFrac 1 2) FPS.X)
+def expHalfM : FPS RatQ := FPS.expFPS (FPS.smulQ (-(RatQ.ofFrac 1 2)) FPS.X)
+def sinhHalf : FPS RatQ := FPS.sub expHalfP expHalfM
 
-private theorem ratQ_half_pow_two_mul (m : Nat) :
+theorem ratQ_half_pow_two_mul (m : Nat) :
     (RatQ.ofFrac 1 2) ^ (2 * m) = RatQ.inv (RatQ.ofNat (4 ^ m)) := by
   induction m with
   | zero => decide
@@ -3682,7 +3683,7 @@ private theorem ratQ_half_pow_two_mul (m : Nat) :
         ratQ_inv_mul_of_ne_zero (RatQ.ofNat_ne_zero (pow_pos_of_pos 4 m (by decide))) (by decide),
         RatQ.mul_comm]
 
-private theorem ratQ_neg_pow_even (a : RatQ) (m : Nat) : (-a) ^ (2 * m) = a ^ (2 * m) := by
+theorem ratQ_neg_pow_even (a : RatQ) (m : Nat) : (-a) ^ (2 * m) = a ^ (2 * m) := by
   induction m with
   | zero => rfl
   | succ m ih =>
@@ -3691,11 +3692,11 @@ private theorem ratQ_neg_pow_even (a : RatQ) (m : Nat) : (-a) ^ (2 * m) = a ^ (2
     change (-a) * ((-a) * (-a) ^ (2 * m)) = a * (a * a ^ (2 * m))
     rw [ih, ← RatQ.mul_assoc, RatQ.neg_mul, RatQ.mul_neg, RatQ.neg_neg, RatQ.mul_assoc]
 
-private theorem ratQ_neg_pow_odd (a : RatQ) (m : Nat) : (-a) ^ (2 * m + 1) = -(a ^ (2 * m + 1)) := by
+theorem ratQ_neg_pow_odd (a : RatQ) (m : Nat) : (-a) ^ (2 * m + 1) = -(a ^ (2 * m + 1)) := by
   change (-a) * (-a) ^ (2 * m) = -(a * a ^ (2 * m))
   rw [ratQ_neg_pow_even, RatQ.neg_mul]
 
-private theorem sinhHalf_eq_X_embedEven_hConst :
+theorem sinhHalf_eq_X_embedEven_hConst :
     FPS.Eqv sinhHalf (FPS.mul FPS.X (embedEvenQ hConst)) := fun n => by
   have hsh : FPS.mul (FPS.X : FPS RatQ) (embedEvenQ hConst) n = FPS.shift (embedEvenQ hConst) n :=
     FPS.mul_X_eq_shift (embedEvenQ hConst) n
@@ -3737,14 +3738,14 @@ private theorem sinhHalf_eq_X_embedEven_hConst :
           _ = 2 * (k / 2 + 1) := (Nat.mul_succ 2 (k / 2)).symm
       rw [hk1, ratQ_neg_pow_even, RatQ.add_neg_cancel]
 
-private theorem sinhHalf_zero_at : sinhHalf 0 = 0 := by
+theorem sinhHalf_zero_at : sinhHalf 0 = 0 := by
   rw [sinhHalf_eq_X_embedEven_hConst 0, FPS.mul_zero_at]; exact RatQ.zero_mul _
 
-private theorem sinhHalf_one_at : sinhHalf 1 = 1 := by
+theorem sinhHalf_one_at : sinhHalf 1 = 1 := by
   rw [sinhHalf_eq_X_embedEven_hConst 1, FPS.mul_X_eq_shift (embedEvenQ hConst) 1]
   exact hConst_zero_at
 
-private theorem deriv_expHalfP : FPS.Eqv (FPS.deriv expHalfP) (FPS.smulQ (RatQ.ofFrac 1 2) expHalfP) := by
+theorem deriv_expHalfP : FPS.Eqv (FPS.deriv expHalfP) (FPS.smulQ (RatQ.ofFrac 1 2) expHalfP) := by
   refine (FPS.deriv_expFPS _).trans ?_
   have hd : FPS.Eqv (FPS.deriv (FPS.smulQ (RatQ.ofFrac 1 2) (FPS.X : FPS RatQ)))
       (FPS.const (RatQ.ofFrac 1 2)) := by
@@ -3756,7 +3757,7 @@ private theorem deriv_expHalfP : FPS.Eqv (FPS.deriv expHalfP) (FPS.smulQ (RatQ.o
   refine (FPS.mul_congr hd (FPS.Eqv.refl _)).trans ((FPS.const_mul _ _).trans ?_)
   intro m; rfl
 
-private theorem deriv_expHalfM : FPS.Eqv (FPS.deriv expHalfM) (FPS.smulQ (-(RatQ.ofFrac 1 2)) expHalfM) := by
+theorem deriv_expHalfM : FPS.Eqv (FPS.deriv expHalfM) (FPS.smulQ (-(RatQ.ofFrac 1 2)) expHalfM) := by
   refine (FPS.deriv_expFPS _).trans ?_
   have hd : FPS.Eqv (FPS.deriv (FPS.smulQ (-(RatQ.ofFrac 1 2)) (FPS.X : FPS RatQ)))
       (FPS.const (-(RatQ.ofFrac 1 2))) := by
@@ -3768,13 +3769,13 @@ private theorem deriv_expHalfM : FPS.Eqv (FPS.deriv expHalfM) (FPS.smulQ (-(RatQ
   refine (FPS.mul_congr hd (FPS.Eqv.refl _)).trans ((FPS.const_mul _ _).trans ?_)
   intro m; rfl
 
-private theorem expHalfP_mul_expHalfM : FPS.Eqv (FPS.mul expHalfP expHalfM) FPS.one := by
+theorem expHalfP_mul_expHalfM : FPS.Eqv (FPS.mul expHalfP expHalfM) FPS.one := by
   refine (FPS.expFPS_add _ _).symm.trans ((FPS.expFPS_congr ?_).trans FPS.expFPS_zero)
   intro n
   change RatQ.ofFrac 1 2 * (FPS.X n) + (-(RatQ.ofFrac 1 2)) * (FPS.X n) = 0
   rw [← RatQ.right_distrib, RatQ.add_neg_cancel, RatQ.zero_mul]
 
-private theorem deriv_sinhHalf :
+theorem deriv_sinhHalf :
     FPS.Eqv (FPS.deriv sinhHalf) (FPS.smulQ (RatQ.ofFrac 1 2) (FPS.add expHalfP expHalfM)) := by
   have hsub : FPS.Eqv (FPS.deriv sinhHalf) (FPS.add (FPS.deriv expHalfP) (FPS.neg (FPS.deriv expHalfM))) := by
     refine (FPS.deriv_add expHalfP (FPS.neg expHalfM)).trans (FPS.add_congr (FPS.Eqv.refl _) ?_)
@@ -3790,10 +3791,10 @@ private theorem deriv_sinhHalf :
       RatQ.ofFrac 1 2 * (expHalfP n + expHalfM n)
   rw [RatQ.neg_mul, RatQ.neg_neg, RatQ.left_distrib]
 
-private theorem ratQ_add_left_comm (a b c : RatQ) : a + (b + c) = b + (a + c) := by
+theorem ratQ_add_left_comm (a b c : RatQ) : a + (b + c) = b + (a + c) := by
   rw [← RatQ.add_assoc, RatQ.add_comm a b, RatQ.add_assoc]
 
-private theorem deriv_sinhHalf_sq :
+theorem deriv_sinhHalf_sq :
     FPS.Eqv (FPS.mul (FPS.deriv sinhHalf) (FPS.deriv sinhHalf))
       (FPS.add FPS.one (FPS.smulQ (RatQ.ofFrac 1 4) (FPS.mul sinhHalf sinhHalf))) := by
   have h14 : RatQ.ofFrac 1 2 * RatQ.ofFrac 1 2 = RatQ.ofFrac 1 4 := by decide
@@ -3859,15 +3860,15 @@ private theorem deriv_sinhHalf_sq :
     _ = FPS.one n + (RatQ.ofFrac 1 4 * S + (-RatQ.ofFrac 1 2) * FPS.one n) := by
           rw [← RatQ.add_assoc, RatQ.add_comm (RatQ.ofFrac 1 4 * S) (FPS.one n), RatQ.add_assoc]
 
-private def quarterX2 : FPS RatQ := FPS.smulQ (RatQ.ofFrac 1 4) (FPS.pow FPS.X 2)
+def quarterX2 : FPS RatQ := FPS.smulQ (RatQ.ofFrac 1 4) (FPS.pow FPS.X 2)
 
-private theorem quarterX2_zero_at : quarterX2 0 = 0 := by
+theorem quarterX2_zero_at : quarterX2 0 = 0 := by
   unfold quarterX2
   change RatQ.ofFrac 1 4 * FPS.pow (FPS.X : FPS RatQ) 2 0 = 0
   rw [FPS.pow_X_coeff 2 0]
   decide
 
-private theorem pow_quarterX2_coeff (j m : Nat) :
+theorem pow_quarterX2_coeff (j m : Nat) :
     FPS.pow quarterX2 j m = if m = 2 * j then RatQ.inv (RatQ.ofNat (4 ^ j)) else 0 := by
   induction j generalizing m with
   | zero =>
@@ -3916,7 +3917,7 @@ private theorem pow_quarterX2_coeff (j m : Nat) :
         rw [FPS.pow_X_coeff 2 i]
         simp only [hne, ↓reduceIte, hcz, RatQ.mul_zero, RatQ.zero_mul]
 
-private theorem deriv_compInv_sinhHalf :
+theorem deriv_compInv_sinhHalf :
     FPS.Eqv (FPS.deriv (LagrangeBurgers.compInv sinhHalf))
       (FPS.comp (LagrangeBurgers.oneAddPow (-RatQ.ofFrac 1 2)) quarterX2) := by
   let A := LagrangeBurgers.compInv sinhHalf
@@ -4325,7 +4326,7 @@ theorem isZLocDiv_of_hasPadicVal_nat {p k : Nat} {q : RatQ}
     (h : HasPadicVal p (Int.ofNat k) q) : IsZLocDiv p k q :=
   ⟨h.1, h.2.2⟩
 
-private theorem int_eq_of_natAbs_dvd {m : Nat} {z : Int} (h : m ∣ z.natAbs) :
+theorem int_eq_of_natAbs_dvd {m : Nat} {z : Int} (h : m ∣ z.natAbs) :
     ∃ n : Int, z = (m : Int) * n := by
   rcases h with ⟨k, hk⟩
   cases z with
@@ -4731,7 +4732,7 @@ theorem qmodIsZLocDiv_finSum {p k : Nat} (hp : IsPrime p) (n : Nat) (f : Nat →
     rw [CommQAlg.finSum_succ]
     exact qmodIsZLocDiv_add hp (ih (fun i hi => hf i (Nat.lt_succ_of_lt hi))) (hf n (Nat.lt_succ_self n))
 
-private theorem coeffList_isZLocDiv_head_tail {p k : Nat} {m : Mon} {c : RatQ}
+theorem coeffList_isZLocDiv_head_tail {p k : Nat} {m : Mon} {c : RatQ}
     {rest : List (Mon × RatQ)} (hc : isCanon ((m, c) :: rest) = true)
     (hall : ∀ m', IsZLocDiv p k (coeffList ((m, c) :: rest) m')) :
     IsZLocDiv p k c ∧ ∀ m', IsZLocDiv p k (coeffList rest m') := by
@@ -4828,7 +4829,7 @@ theorem theta_isZLocDiv {p k : Nat} (hp : IsPrime p) (h5 : 5 ≤ p) {f : QMod}
 
 /-! #### 4D. `p`-Integrality of `weierstrassLog` Below `(p - 1) / 2` and the `ℓ(λ) = 1` Main Term -/
 
-private theorem nat_two_mul_half_sub_one {p : Nat} (hodd : p % 2 = 1) :
+theorem nat_two_mul_half_sub_one {p : Nat} (hodd : p % 2 = 1) :
     2 * ((p - 1) / 2) = p - 1 := by
   have hp : p = 2 * (p / 2) + 1 := nat_eq_two_mul_div_add_one_of_odd (by rw [hodd]; decide)
   have hsub : p - 1 = 2 * (p / 2) := by
@@ -4836,7 +4837,7 @@ private theorem nat_two_mul_half_sub_one {p : Nat} (hodd : p % 2 = 1) :
     exact Nat.add_sub_cancel (2 * (p / 2)) 1
   rw [hsub, nat_two_mul_div]
 
-private theorem nat_two_mul_half_sub_one_add_one {p : Nat} (hodd : p % 2 = 1) :
+theorem nat_two_mul_half_sub_one_add_one {p : Nat} (hodd : p % 2 = 1) :
     2 * ((p - 1) / 2) + 1 = p := by
   have hp : p = 2 * (p / 2) + 1 := nat_eq_two_mul_div_add_one_of_odd (by rw [hodd]; decide)
   have hsub : p - 1 = 2 * (p / 2) := by
@@ -4844,20 +4845,20 @@ private theorem nat_two_mul_half_sub_one_add_one {p : Nat} (hodd : p % 2 = 1) :
     exact Nat.add_sub_cancel (2 * (p / 2)) 1
   rw [nat_two_mul_half_sub_one hodd, hsub, ← hp]
 
-private theorem nat_two_mul_add_one_lt_of_lt_half {m p : Nat} (hodd : p % 2 = 1)
+theorem nat_two_mul_add_one_lt_of_lt_half {m p : Nat} (hodd : p % 2 = 1)
     (hlt : m < (p - 1) / 2) : 2 * m + 1 < p := by
   have h1 : 2 * (m + 1) ≤ 2 * ((p - 1) / 2) := Nat.mul_le_mul_left 2 hlt
   rw [nat_two_mul_half_sub_one hodd, Nat.mul_succ] at h1
   have h2 : 2 * m + 1 < 2 * m + 2 := Nat.add_lt_add_left (by decide) (2 * m)
   exact Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 (Nat.sub_le p 1))
 
-private theorem nat_ge2_half_of_ge5 {p : Nat} (h5 : 5 ≤ p) : 2 ≤ (p - 1) / 2 :=
+theorem nat_ge2_half_of_ge5 {p : Nat} (h5 : 5 ≤ p) : 2 ≤ (p - 1) / 2 :=
   Nat.div_le_div_right (c := 2) (Nat.sub_le_sub_right h5 1)
 
-private theorem nat_ge4_half_of_ge11 {p : Nat} (h11 : 11 ≤ p) : 4 ≤ (p - 1) / 2 :=
+theorem nat_ge4_half_of_ge11 {p : Nat} (h11 : 11 ≤ p) : 4 ≤ (p - 1) / 2 :=
   Nat.le_trans (by decide : 4 ≤ 10 / 2) (Nat.div_le_div_right (c := 2) (Nat.sub_le_sub_right h11 1))
 
-private theorem nat_add_two_lt_of_lt_sub_three {i k : Nat} (h4 : 4 ≤ k)
+theorem nat_add_two_lt_of_lt_sub_three {i k : Nat} (h4 : 4 ≤ k)
     (hi : i < k - 3) : i + 2 < k := by
   have h1 : (i + 1) + 3 ≤ (k - 3) + 3 := Nat.add_le_add_right hi 3
   rw [Nat.sub_add_cancel (Nat.le_trans (by decide : 3 ≤ 4) h4)] at h1
@@ -4865,7 +4866,7 @@ private theorem nat_add_two_lt_of_lt_sub_three {i k : Nat} (h4 : 4 ≤ k)
     rw [Nat.add_assoc, Nat.add_assoc]; exact Nat.add_le_add_left (by decide) i
   exact Nat.le_trans h2 h1
 
-private theorem nat_sub_three_add_two {p : Nat} (h3 : 3 ≤ p) : p - 3 + 2 = p - 1 := by
+theorem nat_sub_three_add_two {p : Nat} (h3 : 3 ≤ p) : p - 3 + 2 = p - 1 := by
   have h1 : (p - 3 + 2) + 1 = p := by
     rw [Nat.add_assoc]; exact Nat.sub_add_cancel h3
   conv => rhs; rw [← h1]
@@ -5095,7 +5096,7 @@ theorem expFPS_eq_finSum_pow (A : FPS QMod) (hA0 : A 0 = QMod.zero) (n : Nat) :
     rw [FPS.expFPS_congr h1X j, expFPS_smulQ_X_coeff (R := QMod) 1 j, h1pow j, RatQ.one_mul]; rfl
   rw [hexpX, QMod.smulQ_mul_left, QMod.one_mul]
 
-private theorem fps_pow_smulQ (q : RatQ) (F : FPS QMod) (j : Nat) :
+theorem fps_pow_smulQ (q : RatQ) (F : FPS QMod) (j : Nat) :
     FPS.Eqv (FPS.pow (FPS.smulQ q F) j) (FPS.smulQ (q ^ j) (FPS.pow F j)) := by
   induction j with
   | zero =>
@@ -5114,12 +5115,12 @@ private theorem fps_pow_smulQ (q : RatQ) (F : FPS QMod) (j : Nat) :
 def weierstrassLogTrunc (M : Nat) : FPS QMod := fun n =>
   if n < M then weierstrassLog n else QMod.zero
 
-private theorem weierstrassLogTrunc_zero_at (M : Nat) :
+theorem weierstrassLogTrunc_zero_at (M : Nat) :
     weierstrassLogTrunc M 0 = QMod.zero := by
   unfold weierstrassLogTrunc
   split <;> rfl
 
-private theorem fps_pow_eq_trunc_of_ge2 (F G : FPS QMod) (M : Nat)
+theorem fps_pow_eq_trunc_of_ge2 (F G : FPS QMod) (M : Nat)
     (hF0 : F 0 = QMod.zero) (hG0 : G 0 = QMod.zero)
     (hbelow : ∀ m, m < M → F m = G m) :
     ∀ j, 2 ≤ j → ∀ n, n ≤ M → FPS.pow F j n = FPS.pow G j n := by
@@ -5170,7 +5171,7 @@ private theorem fps_pow_eq_trunc_of_ge2 (F G : FPS QMod) (M : Nat)
             have hni_le_M : n - i ≤ M := Nat.le_trans (Nat.sub_le n i) hn
             rw [hbelow i hi_lt_M, ih (Nat.le_add_left 2 r') (n - i) hni_le_M]
 
-private theorem fps_pow_qmodIsZLoc {p : Nat} (hp : IsPrime p) (F : FPS QMod)
+theorem fps_pow_qmodIsZLoc {p : Nat} (hp : IsPrime p) (F : FPS QMod)
     (hF : ∀ n, QModIsZLoc p (F n)) (j n : Nat) :
     QModIsZLoc p (FPS.pow F j n) := by
   induction j generalizing n with
@@ -5380,12 +5381,12 @@ theorem e2DegLe_of_isHomog {w : Nat} {f : QMod} (hf : QMod.isHomog w f) :
   rw [nat_two_mul_div] at hdiv
   exact hdiv
 
-private theorem qmod_E2_mul_E2 : QMod.mul QMod.E2 QMod.E2 = QMod.mono (2, 0, 0) 1 := by decide
-private theorem qmod_E4_mono : QMod.E4 = QMod.mono (0, 1, 0) 1 := by decide
-private theorem qmod_E2_mul_E4 : QMod.mul QMod.E2 QMod.E4 = QMod.mono (1, 1, 0) 1 := by decide
-private theorem qmod_E6_mono : QMod.E6 = QMod.mono (0, 0, 1) 1 := by decide
-private theorem qmod_E2_mul_E6 : QMod.mul QMod.E2 QMod.E6 = QMod.mono (1, 0, 1) 1 := by decide
-private theorem qmod_E4_mul_E4 : QMod.mul QMod.E4 QMod.E4 = QMod.mono (0, 2, 0) 1 := by decide
+theorem qmod_E2_mul_E2 : QMod.mul QMod.E2 QMod.E2 = QMod.mono (2, 0, 0) 1 := by decide
+theorem qmod_E4_mono : QMod.E4 = QMod.mono (0, 1, 0) 1 := by decide
+theorem qmod_E2_mul_E4 : QMod.mul QMod.E2 QMod.E4 = QMod.mono (1, 1, 0) 1 := by decide
+theorem qmod_E6_mono : QMod.E6 = QMod.mono (0, 0, 1) 1 := by decide
+theorem qmod_E2_mul_E6 : QMod.mul QMod.E2 QMod.E6 = QMod.mono (1, 0, 1) 1 := by decide
+theorem qmod_E4_mul_E4 : QMod.mul QMod.E4 QMod.E4 = QMod.mono (0, 2, 0) 1 := by decide
 
 /-- Leading `E₂`-degree action of `θ` on a monomial `(a, b, c)`:
     for every `(a', b', c')` with `a' ≥ a + 1`,
@@ -5509,7 +5510,7 @@ theorem coeff_thetaMono_ge (a b c a' b' c' : Nat) (hge : a + 1 ≤ a') :
   · rw [RatQ.add_zero, RatQ.add_zero]
 
 /-- Extract the exact `E₂`-degree-`d` layer of `l` lowered to `E₂`-degree `d - 1` and scaled by `scale`. -/
-private def extractE2Layer (d : Nat) (scale : RatQ) : List (Mon × RatQ) → QMod
+def extractE2Layer (d : Nat) (scale : RatQ) : List (Mon × RatQ) → QMod
   | [] => QMod.zero
   | ((a, b, c), q) :: rest =>
     if a = d then
@@ -5517,7 +5518,7 @@ private def extractE2Layer (d : Nat) (scale : RatQ) : List (Mon × RatQ) → QMo
     else
       extractE2Layer d scale rest
 
-private theorem extractE2Layer_isHomog {w d : Nat} (hd : 1 ≤ d) (_hw : 2 ≤ w) (scale : RatQ)
+theorem extractE2Layer_isHomog {w d : Nat} (hd : 1 ≤ d) (_hw : 2 ≤ w) (scale : RatQ)
     {l : List (Mon × RatQ)} (hc : isCanon l = true)
     (hlw : ∀ m, coeffList l m ≠ 0 → monWeight m = w) :
     QMod.isHomog (w - 2) (extractE2Layer d scale l) := by
@@ -5554,7 +5555,7 @@ private theorem extractE2Layer_isHomog {w d : Nat} (hd : 1 ≤ d) (_hw : 2 ≤ w
       · exact ih (isCanon_tail hc) hrest_w
     · exact ih (isCanon_tail hc) hrest_w
 
-private theorem extractE2Layer_isZLocDiv {p k d : Nat} (hp : IsPrime p) {scale : RatQ}
+theorem extractE2Layer_isZLocDiv {p k d : Nat} (hp : IsPrime p) {scale : RatQ}
     (hscale : IsZLoc p scale) {l : List (Mon × RatQ)} (hc : isCanon l = true)
     (hdiv : ∀ m, IsZLocDiv p k (coeffList l m)) :
     QModIsZLocDiv p k (extractE2Layer d scale l) := by
@@ -5572,7 +5573,7 @@ private theorem extractE2Layer_isZLocDiv {p k d : Nat} (hp : IsPrime p) {scale :
       · exact ih (isCanon_tail hc) hrest_div
     · exact ih (isCanon_tail hc) hrest_div
 
-private theorem coeff_theta_extractE2Layer_ge {w d : Nat} (hd : 1 ≤ d) (hdw : d + 2 ≤ w)
+theorem coeff_theta_extractE2Layer_ge {w d : Nat} (hd : 1 ≤ d) (hdw : d + 2 ≤ w)
     {l : List (Mon × RatQ)} (hc : isCanon l = true)
     (hlw : ∀ m, coeffList l m ≠ 0 → monWeight m = w)
     (a' b' c' : Nat) (hge : d ≤ a') :
@@ -5852,11 +5853,11 @@ eliminates Euclidean-GCD kernel recursion, verifying weights up to `w = 20` at d
 
 /-- Zero-recursion reduced rational literal certified by an explicit Bézout relation
     `x * |n| + y * d = 1` (`O(1)` kernel depth). -/
-private def qBez (n : Int) (d : Nat) (x y : Int) (hd : 0 < d := by decide)
+def qBez (n : Int) (d : Nat) (x y : Int) (hd : 0 < d := by decide)
     (hb : x * (n.natAbs : Int) + y * (d : Int) = 1 := by decide) : RatQ :=
   ⟨n, d, hd, myGcd_eq_one_of_bezout x y hb⟩
 
-private theorem ratQ_mul_eq_of_cross {a b c : RatQ}
+theorem ratQ_mul_eq_of_cross {a b c : RatQ}
     (h : a.num * b.num * (c.den : Int) = c.num * ((a.den * b.den : Nat) : Int)) :
     a * b = c := by
   apply RatQ.ext_equiv
@@ -5877,49 +5878,49 @@ private theorem ratQ_mul_eq_of_cross {a b c : RatQ}
             rw [Int.mul_assoc, Int.mul_comm ((a.den * b.den : Nat) : Int), ← Int.mul_assoc]
 
 /-- Unreduced rational pair for GCD-free kernel verification. -/
-private structure RawQ where
+structure RawQ where
   num : Int
   den : Nat
   den_pos : 0 < den
 
-private def RawQ.zero : RawQ := ⟨0, 1, Nat.zero_lt_one⟩
-private def RawQ.one : RawQ := ⟨1, 1, Nat.zero_lt_one⟩
-private def RawQ.ofInt (z : Int) : RawQ := ⟨z, 1, Nat.zero_lt_one⟩
-private def RawQ.ofNat (n : Nat) : RawQ := ⟨(n : Int), 1, Nat.zero_lt_one⟩
-private def RawQ.ofRatQ (q : RatQ) : RawQ := ⟨q.num, q.den, q.den_pos⟩
-private def RawQ.toRatQ (r : RawQ) : RatQ := RatQ.mkNorm r.num r.den r.den_pos
+def RawQ.zero : RawQ := ⟨0, 1, Nat.zero_lt_one⟩
+def RawQ.one : RawQ := ⟨1, 1, Nat.zero_lt_one⟩
+def RawQ.ofInt (z : Int) : RawQ := ⟨z, 1, Nat.zero_lt_one⟩
+def RawQ.ofNat (n : Nat) : RawQ := ⟨(n : Int), 1, Nat.zero_lt_one⟩
+def RawQ.ofRatQ (q : RatQ) : RawQ := ⟨q.num, q.den, q.den_pos⟩
+def RawQ.toRatQ (r : RawQ) : RatQ := RatQ.mkNorm r.num r.den r.den_pos
 
-private def RawQ.add (a b : RawQ) : RawQ :=
+def RawQ.add (a b : RawQ) : RawQ :=
   ⟨a.num * (b.den : Int) + b.num * (a.den : Int), a.den * b.den, Nat.mul_pos a.den_pos b.den_pos⟩
 
-private def RawQ.mul (a b : RawQ) : RawQ :=
+def RawQ.mul (a b : RawQ) : RawQ :=
   ⟨a.num * b.num, a.den * b.den, Nat.mul_pos a.den_pos b.den_pos⟩
 
-private def RawQ.neg (a : RawQ) : RawQ := ⟨-a.num, a.den, a.den_pos⟩
+def RawQ.neg (a : RawQ) : RawQ := ⟨-a.num, a.den, a.den_pos⟩
 
-private def RawQ.eqv (a b : RawQ) : Bool :=
+def RawQ.eqv (a b : RawQ) : Bool :=
   decide (a.num * (b.den : Int) = b.num * (a.den : Int))
 
-private theorem RawQ.toRatQ_zero : RawQ.zero.toRatQ = 0 := by decide
+theorem RawQ.toRatQ_zero : RawQ.zero.toRatQ = 0 := by decide
 
-private theorem RawQ.toRatQ_ofRatQ (q : RatQ) : (RawQ.ofRatQ q).toRatQ = q := by
+theorem RawQ.toRatQ_ofRatQ (q : RatQ) : (RawQ.ofRatQ q).toRatQ = q := by
   apply RatQ.ext_equiv
   exact RatQ.mkNorm_cross q.num q.den q.den_pos
 
-private theorem RawQ.toRatQ_ofNat (n : Nat) : (RawQ.ofNat n).toRatQ = RatQ.ofNat n := by
+theorem RawQ.toRatQ_ofNat (n : Nat) : (RawQ.ofNat n).toRatQ = RatQ.ofNat n := by
   apply RatQ.ext_equiv
   have h := RatQ.mkNorm_cross (n : Int) 1 Nat.zero_lt_one
   exact h
 
-private theorem RawQ.toRatQ_ofInt (z : Int) : (RawQ.ofInt z).toRatQ = RatQ.ofInt z := by
+theorem RawQ.toRatQ_ofInt (z : Int) : (RawQ.ofInt z).toRatQ = RatQ.ofInt z := by
   apply RatQ.ext_equiv
   exact RatQ.mkNorm_cross z 1 Nat.zero_lt_one
 
-private theorem RawQ.toRatQ_cross (a : RawQ) :
+theorem RawQ.toRatQ_cross (a : RawQ) :
     a.toRatQ.num * (a.den : Int) = a.num * (a.toRatQ.den : Int) :=
   RatQ.mkNorm_cross a.num a.den a.den_pos
 
-private theorem RawQ.toRatQ_eq_of_eqv {a b : RawQ} (h : a.eqv b = true) :
+theorem RawQ.toRatQ_eq_of_eqv {a b : RawQ} (h : a.eqv b = true) :
     a.toRatQ = b.toRatQ := by
   have heq : a.num * (b.den : Int) = b.num * (a.den : Int) := of_decide_eq_true h
   apply RatQ.ext_equiv
@@ -5939,7 +5940,7 @@ private theorem RawQ.toRatQ_eq_of_eqv {a b : RawQ} (h : a.eqv b = true) :
     _ = (b.toRatQ.num * (b.den : Int)) * ((a.toRatQ.den : Int) * (a.den : Int)) := by rw [← hb]
     _ = b.toRatQ.num * (a.toRatQ.den : Int) * ((a.den : Int) * (b.den : Int)) := by ac_rfl
 
-private theorem RawQ.toRatQ_add (a b : RawQ) : (a.add b).toRatQ = a.toRatQ + b.toRatQ := by
+theorem RawQ.toRatQ_add (a b : RawQ) : (a.add b).toRatQ = a.toRatQ + b.toRatQ := by
   apply RatQ.ext_equiv
   have hl : (a.add b).toRatQ.num * ((a.den * b.den : Nat) : Int) =
       (a.num * (b.den : Int) + b.num * (a.den : Int)) * ((a.add b).toRatQ.den : Int) :=
@@ -5996,7 +5997,7 @@ private theorem RawQ.toRatQ_add (a b : RawQ) : (a.add b).toRatQ = a.toRatQ + b.t
     _ = (a.toRatQ + b.toRatQ).num * ((a.add b).toRatQ.den : Int) *
           (((a.den * b.den : Nat) : Int) * ((a.toRatQ.den * b.toRatQ.den : Nat) : Int)) := by ac_rfl
 
-private theorem RawQ.toRatQ_mul (a b : RawQ) : (a.mul b).toRatQ = a.toRatQ * b.toRatQ := by
+theorem RawQ.toRatQ_mul (a b : RawQ) : (a.mul b).toRatQ = a.toRatQ * b.toRatQ := by
   apply RatQ.ext_equiv
   have hl : (a.mul b).toRatQ.num * ((a.den * b.den : Nat) : Int) =
       (a.num * b.num) * ((a.mul b).toRatQ.den : Int) :=
@@ -6039,7 +6040,7 @@ private theorem RawQ.toRatQ_mul (a b : RawQ) : (a.mul b).toRatQ = a.toRatQ * b.t
     _ = (a.toRatQ * b.toRatQ).num * ((a.mul b).toRatQ.den : Int) *
           (((a.den * b.den : Nat) : Int) * ((a.toRatQ.den * b.toRatQ.den : Nat) : Int)) := by ac_rfl
 
-private theorem RawQ.toRatQ_neg (a : RawQ) : a.neg.toRatQ = -a.toRatQ := by
+theorem RawQ.toRatQ_neg (a : RawQ) : a.neg.toRatQ = -a.toRatQ := by
   have hneg1 : (-1 : RatQ) = (RawQ.ofInt (-1)).toRatQ := by decide
   have hm : a.neg.toRatQ = (RawQ.ofInt (-1)).toRatQ * a.toRatQ := by
     rw [← RawQ.toRatQ_mul]
@@ -6052,17 +6053,17 @@ private theorem RawQ.toRatQ_neg (a : RawQ) : a.neg.toRatQ = -a.toRatQ := by
   rw [hm, ← hneg1, RatQ.neg_mul, RatQ.one_mul]
 
 /-- Unreduced quasimodular polynomial over `RawQ` for GCD-free kernel identity checking. -/
-private abbrev RawQMod := List (Mon × RawQ)
+abbrev RawQMod := List (Mon × RawQ)
 
-private def RawQMod.toQMod : RawQMod → QMod
+def RawQMod.toQMod : RawQMod → QMod
   | [] => QMod.zero
   | (m, r) :: rest => QMod.add (QMod.mono m r.toRatQ) (RawQMod.toQMod rest)
 
-private def RawQMod.coeff : RawQMod → Mon → RawQ
+def RawQMod.coeff : RawQMod → Mon → RawQ
   | [], _ => RawQ.zero
   | (m', r) :: rest, m => if m' = m then r.add (RawQMod.coeff rest m) else RawQMod.coeff rest m
 
-private theorem RawQMod.coeff_toRatQ (l : RawQMod) (m : Mon) :
+theorem RawQMod.coeff_toRatQ (l : RawQMod) (m : Mon) :
     (RawQMod.coeff l m).toRatQ = QMod.coeff (RawQMod.toQMod l) m := by
   induction l with
   | nil => exact RawQ.toRatQ_zero
@@ -6074,7 +6075,7 @@ private theorem RawQMod.coeff_toRatQ (l : RawQMod) (m : Mon) :
     · rw [RawQ.toRatQ_add, ih]
     · rw [RatQ.zero_add, ih]
 
-private theorem RawQMod.coeff_zero_of_not_mem (l : RawQMod) (m : Mon)
+theorem RawQMod.coeff_zero_of_not_mem (l : RawQMod) (m : Mon)
     (h : m ∉ l.map Prod.fst) : RawQMod.coeff l m = RawQ.zero := by
   induction l with
   | nil => rfl
@@ -6086,10 +6087,10 @@ private theorem RawQMod.coeff_zero_of_not_mem (l : RawQMod) (m : Mon)
     simp only [hne, ↓reduceIte]
     exact ih hrest
 
-private def monBeq (x y : Mon) : Bool :=
+def monBeq (x y : Mon) : Bool :=
   Nat.beq x.1 y.1 && Nat.beq x.2.1 y.2.1 && Nat.beq x.2.2 y.2.2
 
-private theorem monBeq_eq_true_iff {x y : Mon} : monBeq x y = true ↔ x = y := by
+theorem monBeq_eq_true_iff {x y : Mon} : monBeq x y = true ↔ x = y := by
   rcases x with ⟨a, b, c⟩
   rcases y with ⟨a', b', c'⟩
   unfold monBeq
@@ -6106,11 +6107,11 @@ private theorem monBeq_eq_true_iff {x y : Mon} : monBeq x y = true ↔ x = y := 
     rw [h1, h2, h3]
     simp only [Nat.beq_refl, Bool.and_self]
 
-private def monMem (m : Mon) : List Mon → Bool
+def monMem (m : Mon) : List Mon → Bool
   | [] => false
   | x :: rest => monBeq m x || monMem m rest
 
-private theorem monMem_eq_true_iff {m : Mon} {l : List Mon} : monMem m l = true ↔ m ∈ l := by
+theorem monMem_eq_true_iff {m : Mon} {l : List Mon} : monMem m l = true ↔ m ∈ l := by
   induction l with
   | nil =>
     constructor
@@ -6129,11 +6130,11 @@ private theorem monMem_eq_true_iff {m : Mon} {l : List Mon} : monMem m l = true 
       | head => exact Or.inl rfl
       | tail _ hrest => exact Or.inr hrest
 
-private def allCheck {α : Type} (p : α → Bool) : List α → Bool
+def allCheck {α : Type} (p : α → Bool) : List α → Bool
   | [] => true
   | x :: rest => p x && allCheck p rest
 
-private theorem allCheck_mem {α : Type} {p : α → Bool} {l : List α}
+theorem allCheck_mem {α : Type} {p : α → Bool} {l : List α}
     (h : allCheck p l = true) {x : α} (hx : x ∈ l) : p x = true := by
   induction l with
   | nil => cases hx
@@ -6144,13 +6145,13 @@ private theorem allCheck_mem {α : Type} {p : α → Bool} {l : List α}
     | head => exact hp.1
     | tail _ hrest => exact ih hp.2 hrest
 
-private def dedupMon : List Mon → List Mon
+def dedupMon : List Mon → List Mon
   | [] => []
   | m :: rest =>
     let r := dedupMon rest
     if monMem m r then r else m :: r
 
-private theorem mem_dedupMon {m : Mon} {l : List Mon} (h : m ∈ l) : m ∈ dedupMon l := by
+theorem mem_dedupMon {m : Mon} {l : List Mon} (h : m ∈ l) : m ∈ dedupMon l := by
   induction l with
   | nil => cases h
   | cons x rest ih =>
@@ -6167,11 +6168,11 @@ private theorem mem_dedupMon {m : Mon} {l : List Mon} (h : m ∈ l) : m ∈ dedu
       | true => simp only [↓reduceIte]; exact hm
       | false => simp only [Bool.false_eq_true, ↓reduceIte]; exact List.Mem.tail _ hm
 
-private def rawEqCheck (a b : RawQMod) : Bool :=
+def rawEqCheck (a b : RawQMod) : Bool :=
   allCheck (fun m => (RawQMod.coeff a m).eqv (RawQMod.coeff b m))
     (dedupMon (a.map Prod.fst ++ b.map Prod.fst))
 
-private theorem rawEqCheck_sound {a b : RawQMod} (h : rawEqCheck a b = true) :
+theorem rawEqCheck_sound {a b : RawQMod} (h : rawEqCheck a b = true) :
     RawQMod.toQMod a = RawQMod.toQMod b := by
   apply QMod.ext_coeff
   intro m
@@ -6189,11 +6190,11 @@ private theorem rawEqCheck_sound {a b : RawQMod} (h : rawEqCheck a b = true) :
     have hnb : m ∉ b.map Prod.fst := fun hb => hm (List.mem_append_right _ hb)
     rw [RawQMod.coeff_zero_of_not_mem a m hna, RawQMod.coeff_zero_of_not_mem b m hnb]
 
-private def rawAllIn (mons : List Mon) : RawQMod → Bool
+def rawAllIn (mons : List Mon) : RawQMod → Bool
   | [] => true
   | (m, _) :: rest => monMem m mons && rawAllIn mons rest
 
-private theorem rawAllIn_not_mem {mons : List Mon} {l : RawQMod}
+theorem rawAllIn_not_mem {mons : List Mon} {l : RawQMod}
     (h : rawAllIn mons l = true) {m : Mon} (hm : m ∉ mons) :
     m ∉ l.map Prod.fst := by
   induction l with
@@ -6208,11 +6209,11 @@ private theorem rawAllIn_not_mem {mons : List Mon} {l : RawQMod}
     | head => exact hm hmem
     | tail _ hrest => exact ih hp.2 hrest
 
-private def rawEqCheckOn (mons : List Mon) (a b : RawQMod) : Bool :=
+def rawEqCheckOn (mons : List Mon) (a b : RawQMod) : Bool :=
   rawAllIn mons a && rawAllIn mons b &&
     allCheck (fun m => (RawQMod.coeff a m).eqv (RawQMod.coeff b m)) mons
 
-private theorem rawEqCheckOn_sound {mons : List Mon} {a b : RawQMod}
+theorem rawEqCheckOn_sound {mons : List Mon} {a b : RawQMod}
     (h : rawEqCheckOn mons a b = true) :
     RawQMod.toQMod a = RawQMod.toQMod b := by
   unfold rawEqCheckOn at h
@@ -6237,10 +6238,10 @@ private instance instDecidableHasPadicVal (p : Nat) (v : Int) (q : RatQ) :
   | Int.negSucc k =>
       inferInstanceAs (Decidable (¬ (p ∣ q.num.natAbs) ∧ (p ^ (k + 1) ∣ q.den) ∧ ¬ (p ^ (k + 2) ∣ q.den)))
 
-private def RawQMod.ofQMod (f : QMod) : RawQMod :=
+def RawQMod.ofQMod (f : QMod) : RawQMod :=
   f.terms.map (fun t => (t.1, RawQ.ofRatQ t.2))
 
-private theorem RawQMod.toQMod_ofQMod (f : QMod) : RawQMod.toQMod (RawQMod.ofQMod f) = f := by
+theorem RawQMod.toQMod_ofQMod (f : QMod) : RawQMod.toQMod (RawQMod.ofQMod f) = f := by
   apply QMod.ext_coeff
   intro m
   rw [← RawQMod.coeff_toRatQ]
@@ -6255,9 +6256,9 @@ private theorem RawQMod.toQMod_ofQMod (f : QMod) : RawQMod.toQMod (RawQMod.ofQMo
     · rw [RawQ.toRatQ_add, RawQ.toRatQ_ofRatQ, ih]
     · exact ih
 
-private def RawQMod.add (a b : RawQMod) : RawQMod := a ++ b
+def RawQMod.add (a b : RawQMod) : RawQMod := a ++ b
 
-private theorem RawQMod.toQMod_add (a b : RawQMod) :
+theorem RawQMod.toQMod_add (a b : RawQMod) :
     RawQMod.toQMod (RawQMod.add a b) = QMod.add (RawQMod.toQMod a) (RawQMod.toQMod b) := by
   unfold RawQMod.add
   induction a with
@@ -6267,10 +6268,10 @@ private theorem RawQMod.toQMod_add (a b : RawQMod) :
     change QMod.add (QMod.mono m r.toRatQ) (RawQMod.toQMod (rest ++ b)) = _
     rw [ih, ← QMod.add_assoc]; rfl
 
-private def RawQMod.smul (s : RawQ) (a : RawQMod) : RawQMod :=
+def RawQMod.smul (s : RawQ) (a : RawQMod) : RawQMod :=
   a.map (fun t => (t.1, s.mul t.2))
 
-private theorem RawQMod.toQMod_smul (s : RawQ) (a : RawQMod) :
+theorem RawQMod.toQMod_smul (s : RawQ) (a : RawQMod) :
     RawQMod.toQMod (RawQMod.smul s a) = QMod.smulQ s.toRatQ (RawQMod.toQMod a) := by
   unfold RawQMod.smul
   induction a with
@@ -6287,7 +6288,7 @@ private theorem RawQMod.toQMod_smul (s : RawQ) (a : RawQMod) :
     · rfl
     · exact (RatQ.mul_zero _).symm
 
-private theorem qmod_mono_eq_smulQ (m : Mon) (c : RatQ) :
+theorem qmod_mono_eq_smulQ (m : Mon) (c : RatQ) :
     QMod.mono m c = QMod.smulQ c (QMod.mono m 1) := by
   apply QMod.ext_coeff; intro m'
   rw [QMod.coeff_smulQ, QMod.coeff_mono, QMod.coeff_mono]
@@ -6295,16 +6296,16 @@ private theorem qmod_mono_eq_smulQ (m : Mon) (c : RatQ) :
   · exact (RatQ.mul_one _).symm
   · exact (RatQ.mul_zero _).symm
 
-private theorem qmod_mono_mul_mono_q (m1 m2 : Mon) (c1 c2 : RatQ) :
+theorem qmod_mono_mul_mono_q (m1 m2 : Mon) (c1 c2 : RatQ) :
     QMod.mul (QMod.mono m1 c1) (QMod.mono m2 c2) = QMod.mono (monAdd m1 m2) (c1 * c2) := by
   rw [qmod_mono_eq_smulQ m1 c1, qmod_mono_eq_smulQ m2 c2,
       QMod.smulQ_mul_left, QMod.smulQ_mul_right, QMod.mono_mul_mono,
       ← QMod.mul_smulQ, ← qmod_mono_eq_smulQ]
 
-private def RawQMod.mulTerm (m1 : Mon) (r1 : RawQ) (b : RawQMod) : RawQMod :=
+def RawQMod.mulTerm (m1 : Mon) (r1 : RawQ) (b : RawQMod) : RawQMod :=
   b.map (fun t => (monAdd m1 t.1, r1.mul t.2))
 
-private theorem RawQMod.toQMod_mulTerm (m1 : Mon) (r1 : RawQ) (b : RawQMod) :
+theorem RawQMod.toQMod_mulTerm (m1 : Mon) (r1 : RawQ) (b : RawQMod) :
     RawQMod.toQMod (RawQMod.mulTerm m1 r1 b) = QMod.mul (QMod.mono m1 r1.toRatQ) (RawQMod.toQMod b) := by
   unfold RawQMod.mulTerm
   induction b with
@@ -6315,11 +6316,11 @@ private theorem RawQMod.toQMod_mulTerm (m1 : Mon) (r1 : RawQ) (b : RawQMod) :
       QMod.mul (QMod.mono m1 r1.toRatQ) (QMod.add (QMod.mono m2 r2.toRatQ) (RawQMod.toQMod rest))
     rw [ih, QMod.left_distrib, qmod_mono_mul_mono_q, RawQ.toRatQ_mul]
 
-private def RawQMod.mul : RawQMod → RawQMod → RawQMod
+def RawQMod.mul : RawQMod → RawQMod → RawQMod
   | [], _ => []
   | (m1, r1) :: rest, b => RawQMod.mulTerm m1 r1 b ++ RawQMod.mul rest b
 
-private theorem RawQMod.toQMod_mul (a b : RawQMod) :
+theorem RawQMod.toQMod_mul (a b : RawQMod) :
     RawQMod.toQMod (RawQMod.mul a b) = QMod.mul (RawQMod.toQMod a) (RawQMod.toQMod b) := by
   induction a with
   | nil => exact (QMod.zero_mul _).symm
@@ -6330,7 +6331,7 @@ private theorem RawQMod.toQMod_mul (a b : RawQMod) :
       QMod.mul (QMod.add (QMod.mono m1 r1.toRatQ) (RawQMod.toQMod rest)) (RawQMod.toQMod b)
     rw [RawQMod.toQMod_add, RawQMod.toQMod_mulTerm, ih, QMod.right_distrib]
 
-private def rawThetaMono (m : Mon) (r : RawQ) : RawQMod :=
+def rawThetaMono (m : Mon) (r : RawQ) : RawQMod :=
   let (a, b, c) := m
   let t1 : RawQMod := match a with
     | 0 => []
@@ -6346,7 +6347,7 @@ private def rawThetaMono (m : Mon) (r : RawQ) : RawQMod :=
                  ((a, b + 2, c₀), r.mul ⟨-(((c₀ + 1 : Nat) : Int)), 2, by decide⟩)]
   (t1 ++ t2) ++ t3
 
-private theorem toQMod_rawThetaMono (m : Mon) (r : RawQ) :
+theorem toQMod_rawThetaMono (m : Mon) (r : RawQ) :
     RawQMod.toQMod (rawThetaMono m r) = QMod.theta (QMod.mono m r.toRatQ) := by
   rcases m with ⟨a, b, c⟩
   have hmono_smul := qmod_mono_eq_smulQ (a, b, c) r.toRatQ
@@ -6453,11 +6454,11 @@ private theorem toQMod_rawThetaMono (m : Mon) (r : RawQ) :
         · rw [RatQ.mul_one, RatQ.mul_neg, RatQ.mul_neg, RatQ.mul_one, RatQ.mul_assoc]
         · rw [RatQ.mul_zero, RatQ.mul_zero]
 
-private def RawQMod.theta : RawQMod → RawQMod
+def RawQMod.theta : RawQMod → RawQMod
   | [] => []
   | (m, r) :: rest => rawThetaMono m r ++ RawQMod.theta rest
 
-private theorem RawQMod.toQMod_theta (a : RawQMod) :
+theorem RawQMod.toQMod_theta (a : RawQMod) :
     RawQMod.toQMod (RawQMod.theta a) = QMod.theta (RawQMod.toQMod a) := by
   induction a with
   | nil => exact (by decide : QMod.zero = QMod.theta QMod.zero)
@@ -6468,7 +6469,7 @@ private theorem RawQMod.toQMod_theta (a : RawQMod) :
       QMod.theta (QMod.add (QMod.mono m r.toRatQ) (RawQMod.toQMod rest))
     rw [RawQMod.toQMod_add, toQMod_rawThetaMono, ih, QMod.theta_add]
 
-private theorem allGt_mem {m' : Mon} : ∀ {l : List (Mon × RatQ)},
+theorem allGt_mem {m' : Mon} : ∀ {l : List (Mon × RatQ)},
     allGt m' l = true → ∀ {m c}, (m, c) ∈ l → monLt m' m = true
   | [], _, _, _, h => nomatch h
   | (_, _) :: _, hgt, _, _, List.Mem.head _ => by
@@ -6477,7 +6478,7 @@ private theorem allGt_mem {m' : Mon} : ∀ {l : List (Mon × RatQ)},
     unfold allGt at hgt; exact allGt_mem ((Bool.and_eq_true _ _).mp hgt).2 hrest
 
 /-- Zero-`myGcd` lookup of a monomial coefficient in a canonical `QMod`. -/
-private theorem coeff_eq_of_mem_terms (f : QMod) (m : Mon) (c : RatQ)
+theorem coeff_eq_of_mem_terms (f : QMod) (m : Mon) (c : RatQ)
     (hmem : (m, c) ∈ f.terms) : QMod.coeff f m = c := by
   unfold QMod.coeff
   have hall : ∀ (l : List (Mon × RatQ)), isCanon l = true → (m, c) ∈ l → coeffList l m = c := by
@@ -6507,7 +6508,7 @@ private theorem coeff_eq_of_mem_terms (f : QMod) (m : Mon) (c : RatQ)
   exact hall f.terms f.canon hmem
 
 /-- Zero-`myGcd` check for `QMod.isHomog w f` on any concrete canonical `QMod`. -/
-private theorem qmodIsHomog_of_terms (w : Nat) (f : QMod)
+theorem qmodIsHomog_of_terms (w : Nat) (f : QMod)
     (h : allCheck (fun t => decide (monWeight t.1 = w)) f.terms = true) :
     QMod.isHomog w f := by
   intro m hm
@@ -6531,7 +6532,7 @@ private theorem qmodIsHomog_of_terms (w : Nat) (f : QMod)
   exact hall f.terms h hm
 
 /-- Zero-`myGcd` check for `QModIsZLocDiv p k f` on any concrete canonical `QMod`. -/
-private theorem qmodIsZLocDiv_of_terms {p k : Nat} (hp : IsPrime p) (f : QMod)
+theorem qmodIsZLocDiv_of_terms {p k : Nat} (hp : IsPrime p) (f : QMod)
     (h : allCheck (fun t => decide (p ^ k ∣ t.2.num.natAbs ∧ ¬ (p ∣ t.2.den))) f.terms = true) :
     QModIsZLocDiv p k f := by
   intro m
@@ -6555,7 +6556,7 @@ private theorem qmodIsZLocDiv_of_terms {p k : Nat} (hp : IsPrime p) (f : QMod)
   exact hall f.terms h
 
 /-- Explicit `expFPS_succ` step for `(-K) • weierstrassLog`. -/
-private theorem expFPS_negK_weierstrassLog_succ (K n : Nat) :
+theorem expFPS_negK_weierstrassLog_succ (K n : Nat) :
     FPS.expFPS (FPS.smulQ (-(RatQ.ofNat K)) weierstrassLog) (n + 1) =
       QMod.smulQ (RatQ.ofFrac 1 (n + 1))
         (CommQAlg.finSum (n + 1) (fun i =>
@@ -6573,99 +6574,99 @@ private theorem expFPS_negK_weierstrassLog_succ (K n : Nat) :
   rw [← QMod.mul_smulQ, RatQ.mul_neg, RatQ.mul_comm (RatQ.ofNat (i + 1)) (RatQ.ofNat K), ← RatQ.ofNat_mul]
 
 /-- Exact `RawQMod` representations of `weierstrassLog 1..10`, `E12..E20`, and canonical cusp forms. -/
-private def rawLog1 : RawQMod := [((1, 0, 0), ⟨1, 24, by decide⟩)]
-private def rawLog2 : RawQMod := [((0, 1, 0), ⟨-1, 2880, by decide⟩)]
-private def rawLog3 : RawQMod := [((0, 0, 1), ⟨1, 181440, by decide⟩)]
-private def rawLog4 : RawQMod := [((0, 2, 0), ⟨-1, 9676800, by decide⟩)]
-private def rawLog5 : RawQMod := [((0, 1, 1), ⟨1, 479001600, by decide⟩)]
-private def rawLog6 : RawQMod :=
+def rawLog1 : RawQMod := [((1, 0, 0), ⟨1, 24, by decide⟩)]
+def rawLog2 : RawQMod := [((0, 1, 0), ⟨-1, 2880, by decide⟩)]
+def rawLog3 : RawQMod := [((0, 0, 1), ⟨1, 181440, by decide⟩)]
+def rawLog4 : RawQMod := [((0, 2, 0), ⟨-1, 9676800, by decide⟩)]
+def rawLog5 : RawQMod := [((0, 1, 1), ⟨1, 479001600, by decide⟩)]
+def rawLog6 : RawQMod :=
   [((0, 0, 2), ⟨-1, 62768369664, by decide⟩), ((0, 3, 0), ⟨-1, 35582976000, by decide⟩)]
-private def rawLog7 : RawQMod := [((0, 2, 1), ⟨1, 1046139494400, by decide⟩)]
-private def rawLog8 : RawQMod :=
+def rawLog7 : RawQMod := [((0, 2, 1), ⟨1, 1046139494400, by decide⟩)]
+def rawLog8 : RawQMod :=
   [((0, 1, 2), ⟨-1, 85364982743040, by decide⟩), ((0, 4, 0), ⟨-1, 105584394240000, by decide⟩)]
-private def rawLog9 : RawQMod :=
+def rawLog9 : RawQMod :=
   [((0, 0, 3), ⟨1, 16720671983468544, by decide⟩), ((0, 3, 1), ⟨29, 69511485947904000, by decide⟩)]
-private def rawLog10 : RawQMod :=
+def rawLog10 : RawQMod :=
   [((0, 2, 2), ⟨-97, 12845722603172659200, by decide⟩), ((0, 5, 0), ⟨-1, 300915523584000000, by decide⟩)]
 
-private theorem weierstrassLog_1_raw : weierstrassLog 1 = RawQMod.toQMod rawLog1 := by
+theorem weierstrassLog_1_raw : weierstrassLog 1 = RawQMod.toQMod rawLog1 := by
   rw [← RawQMod.toQMod_ofQMod (weierstrassLog 1)]; exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_2_raw : weierstrassLog 2 = RawQMod.toQMod rawLog2 := by
+theorem weierstrassLog_2_raw : weierstrassLog 2 = RawQMod.toQMod rawLog2 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 12) (weierstrassD 2) = _
   rw [weierstrassD_2_lit, ← RawQMod.toQMod_ofQMod d2_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 12),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_3_raw : weierstrassLog 3 = RawQMod.toQMod rawLog3 := by
+theorem weierstrassLog_3_raw : weierstrassLog 3 = RawQMod.toQMod rawLog3 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 30) (weierstrassD 3) = _
   rw [weierstrassD_3_lit, ← RawQMod.toQMod_ofQMod d3_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 30),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_4_raw : weierstrassLog 4 = RawQMod.toQMod rawLog4 := by
+theorem weierstrassLog_4_raw : weierstrassLog 4 = RawQMod.toQMod rawLog4 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 56) (weierstrassD 4) = _
   rw [weierstrassD_4_lit, ← RawQMod.toQMod_ofQMod d4_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 56),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_5_raw : weierstrassLog 5 = RawQMod.toQMod rawLog5 := by
+theorem weierstrassLog_5_raw : weierstrassLog 5 = RawQMod.toQMod rawLog5 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 90) (weierstrassD 5) = _
   rw [weierstrassD_5_lit, ← RawQMod.toQMod_ofQMod d5_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 90),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_6_raw : weierstrassLog 6 = RawQMod.toQMod rawLog6 := by
+theorem weierstrassLog_6_raw : weierstrassLog 6 = RawQMod.toQMod rawLog6 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 132) (weierstrassD 6) = _
   rw [weierstrassD_6_lit, ← RawQMod.toQMod_ofQMod d6_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 132),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_7_raw : weierstrassLog 7 = RawQMod.toQMod rawLog7 := by
+theorem weierstrassLog_7_raw : weierstrassLog 7 = RawQMod.toQMod rawLog7 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 182) (weierstrassD 7) = _
   rw [weierstrassD_7_lit, ← RawQMod.toQMod_ofQMod d7_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 182),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_8_raw : weierstrassLog 8 = RawQMod.toQMod rawLog8 := by
+theorem weierstrassLog_8_raw : weierstrassLog 8 = RawQMod.toQMod rawLog8 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 240) (weierstrassD 8) = _
   rw [weierstrassD_8_lit, ← RawQMod.toQMod_ofQMod d8_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 240),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_9_raw : weierstrassLog 9 = RawQMod.toQMod rawLog9 := by
+theorem weierstrassLog_9_raw : weierstrassLog 9 = RawQMod.toQMod rawLog9 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 306) (weierstrassD 9) = _
   rw [weierstrassD_9_lit, ← RawQMod.toQMod_ofQMod d9_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 306),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
-private theorem weierstrassLog_10_raw : weierstrassLog 10 = RawQMod.toQMod rawLog10 := by
+theorem weierstrassLog_10_raw : weierstrassLog 10 = RawQMod.toQMod rawLog10 := by
   change QMod.smulQ (RatQ.ofFrac (-1) 380) (weierstrassD 10) = _
   rw [weierstrassD_10_lit, ← RawQMod.toQMod_ofQMod d10_lit, ← RawQ.toRatQ_ofRatQ (RatQ.ofFrac (-1) 380),
       ← RawQMod.toQMod_smul]
   exact rawEqCheck_sound (by decide)
 
-private def rawE2 : RawQMod := [((1, 0, 0), RawQ.one)]
-private def rawE12 : RawQMod := [((0, 0, 2), ⟨250, 691, by decide⟩), ((0, 3, 0), ⟨441, 691, by decide⟩)]
-private def rawE14 : RawQMod := [((0, 2, 1), RawQ.one)]
-private def rawE16 : RawQMod := [((0, 1, 2), ⟨2000, 3617, by decide⟩), ((0, 4, 0), ⟨1617, 3617, by decide⟩)]
-private def rawE18 : RawQMod := [((0, 0, 3), ⟨5500, 43867, by decide⟩), ((0, 3, 1), ⟨38367, 43867, by decide⟩)]
-private def rawE20 : RawQMod := [((0, 2, 2), ⟨121250, 174611, by decide⟩), ((0, 5, 0), ⟨53361, 174611, by decide⟩)]
-private def rawDelta12 : RawQMod := [((0, 0, 2), ⟨-1, 1728, by decide⟩), ((0, 3, 0), ⟨1, 1728, by decide⟩)]
-private def rawE4Delta : RawQMod := [((0, 1, 2), ⟨-1, 1728, by decide⟩), ((0, 4, 0), ⟨1, 1728, by decide⟩)]
-private def rawE6Delta : RawQMod := [((0, 0, 3), ⟨-1, 1728, by decide⟩), ((0, 3, 1), ⟨1, 1728, by decide⟩)]
-private def rawE4SqDelta : RawQMod := [((0, 2, 2), ⟨-1, 1728, by decide⟩), ((0, 5, 0), ⟨1, 1728, by decide⟩)]
+def rawE2 : RawQMod := [((1, 0, 0), RawQ.one)]
+def rawE12 : RawQMod := [((0, 0, 2), ⟨250, 691, by decide⟩), ((0, 3, 0), ⟨441, 691, by decide⟩)]
+def rawE14 : RawQMod := [((0, 2, 1), RawQ.one)]
+def rawE16 : RawQMod := [((0, 1, 2), ⟨2000, 3617, by decide⟩), ((0, 4, 0), ⟨1617, 3617, by decide⟩)]
+def rawE18 : RawQMod := [((0, 0, 3), ⟨5500, 43867, by decide⟩), ((0, 3, 1), ⟨38367, 43867, by decide⟩)]
+def rawE20 : RawQMod := [((0, 2, 2), ⟨121250, 174611, by decide⟩), ((0, 5, 0), ⟨53361, 174611, by decide⟩)]
+def rawDelta12 : RawQMod := [((0, 0, 2), ⟨-1, 1728, by decide⟩), ((0, 3, 0), ⟨1, 1728, by decide⟩)]
+def rawE4Delta : RawQMod := [((0, 1, 2), ⟨-1, 1728, by decide⟩), ((0, 4, 0), ⟨1, 1728, by decide⟩)]
+def rawE6Delta : RawQMod := [((0, 0, 3), ⟨-1, 1728, by decide⟩), ((0, 3, 1), ⟨1, 1728, by decide⟩)]
+def rawE4SqDelta : RawQMod := [((0, 2, 2), ⟨-1, 1728, by decide⟩), ((0, 5, 0), ⟨1, 1728, by decide⟩)]
 
-private theorem E2_raw : QMod.E2 = RawQMod.toQMod rawE2 := by
+theorem E2_raw : QMod.E2 = RawQMod.toQMod rawE2 := by
   rw [← RawQMod.toQMod_ofQMod QMod.E2]; exact rawEqCheck_sound (by decide)
-private theorem E12_raw : E12 = RawQMod.toQMod rawE12 := by
+theorem E12_raw : E12 = RawQMod.toQMod rawE12 := by
   rw [← RawQMod.toQMod_ofQMod E12]; exact rawEqCheck_sound (by decide)
-private theorem E14_raw : E14 = RawQMod.toQMod rawE14 := by
+theorem E14_raw : E14 = RawQMod.toQMod rawE14 := by
   rw [← RawQMod.toQMod_ofQMod E14]; exact rawEqCheck_sound (by decide)
-private theorem E16_raw : E16 = RawQMod.toQMod rawE16 := by
+theorem E16_raw : E16 = RawQMod.toQMod rawE16 := by
   rw [← RawQMod.toQMod_ofQMod E16]; exact rawEqCheck_sound (by decide)
-private theorem E18_raw : E18 = RawQMod.toQMod rawE18 := by
+theorem E18_raw : E18 = RawQMod.toQMod rawE18 := by
   rw [← RawQMod.toQMod_ofQMod E18]; exact rawEqCheck_sound (by decide)
-private theorem E20_raw : E20 = RawQMod.toQMod rawE20 := by
+theorem E20_raw : E20 = RawQMod.toQMod rawE20 := by
   rw [← RawQMod.toQMod_ofQMod E20]; exact rawEqCheck_sound (by decide)
-private theorem Delta_raw : Delta = RawQMod.toQMod rawDelta12 := by
+theorem Delta_raw : Delta = RawQMod.toQMod rawDelta12 := by
   rw [← RawQMod.toQMod_ofQMod Delta]; exact rawEqCheck_sound (by decide)
-private theorem E4Delta_raw : E4Delta = RawQMod.toQMod rawE4Delta := by
+theorem E4Delta_raw : E4Delta = RawQMod.toQMod rawE4Delta := by
   rw [← RawQMod.toQMod_ofQMod E4Delta]; exact rawEqCheck_sound (by decide)
-private theorem E6Delta_raw : E6Delta = RawQMod.toQMod rawE6Delta := by
+theorem E6Delta_raw : E6Delta = RawQMod.toQMod rawE6Delta := by
   rw [← RawQMod.toQMod_ofQMod E6Delta]; exact rawEqCheck_sound (by decide)
-private theorem E4SqDelta_raw : E4SqDelta = RawQMod.toQMod rawE4SqDelta := by
+theorem E4SqDelta_raw : E4SqDelta = RawQMod.toQMod rawE4SqDelta := by
   rw [← RawQMod.toQMod_ofQMod E4SqDelta]; exact rawEqCheck_sound (by decide)
 
 /-! #### 5B. Structural Proof that `dim M₁₄ = 1` and `dim S₁₄ = 0` (`k = 15` Sanity Baseline) -/
@@ -6739,16 +6740,16 @@ theorem cusp_space_wt14_trivial {f : QMod}
 
 /-! #### 5C. Verified Prime Witnesses (`p ∈ {13, 17, 19}`), `k = 15` Sanity Check, and Sharp Composite Counterexample (`k = 21`) -/
 
-private def rawOne : RawQMod := [((0, 0, 0), RawQ.one)]
+def rawOne : RawQMod := [((0, 0, 0), RawQ.one)]
 
-private theorem qmod_one_raw : QMod.one = RawQMod.toQMod rawOne := by
+theorem qmod_one_raw : QMod.one = RawQMod.toQMod rawOne := by
   rw [← RawQMod.toQMod_ofQMod QMod.one]; exact rawEqCheck_sound (by decide)
 
-private def rawFinSum : Nat → (Nat → RawQMod) → RawQMod
+def rawFinSum : Nat → (Nat → RawQMod) → RawQMod
   | 0, _ => []
   | n + 1, f => RawQMod.add (rawFinSum n f) (f n)
 
-private theorem toQMod_rawFinSum (n : Nat) (f : Nat → RawQMod) :
+theorem toQMod_rawFinSum (n : Nat) (f : Nat → RawQMod) :
     RawQMod.toQMod (rawFinSum n f) = CommQAlg.finSum n (fun i => RawQMod.toQMod (f i)) := by
   induction n with
   | zero => rfl
@@ -6757,12 +6758,12 @@ private theorem toQMod_rawFinSum (n : Nat) (f : Nat → RawQMod) :
     rw [RawQMod.toQMod_add, ih]
     rfl
 
-private def rawLogAt : Nat → RawQMod
+def rawLogAt : Nat → RawQMod
   | 1 => rawLog1 | 2 => rawLog2 | 3 => rawLog3 | 4 => rawLog4 | 5 => rawLog5
   | 6 => rawLog6 | 7 => rawLog7 | 8 => rawLog8 | 9 => rawLog9 | 10 => rawLog10
   | _ => []
 
-private theorem weierstrassLog_eq_rawLogAt (m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 10) :
+theorem weierstrassLog_eq_rawLogAt (m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 10) :
     weierstrassLog m = RawQMod.toQMod (rawLogAt m) := by
   match m with
   | 1 => exact weierstrassLog_1_raw
@@ -6778,19 +6779,19 @@ private theorem weierstrassLog_eq_rawLogAt (m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 
   | 0 => exact absurd h1 (by decide)
   | n + 11 => exact absurd (Nat.le_trans (Nat.le_add_left 11 n) h2) (by decide)
 
-private def rawExpStep (K : Nat) (prev : Nat → RawQMod) (n : Nat) : RawQMod :=
+def rawExpStep (K : Nat) (prev : Nat → RawQMod) (n : Nat) : RawQMod :=
   RawQMod.smul ⟨1, n + 1, Nat.succ_pos n⟩
     (rawFinSum (n + 1) (fun i =>
       RawQMod.mul (RawQMod.smul (RawQ.ofInt (-((K * (i + 1) : Nat) : Int))) (rawLogAt (i + 1)))
         (prev (n - i))))
 
-private theorem ratQ_inv_ofNat_eq_raw (K : Nat) (hK : 0 < K) :
+theorem ratQ_inv_ofNat_eq_raw (K : Nat) (hK : 0 < K) :
     RatQ.inv (RatQ.ofNat K) = (⟨1, K, hK⟩ : RawQ).toRatQ := by
   have h1 : RatQ.inv (RatQ.ofNat K) = RatQ.ofFrac 1 K := by
     rw [ratQ_ofFrac_eq_mul_inv 1 K hK]; exact (RatQ.one_mul _).symm
   rw [h1]; unfold RatQ.ofFrac RawQ.toRatQ; simp only [hK, ↓reduceDIte]
 
-private def monsW : Nat → List Mon
+def monsW : Nat → List Mon
   | 2 => [(1, 0, 0)]
   | 4 => [(0, 1, 0), (2, 0, 0)]
   | 6 => [(0, 0, 1), (1, 1, 0), (3, 0, 0)]
@@ -6803,7 +6804,7 @@ private def monsW : Nat → List Mon
   | 20 => [(0, 2, 2), (0, 5, 0), (1, 0, 3), (1, 3, 1), (2, 1, 2), (2, 4, 0), (3, 2, 1), (4, 0, 2), (4, 3, 0), (5, 1, 1), (6, 2, 0), (7, 0, 1), (8, 1, 0), (10, 0, 0)]
   | _ => []
 
-private theorem expFPS_negK_step_of_raw (K n : Nat) (hn : n < 10)
+theorem expFPS_negK_step_of_raw (K n : Nat) (hn : n < 10)
     (prev : Nat → RawQMod) (target : RawQMod)
     (hprev : ∀ i, i < n + 1 → psiCoeff K (n - i) = RawQMod.toQMod (prev (n - i)))
     (hchk : rawEqCheckOn (monsW (2 * (n + 1))) (rawExpStep K prev n) target = true) :
@@ -6828,25 +6829,25 @@ private theorem expFPS_negK_step_of_raw (K n : Nat) (hn : n < 10)
   rw [hfrac, ← RawQMod.toQMod_smul]
   exact rawEqCheckOn_sound hchk
 
-private theorem smulQ_eq_of_raw (mons : List Mon) (s : RawQ) (a b : QMod)
+theorem smulQ_eq_of_raw (mons : List Mon) (s : RawQ) (a b : QMod)
     (h : rawEqCheckOn mons (RawQMod.smul s (RawQMod.ofQMod a)) (RawQMod.ofQMod b) = true) :
     QMod.smulQ s.toRatQ a = b := by
   rw [← RawQMod.toQMod_ofQMod a, ← RawQMod.toQMod_ofQMod b, ← RawQMod.toQMod_smul]
   exact rawEqCheckOn_sound h
 
-private theorem aE_closed_form_of_mul (aE : RatQ) (k M : Nat) (hk : 0 < k)
+theorem aE_closed_form_of_mul (aE : RatQ) (k M : Nat) (hk : 0 < k)
     (hmul : aE * RatQ.ofNat (k * 16 ^ M) = altSign M * RatQ.ofNat (binomNat (2 * M) M)) :
     aE = altSign M * RatQ.ofNat (binomNat (2 * M) M) * RatQ.inv (RatQ.ofNat (k * 16 ^ M)) := by
   have hpos : 0 < k * 16 ^ M := Nat.mul_pos hk (Nat.pow_pos (by decide : 0 < 16))
   have hne : RatQ.ofNat (k * 16 ^ M) ≠ 0 := RatQ.ofNat_ne_zero hpos
   rw [← hmul, RatQ.mul_assoc, RatQ.mul_inv_cancel _ hne, RatQ.mul_one]
 
-private def checkPrimeAux (p : Nat) : Nat → Bool
+def checkPrimeAux (p : Nat) : Nat → Bool
   | 0 => true
   | 1 => true
   | d' + 2 => decide (¬ (d' + 2 ∣ p)) && checkPrimeAux p (d' + 1)
 
-private theorem isPrime_of_check {p : Nat} (h2 : 2 ≤ p)
+theorem isPrime_of_check {p : Nat} (h2 : 2 ≤ p)
     (hchk : checkPrimeAux p (p - 1) = true) : IsPrime p := by
   refine ⟨h2, fun d hd => ?_⟩
   have hp_pos : 0 < p := Nat.lt_of_lt_of_le (by decide) h2
@@ -6877,7 +6878,7 @@ private theorem isPrime_of_check {p : Nat} (h2 : 2 ≤ p)
       have hdm : d ≤ p - 1 := Nat.le_sub_one_of_lt (Nat.lt_of_le_of_ne hle hp)
       exact False.elim (haux (p - 1) hchk d hd2 hdm hd)
 
-private theorem nat_sub_ne_add_succ {n i m : Nat} (h : n - i = m + (n + 1)) : False :=
+theorem nat_sub_ne_add_succ {n i m : Nat} (h : n - i = m + (n + 1)) : False :=
   Nat.not_le_of_gt (Nat.lt_of_le_of_lt (Nat.sub_le n i) (Nat.lt_succ_self n))
     (h ▸ Nat.le_add_left (n + 1) m)
 
@@ -6888,29 +6889,29 @@ theorem isPrime_19 : IsPrime 19 := isPrime_of_check (by decide) (by decide)
 
 /-! ##### Verified Exact Witness: `k = 13` (weight `12`, `n = 6`) -/
 
-private def rawPsi_13_1 : RawQMod :=
+def rawPsi_13_1 : RawQMod :=
   [
     ((1, 0, 0), ⟨(-13), 24, by decide⟩)
   ]
-private def rawPsi_13_2 : RawQMod :=
+def rawPsi_13_2 : RawQMod :=
   [
     ((0, 1, 0), ⟨13, 2880, by decide⟩),
     ((2, 0, 0), ⟨169, 1152, by decide⟩)
   ]
-private def rawPsi_13_3 : RawQMod :=
+def rawPsi_13_3 : RawQMod :=
   [
     ((0, 0, 1), ⟨(-13), 181440, by decide⟩),
     ((1, 1, 0), ⟨(-169), 69120, by decide⟩),
     ((3, 0, 0), ⟨(-2197), 82944, by decide⟩)
   ]
-private def rawPsi_13_4 : RawQMod :=
+def rawPsi_13_4 : RawQMod :=
   [
     ((0, 2, 0), ⟨1339, 116121600, by decide⟩),
     ((1, 0, 1), ⟨169, 4354560, by decide⟩),
     ((2, 1, 0), ⟨2197, 3317760, by decide⟩),
     ((4, 0, 0), ⟨28561, 7962624, by decide⟩)
   ]
-private def rawPsi_13_5 : RawQMod :=
+def rawPsi_13_5 : RawQMod :=
   [
     ((0, 1, 1), ⟨(-403), 1149603840, by decide⟩),
     ((1, 2, 0), ⟨(-17407), 2786918400, by decide⟩),
@@ -6918,7 +6919,7 @@ private def rawPsi_13_5 : RawQMod :=
     ((3, 1, 0), ⟨(-28561), 238878720, by decide⟩),
     ((5, 0, 0), ⟨(-371293), 955514880, by decide⟩)
   ]
-private def rawPsi_13_6 : RawQMod :=
+def rawPsi_13_6 : RawQMod :=
   [
     ((0, 0, 2), ⟨41, 14780620800, by decide⟩),
     ((0, 3, 0), ⟨1921, 88289574912, by decide⟩),
@@ -6928,7 +6929,7 @@ private def rawPsi_13_6 : RawQMod :=
     ((4, 1, 0), ⟨371293, 22932357120, by decide⟩),
     ((6, 0, 0), ⟨4826809, 137594142720, by decide⟩)
   ]
-private def rawPsi_13 : Nat → RawQMod
+def rawPsi_13 : Nat → RawQMod
   | 0 => rawOne
   | 1 => rawPsi_13_1
   | 2 => rawPsi_13_2
@@ -6938,16 +6939,16 @@ private def rawPsi_13 : Nat → RawQMod
   | 6 => rawPsi_13_6
   | _ => []
 
-private theorem psiCoeff_13_0 : psiCoeff 13 0 = RawQMod.toQMod (rawPsi_13 0) := by
+theorem psiCoeff_13_0 : psiCoeff 13 0 = RawQMod.toQMod (rawPsi_13 0) := by
   rw [psiCoeff_eq_exp_weierstrassLog]; change QMod.one = _; exact qmod_one_raw
-private theorem psiCoeff_13_1 : psiCoeff 13 1 = RawQMod.toQMod (rawPsi_13 1) := by
+theorem psiCoeff_13_1 : psiCoeff 13 1 = RawQMod.toQMod (rawPsi_13 1) := by
   apply expFPS_negK_step_of_raw 13 0 (by decide) rawPsi_13 (rawPsi_13 1)
   · intro i hi
     match h : 0 - i with
     | 0 => exact psiCoeff_13_0
     | _ + 1 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_13_2 : psiCoeff 13 2 = RawQMod.toQMod (rawPsi_13 2) := by
+theorem psiCoeff_13_2 : psiCoeff 13 2 = RawQMod.toQMod (rawPsi_13 2) := by
   apply expFPS_negK_step_of_raw 13 1 (by decide) rawPsi_13 (rawPsi_13 2)
   · intro i hi
     match h : 1 - i with
@@ -6955,7 +6956,7 @@ private theorem psiCoeff_13_2 : psiCoeff 13 2 = RawQMod.toQMod (rawPsi_13 2) := 
     | 1 => exact psiCoeff_13_1
     | _ + 2 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_13_3 : psiCoeff 13 3 = RawQMod.toQMod (rawPsi_13 3) := by
+theorem psiCoeff_13_3 : psiCoeff 13 3 = RawQMod.toQMod (rawPsi_13 3) := by
   apply expFPS_negK_step_of_raw 13 2 (by decide) rawPsi_13 (rawPsi_13 3)
   · intro i hi
     match h : 2 - i with
@@ -6964,7 +6965,7 @@ private theorem psiCoeff_13_3 : psiCoeff 13 3 = RawQMod.toQMod (rawPsi_13 3) := 
     | 2 => exact psiCoeff_13_2
     | _ + 3 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_13_4 : psiCoeff 13 4 = RawQMod.toQMod (rawPsi_13 4) := by
+theorem psiCoeff_13_4 : psiCoeff 13 4 = RawQMod.toQMod (rawPsi_13 4) := by
   apply expFPS_negK_step_of_raw 13 3 (by decide) rawPsi_13 (rawPsi_13 4)
   · intro i hi
     match h : 3 - i with
@@ -6974,7 +6975,7 @@ private theorem psiCoeff_13_4 : psiCoeff 13 4 = RawQMod.toQMod (rawPsi_13 4) := 
     | 3 => exact psiCoeff_13_3
     | _ + 4 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_13_5 : psiCoeff 13 5 = RawQMod.toQMod (rawPsi_13 5) := by
+theorem psiCoeff_13_5 : psiCoeff 13 5 = RawQMod.toQMod (rawPsi_13 5) := by
   apply expFPS_negK_step_of_raw 13 4 (by decide) rawPsi_13 (rawPsi_13 5)
   · intro i hi
     match h : 4 - i with
@@ -6985,7 +6986,7 @@ private theorem psiCoeff_13_5 : psiCoeff 13 5 = RawQMod.toQMod (rawPsi_13 5) := 
     | 4 => exact psiCoeff_13_4
     | _ + 5 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_13_6 : psiCoeff 13 6 = RawQMod.toQMod (rawPsi_13 6) := by
+theorem psiCoeff_13_6_raw : psiCoeff 13 6 = RawQMod.toQMod (rawPsi_13 6) := by
   apply expFPS_negK_step_of_raw 13 5 (by decide) rawPsi_13 (rawPsi_13 6)
   · intro i hi
     match h : 5 - i with
@@ -7029,7 +7030,7 @@ theorem weightProj_masterFormula_13_decomp_a (r : RatQ) :
       QMod.add (QMod.add (QMod.smulQ aE_13 E12) (QMod.smulQ aDelta_13 Delta)) (QMod.theta P_13) := by
   have hwp := weightProj_top_masterFormula_odd r 6
   change QMod.weightProj 12 (masterFormula r 13) = _ at hwp
-  rw [hwp, psiCoeff_13_6, ratQ_inv_ofNat_eq_raw 13 (by decide), ← RawQMod.toQMod_smul]
+  rw [hwp, psiCoeff_13_6_raw, ratQ_inv_ofNat_eq_raw 13 (by decide), ← RawQMod.toQMod_smul]
   rw [E12_raw, Delta_raw, ← RawQMod.toQMod_ofQMod P_13,
       ← RawQ.toRatQ_ofRatQ aE_13, ← RawQ.toRatQ_ofRatQ aDelta_13,
       ← RawQMod.toQMod_smul, ← RawQMod.toQMod_smul, ← RawQMod.toQMod_theta,
@@ -7041,7 +7042,7 @@ theorem weightProj_masterFormula_13_decomp_b (r : RatQ) :
       QMod.add (QMod.add (QMod.smulQ bE_13 E12) (QMod.smulQ bDelta_13 Delta)) (QMod.mul QMod.E2 Q_13) := by
   have hwp := weightProj_top_masterFormula_odd r 6
   change QMod.weightProj 12 (masterFormula r 13) = _ at hwp
-  rw [hwp, psiCoeff_13_6, ratQ_inv_ofNat_eq_raw 13 (by decide), ← RawQMod.toQMod_smul]
+  rw [hwp, psiCoeff_13_6_raw, ratQ_inv_ofNat_eq_raw 13 (by decide), ← RawQMod.toQMod_smul]
   rw [E12_raw, Delta_raw, E2_raw, ← RawQMod.toQMod_ofQMod Q_13,
       ← RawQ.toRatQ_ofRatQ bE_13, ← RawQ.toRatQ_ofRatQ bDelta_13,
       ← RawQMod.toQMod_smul, ← RawQMod.toQMod_smul, ← RawQMod.toQMod_mul,
@@ -7055,11 +7056,11 @@ theorem aE_13_closed_form :
   rw [hrhs]
   exact ratQ_mul_eq_of_cross (by decide)
 
-private def p_aE_13 : RatQ := qBez 231 4194304 (-453929) 25
-private def p_aDelta_13 : RatQ := qBez (-1429571) 150450048000 20976820331 (-199321)
-private def p_bE_13 : RatQ := qBez 162443 6621718118400 1423496355107 (-34921)
-private def p_bDelta_13 : RatQ := qBez 423007 40120012800 (-16428636257) 173216
-private def pP_13 : QMod :=
+def p_aE_13 : RatQ := qBez 231 4194304 (-453929) 25
+def p_aDelta_13 : RatQ := qBez (-1429571) 150450048000 20976820331 (-199321)
+def p_bE_13 : RatQ := qBez 162443 6621718118400 1423496355107 (-34921)
+def p_bDelta_13 : RatQ := qBez 423007 40120012800 (-16428636257) 173216
+def pP_13 : QMod :=
   ⟨[
     ((0, 1, 1), qBez 2639210977 44144787456000 13035110586913 (-779308474)),
     ((1, 2, 0), qBez 12591007 200658124800 38058933343 (-2388143)),
@@ -7067,7 +7068,7 @@ private def pP_13 : QMod :=
     ((3, 1, 0), qBez 7054567 80263249920 (-9273528617) 815077),
     ((5, 0, 0), qBez 4826809 57330892800 2322628489 (-195547))
   ], by decide⟩
-private def pQ_13 : QMod :=
+def pQ_13 : QMod :=
   ⟨[
     ((0, 1, 1), qBez 5239 27590492160 (-5429623481) 1031),
     ((1, 2, 0), qBez 226291 133772083200 (-12984033989) 21964),
@@ -7076,9 +7077,9 @@ private def pQ_13 : QMod :=
     ((5, 0, 0), qBez 4826809 137594142720 13788807049 (-483712))
   ], by decide⟩
 
-private theorem p_smul_P_13 : QMod.smulQ (RatQ.ofNat 13) P_13 = pP_13 := by
+theorem p_smul_P_13 : QMod.smulQ (RatQ.ofNat 13) P_13 = pP_13 := by
   rw [← RawQ.toRatQ_ofNat 13]; exact smulQ_eq_of_raw (monsW 10) (RawQ.ofNat 13) P_13 pP_13 (by decide)
-private theorem p_smul_Q_13 : QMod.smulQ (RatQ.ofNat 13) Q_13 = pQ_13 := by
+theorem p_smul_Q_13 : QMod.smulQ (RatQ.ofNat 13) Q_13 = pQ_13 := by
   rw [← RawQ.toRatQ_ofNat 13]; exact smulQ_eq_of_raw (monsW 10) (RawQ.ofNat 13) Q_13 pQ_13 (by decide)
 
 /-- Exact verified `13`-adic witness (`p = 13`): `v_13(a_E, a_Δ, b_E, b_Δ) = (-1, +1, -1, +1)`
@@ -7112,29 +7113,29 @@ theorem witness_13_padic_valuations :
 
 /-! ##### Verified Exact Witness: `k = 15` (weight `14`, `n = 7`) -/
 
-private def rawPsi_15_1 : RawQMod :=
+def rawPsi_15_1 : RawQMod :=
   [
     ((1, 0, 0), ⟨(-5), 8, by decide⟩)
   ]
-private def rawPsi_15_2 : RawQMod :=
+def rawPsi_15_2 : RawQMod :=
   [
     ((0, 1, 0), ⟨1, 192, by decide⟩),
     ((2, 0, 0), ⟨25, 128, by decide⟩)
   ]
-private def rawPsi_15_3 : RawQMod :=
+def rawPsi_15_3 : RawQMod :=
   [
     ((0, 0, 1), ⟨(-1), 12096, by decide⟩),
     ((1, 1, 0), ⟨(-5), 1536, by decide⟩),
     ((3, 0, 0), ⟨(-125), 3072, by decide⟩)
   ]
-private def rawPsi_15_4 : RawQMod :=
+def rawPsi_15_4 : RawQMod :=
   [
     ((0, 2, 0), ⟨13, 860160, by decide⟩),
     ((1, 0, 1), ⟨5, 96768, by decide⟩),
     ((2, 1, 0), ⟨25, 24576, by decide⟩),
     ((4, 0, 0), ⟨625, 98304, by decide⟩)
   ]
-private def rawPsi_15_5 : RawQMod :=
+def rawPsi_15_5 : RawQMod :=
   [
     ((0, 1, 1), ⟨(-59), 127733760, by decide⟩),
     ((1, 2, 0), ⟨(-13), 1376256, by decide⟩),
@@ -7142,7 +7143,7 @@ private def rawPsi_15_5 : RawQMod :=
     ((3, 1, 0), ⟨(-125), 589824, by decide⟩),
     ((5, 0, 0), ⟨(-625), 786432, by decide⟩)
   ]
-private def rawPsi_15_6 : RawQMod :=
+def rawPsi_15_6 : RawQMod :=
   [
     ((0, 0, 2), ⟨17, 4649508864, by decide⟩),
     ((0, 3, 0), ⟨11351, 354248294400, by decide⟩),
@@ -7152,7 +7153,7 @@ private def rawPsi_15_6 : RawQMod :=
     ((4, 1, 0), ⟨625, 18874368, by decide⟩),
     ((6, 0, 0), ⟨3125, 37748736, by decide⟩)
   ]
-private def rawPsi_15_7 : RawQMod :=
+def rawPsi_15_7 : RawQMod :=
   [
     ((0, 2, 1), ⟨(-193), 135258439680, by decide⟩),
     ((1, 0, 2), ⟨(-85), 37196070912, by decide⟩),
@@ -7163,7 +7164,7 @@ private def rawPsi_15_7 : RawQMod :=
     ((5, 1, 0), ⟨(-625), 150994944, by decide⟩),
     ((7, 0, 0), ⟨(-15625), 2113929216, by decide⟩)
   ]
-private def rawPsi_15 : Nat → RawQMod
+def rawPsi_15 : Nat → RawQMod
   | 0 => rawOne
   | 1 => rawPsi_15_1
   | 2 => rawPsi_15_2
@@ -7174,16 +7175,16 @@ private def rawPsi_15 : Nat → RawQMod
   | 7 => rawPsi_15_7
   | _ => []
 
-private theorem psiCoeff_15_0 : psiCoeff 15 0 = RawQMod.toQMod (rawPsi_15 0) := by
+theorem psiCoeff_15_0 : psiCoeff 15 0 = RawQMod.toQMod (rawPsi_15 0) := by
   rw [psiCoeff_eq_exp_weierstrassLog]; change QMod.one = _; exact qmod_one_raw
-private theorem psiCoeff_15_1 : psiCoeff 15 1 = RawQMod.toQMod (rawPsi_15 1) := by
+theorem psiCoeff_15_1 : psiCoeff 15 1 = RawQMod.toQMod (rawPsi_15 1) := by
   apply expFPS_negK_step_of_raw 15 0 (by decide) rawPsi_15 (rawPsi_15 1)
   · intro i hi
     match h : 0 - i with
     | 0 => exact psiCoeff_15_0
     | _ + 1 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_2 : psiCoeff 15 2 = RawQMod.toQMod (rawPsi_15 2) := by
+theorem psiCoeff_15_2 : psiCoeff 15 2 = RawQMod.toQMod (rawPsi_15 2) := by
   apply expFPS_negK_step_of_raw 15 1 (by decide) rawPsi_15 (rawPsi_15 2)
   · intro i hi
     match h : 1 - i with
@@ -7191,7 +7192,7 @@ private theorem psiCoeff_15_2 : psiCoeff 15 2 = RawQMod.toQMod (rawPsi_15 2) := 
     | 1 => exact psiCoeff_15_1
     | _ + 2 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_3 : psiCoeff 15 3 = RawQMod.toQMod (rawPsi_15 3) := by
+theorem psiCoeff_15_3 : psiCoeff 15 3 = RawQMod.toQMod (rawPsi_15 3) := by
   apply expFPS_negK_step_of_raw 15 2 (by decide) rawPsi_15 (rawPsi_15 3)
   · intro i hi
     match h : 2 - i with
@@ -7200,7 +7201,7 @@ private theorem psiCoeff_15_3 : psiCoeff 15 3 = RawQMod.toQMod (rawPsi_15 3) := 
     | 2 => exact psiCoeff_15_2
     | _ + 3 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_4 : psiCoeff 15 4 = RawQMod.toQMod (rawPsi_15 4) := by
+theorem psiCoeff_15_4 : psiCoeff 15 4 = RawQMod.toQMod (rawPsi_15 4) := by
   apply expFPS_negK_step_of_raw 15 3 (by decide) rawPsi_15 (rawPsi_15 4)
   · intro i hi
     match h : 3 - i with
@@ -7210,7 +7211,7 @@ private theorem psiCoeff_15_4 : psiCoeff 15 4 = RawQMod.toQMod (rawPsi_15 4) := 
     | 3 => exact psiCoeff_15_3
     | _ + 4 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_5 : psiCoeff 15 5 = RawQMod.toQMod (rawPsi_15 5) := by
+theorem psiCoeff_15_5 : psiCoeff 15 5 = RawQMod.toQMod (rawPsi_15 5) := by
   apply expFPS_negK_step_of_raw 15 4 (by decide) rawPsi_15 (rawPsi_15 5)
   · intro i hi
     match h : 4 - i with
@@ -7221,7 +7222,7 @@ private theorem psiCoeff_15_5 : psiCoeff 15 5 = RawQMod.toQMod (rawPsi_15 5) := 
     | 4 => exact psiCoeff_15_4
     | _ + 5 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_6 : psiCoeff 15 6 = RawQMod.toQMod (rawPsi_15 6) := by
+theorem psiCoeff_15_6 : psiCoeff 15 6 = RawQMod.toQMod (rawPsi_15 6) := by
   apply expFPS_negK_step_of_raw 15 5 (by decide) rawPsi_15 (rawPsi_15 6)
   · intro i hi
     match h : 5 - i with
@@ -7233,7 +7234,7 @@ private theorem psiCoeff_15_6 : psiCoeff 15 6 = RawQMod.toQMod (rawPsi_15 6) := 
     | 5 => exact psiCoeff_15_5
     | _ + 6 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_15_7 : psiCoeff 15 7 = RawQMod.toQMod (rawPsi_15 7) := by
+theorem psiCoeff_15_7 : psiCoeff 15 7 = RawQMod.toQMod (rawPsi_15 7) := by
   apply expFPS_negK_step_of_raw 15 6 (by decide) rawPsi_15 (rawPsi_15 7)
   · intro i hi
     match h : 6 - i with
@@ -7310,29 +7311,29 @@ theorem witness_15_valuations :
 
 /-! ##### Verified Exact Witness: `k = 17` (weight `16`, `n = 8`) -/
 
-private def rawPsi_17_1 : RawQMod :=
+def rawPsi_17_1 : RawQMod :=
   [
     ((1, 0, 0), ⟨(-17), 24, by decide⟩)
   ]
-private def rawPsi_17_2 : RawQMod :=
+def rawPsi_17_2 : RawQMod :=
   [
     ((0, 1, 0), ⟨17, 2880, by decide⟩),
     ((2, 0, 0), ⟨289, 1152, by decide⟩)
   ]
-private def rawPsi_17_3 : RawQMod :=
+def rawPsi_17_3 : RawQMod :=
   [
     ((0, 0, 1), ⟨(-17), 181440, by decide⟩),
     ((1, 1, 0), ⟨(-289), 69120, by decide⟩),
     ((3, 0, 0), ⟨(-4913), 82944, by decide⟩)
   ]
-private def rawPsi_17_4 : RawQMod :=
+def rawPsi_17_4 : RawQMod :=
   [
     ((0, 2, 0), ⟨2227, 116121600, by decide⟩),
     ((1, 0, 1), ⟨289, 4354560, by decide⟩),
     ((2, 1, 0), ⟨4913, 3317760, by decide⟩),
     ((4, 0, 0), ⟨83521, 7962624, by decide⟩)
   ]
-private def rawPsi_17_5 : RawQMod :=
+def rawPsi_17_5 : RawQMod :=
   [
     ((0, 1, 1), ⟨(-3383), 5748019200, by decide⟩),
     ((1, 2, 0), ⟨(-37859), 2786918400, by decide⟩),
@@ -7340,7 +7341,7 @@ private def rawPsi_17_5 : RawQMod :=
     ((3, 1, 0), ⟨(-83521), 238878720, by decide⟩),
     ((5, 0, 0), ⟨(-1419857), 955514880, by decide⟩)
   ]
-private def rawPsi_17_6 : RawQMod :=
+def rawPsi_17_6 : RawQMod :=
   [
     ((0, 0, 2), ⟨43877, 9415255449600, by decide⟩),
     ((0, 3, 0), ⟨6474229, 143470559232000, by decide⟩),
@@ -7350,7 +7351,7 @@ private def rawPsi_17_6 : RawQMod :=
     ((4, 1, 0), ⟨1419857, 22932357120, by decide⟩),
     ((6, 0, 0), ⟨24137569, 137594142720, by decide⟩)
   ]
-private def rawPsi_17_7 : RawQMod :=
+def rawPsi_17_7 : RawQMod :=
   [
     ((0, 2, 1), ⟨(-6093973), 3012881743872000, by decide⟩),
     ((1, 0, 2), ⟨(-745909), 225966130790400, by decide⟩),
@@ -7361,7 +7362,7 @@ private def rawPsi_17_7 : RawQMod :=
     ((5, 1, 0), ⟨(-24137569), 2751882854400, by decide⟩),
     ((7, 0, 0), ⟨(-410338673), 23115815976960, by decide⟩)
   ]
-private def rawPsi_17_8 : RawQMod :=
+def rawPsi_17_8 : RawQMod :=
   [
     ((0, 1, 2), ⟨1321, 42568187904000, by decide⟩),
     ((0, 4, 0), ⟨122051, 1423934264180736, by decide⟩),
@@ -7374,7 +7375,7 @@ private def rawPsi_17_8 : RawQMod :=
     ((6, 1, 0), ⟨410338673, 396271131033600, by decide⟩),
     ((8, 0, 0), ⟨6975757441, 4438236667576320, by decide⟩)
   ]
-private def rawPsi_17 : Nat → RawQMod
+def rawPsi_17 : Nat → RawQMod
   | 0 => rawOne
   | 1 => rawPsi_17_1
   | 2 => rawPsi_17_2
@@ -7386,16 +7387,16 @@ private def rawPsi_17 : Nat → RawQMod
   | 8 => rawPsi_17_8
   | _ => []
 
-private theorem psiCoeff_17_0 : psiCoeff 17 0 = RawQMod.toQMod (rawPsi_17 0) := by
+theorem psiCoeff_17_0 : psiCoeff 17 0 = RawQMod.toQMod (rawPsi_17 0) := by
   rw [psiCoeff_eq_exp_weierstrassLog]; change QMod.one = _; exact qmod_one_raw
-private theorem psiCoeff_17_1 : psiCoeff 17 1 = RawQMod.toQMod (rawPsi_17 1) := by
+theorem psiCoeff_17_1 : psiCoeff 17 1 = RawQMod.toQMod (rawPsi_17 1) := by
   apply expFPS_negK_step_of_raw 17 0 (by decide) rawPsi_17 (rawPsi_17 1)
   · intro i hi
     match h : 0 - i with
     | 0 => exact psiCoeff_17_0
     | _ + 1 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_2 : psiCoeff 17 2 = RawQMod.toQMod (rawPsi_17 2) := by
+theorem psiCoeff_17_2 : psiCoeff 17 2 = RawQMod.toQMod (rawPsi_17 2) := by
   apply expFPS_negK_step_of_raw 17 1 (by decide) rawPsi_17 (rawPsi_17 2)
   · intro i hi
     match h : 1 - i with
@@ -7403,7 +7404,7 @@ private theorem psiCoeff_17_2 : psiCoeff 17 2 = RawQMod.toQMod (rawPsi_17 2) := 
     | 1 => exact psiCoeff_17_1
     | _ + 2 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_3 : psiCoeff 17 3 = RawQMod.toQMod (rawPsi_17 3) := by
+theorem psiCoeff_17_3 : psiCoeff 17 3 = RawQMod.toQMod (rawPsi_17 3) := by
   apply expFPS_negK_step_of_raw 17 2 (by decide) rawPsi_17 (rawPsi_17 3)
   · intro i hi
     match h : 2 - i with
@@ -7412,7 +7413,7 @@ private theorem psiCoeff_17_3 : psiCoeff 17 3 = RawQMod.toQMod (rawPsi_17 3) := 
     | 2 => exact psiCoeff_17_2
     | _ + 3 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_4 : psiCoeff 17 4 = RawQMod.toQMod (rawPsi_17 4) := by
+theorem psiCoeff_17_4 : psiCoeff 17 4 = RawQMod.toQMod (rawPsi_17 4) := by
   apply expFPS_negK_step_of_raw 17 3 (by decide) rawPsi_17 (rawPsi_17 4)
   · intro i hi
     match h : 3 - i with
@@ -7422,7 +7423,7 @@ private theorem psiCoeff_17_4 : psiCoeff 17 4 = RawQMod.toQMod (rawPsi_17 4) := 
     | 3 => exact psiCoeff_17_3
     | _ + 4 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_5 : psiCoeff 17 5 = RawQMod.toQMod (rawPsi_17 5) := by
+theorem psiCoeff_17_5 : psiCoeff 17 5 = RawQMod.toQMod (rawPsi_17 5) := by
   apply expFPS_negK_step_of_raw 17 4 (by decide) rawPsi_17 (rawPsi_17 5)
   · intro i hi
     match h : 4 - i with
@@ -7433,7 +7434,7 @@ private theorem psiCoeff_17_5 : psiCoeff 17 5 = RawQMod.toQMod (rawPsi_17 5) := 
     | 4 => exact psiCoeff_17_4
     | _ + 5 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_6 : psiCoeff 17 6 = RawQMod.toQMod (rawPsi_17 6) := by
+theorem psiCoeff_17_6 : psiCoeff 17 6 = RawQMod.toQMod (rawPsi_17 6) := by
   apply expFPS_negK_step_of_raw 17 5 (by decide) rawPsi_17 (rawPsi_17 6)
   · intro i hi
     match h : 5 - i with
@@ -7445,7 +7446,7 @@ private theorem psiCoeff_17_6 : psiCoeff 17 6 = RawQMod.toQMod (rawPsi_17 6) := 
     | 5 => exact psiCoeff_17_5
     | _ + 6 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_7 : psiCoeff 17 7 = RawQMod.toQMod (rawPsi_17 7) := by
+theorem psiCoeff_17_7 : psiCoeff 17 7 = RawQMod.toQMod (rawPsi_17 7) := by
   apply expFPS_negK_step_of_raw 17 6 (by decide) rawPsi_17 (rawPsi_17 7)
   · intro i hi
     match h : 6 - i with
@@ -7458,7 +7459,7 @@ private theorem psiCoeff_17_7 : psiCoeff 17 7 = RawQMod.toQMod (rawPsi_17 7) := 
     | 6 => exact psiCoeff_17_6
     | _ + 7 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_17_8 : psiCoeff 17 8 = RawQMod.toQMod (rawPsi_17 8) := by
+theorem psiCoeff_17_8 : psiCoeff 17 8 = RawQMod.toQMod (rawPsi_17 8) := by
   apply expFPS_negK_step_of_raw 17 7 (by decide) rawPsi_17 (rawPsi_17 8)
   · intro i hi
     match h : 7 - i with
@@ -7536,11 +7537,11 @@ theorem aE_17_closed_form :
   rw [hrhs]
   exact ratQ_mul_eq_of_cross (by decide)
 
-private def p_aE_17 : RatQ := qBez 6435 2147483648 379772555 (-1138)
-private def p_aDelta_17 : RatQ := qBez (-1738554929) 3531627447828480 (-899862064227631) 442985465
-private def p_bE_17 : RatQ := qBez 62339749 533975349067776000 (-125265245291799251) 14624278
-private def p_bDelta_17 : RatQ := qBez 149869331 2587272855552000 430613947084571 (-24943571)
-private def pP_17 : QMod :=
+def p_aE_17 : RatQ := qBez 6435 2147483648 379772555 (-1138)
+def p_aDelta_17 : RatQ := qBez (-1738554929) 3531627447828480 (-899862064227631) 442985465
+def p_bE_17 : RatQ := qBez 62339749 533975349067776000 (-125265245291799251) 14624278
+def p_bDelta_17 : RatQ := qBez 149869331 2587272855552000 430613947084571 (-24943571)
+def pP_17 : QMod :=
   ⟨[
     ((0, 2, 1), qBez 3027552031862929 1263385675894358016000 (-419969665356647378831) 1006406862078141),
     ((1, 0, 2), qBez 73319897363 102547538627788800 (-29165982628652773) 20853224577),
@@ -7551,7 +7552,7 @@ private def pP_17 : QMod :=
     ((5, 1, 0), qBez 19285917631 5547795834470400 (-1918539856596929) 6669459863),
     ((7, 0, 0), qBez 6975757441 2588971389419520 47792848544641 (-128773659))
   ], by decide⟩
-private def pQ_17 : QMod :=
+def pQ_17 : QMod :=
   ⟨[
     ((0, 2, 1), qBez 103597541 72309161852928000 (-28370811503185939) 40646942),
     ((1, 0, 2), qBez 12680453 10846374277939200 975353589843917 (-1140282)),
@@ -7563,9 +7564,9 @@ private def pQ_17 : QMod :=
     ((7, 0, 0), qBez 6975757441 4438236667576320 1157352015438721 (-1819057328))
   ], by decide⟩
 
-private theorem p_smul_P_17 : QMod.smulQ (RatQ.ofNat 17) P_17 = pP_17 := by
+theorem p_smul_P_17 : QMod.smulQ (RatQ.ofNat 17) P_17 = pP_17 := by
   rw [← RawQ.toRatQ_ofNat 17]; exact smulQ_eq_of_raw (monsW 14) (RawQ.ofNat 17) P_17 pP_17 (by decide)
-private theorem p_smul_Q_17 : QMod.smulQ (RatQ.ofNat 17) Q_17 = pQ_17 := by
+theorem p_smul_Q_17 : QMod.smulQ (RatQ.ofNat 17) Q_17 = pQ_17 := by
   rw [← RawQ.toRatQ_ofNat 17]; exact smulQ_eq_of_raw (monsW 14) (RawQ.ofNat 17) Q_17 pQ_17 (by decide)
 
 /-- Exact verified `17`-adic witness (`p = 17`): `v_17(a_E, a_Δ, b_E, b_Δ) = (-1, +1, -1, +1)`
@@ -7599,29 +7600,29 @@ theorem witness_17_padic_valuations :
 
 /-! ##### Verified Exact Witness: `k = 19` (weight `18`, `n = 9`) -/
 
-private def rawPsi_19_1 : RawQMod :=
+def rawPsi_19_1 : RawQMod :=
   [
     ((1, 0, 0), ⟨(-19), 24, by decide⟩)
   ]
-private def rawPsi_19_2 : RawQMod :=
+def rawPsi_19_2 : RawQMod :=
   [
     ((0, 1, 0), ⟨19, 2880, by decide⟩),
     ((2, 0, 0), ⟨361, 1152, by decide⟩)
   ]
-private def rawPsi_19_3 : RawQMod :=
+def rawPsi_19_3 : RawQMod :=
   [
     ((0, 0, 1), ⟨(-19), 181440, by decide⟩),
     ((1, 1, 0), ⟨(-361), 69120, by decide⟩),
     ((3, 0, 0), ⟨(-6859), 82944, by decide⟩)
   ]
-private def rawPsi_19_4 : RawQMod :=
+def rawPsi_19_4 : RawQMod :=
   [
     ((0, 2, 0), ⟨551, 23224320, by decide⟩),
     ((1, 0, 1), ⟨361, 4354560, by decide⟩),
     ((2, 1, 0), ⟨6859, 3317760, by decide⟩),
     ((4, 0, 0), ⟨130321, 7962624, by decide⟩)
   ]
-private def rawPsi_19_5 : RawQMod :=
+def rawPsi_19_5 : RawQMod :=
   [
     ((0, 1, 1), ⟨(-4199), 5748019200, by decide⟩),
     ((1, 2, 0), ⟨(-10469), 557383680, by decide⟩),
@@ -7629,7 +7630,7 @@ private def rawPsi_19_5 : RawQMod :=
     ((3, 1, 0), ⟨(-130321), 238878720, by decide⟩),
     ((5, 0, 0), ⟨(-2476099), 955514880, by decide⟩)
   ]
-private def rawPsi_19_6 : RawQMod :=
+def rawPsi_19_6 : RawQMod :=
   [
     ((0, 0, 2), ⟨54473, 9415255449600, by decide⟩),
     ((0, 3, 0), ⟨1760179, 28694111846400, by decide⟩),
@@ -7639,7 +7640,7 @@ private def rawPsi_19_6 : RawQMod :=
     ((4, 1, 0), ⟨2476099, 22932357120, by decide⟩),
     ((6, 0, 0), ⟨47045881, 137594142720, by decide⟩)
   ]
-private def rawPsi_19_7 : RawQMod :=
+def rawPsi_19_7 : RawQMod :=
   [
     ((0, 2, 1), ⟨(-8328479), 3012881743872000, by decide⟩),
     ((1, 0, 2), ⟨(-1034987), 225966130790400, by decide⟩),
@@ -7650,7 +7651,7 @@ private def rawPsi_19_7 : RawQMod :=
     ((5, 1, 0), ⟨(-47045881), 2751882854400, by decide⟩),
     ((7, 0, 0), ⟨(-893871739), 23115815976960, by decide⟩)
   ]
-private def rawPsi_19_8 : RawQMod :=
+def rawPsi_19_8 : RawQMod :=
   [
     ((0, 1, 2), ⟨19612123, 460970906812416000, by decide⟩),
     ((0, 4, 0), ⟨1001394943, 7867236809598566400, by decide⟩),
@@ -7663,7 +7664,7 @@ private def rawPsi_19_8 : RawQMod :=
     ((6, 1, 0), ⟨893871739, 396271131033600, by decide⟩),
     ((8, 0, 0), ⟨16983563041, 4438236667576320, by decide⟩)
   ]
-private def rawPsi_19_9 : RawQMod :=
+def rawPsi_19_9 : RawQMod :=
   [
     ((0, 0, 3), ⟨(-4381), 19538798247936000, by decide⟩),
     ((0, 3, 1), ⟨(-132627097), 17701282821596774400, by decide⟩),
@@ -7678,7 +7679,7 @@ private def rawPsi_19_9 : RawQMod :=
     ((7, 1, 0), ⟨(-16983563041), 66573550013644800, by decide⟩),
     ((9, 0, 0), ⟨(-322687697779), 958659120196485120, by decide⟩)
   ]
-private def rawPsi_19 : Nat → RawQMod
+def rawPsi_19 : Nat → RawQMod
   | 0 => rawOne
   | 1 => rawPsi_19_1
   | 2 => rawPsi_19_2
@@ -7691,16 +7692,16 @@ private def rawPsi_19 : Nat → RawQMod
   | 9 => rawPsi_19_9
   | _ => []
 
-private theorem psiCoeff_19_0 : psiCoeff 19 0 = RawQMod.toQMod (rawPsi_19 0) := by
+theorem psiCoeff_19_0 : psiCoeff 19 0 = RawQMod.toQMod (rawPsi_19 0) := by
   rw [psiCoeff_eq_exp_weierstrassLog]; change QMod.one = _; exact qmod_one_raw
-private theorem psiCoeff_19_1 : psiCoeff 19 1 = RawQMod.toQMod (rawPsi_19 1) := by
+theorem psiCoeff_19_1 : psiCoeff 19 1 = RawQMod.toQMod (rawPsi_19 1) := by
   apply expFPS_negK_step_of_raw 19 0 (by decide) rawPsi_19 (rawPsi_19 1)
   · intro i hi
     match h : 0 - i with
     | 0 => exact psiCoeff_19_0
     | _ + 1 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_2 : psiCoeff 19 2 = RawQMod.toQMod (rawPsi_19 2) := by
+theorem psiCoeff_19_2 : psiCoeff 19 2 = RawQMod.toQMod (rawPsi_19 2) := by
   apply expFPS_negK_step_of_raw 19 1 (by decide) rawPsi_19 (rawPsi_19 2)
   · intro i hi
     match h : 1 - i with
@@ -7708,7 +7709,7 @@ private theorem psiCoeff_19_2 : psiCoeff 19 2 = RawQMod.toQMod (rawPsi_19 2) := 
     | 1 => exact psiCoeff_19_1
     | _ + 2 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_3 : psiCoeff 19 3 = RawQMod.toQMod (rawPsi_19 3) := by
+theorem psiCoeff_19_3 : psiCoeff 19 3 = RawQMod.toQMod (rawPsi_19 3) := by
   apply expFPS_negK_step_of_raw 19 2 (by decide) rawPsi_19 (rawPsi_19 3)
   · intro i hi
     match h : 2 - i with
@@ -7717,7 +7718,7 @@ private theorem psiCoeff_19_3 : psiCoeff 19 3 = RawQMod.toQMod (rawPsi_19 3) := 
     | 2 => exact psiCoeff_19_2
     | _ + 3 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_4 : psiCoeff 19 4 = RawQMod.toQMod (rawPsi_19 4) := by
+theorem psiCoeff_19_4 : psiCoeff 19 4 = RawQMod.toQMod (rawPsi_19 4) := by
   apply expFPS_negK_step_of_raw 19 3 (by decide) rawPsi_19 (rawPsi_19 4)
   · intro i hi
     match h : 3 - i with
@@ -7727,7 +7728,7 @@ private theorem psiCoeff_19_4 : psiCoeff 19 4 = RawQMod.toQMod (rawPsi_19 4) := 
     | 3 => exact psiCoeff_19_3
     | _ + 4 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_5 : psiCoeff 19 5 = RawQMod.toQMod (rawPsi_19 5) := by
+theorem psiCoeff_19_5 : psiCoeff 19 5 = RawQMod.toQMod (rawPsi_19 5) := by
   apply expFPS_negK_step_of_raw 19 4 (by decide) rawPsi_19 (rawPsi_19 5)
   · intro i hi
     match h : 4 - i with
@@ -7738,7 +7739,7 @@ private theorem psiCoeff_19_5 : psiCoeff 19 5 = RawQMod.toQMod (rawPsi_19 5) := 
     | 4 => exact psiCoeff_19_4
     | _ + 5 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_6 : psiCoeff 19 6 = RawQMod.toQMod (rawPsi_19 6) := by
+theorem psiCoeff_19_6 : psiCoeff 19 6 = RawQMod.toQMod (rawPsi_19 6) := by
   apply expFPS_negK_step_of_raw 19 5 (by decide) rawPsi_19 (rawPsi_19 6)
   · intro i hi
     match h : 5 - i with
@@ -7750,7 +7751,7 @@ private theorem psiCoeff_19_6 : psiCoeff 19 6 = RawQMod.toQMod (rawPsi_19 6) := 
     | 5 => exact psiCoeff_19_5
     | _ + 6 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_7 : psiCoeff 19 7 = RawQMod.toQMod (rawPsi_19 7) := by
+theorem psiCoeff_19_7 : psiCoeff 19 7 = RawQMod.toQMod (rawPsi_19 7) := by
   apply expFPS_negK_step_of_raw 19 6 (by decide) rawPsi_19 (rawPsi_19 7)
   · intro i hi
     match h : 6 - i with
@@ -7763,7 +7764,7 @@ private theorem psiCoeff_19_7 : psiCoeff 19 7 = RawQMod.toQMod (rawPsi_19 7) := 
     | 6 => exact psiCoeff_19_6
     | _ + 7 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_8 : psiCoeff 19 8 = RawQMod.toQMod (rawPsi_19 8) := by
+theorem psiCoeff_19_8 : psiCoeff 19 8 = RawQMod.toQMod (rawPsi_19 8) := by
   apply expFPS_negK_step_of_raw 19 7 (by decide) rawPsi_19 (rawPsi_19 8)
   · intro i hi
     match h : 7 - i with
@@ -7777,7 +7778,7 @@ private theorem psiCoeff_19_8 : psiCoeff 19 8 = RawQMod.toQMod (rawPsi_19 8) := 
     | 7 => exact psiCoeff_19_7
     | _ + 8 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_19_9 : psiCoeff 19 9 = RawQMod.toQMod (rawPsi_19 9) := by
+theorem psiCoeff_19_9 : psiCoeff 19 9 = RawQMod.toQMod (rawPsi_19 9) := by
   apply expFPS_negK_step_of_raw 19 8 (by decide) rawPsi_19 (rawPsi_19 9)
   · intro i hi
     match h : 8 - i with
@@ -7860,11 +7861,11 @@ theorem aE_19_closed_form :
   rw [hrhs]
   exact ratQ_mul_eq_of_cross (by decide)
 
-private def p_aE_19 : RatQ := qBez (-12155) 17179869184 6517184435 (-4611)
-private def p_aDelta_19 : RatQ := qBez 2668803185849 24475200640450560000 (-8691054298073503351) 947682257638
-private def p_bE_19 : RatQ := qBez (-6146823973) 796557726971854848000 96697650427247013037 (-746190032)
-private def p_bDelta_19 : RatQ := qBez (-42439025347) 33041520864608256000 9667000124347784683 (-12416440060)
-private def pP_19 : QMod :=
+def p_aE_19 : RatQ := qBez (-12155) 17179869184 6517184435 (-4611)
+def p_aDelta_19 : RatQ := qBez 2668803185849 24475200640450560000 (-8691054298073503351) 947682257638
+def p_bE_19 : RatQ := qBez (-6146823973) 796557726971854848000 96697650427247013037 (-746190032)
+def p_bDelta_19 : RatQ := qBez (-42439025347) 33041520864608256000 9667000124347784683 (-12416440060)
+def pP_19 : QMod :=
   ⟨[
     ((0, 1, 2), qBez (-45254818269411251) 169932315087329034240000 65686494372546214416251 (-17493025761796011)),
     ((0, 4, 0), qBez (-493049467203869011) 2114713254420094648320000 986221444052201358480091 (-229939428676022223)),
@@ -7877,7 +7878,7 @@ private def pP_19 : QMod :=
     ((6, 1, 0), qBez (-2836255027847) 3994413000818688000 1784753440077968183 (-1267274044234)),
     ((8, 0, 0), qBez (-322687697779) 639106080130990080 28944431160252859 (-14614180877))
   ], by decide⟩
-private def pQ_19 : QMod :=
+def pQ_19 : QMod :=
   ⟨[
     ((0, 1, 2), qBez (-372630337) 11063301763497984000 (-4736615341282513727) 159537054),
     ((0, 4, 0), qBez (-19026503917) 188813683430365593600 (-74524696821732657947) 7509754644),
@@ -7891,9 +7892,9 @@ private def pQ_19 : QMod :=
     ((8, 0, 0), qBez (-322687697779) 958659120196485120 (-290608608905242181) 97819778675)
   ], by decide⟩
 
-private theorem p_smul_P_19 : QMod.smulQ (RatQ.ofNat 19) P_19 = pP_19 := by
+theorem p_smul_P_19 : QMod.smulQ (RatQ.ofNat 19) P_19 = pP_19 := by
   rw [← RawQ.toRatQ_ofNat 19]; exact smulQ_eq_of_raw (monsW 16) (RawQ.ofNat 19) P_19 pP_19 (by decide)
-private theorem p_smul_Q_19 : QMod.smulQ (RatQ.ofNat 19) Q_19 = pQ_19 := by
+theorem p_smul_Q_19 : QMod.smulQ (RatQ.ofNat 19) Q_19 = pQ_19 := by
   rw [← RawQ.toRatQ_ofNat 19]; exact smulQ_eq_of_raw (monsW 16) (RawQ.ofNat 19) Q_19 pQ_19 (by decide)
 
 /-- Exact verified `19`-adic witness (`p = 19`): `v_19(a_E, a_Δ, b_E, b_Δ) = (-1, +1, -1, +1)`
@@ -7927,29 +7928,29 @@ theorem witness_19_padic_valuations :
 
 /-! ##### Verified Exact Witness: `k = 21` (weight `20`, `n = 10`) -/
 
-private def rawPsi_21_1 : RawQMod :=
+def rawPsi_21_1 : RawQMod :=
   [
     ((1, 0, 0), ⟨(-7), 8, by decide⟩)
   ]
-private def rawPsi_21_2 : RawQMod :=
+def rawPsi_21_2 : RawQMod :=
   [
     ((0, 1, 0), ⟨7, 960, by decide⟩),
     ((2, 0, 0), ⟨49, 128, by decide⟩)
   ]
-private def rawPsi_21_3 : RawQMod :=
+def rawPsi_21_3 : RawQMod :=
   [
     ((0, 0, 1), ⟨(-1), 8640, by decide⟩),
     ((1, 1, 0), ⟨(-49), 7680, by decide⟩),
     ((3, 0, 0), ⟨(-343), 3072, by decide⟩)
   ]
-private def rawPsi_21_4 : RawQMod :=
+def rawPsi_21_4 : RawQMod :=
   [
     ((0, 2, 0), ⟨53, 1843200, by decide⟩),
     ((1, 0, 1), ⟨7, 69120, by decide⟩),
     ((2, 1, 0), ⟨343, 122880, by decide⟩),
     ((4, 0, 0), ⟨2401, 98304, by decide⟩)
   ]
-private def rawPsi_21_5 : RawQMod :=
+def rawPsi_21_5 : RawQMod :=
   [
     ((0, 1, 1), ⟨(-1), 1126400, by decide⟩),
     ((1, 2, 0), ⟨(-371), 14745600, by decide⟩),
@@ -7957,7 +7958,7 @@ private def rawPsi_21_5 : RawQMod :=
     ((3, 1, 0), ⟨(-2401), 2949120, by decide⟩),
     ((5, 0, 0), ⟨(-16807), 3932160, by decide⟩)
   ]
-private def rawPsi_21_6 : RawQMod :=
+def rawPsi_21_6 : RawQMod :=
   [
     ((0, 0, 2), ⟨1051, 149448499200, by decide⟩),
     ((0, 3, 0), ⟨20503, 253034496000, by decide⟩),
@@ -7967,7 +7968,7 @@ private def rawPsi_21_6 : RawQMod :=
     ((4, 1, 0), ⟨16807, 94371840, by decide⟩),
     ((6, 0, 0), ⟨117649, 188743680, by decide⟩)
   ]
-private def rawPsi_21_7 : RawQMod :=
+def rawPsi_21_7 : RawQMod :=
   [
     ((0, 2, 1), ⟨(-58469), 15941173248000, by decide⟩),
     ((1, 0, 2), ⟨(-1051), 170798284800, by decide⟩),
@@ -7978,7 +7979,7 @@ private def rawPsi_21_7 : RawQMod :=
     ((5, 1, 0), ⟨(-117649), 3774873600, by decide⟩),
     ((7, 0, 0), ⟨(-117649), 1509949440, by decide⟩)
   ]
-private def rawPsi_21_8 : RawQMod :=
+def rawPsi_21_8 : RawQMod :=
   [
     ((0, 1, 2), ⟨9203, 162599967129600, by decide⟩),
     ((0, 4, 0), ⟨9035479, 49554275696640000, by decide⟩),
@@ -7991,7 +7992,7 @@ private def rawPsi_21_8 : RawQMod :=
     ((6, 1, 0), ⟨823543, 181193932800, by decide⟩),
     ((8, 0, 0), ⟨823543, 96636764160, by decide⟩)
   ]
-private def rawPsi_21_9 : RawQMod :=
+def rawPsi_21_9 : RawQMod :=
   [
     ((0, 0, 3), ⟨(-96793), 324386934423552000, by decide⟩),
     ((0, 3, 1), ⟨(-22866611), 2118445286031360000, by decide⟩),
@@ -8006,7 +8007,7 @@ private def rawPsi_21_9 : RawQMod :=
     ((7, 1, 0), ⟨(-823543), 1449551462400, by decide⟩),
     ((9, 0, 0), ⟨(-5764801), 6957847019520, by decide⟩)
   ]
-private def rawPsi_21_10 : RawQMod :=
+def rawPsi_21_10 : RawQMod :=
   [
     ((0, 2, 2), ⟨142157, 581534000087040000, by decide⟩),
     ((0, 5, 0), ⟨455, 1308771024371712, by decide⟩),
@@ -8023,7 +8024,7 @@ private def rawPsi_21_10 : RawQMod :=
     ((8, 1, 0), ⟨5764801, 92771293593600, by decide⟩),
     ((10, 0, 0), ⟨40353607, 556627761561600, by decide⟩)
   ]
-private def rawPsi_21 : Nat → RawQMod
+def rawPsi_21 : Nat → RawQMod
   | 0 => rawOne
   | 1 => rawPsi_21_1
   | 2 => rawPsi_21_2
@@ -8037,16 +8038,16 @@ private def rawPsi_21 : Nat → RawQMod
   | 10 => rawPsi_21_10
   | _ => []
 
-private theorem psiCoeff_21_0 : psiCoeff 21 0 = RawQMod.toQMod (rawPsi_21 0) := by
+theorem psiCoeff_21_0 : psiCoeff 21 0 = RawQMod.toQMod (rawPsi_21 0) := by
   rw [psiCoeff_eq_exp_weierstrassLog]; change QMod.one = _; exact qmod_one_raw
-private theorem psiCoeff_21_1 : psiCoeff 21 1 = RawQMod.toQMod (rawPsi_21 1) := by
+theorem psiCoeff_21_1 : psiCoeff 21 1 = RawQMod.toQMod (rawPsi_21 1) := by
   apply expFPS_negK_step_of_raw 21 0 (by decide) rawPsi_21 (rawPsi_21 1)
   · intro i hi
     match h : 0 - i with
     | 0 => exact psiCoeff_21_0
     | _ + 1 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_2 : psiCoeff 21 2 = RawQMod.toQMod (rawPsi_21 2) := by
+theorem psiCoeff_21_2 : psiCoeff 21 2 = RawQMod.toQMod (rawPsi_21 2) := by
   apply expFPS_negK_step_of_raw 21 1 (by decide) rawPsi_21 (rawPsi_21 2)
   · intro i hi
     match h : 1 - i with
@@ -8054,7 +8055,7 @@ private theorem psiCoeff_21_2 : psiCoeff 21 2 = RawQMod.toQMod (rawPsi_21 2) := 
     | 1 => exact psiCoeff_21_1
     | _ + 2 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_3 : psiCoeff 21 3 = RawQMod.toQMod (rawPsi_21 3) := by
+theorem psiCoeff_21_3 : psiCoeff 21 3 = RawQMod.toQMod (rawPsi_21 3) := by
   apply expFPS_negK_step_of_raw 21 2 (by decide) rawPsi_21 (rawPsi_21 3)
   · intro i hi
     match h : 2 - i with
@@ -8063,7 +8064,7 @@ private theorem psiCoeff_21_3 : psiCoeff 21 3 = RawQMod.toQMod (rawPsi_21 3) := 
     | 2 => exact psiCoeff_21_2
     | _ + 3 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_4 : psiCoeff 21 4 = RawQMod.toQMod (rawPsi_21 4) := by
+theorem psiCoeff_21_4 : psiCoeff 21 4 = RawQMod.toQMod (rawPsi_21 4) := by
   apply expFPS_negK_step_of_raw 21 3 (by decide) rawPsi_21 (rawPsi_21 4)
   · intro i hi
     match h : 3 - i with
@@ -8073,7 +8074,7 @@ private theorem psiCoeff_21_4 : psiCoeff 21 4 = RawQMod.toQMod (rawPsi_21 4) := 
     | 3 => exact psiCoeff_21_3
     | _ + 4 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_5 : psiCoeff 21 5 = RawQMod.toQMod (rawPsi_21 5) := by
+theorem psiCoeff_21_5 : psiCoeff 21 5 = RawQMod.toQMod (rawPsi_21 5) := by
   apply expFPS_negK_step_of_raw 21 4 (by decide) rawPsi_21 (rawPsi_21 5)
   · intro i hi
     match h : 4 - i with
@@ -8084,7 +8085,7 @@ private theorem psiCoeff_21_5 : psiCoeff 21 5 = RawQMod.toQMod (rawPsi_21 5) := 
     | 4 => exact psiCoeff_21_4
     | _ + 5 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_6 : psiCoeff 21 6 = RawQMod.toQMod (rawPsi_21 6) := by
+theorem psiCoeff_21_6 : psiCoeff 21 6 = RawQMod.toQMod (rawPsi_21 6) := by
   apply expFPS_negK_step_of_raw 21 5 (by decide) rawPsi_21 (rawPsi_21 6)
   · intro i hi
     match h : 5 - i with
@@ -8096,7 +8097,7 @@ private theorem psiCoeff_21_6 : psiCoeff 21 6 = RawQMod.toQMod (rawPsi_21 6) := 
     | 5 => exact psiCoeff_21_5
     | _ + 6 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_7 : psiCoeff 21 7 = RawQMod.toQMod (rawPsi_21 7) := by
+theorem psiCoeff_21_7 : psiCoeff 21 7 = RawQMod.toQMod (rawPsi_21 7) := by
   apply expFPS_negK_step_of_raw 21 6 (by decide) rawPsi_21 (rawPsi_21 7)
   · intro i hi
     match h : 6 - i with
@@ -8109,7 +8110,7 @@ private theorem psiCoeff_21_7 : psiCoeff 21 7 = RawQMod.toQMod (rawPsi_21 7) := 
     | 6 => exact psiCoeff_21_6
     | _ + 7 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_8 : psiCoeff 21 8 = RawQMod.toQMod (rawPsi_21 8) := by
+theorem psiCoeff_21_8 : psiCoeff 21 8 = RawQMod.toQMod (rawPsi_21 8) := by
   apply expFPS_negK_step_of_raw 21 7 (by decide) rawPsi_21 (rawPsi_21 8)
   · intro i hi
     match h : 7 - i with
@@ -8123,7 +8124,7 @@ private theorem psiCoeff_21_8 : psiCoeff 21 8 = RawQMod.toQMod (rawPsi_21 8) := 
     | 7 => exact psiCoeff_21_7
     | _ + 8 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_9 : psiCoeff 21 9 = RawQMod.toQMod (rawPsi_21 9) := by
+theorem psiCoeff_21_9 : psiCoeff 21 9 = RawQMod.toQMod (rawPsi_21 9) := by
   apply expFPS_negK_step_of_raw 21 8 (by decide) rawPsi_21 (rawPsi_21 9)
   · intro i hi
     match h : 8 - i with
@@ -8138,7 +8139,7 @@ private theorem psiCoeff_21_9 : psiCoeff 21 9 = RawQMod.toQMod (rawPsi_21 9) := 
     | 8 => exact psiCoeff_21_8
     | _ + 9 => exact False.elim (nat_sub_ne_add_succ h)
   · decide
-private theorem psiCoeff_21_10 : psiCoeff 21 10 = RawQMod.toQMod (rawPsi_21 10) := by
+theorem psiCoeff_21_10 : psiCoeff 21 10 = RawQMod.toQMod (rawPsi_21 10) := by
   apply expFPS_negK_step_of_raw 21 9 (by decide) rawPsi_21 (rawPsi_21 10)
   · intro i hi
     match h : 9 - i with
@@ -8226,8 +8227,8 @@ theorem aE_21_closed_form :
   rw [hrhs]
   exact ratQ_mul_eq_of_cross (by decide)
 
-private def k21_aDelta_21 : RatQ := qBez (-27373077263) 783051731553484800 85400686373407727 (-2985345019)
-private def k21_bDelta_21 : RatQ := qBez 8145717209 28276868083875840000 12912953053644867689 (-3719834304)
+def k21_aDelta_21 : RatQ := qBez (-27373077263) 783051731553484800 85400686373407727 (-2985345019)
+def k21_bDelta_21 : RatQ := qBez 8145717209 28276868083875840000 12912953053644867689 (-3719834304)
 
 /-- **Sharp composite counterexample (`k = 21 = 3 · 7`):** the modulo-`p²` cusp-form congruence
     fails at composite `k`: `v₇(a_Δ) = v₇(b_Δ) = 0` (`v₇(21·a_Δ) = v₇(21·b_Δ) = 1 < 2`),
@@ -8245,3 +8246,5 @@ theorem composite_k21_counterexample :
 
 end WeierstrassPadic
 end AllRFussCatalan
+
+end

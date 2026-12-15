@@ -1,20 +1,28 @@
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
   Exact normalized rationals `RatQ`, abstract commutative ℚ-algebras `CommQAlg`,
   and exact rational binomial / Fuss-Catalan combinatorics.
 
   Pure Lean 4 `Init` only — ZERO Mathlib, ZERO `Classical.choice`, ZERO `Quot.sound`.
 -/
 
+module
+
+
+@[expose] public section
+
 namespace AllRFussCatalan
 
 /-! ### Fuel-recursive Extended Euclidean Algorithm (zero `Quot.sound`, zero `Classical.choice`) -/
 
-private def gcdFuel : Nat → Nat → Nat → Nat
+def gcdFuel : Nat → Nat → Nat → Nat
   | 0, a, _ => a
   | _ + 1, a, 0 => a
   | fuel + 1, a, b => gcdFuel fuel b (a % b)
 
-private def egcdFuel : Nat → Nat → Nat → Nat × Int × Int
+def egcdFuel : Nat → Nat → Nat → Nat × Int × Int
   | 0, a, _ => (a, 1, 0)
   | _ + 1, a, 0 => (a, 1, 0)
   | fuel + 1, a, b =>
@@ -24,7 +32,7 @@ private def egcdFuel : Nat → Nat → Nat → Nat × Int × Int
 /-- Fuel-bounded Euclidean GCD with purely structural induction proofs. -/
 def myGcd (a b : Nat) : Nat := gcdFuel (b + 1) a b
 
-private theorem egcdFuel_fst (fuel a b : Nat) : (egcdFuel fuel a b).1 = gcdFuel fuel a b := by
+theorem egcdFuel_fst (fuel a b : Nat) : (egcdFuel fuel a b).1 = gcdFuel fuel a b := by
   induction fuel generalizing a b with
   | zero => rfl
   | succ f ih =>
@@ -32,7 +40,7 @@ private theorem egcdFuel_fst (fuel a b : Nat) : (egcdFuel fuel a b).1 = gcdFuel 
     | zero => rfl
     | succ b' => exact ih (b' + 1) (a % (b' + 1))
 
-private theorem gcdFuel_dvd (fuel a b : Nat) (h : b < fuel) :
+theorem gcdFuel_dvd (fuel a b : Nat) (h : b < fuel) :
     gcdFuel fuel a b ∣ a ∧ gcdFuel fuel a b ∣ b := by
   induction fuel generalizing a b with
   | zero => exact False.elim (Nat.not_lt_zero b h)
@@ -50,7 +58,7 @@ private theorem gcdFuel_dvd (fuel a b : Nat) (h : b < fuel) :
         rwa [hdiv] at hsum
       exact ⟨hda, hdb⟩
 
-private theorem dvd_gcdFuel (fuel a b d : Nat) (h : b < fuel) (ha : d ∣ a) (hb : d ∣ b) :
+theorem dvd_gcdFuel (fuel a b d : Nat) (h : b < fuel) (ha : d ∣ a) (hb : d ∣ b) :
     d ∣ gcdFuel fuel a b := by
   induction fuel generalizing a b with
   | zero => exact False.elim (Nat.not_lt_zero b h)
@@ -66,7 +74,7 @@ private theorem dvd_gcdFuel (fuel a b d : Nat) (h : b < fuel) (ha : d ∣ a) (hb
         exact (Nat.dvd_add_right hmul).mp (by rw [hdiv]; exact ha)
       exact ih (b' + 1) (a % (b' + 1)) hlt hb hdm
 
-private theorem egcdFuel_bezout (fuel a b : Nat) (h : b < fuel) :
+theorem egcdFuel_bezout (fuel a b : Nat) (h : b < fuel) :
     ((egcdFuel fuel a b).1 : Int) =
       (egcdFuel fuel a b).2.1 * (a : Int) + (egcdFuel fuel a b).2.2 * (b : Int) := by
   induction fuel generalizing a b with
@@ -154,7 +162,7 @@ theorem myGcd_div_eq_one (a b : Nat) (hb : 0 < b) :
     exact Nat.eq_of_mul_eq_mul_left hg hmul
   exact Nat.eq_one_of_mul_eq_one_right hdk
 
-private theorem dvd_of_coprime_dvd_mul {a b c : Nat} (hcop : myGcd a b = 1) (hdvd : b ∣ a * c) :
+theorem dvd_of_coprime_dvd_mul {a b c : Nat} (hcop : myGcd a b = 1) (hdvd : b ∣ a * c) :
     b ∣ c := by
   rcases myGcd_bezout a b with ⟨x, y, hbez⟩
   rw [hcop] at hbez
@@ -184,7 +192,7 @@ structure RatQ where
 
 namespace RatQ
 
-private theorem natAbs_ediv_nat (n : Int) (g : Nat) (h : g ∣ n.natAbs) :
+theorem natAbs_ediv_nat (n : Int) (g : Nat) (h : g ∣ n.natAbs) :
     (n / (g : Int)).natAbs = n.natAbs / g := by
   cases n with
   | ofNat m =>
@@ -211,7 +219,7 @@ private theorem natAbs_ediv_nat (n : Int) (g : Nat) (h : g ∣ n.natAbs) :
     rw [hdiv, Int.natAbs_neg, Int.natAbs_natCast]
     rfl
 
-private theorem mul_div_gcd_int (n : Int) (g : Nat) (h : g ∣ n.natAbs) :
+theorem mul_div_gcd_int (n : Int) (g : Nat) (h : g ∣ n.natAbs) :
     (n / (g : Int)) * (g : Int) = n := by
   cases n with
   | ofNat m =>
@@ -291,7 +299,7 @@ theorem ext_equiv {a b : RatQ} (h : a.num * (b.den : Int) = b.num * (a.den : Int
   simp only [mk.injEq]
   exact ⟨hnum, hden⟩
 
-private theorem natAbs_pos_of_ne_zero {x : Int} (hx : x ≠ 0) : 0 < x.natAbs := by
+theorem natAbs_pos_of_ne_zero {x : Int} (hx : x ≠ 0) : 0 < x.natAbs := by
   cases x with
   | ofNat n =>
     cases n with
@@ -299,12 +307,12 @@ private theorem natAbs_pos_of_ne_zero {x : Int} (hx : x ≠ 0) : 0 < x.natAbs :=
     | succ m => exact Nat.succ_pos m
   | negSucc m => exact Nat.succ_pos m
 
-private theorem natCast_natAbs_of_pos {x : Int} (hx : 0 < x) : (x.natAbs : Int) = x := by
+theorem natCast_natAbs_of_pos {x : Int} (hx : 0 < x) : (x.natAbs : Int) = x := by
   cases x with
   | ofNat n => rfl
   | negSucc m => exact False.elim (Int.not_lt.mpr (Int.le_of_lt (Int.negSucc_lt_zero m)) hx)
 
-private theorem natCast_natAbs_of_neg {x : Int} (hx0 : x ≠ 0) (hnpos : ¬ 0 < x) :
+theorem natCast_natAbs_of_neg {x : Int} (hx0 : x ≠ 0) (hnpos : ¬ 0 < x) :
     (x.natAbs : Int) = -x := by
   cases x with
   | ofNat n =>
@@ -388,7 +396,7 @@ theorem mkNorm_eq_iff (n : Int) (d : Nat) (hd : 0 < d) (x : RatQ) :
               rw [Int.mul_right_comm]
     exact Int.eq_of_mul_eq_mul_right hd0 hmul
 
-private theorem cancel_pos_int {x y : Int} {k : Nat} (hk : 0 < k)
+theorem cancel_pos_int {x y : Int} {k : Nat} (hk : 0 < k)
     (h : x * (k : Int) = y * (k : Int)) : x = y :=
   Int.eq_of_mul_eq_mul_right (fun h0 => Nat.ne_of_gt hk (Int.ofNat.inj h0)) h
 
@@ -1041,7 +1049,7 @@ def fussCatalan (r : RatQ) : Nat → RatQ
   | k + 1 =>
     RatQ.inv (RatQ.ofNat (k + 1)) * binomQ ((r + 1) * RatQ.ofNat (k + 1)) k
 
-private theorem inv_fact_succ (n : Nat) :
+theorem inv_fact_succ (n : Nat) :
     RatQ.inv (RatQ.ofNat (fact (n + 1))) =
       RatQ.inv (RatQ.ofNat (n + 1)) * RatQ.inv (RatQ.ofNat (fact n)) := by
   have hfact : RatQ.ofNat (fact (n + 1)) = RatQ.ofNat (n + 1) * RatQ.ofNat (fact n) :=
@@ -1161,3 +1169,5 @@ theorem fussCatalan_eq_negBinom (r : RatQ) (k : Nat) :
     rw [harg]
 
 end AllRFussCatalan
+
+end

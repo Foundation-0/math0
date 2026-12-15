@@ -1,13 +1,21 @@
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 AllRFussCatalan/QuasimodularRing.lean — Ramanujan's Quasimodular Ring ℚ[E₂, E₄, E₆],
 Covariant Ladder, Universal All-k All-r Quasimodular Closure, β_k-Monomial Law,
 Gap-3 Bridge to Lagrange–Burgers, and Symbolic Polynomial Ring PolyQMod.
 
-Pure Lean 4 `Init` only (zero Mathlib, zero sorry, zero Quot.sound / Classical.choice).
+Pure Lean 4 `Init` only (zero Mathlib, zero `sorry`, zero Quot.sound / Classical.choice).
 -/
-import AllRFussCatalan.RatQ
-import AllRFussCatalan.FPS
-import AllRFussCatalan.LagrangeBurgers
+module
+
+public import AllRFussCatalan.RatQ
+public import AllRFussCatalan.FPS
+public import AllRFussCatalan.LagrangeBurgers
+
+
+@[expose] public section
 
 namespace AllRFussCatalan
 
@@ -415,7 +423,7 @@ theorem allGt_mergeAdd {m₀ : Mon} {l₁ l₂ : List (Mon × RatQ)}
           · unfold allGt
             exact (Bool.and_eq_true _ _).mpr ⟨hg1.1, ih₁ hg1.2 hg2.2⟩
 
-private theorem isCanon_cons_of_allGt {m : Mon} {c : RatQ} {rest : List (Mon × RatQ)}
+theorem isCanon_cons_of_allGt {m : Mon} {c : RatQ} {rest : List (Mon × RatQ)}
     (hc : c ≠ 0) (hrest : isCanon rest = true) (hgt : allGt m rest = true) :
     isCanon ((m, c) :: rest) = true := by
   cases rest with
@@ -554,7 +562,7 @@ def negList : List (Mon × RatQ) → List (Mon × RatQ)
   | [] => []
   | (m, c) :: rest => (m, -c) :: negList rest
 
-private theorem neg_ne_zero {c : RatQ} (hc : c ≠ 0) : -c ≠ 0 := by
+theorem neg_ne_zero {c : RatQ} (hc : c ≠ 0) : -c ≠ 0 := by
   intro h
   apply hc
   have h2 := congrArg (fun x : RatQ => -x) h
@@ -612,7 +620,7 @@ def scaleList (q : RatQ) (l : List (Mon × RatQ)) : List (Mon × RatQ) :=
   if q = 0 then []
   else l.map (fun (m, c) => (m, q * c))
 
-private theorem mul_ne_zero {a b : RatQ} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
+theorem mul_ne_zero {a b : RatQ} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
   intro h
   apply hb
   have h1 := congrArg (RatQ.inv a * ·) h
@@ -784,15 +792,15 @@ theorem coeffList_mulTerm (m₀ : Mon) (c₀ : RatQ) (l : List (Mon × RatQ)) (m
         · rfl
 
 /-- `RatQ`-typed finite-sum helpers (matching `+` and `*` directly). -/
-private theorem finSumQ_add (n : Nat) (f g : Nat → RatQ) :
+theorem finSumQ_add (n : Nat) (f g : Nat → RatQ) :
     CommQAlg.finSum n (fun i => f i + g i) = CommQAlg.finSum n f + CommQAlg.finSum n g :=
   CommQAlg.finSum_add (R := RatQ) n f g
 
-private theorem finSumQ_mul (n : Nat) (f : Nat → RatQ) (a : RatQ) :
+theorem finSumQ_mul (n : Nat) (f : Nat → RatQ) (a : RatQ) :
     CommQAlg.finSum n f * a = CommQAlg.finSum n (fun i => f i * a) :=
   CommQAlg.finSum_mul (R := RatQ) n f a
 
-private theorem mul_finSumQ (n : Nat) (a : RatQ) (f : Nat → RatQ) :
+theorem mul_finSumQ (n : Nat) (a : RatQ) (f : Nat → RatQ) :
     a * CommQAlg.finSum n f = CommQAlg.finSum n (fun i => a * f i) :=
   CommQAlg.mul_finSum (R := RatQ) a n f
 
@@ -1015,7 +1023,7 @@ theorem coeff_mul (p q : QMod) (m : Mon) : coeff (mul p q) m = tripleConv (coeff
   coeffList_mulList p.terms q.terms m
 
 /-- Helper: 1D convolution triangle swap over `RatQ`. -/
-private theorem tri_swap_Q (n : Nat) (F : Nat → Nat → Nat → RatQ) :
+theorem tri_swap_Q (n : Nat) (F : Nat → Nat → Nat → RatQ) :
     CommQAlg.finSum (n + 1) (fun s => CommQAlg.finSum (s + 1) (fun i => F i (s - i) (n - s))) =
     CommQAlg.finSum (n + 1) (fun i => CommQAlg.finSum ((n - i) + 1) (fun j => F i j ((n - i) - j))) := by
   have hL : CommQAlg.finSum (n + 1) (fun s => CommQAlg.finSum (s + 1) (fun i => F i (s - i) (n - s))) =
@@ -1472,7 +1480,7 @@ theorem isWeightLe_finSum {w : Nat} (n : Nat) (f : Nat → QMod) (hf : ∀ i, i 
     exact isWeightLe_add (ih (fun i hi => hf i (Nat.lt_succ_of_lt hi))) (hf k (Nat.lt_succ_self k))
 
 /-- Helper: if a finite sum over `RatQ` is nonzero, some term is nonzero. -/
-private theorem exists_ne_zero_of_finSum_ne_zero {n : Nat} {f : Nat → RatQ}
+theorem exists_ne_zero_of_finSum_ne_zero {n : Nat} {f : Nat → RatQ}
     (h : CommQAlg.finSum n f ≠ 0) : ∃ i, i < n ∧ f i ≠ 0 := by
   induction n with
   | zero => exact False.elim (h rfl)
@@ -1511,7 +1519,7 @@ def filterWeight (w : Nat) : List (Mon × RatQ) → List (Mon × RatQ)
   | (m, c) :: rest =>
       if monWeight m = w then (m, c) :: filterWeight w rest else filterWeight w rest
 
-private theorem allGt_filterWeight {m₀ : Mon} (w : Nat) {l : List (Mon × RatQ)}
+theorem allGt_filterWeight {m₀ : Mon} (w : Nat) {l : List (Mon × RatQ)}
     (h : allGt m₀ l = true) : allGt m₀ (filterWeight w l) = true := by
   induction l with
   | nil => rfl
@@ -1524,7 +1532,7 @@ private theorem allGt_filterWeight {m₀ : Mon} (w : Nat) {l : List (Mon × RatQ
     · unfold allGt; exact (Bool.and_eq_true _ _).mpr ⟨hg.1, ih hg.2⟩
     · exact ih hg.2
 
-private theorem isCanon_filterWeight (w : Nat) {l : List (Mon × RatQ)} (h : isCanon l = true) :
+theorem isCanon_filterWeight (w : Nat) {l : List (Mon × RatQ)} (h : isCanon l = true) :
     isCanon (filterWeight w l) = true := by
   induction l with
   | nil => rfl
@@ -1538,7 +1546,7 @@ private theorem isCanon_filterWeight (w : Nat) {l : List (Mon × RatQ)} (h : isC
     · exact isCanon_cons_of_allGt hc (ih ht) (allGt_filterWeight w hgt)
     · exact ih ht
 
-private theorem coeffList_filterWeight (w : Nat) (l : List (Mon × RatQ)) (m : Mon) :
+theorem coeffList_filterWeight (w : Nat) (l : List (Mon × RatQ)) (m : Mon) :
     coeffList (filterWeight w l) m = if monWeight m = w then coeffList l m else 0 := by
   induction l with
   | nil => split <;> rfl
@@ -1900,7 +1908,7 @@ theorem thetaList_mergeAdd (l₁ l₂ : List (Mon × RatQ)) :
 theorem theta_add (p q : QMod) : theta (add p q) = add (theta p) (theta q) :=
   thetaList_mergeAdd p.terms q.terms
 
-private theorem thetaList_scaleList (q : RatQ) (l : List (Mon × RatQ)) :
+theorem thetaList_scaleList (q : RatQ) (l : List (Mon × RatQ)) :
     thetaList (scaleList q l) = smulQ q (thetaList l) := by
   unfold scaleList
   split
@@ -2654,7 +2662,7 @@ theorem phiQM_zero_at : phiQM 0 = QMod.one := by
   rw [FPS.comp_zero_at, FPS.expFPS_zero_at]; rfl
 
 /-- Left inverse of compositional inverse: `compInv f ∘ f ≈ X` whenever `f 0 = 0` and `f 1 = 1`. -/
-private theorem compInv_comp_left {R : Type} [CommQAlg R] {f : FPS R}
+theorem compInv_comp_left {R : Type} [CommQAlg R] {f : FPS R}
     (hf0 : f 0 = CommQAlg.zero) (hf1 : f 1 = CommQAlg.one) :
     FPS.Eqv (FPS.comp (LagrangeBurgers.compInv f) f) FPS.X := by
   let g := LagrangeBurgers.compInv f
@@ -2672,7 +2680,7 @@ private theorem compInv_comp_left {R : Type} [CommQAlg R] {f : FPS R}
   exact (FPS.comp_congr (FPS.Eqv.refl g) hfh).trans hgh
 
 /-- Helper: `(k + 2)/2 = (1/2) * k + 1` in `RatQ` for all `k : Nat`. -/
-private theorem ofFrac_add_two_half (k : Nat) :
+theorem ofFrac_add_two_half (k : Nat) :
     RatQ.ofFrac ((k + 2 : Nat) : Int) 2 = RatQ.ofFrac 1 2 * RatQ.ofNat k + 1 := by
   have h2 : (2 : RatQ) ≠ 0 := by decide
   have h12_2 : RatQ.ofFrac 1 2 * 2 = 1 := by decide
@@ -3036,7 +3044,7 @@ theorem masterFormula_weight_bound (r : RatQ) (m : Nat) :
     (QMod.isWeightLe_of_isHomog (psiCoeff_isHomog (m + 1) j)
       (Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ hj)))
 
-/-- **Corollary 2 (Universal `β_k`-Monomial Theorem — Structural Resolution of Mystery A):**
+/-- **Corollary 2 (Universal `β_k`-Monomial Theorem):**
     For EVERY `k = m + 1 ≥ 1`, EVERY weight slice `2j ≤ m` (`j ≤ m / 2`), and EVERY `r ∈ ℚ`,
     the homogeneous weight-`2j` projection of `F_{r, k}` is an EXACT scalar multiple of
     `β_k(r)^{k - 1 - 2j} · Ψ_{k, j}`! -/
@@ -3170,7 +3178,7 @@ def truncPow (M : Nat) (A : List QMod) : Nat → List QMod
 def hQMInvPowTrunc (k M : Nat) : List QMod :=
   truncPow M (hQMInvListAux (hQMList M) M) k
 
-private theorem getD_append_left {α : Type} (l₁ l₂ : List α) (i : Nat) (d : α) (hi : i < l₁.length) :
+theorem getD_append_left {α : Type} (l₁ l₂ : List α) (i : Nat) (d : α) (hi : i < l₁.length) :
     (l₁ ++ l₂).getD i d = l₁.getD i d := by
   induction l₁ generalizing i with
   | nil => exact False.elim (Nat.not_lt_zero i hi)
@@ -3179,13 +3187,13 @@ private theorem getD_append_left {α : Type} (l₁ l₂ : List α) (i : Nat) (d 
     | zero => rfl
     | succ i' => exact ih i' (Nat.lt_of_succ_lt_succ hi)
 
-private theorem getD_append_last {α : Type} (l : List α) (x d : α) :
+theorem getD_append_last {α : Type} (l : List α) (x d : α) :
     (l ++ [x]).getD l.length d = x := by
   induction l with
   | nil => rfl
   | cons a t ih => exact ih
 
-private theorem getD_map {α β : Type} (l : List α) (f : α → β) (i : Nat) (d : α) (db : β)
+theorem getD_map {α β : Type} (l : List α) (f : α → β) (i : Nat) (d : α) (db : β)
     (hi : i < l.length) : (l.map f).getD i db = f (l.getD i d) := by
   induction l generalizing i with
   | nil => exact False.elim (Nat.not_lt_zero i hi)
@@ -3194,7 +3202,7 @@ private theorem getD_map {α β : Type} (l : List α) (f : α → β) (i : Nat) 
     | zero => rfl
     | succ i' => exact ih i' (Nat.lt_of_succ_lt_succ hi)
 
-private theorem getD_range (n j : Nat) (hj : j < n) :
+theorem getD_range (n j : Nat) (hj : j < n) :
     (List.range n).getD j 0 = j := by
   induction n generalizing j with
   | zero => exact False.elim (Nat.not_lt_zero j hj)
@@ -3211,12 +3219,12 @@ private theorem getD_range (n j : Nat) (hj : j < n) :
       rw [List.length_range] at h
       exact h
 
-private theorem getD_map_range (n j : Nat) (f : Nat → QMod) (hj : j < n) :
+theorem getD_map_range (n j : Nat) (f : Nat → QMod) (hj : j < n) :
     ((List.range n).map f).getD j QMod.zero = f j := by
   have hlen : j < (List.range n).length := by rw [List.length_range]; exact hj
   rw [getD_map (List.range n) f j 0 QMod.zero hlen, getD_range n j hj]
 
-private theorem getD_replicate {α : Type} (n i : Nat) (a d : α) (hi : i < n) :
+theorem getD_replicate {α : Type} (n i : Nat) (a d : α) (hi : i < n) :
     (List.replicate n a).getD i d = a := by
   induction n generalizing i with
   | zero => exact False.elim (Nat.not_lt_zero i hi)
@@ -3225,13 +3233,13 @@ private theorem getD_replicate {α : Type} (n i : Nat) (a d : α) (hi : i < n) :
     | zero => rfl
     | succ i' => exact ih i' (Nat.lt_of_succ_lt_succ hi)
 
-private theorem length_hQMInvListAux (H : List QMod) (m : Nat) :
+theorem length_hQMInvListAux (H : List QMod) (m : Nat) :
     (hQMInvListAux H m).length = m + 1 := by
   induction m with
   | zero => rfl
   | succ k ih => unfold hQMInvListAux; rw [List.length_append, ih]; rfl
 
-private theorem hQMInvListAux_eq (M m : Nat) (hm : m ≤ M) :
+theorem hQMInvListAux_eq (M m : Nat) (hm : m ≤ M) :
     ∀ j, j ≤ m → (hQMInvListAux (hQMList M) m).getD j QMod.zero = FPS.invUnit hQM j := by
   induction m with
   | zero =>
@@ -3312,16 +3320,16 @@ theorem phiQM_coeff_eq_masterFormula_zero (k : Nat) : phiQM k = masterFormula 0 
     LagrangeBurgers.lagrangeFlow_zero phiQM phiQM_zero_at
   exact (h0 k).symm.trans (masterFormula_eq_lagrangeFlow 0 k)
 
-private theorem psiCoeff_fast_1_0 : psiCoeff 1 0 = QMod.one := by
+theorem psiCoeff_fast_1_0 : psiCoeff 1 0 = QMod.one := by
   rw [← hQMInvPowTrunc_eq_psiCoeff 1 0 0 (Nat.le_refl 0)]; decide
 
-private theorem psiCoeff_fast_2_0 : psiCoeff 2 0 = QMod.one := by
+theorem psiCoeff_fast_2_0 : psiCoeff 2 0 = QMod.one := by
   rw [← hQMInvPowTrunc_eq_psiCoeff 2 0 0 (Nat.le_refl 0)]; decide
 
-private theorem psiCoeff_fast_3_0 : psiCoeff 3 0 = QMod.one := by
+theorem psiCoeff_fast_3_0 : psiCoeff 3 0 = QMod.one := by
   rw [← hQMInvPowTrunc_eq_psiCoeff 3 1 0 (Nat.zero_le 1)]; decide
 
-private theorem psiCoeff_fast_3_1 : psiCoeff 3 1 = QMod.smulQ (RatQ.ofFrac (-1) 8) QMod.E2 := by
+theorem psiCoeff_fast_3_1 : psiCoeff 3 1 = QMod.smulQ (RatQ.ofFrac (-1) 8) QMod.E2 := by
   rw [← hQMInvPowTrunc_eq_psiCoeff 3 1 1 (Nat.le_refl 1)]; decide
 
 /-- **Spectral Gap `g = 3` of `Φ_qm`:**
@@ -3637,3 +3645,5 @@ end PolyQMod
 end Quasimodular
 
 end AllRFussCatalan
+
+end

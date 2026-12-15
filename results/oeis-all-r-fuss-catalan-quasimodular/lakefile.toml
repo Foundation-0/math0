@@ -2,6 +2,9 @@ name = "oeis_all_r_fuss_catalan_quasimodular"
 version = "1.0.0"
 defaultTargets = ["AllRFussCatalan"]
 
+[leanOptions]
+autoImplicit = false
+
 [[lean_lib]]
 name = "AllRFussCatalan"
 moreLeanArgs = ["-DwarningAsError=true"]

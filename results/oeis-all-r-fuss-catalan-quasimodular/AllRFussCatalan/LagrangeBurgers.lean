@@ -1,4 +1,13 @@
-import AllRFussCatalan.FPS
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import AllRFussCatalan.FPS
+
+
+@[expose] public section
 
 /-!
 # Theorem 1: General Spectral-Gap Lagrange–Burgers Threshold Law
@@ -31,13 +40,13 @@ namespace LagrangeBurgers
 
 variable {R : Type} [CommQAlg R]
 
-private theorem mul_X_zero (f : FPS R) : FPS.mul FPS.X f 0 = CommQAlg.zero :=
+theorem mul_X_zero (f : FPS R) : FPS.mul FPS.X f 0 = CommQAlg.zero :=
   FPS.mul_X_eq_shift f 0
 
-private theorem mul_X_succ (f : FPS R) (n : Nat) : FPS.mul FPS.X f (n + 1) = f n :=
+theorem mul_X_succ (f : FPS R) (n : Nat) : FPS.mul FPS.X f (n + 1) = f n :=
   FPS.mul_X_eq_shift f (n + 1)
 
-private theorem rpowFPS_mul_base (r : RatQ) (f g : FPS R)
+theorem rpowFPS_mul_base (r : RatQ) (f g : FPS R)
     (hf : f 0 = CommQAlg.one) (hg : g 0 = CommQAlg.one) :
     FPS.Eqv (FPS.rpowFPS r (FPS.mul f g)) (FPS.mul (FPS.rpowFPS r f) (FPS.rpowFPS r g)) := by
   have h1 := (FPS.rpowBase_smulQ r (FPS.mul f g)).symm
@@ -45,11 +54,11 @@ private theorem rpowFPS_mul_base (r : RatQ) (f g : FPS R)
   have h3 := FPS.mul_congr (FPS.rpowBase_smulQ r f) (FPS.rpowBase_smulQ r g)
   exact h1.trans (h2.trans h3)
 
-private theorem add_eq_congr {a b c d : R} (h1 : a = b) (h2 : c = d) :
+theorem add_eq_congr {a b c d : R} (h1 : a = b) (h2 : c = d) :
     CommQAlg.add a c = CommQAlg.add b d := by
   rw [h1, h2]
 
-private theorem ratQ_add_left_comm (a b c : RatQ) : a + (b + c) = b + (a + c) := by
+theorem ratQ_add_left_comm (a b c : RatQ) : a + (b + c) = b + (a + c) := by
   rw [← RatQ.add_assoc, RatQ.add_comm a b, RatQ.add_assoc]
 
 /-! ### 1. Coefficient Truncation Lemmas (`EqUpTo`) -/
@@ -392,23 +401,23 @@ theorem lagrangeFlow_group (r s : RatQ) (Φ : FPS R) (hΦ0 : Φ 0 = CommQAlg.one
   exact h
 
 /-- Helper: `FPS.smulR` of a dual number on a dual series: value and derivative parts. -/
-private theorem valFPS_smulR (c : Dual R) (F : FPS (Dual R)) :
+theorem valFPS_smulR (c : Dual R) (F : FPS (Dual R)) :
     FPS.Eqv (Dual.valFPS (FPS.smulR c F)) (FPS.smulR c.val (Dual.valFPS F)) :=
   fun _ => rfl
 
-private theorem derFPS_smulR (c : Dual R) (F : FPS (Dual R)) :
+theorem derFPS_smulR (c : Dual R) (F : FPS (Dual R)) :
     FPS.Eqv (Dual.derFPS (FPS.smulR c F))
       (FPS.add (FPS.smulR c.val (Dual.derFPS F)) (FPS.smulR c.der (Dual.valFPS F))) :=
   fun _ => rfl
 
-private theorem valFPS_X : FPS.Eqv (Dual.valFPS (FPS.X : FPS (Dual R))) (FPS.X : FPS R) := by
+theorem valFPS_X : FPS.Eqv (Dual.valFPS (FPS.X : FPS (Dual R))) (FPS.X : FPS R) := by
   intro n
   cases n with
   | zero => rfl
   | succ m =>
     cases m <;> rfl
 
-private theorem derFPS_X : FPS.Eqv (Dual.derFPS (FPS.X : FPS (Dual R))) (FPS.zero : FPS R) := by
+theorem derFPS_X : FPS.Eqv (Dual.derFPS (FPS.X : FPS (Dual R))) (FPS.zero : FPS R) := by
   intro n
   cases n with
   | zero => rfl
@@ -668,7 +677,7 @@ theorem lagrangeFlow_burgers_pde (r : R) (Φ : FPS R) (hΦ0 : Φ 0 = CommQAlg.on
 /-! ### 4. Compositional Inverse & Voiculescu S-Transform Shift (Theorem 1a-iii) -/
 
 /-- For `g 0 = 0`, `pow g j (k + 1)` depends only on `g 0, ..., g k` whenever `j ≥ 2`. -/
-private theorem pow_ge_two_eqUpTo {k : Nat} {g₁ g₂ : FPS R}
+theorem pow_ge_two_eqUpTo {k : Nat} {g₁ g₂ : FPS R}
     (hg1 : g₁ 0 = CommQAlg.zero) (hg2 : g₂ 0 = CommQAlg.zero)
     (h : EqUpTo k g₁ g₂) :
     ∀ j : Nat, 2 ≤ j → FPS.pow g₁ j (k + 1) = FPS.pow g₂ j (k + 1) := by
@@ -1004,7 +1013,7 @@ theorem voiculescu_S_transform_shift (r : RatQ) (Φ : FPS R)
 /-! ### 5. Zero-Laurent Lagrange–Bürmann Inversion Theorem -/
 
 /-- Power of `invUnit` cancels `pow`: `pow U m * pow (invUnit U) m ≈ 1`. -/
-private theorem pow_mul_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (m : Nat) :
+theorem pow_mul_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (m : Nat) :
     FPS.Eqv (FPS.mul (FPS.pow U m) (FPS.pow (FPS.invUnit U) m)) FPS.one := by
   induction m with
   | zero => exact FPS.one_mul FPS.one
@@ -1024,7 +1033,7 @@ private theorem pow_mul_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (m : 
 
 /-- Derivative of `pow (invUnit U) d`:
     `d · (deriv U * invUnit U) * pow (invUnit U) d + deriv (pow (invUnit U) d) ≈ 0`. -/
-private theorem deriv_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (d : Nat) :
+theorem deriv_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (d : Nat) :
     FPS.Eqv
       (FPS.add
         (FPS.smulQ (RatQ.ofNat d) (FPS.mul (FPS.mul (FPS.deriv U) (FPS.invUnit U)) (FPS.pow (FPS.invUnit U) d)))
@@ -1084,7 +1093,7 @@ private theorem deriv_pow_invUnit (U : FPS R) (hU0 : U 0 = CommQAlg.one) (d : Na
     exact (FPS.add_congr hterm1.symm hterm2.symm).trans hdist
 
 /-- Shifting by `X^p` shifts coefficients cleanly: `mul (pow X p) f (p + d) = f d`. -/
-private theorem mul_pow_X_add (p d : Nat) (f : FPS R) :
+theorem mul_pow_X_add (p d : Nat) (f : FPS R) :
     FPS.mul (FPS.pow FPS.X p) f (p + d) = f d := by
   change CommQAlg.finSum (p + d + 1) (fun i => CommQAlg.mul (FPS.pow FPS.X p i) (f ((p + d) - i))) = f d
   have hp_lt : p < p + d + 1 := Nat.lt_succ_of_le (Nat.le_add_right p d)
@@ -1100,7 +1109,7 @@ private theorem mul_pow_X_add (p d : Nat) (f : FPS R) :
     · exact CommQAlg.zero_mul _
 
 /-- Power of a product: `pow (mul a b) n ≈ mul (pow a n) (pow b n)`. -/
-private theorem pow_mul_fps (a b : FPS R) (n : Nat) :
+theorem pow_mul_fps (a b : FPS R) (n : Nat) :
     FPS.Eqv (FPS.pow (FPS.mul a b) n) (FPS.mul (FPS.pow a n) (FPS.pow b n)) := by
   induction n with
   | zero => exact (FPS.one_mul FPS.one).symm
@@ -1357,7 +1366,7 @@ theorem oneAddPow_zero_at (a : RatQ) : oneAddPow (R := R) a 0 = CommQAlg.one := 
   rw [h1, CommQAlg.one_smulQ]
 
 /-- `(1 + X) · (oneAddPow a)' ≈ a · oneAddPow a`. -/
-private theorem oneAdd_mul_deriv_oneAddPow (a : RatQ) :
+theorem oneAdd_mul_deriv_oneAddPow (a : RatQ) :
     FPS.Eqv (FPS.mul (FPS.add FPS.one FPS.X) (FPS.deriv (oneAddPow (R := R) a)))
       (FPS.smulQ a (oneAddPow (R := R) a)) := by
   intro k
@@ -2054,3 +2063,5 @@ theorem lagrangeFlow_gap3_k9 (r : RatQ) (E : FPS R) (hE : FPS.VanishesBelow 3 E)
 end LagrangeBurgers
 
 end AllRFussCatalan
+
+end

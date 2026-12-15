@@ -1,13 +1,15 @@
 /-
-Copyright (c) 2026 Foundation-0 / math0 contributors.
+Copyright (c) 2026 Ahraz Arifuddin.
 Released under Apache 2.0 license.
 
 Axiom audit script for `AllRFussCatalan`.
 Run via: `lake env lean VerifyAxioms.lean`
-Every main theorem MUST depend ONLY on `[]` or `[propext]` (zero `sorryAx`,
+Every constructive-core theorem MUST depend ONLY on `[]` or `[propext]` (zero `sorryAx`,
 zero `Classical.choice`, zero `Quot.sound`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`).
 -/
-import AllRFussCatalan
+module
+
+public import AllRFussCatalan
 
 -- Theorem 1: General Spectral-Gap Lagrange-Burgers Threshold Law
 #print axioms AllRFussCatalan.LagrangeBurgers.lagrangeFlow_fixed
@@ -38,7 +40,7 @@ import AllRFussCatalan
 #print axioms AllRFussCatalan.Quasimodular.masterFormula_6_eq_lagrangeBurgers_gap3
 #print axioms AllRFussCatalan.Quasimodular.masterFormula_9_eq_lagrangeBurgers_gap3
 
--- Exact Symbolic All-r Columns k = 1..8, k = 6 Cube Completion, Mystery A, and k = 13 Ramanujan Delta Onset
+-- Exact Symbolic All-r Columns k = 1..8, k = 6 Cube Completion, Root Dichotomy, and k = 13 Ramanujan Delta Onset
 #print axioms AllRFussCatalan.Columns.sigma1_sq_closure
 #print axioms AllRFussCatalan.Columns.column1_all_r
 #print axioms AllRFussCatalan.Columns.column2_eisenstein_all_r

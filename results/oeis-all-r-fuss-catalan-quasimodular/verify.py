@@ -21,7 +21,7 @@ Verifies:
      decompositions (modulo theta(M~_10) and modulo E_2 M~_10) verified both
      symbolically in Q[E_2, E_4, E_6] and directly in q-series up to q^24
      against Delta(q) = q prod(1 - q^m)^24 = sum tau(n) q^n.
-  5. Mystery A structural resolution: beta_k(r)-monomial collapse for all
+  5. Root-collapse dichotomy: beta_k(r)-monomial collapse for all
      positive-weight divisor-sum coefficients (k = 5..9) contrasted with the
      k - 1 distinct simple roots of the weight-0 Fuss-Catalan polynomials.
   6. OEIS A355350 (r = 0) and OEIS A355360 (r = 1) integer coefficients.
@@ -1087,8 +1087,8 @@ def verify_k13_ramanujan_delta(
     }
 
 
-def verify_mystery_a_and_oeis() -> Dict[str, object]:
-    """Verify Mystery A beta_k-monomial collapse vs Fuss-Catalan simple roots, plus A355350/A355360."""
+def verify_root_collapse_and_oeis() -> Dict[str, object]:
+    """Verify beta_k-monomial root collapse vs Fuss-Catalan simple roots, plus A355350/A355360."""
     # Exact check of k=5 square and k=6 cube across sample r values
     for r_int in range(-4, 5):
         r = Fraction(r_int, 1)
@@ -1147,8 +1147,8 @@ def verify_mystery_a_and_oeis() -> Dict[str, object]:
     require([int(b1[5][n]) for n in range(5)] == [42, 36, 111, 161, 300], "A355360 col 5 mismatch")
 
     return {
-        "mystery_a_k5_square": True,
-        "mystery_a_k6_cube": True,
+        "root_collapse_k5_square": True,
+        "root_collapse_k6_cube": True,
         "even_k8_total_vanishing_at_minus_5_8": True,
         "odd_k9_pure_weight8_at_minus_11_18": True,
         "oeis_a355350_col5_n0_to_4": [int(b0[5][n]) for n in range(5)],
@@ -1502,7 +1502,7 @@ def run_all() -> Dict[str, object]:
         "four_way_columns": verify_four_way_columns(list(range(-4, 5)), 8, 24),
         "theorem1_lagrange_burgers": verify_theorem1_lagrange_burgers(),
         "k13_ramanujan_delta": verify_k13_ramanujan_delta(24),
-        "mystery_a_and_oeis": verify_mystery_a_and_oeis(),
+        "root_collapse_and_oeis": verify_root_collapse_and_oeis(),
         "weierstrass_exp_and_padic_p2": verify_weierstrass_exp_and_padic_p2(16),
     }
 

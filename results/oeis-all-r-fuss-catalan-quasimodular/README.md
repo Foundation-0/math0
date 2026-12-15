@@ -1,20 +1,54 @@
-# All-$r$ Fuss–Catalan Quasimodular Family: Lagrange–Burgers Flow, Weierstrass–Eisenstein Exponential Identity, and All-Primes $p^2$ Cusp-Form Congruence
+# All-$r$ Fuss–Catalan Quasimodular Hierarchy: Lagrange–Burgers Flow, Sharp $k = 13$ Ramanujan $\Delta$ Onset, and All-Primes $p^2$ Cusp-Form Congruence
 
-Paul D. Hanna's bivariate theta-series entries [OEIS A355350](https://oeis.org/A355350) ($r = 0$) and [OEIS A355360](https://oeis.org/A355360) ($r = 1$) sit inside a single one-parameter compositional flow over the quasimodular ring $\mathbb{Q}[E_2, E_4, E_6]$:
-$$A_r(x, y) = A_0\!\left(x,\, y\, A_r(x, y)^r\right), \qquad r \in \mathbb{Q}.$$
-Under the column normalisation $B_r(x, u) = A_r\!\left(x,\, u / (x P(x)^3)\right) = \sum_{k \ge 0} F_{r, k}(x)\, u^k$, where $P(x)^{-3} = \prod_{m \ge 1}(1 - x^m)^3 = \sum_{n \ge 0} (-1)^n (2n + 1)\, x^{n(n+1)/2}$ by Jacobi's cube identity, the family satisfies
-$$u\, P(x)^{-3}\, B_r(x, u)^r = \sum_{n \ge 0} (-1)^n x^{n(n+1)/2}\!\left(B_r(x, u)^n - B_r(x, u)^{-(n+1)}\right).$$
-Every column $F_{r, k}(x)$ for all $k \ge 1$ and all $r \in \mathbb{Q}$ belongs to the graded quasimodular ring $\widetilde{M}_{\le 2\lfloor(k-1)/2\rfloor}(\mathrm{SL}_2(\mathbb{Z})) = \mathbb{Q}[E_2, E_4, E_6]_{\le 2\lfloor(k-1)/2\rfloor}$ and admits a non-recursive closed exponential master formula in $\beta_k(r) = k r + \frac{k+2}{2}$ and the normalised Eisenstein series $E_{2m}$.
+Paul D. Hanna's bilateral triangular-number equations ([OEIS A355350](https://oeis.org/A355350) at $r = 0$, [OEIS A355360](https://oeis.org/A355360) at $r = 1$) ask for a power series $A_r(x, y)$ solving
+$$x y A_r(x, y)^r = \sum_{m \in \mathbb{Z}} (-1)^m x^{m(m+1)/2} A_r(x, y)^m.$$
+Viewed column by column in $y$, the $r$-dependence is not an ad hoc family of recurrences; it is a one-parameter Lagrange compositional flow $F_r(u) = \Phi(u \cdot F_r(u)^r)$ acting on a single quasimodular seed $\Phi$. That single structural fact forces an exact closed-form hierarchy across every column $k \ge 1$ and every rational parameter $r \in \mathbb{Q}$ simultaneously. It explains why the divisor-sum defect enters cleanly at $k = 3$ (spectral gap $g = 3$), why quadratic self-interaction first switches on at $k = 6$ and collapses back into a pure cube $\frac{1}{6}\beta_6(r)^3 \Sigma_1$ through Ramanujan's $\Sigma_1^2$ closure, why the $\Sigma_1$-root collapses with multiplicity $k - 3$ across all $k \ge 3$ while the Fuss–Catalan roots remain simple, why Ramanujan's discriminant cusp form $\Delta = (E_4^3 - E_6^2)/1728$ enters sharply at $k = 13$ in weight $12$ with uniquely determined $r$-independent coefficients, and why the resulting cusp projections satisfy an unconditional modulo-$p^2$ congruence across every prime $p \ge 5$ that fails sharply at composite $k = 21$.
 
-This package provides a self-contained, zero-`Mathlib` Lean `4.36.0` formalisation (`Init` only, `-DwarningAsError=true`, zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`, axioms strictly `[]` or `[propext]`, kernel-checked with `leanchecker --fresh`) together with an independent zero-shared-code exact-$\mathbb{Q}$ Python verifier (`verify.py`, standard library only).
+The entire algebraic development is formalised strictly inside **pure Lean `4.36.0` (`Init` only, zero external dependencies, `-DwarningAsError=true`, `autoImplicit = false`, zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`)**. Every module uses Lean 4's `module` system and passes independent kernel replay (`lake env leanchecker --fresh AllRFussCatalan`). The six computational core modules (`RatQ` through `WeierstrassPadic`) are fully constructive and depend at most on `propext`; `Defs`, `Bridge`, and `Sharpness` lift the hierarchy onto a proof-free public `Rat`/`QPoly` interface using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Two independent, standard-library-only exact-$\mathbb{Q}$ Python suites (`verify.py` / `test_verify.py` and `verification/verify.py`) cross-check the unformalised bivariate $q$-series bridge, the OEIS triangles, and all headline identities.
 
 ---
 
-## Attribution and Provenance
+## From Hanna's Equation to the Master Formula
 
-- **Paul D. Hanna** introduced the bivariate theta-series functional equations and conjectured the divisor-sum column formulas in [OEIS A355350](https://oeis.org/A355350) ($r = 0$) and [OEIS A355360](https://oeis.org/A355360) ($r = 1$).
-- **Lucas Daniel Flowers** ([`lflowers01/oeis-a355350@64042aef`](https://github.com/lflowers01/oeis-a355350/tree/64042aef)) gave the first machine-checked quasimodular proof of Columns 3–5 of OEIS A355350 ($r = 0$). Zero code is copied from that repository; all Lean modules and exact-$\mathbb{Q}$ verification scripts here are written independently from first principles.
-- **`Foundation-0/math0`** (`results/oeis-a355360/`) previously formalised Columns 1–2 of OEIS A355360 ($r = 1$). The present work unifies both entries into the full rational $r$-family, proves quasimodular closure for all $k \ge 1$ and all $r \in \mathbb{Q}$, gives exact symbolic formulas for Columns $k = 1..8$, resolves the root-collapse mechanism behind the perfect-square coefficient at $k = 5$, establishes the sharp onset of Ramanujan's discriminant cusp form $\Delta$ at $k = 13$, proves the Weierstrass–Eisenstein exponential identity for $H(w)$ together with the closed non-recursive Master Formula, and proves an all-primes $p \ge 5$ modulo-$p^2$ cusp-form congruence with exact witnesses at $p \in \{13, 17, 19\}$ and a sharp composite counterexample at $k = 21$.
+The link between Hanna's triangle $T_r(n, k) = [x^n y^k]\,A_r(x, y)$ and the formal objects proved here is
+$$A_r(x, y) \;=\; \sum_{k \ge 0} F_{r, k}(x)\left(\frac{x\,y}{(x; x)_\infty^3}\right)^k, \qquad\text{equivalently}\qquad \sum_{n \ge 0} T_r(n, k)\,x^n \;=\; \frac{x^k\,F_{r, k}(x)}{(x; x)_\infty^{3k}},$$
+where $F_{r, k}(x)$ is the Master Formula polynomial $F_{r, k} \in \mathbb{Q}[E_2, E_4, E_6]$ evaluated at the normalised Eisenstein $q$-series in $q = x$. The reduction proceeds in four steps:
+
+1. **Bilateral expansion.** Writing $A = e^w$ and pairing $m \leftrightarrow -1 - m$, the right-hand side becomes $e^{-w/2} \sum_{m \ge 0} J_m(x)\,\frac{w^{2m+1}}{4^m (2m+1)!}$, where $J_m(x) = \sum_{n \ge 0} (-1)^n (2n+1)^{2m+1} x^{n(n+1)/2}$.
+2. **Jacobi and Ramanujan.** By Jacobi's 1829 cube identity $J_0 = (x; x)_\infty^3$, so $8\theta J_0 = (E_2 - 1) J_0$; meanwhile $(2n+1)^2 = 8\cdot\frac{n(n+1)}{2} + 1$ gives $J_{m+1} = 8\theta J_m + J_m$. The abstract covariant ladder (`covariant_ladder_from_diff_alg`) then forces $J_m = c_m J_0$ for $c_m \in \mathbb{Q}[E_2, E_4, E_6]$.
+3. **Reduction.** Hanna's equation collapses to $g_0(\log A) = u\,A^r$ with $u = x y / (x; x)_\infty^3$ and $g_0(w) = w\,e^{-w/2}\sum_{m \ge 0}\frac{c_m}{4^m (2m+1)!} w^{2m}$.
+4. **Lagrange flow.** Defining the seed $\Phi$ by $\Phi(g_0(w)) = e^w$ turns the equation into $A = \Phi(u A^r)$, so $A = F_r(u)$ and `masterFormula_eq_lagrangeFlow` identifies its coefficients with the Master Formula.
+
+Steps 2 (the abstract differential ladder) and 4 are proved formally in Lean. Step 1, the classical $q$-series facts in step 2, and the bivariate substitution in $\mathbb{Q}[[x, y]]$ are **not** formalised here; they are checked in exact rational arithmetic directly against Hanna's defining equation and both OEIS reference tables by [`verification/verify.py`](verification/README.md) (across eleven rational values of $r$ and all columns $k \le 13$) and `verify.py` (4-way exact match through $k = 8$, $n \le 24$, plus $q$-series witnesses through $k = 21$).
+
+Immediate consequences of this bridge: column 1 is $x/(x; x)_\infty^3$ and column 2 is $(r + 1)\,x^2/(x; x)_\infty^6$ for every $r$, and the main diagonal $T_r(k, k) = F_{r, k}(0)$ is the Fuss–Catalan number $C_k(r) = \frac{1}{k}\binom{(r+1)k}{k-1}$, since at $x = 0$ the seed degenerates to $(1 - u)^{-1}$.
+
+---
+
+## Scope and Honest Boundaries
+
+Every theorem lives either over an arbitrary commutative $\mathbb{Q}$-algebra (`CommQAlg` internally, `CommQAlgOps` + `IsCommQAlg` on the public interface) or inside the formal graded Ramanujan differential algebra with derivation $\theta = q\frac{d}{dq}$:
+$$\theta E_2 = \frac{E_2^2 - E_4}{12}, \qquad \theta E_4 = \frac{E_2 E_4 - E_6}{3}, \qquad \theta E_6 = \frac{E_2 E_6 - E_4^2}{2}.$$
+
+Two representations are linked cleanly:
+- **Constructive sparse kernel (`QMod` in `QuasimodularRing.lean`):** canonical sorted sparse polynomials in $\mathbb{Q}[E_2, E_4, E_6]$ over constructive reduced rationals `RatQ`, with decidable equality and axioms strictly `<= [propext]`.
+- **Proof-free public interface (`QPoly := (Nat × Nat × Nat) → Rat` in `Defs.lean`):** as a type, `QPoly` is the formal power-series completion $\mathbb{Q}[[E_2, E_4, E_6]]$ (arbitrary coefficient maps), which keeps the public definitions compact and proof-free. Every element appearing in a theorem statement has bounded weight and therefore lies in the polynomial subring $\mathbb{Q}[E_2, E_4, E_6]$. `AllRFussCatalan/Bridge.lean` constructs the injective $\mathbb{Q}$-algebra homomorphism `qModToQPoly` (an embedding of $\mathbb{Q}[E_2, E_4, E_6]$ into `QPoly` intertwining $\theta$) and lifts the constructive theorems onto the public `Rat`/`QPoly` API.
+
+All polynomial identities in $\mathbb{Q}[E_2, E_4, E_6]$ transfer directly to $q$-series via the standard Eisenstein evaluation homomorphism $\mathbb{Q}[E_2, E_4, E_6] \to \mathbb{Q}[[q]]$, which intertwines $\theta$ with $q\frac{d}{dq}$ by Ramanujan's theorem. What is **not** formalised in Lean here:
+- the Eisenstein $q$-series evaluation homomorphism itself and Ramanujan's differential system on $q$-series,
+- Jacobi's 1829 cube identity $\prod_{n \ge 1}(1 - q^n)^3 = \sum_{m \ge 0}(-1)^m (2m+1)\, q^{m(m+1)/2}$, and
+- direct extraction of Hanna's bivariate integer coefficients $T_r(n, k)$ from the bilateral sum in $\mathbb{Z}[[x, y]]$ (steps 1 and 3 above).
+
+`covariant_ladder_from_diff_alg` isolates that interface cleanly: given any commutative $\mathbb{Q}$-algebra with derivation $\theta$ and sequence $J_m$ satisfying $8\theta J_0 = (E_2 - 1) J_0$ and $J_{m+1} = 8\theta J_m + J_m$, it proves $J_m = c_m \cdot J_0$ for all $m$.
+
+---
+
+## Attribution and Prior Work
+
+- **Paul D. Hanna** introduced the bilateral triangular-number functional equations and conjectured the divisor-sum column formulas in [OEIS A355350](https://oeis.org/A355350) ($r = 0$, June 2022) and [OEIS A355360](https://oeis.org/A355360) ($r = 1$, July 2022).
+- **Lucas Daniel Flowers** ([`lflowers01/oeis-a355350@64042aef`](https://github.com/lflowers01/oeis-a355350/tree/64042aef)) developed an independent Mathlib-based formalisation establishing bivariate $\mathbb{Z}[[x, y]]$ existence and uniqueness for Hanna's all-$r$ family, Jacobi's 1829 cube identity, universal Columns 1–2, and $r = 0$ divisor-sum convolution formulas for Columns 3–5. The two developments share no code and are complementary: Flowers formalises the bivariate $q$-series and Jacobi cube bridge, whereas this package proves the formal graded quasimodular Master Formula across all $k$ and all $r \in \mathbb{Q}$, the general spectral-gap Lagrange–Burgers threshold law, exact all-$r$ Columns 1–8, the sharpness and direct-sum uniqueness theorems, the $k = 13$ Ramanujan $\Delta$ onset, the Weierstrass–Eisenstein exponential identity, and the all-primes $p^2$ cusp-form congruence.
+- **`Foundation-0/math0`** (`results/oeis-a355360/` and `lean/Math0/Frontier/OEIS/A355360.lean`) previously formalised the $r = 1$ sibling conjectures for OEIS A355360 via modulo-$y^3$ quotient reduction.
+- Classical ingredients: Jacobi (1829), Ramanujan (1916), Raney (1960), Kaneko–Zagier (1995), and Andrews–Rose (2013). No claim of mathematical priority beyond this formal presentation is made without an exhaustive literature review.
 
 ---
 
@@ -24,38 +58,31 @@ This package provides a self-contained, zero-`Mathlib` Lean `4.36.0` formalisati
 
 Let $\mathcal{R}$ be any commutative $\mathbb{Q}$-algebra and $\Phi(u) = (1 - u)^{-1} + E(u) \in \mathcal{R}[[u]]$ with spectral gap $g \ge 1$, meaning $E(u) \in u^g \mathcal{R}[[u]]$. The compositional flow $\tilde{F}_r = \mathcal{L}_r(\Phi)$ uniquely determined by $\tilde{F}_r(u) = \Phi(u\,\tilde{F}_r(u)^r)$ obeys:
 
-1. **Group law and inviscid Burgers PDE.** $\mathcal{L}_0(\Phi) = \Phi$, $\mathcal{L}_{r+s} = \mathcal{L}_r \circ \mathcal{L}_s$, and $U = \ln \tilde{F}_r$ satisfies the exact formal inviscid Burgers equation $\partial_r U = U \cdot (u\,\partial_u U)$ (equivalently $\partial_r U = U\,\partial_v U$ in $v = \ln u$).
+1. **Group law and inviscid Burgers PDE.** $\mathcal{L}_0(\Phi) = \Phi$, $\mathcal{L}_{r+s} = \mathcal{L}_r \circ \mathcal{L}_s$, and $U = \ln \tilde{F}_r$ satisfies the exact formal inviscid Burgers equation $\partial_r U = U \cdot (u\,\partial_u U)$.
 2. **Exact binomial Lagrange–Bürmann expansion.** For every $k \ge 1$,
-   $$[\,u^k\,]\,\tilde{F}_r(u) = C_k^{(r+1)} + \sum_{j=1}^{\lfloor k/g \rfloor} \frac{1}{j!}\left(\prod_{s=0}^{j-2}(rk - s)\right) [\,u^k\,]\!\left((1 - u)^{-(rk + 1 - j)} E(u)^j\right),$$
-   where $C_k^{(r+1)} = \frac{1}{k}\binom{(r+1)k}{k-1}$ is the Fuss–Catalan polynomial.
+   $$[u^k]\,\tilde{F}_r(u) = C_k(r) + \sum_{j=1}^{\lfloor k/g \rfloor} \frac{1}{j!}\left(\prod_{s=0}^{j-2}(rk - s)\right) [u^k]\!\left((1 - u)^{-(rk + 1 - j)} E(u)^j\right),$$
+   where $C_k(r) = \frac{1}{k}\binom{(r+1)k}{k-1}$ is the Fuss–Catalan polynomial.
 3. **Window hierarchy and harmonic onsets.**
-   - *Zero-defect window* ($1 \le k < g$): $F_{r, k} = C_k^{(r+1)} \cdot 1$.
-   - *Linear universality window* ($g \le k < 2g$): $F_{r, k} = C_k^{(r+1)} \cdot 1 + [u^k]((1-u)^{-rk} E(u))$.
-   - *Exact quadratic onset* ($k = 2g$): $F_{r, 2g} = C_{2g}^{(r+1)} \cdot 1 + [u^{2g}]((1-u)^{-2rg} E(u)) + g r\, e_g^2$. For $g = 3$ ($k = 6$), the nonlinear Burgers feedback is $+3 r\, e_3^2$, which vanishes over $\mathbb{Q}$ if and only if $r = 0$.
-   - *Cubic onset for $g = 3$* ($k = 9$): the cubic Burgers harmonic is $+\frac{3 r (9 r - 1)}{2}\, e_3^3$.
+   - *Zero-defect window* ($1 \le k < g$): $F_{r, k} = C_k(r)\cdot 1$.
+   - *Linear universality window* ($g \le k < 2g$): $F_{r, k} = C_k(r)\cdot 1 + [u^k]((1-u)^{-rk} E(u))$.
+   - *Sharp quadratic Burgers onset* ($k = 2g$): $F_{r, 2g} = C_{2g}(r)\cdot 1 + [u^{2g}]((1-u)^{-2rg} E(u)) + g r\, E_g^2$. For $g = 3$ ($k = 6$), the nonlinear Burgers feedback is $+3 r\, E_3^2$.
+   - *Cubic onset for $g = 3$* ($k = 9$): the cubic Burgers harmonic is $+\frac{3 r (9r - 1)}{2}\, E_3^3$.
 
 ### 2. All-$k$, All-$r$ Quasimodular Closure and Master Formula
 
-Because the Jacobi cube exponents satisfy $\frac{n(n+1)}{2} = \frac{(2n+1)^2 - 1}{8}$, applying $\theta = x\frac{d}{dx}$ repeatedly to $P(x)^{-3}$ and using Ramanujan's differential algebra on $\mathbb{Q}[E_2, E_4, E_6]$,
-$$\theta E_2 = \frac{E_2^2 - E_4}{12}, \qquad \theta E_4 = \frac{E_2 E_4 - E_6}{3}, \qquad \theta E_6 = \frac{E_2 E_6 - E_4^2}{2},$$
-produces the covariant ladder
-$$c_0 = 1, \qquad c_{m+1} = 8\,\theta c_m + E_2\, c_m \in \widetilde{M}_{2m+2}(\mathrm{SL}_2(\mathbb{Z})).$$
-Setting $H(w) = \sum_{m \ge 0} \frac{c_m}{4^m (2m + 1)!}\, w^m$ and $\Psi_{k, j} = [w^j]\, H(w)^{-k} \in \widetilde{M}_{2j}(\mathrm{SL}_2(\mathbb{Z}))$, Lagrange–Bürmann inversion yields the unconditional **Master Formula** for all $k \ge 1$ and all $r \in \mathbb{Q}$:
-$$F_{r, k} = \frac{1}{k} \sum_{j = 0}^{\lfloor (k-1)/2 \rfloor} \frac{\beta_k(r)^{k - 1 - 2j}}{(k - 1 - 2j)!}\,\Psi_{k, j}, \qquad \beta_k(r) = k r + \frac{k + 2}{2}.$$
+Applying the covariant ladder $c_0 = 1$, $c_{m+1} = 8\theta c_m + E_2 c_m \in \widetilde{M}_{2m+2}$ to $H(w) = \sum_{m \ge 0} \frac{c_m}{4^m (2m+1)!}\, w^m$ and setting $\Psi_{k, j} = [w^j]\, H(w)^{-k} \in \widetilde{M}_{2j}$, Lagrange–Bürmann inversion yields the unconditional **Master Formula** for all $k \ge 1$ and all $r \in \mathbb{Q}$:
+$$F_{r, k} = \frac{1}{k}\sum_{j = 0}^{\lfloor (k-1)/2 \rfloor} \frac{\beta_k(r)^{k - 1 - 2j}}{(k - 1 - 2j)!}\,\Psi_{k, j}, \qquad \beta_k(r) = k r + \frac{k + 2}{2}.$$
 
-Three immediate structural consequences are proved unconditionally for every $k \ge 1$:
+Three immediate structural consequences hold unconditionally for every $k \ge 1$:
+- **Weight grading:** $\mathrm{wt}(F_{r, k}) \le 2\lfloor(k-1)/2\rfloor$, with exact weight-$2j$ slice $\mathrm{wt}_{2j}(F_{r, k}) = \frac{\beta_k(r)^{k-1-2j}}{k(k-1-2j)!}\Psi_{k, j}$.
+- **Critical-line even vanishing:** at $r_* = -\frac{1}{2} - \frac{1}{k}$ (where $\beta_k(r_*) = 0$), every even column vanishes identically: $F_{r_*, 2m} = 0$.
+- **Critical-line odd collapse:** at the same rational root $r_* = -\frac{1}{2} - \frac{1}{k}$, every odd column collapses to the pure top-weight homogeneous form $F_{r_*, 2m+1} = \frac{1}{2m+1}\Psi_{2m+1, m} \in \widetilde{M}_{2m}$.
 
-- **Weight bound:** $F_{r, k} \in \widetilde{M}_{\le 2\lfloor(k-1)/2\rfloor}(\mathrm{SL}_2(\mathbb{Z}))$, with weight-$2j$ homogeneous projection $\mathrm{wt}_{2j}(F_{r, k}) = \frac{\beta_k(r)^{k-1-2j}}{k(k-1-2j)!}\Psi_{k, j}$.
-- **Total vanishing of even columns:** at the rational root $r_* = -\frac{k+2}{2k}$ where $\beta_k(r_*) = 0$, every even column vanishes identically: $F_{-(k+2)/(2k),\, 2m} = 0$.
-- **Pure top-weight odd columns:** at $r_* = -\frac{k+2}{2k}$, every odd column collapses to a single pure weight-$(k - 1)$ quasimodular form: $F_{-(k+2)/(2k),\, 2m+1} = \frac{1}{2m+1}\Psi_{2m+1, m} \in \widetilde{M}_{2m}(\mathrm{SL}_2(\mathbb{Z}))$.
+### 3. Exact Symbolic All-$r$ Columns $k = 1..8$, Spectral Gap $g = 3$, and $k = 6$ Cube Completion
 
----
+Writing $\Sigma_1 = \frac{1 - E_2}{24}$, $\Sigma_3 = \frac{E_4 - 1}{240}$, $\Sigma_5 = \frac{1 - E_6}{504}$, $\beta_k = k r + \frac{k+2}{2}$, and $C_k = C_k(r)$:
 
-### 3. Exact Symbolic All-$r$ Columns $k = 1..8$
-
-Let $\Sigma_a(x) = \sum_{n \ge 1} \sigma_a(n)\, x^n$, so $E_2 = 1 - 24\Sigma_1$, $E_4 = 1 + 240\Sigma_3$, $E_6 = 1 - 504\Sigma_5$, and $\theta = x\frac{d}{dx}$. Writing $\beta_k = \beta_k(r) = k r + \frac{k+2}{2}$ and $C_k = C_k^{(r+1)} = \frac{1}{k}\binom{(r+1)k}{k-1}$:
-
-| $k$ | $\beta_k(r)$ | Exact Eisenstein Basis ($E_2, E_4, E_6$) | Exact Divisor-Sum Basis ($C_k^{(r+1)}, \Sigma_a, \theta$) |
+| $k$ | $\beta_k(r)$ | Exact Eisenstein Basis ($E_2, E_4, E_6$) | Exact Divisor-Sum Basis ($C_k(r), \Sigma_a, \theta$) |
 | :-: | :-: | :--- | :--- |
 | $1$ | $r + \frac{3}{2}$ | $1$ | $1$ |
 | $2$ | $2r + 2$ | $\frac{1}{2}\beta_2$ | $C_2$ |
@@ -66,119 +93,84 @@ Let $\Sigma_a(x) = \sum_{n \ge 1} \sigma_a(n)\, x^n$, so $E_2 = 1 - 24\Sigma_1$,
 | $7$ | $7r + \frac{9}{2}$ | $\frac{1}{5040}\beta_7^6 - \frac{1}{576}\beta_7^4 E_2 + \beta_7^2\!\left(\frac{7}{2304}E_2^2 + \frac{1}{5760}E_4\right) - \frac{49}{82944}E_2^3 - \frac{7}{69120}E_2 E_4 - \frac{1}{181440}E_6$ | $C_7 + \frac{1}{24}\beta_7^4 \Sigma_1 - \frac{7}{8}\beta_7^2\theta\Sigma_1 + \frac{37}{48}\beta_7^2\Sigma_3 + \frac{49}{48}\theta^2\Sigma_1 - \frac{259}{192}\theta\Sigma_3 + \frac{45}{128}\Sigma_5$ |
 | $8$ | $8r + 5$ | $\frac{1}{40320}\beta_8^7 - \frac{1}{2880}\beta_8^5 E_2 + \beta_8^3\!\left(\frac{1}{864}E_2^2 + \frac{1}{17280}E_4\right) + \beta_8\!\left(-\frac{1}{1296}E_2^3 - \frac{1}{8640}E_2 E_4 - \frac{1}{181440}E_6\right)$ | $C_8 + \frac{1}{120}\beta_8^5 \Sigma_1 - \frac{1}{3}\beta_8^3\theta\Sigma_1 + \frac{7}{24}\beta_8^3\Sigma_3 + \frac{4}{3}\beta_8\theta^2\Sigma_1 - \frac{7}{4}\beta_8\theta\Sigma_3 + \frac{9}{20}\beta_8\Sigma_5$ |
 
-Specialising to $r = 0$ reproduces OEIS A355350 Columns 3–5 and extends them cleanly to Columns 6–8; specialising to $r = 1$ reproduces OEIS A355360 Columns 1–2 and gives exact formulas for Columns 3–8 (for example $F_{1, 5} = 42 + \frac{289}{8}\Sigma_1 - \frac{5}{4}\theta\Sigma_1 + \frac{9}{8}\Sigma_3$ and $F_{1, 6} = 132 + \frac{500}{3}\Sigma_1 - 15\theta\Sigma_1 + \frac{40}{3}\Sigma_3$).
+`quasimodular_seed_spectral_gap_proof` (`AllRFussCatalan/Sharpness.lean`) proves that the quasimodular seed satisfies $\Phi = (1 - u)^{-1} + E$ with $E_0 = E_1 = E_2 = 0$ and $E_3 = \Sigma_1 \ne 0$, fixing the spectral gap at exactly $g = 3$ and plugging Theorem 1 directly into column $k = 6$:
+$$F_{r, 6} = C_6(r) + [u^6]\!\left((1 - u)^{-6r} E\right) + 3 r\,\Sigma_1^2.$$
+The linear Lagrange window misses the exact cube $\frac{1}{6}\beta_6(r)^3 = 36r^3 + 72r^2 + 48r + \frac{32}{3}$ on $\Sigma_1$ by $\frac{1}{4} r$, and leaves mismatched $r$-slopes on $\theta\Sigma_1$ and $\Sigma_3$. Expanding $+3 r\,\Sigma_1^2$ through Ramanujan's quadratic closure $\Sigma_1^2 = \frac{1}{12}\Sigma_1 - \frac{1}{2}\theta\Sigma_1 + \frac{5}{12}\Sigma_3$ closes all three channels simultaneously into $\frac{1}{6}\beta_6(r)^3 \Sigma_1 - \frac{3}{2}\beta_6(r)\theta\Sigma_1 + \frac{4}{3}\beta_6(r)\Sigma_3$.
 
----
+### 4. Universal $\Sigma_1$-Coefficient Law and Root-Collapse Dichotomy
 
-### 4. Exact $k = 6$ Burgers Cube Completion via Ramanujan Closure
+At $k = 5$ and $k = 6$, the $\Sigma_1$-coefficients collapse to the pure powers $\frac{1}{8}(10r+7)^2$ and $\frac{4}{3}(3r+2)^3$. `sigma1_coefficient_all_columns_proof` (`AllRFussCatalan/Sharpness.lean`) proves this mechanism across every column $k \ge 3$ simultaneously: $\Psi_{k, 1} = -\frac{k}{24} E_2$ for all $k$, so for every $k \ge 3$ and every $r \in \mathbb{Q}$,
+$$\mathrm{wt}_2(F_{r, k}) = \frac{\beta_k(r)^{k-3}}{(k - 3)!}\,\mathrm{wt}_2(\Sigma_1),$$
+giving a single rational root $r = -\frac{1}{2} - \frac{1}{k}$ of multiplicity $k - 3$ on the critical hyperbola. By contrast, evaluating at weight $0$ mixes all weights $j = 0, \dots, \lfloor(k-1)/2\rfloor$ because $E_2(0) = E_4(0) = E_6(0) = 1$, producing the Fuss–Catalan polynomial $C_k(r)$. `root_collapse_dichotomy_vs_fussCatalan_iff_proof` strengthens the dichotomy to an exact characterisation (`↔`): for every $k \ge 1$ and $r \in \mathbb{Q}$,
+$$C_k(r) = 0 \iff \exists s < k - 1,\quad r = \frac{s}{k} - 1,$$
+proving that those $k - 1$ distinct rational points are all the roots of $C_k(r)$ and hence every root is simple.
 
-At $k = 6$, the spectral gap $g = 3$ reaches its first nonlinear threshold ($k = 2g$). Evaluating the strictly linear Lagrange window $[\,u^6\,]((1 - u)^{-6r} E(u))$ in the divisor-sum basis gives
-$$\left(36 r^3 + 72 r^2 + \frac{191}{4} r + \frac{32}{3}\right)\Sigma_1 + \left(-\frac{15}{2} r - 6\right)\theta\Sigma_1 + \left(\frac{27}{4} r + \frac{16}{3}\right)\Sigma_3.$$
-The linear window misses the exact cube $\frac{1}{6}(6r+4)^3 = 36r^3 + 72r^2 + 48r + \frac{32}{3}$ on $\Sigma_1$ by $\frac{1}{4} r$, and leaves mismatched $r$-slopes on $\theta\Sigma_1$ and $\Sigma_3$. Expanding the exact Burgers quadratic feedback $+3 r\,\Sigma_1^2$ through Ramanujan's quadratic closure
-$$\Sigma_1^2 = \frac{1}{12}\Sigma_1 - \frac{1}{2}\theta\Sigma_1 + \frac{5}{12}\Sigma_3 \implies 3 r\,\Sigma_1^2 = \frac{r}{4}\Sigma_1 - \frac{3 r}{2}\theta\Sigma_1 + \frac{5 r}{4}\Sigma_3$$
-closes all three channels simultaneously:
-$$\frac{191}{4} + \frac{1}{4} = 48, \qquad -\frac{15}{2} - \frac{3}{2} = -9, \qquad \frac{27}{4} + \frac{5}{4} = 8,$$
-recovering $\frac{4}{3}(3r + 2)^3 \Sigma_1 - \frac{3}{2}(6r + 4)\theta\Sigma_1 + \frac{4}{3}(6r + 4)\Sigma_3$ and breaking the $r$-invariance of the weight-4 coefficients that held at $k = 5$.
+### 5. Sharp Onset of Ramanujan's $\Delta$ at $k = 13$ and Direct-Sum Uniqueness
 
----
+Because $\mathrm{wt}(F_{r, k}) \le 2\lfloor(k-1)/2\rfloor$, every column $k \le 12$ has weight $\le 10$ (`k13_delta_onset_sharp_proof`), leaving no room for a cusp form. At $k = 13$, the weight-$12$ slice of $F_{r, 13}$ carries $\beta_{13}(r)^0 = 1$ and therefore equals the strictly $r$-independent element $\frac{1}{13}\Psi_{13, 6} \in \widetilde{M}_{12}$ for every $r \in \mathbb{Q}$.
 
-### 5. Why the $k = 5$ $\Sigma_1$-Coefficient is a Perfect Square (Structural Resolution)
+Inside the 7-dimensional space $\widetilde{M}_{12}$, the $\Delta$-coefficient of an element depends on which 5-dimensional complement of $\mathbb{Q} E_{12} \oplus \mathbb{Q} \Delta$ is chosen (with $E_{12} = \frac{441}{691} E_4^3 + \frac{250}{691} E_6^2$ and $\Delta = \frac{E_4^3 - E_6^2}{1728}$). Two canonical complements are natural:
+1. **Kaneko–Zagier derivative complement $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q}\Delta \oplus \theta(\widetilde{M}_{10})$:**
+   $$\frac{1}{13}\Psi_{13, 6} = \frac{231}{54525952}\, E_{12} - \frac{109967}{150450048000}\, \Delta + \theta(P_{10}), \qquad P_{10} \in \widetilde{M}_{10}.$$
+2. **Depth-filtration complement $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q}\Delta \oplus E_2 \widetilde{M}_{10}$:**
+   $$\frac{1}{13}\Psi_{13, 6} = \frac{162443}{86082335539200}\, E_{12} + \frac{32539}{40120012800}\, \Delta + E_2\, Q_{10}, \qquad Q_{10} \in \widetilde{M}_{10}.$$
 
-Inspecting $F_{r, 5}$ in the divisor-sum basis shows that the coefficient of $\Sigma_1$ is the exact square $\frac{(10r + 7)^2}{8}$ (double root at $r = -\frac{7}{10}$, discriminant $0$). This is **not** a low-degree coincidence; it is a universal consequence of the graded weight-slice identity:
+The two $\Delta$-coefficients differ (even in sign) because $\theta(\widetilde{M}_{10})$ and $E_2 \widetilde{M}_{10}$ are distinct 5-dimensional subspaces of $\widetilde{M}_{12}$ whose difference projects non-trivially onto $\mathbb{Q} E_{12} \oplus \mathbb{Q}\Delta$ (for instance $\theta(E_4 E_6) = \frac{5}{6} E_2 E_4 E_6 - \frac{1}{3} E_6^2 - \frac{1}{2} E_4^3$). `weight12_decompositions_unique_proof` proves that **both** sums are direct: the $E_{12}$-coefficient, the $\Delta$-coefficient, and the weight-10 remainder are uniquely determined in each decomposition, making both non-zero $\Delta$-coefficients well-defined invariants. `k13_ramanujan_delta_decomp1_rfree_proof` and `k13_ramanujan_delta_decomp2_rfree_proof` state both decompositions directly on $\frac{1}{13}\Psi_{13, 6}$ without a vacuous $r$-parameter, while `k13_delta_onset_sharp_proof` binds that slice to $\mathrm{wt}_{12}(F_{r, 13})$ for every $r \in \mathbb{Q}$ and forces every decomposition in either canonical sum to have those exact coefficients.
 
-- By `masterFormula_weight_slice`, for every $k \ge 3$ and every positive weight $2j$ ($1 \le j \le \lfloor(k-1)/2\rfloor$), the homogeneous weight-$2j$ projection of $F_{r, k}$ is $\frac{\beta_k(r)^{k-1-2j}}{k(k-1-2j)!}\Psi_{k, j}$.
-- Every positive-weight divisor-sum generator is homogeneous of a single weight $2w$ **modulo constants** $\mathbb{Q}\cdot 1$: $\Sigma_1 = \frac{1 - E_2}{24} \equiv -\frac{1}{24} E_2$, $\Sigma_3 = \frac{E_4 - 1}{240} \equiv \frac{1}{240} E_4$, $\Sigma_5 = \frac{1 - E_6}{504} \equiv -\frac{1}{504} E_6 \pmod{\mathbb{Q}}$, while every $\theta$-derivative ($\theta\Sigma_1, \theta^2\Sigma_1, \theta\Sigma_3, \dots$) is strictly homogeneous with zero constant term. Passing to the quotient $\mathbb{Q}[E_2, E_4, E_6]/\mathbb{Q}\cdot 1 = \bigoplus_{w \ge 1} \widetilde{M}_{2w}$, the change of basis between Eisenstein monomials and divisor-sum generators is strictly block-diagonal by weight, with rational entries independent of $r$.
-- Consequently, every positive-weight divisor-sum basis coefficient of $F_{r, k}$ inherits the exact **pure power** $\beta_k(r)^{k-1-2j}$ from its weight block:
-  - $k = 5$: $\Sigma_1$ has $\frac{1}{2}\beta_5^2 = \frac{1}{8}(10r + 7)^2$ (double root at $r = -\frac{7}{10}$, discriminant $0$).
-  - $k = 6$: $\Sigma_1$ has $\frac{1}{6}\beta_6^3 = \frac{4}{3}(3r + 2)^3$ (triple root at $r = -\frac{2}{3}$); $\theta\Sigma_1$ and $\Sigma_3$ are linear multiples of $\beta_6$.
-  - $k = 7$: $\Sigma_1$ has $\frac{1}{24}\beta_7^4$ (quadruple root at $r = -\frac{9}{14}$); $\theta\Sigma_1$ and $\Sigma_3$ are pure multiples of $\beta_7^2$.
-  - $k = 8$: $\Sigma_1$ has $\frac{1}{120}\beta_8^5$ (quintuple root at $r = -\frac{5}{8}$); weight-4 terms are multiples of $\beta_8^3$; weight-6 terms are multiples of $\beta_8$.
-- **Sharp contrast at weight $0$:** because $E_2(0) = E_4(0) = E_6(0) = 1$, evaluating $F_{r, k}$ at $x = 0$ mixes all weights $j = 0, \dots, \lfloor(k-1)/2\rfloor$ simultaneously. The resulting weight-$0$ coefficient is the Fuss–Catalan polynomial $C_k^{(r+1)} = \frac{1}{k}\binom{(r+1)k}{k-1}$, which never collapses to a pure power for $k \ge 3$ and instead has $k - 1$ distinct simple roots $r = -1 + \frac{s}{k}$ ($s = 0, 1, \dots, k - 2$).
+### 6. Weierstrass–Eisenstein Exponential Identity and All-Primes $p^2$ Cusp-Form Congruence
 
----
+Both Ramanujan $\Delta$ numerators at $k = 13$ ($109967 = 11 \times 13 \times 769$ and $32539 = 13 \times 2503$) carry a factor of $13$. `AllRFussCatalan/WeierstrassPadic.lean` proves that this divisibility holds for every prime $p \ge 5$ via the closed exponential structure of $H(w)$.
 
-### 6. Sharp Onset of Ramanujan's Discriminant Cusp Form $\Delta$ at $k = 13$
+#### 6.1. Closed Exponential Identity and Non-Recursive Master Formula
 
-Because $F_{r, k} \in \widetilde{M}_{\le 2\lfloor(k-1)/2\rfloor}(\mathrm{SL}_2(\mathbb{Z}))$ and the space of cusp forms $S_{2w}(\mathrm{SL}_2(\mathbb{Z}))$ vanishes for all $2w \le 10$, no cusp form can occur in any column $k \le 12$ for any $r \in \mathbb{Q}$.
+The covariant ladder encodes the normalised Weierstrass $\sigma$-function, so its generating series $H(w) = \sum_{m \ge 0} \frac{c_m}{4^m (2m+1)!}\, w^m$ satisfies the exact formal identity (`hQM_eq_exp_weierstrassLog`, `logFPS_hQM_eq_weierstrassLog`, matched to the explicit Bernoulli–Eisenstein coefficients through weight $20$ in `weierstrassLog_eq_bernoulli_eisenstein_1_to_10`):
+$$\ln H(w) = \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m, \qquad H(w) = \exp\!\left(\sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m\right).$$
+Substituting $H(w)^{-k} = \exp(-k \ln H(w))$ eliminates the covariant ladder completely (`masterFormula_closed_exp_all_r`):
+$$F_{r, k} = \frac{1}{k}\,[t^{k-1}]\exp\!\left(\beta_k(r)\, t - k \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, t^{2m}\right), \qquad \forall k \ge 1,\ \forall r \in \mathbb{Q}.$$
 
-At $k = 13$, the weight-$12$ slice $\mathrm{wt}_{12}(F_{r, 13}) = \frac{1}{13}\Psi_{13, 6}$ is strictly $r$-invariant and carries a strictly nonzero component along Ramanujan's discriminant cusp form $\Delta = \frac{E_4^3 - E_6^2}{1728} = q\prod_{m \ge 1}(1 - q^m)^{24} = \sum_{n \ge 1}\tau(n) q^n$ under both canonical weight-$12$ splittings (with $E_{12} = \frac{441}{691} E_4^3 + \frac{250}{691} E_6^2$):
+#### 6.2. All-Primes $p \ge 5$ Modulo-$p^2$ Partition Congruence
 
-1. **Derivative splitting $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q} \Delta \oplus \theta(\widetilde{M}_{10})$:**
-   $$\mathrm{wt}_{12}(F_{r, 13}) = \frac{231}{54525952}\, E_{12} - \frac{109967}{150450048000}\, \Delta + \theta(P_{10}), \qquad P_{10} \in \widetilde{M}_{10}(\mathrm{SL}_2(\mathbb{Z})),$$
-   where $109967 = 11 \times 13 \times 769$ is coprime to $150450048000$.
-2. **Modular-ideal splitting $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q} \Delta \oplus E_2 \widetilde{M}_{10}$:**
-   $$\mathrm{wt}_{12}(F_{r, 13}) = \frac{162443}{86082335539200}\, E_{12} + \frac{32539}{40120012800}\, \Delta + E_2\, Q_{10}, \qquad Q_{10} \in \widetilde{M}_{10}(\mathrm{SL}_2(\mathbb{Z})),$$
-   where $32539 = 13 \times 2503$ is coprime to $40120012800$.
+At an odd prime $k = p \ge 5$ and top weight $w = p - 1$, expanding $\Psi_{p, (p-1)/2} = [w^{(p-1)/2}]\exp(-p \sum_{m \ge 1} L_m w^m)$ over integer partitions $\lambda \vdash (p-1)/2$ separates by partition length $\ell(\lambda)$:
+- **Length $\ell(\lambda) = 1$:** the single part $m = (p-1)/2$ yields $c_{\mathrm{main}}\, E_{p-1}$ with $c_{\mathrm{main}} = -\frac{p B_{p-1}}{(p-1)(p-1)!} \in \mathbb{Z}_{(p)}^\times$ (since $v_p(B_{p-1}) = -1$ by Clausen–von Staudt).
+- **Length $\ell(\lambda) \ge 2$:** every part has $m_i < (p-1)/2$, so $L_{m_i} \in \mathbb{Z}_{(p)}[E_2, E_4, E_6]$ (`weierstrassLog_isZLoc_below`), while the partition carries $(-p)^{\ell(\lambda)} \in p^2 \mathbb{Z}_{(p)}$ and divides only by factorials below $p$ (`partition_len_ge_two_p2_div`).
 
-Both splittings are formally proved in Lean (`k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, together with `isHomog_P10_k13` and `isHomog_Q10_k13`) and independently cross-checked in exact $q$-series against $\Delta(q) = q\prod_{m=1}^{24}(1 - q^m)^{24}$ in `verify.py`.
-
----
-
-### 7. Weierstrass–Eisenstein Exponential Identity and All-Primes $p^2$ Cusp-Form Congruence
-
-Both Ramanujan $\Delta$ numerators at $k = 13$ ($109967 = 11 \times 13 \times 769$ and $32539 = 13 \times 2503$) carry an unexpected factor of $13$. That divisibility is not a weight-12 coincidence; it is forced for every prime $p \ge 5$ by a closed exponential representation of the generating series $H(w)$.
-
-#### 7.1. Closed Exponential Identity and Non-Recursive Master Formula
-
-Because the covariant ladder $c_{m+1} = 8\theta c_m + E_2 c_m$ encodes the derivatives of the Weierstrass $\sigma$-function normalised by $z$, its generating series $H(w) = \sum_{m \ge 0} \frac{c_m}{4^m (2m + 1)!}\, w^m$ obeys the exact formal identity
-$$\ln H(w) = \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m, \qquad H(w) = \exp\!\left(\sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m\right)$$
-in $\mathbb{Q}[E_2, E_4, E_6][[w]]$, where $B_{2m}$ are the Bernoulli numbers and $E_{2m}$ are the normalised Eisenstein series (proved formally in Lean as `hQM_eq_exp_weierstrassLog` and `logFPS_hQM_eq_weierstrassLog`, with `weierstrassLog_eq_bernoulli_eisenstein_1_to_10` matching the explicit Bernoulli–Eisenstein coefficients through weight $20$). Substituting $H(w)^{-k} = \exp(-k \ln H(w))$ into the Master Formula eliminates the covariant ladder altogether (`masterFormula_closed_exp_all_r`):
-$$F_{r, k} = \frac{1}{k}\,[\,t^{k-1}\,]\exp\!\left(\beta_k(r)\, t - k \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, t^{2m}\right), \qquad \forall k \ge 1,\ \forall r \in \mathbb{Q}.$$
-
-#### 7.2. All-Primes $p \ge 5$ Modulo-$p^2$ Partition Congruence
-
-At an odd prime $k = p \ge 5$ and top weight $w = p - 1$ ($n = (p - 1)/2$), expanding $\Psi_{p, (p-1)/2} = [w^{(p-1)/2}] \exp(-p \sum_{m \ge 1} L_m w^m)$ over integer partitions $\lambda \vdash (p - 1)/2$ separates cleanly by partition length $\ell(\lambda)$:
-
-- **Length $\ell(\lambda) = 1$:** the single part $m = (p - 1)/2$ contributes $c_{\mathrm{main}}\, E_{p-1}$ with $c_{\mathrm{main}} = -\frac{p B_{p-1}}{(p-1)(p-1)!}$. Because $v_p(B_{p-1}) = -1$ by Clausen–von Staudt while $(p - 1)(p - 1)!$ is coprime to $p$, the explicit factor $-p$ cancels the denominator and leaves $c_{\mathrm{main}} \in \mathbb{Z}_{(p)}^\times$.
-- **Length $\ell(\lambda) \ge 2$:** every part satisfies $m_i < (p - 1)/2$, so $L_{m_i} \in \mathbb{Z}_{(p)}[E_2, E_4, E_6]$ (`weierstrassLog_isZLoc_below`), while the partition carries the prefactor $(-p)^{\ell(\lambda)} \in p^2 \mathbb{Z}_{(p)}$ and divides only by factorials strictly below $p$ (`partition_len_ge_two_p2_div`).
-
-Consequently, for **every** prime $p \ge 5$ (`all_primes_p2_congruence`),
+Thus, unconditionally for every prime $p \ge 5$ (`all_primes_p2_congruence`),
 $$\Psi_{p, (p-1)/2} \equiv c_{\mathrm{main}}\, E_{p-1} \pmod{p^2\,\mathbb{Z}_{(p)}[E_2, E_4, E_6]}.$$
-Both canonical weight-$(p - 1)$ splittings preserve $\mathbb{Z}_{(p)}$-integrality (`kaneko_zagier_pk_splitting`): projecting modulo $E_2 \widetilde{M}_{p-3}$ sets $E_2 = 0$ directly, and eliminating $E_2$-layers modulo $\theta(\widetilde{M}_{p-3})$ divides only by the pivots $\frac{(p - 3) - a}{12}$ ($0 \le a \le (p - 3)/2$), all of which are $p$-adic units for $p \ge 5$. Hence, unconditionally for every prime $p \ge 5$ (`all_primes_cusp_eisenstein_p2_gap`), the top-weight slice decomposes as
+Both canonical weight-$(p-1)$ splittings preserve $\mathbb{Z}_{(p)}$-integrality (`kaneko_zagier_pk_splitting`), yielding (`all_primes_cusp_eisenstein_p2_gap`)
 $$\Psi_{p, (p-1)/2} = \tilde{a}_E\, E_{p-1} + C_{\mathrm{cusp}} + \theta(P_{p-3}),$$
-where $\tilde{a}_E \in \mathbb{Z}_{(p)}^\times$ (exact closed form $a_E = \tilde{a}_E / p = \frac{(-1)^{(p-1)/2}\binom{p-1}{(p-1)/2}}{p \cdot 16^{(p-1)/2}}$), whereas **both** the holomorphic cusp form $C_{\mathrm{cusp}} \in S_{p-1}$ and the quasimodular remainder $P_{p-3} \in \widetilde{M}_{p-3}$ lie in $p^2 \mathbb{Z}_{(p)}[E_2, E_4, E_6]$. Dividing by $p$ for $\mathrm{wt}_{p-1}(F_{r, p}) = \frac{1}{p}\Psi_{p, (p-1)/2}$ shifts every valuation by $-1$, giving $v_p(a_E) = v_p(b_E) = -1$ and $v_p(\text{cusp}) \ge +1$ — an exact $+2$ $p$-adic gap between cusp and Eisenstein projections in both bases.
+with $\tilde{a}_E \in \mathbb{Z}_{(p)}^\times$ (closed form $a_E = \tilde{a}_E / p = \frac{(-1)^{(p-1)/2}\binom{p-1}{(p-1)/2}}{p\cdot 16^{(p-1)/2}}$), whereas both $C_{\mathrm{cusp}} \in S_{p-1}$ and $P_{p-3} \in \widetilde{M}_{p-3}$ lie in $p^2 \mathbb{Z}_{(p)}[E_2, E_4, E_6]$. Dividing by $p$ for $\mathrm{wt}_{p-1}(F_{r, p}) = \frac{1}{p}\Psi_{p, (p-1)/2}$ gives $v_p(a_E) = v_p(b_E) = -1$ and $v_p(\text{cusp}) \ge +1$ — an exact $+2$ $p$-adic gap in both bases.
 
-#### 7.3. Exact Prime Witnesses ($p \in \{13, 17, 19\}$), Weight-14 Sanity Check ($k = 15$), and Sharp Composite Counterexample ($k = 21$)
+#### 6.3. Exact Prime Witnesses ($p \in \{13, 17, 19\}$), Weight-14 Check ($k = 15$), and Sharp Composite Counterexample ($k = 21$)
 
-Normalising the unique weight-$w$ cusp eigenform as $\Delta$ ($w = 12$), $E_4 \Delta$ ($w = 16$), $E_6 \Delta$ ($w = 18$), and $E_4^2 \Delta$ ($w = 20$), the exact dual decompositions of $\mathrm{wt}_{k-1}(F_{r, k}) = \frac{1}{k}\Psi_{k, (k-1)/2}$ are proved formally in Lean (`AllRFussCatalan/WeierstrassPadic.lean`) and cross-verified in $q$-series through $q^{16}$ in `verify.py`:
+Normalising the unique weight-$w$ cusp eigenform as $\Delta$ ($w = 12$), $E_4\Delta$ ($w = 16$), $E_6\Delta$ ($w = 18$), and $E_4^2\Delta$ ($w = 20$):
 
 | $k$ | Weight $w$ | Status | Exact $a_E$, $a_\Delta$, $b_E$, $b_\Delta$ on $\frac{1}{k}\Psi_{k,(k-1)/2}$ | Exact $p$-adic Valuations |
 | :-: | :-: | :--- | :--- | :--- |
 | $13$ | $12$ | Prime ($\dim S_{12} = 1$) | $a_E = \frac{231}{54525952}$, $a_\Delta = -\frac{109967}{150450048000}$, $b_E = \frac{162443}{86082335539200}$, $b_\Delta = \frac{32539}{40120012800}$ | $v_{13}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{13}(13 P_{10}) = \min v_{13}(13 Q_{10}) = 2$ |
-| $15$ | $14$ | Composite ($\dim S_{14} = 0$) | $a_E = -\frac{143}{167772160}$, $b_E = -\frac{193}{2028876595200}$ (no cusp form: $M_{14} = \mathbb{Q} E_{14}$) | $v_3(a_E) = 0$, $v_5(a_E) = -1$, $v_3(b_E) = -5$, $v_5(b_E) = -2$ |
+| $15$ | $14$ | Composite ($\dim S_{14} = 0$) | $a_E = -\frac{143}{167772160}$, $b_E = -\frac{193}{2028876595200}$ ($M_{14} = \mathbb{Q} E_{14}$) | $v_3(a_E) = 0$, $v_5(a_E) = -1$, $v_3(b_E) = -5$, $v_5(b_E) = -2$ |
 | $17$ | $16$ | Prime ($\dim S_{16} = 1$) | $a_E = \frac{6435}{36507222016}$, $a_\Delta = -\frac{102267937}{3531627447828480}$, $b_E = \frac{62339749}{9077580934152192000}$, $b_\Delta = \frac{8815843}{2587272855552000}$ | $v_{17}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{17}(17 P_{14}) = \min v_{17}(17 Q_{14}) = 2$ |
 | $19$ | $18$ | Prime ($\dim S_{18} = 1$) | $a_E = -\frac{12155}{326417514496}$, $a_\Delta = \frac{140463325571}{24475200640450560000}$, $b_E = -\frac{6146823973}{15134596812465242112000}$, $b_\Delta = -\frac{2233632913}{33041520864608256000}$ | $v_{19}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{19}(19 P_{16}) = \min v_{19}(19 Q_{16}) = 2$ |
 | $21$ | $20$ | **Composite counterexample** ($21 = 3 \cdot 7$) | $a_E = \frac{46189}{5772436045824}$, $a_\Delta = -\frac{3910439609}{2349155194660454400}$, $b_E = \frac{14691407}{521054464077987840000}$, $b_\Delta = \frac{1163673887}{84830604251627520000}$ | Primality is sharp: $v_7(a_\Delta) = v_7(b_\Delta) = 0$ ($v_7(21 a_\Delta) = v_7(21 b_\Delta) = 1$), $v_3(a_\Delta) = -6$, $v_5(a_\Delta) = -2$, $v_3(b_\Delta) = -4$, $v_5(b_\Delta) = -4$ |
 
 ---
 
-## Prior-Art and Novelty Accounting
+## Lean 4 Architecture
 
-| Component | Classification | Notes and Prior Art |
-| :--- | :---: | :--- |
-| Lagrange–Bürmann inversion, Fuss–Catalan / Raney series, compositional Burgers flow, free-probability $S$-transform | Standard / Classical | Classical enumerative combinatorics and formal power series (Lagrange, Bürmann, Raney 1960, Voiculescu). |
-| Quasimodular ring $\mathbb{Q}[E_2, E_4, E_6]$, Ramanujan's $\theta$-closure, Jacobi's cube identity | Standard / Classical | Jacobi (1829), Ramanujan (1916), Kaneko–Zagier (1995). |
-| OEIS A355350 ($r = 0$) and OEIS A355360 ($r = 1$) definitions and conjectured column formulas | Prior Work | Paul D. Hanna (2022), plus sibling theta-series entries in OEIS `A355xxx`. |
-| Machine-checked $r = 0$ Columns 3–5 (`A355350`) and $r = 1$ Columns 1–2 (`A355360`) | Prior Work | Lucas Daniel Flowers (`lflowers01/oeis-a355350@64042aef`); `Foundation-0/math0` `results/oeis-a355360/`. |
-| General gap-$g$ Lagrange–Burgers threshold hierarchy over arbitrary commutative $\mathbb{Q}$-algebras (formalised in Pure-`Init` Lean 4) | New Synthesis & Formalisation | Explicit zero-defect, linear, quadratic ($+gr e_g^2$), and gap-3 cubic thresholds proved uniformly from `Init` alone. |
-| Unified all-$r$ Master Formula for Hanna's family, all-$k$ quasimodular closure, explicit all-$r$ Columns $1..8$, $k = 6$ cube completion, $\beta_k$-monomial root-collapse theorem, and sharp $k = 13$ Ramanujan $\Delta$ onset | New Result & Formalisation | Unifies `A355350` and `A355360` into one rational parameter $r$; proves exact $k = 1..8$ symbolic formulas and sharp $k = 13$ $\Delta$-onset unconditionally. |
-| Weierstrass–Eisenstein exponential identity $\ln H(w) = \sum_{m \ge 1}\frac{B_{2m}}{2m(2m)!} E_{2m} w^m$, closed non-recursive Master Formula, all-primes $p \ge 5$ modulo-$p^2$ congruence $\Psi_{p,(p-1)/2} \equiv c_{\mathrm{main}} E_{p-1} \pmod{p^2}$, exact $+2$ cusp-vs-Eisenstein gap, prime witnesses $p \in \{13, 17, 19\}$, and sharp composite counterexample at $k = 21$ | New Result & Formalisation | Classical Weierstrass $\sigma$/$\wp$ expansions and Clausen–von Staudt are classical ingredients; their exact combination with Hanna's covariant ladder yields the closed exponential Master Formula and the unconditional modulo-$p^2$ cusp-form congruence across all primes $p \ge 5$, falsified sharply at composite $k = 21$. |
+All modules compile under Lean `4.36.0` (`module` system, `Init` only, `-DwarningAsError=true`, `autoImplicit = false`, default `maxRecDepth`):
 
----
-
-## Lean 4 Formalisation Map
-
-All modules compile under Lean `4.36.0` with zero external dependencies (`Init` only), `-DwarningAsError=true`, and default `maxRecDepth`:
-
-| File | Contents | Key Formalised Theorems |
+| File | Role | Key Declarations |
 | :--- | :--- | :--- |
-| `AllRFussCatalan/RatQ.lean` | Exact reduced rationals $\mathbb{Q}$, field laws, `DecidableEq` | `RatQ.mul_inv_cancel`, `RatQ.left_distrib` |
-| `AllRFussCatalan/FPS.lean` | Formal power series over any `CommQAlg R`, $\exp$, $\ln$, fractional powers, composition, Lagrange–Bürmann infrastructure | `FPS.exp_log`, `FPS.comp_assoc`, `FPS.lagrange_inversion` |
-| `AllRFussCatalan/LagrangeBurgers.lean` | Theorem 1: general spectral-gap compositional flow $\mathcal{L}_r(\Phi)$ | `lagrangeFlow_fixed`, `lagrangeFlow_unique`, `lagrangeFlow_group`, `lagrangeFlow_burgers_pde`, `lagrangeFlow_coeff_burmann`, `lagrangeFlow_binomial_expansion`, `lagrangeFlow_gap_truncated`, `lagrangeFlow_zero_defect_window`, `lagrangeFlow_linear_window`, `lagrangeFlow_quadratic_onset`, `lagrangeFlow_gap3_k6`, `lagrangeFlow_gap3_k9`, `voiculescu_S_transform_shift` |
-| `AllRFussCatalan/QuasimodularRing.lean` | Theorem 2: canonical sparse $\mathbb{Q}[E_2, E_4, E_6]$, Ramanujan $\theta$, Jacobi exponent identity, covariant ladder, Master Formula | `jacobi_exponent_identity`, `covariant_ladder_from_diff_alg`, `QMod.theta_mul`, `masterFormula_eq_lagrangeFlow`, `masterFormula_weight_bound`, `masterFormula_weight_slice`, `masterFormula_even_vanish`, `masterFormula_odd_pure_top`, `masterFormula_6_eq_lagrangeBurgers_gap3`, `masterFormula_9_eq_lagrangeBurgers_gap3` |
-| `AllRFussCatalan/ColumnsK1ToK8.lean` | Exact all-$r$ Columns $k = 1..8$ (both bases), $k = 6$ cube completion, root dichotomy, $k = 13$ Ramanujan $\Delta$ onset, `A355350`/`A355360` specialisations | `sigma1_sq_closure`, `column1_all_r` .. `column8_divisor_all_r`, `quadFeedback6_divisor`, `linPart6_divisor`, `k6_burgers_cube_completion`, `k5_sigma1_coeff_perfect_square`, `k6_sigma1_coeff_exact_cube`, `fussCatalan_distinct_roots`, `isHomog_P10_k13`, `isHomog_Q10_k13`, `k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, `a355350_columns_1_to_6`, `a355360_columns_1_to_6` |
-| `AllRFussCatalan/WeierstrassPadic.lean` | Theorem 3: Weierstrass–Eisenstein exponential identity, closed non-recursive Master Formula, all-primes $p \ge 5$ modulo-$p^2$ partition congruence & Kaneko–Zagier $\mathbb{Z}_{(p)}$-splitting, exact witnesses $p \in \{13, 17, 19\}$, $k = 15$ ($\dim S_{14} = 0$), sharp composite counterexample $k = 21$ | `hQM_eq_exp_weierstrassLog`, `logFPS_hQM_eq_weierstrassLog`, `psiCoeff_eq_exp_weierstrassLog`, `masterFormula_closed_exp_all_r`, `bernoulliFull_recurrence_2_to_21`, `weierstrassLog_eq_bernoulli_eisenstein_1_to_10`, `weierstrassLog_isZLoc_below`, `partition_len_ge_two_p2_div`, `all_primes_p2_congruence`, `kaneko_zagier_pk_splitting`, `all_primes_cusp_eisenstein_p2_gap`, `cusp_space_wt14_trivial`, `witness_{13,17,19}_padic_valuations`, `composite_k21_counterexample` |
-| `VerifyAxioms.lean` | `#print axioms` audit for all 107 exported theorems | Recorded verbatim in `axiom_audit.log` (`[]` or `[propext]` only) |
+| `AllRFussCatalan/Defs.lean` | Proof-free public definitions over Lean core `Rat` and `QPoly := (Nat × Nat × Nat) → Rat` | `CommQAlgOps`, `IsCommQAlg`, `QPoly`, `QPoly.theta`, `IsPhiQM`, `masterFormula`, `E12`, `Delta` |
+| `AllRFussCatalan/RatQ.lean` | Constructive normalised rational arithmetic (`DecidableEq`, `<= [propext]`) | `RatQ.mul_inv_cancel`, `RatQ.left_distrib` |
+| `AllRFussCatalan/FPS.lean` | Formal power series, $\exp$, $\ln$, rational powers, composition, Lagrange–Bürmann | `FPS.exp_log`, `FPS.comp_assoc`, `FPS.lagrange_inversion` |
+| `AllRFussCatalan/LagrangeBurgers.lean` | General spectral-gap Lagrange–Burgers threshold law (`<= [propext]`) | `lagrangeFlow_fixed`, `lagrangeFlow_unique`, `lagrangeFlow_group`, `lagrangeFlow_burgers_pde`, `lagrangeFlow_zero_defect_window`, `lagrangeFlow_linear_window`, `lagrangeFlow_quadratic_onset`, `lagrangeFlow_gap3_k6`, `lagrangeFlow_gap3_k9`, `voiculescu_S_transform_shift` |
+| `AllRFussCatalan/QuasimodularRing.lean` | Canonical sparse `QMod` representation of $\mathbb{Q}[E_2, E_4, E_6]$, covariant ladder, Master Formula, critical-line parity (`<= [propext]`) | `jacobi_exponent_identity`, `covariant_ladder_from_diff_alg`, `QMod.theta_mul`, `masterFormula_eq_lagrangeFlow`, `masterFormula_weight_bound`, `masterFormula_weight_slice`, `masterFormula_even_vanish`, `masterFormula_odd_pure_top` |
+| `AllRFussCatalan/ColumnsK1ToK8.lean` | Exact all-$r$ Columns $k = 1..8$, $k = 6$ cube completion, root dichotomy, $k = 13$ $\Delta$ onset certificates (`<= [propext]`) | `sigma1_sq_closure`, `column1_all_r` .. `column8_divisor_all_r`, `k6_burgers_cube_completion`, `k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, `a355350_columns_1_to_6`, `a355360_columns_1_to_6` |
+| `AllRFussCatalan/Bridge.lean` | Injective $\mathbb{Q}$-algebra homomorphism `qModToQPoly` (intertwining $\theta$) lifting constructive theorems onto `Defs.lean` | `qModToQPoly`, `qModToQPoly_injective`, `qModToQPoly_theta`, public proof lifts in `FussCatalanBridge` |
+| `AllRFussCatalan/Sharpness.lean` | Direct-sum uniqueness, parameter-free 4a/4b, sharp $k = 13$ onset, universal $\Sigma_1$-law, exact $g = 3$ seed gap, exact `↔` Fuss–Catalan roots | `weight12_decompositions_unique_proof`, `k13_delta_onset_sharp_proof`, `k13_ramanujan_delta_decomp1_rfree_proof`, `k13_ramanujan_delta_decomp2_rfree_proof`, `sigma1_coefficient_all_columns_proof`, `quasimodular_seed_spectral_gap_proof`, `root_collapse_dichotomy_vs_fussCatalan_iff_proof` |
+| `AllRFussCatalan/WeierstrassPadic.lean` | Weierstrass–Eisenstein exponential identity, closed Master Formula, all-primes $p \ge 5$ modulo-$p^2$ congruence, witnesses $k \in \{13, 15, 17, 19, 21\}$ (`<= [propext]`) | `hQM_eq_exp_weierstrassLog`, `masterFormula_closed_exp_all_r`, `all_primes_p2_congruence`, `kaneko_zagier_pk_splitting`, `all_primes_cusp_eisenstein_p2_gap`, `witness_{13,17,19}_padic_valuations`, `composite_k21_counterexample` |
+| `AllRFussCatalan.lean` | Umbrella module re-exporting all nine submodules | `public import` of all nine modules |
+| `VerifyAxioms.lean` | Constructive-core `#print axioms` audit (107 core theorems) | Matched verbatim against `axiom_audit.log` (`[]` or `[propext]` only) |
 
 ---
 
@@ -188,14 +180,21 @@ All modules compile under Lean `4.36.0` with zero external dependencies (`Init` 
 # 1. Verify file checksums
 sha256sum -c SHA256SUMS
 
-# 2. Build Lean 4.36.0 package, check axioms, and run fresh kernel verification
+# 2. Build Lean 4.36.0 package, audit constructive axioms, and replay fresh kernel check
 lake build
 lake env lean VerifyAxioms.lean | diff -u axiom_audit.log -
 lake env leanchecker --fresh AllRFussCatalan
 
-# 3. Run independent exact-Q Python oracle (3-mode parity + 10-mutant selftest + tests)
+# 3. Run independent exact-Q Python verifiers (3-mode parity, zero floats, zero bare asserts)
 python3 -I -B verify.py --json --selftest
 python3 -I -O -B verify.py --json --selftest
 python3 -I -B -W error verify.py --json --selftest
 python3 -I -B test_verify.py
+python3 -I -B verification/verify.py
 ```
+
+---
+
+## Licence
+
+Released under the Apache-2.0 licence (see repository `LICENSE`). The two OEIS reference tables in `verification/data/` (`A355350.txt` and `A355360.txt`) are reproduced under the [OEIS End-User License Agreement](https://oeis.org/LICENSE).

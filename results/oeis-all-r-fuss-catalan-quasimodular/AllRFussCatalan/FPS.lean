@@ -1,4 +1,7 @@
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
   Formal Power Series `FPS R` over an arbitrary commutative ℚ-algebra `CommQAlg R`,
   plus Dual Numbers `Dual R = R[ε]/(ε²)` for exact algebraic differentiation ∂_r.
 
@@ -6,25 +9,30 @@
   ZERO `funext`, ZERO `omega`, ZERO `grind`.
 -/
 
-import AllRFussCatalan.RatQ
+module
+
+public import AllRFussCatalan.RatQ
+
+
+@[expose] public section
 
 namespace AllRFussCatalan
 
 /-! ### Nat helpers (zero `omega`, zero `Quot.sound`) -/
 
-private theorem nat_sub_eq_of_add {a b c : Nat} (h : a + b = c) : c - a = b := by
+theorem nat_sub_eq_of_add {a b c : Nat} (h : a + b = c) : c - a = b := by
   rw [← h, Nat.add_sub_cancel_left]
 
-private theorem nat_add_sub_cancel_right_lt {a b : Nat} (h : a ≤ b) : a + (b - a) = b :=
+theorem nat_add_sub_cancel_right_lt {a b : Nat} (h : a ≤ b) : a + (b - a) = b :=
   Nat.add_sub_of_le h
 
-private theorem nat_lt_of_add_lt_add_right {a b c : Nat} (h : a + c < b + c) : a < b :=
+theorem nat_lt_of_add_lt_add_right {a b c : Nat} (h : a + c < b + c) : a < b :=
   Nat.lt_of_add_lt_add_right h
 
-private theorem nat_le_of_lt_succ_sub {i n : Nat} (h : i < n + 1) : i ≤ n :=
+theorem nat_le_of_lt_succ_sub {i n : Nat} (h : i < n + 1) : i ≤ n :=
   Nat.le_of_lt_succ h
 
-private theorem nat_sub_succ_eq {n i : Nat} (h : i < n) : n - i = (n - (i + 1)) + 1 := by
+theorem nat_sub_succ_eq {n i : Nat} (h : i < n) : n - i = (n - (i + 1)) + 1 := by
   have h1 : i + 1 ≤ n := h
   have h2 : (i + 1) + (n - (i + 1)) = n := Nat.add_sub_of_le h1
   have h3 : i + ((n - (i + 1)) + 1) = n := by
@@ -34,7 +42,7 @@ private theorem nat_sub_succ_eq {n i : Nat} (h : i < n) : n - i = (n - (i + 1)) 
       _ = n := h2
   exact nat_sub_eq_of_add h3
 
-private theorem nat_succ_sub_eq {n i : Nat} (h : i ≤ n) : (n + 1) - i = (n - i) + 1 := by
+theorem nat_succ_sub_eq {n i : Nat} (h : i ≤ n) : (n + 1) - i = (n - i) + 1 := by
   have h1 : i + (n - i) = n := Nat.add_sub_of_le h
   have h2 : i + ((n - i) + 1) = n + 1 := by
     rw [← Nat.add_assoc, h1]
@@ -293,7 +301,7 @@ theorem mul_neg (f g : FPS R) : Eqv (mul f (neg g)) (neg (mul f g)) :=
   (mul_comm f _).trans ((neg_mul g f).trans (neg_congr (mul_comm g f)))
 
 /-- Helper: double triangle sum reindexing `∑_{s=0}^{n} ∑_{i=0}^{s} F(i, s-i, n-s) = ∑_{i=0}^{n} ∑_{j=0}^{n-i} F(i, j, n-i-j)`. -/
-private theorem finSum_tri_swap (n : Nat) (F : Nat → Nat → Nat → R) :
+theorem finSum_tri_swap (n : Nat) (F : Nat → Nat → Nat → R) :
     CommQAlg.finSum (n + 1) (fun s => CommQAlg.finSum (s + 1) (fun i => F i (s - i) (n - s))) =
     CommQAlg.finSum (n + 1) (fun i => CommQAlg.finSum ((n - i) + 1) (fun j => F i j ((n - i) - j))) := by
   -- Both sides equal `∑_{i=0}^{n} ∑_{s=0}^{n} (if i ≤ s then F i (s-i) (n-s) else 0)`
@@ -640,7 +648,7 @@ theorem euler_mul (f g : FPS R) :
 
 /-! #### Multiplicative Inverse of Unit FPS (`f 0 = 1`) -/
 
-private def invUnitPrefix (f : FPS R) : Nat → FPS R
+def invUnitPrefix (f : FPS R) : Nat → FPS R
   | 0 => fun _ => CommQAlg.one
   | k + 1 =>
     let prev := invUnitPrefix f k
@@ -652,7 +660,7 @@ def invUnit (f : FPS R) (n : Nat) : R := invUnitPrefix f n n
 
 theorem invUnit_zero (f : FPS R) : invUnit f 0 = CommQAlg.one := rfl
 
-private theorem invUnitPrefix_eq_of_le (f : FPS R) {m n : Nat} (h : m ≤ n) :
+theorem invUnitPrefix_eq_of_le (f : FPS R) {m n : Nat} (h : m ≤ n) :
     invUnitPrefix f n m = invUnit f m := by
   induction n with
   | zero =>
@@ -726,13 +734,11 @@ theorem deriv_oneSubInvPow (a : RatQ) :
       CommQAlg.smulQ a (CommQAlg.smulQ (negBinomCoeff (a + 1) k) CommQAlg.one)
   rw [← CommQAlg.mul_smulQ, ← CommQAlg.mul_smulQ, negBinomCoeff_deriv]
 
-/-- Key linear ODE: `(1 - u) · (1 - u)^{-(a+1)} ≈ (1 - u)^{-a}` — wait, `(1 - u) * f_a' = a * f_a`. -/
+/-- Key identity `(1 - u) · (1 - u)^{-(a+1)} = (1 - u)^{-a}` (Pascal's rule, coefficientwise). -/
 theorem oneSub_mul_oneSubInvPow (a : RatQ) :
     Eqv (mul (sub one X) (oneSubInvPow (R := R) (a + 1))) (oneSubInvPow a) := by
-  -- Proof by induction on n using Pascal / derivative recurrence!
-  -- Actually even simpler: compare `deriv (oneSubInvPow a)` and `(1-u) * deriv (oneSubInvPow a)`?
-  -- Direct coefficient calculation on `n`:
-  -- `[u^0] = 1`, `[u^{k+1}] = negBinomCoeff (a+1) (k+1) - negBinomCoeff (a+1) k = negBinomCoeff a (k+1)`.
+  -- Coefficientwise: `[u^0] = 1` and
+  -- `[u^{k+1}] = negBinomCoeff (a+1) (k+1) - negBinomCoeff (a+1) k = negBinomCoeff a (k+1)`.
   intro n
   have hmul : mul (sub one X) (oneSubInvPow (R := R) (a + 1)) n =
       sub (oneSubInvPow (R := R) (a + 1)) (shift (oneSubInvPow (a + 1))) n := by
@@ -756,20 +762,10 @@ theorem oneSub_mul_oneSubInvPow (a : RatQ) :
         (CommQAlg.neg (CommQAlg.smulQ (negBinomCoeff (a + 1) k) CommQAlg.one)) =
       CommQAlg.smulQ (negBinomCoeff a (k + 1)) CommQAlg.one
     rw [← CommQAlg.smulQ_neg, ← CommQAlg.add_smulQ]
-    -- Show `negBinomCoeff (a + 1) (k + 1) + (- negBinomCoeff (a + 1) k) = negBinomCoeff a (k + 1)`
-    -- Multiply both sides by `(k + 1)!`? Better: multiply by `RatQ.ofNat (k + 1)` using `negBinomCoeff_deriv`!
-    -- Wait: `(k+1) * negBinomCoeff a (k+1) = a * negBinomCoeff (a+1) k`,
-    -- and `(k+1) * negBinomCoeff (a+1) (k+1) = (a+1+k) * negBinomCoeff (a+1) k`?
-    -- Check `binomQ_succ_mul`: `(k+1) * C(a+1+k, k+1) = C(a+1+k, k) * (a+1) = ...`
-    -- Let's prove `negBinomCoeff_pascal`: `negBinomCoeff (a + 1) (k + 1) - negBinomCoeff (a + 1) k = negBinomCoeff a (k + 1)`
-    -- by induction on `k`! Wait: `C(x+1, k+1) - C(x, k) = C(x, k+1)`:
-    -- Multiply by `(k+1)`: `(k+1) C(a+1+k, k+1) = (a+1) * negBinomCoeff (a+2) k`? No,
-    -- `negBinomCoeff (a+1) (k+1) = C(a+k+1, k+1)` and `negBinomCoeff a (k+1) = C(a+k, k+1)` and `negBinomCoeff (a+1) k = C(a+k, k)`.
-    -- And `fallingFact (x+1) (k+1) = (x+1) * fallingFact x k`!
-    -- Let's prove `fallingFact (x+1) k = fallingFact x k + k * fallingFact x (k-1)`? Even simpler!
-    -- `fallingFact (x+1) (k+1) = (x+1) * fallingFact x k` vs `fallingFact x (k+1) = fallingFact x k * (x - k)`.
-    -- Subtract them! `fallingFact (x+1) (k+1) - fallingFact x (k+1) = fallingFact x k * ((x+1) - (x-k)) = (k+1) * fallingFact x k`!
-    -- Divide by `(k+1)!`: `C(x+1, k+1) - C(x, k+1) = C(x, k)`!! ONE-LINE PROOF!!
+    -- Remaining goal: Pascal's rule `C(x + 1, k + 1) - C(x, k) = C(x, k + 1)` at `x = a + k`, i.e.
+    -- `negBinomCoeff (a + 1) (k + 1) - negBinomCoeff (a + 1) k = negBinomCoeff a (k + 1)`.
+    -- It follows from `fallingFact (x + 1) (k + 1) = (x + 1) * fallingFact x k` and
+    -- `fallingFact x (k + 1) = fallingFact x k * (x - k)` after dividing by `(k + 1)!`.
     have hff_shift : ∀ (x : RatQ) (m : Nat),
         fallingFact (x + 1) (m + 1) = (x + 1) * fallingFact x m := by
       intro x m
@@ -981,7 +977,7 @@ theorem oneSubInvPow_add (a b : RatQ) :
 
 theorem oneSubInvPow_zero : Eqv (oneSubInvPow (R := R) 0) one := by
   have h := oneSub_mul_oneSubInvPow (R := R) 0
-  -- Wait: directly evaluate `negBinomCoeff 0 k`!
+  -- Evaluate `negBinomCoeff 0 k` directly.
   intro n
   cases n with
   | zero => exact oneSubInvPow_zero_at 0
@@ -1412,7 +1408,7 @@ theorem logFPS_comp (f g : FPS R) (hf : f 0 = CommQAlg.one) (hg : g 0 = CommQAlg
       (comp_congr (deriv_logFPS f).symm (Eqv.refl g))) (Eqv.refl _)).trans ?_
     exact (deriv_comp (logFPS f) g hg).symm
 
-private def expFPSPrefix (f : FPS R) : Nat → FPS R
+def expFPSPrefix (f : FPS R) : Nat → FPS R
   | 0 => fun _ => CommQAlg.one
   | k + 1 =>
     let prev := expFPSPrefix f k
@@ -1425,7 +1421,7 @@ def expFPS (f : FPS R) (n : Nat) : R := expFPSPrefix f n n
 
 theorem expFPS_zero_at (f : FPS R) : expFPS f 0 = CommQAlg.one := rfl
 
-private theorem expFPSPrefix_eq_of_le (f : FPS R) {m n : Nat} (h : m ≤ n) :
+theorem expFPSPrefix_eq_of_le (f : FPS R) {m n : Nat} (h : m ≤ n) :
     expFPSPrefix f n m = expFPS f m := by
   induction n with
   | zero =>
@@ -2096,3 +2092,5 @@ theorem derFPS_log (F : FPS (Dual R)) (hF0 : F 0 = CommQAlg.one) :
 end Dual
 
 end AllRFussCatalan
+
+end
