@@ -1638,7 +1638,7 @@ theorem k13_weight12_slice_all_r (r : RatQ) :
 /-- **Exact `k = 13` Ramanujan `Δ` Onset — Decomposition 1 (`M̃₁₂ = ℚ E₁₂ ⊕ ℚ Δ ⊕ θ(M̃₁₀)`):**
     For ALL `r ∈ ℚ`, the weight-12 projection of `F_{r, 13}` has exact, `r`-invariant,
     strictly nonzero Ramanujan discriminant cusp-form coefficient `-109967 / 150450048000`
-    (with `109967` prime)! -/
+    (with `109967 = 11 × 13 × 769`, coprime to `150450048000`)! -/
 theorem k13_ramanujan_delta_decomp1 (r : RatQ) :
     QMod.weightProj 12 (masterFormula r 13) =
       QMod.add
@@ -1652,7 +1652,7 @@ theorem k13_ramanujan_delta_decomp1 (r : RatQ) :
 /-- **Exact `k = 13` Ramanujan `Δ` Onset — Decomposition 2 (`M̃₁₂ = ℚ E₁₂ ⊕ ℚ Δ ⊕ E₂ M̃₁₀`):**
     Equivalently, modulo the `E₂`-ideal `E₂ M̃₁₀` (evaluating at `E₂ = 0`), the holomorphic
     modular projection has exact `r`-invariant `Δ`-coefficient `+32539 / 40120012800`
-    (with `32539 = 7 × 4649`)! -/
+    (with `32539 = 13 × 2503`, coprime to `40120012800`)! -/
 theorem k13_ramanujan_delta_decomp2 (r : RatQ) :
     QMod.weightProj 12 (masterFormula r 13) =
       QMod.add

@@ -105,10 +105,10 @@ At $k = 13$, the weight-$12$ slice $\mathrm{wt}_{12}(F_{r, 13}) = \frac{1}{13}\P
 
 1. **Derivative splitting $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q} \Delta \oplus \theta(\widetilde{M}_{10})$:**
    $$\mathrm{wt}_{12}(F_{r, 13}) = \frac{231}{54525952}\, E_{12} - \frac{109967}{150450048000}\, \Delta + \theta(P_{10}), \qquad P_{10} \in \widetilde{M}_{10}(\mathrm{SL}_2(\mathbb{Z})),$$
-   where the numerator $109967$ is prime.
+   where $109967 = 11 \times 13 \times 769$ is coprime to $150450048000$.
 2. **Modular-ideal splitting $\widetilde{M}_{12} = \mathbb{Q} E_{12} \oplus \mathbb{Q} \Delta \oplus E_2 \widetilde{M}_{10}$:**
    $$\mathrm{wt}_{12}(F_{r, 13}) = \frac{162443}{86082335539200}\, E_{12} + \frac{32539}{40120012800}\, \Delta + E_2\, Q_{10}, \qquad Q_{10} \in \widetilde{M}_{10}(\mathrm{SL}_2(\mathbb{Z})),$$
-   where $32539 = 7 \times 4649$.
+   where $32539 = 13 \times 2503$ is coprime to $40120012800$.
 
 Both splittings are formally proved in Lean (`k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, together with `isHomog_P10_k13` and `isHomog_Q10_k13`) and independently cross-checked in exact $q$-series against $\Delta(q) = q\prod_{m=1}^{24}(1 - q^m)^{24}$ in `verify.py`.
 
