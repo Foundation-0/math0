@@ -1,23 +1,31 @@
-import ContinuumWaveAlgebra.ZeroAxiomArith
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
 
-/-! A small reifier for the existing pure-Init polynomial checker.
+public import GraphRayleigh.ZeroAxiomArith
+
+@[expose] public section
+
+/-! A small reifier for the pure-`Init` polynomial checker.
 `iring [x, y]` names the opaque atoms of an integer identity. Type class
 resolution builds syntax trees along with their evaluation proofs. -/
-open ContinuumWaveAlgebra
+open GraphRayleigh.Arith
 
 namespace GraphRayleigh.Reflection
 
 def read : List Int → Nat → Int
   | [], _ => 0
   | a :: _, 0 => a
-  | _ :: xs, i+1 => read xs i
+  | _ :: xs, i + 1 => read xs i
 
 class Index (xs : List Int) (a : Int) (i : outParam Nat) : Prop where
   eq : read xs i = a
 
 instance {xs a} : Index (a :: xs) a 0 := ⟨rfl⟩
 instance (priority := low) {xs a i b} [h : Index xs a i] :
-    Index (b :: xs) a (i+1) := ⟨h.eq⟩
+    Index (b :: xs) a (i + 1) := ⟨h.eq⟩
 
 class Code (xs : List Int) (a : Int) (e : outParam RingExpr) : Prop where
   eq : evalExpr (read xs) e = a
@@ -47,3 +55,5 @@ theorem certify (env : List Int) {x y : Int} {u v : RingExpr}
 macro "iring " xs:term : tactic => `(tactic| refine certify $xs ?_ <;> rfl)
 
 end GraphRayleigh.Reflection
+
+end

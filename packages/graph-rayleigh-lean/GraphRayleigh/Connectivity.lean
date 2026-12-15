@@ -1,21 +1,19 @@
-import GraphRayleigh.Dirichlet
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import GraphRayleigh.Dirichlet
+
+@[expose] public section
 
 /-! Strict positivity of the two-terminal response, with no connectedness
 assumption on the rest of the network. -/
-open ContinuumWaveAlgebra
-namespace GraphRayleigh
+open GraphRayleigh.Arith
+open GraphRayleigh
 
-/-- An undirected walk along edges of strictly positive conductance. -/
-inductive Linked (g : Graph) : Nat → Nat → Prop where
-  | refl (i : Nat) : Linked g i i
-  | edge (e : Edge) (he : e ∈ g) (hw : 0 < e.w) : Linked g e.u e.v
-  | symm {i j : Nat} : Linked g i j → Linked g j i
-  | trans {i j k : Nat} : Linked g i j → Linked g j k → Linked g i k
-
-/-- Every endpoint of a conducting edge is free or one of the two terminals. -/
-def Covers (g : Graph) (s : List Nat) (a b : Nat) : Prop :=
-  ∀ e, e ∈ g → 0 < e.w →
-    (e.u ∈ s ∨ e.u = a ∨ e.u = b) ∧ (e.v ∈ s ∨ e.v = a ∨ e.v = b)
+namespace GraphRayleigh.Internal
 
 variable {g : Graph} {a b : Nat}
 
@@ -26,7 +24,7 @@ private theorem lift_walk (e : Edge) (h : Linked g a b) : Linked (e :: g) a b :=
   | symm _ ih => exact ih.symm
   | trans _ _ ih ij => exact ih.trans ij
 
-theorem Linked.equal_of_zero {p : Voltage} (h : Linked g a b) (hz : energy g p = 0) :
+theorem linked_equal_of_zero {p : Voltage} (h : Linked g a b) (hz : energy g p = 0) :
     p a = p b := by
   induction h with
   | refl _ => rfl
@@ -76,8 +74,8 @@ private theorem components (g : Graph) :
             ((Linked.edge e (.head _) hp).trans (lift_walk e (path e.v)))
         · exact .refl _
 
--- A constructive decision procedure keeps the voltage patch axiom-free.
-private def member (i : Nat) : (s : List Nat) → Decidable (i ∈ s)
+/-- Constructive decision procedure for membership in a list of vertex labels. -/
+def member (i : Nat) : (s : List Nat) → Decidable (i ∈ s)
   | [] => .isFalse List.not_mem_nil
   | j :: s => by
     cases Nat.decEq i j with
@@ -139,6 +137,8 @@ theorem positive_iff_linked (hp : Harmonic g s p) (hcover : Covers g s a b)
     | inl hpos => exact hpos
     | inr hle =>
       have hz := ile_antisymm hle (energy_nonneg g p)
-      exact False.elim (hab (hlink.equal_of_zero hz))
+      exact False.elim (hab (linked_equal_of_zero hlink hz))
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

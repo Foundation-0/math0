@@ -1,8 +1,18 @@
-import GraphRayleigh.Basic
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import GraphRayleigh.Basic
+
+@[expose] public section
 
 /-! Dirichlet's principle, including the nullspace when components float. -/
-open ContinuumWaveAlgebra
-namespace GraphRayleigh
+open GraphRayleigh.Arith
+open GraphRayleigh
+
+namespace GraphRayleigh.Internal
 
 theorem form_diff_right (g : Graph) (v p q : Voltage) :
     form g v (diff p q) = form g v p - form g v q := by
@@ -77,14 +87,14 @@ theorem null_orthogonal {g : Graph} {p : Voltage} (h : energy g p = 0) (q : Volt
 
 variable {g : Graph} {s : List Nat} {p q : Voltage}
 
-theorem Agrees.symm (h : Agrees s p q) : Agrees s q p := fun i hi => (h i hi).symm
+theorem agrees_symm (h : Agrees s p q) : Agrees s q p := fun i hi => (h i hi).symm
 
-theorem Agrees.free (h : Agrees s p q) : Free s (diff p q) :=
+theorem agrees_free (h : Agrees s p q) : Free s (diff p q) :=
   fun i hi => isub_eq_zero_of_eq (h i hi)
 
 theorem pairing (hp : Harmonic g s p) (hq : Agrees s q p) :
     form g p q = energy g p := by
-  have h := hp _ hq.free
+  have h := hp _ (agrees_free hq)
   rw [form_diff_right] at h
   exact ieq_of_sub_eq_zero h
 
@@ -92,7 +102,7 @@ theorem pairing (hp : Harmonic g s p) (hq : Agrees s q p) :
 theorem dirichlet (hp : Harmonic g s p) (hq : Agrees s q p) :
     energy g q - energy g p = energy g (diff q p) := by
   change _ = form g (diff q p) (diff q p)
-  rw [form_diff, hp _ hq.free, form_diff_right, form_comm g q p, pairing hp hq]
+  rw [form_diff, hp _ (agrees_free hq), form_diff_right, form_comm g q p, pairing hp hq]
   exact (iadd_zero _).symm
 
 theorem minimum (hp : Harmonic g s p) (hq : Agrees s q p) : energy g p ≤ energy g q := by
@@ -100,4 +110,6 @@ theorem minimum (hp : Harmonic g s p) (hq : Agrees s q p) : energy g p ≤ energ
   rw [dirichlet hp hq]
   exact energy_nonneg _ _
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

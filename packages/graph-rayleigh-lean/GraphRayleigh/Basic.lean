@@ -1,40 +1,20 @@
-import GraphRayleigh.Ring
-open ContinuumWaveAlgebra
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
 
-/-! Finite, undirected conductance networks. All denominators are cleared.
-Vertices are labels, so there is no ambient dimension or array bound. -/
-namespace GraphRayleigh
+public import GraphRayleigh.Defs
+public import GraphRayleigh.Ring
 
-structure Edge where
-  u : Nat
-  v : Nat
-  w : Nat
+@[expose] public section
 
-abbrev Graph := List Edge
-abbrev Voltage := Nat → Int
+/-! Basic bilinearity and scaling identities for the Dirichlet form on finite
+undirected conductance multigraphs. -/
+open GraphRayleigh.Arith
+open GraphRayleigh
 
-def drop (e : Edge) (p : Voltage) := p e.u - p e.v
-
-def form : Graph → Voltage → Voltage → Int
-  | [], _, _ => 0
-  | e :: es, p, q => (e.w : Int) * drop e p * drop e q + form es p q
-
-def energy (g : Graph) (p : Voltage) := form g p p
-
-def scale (n : Nat) (g : Graph) : Graph := g.map fun e => { e with w := n * e.w }
-
-/-- The allowed variations are supported on the free vertices. -/
-def Free (s : List Nat) (v : Voltage) : Prop := ∀ i, i ∉ s → v i = 0
-
-def Agrees (s : List Nat) (p q : Voltage) : Prop := ∀ i, i ∉ s → p i = q i
-
-/-- Weak Kirchhoff equations. Testing with a vertex indicator gives its net current. -/
-def Harmonic (g : Graph) (s : List Nat) (p : Voltage) : Prop :=
-  ∀ v, Free s v → form g p v = 0
-
-def diff (p q : Voltage) : Voltage := fun i => p i - q i
-
-def mul (a : Int) (p : Voltage) : Voltage := fun i => a * p i
+namespace GraphRayleigh.Internal
 
 theorem form_append (g h : Graph) (p q : Voltage) :
     form (g ++ h) p q = form g p q + form h p q := by
@@ -66,7 +46,8 @@ theorem form_diff (g : Graph) (p q v : Voltage) :
   | nil => exact (isub_self _).symm
   | cons e es ih =>
     change _ + form es (diff p q) v = (_ + form es p v) - (_ + form es q v)
-    have he : drop e (diff p q) = drop e p - drop e q := by unfold drop diff; iring [p e.u, p e.v, q e.u, q e.v]
+    have he : drop e (diff p q) = drop e p - drop e q := by
+      unfold drop diff; iring [p e.u, p e.v, q e.u, q e.v]
     rw [ih, he, imul_sub, isub_mul]
     iring [↑e.w * drop e p * drop e v, ↑e.w * drop e q * drop e v, form es p v, form es q v]
 
@@ -80,4 +61,6 @@ theorem form_mul (g : Graph) (a : Int) (p q : Voltage) :
     rw [ih, he, imul_add]
     iring [↑e.w, a, drop e p, drop e q, form es p q]
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

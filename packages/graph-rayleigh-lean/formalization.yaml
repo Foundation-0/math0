@@ -1,0 +1,391 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Graph Response from Three Observations: Constructive Dirichlet-Rayleigh Theory and Exact Four-Vertex Classification"
+  description: >-
+    Given a finite undirected conductance multigraph G, an added conductance bundle H, and
+    arbitrary fixed boundary potentials outside a finite free-vertex list s, three scalar
+    observations at bundle scales 0 and 1 — A = E_H(p), B = E_{G+H}(q) - E_G(p), and
+    D = E_H(q) — determine the exact feasible interval for the response gain
+    F = E_{mG+nH}(r) - m E_G(p) at any single positive rational contrast t = n / m. Working
+    strictly inside pure Lean 4.36.0 (Init only, zero external dependencies, zero axioms),
+    this formalisation proves all twenty-two headline results after clearing rational
+    denominators into exact integers: (1) Dirichlet's principle, fraction-free integer
+    harmonic extension by single-pivot elimination (and common integer scaling across three
+    networks), two-terminal strict positivity iff connected by a conducting walk, and
+    Rayleigh monotonicity and cross-multiplied effective resistance order with exact
+    equality/strictness characterisations; (2) sharp lower and upper contrast response
+    bounds, an exact Gram-determinant defect identity U - F Y = det Gram(p - r, q - p) on
+    mG + nH, the exact response interval width identity, single-edge attainment, and flat
+    response linearity at B = D; (3) explicit four-vertex divider-and-spur synthesis of both
+    extremal endpoints at a common terminal span and scale, rational convex interpolation
+    across the entire interval, necessity on arbitrary multigraphs, the exact biconditional
+    classification Feasible m n A B D F ↔ Realized m n A B D F, and four-vertex scalar
+    compression; and (4) sharpness of the four-vertex threshold: every one-interior network
+    has identically zero upper defect, while at contrast t = 2 the datum (10, 6, 4, 9) is
+    realised on four vertices and excludes both every one-interior network and every
+    three-vertex network under any partition into free and pinned vertices at every positive
+    scale. The four-vertex sufficiency construction permits disconnected base graphs and a
+    floating spur vertex; simultaneous realisability across multiple contrasts and sharpness
+    restricted to connected base graphs lie outside this formalisation.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C50"
+    - "05C22"
+    - "31C20"
+    - "94C15"
+    - "68V20"
+
+sources:
+  - title: "Sharp Graph Response from Three Observations: Constructive Dirichlet-Rayleigh Theory and Exact Four-Vertex Classification (Pure-Init Lean 4 Formalisation)"
+    authors:
+      - "Ahraz Arifuddin"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Self-contained zero-axiom pure-Init Lean 4 formalisation covering fraction-free
+      Dirichlet-Rayleigh theory on finite undirected conductance multigraphs, sharp rational
+      contrast response bounds with Gram-determinant defect identity, exact four-vertex
+      classification Feasible ↔ Realized at one rational contrast, and the sharp four-vertex
+      realisability threshold excluding all one-interior and all three-vertex realisations.
+      Dirichlet's principle and Rayleigh monotonicity are classical; no claim of mathematical
+      priority beyond this formal presentation is made without an exhaustive literature review.
+  - title: "Random Walks and Electric Networks"
+    authors:
+      - "Peter G. Doyle"
+      - "J. Laurie Snell"
+    id: "https://arxiv.org/abs/math/0001057"
+    type: "book"
+    location: "Carus Mathematical Monographs 22, Mathematical Association of America (1984), §§1.3-1.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical reference for Dirichlet's principle, harmonic functions on finite electrical
+      networks, effective resistance, and Rayleigh's monotonicity law.
+  - title: "Thermal Conduction in Composites"
+    authors:
+      - "Graeme W. Milton"
+      - "Kenneth Golden"
+    id: "Milton-Golden-ITCC-1983"
+    type: "paper"
+    location: "Thermal Conductivity 18 (Proceedings of the 18th International Thermal Conductivity Conference, 1983), Plenum Press (1985), pp. 571-582"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background on two-component effective conductivity response bounds as functions of
+      component contrast.
+  - title: "Tiling by rectangles and alternating current"
+    authors:
+      - "Maxim Prasolov"
+      - "Mikhail Skopenkov"
+    id: "https://arxiv.org/abs/1002.1356"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 118 (2011), no. 3, 920-937, §2.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background on rational electrical network synthesis and finite conductance realisations.
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/math0/tree/98292fa17a0d0e57df74aa8ce0fc21324f896edf/packages/graph-rayleigh-lean"
+    relationship: "builds-on"
+    note: >-
+      Original commit inside Foundation-0/math0 (PR #87) from which this submission branch
+      descends directly. The submission branch preserves full commit history, removes the
+      sibling package dependency by vendoring the pure-Init integer normaliser inside
+      GraphRayleigh/ZeroAxiomArith.lean, ports every file to Lean 4.36.0 module syntax,
+      isolates the proof-free Challenge.lean specification (<= 300 lines), and adds the
+      unconditional three-vertex impossibility theorem no_three_vertex_realization.
+
+status:
+  scope: >-
+    comparator.json audits all 22 declarations exported in Challenge.lean against Solution.lean
+    (pure Lean 4.36.0 Init, zero external dependencies, zero sorry in Solution and all internal
+    modules, zero native_decide, zero axioms). Every exported theorem in Solution.lean and
+    every user declaration across all 14 internal GraphRayleigh.* modules depends on literally
+    no axioms (empty list [], not even propext, Classical.choice, or Quot.sound), enforced
+    directly by scripts/check.sh (only compiler-synthesised *.injEq constructor
+    propositional-equality helpers use propext and none is referenced by Solution).
+    comparator.json lists permitted_axioms: ["propext"] solely so that external kernel replay
+    of Lean core primitive targets remains compatible with nanoda_bin. Scope boundaries: (a) all theorems operate over cleared exact integers on
+    finite undirected conductance multigraphs allowing zero weights, loops, parallel edges,
+    and disconnected/floating components; (b) necessity (feasible_of_network), one-interior
+    saturation (one_interior_exact), and three-vertex impossibility (no_three_vertex_realization)
+    hold for all finite multigraphs with no connectivity or pin-count restriction; (c) the
+    four-vertex sufficiency witnesses (extremal_pair, four_vertex_interpolation, classification,
+    four_vertex_reduction) use the four-vertex divider-and-spur network groundArm g /
+    dividerBundle h k f whose base graph has energy G p = 0 and an isolated vertex 3 with
+    gauge choice p 3 = 0; (d) simultaneous realisability across multiple contrasts, preservation
+    of base energy E_G(p) > 0, and sharpness restricted to connected base graphs are not
+    formalised here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "GraphRayleigh.dirichlet"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.harmonic_extension"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.common_extension"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.positive_iff_linked"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.rayleigh"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.rayleigh_eq_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.resistance_order"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.resistance_strict_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.defect_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.width_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.single_edge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.flat_response"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.extremal_pair"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.four_vertex_interpolation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.feasible_of_network"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.four_vertex_reduction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.one_interior_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.four_vertex_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "GraphRayleigh.no_three_vertex_realization"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Automated mathematical derivation, zero-axiom pure-Init Lean 4.36.0 formalisation,
+        pre-submission sharpness audit, and independent kernel/oracle verification conducted
+        under the direction of the human author.
+  notes: >-
+    Automated tools assisted with formal proof construction, module packaging, sharpness
+    strengthening, and verification checks. Ahraz Arifuddin directed the research, verified
+    all theorem statements and scope boundaries, and assumes sole human authorship and
+    maintenance responsibility.
+
+fidelity:
+  divergences: >-
+    (1) Cleared exact integers vs. rationals: all potentials, conductances, energies, and
+    contrasts t = n / m are formulated over Nat and Int after clearing rational denominators
+    (with Realized allowing a positive common scale S > 0 and terminal span P > 0; dividing
+    potentials by P and scaling conductances by P² / S recovers rational networks).
+    (2) Multigraphs and floating components: Graph := List Edge permits zero-weight edges,
+    loops, parallel edges, and disconnected components; vertex labels are arbitrary Nat
+    values with finite free-vertex lists s : List Nat (all vertices outside s are pinned).
+    When G has floating components, A = energy H p depends on the chosen harmonic gauge of p
+    on those components.
+    (3) Four-vertex sufficiency witness structure: Attains and Realized construct the
+    four-vertex divider-and-spur network groundArm g = [⟨2, 1, g⟩] and dividerBundle h k f =
+    [⟨0, 2, h⟩, ⟨0, 1, k⟩, ⟨0, 3, f⟩] with pins at vertices 0 and 1, energy G p = 0, and
+    floating vertex 3 set to p 3 = 0. Necessity, one-interior saturation, and three-vertex
+    impossibility impose no connectivity or base-energy restrictions.
+    (4) Single rational contrast: classification and four_vertex_reduction hold for one chosen
+    positive rational contrast t = n / m; simultaneous realisability across multiple contrasts
+    is outside scope.
+    (5) Proof-free public interface vs. internal proof modules: Challenge.lean is self-contained
+    (287 lines, 16 KiB) with shared definitions duplicated byte-for-byte in
+    GraphRayleigh/Defs.lean; internal proof modules live under namespace GraphRayleigh.Internal
+    and use a vendored zero-axiom reflective integer normaliser (GraphRayleigh/ZeroAxiomArith.lean
+    and GraphRayleigh/Ring.lean).
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on Lean v4.36.0 with zero external dependencies via scripts/check.sh (lake build,
+    source hygiene, Challenge/Defs/Solution/comparator/formalization.yaml alignment, kernel
+    statement-parity check, literal zero-axiom audit across all 22 exported theorems and all
+    non-injEq declarations across all 14 internal GraphRayleigh.* modules, lake env leanchecker --fresh Solution, and three-mode
+    stdlib exact-arithmetic verification in verification/verify.py) together with Palomar's
+    full preflight pipeline (source requirements, formalization.yaml contract, comparator
+    across all 22 theorems, and independent external kernel replays). No independent external
+    human peer review has taken place yet.
+
+alignment:
+  namespace: "GraphRayleigh"
+  statements:
+    - source: "Theorem 1 (Dirichlet's principle): exact excess energy energy g q - energy g p = energy g (diff q p) for every competitor q agreeing with harmonic p on the pins."
+      lean: "GraphRayleigh.dirichlet"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Fraction-free harmonic extension): for any multigraph g, free list s, and boundary potential p, there exist d > 0 and harmonic q agreeing with d·p outside s."
+      lean: "GraphRayleigh.harmonic_extension"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Common harmonic extension): simultaneous positive integer scale d and harmonic potentials p, q, r for three networks g, h, k sharing the same pinned boundary values."
+      lean: "GraphRayleigh.common_extension"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (Two-terminal positivity): for a harmonic potential p with distinct terminal values p a ≠ p b covering g, strict energy positivity 0 < energy g p holds iff a conducting walk joins a and b."
+      lean: "GraphRayleigh.positive_iff_linked"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Rayleigh monotonicity): adding a conductance bundle h never decreases Dirichlet energy relative to a harmonic potential p on g."
+      lean: "GraphRayleigh.rayleigh"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Rayleigh equality characterisation): energy (g ++ h) q = energy g p iff the new harmonic potential q has zero potential drop across every conducting added edge of h."
+      lean: "GraphRayleigh.rayleigh_eq_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7 (Cross-multiplied resistance order): b² · energy g p ≤ a² · energy (g ++ h) q across differing boundary voltage spans."
+      lean: "GraphRayleigh.resistance_order"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (Strict resistance monotonicity): for a ≠ 0, strict cross-multiplied comparison holds iff some conducting edge of h carries a nonzero drop in the new harmonic potential q."
+      lean: "GraphRayleigh.resistance_strict_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9 (Lower contrast response bound): m·n·B² ≤ F·(n(B - D) + mD) for every trial potential r agreeing with p on the pins."
+      lean: "GraphRayleigh.lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 10 (Upper defect Gram identity): defect m n A B D F equals the Gram determinant of p - r and q - p on mix m n g h."
+      lean: "GraphRayleigh.defect_identity"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 11 (Upper contrast response bound): F·Y ≤ n·A·Y - n²(A - B)² where Y = m(B - D) + n(A - 2B + D)."
+      lean: "GraphRayleigh.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 12 (Response interval width identity): X·U - Y·L = n(n - m)²(B - D)(AD - B²) identically over Int."
+      lean: "GraphRayleigh.width_identity"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 13 (Single-edge exactness): adding a single edge e attains the lower envelope F·X = m·n·B² identically at every contrast."
+      lean: "GraphRayleigh.single_edge"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 14 (Flat response linearity): B = D forces exact linear gain F = n·D at every contrast."
+      lean: "GraphRayleigh.flat_response"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 15 (Sharp extremal pair): whenever 0 < d < b and b² ≤ a·d, both interval endpoints are attained at a common terminal span P > 0 and scale S > 0 on four vertices."
+      lean: "GraphRayleigh.extremal_pair"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 16 (Four-vertex rational interpolation): every rational convex mixture (l·L/X + r·U/Y)/(l + r) of the sharp bounds is attained on four vertices."
+      lean: "GraphRayleigh.four_vertex_interpolation"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 17 (Necessity on arbitrary networks): every finite conductance multigraph experiment satisfies Feasible m n A B D F."
+      lean: "GraphRayleigh.feasible_of_network"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 18 (Exact four-vertex classification): for positive m, n, Feasible m n A B D F ↔ Realized m n A B D F."
+      lean: "GraphRayleigh.classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 19 (Four-vertex compression): the four scalar observations of any finite multigraph at one positive rational contrast are realised on the four-vertex divider-and-spur network."
+      lean: "GraphRayleigh.four_vertex_reduction"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 20 (One-interior saturation): any network with at most one active free vertex has identically zero upper defect."
+      lean: "GraphRayleigh.one_interior_exact"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 21 (Sharp four-vertex threshold): at contrast 2, (10, 6, 4, 9) is realised on four vertices and excludes every one-interior realisation at every positive scale."
+      lean: "GraphRayleigh.four_vertex_threshold"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 22 (Three-vertex impossibility): no three-vertex network under any partition into free and pinned vertices can realise (10, 6, 4, 9) at contrast 2 at any positive scale."
+      lean: "GraphRayleigh.no_three_vertex_realization"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 (v4.36.0); Peter G. Doyle and J. Laurie Snell (Random Walks and Electric Networks);
+  Graeme W. Milton and Kenneth Golden (two-component composite conductivity bounds); and
+  Maxim Prasolov and Mikhail Skopenkov (rational electrical network synthesis).

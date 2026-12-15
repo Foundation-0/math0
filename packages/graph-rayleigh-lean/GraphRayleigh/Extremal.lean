@@ -1,32 +1,22 @@
-import GraphRayleigh.Basic
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import GraphRayleigh.Basic
+
+@[expose] public section
 
 /-! Sharpness of the two response bounds by a common four-vertex synthesis.
 
 The lower construction puts excess initial energy into a floating branch.
 The upper construction puts a direct edge in parallel with the series arm.
 Both clear the same denominators, including those of the test contrast. -/
+open GraphRayleigh.Arith
+open GraphRayleigh
 
-open ContinuumWaveAlgebra
-namespace GraphRayleigh
-
-/-- The old network has just the grounded half of a voltage divider. -/
-def groundArm (g : Nat) : Graph := [⟨2, 1, g⟩]
-
-/-- The new bundle contains the other half, a direct edge and a floating spur. -/
-def dividerBundle (h k f : Nat) : Graph := [⟨0, 2, h⟩, ⟨0, 1, k⟩, ⟨0, 3, f⟩]
-
-/-- Realize three observations and a prescribed response on four vertices.
-The last equation specifies the gain on the denominator-cleared graph mG + nH. -/
-def Attains (m n : Nat) (P A B D den num : Int) : Prop :=
-  ∃ (g h k f : Nat) (p q r : Voltage),
-    let G := groundArm g
-    let H := dividerBundle h k f
-    p 0 = P ∧ p 1 = 0 ∧ Agrees [2, 3] p q ∧ Agrees [2, 3] p r ∧
-    Harmonic G [2, 3] p ∧ Harmonic (G ++ H) [2, 3] q ∧
-    Harmonic (scale m G ++ scale n H) [2, 3] r ∧
-    energy G p = 0 ∧ energy H p = A ∧
-    energy (G ++ H) q - energy G p = B ∧ energy H q = D ∧
-    den * (energy (scale m G ++ scale n H) r - m * energy G p) = num
+namespace GraphRayleigh.Internal
 
 private def pin (P z w : Int) : Voltage
   | 0 => P
@@ -209,8 +199,8 @@ private theorem upper_cell (m n : Nat) (x y d P Q T : Int)
   rw [ha, hb, hD, hF] at e
   exact e
 
-/-- Sharpness for every admissible triple with strict B > D > 0. The two
-experiments use the *same* terminal voltage and the same scale S for the
+/-- Sharpness for every admissible triple with strict `B > D > 0`. The two
+experiments use the *same* terminal voltage and the same scale `S` for the
 three observations. Both response denominators are strictly positive. -/
 theorem extremal_pair (a b d : Int) (m n : Nat) (hd : 0 < d) (hx : d < b)
     (hw : b * b ≤ a * d) (hm : 0 < m) (hn : 0 < n) :
@@ -324,10 +314,9 @@ private theorem mix_pos (l r : Nat) {a b : Int} (h : 0 < l + r)
     rw [izero_add] at t
     exact t
 
-set_option synthInstance.maxSize 512 in
 /-- Every rational mixture of the sharp bounds is attained on four vertices.
-For lower and upper numerators L,U and denominators X,Y, the normalized
-response is (l·L/X + r·U/Y)/(l+r). No increase in the graph size is needed. -/
+For lower and upper numerators `L, U` and denominators `X, Y`, the normalized
+response is `(l·L/X + r·U/Y)/(l+r)`. No increase in the graph size is needed. -/
 theorem four_vertex_interpolation (a b d : Int) (m n l r : Nat) (hd : 0 < d) (hx : d < b)
     (hw : b * b ≤ a * d) (hm : 0 < m) (hn : 0 < n) (hlr : 0 < l + r) :
     let X := m * d + n * (b - d)
@@ -379,23 +368,44 @@ theorem four_vertex_interpolation (a b d : Int) (m n l r : Nat) (hd : 0 < d) (hx
   have hnum : S * (n * (m * c * b * b + (X - 2 * (m : Int) * b) * z)) =
       x * (S * (l * ((m : Int) * n * b * b) * Y +
         r * (n * a * Y - (n : Int) * n * (a - b) * (a - b)) * X)) := by
-    have cross : m * y * b * b + (X - 2 * (m : Int) * b) * w =
-        x * (a * Y - n * (a - b) * (a - b)) := by
-      unfold X Y w x y
+    let U' := a * Y - (n : Int) * (a - b) * (a - b)
+    have cross : (m : Int) * y * b * b + (X - 2 * (m : Int) * b) * w = x * U' := by
+      unfold U' X Y w x y
       iring [a, b, d, ↑m, ↑n]
+    have hinner : (m : Int) * c * b * b + (X - 2 * (m : Int) * b) * z =
+        x * (l * ((m : Int) * b * b) * Y + r * U' * X) := by
+      calc
+        (m : Int) * c * b * b + (X - 2 * (m : Int) * b) * z
+          = l * x * Y * ((m : Int) * b * b) +
+            r * X * ((m : Int) * y * b * b + (X - 2 * (m : Int) * b) * w) := by
+              unfold c z
+              iring [x, y, w, X, Y, b, ↑l, ↑r, ↑m]
+        _ = l * x * Y * ((m : Int) * b * b) + r * X * (x * U') := by rw [cross]
+        _ = x * (l * ((m : Int) * b * b) * Y + r * U' * X) := by
+              iring [x, X, Y, b, ↑l, ↑r, ↑m, U']
+    have houter : (n : Int) * (l * ((m : Int) * b * b) * Y + r * U' * X) =
+        l * ((m : Int) * n * b * b) * Y +
+          r * (n * a * Y - (n : Int) * n * (a - b) * (a - b)) * X := by
+      have hU : (n : Int) * U' = n * a * Y - (n : Int) * n * (a - b) * (a - b) := by
+        unfold U'; iring [↑n, a, b, Y]
+      calc
+        (n : Int) * (l * ((m : Int) * b * b) * Y + r * U' * X)
+          = l * ((m : Int) * n * b * b) * Y + r * ((n : Int) * U') * X := by
+              iring [↑n, ↑m, ↑l, ↑r, b, X, Y, U']
+        _ = l * ((m : Int) * n * b * b) * Y +
+            r * (n * a * Y - (n : Int) * n * (a - b) * (a - b)) * X := by rw [hU]
+    rw [hinner]
     calc
-      _ = S * (n * (l * x * Y * (m * b * b) +
-          r * X * (m * y * b * b + (X - 2 * (m : Int) * b) * w))) := by
-        unfold c z
-        iring [x, y, w, X, Y, b, ↑l, ↑r, ↑m, ↑n, S]
-      _ = _ := by
-        rw [cross]
-        iring [x, X, Y, a, b, a - b, ↑l, ↑r, ↑m, ↑n, S]
+      S * ((n : Int) * (x * (l * ((m : Int) * b * b) * Y + r * U' * X)))
+        = x * (S * ((n : Int) * (l * ((m : Int) * b * b) * Y + r * U' * X))) := by
+            iring [S, ↑n, x, l * ((m : Int) * b * b) * Y + r * U' * X]
+      _ = x * (S * (l * ((m : Int) * n * b * b) * Y +
+          r * (n * a * Y - (n : Int) * n * (a - b) * (a - b)) * X)) := by rw [houter]
   rw [hden, hnum] at e
   exact e
 
-/-- At B = D the entire response comes from a direct edge. An isolated
-spur before activation can absorb any remaining A − D. -/
+/-- At `B = D` the entire response comes from a direct edge. An isolated
+spur before activation can absorb any remaining `A - D`. -/
 theorem flat_cell (a d : Int) (m n : Nat) (hd : 0 ≤ d) (ha : d ≤ a) :
     Attains m n 1 a d d 1 (n * d) := by
   have e := divider m n 1 0 0 0 0 d (a - d) 1
@@ -406,4 +416,6 @@ theorem flat_cell (a d : Int) (m n : Nat) (hd : 0 ≤ d) (ha : d ≤ a) :
       show 1 * (n * (0 * (1 - 0) + d * 1) * 1) = n * d by iring [↑n, d]] at e
   exact e
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

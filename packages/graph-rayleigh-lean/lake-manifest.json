@@ -1,14 +1,6 @@
 {"version": "1.3.0",
  "packagesDir": ".lake/packages",
- "packages":
- [{"type": "path",
-   "scope": "",
-   "name": "ContinuumWaveAlgebra",
-   "manifestFile": "lake-manifest.json",
-   "inherited": false,
-   "dir": "../continuum-wave-algebra-lean",
-   "copy": false,
-   "configFile": "lakefile.toml"}],
- "name": "GraphRayleigh",
+ "packages": [],
+ "name": "graph_rayleigh",
  "lakeDir": ".lake",
  "fixedToolchain": false}

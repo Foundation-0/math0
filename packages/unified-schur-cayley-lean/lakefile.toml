@@ -1,7 +1,0 @@
-# SPDX-License-Identifier: Apache-2.0
-name = "UnifiedSchurCayley"
-version = "0.1.0"
-defaultTargets = ["UnifiedSchurCayley"]
-
-[[lean_lib]]
-name = "UnifiedSchurCayley"

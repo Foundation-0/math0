@@ -1,12 +1,22 @@
-import GraphRayleigh.Extension
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import GraphRayleigh.Extension
+
+@[expose] public section
 
 /-! Conductance changes under a whole bundle of parallel additions.
 Deleting or weakening edges is the same comparison read in reverse. -/
-open ContinuumWaveAlgebra
-namespace GraphRayleigh
+open GraphRayleigh.Arith
+open GraphRayleigh
+
+namespace GraphRayleigh.Internal
 
 theorem energy_mul (g : Graph) (a : Int) (p : Voltage) :
-    energy g (mul a p) = a*a * energy g p := by
+    energy g (mul a p) = a * a * energy g p := by
   unfold energy
   rw [form_mul, form_mul_right, imul_assoc]
 
@@ -34,7 +44,7 @@ theorem rayleigh (h : Graph) (hp : Harmonic g s p) (hq : Agrees s q p) :
 /-- The same change as a polarized form, requiring both Kirchhoff systems. -/
 theorem transfer (hp : Harmonic g s p) (hq : Harmonic (g ++ h) s q) (ha : Agrees s q p) :
     energy (g ++ h) q - energy g p = form h q p := by
-  rw [← pairing hq ha.symm, form_append, form_comm g q, pairing hp ha]
+  rw [← pairing hq (agrees_symm ha), form_append, form_comm g q, pairing hp ha]
   iring [energy g p, form h q p]
 
 /-- Strictness is tested at the *new* solution. An arbitrary old solution
@@ -54,20 +64,20 @@ theorem rayleigh_eq_iff (hp : Harmonic g s p) (hq : Harmonic (g ++ h) s q)
     exact null_orthogonal ((energy_zero_iff h q).mpr flat) p
 
 /-- Cross-multiplied comparison of effective resistances for voltage spans
-a on the old graph and b on the new graph. Zero energy represents an open circuit.
+`a` on the old graph and `b` on the new graph. Zero energy represents an open circuit.
 No sign assumptions on the spans are needed for this homogeneous identity. -/
 theorem resistance_order (h : Graph) (a b : Int) (hp : Harmonic g s p)
     (ha : Agrees s (mul a q) (mul b p)) :
-    b*b * energy g p ≤ a*a * energy (g ++ h) q := by
+    b * b * energy g p ≤ a * a * energy (g ++ h) q := by
   rw [← energy_mul, ← energy_mul]
-  exact rayleigh h (hp.mul_const _) ha
+  exact rayleigh h (harmonic_mul_const hp _) ha
 
 theorem resistance_strict_iff {a b : Int} (ha : a ≠ 0) (hp : Harmonic g s p)
     (hq : Harmonic (g ++ h) s q) (he : Agrees s (mul a q) (mul b p)) :
-    b*b * energy g p < a*a * energy (g ++ h) q ↔
+    b * b * energy g p < a * a * energy (g ++ h) q ↔
       ¬ (∀ e, e ∈ h → 0 < e.w → q e.u = q e.v) := by
   rw [← energy_mul, ← energy_mul]
-  have key := rayleigh_eq_iff (hp.mul_const b) (hq.mul_const a) he
+  have key := rayleigh_eq_iff (harmonic_mul_const hp b) (harmonic_mul_const hq a) he
   constructor
   · intro lt flat
     exact ine_of_gt lt (key.mpr fun e hm hw => congrArg (a * ·) (flat e hm hw))
@@ -75,7 +85,9 @@ theorem resistance_strict_iff {a b : Int} (ha : a ≠ 0) (hp : Harmonic g s p)
     cases ilt_or_ge (energy g (mul b p)) (energy (g ++ h) (mul a q)) with
     | inl lt => exact lt
     | inr le =>
-      have flat := key.mp (ile_antisymm le (rayleigh h (hp.mul_const b) he))
+      have flat := key.mp (ile_antisymm le (rayleigh h (harmonic_mul_const hp b) he))
       exact False.elim (live fun e hm hw => imul_left_cancel_of_ne_zero ha (flat e hm hw))
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

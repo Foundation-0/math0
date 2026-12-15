@@ -1,10 +1,20 @@
-import GraphRayleigh.Dirichlet
+/-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+-/
+module
+
+public import GraphRayleigh.Dirichlet
+
+@[expose] public section
 
 /-! Fraction-free harmonic extension by orthogonalizing one free vertex at a time.
 A zero pivot means that its residual direction is in the energy nullspace.
 The construction requires neither connectedness nor invertibility. -/
-open ContinuumWaveAlgebra
-namespace GraphRayleigh
+open GraphRayleigh.Arith
+open GraphRayleigh
+
+namespace GraphRayleigh.Internal
 
 def spike (i : Nat) : Voltage := fun j => if j = i then 1 else 0
 
@@ -56,10 +66,10 @@ theorem harmonic_extension (g : Graph) (s : List Nat) (p : Voltage) :
     | inl h =>
       let a := energy g w
       let b := form g q w
-      refine ⟨a*d, diff (mul a q) (mul b w), imul_pos h hd, ?_, add_vertex he hw ?_ ?_⟩
+      refine ⟨a * d, diff (mul a q) (mul b w), imul_pos h hd, ?_, add_vertex he hw ?_ ?_⟩
       · intro j hj
         have hn : j ≠ i := fun eq => hj (eq.symm ▸ List.Mem.head s)
-        change a * q j - b * w j = a*d * p j
+        change a * q j - b * w j = a * d * p j
         rw [hq j (tail j hj), hw j (tail j hj)]
         unfold mul spike
         rw [ite_eq_right hn, imul_zero, imul_zero, imul_assoc]
@@ -69,7 +79,7 @@ theorem harmonic_extension (g : Graph) (s : List Nat) (p : Voltage) :
       · rw [form_diff, form_mul, form_mul]
         exact isub_eq_zero_of_eq (imul_comm a b)
 
-theorem Harmonic.mul_const {g : Graph} {s : List Nat} {p : Voltage}
+theorem harmonic_mul_const {g : Graph} {s : List Nat} {p : Voltage}
     (h : Harmonic g s p) (d : Int) : Harmonic g s (mul d p) := by
   intro v hv
   rw [form_mul, h v hv, imul_zero]
@@ -81,22 +91,24 @@ theorem common_extension (g h k : Graph) (s : List Nat) (u : Voltage) :
   obtain ⟨a, p, ha, hpa, hp⟩ := harmonic_extension g s u
   obtain ⟨b, q, hb, hqb, hq⟩ := harmonic_extension h s u
   obtain ⟨c, r, hc, hrc, hr⟩ := harmonic_extension k s u
-  refine ⟨a*b*c, mul (b*c) p, mul (a*c) q, mul (a*b) r, imul_pos (imul_pos ha hb) hc,
-    ?_, ?_, ?_, hp.mul_const _, hq.mul_const _, hr.mul_const _⟩
+  refine ⟨a * b * c, mul (b * c) p, mul (a * c) q, mul (a * b) r, imul_pos (imul_pos ha hb) hc,
+    ?_, ?_, ?_, harmonic_mul_const hp _, harmonic_mul_const hq _, harmonic_mul_const hr _⟩
   · intro i hi
     unfold mul
     rw [hpa i hi]
     unfold mul
-    iring [a,b,c,u i]
+    iring [a, b, c, u i]
   · intro i hi
     unfold mul
     rw [hpa i hi, hqb i hi]
     unfold mul
-    iring [a,b,c,u i]
+    iring [a, b, c, u i]
   · intro i hi
     unfold mul
     rw [hpa i hi, hrc i hi]
     unfold mul
-    iring [a,b,c,u i]
+    iring [a, b, c, u i]
 
-end GraphRayleigh
+end GraphRayleigh.Internal
+
+end

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GraphRayleigh.dirichlet",
+    "GraphRayleigh.harmonic_extension",
+    "GraphRayleigh.common_extension",
+    "GraphRayleigh.positive_iff_linked",
+    "GraphRayleigh.rayleigh",
+    "GraphRayleigh.rayleigh_eq_iff",
+    "GraphRayleigh.resistance_order",
+    "GraphRayleigh.resistance_strict_iff",
+    "GraphRayleigh.lower_bound",
+    "GraphRayleigh.defect_identity",
+    "GraphRayleigh.upper_bound",
+    "GraphRayleigh.width_identity",
+    "GraphRayleigh.single_edge",
+    "GraphRayleigh.flat_response",
+    "GraphRayleigh.extremal_pair",
+    "GraphRayleigh.four_vertex_interpolation",
+    "GraphRayleigh.feasible_of_network",
+    "GraphRayleigh.classification",
+    "GraphRayleigh.four_vertex_reduction",
+    "GraphRayleigh.one_interior_exact",
+    "GraphRayleigh.four_vertex_threshold",
+    "GraphRayleigh.no_three_vertex_realization"
+  ],
+  "permitted_axioms": [
+    "propext"
+  ]
+}
