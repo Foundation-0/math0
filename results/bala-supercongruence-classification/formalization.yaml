@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal rational and integer Bala supercongruences and the exact locus at 5"
+  description: >-
+    Pure-Init Lean 4.36.0 formalisation of the universal rational and integer classification
+    of the Bala supercongruence tower and the exact finite-depth locus at the prime 5. For
+    positive step s, reduced rational base c, every signed integer m, every prime p >= 5,
+    and all n,r >= 1, the cross-multiplied tower holds exactly at c = 0 or, when s is 1 or 2,
+    at c = -4. The integer classification is the denominator-one counterpart. At p = 5 the
+    formalisation also classifies finite-depth rational inputs and coherent 5-adic residues:
+    integrality of the rational input is forced, and the locus is the zero ball of radius
+    5^(R+2), together with the ball around -4 exactly for s <= 2.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B65"
+    - "11A07"
+    - "11S99"
+
+sources:
+  - title: "Universal rational and integer Bala supercongruences and the exact locus at 5"
+    authors:
+      - "Ahraz Arifuddin"
+    id: "https://github.com/Foundation-0/math0/blob/54ac5c961508cba9350647532fc42d7a377c7d83/studies/bala-supercongruence-classification/manuscript/paper.md"
+    type: "manuscript"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Manuscript presentation formalised by this pure-Init Lean development. The formal
+      scope is the one stated in README.md and status.scope.
+  - title: "Sequence A363985 in The On-Line Encyclopedia of Integer Sequences"
+    authors:
+      - "Peter Bala"
+    id: "https://oeis.org/A363985"
+    type: "web post"
+    location: "https://oeis.org/A363985"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Peter Bala's original OEIS A363985 and related entries motivate fixed supercongruence
+      families. They are credited as background; the variable-step, variable-base
+      classification in this formalisation is not attributed to those entries.
+
+related_formalizations:
+  - id: "https://github.com/VictorLiwentao/fc-palomar-proofs/tree/2329f9d4bebb30be1bb59e40476a89b44d6e034c/FCPalomar/OeisA363985"
+    relationship: "independent"
+    note: >-
+      Independent formal work by Wentao Li on OEIS A363985. It is listed for provenance and
+      comparison only; no code or proof from that development is reused here.
+
+status:
+  scope: >-
+    comparator.json audits the four declarations exported by Challenge.lean against the real
+    declarations reachable through Solution.lean: Bala.rationalClassification,
+    Bala.integerClassification, Bala.fiveAdicLocus, and Bala.fiveAdicLocusQ. The global scope
+    is exactly the Lean hypotheses: positive step s; every signed integer m; every prime
+    p >= 5; lengths n p^r and n p^(r-1) with n,r >= 1; modulus p^(3r); reduced rational bases
+    represented as numerator/positive-denominator pairs with coprimality, cross-multiplied
+    without any global denominator prerequisite; and the integer tower as the denominator-one
+    case. The local scope is exactly p = 5, all m in Z, n >= 1, 1 <= r <= R, and positive
+    s,R. The rational finite-depth statement concludes 5 ∤ den and the displayed zero/minus-four
+    divisibility alternative; the 5-adic statement concerns coherent residue presentations
+    A/5^e normalised to a unit numerator for e > 0 and concludes membership in the zero ball
+    5^(R+2) Z_5 or, only for s <= 2, the ball -4 + 5^(R+2) Z_5. The development does not
+    formalise a library field isomorphism for Q_5, a local classification at other primes,
+    or an all-depth CM/ASD recurrence. Solution-side proofs contain zero sorry and zero
+    native_decide; the audited implementation uses no project-specific axioms and at most
+    propext. Challenge.lean separately uses a named specification-only postulate for its four
+    statement goals, is never imported by Solution.lean, and is not counted as a solution proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  main_results:
+    - declaration: "Bala.rationalClassification"
+      file: "Bala/UniversalIff.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "Bala.integerClassification"
+      file: "Bala/UniversalIff.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "Bala.fiveAdicLocus"
+      file: "Bala/FiveAdic.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "Bala.fiveAdicLocusQ"
+      file: "Bala/Balls.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex / GPT-6.3-Astra"
+        - "Gemini"
+        - "Mistral"
+        - "Qwen"
+      tool_setup: >-
+        AI models assisted under the direction of the human author: OpenAI Codex /
+        GPT-6.3-Astra assisted with proof discovery and the pure-Init Lean 4.36.0
+        formalisation, Gemini coordinated the research and checked the mathematics, and
+        Mistral and Qwen provided independent cross-family audits.
+  notes: >-
+    Ahraz Arifuddin directed the research, selected the theorem statements and scope
+    boundaries, and is the human author and responsible maintainer. The model checks were
+    assistive and are not the pending blinded EU audit.
+
+fidelity:
+  divergences: >-
+    The 5-adic input is a direct coherent-residue presentation A/5^e, normalised so the
+    numerator is a unit when e > 0. It is not identified through a library field of 5-adic
+    numbers and no field isomorphism is formalised. The finite-depth local result is only at
+    p = 5 and only for the exact quantifier range in the Lean statements. No local classification
+    at other primes and no all-depth CM/ASD recurrence is claimed. The denominator coprimality
+    conclusion in the rational local theorem is part of the proved conclusion, not an extra input.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Self-assessed by the author with machine-checkable source, kernel, axiom, and comparator
+    audits supplied in verify.sh. Status is PENDING_BLIND_AUDIT: the independent blinded EU
+    audit is pending, and no CI-green or external-review completion claim is made.
+
+alignment:
+  namespace: "Bala"
+  statements:
+    - source: "Universal rational classification: for a reduced rational base c and positive step s, TowerQ s c holds exactly when c is zero or when s <= 2 and c is -4."
+      lean: "Bala.rationalClassification"
+      module: "Bala.UniversalIff"
+      status: "proved"
+    - source: "Universal integer classification: for an integer base a and positive step s, Tower s a holds exactly when a is zero or when s <= 2 and a is -4."
+      lean: "Bala.integerClassification"
+      module: "Bala.UniversalIff"
+      status: "proved"
+    - source: "Exact finite-depth locus for coherent 5-adic inputs: the zero ball of radius 5^(R+2), together with the ball around -4 only for s <= 2."
+      lean: "Bala.fiveAdicLocus"
+      module: "Bala.FiveAdic"
+      status: "proved"
+    - source: "Exact finite-depth rational locus at 5, including the conclusion that the denominator is coprime to 5 and the displayed zero/minus-four divisibility alternative."
+      lean: "Bala.fiveAdicLocusQ"
+      module: "Bala.Balls"
+      status: "proved"
+
+acknowledgements: >-
+  Peter Bala's OEIS entries, especially A363985, motivated the fixed families that led to
+  this variable-step and variable-base classification. Lean 4.36.0 and the external kernel
+  checking tools were used for the formalisation and audits.

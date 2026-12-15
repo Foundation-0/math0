@@ -1,0 +1,16 @@
+name = "bala"
+version = "0.1.0"
+defaultTargets = ["BalaUniversal", "Challenge", "Solution"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BalaUniversal"
+globs = ["BalaUniversal", "Bala", "Bala.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

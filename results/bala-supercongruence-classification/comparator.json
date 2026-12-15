@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Bala.rationalClassification",
+    "Bala.integerClassification",
+    "Bala.fiveAdicLocus",
+    "Bala.fiveAdicLocusQ"
+  ],
+  "permitted_axioms": [
+    "propext"
+  ]
+}
