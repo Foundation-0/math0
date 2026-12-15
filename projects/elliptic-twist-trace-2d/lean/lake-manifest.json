@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«elliptic-twist-trace-2d»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
