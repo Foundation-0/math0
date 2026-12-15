@@ -25,7 +25,11 @@ Verifies:
      positive-weight divisor-sum coefficients (k = 5..9) contrasted with the
      k - 1 distinct simple roots of the weight-0 Fuss-Catalan polynomials.
   6. OEIS A355350 (r = 0) and OEIS A355360 (r = 1) integer coefficients.
-  7. --selftest: 7 adversarial mathematical mutants, all required to fail.
+  7. Weierstrass-Eisenstein exponential identity log H(w) = sum (B_{2m}/(2m(2m)!)) E_{2m} w^m,
+     closed non-recursive Master Formula, all-primes p >= 5 modulo-p^2 congruence
+     witnesses at p in {13, 17, 19}, k = 15 (dim S_14 = 0), and sharp composite
+     counterexample at k = 21.
+  8. --selftest: 10 adversarial mathematical mutants, all required to fail.
 """
 
 from __future__ import annotations
@@ -570,6 +574,115 @@ def qm_fps_pow(a: List[QMod], exp: int) -> List[QMod]:
     return res
 
 
+def qm_fps_log(a: List[QMod]) -> List[QMod]:
+    """Formal logarithm log(a) in QMod[[w]] for a[0] = 1."""
+    require(a[0] == {(0, 0, 0): ONE}, "qm_fps_log requires constant term 1")
+    n = len(a) - 1
+    out: List[QMod] = [{} for _ in range(n + 1)]
+    for m in range(1, n + 1):
+        acc = qm_scale(Fraction(m, 1), a[m])
+        for j in range(1, m):
+            if out[j] and a[m - j]:
+                acc = qm_sub(acc, qm_scale(Fraction(j, 1), qm_mul(out[j], a[m - j])))
+        out[m] = qm_scale(Fraction(1, m), acc)
+    return out
+
+
+def qm_fps_exp(a: List[QMod]) -> List[QMod]:
+    """Formal exponential exp(a) in QMod[[w]] for a[0] = 0."""
+    require(not a[0], "qm_fps_exp requires zero constant term")
+    n = len(a) - 1
+    out: List[QMod] = [{} for _ in range(n + 1)]
+    out[0] = {(0, 0, 0): ONE}
+    for m in range(1, n + 1):
+        acc: QMod = {}
+        for j in range(1, m + 1):
+            if a[j] and out[m - j]:
+                acc = qm_add(acc, qm_scale(Fraction(j, 1), qm_mul(a[j], out[m - j])))
+        out[m] = qm_scale(Fraction(1, m), acc)
+    return out
+
+
+def bernoulli_numbers(max_n: int) -> List[Fraction]:
+    """Exact Bernoulli numbers B_0..B_{max_n} via sum_{j=0}^{m} C(m+1, j) B_j = 0."""
+    b: List[Fraction] = [ZERO] * (max_n + 1)
+    b[0] = ONE
+    for m in range(1, max_n + 1):
+        acc = ZERO
+        for j in range(m):
+            acc += Fraction(math.comb(m + 1, j), 1) * b[j]
+        b[m] = -acc / Fraction(m + 1, 1)
+    return b
+
+
+def eisenstein_qseries_wt(weight: int, nmax: int, bernoulli: List[Fraction]) -> List[Fraction]:
+    """Exact normalized Eisenstein q-series E_w(q) = 1 - (2w/B_w) sum sigma_{w-1}(n) q^n."""
+    require(weight >= 2 and weight % 2 == 0, f"Invalid Eisenstein weight {weight}")
+    pref = Fraction(-2 * weight, 1) / bernoulli[weight]
+    return [ONE] + [pref * Fraction(sigma_k(weight - 1, n), 1) for n in range(1, nmax + 1)]
+
+
+def monomials_of_weight(weight: int, allow_e2: bool = True) -> List[Mon]:
+    out: List[Mon] = []
+    max_a = weight // 2 if allow_e2 else 0
+    for a in range(max_a + 1):
+        rem_a = weight - 2 * a
+        for b in range(rem_a // 4 + 1):
+            rem_b = rem_a - 4 * b
+            if rem_b % 6 == 0:
+                out.append((a, b, rem_b // 6))
+    return out
+
+
+def solve_exact_linear_system(matrix: List[List[Fraction]], rhs: List[Fraction]) -> List[Fraction]:
+    """Exact Gauss-Jordan solver over Q requiring a unique solution."""
+    rows = len(matrix)
+    cols = len(matrix[0])
+    require(len(rhs) == rows, "Linear system row count mismatch")
+    aug = [list(matrix[r]) + [rhs[r]] for r in range(rows)]
+    piv_row = 0
+    for col in range(cols):
+        found = -1
+        for r in range(piv_row, rows):
+            if aug[r][col] != ZERO:
+                found = r
+                break
+        require(found != -1, f"Singular linear system at column {col}")
+        aug[piv_row], aug[found] = aug[found], aug[piv_row]
+        inv_piv = ONE / aug[piv_row][col]
+        for c in range(col, cols + 1):
+            aug[piv_row][c] *= inv_piv
+        for r in range(rows):
+            if r != piv_row and aug[r][col] != ZERO:
+                factor = aug[r][col]
+                for c in range(col, cols + 1):
+                    aug[r][c] -= factor * aug[piv_row][c]
+        piv_row += 1
+    for r in range(cols, rows):
+        require(aug[r][cols] == ZERO, f"Inconsistent overdetermined row {r}")
+    return [aug[c][cols] for c in range(cols)]
+
+
+def v_p_int(n: int, p: int) -> int:
+    require(n != 0, "v_p(0) is undefined")
+    m = abs(n)
+    v = 0
+    while m % p == 0:
+        m //= p
+        v += 1
+    return v
+
+
+def v_p_frac(q: Fraction, p: int) -> int:
+    require(q != ZERO, "v_p(0) is undefined")
+    return v_p_int(q.numerator, p) - v_p_int(q.denominator, p)
+
+
+def qm_min_vp(poly: QMod, p: int) -> int:
+    require(len(poly) > 0, "qm_min_vp called on zero polynomial")
+    return min(v_p_frac(v, p) for v in poly.values())
+
+
 def build_psi_table(kmax: int, jmax: int) -> Dict[int, List[QMod]]:
     """Build covariant ladder c_m, H(w) = sum c_m/(4^m (2m+1)!) w^m, and Psi_{k,j} = [w^j] H^{-k}."""
     e2_qm: QMod = {(1, 0, 0): ONE}
@@ -1043,8 +1156,278 @@ def verify_mystery_a_and_oeis() -> Dict[str, object]:
     }
 
 
+def verify_weierstrass_exp_and_padic_p2(
+    nmax: int = 16,
+    bernoulli_perturb_m: int | None = None,
+    p17_cusp_min_vp: int = 2,
+    k21_claim_p7_ge2: bool = False,
+) -> Dict[str, object]:
+    """Verify the Weierstrass-Eisenstein exponential identity, closed Master Formula,
+    all-primes p^2 congruence witnesses p in {13, 17, 19}, k = 15, and composite k = 21."""
+    max_m = 10
+    bernoulli = bernoulli_numbers(2 * max_m)
+    require(bernoulli[2] == Fraction(1, 6), "B_2 mismatch")
+    require(bernoulli[4] == Fraction(-1, 30), "B_4 mismatch")
+    require(bernoulli[6] == Fraction(1, 42), "B_6 mismatch")
+    require(bernoulli[12] == Fraction(-691, 2730), "B_12 mismatch")
+    require(bernoulli[16] == Fraction(-3617, 510), "B_16 mismatch")
+    require(bernoulli[18] == Fraction(43867, 798), "B_18 mismatch")
+    require(bernoulli[20] == Fraction(-174611, 330), "B_20 mismatch")
+
+    eis = eisenstein_series(nmax)
+    e2_qm: QMod = {(1, 0, 0): ONE}
+    e4_qm: QMod = {(0, 1, 0): ONE}
+    e6_qm: QMod = {(0, 0, 1): ONE}
+    delta_qm: QMod = {(0, 3, 0): Fraction(1, 1728), (0, 0, 2): Fraction(-1, 1728)}
+    require(
+        qm_eval_qseries(delta_qm, eis, nmax) == ramanujan_delta_product(nmax),
+        "Delta polynomial vs product q-series mismatch",
+    )
+
+    # 1. Covariant ladder c_0..c_10 cross-checked against independent Jacobi P(q)^{-3} oracle.
+    c_ladder: List[QMod] = [{(0, 0, 0): ONE}]
+    for m in range(max_m):
+        nxt = qm_add(qm_scale(Fraction(8, 1), qm_theta(c_ladder[-1])), qm_mul(e2_qm, c_ladder[-1]))
+        for (a, b, c) in nxt:
+            require(2 * a + 4 * b + 6 * c == 2 * (m + 1), f"c_{m + 1} weight mismatch")
+        c_ladder.append(nxt)
+
+    p_inv3 = jacobi_p_inv3_from_product(nmax)
+    p_cubed = fps_inv(p_inv3)
+    deriv_cur = list(p_inv3)
+    c_q_oracle: List[List[Fraction]] = []
+    for m in range(max_m + 1):
+        cm_q = fps_mul(p_cubed, deriv_cur)
+        c_q_oracle.append(cm_q)
+        require(
+            qm_eval_qseries(c_ladder[m], eis, nmax) == cm_q,
+            f"c_{m} symbolic vs Jacobi eta^3 q-series mismatch",
+        )
+        deriv_cur = fps_add(fps_scale(Fraction(8, 1), fps_theta(deriv_cur)), deriv_cur)
+
+    h_series: List[QMod] = [
+        qm_scale(Fraction(1, (4 ** m) * math.factorial(2 * m + 1)), c_ladder[m])
+        for m in range(max_m + 1)
+    ]
+
+    # 2. Express normalized Eisenstein series E_{2m} in Q[E_4, E_6]_{2m} and verify log H(w) = L(w).
+    eisenstein_qm: Dict[int, QMod] = {2: e2_qm}
+    eisenstein_q: Dict[int, List[Fraction]] = {2: eis["E2"]}
+    for m in range(2, max_m + 1):
+        w_m = 2 * m
+        ew_q = eisenstein_qseries_wt(w_m, nmax, bernoulli)
+        mw_mons = monomials_of_weight(w_m, allow_e2=False)
+        mw_qs = [qm_eval_qseries({mon: ONE}, eis, nmax) for mon in mw_mons]
+        mat = [[mw_qs[col][row] for col in range(len(mw_mons))] for row in range(nmax + 1)]
+        coords = solve_exact_linear_system(mat, ew_q)
+        ew_qm = qm_clean({mw_mons[i]: coords[i] for i in range(len(mw_mons))})
+        require(qm_eval_qseries(ew_qm, eis, nmax) == ew_q, f"E_{w_m} q-series verification failed")
+        eisenstein_qm[w_m] = ew_qm
+        eisenstein_q[w_m] = ew_q
+
+    log_h = qm_fps_log(h_series)
+    l_series: List[QMod] = [{}]
+    for m in range(1, max_m + 1):
+        w_m = 2 * m
+        bm = bernoulli[w_m]
+        if bernoulli_perturb_m == m:
+            bm = bm + Fraction(1, 1000)
+        lm = qm_scale(bm / Fraction(w_m * math.factorial(w_m), 1), eisenstein_qm[w_m])
+        require(log_h[m] == lm, f"Weierstrass log H(w) identity failed at m={m}")
+        l_series.append(lm)
+
+    exp_l = qm_fps_exp(l_series)
+    for m in range(max_m + 1):
+        require(exp_l[m] == h_series[m], f"exp(L(w)) != H(w) at w^{m}")
+
+    # 3. Closed non-recursive Master Formula check for k = 1..10, r in {-2, 0, 1, 3/2}.
+    h_inv = qm_fps_inv(h_series)
+    psi_table = {k: qm_fps_pow(h_inv, k) for k in range(1, 11)}
+    r_samples = [Fraction(-2, 1), ZERO, ONE, Fraction(3, 2)]
+    for k in range(1, 11):
+        for r in r_samples:
+            exponent: List[QMod] = [{} for _ in range(k)]
+            if k >= 2:
+                exponent[1] = {(0, 0, 0): beta_k(r, k)}
+            for m in range(1, (k - 1) // 2 + 1):
+                exponent[2 * m] = qm_scale(Fraction(-k, 1), l_series[m])
+            closed_col = qm_scale(Fraction(1, k), qm_fps_exp(exponent)[k - 1])
+            master_col = master_formula_qm(r, k, psi_table)
+            require(closed_col == master_col, f"Closed Master Formula mismatch at k={k}, r={r}")
+
+    # 4. Dual Kaneko-Zagier decompositions & exact p-adic witnesses for k in {13, 15, 17, 19, 21}.
+    cusp_qm: Dict[int, QMod] = {
+        12: delta_qm,
+        16: qm_mul(e4_qm, delta_qm),
+        18: qm_mul(e6_qm, delta_qm),
+        20: qm_mul(qm_mul(e4_qm, e4_qm), delta_qm),
+    }
+    witness_summary: Dict[str, Dict[str, object]] = {}
+    for k in (13, 15, 17, 19, 21):
+        n = (k - 1) // 2
+        w = k - 1
+        # Independent Psi_{k, n} via both H^{-k} binpow and exp(-k * L(w))
+        psi_binpow = qm_fps_pow(h_inv, k)[n]
+        psi_exp = qm_fps_exp([qm_scale(Fraction(-k, 1), lm) for lm in l_series[: n + 1]])[n]
+        require(psi_binpow == psi_exp, f"Psi_{{{k},{n}}} binpow vs exp(-k L) mismatch")
+        scaled = qm_scale(Fraction(1, k), psi_binpow)
+
+        # Cross-verify against direct Jacobi q-series oracle:
+        # [w^n] (sum c_m(q)/(4^m (2m+1)!) w^m)^{-k} via q-series polynomial power
+        h_q = [fps_scale(Fraction(1, (4 ** m) * math.factorial(2 * m + 1)), c_q_oracle[m]) for m in range(n + 1)]
+        h_q_inv = [fps_zero(nmax) for _ in range(n + 1)]
+        h_q_inv[0] = fps_one(nmax)
+        for m in range(1, n + 1):
+            acc_q = fps_zero(nmax)
+            for j in range(1, m + 1):
+                acc_q = fps_sub(acc_q, fps_mul(h_q[j], h_q_inv[m - j]))
+            h_q_inv[m] = acc_q
+        res_q = [fps_zero(nmax) for _ in range(n + 1)]
+        res_q[0] = fps_one(nmax)
+        base_q = [list(s) for s in h_q_inv]
+        ek = k
+        while ek > 0:
+            if ek & 1:
+                nxt_q = [fps_zero(nmax) for _ in range(n + 1)]
+                for i in range(n + 1):
+                    for j in range(n + 1 - i):
+                        nxt_q[i + j] = fps_add(nxt_q[i + j], fps_mul(res_q[i], base_q[j]))
+                res_q = nxt_q
+            ek >>= 1
+            if ek > 0:
+                sq_q = [fps_zero(nmax) for _ in range(n + 1)]
+                for i in range(n + 1):
+                    for j in range(n + 1 - i):
+                        sq_q[i + j] = fps_add(sq_q[i + j], fps_mul(base_q[i], base_q[j]))
+                base_q = sq_q
+        psi_q = qm_eval_qseries(psi_binpow, eis, nmax)
+        require(psi_q == res_q[n], f"Psi_{{{k},{n}}} symbolic vs Jacobi q-series oracle mismatch")
+        scaled_q = fps_scale(Fraction(1, k), psi_q)
+
+        # Modular basis M_w = [E_w] (+ [f_cusp] when dim S_w = 1)
+        mw_mons = monomials_of_weight(w, allow_e2=False)
+        has_cusp = w in cusp_qm
+        mod_basis: List[QMod] = [eisenstein_qm[w]]
+        if has_cusp:
+            fcusp_q = qm_eval_qseries(cusp_qm[w], eis, nmax)
+            require(fcusp_q[0] == ZERO and fcusp_q[1] == ONE, f"Normalized cusp check failed at w={w}")
+            mod_basis.append(cusp_qm[w])
+        else:
+            require(len(mw_mons) == 1, f"Expected dim M_{w} = 1 (dim S_{w} = 0)")
+        require(len(mod_basis) == len(mw_mons), f"Modular basis size mismatch at w={w}")
+
+        full_mons = monomials_of_weight(w, allow_e2=True)
+        mon_idx = {m: i for i, m in enumerate(full_mons)}
+        sub_mons = monomials_of_weight(w - 2, allow_e2=True)
+        require(len(mod_basis) + len(sub_mons) == len(full_mons), f"Direct sum dim mismatch at w={w}")
+
+        def qm_to_vec(poly: QMod) -> List[Fraction]:
+            vec = [ZERO] * len(full_mons)
+            for m, val in poly.items():
+                vec[mon_idx[m]] = val
+            return vec
+
+        target_vec = qm_to_vec(scaled)
+
+        # Decomposition (a): M_w (+) theta(M~_{w-2})
+        cols_a = list(mod_basis) + [qm_theta({m: ONE}) for m in sub_mons]
+        mat_a = [[qm_to_vec(cols_a[c])[r] for c in range(len(cols_a))] for r in range(len(full_mons))]
+        sol_a = solve_exact_linear_system(mat_a, target_vec)
+        a_e = sol_a[0]
+        a_d = sol_a[1] if has_cusp else None
+        p_poly = qm_clean({sub_mons[i]: sol_a[len(mod_basis) + i] for i in range(len(sub_mons))})
+
+        recon_a = qm_add(qm_scale(a_e, eisenstein_qm[w]), qm_theta(p_poly))
+        if has_cusp and a_d is not None:
+            recon_a = qm_add(recon_a, qm_scale(a_d, cusp_qm[w]))
+        require(recon_a == scaled, f"Decomp (a) symbolic mismatch at k={k}")
+        recon_a_q = fps_add(fps_scale(a_e, eisenstein_q[w]), fps_theta(qm_eval_qseries(p_poly, eis, nmax)))
+        if has_cusp and a_d is not None:
+            recon_a_q = fps_add(recon_a_q, fps_scale(a_d, qm_eval_qseries(cusp_qm[w], eis, nmax)))
+        require(recon_a_q == scaled_q, f"Decomp (a) q-series mismatch at k={k}")
+
+        # Exact closed form for a_E
+        expected_ae = Fraction((-1) ** n * math.comb(2 * n, n), k * (16 ** n))
+        require(a_e == expected_ae, f"a_E closed form mismatch at k={k}")
+
+        # Decomposition (b): M_w (+) E_2 M~_{w-2}
+        cols_b = list(mod_basis) + [qm_mul(e2_qm, {m: ONE}) for m in sub_mons]
+        mat_b = [[qm_to_vec(cols_b[c])[r] for c in range(len(cols_b))] for r in range(len(full_mons))]
+        sol_b = solve_exact_linear_system(mat_b, target_vec)
+        b_e = sol_b[0]
+        b_d = sol_b[1] if has_cusp else None
+        q_poly = qm_clean({sub_mons[i]: sol_b[len(mod_basis) + i] for i in range(len(sub_mons))})
+
+        recon_b = qm_add(qm_scale(b_e, eisenstein_qm[w]), qm_mul(e2_qm, q_poly))
+        if has_cusp and b_d is not None:
+            recon_b = qm_add(recon_b, qm_scale(b_d, cusp_qm[w]))
+        require(recon_b == scaled, f"Decomp (b) symbolic mismatch at k={k}")
+        recon_b_q = fps_add(fps_scale(b_e, eisenstein_q[w]), fps_mul(eis["E2"], qm_eval_qseries(q_poly, eis, nmax)))
+        if has_cusp and b_d is not None:
+            recon_b_q = fps_add(recon_b_q, fps_scale(b_d, qm_eval_qseries(cusp_qm[w], eis, nmax)))
+        require(recon_b_q == scaled_q, f"Decomp (b) q-series mismatch at k={k}")
+
+        # Exact p-adic checks per witness
+        if k in (13, 17, 19):
+            p = k
+            c_main = Fraction(-p, 1) * bernoulli[w] / Fraction(w * math.factorial(w), 1)
+            require(v_p_frac(c_main, p) == 0, f"v_p(c_main) != 0 at p={p}")
+            rem = qm_sub(psi_binpow, qm_scale(c_main, eisenstein_qm[w]))
+            require(qm_min_vp(rem, p) == 2, f"min v_p(Psi - c_main E_{{p-1}}) != 2 at p={p}")
+            require(a_d is not None and b_d is not None, f"Missing cusp coeff at p={p}")
+            require(v_p_frac(a_e, p) == -1 and v_p_frac(b_e, p) == -1, f"Eisenstein v_p != -1 at p={p}")
+            require(v_p_frac(a_d, p) == 1 and v_p_frac(b_d, p) == 1, f"Cusp v_p != +1 at p={p}")
+            require(v_p_frac(a_e * p, p) == 0 and v_p_frac(b_e * p, p) == 0, f"Unscaled Eis v_p != 0 at p={p}")
+            min_cusp = p17_cusp_min_vp if p == 17 else 2
+            require(v_p_frac(a_d * p, p) >= min_cusp and v_p_frac(b_d * p, p) >= min_cusp, f"Unscaled cusp v_p < {min_cusp} at p={p}")
+            require(v_p_frac(a_d * p, p) == 2 and v_p_frac(b_d * p, p) == 2, f"Unscaled cusp v_p != +2 at p={p}")
+            require(qm_min_vp(qm_scale(Fraction(p, 1), p_poly), p) == 2, f"min v_p(p P) != 2 at p={p}")
+            require(qm_min_vp(qm_scale(Fraction(p, 1), q_poly), p) == 2, f"min v_p(p Q) != 2 at p={p}")
+            witness_summary[str(p)] = {
+                "a_E": f"{a_e.numerator}/{a_e.denominator}",
+                "a_Delta": f"{a_d.numerator}/{a_d.denominator}",
+                "b_E": f"{b_e.numerator}/{b_e.denominator}",
+                "b_Delta": f"{b_d.numerator}/{b_d.denominator}",
+                "vp_scaled": [-1, 1, -1, 1],
+                "vp_unscaled": [0, 2, 0, 2],
+                "min_vp_pP": 2,
+                "min_vp_pQ": 2,
+            }
+        elif k == 15:
+            require(a_d is None and b_d is None, "Expected dim S_14 = 0 at k=15")
+            require(v_p_frac(a_e, 3) == 0 and v_p_frac(a_e, 5) == -1, "k=15 a_E valuations mismatch")
+            require(v_p_frac(b_e, 3) == -5 and v_p_frac(b_e, 5) == -2, "k=15 b_E valuations mismatch")
+            witness_summary["15"] = {
+                "dim_S_14": 0,
+                "a_E": f"{a_e.numerator}/{a_e.denominator}",
+                "b_E": f"{b_e.numerator}/{b_e.denominator}",
+            }
+        elif k == 21:
+            require(a_d is not None and b_d is not None, "Missing cusp coeff at k=21")
+            require(v_p_frac(a_d, 7) == 0 and v_p_frac(b_d, 7) == 0, "k=21 v_7(cusp) != 0")
+            require(v_p_frac(a_d * 21, 7) == 1 and v_p_frac(b_d * 21, 7) == 1, "k=21 v_7(21*cusp) != 1")
+            require(v_p_frac(a_d, 3) == -6 and v_p_frac(a_d, 5) == -2, "k=21 a_Delta v_3/v_5 mismatch")
+            require(v_p_frac(b_d, 3) == -4 and v_p_frac(b_d, 5) == -4, "k=21 b_Delta v_3/v_5 mismatch")
+            if k21_claim_p7_ge2:
+                require(v_p_frac(a_d * 21, 7) >= 2, "Mutant M10: false p^2 congruence at composite k=21 rejected")
+            witness_summary["21"] = {
+                "composite_counterexample": True,
+                "v7_cusp_scaled": [0, 0],
+                "v7_cusp_unscaled": [1, 1],
+                "v3_v5_aDelta": [-6, -2],
+                "v3_v5_bDelta": [-4, -4],
+            }
+
+    return {
+        "weierstrass_log_H_verified_up_to_m": max_m,
+        "closed_master_formula_k_range": [1, 10],
+        "q_order_verified": nmax,
+        "witnesses": witness_summary,
+    }
+
+
 def run_selftest() -> Dict[str, object]:
-    """Mutation selftest: 7 adversarial mutants MUST all be killed."""
+    """Mutation selftest: 10 adversarial mutants MUST all be killed."""
     mutants = [
         (
             "M1_quad_factor_2r",
@@ -1086,6 +1469,18 @@ def run_selftest() -> Dict[str, object]:
             "M7_master_inv_k_corrupt",
             lambda: verify_four_way_columns([1], 4, 6, inv_k_fn=lambda k: Fraction(1, k + 1)),
         ),
+        (
+            "M8_weierstrass_log_bernoulli_perturb",
+            lambda: verify_weierstrass_exp_and_padic_p2(nmax=12, bernoulli_perturb_m=6),
+        ),
+        (
+            "M9_p17_cusp_valuation_corrupt",
+            lambda: verify_weierstrass_exp_and_padic_p2(nmax=12, p17_cusp_min_vp=3),
+        ),
+        (
+            "M10_k21_composite_false_p2",
+            lambda: verify_weierstrass_exp_and_padic_p2(nmax=12, k21_claim_p7_ge2=True),
+        ),
     ]
     killed: List[str] = []
     for name, fn in mutants:
@@ -1108,6 +1503,7 @@ def run_all() -> Dict[str, object]:
         "theorem1_lagrange_burgers": verify_theorem1_lagrange_burgers(),
         "k13_ramanujan_delta": verify_k13_ramanujan_delta(24),
         "mystery_a_and_oeis": verify_mystery_a_and_oeis(),
+        "weierstrass_exp_and_padic_p2": verify_weierstrass_exp_and_padic_p2(16),
     }
 
 

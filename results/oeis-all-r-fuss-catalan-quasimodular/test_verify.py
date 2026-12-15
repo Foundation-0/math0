@@ -61,9 +61,17 @@ def test_cli_json_and_selftest() -> None:
     require(payload["status"] == "PASS", "CLI status != PASS")
     require(payload["four_way_columns"]["errors"] == 0, "Four-way errors != 0")
     require(payload["four_way_columns"]["four_way_exact_coeff_checks"] == 9 * 8 * 25, "Unexpected check count")
-    require(payload["selftest"]["mutants_killed"] == 7, "Expected 7 killed mutants")
+    require(payload["selftest"]["mutants_killed"] == 10, "Expected 10 killed mutants")
     require(payload["k13_ramanujan_delta"]["decomp1_delta_coeff"] == "-109967/150450048000", "Decomp 1 coeff mismatch")
     require(payload["k13_ramanujan_delta"]["decomp2_delta_coeff"] == "32539/40120012800", "Decomp 2 coeff mismatch")
+    wp = payload["weierstrass_exp_and_padic_p2"]
+    require(wp["weierstrass_log_H_verified_up_to_m"] == 10, "Weierstrass log H range mismatch")
+    for p_str in ("13", "17", "19"):
+        require(wp["witnesses"][p_str]["vp_scaled"] == [-1, 1, -1, 1], f"p={p_str} scaled vp mismatch")
+        require(wp["witnesses"][p_str]["vp_unscaled"] == [0, 2, 0, 2], f"p={p_str} unscaled vp mismatch")
+    require(wp["witnesses"]["15"]["dim_S_14"] == 0, "k=15 dim S_14 != 0")
+    require(wp["witnesses"]["21"]["v7_cusp_scaled"] == [0, 0], "k=21 v_7 counterexample mismatch")
+    require(wp["witnesses"]["21"]["v3_v5_aDelta"] == [-6, -2], "k=21 v_3/v_5 counterexample mismatch")
 
 
 def main() -> int:

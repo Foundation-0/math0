@@ -11,3 +11,4 @@ import AllRFussCatalan.FPS
 import AllRFussCatalan.LagrangeBurgers
 import AllRFussCatalan.QuasimodularRing
 import AllRFussCatalan.ColumnsK1ToK8
+import AllRFussCatalan.WeierstrassPadic

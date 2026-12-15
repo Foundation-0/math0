@@ -1,12 +1,12 @@
-# All-$r$ Fuss–Catalan Quasimodular Family: Lagrange–Burgers Flow, Exact Columns $k = 1..8$, and Sharp Ramanujan $\Delta$ Onset at $k = 13$
+# All-$r$ Fuss–Catalan Quasimodular Family: Lagrange–Burgers Flow, Weierstrass–Eisenstein Exponential Identity, and All-Primes $p^2$ Cusp-Form Congruence
 
 Paul D. Hanna's bivariate theta-series entries [OEIS A355350](https://oeis.org/A355350) ($r = 0$) and [OEIS A355360](https://oeis.org/A355360) ($r = 1$) sit inside a single one-parameter compositional flow over the quasimodular ring $\mathbb{Q}[E_2, E_4, E_6]$:
 $$A_r(x, y) = A_0\!\left(x,\, y\, A_r(x, y)^r\right), \qquad r \in \mathbb{Q}.$$
 Under the column normalisation $B_r(x, u) = A_r\!\left(x,\, u / (x P(x)^3)\right) = \sum_{k \ge 0} F_{r, k}(x)\, u^k$, where $P(x)^{-3} = \prod_{m \ge 1}(1 - x^m)^3 = \sum_{n \ge 0} (-1)^n (2n + 1)\, x^{n(n+1)/2}$ by Jacobi's cube identity, the family satisfies
 $$u\, P(x)^{-3}\, B_r(x, u)^r = \sum_{n \ge 0} (-1)^n x^{n(n+1)/2}\!\left(B_r(x, u)^n - B_r(x, u)^{-(n+1)}\right).$$
-Every column $F_{r, k}(x)$ for all $k \ge 1$ and all $r \in \mathbb{Q}$ belongs to the graded quasimodular ring $\widetilde{M}_{\le 2\lfloor(k-1)/2\rfloor}(\mathrm{SL}_2(\mathbb{Z})) = \mathbb{Q}[E_2, E_4, E_6]_{\le 2\lfloor(k-1)/2\rfloor}$ and is given in closed form by a single master formula in $\beta_k(r) = k r + \frac{k+2}{2}$.
+Every column $F_{r, k}(x)$ for all $k \ge 1$ and all $r \in \mathbb{Q}$ belongs to the graded quasimodular ring $\widetilde{M}_{\le 2\lfloor(k-1)/2\rfloor}(\mathrm{SL}_2(\mathbb{Z})) = \mathbb{Q}[E_2, E_4, E_6]_{\le 2\lfloor(k-1)/2\rfloor}$ and admits a non-recursive closed exponential master formula in $\beta_k(r) = k r + \frac{k+2}{2}$ and the normalised Eisenstein series $E_{2m}$.
 
-This package provides a self-contained, zero-`Mathlib` Lean `4.36.0` formalisation (`Init` only, `-DwarningAsError=true`, zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`, axioms strictly `[propext]`, kernel-checked with `leanchecker --fresh`) together with an independent zero-shared-code exact-$\mathbb{Q}$ Python verifier (`verify.py`, standard library only).
+This package provides a self-contained, zero-`Mathlib` Lean `4.36.0` formalisation (`Init` only, `-DwarningAsError=true`, zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`, axioms strictly `[]` or `[propext]`, kernel-checked with `leanchecker --fresh`) together with an independent zero-shared-code exact-$\mathbb{Q}$ Python verifier (`verify.py`, standard library only).
 
 ---
 
@@ -14,7 +14,7 @@ This package provides a self-contained, zero-`Mathlib` Lean `4.36.0` formalisati
 
 - **Paul D. Hanna** introduced the bivariate theta-series functional equations and conjectured the divisor-sum column formulas in [OEIS A355350](https://oeis.org/A355350) ($r = 0$) and [OEIS A355360](https://oeis.org/A355360) ($r = 1$).
 - **Lucas Daniel Flowers** ([`lflowers01/oeis-a355350@64042aef`](https://github.com/lflowers01/oeis-a355350/tree/64042aef)) gave the first machine-checked quasimodular proof of Columns 3–5 of OEIS A355350 ($r = 0$). Zero code is copied from that repository; all Lean modules and exact-$\mathbb{Q}$ verification scripts here are written independently from first principles.
-- **`Foundation-0/math0`** (`results/oeis-a355360/`) previously formalised Columns 1–2 of OEIS A355360 ($r = 1$). The present work unifies both entries into the full rational $r$-family, proves quasimodular closure for all $k \ge 1$ and all $r \in \mathbb{Q}$, gives exact symbolic formulas for Columns $k = 1..8$, resolves the root-collapse mechanism behind the perfect-square coefficient at $k = 5$, and establishes the sharp onset of Ramanujan's discriminant cusp form $\Delta$ at $k = 13$.
+- **`Foundation-0/math0`** (`results/oeis-a355360/`) previously formalised Columns 1–2 of OEIS A355360 ($r = 1$). The present work unifies both entries into the full rational $r$-family, proves quasimodular closure for all $k \ge 1$ and all $r \in \mathbb{Q}$, gives exact symbolic formulas for Columns $k = 1..8$, resolves the root-collapse mechanism behind the perfect-square coefficient at $k = 5$, establishes the sharp onset of Ramanujan's discriminant cusp form $\Delta$ at $k = 13$, proves the Weierstrass–Eisenstein exponential identity for $H(w)$ together with the closed non-recursive Master Formula, and proves an all-primes $p \ge 5$ modulo-$p^2$ cusp-form congruence with exact witnesses at $p \in \{13, 17, 19\}$ and a sharp composite counterexample at $k = 21$.
 
 ---
 
@@ -114,6 +114,44 @@ Both splittings are formally proved in Lean (`k13_ramanujan_delta_decomp1`, `k13
 
 ---
 
+### 7. Weierstrass–Eisenstein Exponential Identity and All-Primes $p^2$ Cusp-Form Congruence
+
+Both Ramanujan $\Delta$ numerators at $k = 13$ ($109967 = 11 \times 13 \times 769$ and $32539 = 13 \times 2503$) carry an unexpected factor of $13$. That divisibility is not a weight-12 coincidence; it is forced for every prime $p \ge 5$ by a closed exponential representation of the generating series $H(w)$.
+
+#### 7.1. Closed Exponential Identity and Non-Recursive Master Formula
+
+Because the covariant ladder $c_{m+1} = 8\theta c_m + E_2 c_m$ encodes the derivatives of the Weierstrass $\sigma$-function normalised by $z$, its generating series $H(w) = \sum_{m \ge 0} \frac{c_m}{4^m (2m + 1)!}\, w^m$ obeys the exact formal identity
+$$\ln H(w) = \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m, \qquad H(w) = \exp\!\left(\sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, w^m\right)$$
+in $\mathbb{Q}[E_2, E_4, E_6][[w]]$, where $B_{2m}$ are the Bernoulli numbers and $E_{2m}$ are the normalised Eisenstein series (proved formally in Lean as `hQM_eq_exp_weierstrassLog` and `logFPS_hQM_eq_weierstrassLog`, with `weierstrassLog_eq_bernoulli_eisenstein_1_to_10` matching the explicit Bernoulli–Eisenstein coefficients through weight $20$). Substituting $H(w)^{-k} = \exp(-k \ln H(w))$ into the Master Formula eliminates the covariant ladder altogether (`masterFormula_closed_exp_all_r`):
+$$F_{r, k} = \frac{1}{k}\,[\,t^{k-1}\,]\exp\!\left(\beta_k(r)\, t - k \sum_{m \ge 1} \frac{B_{2m}}{2m\,(2m)!}\, E_{2m}\, t^{2m}\right), \qquad \forall k \ge 1,\ \forall r \in \mathbb{Q}.$$
+
+#### 7.2. All-Primes $p \ge 5$ Modulo-$p^2$ Partition Congruence
+
+At an odd prime $k = p \ge 5$ and top weight $w = p - 1$ ($n = (p - 1)/2$), expanding $\Psi_{p, (p-1)/2} = [w^{(p-1)/2}] \exp(-p \sum_{m \ge 1} L_m w^m)$ over integer partitions $\lambda \vdash (p - 1)/2$ separates cleanly by partition length $\ell(\lambda)$:
+
+- **Length $\ell(\lambda) = 1$:** the single part $m = (p - 1)/2$ contributes $c_{\mathrm{main}}\, E_{p-1}$ with $c_{\mathrm{main}} = -\frac{p B_{p-1}}{(p-1)(p-1)!}$. Because $v_p(B_{p-1}) = -1$ by Clausen–von Staudt while $(p - 1)(p - 1)!$ is coprime to $p$, the explicit factor $-p$ cancels the denominator and leaves $c_{\mathrm{main}} \in \mathbb{Z}_{(p)}^\times$.
+- **Length $\ell(\lambda) \ge 2$:** every part satisfies $m_i < (p - 1)/2$, so $L_{m_i} \in \mathbb{Z}_{(p)}[E_2, E_4, E_6]$ (`weierstrassLog_isZLoc_below`), while the partition carries the prefactor $(-p)^{\ell(\lambda)} \in p^2 \mathbb{Z}_{(p)}$ and divides only by factorials strictly below $p$ (`partition_len_ge_two_p2_div`).
+
+Consequently, for **every** prime $p \ge 5$ (`all_primes_p2_congruence`),
+$$\Psi_{p, (p-1)/2} \equiv c_{\mathrm{main}}\, E_{p-1} \pmod{p^2\,\mathbb{Z}_{(p)}[E_2, E_4, E_6]}.$$
+Both canonical weight-$(p - 1)$ splittings preserve $\mathbb{Z}_{(p)}$-integrality (`kaneko_zagier_pk_splitting`): projecting modulo $E_2 \widetilde{M}_{p-3}$ sets $E_2 = 0$ directly, and eliminating $E_2$-layers modulo $\theta(\widetilde{M}_{p-3})$ divides only by the pivots $\frac{(p - 3) - a}{12}$ ($0 \le a \le (p - 3)/2$), all of which are $p$-adic units for $p \ge 5$. Hence, unconditionally for every prime $p \ge 5$ (`all_primes_cusp_eisenstein_p2_gap`), the top-weight slice decomposes as
+$$\Psi_{p, (p-1)/2} = \tilde{a}_E\, E_{p-1} + C_{\mathrm{cusp}} + \theta(P_{p-3}),$$
+where $\tilde{a}_E \in \mathbb{Z}_{(p)}^\times$ (exact closed form $a_E = \tilde{a}_E / p = \frac{(-1)^{(p-1)/2}\binom{p-1}{(p-1)/2}}{p \cdot 16^{(p-1)/2}}$), whereas **both** the holomorphic cusp form $C_{\mathrm{cusp}} \in S_{p-1}$ and the quasimodular remainder $P_{p-3} \in \widetilde{M}_{p-3}$ lie in $p^2 \mathbb{Z}_{(p)}[E_2, E_4, E_6]$. Dividing by $p$ for $\mathrm{wt}_{p-1}(F_{r, p}) = \frac{1}{p}\Psi_{p, (p-1)/2}$ shifts every valuation by $-1$, giving $v_p(a_E) = v_p(b_E) = -1$ and $v_p(\text{cusp}) \ge +1$ — an exact $+2$ $p$-adic gap between cusp and Eisenstein projections in both bases.
+
+#### 7.3. Exact Prime Witnesses ($p \in \{13, 17, 19\}$), Weight-14 Sanity Check ($k = 15$), and Sharp Composite Counterexample ($k = 21$)
+
+Normalising the unique weight-$w$ cusp eigenform as $\Delta$ ($w = 12$), $E_4 \Delta$ ($w = 16$), $E_6 \Delta$ ($w = 18$), and $E_4^2 \Delta$ ($w = 20$), the exact dual decompositions of $\mathrm{wt}_{k-1}(F_{r, k}) = \frac{1}{k}\Psi_{k, (k-1)/2}$ are proved formally in Lean (`AllRFussCatalan/WeierstrassPadic.lean`) and cross-verified in $q$-series through $q^{16}$ in `verify.py`:
+
+| $k$ | Weight $w$ | Status | Exact $a_E$, $a_\Delta$, $b_E$, $b_\Delta$ on $\frac{1}{k}\Psi_{k,(k-1)/2}$ | Exact $p$-adic Valuations |
+| :-: | :-: | :--- | :--- | :--- |
+| $13$ | $12$ | Prime ($\dim S_{12} = 1$) | $a_E = \frac{231}{54525952}$, $a_\Delta = -\frac{109967}{150450048000}$, $b_E = \frac{162443}{86082335539200}$, $b_\Delta = \frac{32539}{40120012800}$ | $v_{13}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{13}(13 P_{10}) = \min v_{13}(13 Q_{10}) = 2$ |
+| $15$ | $14$ | Composite ($\dim S_{14} = 0$) | $a_E = -\frac{143}{167772160}$, $b_E = -\frac{193}{2028876595200}$ (no cusp form: $M_{14} = \mathbb{Q} E_{14}$) | $v_3(a_E) = 0$, $v_5(a_E) = -1$, $v_3(b_E) = -5$, $v_5(b_E) = -2$ |
+| $17$ | $16$ | Prime ($\dim S_{16} = 1$) | $a_E = \frac{6435}{36507222016}$, $a_\Delta = -\frac{102267937}{3531627447828480}$, $b_E = \frac{62339749}{9077580934152192000}$, $b_\Delta = \frac{8815843}{2587272855552000}$ | $v_{17}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{17}(17 P_{14}) = \min v_{17}(17 Q_{14}) = 2$ |
+| $19$ | $18$ | Prime ($\dim S_{18} = 1$) | $a_E = -\frac{12155}{326417514496}$, $a_\Delta = \frac{140463325571}{24475200640450560000}$, $b_E = -\frac{6146823973}{15134596812465242112000}$, $b_\Delta = -\frac{2233632913}{33041520864608256000}$ | $v_{19}(a_E, a_\Delta, b_E, b_\Delta) = (-1, +1, -1, +1)$; on $\Psi$: $(0, +2, 0, +2)$; $\min v_{19}(19 P_{16}) = \min v_{19}(19 Q_{16}) = 2$ |
+| $21$ | $20$ | **Composite counterexample** ($21 = 3 \cdot 7$) | $a_E = \frac{46189}{5772436045824}$, $a_\Delta = -\frac{3910439609}{2349155194660454400}$, $b_E = \frac{14691407}{521054464077987840000}$, $b_\Delta = \frac{1163673887}{84830604251627520000}$ | Primality is sharp: $v_7(a_\Delta) = v_7(b_\Delta) = 0$ ($v_7(21 a_\Delta) = v_7(21 b_\Delta) = 1$), $v_3(a_\Delta) = -6$, $v_5(a_\Delta) = -2$, $v_3(b_\Delta) = -4$, $v_5(b_\Delta) = -4$ |
+
+---
+
 ## Prior-Art and Novelty Accounting
 
 | Component | Classification | Notes and Prior Art |
@@ -124,6 +162,7 @@ Both splittings are formally proved in Lean (`k13_ramanujan_delta_decomp1`, `k13
 | Machine-checked $r = 0$ Columns 3–5 (`A355350`) and $r = 1$ Columns 1–2 (`A355360`) | Prior Work | Lucas Daniel Flowers (`lflowers01/oeis-a355350@64042aef`); `Foundation-0/math0` `results/oeis-a355360/`. |
 | General gap-$g$ Lagrange–Burgers threshold hierarchy over arbitrary commutative $\mathbb{Q}$-algebras (formalised in Pure-`Init` Lean 4) | New Synthesis & Formalisation | Explicit zero-defect, linear, quadratic ($+gr e_g^2$), and gap-3 cubic thresholds proved uniformly from `Init` alone. |
 | Unified all-$r$ Master Formula for Hanna's family, all-$k$ quasimodular closure, explicit all-$r$ Columns $1..8$, $k = 6$ cube completion, $\beta_k$-monomial root-collapse theorem, and sharp $k = 13$ Ramanujan $\Delta$ onset | New Result & Formalisation | Unifies `A355350` and `A355360` into one rational parameter $r$; proves exact $k = 1..8$ symbolic formulas and sharp $k = 13$ $\Delta$-onset unconditionally. |
+| Weierstrass–Eisenstein exponential identity $\ln H(w) = \sum_{m \ge 1}\frac{B_{2m}}{2m(2m)!} E_{2m} w^m$, closed non-recursive Master Formula, all-primes $p \ge 5$ modulo-$p^2$ congruence $\Psi_{p,(p-1)/2} \equiv c_{\mathrm{main}} E_{p-1} \pmod{p^2}$, exact $+2$ cusp-vs-Eisenstein gap, prime witnesses $p \in \{13, 17, 19\}$, and sharp composite counterexample at $k = 21$ | New Result & Formalisation | Classical Weierstrass $\sigma$/$\wp$ expansions and Clausen–von Staudt are classical ingredients; their exact combination with Hanna's covariant ladder yields the closed exponential Master Formula and the unconditional modulo-$p^2$ cusp-form congruence across all primes $p \ge 5$, falsified sharply at composite $k = 21$. |
 
 ---
 
@@ -138,7 +177,8 @@ All modules compile under Lean `4.36.0` with zero external dependencies (`Init` 
 | `AllRFussCatalan/LagrangeBurgers.lean` | Theorem 1: general spectral-gap compositional flow $\mathcal{L}_r(\Phi)$ | `lagrangeFlow_fixed`, `lagrangeFlow_unique`, `lagrangeFlow_group`, `lagrangeFlow_burgers_pde`, `lagrangeFlow_coeff_burmann`, `lagrangeFlow_binomial_expansion`, `lagrangeFlow_gap_truncated`, `lagrangeFlow_zero_defect_window`, `lagrangeFlow_linear_window`, `lagrangeFlow_quadratic_onset`, `lagrangeFlow_gap3_k6`, `lagrangeFlow_gap3_k9`, `voiculescu_S_transform_shift` |
 | `AllRFussCatalan/QuasimodularRing.lean` | Theorem 2: canonical sparse $\mathbb{Q}[E_2, E_4, E_6]$, Ramanujan $\theta$, Jacobi exponent identity, covariant ladder, Master Formula | `jacobi_exponent_identity`, `covariant_ladder_from_diff_alg`, `QMod.theta_mul`, `masterFormula_eq_lagrangeFlow`, `masterFormula_weight_bound`, `masterFormula_weight_slice`, `masterFormula_even_vanish`, `masterFormula_odd_pure_top`, `masterFormula_6_eq_lagrangeBurgers_gap3`, `masterFormula_9_eq_lagrangeBurgers_gap3` |
 | `AllRFussCatalan/ColumnsK1ToK8.lean` | Exact all-$r$ Columns $k = 1..8$ (both bases), $k = 6$ cube completion, root dichotomy, $k = 13$ Ramanujan $\Delta$ onset, `A355350`/`A355360` specialisations | `sigma1_sq_closure`, `column1_all_r` .. `column8_divisor_all_r`, `quadFeedback6_divisor`, `linPart6_divisor`, `k6_burgers_cube_completion`, `k5_sigma1_coeff_perfect_square`, `k6_sigma1_coeff_exact_cube`, `fussCatalan_distinct_roots`, `isHomog_P10_k13`, `isHomog_Q10_k13`, `k13_ramanujan_delta_decomp1`, `k13_ramanujan_delta_decomp2`, `a355350_columns_1_to_6`, `a355360_columns_1_to_6` |
-| `VerifyAxioms.lean` | `#print axioms` audit for all 55 exported theorems | Recorded verbatim in `axiom_audit.log` (`[propext]` only) |
+| `AllRFussCatalan/WeierstrassPadic.lean` | Theorem 3: Weierstrass–Eisenstein exponential identity, closed non-recursive Master Formula, all-primes $p \ge 5$ modulo-$p^2$ partition congruence & Kaneko–Zagier $\mathbb{Z}_{(p)}$-splitting, exact witnesses $p \in \{13, 17, 19\}$, $k = 15$ ($\dim S_{14} = 0$), sharp composite counterexample $k = 21$ | `hQM_eq_exp_weierstrassLog`, `logFPS_hQM_eq_weierstrassLog`, `psiCoeff_eq_exp_weierstrassLog`, `masterFormula_closed_exp_all_r`, `bernoulliFull_recurrence_2_to_21`, `weierstrassLog_eq_bernoulli_eisenstein_1_to_10`, `weierstrassLog_isZLoc_below`, `partition_len_ge_two_p2_div`, `all_primes_p2_congruence`, `kaneko_zagier_pk_splitting`, `all_primes_cusp_eisenstein_p2_gap`, `cusp_space_wt14_trivial`, `witness_{13,17,19}_padic_valuations`, `composite_k21_counterexample` |
+| `VerifyAxioms.lean` | `#print axioms` audit for all 107 exported theorems | Recorded verbatim in `axiom_audit.log` (`[]` or `[propext]` only) |
 
 ---
 
@@ -153,7 +193,7 @@ lake build
 lake env lean VerifyAxioms.lean | diff -u axiom_audit.log -
 lake env leanchecker --fresh AllRFussCatalan
 
-# 3. Run independent exact-Q Python oracle (3-mode parity + 7-mutant selftest + tests)
+# 3. Run independent exact-Q Python oracle (3-mode parity + 10-mutant selftest + tests)
 python3 -I -B verify.py --json --selftest
 python3 -I -O -B verify.py --json --selftest
 python3 -I -B -W error verify.py --json --selftest
