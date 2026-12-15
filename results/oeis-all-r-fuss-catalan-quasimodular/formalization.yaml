@@ -24,6 +24,7 @@ project:
     for Σ₁², the exact spectral gap g = 3 of the quasimodular seed (E₃ = Σ₁ ≠ 0) linking it to
     the threshold law, the universal Σ₁-coefficient β_k(r)^(k-3)/(k-3)! across every column
     k ≥ 3, and the root-collapse dichotomy contrasting that single root of multiplicity k - 3
+    for k ≥ 4 (at k = 3 the coefficient β_3(r)^0/0! = 1 is a nonzero constant with no root)
     against the exact characterisation (↔) of all k - 1 simple rational roots r = s/k - 1 of the
     Fuss-Catalan polynomial; and (4) the sharp k = 13 Ramanujan Δ cusp-form onset in weight 12:
     columns k ≤ 12 have weight ≤ 10, the weight-12 slice of column 13 is the r-independent
@@ -152,10 +153,12 @@ status:
     modules, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound
     only; the five internal computational modules RatQ through ColumnsK1ToK8 imported by
     Solution, together with the companion WeierstrassPadic module exported by AllRFussCatalan,
-    depend at most on propext). Every theorem holds inside the formal graded Ramanujan
-    differential algebra QPoly = ℚ[[E₂, E₄, E₆]] or over arbitrary commutative ℚ-algebras
-    (CommQAlgOps + IsCommQAlg); every element occurring in a statement has bounded weight, so
-    each theorem is an identity in the polynomial ring ℚ[E₂, E₄, E₆]. What is NOT formalised
+    depend at most on propext). The Ramanujan derivation laws (the differential system for
+    (E₂, E₄, E₆) and the covariant ladder) hold on the completed algebra
+    QPoly = ℚ[[E₂, E₄, E₆]], including formal series with unbounded weight support, and the
+    threshold law holds over arbitrary commutative ℚ-algebras (CommQAlgOps + IsCommQAlg). The
+    Master Formula columns and all polynomial identities have bounded weight: every element
+    occurring in those statements lies in the polynomial ring ℚ[E₂, E₄, E₆]. What is NOT formalised
     here: the analytic/formal q-series evaluation homomorphism mapping E_{2k} to Eisenstein
     q-series in ℚ⟦q⟧, Jacobi's 1829 cube identity linking ∑ (-1)^m q^(m(m+1)/2) to (q; q)_∞³,
     and bivariate power-series extraction of T_r(n, k) from Hanna's defining equation. Instead,
@@ -303,14 +306,19 @@ status:
 
 automation:
   methods:
-    - method: "agent"
+    - method: "ai-assisted"
       tool_setup: >-
-        Automated mathematical derivation, Lean 4.36.0 pure-Init formalisation, pre-submission
-        audit, and kernel/axiom verification conducted under the direction of the human author.
+        AI models assisted under the direction of the human author: Gemini (argument
+        development and derivation sketches), Codex/GPT (Lean 4 proof drafting and repair),
+        Mistral/Vibe (repository orchestration, prose editing, and verification plumbing),
+        and Qwen (auxiliary proof attempts and exact-arithmetic cross-checks), applied to
+        mathematical derivation, Lean 4.36.0 pure-Init formalisation, pre-submission
+        audit, and kernel/axiom verification.
   notes: >-
-    Automated tools assisted with symbolic derivation, formal Lean 4 proof construction,
-    sharpness strengthening, and pre-submission verification. Ahraz Arifuddin directed the
-    research, verified all theorem statements and scope boundaries, and assumes sole human
+    Gemini, Codex/GPT, Mistral/Vibe, and Qwen assisted with symbolic derivation, formal
+    Lean 4 proof construction, sharpness strengthening, and pre-submission verification.
+    The human author Ahraz Arifuddin directed the research, developed the arguments, selected
+    and verified all theorem statements and scope boundaries, and assumes sole human
     authorship and maintenance responsibility.
 
 fidelity:
