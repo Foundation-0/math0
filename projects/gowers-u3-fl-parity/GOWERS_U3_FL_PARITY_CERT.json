@@ -1,0 +1,872 @@
+{
+  "all_checks_passed": true,
+  "bent": [
+    {
+      "dimension": 2,
+      "factor": 64,
+      "u2_fourth": "1/4",
+      "u3_eighth": "1",
+      "walsh_eighth": "1/64",
+      "walsh_magnitude": 2
+    },
+    {
+      "dimension": 4,
+      "factor": 4096,
+      "u2_fourth": "1/16",
+      "u3_eighth": "1",
+      "walsh_eighth": "1/4096",
+      "walsh_magnitude": 4
+    },
+    {
+      "dimension": 6,
+      "factor": 262144,
+      "u2_fourth": "1/64",
+      "u3_eighth": "1",
+      "walsh_eighth": "1/262144",
+      "walsh_magnitude": 8
+    }
+  ],
+  "hadamard_orders": [
+    2,
+    4,
+    8
+  ],
+  "parity_examples": [
+    {
+      "determinant": -2,
+      "odd_sum": 1,
+      "permanent": 0
+    },
+    {
+      "determinant": 0,
+      "odd_sum": 1,
+      "permanent": 2
+    },
+    {
+      "determinant": 4,
+      "odd_sum": 6,
+      "permanent": 16
+    }
+  ],
+  "pencils": [
+    {
+      "determinant": -19,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -38
+      ],
+      "matrix": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          -3
+        ]
+      ],
+      "odd_sum": 16,
+      "permanent": 13,
+      "traces": [
+        -2,
+        42
+      ]
+    },
+    {
+      "determinant": -18,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -36
+      ],
+      "matrix": [
+        [
+          1,
+          3
+        ],
+        [
+          5,
+          -3
+        ]
+      ],
+      "odd_sum": 15,
+      "permanent": 12,
+      "traces": [
+        -2,
+        40
+      ]
+    },
+    {
+      "determinant": 7,
+      "factorial_coefficients": [
+        1,
+        -2,
+        14
+      ],
+      "matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          -5,
+          -3
+        ]
+      ],
+      "odd_sum": -10,
+      "permanent": -13,
+      "traces": [
+        -2,
+        -10
+      ]
+    },
+    {
+      "determinant": 1,
+      "factorial_coefficients": [
+        1,
+        -2,
+        2
+      ],
+      "matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          -4,
+          -3
+        ]
+      ],
+      "odd_sum": -4,
+      "permanent": -7,
+      "traces": [
+        -2,
+        2
+      ]
+    },
+    {
+      "determinant": -3,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -6
+      ],
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "odd_sum": 0,
+      "permanent": -3,
+      "traces": [
+        -2,
+        10
+      ]
+    },
+    {
+      "determinant": -5,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -10
+      ],
+      "matrix": [
+        [
+          1,
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "odd_sum": 2,
+      "permanent": -1,
+      "traces": [
+        -2,
+        14
+      ]
+    },
+    {
+      "determinant": -5,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -10
+      ],
+      "matrix": [
+        [
+          1,
+          -2
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      "odd_sum": 2,
+      "permanent": -1,
+      "traces": [
+        -2,
+        14
+      ]
+    },
+    {
+      "determinant": -3,
+      "factorial_coefficients": [
+        1,
+        -2,
+        -6
+      ],
+      "matrix": [
+        [
+          1,
+          -3
+        ],
+        [
+          0,
+          -3
+        ]
+      ],
+      "odd_sum": 0,
+      "permanent": -3,
+      "traces": [
+        -2,
+        10
+      ]
+    },
+    {
+      "determinant": 22,
+      "factorial_coefficients": [
+        1,
+        -5,
+        -48,
+        132
+      ],
+      "matrix": [
+        [
+          1,
+          4,
+          -2
+        ],
+        [
+          4,
+          -3,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ]
+      ],
+      "odd_sum": -69,
+      "permanent": -116,
+      "traces": [
+        -5,
+        73,
+        -419
+      ]
+    },
+    {
+      "determinant": 22,
+      "factorial_coefficients": [
+        1,
+        -5,
+        -48,
+        132
+      ],
+      "matrix": [
+        [
+          1,
+          3,
+          -4
+        ],
+        [
+          5,
+          -3,
+          2
+        ],
+        [
+          -2,
+          2,
+          -3
+        ]
+      ],
+      "odd_sum": -65,
+      "permanent": -108,
+      "traces": [
+        -5,
+        73,
+        -419
+      ]
+    },
+    {
+      "determinant": -99,
+      "factorial_coefficients": [
+        1,
+        -5,
+        20,
+        -594
+      ],
+      "matrix": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          -5,
+          -3,
+          1
+        ],
+        [
+          0,
+          3,
+          -3
+        ]
+      ],
+      "odd_sum": 33,
+      "permanent": -33,
+      "traces": [
+        -5,
+        5,
+        -272
+      ]
+    },
+    {
+      "determinant": -33,
+      "factorial_coefficients": [
+        1,
+        -5,
+        2,
+        -198
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          -4,
+          -3,
+          0
+        ],
+        [
+          2,
+          4,
+          -3
+        ]
+      ],
+      "odd_sum": -6,
+      "permanent": -45,
+      "traces": [
+        -5,
+        23,
+        -209
+      ]
+    },
+    {
+      "determinant": 11,
+      "factorial_coefficients": [
+        1,
+        -5,
+        8,
+        66
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          -3,
+          -3,
+          -1
+        ],
+        [
+          4,
+          5,
+          -3
+        ]
+      ],
+      "odd_sum": -17,
+      "permanent": -23,
+      "traces": [
+        -5,
+        17,
+        -32
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -5,
+        -28,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -3,
+          -2
+        ],
+        [
+          -5,
+          -5,
+          -3
+        ]
+      ],
+      "odd_sum": -11,
+      "permanent": -22,
+      "traces": [
+        -5,
+        53,
+        -335
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -5,
+        -40,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          -3,
+          -3
+        ],
+        [
+          -3,
+          -4,
+          -3
+        ]
+      ],
+      "odd_sum": -21,
+      "permanent": -42,
+      "traces": [
+        -5,
+        65,
+        -425
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -5,
+        -28,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -3,
+          -5
+        ],
+        [
+          0,
+          -3,
+          -4
+        ],
+        [
+          -1,
+          -3,
+          -3
+        ]
+      ],
+      "odd_sum": -3,
+      "permanent": -6,
+      "traces": [
+        -5,
+        53,
+        -335
+      ]
+    },
+    {
+      "determinant": -363,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -28,
+        -462,
+        -8712
+      ],
+      "matrix": [
+        [
+          1,
+          4,
+          -2,
+          5
+        ],
+        [
+          4,
+          -3,
+          3,
+          0
+        ],
+        [
+          -4,
+          1,
+          -3,
+          -5
+        ],
+        [
+          -1,
+          5,
+          2,
+          1
+        ]
+      ],
+      "odd_sum": -84,
+      "permanent": -531,
+      "traces": [
+        -4,
+        44,
+        -463,
+        4228
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -112,
+        -528,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          3,
+          -4,
+          2
+        ],
+        [
+          5,
+          -3,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -3,
+          5
+        ],
+        [
+          2,
+          -4,
+          3,
+          1
+        ]
+      ],
+      "odd_sum": 522,
+      "permanent": 1044,
+      "traces": [
+        -4,
+        128,
+        -1000,
+        11520
+      ]
+    },
+    {
+      "determinant": -363,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -28,
+        -462,
+        -8712
+      ],
+      "matrix": [
+        [
+          1,
+          2,
+          5,
+          -1
+        ],
+        [
+          -5,
+          -3,
+          1,
+          -4
+        ],
+        [
+          0,
+          3,
+          -3,
+          4
+        ],
+        [
+          5,
+          -2,
+          4,
+          1
+        ]
+      ],
+      "odd_sum": -84,
+      "permanent": -531,
+      "traces": [
+        -4,
+        44,
+        -463,
+        4228
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -62,
+        528,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          3,
+          -4
+        ],
+        [
+          -4,
+          -3,
+          0,
+          5
+        ],
+        [
+          2,
+          4,
+          -3,
+          3
+        ],
+        [
+          -3,
+          0,
+          5,
+          1
+        ]
+      ],
+      "odd_sum": 247,
+      "permanent": 494,
+      "traces": [
+        -4,
+        78,
+        -172,
+        2754
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        6,
+        -1056,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          -3,
+          -3,
+          -1,
+          3
+        ],
+        [
+          4,
+          5,
+          -3,
+          2
+        ],
+        [
+          0,
+          2,
+          -5,
+          1
+        ]
+      ],
+      "odd_sum": 251,
+      "permanent": 502,
+      "traces": [
+        -4,
+        10,
+        -556,
+        2898
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -44,
+        132,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        [
+          -2,
+          -3,
+          -2,
+          1
+        ],
+        [
+          -5,
+          -5,
+          -3,
+          1
+        ],
+        [
+          3,
+          4,
+          -4,
+          1
+        ]
+      ],
+      "odd_sum": 25,
+      "permanent": 50,
+      "traces": [
+        -4,
+        60,
+        -262,
+        2280
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -80,
+        0,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -2,
+          -3,
+          -2
+        ],
+        [
+          -1,
+          -3,
+          -3,
+          -1
+        ],
+        [
+          -3,
+          -4,
+          -3,
+          0
+        ],
+        [
+          -5,
+          -5,
+          -3,
+          1
+        ]
+      ],
+      "odd_sum": 246,
+      "permanent": 492,
+      "traces": [
+        -4,
+        96,
+        -544,
+        6016
+      ]
+    },
+    {
+      "determinant": 0,
+      "factorial_coefficients": [
+        1,
+        -4,
+        -80,
+        0,
+        0
+      ],
+      "matrix": [
+        [
+          1,
+          -3,
+          -5,
+          -5
+        ],
+        [
+          0,
+          -3,
+          -4,
+          -3
+        ],
+        [
+          -1,
+          -3,
+          -3,
+          -1
+        ],
+        [
+          -2,
+          -3,
+          -2,
+          1
+        ]
+      ],
+      "odd_sum": 246,
+      "permanent": 492,
+      "traces": [
+        -4,
+        96,
+        -544,
+        6016
+      ]
+    }
+  ],
+  "rejected_mutations": [
+    "extra_derivative_factor",
+    "extra_domain_factor",
+    "lift_parity_mod_four",
+    "lift_parity_to_integers",
+    "omit_factor_two",
+    "replace_cube_by_spectrum",
+    "replace_square_by_cube",
+    "reversed_first_sign",
+    "subtract_every_coefficient"
+  ]
+}
