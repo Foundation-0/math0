@@ -1,0 +1,6 @@
+name = "legendre_carry_walls"
+version = "0.1.0"
+defaultTargets = ["LegendreCarryWalls"]
+
+[[lean_lib]]
+name = "LegendreCarryWalls"
