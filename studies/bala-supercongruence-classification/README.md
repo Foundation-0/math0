@@ -256,7 +256,7 @@ sharpExponent:    delta 1 5 2 (-4) = 125 * 18
 wall:             delta 1 5 3 (-4) mod 125 = 85
 ```
 
-Every theorem declaration in `axioms.log` has a literal `[]` axiom list; there are no added axioms, no `sorry`, and no external Lean dependency.
+Every theorem declaration in `axioms.txt` has a literal `[]` axiom list; there are no added axioms, no `sorry`, and no external Lean dependency.
 
 ## Reproduction
 
