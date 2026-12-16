@@ -119,12 +119,13 @@
         ${rv.held ? `<li class="hold"><span>◇</span><div>${esc(rv.held)}</div></li>` : ""}
         <li class="src"><span> </span><div>both quoted from <a href="${esc(rv.url)}" target="_blank" rel="noopener">${esc(rv.by)}'s ${esc(VERDICT[rv.verdict] || "")} review of ${esc(rv.date)}</a>${rv.at_head ? ", at the current head" : ", written before the latest commits"}${rv.state === "changes" && rv.verdict !== "changes" ? ". Other reviewers' change requests are open: see the names above" : ""}</div></li></ul>` : "";
     const pol = p.polish || {};
-    const why = problems.length ? `a standing review reports an open problem (${esc(problems.join(", "))})`
+    const why = problems.length ? `a review or comment reports an open problem (${esc(problems.join(", "))})`
       : !(p.checks && p.checks.math) ? "Math checked is not ticked" : p.kind !== "math" ? "only math PRs can show it" : "";
     const polish = p.status === "final fixes"
-      ? `<div class="polish ok"><code>held:polish</code> applied ${esc(pol.at)}: the public page shows "checked · held for final fixes and polish".</div>`
+      ? `<div class="polish ok"><code>held:polish</code> applied ${esc(pol.at)}${pol.by ? " by " + esc(pol.by) : ""}: the public page shows "checked · held for final fixes and polish".</div>`
       : pol.fresh && why ? `<div class="polish warn"><code>held:polish</code> is set, but the public page shows "in review": ${why}.</div>`
-      : pol.label && !pol.fresh ? `<div class="polish warn"><code>held:polish</code> was applied ${pol.at ? esc(pol.at) + ", " : ""}before the latest change request, so it no longer counts. Remove it and add it again if only polish is left.</div>`
+      : pol.by_author ? `<div class="polish warn"><code>held:polish</code> was applied by the PR's author, so it does not count. Someone else should apply it if only polish is left.</div>`
+      : pol.label && !pol.fresh ? `<div class="polish warn"><code>held:polish</code> was applied ${pol.at ? esc(pol.at) + ", " : ""}before the latest change request (or in the same second), so it no longer counts. Remove it and add it again if only polish is left.</div>`
       : pol.suggest ? `<div class="polish hint">The change requests read as polish only. If a maintainer agrees, adding the <code>held:polish</code> label shows "checked · held for final fixes and polish" on the public page.</div>`
       : "";
     const paths = (p.adds || []).map((a) => "+ " + a).concat((p.changes || []).map((x) => "Δ " + x), (p.other || []).map((o) => "+ " + o));

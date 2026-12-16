@@ -21,8 +21,13 @@ def rv(login, state, t, commit=HEAD, body="Checked. The arithmetic checks out.")
             "commit_id": commit, "body": body, "html_url": f"https://example.invalid/{login}/{t}"}
 
 
-def status(reviews):
-    return B.review_status(reviews, HEAD, "https://example.invalid/pr")
+def status(reviews, comments=(), author="author"):
+    return B.review_status(reviews, HEAD, "https://example.invalid/pr", author, list(comments))
+
+
+def comment(login, t, body):
+    """A conversation comment, shaped the way PROverlay.load passes it."""
+    return {"user": {"login": login, "type": "User"}, "submitted_at": t, "body": body, "state": "COMMENTED"}
 
 
 class Verdicts(unittest.TestCase):
@@ -54,6 +59,11 @@ class Verdicts(unittest.TestCase):
         s = status([rv("a", "APPROVED", "1"), rv("a", "DISMISSED", "2")])
         self.assertEqual((s["state"], s["reviewers"]), ("none", 0))
 
+    def test_authors_own_review_is_left_out(self):
+        s = status([rv("author", "COMMENTED", "1", HEAD, "Verdict: changes requested. The arithmetic checks out.")])
+        self.assertEqual(s["reviewers"], 0)
+        self.assertFalse(B.confirmed_checks(s["_live"], s["_findings"])["math"])
+
     def test_bots_are_left_out(self):
         bot = rv("x[bot]", "APPROVED", "1")
         bot["user"]["type"] = "Bot"
@@ -82,12 +92,12 @@ class Quotes(unittest.TestCase):
         self.assertIn("proof gap", s["blockers"])
 
 
-def pr_with(reviews, labels=(B.POLISH_LABEL,), labeled_at="9"):
-    """A math PR as the build sees it, run through the same steps as PROverlay.load."""
-    s = status(reviews)
-    checks = B.confirmed_checks(s["_live"])
-    m = {"draft": False, "kind": "math", "checks": checks, "review": s, "labels": list(labels)}
-    m["polish"] = B.polish_label(m["labels"], labeled_at, s, checks)
+def pr_with(reviews, labels=(B.POLISH_LABEL,), labeled_at="9", comments=(), labeled_by="maintainer"):
+    """A math PR by "author" as the build sees it, run through the same steps as PROverlay.load."""
+    s = status(reviews, comments)
+    checks = B.confirmed_checks(s["_live"], s["_findings"])
+    m = {"draft": False, "kind": "math", "checks": checks, "review": s, "labels": list(labels), "author": "author"}
+    m["polish"] = B.polish_label(m["labels"], labeled_at, s, checks, labeled_by, m["author"])
     return m
 
 
@@ -154,6 +164,7 @@ NOT_FIXED_SENTENCES = [
 
 # Polish only (with the CI request beside them), or no problem at all: these must not block
 POLISH_SENTENCES = [
+    "The Lean file is not built in CI.", "The Lean files aren't compiled by any workflow.",
     "The arithmetic checks out.", "The earlier gap in the proof is fixed.",
     "The invalid step flagged last round is now fixed.",
     "The 999 sentinel is fixed and the verifier now raises on zero.",
@@ -275,10 +286,76 @@ class PolishLabel(unittest.TestCase):
         m = pr_with(self.REQ + [rv("c", "COMMENTED", "6", HEAD, "The verifier always passes.")])
         self.assertEqual(B.public_status(m), "in review")
 
+    def test_label_in_the_same_second_as_the_change_request_does_not_stand(self):
+        m = pr_with(self.REQ, labeled_at="5")
+        self.assertFalse(m["polish"]["fresh"])
+        self.assertEqual(B.public_status(m), "in review")
+
+    def test_label_applied_by_the_author_does_not_stand(self):
+        m = pr_with(self.REQ, labeled_at="6", labeled_by="author")
+        self.assertTrue(m["polish"]["by_author"])
+        self.assertFalse(m["polish"]["fresh"])
+        self.assertEqual(B.public_status(m), "in review")
+
     def test_label_needs_the_math_box(self):
         m = pr_with([rv("a", "CHANGES_REQUESTED", "5", HEAD, "Please reword the README." + CI)])
         self.assertFalse(m["checks"]["math"])
         self.assertEqual(B.public_status(m), "in review")
+
+
+class LaterFindings(unittest.TestCase):
+    """A problem reported after the change request, in any shape, still vetoes "final fixes", even
+    though a later comment never changes anyone's verdict."""
+
+    REQ = rv("a", "CHANGES_REQUESTED", "5", HEAD, "The arithmetic checks out." + CI)
+    GAP = "Step 3 of the proof is invalid."
+
+    def test_baseline_reads_final_fixes(self):
+        self.assertEqual(B.public_status(pr_with([self.REQ], labeled_at="6")), "final fixes")
+
+    def test_comment_review_by_the_change_requester_after_the_label(self):
+        m = pr_with([self.REQ, rv("a", "COMMENTED", "7", HEAD, self.GAP)], labeled_at="6")
+        self.assertEqual(m["review"]["changes"], 1)  # the verdict is unchanged
+        self.assertEqual(B.public_status(m), "in review")
+        self.assertFalse(m["checks"]["math"])
+
+    def test_standalone_inline_comment_after_the_label(self):
+        wrapper = rv("a", "COMMENTED", "7", HEAD, "")
+        wrapper["_inline"] = [self.GAP]
+        m = pr_with([self.REQ, wrapper], labeled_at="6")
+        self.assertEqual(m["review"]["reviewers"], 1)  # the empty wrapper is still no verdict
+        self.assertEqual(B.public_status(m), "in review")
+
+    def test_inline_comment_by_someone_without_a_review(self):
+        wrapper = rv("z", "COMMENTED", "7", HEAD, "")
+        wrapper["_inline"] = [self.GAP]
+        self.assertEqual(B.public_status(pr_with([self.REQ, wrapper], labeled_at="6")), "in review")
+
+    def test_conversation_comment_after_the_label(self):
+        m = pr_with([self.REQ], labeled_at="6", comments=[comment("a", "7", self.GAP)])
+        self.assertEqual(B.public_status(m), "in review")
+
+    def test_authors_reply_quoting_the_problem_does_not_veto(self):
+        reply = rv("author", "COMMENTED", "7", HEAD, "")
+        reply["_inline"] = ["Fixed: the reviewer said step 3 of the proof is invalid; it now cites Lemma 2."]
+        m = pr_with([self.REQ, reply], labeled_at="6", comments=[comment("author", "8", self.GAP)])
+        self.assertEqual(m["review"]["reviewers"], 1)
+        self.assertEqual(B.public_status(m), "final fixes")
+
+    def test_problem_superseded_by_the_reviewers_later_verdict_does_not_veto(self):
+        old = rv("a", "CHANGES_REQUESTED", "2", OLD, self.GAP)
+        self.assertEqual(B.public_status(pr_with([old, self.REQ], labeled_at="6")), "final fixes")
+
+    def test_old_comment_from_before_the_change_request_does_not_veto(self):
+        m = pr_with([self.REQ], labeled_at="6", comments=[comment("z", "3", self.GAP)])
+        self.assertEqual(B.public_status(m), "final fixes")
+
+
+class Links(unittest.TestCase):
+    def test_folder_link_uses_the_head_commit_not_the_branch(self):
+        ov = B.NoOverlay()
+        meta = {"head_repo": "o/r", "head_ref": "studies/x", "sha": "abc123"}
+        self.assertEqual(ov.url("studies/x", [meta]), "https://github.com/o/r/tree/abc123/studies/x")
 
 
 class Boxes(unittest.TestCase):

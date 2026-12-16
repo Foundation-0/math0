@@ -398,8 +398,8 @@ CARVES_OUT = re.compile(
 CI_GAP = re.compile(
     r"\b(?:ci|workflows?|(?:queued |path-scoped |ci )?jobs?|github actions|the pipeline)\s+(?:[\w-]+\s+){0,3}?"
     r"(?:runs?|running|executes?|invokes?|calls?)\b|"
-    r"\b(?:not|never) (?:be |been )?(?:run|executed) (?:in|by|under|on|from) (?:the |a |any )?"
-    r"(?:ci|workflows?|github actions|jobs?)\b", re.I)
+    r"\b(?:not|never) (?:be |been |being )?(?:run|executed|built|compiled|checked|type-?checked|tested) "
+    r"(?:in|by|under|on|from) (?:the |a |any )?(?:ci|workflows?|github actions|jobs?)\b", re.I)
 
 
 # Text in double quotes is someone else's wording (the PR's claim, or a suggested label), not a finding
@@ -481,15 +481,14 @@ LEAN_DOUBT = re.compile(
 DOUBTS = {"proof gap": "math", "reproducibility": "repro", "verifier code": "repro", "Lean claims": "lean"}
 
 
-def confirmed_checks(reviews: list[dict]) -> dict[str, bool]:
-    """Boxes ticked by the standing reviews. A box is ticked when some review confirms it, and
-    cleared when any standing review reports an open problem of that kind."""
+def confirmed_checks(reviews: list[dict], findings: list[dict] | None = None) -> dict[str, bool]:
+    """Boxes ticked by the standing reviews. A box is ticked when some standing review confirms it,
+    and cleared when any current finding (default: the standing reviews; see current_findings)
+    reports an open problem of that kind."""
     got = {"math": False, "lean": False, "repro": False}
     doubt = set()
     for r in reviews:
         for st in _review_sentences(r.get("body") or ""):
-            if LEAN_DOUBT.search(st) and re.search(r"\blean\b|axiom|kernel|formali", st, re.I):
-                doubt.add("lean")
             if not _is_confirmation(st):
                 continue
             if MATH_TOPIC.search(st):
@@ -498,7 +497,10 @@ def confirmed_checks(reviews: list[dict]) -> dict[str, bool]:
                 got["repro"] = True
             if LEAN_OK.search(st):
                 got["lean"] = True
+    for r in reviews if findings is None else findings:
         for st in _review_sentences(_findings_text(r)):
+            if LEAN_DOUBT.search(st) and re.search(r"\blean\b|axiom|kernel|formali", st, re.I):
+                doubt.add("lean")
             if not st.lower().startswith(("nit", "non-blocking")):
                 doubt |= {DOUBTS[k] for k in open_problems(st)}
     if "lean" in doubt:
@@ -524,18 +526,45 @@ def _findings_text(r: dict) -> str:
     return "\n\n".join([r.get("body") or ""] + list(r.get("_inline") or []))
 
 
-def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
+def _is_bot(user: dict) -> bool:
+    return user.get("type") == "Bot" or user.get("login", "").endswith("[bot]")
+
+
+def current_findings(reviews: list[dict], comments: list[dict], standing: dict[str, str],
+                     since: str, author: str) -> list[dict]:
+    """Everything that can still report a problem, as review-shaped dicts.
+
+    That is each reviewer's standing review and everything they posted at or after it (comment
+    reviews, inline comments filed alone, conversation comments), plus anything anyone posted after
+    the latest standing change request. A later comment does not change a verdict, but it can report
+    a problem, and a problem reported after a maintainer applies held:polish must still veto it.
+    The PR author's own posts are left out: their replies quote the findings they answer."""
+    out = []
+    for r in list(reviews) + list(comments):
+        user = r.get("user") or {}
+        login, when = user.get("login", "?"), r.get("submitted_at") or ""
+        if _is_bot(user) or login == author or r.get("state") in ("PENDING", "DISMISSED"):
+            continue
+        if (login in standing and when >= standing[login]) or (since and when > since):
+            out.append(r)
+    return out
+
+
+def review_status(reviews: list[dict], head_sha: str, pr_url: str, author: str = "",
+                  comments: list[dict] = ()) -> dict:
     """Each reviewer's standing verdict, counted the way GitHub counts it, plus quotes from one review.
 
     A reviewer's verdict is their latest approve, request-changes or dismissed review; a later
     comment review does not replace it. A comment counts only for a reviewer with no verdict review,
     and a comment whose text says "verdict: changes requested" counts as a change request only while
-    it is at the current head and no approval has landed after it. Bots are left out.
+    it is at the current head and no approval has landed after it. Bots and the PR author are left
+    out. Problems are read more widely than verdicts: see current_findings. "comments" are the PR's
+    conversation comments, shaped like reviews (user, submitted_at, body).
     """
     by: dict[str, list[dict]] = {}
     for r in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
         user = (r.get("user") or {})
-        if user.get("type") == "Bot" or user.get("login", "").endswith("[bot]"):
+        if _is_bot(user) or (author and user.get("login") == author):
             continue
         if r.get("state") == "PENDING":
             continue
@@ -565,7 +594,11 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
     counts = {"approved": 0, "changes": 0, "commented": 0}
     for _, _, v in live:
         counts[v] += 1
-    base = {"reviewers": len(live), **counts, "people": people, "_live": [r for _, r, _ in live]}
+    last_change = max((r.get("submitted_at") or "" for _, r, v in live if v == "changes"), default="")
+    findings = current_findings(reviews, comments, {login: r.get("submitted_at") or "" for login, r, _ in live},
+                                last_change, author)
+    base = {"reviewers": len(live), **counts, "people": people, "_live": [r for _, r, _ in live],
+            "_findings": findings, "problems": review_problems(findings), "last_change_request": last_change}
     if not live:
         return {"state": "none", "checked": "", "held": "", "at_head": False, "date": "", "url": pr_url,
                 "by": "", "verdict": "", "blockers": [], "change_blockers": [], **base}
@@ -587,8 +620,6 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
         "verdict": v,
         "blockers": sorted({t for tags in change_blockers for t in tags}, key=BLOCKER_ORDER.index),
         "change_blockers": change_blockers,
-        "problems": review_problems([r for _, r, _ in live]),
-        "last_change_request": max((r.get("submitted_at") or "" for _, r, vv in live if vv == "changes"), default=""),
         **base,
     }
 
@@ -604,9 +635,9 @@ def review_problems(reviews: list[dict]) -> list[str]:
     return [k for k, _ in SUBSTANTIVE if k in found]
 
 
-# Substantive problems. These are looked for in every sentence of every standing review and its
-# inline comments, not only in sentences phrased as blockers, because reviewers often state them
-# flatly ("the verifier returns 999 for zero"). They are deliberately broad, because a match can only
+# Substantive problems. These are looked for in every sentence of every current finding (standing
+# reviews, later comments and inline comments; see current_findings), not only in sentences phrased
+# as blockers, because reviewers often state them flatly ("the verifier returns 999 for zero"). They are deliberately broad, because a match can only
 # take something off the public page: it keeps "final fixes" off and clears the box it concerns.
 # A miss cannot put "final fixes" on the page, because that also needs a maintainer's held:polish
 # label. No word list catches every phrasing, so the label, not this list, is what grants the claim.
@@ -778,28 +809,35 @@ def pr_kind(meta: dict, files: list[str]) -> str:
 POLISH_LABEL = "held:polish"
 
 
-def polish_label(labels: list[str], labeled_at: str, rv: dict, checks: dict) -> dict:
+def polish_label(labels: list[str], labeled_at: str, rv: dict, checks: dict,
+                 labeled_by: str = "", author: str = "") -> dict:
     """The maintainers' "only polish is left" label, and whether it still stands.
 
-    The label stands only if it was applied after the latest standing change request, so a new
-    change request takes "final fixes" off the public page until a maintainer applies it again.
+    The label stands only if it was applied strictly after the latest standing change request, so a
+    new change request takes "final fixes" off the public page until a maintainer applies it again.
+    GitHub times are whole seconds, so a label in the same second as a change request does not
+    count: the order cannot be told. Nor does a label the PR's own author applied: "only polish is
+    left" should come from someone other than the person whose work is held.
     "suggest" marks PRs whose change requests the parser reads as polish only, as a prompt on the
     Repo page; the parser never puts "final fixes" on the public page by itself.
     """
     has = POLISH_LABEL in labels
     last = rv.get("last_change_request") or ""
-    fresh = has and bool(labeled_at) and labeled_at >= last
+    by_author = bool(labeled_by) and labeled_by == author
+    fresh = has and bool(labeled_at) and labeled_at > last and not by_author
     suggest = (rv.get("state") == "changes" and bool(checks.get("math")) and not rv.get("problems")
                and bool(rv.get("change_blockers"))
                and all(tags and set(tags) <= POLISH for tags in rv["change_blockers"]))
-    return {"label": has, "at": labeled_at[:10], "fresh": fresh, "suggest": suggest and not fresh}
+    return {"label": has, "at": labeled_at[:10], "by": labeled_by, "by_author": has and by_author,
+            "fresh": fresh, "suggest": suggest and not fresh}
 
 
 def public_status(m: dict) -> str:
     """The public page's one-line status. "final fixes" claims the PR waits only on polish, so it
-    needs all of: a maintainer's held:polish label applied after the latest change request, a
-    ticked Math box, and no open substantive problem (proof gap, reproducibility, verifier code,
-    Lean claims) in any standing review. The parser can veto "final fixes" but cannot grant it."""
+    needs all of: a held:polish label applied after the latest change request by someone other than
+    the author, a ticked Math box, and no open substantive problem (proof gap, reproducibility,
+    verifier code, Lean claims) in any current finding (see current_findings). The parser can veto
+    "final fixes" but cannot grant it."""
     rv = m.get("review") or {}
     if m["draft"]:
         return "draft"
@@ -899,20 +937,33 @@ class PROverlay:
                         r["_inline"] = inline.get(r.get("id"), [])
                 except Exception as e:
                     print(f"  warning: inline comments for #{n}: {e}", file=sys.stderr)
-                meta["review"] = review_status(reviews, meta["sha"], meta["url"])
+                comments = []
+                try:  # conversation comments can report a problem too (never a verdict)
+                    for page in range(1, 11):
+                        batch = _api(f"{API}/repos/{OWNER_REPO}/issues/{n}/comments?per_page=100&page={page}")
+                        comments += [{"user": c.get("user") or {}, "submitted_at": c.get("created_at") or "",
+                                      "body": c.get("body") or "", "state": "COMMENTED"} for c in batch]
+                        if len(batch) < 100:
+                            break
+                except Exception as e:
+                    print(f"  warning: conversation comments for #{n}: {e}", file=sys.stderr)
+                meta["review"] = review_status(reviews, meta["sha"], meta["url"],
+                                               (pr.get("user") or {}).get("login", ""), comments)
             except Exception as e:  # reviews are a nicety; the page still builds without them
                 print(f"  warning: reviews for #{n}: {e}", file=sys.stderr)
             meta["author"] = (pr.get("user") or {}).get("login", "")
             meta["created"] = pr.get("created_at", "")[:10]
             meta["labels"] = [lb["name"] for lb in pr.get("labels") or []]
-            meta["polish_at"] = ""
+            meta["polish_at"], meta["polish_by"] = "", ""
             if POLISH_LABEL in meta["labels"]:
-                try:  # when the label was last applied
+                try:  # when the label was last applied, and by whom
                     for page in range(1, 11):
                         batch = _api(f"{API}/repos/{OWNER_REPO}/issues/{n}/events?per_page=100&page={page}")
                         for ev in batch:
-                            if ev.get("event") == "labeled" and (ev.get("label") or {}).get("name") == POLISH_LABEL:
-                                meta["polish_at"] = max(meta["polish_at"], ev.get("created_at") or "")
+                            if (ev.get("event") == "labeled" and (ev.get("label") or {}).get("name") == POLISH_LABEL
+                                    and (ev.get("created_at") or "") >= meta["polish_at"]):
+                                meta["polish_at"] = ev.get("created_at") or ""
+                                meta["polish_by"] = (ev.get("actor") or {}).get("login", "")
                         if len(batch) < 100:
                             break
                 except Exception as e:
@@ -955,8 +1006,9 @@ class PROverlay:
                 self.catalog_prs.append(meta)
                 jobs.append((meta, "catalog.json"))
             meta["kind"] = pr_kind(meta, files)
-            live = (meta.get("review") or {}).get("_live", [])
-            meta["checks"] = apply_labels(confirmed_checks(live), meta["labels"])
+            rv = meta.get("review") or {}
+            meta["checks"] = apply_labels(confirmed_checks(rv.get("_live", []), rv.get("_findings", [])),
+                                          meta["labels"])
             if not meta["has_lean"]:
                 meta["checks"].pop("lean", None)
             self.prs.append(meta)
@@ -965,7 +1017,8 @@ class PROverlay:
             rv = m.get("review") or {}
             held = rv.get("held", "")
             m["depends"] = sorted({int(x) for x in re.findall(r"#(\d+)", held)} & open_nums - {m["number"]})
-            m["polish"] = polish_label(m["labels"], m.pop("polish_at", ""), rv, m.get("checks") or {})
+            m["polish"] = polish_label(m["labels"], m.pop("polish_at", ""), rv, m.get("checks") or {},
+                                       m.pop("polish_by", ""), m.get("author", ""))
             m["status"] = public_status(m)
             m["next"] = next_action(m)
 
@@ -995,8 +1048,10 @@ class PROverlay:
                  "state": (m.get("review") or {}).get("state", "none")} for m in metas]
 
     def url(self, key: str, metas: list[dict]) -> str:
+        """Link to the folder at the PR's head commit. Not the branch name: a branch named like the
+        folder ("studies/x") makes ref and path ambiguous, and the branch is deleted at merge."""
         m = metas[0]
-        return f"https://github.com/{m['head_repo']}/tree/{m['head_ref']}/{key}"
+        return f"https://github.com/{m['head_repo']}/tree/{m['sha']}/{key}"
 
     def files_under(self, key: str, metas: list[dict]) -> list[str]:
         return [f for f in self.files[metas[0]["number"]] if f.startswith(key + "/")]
@@ -1331,6 +1386,7 @@ def build_repo_data(ov: PROverlay, data: dict, merged: list[dict]) -> dict:
     for m in ov.prs:
         rv = dict(m.get("review") or {})
         rv.pop("_live", None)
+        rv.pop("_findings", None)
         rv.pop("change_blockers", None)
         rv.pop("last_change_request", None)
         prs.append({k: m.get(k) for k in (

@@ -12,13 +12,15 @@ re-checked on GitHub; this page is for fun.
   so the page never needs editing when PRs merge.
 - Each open PR on the Blackboard shows three checkboxes and nothing more: **Math checked**,
   **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**, plus a short
-  status. A math PR reads "checked · held for final fixes and polish" only when a maintainer has
-  added the `held:polish` label after the latest standing change request, Math checked is ticked,
-  and no standing review (inline comments included) reports an open problem: a proof gap, a
-  reproducibility problem, a verifier defect or a Lean problem. The parser can stop that status but
+  status. A math PR reads "checked · held for final fixes and polish" only when someone other than
+  its author has added the `held:polish` label after the latest standing change request, Math
+  checked is ticked, and no current review or comment reports an open problem: a proof gap, a
+  reproducibility problem, a verifier defect or a Lean problem. "Current" means each reviewer's
+  latest verdict review and everything they posted after it (inline and conversation comments
+  included), plus anything posted after the latest change request. The parser can stop that status but
   cannot set it; on the Repo page it suggests the label when every change request reads as polish
   only. A reported problem also clears the box it concerns. Approved PRs read "approved". Verdicts
-  are counted as GitHub counts them. The boxes come from the PR's code reviews (see `repo/` below);
+  are counted as GitHub counts them, and the PR author's own reviews never tick a box. The boxes come from the PR's code reviews (see `repo/` below);
   review text never reaches the public page. `scripts/test_build_site_reviews.py` tests these rules
   against real review sentences from this repository and many invented ones.
 - `repo/` is the **Repo** page, a working view for contributors and maintainers. It reads
