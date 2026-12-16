@@ -1,0 +1,132 @@
+name: verify-qldpc-bposd-threshold
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/qldpc_bposd_threshold_llr_cliff/**"
+      - ".github/workflows/verify-qldpc-bposd-threshold.yml"
+  pull_request:
+    paths:
+      - "studies/qldpc_bposd_threshold_llr_cliff/**"
+      - ".github/workflows/verify-qldpc-bposd-threshold.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  c11-and-python-r4-parity:
+    name: C11 (-O2 + ASan/UBSan), 3-Mode Python Oracle & 24 Mutants
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile C11 release + ASan/UBSan decoders and diff deterministic vectors
+        working-directory: studies/qldpc_bposd_threshold_llr_cliff
+        run: |
+          set -euo pipefail
+          cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+            qldpc_bposd_engine.c -lm -o "${RUNNER_TEMP}/qldpc_bposd_rel"
+          cc -std=c11 -O2 -g -Wall -Wextra -Werror -pedantic \
+            -fsanitize=address,undefined -fno-omit-frame-pointer \
+            qldpc_bposd_engine.c -lm -o "${RUNNER_TEMP}/qldpc_bposd_san"
+          "${RUNNER_TEMP}/qldpc_bposd_rel" --mode vectors > "${RUNNER_TEMP}/vec_rel.json"
+          "${RUNNER_TEMP}/qldpc_bposd_san" --mode vectors > "${RUNNER_TEMP}/vec_san.json"
+          diff -u deterministic_vectors.json "${RUNNER_TEMP}/vec_rel.json"
+          diff -u deterministic_vectors.json "${RUNNER_TEMP}/vec_san.json"
+
+      - name: Run 3-mode isolated Python oracle verification and 24 adversarial mutants
+        working-directory: studies/qldpc_bposd_threshold_llr_cliff
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags verify_bposd_oracle.py \
+              --vectors deterministic_vectors.json \
+              --cert bposd_threshold_certificate.json
+            python3 $flags test_bposd_mutations.py .
+          done
+          test -z "$(find . -type d -name __pycache__)"
+
+      - name: Verify SHA256SUMS integrity and zero bare assert statements
+        working-directory: studies/qldpc_bposd_threshold_llr_cliff
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for p in sorted(Path(".").glob("*.py")):
+              tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assert):
+                      raise SystemExit(f"Bare assert forbidden in {p}:{node.lineno}")
+          print("ZERO_BARE_ASSERTS_OK")
+          PY
+
+  lean4-kernel-verify:
+    name: Pure-Init Lean 4.36.0 (24 Theorems, axioms <= {propext}, leanchecker --fresh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Build Pure-Init Lean 4.36.0 proofs, audit axioms <= {propext}, and run leanchecker --fresh
+        working-directory: studies/qldpc_bposd_threshold_llr_cliff/lean
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          export PATH="$LEAN_DIR/bin:$PATH"
+          lean --version | grep -Fq "version 4.36.0"
+          lake build
+          lake env lean VerifyAxioms.lean > "${RUNNER_TEMP}/axioms.log"
+          cat "${RUNNER_TEMP}/axioms.log"
+          test "$(grep -c "^'QldpcBposdCert\." "${RUNNER_TEMP}/axioms.log")" -eq 24
+          if grep -Eq "sorryAx|Classical\.choice|Quot\.sound|Lean\.ofReduceBool|Lean\.trustCompiler" "${RUNNER_TEMP}/axioms.log"; then
+            echo "ERROR: forbidden axiom detected"
+            exit 1
+          fi
+          LEAN_PATH=".lake/build/lib/lean" leanchecker --fresh QldpcBposdCert
+          echo "LEAN4_KERNEL_CHECK_PASS"

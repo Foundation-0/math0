@@ -1,0 +1,250 @@
+name: OEIS All-r Fuss-Catalan Quasimodular CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/oeis-all-r-fuss-catalan-quasimodular/**"
+      - ".github/workflows/oeis-all-r-fuss-catalan-ci.yml"
+  pull_request:
+    paths:
+      - "results/oeis-all-r-fuss-catalan-quasimodular/**"
+      - ".github/workflows/oeis-all-r-fuss-catalan-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: lean-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 (pinned SHA-256)
+        if: steps.lean-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          URL="https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          EXPECTED="2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          mkdir -p "${{ runner.tool_cache }}/lean-4.36.0"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 "$URL" -o "${{ runner.temp }}/lean-4.36.0-linux.tar.zst"
+          echo "${EXPECTED}  ${{ runner.temp }}/lean-4.36.0-linux.tar.zst" | sha256sum -c -
+          tar --zstd -xf "${{ runner.temp }}/lean-4.36.0-linux.tar.zst" -C "${{ runner.tool_cache }}/lean-4.36.0" --strip-components=1
+          rm -f "${{ runner.temp }}/lean-4.36.0-linux.tar.zst"
+
+      - name: Add Lean 4.36.0 to PATH
+        run: |
+          set -euo pipefail
+          echo "${{ runner.tool_cache }}/lean-4.36.0/bin" >> "$GITHUB_PATH"
+          "${{ runner.tool_cache }}/lean-4.36.0/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Hygiene, SHA256SUMS, and Pure-Init AST gate
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          import hashlib
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path("results/oeis-all-r-fuss-catalan-quasimodular")
+          if not root.is_dir():
+              raise SystemExit(f"Missing {root}")
+
+          # 1. Verify no symlinks, build artifacts, caches, CRLF, or host paths
+          for p in sorted(root.rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Symlink forbidden: {p}")
+              if any(part in {".lake", "__pycache__"} for part in p.parts):
+                  raise SystemExit(f"Build/cache dir forbidden: {p}")
+              if p.suffix in {".olean", ".ilean", ".pyc"}:
+                  raise SystemExit(f"Compiled artifact forbidden: {p}")
+              if p.is_file():
+                  raw = p.read_bytes()
+                  if raw.startswith(b"\x7fELF"):
+                      raise SystemExit(f"Binary ELF forbidden: {p}")
+                  if b"\r\n" in raw:
+                      raise SystemExit(f"CRLF line endings forbidden: {p}")
+                  txt = raw.decode("utf-8")
+                  if re.search(r"/home/[A-Za-z0-9_.-]+/", txt):
+                      raise SystemExit(f"Unix home path leak in {p}")
+
+          # 2. Verify SHA256SUMS covers every tracked file cleanly
+          sums_path = root / "SHA256SUMS"
+          entries = {}
+          for line in sums_path.read_text(encoding="utf-8").splitlines():
+              if not line.strip():
+                  continue
+              digest, rel = line.split("  ", 1)
+              entries[rel] = digest
+          actual_files = sorted(
+              str(p.relative_to(root))
+              for p in root.rglob("*")
+              if p.is_file() and p.name != "SHA256SUMS"
+          )
+          if sorted(entries.keys()) != actual_files:
+              raise SystemExit(f"SHA256SUMS file set mismatch: {sorted(entries.keys())} != {actual_files}")
+          for rel, expected in entries.items():
+              actual = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"SHA256 mismatch for {rel}: {actual} != {expected}")
+
+          # 3. Lean Pure-Init static check
+          banned_lean = [
+              r"\bsorry\b",
+              r"\badmit\b",
+              r"^\s*axiom\b",
+              r"\bnative_decide\b",
+              r"\bunsafe\b",
+              r"\bMathlib\b",
+              r"set_option\s+maxRecDepth",
+          ]
+          for lp in sorted(root.rglob("*.lean")):
+              txt = lp.read_text(encoding="utf-8")
+              # Strip line and block comments before scanning for banned tokens
+              no_block = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
+              no_comments = re.sub(r"--[^\n]*", "", no_block)
+              for pat in banned_lean:
+                  if re.search(pat, no_comments, flags=re.MULTILINE):
+                      raise SystemExit(f"Banned Lean construct `{pat}` in {lp}")
+
+          # 4. Python exact-Q & zero-bare-assert AST check (top-level and verification/)
+          for pp in sorted(root.rglob("*.py")):
+              tree = ast.parse(pp.read_text(encoding="utf-8"), filename=str(pp))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assert):
+                      raise SystemExit(f"Bare assert forbidden in {pp}:{node.lineno}")
+                  if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                      raise SystemExit(f"Float literal forbidden in {pp}:{node.lineno}")
+                  if isinstance(node, ast.Name) and node.id == "float":
+                      raise SystemExit(f"float builtin forbidden in {pp}:{node.lineno}")
+
+          print("HYGIENE_AND_SHA256_OK")
+          PY
+
+      - name: Build Lean 4.36.0 package, verify axioms, and run leanchecker --fresh
+        run: |
+          python3 -I -B - <<'PY'
+          import pathlib
+          import shutil
+          import subprocess
+          import tempfile
+
+          src = pathlib.Path("results/oeis-all-r-fuss-catalan-quasimodular").resolve()
+          expected_axioms = (src / "axiom_audit.log").read_text(encoding="utf-8")
+
+          with tempfile.TemporaryDirectory() as tmp:
+              work = pathlib.Path(tmp) / "pkg"
+              shutil.copytree(src, work)
+              subprocess.run(["lake", "build"], cwd=work, check=True)
+              ax = subprocess.run(
+                  ["lake", "env", "lean", "VerifyAxioms.lean"],
+                  cwd=work,
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              if ax.stdout != expected_axioms:
+                  raise SystemExit(f"axiom_audit.log mismatch!\nGOT:\n{ax.stdout}\nEXPECTED:\n{expected_axioms}")
+              for line in ax.stdout.splitlines():
+                  if not line.strip():
+                      continue
+                  if "does not depend on any axioms" in line:
+                      continue
+                  if "depends on axioms: [propext]" in line:
+                      continue
+                  raise SystemExit(f"Disallowed axiom line: {line}")
+              sharp_script = "\n".join([
+                  "import AllRFussCatalan",
+                  "#print axioms FussCatalanBridge.weight12_decompositions_unique_proof",
+                  "#print axioms FussCatalanBridge.k13_delta_onset_sharp_proof",
+                  "#print axioms FussCatalanBridge.k13_ramanujan_delta_decomp1_rfree_proof",
+                  "#print axioms FussCatalanBridge.k13_ramanujan_delta_decomp2_rfree_proof",
+                  "#print axioms FussCatalanBridge.sigma1_coefficient_all_columns_proof",
+                  "#print axioms FussCatalanBridge.quasimodular_seed_spectral_gap_proof",
+                  "#print axioms FussCatalanBridge.root_collapse_dichotomy_vs_fussCatalan_iff_proof",
+              ]) + "\n"
+              sax = subprocess.run(
+                  ["lake", "env", "lean", "--stdin"],
+                  input=sharp_script,
+                  cwd=work,
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              allowed_std = {"propext", "Classical.choice", "Quot.sound"}
+              recs = []
+              for ln in sax.stdout.splitlines():
+                  if ln.startswith("'"):
+                      recs.append(ln.strip())
+                  elif recs and ln.strip():
+                      recs[-1] += " " + ln.strip()
+                  elif ln.strip():
+                      raise SystemExit(f"Unexpected sharpness axiom line: {ln}")
+              if len(recs) != 7:
+                  raise SystemExit(f"Expected 7 sharpness axiom records, got {len(recs)}: {recs}")
+              for rec in recs:
+                  if "does not depend on any axioms" in rec:
+                      continue
+                  if "depends on axioms: [" not in rec or not rec.endswith("]"):
+                      raise SystemExit(f"Malformed sharpness axiom record: {rec}")
+                  inner = rec.split("depends on axioms: [", 1)[1][:-1]
+                  used = {x.strip() for x in inner.split(",") if x.strip()}
+                  if not used.issubset(allowed_std):
+                      raise SystemExit(f"Disallowed sharpness axioms in {rec}: {sorted(used - allowed_std)}")
+              subprocess.run(
+                  ["lake", "env", "leanchecker", "--fresh", "AllRFussCatalan"],
+                  cwd=work,
+                  check=True,
+              )
+          print("LEAN_BUILD_AXIOMS_AND_LEANCHECKER_OK")
+          PY
+
+      - name: Run 3-mode Python exact-Q verifier parity, selftest, and unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd results/oeis-all-r-fuss-catalan-quasimodular
+          out1=$(python3 -I -B verify.py --json --selftest)
+          out2=$(python3 -I -O -B verify.py --json --selftest)
+          out3=$(python3 -I -B -W error verify.py --json --selftest)
+          test "$out1" = "$out2"
+          test "$out1" = "$out3"
+          echo "$out1"
+          t1=$(python3 -I -B test_verify.py)
+          t2=$(python3 -I -O -B test_verify.py)
+          t3=$(python3 -I -B -W error test_verify.py)
+          test "$t1" = "$t2"
+          test "$t1" = "$t3"
+          echo "$t1"
+          v1=$(python3 -I -B verification/verify.py | sed -E 's/[[:space:]]*\([0-9]+\.[0-9]+s\)$//; s/ in [0-9]+\.[0-9]+s\.$//')
+          v2=$(python3 -I -O -B verification/verify.py | sed -E 's/[[:space:]]*\([0-9]+\.[0-9]+s\)$//; s/ in [0-9]+\.[0-9]+s\.$//')
+          v3=$(python3 -I -B -W error verification/verify.py | sed -E 's/[[:space:]]*\([0-9]+\.[0-9]+s\)$//; s/ in [0-9]+\.[0-9]+s\.$//')
+          test "$v1" = "$v2"
+          test "$v1" = "$v3"
+          echo "$v1" | tail -n 5
+
+      - name: Verify working tree remained completely clean
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain)"
