@@ -1,0 +1,290 @@
+{
+  "execution_mode": "cpu_only_pure_q_and_pure_init_lean436",
+  "gates": {
+    "dca_eckart_young_and_bridges": "PASS",
+    "lean_zero_axioms_20_of_20": "PASS",
+    "mesanet_spd_cg_and_fla_bugs": "PASS",
+    "pure_q_ast_r5_24_parity_audit": "PASS"
+  },
+  "lean_verification": {
+    "forbidden_axioms_count": 0,
+    "live": {
+      "live_build_rc": 0,
+      "live_leanchecker_fresh_rc": 0,
+      "live_verify_axioms_rc": 0,
+      "live_zero_axioms_count": 20,
+      "mode": "live"
+    },
+    "packages": [],
+    "static": {
+      "constants_verified": 29,
+      "module": "MesaNetAnd2DCA",
+      "theorem_count": 20
+    },
+    "theorems": [
+      "mesanet_outer_product_psd_universal",
+      "mesanet_recurrence_preserves_spd_universal",
+      "mesanet_spd_unique_solution_and_energy_min_universal",
+      "mesanet_kappa_spectral_floor_bound_universal",
+      "mesanet_cg_step_energy_descent_and_orthogonality_universal",
+      "mesanet_cg_krylov_inductive_orthogonality_universal",
+      "orthogonal_nonzero_dim_termination_universal",
+      "fla_bug1_fixed_truncation_residual_floor_witness",
+      "fla_bug2_bf16_spd_drift_and_cholesky_guard_witness",
+      "fla_bug3_nocap_singular_and_screaming_bgamma_bound",
+      "dca_orthogonal_frobenius_invariance_and_bessel_universal",
+      "dca_eckart_young_diagonal_lower_bound_universal",
+      "dca_eckart_young_rank_collapse_and_exact_regime",
+      "dca_grn_excess_risk_compensation_universal",
+      "dca_lemma_c1_iso_parameter_rank_bounds_universal",
+      "dca_theorem_4_3_and_prop_4_4_tradeoff_universal",
+      "bridge_cues_cochain_whitened_gram_equivalence_universal",
+      "bridge_holosphere_sfast_vs_mesanet_exact_separation",
+      "bridge_bf16_fp32_precision_floor_and_freivalds_u8u8",
+      "bridge_weft_rollback_and_al_kashi_contraction"
+    ]
+  },
+  "oracle_class": "exact",
+  "pillar1_mesanet": {
+    "bug1": {
+      "bimodal_adaptive_mean_steps_q": "59/8",
+      "bimodal_step_cut_factor_q": "240/59",
+      "n32_fixed30_rel_sq_q": "5101231508335516506984415429003/312884164917861472849175151022848",
+      "n4_k2_rel_sq_q": "272301183/226686622"
+    },
+    "bug2": {
+      "a2_bf16_reported_r_sq_q": "2153/262144",
+      "a2_bf16_true_r_sq_q": "93433/4096",
+      "bf16_asym_64_plus_half_q": "64/1",
+      "h_bf16_det_q": "-1/4096",
+      "h_exact_det_q": "1795/65536"
+    },
+    "bug3": {
+      "capped_t2000_kappa_floor": 1590,
+      "capped_t2000_strict_lt_cap": true,
+      "screaming_kappa_bound_q": "1601/1",
+      "uncapped_t2000_kappa_q": "8001/1"
+    },
+    "cg_verified_dims": {
+      "12": {
+        "r_final_sq_q": "0/1",
+        "steps": 6
+      },
+      "16": {
+        "r_final_sq_q": "0/1",
+        "steps": 6
+      },
+      "2": {
+        "r_final_sq_q": "0/1",
+        "steps": 2
+      },
+      "3": {
+        "r_final_sq_q": "0/1",
+        "steps": 3
+      },
+      "4": {
+        "r_final_sq_q": "0/1",
+        "steps": 4
+      },
+      "6": {
+        "r_final_sq_q": "0/1",
+        "steps": 6
+      },
+      "8": {
+        "r_final_sq_q": "0/1",
+        "steps": 6
+      }
+    }
+  },
+  "pillar2_2dca": {
+    "eckart_young_floors": {
+      "16": {
+        "1": "1240/1",
+        "2": "1015/1",
+        "4": "650/1",
+        "8": "204/1"
+      },
+      "4": {
+        "1": "14/1",
+        "2": "5/1"
+      },
+      "8": {
+        "1": "140/1",
+        "2": "91/1",
+        "4": "30/1"
+      }
+    },
+    "grn_v3_xi_bound_sq_q": "64/25",
+    "h4_orthogonal_floors": {
+      "1": "3/1",
+      "2": "2/1"
+    },
+    "kdca_compression_factor_q": "6/1",
+    "kdca_stack_slots": 4,
+    "lemma_c1": [
+      {
+        "d": 16,
+        "r_prime_q": "157/16",
+        "r_star": 10,
+        "t": 4
+      },
+      {
+        "d": 64,
+        "r_prime_q": "1273/32",
+        "r_star": 40,
+        "t": 8
+      },
+      {
+        "d": 512,
+        "r_prime_q": "65467/256",
+        "r_star": 256,
+        "t": 24
+      }
+    ],
+    "vandermonde_v4_inv": [
+      [
+        "1/1",
+        "0/1",
+        "0/1",
+        "0/1"
+      ],
+      [
+        "-7/2",
+        "16/3",
+        "-2/1",
+        "1/6"
+      ],
+      [
+        "7/2",
+        "-8/1",
+        "5/1",
+        "-1/2"
+      ],
+      [
+        "-1/1",
+        "8/3",
+        "-2/1",
+        "1/3"
+      ]
+    ]
+  },
+  "pillar3_bridges": {
+    "a2_cg_r0_sq_q": "2/1",
+    "a2_cg_r1_sq_q": "6272/81",
+    "bf16_kappa_floor_q": "1601/128",
+    "cochain_sum_h_q": "2973/128",
+    "cues_obj_id_q": "-83/20",
+    "cues_obj_opt_q": "-481/40",
+    "fp32_kappa_floor_q": "1601/8388608",
+    "kashi_L_sq_q": "1/390625",
+    "mesanet_2step_q": "38/43",
+    "sfast_2step_q": "21/80",
+    "su2_commutator_sq_q": "249856/117649",
+    "u8u8_max_accum": 2147450625,
+    "u8u8_max_n": 33025,
+    "weft_rollback_drift_q": "0/1"
+  },
+  "r5_controls": {
+    "r5_lean_forbidden_axiom_classical_choice": {
+      "reason": "r5_lean_forbidden_axiom_classical_choice_0: axiom_audit.log references forbidden axiom Classical.choice",
+      "rejected": true
+    },
+    "r5_lean_forbidden_sorry_token": {
+      "reason": "r5_lean_forbidden_sorry_token_0: Banned Lean token 'sorry' detected in r5_23",
+      "rejected": true
+    },
+    "r5_p1_bug1_fixed30_false_convergence_rejected": {
+      "reason": "r5_p1_bug1_fixed30_false_convergence_rejected_0: r5_fixed30 truncated CG failed to exceed tol",
+      "rejected": true
+    },
+    "r5_p1_bug1_step_cut_below_2x_rejected": {
+      "reason": "r5_p1_bug1_step_cut_below_2x_rejected_0: Bimodal step cut below 2x",
+      "rejected": true
+    },
+    "r5_p1_bug2_bf16_asymmetric_drift_missed_rejected": {
+      "reason": "r5_p1_bug2_bf16_asymmetric_drift_missed_rejected_0: BF16 swamping drift mismatch",
+      "rejected": true
+    },
+    "r5_p1_bug2_bf16_indefinite_admitted_as_spd_rejected": {
+      "reason": "r5_p1_bug2_bf16_indefinite_admitted_as_spd_rejected_0: r5_bf16_indef must be symmetric SPD",
+      "rejected": true
+    },
+    "r5_p1_bug3_uncapped_gamma_screaming_bound_rejected": {
+      "reason": "r5_p1_bug3_uncapped_gamma_screaming_bound_rejected_0: Screaming kappa capped exceeds cap",
+      "rejected": true
+    },
+    "r5_p1_cg_energy_increase_rejected": {
+      "reason": "r5_p1_cg_energy_increase_rejected_0: CG energy failed strict decrease",
+      "rejected": true
+    },
+    "r5_p1_cg_step_non_conjugate_direction_rejected": {
+      "reason": "r5_p1_cg_step_non_conjugate_direction_rejected_0: CG directions lost exact A-conjugacy",
+      "rejected": true
+    },
+    "r5_p1_cg_step_non_orthogonal_residual_rejected": {
+      "reason": "r5_p1_cg_step_non_orthogonal_residual_rejected_0: CG residuals lost exact orthogonality",
+      "rejected": true
+    },
+    "r5_p1_indefinite_matrix_cg_rejected": {
+      "reason": "r5_p1_indefinite_matrix_cg_rejected_0: cg_solve_exact matrix must be symmetric SPD",
+      "rejected": true
+    },
+    "r5_p1_kappa_floor_violation_rejected": {
+      "reason": "r5_p1_kappa_floor_violation_rejected_0: Spectral lambda_min floor violation",
+      "rejected": true
+    },
+    "r5_p1_non_symmetric_h_rejected": {
+      "reason": "r5_p1_non_symmetric_h_rejected_0: r5_non_symmetric must be symmetric SPD",
+      "rejected": true
+    },
+    "r5_p1_zero_lambda_singular_gram_rejected": {
+      "reason": "r5_p1_zero_lambda_singular_gram_rejected_0: r5_zero_lambda must be symmetric SPD",
+      "rejected": true
+    },
+    "r5_p2_eckart_young_rank_violation_rejected": {
+      "reason": "r5_p2_eckart_young_rank_violation_rejected_0: Orthogonal Eckart-Young floor violated for r=1",
+      "rejected": true
+    },
+    "r5_p2_grn_excess_risk_mismatch_rejected": {
+      "reason": "r5_p2_grn_excess_risk_mismatch_rejected_0: GRN residual rank-1 bypass failed",
+      "rejected": true
+    },
+    "r5_p2_kdca_invalid_slot_compression_rejected": {
+      "reason": "r5_p2_kdca_invalid_slot_compression_rejected_0: k-DCA 6x stack ratio mismatch",
+      "rejected": true
+    },
+    "r5_p2_lemma_c1_violated_budget_rejected": {
+      "reason": "r5_p2_lemma_c1_violated_budget_rejected_0: Lemma C.1 budget equality violation",
+      "rejected": true
+    },
+    "r5_p2_non_orthogonal_transform_frobenius_rejected": {
+      "reason": "r5_p2_non_orthogonal_transform_frobenius_rejected_0: Frobenius invariance failed on r5_non_orth",
+      "rejected": true
+    },
+    "r5_p3_bf16_precision_floor_bypass_rejected": {
+      "reason": "r5_p3_bf16_precision_floor_bypass_rejected_0: BF16 kappa precision floor must exceed 1",
+      "rejected": true
+    },
+    "r5_p3_freivalds_corrupt_matvec_missed_rejected": {
+      "reason": "r5_p3_freivalds_corrupt_matvec_missed_rejected_0: Freivalds missed single-bit corruption",
+      "rejected": true
+    },
+    "r5_p3_non_unitary_su2_smuggled_rejected": {
+      "reason": "r5_p3_non_unitary_su2_smuggled_rejected_0: CayleySU2 must be unit",
+      "rejected": true
+    },
+    "r5_p3_u8u8_overflow_n33026_admitted_rejected": {
+      "reason": "r5_p3_u8u8_overflow_n33026_admitted_rejected_0: U8U8 INT32 safe limit exceeded",
+      "rejected": true
+    },
+    "r5_spec_sha_or_report_parity_tamper": {
+      "reason": "r5_spec_sha_or_report_parity_tamper_0: REPORT.md drift detected in --check --live-lean",
+      "rejected": true
+    }
+  },
+  "r5_killed_count": 24,
+  "schema": "math0.mesanet_2dca_certificate.v1",
+  "spec_sha256": "1a64db13cd78cc1f768642c5d30f2dfc49ec9d1f22cb7402fbaa1754b27d9bcb",
+  "status": "PASS_VERIFIED_CPU_PURE_Q_ZERO_AXIOMS",
+  "study": "mesanet-2dca-cg-obstructions"
+}

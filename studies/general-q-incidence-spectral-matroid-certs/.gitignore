@@ -1,0 +1,4 @@
+lean/.lake/
+lean/lake-manifest.json
+.check.*
+__pycache__/
