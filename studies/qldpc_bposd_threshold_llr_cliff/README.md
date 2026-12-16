@@ -104,7 +104,7 @@ The experiment reveals a **sharp, regime-separated phase transition** rather tha
 
 ## 4. Formal Verification in Pure-`Init` Lean `4.36.0`
 
-The directory `lean/` contains `24` machine-checked theorems built strictly on Pure-`Init` Lean `4.36.0` (zero Mathlib, zero `sorry`, zero `axiom`, zero `Classical.choice`, zero `Quot.sound`, zero `Lean.ofReduceBool`/`trustCompiler` — every theorem has `axioms ⊆ {propext}`, with `8` completely axiom-free `[]` and `16` depending only on `[propext]`), verified by `leanchecker --fresh QldpcBposdCert`:
+The directory `lean/` contains `40` public theorem declarations built strictly on Pure-`Init` Lean `4.36.0` (zero Mathlib, zero `sorry`, zero `axiom`, zero `Classical.choice`, zero `Quot.sound`, zero `Lean.ofReduceBool`/`trustCompiler`). `VerifyAxioms.lean` audits the `24` headline theorems (every one has `axioms ⊆ {propext}`, with `8` completely axiom-free `[]` and `16` depending only on `[propext]`); the counts describe that audited set, not the other `16` helper theorems. The build is verified by `leanchecker --fresh QldpcBposdCert`:
 
 - **`QldpcBposdCert/CssSyndromeSoundness.lean` (6 exported theorems):** GF(2) inner-product and syndrome linearity (`dotBool_xor_right`, `syndrome_xor_linear`), stabiliser-coset syndrome invariance ($H_X (e \oplus c) = H_X e$ for $c \in \operatorname{im}(H_Z^\top)$ under CSS orthogonality), residual kernel membership for any syndrome-matching decoder correction, logical-parity invariance across stabiliser cosets, and exact integer $kd^2/n$ inequalities for all five non-baseline codes vs `IBM_GROSS_144_12_12`.
 - **`QldpcBposdCert/MinSumAlgebra.lean` (11 exported theorems):** Check-node sign monoid associativity, commutativity, involution, and extrinsic edge-sign cancellation (`signProd_extrinsic_cancel`); sign–magnitude round-trip identity; non-negativity and exact lower bound of `listMinMag`; and exact zero-preservation, contractivity ($\mathrm{scale}_{5/8}(m) \le m$), and monotonicity of the exact `alpha = 5/8` round-half-to-even fixed-point operator used in the C11 engine.
@@ -130,7 +130,17 @@ for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
   python3 $flags test_bposd_mutations.py .
 done
 
-# 3. Verify SHA256SUMS integrity
+# 3. Regenerate the Monte Carlo and LLR-audit CSVs, then the certificate
+#    (the engine's master seed 0x20261214CAFEBABE is compiled in)
+./qldpc_bposd_rel --mode mc --shots 20000 --extended > mc_indep.csv
+./qldpc_bposd_rel --mode mc --shots 20000 --channel depol > mc_depol.csv
+# Five codes take part in the LLR audit: --code 1,3,4,5,6
+{ ./qldpc_bposd_rel --mode llr_audit --shots 20000 --code 1
+  for c in 3 4 5 6; do ./qldpc_bposd_rel --mode llr_audit --shots 20000 --code "$c" | tail -n +2; done
+} > llr_audit.csv
+python3 analyze_and_certify.py mc_indep.csv mc_depol.csv llr_audit.csv bposd_threshold_certificate.json
+
+# 4. Verify SHA256SUMS integrity
 sha256sum -c SHA256SUMS
 
 # 4. Build Pure-Init Lean 4.36.0 proofs, audit axioms <= {propext}, and run fresh kernel check

@@ -613,6 +613,9 @@ def verify_certificate(cert_path: Path, built: dict[str, dict[str, Any]]) -> dic
         spec = CODE_SPECS[cname]
         require(int(row["n"]) == spec["n"], f"{cname}: n mismatch")
         require(int(row["k"]) == spec["k"], f"{cname}: k mismatch")
+        # d is the published code parameter from the C engine's CodeDef table
+        # (qldpc_bposd_engine.c, CODES[]); this compares the certificate with
+        # that table and does not recompute the distance.
         require(int(row["d"]) == spec["d"], f"{cname}: d mismatch")
         require(int(row["w"]) == spec["w"], f"{cname}: w mismatch")
         require(int(row["g"]) == spec["g"], f"{cname}: g mismatch")
