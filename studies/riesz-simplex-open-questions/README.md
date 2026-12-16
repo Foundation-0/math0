@@ -54,19 +54,31 @@ irrational at $\alpha = 1/2, 1, 2, 4$ (discriminants $33/4, 13, 24, 52$). Any ot
 
 Normalise positive $u \in \mathbb{R}^4$ and let $B_i$ be the rows of an orthonormal basis of $u^\perp$. Sites $X_i = u_iB_i/(1-u_i^2)$ with charges $q_i = u_i^3/\sqrt{1-u_i^2}$ force a flat harmonic equilibrium at the origin, $S = \tfrac13 I_3$. Over 121 configurations a numerical search found at most three further equilibria (111 configurations), never more, so at most 4 in total against 11 for the known non-flat tetrahedron. Every companion root is certified nondegenerate by outward-rounded interval contraction on $10^{-32}$ boxes over a $10^{-85}$ grid, and all 693 pairs of equilibria satisfy the paper's Eq. (5.13) with strict margin (lower bound $> 4.68 \times 10^{-13}$), which also separates the roots.
 
+## 5. What changes when we keep the discarded terms?
+
+**Power means.** The coefficients of the two squares add to three. Completing the square cancels the mean shift and gives the sharp $\beta^*=1/3$ for $(-1/3)$-convexity of $|M_r''|$ throughout $-1<r<3/2$ wherever curvature is nonzero. The same three-term identity covers attractive Riesz, the geometric mean, repulsive Riesz and convex $L_r$ norms, with normalisation at the affine case $r=1$. Negative powers separate Proof 1 from Proof 2, and $h(t)=\sqrt{1+99t}$ shows why the curvature bound alone cannot recover the finite chord inequality.
+
+**Five charges, five strict minima.** A small charge at the centre of an equilateral triangle gives three minima for every $\alpha>0$. The tetrahedral construction gives four in 3D. Splitting one isotropic well along the cubic gives $M_2(5)\ge5>N-1$, with rational Krawczyk boxes for both Coulomb and inverse square. Splitting all three gave nine wells for seven charges numerically. The required fiber deficit on the tuned square is visible in the exact comparison, approximately $32.045>3.170$.
+
+**The incenter.** For every triangle $\partial_p S_{\rm aniso}(I)=0$, $\partial_{\bar p} S_{\rm aniso}(I)=-\Omega/r_{\rm in}$ and $\det DS_I=-1/r_{\rm in}^2$. Anti-conformality gives the limiting deltoid and three cusps for sufficiently small positive $\alpha$. Isotropy in dimension $D$ has codimension $(D-2)(D+1)/2$. Outside that locus the no-minimum gap extends to $\alpha_{\rm crit}>(D-2)/2$. Even on it, the unit trirectangular tetrahedron gives $\lambda_0=(\sqrt{13}-3)/2$ against the incenter's $\sqrt3/(3+\sqrt3)$.
+
+**Flat equilibria.** The $D_{2d}$ cubic degeneracy explains where to look for the nine missing companions in `flat_boxes.json`. Numerical recovery brings the count to three in 120/120 frames. For the regular 4-simplex at $\alpha=1$ all ten edge-midpoint rays carry companions at the real root of $9t^3-6t^2+13t-3=0$, discriminant $-57375$. Their indices force $+6$ at the flat origin.
+
+[Detailed arguments](DEEP_ANALYSIS_AND_GENERALIZATIONS.md) · [Research and formalisation targets](FUTURE_BACK_UNLOCKS.md)
+
 ## Scope
 
 | Claim | Status |
 |---|---|
 | Open Question 1, forward direction (Proof 1 $\Rightarrow$ Lemma 6.1 and Theorem 1.2), infinitesimal identities | exact, symbolic |
 | Sharp constant $1+r$ in Lemma 6.1 with SOS and two-point witness | exact, symbolic |
-| Converse: Lemma 6.1 $\Rightarrow$ finite-separation Eq. (5.13) or Lemma 5.2 | open |
+| Converse: Lemma 6.1 $\Rightarrow$ finite-separation Eq. (5.13) or Lemma 5.2 | curvature alone insufficient, power-mean converse open |
 | Two strict planar minima for every $\alpha > 0$, $h > 0$ (small $y$); rational witnesses at $h = 1, 2$, $\alpha = 1/2, 1, 2, 4$ | exact |
-| Global upper bound on planar four-charge minima | open; 588 sampled trials found at most 2 |
+| Global upper bound on planar four-charge minima | open, at least three with an interior site |
 | Sup-quotient smooth with physical inertia; inf-quotient creases and double well | exact |
 | Incenter gap $\alpha^2/(4(\alpha+1)^2)$, every triangle; $y_h = (2d-1)y_*$ | exact |
 | Equilateral: one smooth oval, exactly three ordinary charge cusps | exact |
-| Cusp count for non-equilateral triangles | sampled (16 scans, three each); open |
+| Cusp count for non-equilateral triangles | three for sufficiently small positive exponents, general case open |
 | Flat tetrahedron family, nondegenerate companions, 693 Eq. (5.13) margins | exact construction; interval-certified roots |
 | Maximum number of equilibria with a flat point | open; found 4, a lower bound only |
 
@@ -74,15 +86,16 @@ The Python checks verify rational identities, polynomial reductions on rational 
 
 ## Replay
 
-From this directory:
+Tested with CPython 3.12.16 and SymPy 1.14.0. Run from this directory.
 
 ```sh
 python3 -I -B verify_formulas_and_bridges.py   # needs SymPy (tested 1.14)
 python3 -I -B verify_openq3_q5_exact.py        # standard library only
+python3 -I -B verify_riesz_simplex_unlocks.py  # SymPy
 sha256sum -c SHA256SUMS
 ```
 
-The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_boxes.json`, rewrites `OPENQ3_Q5_CERT.json` byte-for-byte and prints `PASS 31698 5b9e4122…` with the certificate hash, so `sha256sum -c` still passes afterwards. Both give identical output under `-O` and `-W error`.
+The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_boxes.json`, rewrites `OPENQ3_Q5_CERT.json` byte-for-byte and prints `PASS 31698 5b9e4122…` with the certificate hash, so `sha256sum -c` still passes afterwards. The third regenerates `RIESZ_SIMPLEX_UNLOCKS_CERT.json` byte-for-byte. All three give identical output under `-O` and `-W error`.
 
 | File | Contents |
 |---|---|
@@ -91,3 +104,5 @@ The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_box
 | `flat_boxes.json` | flat-tetrahedron frames, box centres and approximate inverses |
 | `OPENQ3_Q5_CERT.json` | certificate emitted by the verifier, bound to the input SHA-256 |
 | `OPENQ3_Q5_REPORT.md` | proofs for Open Questions 3 and 5 and the flat tetrahedra |
+| `verify_riesz_simplex_unlocks.py` | symbolic identities, rational Krawczyk tests and interval Hessians |
+| `RIESZ_SIMPLEX_UNLOCKS_CERT.json` | exact witnesses and check results |
