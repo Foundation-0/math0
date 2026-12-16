@@ -24,7 +24,7 @@ The vulnerable passage is the odd-logarithm expansion through the differentiated
 
 ## 3. The twelve kernel-checked declarations
 
-`CmAsdCore.lean` (pure `import Init`, Lean 4.36.0, zero warnings) certifies twelve algebraic identities: `scaled`, `split`, `reduceStep`, `rootCheck`, `failureDigit`, `radiusDigit`, `shiftFactor`, `twistTerms` with empty axiom lists `[]`, and `chooseShift`, `poisson` with `[propext]` only. This count concerns dependencies of particular terms; it says nothing about the fraction of the mathematics formalized. Each leaves out exactly what its name suggests: convergence, universal quantifiers, the formal-series ring, and the Frobenius argument are not in Lean.
+`CmAsdCore.lean` (pure `import Init`, Lean 4.36.0, zero warnings) certifies twelve algebraic identities: seven with empty axiom lists `[]` (`signedFilters`, `rootCheck`, `allRoots`, `failureDigit`, `radiusDigit`, `shiftFactor`, `twistTerms`) and five with `[propext]` only (`chooseShift`, `scaled`, `split`, `reduceStep`, `poisson`), the partition recorded in `FINDINGS.md` (lines 357-358). This count concerns dependencies of particular terms; it says nothing about the fraction of the mathematics formalized. Each leaves out exactly what its name suggests: convergence, universal quantifiers, the formal-series ring, and the Frobenius argument are not in Lean.
 
 ## 4. Open questions a counterexample could settle
 

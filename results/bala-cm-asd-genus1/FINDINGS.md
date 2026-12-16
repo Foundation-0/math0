@@ -324,7 +324,7 @@ bash repeat.sh verify_asd verify_bridge verify_locus
 bash build.sh
 ```
 
-`repeat.sh` runs `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error` separately and compares stdout byte for byte. The receipts are in `replay.log` and `lean.log`.
+`repeat.sh` runs `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error` separately and compares stdout byte for byte. The receipts (`replay.log`, `lean.log`) and `repeat.sh` are from the author's working tree and are not shipped in this PR.
 
 | Output | SHA-256 |
 |---|---|
@@ -350,7 +350,7 @@ flock /tmp/lean_build.lock bash -ec '
 '
 ```
 
-The toolchain is Lean 4.36.0, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Pure `import Init`, zero proof holes, zero warnings, build and fresh checker both returned 0. This version prints “does not depend on any axioms” for an empty list. The literal output is preserved in `lean.log`.
+The toolchain is Lean 4.36.0, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Pure `import Init`, zero proof holes, zero warnings, build and fresh checker both returned 0. This version prints “does not depend on any axioms” for an empty list. The literal output was recorded in `lean.log`, which is not shipped in this PR.
 
 | `#print axioms` result | Declarations in `CmAsdCore` |
 |---|---|
