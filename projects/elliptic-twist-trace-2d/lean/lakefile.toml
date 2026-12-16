@@ -1,0 +1,5 @@
+name = "elliptic-twist-trace-2d"
+defaultTargets = ["EllipticTwistTrace2D"]
+
+[[lean_lib]]
+name = "EllipticTwistTrace2D"
