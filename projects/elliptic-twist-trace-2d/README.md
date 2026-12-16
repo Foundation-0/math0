@@ -59,10 +59,16 @@ $a_p(E_d)=(d/p)a_p(E)$ and $a_p^2\le 4p$ for both curves.
 | 32 | $(-1,0)$ | 5 | 3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 |
 | 11 | $(-432,8208)$ | 13 | 5, 7, 17, 19, 23, 29, 31, 37, 41, 43, 47 |
 
+The Level-11 row omits $p=3$: the discriminant $4A^3+27B^2$ is divisible
+by 3, so $y^2=x^3-432x+8208$ is singular modulo 3 and has no Frobenius trace
+$a_p$ to compare.
+
 Both Level-32 traces vanish at the eight listed primes congruent to three
-modulo four. Lean derives the degree-two trace polynomial. The Python
-verifier independently counts points over the quadratic extensions for
-the Level-32 base curve and checks the predicted counts.
+modulo four. Lean proves the matrix identity
+$\operatorname{tr}(F^2)=a^2-2p$; the $\mathbb{F}_{p^2}$ counts are checked
+only in Python. The Python verifier independently counts points over the
+quadratic extensions for the Level-32 base curve and checks the predicted
+counts.
 
 ## Reproduction
 
@@ -75,8 +81,8 @@ python3 -I -O -B verify_elliptic_twist_trace.py
 python3 -I -B -W error verify_elliptic_twist_trace.py
 sha256sum -c SHA256SUMS
 cd lean
-flock /tmp/lean_build.lock lake build
-flock /tmp/lean_build.lock lake env "$HOME/.local/bin/leanchecker" --fresh EllipticTwistTrace2D
+lake build
+lake env leanchecker --fresh EllipticTwistTrace2D
 ```
 
 To inspect the dependencies of all 92 theorems, continue in the same
@@ -93,3 +99,19 @@ awk '
 lake env lean "$check"
 rm "$check"
 ```
+
+## References
+
+- Fricke–Vogt trace identity: R. Fricke, *Lehrbuch der Algebra*, Band III
+  (1897); F. Vogt. A modern exposition is in A. F. Beardon, *The Geometry of
+  Discrete Groups*, GTM 91, Springer (1983), §5.
+- Markoff relation: A. A. Markov, "Sur les formes quadratiques binaires
+  indéfinies" (1879–1880); modern treatment in M. Aigner, *Markov's Theorem
+  and 100 Years of the Uniqueness Conjecture*, Springer (2013).
+- Nagell–Lutz theorem: T. Nagell (1935); E. Lutz (1937); modern treatment in
+  J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106,
+  Springer (2009), VIII.7.
+
+## License
+
+Apache License 2.0 (see [LICENSE](LICENSE)).
