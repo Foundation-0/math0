@@ -61,6 +61,8 @@ jobs:
           echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
           "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
 
+      # Waiver: exhaustive_n7.py (the n = 7 rank-6 search, about 8 minutes) is deliberately not run
+      # here. It is a manual check, documented in the study README, and its result is not enforced by CI.
       - name: Run both verifiers and verify checksums
         env:
           PYTHONDONTWRITEBYTECODE: "1"

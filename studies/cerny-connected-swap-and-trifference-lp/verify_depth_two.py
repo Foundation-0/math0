@@ -338,7 +338,7 @@ def pair(n, primal, dual):
     B.append([F(1, 2**i) for i in range(1, n+1)])
     b = [kraw(n, j, 0) for j in range(1, n+1)] + [1]
     x, y = list(map(F, primal)), list(map(F, dual))
-    require(min(x+y) >= 0 and all(dot(row, x) <= t for row, t in zip(B, b)), "primal")
+    require(min(x) >= 0 and min(y) >= 0 and all(dot(row, x) <= t for row, t in zip(B, b)), "primal")
     require(all(dot(col, y) >= 1 for col in zip(*B)), "dual")
     opt = 1+sum(x)
     require(opt == 1+dot(b, y), "strong duality witness")

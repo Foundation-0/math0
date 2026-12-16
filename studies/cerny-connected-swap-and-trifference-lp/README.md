@@ -77,7 +77,7 @@ python3 -I -B exhaustive_n7.py              # n = 7 class maximum, about 8 minut
 sha256sum -c SHA256SUMS
 ```
 
-The original verifier prints `CHECKS 15/15` and the certificate hash, and rewrites `CERT.json` byte for byte, so `sha256sum -c` still passes afterwards. Its output is identical under `-I -B`, `-I -O -B` and `-I -B -W error`; there are no bare asserts. `exhaustive_n7.py` is kept outside the certificate because of its running time and prints `PASS` when the maximum is 26 and every automaton synchronises.
+The original verifier prints `CHECKS 15/15` and the certificate hash, and rewrites `CERT.json` byte for byte, so `sha256sum -c` still passes afterwards. Its output is identical under `-I -B`, `-I -O -B` and `-I -B -W error`; there are no bare asserts. `exhaustive_n7.py` is a manual check: because of its running time (about 8 minutes) it is outside the certificate and outside CI, and the path-scoped workflow deliberately omits it (a stated waiver, not an oversight). It prints `PASS` when the maximum is 26 and every automaton synchronises; its file hash is in `SHA256SUMS`, but its result is not enforced on pull requests.
 
 | File | Contents |
 |---|---|
