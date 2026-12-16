@@ -831,7 +831,8 @@ EXPECTED_CODE_NAMES = [
 ]
 
 
-def verify_certificate(cert: dict[str, Any], *, run_bb_crosscheck: bool = True) -> dict[str, Any]:
+def verify_certificate(cert: dict[str, Any], *, run_bb_crosscheck: bool = True,
+                       full_distance: bool = False) -> dict[str, Any]:
     require(cert.get("schema") == "qldpc-weight6-frontier-w2-cert-v1", "schema mismatch")
     codes = cert.get("certified_codes")
     require(isinstance(codes, list) and len(codes) == 8, "expected exactly 8 certified codes")
@@ -897,7 +898,7 @@ def verify_certificate(cert: dict[str, Any], *, run_bb_crosscheck: bool = True) 
                 w6_beats_gross += 1
             rebuilt_groups.append((name, L, mul, inv, k))
 
-        if run_bb_crosscheck and name == "IBM_GROSS_144_12_12":
+        if run_bb_crosscheck and (full_distance or name == "IBM_GROSS_144_12_12"):
             python_exact_bb_no_logical_lt(hz, hx, piv_cx, piv_rx, n, orbit_id, orbit_rep, dx)
             python_exact_bb_no_logical_lt(hx, hz, piv_cz, piv_rz, n, orbit_id, orbit_rep, dz)
 
@@ -1052,9 +1053,12 @@ def verify_certificate(cert: dict[str, Any], *, run_bb_crosscheck: bool = True) 
 
 
 def main(argv: list[str]) -> int:
-    cert_path = Path(argv[1]) if len(argv) > 1 else Path(__file__).with_name("certificate.json")
+    args = argv[1:]
+    full_distance = "--full-distance" in args
+    args = [a for a in args if a != "--full-distance"]
+    cert_path = Path(args[0]) if args else Path(__file__).with_name("certificate.json")
     data = json.loads(cert_path.read_text(encoding="utf-8"))
-    summary = verify_certificate(data, run_bb_crosscheck=True)
+    summary = verify_certificate(data, run_bb_crosscheck=True, full_distance=full_distance)
     print(json.dumps({"status": "VERIFIED", **summary}, indent=2))
     return 0
 
