@@ -1,0 +1,829 @@
+{
+ "checks": 116821,
+ "degenerate": {
+  "asymmetric_quadrilateral": {
+   "S": [
+    [
+     "211/390",
+     "21/130"
+    ],
+    [
+     "21/130",
+     "179/390"
+    ]
+   ],
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    1,
+    1,
+    1
+   ],
+   "inertia_Ftilde": [
+    1,
+    0,
+    1
+   ],
+   "inertia_V": [
+    1,
+    0,
+    1
+   ],
+   "lambda": [
+    "1/3",
+    "1/12",
+    "1/3",
+    "1/4"
+   ],
+   "sites": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "5",
+     "0"
+    ],
+    [
+     "4",
+     "3"
+    ],
+    [
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "rhombus": {
+   "alpha": "1",
+   "inertia_F_simplex": [
+    1,
+    1,
+    1
+   ],
+   "inertia_V": [
+    1,
+    0,
+    1
+   ],
+   "lambda": [
+    "1/8",
+    "1/8",
+    "3/8",
+    "3/8"
+   ],
+   "sites": [
+    [
+     "2",
+     "0"
+    ],
+    [
+     "-2",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "-1"
+    ]
+   ]
+  }
+ },
+ "float_envelope": {
+  "hessian_matches_schur_formula": true,
+  "strictly_below_log_V_off_equilibrium": true,
+  "touches_log_V_at_equilibrium": true
+ },
+ "minimal_family": [
+  {
+   "N": 3,
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    1,
+    1,
+    0
+   ],
+   "inertia_V": [
+    1,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/3",
+    "1/3",
+    "1/3"
+   ],
+   "m": 1,
+   "name": "line3"
+  },
+  {
+   "N": 3,
+   "alpha": "1",
+   "inertia_F_simplex": [
+    1,
+    1,
+    0
+   ],
+   "inertia_V": [
+    1,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/3",
+    "1/3",
+    "1/3"
+   ],
+   "m": 1,
+   "name": "line3"
+  },
+  {
+   "N": 3,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    1,
+    1,
+    0
+   ],
+   "inertia_V": [
+    1,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/3",
+    "1/3",
+    "1/3"
+   ],
+   "m": 1,
+   "name": "line3"
+  },
+  {
+   "N": 3,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    1,
+    1,
+    0
+   ],
+   "inertia_V": [
+    1,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/3",
+    "1/3",
+    "1/3"
+   ],
+   "m": 1,
+   "name": "line3"
+  },
+  {
+   "N": 4,
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    2,
+    1,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "square"
+  },
+  {
+   "N": 4,
+   "alpha": "1",
+   "inertia_F_simplex": [
+    2,
+    1,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "square"
+  },
+  {
+   "N": 4,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    2,
+    1,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "square"
+  },
+  {
+   "N": 4,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    2,
+    1,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "square"
+  },
+  {
+   "N": 5,
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    2,
+    2,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/4",
+    "1/12",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "pentagon"
+  },
+  {
+   "N": 5,
+   "alpha": "1",
+   "inertia_F_simplex": [
+    2,
+    2,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/4",
+    "1/12",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "pentagon"
+  },
+  {
+   "N": 5,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    2,
+    2,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/4",
+    "1/12",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "pentagon"
+  },
+  {
+   "N": 5,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    2,
+    2,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/4",
+    "1/12",
+    "1/4",
+    "1/4"
+   ],
+   "m": 2,
+   "name": "pentagon"
+  },
+  {
+   "N": 6,
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    2,
+    3,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+   ],
+   "m": 2,
+   "name": "hexagon_sym"
+  },
+  {
+   "N": 6,
+   "alpha": "1",
+   "inertia_F_simplex": [
+    2,
+    3,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+   ],
+   "m": 2,
+   "name": "hexagon_sym"
+  },
+  {
+   "N": 6,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    2,
+    3,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+   ],
+   "m": 2,
+   "name": "hexagon_sym"
+  },
+  {
+   "N": 6,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    2,
+    3,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+   ],
+   "m": 2,
+   "name": "hexagon_sym"
+  },
+  {
+   "N": 8,
+   "alpha": "1/2",
+   "inertia_F_simplex": [
+    2,
+    5,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "m": 2,
+   "name": "octagon_sym"
+  },
+  {
+   "N": 8,
+   "alpha": "1",
+   "inertia_F_simplex": [
+    2,
+    5,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "m": 2,
+   "name": "octagon_sym"
+  },
+  {
+   "N": 8,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    2,
+    5,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "m": 2,
+   "name": "octagon_sym"
+  },
+  {
+   "N": 8,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    2,
+    5,
+    0
+   ],
+   "inertia_V": [
+    2,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "m": 2,
+   "name": "octagon_sym"
+  },
+  {
+   "N": 5,
+   "alpha": "2",
+   "inertia_F_simplex": [
+    3,
+    1,
+    0
+   ],
+   "inertia_V": [
+    3,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5"
+   ],
+   "m": 3,
+   "name": "space5"
+  },
+  {
+   "N": 5,
+   "alpha": "3",
+   "inertia_F_simplex": [
+    3,
+    1,
+    0
+   ],
+   "inertia_V": [
+    3,
+    0,
+    0
+   ],
+   "lambda": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5"
+   ],
+   "m": 3,
+   "name": "space5"
+  }
+ ],
+ "mutations_rejected": {
+  "fiber_block_positive_inf_convention": true,
+  "ftilde_equals_log_V": true,
+  "missing_1_over_d": true,
+  "perturbed_charge_not_critical": true,
+  "unqualified_equivalence_In_F_eq_In_V": true,
+  "wrong_shift_N_minus_m": true
+ },
+ "result": "PASS",
+ "square": {
+  "d2F_fiber": "-32/3",
+  "fiber_direction": [
+   "1",
+   "-1",
+   "1",
+   "-1"
+  ],
+  "hess_Ftilde": [
+   [
+    "4/3",
+    "0"
+   ],
+   [
+    "0",
+    "4/3"
+   ]
+  ],
+  "hess_V_kappa_4": [
+   [
+    "2",
+    "0"
+   ],
+   [
+    "0",
+    "2"
+   ]
+  ],
+  "inertia_hess_F_simplex": [
+   2,
+   1,
+   0
+  ],
+  "inertia_hess_V": [
+   2,
+   0,
+   0
+  ],
+  "per_alpha": {
+   "1": {
+    "d2F_fiber": "-8",
+    "hess_Ftilde_diag": "2",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "1/2": {
+    "d2F_fiber": "-32/3",
+    "hess_Ftilde_diag": "4/3",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "1/3": {
+    "d2F_fiber": "-12",
+    "hess_Ftilde_diag": "1",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "2": {
+    "d2F_fiber": "-16/3",
+    "hess_Ftilde_diag": "8/3",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "3": {
+    "d2F_fiber": "-4",
+    "hess_Ftilde_diag": "3",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "5": {
+    "d2F_fiber": "-8/3",
+    "hess_Ftilde_diag": "10/3",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   },
+   "7/4": {
+    "d2F_fiber": "-64/11",
+    "hess_Ftilde_diag": "28/11",
+    "inertia_F": [
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  "unqualified_prop_7_2_holds_here": false
+ },
+ "statement": {
+  "fiber_hessian": "d2F[v,v] = -(1/(dJ)) sum (R_i/lambda_i)(v_i - lambda_i T)^2, T = sum v_i R_i / J, v in K",
+  "gap": "(1/alpha) Hess log V - Hess Ftilde = (1/(dJ)) S^-1 (2dS - I)^2",
+  "inertia_law": "In(Hess F on the simplex) = (n+(V), n-(V) + N - 1 - m, n0(V)); In(Hess Ftilde) = In(Hess V|Pi)",
+  "normalisation": "q_i = lambda_i R_i^d (kappa = 1) unless stated",
+  "reduced_hessian": "Hess Ftilde = (1/J)(2I - S^-1/d)"
+ },
+ "sweep": {
+  "cases": 2164,
+  "inertia_histogram": {
+   "hexagon_sym|N=6|m=2|V=110|F=140": 3,
+   "hexagon_sym|N=6|m=2|V=200|F=230": 81,
+   "hexagon|N=6|m=2|V=200|F=230": 84,
+   "line3|N=3|m=1|V=100|F=110": 132,
+   "line4|N=4|m=1|V=100|F=120": 216,
+   "octagon_sym|N=8|m=2|V=200|F=250": 32,
+   "pentagon|N=5|m=2|V=110|F=130": 33,
+   "pentagon|N=5|m=2|V=200|F=220": 247,
+   "quadrilateral|N=4|m=2|V=110|F=120": 99,
+   "quadrilateral|N=4|m=2|V=200|F=210": 237,
+   "space5|N=5|m=3|V=120|F=130": 32,
+   "space5|N=5|m=3|V=210|F=220": 70,
+   "space5|N=5|m=3|V=300|F=310": 38,
+   "space6|N=6|m=3|V=120|F=140": 18,
+   "space6|N=6|m=3|V=210|F=230": 27,
+   "space6|N=6|m=3|V=300|F=320": 39,
+   "square|N=4|m=2|V=110|F=120": 84,
+   "square|N=4|m=2|V=200|F=210": 252,
+   "triangle_with_inner_site|N=4|m=2|V=110|F=120": 114,
+   "triangle_with_inner_site|N=4|m=2|V=200|F=210": 106,
+   "triangle|N=3|m=2|V=110|F=110": 152,
+   "triangle|N=3|m=2|V=200|F=200": 68
+  },
+  "v_minimum_with_F_saddle_cases": 1464
+ },
+ "vanishing_charge": {
+  "steps": [
+   {
+    "eps": "1/10",
+    "eps_times_fiber_curvature": "-44/45",
+    "inertia_F_simplex": [
+     2,
+     1,
+     0
+    ],
+    "limit": "-3/5",
+    "max_abs_hess_Ftilde_error": "751/38016"
+   },
+   {
+    "eps": "1/100",
+    "eps_times_fiber_curvature": "-3320000/5587101",
+    "inertia_F_simplex": [
+     2,
+     1,
+     0
+    ],
+    "limit": "-30/53",
+    "max_abs_hess_Ftilde_error": "397415/197638272"
+   },
+   {
+    "eps": "1/1000",
+    "eps_times_fiber_curvature": "-32120000000/56789107011",
+    "inertia_F_simplex": [
+     2,
+     1,
+     0
+    ],
+    "limit": "-300/533",
+    "max_abs_hess_Ftilde_error": "39974015/196728884352"
+   },
+   {
+    "eps": "1/10000",
+    "eps_times_fiber_curvature": "-320120000000000/568789310670111",
+    "inertia_F_simplex": [
+     2,
+     1,
+     0
+    ],
+    "limit": "-3000/5333",
+    "max_abs_hess_Ftilde_error": "3999740015/196620268033152"
+   },
+   {
+    "eps": "1/1000000",
+    "eps_times_fiber_curvature": "-32000120000000000000000/56888789333106667011111",
+    "inertia_F_simplex": [
+     2,
+     1,
+     0
+    ],
+    "limit": "-300000/533333",
+    "max_abs_hess_Ftilde_error": "39999974000015/196608122878003201152"
+   }
+  ],
+  "triangle_hess_Ftilde": [
+   [
+    "23/384",
+    "-5/384"
+   ],
+   [
+    "-5/384",
+    "23/384"
+   ]
+  ]
+ }
+}
