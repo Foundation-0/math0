@@ -1,0 +1,32 @@
+{
+  "creators": [
+    {
+      "name": "Arifuddin, Ahraz",
+      "orcid": "0009-0000-7943-4247"
+    },
+    {
+      "name": "Arifuddin, Shahid"
+    }
+  ],
+  "description": "Foundation-0's home for machine-checkable mathematics: Lean-checked results, exact certificates, replayable verifiers, studies, and packages. Each result keeps its own status label. Not peer reviewed. Directed by Ahraz Arifuddin. Researched and verified by different model families across Gemini, Claude, Grok, OpenAI, and Muse.",
+  "keywords": [
+    "mathematics",
+    "formal verification",
+    "Lean",
+    "exact certificates",
+    "reproducible research",
+    "foundation-0"
+  ],
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Foundation-0/math0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "title": "math0: machine-checkable mathematics",
+  "upload_type": "software",
+  "version": "1.1.0"
+}
