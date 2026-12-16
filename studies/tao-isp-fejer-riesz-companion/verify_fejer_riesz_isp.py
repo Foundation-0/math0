@@ -57,6 +57,9 @@ def atoms(m, r, p, v):
     if m == 1:
         return dict(minus_one=W)
     if m > 3:
+        # The reconstruction below is a degree-m recurrence with a closed
+        # form only for m <= 3. For larger m the certificate keeps the
+        # moment/lower-bound data and records atoms as null.
         return None
     den = mul([2], v[0])
     x = add(v[0] if m == 3 else [0], mul([-1], v[1]))

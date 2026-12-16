@@ -78,4 +78,4 @@ python3 -I -B -W error verify_disk_limit.py
 sha256sum -c SHA256SUMS
 ```
 
-The first command regenerates the original local certificates in dependency order. The second regenerates both beyond-companion certificates. The three isolated runs rebuild the fixed-radius certificate. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
+The first command regenerates the original local certificates in dependency order. The second regenerates both beyond-companion certificates. The three isolated runs rebuild the fixed-radius certificate. The atom reconstruction is attempted only for `m <= 3`; certificate rows for `m = 4, 5, 6` therefore record `"atoms": null`, while their lower-bound and count data are present and checked. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
