@@ -1,0 +1,16 @@
+# What would change the answers?
+
+If 555 middle atoms do exist, what would we have to see in their four quadrant counts? That question gave a better lower bound one integer earlier. I would start there again, keeping the odd ninth moment separate, since this is where the two orders could part company.
+
+| Desired result | Work backwards from it | Decisive test |
+|---|---|---|
+| Six wells on eight unit sites | In a reflected strip try three positive abscissae, or two on the axis and two exchanged pairs. Reuse the field and derivative bounds. | Six disjoint interior boxes with strict inclusion and positive Hessians suffice. Loss of one box rejects only that witness. |
+| Three wells on four weighted sites below 10 | Release the splitting ordinate first. At ordinate one with a receding lower pole, positive quartic curvature excludes the lower equilibrium in the stated range. | Solve the force and curvature equations together, then enclose all three minima at finite pole distance. A sign change in a limiting coefficient alone is insufficient. |
+| Decide 557 against 558 | At 555 middle atoms compute the four inverse counts for each surviving sign triple. Add a second partition at the other double contact or a ninth-degree row for order ten. | A verified contradiction for every integer tuple closes the lower side. An interior list satisfying every required power sum closes the upper side. |
+| Bound every connected reset length | Record the credit on entry to each occupied set, including nonmerging uses of the map. Any excess over the one-step allowance has to be paid before the next reset. | The set $\{2,3\}$ on the four-path forces a one-step overrun. The branching ties at five and six rule out strict loss from branching alone. |
+| Decide $T(8)$ | Deleting a seven-class from a balanced column of a putative 21-set leaves only 14 words. Recover the missing size-14 bases and all balanced size-15 bases before trying the clique dual again. | A 21-word witness or covers below the required deletion size in every possible branch would settle it. A failed greedy cover would settle neither side. |
+| Reduce the fourth moment further | Record which pairs of distance-two supports can grow together in the same projection, then optimise the sum with a common weight vector. | A smaller uniform coefficient with a vanishing additive remainder suffices. A short code alone only tests the finite-length statement. |
+| Predict another fourth-order lift | Filter by the prefix, then compute the next two digits of the product at zero. | Require divisibility by $p^4$, a nonzero next unit for exact order four, and direct checks at all small heights. A first-digit hit gives only step intervals. |
+| Determine equality for variable weak projections | Replace the common projected length by its actual fourth moment. If the mean sign is inconclusive, minimise over the strong directions before restricting to a weak line. | One descending line excludes a minimum. A positive mean alone cannot certify positivity in every direction. |
+
+The [proofs](PROOFS.md) distinguish the obstructions that survive a change of coordinates. In particular, no change of grounded reference can turn one critical edge into a full isotropic nullspace.
