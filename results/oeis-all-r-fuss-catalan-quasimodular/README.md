@@ -6,6 +6,8 @@ Viewed column by column in $y$, the $r$-dependence is not an ad hoc family of re
 
 The entire algebraic development is formalised strictly inside **pure Lean `4.36.0` (`Init` only, zero external dependencies, `-DwarningAsError=true`, `autoImplicit = false`, zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`)**. Every module uses Lean 4's `module` system and passes independent kernel replay (`lake env leanchecker --fresh AllRFussCatalan`). The six computational core modules (`RatQ` through `WeierstrassPadic`) are fully constructive and depend at most on `propext`; `Defs`, `Bridge`, and `Sharpness` lift the hierarchy onto a proof-free public `Rat`/`QPoly` interface using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Two independent, standard-library-only exact-$\mathbb{Q}$ Python suites (`verify.py` / `test_verify.py` and `verification/verify.py`) cross-check the unformalised bivariate $q$-series bridge, the OEIS triangles, and all headline identities.
 
+**Catalogue listing (waived for now, tracked in #144).** This package is not in `catalog.json`. It lives outside `lean/Math0`, so a bare entry would raise the expected count in `lean.yml` while the main build still emits its current number of statement checks, and `gen_contents.py` would overwrite this hand-written README. Issue #144 tracks the policy choice; until it lands the result is listed here and from the PR, not on the site catalogue.
+
 ---
 
 ## From Hanna's Equation to the Master Formula
