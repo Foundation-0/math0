@@ -433,7 +433,7 @@ def analyze_family(name, A, expect_tp, expect_equality, rank1_expected=False):
         rank1 = all(W[i][j] == W[i][0] + W[0][j] - W[0][0]
                     for i in range(n) for j in range(n))
         check(f"{name}:W_rank1_r_i+c_j", rank1,
-              "globally TP monomial => all 2x2 products tie in degree")
+              "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here")
     spectrum, certs = [], []
     for mu in sorted(set(tslopes), reverse=True):
         mult = tslopes.count(mu)

@@ -28,7 +28,7 @@
    "passed": true
   },
   {
-   "detail": "globally TP monomial => all 2x2 products tie in degree",
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
    "name": "TP_rank1_LW3:W_rank1_r_i+c_j",
    "passed": true
   },
@@ -83,7 +83,7 @@
    "passed": true
   },
   {
-   "detail": "globally TP monomial => all 2x2 products tie in degree",
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
    "name": "TP_rank1_LW4:W_rank1_r_i+c_j",
    "passed": true
   },
@@ -138,7 +138,7 @@
    "passed": true
   },
   {
-   "detail": "globally TP monomial => all 2x2 products tie in degree",
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
    "name": "TP_rank1_LW5:W_rank1_r_i+c_j",
    "passed": true
   },
@@ -283,7 +283,7 @@
    "passed": true
   },
   {
-   "detail": "globally TP monomial => all 2x2 products tie in degree",
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
    "name": "Cauchy3_TP:W_rank1_r_i+c_j",
    "passed": true
   },
