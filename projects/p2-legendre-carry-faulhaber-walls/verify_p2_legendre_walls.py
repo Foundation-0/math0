@@ -401,6 +401,14 @@ def verify_h1(seq_results):
         actual_unit = (-2 * ((-1) ** (K - 1)) * s5["g_units"][25]) % 5
         nb = naive_bound(K, r)
         fl = nb - (K + 1) // 5
+        # Tie the Newton-order value to the direct filtered-sequence run (m = 0, s = 1)
+        # instead of only comparing it with the naive bound it was built from.
+        # The only m = 0, s = 1 run is at r = K - 1 = 22, so this cross-check is for K = 23.
+        if K == 23:
+            _, job0, v0 = seq_results["h4_p5_s1_n1_m0"]
+            seq_pair = angular(filt(v0, 5, 23)[22], 5, 5 ** job0[6])
+            check(seq_pair is not None and seq_pair[0] == actual_val,
+                  (K, seq_pair, actual_val))
         check(actual_val == fl - 1 and actual_unit != 0, (K, actual_val, fl, actual_unit))
         p5_cliff_cases.append(
             dict(K=K, r=r, naive=nb, linear_floor=fl, actual=[actual_val, actual_unit])

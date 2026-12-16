@@ -795,7 +795,9 @@ theorem cert_p5_d25 :
   ⟨rfl, rfl, rfl⟩
 
 /-- Exact certificate for the `p = 5, K = 23, r = 22` linear-floor breakdown:
-    naive `297`, linear floor `293`, actual `292 < 293`. -/
+    naive `297`, linear floor `293`, Newton-order value `292 < 293`.
+    (The identification of `292` with the filtered sequence's valuation is the
+    Python modular computation, not part of this theorem.) -/
 theorem cert_p5_K23_r22_breakdown :
     naiveBound 23 22 = 297 ∧
     linearFloor 5 23 22 = 293 ∧
@@ -803,7 +805,8 @@ theorem cert_p5_K23_r22_breakdown :
     292 < 293 :=
   ⟨rfl, rfl, rfl, Nat.lt_succ_self 292⟩
 
-/-- Exact certificate for `p = 5, K = 24, r = 23`: naive `322`, floor `317`, actual `316 < 317`. -/
+/-- Exact certificate for `p = 5, K = 24, r = 23`: naive `322`, floor `317`,
+    Newton-order value `316 < 317`. -/
 theorem cert_p5_K24_r23_breakdown :
     naiveBound 24 23 = 322 ∧
     linearFloor 5 24 23 = 317 ∧
