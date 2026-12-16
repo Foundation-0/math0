@@ -4,6 +4,8 @@ Fix a rational exponent and the equilibrium equation on a regular simplex become
 
 That distinction came out of applying the companion construction in [Tao’s cyclic chain (#135)](https://github.com/Foundation-0/math0/pull/135) to the rays in the [Moran–Cordella simplex study (#134)](https://github.com/Foundation-0/math0/pull/134). The [analysis](BRAID_ANALYSIS.md) gives the proofs and counterexamples. We use $U(p)=\sum_i q_i|p-a_i|^{-\alpha}$ with positive charges, $s=\alpha+2=2d$ and $h=(d-1)/d$.
 
+**Status:** the results below are claimed. The main proofs are written arguments in the text, backed by exact finite checks over rationals and integers; only the finite arithmetic in `FoldArithmetic.lean` is machine-checked. There has been no peer review and no formal verification of the main arguments.
+
 ## How many minima fit in one small ball?
 
 For every $m\ge3$ and every $\alpha>0$, **$2m-1$ positively charged vertices on the unit circle suffice for $m$ strict minima in an arbitrarily small ball**. With both reflections $2m$ suffice. The [proof](CONVEX_POLYGONS.md) gives a single centred flat point for both reflections at every exponent. For one reflection I use the centred construction near the harmonic limit and, for arbitrary exponents and orders, move the first wells towards a short arc where further pairs can be inserted. The sharp rank counts concern the specified moments. The minimum number of sites without these constraints remains open.
@@ -71,7 +73,7 @@ done
 
 All three modes produced the same 11,561 bytes. The certificate SHA-256 is `664a5e33213eed260bb163905b3d788c09e6b998c621fadc4fc51eed1b236602`.
 
-The follow-up uses the standard library alone. The [arithmetic file](FoldArithmetic.lean) was checked with Lean 4.37.0.
+The follow-up uses the standard library alone. The [arithmetic file](FoldArithmetic.lean) was checked with Lean 4.37.0. The path-scoped CI job runs the Python verifiers; it does not build the Lean file, so that check remains manual.
 
 ~~~bash
 python3 -I -B verify_folds_and_polygons.py
