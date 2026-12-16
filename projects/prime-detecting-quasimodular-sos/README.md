@@ -79,7 +79,8 @@ The Lean development uses only `Init` from Lean 4.36.0 and avoids
 `propext`, so every theorem is expected to have an empty axiom list. The
 PR ships no axiom-audit log, so the replay below is the evidence a reader can
 reproduce: it generates a file importing the module and prints the axioms of
-all 130 theorems. Run from `lean/`:
+all 130 theorems. Build the module first (`lake build` in `lean/`, as in the
+steps below), because the replay imports it. Then run from `lean/`:
 
 ```sh
 check=$(mktemp --suffix=.lean)

@@ -1,7 +1,8 @@
 /-!
 # Prime-detecting quasimodular coefficients and rational SOS partitions of unity
 
-Pure `Init` development. Every theorem is checked to depend on no axioms.
+Pure `Init` development. Every theorem is expected to depend on no axioms (see the
+replay in the project README; no axiom-audit log or CI build ships with this project).
 Core lemmas whose proofs rely on `propext` are avoided; the elementary facts
 used here are reproved below, and polynomial identities over `Nat` are
 discharged by a small reflective normaliser (`RExpr.nf`).
