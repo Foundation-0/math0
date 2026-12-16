@@ -1,0 +1,41 @@
+11 rounded 338 cut 320 before row tests 320 extensions 44 distinct 24
+15 rounded 26284 cut 25515 before row tests 25515 extensions 199 distinct 94
+19 rounded 3499393 cut 3411968 before row tests 3440640 extensions 2566 distinct 1837
+23 rounded 711034613 cut 698900000 before row tests 703125000 extensions 5348 distinct 4001
+27 rounded 204790288427 cut 202300000000 before row tests 202300000000 extensions 8559 distinct 6747
+order family N D H P
+11 base 50 0 3 3
+11 border 0 0 0 3
+11 closure 42 0 2 0
+11 perturbations 205 0 0 23
+15 base 166 0 3 7
+15 closure 199 0 0 0
+15 perturbations 243 0 1 0
+15 witness 0 0 0 2
+19 base 478 0 3 9
+19 border 0 0 11 13
+19 closure 2558 0 2 6
+19 perturbations 175 0 0 3
+19 witness 0 0 0 1
+22 base 10 0 1 0
+22 even 441 0 5 3
+22 rectangles 24 0 5 0
+22 witness 0 0 0 2
+23 base 1228 0 19 8
+23 border 0 0 33 7
+23 closure 5333 0 12 3
+23 perturbations 186 0 0 0
+23 witness 0 0 0 2
+27 base 2962 0 33 15
+27 border 0 0 104 15
+27 closure 8551 0 8 0
+27 perturbations 306 0 0 0
+27 witness 0 0 0 1
+34 base 16 0 1 0
+34 even 300 0 1 3
+34 rectangles 63 0 8 0
+34 witness 0 0 0 2
+58 base 28 0 1 0
+58 even 259 0 3 1
+58 rectangles 195 0 14 0
+nonpositive perturbations [(11, 4), (15, 2), (19, 2), (23, 2), (27, 2)]
