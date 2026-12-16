@@ -6,6 +6,8 @@ Sean Moran and Francesco Cordella, *A sharp four-equilibrium bound for three pos
 
 Four charges can have three strict minima even when **every site is a vertex**. In a triangle, where the barycentrics are unique, the same squared directions that locate the incenter give a smooth critical oval with precisely three ordinary cusps in its charge image, for every shape and positive exponent. On a regular simplex, unimodality of one barycentric equation forces every companion onto a face ray.
 
+**Prior work at Coulomb.** For $\alpha=1$ the triangle result is already proved, twice: by hand in [Kintali, *A Sharp Maxwell Bound for Three Point Charges*](https://shivakintali.github.io/papers/Maxwell3.pdf) (1 August 2026), and with interval certification in [Besevic, hexagon:2612.01132v2](https://hexagonmath.org/pdf/2612.01132v2) (10 December 2026; [doi:10.5281/zenodo.25069237](https://doi.org/10.5281/zenodo.25069237), code at [`ivan-fr/maxwell-three-charges-proof`](https://github.com/ivan-fr/maxwell-three-charges-proof)). Kintali's shape function $\Xi$ is our $Z$, his fold $|\Xi|=1/3$ is our $|Z|=r$ at $r=1/3$, and he counts exactly three ordinary cusps on each fold circle; Besevic's Theorem 3.1 is our determinant identity at $d=3/2$. What this study adds to the triangle is every other exponent, where the cusp count needs the sign of the power mean's fourth derivative for all $r\in(0,1)$; a one-line orientation identity in place of Kintali's degree-11 polynomial; and the incenter as the unique zero of $Z$, around which every level is a single oval. Neither paper treats strict minima at convex sites or the regular simplex. The counterexamples to Maxwell's total count in space (Kintali; Arathoon, Ball and Kvalheim) bound all equilibria in $\mathbb R^3$, which is a different question from strict minima of the planar energy.
+
 The [proofs and ray table](RIESZ_CLASSIFICATION.md) and [lower-exponent examples](RIESZ_BOUNDARY.md) use the **distance exponent** $\alpha$ in $U_\alpha=\sum q_i|p-a_i|^{-\alpha}$. The lowest certified convex example here has $\alpha=12484029160831/2^{40}\approx11.35415838$. The feasible set is open. Its infimum and the Coulomb case remain unresolved.
 
 **Correction.** In four dimensions the ten edge-ray companions occur at $\alpha=D-2=2$, so $s=\alpha+2=4=D$. The previous value one was the power of squared distance. Coulomb $\alpha=1$ gives five vertex companions and a central maximum.
@@ -87,8 +89,10 @@ Normalise positive $u \in \mathbb{R}^4$ and let $B_i$ be the rows of an orthonor
 | Global upper bound on planar four-charge minima | open, at least three even in strictly convex position at the exponents above |
 | Sup-quotient smooth with physical inertia; inf-quotient creases and double well | exact |
 | Incenter gap $\alpha^2/(4(\alpha+1)^2)$, every triangle; $y_h = (2d-1)y_*$ | exact |
-| Equilateral: one smooth oval, exactly three ordinary charge cusps | exact |
-| Cusp count for non-equilateral triangles | one smooth physical oval, no physical cusps and three ordinary image cusps for all $\alpha>0$ |
+| Equilateral: one smooth oval, exactly three ordinary charge cusps | exact; at $\alpha=1$ already in Kintali and Besevic v2 |
+| Cusp count for non-equilateral triangles | one smooth physical oval, no physical cusps and three ordinary image cusps for all $\alpha>0$; known at $\alpha=1$ (Kintali; Besevic v2), new for $\alpha\ne1$ |
+| Orientation identity $[e_1,e_2,e_3]=-4[v_1,v_2][v_2,v_3][v_3,v_1]/(R_1R_2R_3)$; unique zero of $Z$ at the incenter | exact, closed form; same conclusion $\lvert b\rvert<\lvert c\rvert$ as Kintali's identity (3.3) |
+| Determinant identity for general $d$ | exact; at $d=3/2$ it is Besevic's Theorem 3.1 |
 | Flat tetrahedron family, nondegenerate companions, 693 Eq. (5.13) margins | exact construction; interval-certified roots |
 | Maximum number of equilibria for a flat Coulomb tetrahedron | open, four observed |
 | Regular simplex with equal charges | all dimensions and face sizes, signed harmonic index $(-1)^{D+j}\binom Dj$ with $j=\lfloor D/2\rfloor$ |
