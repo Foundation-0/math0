@@ -11,6 +11,7 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "scripts/test_build_site_reviews.py"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "23 */2 * * *"
@@ -30,6 +31,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      checks: read   # CI state at each open PR's head, for the Repo page
+      issues: read   # when the held:polish label was applied, for the public "final fixes" status
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +41,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Test how reviews are read
+        run: python scripts/test_build_site_reviews.py
 
       - name: Build site/data.json
         env:
