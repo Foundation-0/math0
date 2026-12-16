@@ -1,33 +1,34 @@
-# Seven charges, five wells and six exact threshold questions
+# How many sites does one more minimum cost?
 
-I wanted to know how much of the geometry of a potential you could change by moving the charges alone. With six equal charges you can get four strictly stable equilibria in the plane. With seven you can get five. What changed between the two constructions is quite small. A reflection fixes one of the five equilibria and exchanges the other four in pairs.
+With five equal charges one can get three strict local minima. With six one can get four, and with seven one can get five. I wanted to understand why that difference of two kept appearing. There is a construction in which it literally counts triangles. Three consecutive sites enclose one well and two of them participate in the next triangle.
 
-There is a related counting question in the disk calculation below. How much do we lose by replacing individual points by a measure? At 554 points even the parity of three signed counts matters. The three signs come from the two axes and their product. Estimating them separately misses the last contradiction.
+For every $N\ge3$ and every $\alpha\ge7/4$ a strictly convex integer $N$-gon with unit charges can have **at least $N-2$ strict local minima** of $\sum |z-a|^{-\alpha}$. For each fixed $N$ this also holds for sufficiently small positive exponents, by a different argument. Eight and nine sites give six and seven wells respectively at exponents one and two.
 
-| Question | What the calculation gives | What it leaves open |
+In the scalar disk problem the last integer turned on a related question of what had been left out of a count. I had kept the signs in one part of the disk and discarded them in the other. Retaining both excludes 555 middle atoms. Together with the interior construction this gives **dimension 558 at both orders nine and ten**, at and just below radius one half.
+
+| Question | Established here | Remaining question |
 |---|---|---|
-| Planar unit charges | At exponents 1 and 2, at least four minima on six vertices and five on seven or eight | Optimal multiplicity, three wells below 10 on a general weighted quadrilateral |
-| Scalar moment problem | $557\le D^*_{\rm int}(9),D^*_{\rm int}(10)\le558$ at and just below half radius | Whether 555 middle atoms suffice |
-| Connected swaps | Maximum 34 on eight states. Six path constructions work indefinitely. Branching trees tie at five and six | Universal upper bound and unrestricted equality list |
-| Trifferent codes | $T(5),T(6),T(7)=10,13,16$ respectively, $20\le T(8)\le21$. Fourth moment at most $190/81+3(5/6)^n$ | Size 21 and the best asymptotic coefficient |
-| Carry congruences | 49 exceptional steps in 75,791 pairs through 1,000. Three constant terms have order at least three | Distribution beyond the finite range |
-| Riesz and grounded angle Hessians | A two-block law for arbitrary multiplicity. One negative edge has a scalar threshold | Equality for general anisotropic configurations with variable projected lengths |
+| Planar charges | Two all-size ranges and 26 further rational enclosures | The intermediate range for arbitrary size and the optimal multiplicity |
+| Scalar disk | 558 at orders 9 and 10, at least 2195 from order 11 | Attainment at the next even constraint |
+| Connected swaps | Maximum 34 on eight states, six indefinite path constructions, branching ties at five and six | Universal upper bound and equality cases |
+| Trifferent codes | $T(5),T(6),T(7)=10,13,16$. A 21-set at length eight must have every column balanced. Leading coefficient 2 for the partition and projection bound | $T(8)=20$ or 21, and sharpness for the fourth moment itself |
+| Carry congruences | Two digits and the height correction explain all 49 exceptions in 75,791 pairs through 1,000 | Distribution beyond the checked primes |
+| Riesz and grounded Hessians | A two-block law for arbitrary multiplicity and a scalar threshold for one negative edge | Equality with variable projected lengths |
 
-The [proofs](PROOFS.md) include the exact scope of each statement. [What would change the answers?](FUTURE_BACK_UNLOCKS.md) gives the next tests. These are comparisons with the starting bounds in this study. They carry no claim of priority.
+Read the [second proofs](SECOND_PROOFS.md) for the four new results, the [first proofs](PROOFS.md) for the six starting arguments and the [record of changes](SESSION_TIMELINE.md) for the successive bounds. [Evidence and scope](FINDINGS.md), [proof dependencies](FORMALIZATION_SPEC.md), [checks that changed the argument](SELF_METAREFLECTION.md) and [open questions](FUTURE_BACK_UNLOCKS.md) distinguish the finite checks from the general arguments.
 
 ## Reproduce the finite calculations
 
-Use Python 3.11 or later with the standard library. Run from this directory. The longest step generates and tests the punctured codes.
+Use Bash and Python 3.11 or later with the standard library. Run from this directory. The punctured code enumerations take several minutes. The first verifier compares the reconstructed bytes to `CERT.json`. The second prints its full reconstruction for comparison with `SECOND_CERT.json`. Neither writes into the study.
 
 ```sh
-set -eu
+set -euo pipefail
 sha256sum -c SHA256SUMS
-python3 -I -B verify.py
-sha256sum -c SHA256SUMS
-python3 -I -O -B verify.py
-sha256sum -c SHA256SUMS
-python3 -I -B -W error verify.py
-sha256sum -c SHA256SUMS
+for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+  python3 $mode verify.py
+  python3 $mode verify_second.py | cmp - SECOND_CERT.json
+  sha256sum -c SHA256SUMS
+done
 ```
 
-[verify.py](verify.py) regenerates [CERT.json](CERT.json) from the constants and searches in the file. Fractions in the record are strings. The proofs carry the quantifiers over arbitrary lengths, dimensions and heights. The finite checks include counterexamples to two tempting extensions and use integer and rational arithmetic throughout.
+The two certificates are separate so that the original bounds can still be reproduced. Integers have arbitrary precision and rational outputs use fraction strings. The [workflow](../../.github/workflows/six-exact-thresholds-ci.yml) repeats the comparisons on three Python versions.

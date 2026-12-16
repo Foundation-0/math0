@@ -1,5 +1,7 @@
 # What determines the threshold?
 
+This is the first calculation. The [second proofs](SECOND_PROOFS.md) resolve the disk interval and extend the polygon, trifference and carry results. Statements about remaining questions below describe this first stage.
+
 ## 1. Planar unit charges
 
 Let $U(p)=\sum_{a\in S}|p-a|^{-\alpha}$. Each row is a separate example. Divide the vertices by 100 and read clockwise. All the charges are one.

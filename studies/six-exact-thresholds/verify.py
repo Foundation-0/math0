@@ -1076,7 +1076,7 @@ def main():
     )
     data = (json.dumps(payload, indent=2, default=str, allow_nan=False) + "\n").encode()
     dest = Path(__file__).with_name("CERT.json")
-    dest.write_bytes(data)
+    check(dest.read_bytes() == data, "certificate mismatch")
     print("PASS", hashlib.sha256(data).hexdigest())
 
 
