@@ -1,0 +1,66 @@
+# Future-back unlocks for big descents
+
+The same Fibonacci defect which rules out real-rootedness leaves a positive leading coefficient in the ordinary log-concavity inequality. How much of the latter survives down to the constant term?
+
+## Cassini versus Pascal
+
+For [ERZ26], Conjecture 4.6, write $B_n(t)=\sum_k b_{n,k}t^k$ and take binomials outside their combinatorial support to be zero.
+
+$$
+b_{n,k} = \sum_j \binom{k+2-j}{j} \binom{n-k-2+j}{k},
+\qquad \Delta_k(n)=b_{n,k}^2-b_{n,k-1}b_{n,k+1}.
+$$
+
+The first binomials sum to $F_{k+3}$, so for fixed $k$,
+
+$$
+b_{n,k} = \frac{F_{k+3}}{k!} n^k + O(n^{k-1}).
+$$
+
+Pascal contributes the ratio $(k+1)/k$ and Cassini gives $F_{k+3}^2 - F_{k+2} F_{k+4} = (-1)^k$. Consequently
+
+$$
+[n^{2k}] \Delta_k(n) = \frac{F_{k+3}^2 + (-1)^k k}{k! (k+1)!} > 0
+\qquad(k\ge1),
+$$
+
+since $F_{k+3}\ge k+2$. This proves eventual positivity at each fixed index. Yet at $k=1$,
+
+$$
+\lim_{n\to\infty}\frac{b_{n,1}^2}{b_{n,0}b_{n,2}}=\frac{2\cdot3^2}{2\cdot5}=\frac95<2.
+$$
+
+Ultra-log-concavity (ULC) requires at least $2d/(d-1)$ for $d=\deg B_n=\lfloor2(n-1)/3\rfloor$. The threshold follows directly. For $n\ge11$, $b_{n,0}=2$, $b_{n,1}=3n-7$ and $b_{n,1}^2-4b_{n,2}=121-(n-14)^2$. Thus the required nonnegative difference
+
+$$
+d[121-(n-14)^2]-(3n-7)^2
+$$
+
+is $-4,-22$ at $11,12$ respectively. From 13 onwards even $242(n-1)/3$ falls short of $(3n-7)^2$, with the gap increasing. Newton's inequalities therefore exclude real-rootedness for every $n\ge11$.
+
+Run this test first on any family with positive leading weights $a_k/k!$ and growing row degree. If $a_k^2-a_{k-1}a_{k+1}=\pm c$, ordinary LC has leading numerator $a_k^2\pm kc$, whereas ULC divides out the factorial advantage asymptotically. A negative defect with $a_k^2>kc$ separates the two. Equality needs the next coefficient.
+
+## Which positivity transfers?
+
+* The array scans found no negative minors of orders 2, 3, 4 and 5 through $n=90,28,12,9$ respectively, starting at 2. The TP5 run evaluated 230 order-five minors.
+* Each column is PF$_\infty$. Its generating function is $x^k\Phi_{k+2}(x)/(1-x)^{k+1}$ with $\Phi_m=\sum_j\binom{m-j}{j}x^{m-j}$. The recurrence $\Phi_m=x(\Phi_{m-1}+\Phi_{m-2})$ with initial terms $1,x$ gives nonzero roots $-4\cos^2(j\pi/(m+1))$ for $1\le j\le\lfloor m/2\rfloor$. Hence the column convolves shifts, positive two-term factors and geometric sequences. Exact Sturm counts in $(-4,0)$ agree for $m=2,\ldots,62$.
+* Array TP2 alone allows rows $(1,1,2),(2,3,7)$ with $9<14$. Even for $b$, no fixed linear combination of the two adjacent row minors bracketing $n$ on columns $k-1,k$ fits $\Delta_k$ across the tested interior points ($6\le n\le29$, $2\le k\le7$). For $M_{r,c}=b_{\lceil3r/2\rceil+1,c}$ on indices 0 through 20, shifting the rows forward by one gives $J=M^{-1}M_{\rm shift}$ with 109 negative entries. This rules out that production matrix.
+
+## Put all three columns at the same origin
+
+Let $P_r$ denote the polynomial extension of the sum for $n\ge r+2$. Set $s=k+3$, the earliest common validity shift, and $\nabla_+ f(n)=f(n+1)-f(n)$. Vandermonde gives
+
+$$
+A_{r,m}^{(s)}=\nabla_+^m P_r(s)=\sum_j\binom{r+2-j}{j}\binom{s-r-2+j}{r-m}.
+$$
+
+With zero padding, $(A_{k,m}^{(k+3)})^2\ge A_{k-1,m}^{(k+3)}A_{k+1,m}^{(k+3)}$ had zero failures for $2\le k\le30$, $0\le m\le k+1$. Prove this pointwise inequality, then control the mixed indices. Squaring a sum introduces products the diagonal test never sees.
+
+$$
+\Delta_k(n)=\sum_{m=0}^{2k}c_{k,m}\binom{n-s}{m},\qquad
+c_{k,m}=\sum_{i=0}^m(-1)^{m-i}\binom mi\Delta_k(s+i),\quad n\ge s.
+$$
+
+All 60/60 expansions for $1\le k\le60$ have nonnegative integer coefficients at this minimal shift. Zeros occur, e.g. $c_{6,0}=0$. One certificate covers the entire tail. Direct checks for $2\le n\le k+2$ complete each column.
+
+For a uniform proof, collect products of indices $a,b$ against $\binom ma\binom a{a+b-m}$, the number of pairs of subsets covering an $m$-set. This reproduces the differences through $k=20$. A negative coefficient would refute this certificate strategy while leaving row LC open. For a separate $p$-adic test, plot $(m,v_p(c_{k,m})-v_p(m!))$ for nonzero terms to track divisibility in the falling-factorial basis. Re-expand in powers before inferring root valuations from a Newton polygon.
