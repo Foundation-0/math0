@@ -51,13 +51,20 @@ For every $\varepsilon>0$, the vertex bound gives $D^*_{\rm int}(3,\varepsilon)=
 | What is verified? | The general arguments are on paper. Exact arithmetic tests finite witnesses, KMS identities through $M=6$ and the reported grid. No Lean formalisation or priority claim. |
 | What survives in the tower? | The report proves cut rank $2d$ for the specified filtration. Arbitrary changes of basis and the tridiagonal invariant subspace problem remain open. |
 
+## Beyond companion blocks
+
+The [beyond-companion study](beyond-companion/BEYOND_COMPANION_REPORT.md) asks which constraint an optimal finite extension actually spends dimension on. With arbitrary nonzero links the sharp leading constant is $2/4^M$, not 2, and fixing every link still beats 2 for any $c>2/(3M)$. At $d=6,\ \varepsilon=1/2$ with exact anchors, the core needs 8 slots, Tao's strong pair 11 and the whole-row test of §15 needs 13, while the scalar disk still costs 38. For odd $d=3,5,7$ the disk optima are $10,38,146$ at $\varepsilon=1/2$ and $12,38,146$ just below it.
+
+An [independent cross-check](beyond-companion/CROSSCHECK_AND_D9.md) corrects one sentence in that study, since Definition 14.3 needs a chain gap of two, not three. No number moves, because the gap is $-1 \bmod d$. It also proves $554\le D^*\le558$ at $d=9$, where the lower end is the Fejér–Riesz mass $W^*(4,1/2)=551.797866\ldots$ above.
+
 ## Replay
 
 From this directory with Python 3 and its standard library, run
 
 ```sh
 python3 -I -B verify_fejer_riesz_isp.py && python3 -I -B verify_isp_companion_unlocks.py
+(cd beyond-companion && python3 -I -B verify_tao_beyond_companion.py && python3 -I -B verify_tao_autopeel_crossfamily.py)
 sha256sum -c SHA256SUMS
 ```
 
-The first command regenerates both local JSON certificates in dependency order. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
+The first command regenerates both local JSON certificates in dependency order. The second regenerates the two beyond-companion certificates; the first of those takes a few minutes. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
