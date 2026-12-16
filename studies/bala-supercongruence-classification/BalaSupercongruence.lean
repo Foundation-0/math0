@@ -2,7 +2,7 @@ import Init
 
 /-!
 The algebra of the bivariate generating function and the half-block lift.
-The power series interpretation and the arithmetic estimates are in FINDINGS.md.
+The power series interpretation and the arithmetic estimates are in the study README (README.md).
 Only distributivity and elementary monoid laws are needed for the polynomial part.
 -/
 namespace Bala
