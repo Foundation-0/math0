@@ -13,7 +13,7 @@ $$
 B_j\le T_2(12j+62)\qquad\text{for every } j\ge2,
 $$
 
-so the two theorems this one cutoff family serves become
+so wherever this one cutoff family is used, the two results it serves become
 
 $$
 c\le T_3(12n+87)\,\operatorname{rad}(abc)^{1+1/(n+1)}
@@ -76,7 +76,11 @@ turns a cutoff below $T_2(Aj+C)$ into `LogGap A (A + C + 1)`, here
 $12+62+1=75$, and
 [`abc_of_log_radical_bound`](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/047631f8f9d7279aa479579e60ac30e918137ed5/RationalAbc/Reduction.lean)
 at $j=n+2$ adds one storey and one unit, $12(n+2)+62+1=12n+87$. Nothing else
-in the chain moves. In Lean the change would sit in `Cutoff.lean` (the choice
+in the chain moves, and nothing else is assumed: the standalone library reaches
+`AbcInequality ∧ LogGap 12 78` from named hypotheses (section 8 of the
+commentary in #147), so the sharper pair holds under exactly the same
+hypotheses, and in any derivation that supplies `LogRadicalAbove` for this
+cutoff. In Lean the change would sit in `Cutoff.lean` (the choice
 of $K$ and the last `calc`) and in the two specialisations. I have not built
 it, so everything above is checked in exact integer arithmetic, not by the
 kernel.
