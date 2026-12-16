@@ -82,6 +82,43 @@ class Quotes(unittest.TestCase):
         self.assertIn("proof gap", s["blockers"])
 
 
+class Classification(unittest.TestCase):
+    """Substantive problems are found in any sentence, so a polish request beside them cannot make
+    the public page read "final fixes"."""
+
+    CI = " One blocker remains: no workflow runs the verifier."
+
+    def test_proof_gap_phrasings(self):
+        for st in ("One proof step is invalid.", "The argument does not prove the bound.",
+                   "There is a hole in the proof at line 9.", "The stated bound is false for n = 3.",
+                   "The proof is incomplete.", "One step in the fourth moment proof is not established.",
+                   "The lemma does not hold for even n.", "The induction is circular."):
+            self.assertIn("proof gap", B.blocker_tags(st + self.CI), st)
+
+    def test_verifier_defect_without_a_blocker_word(self):
+        self.assertIn("verifier code", B.blocker_tags("vp_int returns 999 for zero." + self.CI))
+
+    def test_unrunnable_verifier_without_a_blocker_word(self):
+        self.assertIn("reproducibility", B.blocker_tags("python3 verify.py exits immediately with FileNotFoundError." + self.CI))
+
+    def test_ci_only_stays_polish(self):
+        self.assertEqual(B.blocker_tags("The verifier passes with 0 failures and regenerates the certificate byte "
+                                        "for byte." + self.CI), ["CI"])
+
+    def test_fixed_problem_is_not_counted(self):
+        self.assertEqual(B.blocker_tags("The earlier gap in the proof is fixed." + self.CI), ["CI"])
+
+    def test_end_to_end_proof_gap_beside_ci_reads_in_review(self):
+        s = status([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out. One proof step is invalid." + self.CI)])
+        m = {"draft": False, "kind": "math", "checks": {"math": True}, "review": s}
+        self.assertEqual(B.public_status(m), "in review")
+
+    def test_end_to_end_ci_only_reads_final_fixes(self):
+        s = status([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out." + self.CI)])
+        m = {"draft": False, "kind": "math", "checks": {"math": True}, "review": s}
+        self.assertEqual(B.public_status(m), "final fixes")
+
+
 class PublicStatus(unittest.TestCase):
     def pr(self, *tag_lists, math=True):
         return {"draft": False, "kind": "math", "checks": {"math": math},

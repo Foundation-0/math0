@@ -334,7 +334,8 @@ def summarize_review(body: str) -> tuple[str, str]:
     sents = _review_sentences(body)
     checked, held = "", ""
     # a doubted proof step outranks every other open item
-    hold_i = next((i for i, st in enumerate(sents) if PROOF_GAP.search(st) and not st.lower().startswith("nit")), None)
+    hold_i = next((i for i, st in enumerate(sents) if PROOF_GAP.search(st) and not st.lower().startswith("nit")
+                   and (not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I))), None)
     if hold_i is None:
         hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, True)), None)
     if hold_i is None:
@@ -471,8 +472,31 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
     }
 
 
-PROOF_GAP = re.compile(r"\b(?:not established|unestablished|not proved|unproved step|does not follow|"
-                       r"unjustified|gap in the proof|lacks a valid|incorrect|is wrong|counterexample)\b", re.I)
+# Substantive problems. These are looked for in every sentence of a change request, not only in
+# sentences phrased as blockers, because reviewers often state them flatly ("the verifier returns
+# 999 for zero"). They are deliberately broad: a false match only moves a PR from "final fixes"
+# to "in review" on the public page, which is the safe direction.
+PROOF_GAP = re.compile(
+    r"\b(?:not established|unestablished|not proved|not proven|"
+    r"(?:unproved|unproven) (?:step|claim|case|lemma|bound|inequality|identity)s?|does not follow|"
+    r"do(?:es)? not prove|fails? to prove|not (?:a )?valid|invalid|unjustified|gap in (?:the|this|a) "
+    r"(?:proof|argument)|hole in (?:the|this|a) (?:proof|argument)|lacks a valid|incomplete (?:proof|argument)|"
+    r"(?:proof|argument) is incomplete|incorrect|is wrong|are wrong|false (?:bound|claim|statement|inequality|"
+    r"lemma|identity|equality|step)|(?:bound|claim|inequality|lemma|identity|step) is false|counterexample|"
+    r"circular|does not imply|does not hold|missing (?:case|step)s?|overcount\w*|undercount\w*)\b", re.I)
+REPRO_PROBLEM = re.compile(
+    r"\b(?:filenotfound\w*|cannot be reproduced|not reproducible|does not reproduce|fails? to reproduce|"
+    r"cannot run|does not run|fails? to run|not run as written|exits? (?:1|non-?zero|immediately)|"
+    r"hash mismatch|hashes? (?:do(?:es)? not|differ)|missing (?:input|file|data)s?|did not finish)\b", re.I)
+VERIFIER_PROBLEM = re.compile(
+    r"\b(?:sentinel|returns? (?:none|null|999|0 for)|return(?:s|ing)? 999|bare asserts?|"
+    r"hard-?coded|off-by-one|wrong (?:sign|index|modulus|bound)|silently (?:pass\w*|skip\w*|ignor\w*)|"
+    r"would pass instead of failing|rubber stamp)\b", re.I)
+LEAN_PROBLEM = re.compile(
+    r"\b(?:sorry|native_decide|does not build|fails? to build|build fails|not built|does not compile|"
+    r"theorem names that do not exist|axioms? beyond)\b", re.I)
+SUBSTANTIVE = [("proof gap", PROOF_GAP), ("reproducibility", REPRO_PROBLEM),
+               ("verifier code", VERIFIER_PROBLEM), ("Lean claims", LEAN_PROBLEM)]
 BLOCKER_KINDS = [
     ("proof gap", PROOF_GAP),
     ("CI", re.compile(r"\b(?:ci|workflows?|path-scoped|green run|no job)\b", re.I)),
@@ -481,7 +505,8 @@ BLOCKER_KINDS = [
     ("Lean claims", re.compile(r"\b(?:lean|axioms?|formali[sz]\w*|kernel|theorem names)\b", re.I)),
     ("reproducibility", re.compile(r"\b(?:reproduc\w*|filenotfound\w*|absent|not shipped|cannot be reproduced|"
                                    r"hash(?:es)?|checksums?|sha256sums|cannot run|does not run|not run as written|exits? 1)\b", re.I)),
-    ("verifier code", re.compile(r"\b(?:verifier|sentinel|returns? (?:none|999)|vp_\w+|code path)\b", re.I)),
+    # a defect in the checking code itself; "no workflow runs the verifier" is a CI item, not this
+    ("verifier code", VERIFIER_PROBLEM),
     ("wording & citations", re.compile(r"\b(?:readme|wording|labels?|cites?|citations?|references?|docstring|"
                                        r"header|pr body|paper|convention|status line|scope)\b", re.I)),
 ]
@@ -497,10 +522,12 @@ def blocker_tags(body: str) -> list[str]:
     holds = [st for st in sents if _is_hold(st, True) or _is_hold(st, False)]
     text = " ".join(holds)
     tags = [k for k, rx in BLOCKER_KINDS if rx.search(text)]
-    # a doubted proof step need not be phrased as a blocker ("one step ... is not established"),
-    # so look for it in every sentence of the review
-    if "proof gap" not in tags and BLOCKER_KINDS[0][1].search(" ".join(sents)):
-        tags.insert(0, "proof gap")
+    # substantive problems need not be phrased as blockers, so look for them in every sentence,
+    # leaving out sentences that report the problem fixed ("the earlier sentinel is fixed")
+    open_sents = [st for st in sents if not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I)]
+    for kind, rx in SUBSTANTIVE:
+        if kind not in tags and any(rx.search(st) for st in open_sents):
+            tags.append(kind)
     if re.search(r"#\d+", text):
         tags.append("depends on a PR")
     return tags

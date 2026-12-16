@@ -11,13 +11,19 @@ re-checked on GitHub; this page is for fun.
   pick up new or updated PRs), and on demand. A merged PR's work loses its tag at the next build,
   so the page never needs editing when PRs merge.
 - Each open PR on the Blackboard shows three checkboxes and nothing more: **Math checked**,
-  **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**. A math PR with
-  a box ticked and changes requested reads "checked · held for final fixes and polish". The boxes
-  come from the PR's code reviews (see `repo/` below); review text never reaches the public page.
+  **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**, plus a short
+  status. A math PR reads "checked · held for final fixes and polish" only when Math checked is
+  ticked and every standing change request asks only for polish: CI, wording and citations, a
+  licence answer, a maintainer call, or another PR. A proof gap, a Lean claim, a reproducibility
+  problem or a verifier defect, found in any sentence of a change request, or a request that cannot
+  be classified, leaves it at "in review". Approved PRs read "approved". Verdicts are counted as
+  GitHub counts them. The boxes come from the PR's code reviews (see `repo/` below); review text
+  never reaches the public page. `scripts/test_build_site_reviews.py` tests these rules.
 - `repo/` is the **Repo** page, a working view for contributors and maintainers. It reads
   `repo.json`, which is also generated and not committed. It shows the review queue with each PR's
   next step, verdicts per reviewer and whether each saw the current head, two sentences quoted from
-  the latest review (what checks out, what still holds it), blocker kinds, CI at the head commit,
+  one review, which the card names and links (the most recent standing review, preferring the
+  current head), blocker kinds gathered from every standing change request, CI at the head commit,
   size and merge state. It also shows PRs merged in the last 14 days, people, and which folders on
   `main` have no CI job or checksum file. "How this works" on that page gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
