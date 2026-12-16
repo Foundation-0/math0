@@ -1,5 +1,6 @@
 # Lean / Lake
 lean/.lake/
+packages/*/.lake/
 # LaTeX build products
 *.aux
 *.log
