@@ -244,6 +244,17 @@ Parseval on the projection gives the fourth moment by multiplying the squared co
 
 When $M\ge n\ge3$ the recurrence tends uniformly to $\rho/(1-\rho)$. When $M<n$ use $|S|^4\le M^2A^2$, giving at most $n^2((1+3t)/(2+2t))^n$. Thus the asymptotic bound is $(1+t)/t+o(1)$, uniformly in codes and weights for fixed $t$. At $t=1/2$ this is the scalar estimate $3+o(1)$. The component argument in #139 goes further to $5/2+o(1)$ and proves the sharp all-length constant $55/18$. The exponential normalisation stays the same.
 
+## Scope and dependencies
+
+| Result | Evidence in this PR | External dependency | Landing order / status |
+|---|---|---|---|
+| Three strict wells on the integer pentagons (table) | exact verifier, `CERT.json` | none | self-contained |
+| Equal-charge construction for small exponent | proof in the text, finite checks for the limits | five-site construction in #137, pinned at `e0c88edb` (open PR, head since moved to `623918c`) | merge after #137 with `e0c88edb` in its history, or vendor the construction here; the pinned file is unchanged at #137's current head |
+| Simplex thresholds and carry orders | exact verifier | none | self-contained |
+| Distance rows for all convex costs | proof in the text plus finite checks | addendum to #139 pinned at `91e66aeb` (open PR); the stronger component bound at `t=1/2` is credited there, not claimed here | the recurrence is re-derived here; the component-strength bound follows #139's landing |
+
+Continuation between the separated exponent intervals is untested, and the four-site infimum remains open.
+
 ## Reproduce
 
 Run in this folder with Python 3.11 or later. Only the standard library is used.
