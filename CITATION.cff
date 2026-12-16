@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the DOI below."
+title: "math0: machine-checkable mathematics"
+type: software
+authors:
+  - family-names: "Arifuddin"
+    given-names: "Ahraz"
+    orcid: "https://orcid.org/0009-0000-7943-4247"
+  - family-names: "Arifuddin"
+    given-names: "Shahid"
+version: "1.1.0"
+date-released: 2026-12-16
+doi: "10.5281/zenodo.24681474"
+repository-code: "https://github.com/Foundation-0/math0"
+url: "https://github.com/Foundation-0/math0"
+license: Apache-2.0
+abstract: >-
+  Foundation-0's home for machine-checkable mathematics. The repository holds
+  Lean-checked results, exact certificates, replayable verifiers, studies, and
+  packages. Each result keeps its own status label. Formally verified means
+  the Lean kernel checked the stated theorem. It does not mean the manuscript
+  was peer reviewed. Directed by Ahraz Arifuddin. Researched and verified by
+  different model families across Gemini, Claude, Grok, OpenAI, and Muse.
+keywords:
+  - mathematics
+  - formal verification
+  - Lean
+  - exact certificates
+  - reproducible research
+  - foundation-0
