@@ -43,23 +43,59 @@
       "passed": true
     },
     {
-      "name": "centered bound r=2",
+      "name": "strang h^1,h^2 defect vanish pair 0",
       "passed": true
     },
     {
-      "name": "centered bound r=3",
+      "name": "strang h^3 cubic formula pair 0",
       "passed": true
     },
     {
-      "name": "centered bound r=4",
+      "name": "strang h^1,h^2 defect vanish pair 1",
       "passed": true
     },
     {
-      "name": "centered bound r=5",
+      "name": "strang h^3 cubic formula pair 1",
       "passed": true
     },
     {
-      "name": "centered bound r=6",
+      "name": "strang h^1,h^2 defect vanish pair 2",
+      "passed": true
+    },
+    {
+      "name": "strang h^3 cubic formula pair 2",
+      "passed": true
+    },
+    {
+      "name": "strang h^1,h^2 defect vanish pair 3",
+      "passed": true
+    },
+    {
+      "name": "strang h^3 cubic formula pair 3",
+      "passed": true
+    },
+    {
+      "name": "strang h^1,h^2 defect vanish pair 4",
+      "passed": true
+    },
+    {
+      "name": "strang h^3 cubic formula pair 4",
+      "passed": true
+    },
+    {
+      "name": "strang h^1,h^2 defect vanish pair 5",
+      "passed": true
+    },
+    {
+      "name": "strang h^3 cubic formula pair 5",
+      "passed": true
+    },
+    {
+      "name": "strang h^1,h^2 defect vanish pair 6",
+      "passed": true
+    },
+    {
+      "name": "strang h^3 cubic formula pair 6",
       "passed": true
     },
     {
@@ -67,15 +103,11 @@
       "passed": true
     },
     {
-      "name": "strang h^1,h^2 defect vanish",
-      "passed": true
-    },
-    {
       "name": "asym h^2 == (1/2)[A,B]",
       "passed": true
     },
     {
-      "name": "strang h^3 == -(1/24)([A,[A,B]]+2[B,[A,B]])",
+      "name": "negative control: wrong cubic coefficient rejected",
       "passed": true
     },
     {

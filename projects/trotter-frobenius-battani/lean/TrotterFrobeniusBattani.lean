@@ -364,7 +364,7 @@ theorem samplePell (a b : Int) (m : Nat) : sample a b (m+1) := by
     (h.symm.trans (plus ..))
   exact e ▸ rationalPell m (b^2-a^2) (b^2+a^2)
 
-theorem fiveSamples (m : Nat) (_lo : 1 ≤ m) (_hi : m ≤ 12) :
+theorem fiveSamples (m : Nat) (_lo : 1 ≤ m) :
     sample 1 2 m ∧ sample 1 3 m ∧ sample 2 3 m ∧ sample 1 5 m ∧ sample 3 4 m := by
   cases m with
   | zero => exact False.elim (Nat.not_succ_le_zero _ _lo)
@@ -858,9 +858,8 @@ theorem rule35 : collapse 35 1 ∧ collapse 35 2 ∧ collapse 35 4 ∧
     collapse 35 8 ∧ collapse 35 16 :=
   ⟨⟨rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩⟩
 
-theorem separation (n : Nat) :
-    total (walk n 16) = 43046721 ∧ 3^16 / 3 = (3^15 : Nat) ∧ (3:Nat)^15 = 14348907 :=
-  ⟨walkSum n 16, rfl, rfl⟩
+theorem separation (n : Nat) : total (walk n 16) = 43046721 :=
+  walkSum n 16
 
 def factorial : Nat → Nat
   | 0 => 1

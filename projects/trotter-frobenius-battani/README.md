@@ -8,9 +8,13 @@ All declarations are in the `Battani` namespace.
 ## Ordered products
 
 For integer 2 × 2 matrices, let S(h) = exp(hA/2) exp(hB) exp(hA/2).
-The proof clears denominators in the formal Taylor coefficients of
-S(h) − exp(h(A+B)). The linear and quadratic terms vanish. The cubic
-coefficient is
+The Lean does not define exp or formal series coefficients: `strang1`,
+`strang2`, `strang24` and `strang48` are hand-written word polynomials in
+the entries of two matrices `a`, `b`, and `strangCubic` proves identities
+between those polynomials, for `Mat2` over `Int` only. The extraction from
+exp to these word polynomials is done by hand and checked in exact
+arithmetic by the Python oracle on several integer witness pairs.
+The linear and quadratic terms vanish. The cubic coefficient is
 
     −([A,[A,B]] + 2[B,[A,B]]) / 24.
 
@@ -70,8 +74,8 @@ python3 -I -B -W error verify_trotter_frobenius_battani.py
 sha256sum -c SHA256SUMS
 ```
 
-The Python oracle runs 131 deterministic checks using integers and exact
-fractions. It multiplies truncated matrix series, tests products through
+The Python oracle runs a deterministic set of checks (139 at present) using
+integers and exact fractions. It multiplies truncated matrix series, tests products through
 six factors, powers the cyclic walk matrices, and checks polynomial
 coefficients through degree 12 and five rational samples. Each run rewrites
 `TROTTER_FROBENIUS_BATTANI_CERT.json` and exits unsuccessfully if any check fails.

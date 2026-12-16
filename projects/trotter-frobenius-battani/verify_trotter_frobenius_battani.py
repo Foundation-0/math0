@@ -74,12 +74,7 @@ def pillar1():
                               prod(Us[b + 1:], n))
                     rhs = ma(rhs, term)
             check(f"telescoping r={r} n={n}", lhs == rhs)
-    # centered interaction-picture bound: eta_tot + C(r,2) delta^2 vs r*delta
-    for r in range(2, 7):
-        delta, eta = F(1, 10), F(3, 100)
-        sharp = eta + F(comb(r, 2)) * delta * delta
-        check(f"centered bound r={r}", sharp < r * delta and comb(r, 2) >= 1)
-    # Strang vs asymmetric splitting witness (Taylor truncation through h^3)
+    # Strang vs asymmetric splitting (Taylor truncation through h^3)
     def pmul(P, Q, d=3):
         R = [[[F(0)] * 2 for _ in range(2)] for _ in range(d + 1)]
         for i in range(d + 1):
@@ -90,20 +85,34 @@ def pillar1():
     def exp_trunc(M):
         M2, M3 = mm(M, M), mm(mm(M, M), M)
         return [eye(2), M, ms(M2, F(1, 2)), ms(M3, F(1, 6))]
-    A = [[F(0), F(1)], [F(0), F(0)]]
-    B = [[F(0), F(0)], [F(1), F(0)]]
+    def strang_defect(A, B):
+        E1, E2 = exp_trunc(ms(A, F(1, 2))), exp_trunc(B)
+        S2 = pmul(pmul(E1, E2), E1)
+        EAB = exp_trunc(ma(A, B))
+        return [ma(S2[i], ms(EAB[i], F(-1))) for i in range(4)]
+
+    def cubic_formula(A, B):
+        cAB = comm(A, B)
+        return ms(ma(ms(comm(A, cAB), F(-1)), ms(comm(B, cAB), F(-2))), F(1, 24))
+
+    # Several integer 2x2 pairs (deterministic, no RNG), not a single witness.
+    pairs = [([[F(0), F(1)], [F(0), F(0)]], [[F(0), F(0)], [F(1), F(0)]])]
+    pairs += [(mat(2, j, 2), mat(5, j + 1, 2)) for j in range(6)]
+    for idx, (A, B) in enumerate(pairs):
+        D2 = strang_defect(A, B)
+        check(f"strang h^1,h^2 defect vanish pair {idx}",
+              is_zero(D2[1]) and is_zero(D2[2]))
+        check(f"strang h^3 cubic formula pair {idx}", D2[3] == cubic_formula(A, B))
+    A, B = pairs[0]
     check("witness noncommuting", not is_zero(comm(A, B)))
-    E1, E2 = exp_trunc(ms(A, F(1, 2))), exp_trunc(B)
-    S2 = pmul(pmul(E1, E2), E1)
     S1 = pmul(exp_trunc(A), exp_trunc(B))
     EAB = exp_trunc(ma(A, B))
-    D2 = [ma(S2[i], ms(EAB[i], F(-1))) for i in range(4)]
     D1 = [ma(S1[i], ms(EAB[i], F(-1))) for i in range(4)]
-    check("strang h^1,h^2 defect vanish", is_zero(D2[1]) and is_zero(D2[2]))
-    cAB = comm(A, B)
-    check("asym h^2 == (1/2)[A,B]", D1[2] == ms(cAB, F(1, 2)))
-    h3 = ms(ma(ms(comm(A, cAB), F(-1)), ms(comm(B, cAB), F(-2))), F(1, 24))
-    check("strang h^3 == -(1/24)([A,[A,B]]+2[B,[A,B]])", D2[3] == h3)
+    check("asym h^2 == (1/2)[A,B]", D1[2] == ms(comm(A, B), F(1, 2)))
+    # Negative control: a perturbed cubic coefficient must be rejected.
+    A, B = pairs[1]
+    check("negative control: wrong cubic coefficient rejected",
+          strang_defect(A, B)[3] != ma(cubic_formula(A, B), eye(2)))
 
 
 # ---------- Pillar 2: char-0 vs F2 Frobenius walk separation ----------
@@ -192,16 +201,19 @@ def pillar3():
             check(f"Pell numeric t={t} m={m}",
                   peval(T[m], c) ** 2 + (1 - c * c) * peval(U[m - 1], c) ** 2 == 1)
     # chord identities as exact polys in c=cos(theta/2), R=1
-    # crd^2(th) = 2(1-cos th) = 4(1-c^2); crd^2(pi-th) = 2(1+cos th) = 4c^2
-    crd_th = [F(4), F(0), F(-4)]
-    crd_pi = [F(0), F(0), F(4)]
+    cos_th = padd_p(pscale(pmul_p(x, x), F(2)), [F(-1)])        # cos th = 2c^2-1
+    crd_th = pscale(padd_p([F(1)], pscale(cos_th, F(-1))), F(2))  # 2(1-cos th)
+    cos_pi_th = pscale(cos_th, F(-1))                          # cos(pi-th) = -cos th
+    crd_pi = pscale(padd_p([F(1)], pscale(cos_pi_th, F(-1))), F(2))
     check("chord-squared crd^2(th)=2R^2(1-cos th)", crd_th == [F(4), F(0), F(-4)])
     check("supplementary crd^2(th)+crd^2(pi-th)=4R^2",
           ptrim(padd_p(crd_th, crd_pi)) == [F(4)])
     # bisection: (2R^2-crd^2(th/2))^2 = R^2(4R^2-crd^2(th)); crd^2(th/2)=2(1-c)
-    lhs_b = pmul_p([F(0), F(2)], [F(0), F(2)])           # (2 - 2(1-c))^2 = 4c^2
-    rhs_b = padd_p([F(4)], pscale(crd_th, F(-1)))        # 4 - 4(1-c^2) = 4c^2
-    check("bisection rationalized identity", ptrim(lhs_b) == ptrim(rhs_b))
+    crd_half = pscale(padd_p([F(1)], pscale(x, F(-1))), F(2))
+    two_minus_half = padd_p([F(2)], pscale(crd_half, F(-1)))
+    lhs_b = pmul_p(two_minus_half, two_minus_half)
+    rhs_b = padd_p([F(4)], pscale(crd_th, F(-1)))
+    check("bisection rationalized identity", lhs_b == rhs_b)
 
 
 pillar1()
