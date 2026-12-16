@@ -1,0 +1,38 @@
+name: verify-zarankiewicz-13x15-farkas-duals
+
+on:
+  pull_request:
+    paths:
+      - 'studies/zarankiewicz-13x15-farkas-duals/**'
+      - '.github/workflows/verify-zarankiewicz-13x15-farkas-duals.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/zarankiewicz-13x15-farkas-duals/**'
+      - '.github/workflows/verify-zarankiewicz-13x15-farkas-duals.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: studies/zarankiewicz-13x15-farkas-duals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: checksums
+        run: sha256sum -c SHA256SUMS
+      - name: verify (default)
+        run: python3 -I -B verify_zarankiewicz_farkas.py | tee out1.json
+      - name: verify (optimised)
+        run: python3 -I -O -B verify_zarankiewicz_farkas.py | tee out2.json
+      - name: verify (warnings as errors)
+        run: python3 -I -B -W error verify_zarankiewicz_farkas.py | tee out3.json
+      - name: byte-identical outputs
+        run: cmp out1.json out2.json && cmp out1.json out3.json && grep -q '"verdict": "PASS"' out1.json
