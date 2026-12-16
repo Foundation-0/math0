@@ -332,7 +332,7 @@ def build_standalone_certificate() -> Dict[str, Any]:
                 "Stronger existing ahrazzle/soko bounds: III-14 PDB >= 34 (14x7) / >= 38 (15x7, frontier-dossier.md); III-20 search >= 48 (soko README)",
                 "Prior global search floors: III-14 >= 44 (known 48), III-20 >= 77 (known 84), III-21 >= 270 (known 316)",
             ],
-            "N1_new_in_track_s20e": [
+            "N0_contributions_in_track_s20e": [
                 "Pure-Z/Q action-class cost-partitioned multi-quotient Farkas LP solver & serialized LP verifier (exact primal == dual on quotient graphs; 11/14 room components are chain abstractions from eval_iii*_coupled, plus 2 cyclic switch automata and III-21's 569-vertex concrete Druid maze)",
                 "Empirically 1-step-consistent coupled potentials lifting 1-box/1-hero LP baselines (III-14: 21->24, III-20: 3->9, III-21: 21->30; conditional on unproven global quotient-homomorphism soundness of eval_iii*_coupled, sample-checked on 296/284/571 transitions with 0 violations)",
                 "3 concrete non-separable multi-entity Farkas deadlock cut-set witnesses (III-14 43-state rigid 2-crate blow-off, III-20 5-state Goblin-ring no-Priest escort + 9-step Priest restoration, III-21 3-state 2-thick Wizard alcove) vs finite 1-entity projections",

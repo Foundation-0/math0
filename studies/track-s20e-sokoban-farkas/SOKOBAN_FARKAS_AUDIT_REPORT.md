@@ -2,7 +2,7 @@
 
 - **Track:** `S20e` (`track-s20e-sokoban-coupled-farkas-obstructions`)
 - **Oracle Class:** `exact` (pure Python 3 standard library; `int` and `fractions.Fraction` only; `0` floats on trust paths; `0` bare `assert`s; `0` external dependencies; Zone-B fail-closed I/O & public API boundaries)
-- **Novelty Classification:** `N1` (pure-$\mathbb{Z}/\mathbb{Q}$ coupled multi-entity Farkas LP solver, empirically 1-step-consistent coupled potentials, concrete non-separable deadlock cut-set witnesses, and Law-2b residual gap diagnostics built atop `N0` classical LP duality / cost partitioning and `ahrazzle/soko` catalog baselines)
+- **Novelty Classification:** `N0` (no recorded prior-art check supports an `N1` claim; this is a pure-$\mathbb{Z}/\mathbb{Q}$ coupled multi-entity Farkas LP solver, empirically 1-step-consistent coupled potentials, concrete non-separable deadlock cut-set witnesses, and Law-2b residual gap diagnostics built atop `N0` classical LP duality / cost partitioning and `ahrazzle/soko` catalog baselines)
 - **Scope & Soundness Honesty (`closes_global_frontier_optimality: false`, `global_homomorphism_soundness_proved: false`):**
   - The Farkas LP certificates verify exact strong duality (`primal == dual` in $\mathbb{Q}$) on the constructed quotient graphs. However, **`11/14` room quotients** (`3/3` on `III-14`, `3/4` on `III-20`, `5/7` on `III-21`) are chain abstractions whose lengths are copied from `eval_iii*_coupled`, so `primal == dual` holds by construction on those chains (`III-21`'s `569`-vertex / `1,709`-edge concrete pre-release Druid maze and the `6`-state/`7`-state switch cycles are multi-state graphs).
   - Global lower-bound soundness of `24 / 9 / 30` on concrete `Part3Oracle` states therefore rests on `eval_iii*_coupled` being sound 1-step-consistent quotient homomorphisms — an **open assumption not exhaustively proved** over the full reachable state space, empirically validated here with `0` Bellman violations on sampled concrete transitions (`296 / 284 / 571` edges: reference routes plus `16 × 16` seeded off-route random walks).
@@ -53,14 +53,14 @@ Given $M$ finite quotient transition graphs $Q_m = (V_m, s_{0,m}, G_m, E_m)$ lab
 
 ---
 
-## 3. Law-4 Novelty Accounting (`N0` vs `N1`) & Law-2b Residual Gaps
+## 3. Law-4 Novelty Accounting (`N0`) & Law-2b Residual Gaps
 
 ### `N0` Classical & Prior-Art Quarantine
 - Farkas' lemma (1902), LP strong duality, shortest-path Bellman potentials, and optimal cost partitioning.
 - *Heroes of Sokoban Part III* puzzle specification and catalog boards/routes (`III-14`, `III-20`, `III-21`) in `ahrazzle/soko`.
 - Prior 1-box/1-hero LP baselines (`III-14`: `max_manhattan=10`, `h_dir=11`, `h_vault=21`; `III-20`: `soko#53` C2 `h_OC = ceil(14/5) = 3`; `III-21`: `soko#53` C2 `h_OC = 21`), stronger existing `ahrazzle/soko` bounds (`III-14` PDB `≥ 34` on 14×7 / `≥ 38` on 15×7; `III-20` search `≥ 48`), and global search floors (`44`, `77`, `270`).
 
-### `N1` Contributions in Track S20e
+### `N0` Contributions in Track S20e
 - Pure-$\mathbb{Z}/\mathbb{Q}$ action-class cost-partitioned multi-quotient Farkas LP solver and serialized LP/cut verifier (`sokoban_farkas_oracle.py`, `sokoban_farkas_audit.py`), including the concrete `569`-vertex `III-21` pre-release Druid maze Farkas dual and `FRAC_SHARED` fractional strong-duality witness.
 - Empirically 1-step-consistent coupled multi-entity heuristics lifting the 1-box/1-hero LP baselines (`21 -> 24`, `3 -> 9`, `21 -> 30`, conditional on unproven global quotient-homomorphism soundness).
 - Three concrete non-separable multi-entity deadlock cut-set witnesses grounded directly in `III-14`, `III-20`, and `III-21` (with `9`-step Priest-escort restoration witness `ARDARDLAR`).
@@ -78,9 +78,9 @@ These root coupled potentials do **not** close global optimality (and remain bel
 All checks below run directly from the shipped files and in `.github/workflows/s20e-sokoban-farkas-ci.yml` across Python `3.11`, `3.12`, and `3.13` (and locally on `3.14`):
 - **4-Mode `-I` Isolation Parity (`-I -B`, `-I -O -B`, `-I -B -W error`, `PYTHONHASHSEED=42 -I -B`):**
   - `--standalone --json` matches `sokoban_farkas_certificate.json` bit-for-bit:
-    - `file_sha256`: `a9f24d7c9668f4a4edf13cd34eb273151aa7591990c6e6b4a2c301c3c1141bdd`
-    - `payload_sha256`: `2636b28350e39ae5248dc61bf74165354d723c83ee37d7023d2a0566666728f4`
-    - `canonical_sha256`: `a2ba620c33cafc50044f8ed9dce85507b5d6da7ee7ab9af5f4ce830d6b93fdbb`
+    - `file_sha256`: `8a5d9c362edce7d6cdad3cff17ab4210180d702231c3b2c2bb91d027ef3dc1ba`
+    - `payload_sha256`: `b18999064bac45b552abf6880b1dba065c858b1a076aa10cadd497db3ad82d47`
+    - `canonical_sha256`: `5792be34b4fcc126816c6fd6d3ef8a97bffcca32ac075398d60362a1c1caf36f`
   - `--check sokoban_farkas_certificate.json --json` returns `valid: true` across all 4 modes.
   - `test_sokoban_farkas_r5.py` passes **`12/12 OK`** across all 4 modes (`0` warnings, `0` bare `assert`s), including `ENAMETOOLONG` parity across Python 3.11–3.14 (`_safe_is_symlink`) and `EMPTY_DEADLOCK_GOALS` rejection.
 - **Zone-B Public-API & I/O Hardening:** Exact `type()` enforcement (`bool`, `int`/`str`/`Fraction`/`Path` subclasses rejected), `MAX_INT_BITS = 2048` / `MAX_INT_DIGITS = 616`, strict canonical rational strings, iterative `MAX_JSON_DEPTH = 64`, unpaired UTF-16 surrogate & non-ASCII hex rejection before `hmac.compare_digest`, raw-component + `PWD` symlink refusal with cross-version `ENAMETOOLONG` handling, and non-blocking `stat.S_ISREG` guard on both `--check` and `--write`.
