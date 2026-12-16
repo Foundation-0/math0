@@ -1,0 +1,6 @@
+name = "DisjointTranspositionBecCert"
+version = "0.1.0"
+defaultTargets = ["DisjointTranspositionBecCert"]
+
+[[lean_lib]]
+name = "DisjointTranspositionBecCert"
