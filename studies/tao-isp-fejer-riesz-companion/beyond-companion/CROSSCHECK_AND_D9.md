@@ -51,13 +51,13 @@ $$s^4+\tfrac{1437}{1250}s^3+\tfrac{5080759}{6250000}s^2+\tfrac{15481849}{7812500
 
 A Schur–Cohn reduction in exact arithmetic places all four strictly inside the disk. The product polynomial satisfies $(1-w)G\equiv1 \bmod w^5$. That gives 278 nodes in $w$, so 556 middle slots and $D=558$.
 
-$D\in\{554,\ldots,557\}$ remains open. Numerical searches over pair-structured configurations found nothing at 552 or 554 middle slots, but that is a search, not a bound. The $d=7$ precedent suggests closing it needs an integer cover of the same kind. The witness also touches $|u|=1/2$, so the value just below $1/2$ is not bounded above by 558.
+$D\in\{554,\ldots,557\}$ remains open. Numerical searches over pair-structured configurations found nothing at 552 or 554 middle slots, but that is a search, not a bound. The $d=7$ precedent suggests closing it needs an integer cover of the same kind. This witness touches $|u|=1/2$. [Recomputing the four residual roots](../DISK_LIMIT.md) at $r=40001/10000$ gives the same upper bound strictly inside that disk.
 
 ## Does $10,38,146$ continue as $4^k$?
 
 Not exactly. The middle counts $8,36,144$ have ratios $4.5$ and $4$, and then $[3.83,3.86]$ at $d=9$. The obvious continuation $4\times144=576$ and the closed form $9\cdot4^{M-1}$ both exceed the 556 witness, so both are refuted. The continuous part tracks $4^M$ with a different constant. Exact brackets show $W^*(M,1/2)/4^M$ decreasing strictly from $M=2$ and staying above $32/15$ through $M=10$, where it is $2.13335$.
 
-The reason sits in the Perron vector of $C$. It concentrates at both ends with geometric tails $4^{-k}$, and self-consistency gives $\sum_i16^{-i}=16/15$. I suspect $W^*(M,\varepsilon)\sim2r^M\cdot r^2/(r^2-1)$ at fixed $r$, which reduces to $\varepsilon^{2M}W^*\to2$ as $\varepsilon\to0$, as proved in the parent study. This is a derivation sketch, not a certificate.
+The reason sits in the Perron vector of $C$. It concentrates at both ends with geometric tails $4^{-k}$, and self-consistency gives $\sum_i16^{-i}=16/15$. The [fixed-radius proof](../DISK_LIMIT.md) now gives $W^*(M,\varepsilon)\sim2r^M\cdot r^2/(r^2-1)$ at fixed $r>1$ with explicit bounds for each $M$.
 
 The trace bound $2\cdot4^M$ is the Rayleigh quotient at $e_0+e_M$ alone, so using all moments together is what buys the extra $16/15$. Integrality then adds $0$, $0.40$ and $3.89$ at $d=3,5,7$, and between $0.20$ and $4.20$ at $d=9$.
 

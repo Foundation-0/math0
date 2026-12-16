@@ -32,6 +32,14 @@ $$W_2=r^2+\sqrt{r^4+8r^2},\qquad W_3=r^3+r+\sqrt{(r^3-r)^2+4(r+r^2)^2}.$$
 
 For every fixed $M\ge1$, $C_M=\lim_{\varepsilon\to0}\varepsilon^{2M}W^*=2$. The coefficient $b_1$ of $r^{M-2}$ is $0,4,2$ for $M=1,2,\ge3$ respectively.
 
+### Holding the radius fixed
+
+Let $M$ grow instead. Multiplying the off-diagonal matrix by $t^M$ leaves two geometric vectors, one from each end, and a remainder bounded in norm by $2t^M/(1-t)$. The [fixed-radius proof](DISK_LIMIT.md) gives
+
+$$\lim_{M\to\infty}\varepsilon^{2M}W^*(M,\varepsilon)=\frac2{1-\varepsilon^4},\qquad 0<\varepsilon<1.$$
+
+At $1/2$ the ratio rises from 2 at $M=1$, then decreases strictly from $M=2$ to $32/15$. At $2/3$ it peaks one order later. The [rational brackets](DISK_LIMIT_CERT.json) cover all orders through 20 at $1/3,1/2,2/3$. A second quartic keeps the $d=9$ bracket $554$ through $558$ valid down to radius $100/\sqrt{40001}$.
+
 ## Where the bound ceases to apply
 
 The disk constraint suffices for $\Vert Y_{\rm mid}\Vert_{\rm op}\le2\varepsilon$. A non-normal companion can meet that same budget with some roots outside the disk. For $M\ge3$ the sufficient column test gives
@@ -64,7 +72,10 @@ From this directory with Python 3 and its standard library, run
 ```sh
 python3 -I -B verify_fejer_riesz_isp.py && python3 -I -B verify_isp_companion_unlocks.py
 (cd beyond-companion && python3 -I -B verify_tao_beyond_companion.py && python3 -I -B verify_tao_autopeel_crossfamily.py)
+python3 -I -B verify_disk_limit.py
+python3 -I -O -B verify_disk_limit.py
+python3 -I -B -W error verify_disk_limit.py
 sha256sum -c SHA256SUMS
 ```
 
-The first command regenerates both local JSON certificates in dependency order. The second regenerates the two beyond-companion certificates; the first of those takes a few minutes. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
+The first command regenerates the original local certificates in dependency order. The second regenerates both beyond-companion certificates. The three isolated runs rebuild the fixed-radius certificate. See [formalisation and open questions](FUTURE_BACK_UNLOCKS.md) for the next tests.
