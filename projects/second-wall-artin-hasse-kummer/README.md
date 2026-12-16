@@ -24,7 +24,11 @@ The dimensions of $S_{2p-2}$ are $(0,1,1,2,2,3)$. With normalised Eisenstein ser
 The first occurrences of valuations $0,-1,-2,-3$ are $M_1,M_2,M_3,M_4$. At $M_3=6,9,15,18,24,27$ the tempting cubic
 $-pL_{3a}+p^2L_aL_{2a}-p^3L_a^3/6$ still leaves a unit error. Restricting to multiples of $a$ loses information. Across all six primes, truncating the exponential at order $j-1$ first fails at $M_j$ for $j=2,3,4$, and retaining **all** terms through order $j$ raises the error valuation from $0$ to $2$ there.
 
-[The exact verifier](verify_paper3_m2.py) cross-checks the exponential recurrence against repeated multiplication of $\exp(-L)$ in [the six-prime certificate](PAPER3_M2_CERT.json). [The pure Init development](Paper3SecondWallM2.lean) in Lean v4.36.0 proves eight algebraic lemmas and eight checks on integer-scaled data through $q^{12}$ for $p=5,7,11,13$. All 16 kernel-certified theorems have empty axiom lists (`[]`). Fresh kernel replay passed (`leanchecker --fresh`, RC=0).
+[The exact verifier](verify_paper3_m2.py) cross-checks the exponential recurrence against repeated multiplication of $\exp(-L)$ in [the six-prime certificate](PAPER3_M2_CERT.json). [The pure Init development](Paper3SecondWallM2.lean) in Lean v4.36.0 proves eight algebraic lemmas and eight checks on integer-scaled data through $q^{12}$ for $p=5,7,11,13$.
+
+The eight algebraic lemmas are `Nat` binomial identities, associativity and `newton_second_order` over `Nat`. None is used by the eight `decide +kernel` checks (`Paper3SecondWallM2.lean:185-210`), and none proves the congruence displayed above. Lean therefore certifies the finite error valuations for $p=5,7,11,13$ through $q^{12}$ only: the congruence is a finite check for those primes, not a theorem for all $p$.
+
+All 16 theorems are checked by eye to have empty axiom lists (`[]`); this PR commits no `#print axioms` audit or `leanchecker` log, and no CI job builds this lakefile, so the fresh kernel replay is not reproduced here.
 
 ## A single Fermat quotient across depths
 
@@ -66,3 +70,17 @@ An irregular pair $(p,2k)$ therefore selects $d=K+1=p-2k$, or $K=p-2k-1$. Each l
 The logarithm starts in degree three and has only odd degrees. The first nonlinear contribution to an odd degree is therefore cubic at $9=3+3+3$. The gain at $5<9$ survives exponentiation. At $9$ and $15$ products of lower odd terms mask it, restoring scaled residues $26\bmod67$ and $24\bmod59$. Conversely the regular prime $11$ already gives signed orders $(13,18)$ at $(m,n,s,K)=(-1,1,1,4)$. A signed gain alone cannot diagnose irregularity.
 
 [The verifier](verify_artin_hasse_kummer_w4.py) records [the finite checks](artin_hasse_kummer_cert.json), including all odd degrees from $3$ through $\min(19,p-2)$ for the coefficient test. The computations leave the unrestricted congruences open.
+
+## Reproduce
+
+From this directory, with Lean v4.36.0 and Python 3 (standard library only, exact `int`/`Fraction`):
+
+```bash
+lake build
+lake env leanchecker --fresh Paper3SecondWallM2   # not run in CI; see the audit note above
+python3 -I -B verify_paper3_m2.py
+python3 -I -B verify_artin_hasse_kummer_w4.py
+sha256sum -c SHA256SUMS
+```
+
+Both Python verifiers rewrite their certificates (`PAPER3_M2_CERT.json`, `artin_hasse_kummer_cert.json`); `sha256sum -c SHA256SUMS` checks the committed files. On a two-core machine the two verifiers took about 233 s and 545 s respectively. The Lean build could not be run on the machine where this review was addressed, so no Lean runtime is reported.

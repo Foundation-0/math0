@@ -1,4 +1,5 @@
 """Signed digit transfer and interpolation."""
+import os
 from math import comb, factorial
 from hashlib import sha256
 from concurrent.futures import ProcessPoolExecutor
@@ -480,7 +481,7 @@ def survey():
 
 def main():
     survey_rows,square,pairs = survey()
-    with ProcessPoolExecutor(7) as pool:
+    with ProcessPoolExecutor(max(1, min(7, os.cpu_count() or 1))) as pool:
         rows = list(pool.map(job,jobs()))
     A = [x for x in rows if 'tests' in x]
     B = [x for x in rows if 'D' in x]
