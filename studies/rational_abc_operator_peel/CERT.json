@@ -9,6 +9,8 @@
     "exact size bracket 3": true,
     "exact size bracket 4": true,
     "factorial lower sum": true,
+    "fourth root": true,
+    "harmonic remainder": true,
     "intercept at 10": true,
     "intercept at 142": true,
     "intercept at 2": true,
@@ -24,6 +26,8 @@
     "reject smaller constants": true,
     "reject swapped chart": true,
     "reject zero form": true,
+    "sharp integer coefficient": true,
+    "sharp scale": true,
     "strict lattice tail": true,
     "subspace lower": true,
     "subspace uniform upper": true,
@@ -109,6 +113,20 @@
       "subspace": [
         "303184585384734992594297/4",
         "89136323853188241782224"
+      ]
+    },
+    "required_coefficient_millionths": {
+      "10": [
+        76965333,
+        76993512
+      ],
+      "9": [
+        77021560,
+        77049739
+      ],
+      "limit": [
+        76459291,
+        76487470
       ]
     },
     "tail_thresholds": 588

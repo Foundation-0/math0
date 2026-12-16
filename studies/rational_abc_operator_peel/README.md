@@ -235,6 +235,35 @@ by the geometric series. Each ratio is at most $k/(k-1)$ by comparing
 averages of successive powers. Letting $y$ tend to 1 shows why $m$
 survives if uniformity in $y$ is required.
 
+## The scale in the dyadic balance
+
+The hypothesis $t\ge1000$ in `RationalAbc/Harmonic.lean` can be
+replaced by **$t\ge10$** in the balance itself. At $t=9,h=10$ it
+fails. This says nothing about other uses of $t$ in the construction.
+
+Take $m=2^h$, $T=20t/\log 2$, $D=10t(2h+5)$, $i=5t$ and
+$N=2D+bt$. Write $w=2^{-1/4}$, $L=\log 2$, $H_m=\sum_{k=1}^m1/k$.
+Since $m e^{-D/T}=w^{10}$ and $e^{-i/T}=w$, moving the terms in the
+three-frame balance to one side and dividing by $t>0$ gives exactly
+$$
+ b\ge 65-20(H_m-\log m)/L+2/t+
+ (60w^{10}/L)(-\log(1-w)+1/(5t)).
+$$
+The right side increases with $m$ and decreases with $t$. By integrating
+$1/x$ between consecutive integers, $H_m-\log m$ decreases and
+$H_m-\log(m+1)$ increases to the same limit. Thus a lower bound
+at every $m$ is $H_{1024}-10L-1/1024$. For a failure witness
+at $m=1024$ use $H_{1024}-10L$ itself.
+
+The verifier brackets $w$ by fourth powers. For $x\ge1$ set
+$u=(x-1)/(x+1)$ and sum $2u^{2i+1}/(2i+1)$ for $0\le i<42$.
+The remainder of $\log x$ lies between zero and
+$2u^{85}/(85(1-u^2))$ by a geometric bound. This gives an upper
+bound $76.993512$ at $t=10$ for every $h$, and a lower bound
+$77.021560$ at $t=9,h=10$. Even as $t$ tends to infinity the
+lower bound at $h=10$ exceeds 76. So 77 is the least uniform integer
+coefficient in this balance even with the original restriction on $t$.
+
 ## Replay
 
 Run from this directory with Python 3.11 or newer.

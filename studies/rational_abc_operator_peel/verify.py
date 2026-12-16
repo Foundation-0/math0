@@ -332,12 +332,43 @@ def partition():
     data["tail_thresholds"] = rows
 
 
+def log_interval(x):
+    """Integrate the geometric series for 2/(1-u^2), for x >= 1."""
+    u = (x-1)/(x+1)
+    require(0 <= u < 1, "log argument")
+    low = sum(2*u**(2*i+1)/(2*i+1) for i in range(42))
+    return low, low+2*u**85/(85*(1-u*u))
+
+
+def dyadic():
+    a = Q(840896415, 10**9)
+    b = a + Q(1, 10**9)
+    check("fourth root", a**4 < Q(1, 2) < b**4)
+    l, u = log_interval(Q(2))
+    x = log_interval(1/(1-a))[0]
+    y = log_interval(1/(1-b))[1]
+    H = sum(Q(1, i) for i in range(1, 1025))
+    c, C = H-10*u-Q(1, 1024), H-10*l
+    check("harmonic remainder", c > 0 and c < C)
+    # s is reciprocal scale, including the limiting value zero.
+    def bracket(s):
+        lo = 65-20*C/l+2*s+60*a**10/u*(x+s/5)
+        hi = 65-20*c/u+2*s+60*b**10/l*(y+s/5)
+        return [lo*10**6//1, hi*10**6//1+1]
+    bounds = {str(t): bracket(Q(1, t)) for t in (9, 10)}
+    bounds["limit"] = bracket(Q(0))
+    check("sharp scale", bounds["10"][1] < 77000000 < bounds["9"][0])
+    check("sharp integer coefficient", bounds["limit"][0] > 76000000)
+    data["required_coefficient_millionths"] = bounds
+
+
 def study():
     heights()
     transfers()
     certificates()
     local_law()
     partition()
+    dyadic()
 
 
 def emit():
