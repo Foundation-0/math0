@@ -28,7 +28,7 @@ $$\bigcup_{b\in B_s^*}(b+5^{R+2}\mathbb{Z}_5),\qquad B_s^*=\begin{cases}\{0,-4\}
 | Claim | Status |
 |---|---|
 | 12 algebraic core identities in `CmAsdCore.lean` (`scaled`, `split`, `reduceStep`, `poisson`, `rootCheck`, `allRoots`, `signedFilters`, `failureDigit`, `radiusDigit`, `shiftFactor`, `twistTerms`, `chooseShift`) | Kernel-checked, pure `import Init`, `7 [] + 5 [propext]`, `leanchecker --fresh` RC=0 |
-| Theorems 1, 2, 3 (all $m,n,p,r$) | Written proofs in `FINDINGS.md` + 2,090 exact verification cases (`verify_asd.py`, `verify_bridge.py`, `verify_locus.py`) + independent blinded replay (13/13) |
+| Theorems 1, 2, 3 (all $m,n,p,r$) | Proof sketches, not machine-checked: written proofs in `FINDINGS.md` + 2,090 exact verification cases (`verify_asd.py`, `verify_bridge.py`, `verify_locus.py`) |
 | Inert staircase $\lfloor5r/2\rfloor-2$; $Q_a^{(2)}Q_a^{(1)}\ge3r-4$ | Empirical conjectures, `probe_inert_digit.py`, 0 bare asserts |
 | $U(h)$ continuity, formal-series $PF=-4y$, CM formal-group Frobenius | Prose only; the exact missing Lean nodes before any formal promotion |
 

@@ -69,6 +69,8 @@ def traces(p):
 
 def main():
     path = Path(__file__).with_name("deep.csv")
+    DEEP_SHA256 = "f049a84365852bd47c741286376865452bfdc0cb59dabc7e8958d587072b9c22"
+    require(sha256(path.read_bytes()).hexdigest() == DEEP_SHA256, DEEP_SHA256)
     primes = (5,7,11,13,17,19)
     wanted = {(p,s,m,n) for p in primes for s in (3,4,6)
               for m in (-p,-3,-2,-1,0,1,2,3,p) for n in (1,2,3)}
