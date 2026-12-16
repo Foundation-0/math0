@@ -240,7 +240,7 @@ at $m=n=r=1$; replacing $C_k$ by $\binom{3k}{k}$ gives $223801845/1024\equiv30$ 
 | DiscoCharlie's [A363986 formal solution](https://lefttosolve.com/p/oeis-a363986), with [public proof](https://github.com/lefttosolve2/open-math-agents/pull/34346) dated 28 November 2026 | A Lean solution for the case $m=2$, using a different sum with factors $\binom nj\binom{2n}{n+j}\binom{2n+2j}{2j}$. | This is important prior art for that special case. It does not settle the uniform classification here; the source was inspected without rerunning that project. |
 | [Bala's separate A357508 repository](https://github.com/Govindest/bala-supercongruence) | A different OEIS problem. | Not evidence for or against this classification. |
 
-Absence from a registry does not establish priority. The written classification above is complete as mathematics, but the universal theorem is **not yet formalised in Lean**. No novelty priority claim is made beyond the exact scope documented here.
+Absence from a registry does not establish priority. The written classification above is a written argument, not machine-checked, and the universal theorem is **not yet formalised in Lean**. No novelty priority claim is made beyond the exact scope documented here.
 
 ## What the Lean file proves
 
