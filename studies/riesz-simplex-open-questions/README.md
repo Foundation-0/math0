@@ -1,0 +1,93 @@
+# Riesz charges on a simplex: three open questions answered, one lemma sharpened
+
+Sean Moran and Francesco Cordella, *A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex* ([arXiv:2612.22234](https://arxiv.org/abs/2612.22234)), prove that three positive Riesz charges have at most four equilibria, and that on an affinely independent configuration the minimum is unique and nondegenerate. They give two proofs, a finite-sample moment inequality (Proof 1, §5) and strict log-convexity of $-M''$ (Proof 2, §6), and close with open questions. Cordella's companion note ([doi:10.5281/zenodo.25067638](https://doi.org/10.5281/zenodo.25067638)) cited our earlier [four-charge note](https://fdn0.org/research/maxwell-charges/); this study answers in kind.
+
+Notation follows the paper: $d = 1+\alpha$, $r = 1 - 1/d$, $R_i$ is **squared** distance, $M(t) = \bigl(\sum \pi_i \ell_i(t)^r\bigr)^{1/r}$ with $y_i = \gamma_i/\ell_i$ and expectations under $P_i \propto \pi_i \ell_i^r$; $z_k$ are central moments of $y$ and $u_1 = \mathbb{E}[y]$.
+
+## 1. Open Question 1: Proof 1 already contains Proof 2, and Lemma 6.1 was not sharp
+
+The paper asks whether Lemma 5.2 (Proof 1) and Lemma 6.1 (Proof 2) imply one another. Expanding both proofs at infinitesimal separation answers the forward direction exactly. The $\varepsilon^4$ excess of Lemma 5.2 reassembles $-M^{(4)}(0)/M(0)$ as a sum of nonnegative terms,
+
+$$-\frac{M^{(4)}(0)}{M(0)} = 6(1-r)\,\mathrm{ex}_4\!\left(\tfrac{2}{3}u_1\right) + \tfrac{4}{3}(1-r)\,z_2u_1^2 + 3(1-r)^2z_2^2,$$
+
+so $M^{(4)} < 0$ and Theorem 1.2 follow from Proof 1 with no appeal to §6, while the $\varepsilon^6$ Cauchy–Schwarz excess $\mathrm{CS}_6$ of Eq. (5.8), which is independent of $u_1$, gives
+
+$$(\log(-M''))''(0) = \frac{6\,\mathrm{CS}_6}{z_2^2} + \frac{\bigl((2-r)z_3 + 2u_1z_2\bigr)^2}{2z_2^2} + u_1^2 + 3(1-r)z_2 > 0,$$
+
+which is Lemma 6.1's log-convexity.
+
+Doing the same bookkeeping without discarding $(2-r)^2\operatorname{Var}_H(y_i+y_j)$ in Eq. (6.3) gives an exact four-term sum of squares,
+
+$$(\log(-M''))'' = (1+r)\,\mathbb{E}[y^2] + (2-r)(3-r)\frac{s}{z_2} + (2-r)\frac{(z_3+u_1z_2)^2}{z_2^2} + 2(1-r^2)\,z_2,$$
+
+where $s = z_4 - z_2^2 - z_3^2/z_2 = \mathbb{E}\bigl[\bigl((y-u_1)^2 - \tfrac{z_3}{z_2}(y-u_1) - z_2\bigr)^2\bigr] \ge 0$ is the kurtosis excess. Hence $(\log(-M''))'' > (1+r)\,\mathbb{E}[y^2]$ for every $r \in (0,1)$, against the paper's $\min(1+r,\,2-r)\,\mathbb{E}[y^2]$. The two agree for $r \le 1/2$; for every $r > 1/2$ (every $\alpha > 1$) the new bound is strictly larger, approaching twice the old one as $r \to 1^-$. The constant cannot be improved: on $P = (p, 1-p)$, $y = (-p, 1-p)$ both $s$ and $z_3 + u_1z_2$ vanish identically and
+
+$$\frac{(\log(-M''))''}{\mathbb{E}[y^2]} = \frac{(1+r)\bigl(1-(1+2r)p(1-p)\bigr)}{1-3p(1-p)} \xrightarrow{\;p\to 0^+\;} 1+r.$$
+
+The identity also matches, symbol for symbol, the moment expression in Cordella's companion check script, whose joint numerical minimisation over $r$ drifts towards small $r$, exactly where the two constants coincide.
+
+## 2. Open Question 3: planar uniqueness fails for every $\alpha > 0$
+
+Uniqueness of the minimum needs affine independence. Four charges in the plane at rhombus sites $(\pm1, 0), (0, \pm h)$ with weights $(w,w,q,q)$,
+
+$$w = (1+y^2)^d, \qquad q = \frac{2y}{(h-y)^{1-2d} - (h+y)^{1-2d}},$$
+
+have two strict minima at $(0, \pm y)$ for every $d > 1$, every $h > 0$ and all sufficiently small $y > 0$: strict convexity of $t^{-2d}$ makes both Hessian eigenvalues positive and keeps $q/w$ strictly below the centre's transverse-stability threshold $h^{2d}/(2d-1)$, so the centre splits symmetrically. A rational Coulomb witness at $h = 1$, $y = 5/12$: $w = 2197/1728$, $q = 14161/41472$, Hessian$/2\alpha$ $= \operatorname{diag}(25583, 51650)/20111$. Nondegeneracy makes the double well persist under small independent perturbations of shape and weights.
+
+Which reduction of the paper's quotient $F$ survives the loss of independence? On each barycentric fiber $\pi^{-1}(p)$, $H = G^{1/r}$ is strictly concave and $J$ affine, so $\sup_{\text{fiber}} F$ is attained at a unique interior point, is smooth, and has Hessian inertia equal to the physical one: both strict wells survive on the sup, while full $F$ has saddles (fiber curvature $-32/3$ at the centre of the square). The inf is the wrong quotient. It is attained at fiber endpoints, creases where they tie (a $|t|^r$ bottom for equal weights), and for Coulomb weights $(1,4,1,4)$ it has its own two strict local wells at $(-1/3, 0)$ and $(0, -1/3)$.
+
+## 3. Open Question 5: the caustic never reaches the incenter, and the equilateral charge oval has three cusps
+
+Cauchy–Binet and subtriangle areas give $\det S = A^2\lambda_1\lambda_2\lambda_3J/(R_1R_2R_3)$ with $A$ twice the area. At the incenter of any triangle Heron's identity forces $\det S = 1/4$, so $S = \tfrac12 I_2$ by trace one, and the gap to the critical curve is
+
+$$\frac{\alpha^2}{4(\alpha+1)^2} > 0$$
+
+for every $\alpha > 0$ and every triangle shape. This is the all-$\alpha$ form of the incenter theorem in [`Foundation-0/point-charges`](https://github.com/Foundation-0/point-charges); along the isosceles family the same algebra gives the universal relation $y_h = (2d-1)\,y_*$ between pitchfork and fold, since $\mathrm{Pitch}((2d-1)y) = (2d-1)\,\mathrm{Fold}(y)$ identically in $(h, d)$.
+
+On the equilateral triangle the physical critical curve is one smooth oval with no cusps in $\lambda$ or $p$; the anisotropy crosses $\pm(d-1)/d$ simply on each median. Its projective charge image $[\lambda_iR_i^d]$ has exactly three ordinary semicubical cusps, at $p = s\,a_i$ with
+
+$$s = \frac{\sqrt{d^2+6d-3}-d-1}{2},$$
+
+irrational at $\alpha = 1/2, 1, 2, 4$ (discriminants $33/4, 13, 24, 52$). Any other cusp would force the three logarithmic derivatives to agree; reducing the resulting polynomial modulo the root cubic leaves the constant $P\,d(3d-1)\bigl[3+d(1-z)\bigr]/H > 0$, so there is none.
+
+## 4. Flat Coulomb tetrahedra
+
+Normalise positive $u \in \mathbb{R}^4$ and let $B_i$ be the rows of an orthonormal basis of $u^\perp$. Sites $X_i = u_iB_i/(1-u_i^2)$ with charges $q_i = u_i^3/\sqrt{1-u_i^2}$ force a flat harmonic equilibrium at the origin, $S = \tfrac13 I_3$. Over 121 configurations a numerical search found at most three further equilibria (111 configurations), never more, so at most 4 in total against 11 for the known non-flat tetrahedron. Every companion root is certified nondegenerate by outward-rounded interval contraction on $10^{-32}$ boxes over a $10^{-85}$ grid, and all 693 pairs of equilibria satisfy the paper's Eq. (5.13) with strict margin (lower bound $> 4.68 \times 10^{-13}$), which also separates the roots.
+
+## Scope
+
+| Claim | Status |
+|---|---|
+| Open Question 1, forward direction (Proof 1 $\Rightarrow$ Lemma 6.1 and Theorem 1.2), infinitesimal identities | exact, symbolic |
+| Sharp constant $1+r$ in Lemma 6.1 with SOS and two-point witness | exact, symbolic |
+| Converse: Lemma 6.1 $\Rightarrow$ finite-separation Eq. (5.13) or Lemma 5.2 | open |
+| Two strict planar minima for every $\alpha > 0$, $h > 0$ (small $y$); rational witnesses at $h = 1, 2$, $\alpha = 1/2, 1, 2, 4$ | exact |
+| Global upper bound on planar four-charge minima | open; 588 sampled trials found at most 2 |
+| Sup-quotient smooth with physical inertia; inf-quotient creases and double well | exact |
+| Incenter gap $\alpha^2/(4(\alpha+1)^2)$, every triangle; $y_h = (2d-1)y_*$ | exact |
+| Equilateral: one smooth oval, exactly three ordinary charge cusps | exact |
+| Cusp count for non-equilateral triangles | sampled (16 scans, three each); open |
+| Flat tetrahedron family, nondegenerate companions, 693 Eq. (5.13) margins | exact construction; interval-certified roots |
+| Maximum number of equilibria with a flat point | open; found 4, a lower bound only |
+
+The Python checks verify rational identities, polynomial reductions on rational grids and interval enclosures. They do not formalise the analysis, and there is no Lean component. Full arguments are in [`OPENQ3_Q5_REPORT.md`](OPENQ3_Q5_REPORT.md).
+
+## Replay
+
+From this directory:
+
+```sh
+python3 -I -B verify_formulas_and_bridges.py   # needs SymPy (tested 1.14)
+python3 -I -B verify_openq3_q5_exact.py        # standard library only
+sha256sum -c SHA256SUMS
+```
+
+The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_boxes.json`, rewrites `OPENQ3_Q5_CERT.json` byte-for-byte and prints `PASS 31698 5b9e4122…` with the certificate hash, so `sha256sum -c` still passes afterwards. Both give identical output under `-O` and `-W error`.
+
+| File | Contents |
+|---|---|
+| `verify_formulas_and_bridges.py` | Eq. (6.4), $K_r$ factorisation, Open Question 1 identities, sharp $1+r$, isosceles relation, square fiber deficit |
+| `verify_openq3_q5_exact.py` | planar wells, fiber curvatures, triangle algebra, incenter identity, interval certificates |
+| `flat_boxes.json` | flat-tetrahedron frames, box centres and approximate inverses |
+| `OPENQ3_Q5_CERT.json` | certificate emitted by the verifier, bound to the input SHA-256 |
+| `OPENQ3_Q5_REPORT.md` | proofs for Open Questions 3 and 5 and the flat tetrahedra |
