@@ -14,3 +14,4 @@ packages/*/.lake/
 # Python
 __pycache__/
 site/data.json
+site/repo.json

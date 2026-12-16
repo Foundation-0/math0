@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>math0 · Repo</title>
+<meta name="description" content="Working view of the math0 repository for contributors and maintainers: review queue, CI, recent merges and folder coverage.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07060f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="repo.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../">math<sub>0</sub></a>
+  <h1>Repo</h1>
+  <nav>
+    <a href="#queue">Queue</a>
+    <a href="#merged">Merged</a>
+    <a href="#people">People</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#how">How this works</a>
+    <a id="gh" href="https://github.com/Foundation-0/math0">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <p class="lede">A working view for contributors and maintainers. It shows each open pull request's next step, what its reviewers confirmed and what still holds it, CI at its head commit, what merged recently, and which folders on <code>main</code> have no CI job or checksum file. It rebuilds with the public site. <span id="built"></span></p>
+
+  <section id="queue">
+    <h2>Review queue <span class="dim" id="queue-count"></span></h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="bar">
+      <div class="chips" id="filters" role="tablist"></div>
+      <input id="q" type="search" placeholder="filter: title, author, folder, blocker…" autocomplete="off">
+      <select id="sort" aria-label="Sort">
+        <option value="next">sort: next step</option>
+        <option value="updated">sort: recently updated</option>
+        <option value="idle">sort: longest idle</option>
+        <option value="age">sort: oldest</option>
+        <option value="size">sort: largest</option>
+      </select>
+    </div>
+    <div class="prs" id="prs"></div>
+  </section>
+
+  <section id="merged">
+    <h2>Merged in the last 14 days <span class="dim" id="merged-count"></span></h2>
+    <ol class="merged" id="merged-list"></ol>
+  </section>
+
+  <section id="people">
+    <h2>People</h2>
+    <p class="sub">Open PRs authored, PRs merged in the last 14 days, and reviews on open PRs. A review is out of date when the author has pushed new commits since it was written.</p>
+    <table class="grid" id="people-table"></table>
+  </section>
+
+  <section id="coverage">
+    <h2>Coverage on main <span class="dim" id="coverage-count"></span></h2>
+    <p class="sub">Each folder under <code>studies/</code>, <code>projects/</code>, <code>packages/</code> and <code>dec12_engines/</code>. "CI" means some workflow in <code>.github/workflows/</code> names the folder's path. The checksum column looks for a <code>SHA256SUMS</code> file. Reviewers most often block a PR for a missing CI job, so gaps here are good first fixes.</p>
+    <div class="bar">
+      <div class="chips" id="cov-filters"></div>
+    </div>
+    <table class="grid" id="coverage-table"></table>
+  </section>
+
+  <section id="how">
+    <h2>How this works</h2>
+    <dl class="how">
+      <dt>Next step</dt>
+      <dd><b>needs review</b>: no review yet. <b>needs re-review</b>: changes were requested, then the author pushed new commits. <b>author fixes</b>: changes were requested at the current head. <b>maintainer call</b>: the open item needs a maintainer decision or a licence answer. <b>waiting on another PR</b>: the open item names another open PR. <b>waiting on CI</b> / <b>fix CI</b> / <b>ready to merge</b>: approved, then sorted by CI state.</dd>
+      <dt>The three boxes</dt>
+      <dd>These also appear, without the review text, on the public page. <b>Math checked</b>: some reviewer's latest review has a sentence confirming the mathematics (re-derived, recomputed, checks out). <b>Computations reproduce</b>: a sentence confirming the verifiers re-run to the same certificates or hashes. <b>Lean proof checked</b> (shown only when the PR has Lean files): a sentence confirming the Lean build or axiom audit passes, with no reviewer sentence doubting the Lean side (for example "not built", "checked by eye", "proves nothing"). A checked Lean proof also ticks Math checked. Dismissed reviews and bot reviews do not count.</dd>
+      <dt>Overriding a box</dt>
+      <dd>Add a label to the PR: <code>verified:math</code>, <code>verified:repro</code> or <code>verified:lean</code> ticks the box, and <code>unverified:math</code> and so on clears it. The page picks up the change at the next build, which runs every two hours, on every push to <code>main</code>, or on demand from the Pages workflow.</dd>
+      <dt>Public status</dt>
+      <dd>A math PR with a reviewer's changes requested and at least one box ticked shows as "checked · held for final fixes and polish". Review text, reviewer names, CI and blockers appear only on this page.</dd>
+      <dt>Quoted sentences</dt>
+      <dd>The ✓ and ◇ lines are copied word for word from the PR's most recent review, preferring one at the current head. A simple rule picks them, so open the full review before acting on one.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer><p id="foot"></p></footer>
+<script src="../js/repo.js"></script>
+</body>
+</html>

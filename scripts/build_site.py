@@ -3,11 +3,12 @@
 
 Reads catalog.json, packages/, certs/, studies/, projects/, dec12_engines/ and
 statements_only/, plus the folders that open pull requests add (tagged "in review") and each
-open PR's code-review status, and writes a single JSON file the static page in site/ renders from.
+open PR's code-review status, and writes site/data.json (the public page) and site/repo.json
+(the Repo page for maintainers), which the static pages in site/ render from.
 
 Usage (from the repository root):
 
-    python scripts/build_site.py            # writes site/data.json (reads open PRs via the GitHub API)
+    python scripts/build_site.py            # writes site/data.json and site/repo.json (reads open PRs via the GitHub API)
     python scripts/build_site.py --no-prs   # offline: only the checked-out tree
     python -m http.server -d site 8000      # preview at http://localhost:8000
 """
@@ -30,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data.json"
+REPO_OUT = ROOT / "site" / "repo.json"   # for site/repo/: the maintainers' view
 REPO_URL = "https://github.com/Foundation-0/math0"
 BRANCH = "main"
 
@@ -290,7 +292,7 @@ RESOLVED = re.compile(
 CONFIRMS = re.compile(
     r"\b(?:pass(?:es|ed)?|checks? out|reproduc\w*|regenerat\w*|match(?:es|ed)?|green|verif(?:y|ies|ied)|"
     r"correct|clean|byte for byte|byte-identical|bit-identical|re-?deriv\w*|confirm\w*|sound|honest|ready|"
-    r"recomput\w*|fixed|addressed|in place|good shape|is done|zero failures)\b", re.I)
+    r"recomput\w*|fixed|addressed|in place|good shape|is done|zero failures|0 failures|matching|reproducible)\b", re.I)
 NOT_A_FINDING = re.compile(r"^(?:please|github rejects|treat this|with |once |if )|\b(?:would|should|could)\b", re.I)
 SAYS_CHANGES = re.compile(r"verdict:?\s*\**\s*(?:request(?:ed)? changes|changes requested)", re.I)
 
@@ -304,29 +306,37 @@ def _sentences(body: str) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-def summarize_review(body: str) -> tuple[str, str]:
-    """(what checks out, what holds the PR) as the reviewer's own sentences."""
-    sents = []
+def _review_sentences(body: str) -> list[str]:
+    out = []
     for st in _sentences(body):
         st2 = re.sub(r"^.*?—\s*\**changes requested\**\.?\s*", "", st, flags=re.I) if "—" in st else st
         if not st2 or REVIEW_HEADER.match(st2) or re.fullmatch(r"[\w\s`—-]*changes requested\.?", st2, re.I):
             continue
-        sents.append(st2)
-    checked, held = "", ""
+        out.append(st2)
+    return out
 
-    def is_hold(st: str, strong: bool) -> bool:
-        if (STRONG_HOLD if strong else WEAK_HOLD).search(st) is None:
-            return False
-        # "the earlier blocker is fixed" reports progress, not a hold, unless it says something is still open
-        return not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I) is not None
 
-    hold_i = next((i for i, st in enumerate(sents) if is_hold(st, True)), None)
-    if hold_i is None:
-        hold_i = next((i for i, st in enumerate(sents) if is_hold(st, False)), None)
-    good = [st for i, st in enumerate(sents)
-            if i != hold_i and not NOT_A_FINDING.search(st) and CONFIRMS.search(st)
+def _is_hold(st: str, strong: bool) -> bool:
+    if (STRONG_HOLD if strong else WEAK_HOLD).search(st) is None:
+        return False
+    # "the earlier blocker is fixed" reports progress, not a hold, unless it says something is still open
+    return not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I) is not None
+
+
+def _is_confirmation(st: str) -> bool:
+    return (not NOT_A_FINDING.search(st) and CONFIRMS.search(st) is not None
             and not re.search(r"\b(?:did not|does not|not finish|no automated)\b", st, re.I)
-            and (RESOLVED.search(st) or not (STRONG_HOLD.search(st) or WEAK_HOLD.search(st)))]
+            and (RESOLVED.search(st) is not None or not (STRONG_HOLD.search(st) or WEAK_HOLD.search(st))))
+
+
+def summarize_review(body: str) -> tuple[str, str]:
+    """(what checks out, what holds the PR) as the reviewer's own sentences."""
+    sents = _review_sentences(body)
+    checked, held = "", ""
+    hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, True)), None)
+    if hold_i is None:
+        hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, False)), None)
+    good = [st for i, st in enumerate(sents) if i != hold_i and _is_confirmation(st)]
     if good:
         checked = good[0]
         if len(checked) < 70 and len(good) > 1:
@@ -336,6 +346,59 @@ def summarize_review(body: str) -> tuple[str, str]:
         if len(held) < 80 and hold_i + 1 < len(sents):  # "One blocker remains." -> add what it is
             held += " " + sents[hold_i + 1]
     return truncate(checked, 260), truncate(held, 300)
+
+
+# What reviewers confirmed, sorted into the three checks the public page shows. A box is ticked
+# only when some reviewer's latest review has a sentence that confirms it and none of that
+# reviewer's sentences casts doubt on the same thing. Labels on the PR override the inference:
+# verified:math / verified:lean / verified:repro tick a box, unverified:<same> clears it.
+MATH_TOPIC = re.compile(
+    r"\b(?:arithmetic|computations?|computed|proofs?|characteri[sz]ation|identit(?:y|ies)|recomput\w*|"
+    r"re-?deriv\w*|derivations?|witness(?:es)?|minima|counts?|values|bounds?|certification|"
+    r"mathematics|math|scope table|inequalities|construction|recurrence|coefficients?|figures|tables?|brackets?)\b", re.I)
+REPRO_TOPIC = re.compile(
+    r"\b(?:verifiers?|reproduc\w*|byte for byte|byte-identical|bit-identical|regenerat\w*|replays?|"
+    r"sha256sums|sha256sum|checksums?|hashes|failures|exit 0|checks? pass|PASS)\b", re.I)
+LEAN_OK = re.compile(
+    r"(?:lean (?:build|audit|kernel|check|axiom audit)\w*[^.]*?\b(?:pass\w*|green|clean|builds?|succeed\w*|"
+    r"in place|runs?)\b|axiom (?:log|audit|lists?|prints?)[^.]*?(?:\[\]|empty|propext)|"
+    r"(?:theorems?|declarations?)[^.]*?(?:report|print)s? \[\]|lean audit|kernel check with|"
+    r"no sorry|including the lean)", re.I)
+LEAN_DOUBT = re.compile(
+    r"\b(?:by eye|proves nothing|not formali[sz]ed|does not ship|do not exist|no ci build|"
+    r"not compile|kernel-certified|conflict|unchecked|sorry files|not built|not machine-checked)\b", re.I)
+
+
+def confirmed_checks(reviews: list[dict]) -> dict[str, bool]:
+    got = {"math": False, "lean": False, "repro": False}
+    doubt_lean = False
+    for r in reviews:
+        sents = _review_sentences(r.get("body") or "")
+        for st in sents:
+            if LEAN_DOUBT.search(st) and re.search(r"\blean\b|axiom|kernel|formali", st, re.I):
+                doubt_lean = True
+            if not _is_confirmation(st):
+                continue
+            if MATH_TOPIC.search(st):
+                got["math"] = True
+            if REPRO_TOPIC.search(st):
+                got["repro"] = True
+            if LEAN_OK.search(st):
+                got["lean"] = True
+    if doubt_lean:
+        got["lean"] = False
+    if got["lean"]:  # a kernel-checked proof is checked mathematics
+        got["math"] = True
+    return got
+
+
+def apply_labels(checks: dict[str, bool], labels: list[str]) -> dict[str, bool]:
+    for k in list(checks):
+        if f"verified:{k}" in labels:
+            checks[k] = True
+        if f"unverified:{k}" in labels:
+            checks[k] = False
+    return checks
 
 
 def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
@@ -362,9 +425,13 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
     for r in live:
         v = verdict(r)
         counts["approved" if v == "APPROVED" else "changes" if v == "CHANGES_REQUESTED" else "commented"] += 1
+    people = [{"login": login, "verdict": "dismissed" if r.get("state") == "DISMISSED" else
+               {"APPROVED": "approved", "CHANGES_REQUESTED": "changes"}.get(verdict(r), "commented"),
+               "at_head": r.get("commit_id") == head_sha, "date": (r.get("submitted_at") or "")[:10],
+               "url": r.get("html_url") or pr_url} for login, r in latest.items()]
     if not live:
         return {"state": "none", "reviewers": 0, **counts, "checked": "", "held": "", "at_head": False,
-                "date": "", "url": pr_url}
+                "date": "", "url": pr_url, "people": people, "blockers": [], "_live": []}
     # summarise the most recent substantive review, preferring one that looked at the current head
     pick = max(live, key=lambda r: (r.get("commit_id") == head_sha, verdict(r) == "CHANGES_REQUESTED",
                                     r.get("submitted_at") or ""))
@@ -384,7 +451,101 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
         "at_head": pick.get("commit_id") == head_sha,
         "date": (pick.get("submitted_at") or "")[:10],
         "url": pick.get("html_url") or pr_url,
+        "people": people,
+        "blockers": blocker_tags(pick.get("body") or "") if state == "changes" else [],
+        "_live": live,
     }
+
+
+BLOCKER_KINDS = [
+    ("CI", re.compile(r"\b(?:ci|workflows?|path-scoped|green run|no job)\b", re.I)),
+    ("licence", re.compile(r"\b(?:licen[cs]e|permission|redistribution|legal|copyright)\b", re.I)),
+    ("maintainer call", re.compile(r"\bmaintainer\b", re.I)),
+    ("Lean claims", re.compile(r"\b(?:lean|axioms?|formali[sz]\w*|kernel|theorem names)\b", re.I)),
+    ("reproducibility", re.compile(r"\b(?:reproduc\w*|filenotfound\w*|absent|not shipped|cannot be reproduced|"
+                                   r"hash(?:es)?|checksums?|sha256sums)\b", re.I)),
+    ("verifier code", re.compile(r"\b(?:verifier|sentinel|returns? (?:none|999)|vp_\w+|code path)\b", re.I)),
+    ("wording & citations", re.compile(r"\b(?:readme|wording|labels?|cites?|citations?|references?|docstring|"
+                                       r"header|pr body|paper|convention|status line|scope)\b", re.I)),
+]
+
+
+def blocker_tags(body: str) -> list[str]:
+    """Kinds of fix the review's open items ask for, for sorting the queue on the Repo page."""
+    holds = [st for st in _review_sentences(body) if _is_hold(st, True) or _is_hold(st, False)]
+    text = " ".join(st for st in holds if not st.lower().startswith(("nit", "non-blocking")))
+    tags = [k for k, rx in BLOCKER_KINDS if rx.search(text)]
+    if re.search(r"#\d+", text):
+        tags.append("depends on a PR")
+    return tags
+
+
+def ci_summary(runs: list[dict]) -> dict:
+    out = {"total": len(runs), "passed": 0, "failed": 0, "pending": 0, "skipped": 0, "failing": []}
+    for r in runs:
+        c = r.get("conclusion")
+        if r.get("status") != "completed" or c is None:
+            out["pending"] += 1
+        elif c in ("success",):
+            out["passed"] += 1
+        elif c in ("skipped", "neutral"):
+            out["skipped"] += 1
+        else:
+            out["failed"] += 1
+            out["failing"].append(r.get("name", "?"))
+    out["failing"] = sorted(set(out["failing"]))[:8]
+    out["state"] = ("failing" if out["failed"] else "pending" if out["pending"] else
+                    "passing" if out["passed"] else "none")
+    return out
+
+
+def pr_kind(meta: dict, files: list[str]) -> str:
+    """math: adds or changes mathematics; statements: unproved Lean targets only; site: tooling, site or docs only."""
+    keys = meta["adds"] + meta["changes"]
+    if keys and all(k == "statements_only" for k in keys):
+        return "statements"
+    if keys or any(f.endswith((".lean", ".py", ".tex")) and not f.startswith((".github/", "site/", "scripts/")) for f in files):
+        return "math"
+    if any(f.endswith(".md") and not f.startswith(("site/", ".github/")) and f not in NOISE_PREFIXES for f in files):
+        return "math"  # a mathematical note, such as docs/*.md
+    return "site"
+
+
+def public_status(m: dict) -> str:
+    rv = m.get("review") or {}
+    if m["draft"]:
+        return "draft"
+    if not rv.get("reviewers"):
+        return "awaiting review"
+    if rv.get("state") == "approved":
+        return "approved"
+    if m["kind"] == "math" and any(m.get("checks", {}).values()):
+        return "final fixes"
+    return "in review"
+
+
+def next_action(m: dict) -> str:
+    rv = m.get("review") or {}
+    ci = m.get("ci") or {}
+    if m["draft"]:
+        return "author: draft"
+    if not rv.get("reviewers"):
+        return "needs review"
+    if rv.get("state") == "changes":
+        if not rv.get("at_head"):
+            return "needs re-review"
+        if {"maintainer call", "licence"} & set(rv.get("blockers", [])):
+            return "maintainer call"
+        if m.get("depends"):
+            return "waiting on another PR"
+        return "author fixes"
+    if rv.get("state") == "approved":
+        if ci.get("state") == "failing":
+            return "fix CI"
+        if ci.get("state") == "pending":
+            return "waiting on CI"
+        return "ready to merge"
+    return "needs verdict"
 
 
 class PROverlay:
@@ -440,6 +601,28 @@ class PROverlay:
                 meta["review"] = review_status(reviews, meta["sha"], meta["url"])
             except Exception as e:  # reviews are a nicety; the page still builds without them
                 print(f"  warning: reviews for #{n}: {e}", file=sys.stderr)
+            meta["author"] = (pr.get("user") or {}).get("login", "")
+            meta["created"] = pr.get("created_at", "")[:10]
+            meta["labels"] = [lb["name"] for lb in pr.get("labels") or []]
+            meta["requested"] = [u["login"] for u in pr.get("requested_reviewers") or []]
+            meta["body_refs"] = sorted({int(x) for x in re.findall(r"(?<![\w/])#(\d+)\b", pr.get("body") or "")})
+            try:
+                det = _api(f"{API}/repos/{OWNER_REPO}/pulls/{n}")
+                meta["size"] = {k: det.get(k) for k in ("additions", "deletions", "changed_files")}
+                meta["mergeable"] = det.get("mergeable_state") or "unknown"
+            except Exception as e:
+                print(f"  warning: details for #{n}: {e}", file=sys.stderr)
+            try:
+                runs = []
+                for page in range(1, 4):
+                    batch = _api(f"{API}/repos/{OWNER_REPO}/commits/{meta['sha']}/check-runs?per_page=100&page={page}")["check_runs"]
+                    runs += batch
+                    if len(batch) < 100:
+                        break
+                meta["ci"] = ci_summary(runs)
+            except Exception as e:
+                print(f"  warning: checks for #{n}: {e}", file=sys.stderr)
+            meta["has_lean"] = any(f.endswith(".lean") and not f.startswith("statements_only/") for f in files)
             keys = sorted({k for k in map(folder_key, files) if k})
             meta["other"] = sorted({f for f in files if not folder_key(f) and not f.startswith(NOISE_PREFIXES)})[:6]
             for k in keys:
@@ -458,7 +641,19 @@ class PROverlay:
             if "catalog.json" in files and meta["head_repo"]:
                 self.catalog_prs.append(meta)
                 jobs.append((meta, "catalog.json"))
+            meta["kind"] = pr_kind(meta, files)
+            live = (meta.get("review") or {}).get("_live", [])
+            meta["checks"] = apply_labels(confirmed_checks(live), meta["labels"])
+            if not meta["has_lean"]:
+                meta["checks"].pop("lean", None)
             self.prs.append(meta)
+        open_nums = {m["number"] for m in self.prs}
+        for m in self.prs:
+            rv = m.get("review") or {}
+            held = rv.get("held", "")
+            m["depends"] = sorted({int(x) for x in re.findall(r"#(\d+)", held)} & open_nums - {m["number"]})
+            m["status"] = public_status(m)
+            m["next"] = next_action(m)
 
         def fetch(job):
             meta, path = job
@@ -770,17 +965,111 @@ def git_info():
     return sha
 
 
+# --------------------------------------------------------------------------- the Repo page
+#
+# site/repo/ is a working view for contributors and maintainers: the review queue with each PR's
+# next step, the reviewers' own summaries, CI at the head commit, what merged lately, and which
+# folders on main have no CI job or checksum manifest. It reads site/repo.json, written here.
+
+
+def recent_merges(days: int = 14) -> list[dict]:
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = []
+    for page in range(1, 6):
+        batch = _api(f"{API}/repos/{OWNER_REPO}/pulls?state=closed&sort=updated&direction=desc&per_page=100&page={page}")
+        for pr in batch:
+            if pr.get("merged_at") and pr["merged_at"] >= cutoff:
+                out.append({"number": pr["number"], "title": pr["title"], "url": pr["html_url"],
+                            "author": (pr.get("user") or {}).get("login", ""), "merged": pr["merged_at"][:16].replace("T", " ")})
+        if len(batch) < 100 or (batch and (batch[-1].get("updated_at") or "") < cutoff):
+            break
+    out.sort(key=lambda x: x["merged"], reverse=True)
+    return out
+
+
+def folder_coverage() -> list[dict]:
+    """Every folder on main that holds work, and whether CI runs it and its files are pinned by hash."""
+    wf = ROOT / ".github" / "workflows"
+    wf_text = {p.name: read(p) for p in sorted(wf.glob("*.y*ml"))} if wf.is_dir() else {}
+    out = []
+    for top in ("studies", "projects", "packages", "dec12_engines"):
+        base = ROOT / top
+        if not base.is_dir():
+            continue
+        for d in sorted(x for x in base.iterdir() if x.is_dir()):
+            rel = f"{top}/{d.name}"
+            jobs = [n for n, t in wf_text.items() if rel in t]
+            files = [f for f in d.rglob("*") if f.is_file() and ".lake" not in f.parts]
+            out.append({
+                "path": rel,
+                "ci": jobs,
+                "sums": any(f.name.upper().startswith("SHA256SUMS") or f.suffix == ".sha256" for f in files),
+                "readme": (d / "README.md").exists(),
+                "lean": any(f.suffix == ".lean" for f in files),
+                "files": len(files),
+                "url": f"{REPO_URL}/tree/{BRANCH}/{rel}",
+            })
+    return out
+
+
+def build_repo_data(ov: PROverlay, data: dict, merged: list[dict]) -> dict:
+    prs = []
+    for m in ov.prs:
+        rv = dict(m.get("review") or {})
+        rv.pop("_live", None)
+        prs.append({k: m.get(k) for k in (
+            "number", "title", "url", "draft", "author", "created", "updated", "labels", "requested",
+            "adds", "changes", "other", "kind", "checks", "status", "next", "depends", "size", "mergeable",
+            "ci", "has_lean")} | {"review": rv})
+    people: dict[str, dict] = {}
+
+    def person(login):
+        return people.setdefault(login, {"login": login, "open_prs": 0, "merged_14d": 0, "reviewing": 0,
+                                         "approved": 0, "changes": 0, "stale": 0})
+    for p in prs:
+        if p["author"]:
+            person(p["author"])["open_prs"] += 1
+        for r in p["review"].get("people", []):
+            q = person(r["login"])
+            q["reviewing"] += 1
+            q["approved"] += r["verdict"] == "approved"
+            q["changes"] += r["verdict"] == "changes"
+            q["stale"] += r["verdict"] != "dismissed" and not r["at_head"]
+    for mg in merged:
+        if mg["author"]:
+            person(mg["author"])["merged_14d"] += 1
+    queue: dict[str, int] = {}
+    for p in prs:
+        queue[p["next"]] = queue.get(p["next"], 0) + 1
+    return {
+        "generated": data["generated"],
+        "commit": data["commit"],
+        "repo": REPO_URL,
+        "queue": queue,
+        "prs": prs,
+        "merged": merged,
+        "people": sorted(people.values(), key=lambda x: (-(x["open_prs"] + x["reviewing"] + x["merged_14d"]), x["login"])),
+        "coverage": folder_coverage(),
+        "stats": data["stats"],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-prs", action="store_true", help="skip the GitHub API; show only the checked-out tree")
     args = ap.parse_args()
 
+    merged_recent: list[dict] = []
     with tempfile.TemporaryDirectory(prefix="math0-site-") as tmp:
         ov: PROverlay = NoOverlay()
         if not args.no_prs and os.environ.get("SITE_SKIP_PRS") != "1":
             try:
                 ov = PROverlay(Path(tmp))
                 ov.load()
+                try:
+                    merged_recent = recent_merges()
+                except Exception as e:
+                    print(f"warning: could not read recent merges ({e})", file=sys.stderr)
                 print(f"open PRs: {len(ov.prs)}; new folders: {len(ov.new)}; changed folders: {len(ov.changed)}")
             except Exception as e:
                 print(f"warning: could not read open PRs ({e}); building from the tree only", file=sys.stderr)
@@ -829,10 +1118,11 @@ def main() -> int:
         "cert_families": sum("pr" in f for f in fams),
         "statements": len(statements["names"]) if statements and statements["pr"] else 0,
         "reviewed": sum(bool(m.get("review") and m["review"]["reviewers"]) for m in ov.prs),
-        "changes_requested": sum((m.get("review") or {}).get("state") == "changes" for m in ov.prs),
+        "final_fixes": sum(m.get("status") == "final fixes" for m in ov.prs),
     }
-    prs = [{**{k: m[k] for k in ("number", "title", "url", "draft", "updated", "adds", "changes", "other")},
-            "review": m.get("review")} for m in ov.prs]
+    # public page: what each PR adds and three yes/no checks. Review text stays on the Repo page.
+    prs = [{k: m.get(k) for k in ("number", "title", "url", "draft", "updated", "adds", "changes", "other",
+                                  "kind", "checks", "status")} for m in ov.prs]
     data = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "commit": git_info(),
@@ -851,6 +1141,9 @@ def main() -> int:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    repo = build_repo_data(ov, data, merged_recent)
+    REPO_OUT.write_text(json.dumps(repo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"wrote {REPO_OUT.relative_to(ROOT)} ({REPO_OUT.stat().st_size // 1024} KiB)")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KiB)")
     print(json.dumps({"stats": stats, "in_review": review}, indent=1))
     return 0

@@ -30,6 +30,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      checks: read   # CI state at each open PR's head, for the Repo page
     steps:
       - uses: actions/checkout@v4
         with:

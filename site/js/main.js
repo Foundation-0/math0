@@ -413,22 +413,35 @@
     renderAllTex($("#projects"));
 
     const prs = D.prs || [];
-    const reviewed = prs.filter((p) => p.review && p.review.reviewers).length;
+    const held = prs.filter((p) => p.status === "final fixes").length;
     $("#bb-lede").innerHTML = prs.length
       ? `${prs.length} open pull requests. Their folders already appear above with an <span class="review-tag">in review</span> tag; once a PR merges, the next build removes the tag. Changes to existing folders are marked <span class="pending-tag">Δ</span>.` +
-        (reviewed ? ` ${reviewed === prs.length ? "Every one" : `${reviewed} of them`} has a code review. Under each PR, two sentences quoted from its latest review: <span class="rv-ok">✓</span> what the reviewer checked and found sound, and <span class="rv-hold">◇</span> what still keeps it from merging.` : "")
+        (held ? ` ${held} of them are checked and wait only on final fixes and polish (CI jobs, wording, citations) before merging.` : "")
       : `No open pull requests right now: everything on this page is merged.`;
-    const verdicts = (r) => [r.changes ? `${r.changes} ${r.changes === 1 ? "requests" : "request"} changes` : "", r.approved ? `${r.approved} approved` : "", r.commented ? `${r.commented} commented` : ""].filter(Boolean).join(" · ");
+    const BOX = {
+      math: ["Math checked", "A reviewer re-derived or re-computed the mathematics and found it correct."],
+      repro: ["Computations reproduce", "A reviewer re-ran the exact verifiers and got the same certificates, byte for byte."],
+      lean: ["Lean proof checked", "A reviewer confirmed the Lean 4 proofs build and use only the standard axioms."],
+    };
+    const STATUS = {
+      "final fixes": "checked · held for final fixes and polish",
+      "awaiting review": "awaiting review",
+      "in review": "in review",
+      "approved": "approved · merging soon",
+      "draft": "draft",
+    };
+    const boxes = (p) => {
+      if (p.kind === "site") return `<div class="checks"><span class="st">site or tooling change</span></div>`;
+      if (p.kind === "statements") return `<div class="checks"><span class="st">unproved statements · no proofs claimed</span></div>`;
+      const c = p.checks || {};
+      return `<div class="checks">${Object.keys(BOX).filter((k) => k in c).map((k) =>
+        `<span class="box${c[k] ? " on" : ""}" title="${esc(BOX[k][1])}"><i>${c[k] ? "☑" : "☐"}</i>${esc(BOX[k][0])}</span>`).join("")}
+        <span class="st${p.status === "final fixes" ? " held" : ""}">${esc(STATUS[p.status] || p.status || "")}</span></div>`;
+    };
     $("#prs").innerHTML = prs.map((p) => {
       const what = p.adds.map((a) => "+ " + a).concat(p.changes.map((c) => "Δ " + c), (p.other || []).map((o) => "+ " + o));
-      const r = p.review;
-      const rv = r && r.reviewers ? `<div class="rv">
-          ${r.checked ? `<p class="rv-ok"><span>✓</span>${esc(r.checked)}</p>` : ""}
-          ${r.held ? `<p class="rv-hold"><span>◇</span>${esc(r.held)}</p>` : ""}
-          <div class="rv-meta">${esc(verdicts(r))}${r.at_head ? "" : " · reviewed an earlier commit"} · <a href="${esc(r.url)}" target="_blank" rel="noopener">review ${esc(r.date)} ↗</a></div></div>`
-        : `<div class="rv"><div class="rv-meta">awaiting review</div></div>`;
       return `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="num">#${p.number}</span>${esc(p.title)}</a>${p.draft ? '<span class="draft">draft</span>' : ""}
-        ${what.length ? `<span class="adds">${what.map(esc).join(" · ")}</span>` : ""}${rv}</li>`;
+        ${what.length ? `<span class="adds">${what.map(esc).join(" · ")}</span>` : ""}${boxes(p)}</li>`;
     }).join("");
 
     const st = D.statements, os = $("#open-statements");
@@ -480,7 +493,7 @@
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
     stats(D); results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
     const sha = (D.commit || "").slice(0, 7);
-    $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs`;
+    $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs · <a href="repo/">repo</a>`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {

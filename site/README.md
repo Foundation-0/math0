@@ -4,17 +4,24 @@ A static GitHub Pages site that shows off what is in this repository. The mathem
 re-checked on GitHub; this page is for fun.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
-- `data.json`: generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
+- `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
   `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
   the folders that **open pull requests** add, which are tagged "in review".
 - `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`, every two hours (to
   pick up new or updated PRs), and on demand. A merged PR's work loses its tag at the next build,
   so the page never needs editing when PRs merge.
-- Each open PR on the Blackboard also shows its code-review status, read from the GitHub API at build
-  time: the reviewers' verdicts, whether the latest review saw the current head, and two sentences
-  quoted (not paraphrased) from that review: what the reviewer checked and found sound, and what still
-  keeps the PR from merging. A link opens the full review. PRs whose mathematics checks out but which
-  wait on CI, wording, licensing or a maintainer decision show that here.
+- Each open PR on the Blackboard shows three checkboxes and nothing more: **Math checked**,
+  **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**. A math PR with
+  a box ticked and changes requested reads "checked · held for final fixes and polish". The boxes
+  come from the PR's code reviews (see `repo/` below); review text never reaches the public page.
+- `repo/` is the **Repo** page, a working view for contributors and maintainers. It reads
+  `repo.json`, which is also generated and not committed. It shows the review queue with each PR's
+  next step, verdicts per reviewer and whether each saw the current head, two sentences quoted from
+  the latest review (what checks out, what still holds it), blocker kinds, CI at the head commit,
+  size and merge state. It also shows PRs merged in the last 14 days, people, and which folders on
+  `main` have no CI job or checksum file. "How this works" on that page gives the rules. To
+  override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
+  `unverified:<same>` to clear it.
 - `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
   as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
   listed on its Blackboard entry.
@@ -27,7 +34,7 @@ New entries need no page changes when they land in one of those folders. Unprove
 ```sh
 python scripts/build_site.py            # reads open PRs through the GitHub API (GITHUB_TOKEN optional)
 python scripts/build_site.py --no-prs   # offline: the checked-out tree only
-python -m http.server -d site 8000      # then open http://localhost:8000
+python -m http.server -d site 8000      # then open http://localhost:8000 and /repo/
 ```
 
 ## Link previews
