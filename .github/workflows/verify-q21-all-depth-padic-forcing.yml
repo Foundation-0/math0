@@ -1,0 +1,38 @@
+name: Verify two quadratic filters on Bala differences
+
+on:
+  pull_request:
+    paths:
+      - 'studies/q21_all_depth_padic_forcing/**'
+      - '.github/workflows/verify-q21-all-depth-padic-forcing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/q21_all_depth_padic_forcing/**'
+      - '.github/workflows/verify-q21-all-depth-padic-forcing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the committed bytes and all three isolated runs
+        working-directory: studies/q21_all_depth_padic_forcing
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode verify_q21_forcing.py
+            sha256sum -c SHA256SUMS
+          done
+          git diff --exit-code -- .
+          test -z "$(find . -name __pycache__ -o -name '*.pyc')"
