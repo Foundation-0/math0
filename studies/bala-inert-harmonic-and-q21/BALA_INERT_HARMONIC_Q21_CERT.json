@@ -1748,5 +1748,9 @@
       691086673738767920,
       1387736972789774920
     ]
+  },
+  "zero_valuation_regression": {
+    "vp_fraction": "raises",
+    "vp_int": "raises"
   }
 }

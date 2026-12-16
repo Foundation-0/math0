@@ -48,7 +48,7 @@ def vp_residue(x, p, cap):
 
 def vp_fraction(x, p):
     if x == 0:
-        return 999
+        raise ValueError("vp_fraction: zero has no finite p-adic valuation")
     num = x.numerator
     den = x.denominator
     c = 0
@@ -63,7 +63,7 @@ def vp_fraction(x, p):
 
 def vp_int(x, p):
     if x == 0:
-        return 999
+        raise ValueError("vp_int: zero has no finite p-adic valuation")
     c = 0
     while x % p == 0:
         x //= p
@@ -547,10 +547,24 @@ def collapse():
     return out
 
 
+def zero_valuation_regression():
+    """A zero difference must fail, not pass a `>= 3r` check through a sentinel."""
+    out = {}
+    for name, fn, arg in (("vp_int", vp_int, 0), ("vp_fraction", vp_fraction, Fraction(0))):
+        try:
+            fn(arg, 5)
+        except ValueError:
+            out[name] = "raises"
+        else:
+            raise ValueError(f"FAILED: {name}(0) must raise, not return a sentinel")
+    return out
+
+
 def main():
     cert = dict(parity=part0_parity(), neighbors=neighbors(), inert=part1_inert(),
                 lift=part2_s4p7(), second=part3_q2(), residual=part4_residual(),
-                values_mod_5_26=residues(), collapsed_mod_5_26=collapse())
+                values_mod_5_26=residues(), collapsed_mod_5_26=collapse(),
+                zero_valuation_regression=zero_valuation_regression())
     require(set(cert["inert"]["min_excess_over_floor_by_r"].values()) == {0}, "floor")
     require(0 in cert["second"]["q21_min_excess_by_r"].values(), "sharp")
     cert.update(checks=CHECKS[0], failures=FAILURES[0])
