@@ -69,15 +69,17 @@
     <h2>How this works</h2>
     <dl class="how">
       <dt>Next step</dt>
-      <dd><b>needs review</b>: no review yet. <b>needs re-review</b>: changes were requested, then the author pushed new commits. <b>author fixes</b>: changes were requested at the current head. <b>maintainer call</b>: the open item needs a maintainer decision or a licence answer. <b>waiting on another PR</b>: the open item names another open PR. <b>waiting on CI</b> / <b>fix CI</b> / <b>ready to merge</b>: approved, then sorted by CI state.</dd>
+      <dd><b>needs review</b>: no review yet. <b>needs re-review</b>: changes were requested, and every standing change request predates the latest commits. <b>author fixes</b>: changes were requested at the current head. <b>maintainer call</b>: the open item needs a maintainer decision or a licence answer. <b>waiting on another PR</b>: the open item names another open PR. <b>waiting on CI</b> / <b>fix CI</b> / <b>ready to merge</b>: approved, then sorted by CI state.</dd>
+      <dt>Verdicts</dt>
+      <dd>Counted the way GitHub counts them. A reviewer's verdict is their latest approve, request-changes or dismissed review, and a later comment review does not replace it. A comment counts only for a reviewer who has no verdict review. A comment whose text says "verdict: changes requested" counts as a change request only while it is at the current head and no approval has landed after it. Dismissed and bot reviews do not count. ⟳ marks a verdict given on an earlier commit.</dd>
       <dt>The three boxes</dt>
       <dd>These also appear, without the review text, on the public page. <b>Math checked</b>: some reviewer's latest review has a sentence confirming the mathematics (re-derived, recomputed, checks out). <b>Computations reproduce</b>: a sentence confirming the verifiers re-run to the same certificates or hashes. <b>Lean proof checked</b> (shown only when the PR has Lean files): a sentence confirming the Lean build or axiom audit passes, with no reviewer sentence doubting the Lean side (for example "not built", "checked by eye", "proves nothing"). A checked Lean proof also ticks Math checked. Dismissed reviews and bot reviews do not count.</dd>
       <dt>Overriding a box</dt>
       <dd>Add a label to the PR: <code>verified:math</code>, <code>verified:repro</code> or <code>verified:lean</code> ticks the box, and <code>unverified:math</code> and so on clears it. The page picks up the change at the next build, which runs every two hours, on every push to <code>main</code>, or on demand from the Pages workflow.</dd>
       <dt>Public status</dt>
-      <dd>A math PR with a reviewer's changes requested and at least one box ticked shows as "checked · held for final fixes and polish". Review text, reviewer names, CI and blockers appear only on this page.</dd>
+      <dd>"Checked · held for final fixes and polish" needs Math checked ticked and every standing change request asking only for polish: CI, wording and citations, a licence answer, a maintainer call, or another PR. If any change request touches a proof step, Lean claims, reproducibility or verifier code, or the parser cannot tell what it asks for, the PR shows plain "in review". Approved PRs show "approved". Review text, reviewer names, CI and blockers appear only on this page.</dd>
       <dt>Quoted sentences</dt>
-      <dd>The ✓ and ◇ lines are copied word for word from the PR's most recent review, preferring one at the current head. A simple rule picks them, so open the full review before acting on one.</dd>
+      <dd>The ✓ and ◇ lines both come from one review: the most recent standing review at the current head, or the most recent standing review if none is at the head. The card names that review and links it, and the ◇ line appears only when that review requests changes. The blocker tags, by contrast, gather the open items of every standing change request. A simple rule picks the sentences, so open the full review before acting on one.</dd>
     </dl>
   </section>
 </main>

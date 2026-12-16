@@ -333,7 +333,10 @@ def summarize_review(body: str) -> tuple[str, str]:
     """(what checks out, what holds the PR) as the reviewer's own sentences."""
     sents = _review_sentences(body)
     checked, held = "", ""
-    hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, True)), None)
+    # a doubted proof step outranks every other open item
+    hold_i = next((i for i, st in enumerate(sents) if PROOF_GAP.search(st) and not st.lower().startswith("nit")), None)
+    if hold_i is None:
+        hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, True)), None)
     if hold_i is None:
         hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, False)), None)
     good = [st for i, st in enumerate(sents) if i != hold_i and _is_confirmation(st)]
@@ -402,8 +405,14 @@ def apply_labels(checks: dict[str, bool], labels: list[str]) -> dict[str, bool]:
 
 
 def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
-    """Latest review per reviewer (bots and dismissed reviews left out) -> verdict counts and summary."""
-    latest: dict[str, dict] = {}
+    """Each reviewer's standing verdict, counted the way GitHub counts it, plus quotes from one review.
+
+    A reviewer's verdict is their latest approve, request-changes or dismissed review; a later
+    comment review does not replace it. A comment counts only for a reviewer with no verdict review,
+    and a comment whose text says "verdict: changes requested" counts as a change request only while
+    it is at the current head and no approval has landed after it. Bots are left out.
+    """
+    by: dict[str, list[dict]] = {}
     for r in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
         user = (r.get("user") or {})
         if user.get("type") == "Bot" or user.get("login", "").endswith("[bot]"):
@@ -412,72 +421,92 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
             continue
         if r.get("state") == "COMMENTED" and not (r.get("body") or "").strip():
             continue  # bare inline-comment wrappers say nothing about the verdict
-        latest[user.get("login", "?")] = r
-    live = [r for r in latest.values() if r.get("state") != "DISMISSED"]
+        by.setdefault(user.get("login", "?"), []).append(r)
+    approved_at = [r.get("submitted_at") or "" for rs in by.values() for r in rs if r.get("state") == "APPROVED"]
 
-    def verdict(r):
-        st = r.get("state")
-        if st == "COMMENTED" and SAYS_CHANGES.search(r.get("body") or ""):
-            return "CHANGES_REQUESTED"
-        return st
+    standing = []  # (login, review, verdict)
+    for login, rs in by.items():
+        verdicts = [r for r in rs if r.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED")]
+        if verdicts:
+            r = verdicts[-1]
+            v = {"APPROVED": "approved", "CHANGES_REQUESTED": "changes", "DISMISSED": "dismissed"}[r["state"]]
+        else:
+            r, v = rs[-1], "commented"
+            when = r.get("submitted_at") or ""
+            if (SAYS_CHANGES.search(r.get("body") or "") and r.get("commit_id") == head_sha
+                    and not any(a > when for a in approved_at)):
+                v = "changes"
+        standing.append((login, r, v))
 
+    people = [{"login": login, "verdict": v, "at_head": r.get("commit_id") == head_sha,
+               "date": (r.get("submitted_at") or "")[:10], "url": r.get("html_url") or pr_url}
+              for login, r, v in standing]
+    live = [(login, r, v) for login, r, v in standing if v != "dismissed"]
     counts = {"approved": 0, "changes": 0, "commented": 0}
-    for r in live:
-        v = verdict(r)
-        counts["approved" if v == "APPROVED" else "changes" if v == "CHANGES_REQUESTED" else "commented"] += 1
-    people = [{"login": login, "verdict": "dismissed" if r.get("state") == "DISMISSED" else
-               {"APPROVED": "approved", "CHANGES_REQUESTED": "changes"}.get(verdict(r), "commented"),
-               "at_head": r.get("commit_id") == head_sha, "date": (r.get("submitted_at") or "")[:10],
-               "url": r.get("html_url") or pr_url} for login, r in latest.items()]
+    for _, _, v in live:
+        counts[v] += 1
+    base = {"reviewers": len(live), **counts, "people": people, "_live": [r for _, r, _ in live]}
     if not live:
-        return {"state": "none", "reviewers": 0, **counts, "checked": "", "held": "", "at_head": False,
-                "date": "", "url": pr_url, "people": people, "blockers": [], "_live": []}
-    # summarise the most recent substantive review, preferring one that looked at the current head
-    pick = max(live, key=lambda r: (r.get("commit_id") == head_sha, verdict(r) == "CHANGES_REQUESTED",
-                                    r.get("submitted_at") or ""))
-    checked, held = summarize_review(pick.get("body") or "")
-    if not checked:  # the picked review only lists problems: take what another reviewer confirmed
-        for r in sorted(live, key=lambda r: r.get("submitted_at") or "", reverse=True):
-            checked = summarize_review(r.get("body") or "")[0]
-            if checked:
-                break
+        return {"state": "none", "checked": "", "held": "", "at_head": False, "date": "", "url": pr_url,
+                "by": "", "verdict": "", "blockers": [], "change_blockers": [], **base}
     state = "changes" if counts["changes"] else "approved" if counts["approved"] else "commented"
+    # quote one review only: the most recent standing one, preferring one at the current head.
+    # The card names it and links it, and both sentences come from it.
+    login, pick, v = max(live, key=lambda t: (t[1].get("commit_id") == head_sha, t[1].get("submitted_at") or ""))
+    checked, held = summarize_review(pick.get("body") or "")
+    # kinds of fix asked for, gathered from every standing change request, not only the quoted one
+    change_blockers = [blocker_tags(r.get("body") or "") for _, r, vv in live if vv == "changes"]
     return {
         "state": state,
-        "reviewers": len(live),
-        **counts,
         "checked": checked,
-        "held": held if state == "changes" else "",
+        "held": held if v == "changes" else "",
         "at_head": pick.get("commit_id") == head_sha,
         "date": (pick.get("submitted_at") or "")[:10],
         "url": pick.get("html_url") or pr_url,
-        "people": people,
-        "blockers": blocker_tags(pick.get("body") or "") if state == "changes" else [],
-        "_live": live,
+        "by": login,
+        "verdict": v,
+        "blockers": sorted({t for tags in change_blockers for t in tags}, key=BLOCKER_ORDER.index),
+        "change_blockers": change_blockers,
+        **base,
     }
 
 
+PROOF_GAP = re.compile(r"\b(?:not established|unestablished|not proved|unproved step|does not follow|"
+                       r"unjustified|gap in the proof|lacks a valid|incorrect|is wrong|counterexample)\b", re.I)
 BLOCKER_KINDS = [
+    ("proof gap", PROOF_GAP),
     ("CI", re.compile(r"\b(?:ci|workflows?|path-scoped|green run|no job)\b", re.I)),
     ("licence", re.compile(r"\b(?:licen[cs]e|permission|redistribution|legal|copyright)\b", re.I)),
     ("maintainer call", re.compile(r"\bmaintainer\b", re.I)),
     ("Lean claims", re.compile(r"\b(?:lean|axioms?|formali[sz]\w*|kernel|theorem names)\b", re.I)),
     ("reproducibility", re.compile(r"\b(?:reproduc\w*|filenotfound\w*|absent|not shipped|cannot be reproduced|"
-                                   r"hash(?:es)?|checksums?|sha256sums)\b", re.I)),
+                                   r"hash(?:es)?|checksums?|sha256sums|cannot run|does not run|not run as written|exits? 1)\b", re.I)),
     ("verifier code", re.compile(r"\b(?:verifier|sentinel|returns? (?:none|999)|vp_\w+|code path)\b", re.I)),
     ("wording & citations", re.compile(r"\b(?:readme|wording|labels?|cites?|citations?|references?|docstring|"
                                        r"header|pr body|paper|convention|status line|scope)\b", re.I)),
 ]
 
 
+# kinds that are polish: fixing them changes no mathematics and no computed result
+POLISH = {"CI", "wording & citations", "depends on a PR", "maintainer call", "licence"}
+
+
 def blocker_tags(body: str) -> list[str]:
     """Kinds of fix the review's open items ask for, for sorting the queue on the Repo page."""
-    holds = [st for st in _review_sentences(body) if _is_hold(st, True) or _is_hold(st, False)]
-    text = " ".join(st for st in holds if not st.lower().startswith(("nit", "non-blocking")))
+    sents = [st for st in _review_sentences(body) if not st.lower().startswith(("nit", "non-blocking"))]
+    holds = [st for st in sents if _is_hold(st, True) or _is_hold(st, False)]
+    text = " ".join(holds)
     tags = [k for k, rx in BLOCKER_KINDS if rx.search(text)]
+    # a doubted proof step need not be phrased as a blocker ("one step ... is not established"),
+    # so look for it in every sentence of the review
+    if "proof gap" not in tags and BLOCKER_KINDS[0][1].search(" ".join(sents)):
+        tags.insert(0, "proof gap")
     if re.search(r"#\d+", text):
         tags.append("depends on a PR")
     return tags
+
+
+BLOCKER_ORDER = [k for k, _ in BLOCKER_KINDS] + ["depends on a PR"]
 
 
 def ci_summary(runs: list[dict]) -> dict:
@@ -512,6 +541,10 @@ def pr_kind(meta: dict, files: list[str]) -> str:
 
 
 def public_status(m: dict) -> str:
+    """The public page's one-line status. "final fixes" claims the PR waits only on polish, so it
+    needs: a ticked Math box, and every standing change request asking only for polish (CI, wording,
+    citations, licence, a maintainer call or another PR). A request whose kind the parser cannot
+    tell, or that touches proofs, Lean claims, reproducibility or verifier code, rules it out."""
     rv = m.get("review") or {}
     if m["draft"]:
         return "draft"
@@ -519,7 +552,8 @@ def public_status(m: dict) -> str:
         return "awaiting review"
     if rv.get("state") == "approved":
         return "approved"
-    if m["kind"] == "math" and any(m.get("checks", {}).values()):
+    if (m["kind"] == "math" and rv.get("state") == "changes" and (m.get("checks") or {}).get("math")
+            and rv.get("change_blockers") and all(tags and set(tags) <= POLISH for tags in rv["change_blockers"])):
         return "final fixes"
     return "in review"
 
@@ -532,8 +566,8 @@ def next_action(m: dict) -> str:
     if not rv.get("reviewers"):
         return "needs review"
     if rv.get("state") == "changes":
-        if not rv.get("at_head"):
-            return "needs re-review"
+        if not any(x["verdict"] == "changes" and x["at_head"] for x in rv.get("people", [])):
+            return "needs re-review"  # every standing change request predates the latest commits
         if {"maintainer call", "licence"} & set(rv.get("blockers", [])):
             return "maintainer call"
         if m.get("depends"):
@@ -1017,6 +1051,7 @@ def build_repo_data(ov: PROverlay, data: dict, merged: list[dict]) -> dict:
     for m in ov.prs:
         rv = dict(m.get("review") or {})
         rv.pop("_live", None)
+        rv.pop("change_blockers", None)
         prs.append({k: m.get(k) for k in (
             "number", "title", "url", "draft", "author", "created", "updated", "labels", "requested",
             "adds", "changes", "other", "kind", "checks", "status", "next", "depends", "size", "mergeable",

@@ -24,6 +24,7 @@
   const NEXT_COLOR = Object.fromEntries(NEXT);
   const NEXT_RANK = Object.fromEntries(NEXT.map(([k], i) => [k, i]));
   const BOX = { math: "Math checked", repro: "Computations reproduce", lean: "Lean proof checked" };
+  const VERDICT = { approved: "approving", changes: "change-request", commented: "comment" };
 
   fetch("../repo.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -110,7 +111,7 @@
     const quotes = (rv.checked || rv.held) ? `<ul class="quote">
         ${rv.checked ? `<li class="ok"><span>✓</span><div>${esc(rv.checked)}</div></li>` : ""}
         ${rv.held ? `<li class="hold"><span>◇</span><div>${esc(rv.held)}</div></li>` : ""}
-        <li class="src"><span> </span><div>quoted from <a href="${esc(rv.url)}" target="_blank" rel="noopener">the review of ${esc(rv.date)}</a>${rv.at_head ? " at the current head" : ", written before the latest commits"}</div></li></ul>` : "";
+        <li class="src"><span> </span><div>both quoted from <a href="${esc(rv.url)}" target="_blank" rel="noopener">${esc(rv.by)}'s ${esc(VERDICT[rv.verdict] || "")} review of ${esc(rv.date)}</a>${rv.at_head ? ", at the current head" : ", written before the latest commits"}${rv.state === "changes" && rv.verdict !== "changes" ? ". Other reviewers' change requests are open: see the names above" : ""}</div></li></ul>` : "";
     const paths = (p.adds || []).map((a) => "+ " + a).concat((p.changes || []).map((x) => "Δ " + x), (p.other || []).map((o) => "+ " + o));
     return `<article class="pr" id="pr-${p.number}" style="--c:${c}">
       <div class="row1"><span class="num">#${p.number}</span><a class="title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="next">${esc(p.next)}</span></div>
