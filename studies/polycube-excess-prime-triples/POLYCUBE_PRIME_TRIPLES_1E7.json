@@ -1,0 +1,47 @@
+{
+  "T_max": 10000000,
+  "arithmetic": "exact integers, byte sieve, zero floats",
+  "certificate": "POLYCUBE_PRIME_TRIPLES_1E7",
+  "checkpoints_t": {
+    "10": 1,
+    "100": 5,
+    "1000": 18,
+    "10000": 95,
+    "100000": 577,
+    "1000000": 3556,
+    "10000000": 22940
+  },
+  "count_t_le_1e7": 22940,
+  "failures": 0,
+  "first_t_hits": [
+    5,
+    35,
+    51,
+    56,
+    96,
+    101,
+    110,
+    156,
+    161,
+    380,
+    506,
+    530
+  ],
+  "n_convention": {
+    "100000": 49,
+    "1000000": 279,
+    "10000000": 1767,
+    "100000000": 11234
+  },
+  "prediction_t_le_1e7": {
+    "T": 10000000,
+    "observed": 22940,
+    "pred_hi_dec": "22965.061",
+    "pred_lo_dec": "22907.199",
+    "ratio_hi_dec": "1.0014",
+    "ratio_lo_dec": "0.9989",
+    "status": "CONDITIONAL Bateman-Horn / Hardy-Littlewood heuristic"
+  },
+  "sha256": "81806f29927df05befa7ddcdbe2fd891ee53b9cf75de85cf8ac03a74c030f528",
+  "sieve_limit": 120000001
+}

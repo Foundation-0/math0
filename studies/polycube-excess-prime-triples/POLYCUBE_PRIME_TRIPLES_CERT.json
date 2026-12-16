@@ -1,0 +1,246 @@
+{
+  "algebra": {
+    "excess16": {
+      "hull_volume": "365/3",
+      "m": 16,
+      "n": 119,
+      "t": 5
+    },
+    "factors_distinct_for_t_ge_1": true,
+    "n_minus_1_factorization": "2*t*(288*t^2+108*t+13)",
+    "product_coeffs_low_to_high": [
+      1,
+      26,
+      216,
+      576
+    ],
+    "progression": "n = 24t-1; (n+3)/2=12t+1, (n+5)/4=6t+1, (n+4)/3=8t+1"
+  },
+  "arithmetic": "exact int / fractions.Fraction / fixed-point integer Darboux; zero floats",
+  "certificate": "POLYCUBE_PRIME_TRIPLES_CERT",
+  "checks": 50,
+  "exact_counts": {
+    "checkpoints_t": {
+      "10": 1,
+      "100": 5,
+      "1000": 18,
+      "10000": 95,
+      "100000": 577,
+      "1000000": 3556
+    },
+    "first_t_hits": [
+      5,
+      35,
+      51,
+      56,
+      96,
+      101,
+      110,
+      156,
+      161,
+      380,
+      506,
+      530
+    ],
+    "n_convention": {
+      "n_le_1e5": 49,
+      "n_le_1e6": 279
+    },
+    "sieve_limit": 12000001,
+    "total_t_le_1e6": 3556
+  },
+  "failure_messages": [],
+  "failures": 0,
+  "korselt_chernick": {
+    "chernick_6_12_18_korselt_holds": true,
+    "contrast": "(6,12,18) is Carmichael-when-prime; (6,8,12) is not Carmichael whenever 6t+1 is prime",
+    "for_all_t_ge_1": "none of 6t, 8t, 12t divides n-1 = 2t(288t^2+108t+13)",
+    "not_carmichael_scope": "every t >= 1 with 6t+1 prime (Korselt fails at p = 6t+1); in particular every prime-triple t",
+    "obstruction_residue_mod_3": 1,
+    "obstruction_residue_mod_4": 1,
+    "reason": "6t | n-1 would require 3 | (288t^2+108t+13) = 1 mod 3"
+  },
+  "local_densities": {
+    "admissible": true,
+    "inadmissible_example": "(2t+1,2t+3,2t+5) has nu_3=3",
+    "nu_2": 0,
+    "nu_3": 1,
+    "nu_p_ge_5": 3,
+    "nu_small": {
+      "11": 3,
+      "13": 3,
+      "17": 3,
+      "19": 3,
+      "2": 0,
+      "23": 3,
+      "3": 1,
+      "5": 3,
+      "7": 3
+    },
+    "plus_one_triples_always_admissible": true,
+    "primes_checked": 9592
+  },
+  "negative_controls": [
+    {
+      "name": "excess_16_mutated_to_15",
+      "rejected": true
+    },
+    {
+      "name": "t4_all_prime_false_25_33_49_composite",
+      "rejected": true
+    },
+    {
+      "name": "nu3_mutated_to_0",
+      "rejected": true
+    },
+    {
+      "name": "first_exception_mutated_to_143",
+      "rejected": true
+    },
+    {
+      "name": "korselt_6t_divides_n_minus_1_at_t5",
+      "rejected": true
+    },
+    {
+      "name": "product_expansion_mutated",
+      "rejected": true
+    }
+  ],
+  "parameter_iff": {
+    "all_23_mod_24": true,
+    "exception_count": 279,
+    "first_exceptions": [
+      119,
+      839,
+      1223,
+      1343,
+      2303,
+      2423,
+      2639,
+      3743,
+      3863,
+      9119,
+      12143,
+      12719
+    ],
+    "minimum": 119,
+    "mismatches": 0,
+    "n119_primes": [
+      61,
+      31,
+      41
+    ],
+    "n143_separation": "(143+4)/3 = 49 = 7^2 composite",
+    "range": [
+      12,
+      1000000
+    ]
+  },
+  "prediction": {
+    "method": "rigorous fixed-point integer Darboux bounds, zero floats",
+    "rows": [
+      {
+        "T": 10,
+        "n_label": null,
+        "observed": 1,
+        "pred_hi_dec": "3.002",
+        "pred_lo_dec": "2.087",
+        "ratio_hi_dec": "0.4792",
+        "ratio_lo_dec": "0.3332"
+      },
+      {
+        "T": 100,
+        "n_label": null,
+        "observed": 5,
+        "pred_hi_dec": "8.215",
+        "pred_lo_dec": "7.192",
+        "ratio_hi_dec": "0.6952",
+        "ratio_lo_dec": "0.6086"
+      },
+      {
+        "T": 1000,
+        "n_label": null,
+        "observed": 18,
+        "pred_hi_dec": "27.017",
+        "pred_lo_dec": "25.921",
+        "ratio_hi_dec": "0.6944",
+        "ratio_lo_dec": "0.6662"
+      },
+      {
+        "T": 10000,
+        "n_label": null,
+        "observed": 95,
+        "pred_hi_dec": "115.756",
+        "pred_lo_dec": "114.419",
+        "ratio_hi_dec": "0.8303",
+        "ratio_lo_dec": "0.8207"
+      },
+      {
+        "T": 100000,
+        "n_label": null,
+        "observed": 577,
+        "pred_hi_dec": "603.897",
+        "pred_lo_dec": "601.348",
+        "ratio_hi_dec": "0.9595",
+        "ratio_lo_dec": "0.9555"
+      },
+      {
+        "T": 1000000,
+        "n_label": null,
+        "observed": 3556,
+        "pred_hi_dec": "3572.796",
+        "pred_lo_dec": "3563.083",
+        "ratio_hi_dec": "0.9980",
+        "ratio_lo_dec": "0.9953"
+      },
+      {
+        "T": 4166,
+        "n_label": 100000,
+        "observed": 49,
+        "pred_hi_dec": "64.741",
+        "pred_lo_dec": "63.533",
+        "ratio_hi_dec": "0.7713",
+        "ratio_lo_dec": "0.7569"
+      },
+      {
+        "T": 41666,
+        "n_label": 1000000,
+        "observed": 279,
+        "pred_hi_dec": "316.492",
+        "pred_lo_dec": "314.645",
+        "ratio_hi_dec": "0.8867",
+        "ratio_lo_dec": "0.8815"
+      }
+    ],
+    "status": "CONDITIONAL Bateman-Horn / Hardy-Littlewood heuristic"
+  },
+  "scope": {
+    "conditional": [
+      "infinitude of the prime triple (Dickson / Bateman-Horn)",
+      "Hardy-Littlewood asymptotic count"
+    ],
+    "manuscript_bridge_not_reproved": [
+      "geometric realization of the five box families as excess-16 hull volumes"
+    ],
+    "unconditional": [
+      "excess-16 arithmetic identity and n=24t-1 correspondence",
+      "parameter_iff dichotomy on [12,1000000], literal five-disjunct test (kernel-checked in source for all n >= 12)",
+      "exact local densities nu_2=0, nu_3=1, nu_p=3 (p>=5); admissibility",
+      "exact rational singular series with certified convergent tail",
+      "(6,8,12) product not Carmichael whenever 6t+1 is prime; Chernick (6,12,18) contrast",
+      "exact finite prime-triple counts and rigorous prediction bounds"
+    ]
+  },
+  "sha256": "861a953b880406064273659ab28a059f8cd0c00deb085bc807e6eadd20199d11",
+  "singular_series": {
+    "P": 100000,
+    "S_hi_dec": "11.433021899615659",
+    "S_lo_dec": "11.432678904385404",
+    "note": "exact rational partial product computed in Fraction; decimal enclosures by integer long division",
+    "p2_factor": "8",
+    "p3_factor": "9/4",
+    "p_ge_5_factor": "p^2(p-3)/(p-1)^3 = 1-3/(p-1)^2-2/(p-1)^3",
+    "partial_product_dec": "11.433021899615659",
+    "tail_deficit": "299998/9999800001"
+  }
+}
