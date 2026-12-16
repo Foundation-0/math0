@@ -1,5 +1,6 @@
 # Lean / Lake
 lean/.lake/
+packages/*/.lake/
 # LaTeX build products
 *.aux
 *.log
@@ -13,3 +14,4 @@ lean/.lake/
 # Python
 __pycache__/
 site/data.json
+site/repo.json

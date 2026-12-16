@@ -4,12 +4,37 @@ A static GitHub Pages site that shows off what is in this repository. The mathem
 re-checked on GitHub; this page is for fun.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
-- `data.json`: generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
+- `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
   `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
   the folders that **open pull requests** add, which are tagged "in review".
 - `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`, every two hours (to
   pick up new or updated PRs), and on demand. A merged PR's work loses its tag at the next build,
   so the page never needs editing when PRs merge.
+- Each open PR on the Blackboard shows three checkboxes and nothing more: **Math checked**,
+  **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**, plus a short
+  status. A math PR reads "checked · held for final fixes and polish" only when someone other than
+  its author has added the `held:polish` label after the latest standing change request, Math
+  checked is ticked, and no current review or comment reports an open problem: a proof gap, a
+  reproducibility problem, a verifier defect or a Lean problem. "Current" means each reviewer's
+  latest verdict review and everything they posted after it (inline and conversation comments
+  included), plus anything posted after the latest change request. The parser can stop that status but
+  cannot set it; on the Repo page it suggests the label when every change request reads as polish
+  only. A reported problem also clears the box it concerns. Approved PRs read "approved". Verdicts
+  are counted as GitHub counts them, and the PR author's own reviews never tick a box. The boxes come from the PR's code reviews (see `repo/` below);
+  review text never reaches the public page. `scripts/test_build_site_reviews.py` tests these rules
+  against real review sentences from this repository and many invented ones.
+- `repo/` is the **Repo** page, a working view for contributors and maintainers. It reads
+  `repo.json`, which is also generated and not committed. It shows the review queue with each PR's
+  next step, verdicts per reviewer and whether each saw the current head, two sentences quoted from
+  one review, which the card names and links (the most recent standing review, preferring the
+  current head), blocker kinds gathered from every standing change request, CI at the head commit,
+  size and merge state. It also shows PRs merged in the last 14 days, people, and which folders on
+  `main` have no CI job or checksum file. "How this works" on that page gives the rules. To
+  override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
+  `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
+- `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
+  as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
+  listed on its Blackboard entry.
 
 New entries need no page changes when they land in one of those folders. Unproved statements
 (`statements_only/`, each ending in `:= sorry`) are shown as open targets and never counted as theorems.
@@ -19,7 +44,7 @@ New entries need no page changes when they land in one of those folders. Unprove
 ```sh
 python scripts/build_site.py            # reads open PRs through the GitHub API (GITHUB_TOKEN optional)
 python scripts/build_site.py --no-prs   # offline: the checked-out tree only
-python -m http.server -d site 8000      # then open http://localhost:8000
+python -m http.server -d site 8000      # then open http://localhost:8000 and /repo/
 ```
 
 ## Link previews

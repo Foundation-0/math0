@@ -1,0 +1,6 @@
+name = "qldpc_bposd_cert"
+version = "0.1.0"
+defaultTargets = ["QldpcBposdCert"]
+
+[[lean_lib]]
+name = "QldpcBposdCert"
