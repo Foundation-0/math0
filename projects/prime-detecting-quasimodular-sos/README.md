@@ -76,14 +76,16 @@ directions* ([arXiv:2611.06315](https://arxiv.org/abs/2611.06315)).
 ## Verification
 
 The Lean development uses only `Init` from Lean 4.36.0 and avoids
-`propext`, so every theorem is expected to have an empty axiom list; a
-fresh kernel replay reports an empty axiom list for all 130 theorems. The
-PR ships no `#print axioms` script, so to re-check, run from `lean/`:
+`propext`, so every theorem is expected to have an empty axiom list. The
+PR ships no axiom-audit log, so the replay below is the evidence a reader can
+reproduce: it generates a file importing the module and prints the axioms of
+all 130 theorems. Run from `lean/`:
 
 ```sh
 check=$(mktemp --suffix=.lean)
-awk '/^theorem / { print "#print axioms PDQ." $2 }' \
-  PrimeDetectingQuasimodularSOS.lean > "$check"
+{ echo "import PrimeDetectingQuasimodularSOS"; \
+  awk '/^theorem / { print "#print axioms PDQ." $2 }' \
+    PrimeDetectingQuasimodularSOS.lean; } > "$check"
 lake env lean "$check"
 rm "$check"
 ```
