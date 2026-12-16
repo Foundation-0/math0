@@ -43,7 +43,7 @@ Adding $\varepsilon$ at a minimum with least eigenvalue $0<\lambda_1<\lambda_2$ 
 
 An equilateral triangle has a pure third harmonic, so a sufficiently small central charge gives three minima for each $\alpha>0$. The planar Morse count $\#\min-\#\mathrm{sad}=1-N$ then requires six saddles if these are all the minima and the critical points are Morse, giving nine equilibria. For the regular $D$-simplex above $\alpha=(D-2)/2$, the central Hessian is positive scalar and the cubic on the sum-zero unit sphere is proportional to $\sum y_i^3$. At a single negative outlier and $D$ equal positive coordinates the constrained Hessian is positive on the variations among the equal coordinates. Permuting gives $D+1=N-1$ minima (reverse signs for a negative coefficient). The tetrahedral witnesses at $\alpha=1,2$ use $64364/12526141509$ and $301564612/6424445035560447$.
 
-For the triangle with vertices $(1,0),(-1/2,\pm\sqrt3/2)$ the Coulomb balance at $(-t,0)$ gives $q_4=t^2[(1-2t)/(1-t+t^2)^{3/2}-(1+t)^{-2}]$. At $19/99$ and $13/133$ the distances are $91/99$ and $127/133$, with opposite signs of $H_{xx}-H_{yy}$ bracketing isotropy. The sampled ratio $|c_1/(3c_3)|$ ranges from 0.032 to 0.521 over $0.1\le\alpha\le5$. Splitting all three wells gave nine minima for seven charges numerically at $\alpha=1/4,1/2,1$. The extrapolation $M_2(N)\ge2N-5$ remains OPEN, as does a cap of two for convex quadrilaterals (192 kite, rhombus and near-triangle tests, maximum two).
+For the triangle with vertices $(1,0),(-1/2,\pm\sqrt3/2)$ the Coulomb balance at $(-t,0)$ gives $q_4=t^2[(1-2t)/(1-t+t^2)^{3/2}-(1+t)^{-2}]$. At $19/99$ and $13/133$ the distances are $91/99$ and $127/133$, with opposite signs of $H_{xx}-H_{yy}$ bracketing isotropy. The sampled ratio $|c_1/(3c_3)|$ ranges from 0.032 to 0.521 over $0.1\le\alpha\le5$. Splitting all three wells gave nine minima for seven charges numerically at $\alpha=1/4,1/2,1$. The extrapolation $M_2(N)\ge2N-5$ remains open. We initially found at most two minima in 192 convex tests. The [convex kites](RIESZ_BOUNDARY.md) now give three.
 
 ### Two independent five-charge certificates
 
@@ -84,7 +84,7 @@ $$
 =\tfrac23\Re(e^{-3i\psi}Z_3(I))=-\frac{\Re(e^{-3i\psi}\Omega)}{3r_{\rm in}}.
 $$
 
-The same limit holds along the inverse curve in $C^1$ by smoothness away from sites. Differentiating force balance shows that the charge map loses the tangent precisely when it lies along the Hessian kernel, equivalently when this directional cubic vanishes on the fold. The limiting zeros $\arg(\Omega)/3+\pi/6+m\pi/3$ are simple, so each persists and there are no others by compactness. These give three ordinary $A_3$ cusps for each fixed triangle at sufficiently small positive $\alpha$. The deltoid is the limiting shape in adapted coordinates. Indeed the rescaled gradient has a linear isotropic term and the gradient of a pure harmonic cubic, hence after rotations and scaling has form $z+\bar z^2/2$, mapping the unit circle to a deltoid. The equilateral proof covers all positive exponents. For other triangles that extension is OPEN despite 40/40 three-cusp scans on eight triangles over $[0.01,19]$.
+The same limit holds along the inverse curve in $C^1$ by smoothness away from sites. Differentiating force balance shows that the charge map loses the tangent precisely when it lies along the Hessian kernel, equivalently when this directional cubic vanishes on the fold. The limiting zeros $\arg(\Omega)/3+\pi/6+m\pi/3$ are simple, so each persists and there are no others by compactness. These give three ordinary $A_3$ cusps for each fixed triangle at sufficiently small positive $\alpha$. The deltoid is the limiting shape in adapted coordinates. Indeed the rescaled gradient has a linear isotropic term and the gradient of a pure harmonic cubic, hence after rotations and scaling has form $z+\bar z^2/2$, mapping the unit circle to a deltoid. The [orientation and fourth derivative argument](RIESZ_CLASSIFICATION.md) now gives the same cusp count for every triangle at every positive exponent.
 
 ## Which simplices have an isotropic point?
 
@@ -113,7 +113,9 @@ When nonvanishing on the unit sphere, the quadratic gradient induces an even sph
 
 ### Ten companions in four dimensions
 
-For five equal charges on a regular unit 4-simplex at $\alpha=1$, $R_i$ is affine decreasing in $\lambda_i$ with common intercept at fixed $p$. Equilibrium requires $\lambda_i R_i^2$ constant. Since $x(a-bx)^2$ has only one turning point on $0<x<a/b$, there are at most two distinct barycentric values. Apart from the origin this leaves only vertex and edge axes. On a vertex axis the nontrivial numerator factor $4(t-1)^2+5$ is positive. On $p=t(v_i+v_j)$ the potential up to scale is
+Here we switch to the distance exponent $\alpha$ of [the classification](RIESZ_CLASSIFICATION.md). The harmonic exponent is $\alpha=D-2=2$, so $s=4=D$. This is power one on squared distance in the earlier sections. At Coulomb $\alpha=1$ only the five vertex rays carry companions.
+
+For five equal charges on a regular unit 4-simplex at $\alpha=2$, $R_i$ is affine decreasing in $\lambda_i$ with common intercept at fixed $p$. Equilibrium requires $\lambda_i R_i^2$ constant. Since $x(a-bx)^2$ has only one turning point on $0<x<a/b$, there are at most two distinct barycentric values. Apart from the origin this leaves only vertex and edge axes. On a vertex axis the nontrivial numerator factor $4(t-1)^2+5$ is positive. On $p=t(v_i+v_j)$ the potential up to scale is
 
 $$
 2/(3t^2-3t+2)+3/(3t^2+2t+2).

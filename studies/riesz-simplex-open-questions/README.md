@@ -1,8 +1,18 @@
 # Riesz charges on a simplex: three open questions answered, one lemma sharpened
 
-Sean Moran and Francesco Cordella, *A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex* ([arXiv:2612.22234](https://arxiv.org/abs/2612.22234)), prove that three positive Riesz charges have at most four equilibria, and that on an affinely independent configuration the minimum is unique and nondegenerate. They give two proofs, a finite-sample moment inequality (Proof 1, §5) and strict log-convexity of $-M''$ (Proof 2, §6), and close with open questions. Cordella's companion note ([doi:10.5281/zenodo.25067638](https://doi.org/10.5281/zenodo.25067638)) cited our earlier [four-charge note](https://fdn0.org/research/maxwell-charges/); this study answers in kind.
+Sean Moran and Francesco Cordella, *A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex* ([arXiv:2612.22234](https://arxiv.org/abs/2612.22234)), prove that three positive Riesz charges have at most four equilibria, and that on an affinely independent configuration there is at most one local minimum, necessarily nondegenerate. They give two proofs, a finite-sample moment inequality (Proof 1, §5) and strict log-convexity of $-M''$ (Proof 2, §6), and close with open questions. Cordella's companion note ([doi:10.5281/zenodo.25067638](https://doi.org/10.5281/zenodo.25067638)) cited our earlier [four-charge note](https://fdn0.org/research/maxwell-charges/); this study answers in kind.
 
-Notation follows the paper: $d = 1+\alpha$, $r = 1 - 1/d$, $R_i$ is **squared** distance, $M(t) = \bigl(\sum \pi_i \ell_i(t)^r\bigr)^{1/r}$ with $y_i = \gamma_i/\ell_i$ and expectations under $P_i \propto \pi_i \ell_i^r$; $z_k$ are central moments of $y$ and $u_1 = \mathbb{E}[y]$.
+## Three further results
+
+Four charges can have three strict minima even when **every site is a vertex**. In a triangle, where the barycentrics are unique, the same squared directions that locate the incenter give a smooth critical oval with precisely three ordinary cusps in its charge image, for every shape and positive exponent. On a regular simplex, unimodality of one barycentric equation forces every companion onto a face ray.
+
+The [proofs and ray table](RIESZ_CLASSIFICATION.md) and [lower-exponent examples](RIESZ_BOUNDARY.md) use the **distance exponent** $\alpha$ in $U_\alpha=\sum q_i|p-a_i|^{-\alpha}$. The lowest certified convex example here has $\alpha=12484029160831/2^{40}\approx11.35415838$. The feasible set is open. Its infimum and the Coulomb case remain unresolved.
+
+**Correction.** In four dimensions the ten edge-ray companions occur at $\alpha=D-2=2$, so $s=\alpha+2=4=D$. The previous value one was the power of squared distance. Coulomb $\alpha=1$ gives five vertex companions and a central maximum.
+
+## Earlier notation
+
+Sections 1–5 below retain the paper's $R_i^{-\alpha}$ convention with half the distance exponent. Thus $d = 1+\alpha$, $r = 1 - 1/d$, $R_i$ is **squared** distance, $M(t) = \bigl(\sum \pi_i \ell_i(t)^r\bigr)^{1/r}$ with $y_i = \gamma_i/\ell_i$ and expectations under $P_i \propto \pi_i \ell_i^r$; $z_k$ are central moments of $y$ and $u_1 = \mathbb{E}[y]$.
 
 ## 1. Open Question 1: Proof 1 already contains Proof 2, and Lemma 6.1 was not sharp
 
@@ -36,7 +46,7 @@ have two strict minima at $(0, \pm y)$ for every $d > 1$, every $h > 0$ and all 
 
 Which reduction of the paper's quotient $F$ survives the loss of independence? On each barycentric fiber $\pi^{-1}(p)$, $H = G^{1/r}$ is strictly concave and $J$ affine, so $\sup_{\text{fiber}} F$ is attained at a unique interior point, is smooth, and has Hessian inertia equal to the physical one: both strict wells survive on the sup, while full $F$ has saddles (fiber curvature $-32/3$ at the centre of the square). The inf is the wrong quotient. It is attained at fiber endpoints, creases where they tie (a $|t|^r$ bottom for equal weights), and for Coulomb weights $(1,4,1,4)$ it has its own two strict local wells at $(-1/3, 0)$ and $(0, -1/3)$.
 
-## 3. Open Question 5: the caustic never reaches the incenter, and the equilateral charge oval has three cusps
+## 3. Open Question 5 and the incenter
 
 Cauchy–Binet and subtriangle areas give $\det S = A^2\lambda_1\lambda_2\lambda_3J/(R_1R_2R_3)$ with $A$ twice the area. At the incenter of any triangle Heron's identity forces $\det S = 1/4$, so $S = \tfrac12 I_2$ by trace one, and the gap to the critical curve is
 
@@ -44,7 +54,7 @@ $$\frac{\alpha^2}{4(\alpha+1)^2} > 0$$
 
 for every $\alpha > 0$ and every triangle shape. This is the all-$\alpha$ form of the incenter theorem in [`Foundation-0/point-charges`](https://github.com/Foundation-0/point-charges); along the isosceles family the same algebra gives the universal relation $y_h = (2d-1)\,y_*$ between pitchfork and fold, since $\mathrm{Pitch}((2d-1)y) = (2d-1)\,\mathrm{Fold}(y)$ identically in $(h, d)$.
 
-On the equilateral triangle the physical critical curve is one smooth oval with no cusps in $\lambda$ or $p$; the anisotropy crosses $\pm(d-1)/d$ simply on each median. Its projective charge image $[\lambda_iR_i^d]$ has exactly three ordinary semicubical cusps, at $p = s\,a_i$ with
+For every triangle the [physical oval](RIESZ_CLASSIFICATION.md) is smooth. In the equilateral example the anisotropy crosses $\pm(d-1)/d$ simply on each median. Its projective charge image $[\lambda_iR_i^d]$ has exactly three ordinary semicubical cusps, at $p = s\,a_i$ with
 
 $$s = \frac{\sqrt{d^2+6d-3}-d-1}{2},$$
 
@@ -62,7 +72,7 @@ Normalise positive $u \in \mathbb{R}^4$ and let $B_i$ be the rows of an orthonor
 
 **The incenter.** For every triangle $\partial_p S_{\rm aniso}(I)=0$, $\partial_{\bar p} S_{\rm aniso}(I)=-\Omega/r_{\rm in}$ and $\det DS_I=-1/r_{\rm in}^2$. Anti-conformality gives the limiting deltoid and three cusps for sufficiently small positive $\alpha$. Isotropy in dimension $D$ has codimension $(D-2)(D+1)/2$. Outside that locus the no-minimum gap extends to $\alpha_{\rm crit}>(D-2)/2$. Even on it, the unit trirectangular tetrahedron gives $\lambda_0=(\sqrt{13}-3)/2$ against the incenter's $\sqrt3/(3+\sqrt3)$.
 
-**Flat equilibria.** The $D_{2d}$ cubic degeneracy explains where to look for the nine missing companions in `flat_boxes.json`. Numerical recovery brings the count to three in 120/120 frames. For the regular 4-simplex at $\alpha=1$ all ten edge-midpoint rays carry companions at the real root of $9t^3-6t^2+13t-3=0$, discriminant $-57375$. Their indices force $+6$ at the flat origin.
+**Flat equilibria.** The $D_{2d}$ cubic degeneracy explains where to look for the nine missing companions in `flat_boxes.json`. Numerical recovery brings the count to three in 120/120 frames. For the regular 4-simplex at inverse square all ten edge-midpoint rays carry companions at the real root of $9t^3-6t^2+13t-3=0$, discriminant $-57375$. Their indices force $+6$ at the flat origin.
 
 [Detailed arguments](DEEP_ANALYSIS_AND_GENERALIZATIONS.md) · [Research and formalisation targets](FUTURE_BACK_UNLOCKS.md)
 
@@ -74,15 +84,16 @@ Normalise positive $u \in \mathbb{R}^4$ and let $B_i$ be the rows of an orthonor
 | Sharp constant $1+r$ in Lemma 6.1 with SOS and two-point witness | exact, symbolic |
 | Converse: Lemma 6.1 $\Rightarrow$ finite-separation Eq. (5.13) or Lemma 5.2 | curvature alone insufficient, power-mean converse open |
 | Two strict planar minima for every $\alpha > 0$, $h > 0$ (small $y$); rational witnesses at $h = 1, 2$, $\alpha = 1/2, 1, 2, 4$ | exact |
-| Global upper bound on planar four-charge minima | open, at least three with an interior site |
+| Global upper bound on planar four-charge minima | open, at least three even in strictly convex position at the exponents above |
 | Sup-quotient smooth with physical inertia; inf-quotient creases and double well | exact |
 | Incenter gap $\alpha^2/(4(\alpha+1)^2)$, every triangle; $y_h = (2d-1)y_*$ | exact |
 | Equilateral: one smooth oval, exactly three ordinary charge cusps | exact |
-| Cusp count for non-equilateral triangles | three for sufficiently small positive exponents, general case open |
+| Cusp count for non-equilateral triangles | one smooth physical oval, no physical cusps and three ordinary image cusps for all $\alpha>0$ |
 | Flat tetrahedron family, nondegenerate companions, 693 Eq. (5.13) margins | exact construction; interval-certified roots |
-| Maximum number of equilibria with a flat point | open; found 4, a lower bound only |
+| Maximum number of equilibria for a flat Coulomb tetrahedron | open, four observed |
+| Regular simplex with equal charges | all dimensions and face sizes, signed harmonic index $(-1)^{D+j}\binom Dj$ with $j=\lfloor D/2\rfloor$ |
 
-The Python checks verify rational identities, polynomial reductions on rational grids and interval enclosures. They do not formalise the analysis, and there is no Lean component. Full arguments are in [`OPENQ3_Q5_REPORT.md`](OPENQ3_Q5_REPORT.md).
+The Python checks verify rational identities, polynomial reductions on rational grids and interval enclosures. They do not formalise the analysis, and there is no Lean component. The earlier arguments are in [`OPENQ3_Q5_REPORT.md`](OPENQ3_Q5_REPORT.md).
 
 ## Replay
 
@@ -92,10 +103,12 @@ Tested with CPython 3.12.16 and SymPy 1.14.0. Run from this directory.
 python3 -I -B verify_formulas_and_bridges.py   # needs SymPy (tested 1.14)
 python3 -I -B verify_openq3_q5_exact.py        # standard library only
 python3 -I -B verify_riesz_simplex_unlocks.py  # SymPy
+python3 -I -B verify_riesz_open_strike.py     # SymPy
+python3 -I -B verify_riesz_boundary.py        # SymPy
 sha256sum -c SHA256SUMS
 ```
 
-The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_boxes.json`, rewrites `OPENQ3_Q5_CERT.json` byte-for-byte and prints `PASS 31698 5b9e4122…` with the certificate hash, so `sha256sum -c` still passes afterwards. The third regenerates `RIESZ_SIMPLEX_UNLOCKS_CERT.json` byte-for-byte. All three give identical output under `-O` and `-W error`.
+The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_boxes.json`, rewrites `OPENQ3_Q5_CERT.json` byte-for-byte and prints `PASS 31698 5b9e4122…` with the certificate hash, so `sha256sum -c` still passes afterwards. The third regenerates `RIESZ_SIMPLEX_UNLOCKS_CERT.json` byte-for-byte. The last two regenerate `RIESZ_OPEN_STRIKE_CERT.json` and `RIESZ_BOUNDARY_CERT.json`. All five give identical output in plain, optimised and warnings-as-errors modes.
 
 | File | Contents |
 |---|---|
@@ -106,3 +119,5 @@ The first prints `ALL 6 VERIFICATION BLOCKS PASSED!`. The second reads `flat_box
 | `OPENQ3_Q5_REPORT.md` | proofs for Open Questions 3 and 5 and the flat tetrahedra |
 | `verify_riesz_simplex_unlocks.py` | symbolic identities, rational Krawczyk tests and interval Hessians |
 | `RIESZ_SIMPLEX_UNLOCKS_CERT.json` | exact witnesses and check results |
+| [Classification](RIESZ_CLASSIFICATION.md) and [verifier](verify_riesz_open_strike.py) | convex examples, universal cusp count and regular simplex rays |
+| [Boundary](RIESZ_BOUNDARY.md) and [verifier](verify_riesz_boundary.py) | two more convex examples, exact slope ratio and flat degree |

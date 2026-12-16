@@ -87,12 +87,15 @@
       "companion_count": 10,
       "cubic": "9*t^3 - 6*t^2 + 13*t - 3",
       "discriminant": -57375,
+      "distance_exponent_alpha": 2,
       "implied_origin_even_index": 6,
       "morse_index_each": 3,
       "root_bracket": [
         "31/125",
         "249/1000"
       ],
+      "s_equals_D": 4,
+      "squared_distance_exponent": 1,
       "topological_index_each": -1,
       "total_poincare_hopf_index": -4,
       "vertex_ray_nonzero_roots": 0

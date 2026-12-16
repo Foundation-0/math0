@@ -638,7 +638,7 @@ def verify_suite_b3_b4():
     proj3 = sp.simplify(b_d * (g_raw[0] + g_raw[1]) - a_d * (g_raw[2] + g_raw[3]))
     require(proj1 == 0 and proj2 == 0 and proj3 == 0, "D_2d exact grad P_3 == 0 wall failed")
 
-    # 4. Exact 4D Regular 4-Simplex (D=4, N=5, alpha=1) 10-Companion Algebraic Proof
+    # 4. Exact 4D Regular 4-Simplex (D=4, N=5, distance exponent alpha=2, s=D=4) 10-Companion Algebraic Proof
     t_4d = sp.Symbol("t4", real=True)
     V_edge = 2 / (3 * t_4d**2 - 3 * t_4d + 2) + 3 / (3 * t_4d**2 + 2 * t_4d + 2)
     dV_edge = sp.factor(sp.diff(V_edge, t_4d))
@@ -705,6 +705,9 @@ def verify_suite_b3_b4():
             "explains_9_near_origin_flat_boxes_cases": True,
         },
         "regular_4_simplex_4d_10_companions": {
+            "distance_exponent_alpha": 2,
+            "squared_distance_exponent": 1,
+            "s_equals_D": 4,
             "cubic": "9*t^3 - 6*t^2 + 13*t - 3",
             "discriminant": int(disc_4d),
             "root_bracket": [str(t_lo), str(t_hi)],
