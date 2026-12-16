@@ -9,7 +9,7 @@ Here $n\ge1$, $m\in\mathbb Z$, $p$ prime, $L$ shifts backwards, $u=v_p(n)$, $D_j
 
 Three tiers, kept separate.
 
-**Proved unconditionally here, steps 1 and 2**, with $h=r+u$:
+**Argued in prose here, steps 1 and 2, numerically tested on the recorded cases, not formalized**, with $h=r+u$:
 $$
  v_p(\Delta_r)\ge3h\ (r\ge1),\quad
  v_p(D_3\Delta_r)\ge4h-1\ (r\ge2),\quad
@@ -17,7 +17,7 @@ $$
 $$
 The operator at general fixed $K$ is $\prod_{j=3}^K D_j$. A finite loss independent of $m,n,r$ exists for every $K$ by the argument below. No explicit general loss function is claimed; the claim is existence only. The proposed triangular loss already fails at $K=4$: at $p=5,m=-26,n=1$ both steps give order 11 at $r=3$, against 12. At $p=7$ there is an obstruction at $K=6$ with the explicit witness $(p,s,m,n,r)=(7,1,-1,1,5)$, where $v_p(D_6D_5D_4D_3\Delta_5)=24$ against $7r-10=25$; the $K=5$ witness at $p=5,m=-26,r=4$ gives 17 against 18.
 
-**Conditional operator algebra, formalized in Lean.** `TateLift.lean` contains ten theorems plus two defs, all proved from `Init` alone with `propext` as the only axiom. It certifies the inert staircase, sharp propagation, the linear lift, and the two-layer cubic loss. It does not formalize the binomial or analytic inputs. The `sharp` theorem is proved but not instantiated; propagation of equality is therefore only conditionally formalized. The build and checker results come from the recorded build log; the kernel was not re-executed under a memory guard.
+**Conditional operator algebra, formalized in Lean.** `TateLift.lean` contains ten theorems plus two defs, all proved from `Init` alone with `propext` as the only axiom. It certifies the inert staircase, sharp propagation, the linear lift, and the two-layer cubic loss. It does not formalize the binomial or analytic inputs, and it proves nothing about $V$ or the $\Delta$ values: it is abstract sequence bookkeeping only. The `sharp` theorem is proved but never instantiated; propagation of equality is therefore only conditionally formalized. The build and checker results are quoted from a build log that is not committed in this PR, and the kernel was not re-executed under a memory guard.
 
 **Open for the full family.** $v_p(Q_2Q_1\Delta_r)\ge3r-4$ at $r\ge4$ for a single trace remains unproved. The exponent is optimal even at inert primes. The optimality is not uniform in method: for $r\ge5$ it follows from the central-ratio argument, while $r=4$ rests on the exact finite computation at $m=n=1$, which attains 8. The inert staircase follows rigorously from this one estimate and the two initial bounds. The remaining step is a mod-$N^2$ cancellation between the quadratic weight and the derivative of the linear weight. No conclusion about elliptic cohomology is assumed.
 
