@@ -8,9 +8,10 @@ The big-descent row polynomial is B_n(t) = sum_k b_{n,k} t^k with
 binomials outside their support being zero. This script scans every r x r
 minor of the array (b_{n,k}) with row indices in {2, ..., N_r} and column
 indices in {0, ..., r}, for r = 2, 3, 4, 5 and N_r = 90, 28, 12, 9, and
-reports whether any minor is negative. It is the reproducible source of the
-counts quoted in the note.
+reports whether any minor is negative; the exit status is 1 if one is. It is the
+reproducible source of the counts quoted in the note.
 """
+import sys
 from itertools import combinations
 from math import comb
 
@@ -58,6 +59,7 @@ def _sign(perm):
 
 def main():
     grand = 0
+    bad = 0
     for r in (2, 3, 4, 5):
         n_max = ROWS[r]
         cols = list(range(r + 1))
@@ -73,10 +75,12 @@ def main():
                 elif d == 0:
                     zeros += 1
         grand += count
+        bad += negatives
         print(f"order {r}: rows 2..{n_max}, cols 0..{r}: {count} minors, "
               f"{negatives} negative, {zeros} zero")
     print(f"total minors: {grand}")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
