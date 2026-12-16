@@ -32,6 +32,7 @@ jobs:
       contents: read
       pull-requests: read
       checks: read   # CI state at each open PR's head, for the Repo page
+      issues: read   # when the held:polish label was applied, for the public "final fixes" status
     steps:
       - uses: actions/checkout@v4
         with:

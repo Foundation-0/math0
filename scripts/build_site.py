@@ -283,27 +283,46 @@ REVIEW_HEADER = re.compile(
     r"^(?:first review|re-?review|review of my own pr|checked (?:at )?head|verdict|inline comments)\b", re.I)
 STRONG_HOLD = re.compile(
     r"\b(?:block(?:s|er|ers|ing)?|remain(?:s|ing)?|still|one item|two items|needs? a maintainer|"
-    r"before merge|holds? (?:the|this) (?:pr|merge))\b", re.I)
+    r"before merge|holds? (?:the|this) (?:pr|merge)|un(?:addressed|resolved|fixed)|"
+    r"not (?:yet )?(?:been )?(?:addressed|fixed|resolved|done|in place))\b", re.I)
 WEAK_HOLD = re.compile(
     r"\b(?:needs?|missing|no ci|no workflow|does not|do not|cannot|fails?|never defined|overstat\w*|"
     r"contradicts?|redistribution|absent)\b", re.I)
 RESOLVED = re.compile(
-    r"\b(?:fixed|addressed|resolved|in good shape|checks? out|in place|is done|are done)\b", re.I)
-CONFIRMS = re.compile(
-    r"\b(?:pass(?:es|ed)?|checks? out|reproduc\w*|regenerat\w*|match(?:es|ed)?|green|verif(?:y|ies|ied)|"
+    r"\b(?:fixed|fixing|corrected|repaired|addressed|resolved|in good shape|checks? out|in place|is done|are done|"
+    r"clos(?:es|ed) (?:the|that|this) gap)\b", re.I)
+CONFIRM_WORDS = (
+    r"pass(?:es|ed)?|checks? out|reproduc\w*|regenerat\w*|match(?:es|ed)?|green|verif(?:y|ies|ied)|"
     r"correct|clean|byte for byte|byte-identical|bit-identical|re-?deriv\w*|confirm\w*|sound|honest|ready|"
-    r"recomput\w*|fixed|addressed|in place|good shape|is done|zero failures|0 failures|matching|reproducible)\b", re.I)
+    r"recomput\w*|fixed|addressed|in place|good shape|is done|zero failures|0 failures|matching|reproducible")
+CONFIRMS = re.compile(rf"\b(?:{CONFIRM_WORDS})\b", re.I)
+# "is not correct", "did not reproduce", "fails to match", "never passes": a confirmation word, negated
+NEGATED_CONFIRM = re.compile(
+    rf"\b(?:not|never|cannot|no longer|nor|fails? to|failed to|unable to)\s+(?:[\w-]+\s+){{0,2}}?(?:{CONFIRM_WORDS})\b",
+    re.I)
 NOT_A_FINDING = re.compile(r"^(?:please|github rejects|treat this|with |once |if )|\b(?:would|should|could)\b", re.I)
 SAYS_CHANGES = re.compile(r"verdict:?\s*\**\s*(?:request(?:ed)? changes|changes requested)", re.I)
+
+
+# abbreviations, and capital initials ("J. Smith"); a lone small letter ("mod p.") ends a sentence
+ABBREV_END = re.compile(
+    r"(?:\b(?i:e\.g|i\.e|etc|vs|cf|al|fig|figs|eq|eqs|thm|lem|prop|cor|sec|approx|resp|ref|refs|pp|vol)\.|"
+    r"(?:^|\s)[A-Z]\.)$")
 
 
 def _sentences(body: str) -> list[str]:
     lines = [ln for ln in body.splitlines() if not ln.lstrip().startswith(">")]  # drop quoted footers
     txt = clean("\n".join(lines))
     txt = re.sub(r"\s+", " ", txt)
-    # split after . ! ? when followed by a capital, digit or quote; keep decimals and "e.g." intact
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(])", txt)
-    return [p.strip() for p in parts if p.strip()]
+    # split after . ! ? and a space, so "checks out. vp_int returns 999" is two sentences; then rejoin
+    # splits that follow an abbreviation ("e.g.", "Eq.") or an initial ("J. Smith")
+    out: list[str] = []
+    for part in re.split(r"(?<=[.!?])\s+(?=\S)", txt):
+        if out and ABBREV_END.search(out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return [p.strip() for p in out if p.strip()]
 
 
 def _review_sentences(body: str) -> list[str]:
@@ -316,17 +335,102 @@ def _review_sentences(body: str) -> list[str]:
     return out
 
 
+def _norm(st: str) -> str:
+    """Spell contractions out, so "isn't fixed" and "is not fixed" read the same."""
+    st = st.replace("\u2019", "'")
+    st = re.sub(r"\bcan't\b", "cannot", st, flags=re.I)
+    st = re.sub(r"\bwon't\b", "will not", st, flags=re.I)
+    return re.sub(r"n't\b", " not", st, flags=re.I)
+
+
+# A sentence often carries two findings: "the sentinel is fixed, but the invalid step is not".
+# Each finding is read on its own clause, split at semicolons, colons, dashes, brackets and joining
+# words. Commas alone do not split, so "the invalid step, flagged last round, is now fixed" stays one.
+CLAUSE_SPLIT = re.compile(
+    r"\s*[;:()\u2014\u2013]\s*|\s+-\s+|,?\s+\b(?:and|but|though|although|however|whereas|while|yet|"
+    r"except|plus|whilst|instead)\b\s+", re.I)
+# Words that keep a fix word from reporting a fix: negations ("not fixed", "unaddressed"), requests
+# ("needs to be fixed", "must be addressed", "once fixed"), and partial fixes ("only partly fixed").
+STILL_OPEN = re.compile(
+    r"\b(?:not|never|no|nor|cannot|un(?:fixed|addressed|resolved|done|changed)|still|remain\w*|yet|"
+    r"should|must|need(?:s|ed)?|has to|have to|to be|until|unless|once|if|when|whether|before|will|would|"
+    r"could|can|partial\w*|partly|only|incomplete\w*|half|but|though|although|however|except)\b", re.I)
+
+
+def _clauses(st: str) -> list[str]:
+    return [c for c in CLAUSE_SPLIT.split(_norm(st)) if c and c.strip()]
+
+
+def _reports_fixed(text: str) -> bool:
+    """True when the text says a problem has been fixed, and nothing in it says otherwise."""
+    text = _norm(text)
+    return RESOLVED.search(text) is not None and STILL_OPEN.search(text) is None
+
+
+# "No blocker remains", "nothing is left": a remaining-word that reports nothing remaining
+NOTHING_LEFT = re.compile(
+    r"\b(?:no|nothing|none)\b(?:\s+[\w-]+){0,3}?\s+(?:remains?|remaining|is left|are left|outstanding)\b", re.I)
+
+
 def _is_hold(st: str, strong: bool) -> bool:
-    if (STRONG_HOLD if strong else WEAK_HOLD).search(st) is None:
-        return False
-    # "the earlier blocker is fixed" reports progress, not a hold, unless it says something is still open
-    return not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I) is not None
+    """Some clause asks for a change and does not report that change made."""
+    rx = STRONG_HOLD if strong else WEAK_HOLD
+    return any(rx.search(NOTHING_LEFT.sub(" ", c)) and not _reports_fixed(c) for c in _clauses(st))
+
+
+# "No sorry remains" and "found no counterexample" name a problem only to say it is absent. These
+# phrases are removed before looking for problems, unless the sentence carves out an exception
+# ("no sorry except in Aux.lean", "no gap in the main proof; one still sits in Lemma 3").
+_ABSENT = (r"(?:sorry|sorrys|sorries|admits?|axioms?|native_decide|counterexamples?|errors?|gaps?|flaws?|"
+           r"mistakes?|problems?|issues?|defects?|holes?|mismatch\w*|failures?|sentinels?|bugs?|asserts?|"
+           r"placeholders?|unsafe|implemented_by|partial def)")
+NO_PROBLEM = re.compile(
+    rf"\b(?:no|zero|without(?: any)?|free of(?: any)?|finds no|found no|nothing like)\s+(?:[\w-]+\s+){{0,2}}?"
+    rf"{_ABSENT}(?:\s*(?:/|,|\bor\b|\band\b|\bnor\b)\s*(?:no\s+)?{_ABSENT})*\b|"
+    r"\b(?:sorry|axiom|error|gap)-free\b|\bnothing (?:is )?(?:wrong|missing|false|invalid|incorrect)\b", re.I)
+CARVES_OUT = re.compile(
+    r"\b(?:except|apart from|other than|save for|besides|aside from|outside of|still|but (?:one|two|three|a|an|"
+    r"the one|for|in|at)|though (?:one|two|a|an)|(?:one|two|three|some|a few) (?:remain|are left|is left))\b", re.I)
+
+
+# "No workflow runs the verifier" and "the verifier is never run in CI" ask for a CI job (polish);
+# they say nothing about whether the verifier works. Only the words naming the CI gap are removed.
+CI_GAP = re.compile(
+    r"\b(?:ci|workflows?|(?:queued |path-scoped |ci )?jobs?|github actions|the pipeline)\s+(?:[\w-]+\s+){0,3}?"
+    r"(?:runs?|running|executes?|invokes?|calls?)\b|"
+    r"\b(?:not|never) (?:be |been )?(?:run|executed) (?:in|by|under|on|from) (?:the |a |any )?"
+    r"(?:ci|workflows?|github actions|jobs?)\b", re.I)
+
+
+# Text in double quotes is someone else's wording (the PR's claim, or a suggested label), not a finding
+QUOTED = re.compile(r"\"[^\"]{1,200}\"|\u201c[^\u201d]{1,200}\u201d")
+
+
+def _without_non_problems(st: str) -> str:
+    """The sentence with CI-gap wording and "no sorry"-style absences removed (see above)."""
+    n = CI_GAP.sub(" ", QUOTED.sub(" ", _norm(st)))
+    if not CARVES_OUT.search(n):
+        n = NOTHING_LEFT.sub(" ", NO_PROBLEM.sub(" ", n))
+    return n
+
+
+def open_problems(st: str) -> set[str]:
+    """Kinds of substantive problem (proof gap, reproducibility, verifier code, Lean claims) that a
+    sentence reports and does not report fixed. Read clause by clause, and also as a whole so that
+    a phrase spanning a split point is still seen. Errs toward finding a problem."""
+    n = _without_non_problems(st)
+    pieces = [c for c in CLAUSE_SPLIT.split(n) if c and c.strip()]
+    if not _reports_fixed(n):
+        pieces.append(n)
+    return {kind for kind, rx in SUBSTANTIVE for c in pieces if rx.search(c) and not _reports_fixed(c)}
 
 
 def _is_confirmation(st: str) -> bool:
-    return (not NOT_A_FINDING.search(st) and CONFIRMS.search(st) is not None
-            and not re.search(r"\b(?:did not|does not|not finish|no automated)\b", st, re.I)
-            and (RESOLVED.search(st) is not None or not (STRONG_HOLD.search(st) or WEAK_HOLD.search(st))))
+    n = _norm(st)
+    return (not NOT_A_FINDING.search(n) and CONFIRMS.search(n) is not None
+            and not NEGATED_CONFIRM.search(n) and not open_problems(n)
+            and not re.search(r"\b(?:did not|does not|not finish|no automated)\b", n, re.I)
+            and (_reports_fixed(n) or not (_is_hold(n, True) or _is_hold(n, False))))
 
 
 def summarize_review(body: str) -> tuple[str, str]:
@@ -334,8 +438,8 @@ def summarize_review(body: str) -> tuple[str, str]:
     sents = _review_sentences(body)
     checked, held = "", ""
     # a doubted proof step outranks every other open item
-    hold_i = next((i for i, st in enumerate(sents) if PROOF_GAP.search(st) and not st.lower().startswith("nit")
-                   and (not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I))), None)
+    hold_i = next((i for i, st in enumerate(sents)
+                   if not st.lower().startswith("nit") and "proof gap" in open_problems(st)), None)
     if hold_i is None:
         hold_i = next((i for i, st in enumerate(sents) if _is_hold(st, True)), None)
     if hold_i is None:
@@ -373,14 +477,19 @@ LEAN_DOUBT = re.compile(
     r"not compile|kernel-certified|conflict|unchecked|sorry files|not built|not machine-checked)\b", re.I)
 
 
+# a reported problem of each kind clears the box it would cast doubt on
+DOUBTS = {"proof gap": "math", "reproducibility": "repro", "verifier code": "repro", "Lean claims": "lean"}
+
+
 def confirmed_checks(reviews: list[dict]) -> dict[str, bool]:
+    """Boxes ticked by the standing reviews. A box is ticked when some review confirms it, and
+    cleared when any standing review reports an open problem of that kind."""
     got = {"math": False, "lean": False, "repro": False}
-    doubt_lean = False
+    doubt = set()
     for r in reviews:
-        sents = _review_sentences(r.get("body") or "")
-        for st in sents:
+        for st in _review_sentences(r.get("body") or ""):
             if LEAN_DOUBT.search(st) and re.search(r"\blean\b|axiom|kernel|formali", st, re.I):
-                doubt_lean = True
+                doubt.add("lean")
             if not _is_confirmation(st):
                 continue
             if MATH_TOPIC.search(st):
@@ -389,10 +498,15 @@ def confirmed_checks(reviews: list[dict]) -> dict[str, bool]:
                 got["repro"] = True
             if LEAN_OK.search(st):
                 got["lean"] = True
-    if doubt_lean:
+        for st in _review_sentences(_findings_text(r)):
+            if not st.lower().startswith(("nit", "non-blocking")):
+                doubt |= {DOUBTS[k] for k in open_problems(st)}
+    if "lean" in doubt:
         got["lean"] = False
-    if got["lean"]:  # a kernel-checked proof is checked mathematics
+    if got["lean"] and "math" not in doubt:  # a kernel-checked proof is checked mathematics
         got["math"] = True
+    for k in doubt:
+        got[k] = False
     return got
 
 
@@ -403,6 +517,11 @@ def apply_labels(checks: dict[str, bool], labels: list[str]) -> dict[str, bool]:
         if f"unverified:{k}" in labels:
             checks[k] = False
     return checks
+
+
+def _findings_text(r: dict) -> str:
+    """A review's text plus the inline comments filed with it, which often carry the findings."""
+    return "\n\n".join([r.get("body") or ""] + list(r.get("_inline") or []))
 
 
 def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
@@ -456,7 +575,7 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
     login, pick, v = max(live, key=lambda t: (t[1].get("commit_id") == head_sha, t[1].get("submitted_at") or ""))
     checked, held = summarize_review(pick.get("body") or "")
     # kinds of fix asked for, gathered from every standing change request, not only the quoted one
-    change_blockers = [blocker_tags(r.get("body") or "") for _, r, vv in live if vv == "changes"]
+    change_blockers = [blocker_tags(_findings_text(r)) for _, r, vv in live if vv == "changes"]
     return {
         "state": state,
         "checked": checked,
@@ -468,45 +587,135 @@ def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
         "verdict": v,
         "blockers": sorted({t for tags in change_blockers for t in tags}, key=BLOCKER_ORDER.index),
         "change_blockers": change_blockers,
+        "problems": review_problems([r for _, r, _ in live]),
+        "last_change_request": max((r.get("submitted_at") or "" for _, r, vv in live if vv == "changes"), default=""),
         **base,
     }
 
 
-# Substantive problems. These are looked for in every sentence of a change request, not only in
-# sentences phrased as blockers, because reviewers often state them flatly ("the verifier returns
-# 999 for zero"). They are deliberately broad: a false match only moves a PR from "final fixes"
-# to "in review" on the public page, which is the safe direction.
+def review_problems(reviews: list[dict]) -> list[str]:
+    """Substantive problems (see open_problems) that any of these reviews reports and does not
+    report fixed, nits left out. Any one keeps the public page from saying "final fixes"."""
+    found = set()
+    for r in reviews:
+        for st in _review_sentences(_findings_text(r)):
+            if not st.lower().startswith(("nit", "non-blocking")):
+                found |= open_problems(st)
+    return [k for k, _ in SUBSTANTIVE if k in found]
+
+
+# Substantive problems. These are looked for in every sentence of every standing review and its
+# inline comments, not only in sentences phrased as blockers, because reviewers often state them
+# flatly ("the verifier returns 999 for zero"). They are deliberately broad, because a match can only
+# take something off the public page: it keeps "final fixes" off and clears the box it concerns.
+# A miss cannot put "final fixes" on the page, because that also needs a maintainer's held:polish
+# label. No word list catches every phrasing, so the label, not this list, is what grants the claim.
 PROOF_GAP = re.compile(
-    r"\b(?:not established|unestablished|not proved|not proven|"
-    r"(?:unproved|unproven) (?:step|claim|case|lemma|bound|inequality|identity)s?|does not follow|"
-    r"do(?:es)? not prove|fails? to prove|not (?:a )?valid|invalid|unjustified|gap in (?:the|this|a) "
-    r"(?:proof|argument)|hole in (?:the|this|a) (?:proof|argument)|lacks a valid|incomplete (?:proof|argument)|"
-    r"(?:proof|argument) is incomplete|incorrect|is wrong|are wrong|false (?:bound|claim|statement|inequality|"
-    r"lemma|identity|equality|step)|(?:bound|claim|inequality|lemma|identity|step) is false|counterexample|"
-    r"circular|does not imply|does not hold|missing (?:case|step)s?|overcount\w*|undercount\w*)\b", re.I)
+    r"\b(?:"
+    # not shown
+    r"not (?:established|proved|proven|shown|justified|rigorous|true|valid|a valid)|unestablished|unjustified|"
+    r"(?:unproved|unproven|unsupported|unsubstantiated|open) (?:step|claim|case|lemma|bound|inequality|identity|"
+    r"assertion|estimate|conjecture|hypothesis)s?|does not (?:follow|prove|establish|show|justify|imply|hold|work for)|"
+    r"fails? to (?:prove|establish|show|justify|hold)|non sequitur|hand-?wav\w*|lacks? (?:a valid|rigou?r|a proof)|"
+    r"(?:needs?|requires?|missing) (?:a |an )?(?:proof|justification|argument)|no proof (?:of|for|is given)|"
+    r"(?:without|asserted without) proof|begs the question|circular|assumes what|"
+    r"never (?:proved|proven|shown|established|justified)|(?:do|does|did) not (?:check out|work)|"
+    r"(?:do|does|did) not (?:believe|think|see (?:why|how))|not (?:convinced|persuaded)|unconvinced|"
+    r"doubtful|dubious|questionable|(?:i|we) doubt|"
+    r"unclear (?:whether|why|how|that) (?:\S+ ){0,4}?(?:holds|follows|works|is true|is valid|is correct)|"
+    # wrong
+    r"invalid|incorrect|erroneous\w*|mistaken|mistakes?|flaw(?:s|ed)?|fallac\w*|untrue|"
+    r"(?:is|are|was|were|becomes?|proves?) (?:false|wrong)|"
+    r"false (?:bound|claim|statement|inequality|lemma|identity|equality|step|assertion|estimate)|"
+    r"(?:bound|claim|inequality|lemma|identity|step|estimate) is false|"
+    r"(?:is|gives?|found|finds?) a counterexample to (?:the |this |your |lemma |step |claim |theorem )|"
+    r"wrong (?:answer|result|value|count|bound|formula|constant|exponent|statement|direction|inequality|sum|"
+    r"total|sign|index|case|way)|division by zero|divides? by zero|"
+    r"(?:drops?|loses?|missing|extra|off by) (?:a )?factor|"
+    r"(?:constant|exponent|coefficient|factor|bound|value|sign|index|term) \S+ should (?:be|read)|"
+    r"conflat\w*|confus(?:es|ed|ing) (?:\S+ ){0,3}?with|"
+    r"(?:fails|false|wrong) numerically|numerically (?:false|wrong)|"
+    r"(?:omit\w*|drops?|ignor\w*) (?:the |a |an )?(?:\S+ ){0,2}?(?:hypothes[ie]s|assumption|condition|term)s?|"
+    r"(?:a|the|one|this|that|new|real|serious|significant|non-?trivial|logical) gap|"
+    r"(?:sign|index|indexing|rounding|arithmetic|algebra\w*|computational|calculation|off-by-one) "
+    r"(?:error|mistake|slip)s?|errors? in (?:the|this|a|its|one|step|line|lemma|equation|eq)|"
+    r"overcount\w*|undercount\w*|miscount\w*|violat\w*|"
+    r"contradicts? (?:lemma|theorem|table|eq|equation|the (?:bound|lemma|theorem|table|computation|data|count))|"
+    r"without (?:justification|an argument)|wrong (?:set|range|domain|quantifier|type|order)|"
+    r"(?:bound|claim|inequality|lemma|identity|argument|proof|step|estimate|formula|theorem|statement|"
+    r"induction|reduction) (?:\w+ ){0,2}?(?:fails|breaks(?: down)?) (?:for|when|at)|"
+    # incomplete
+    r"gap in (?:the|this|a|its) (?:proof|argument)|hole in (?:the|this|a|its) (?:proof|argument)|"
+    r"incomplete (?:proof|argument|case analysis|induction)|(?:proof|argument|case analysis) is incomplete|"
+    r"(?:missing|omitted|unhandled|uncovered|overlooked|untreated) (?:sub)?cases?|missing steps?|"
+    r"missing (?:\S+ ){1,4}?(?:sub)?cases|"
+    r"(?:proof|argument|step|case|half|part|justification) (?:of (?:\S+ ){1,4}?)?(?:is|are) missing|"
+    r"(?:sub)?cases? (?:\S+ ){0,4}?(?:is|are|was|were|goes|go) (?:missing|omitted|overlooked|unhandled|"
+    r"not (?:covered|handled|treated|considered))|misses (?:the|a|one) (?:sub)?case|"
+    r"does not (?:cover|handle|treat|consider) (?:the |a |one )?(?:sub)?cases?|"
+    r"only (?:proves|shows|establishes|holds|works|treats|handles|covers|considers|applies)\b|"
+    r"vacuous(?:ly)? true|trivially true"
+    r")\b", re.I)
 REPRO_PROBLEM = re.compile(
-    r"\b(?:filenotfound\w*|cannot be reproduced|not reproducible|does not reproduce|fails? to reproduce|"
-    r"cannot run|does not run|fails? to run|not run as written|exits? (?:1|non-?zero|immediately)|"
-    r"hash mismatch|hashes? (?:do(?:es)? not|differ)|missing (?:input|file|data)s?|did not finish)\b", re.I)
+    r"\b(?:filenotfound\w*|modulenotfound\w*|importerror|traceback|crash\w*|segfault\w*|out of memory|"
+    r"times? out|timed out|"
+    r"(?:cannot|could not|did not|does not|fails? to|failed to) (?:be )?(?:reproduced?|regenerated?|replicated?|"
+    r"rerun|re-run|run|match)|not (?:reproducible|run as written)|irreproducible|non-?reproducible|"
+    r"exits? (?:1|non-?zero|immediately|with an? error)|hash mismatch|hashes? (?:do(?:es)? not|differ)|"
+    r"mismatch\w*|differs? from (?:the )?(?:recorded|committed|stored|published|claimed|reported|shipped)|"
+    r"(?:different|another) (?:output|result|hash|count|value)s? (?:from|than)|nondetermin\w*|non-determin\w*|"
+    r"absolute path|unseeded|non-?existent|(?:file|path|module|input|directory)s? (?:that )?(?:does|do) not exist|"
+    r"not (?:in|included in|shipped with|part of|committed to) the (?:pr|repo|commit|branch)|"
+    r"missing from the (?:pr|repo|commit|branch)|"
+    r"missing (?:input|file|data|dependency|dependencies|script|module|package)s?|"
+    r"did not finish)\b", re.I)
 VERIFIER_PROBLEM = re.compile(
     r"\b(?:sentinel|returns? (?:none|null|999|0 for)|return(?:s|ing)? 999|bare asserts?|"
-    r"hard-?coded|off-by-one|wrong (?:sign|index|modulus|bound)|silently (?:pass\w*|skip\w*|ignor\w*)|"
-    r"would pass instead of failing|rubber stamp)\b", re.I)
+    r"hard-?cod\w* (?:the |an? |its )?(?:expected|answer|result|output|value|count|pass|true|success)\w*|"
+    r"off-by-one|pass(?:es)? even (?:when|if)|without (?:actually )?(?:checking|testing|verifying|comparing)|"
+    r"only (?:checks?|tests?|verifies)\b|wrong (?:sign|index|modulus|bound)|silently (?:pass\w*|skip\w*|ignor\w*)|"
+    r"would pass instead of failing|treats? (?:\S+ ){0,3}?as (?:success|a pass|passing)|rubber stamp|"
+    r"vacuous\w*|tautolog\w*|"
+    r"always (?:pass\w*|succeed\w*|returns? (?:true|0|ok|pass)|prints? (?:ok|pass)|exits? 0)|"
+    r"never fails?|can(?:not| never) fail|pass(?:es)? (?:trivially|unconditionally|regardless|no matter)|"
+    r"trivially pass\w*|checks? nothing|tests? nothing|verif(?:y|ies) nothing|"
+    r"(?:does|do) not (?:actually )?(?:check|test|verify|compare|assert|exercise)|"
+    r"never (?:checks?|tests?|compares?|asserts?)|(?:is|are) never called|not actually (?:check|test|verif)\w*|"
+    r"no-?op|swallow\w*|(?:bare|blanket|broad) except\w*|except(?:ion)?:? pass|"
+    r"ignor(?:es|ed|ing) (?:the )?(?:return|exit) (?:code|value|status)|exits? 0 (?:on|even|regardless|after)|"
+    r"asserts? (?:are )?(?:disabled|stripped|skipped)|compares? (?:\S+ ){0,3}?(?:against|with|to) itself|"
+    r"checks? (?:its|their) own output|circular check|"
+    r"floating[- ]point (?:error|comparison|equality|rounding)|overflow\w*|precision loss|loses precision|"
+    r"mis-?comput\w*|wrong (?:answer|output|result|value|count|total)|"
+    r"(?:skips?|skipped|skipping) (?:the |some |all |every )?(?:cases?|checks?|tests?|inputs?)|"
+    r"insufficient(?:ly)? (?:check|test)\w*|weak (?:check|test)s?)\b", re.I)
 LEAN_PROBLEM = re.compile(
-    r"\b(?:sorry|native_decide|does not build|fails? to build|build fails|not built|does not compile|"
-    r"theorem names that do not exist|axioms? beyond)\b", re.I)
+    r"(?:\b(?:sorr(?:y|ies|ys)|admit|native_decide|unsafe|implemented_by|partial def|postulat\w*|"
+    r"(?:extra|additional|new|custom|own|non-?standard|unlisted|undeclared|user-?declared|unsound) axioms?(?!-)|"
+    r"(?:declares?|introduces?|adds?) (?:an? |its own |new )?axioms?(?!-)|(?:uses?|assumes?) (?:an |its own )axiom(?!-)|"
+    r"axioms? beyond|(?:leans?|relies?|rests?|depends?) on (?:an? )?(?:\S+ ){0,2}?axiom(?!-)|"
+    r"axioms? (?:that is |which is )?not in (?:mathlib|lean|core)|"
+    r"(?:kernel|lean|elaborator) rejects?|rejected by (?:the )?(?:kernel|lean)|"
+    r"does not (?:build|compile|typecheck|type-?check|elaborate)|"
+    r"fails? to (?:build|compile|typecheck|type-?check|elaborate)|not built|"
+    r"(?:build|compilation|compile|type|elaboration) (?:fails|failed|failure|errors?|broken)|"
+    r"lake build (?:fails|failed|errors?)|unknown (?:identifier|constant|declaration)|"
+    r"theorem names that do not exist|mis-?formali\w*|formali[sz]es (?:a )?(?:different|weaker)|"
+    r"proves? (?:a )?(?:different|weaker) (?:statement|theorem|result)|"
+    r"weaker than (?:the )?(?:claimed|stated|paper|informal)|"
+    r"statement (?:does not match|differs|is weaker|is different|is not the)|"
+    r"not (?:kernel-?)?checked by lean|not machine-checked)\b|@\[extern)", re.I)
 SUBSTANTIVE = [("proof gap", PROOF_GAP), ("reproducibility", REPRO_PROBLEM),
                ("verifier code", VERIFIER_PROBLEM), ("Lean claims", LEAN_PROBLEM)]
+# Kinds of request, read from the sentences that ask for something. The substantive kinds here are
+# broad topic words ("checksums", "axioms"); open_problems adds substantive problems stated anywhere.
 BLOCKER_KINDS = [
-    ("proof gap", PROOF_GAP),
     ("CI", re.compile(r"\b(?:ci|workflows?|path-scoped|green run|no job)\b", re.I)),
     ("licence", re.compile(r"\b(?:licen[cs]e|permission|redistribution|legal|copyright)\b", re.I)),
     ("maintainer call", re.compile(r"\bmaintainer\b", re.I)),
     ("Lean claims", re.compile(r"\b(?:lean|axioms?|formali[sz]\w*|kernel|theorem names)\b", re.I)),
     ("reproducibility", re.compile(r"\b(?:reproduc\w*|filenotfound\w*|absent|not shipped|cannot be reproduced|"
                                    r"hash(?:es)?|checksums?|sha256sums|cannot run|does not run|not run as written|exits? 1)\b", re.I)),
-    # a defect in the checking code itself; "no workflow runs the verifier" is a CI item, not this
-    ("verifier code", VERIFIER_PROBLEM),
     ("wording & citations", re.compile(r"\b(?:readme|wording|labels?|cites?|citations?|references?|docstring|"
                                        r"header|pr body|paper|convention|status line|scope)\b", re.I)),
 ]
@@ -517,23 +726,22 @@ POLISH = {"CI", "wording & citations", "depends on a PR", "maintainer call", "li
 
 
 def blocker_tags(body: str) -> list[str]:
-    """Kinds of fix the review's open items ask for, for sorting the queue on the Repo page."""
+    """Kinds of fix the review's open items ask for. Polish kinds come from sentences phrased as
+    requests; substantive kinds are looked for in every sentence (see open_problems)."""
     sents = [st for st in _review_sentences(body) if not st.lower().startswith(("nit", "non-blocking"))]
     holds = [st for st in sents if _is_hold(st, True) or _is_hold(st, False)]
     text = " ".join(holds)
-    tags = [k for k, rx in BLOCKER_KINDS if rx.search(text)]
-    # substantive problems need not be phrased as blockers, so look for them in every sentence,
-    # leaving out sentences that report the problem fixed ("the earlier sentinel is fixed")
-    open_sents = [st for st in sents if not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I)]
-    for kind, rx in SUBSTANTIVE:
-        if kind not in tags and any(rx.search(st) for st in open_sents):
-            tags.append(kind)
+    clean_text = " ".join(map(_without_non_problems, holds))
+    tags = [k for k, rx in BLOCKER_KINDS if rx.search(text if k in POLISH else clean_text)]
+    found = set().union(*map(open_problems, sents)) if sents else set()
+    tags += [kind for kind, _ in SUBSTANTIVE if kind in found and kind not in tags]
+    tags.sort(key=BLOCKER_ORDER.index)
     if re.search(r"#\d+", text):
         tags.append("depends on a PR")
     return tags
 
 
-BLOCKER_ORDER = [k for k, _ in BLOCKER_KINDS] + ["depends on a PR"]
+BLOCKER_ORDER = ["proof gap"] + [k for k, _ in BLOCKER_KINDS] + ["verifier code", "depends on a PR"]
 
 
 def ci_summary(runs: list[dict]) -> dict:
@@ -567,11 +775,31 @@ def pr_kind(meta: dict, files: list[str]) -> str:
     return "site"
 
 
+POLISH_LABEL = "held:polish"
+
+
+def polish_label(labels: list[str], labeled_at: str, rv: dict, checks: dict) -> dict:
+    """The maintainers' "only polish is left" label, and whether it still stands.
+
+    The label stands only if it was applied after the latest standing change request, so a new
+    change request takes "final fixes" off the public page until a maintainer applies it again.
+    "suggest" marks PRs whose change requests the parser reads as polish only, as a prompt on the
+    Repo page; the parser never puts "final fixes" on the public page by itself.
+    """
+    has = POLISH_LABEL in labels
+    last = rv.get("last_change_request") or ""
+    fresh = has and bool(labeled_at) and labeled_at >= last
+    suggest = (rv.get("state") == "changes" and bool(checks.get("math")) and not rv.get("problems")
+               and bool(rv.get("change_blockers"))
+               and all(tags and set(tags) <= POLISH for tags in rv["change_blockers"]))
+    return {"label": has, "at": labeled_at[:10], "fresh": fresh, "suggest": suggest and not fresh}
+
+
 def public_status(m: dict) -> str:
     """The public page's one-line status. "final fixes" claims the PR waits only on polish, so it
-    needs: a ticked Math box, and every standing change request asking only for polish (CI, wording,
-    citations, licence, a maintainer call or another PR). A request whose kind the parser cannot
-    tell, or that touches proofs, Lean claims, reproducibility or verifier code, rules it out."""
+    needs all of: a maintainer's held:polish label applied after the latest change request, a
+    ticked Math box, and no open substantive problem (proof gap, reproducibility, verifier code,
+    Lean claims) in any standing review. The parser can veto "final fixes" but cannot grant it."""
     rv = m.get("review") or {}
     if m["draft"]:
         return "draft"
@@ -580,7 +808,7 @@ def public_status(m: dict) -> str:
     if rv.get("state") == "approved":
         return "approved"
     if (m["kind"] == "math" and rv.get("state") == "changes" and (m.get("checks") or {}).get("math")
-            and rv.get("change_blockers") and all(tags and set(tags) <= POLISH for tags in rv["change_blockers"])):
+            and not rv.get("problems") and (m.get("polish") or {}).get("fresh")):
         return "final fixes"
     return "in review"
 
@@ -659,12 +887,36 @@ class PROverlay:
                     reviews += batch
                     if len(batch) < 100:
                         break
+                try:  # inline comments, filed under the review they belong to
+                    inline: dict[int, list[str]] = {}
+                    for page in range(1, 11):
+                        batch = _api(f"{API}/repos/{OWNER_REPO}/pulls/{n}/comments?per_page=100&page={page}")
+                        for c in batch:
+                            inline.setdefault(c.get("pull_request_review_id"), []).append(c.get("body") or "")
+                        if len(batch) < 100:
+                            break
+                    for r in reviews:
+                        r["_inline"] = inline.get(r.get("id"), [])
+                except Exception as e:
+                    print(f"  warning: inline comments for #{n}: {e}", file=sys.stderr)
                 meta["review"] = review_status(reviews, meta["sha"], meta["url"])
             except Exception as e:  # reviews are a nicety; the page still builds without them
                 print(f"  warning: reviews for #{n}: {e}", file=sys.stderr)
             meta["author"] = (pr.get("user") or {}).get("login", "")
             meta["created"] = pr.get("created_at", "")[:10]
             meta["labels"] = [lb["name"] for lb in pr.get("labels") or []]
+            meta["polish_at"] = ""
+            if POLISH_LABEL in meta["labels"]:
+                try:  # when the label was last applied
+                    for page in range(1, 11):
+                        batch = _api(f"{API}/repos/{OWNER_REPO}/issues/{n}/events?per_page=100&page={page}")
+                        for ev in batch:
+                            if ev.get("event") == "labeled" and (ev.get("label") or {}).get("name") == POLISH_LABEL:
+                                meta["polish_at"] = max(meta["polish_at"], ev.get("created_at") or "")
+                        if len(batch) < 100:
+                            break
+                except Exception as e:
+                    print(f"  warning: label events for #{n}: {e}", file=sys.stderr)
             meta["requested"] = [u["login"] for u in pr.get("requested_reviewers") or []]
             meta["body_refs"] = sorted({int(x) for x in re.findall(r"(?<![\w/])#(\d+)\b", pr.get("body") or "")})
             try:
@@ -713,6 +965,7 @@ class PROverlay:
             rv = m.get("review") or {}
             held = rv.get("held", "")
             m["depends"] = sorted({int(x) for x in re.findall(r"#(\d+)", held)} & open_nums - {m["number"]})
+            m["polish"] = polish_label(m["labels"], m.pop("polish_at", ""), rv, m.get("checks") or {})
             m["status"] = public_status(m)
             m["next"] = next_action(m)
 
@@ -1079,10 +1332,11 @@ def build_repo_data(ov: PROverlay, data: dict, merged: list[dict]) -> dict:
         rv = dict(m.get("review") or {})
         rv.pop("_live", None)
         rv.pop("change_blockers", None)
+        rv.pop("last_change_request", None)
         prs.append({k: m.get(k) for k in (
             "number", "title", "url", "draft", "author", "created", "updated", "labels", "requested",
             "adds", "changes", "other", "kind", "checks", "status", "next", "depends", "size", "mergeable",
-            "ci", "has_lean")} | {"review": rv})
+            "ci", "has_lean", "polish")} | {"review": rv})
     people: dict[str, dict] = {}
 
     def person(login):

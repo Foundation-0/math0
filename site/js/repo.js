@@ -51,8 +51,9 @@
     const fixes = prs.filter((p) => p.status === "final fixes").length;
     const ciFail = prs.filter((p) => p.ci && p.ci.state === "failing").length;
     const stale = prs.filter((p) => p.idle != null && p.idle >= 7).length;
+    const suggest = prs.filter((p) => p.polish && p.polish.suggest).length;
     const tiles = NEXT.filter(([k]) => D.queue[k]).map(([k, c]) => [k, D.queue[k], c, `next: ${k}`])
-      .concat([["@fixes", fixes, "#ffd166", "checked, held for final fixes"], ["@cifail", ciFail, "#ff6b8b", "CI failing at head"], ["@stale", stale, "#9a94a8", "idle 7+ days"]]);
+      .concat([["@fixes", fixes, "#ffd166", "checked, held for final fixes"], ["@suggest", suggest, "#c4a1ff", "polish only? a maintainer can confirm"], ["@cifail", ciFail, "#ff6b8b", "CI failing at head"], ["@stale", stale, "#9a94a8", "idle 7+ days"]]);
     let cur = "all", q = "", sort = "next";
     $("#tiles").innerHTML = tiles.map(([k, n, c, l]) => `<button class="tile" data-k="${esc(k)}" style="--c:${c}"><div class="n">${n}</div><div class="l">${esc(l)}</div></button>`).join("");
 
@@ -72,6 +73,7 @@
 
     const match = (p) => {
       if (cur === "@fixes" && p.status !== "final fixes") return false;
+      if (cur === "@suggest" && !(p.polish && p.polish.suggest)) return false;
       if (cur === "@cifail" && !(p.ci && p.ci.state === "failing")) return false;
       if (cur === "@stale" && !(p.idle >= 7)) return false;
       if (["math", "statements", "site"].includes(cur) && p.kind !== cur) return false;
@@ -105,13 +107,26 @@
     const ciTxt = !ci ? `<span class="ci none">CI: unknown</span>` : !ci.total ? `<span class="ci none">CI: no runs at head</span>`
       : `<span class="ci ${ci.state}" title="${esc((ci.failing || []).join(", "))}">CI ${ci.passed}✓ ${ci.failed ? ci.failed + "✗ " : ""}${ci.pending ? ci.pending + "… " : ""}of ${ci.total}${ci.failing && ci.failing.length ? " · failing: " + esc(ci.failing.slice(0, 3).join(", ")) : ""}</span>`;
     const who = (rv.people || []).map((r) => `<a class="who ${r.verdict}${!r.at_head && r.verdict !== "dismissed" ? " stale" : ""}" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.verdict)} · ${esc(r.date)}${r.at_head ? " · at head" : " · earlier commit"}">${esc(r.login)}</a>`).join("");
-    const tags = (rv.blockers || []).map((b) => `<span class="tag">${esc(b)}</span>`).join("")
+    const problems = rv.problems || [];
+    // blocker kinds from the change requests, plus problems reported in any standing review (red)
+    const tags = [...new Set([...(rv.blockers || []), ...problems])].map((b) => problems.includes(b)
+      ? `<span class="tag bad" title="a standing review reports this as an open problem">${esc(b)}</span>`
+      : `<span class="tag">${esc(b)}</span>`).join("")
       + (p.depends || []).map((n) => `<a class="tag dep" href="#pr-${n}">needs #${n}</a>`).join("")
       + (p.labels || []).map((l) => `<span class="tag label">${esc(l)}</span>`).join("");
     const quotes = (rv.checked || rv.held) ? `<ul class="quote">
         ${rv.checked ? `<li class="ok"><span>✓</span><div>${esc(rv.checked)}</div></li>` : ""}
         ${rv.held ? `<li class="hold"><span>◇</span><div>${esc(rv.held)}</div></li>` : ""}
         <li class="src"><span> </span><div>both quoted from <a href="${esc(rv.url)}" target="_blank" rel="noopener">${esc(rv.by)}'s ${esc(VERDICT[rv.verdict] || "")} review of ${esc(rv.date)}</a>${rv.at_head ? ", at the current head" : ", written before the latest commits"}${rv.state === "changes" && rv.verdict !== "changes" ? ". Other reviewers' change requests are open: see the names above" : ""}</div></li></ul>` : "";
+    const pol = p.polish || {};
+    const why = problems.length ? `a standing review reports an open problem (${esc(problems.join(", "))})`
+      : !(p.checks && p.checks.math) ? "Math checked is not ticked" : p.kind !== "math" ? "only math PRs can show it" : "";
+    const polish = p.status === "final fixes"
+      ? `<div class="polish ok"><code>held:polish</code> applied ${esc(pol.at)}: the public page shows "checked · held for final fixes and polish".</div>`
+      : pol.fresh && why ? `<div class="polish warn"><code>held:polish</code> is set, but the public page shows "in review": ${why}.</div>`
+      : pol.label && !pol.fresh ? `<div class="polish warn"><code>held:polish</code> was applied ${pol.at ? esc(pol.at) + ", " : ""}before the latest change request, so it no longer counts. Remove it and add it again if only polish is left.</div>`
+      : pol.suggest ? `<div class="polish hint">The change requests read as polish only. If a maintainer agrees, adding the <code>held:polish</code> label shows "checked · held for final fixes and polish" on the public page.</div>`
+      : "";
     const paths = (p.adds || []).map((a) => "+ " + a).concat((p.changes || []).map((x) => "Δ " + x), (p.other || []).map((o) => "+ " + o));
     return `<article class="pr" id="pr-${p.number}" style="--c:${c}">
       <div class="row1"><span class="num">#${p.number}</span><a class="title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="next">${esc(p.next)}</span></div>
@@ -121,6 +136,7 @@
         ${(p.requested || []).length ? `<span>requested: ${esc(p.requested.join(", "))}</span>` : ""}</div>
       <div class="row2">${boxes}${ciTxt}${who ? `<span class="rvw">${who}</span>` : `<span class="box">no reviews yet</span>`}${tags}</div>
       ${quotes}
+      ${polish}
       ${paths.length ? `<div class="paths">${paths.map(esc).join(" · ")}</div>` : ""}
     </article>`;
   }

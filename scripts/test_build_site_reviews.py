@@ -82,57 +82,257 @@ class Quotes(unittest.TestCase):
         self.assertIn("proof gap", s["blockers"])
 
 
+def pr_with(reviews, labels=(B.POLISH_LABEL,), labeled_at="9"):
+    """A math PR as the build sees it, run through the same steps as PROverlay.load."""
+    s = status(reviews)
+    checks = B.confirmed_checks(s["_live"])
+    m = {"draft": False, "kind": "math", "checks": checks, "review": s, "labels": list(labels)}
+    m["polish"] = B.polish_label(m["labels"], labeled_at, s, checks)
+    return m
+
+
+def final_fixes_or_not(body, inline=(), **kw):
+    """Public status of a math PR whose Math box was ticked by another reviewer, whose one change
+    request has this body (and these inline comments), and which carries a fresh held:polish label."""
+    ok = rv("b", "APPROVED", "1", HEAD, "The arithmetic checks out.")
+    req = rv("a", "CHANGES_REQUESTED", "2", HEAD, body)
+    req["_inline"] = list(inline)
+    return B.public_status(pr_with([ok, req], **kw))
+
+
+CI = " One blocker remains: no workflow runs the verifier."
+
+# Each sentence reports a problem in the mathematics, the verifier or the Lean files. Beside a CI
+# request, the public page must say "in review", never "final fixes".
+SUBSTANTIVE_SENTENCES = [
+    # proof gaps, including every phrasing raised in review
+    "One proof step is invalid.", "The argument does not prove the bound.",
+    "There is a hole in the proof at line 9.", "The stated bound is false for n = 3.",
+    "The proof is incomplete.", "One step in the fourth moment proof is not established.",
+    "The lemma does not hold for even n.", "The induction is circular.",
+    "The argument for Lemma 2 is flawed.", "Lemma 4 is untrue as stated.",
+    "There is a sign error in the third display.", "A case is missing from the case analysis.",
+    "The case n = 2 is not covered.", "The bound doesn't follow from Lemma 3.",
+    "The key estimate isn't proved.", "The reduction breaks down when p = 2.",
+    "The second claim is wrong.", "The proof has a gap in the argument for odd n.",
+    "The summation overcounts the diagonal terms.", "The counting argument contains a mistake.",
+    "Theorem 1 only holds for n up to 40, not in general.", "The proof is hand-wavy at the key step.",
+    "Lemma 3 needs a proof.", "There is an error in the proof of Lemma 5.",
+    # verifier defects
+    "vp_int returns 999 for zero.", "The check is vacuous.", "The verifier always passes.",
+    "The verifier passes trivially because the list is empty.", "verify.py checks nothing.",
+    "The script swallows exceptions with a bare except.", "The comparison checks its own output.",
+    "The test never fails.", "verify.py does not actually check the bound.",
+    "The check uses floating-point equality.", "The loop skips every input above 100.",
+    # reproducibility
+    "python3 verify.py exits immediately with FileNotFoundError.", "I could not reproduce the table.",
+    "The regenerated certificate differs from the committed one.", "The script crashes on the second input.",
+    "The recorded hashes do not match.", "The output is nondeterministic across runs.",
+    # Lean
+    "The Lean file uses an extra axiom.", "Main.lean still contains a sorry.",
+    "The file declares an axiom for the key lemma.", "The Lean file does not compile.",
+    "lake build fails on Basic.lean.", "The Lean statement is weaker than the paper's claim.",
+    "The theorem relies on native_decide.",
+]
+
+# A problem reported as still open, in words that also contain a fix word
+NOT_FIXED_SENTENCES = [
+    "The invalid step is not addressed.", "The sentinel bug is not fixed.",
+    "The invalid step isn't fixed yet.", "The sign error has not been addressed.",
+    "The gap in the proof remains unresolved.", "The invalid step needs to be fixed.",
+    "The 999 sentinel should be fixed before merge.", "The invalid step is only partly fixed.",
+    "The sentinel is fixed, but the invalid step is not.", "The earlier gap in the proof is still not addressed.",
+    "The sentinel is fixed and the sign error remains.",
+    "No sorry remains in Main.lean, but two still sit in Aux.lean.",
+    "There is no sorry in the main file except in Lemma 3.",
+    # a problem beside a confirmation
+    "A verifier returning 999 for zero, though the rest checks out.",
+    "The rest checks out, but vp_int returns 999 for zero.",
+    "The arithmetic checks out and the verifier always passes.",
+    "The bound matches the tables; the proof of Lemma 2 is flawed.",
+]
+
+# Polish only (with the CI request beside them), or no problem at all: these must not block
+POLISH_SENTENCES = [
+    "The arithmetic checks out.", "The earlier gap in the proof is fixed.",
+    "The invalid step flagged last round is now fixed.",
+    "The 999 sentinel is fixed and the verifier now raises on zero.",
+    "No sorry remains and the axiom audit prints only propext, Classical.choice and Quot.sound.",
+    "The proof uses axioms propext, Classical.choice and Quot.sound only.",
+    "The Lean build passes with no sorry and no axioms beyond the standard three.",
+    "I found no counterexample up to 10^6.", "There is no gap in the proof, but CI does not run the verifier.",
+    "CI does not run the verifier.", "The verifier is never run in CI.",
+    "No path-scoped job covers this folder.", "The README overstates the scope and needs rewording.",
+    "The licence for the bundled data is unclear and needs a maintainer call.",
+    "The verifier passes with 0 failures and regenerates the certificate byte for byte.",
+    "The values match the paper's Table 2.",
+]
+
+
+# Sentences from real reviews in this repository that report no problem. Each once read as one.
+NO_PROBLEM_SENTENCES = [
+    "The study itself is carefully written: integer/Fraction arithmetic throughout with no bare asserts, the "
+    "certificate regenerates byte for byte in the documented modes, and sha256sum -c SHA256SUMS passes on this head.",
+    "Lean read: 130 theorems, no sorry/admit/native_decide/axiom/unsafe, decide only on tiny literals, 4.36.0.",
+    "Add an axiom-audit script or a build job that fails on a non-empty axiom set, as the sibling studies do.",
+    "Should-fix: add a Reproduce section (note verify.py:482 hardcodes ProcessPoolExecutor(7)).",
+    "I recomputed the three counterexamples with big integers, matching the README table.",
+    'Label them "proof sketch, not machine-checked; verified numerically on N finite cases".',
+    "The paper still claims a formalization this PR does not ship, and it now contradicts itself.",
+]
+
+
+class Sentences(unittest.TestCase):
+    def test_split(self):
+        for text, n in (("The arithmetic checks out. vp_int returns 999 for zero.", 2),
+                        ("The bound holds mod p. Lean read: fine.", 2), ("See e.g. Lemma 2 for this.", 1),
+                        ("Eq. 4 holds.", 1), ("Due to J. Smith.", 1), ("It is 2.5 times larger.", 1)):
+            self.assertEqual(len(B._sentences(text)), n, text)
+
+
 class Classification(unittest.TestCase):
     """Substantive problems are found in any sentence, so a polish request beside them cannot make
-    the public page read "final fixes"."""
+    the public page read "final fixes"; polish requests on their own still can."""
 
-    CI = " One blocker remains: no workflow runs the verifier."
+    def test_substantive_sentences_block_final_fixes(self):
+        for st in SUBSTANTIVE_SENTENCES:
+            with self.subTest(st):
+                self.assertTrue(set(B.blocker_tags(st + CI)) - B.POLISH, B.blocker_tags(st + CI))
+                self.assertEqual(final_fixes_or_not("The arithmetic checks out. " + st + CI), "in review")
 
-    def test_proof_gap_phrasings(self):
-        for st in ("One proof step is invalid.", "The argument does not prove the bound.",
-                   "There is a hole in the proof at line 9.", "The stated bound is false for n = 3.",
-                   "The proof is incomplete.", "One step in the fourth moment proof is not established.",
-                   "The lemma does not hold for even n.", "The induction is circular."):
-            self.assertIn("proof gap", B.blocker_tags(st + self.CI), st)
+    def test_problems_not_fixed_block_final_fixes(self):
+        for st in NOT_FIXED_SENTENCES:
+            with self.subTest(st):
+                self.assertTrue(set(B.blocker_tags(st + CI)) - B.POLISH, B.blocker_tags(st + CI))
+                self.assertEqual(final_fixes_or_not(st + CI), "in review")
 
-    def test_verifier_defect_without_a_blocker_word(self):
-        self.assertIn("verifier code", B.blocker_tags("vp_int returns 999 for zero." + self.CI))
+    def test_polish_sentences_stay_polish(self):
+        for st in POLISH_SENTENCES:
+            with self.subTest(st):
+                tags = B.blocker_tags(st + CI)
+                self.assertTrue(tags and set(tags) <= B.POLISH, tags)
+                self.assertEqual(final_fixes_or_not(st + CI), "final fixes")
 
-    def test_unrunnable_verifier_without_a_blocker_word(self):
-        self.assertIn("reproducibility", B.blocker_tags("python3 verify.py exits immediately with FileNotFoundError." + self.CI))
+    def test_real_sentences_without_problems(self):
+        for st in NO_PROBLEM_SENTENCES:
+            with self.subTest(st):
+                self.assertEqual(B.open_problems(st), set())
 
     def test_ci_only_stays_polish(self):
         self.assertEqual(B.blocker_tags("The verifier passes with 0 failures and regenerates the certificate byte "
-                                        "for byte." + self.CI), ["CI"])
+                                        "for byte." + CI), ["CI"])
 
     def test_fixed_problem_is_not_counted(self):
-        self.assertEqual(B.blocker_tags("The earlier gap in the proof is fixed." + self.CI), ["CI"])
+        self.assertEqual(B.blocker_tags("The earlier gap in the proof is fixed." + CI), ["CI"])
+
+    def test_problem_in_an_inline_comment_blocks_final_fixes(self):
+        self.assertEqual(final_fixes_or_not("Two items, see inline." + CI), "final fixes")
+        self.assertEqual(final_fixes_or_not("Two items, see inline." + CI, ["This step is invalid."]), "in review")
+
+    def test_nit_does_not_block(self):
+        self.assertEqual(final_fixes_or_not("Nit: a typo in the second display." + CI), "final fixes")
 
     def test_end_to_end_proof_gap_beside_ci_reads_in_review(self):
-        s = status([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out. One proof step is invalid." + self.CI)])
-        m = {"draft": False, "kind": "math", "checks": {"math": True}, "review": s}
+        m = pr_with([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out. One proof step is invalid." + CI)])
         self.assertEqual(B.public_status(m), "in review")
 
     def test_end_to_end_ci_only_reads_final_fixes(self):
-        s = status([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out." + self.CI)])
-        m = {"draft": False, "kind": "math", "checks": {"math": True}, "review": s}
+        m = pr_with([rv("a", "CHANGES_REQUESTED", "1", HEAD, "The arithmetic checks out." + CI)])
         self.assertEqual(B.public_status(m), "final fixes")
 
 
-class PublicStatus(unittest.TestCase):
-    def pr(self, *tag_lists, math=True):
-        return {"draft": False, "kind": "math", "checks": {"math": math},
-                "review": {"reviewers": len(tag_lists), "state": "changes", "change_blockers": list(tag_lists)}}
+class PolishLabel(unittest.TestCase):
+    """The parser can keep "final fixes" off the public page but cannot put it there: that takes a
+    maintainer's held:polish label, applied after the latest change request."""
 
-    def test_polish_only_reads_final_fixes(self):
+    REQ = [rv("a", "CHANGES_REQUESTED", "5", HEAD, "The arithmetic checks out." + CI)]
+
+    def test_polish_only_without_the_label_reads_in_review_and_is_suggested(self):
+        m = pr_with(self.REQ, labels=())
+        self.assertEqual(B.public_status(m), "in review")
+        self.assertTrue(m["polish"]["suggest"])
+
+    def test_label_older_than_the_change_request_does_not_stand(self):
+        m = pr_with(self.REQ, labeled_at="4")
+        self.assertEqual(B.public_status(m), "in review")
+        self.assertFalse(m["polish"]["fresh"])
+
+    def test_label_with_unknown_date_does_not_stand(self):
+        self.assertEqual(B.public_status(pr_with(self.REQ, labeled_at="")), "in review")
+
+    def test_fresh_label_reads_final_fixes(self):
+        m = pr_with(self.REQ, labeled_at="6")
+        self.assertEqual(B.public_status(m), "final fixes")
+        self.assertFalse(m["polish"]["suggest"])
+
+    def test_label_cannot_outvote_a_reported_problem(self):
+        for st in SUBSTANTIVE_SENTENCES + NOT_FIXED_SENTENCES:
+            with self.subTest(st):
+                m = pr_with([rv("a", "CHANGES_REQUESTED", "5", HEAD, st + CI)])
+                self.assertEqual(B.public_status(m), "in review")
+
+    def test_problem_in_a_comment_review_also_vetoes(self):
+        m = pr_with(self.REQ + [rv("c", "COMMENTED", "6", HEAD, "The verifier always passes.")])
+        self.assertEqual(B.public_status(m), "in review")
+
+    def test_label_needs_the_math_box(self):
+        m = pr_with([rv("a", "CHANGES_REQUESTED", "5", HEAD, "Please reword the README." + CI)])
+        self.assertFalse(m["checks"]["math"])
+        self.assertEqual(B.public_status(m), "in review")
+
+
+class Boxes(unittest.TestCase):
+    """The public boxes: ticked by a confirmation, cleared by any standing review's open problem."""
+
+    def checks(self, *bodies):
+        return B.confirmed_checks([rv(f"r{i}", "COMMENTED", str(i), HEAD, b) for i, b in enumerate(bodies)])
+
+    def test_confirmation_ticks_math(self):
+        self.assertTrue(self.checks("The arithmetic checks out.")["math"])
+
+    def test_negated_confirmation_does_not_tick(self):
+        for body in ("The arithmetic is not correct.", "The arithmetic isn't correct.",
+                     "The values do not match the tables.", "The computed bound never matches the paper.",
+                     "The proof gap is not addressed."):
+            with self.subTest(body):
+                self.assertFalse(self.checks(body)["math"])
+
+    def test_problem_clears_the_box_another_review_ticked(self):
+        self.assertFalse(self.checks("The arithmetic checks out.", "One step of the proof is invalid.")["math"])
+        self.assertFalse(self.checks("The verifier passes with 0 failures.", "vp_int returns 999 for zero.")["repro"])
+
+    def test_lean_problem_clears_lean_and_does_not_tick_math(self):
+        c = self.checks("The Lean build passes with no sorry.", "The Lean file uses an extra axiom.")
+        self.assertFalse(c["lean"])
+        self.assertFalse(c["math"])
+
+    def test_fixed_problem_does_not_clear(self):
+        self.assertTrue(self.checks("The arithmetic checks out. The earlier invalid step is now fixed.")["math"])
+
+
+class PublicStatus(unittest.TestCase):
+    def pr(self, *tag_lists, math=True, problems=(), fresh=True):
+        return {"draft": False, "kind": "math", "checks": {"math": math}, "polish": {"fresh": fresh},
+                "review": {"reviewers": len(tag_lists), "state": "changes", "change_blockers": list(tag_lists),
+                           "problems": list(problems)}}
+
+    def test_fresh_label_and_no_problem_reads_final_fixes(self):
         self.assertEqual(B.public_status(self.pr(["CI"], ["wording & citations", "licence"])), "final fixes")
 
-    def test_substantive_or_unclassified_request_reads_in_review(self):
-        for tags in (["proof gap"], ["reproducibility"], ["verifier code"], ["Lean claims"], []):
-            self.assertEqual(B.public_status(self.pr(["CI"], tags)), "in review", tags)
+    def test_reported_problem_reads_in_review(self):
+        for kind in ("proof gap", "reproducibility", "verifier code", "Lean claims"):
+            self.assertEqual(B.public_status(self.pr(["CI"], problems=[kind])), "in review", kind)
+
+    def test_no_label_reads_in_review(self):
+        self.assertEqual(B.public_status(self.pr(["CI"], fresh=False)), "in review")
 
     def test_unticked_math_box_reads_in_review(self):
         self.assertEqual(B.public_status(self.pr(["CI"], math=False)), "in review")
+
+    def test_site_change_never_reads_final_fixes(self):
+        m = self.pr(["CI"])
+        m["kind"] = "site"
+        self.assertEqual(B.public_status(m), "in review")
 
     def test_approved_reads_approved(self):
         m = self.pr(["CI"])
