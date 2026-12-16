@@ -413,13 +413,22 @@
     renderAllTex($("#projects"));
 
     const prs = D.prs || [];
+    const reviewed = prs.filter((p) => p.review && p.review.reviewers).length;
     $("#bb-lede").innerHTML = prs.length
-      ? `${prs.length} open pull requests. Their folders already appear above with an <span class="review-tag">in review</span> tag; once a PR merges, the next build removes the tag. Changes to existing folders are marked <span class="pending-tag">Δ</span>.`
+      ? `${prs.length} open pull requests. Their folders already appear above with an <span class="review-tag">in review</span> tag; once a PR merges, the next build removes the tag. Changes to existing folders are marked <span class="pending-tag">Δ</span>.` +
+        (reviewed ? ` ${reviewed === prs.length ? "Every one" : `${reviewed} of them`} has a code review. Under each PR, two sentences quoted from its latest review: <span class="rv-ok">✓</span> what the reviewer checked and found sound, and <span class="rv-hold">◇</span> what still keeps it from merging.` : "")
       : `No open pull requests right now: everything on this page is merged.`;
+    const verdicts = (r) => [r.changes ? `${r.changes} ${r.changes === 1 ? "requests" : "request"} changes` : "", r.approved ? `${r.approved} approved` : "", r.commented ? `${r.commented} commented` : ""].filter(Boolean).join(" · ");
     $("#prs").innerHTML = prs.map((p) => {
-      const what = p.adds.map((a) => "+ " + a).concat(p.changes.map((c) => "Δ " + c));
+      const what = p.adds.map((a) => "+ " + a).concat(p.changes.map((c) => "Δ " + c), (p.other || []).map((o) => "+ " + o));
+      const r = p.review;
+      const rv = r && r.reviewers ? `<div class="rv">
+          ${r.checked ? `<p class="rv-ok"><span>✓</span>${esc(r.checked)}</p>` : ""}
+          ${r.held ? `<p class="rv-hold"><span>◇</span>${esc(r.held)}</p>` : ""}
+          <div class="rv-meta">${esc(verdicts(r))}${r.at_head ? "" : " · reviewed an earlier commit"} · <a href="${esc(r.url)}" target="_blank" rel="noopener">review ${esc(r.date)} ↗</a></div></div>`
+        : `<div class="rv"><div class="rv-meta">awaiting review</div></div>`;
       return `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="num">#${p.number}</span>${esc(p.title)}</a>${p.draft ? '<span class="draft">draft</span>' : ""}
-        ${what.length ? `<span class="adds">${what.map(esc).join(" · ")}</span>` : ""}</li>`;
+        ${what.length ? `<span class="adds">${what.map(esc).join(" · ")}</span>` : ""}${rv}</li>`;
     }).join("");
 
     const st = D.statements, os = $("#open-statements");

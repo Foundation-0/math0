@@ -10,6 +10,14 @@ re-checked on GitHub; this page is for fun.
 - `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`, every two hours (to
   pick up new or updated PRs), and on demand. A merged PR's work loses its tag at the next build,
   so the page never needs editing when PRs merge.
+- Each open PR on the Blackboard also shows its code-review status, read from the GitHub API at build
+  time: the reviewers' verdicts, whether the latest review saw the current head, and two sentences
+  quoted (not paraphrased) from that review: what the reviewer checked and found sound, and what still
+  keeps the PR from merging. A link opens the full review. PRs whose mathematics checks out but which
+  wait on CI, wording, licensing or a maintainer decision show that here.
+- `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
+  as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
+  listed on its Blackboard entry.
 
 New entries need no page changes when they land in one of those folders. Unproved statements
 (`statements_only/`, each ending in `:= sorry`) are shown as open targets and never counted as theorems.

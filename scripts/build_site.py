@@ -2,8 +2,8 @@
 """Build site/data.json for the GitHub Pages showcase.
 
 Reads catalog.json, packages/, certs/, studies/, projects/, dec12_engines/ and
-statements_only/, plus the folders that open pull requests add (tagged "in review"),
-and writes a single JSON file the static page in site/ renders from.
+statements_only/, plus the folders that open pull requests add (tagged "in review") and each
+open PR's code-review status, and writes a single JSON file the static page in site/ renders from.
 
 Usage (from the repository root):
 
@@ -240,7 +240,9 @@ def count_jsonl(d: Path) -> int:
 # push to main rebuilds the page from the merged tree and the tag simply disappears, so the page
 # never needs a manual update. Folders are keyed by these top-level directories (and depth).
 
-FOLDER_DEPTH = {"studies": 1, "packages": 1, "dec12_engines": 1, "projects": 1, "certs": 2, "statements_only": 0}
+FOLDER_DEPTH = {"studies": 1, "packages": 1, "dec12_engines": 1, "projects": 1, "certs": 2, "statements_only": 0, "results": 1}
+# paths that say nothing about the mathematics a PR carries; left out of its "other files" list
+NOISE_PREFIXES = (".github/", "catalog.json", "CONTENTS.md", "RESULTS.md", "AREAS.md", "README.md", ".gitignore")
 API = "https://api.github.com"
 OWNER_REPO = "Foundation-0/math0"
 
@@ -266,6 +268,123 @@ def _api(url: str, raw: bool = False):
     with urllib.request.urlopen(req, timeout=30) as r:
         body = r.read()
     return body if raw else json.loads(body)
+
+
+# --------------------------------------------------------------------------- reviews
+#
+# Every open PR carries code reviews that say why it is not merged yet. The page shows, for each PR,
+# the reviewers' verdicts plus two sentences lifted from the most recent review: what the reviewer
+# checked and found sound, and what still holds the PR back. Nothing is paraphrased; the sentences
+# are the reviewer's own, and the card links to the full review.
+
+REVIEW_HEADER = re.compile(
+    r"^(?:first review|re-?review|review of my own pr|checked (?:at )?head|verdict|inline comments)\b", re.I)
+STRONG_HOLD = re.compile(
+    r"\b(?:block(?:s|er|ers|ing)?|remain(?:s|ing)?|still|one item|two items|needs? a maintainer|"
+    r"before merge|holds? (?:the|this) (?:pr|merge))\b", re.I)
+WEAK_HOLD = re.compile(
+    r"\b(?:needs?|missing|no ci|no workflow|does not|do not|cannot|fails?|never defined|overstat\w*|"
+    r"contradicts?|redistribution|absent)\b", re.I)
+RESOLVED = re.compile(
+    r"\b(?:fixed|addressed|resolved|in good shape|checks? out|in place|is done|are done)\b", re.I)
+CONFIRMS = re.compile(
+    r"\b(?:pass(?:es|ed)?|checks? out|reproduc\w*|regenerat\w*|match(?:es|ed)?|green|verif(?:y|ies|ied)|"
+    r"correct|clean|byte for byte|byte-identical|bit-identical|re-?deriv\w*|confirm\w*|sound|honest|ready|"
+    r"recomput\w*|fixed|addressed|in place|good shape|is done|zero failures)\b", re.I)
+NOT_A_FINDING = re.compile(r"^(?:please|github rejects|treat this|with |once |if )|\b(?:would|should|could)\b", re.I)
+SAYS_CHANGES = re.compile(r"verdict:?\s*\**\s*(?:request(?:ed)? changes|changes requested)", re.I)
+
+
+def _sentences(body: str) -> list[str]:
+    lines = [ln for ln in body.splitlines() if not ln.lstrip().startswith(">")]  # drop quoted footers
+    txt = clean("\n".join(lines))
+    txt = re.sub(r"\s+", " ", txt)
+    # split after . ! ? when followed by a capital, digit or quote; keep decimals and "e.g." intact
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(])", txt)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def summarize_review(body: str) -> tuple[str, str]:
+    """(what checks out, what holds the PR) as the reviewer's own sentences."""
+    sents = []
+    for st in _sentences(body):
+        st2 = re.sub(r"^.*?—\s*\**changes requested\**\.?\s*", "", st, flags=re.I) if "—" in st else st
+        if not st2 or REVIEW_HEADER.match(st2) or re.fullmatch(r"[\w\s`—-]*changes requested\.?", st2, re.I):
+            continue
+        sents.append(st2)
+    checked, held = "", ""
+
+    def is_hold(st: str, strong: bool) -> bool:
+        if (STRONG_HOLD if strong else WEAK_HOLD).search(st) is None:
+            return False
+        # "the earlier blocker is fixed" reports progress, not a hold, unless it says something is still open
+        return not RESOLVED.search(st) or re.search(r"\b(?:still|remain\w*)\b", st, re.I) is not None
+
+    hold_i = next((i for i, st in enumerate(sents) if is_hold(st, True)), None)
+    if hold_i is None:
+        hold_i = next((i for i, st in enumerate(sents) if is_hold(st, False)), None)
+    good = [st for i, st in enumerate(sents)
+            if i != hold_i and not NOT_A_FINDING.search(st) and CONFIRMS.search(st)
+            and not re.search(r"\b(?:did not|does not|not finish|no automated)\b", st, re.I)
+            and (RESOLVED.search(st) or not (STRONG_HOLD.search(st) or WEAK_HOLD.search(st)))]
+    if good:
+        checked = good[0]
+        if len(checked) < 70 and len(good) > 1:
+            checked += " " + good[1]
+    if hold_i is not None:
+        held = sents[hold_i]
+        if len(held) < 80 and hold_i + 1 < len(sents):  # "One blocker remains." -> add what it is
+            held += " " + sents[hold_i + 1]
+    return truncate(checked, 260), truncate(held, 300)
+
+
+def review_status(reviews: list[dict], head_sha: str, pr_url: str) -> dict:
+    """Latest review per reviewer (bots and dismissed reviews left out) -> verdict counts and summary."""
+    latest: dict[str, dict] = {}
+    for r in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
+        user = (r.get("user") or {})
+        if user.get("type") == "Bot" or user.get("login", "").endswith("[bot]"):
+            continue
+        if r.get("state") == "PENDING":
+            continue
+        if r.get("state") == "COMMENTED" and not (r.get("body") or "").strip():
+            continue  # bare inline-comment wrappers say nothing about the verdict
+        latest[user.get("login", "?")] = r
+    live = [r for r in latest.values() if r.get("state") != "DISMISSED"]
+
+    def verdict(r):
+        st = r.get("state")
+        if st == "COMMENTED" and SAYS_CHANGES.search(r.get("body") or ""):
+            return "CHANGES_REQUESTED"
+        return st
+
+    counts = {"approved": 0, "changes": 0, "commented": 0}
+    for r in live:
+        v = verdict(r)
+        counts["approved" if v == "APPROVED" else "changes" if v == "CHANGES_REQUESTED" else "commented"] += 1
+    if not live:
+        return {"state": "none", "reviewers": 0, **counts, "checked": "", "held": "", "at_head": False,
+                "date": "", "url": pr_url}
+    # summarise the most recent substantive review, preferring one that looked at the current head
+    pick = max(live, key=lambda r: (r.get("commit_id") == head_sha, verdict(r) == "CHANGES_REQUESTED",
+                                    r.get("submitted_at") or ""))
+    checked, held = summarize_review(pick.get("body") or "")
+    if not checked:  # the picked review only lists problems: take what another reviewer confirmed
+        for r in sorted(live, key=lambda r: r.get("submitted_at") or "", reverse=True):
+            checked = summarize_review(r.get("body") or "")[0]
+            if checked:
+                break
+    state = "changes" if counts["changes"] else "approved" if counts["approved"] else "commented"
+    return {
+        "state": state,
+        "reviewers": len(live),
+        **counts,
+        "checked": checked,
+        "held": held if state == "changes" else "",
+        "at_head": pick.get("commit_id") == head_sha,
+        "date": (pick.get("submitted_at") or "")[:10],
+        "url": pick.get("html_url") or pr_url,
+    }
 
 
 class PROverlay:
@@ -309,8 +428,20 @@ class PROverlay:
                 "sha": head.get("sha", ""),
                 "adds": [],
                 "changes": [],
+                "other": [],
             }
+            try:
+                reviews = []
+                for page in range(1, 6):
+                    batch = _api(f"{API}/repos/{OWNER_REPO}/pulls/{n}/reviews?per_page=100&page={page}")
+                    reviews += batch
+                    if len(batch) < 100:
+                        break
+                meta["review"] = review_status(reviews, meta["sha"], meta["url"])
+            except Exception as e:  # reviews are a nicety; the page still builds without them
+                print(f"  warning: reviews for #{n}: {e}", file=sys.stderr)
             keys = sorted({k for k in map(folder_key, files) if k})
+            meta["other"] = sorted({f for f in files if not folder_key(f) and not f.startswith(NOISE_PREFIXES)})[:6]
             for k in keys:
                 if (ROOT / k).exists():
                     meta["changes"].append(k)
@@ -351,7 +482,8 @@ class PROverlay:
                 yield k, self.stage / f"pr-{metas[0]['number']}" / k, metas
 
     def tag(self, metas: list[dict]) -> list[dict]:
-        return [{"number": m["number"], "url": m["url"], "draft": m["draft"]} for m in metas]
+        return [{"number": m["number"], "url": m["url"], "draft": m["draft"],
+                 "state": (m.get("review") or {}).get("state", "none")} for m in metas]
 
     def url(self, key: str, metas: list[dict]) -> str:
         m = metas[0]
@@ -523,6 +655,20 @@ def build_projects(ov: PROverlay):
             e = project_entry(staged, kind, ov.url(key, metas))
             e["pr"] = ov.tag(metas)
             out.append(e)
+    # results/ folders that an open PR adds without a catalogue entry (a catalogue entry makes it a
+    # result card instead; see build_results_with_overlay)
+    catalogued = {r["slug"] for r in json.loads(read(ROOT / "catalog.json"))["results"]}
+    for meta in ov.catalog_prs:
+        try:
+            catalogued |= {r["slug"] for r in json.loads(read(ov.stage / f"pr-{meta['number']}" / "catalog.json")).get("results", [])}
+        except ValueError:
+            pass
+    for key, staged, metas in ov.added("results"):
+        if key.split("/")[1] in catalogued:
+            continue
+        e = project_entry(staged, "result", ov.url(key, metas))
+        e["pr"] = ov.tag(metas)
+        out.append(e)
     if (ROOT / "data" / "codetables").is_dir():
         out.append(
             {
@@ -682,8 +828,11 @@ def main() -> int:
         "projects": sum("pr" in p for p in projects),
         "cert_families": sum("pr" in f for f in fams),
         "statements": len(statements["names"]) if statements and statements["pr"] else 0,
+        "reviewed": sum(bool(m.get("review") and m["review"]["reviewers"]) for m in ov.prs),
+        "changes_requested": sum((m.get("review") or {}).get("state") == "changes" for m in ov.prs),
     }
-    prs = [{k: m[k] for k in ("number", "title", "url", "draft", "updated", "adds", "changes")} for m in ov.prs]
+    prs = [{**{k: m[k] for k in ("number", "title", "url", "draft", "updated", "adds", "changes", "other")},
+            "review": m.get("review")} for m in ov.prs]
     data = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "commit": git_info(),
