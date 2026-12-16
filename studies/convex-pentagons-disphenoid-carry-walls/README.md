@@ -4,7 +4,7 @@ Five unit charges at $(3,0),(2,\pm4),(-2,\pm2)$ have **at least three strict loc
 
 I wanted to understand what had to move as the exponent went to zero. It turns out we can leave every charge equal to one. Moving the five vertices lets us prescribe a quartic. Compose it with conjugation and three attracting fixed points give the three wells.
 
-The [simplex calculation](#when-a-simplex-loses-its-minimum) asks what happens when symmetry prevents that motion. The [carry calculation](#where-the-carry-sum-vanishes) and [trifference bound](#puncturing-a-trifferent-code) are independent results.
+The [simplex calculation](#when-a-simplex-loses-its-minimum) asks what happens when symmetry prevents that motion. The [carry calculation](#where-the-carry-sum-vanishes) and [trifference bound](#distance-rows-for-all-convex-costs) are independent results.
 
 ## Integer examples
 
@@ -198,40 +198,51 @@ Write $a=v_p(d_0), b=v_p(d_1)$. The first edge joins $(0,a)$ to $(1,b)$ and ever
 
 For the separate choice $m=1$ the first digit weights each carry by its magnitude. Direct integer summation gives $\Delta/557^2\equiv239\pmod{557}$ at $(s,p)=(7,557)$ and $\Delta/1031^2\equiv238\pmod{1031}$ at $(6,1031)$. Each order is exactly two. These are local first differences.
 
-## Puncturing a trifferent code
+## Distance rows for all convex costs
 
-In a trifferent ternary code any three different words show all three letters somewhere. Fix a word $x$, let $M$ be the size and put $R_x=\sum_{y\ne x}3^{-d(x,y)}$ for Hamming distance $d$. The full ternary line attains $2/3$, giving the coefficient $10/3$ in [the pair-distance study](https://github.com/Foundation-0/math0/pull/139). How much of that row can survive a fourth word?
+The [addendum to #139](https://github.com/Foundation-0/math0/blob/91e66aebea6777118f3eb7cd59bfc5ba104e4258/studies/cerny-connected-swap-and-trifference-lp/DEPTH_TWO.md) proves the sharp scalar recurrence by puncturing. It also gets a stronger fourth moment at $t=1/2$ by keeping the sizes of the projection components. I wanted to see how much of the recurrence the box inequality alone remembers. It determines a simultaneous extremiser for **every increasing convex cost** on the individual survival probabilities.
 
-Independently forbid a random letter different from $x_i$ at each coordinate. At most one other word avoids all forbidden letters. Thus $\sum_{y\ne x}2^{-d(x,y)}\le1$. Two neighbours of $x$ at distance one must use the same position, or the three words have no rainbow. They then fill a ternary line, and no fourth word can complete a rainbow with every pair on it.
-
-For $M\ge4$ there is consequently at most one such neighbour. At distances at least two use $3^{-d}\le(4/9)2^{-d}$. With no neighbour the row is at most $4/9$. With one it is at most $1/3+(4/9)/2=5/9$, giving the coefficient $2(1+5/9)=28/9$.
-
-Now let that neighbour be $y$, differing at $i$. Every other word must take the third letter there. Delete $y$ and puncture $i$. The remaining words stay distinct because a collision with $x$ would complete the excluded line, and all others agreed at $i$. No surviving triple could have used $i$ for its rainbow. Every remaining distance from $x$ drops by one. Thus $R_x=(1+R'_{x'})/3$, whence for $M\ge3$
+A ternary code of size $M\ge3$ is trifferent if every triple of distinct words shows all three letters somewhere. Fix $x$, arrange the $m=M-1$ remaining distances $d_i$ in increasing order and write $b_i=2^{-d_i}$. The sharp bounds on the ordered partial sums are
 
 $$
-R_x\le\frac12+\frac{1}{6\cdot3^{M-3}}.
+\sum_{i=1}^k b_i\le 1-2^{-k}\quad(1\le k<m),\qquad \sum_{i=1}^m b_i\le1.
 $$
 
-Equality is attainable for each size. Starting from the full line, prefix $x$ by 0, make a copy prefixed by 1 and prefix every other word by 2. Triples containing both copies split in the prefix and the rest inherit a rainbow.
+Independently forbid a uniformly random letter different from $x_j$ at each coordinate. At most one other word survives, giving the last inequality. Every proper prefix therefore sums to strictly less than one. Add its equal powers of two in pairs until the remaining powers are distinct. There are at most $k$ of them and the largest is at most $1/2$. This proves the prefix bound.
+
+One code attains every bound simultaneously. Its ordered distances are $1,2,\ldots,m-2,m-1,m-1$, with the initial list empty for $m=2$. Start with the full ternary line. Prefix $x$ by 0, its copy by 1 and every other word by 2. A triple containing both copies splits at the prefix. Every other triple inherits a rainbow. Each step inserts distance one and increases the old distances by one.
+
+Call the extremal vector of probabilities $b^*$. For any $c\ge0$ the sum of $(b_i-c)_+$ is the maximum of the prefix sums minus $kc$, including $k=0$. Thus it is bounded by its value at $b^*$. Interpolate any increasing convex function on the union of the two finite sets of entries. The interpolant is a constant plus a nonnegative linear term and a nonnegative combination of these hinges. This proves the cost comparison, also called weak majorisation.
+
+### The scalar recurrence and its limit
+
+Choose $0<\rho\le1/2$ and cost $b^{\log_2(1/\rho)}$. The sharp row bound over all lengths satisfies
+
+$$
+R_x=\sum_{y\ne x}\rho^{d(x,y)}\le r_M,\qquad
+r_3=2\rho,\qquad r_M=\rho(1+r_{M-1}).
+$$
+
+At $\rho=1/3$ this gives $r_4=5/9$ and $r_M=1/2+1/(6\cdot3^{M-3})$. Hence $2(1+r_4)=28/9$ and the leading coefficient tends to 3. The entire recurrence follows from the dyadic values and the total mass even if the code itself is unavailable.
 
 ### Where the coefficient enters
 
-Use the [projection argument for trifference](https://github.com/1337isnot1337/solved-conjectures/blob/7ab4f7d8784064866316540d42d7ca482fd7b85b/results/trifference/MOMENT.md) at $t=1/2$. Embed letters as the nonzero elements of $\mathbb F_2^2$. For complex weights let $S(v)=\sum a_x\chi_v(x)$ with the product characters, $A=\sum |a_x|^2>0$ and $|v|$ the number of nonzero blocks. Then
+Use the [projection argument for trifference](https://github.com/1337isnot1337/solved-conjectures/blob/7ab4f7d8784064866316540d42d7ca482fd7b85b/results/trifference/MOMENT.md). Embed letters as the nonzero elements of $\mathbb F_2^2$. For complex weights let $S(v)=\sum a_x\chi_v(x)$ with the product characters, $A=\sum |a_x|^2>0$ and $|v|$ the number of nonzero blocks. For fixed $1/3\le t<1$ take $\rho=(1-t)/(1+t)$. Then
 
 $$
-\frac{\sum_v2^{-|v|}|S(v)|^4}{3^n A^2}
-\le \left(\sqrt{2(1+\max_x R_x)}+(5/6)^{n/2}\right)^2.
+\frac{\sum_v t^{|v|}|S(v)|^4}{(2+2t)^n A^2}
+\le \left(\sqrt{2(1+\max_x R_x)}+\left(\frac{1+3t}{2+2t}\right)^{n/2}\right)^2.
 $$
 
-For completeness, retain each coordinate independently with probability $1/2$, writing $I$ for the retained set and $k=n-|I|$. For each projected sum $v$ join distinct $x,y$ with $x_I+y_I=v$. In a nonzero block of $v$ all incident words use just two letters. In a zero block the endpoints agree. So an edge and any third incident word must have their rainbow among the omitted coordinates.
+Retain coordinates independently with probability $t$, writing $I$ for the retained set and $k=n-|I|$. For each projected sum $v$ join distinct $x,y$ with $x_I+y_I=v$. In a nonzero block of $v$ all incident words use just two letters. In a zero block the endpoints agree. So an edge and any third incident word must have their rainbow among the omitted coordinates.
 
 On each omitted coordinate choose a letter avoiding the endpoints. Exactly the two endpoints among the incident vertices avoid the chosen string coordinatewise. Thus the edge columns occur in a row selection, possibly with repetitions, of the $k$-fold tensor power of the ternary inequality matrix. Over $\mathbb F_2$ its rank is at most $2^k$. Forest edges are independent by leaf elimination, and a spanning forest has at least half as many edges as incident vertices. There are at most $2^{k+1}$ such vertices.
 
 Let $B_v$ sum $a_xa_y$ over ordered distinct pairs of projected sum $v$ and $X$ sum $|a_xa_y|$ over ordered distinct pairs with equal projection. For fixed $x$, the squared neighbour sums over $v$ total at most $\sum_u(\sum_{y_I=u}|a_y|)^2=A+X$. Cauchy over incident vertices gives $\sum_v |B_v|^2\le2^{k+1}A(A+X)$.
 
-Parseval on the projection gives the fourth moment by multiplying the squared convolution norm by $4^{|I|}$. Averaging retains each frequency with probability $2^{-|v|}$. The weight $4^{|I|}2^k$ has mean $3^n$ and under the reweighted measure a pair collides with probability $3^{-d}$. Applying $2|a_xa_y|\le |a_x|^2+|a_y|^2$ bounds the reweighted mean of $X$ by $A\max R_x$. The diagonal term $\sum a_x^2$ has magnitude at most $A$ and $\mathbb E4^{|I|}=(5/2)^n$. The triangle inequality in the combined squared norm gives the display.
+Parseval on the projection gives the fourth moment by multiplying the squared convolution norm by $4^{|I|}$. Averaging retains each frequency with probability $t^{|v|}$. The weight $4^{|I|}2^k$ has mean $(2+2t)^n$ and under the reweighted measure a pair collides with probability $\rho^d$. Applying $2|a_xa_y|\le |a_x|^2+|a_y|^2$ bounds the reweighted mean of $X$ by $A\max R_x$. The diagonal term $\sum a_x^2$ has magnitude at most $A$ and $\mathbb E4^{|I|}=(1+3t)^n$. The triangle inequality in the combined squared norm gives the display.
 
-When $M\ge n\ge3$ the recursive bound makes the right side at most $3+o(1)$. For $M<n$ use $|S|^4\le M^2A^2$, giving at most $n^2(5/6)^n$. Thus the asymptotic bound is uniform in codes and weights. The one-coordinate line with unit weights gives $55/18$, so 3 cannot bound every length. Sharpness of the asymptotic coefficient and the exponential growth rate of trifferent codes remain separate questions.
+When $M\ge n\ge3$ the recurrence tends uniformly to $\rho/(1-\rho)$. When $M<n$ use $|S|^4\le M^2A^2$, giving at most $n^2((1+3t)/(2+2t))^n$. Thus the asymptotic bound is $(1+t)/t+o(1)$, uniformly in codes and weights for fixed $t$. At $t=1/2$ this is the scalar estimate $3+o(1)$. The component argument in #139 goes further to $5/2+o(1)$ and proves the sharp all-length constant $55/18$. The exponential normalisation stays the same.
 
 ## Reproduce
 
@@ -244,4 +255,4 @@ python3 -I -B -W error verify_study.py
 sha256sum -c SHA256SUMS
 ~~~
 
-The [verifier](verify_study.py) regenerates [the certificate](CERT.json). It checks the interval inclusions, limiting quartic, polynomial identities, carry and valuation tables, and all 4,879 nonempty trifferent codes through length three. Clearing denominators leaves degrees at most two in the chord parameter $r$, at most two in each of $H,t$ for the pyramid, and at most four in $s$ for the null-direction tests. The grids in the verifier exceed these degrees. The limiting, symmetry and projection arguments are given above.
+The [verifier](verify_study.py) regenerates [the certificate](CERT.json). It checks the interval inclusions, limiting quartic, polynomial identities, carry and valuation tables, all admissible dyadic rows of two through eight entries with distances one through eight, and extremal codes of sizes three through twenty. Clearing denominators leaves degrees at most two in the chord parameter $r$, at most two in each of $H,t$ for the pyramid, and at most four in $s$ for the null-direction tests. The grids in the verifier exceed these degrees. The limiting, symmetry and projection arguments are given above.

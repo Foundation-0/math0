@@ -380,60 +380,62 @@ def carries():
     return {"rows": rows, "local": lifts}
 
 
-def trifference():
-    # A third word must be in the precomputed completion set for each pair.
-    census = []
-    for n in range(1, 4):
-        words = list(product(range(3), repeat=n))
-        completion = {}
-        distance = {}
-        for x, y in combinations(words, 2):
-            completion[x, y] = {z for z in words if any(len(set(v)) == 3 for v in zip(x, y, z))}
-            distance[x, y] = distance[y, x] = sum(i != j for i, j in zip(x, y))
-        count = 0
-        maxima = {}
-        stack = [((), set(words))]
-        while stack:
-            code, pool = stack.pop()
-            for z in sorted(pool):
-                possible = {u for u in pool if u > z}
-                for x in code:
-                    possible &= completion[x, z]
-                stack.append((code + (z,), possible))
-            size = len(code)
-            if not size:
+def distance_profiles():
+    from itertools import combinations_with_replacement
+
+    # Exhaust dyadic rows, including rows with no code supplied.
+    profiles = {}
+    for m in range(2, 9):
+        extremal = list(range(1, m - 1)) + [m - 1, m - 1]
+        limits = [256 - (256 >> k) for k in range(1, m)] + [256]
+        count = tight = 0
+        for ds in combinations_with_replacement(range(1, 9), m):
+            masses = [256 >> d for d in ds]
+            if sum(masses) > 256:
                 continue
             count += 1
-            for x in code:
-                ds = [distance[x, y] for y in code if x != y]
-                row = sum(Q(1, 3**d) for d in ds)
-                maxima[size] = max(row, maxima.get(size, 0))
-                require(sum(Q(1, 2**d) for d in ds) <= 1, "box packing")
-                if size >= 3:
-                    require(row <= Q(1, 2) + Q(1, 6 * 3 ** (size - 3)), "puncturing")
-                if size >= 4:
-                    require(ds.count(1) <= 1 and row <= Q(5, 9), "single step")
-                    if 1 in ds:
-                        y = next(y for y in code if y != x and distance[x, y] == 1)
-                        i = next(i for i in range(n) if x[i] != y[i])
-                        short = {z[:i] + z[i + 1 :] for z in code if z != y}
-                        require(
-                            len(short) == size - 1
-                            and all(
-                                any(len(set(t)) == 3 for t in zip(*triple))
-                                for triple in combinations(short, 3)
-                            ),
-                            "punctured code",
-                        )
-        census.append({"n": n, "count": count, "maxima": maxima})
-    require([v["count"] for v in census] == [7, 102, 4770], "census")
-    require(
-        [Q(5, 9) - k * Q(1, 3) - Q(4, 9) * (1 - Q(k, 2)) for k in (0, 1)] == [Q(1, 9), 0],
-        "majorant slacks",
-    )
-    require(2 * (1 + Q(5, 9)) == Q(28, 9) and (1 + Q(1, 2)) / 3 == Q(1, 2), "coefficients")
-    require(Q(81 * 2 + 3, 2 * 27) == Q(55, 18), "line")
-    return {"census": census, "one_step": Q(28, 9), "limiting_upper": 3}
+            sums = [sum(masses[:k]) for k in range(1, m + 1)]
+            require(all(x <= y for x, y in zip(sums, limits)), "dyadic prefix")
+            if sums == limits:
+                require(list(ds) == extremal, "saturating distances")
+                tight += 1
+        require(tight == 1, "attained envelope")
+        profiles[m] = {"checked": count, "prefix_units_of_1_over_256": limits}
+
+    code = ["0", "1", "2"]
+    t_values = (Q(1, 3), Q(1, 2), Q(2, 3), Q(3, 4), Q(9, 10))
+    previous = {}
+    for size in range(3, 21):
+        require(
+            len(code) == size
+            and all(
+                any(len(set(col)) == 3 for col in zip(*triple)) for triple in combinations(code, 3)
+            ),
+            "extremal code",
+        )
+        ds = sorted(sum(a != b for a, b in zip(code[0], y)) for y in code[1:])
+        require(ds == list(range(1, size - 2)) + [size - 2] * 2, "distance profile")
+        for t in t_values:
+            rho = (1 - t) / (1 + t)
+            row = sum(rho**d for d in ds)
+            fixed = rho / (1 - rho)
+            require(row == fixed + (2 * rho - fixed) * rho ** (size - 3), "cost")
+            if size > 3:
+                require(row == rho * (1 + previous[t]), "recurrence")
+            require(2 * (1 + fixed) == (1 + t) / t, "limiting coefficient")
+            if t == Q(1, 2):
+                require(row == Q(1, 2) + Q(1, 6 * 3 ** (size - 3)), "scalar specialisation")
+                if size == 4:
+                    require(2 * (1 + row) == Q(28, 9), "first step")
+            previous[t] = row
+        code = ["0" + code[0], "1" + code[0]] + ["2" + x for x in code[1:]]
+    return {
+        "profiles_by_row_length": profiles,
+        "extremal_sizes": [3, 20],
+        "tested_t": t_values,
+        "coefficient_M4_at_half": Q(28, 9),
+        "scalar_limit_at_half": 3,
+    }
 
 
 def geometry():
@@ -523,7 +525,7 @@ def study():
         "equal_charge_limit": small_exponents(),
         "simplex": geometry(),
         "carries": carries(),
-        "trifference": trifference(),
+        "distance_profiles": distance_profiles(),
     }
 
 
