@@ -13,6 +13,9 @@ named. Every mechanism attributed to the abc proof was read in its source.
 
 ## What was checked
 
+Each count is the number of files that `grep -rlE '<pattern>' lean/ | wc -l`
+reports on `main` at `acdce3e`.
+
 - `WittVector`: no occurrence in `lean/`. The abc proof's p-typical derivative
   calculus has no counterpart here yet.
 - `binEntropy`, `negMulLog`: no occurrence in `lean/`. The abc proof's entropy
@@ -22,8 +25,11 @@ named. Every mechanism attributed to the abc proof was read in its source.
   of infinite sums over exponent monoids.
 - `primeCount`: three files. The abc proof's prime-counting lower bound
   (`PrimeWindow.lean`) is not present.
-- `padic`, `ℚ_[`: no occurrence in `lean/`.
-- `vonMangoldt`/`factorization`: 21 files, with `Frontier/OEIS/A129455.lean`
+- `ℚ_[`: no occurrence in `lean/`, so the p-adic field itself is not used.
+  `padic` matches 12 files, all through `padicNorm` and `padicValNat` (for
+  example `Books/Bugeaud08_problem_10_8_variants_quadratic.lean`).
+- `vonMangoldt`/`factorization`: 15 files (3 for `vonMangoldt`, 13 for
+  `factorization`), with `Frontier/OEIS/A129455.lean`
   (von Mangoldt decomposition of gcd products) the closest use.
 - `decide +kernel`: 145 files, the standard tool here for finite facts.
 

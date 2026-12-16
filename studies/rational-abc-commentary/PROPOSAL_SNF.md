@@ -43,17 +43,21 @@ Let `Λ = ℤ^d` and `M ∈ Λ^(d×d)` nonzero, with Smith normal form
 
 In the abc setting `det M` is the nonzero product the proof needs to keep
 away from `q`, and clause 3 says exactly which primes make a cut collapse.
-For `Λ = ℤ/N` with `N` squarefree, `(s_1, s_2) = (N, 1)` for a `1 × 1`
-matrix, so a modular collapse happens exactly when `q ∣ N`, matching the
-squarefree behaviour used in A083020.
+For `d = 1` and `M = (N)` the single invariant factor is `s_1 = |N|`, so
+the rank mod `q` drops to 0 exactly when `q ∣ N`. For squarefree `N` this is
+the behaviour used in A083020.
 
 ## Numerical probe (not a proof)
 
-A short exact-rational Python script computed the SNF invariant factors as
-gcds of `k × k` minors and the rank mod `q` by Gaussian elimination over
-`𝔽_q`. On the tested 2×2 and 3×3 matrices, for `q = 2, 3, 5, 7`, the rank
-mod `q` always equalled `#{i : q ∤ s_i}` (0 mismatches), and `∏ s_i = |det|`
-held in every case. This is evidence only. It is not part of the repository
+[`snf_probe.py`](snf_probe.py) (pure stdlib, exact integers) computes the
+SNF invariant factors as quotients of gcds of `k × k` minors and the rank
+mod `q` by Gaussian elimination over `𝔽_q`. It covers all 2400 nonzero 2×2
+matrices with entries in `[−3, 3]` and 2000 seeded random 3×3 matrices with
+entries in `[−6, 6]`. For `q = 2, 3, 5, 7` the rank mod `q` always equals
+`#{i : q ∤ s_i}`, and `∏ s_i = |det|` holds whenever `det ≠ 0`. Run
+`python3 snf_probe.py`; it prints `matrices=4400 primes=4 mismatches=0`.
+PR #154 studies the Smith factors of binary certificates and is the closest
+related work in this repository. This is evidence only. It is not part of the repository
 audit and must not be cited as a checked result.
 
 ## Why it matters to abc (informal)

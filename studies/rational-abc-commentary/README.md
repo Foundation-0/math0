@@ -12,7 +12,11 @@ as presented in the reading edition
 - **Status:** reading only. No Lean is compiled or replayed here, and no
   statement in the upstream repository is changed. It is written to be
   shared back upstream as a draft pull request.
-- **Files:** [`COMMENTARY.md`](COMMENTARY.md).
+- **Files:** [`COMMENTARY.md`](COMMENTARY.md), the reading itself;
+  [`CONVERGENCES.md`](CONVERGENCES.md), a draft list of what math0 could
+  borrow from the proof; [`PROPOSAL_SNF.md`](PROPOSAL_SNF.md), a draft
+  theorem candidate; and [`snf_probe.py`](snf_probe.py), the numerical
+  probe that proposal quotes. The last three are proposals, not readings.
 
 ## Summary
 
