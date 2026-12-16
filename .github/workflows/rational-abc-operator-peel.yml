@@ -1,0 +1,39 @@
+name: Rational abc height and binary certificates
+
+on:
+  pull_request:
+    paths:
+      - 'studies/rational_abc_operator_peel/**'
+      - '.github/workflows/rational-abc-operator-peel.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/rational_abc_operator_peel/**'
+      - '.github/workflows/rational-abc-operator-peel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify hashes and compare three independent runs
+        working-directory: studies/rational_abc_operator_peel
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify.py | cmp - CERT.json
+          python3 -I -O -B verify.py | cmp - CERT.json
+          python3 -I -B -W error verify.py | cmp - CERT.json
+          sha256sum -c SHA256SUMS
