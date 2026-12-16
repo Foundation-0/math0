@@ -11,6 +11,7 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "scripts/test_build_site_reviews.py"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "23 */2 * * *"
@@ -39,6 +40,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Test how reviews are read
+        run: python scripts/test_build_site_reviews.py
 
       - name: Build site/data.json
         env:
