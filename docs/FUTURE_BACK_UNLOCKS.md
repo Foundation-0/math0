@@ -2,16 +2,18 @@
 
 The same Fibonacci defect which rules out real-rootedness leaves a positive leading coefficient in the ordinary log-concavity inequality. How much of the latter survives down to the constant term?
 
+Labels: **proved** means an argument in this note, **finite** an exact computation backed by a shipped script or certificate, **open** a strategy or question rather than a result.
+
 ## Cassini versus Pascal
 
-For [ERZ26], Conjecture 4.6, write $B_n(t)=\sum_k b_{n,k}t^k$ and take binomials outside their combinatorial support to be zero.
+For [ERZ26, Conjecture 4.6], write $B_n(t)=\sum_k b_{n,k}t^k$ and take binomials outside their combinatorial support to be zero.
 
 $$
 b_{n,k} = \sum_j \binom{k+2-j}{j} \binom{n-k-2+j}{k},
 \qquad \Delta_k(n)=b_{n,k}^2-b_{n,k-1}b_{n,k+1}.
 $$
 
-The first binomials sum to $F_{k+3}$, so for fixed $k$,
+With $F_0=0$ and $F_1=F_2=1$, the first binomials sum to $F_{k+3}$, so for fixed $k$,
 
 $$
 b_{n,k} = \frac{F_{k+3}}{k!} n^k + O(n^{k-1}).
@@ -30,7 +32,7 @@ $$
 \lim_{n\to\infty}\frac{b_{n,1}^2}{b_{n,0}b_{n,2}}=\frac{2\cdot3^2}{2\cdot5}=\frac95<2.
 $$
 
-Ultra-log-concavity (ULC) requires at least $2d/(d-1)$ for $d=\deg B_n=\lfloor2(n-1)/3\rfloor$. The threshold follows directly. For $n\ge11$, $b_{n,0}=2$, $b_{n,1}=3n-7$ and $b_{n,1}^2-4b_{n,2}=121-(n-14)^2$. Thus the required nonnegative difference
+Ultra-log-concavity (ULC) requires at least $2d/(d-1)$ for $d=\deg B_n=\lfloor2(n-1)/3\rfloor$. The degree follows from the closed form: a summand is nonzero only when $k\le n-2$ and $2k+2-n\le\lfloor(k+2)/2\rfloor$, which is equivalent to $k\le\lfloor2(n-1)/3\rfloor$, and the extreme $k$ has a nonzero term. The threshold follows directly. For $n\ge11$, $b_{n,0}=2$, $b_{n,1}=3n-7$ and $b_{n,1}^2-4b_{n,2}=121-(n-14)^2$. Thus the required nonnegative difference
 
 $$
 d[121-(n-14)^2]-(3n-7)^2
@@ -42,9 +44,9 @@ Run this test first on any family with positive leading weights $a_k/k!$ and gro
 
 ## Which positivity transfers?
 
-* The array scans found no negative minors of orders 2, 3, 4 and 5 through $n=90,28,12,9$ respectively, starting at 2. The TP5 run evaluated 230 order-five minors.
-* Each column is PF$_\infty$. Its generating function is $x^k\Phi_{k+2}(x)/(1-x)^{k+1}$ with $\Phi_m=\sum_j\binom{m-j}{j}x^{m-j}$. The recurrence $\Phi_m=x(\Phi_{m-1}+\Phi_{m-2})$ with initial terms $1,x$ gives nonzero roots $-4\cos^2(j\pi/(m+1))$ for $1\le j\le\lfloor m/2\rfloor$. Hence the column convolves shifts, positive two-term factors and geometric sequences. Exact Sturm counts in $(-4,0)$ agree for $m=2,\ldots,62$.
-* Array TP2 alone allows rows $(1,1,2),(2,3,7)$ with $9<14$. Even for $b$, no fixed linear combination of the two adjacent row minors bracketing $n$ on columns $k-1,k$ fits $\Delta_k$ across the tested interior points ($6\le n\le29$, $2\le k\le7$). For $M_{r,c}=b_{\lceil3r/2\rceil+1,c}$ on indices 0 through 20, shifting the rows forward by one gives $J=M^{-1}M_{\rm shift}$ with 109 negative entries. This rules out that production matrix.
+* **Finite.** [`future_back_unlocks_scan.py`](future_back_unlocks_scan.py) scans every $r\times r$ minor of $(b_{n,k})$ with rows in $\{2,\dots,N_r\}$ and columns in $\{0,\dots,r\}$, for $r=2,3,4,5$ and $N_r=90,28,12,9$. It evaluates 25,434 minors (11,748 + 11,700 + 1,650 + 336) and finds none negative; the order-five count of 336 is the full count for rows 2 through 9 and columns 0 through 5.
+* **Proved, with finite Sturm checks.** Each column is PF$_\infty$. Its generating function is $x^k\Phi_{k+2}(x)/(1-x)^{k+1}$ with $\Phi_m=\sum_j\binom{m-j}{j}x^{m-j}$. The recurrence $\Phi_m=x(\Phi_{m-1}+\Phi_{m-2})$ with initial terms $1,x$ gives nonzero roots $-4\cos^2(j\pi/(m+1))$ for $1\le j\le\lfloor m/2\rfloor$. Hence the column convolves shifts, positive two-term factors and geometric sequences. Exact Sturm counts in $(-4,0)$ agree for $m=2,\ldots,62$.
+* **Finite obstruction.** Array TP2 alone allows rows $(1,1,2),(2,3,7)$ with $9<14$. Even for $b$, no fixed linear combination of the two adjacent row minors bracketing $n$ on columns $k-1,k$ fits $\Delta_k$ across the tested interior points ($6\le n\le29$, $2\le k\le7$). For $M_{r,c}=b_{\lceil3r/2\rceil+1,c}$ on indices 0 through 20, shifting the rows forward by one gives $J=M^{-1}M_{\rm shift}$ with 109 negative entries. This rules out that production matrix.
 
 ## Put all three columns at the same origin
 
@@ -54,13 +56,17 @@ $$
 A_{r,m}^{(s)}=\nabla_+^m P_r(s)=\sum_j\binom{r+2-j}{j}\binom{s-r-2+j}{r-m}.
 $$
 
-With zero padding, $(A_{k,m}^{(k+3)})^2\ge A_{k-1,m}^{(k+3)}A_{k+1,m}^{(k+3)}$ had zero failures for $2\le k\le30$, $0\le m\le k+1$. Prove this pointwise inequality, then control the mixed indices. Squaring a sum introduces products the diagonal test never sees.
+With zero padding, $(A_{k,m}^{(k+3)})^2\ge A_{k-1,m}^{(k+3)}A_{k+1,m}^{(k+3)}$ had zero failures for $2\le k\le30$, $0\le m\le k+1$ (**finite**). Proving this pointwise inequality and controlling the mixed indices is **open strategy**. Squaring a sum introduces products the diagonal test never sees.
 
 $$
 \Delta_k(n)=\sum_{m=0}^{2k}c_{k,m}\binom{n-s}{m},\qquad
 c_{k,m}=\sum_{i=0}^m(-1)^{m-i}\binom mi\Delta_k(s+i),\quad n\ge s.
 $$
 
-All 60/60 expansions for $1\le k\le60$ have nonnegative integer coefficients at this minimal shift. Zeros occur, e.g. $c_{6,0}=0$. One certificate covers the entire tail. Direct checks for $2\le n\le k+2$ complete each column.
+**Finite.** All 60/60 expansions for $1\le k\le60$ have nonnegative integer coefficients at this minimal shift. Zeros occur, e.g. $c_{6,0}=0$. One certificate covers the entire tail. Direct checks for $2\le n\le k+2$ complete each column.
 
-For a uniform proof, collect products of indices $a,b$ against $\binom ma\binom a{a+b-m}$, the number of pairs of subsets covering an $m$-set. This reproduces the differences through $k=20$. A negative coefficient would refute this certificate strategy while leaving row LC open. For a separate $p$-adic test, plot $(m,v_p(c_{k,m})-v_p(m!))$ for nonzero terms to track divisibility in the falling-factorial basis. Re-expand in powers before inferring root valuations from a Newton polygon.
+**Open strategy.** For a uniform proof, collect products of indices $a,b$ against $\binom ma\binom a{a+b-m}$, the number of pairs of subsets covering an $m$-set. This reproduces the differences through $k=20$. A negative coefficient would refute this certificate strategy while leaving row LC open. **Open.** For a separate $p$-adic test, plot $(m,v_p(c_{k,m})-v_p(m!))$ for nonzero terms to track divisibility in the falling-factorial basis. Re-expand in powers before inferring root valuations from a Newton polygon.
+
+## References
+
+[ERZ26] Sergi Elizalde, Johnny Rivera Jr. and Yan Zhuang, *Counting Pattern-Avoiding Permutations by Big Descents*, Annals of Combinatorics 30 (2026), [doi:10.1007/s00026-026-00805-1](https://doi.org/10.1007/s00026-026-00805-1), [arXiv:2408.15111](https://arxiv.org/abs/2408.15111).
