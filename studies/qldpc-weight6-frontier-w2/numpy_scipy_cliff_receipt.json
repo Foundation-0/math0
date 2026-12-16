@@ -1,7 +1,7 @@
 {
   "schema": "qldpc-weight6-frontier-w2-numpy-scipy-cliff-v1",
   "numpy_version": "2.5.5",
-  "scipy_version": "scipy.linalg",
+  "scipy_version": "1.18.1",
   "nominal_passive": {
     "scipy_warnings": 0,
     "scipy_min_eig_H": 0.4999999999999998,

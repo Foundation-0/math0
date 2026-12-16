@@ -23,6 +23,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+import scipy
 import scipy.linalg as sla
 
 STUDY_DIR = Path(__file__).resolve().parent
@@ -145,7 +146,7 @@ def main(argv: list[str]) -> int:
     receipt = {
         "schema": "qldpc-weight6-frontier-w2-numpy-scipy-cliff-v1",
         "numpy_version": np.__version__,
-        "scipy_version": sla.__name__,
+        "scipy_version": scipy.__version__,
         "nominal_passive": nom_emp,
         "passive_pole_sweep": sweep_rows,
         "passive_pole_silent_flip_ks": silent_flip_ks,
