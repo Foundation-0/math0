@@ -4,6 +4,12 @@ Fix a rational exponent and the equilibrium equation on a regular simplex become
 
 That distinction came out of applying the companion construction in [Tao’s cyclic chain (#135)](https://github.com/Foundation-0/math0/pull/135) to the rays in the [Moran–Cordella simplex study (#134)](https://github.com/Foundation-0/math0/pull/134). The [analysis](BRAID_ANALYSIS.md) gives the proofs and counterexamples. We use $U(p)=\sum_i q_i|p-a_i|^{-\alpha}$ with positive charges, $s=\alpha+2=2d$ and $h=(d-1)/d$.
 
+## How many minima fit in one small ball?
+
+For every $m\ge3$ and every $\alpha>0$, **$2m-1$ positively charged vertices on the unit circle suffice for $m$ strict minima in an arbitrarily small ball**. With both reflections $2m$ suffice. The [proof](CONVEX_POLYGONS.md) gives a single centred flat point for both reflections at every exponent. For one reflection I use the centred construction near the harmonic limit and, for arbitrary exponents and orders, move the first wells towards a short arc where further pairs can be inserted. The sharp rank counts concern the specified moments. The minimum number of sites without these constraints remains open.
+
+Along the centred perturbation with $\epsilon=\alpha$, the small eigenvalue and adjacent saddle height of the raw potential have orders $\alpha^{2m-1}$ and $\alpha^{2m+1}$. The [exact checks](verify_convex_polygons.py) include the positive decic at every exponent and [40 minimum boxes](CONVEX_POLYGONS_CERT.json) on rational nine- and ten-site polygons.
+
 ## Five sites for three minima, seven for four
 
 I had imposed both reflections to make the horizontal calculation exact. What if the transverse critical point moves? Keeping one reflection and solving for that motion gives **three nearby strict minima on a convex pentagon and four on a convex heptagon, for every $\alpha>0$**. The [proof](FOLDS_AND_POLYGONS.md) includes the moment rules, the local saddle heights as $\alpha$ tends to zero and the eight-site minimum for the two-reflection unit-circle octic. The literal KMS progression fails at the quartic. The unrestricted minimum site counts remain open here.
@@ -71,6 +77,9 @@ The follow-up uses the standard library alone. The [arithmetic file](FoldArithme
 python3 -I -B verify_folds_and_polygons.py
 python3 -I -O -B verify_folds_and_polygons.py
 python3 -I -B -W error verify_folds_and_polygons.py
+python3 -I -B verify_convex_polygons.py
+python3 -I -O -B verify_convex_polygons.py
+python3 -I -B -W error verify_convex_polygons.py
 lean FoldArithmetic.lean
 sha256sum -c SHA256SUMS
 ~~~
