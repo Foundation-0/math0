@@ -1,0 +1,359 @@
+{
+  "algebra": {
+    "dimensions": {
+      "10": {
+        "block_boundary": 4,
+        "complement_cohomology": 2,
+        "disc_margin": 0,
+        "dual_handle_index": 2,
+        "seam_track_margin": 2,
+        "sphere_codimension": 2,
+        "upper_margin": "1"
+      },
+      "11": {
+        "block_boundary": 5,
+        "complement_cohomology": 3,
+        "disc_margin": 1,
+        "dual_handle_index": 3,
+        "seam_track_margin": 3,
+        "sphere_codimension": 3,
+        "upper_margin": "3/2"
+      },
+      "12": {
+        "block_boundary": 6,
+        "complement_cohomology": 4,
+        "disc_margin": 2,
+        "dual_handle_index": 4,
+        "seam_track_margin": 4,
+        "sphere_codimension": 4,
+        "upper_margin": "2"
+      },
+      "9": {
+        "block_boundary": 3,
+        "complement_cohomology": 1,
+        "disc_margin": -1,
+        "dual_handle_index": 1,
+        "seam_track_margin": 1,
+        "sphere_codimension": 1,
+        "upper_margin": "1/2"
+      }
+    },
+    "kernel": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "orbits": {
+      "(0, 0, 1)": {
+        "flag_sizes": [
+          1,
+          6,
+          336
+        ],
+        "monomial_sizes": [
+          1,
+          6,
+          12,
+          36,
+          72,
+          216
+        ],
+        "permutation_count": 196
+      },
+      "(0, 0, 1, 2)": {
+        "flag_sizes": [
+          1,
+          6,
+          42,
+          2352
+        ],
+        "monomial_sizes": [
+          1,
+          6,
+          6,
+          12,
+          36,
+          36,
+          72,
+          72,
+          216,
+          216,
+          432,
+          1296
+        ],
+        "permutation_count": 1372
+      },
+      "(0, 1)": {
+        "flag_sizes": [
+          1,
+          6,
+          42
+        ],
+        "monomial_sizes": [
+          1,
+          6,
+          6,
+          36
+        ],
+        "permutation_count": 49
+      },
+      "(0, 1, 2)": {
+        "flag_sizes": [
+          1,
+          6,
+          42,
+          294
+        ],
+        "monomial_sizes": [
+          1,
+          6,
+          6,
+          6,
+          36,
+          36,
+          36,
+          216
+        ],
+        "permutation_count": 343
+      }
+    },
+    "pairing_tests": 2401,
+    "rank_two": {
+      "flag": 252,
+      "intersection": 36,
+      "linear": 2016,
+      "monomial": 72
+    }
+  },
+  "cuts": {
+    "feasible": 209370,
+    "frontier_probes": 648,
+    "k": [
+      6,
+      25
+    ],
+    "large_k": [
+      31,
+      32,
+      33,
+      127,
+      128,
+      129,
+      1024,
+      1000000
+    ],
+    "mask_pairs_n0_to_8": 87381,
+    "n": [
+      0,
+      48
+    ],
+    "necessary_cuts": 4,
+    "s": [
+      1,
+      2,
+      3
+    ],
+    "triples": 1249500
+  },
+  "flows": [
+    {
+      "cost": 150867,
+      "damaged_rejected": true,
+      "goals": 2,
+      "k": 6,
+      "mean": "16763/6561",
+      "n": 10,
+      "s": 1,
+      "states": 66
+    },
+    {
+      "cost": 101154,
+      "damaged_rejected": true,
+      "goals": 3,
+      "k": 6,
+      "mean": "33718/19683",
+      "n": 10,
+      "s": 2,
+      "states": 66
+    },
+    {
+      "cost": 73071,
+      "damaged_rejected": true,
+      "goals": 4,
+      "k": 6,
+      "mean": "8119/6561",
+      "n": 10,
+      "s": 3,
+      "states": 66
+    },
+    {
+      "cost": 1197991158856859388619099,
+      "damaged_rejected": true,
+      "goals": 2,
+      "k": 25,
+      "mean": "1197991158856859388619099/79766443076872509863361",
+      "n": 48,
+      "s": 1,
+      "states": 1225
+    },
+    {
+      "cost": 1118224724458909276065590,
+      "damaged_rejected": true,
+      "goals": 3,
+      "k": 25,
+      "mean": "1118224724458909276065590/79766443076872509863361",
+      "n": 48,
+      "s": 2,
+      "states": 1225
+    },
+    {
+      "cost": 1038458398003715182930065,
+      "damaged_rejected": true,
+      "goals": 4,
+      "k": 25,
+      "mean": "115384266444857242547785/8862938119652501095929",
+      "n": 48,
+      "s": 3,
+      "states": 1225
+    },
+    {
+      "cost": 84131431453158138105295337750543,
+      "damaged_rejected": true,
+      "goals": 119,
+      "k": 27,
+      "mean": "84131431453158138105295337750543/10301051460877537453973547267843",
+      "n": 65,
+      "s": 1,
+      "states": 2211
+    },
+    {
+      "cost": 73913659903855271217111048686814,
+      "damaged_rejected": true,
+      "goals": 133,
+      "k": 27,
+      "mean": "24637886634618423739037016228938/3433683820292512484657849089281",
+      "n": 65,
+      "s": 2,
+      "states": 2211
+    },
+    {
+      "cost": 63824580981772384833373668490797,
+      "damaged_rejected": true,
+      "goals": 147,
+      "k": 27,
+      "mean": "21274860327257461611124556163599/3433683820292512484657849089281",
+      "n": 65,
+      "s": 3,
+      "states": 2211
+    },
+    {
+      "cost": 491259182758247371960106833988433503333209078212740537482332229,
+      "damaged_rejected": true,
+      "goals": 2,
+      "k": 65,
+      "mean": "491259182758247371960106833988433503333209078212740537482332229/11790184577738583171520872861412518665678211592275841109096961",
+      "n": 128,
+      "s": 1,
+      "states": 8385
+    },
+    {
+      "cost": 479468998180508788788611216344043998494878130773928381732165258,
+      "damaged_rejected": true,
+      "goals": 3,
+      "k": 65,
+      "mean": "53274333131167643198734579593782666499430903419325375748018362/1310020508637620352391208095712502073964245732475093456566329",
+      "n": 128,
+      "s": 2,
+      "states": 8385
+    },
+    {
+      "cost": 467678813602770205617955691874653579497999298166214179058294479,
+      "damaged_rejected": true,
+      "goals": 4,
+      "k": 65,
+      "mean": "51964312622530022846439521319405953277555477574023797673143831/1310020508637620352391208095712502073964245732475093456566329",
+      "n": 128,
+      "s": 3,
+      "states": 8385
+    }
+  ],
+  "frames": {
+    "aliases": 102,
+    "assignments": 19607,
+    "compulsory_pairs": [
+      5,
+      10
+    ],
+    "dyadic_scales": 64,
+    "lengths": {
+      "1": [
+        2,
+        2,
+        2
+      ],
+      "2": [
+        4,
+        5,
+        6
+      ],
+      "3": [
+        6,
+        8,
+        10
+      ],
+      "4": [
+        8,
+        11,
+        14
+      ],
+      "5": [
+        10,
+        14,
+        18
+      ]
+    },
+    "pair_limit": 10,
+    "swaps": 358,
+    "test_minima": 84,
+    "through_pairs": 5
+  },
+  "graphs": {
+    "cone": 2,
+    "cross_masks": 65536,
+    "deletions_rejected": 369,
+    "k": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      24,
+      36
+    ],
+    "legal_diameters": {
+      "3": 1816,
+      "4": 560,
+      "5": 24,
+      "disconnected": 1
+    },
+    "marked_apices": 1,
+    "marker_chromatic_number": 4,
+    "marker_vertices": 11,
+    "one_owner": 2,
+    "witnesses": 369
+  },
+  "rejected": [
+    "Length alone decides a mask",
+    "Two owners can share a tip",
+    "A perfect pairing forbids shears",
+    "Block permutations suffice"
+  ],
+  "scope": "Finite arithmetic, local graphs and orbit checks only",
+  "source_sha256": "7e55583209b5baabecc914c45a1bd7bdb86e050c12e08b12512127d58202801c"
+}
