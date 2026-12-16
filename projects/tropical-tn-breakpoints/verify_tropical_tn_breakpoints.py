@@ -5,9 +5,10 @@ LP dual certificates (incl. a 4-node ring instance with lambda=3/2),
 Puiseux correction at a 2-way tie, strict scope classification.
 
 Key exact findings encoded as checks:
-  * monomial-entry TP => every 2x2 minor's products tie in degree =>
-    W_ij = r_i + c_j (rank-1 valuations) => tropical permanent == classical
-    dominant degree for every e_k, even though ALL cycle covers tie.
+  * on the constructed rank-1 monomial TP families (W_ij = r_i + c_j by
+    construction) tropical permanent == classical dominant degree for every
+    e_k, even though ALL cycle covers tie. Total positivity alone is NOT
+    checked to force rank-1 valuations.
   * general TN (zeros allowed) FAILS the naive equality: exact LW3 witness
     det = 2 t^6 vs trop-perm 11, tied covers cancel 48 - 24 - 24 = 0.
 Exact int/Fraction only. Zero floats, zero bare asserts. Stdlib only."""
@@ -15,6 +16,9 @@ import itertools
 import json
 import sys
 from fractions import Fraction as F
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 CHECKS = []
 
@@ -656,7 +660,7 @@ def main():
         "checks": CHECKS,
         "all_checks_passed": passed,
     }
-    with open("TROPICAL_TN_BREAKPOINTS_CERT.json", "w") as f:
+    with open(HERE / "TROPICAL_TN_BREAKPOINTS_CERT.json", "w") as f:
         f.write(json.dumps(cert, sort_keys=True, indent=1) + "\n")
     n_fail = sum(1 for c in CHECKS if not c["passed"])
     print(f"checks={len(CHECKS)} failed={n_fail} "
