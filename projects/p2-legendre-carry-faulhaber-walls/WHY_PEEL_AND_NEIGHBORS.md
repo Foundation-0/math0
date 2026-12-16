@@ -8,7 +8,7 @@
 
 For $p = 5$, applying the difference-operator filtration
 $$D_K = \prod_{j=3}^{K} \left(\Delta - p^j \mathrm{id}\right)$$
-to the binomial sequence $S(p^r; m, s, -4)$ at $s = 1, m = 0$ produces a valuation deficit relative to the naive filtration bound $B(K, r) = (K + 1)r - \binom{K - 1}{2}$ that agrees with $\lfloor (K + 1)/p \rfloor$ at every checked depth, $K = 3, 4, \dots, 22$ (twenty depths). At $p = 7$, the same agreement holds at every checked depth, $K = 3, \dots, 46$ (forty-four depths). These are finite computations. No general proof is given for depths beyond these ranges.
+to the binomial sequence $S(p^r; m, s, -4)$ at $s = 1, m = 0$ gives a Newton-order bound $\min_d g_p(d) - \lfloor (K + 1)/p \rfloor$ that stays nonnegative at every checked depth, $K = 3, 4, \dots, 22$ (twenty depths), relative to the naive filtration bound $B(K, r) = (K + 1)r - \binom{K - 1}{2}$. At $p = 7$ the same bound stays nonnegative at every checked depth, $K = 3, \dots, 46$ (forty-four depths). This is consistent with the linear floor, conditional on the Newton-order model; it does not check the actual filtered valuation at each depth, and direct sequence runs show that valuation above the floor (for example $p = 5$, $K = 5, 6$ and $p = 3$, $K = 3$). These are finite computations. No general proof is given for depths beyond these ranges.
 
 It fails abruptly at $K = p^2 - 2$:
 

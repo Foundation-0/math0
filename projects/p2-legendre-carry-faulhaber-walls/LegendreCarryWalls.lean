@@ -819,7 +819,7 @@ theorem cert_p7_d49 :
     vpFact 7 49 = 8 ∧ order 7 49 = 41 ∧ vpFact 7 49 - 49 / 7 = 1 :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Exact certificate for `p = 7, K = 47, r = 46`: naive `1173`, floor `1167`, actual `1166 < 1167`. -/
+/-- Exact certificate for `p = 7, K = 47, r = 46`: naive `1173`, floor `1167`, Newton-order value `1166 < 1167`. -/
 theorem cert_p7_K47_r46_breakdown :
     naiveBound 47 46 = 1173 ∧
     linearFloor 7 47 46 = 1167 ∧
@@ -838,7 +838,7 @@ theorem cert_p5_d125 :
   ⟨rfl, rfl, rfl⟩
 
 /-- Exact certificate for the genus-1 CM `p = 5, K = 23, r = 68` breakdown:
-    CM base `872`, linear floor `868`, actual `867 < 868`. -/
+    CM base `872`, linear floor `868`, Newton-order value `867 < 868`. -/
 theorem cert_cm_p5_K23_breakdown :
     cmBase 23 68 = 872 ∧
     cmLinearFloor 5 23 68 = 868 ∧
@@ -847,7 +847,7 @@ theorem cert_cm_p5_K23_breakdown :
   ⟨rfl, rfl, rfl, Nat.lt_succ_self 867⟩
 
 /-- Exact certificate for the genus-1 CM `p = 5, K = 24, r = 71` breakdown:
-    CM base `946`, linear floor `941`, actual `940 < 941`. -/
+    CM base `946`, linear floor `941`, Newton-order value `940 < 941`. -/
 theorem cert_cm_p5_K24_breakdown :
     cmBase 24 71 = 946 ∧
     cmLinearFloor 5 24 71 = 941 ∧
