@@ -248,7 +248,7 @@ end
 
 /-! ## Finite sums and divisibility -/
 
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 2000000 -- the reflective normaliser unfolds large polynomial identities; this is the only raised limit
 
 theorem cancel {a b c : Nat} (ha : 0 < a) (h : a*b = a*c) : b = c := by
   cases Nat.le_total b c with

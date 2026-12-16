@@ -23,8 +23,10 @@ a positive term.
 
 ## Repaired congruence
 
-Three counterexamples to the indices in Corollary 1.4 can be checked with
-integer arithmetic.
+Three counterexamples to the indices in Corollary 1.4 of Chrobak–Craig,
+*Universal Ramanujan-type congruences for prime-detecting quasimodular
+forms* ([arXiv:2608.18892](https://arxiv.org/abs/2608.18892)), can be checked
+with integer arithmetic.
 
 | Prime | Index | Coefficient | Residue |
 | ---: | ---: | ---: | ---: |
@@ -59,16 +61,35 @@ the equivalent recurrence $W_{r+1}=r+1+sW_r$. Dividing by $r+1$ gives the
 rational partition of unity.
 
 On the ball, set $s=\sum_j x_j^2$. Each power expands into squares of
-monomials with positive multinomial coefficients. The theorem `ball_two`
+monomials with positive multinomial coefficients. Lean proves the resulting
+polynomial identity in $s$; the step from positive multinomial coefficients
+to a sum of squares is prose, supported by the finite Python checks of the
+Gram bounds ($n\le3$, $r\le5$). The theorem `ball_two`
 uses two variables and $r=2$, with denominator three. On the box, use
 $s=x_j^2$ separately for each coordinate and multiply the identities.
 The theorem `box_tensor` gives denominator $(r+1)^n$ in dimension $n$.
-The instance `box_three` has $n=r=3$ and denominator 64.
+The instance `box_three` has $n=r=3$ and denominator 64. These are
+Theorems 3.7 and 3.8 of Henrion–Ibrahim–Magron, *Exact certification for
+conic optimization over quadratic modules: partitions of unity and recession
+directions* ([arXiv:2611.06315](https://arxiv.org/abs/2611.06315)).
 
 ## Verification
 
-The Lean development uses only `Init` from Lean 4.36.0. All 130 theorems
-have empty axiom lists. The Python verifier uses exact integer and rational
+The Lean development uses only `Init` from Lean 4.36.0 and avoids
+`propext`, so every theorem is expected to have an empty axiom list; a
+fresh kernel replay reports an empty axiom list for all 130 theorems. The
+PR ships no `#print axioms` script, so to re-check, run from `lean/`:
+
+```sh
+check=$(mktemp --suffix=.lean)
+awk '/^theorem / { print "#print axioms PDQ." $2 }' \
+  PrimeDetectingQuasimodularSOS.lean > "$check"
+lake env lean "$check"
+rm "$check"
+```
+
+Each line must end with `does not depend on any axioms`.
+The Python verifier uses exact integer and rational
 arithmetic from the standard library. It tests weights 6 through 14 in steps
 of two for $2\le n\le120$, the counterexamples and selected repaired
 progressions. It compares ball polynomial coefficients through $r=12$,
@@ -85,3 +106,7 @@ sha256sum -c SHA256SUMS
 
 The verifier regenerates `QUASIMODULAR_SOS_CERT.json`. A successful run
 reports 4,417 checks and zero failures.
+
+## License
+
+Apache License 2.0 (see [LICENSE](LICENSE)).
