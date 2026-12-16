@@ -1,6 +1,6 @@
 /-
-  second-wall quadratic correction, kernel-certified.
-  Pure `Init` (Lean 4.36.0). No Mathlib, no axioms.
+  second-wall quadratic correction, finite kernel checks.
+  Pure `Init` (Lean 4.36.0). No Mathlib, no declared axioms.
   (A) Algebraic lifting: why (1+X)^{-p} / exp(-p L) yields -p L_{p-1} + (p^2/2) L_{(p-1)/2}^2.
   (B) Integer-scaled q-series certificates for p = 5, 7, 11, 13 (q^0..q^12).
 -/
