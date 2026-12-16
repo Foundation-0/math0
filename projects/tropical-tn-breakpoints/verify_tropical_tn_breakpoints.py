@@ -603,12 +603,12 @@ LAW5 = [
      "classification": "STRUCTURAL_ANALOGUE_WITH_OBSTRUCTION",
      "content": "both are Legendre-Fenchel Newton-polygon breakpoint "
                 "phenomena on a valuation tie locus Sigma_trop; the shared "
-                "operator is the hull-slope map on (k, deg e_k). For "
-                "monomial-entry TP matrices the equality is EXACT and "
-                "provably tie-robust: TP forces every 2x2 minor's two "
-                "products to equal degree, so W_ij = r_i + c_j and all cycle "
-                "covers tie while the TP coefficient matrix forbids "
-                "cancellation.",
+                "operator is the hull-slope map on (k, deg e_k). On the three "
+                "constructed rank-one families the degree equality is exact "
+                "and tie-robust: they are built with W_ij = r_i + c_j, so all "
+                "cycle covers tie, and the TP coefficient matrix forbids "
+                "cancellation. Whether TP alone forces rank-one valuations is "
+                "a prose argument, not a checked result here.",
      "obstruction": "the finite-field 11-vs-12 bend is DRIVEN by F_p residue "
                     "cancellation on Sigma_trop (phase erasure at the "
                     "residue level), whereas TP positivity cone R_{>0} forbids "
