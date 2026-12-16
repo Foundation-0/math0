@@ -4,6 +4,14 @@ Fix a rational exponent and the equilibrium equation on a regular simplex become
 
 That distinction came out of applying the companion construction in [Tao’s cyclic chain (#135)](https://github.com/Foundation-0/math0/pull/135) to the rays in the [Moran–Cordella simplex study (#134)](https://github.com/Foundation-0/math0/pull/134). The [analysis](BRAID_ANALYSIS.md) gives the proofs and counterexamples. We use $U(p)=\sum_i q_i|p-a_i|^{-\alpha}$ with positive charges, $s=\alpha+2=2d$ and $h=(d-1)/d$.
 
+## Five sites for three minima, seven for four
+
+I had imposed both reflections to make the horizontal calculation exact. What if the transverse critical point moves? Keeping one reflection and solving for that motion gives **three nearby strict minima on a convex pentagon and four on a convex heptagon, for every $\alpha>0$**. The [proof](FOLDS_AND_POLYGONS.md) includes the moment rules, the local saddle heights as $\alpha$ tends to zero and the eight-site minimum for the two-reflection unit-circle octic. The literal KMS progression fails at the quartic. The unrestricted minimum site counts remain open here.
+
+A relative charge of $7/8$ gives a simplex fold at $D=8,m=2,s=6$. At fixed group sizes the rational exponents admitting rational weights are locally finite. The same study isolates 246 interior onsets on cross-polytopes and cubes in dimensions 3 through 24. Each interval excludes denominators through 10,000 in $d$. Their transcendence remains undecided.
+
+The [standalone verifier](verify_folds_and_polygons.py) produces the [rational certificate](FOLDS_AND_POLYGONS_CERT.json) including 68 strict minima and 20 logarithmic saddles on 20 convex polygons. The [Lean calculation](FoldArithmetic.lean) checks the finite denominator sieve and eight nonzero modular obstructions with empty axiom dependencies.
+
 ## What survives
 
 **Every equal-weight interior fold threshold $\sigma_m$ in $s$ is transcendental** for $2\le m<(D+1)/2$. The stationary quartic leaves at most two possible Galois conjugates for the contact point at a rational exponent. Denominator divisibility and the algebraic integer cases reduce the remaining candidates to eight nonzero resultants. Gelfond–Schneider excludes algebraic irrational exponents. Independently, the sieve over $D=4,\ldots,128$ covers 3,969 pairs, reaches 736 gcd checks and finds zero rational folds. Varying the relative group weight at $(D,m,d)=(4,2,2)$ gives an algebraic fold at the unique positive root of $64c^3+272c^2-223c-96=0$ (§3).
@@ -56,3 +64,13 @@ done
 ~~~
 
 All three modes produced the same 11,561 bytes. The certificate SHA-256 is `664a5e33213eed260bb163905b3d788c09e6b998c621fadc4fc51eed1b236602`.
+
+The follow-up uses the standard library alone. The [arithmetic file](FoldArithmetic.lean) was checked with Lean 4.37.0.
+
+~~~bash
+python3 -I -B verify_folds_and_polygons.py
+python3 -I -O -B verify_folds_and_polygons.py
+python3 -I -B -W error verify_folds_and_polygons.py
+lean FoldArithmetic.lean
+sha256sum -c SHA256SUMS
+~~~
