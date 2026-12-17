@@ -220,6 +220,12 @@ def cases():
         grid[params] = 5
     grid[5, 3, 1, 1] = 7
     grid[5, 6, 1, 1] = 7
+    # Larger primes, with steps dividing p+1 other than 3 and 4, to depth four or five.
+    for p, depth, steps in ((11, 5, (6, 12)), (13, 5, (7, 14)),
+                            (17, 4, (6, 9, 18)), (23, 4, (8, 12, 24))):
+        for s in steps:
+            for m, n in ((1, 1), (-1, 2), (2, 1), (-1, 1)):
+                grid[p, s, m, n] = depth
     return [check_tower(key, depth) for key, depth in sorted(grid.items())]
 
 
@@ -279,6 +285,57 @@ def residues_test():
     require(min(counts) > 0, ("class counts", counts))
     return dict(parameters=[p, s, n, r, a, bound], period=period,
                 coefficients=coeff, fail_equal_lift=counts)
+
+
+def curve_polynomial(p):
+    """Reduced L-polynomial of y^2=x^5+1 from point counts over F_p and F_{p^2}."""
+    def points(elements, mul, add, one):
+        squares = {}
+        for y in elements:
+            z = mul(y, y)
+            squares[z] = squares.get(z, 0)+1
+        affine = sum(squares.get(add(mul(mul(mul(x, x), mul(x, x)), x), one), 0)
+                     for x in elements)
+        return affine+1  # one point at infinity
+    # F_{p^2} is F_p[i] with i^2=-1, which needs p=3 mod 4.
+    require(p % 4 == 3, ("no square root of minus one", p))
+    n1 = points(range(p), lambda a, b: a*b % p, lambda a, b: (a+b) % p, 1)
+    n2 = points([(a, b) for a in range(p) for b in range(p)],
+                lambda u, w: ((u[0]*w[0]-u[1]*w[1]) % p, (u[0]*w[1]+u[1]*w[0]) % p),
+                lambda u, w: ((u[0]+w[0]) % p, (u[1]+w[1]) % p), (1, 0))
+    s1, s2 = p+1-n1, p*p+1-n2
+    require((s1*s1-s2) % 2 == 0, ("integral e2", p))
+    e2 = (s1*s1-s2)//2
+    return [1, -s1, e2, -p*s1, p*p], [n1, n2]
+
+
+def theorem4_setup():
+    """Differences at p=7, s=5, m=n=1 (g=2) to depth 8=4g, with the curve polynomial."""
+    p, s, m, n, r, g = 7, 5, 1, 1, 8, 2
+    require(p >= 5 and 3 <= s <= p+1 and p % s and (p+1) % s and g == (s-1)//2,
+            "theorem 4 hypotheses")
+    poly, counts = curve_polynomial(p)
+    mod = p**CAP
+    values = [residue(n*p**i, s, m, p, CAP) for i in range(r+1)]
+    delta = [0]+[(b-a) % mod for a, b in zip(values, values[1:])]
+
+    def filtered(poly):
+        """Order at depth r of the full convolution P(p^2 L) P(p L) Delta."""
+        total = 0
+        for i, a in enumerate(poly):
+            for j, b in enumerate(poly):
+                if i+j <= r:
+                    total += a*b*p**(2*i+j)*delta[r-i-j]
+        return order_at(total % mod, p)
+
+    bound = 3*r-4*g
+    order = filtered(poly)
+    require(order == bound, ("theorem 4 equality", order, bound))
+    raw = order_at(delta[r], p)
+    require(raw < bound, ("raw order", raw))
+    row = dict(parameters=[p, s, m, n], depth=r, point_counts=counts,
+               polynomial=poly, bound=bound, order=order, raw_order=raw)
+    return row, filtered
 
 
 def digit_products():
@@ -360,7 +417,7 @@ def verify_known(rows):
         require(table[params]["orders"][2][3:] == orders, ("known row", params))
 
 
-def reject_mutations(rows, differences, states):
+def reject_mutations(rows, differences, states, theorem4, filtered):
     # Each alteration is tested by a distinct invariant used on the clean data.
     labels = []
 
@@ -380,6 +437,10 @@ def reject_mutations(rows, differences, states):
     altered[1] = (altered[1]+1) % 5
     reject("changed carry coordinate", [(3*v) % 5 for v in altered] == states[2])
     reject("one extra digit at depth four", second[4] % 5**9 == 0)
+    p2 = theorem4["polynomial"][4]
+    reject("wrong sign in Theorem 4 polynomial",
+           filtered([1, 0, 0, 0, -p2]) >= theorem4["bound"])
+    reject("trivial polynomial in Theorem 4", filtered([1]) >= theorem4["bound"])
     return labels
 
 
@@ -403,12 +464,14 @@ def main():
     require(cycles["3,8"][1][:5] == [1, 1, 1, 2, 2], "ternary cycle")
     require(cycles["5,12"][1][1:5] == [0, 2, 3, 1], "trace obstruction")
     table = {row["parameters"]: row for row in rows}
+    theorem4, filtered = theorem4_setup()
     cert = dict(verdict="N1 local deductions with finite arithmetic checks",
                 parameters=["p", "s", "m", "n"], cap=CAP,
                 convention="Values start at zero, orders at one. Null means zero modulo p^cap.",
                 order_columns=["Delta", "F", "G"], towers=rows, centre=centre(),
                 carry_cycles=cycles, bucket_mod_p2=check_bucket(), resonances=differences,
-                newton=residues_test(), rejected=reject_mutations(table, differences, states))
+                newton=residues_test(), rejected=reject_mutations(table, differences, states, theorem4, filtered),
+                theorem4=theorem4)
     require(cert["newton"]["fail_equal_lift"] == [81, 108, 54], "period counts")
     cert["checks"] = CHECKS
     # Keep each tower on one line for independent inspection and diffs.

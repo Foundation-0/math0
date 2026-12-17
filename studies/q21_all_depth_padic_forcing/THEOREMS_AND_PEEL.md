@@ -430,6 +430,10 @@ $$
 
 For $r>4g$ replace $r$ on the right by $r+v_p(n)$. **Whenever $s\mid p+1$**, the two original quadratics with $a=0$ suffice, with the same bounds and staircase as in Theorem 1. For example $p=5,s=6$ is included. In general the degree of the annihilating polynomial matters.
 
+Finite support beyond $s\mid p+1$ is one row. At $p=7$, $s=5$, $m=n=1$ the verifier takes $P(z)=1+p^2z^4$, the reduced $L$-polynomial of $y^2=x^5+1$ as computed from point counts over $\mathbb F_7$ and $\mathbb F_{49}$, and finds the order of the filtered difference at $r=8$ to be exactly $16=3r-4g$. The raw difference has order 13 there.
+
+The row assumes $\det(I-zM)$ is this polynomial and does not test that. It covers only $r=4g$, so the gain at $r>4g$ has no finite check.
+
 Here are the changes to the proof. Keep $b=1/2$, $q_j=j/s$. Take indices $1\le j<s$ omitting $2j=s$, and call them low for $j\le g$, high for $j>s/2$. Use the coordinates $E_j=B[e_j]$ where
 
 $$

@@ -41,4 +41,12 @@ Run in this directory with the standard library.
     python3 -I -B -W error verify_q21_forcing.py
     sha256sum -c SHA256SUMS
 
-The [certificate](Q21_FORCING_CERT.json) records 324 families at varying depths, the two exceptional rational differences, carry cycles and six rejected mutations. Each table row specifies its prime, step, multiplier, starting index and trace. Outside the matched steps the sweep uses the formal zero trace, including at small primes. A null order means zero at the recorded precision. The finite checks include direct integer sums, a separate modular ratio evaluation and failure, equality and strict improvement across a complete Newton interpolation period. The all-depth results are written mathematical proofs.
+The [certificate](Q21_FORCING_CERT.json) records 358 families at varying depths, the two exceptional rational differences, carry cycles, one Theorem 4 row and eight rejected mutations. Each table row specifies its prime, step, multiplier, starting index and trace. Outside the matched steps the sweep uses the formal zero trace, including at small primes.
+
+A null order means zero at the recorded precision. The families include steps dividing $p+1$ at primes 11, 13, 17 and 23, to depth five or four.
+
+The Theorem 4 row takes $p=7$, $s=5$, $m=n=1$ and the reduced $L$-polynomial of $y^2=x^5+1$ computed from point counts over $\mathbb F_7$ and $\mathbb F_{49}$. It finds the filtered order at depth eight equal to 16, which is $3r-4g$ with $g=2$.
+
+It does not check that $\det(I-zM)$ equals that polynomial, and no depth above eight is run for it.
+
+The finite checks include direct integer sums, a separate modular ratio evaluation and failure, equality and strict improvement across a complete Newton interpolation period. The all-depth results are written mathematical proofs.
