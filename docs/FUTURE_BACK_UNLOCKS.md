@@ -57,14 +57,14 @@ $$
 A_{r,m}^{(s)}=\nabla_+^m P_r(s)=\sum_j\binom{r+2-j}{j}\binom{s-r-2+j}{r-m}.
 $$
 
-With zero padding, $(A_{k,m}^{(k+3)})^2\ge A_{k-1,m}^{(k+3)}A_{k+1,m}^{(k+3)}$ had zero failures for $2\le k\le30$, $0\le m\le k+1$ (**finite**, check `common`). Proving this pointwise inequality and controlling the mixed indices is **open strategy**. Squaring a sum introduces products the diagonal test never sees.
+With zero padding, $(A_{k,m}^{(k+3)})^2\ge A_{k-1,m}^{(k+3)}A_{k+1,m}^{(k+3)}$ had zero failures for $2\le k\le30$, $0\le m\le k+1$ (**finite**, check `common` in [`future_back_unlocks_checks.py`](future_back_unlocks_checks.py)). Proving this pointwise inequality and controlling the mixed indices is **open strategy**. Squaring a sum introduces products the diagonal test never sees.
 
 $$
 \Delta_k(n)=\sum_{m=0}^{2k}c_{k,m}\binom{n-s}{m},\qquad
 c_{k,m}=\sum_{i=0}^m(-1)^{m-i}\binom mi\Delta_k(s+i),\quad n\ge s.
 $$
 
-**Finite** (check `expansion`). All 60/60 expansions for $1\le k\le60$ have nonnegative integer coefficients at this minimal shift. Zeros occur, e.g. $c_{6,0}=0$. One certificate covers the entire tail. Direct checks for $2\le n\le k+2$ complete each column.
+**Finite** (check `expansion` in [`future_back_unlocks_checks.py`](future_back_unlocks_checks.py)). All 60/60 expansions for $1\le k\le60$ have nonnegative integer coefficients at this minimal shift. Zeros occur, e.g. $c_{6,0}=0$. One certificate covers the entire tail. Direct checks for $2\le n\le k+2$ complete each column.
 
 **Open strategy.** For a uniform proof, collect products of indices $a,b$ against $\binom ma\binom a{a+b-m}$, the number of pairs of subsets covering an $m$-set. This reproduces the differences through $k=20$ (**computed, not shipped**). A negative coefficient would refute this certificate strategy while leaving row LC open. **Open.** For a separate $p$-adic test, plot $(m,v_p(c_{k,m})-v_p(m!))$ for nonzero terms to track divisibility in the falling-factorial basis. Re-expand in powers before inferring root valuations from a Newton polygon.
 
