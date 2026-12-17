@@ -185,7 +185,7 @@ The same argument applies to a primitive triple $D$ of distinct distances. Let $
 B=\{(1,0)\}\cup
 \{(q,\lceil q\delta\rceil-1): q\in P\}.
 ```
-Indeed $S$ is nonempty by pair-sum attainment, and the total length of any run of equalities is at most $tM$. For $D=\{1,50,57\}$, only $58$ belongs to $S$. Adding $58$ gives the upper bound $71/165<25/58$.
+Indeed $S$ is nonempty by pair-sum attainment, and the total length of any run of equalities is at most $tM$. For $D=\{1,50,57\}$, only $58$ belongs to $S$. Adding $58$ gives the upper bound $71/165<25/58$. This is a first, weak bound. The sharper bounds $46/107$ below and $287/920$ in the four-distance subsection are the ones to use for this set.
 
 ### The last block has a prescribed successor
 
@@ -194,7 +194,7 @@ After exactly $t$ equality blocks the next site must be empty, so a strict block
 \boxed{\max\left\{\frac{tM\delta}{tM+1},
   \max_{(q,c)}\frac{(t-1)M\delta+c}{(t-1)M+q}\right\}}
 ```
-as an upper bound. For the triple take the strict alternatives indexed by $P$ above. For a single admissible length put $M=p$ and $\delta=h/p$ in the nonmixed case. The ratio $(x\delta+c)/(x+q)$ increases with $x$ by the sign of $q\delta-c$. In the relaxation that retains only block lengths, counts and run limits, discard infeasible alternatives with $c<1$. Repeating a maximising group of full length-$M$ blocks and its specified successor then attains the bound. Actual packings may have additional restrictions. In the example the new bound is $\max(25/59,21/51,24/58,46/107)=46/107$.
+as an upper bound. For the triple take the strict alternatives indexed by $P$ above. For a single admissible length put $M=p$ and $\delta=h/p$ in the nonmixed case. The ratio $(x\delta+c)/(x+q)$ increases with $x$ by the sign of $q\delta-c$. In the relaxation that retains only block lengths, counts and run limits, discard infeasible alternatives with $c<1$. Repeating a maximising group of full length-$M$ blocks and its specified successor then attains the bound. Actual packings may have additional restrictions. In the example the new bound is $\max(25/59,21/51,24/58,46/107)=46/107$. The four-distance argument in the next subsection lowers it further to $287/920$.
 
 ### The four distances retain more information
 

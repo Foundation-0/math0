@@ -405,77 +405,16 @@ def expansion():
                 mixed_family_k_max=4, boolean_to=9)
 
 
-def searles_control():
-    # Public mathematical data from farilyaz, PR 2566, witnesses.csv.
-    rows = (
-        (23,32,16,32,42,62,84,173,182,348),
-        (28,33,14,30,40,60,80,165,174,332),
-        (29,34,20,38,52,78,104,215,226,432),
-        (32,26,12,24,32,48,64,137,142,272),
-        (35,68,18,36,46,70,94,199,206,396),
-        (39,80,18,36,48,70,94,199,206,396),
-        (40,69,16,34,44,68,90,189,196,376),
-        (41,70,22,42,56,86,114,239,248,476),
-        (44,81,16,34,46,68,90,191,198,380),
-        (45,82,22,42,58,86,114,241,250,480),
-        (48,73,12,26,34,50,68,143,148,284),
-        (49,74,18,34,46,68,92,193,200,384),
-        (55,128,16,32,42,62,84,175,182,348),
-        (60,129,14,30,40,60,80,167,174,332),
-        (61,130,20,38,52,78,104,217,226,432),
-        (66,36,14,30,38,58,78,161,170,324),
-        (70,48,14,30,40,58,78,163,172,328),
-        (72,38,18,36,48,74,98,205,216,412),
-        (76,50,18,36,50,74,98,205,216,412),
-        (80,42,14,28,38,56,76,157,166,316),
-        (98,132,14,30,38,58,78,165,172,328),
-        (102,144,14,30,40,58,78,165,172,328),
-        (104,134,18,36,48,74,98,207,216,412),
-        (108,146,18,36,50,74,98,207,216,412),
-        (112,138,14,28,38,56,76,159,166,316),
-        (128,58,12,24,32,48,64,135,142,272),
-        (130,93,12,27,34,51,68,145,151,290),
-        (131,100,18,36,46,70,94,195,204,392),
-        (135,112,18,36,48,70,94,197,206,396),
-        (136,101,16,34,44,68,90,187,196,376),
-        (137,102,22,42,56,86,114,237,248,476),
-        (140,113,16,34,46,68,90,189,198,380),
-        (141,114,22,42,58,86,114,239,250,480),
-        (144,105,12,26,34,50,68,141,148,284),
-        (145,106,18,34,46,68,92,191,200,384),
-    )
-    w = (35,73,96,143,192,402,420,804)
-    signs = [v for v in product((-1,0,1),repeat=8)
-             if sum(x*y for x,y in zip(v,w))>0]
-    require(len(signs)==(3**8-1)//2,'tie')
-    # Each open facet is certified by a point in its relative interior.
-    walls = set()
-    for left,right,*u in rows:
-        a = tuple(((right>>i)&1)-((left>>i)&1) for i in range(8))
-        d = sum(x*y for x,y in zip(a,w))
-        e = -sum(x*y for x,y in zip(a,u))
-        require(d>0 and e>0 and min(u)>0 and not left&right,'crossing')
-        z = tuple(e*x+d*y for x,y in zip(w,u))
-        require(all(sum(x*y for x,y in zip(b,z))>0 if b!=a else
-                    sum(x*y for x,y in zip(b,z))==0 for b in signs),'wall')
-        walls.add(a)
-    # Adjacent translations can be counted by the multiplicity of each
-    # ternary normal among all successive differences of subset vectors.
-    order = sorted(product((0,1),repeat=8),key=lambda v:sum(x*y for x,y in zip(v,w)))
-    edges = [tuple(y-x for x,y in zip(r,t)) for r,t in zip(order,order[1:])]
-    eligible = {a for a in edges if edges.count(a)==2**a.count(0)}
-    require(len(walls)==35 and walls==eligible,'facets')
-    return dict(positive_normals=len(signs), facets_at_least=len(walls),
-                flippable=len(eligible), translated_edges=sum(2**v.count(0) for v in walls))
-
-
 def main():
     record = dict(schema='portfolio.1', scope='finite checks, general proofs in companion note',
                   gaps=gap_checks(), forbidden_period=bans(), all_sums=blocked_sums(), compounds=spectral(),
-                  PR2566=searles_control(), capacities=expansion(), sha256_verifier=sha256(Path(__file__).read_bytes()).hexdigest())
+                  capacities=expansion(), sha256_verifier=sha256(Path(__file__).read_bytes()).hexdigest())
     target = Path(__file__).with_name('PORTFOLIO_1337_UNLOCKS_CERT.json')
     raw = (json.dumps(record,sort_keys=True,indent=2,default=str)+'\n').encode()
-    target.write_bytes(raw)
+    if target.exists():
+        require(target.read_bytes()==raw,'certificate mismatch')
+    else:
+        target.write_bytes(raw)
     print('PASS',sha256(raw).hexdigest())
 
 

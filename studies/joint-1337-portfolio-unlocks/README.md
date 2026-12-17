@@ -35,6 +35,6 @@ do
 done
 ```
 
-The [first verifier](verify_1337_portfolio_unlocks.py) writes the [first certificate](PORTFOLIO_1337_UNLOCKS_CERT.json). Its controls include 6,483 rotation comparisons, 199 doubly stochastic matrices and 27,136 coefficient identities. The independent N0 check of 35 facets uses [farilyaz’s numerical witnesses](https://github.com/1337isnot1337/solved-conjectures/blob/5b5d3ef7d80a9c5c6e4fd2938e6227fe660576cd/results/searles-counterexample/witnesses.csv) under the [upstream licence](UPSTREAM_LICENSE.txt).
+The [first verifier](verify_1337_portfolio_unlocks.py) recomputes the [first certificate](PORTFOLIO_1337_UNLOCKS_CERT.json), writing it if absent and requiring byte equality if present. Its controls include 6,483 rotation comparisons, 199 doubly stochastic matrices and 27,136 coefficient identities.
 
 The [second verifier](verify_sop27_1337_portfolio_peel.py) recomputes the [second certificate](SOP27_1337_PORTFOLIO_PEEL_CERT.json), writing it if absent and requiring byte equality if present. Pass `--check FILE` to compare a separate copy. It tests 22,260 even-gap pairs, 1,688 full parity rectangles, 84 forbidden sumsets, 328 matrix and reflection choices and 19,116 column multisets. The finite checks complement the general arguments. Those arguments take the linked three-distance, nonmixed and weighted nonvanishing results as inputs.
