@@ -41,14 +41,26 @@ def check(cond, msg):
     return cond
 
 
-def frac_dec(x, places=6):
-    """Exact decimal string of a Fraction by integer long division (no floats)."""
+def frac_dec(x, places=6, mode="nearest"):
+    """Exact decimal string of a Fraction by integer long division (no floats).
+
+    mode "down" floors and "up" ceils (use these for the ends of an enclosure);
+    mode "nearest" rounds half up and is not an enclosure.
+    """
+    if mode not in ("nearest", "down", "up"):
+        raise ValueError("frac_dec mode must be nearest, down or up")
     neg = x < 0
+    if neg and mode != "nearest":
+        mode = "up" if mode == "down" else "down"
     x = abs(x)
     scale = 10 ** places
     q, r = divmod(x.numerator * scale, x.denominator)
-    if 2 * r >= x.denominator:
-        q += 1
+    if mode == "up":
+        if r:
+            q += 1
+    elif mode == "nearest":
+        if 2 * r >= x.denominator:
+            q += 1
     s = str(q).rjust(places + 1, "0")
     out = s[:-places] + "." + s[-places:]
     return ("-" if neg else "") + out
@@ -271,8 +283,8 @@ def section_singular_series(P=100000):
           "series: S in (11.43, 11.44)")
     cert = {
         "P": P, "tail_deficit": str(deficit),
-        "partial_product_dec": frac_dec(S, 15),
-        "S_lo_dec": frac_dec(S_lo, 15), "S_hi_dec": frac_dec(S_hi, 15),
+        "partial_product_dec": frac_dec(S, 15, "up"),
+        "S_lo_dec": frac_dec(S_lo, 15, "down"), "S_hi_dec": frac_dec(S_hi, 15, "up"),
         "p2_factor": "8", "p3_factor": "9/4",
         "p_ge_5_factor": "p^2(p-3)/(p-1)^3 = 1-3/(p-1)^2-2/(p-1)^3",
         "note": "exact rational partial product computed in Fraction; decimal enclosures by integer long division",
@@ -449,8 +461,8 @@ def section_prediction(counts, S_lo, S_hi):
         check(plo <= phi, f"prediction: interval order at T={T}")
         rows.append({
             "T": T, "n_label": nlabel, "observed": obs,
-            "pred_lo_dec": frac_dec(plo, 3), "pred_hi_dec": frac_dec(phi, 3),
-            "ratio_lo_dec": frac_dec(rlo, 4), "ratio_hi_dec": frac_dec(rhi, 4),
+            "pred_lo_dec": frac_dec(plo, 3, "down"), "pred_hi_dec": frac_dec(phi, 3, "up"),
+            "ratio_lo_dec": frac_dec(rlo, 4, "down"), "ratio_hi_dec": frac_dec(rhi, 4, "up"),
         })
     return {"status": "CONDITIONAL Bateman-Horn / Hardy-Littlewood heuristic",
             "method": "rigorous fixed-point integer Darboux bounds, zero floats",

@@ -11,7 +11,7 @@
 ## Open, and not claimed
 
 - **Infinitude** of t with 6t+1, 8t+1, 12t+1 all prime (Dickson 1904; Bateman–Horn 1962). Counting further does not prove it.
-- **The asymptotic** N(T) ~ S·I(T). The ratio at 10^7 is 0.9989–1.0014, which is consistent with it, and the convergence is empirical.
+- **The asymptotic** N(T) ~ S·I(T). The ratio at 10^7 is 0.9989–1.0015, which is consistent with it, and the convergence is empirical.
 - **General excess m.** The geometric classifier exists only for m = 16. Deriving the arithmetic skeleton for other even m, and the m = 11 and m = 13 clauses of Kurz's conjectures, needs geometric input first. Once that input exists, the machinery above applies directly.
 - **Higher-dimensional excess.** If d-dimensional analogues produce longer +1 tuples, admissibility is automatic and infinitude is again a generalized Dickson question.
 

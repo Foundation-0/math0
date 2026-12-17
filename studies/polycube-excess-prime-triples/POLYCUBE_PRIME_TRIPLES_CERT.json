@@ -144,54 +144,54 @@
         "n_label": null,
         "observed": 1,
         "pred_hi_dec": "3.002",
-        "pred_lo_dec": "2.087",
+        "pred_lo_dec": "2.086",
         "ratio_hi_dec": "0.4792",
-        "ratio_lo_dec": "0.3332"
+        "ratio_lo_dec": "0.3331"
       },
       {
         "T": 100,
         "n_label": null,
         "observed": 5,
-        "pred_hi_dec": "8.215",
-        "pred_lo_dec": "7.192",
-        "ratio_hi_dec": "0.6952",
+        "pred_hi_dec": "8.216",
+        "pred_lo_dec": "7.191",
+        "ratio_hi_dec": "0.6953",
         "ratio_lo_dec": "0.6086"
       },
       {
         "T": 1000,
         "n_label": null,
         "observed": 18,
-        "pred_hi_dec": "27.017",
+        "pred_hi_dec": "27.018",
         "pred_lo_dec": "25.921",
-        "ratio_hi_dec": "0.6944",
+        "ratio_hi_dec": "0.6945",
         "ratio_lo_dec": "0.6662"
       },
       {
         "T": 10000,
         "n_label": null,
         "observed": 95,
-        "pred_hi_dec": "115.756",
-        "pred_lo_dec": "114.419",
+        "pred_hi_dec": "115.757",
+        "pred_lo_dec": "114.418",
         "ratio_hi_dec": "0.8303",
-        "ratio_lo_dec": "0.8207"
+        "ratio_lo_dec": "0.8206"
       },
       {
         "T": 100000,
         "n_label": null,
         "observed": 577,
-        "pred_hi_dec": "603.897",
-        "pred_lo_dec": "601.348",
-        "ratio_hi_dec": "0.9595",
-        "ratio_lo_dec": "0.9555"
+        "pred_hi_dec": "603.898",
+        "pred_lo_dec": "601.347",
+        "ratio_hi_dec": "0.9596",
+        "ratio_lo_dec": "0.9554"
       },
       {
         "T": 1000000,
         "n_label": null,
         "observed": 3556,
-        "pred_hi_dec": "3572.796",
+        "pred_hi_dec": "3572.797",
         "pred_lo_dec": "3563.083",
-        "ratio_hi_dec": "0.9980",
-        "ratio_lo_dec": "0.9953"
+        "ratio_hi_dec": "0.9981",
+        "ratio_lo_dec": "0.9952"
       },
       {
         "T": 4166,
@@ -200,15 +200,15 @@
         "pred_hi_dec": "64.741",
         "pred_lo_dec": "63.533",
         "ratio_hi_dec": "0.7713",
-        "ratio_lo_dec": "0.7569"
+        "ratio_lo_dec": "0.7568"
       },
       {
         "T": 41666,
         "n_label": 1000000,
         "observed": 279,
-        "pred_hi_dec": "316.492",
-        "pred_lo_dec": "314.645",
-        "ratio_hi_dec": "0.8867",
+        "pred_hi_dec": "316.493",
+        "pred_lo_dec": "314.644",
+        "ratio_hi_dec": "0.8868",
         "ratio_lo_dec": "0.8815"
       }
     ],
@@ -231,7 +231,7 @@
       "exact finite prime-triple counts and rigorous prediction bounds"
     ]
   },
-  "sha256": "861a953b880406064273659ab28a059f8cd0c00deb085bc807e6eadd20199d11",
+  "sha256": "330f878b11a6f8088f3e7dbb0d5fbe5ad0a6d4e47def6943af8f5ab5a06bc1f9",
   "singular_series": {
     "P": 100000,
     "S_hi_dec": "11.433021899615659",

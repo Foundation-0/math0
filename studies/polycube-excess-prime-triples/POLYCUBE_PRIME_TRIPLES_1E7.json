@@ -36,12 +36,12 @@
   "prediction_t_le_1e7": {
     "T": 10000000,
     "observed": 22940,
-    "pred_hi_dec": "22965.061",
-    "pred_lo_dec": "22907.199",
-    "ratio_hi_dec": "1.0014",
+    "pred_hi_dec": "22965.062",
+    "pred_lo_dec": "22907.198",
+    "ratio_hi_dec": "1.0015",
     "ratio_lo_dec": "0.9989",
     "status": "CONDITIONAL Bateman-Horn / Hardy-Littlewood heuristic"
   },
-  "sha256": "81806f29927df05befa7ddcdbe2fd891ee53b9cf75de85cf8ac03a74c030f528",
+  "sha256": "a639d09932156954791ac1fa177cd59e76bbdbd77dcc62ba136c056d82ac645b",
   "sieve_limit": 120000001
 }

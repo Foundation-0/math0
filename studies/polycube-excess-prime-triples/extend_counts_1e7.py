@@ -72,9 +72,9 @@ def main():
     prediction = {
         "status": "CONDITIONAL Bateman-Horn / Hardy-Littlewood heuristic",
         "T": T, "observed": c,
-        "pred_lo_dec": v.frac_dec(plo, 3), "pred_hi_dec": v.frac_dec(phi, 3),
-        "ratio_lo_dec": v.frac_dec(Fraction(c) / phi, 4),
-        "ratio_hi_dec": v.frac_dec(Fraction(c) / plo, 4),
+        "pred_lo_dec": v.frac_dec(plo, 3, "down"), "pred_hi_dec": v.frac_dec(phi, 3, "up"),
+        "ratio_lo_dec": v.frac_dec(Fraction(c) / phi, 4, "down"),
+        "ratio_hi_dec": v.frac_dec(Fraction(c) / plo, 4, "up"),
     }
     failures += len(v.FAILURES)
 

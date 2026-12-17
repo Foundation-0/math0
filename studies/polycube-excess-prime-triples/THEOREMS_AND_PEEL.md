@@ -49,25 +49,25 @@ Chernick's (6t+1)(12t+1)(18t+1) behaves the opposite way: it satisfies Korselt a
 
 ## Theorem 5 (exact counts) [U]
 
-Let N(T) be the number of t ≤ T with 6t+1, 8t+1, 12t+1 all prime. Then N(10)=1, N(10²)=5, N(10³)=18, N(10⁴)=95, N(10⁵)=577, N(10⁶)=3556, N(10⁷)=22940, and the hits begin t = 5, 35, 51, 56, 96, … The number of missing n ≤ X is N(⌊(X+1)/24⌋), which gives 49, 279, 1767 and 11234 for X = 10^5, 10^6, 10^7 and 10^8. Minimality of 119 is direct: t = 1, 2, 3, 4 fail at 9, 25, 25, 49. The value n = 143 is not missing because (143+4)/3 = 49 = 7².
+Let N(T) be the number of t ≤ T with 6t+1, 8t+1, 12t+1 all prime. Then N(10)=1, N(10²)=5, N(10³)=18, N(10⁴)=95, N(10⁵)=577, N(10⁶)=3556, N(10⁷)=22940, and the hits begin t = 5, 35, 51, 56, 96, … The number of exceptional n ≤ X is N(⌊(X+1)/24⌋), and by Theorem 0 [M] these are the missing n, which gives 49, 279, 1767 and 11234 for X = 10^5, 10^6, 10^7 and 10^8. Minimality of 119 is direct: t = 1, 2, 3, 4 fail at 9, 25, 25, 49. The value n = 143 is not missing because (143+4)/3 = 49 = 7².
 
 ## Prediction (bounds [U], meaning [C])
 
 The verifier encloses I(T) = ∫₁^T dt / (ln(6t+1) ln(8t+1) ln(12t+1)) between Darboux sums on a geometric partition. Each logarithm is bounded by an atanh series with a proved tail and rounded outward in 60-bit fixed point, so the enclosure of S·I(T) is a theorem about a number. Reading that number as the expected count is the Bateman–Horn heuristic, which is **[C]**.
 
-| T | N(T) | ratio N(T) / (S·I(T)) |
+| T | N(T) | ratio N(T) / (S·I(T)), outward-rounded enclosure |
 | --- | --- | --- |
-| 10 | 1 | 0.3332–0.4792 |
-| 10³ | 18 | 0.6662–0.6944 |
-| 10⁴ | 95 | 0.8207–0.8303 |
-| 10⁵ | 577 | 0.9555–0.9595 |
-| 10⁶ | 3556 | 0.9953–0.9980 |
-| 10⁷ | 22940 | 0.9989–1.0014 |
+| 10 | 1 | 0.3331–0.4792 |
+| 10³ | 18 | 0.6662–0.6945 |
+| 10⁴ | 95 | 0.8206–0.8303 |
+| 10⁵ | 577 | 0.9554–0.9596 |
+| 10⁶ | 3556 | 0.9952–0.9981 |
+| 10⁷ | 22940 | 0.9989–1.0015 |
 
 ## The why-ladder
 
 1. **What is missing?** The value m = 16 at n = 119, 839, 1223, … [M]
-2. **Why three primality tests?** Removing the geometry leaves five box constructions. Even n always have one, and for odd n each of the remaining three dies exactly when A, B or C is prime (Theorem 0). [M], re-swept [U]
+2. **Why three primality tests?** Removing the geometry leaves five box constructions. Even n always have one (n+4 = 4h or n+6 = 4h). For odd n those two fail, and each of the other three needs a quotient to be a composite integer: (n+3)/2 for the third, (n+5)/2 for the fourth, (n+4)/3 for the fifth. A test fails when its quotient is prime, and also when the quotient is not an integer, for instance when 3 does not divide n+4. The exact case split is the content of `parameter_iff` (Theorem 0), which is cited and not re-derived here. Its upshot is that all five fail together only when A, B and C are prime integers. [M], re-swept [U]
 3. **Why n = 24t − 1?** Integrality and parity of the three quotients force the class 23 mod 24, and the quotients become the affine forms 12t+1, 6t+1, 8t+1 (Theorem 1). [U]
 4. **Why can residues never rule the triple out?** The constant term 1 keeps t ≡ 0 free modulo every prime, so no finite sieve kills every t (Theorem 2). [U]
 5. **Is it secretly a Carmichael family?** No. Q ≡ 1 (mod 3) blocks Korselt, and this is exactly where it parts from Chernick (Theorem 4). [U]
