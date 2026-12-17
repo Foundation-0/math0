@@ -7,7 +7,7 @@ These are successive records of the calculation. Some starting results also occu
 | Wells at exponents 1 and 2 | Three on five sites | Four on six and seven | Five on seven and eight | Six on eight, seven on nine. Two all-size ranges |
 | Scalar dimension near half radius | 555–562 at order nine, then 555–558 | 556–558 at orders nine and ten | 557–558 | 558 at both. The next lower bound rises from 2050 to 2195 |
 | Connected swaps | Maximum 26 on seven states | 34 on eight, six extending families | Branching ties at five and six | Unchanged |
-| Fourth moment | $28/9$ in one step, then $3+o(1)$ recursively | Through $5/2$ to $43/18$ in the leading term | $190/81$ with an explicit error | $2+o(1)$ after separating short pairs, with a different error |
+| Fourth moment | $28/9$ in one step, then $3+o(1)$ recursively | Through $5/2$ to $43/18$ in the leading term | $190/81$ with an explicit error, conditional on one unproved step | $2+o(1)$ after separating short pairs, with a different error |
 | Code sizes | Pair bounds alone allow fractions | 10, 13, 16 at lengths five to seven | 20–21 at length eight | All eight columns must split 7,7,7 for 21 |
 | Carry orders | Tests at small primes, then the prefix at 7 and 17 | 26 exceptions through 199 including the lift at 29 | 49 through 1,000 | All second digits and slopes, including 36 misses above 29 |
 | Hessian thresholds | Pyramid and disphenoid | Two-scale examples | Arbitrary block multiplicity and a nullity obstruction | Unchanged |

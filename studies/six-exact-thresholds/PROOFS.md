@@ -284,12 +284,19 @@ For positive integral $u+v$ it is at least $1/3$, and when exactly one is positi
 We can save more. Take $m\ge6$.
 
 * If the nearest neighbour is at distance at least two, the number $j$ at distance two is at most three by the box row. Then $R_3\le j/9+(1-j/4)8/27$. At $j=1,2$ subtract at least $1/27$ for growth. At $j=3$ there must be two different supports of size two, since three neighbours on identical support would themselves use only two letters at each coordinate. Their omission events have union probability at least $2/9-1/27=5/27$. Subtract $5/81$. Including $j=0$, we get $h_x\le28/81$.
-* Exactly one growing fibre saves a further $1/3$ beyond the endpoint charges. For two different distance-one pairs the growth coordinates differ, so exactly one grows with probability $4/9$. For partners the shared fibre saves a further $2/3$ with probability $1/3$.
+* Exactly one growing fibre saves a further $1/3$ beyond the endpoint charges. For two different distance-one pairs the growth coordinates differ, so the two partner events occur with probability $4/9$ for exactly one of them. For partners the shared fibre saves a further $2/3$ with probability $1/3$.
+  **The $4/9$ step is not proved.** A fibre can also grow through another neighbour, so the partner events alone do not bound the probability that exactly one fibre grows. A conditional union bound, as in the next bullet, would be needed.
 * Suppose only $x$ has a distance-one partner, and $y$ has none. Condition on omitting the partner column. A collision of $y$ with either partner is the same event on the remaining coordinates. If both distances equal $d\ge2$, this replaces their combined row contribution $2\cdot3^{-d}$ by $3^{1-d}$. All other distances from $y$ stay unchanged. By the union bound the conditional probability of growth at $y$ is at most $4/9+1/9=5/9$. Thus $x$ alone grows with probability at least $4/27$.
 
-The mixed coefficient above two is therefore at most $(7/18+28/81)/2-4/81$ plus the row correction. Two close endpoints give at most $7/18-4/27$ plus that correction. Both are below $28/81$ before the correction. Multiplying by $1-1/m$ absorbs $1/(6\cdot3^{m-3})$ since $m-1\le6\cdot3^{m-3}$. At $m\le5$ the crude $(8/3)(1-1/m)$ suffices. Hence
+The mixed coefficient above two is therefore at most $(7/18+28/81)/2-4/81$ plus the row correction. Two close endpoints from different pairs give at most $7/18-4/27$ plus that correction, but only if the unproved step above holds.
+
+Without that step this case gives $7/18$, the source of $43/18$. Both cases are below $28/81$ before the correction only under that step.
+
+Multiplying by $1-1/m$ absorbs $1/(6\cdot3^{m-3})$ since $m-1\le6\cdot3^{m-3}$. At $m\le5$ the crude $(8/3)(1-1/m)$ suffices. Hence, **conditional on the unproved step in the second bullet,**
 
 $$\boxed{F\le190/81+3(5/6)^n.}$$
+
+This bound is not proved. The finite bound with leading coefficient $5/2$ is derived earlier in this section, before that step.
 
 The improvement uses the same projection and rank argument. The events for the two endpoints cannot always be maximised separately. Sharpness of the new coefficient remains open.
 

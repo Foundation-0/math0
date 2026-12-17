@@ -216,7 +216,7 @@ $$
 \boxed{F\le\big(\sqrt{A_n}+2(19/20)^{n/2}\big)^2.}
 $$
 
-One may always take the smaller of this and the earlier finite bound $190/81+3(5/6)^n$. The improvement in the limit comes from removing an entire small subcode before the component estimate.
+The earlier finite bound $190/81+3(5/6)^n$ is conditional on an unproved step in PROOFS.md (the probability that exactly one fibre grows), so it is not offered here as a bound to cite. The bound above does not use it. The improvement in the limit comes from removing an entire small subcode before the component estimate.
 
 **Lower bound for the partition estimate.** There are trifferent codes of size $m\ge(10/9)^n$ for all sufficiently large $n$. Take $\lceil2(10/9)^n\rceil$ independent uniform ternary words. For each triple of indices the failure probability is $(7/9)^n$. Since $(10/9)^2(7/9)<1$, deleting one index per failing triple costs $o((10/9)^n)$ for some choice. Repeated words cannot remain once there are at least three. Take positive uniform weights on such a code. Flatten any recursive partition into its leaves. For a cardinality leaf of size $b$ the fourth-root cost is $b(5/6)^{n/4}/\sqrt m$. For a projection leaf of size $b\ge2$ it is at least
 
