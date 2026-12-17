@@ -147,5 +147,5 @@ Set $B_r$ to $N$ times the displayed constant term, $B_0=0$. Then the desired $3
 
 - `TateLift.lean` — ten theorems plus two defs, pure `Init`, no Mathlib, no `sorry`/`axiom`/`native_decide`.
 - `lakefile.toml`, `lean-toolchain` — single library `TateLift` on Lean `v4.36.0`.
-- `verify.py` — replay of the modular verification; not runnable from this PR because `jobs.py` and `data.csv` are not committed.
+- `verify.py` — replay of the modular verification. Not runnable from this PR because `jobs.py` and `data.csv` are not committed.
 - `grid.cpp` — exact streaming generator for the recorded rows.
