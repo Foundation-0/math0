@@ -204,50 +204,92 @@ def compositions(i, parts):
             yield (head,) + tail
 
 
-# Multinomial expansion s^i = sum_{|alpha|=i} i!/alpha! z^{2 alpha};
-# diagonal Gram entries i!/((r+1) alpha!) >= 1/(r+1).
+def mvmul(a, b):
+    """Product of multivariate polynomials stored as {exponent tuple: Fraction}."""
+    out = {}
+    for ka, va in a.items():
+        for kb, vb in b.items():
+            key = tuple(x + y for x, y in zip(ka, kb))
+            out[key] = out.get(key, Fraction(0)) + va * vb
+    return {k: v for k, v in out.items() if v != 0}
+
+
+def mvadd(a, b):
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = out.get(k, Fraction(0)) + v
+    return {k: v for k, v in out.items() if v != 0}
+
+
+# Multinomial expansion (x_1^2+...+x_n^2)^i == sum_{|alpha|=i} i!/alpha! (x^alpha)^2,
+# checked by multiplying the sum out term by term. Each coefficient is the
+# positive diagonal Gram entry i!/alpha! of the square (x^alpha)^2; the ball
+# weight u0 has coefficient 1/(r+1) on s^i, so entry i!/((r+1) alpha!) >= 1/(r+1).
 for n in (1, 2, 3):
-    for r in range(1, 6):
-        for i in range(r + 1):
-            for alpha in compositions(i, n):
-                mc = factorial(i)
-                for a in alpha:
-                    mc //= factorial(a)
-                check(Fraction(mc, r + 1) >= Fraction(1, r + 1),
-                      "p3_ball_gram n=%d r=%d i=%d alpha=%s" % (n, r, i, alpha))
+    ssum = {tuple(2 if t == j else 0 for t in range(n)): Fraction(1)
+            for j in range(n)}
+    power = {tuple([0] * n): Fraction(1)}
+    for i in range(6):
+        if i > 0:
+            power = mvmul(power, ssum)
+        rhs = {}
+        for alpha in compositions(i, n):
+            mc = factorial(i)
+            for a in alpha:
+                mc //= factorial(a)
+            rhs[tuple(2 * a for a in alpha)] = Fraction(mc)
+        check(power == rhs, "p3_ball_expansion n=%d i=%d" % (n, i))
+        check(all(v >= 1 for v in rhs.values()),
+              "p3_ball_gram_diag n=%d i=%d" % (n, i))
 
 
-# Box (Thm 3.8): 1D factor u0(z) + (1-z^2) u1(z) = 1, re-expanded in g=1-z^2.
-def ppow(a, e):
-    out = {0: Fraction(1)}
-    for _ in range(e):
-        out = pmul(out, a)
-    return out
-
-
+# Box (Thm 3.8): 1D factor u0(t) + (1-t) u1(t) = 1 with t = z^2, where
+# u0 = sum_i t^i/(r+1) and u1 = sum_i (r-i) t^i/(r+1) have nonnegative
+# coefficients, so each is a sum of squares of monomials in z.
 for n in (1, 2, 3):
     for r in (1, 2, 3):
         u0z = {i: Fraction(1, r + 1) for i in range(r + 1)}
         u1z = {i: Fraction(r - i, r + 1) for i in range(r)}
-        sub = {0: Fraction(1), 1: Fraction(-1)}  # t = z^2 = 1 - g
-        u0g = psum([pscale(c, ppow(sub, i)) for i, c in u0z.items()])
-        u1g = psum([pscale(c, ppow(sub, i)) for i, c in u1z.items()])
-        f1 = padd(u0g, pmul({1: Fraction(1)}, u1g))  # u0(g) + g*u1(g) == 1
-        check(f1 == {0: Fraction(1)}, "p3_box_1d r=%d" % r)
-        # tensor product over n coordinates: multivariate poly in g_1..g_n
-        prod = {tuple([0] * n): Fraction(1)}
-        for j in range(n):
-            fj = {(tuple(k if t == j else 0 for t in range(n))): v
-                  for k, v in f1.items()}
-            out = {}
-            for ka, va in prod.items():
-                for kb, vb in fj.items():
-                    key = tuple(x + y for x, y in zip(ka, kb))
-                    out[key] = out.get(key, Fraction(0)) + va * vb
-            prod = {k: v for k, v in out.items() if v != 0}
-        check(prod == {tuple([0] * n): Fraction(1)},
-              "p3_box_tensor n=%d r=%d" % (n, r))
-        check(all(v >= 0 for v in prod.values()), "p3_box_nonneg n=%d r=%d" % (n, r))
+        check(all(v >= 0 for v in u0z.values())
+              and all(v >= 0 for v in u1z.values()),
+              "p3_box_sos_coeffs r=%d" % r)
+        one_d = padd(u0z, pmul({0: Fraction(1), 1: Fraction(-1)}, u1z))
+        check(one_d == {0: Fraction(1)}, "p3_box_1d r=%d" % r)
+        # Tensor product over n coordinates in the variables t_1..t_n, expanded
+        # by subsets S of coordinates that take the g_j u1(t_j) branch:
+        #   prod_j (u0(t_j) + g_j u1(t_j)) = sum_S [prod_{j in S} u1(t_j)
+        #       prod_{j not in S} u0(t_j)] prod_{j in S} g_j,   g_j = 1 - t_j.
+        zero = tuple([0] * n)
+
+        def unit(j, k):
+            return tuple(k if t == j else 0 for t in range(n))
+
+        u0v = [{unit(j, k): v for k, v in u0z.items()} for j in range(n)]
+        u1v = [{unit(j, k): v for k, v in u1z.items()} for j in range(n)]
+        gv = [{zero: Fraction(1), unit(j, 1): Fraction(-1)} for j in range(n)]
+        total = {}
+        max_g_degree = 0
+        for mask in range(1 << n):
+            term = {zero: Fraction(1)}
+            sigma = {zero: Fraction(1)}
+            for j in range(n):
+                if mask >> j & 1:
+                    term = mvmul(term, mvmul(gv[j], u1v[j]))
+                    sigma = mvmul(sigma, u1v[j])
+                else:
+                    term = mvmul(term, u0v[j])
+                    sigma = mvmul(sigma, u0v[j])
+            # the multiplier of prod g_j (j in S) is a product of
+            # nonnegative-coefficient polynomials in distinct t_j, so it is
+            # a sum of squares
+            check(all(v >= 0 for v in sigma.values()),
+                  "p3_box_multiplier_sos n=%d r=%d S=%d" % (n, r, mask))
+            max_g_degree = max(max_g_degree, bin(mask).count("1"))
+            total = mvadd(total, term)
+        check(total == {zero: Fraction(1)}, "p3_box_tensor n=%d r=%d" % (n, r))
+        # Cross terms g_j g_k appear once n >= 2: this certificate is in the
+        # preordering generated by g_1..g_n, not the quadratic module.
+        check(max_g_degree == n, "p3_box_preordering n=%d r=%d" % (n, r))
 
 # ---------------- cert ----------------
 cert = {
@@ -256,8 +298,8 @@ cert = {
     "pillars": ["prime-detecting b_k(n) n in [2,120], k in {6,8,10,12,14}",
                 "exact pairwise-divisor positivity decomposition b6/b8",
                 "Cor 1.4 counterexamples p=3,31,127 and repaired universal law",
-                "Thm 3.7 ball SOS identity r=1..12 + Gram bounds",
-                "Thm 3.8 box tensor partition of unity n<=3, r<=3"],
+                "Thm 3.7 ball SOS identity r=1..12 + multinomial expansion and Gram diagonal n<=3, r<=5",
+                "Thm 3.8 box tensor partition of unity n<=3, r<=3, expanded by subsets (preordering terms)"],
     "checks_run": CHECKS,
     "failure_count": len(FAILURES),
     "failures": FAILURES,
