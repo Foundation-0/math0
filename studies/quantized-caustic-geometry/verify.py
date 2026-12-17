@@ -30,12 +30,32 @@ def count_by_projection():
 
 
 def contacts():
-    # Approach the two coordinate half-spaces separately, then their intersection.
+    # Forms 0, 1, 2 of max(0, x, y) as (slope, constant). Replay Theorem 1 at each point:
+    # radius = min over competitors of gap / l1 slope difference, then list tied sets.
+    forms = [((0, 0), 0), ((1, 0), 0), ((0, 1), 0)]
     answer = []
-    for depth in [2, 1]:
-        distances = {"01": 1, "02": depth, "012": max(1, depth)}
-        first = min(distances.values())
-        answer.append([-1, -depth, first, sorted(k for k in distances if distances[k] == first)])
+    for point in [(-1, -2), (-1, -1)]:
+        values = [sum(s*t for s, t in zip(slope, point)) + c for slope, c in forms]
+        top = max(values)
+        winners = [k for k, v in enumerate(values) if v == top]
+        require(winners == [0], "unique winner")
+        radii = []
+        for j in range(1, len(forms)):
+            diff = [u - v for u, v in zip(forms[0][0], forms[j][0])]
+            if any(diff):
+                radii.append(Q(values[0] - values[j], sum(abs(d) for d in diff)))
+        radius = min(radii)
+        require(radius > 0, "positive radius")
+        ties = set()
+        # The maximisers of affine forms on the closed box sit at its vertices.
+        for dx in (-radius, radius):
+            for dy in (-radius, radius):
+                moved = (point[0] + dx, point[1] + dy)
+                at = [sum(s*t for s, t in zip(slope, moved)) + c for slope, c in forms]
+                tied = "".join(str(k) for k, v in enumerate(at) if v == max(at))
+                if len(tied) > 1:
+                    ties.add(tied)
+        answer.append([point[0], point[1], int(radius), sorted(ties)])
     return answer
 
 
