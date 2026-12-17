@@ -9,7 +9,7 @@ Here $n\ge1$, $m\in\mathbb Z$, $p$ prime, $L$ shifts backwards, $u=v_p(n)$, $D_j
 
 Three tiers, kept separate.
 
-**Argued in prose here, steps 1 and 2, numerically tested on the recorded cases, not formalized**, with $h=r+u$:
+**Argued in prose here, steps 1 and 2, numerically tested on cases whose data is not in this PR (see Computational audit), not formalized**, with $h=r+u$:
 $$
  v_p(\Delta_r)\ge3h\ (r\ge1),\quad
  v_p(D_3\Delta_r)\ge4h-1\ (r\ge2),\quad
@@ -141,11 +141,11 @@ Set $B_r$ to $N$ times the displayed constant term, $B_0=0$. Then the desired $3
 
 ## Computational audit
 
-`verify.py` replays the modular rows against exact integer sums, convolves the operator polynomials, and checks the bounds, witnesses, and depth vectors. It contains no bare asserts; every check raises on failure. `grid.cpp` is the exact streaming generator behind the recorded rows: it strips prime powers from consecutive terms, accumulates a common unit denominator, and uses Montgomery reduction at radix $2^{128}$ for odd moduli, keeping moduli below $2^{120}$. Run the checks with `PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify.py` (also under `-O` and `-W error`; output and exit code are identical). At step 6 with distinct traces the single-trace double product fails 122/137 tests, including order 5 at $(p,m,n,r)=(7,-1,1,4)$. Using both traces at both levels passed only one available test at $3r-8$. No general Weil polynomial theorem is claimed.
+`verify.py` replays the modular rows against exact integer sums, convolves the operator polynomials, and checks the bounds, witnesses, and depth vectors. It contains no bare asserts; every check raises on failure. `grid.cpp` is the exact streaming generator behind the recorded rows: it strips prime powers from consecutive terms, accumulates a common unit denominator, and uses Montgomery reduction at radix $2^{128}$ for odd moduli, keeping moduli below $2^{120}$. **This PR cannot run the checker.** `verify.py` loads `jobs.py` (the case list) and reads `data.csv` (one row per case), and neither file is committed here, so `python3 -I -B verify.py` stops with `FileNotFoundError` at line 9. The counts below come from the author's own runs on those files and cannot be reproduced from this PR: at step 6 with distinct traces the single-trace double product fails 122/137 tests, including order 5 at $(p,m,n,r)=(7,-1,1,4)$, and using both traces at both levels passed only one available test at $3r-8$. The claim that output is identical under `-O` and `-W error` is likewise unverified here. The missing files, or a regeneration route with hashes and real verifier output, are still to be added. No general Weil polynomial theorem is claimed.
 
 ## Files
 
 - `TateLift.lean` — ten theorems plus two defs, pure `Init`, no Mathlib, no `sorry`/`axiom`/`native_decide`.
 - `lakefile.toml`, `lean-toolchain` — single library `TateLift` on Lean `v4.36.0`.
-- `verify.py` — deterministic replay of the modular verification.
+- `verify.py` — replay of the modular verification; not runnable from this PR because `jobs.py` and `data.csv` are not committed.
 - `grid.cpp` — exact streaming generator for the recorded rows.
