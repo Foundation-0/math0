@@ -408,9 +408,15 @@ def witness(F, charges=(2197, 1690, 10)):
     U = [projection(E, f) for f in wedges]
     check(all(U) and all(sum(v*l[0]**i for i, v in enumerate(p)) == 0 for p in U),
           "isolated common zero")
+    # Not a stored claim. E has a nonzero constant leading coefficient in t
+    # (checked in equations), so a common factor of E and a wedge has t-degree
+    # zero and would divide both resultants. Both resultants U are nonzero
+    # (checked above), so the bivariate gcd is a unit. THEOREMS_AND_PEEL.md section 7.
+    check(E.terms.get((0, 6, 0)) and all(U), "unit bivariate gcd")
+    bivariate_gcd = 1
     return dict(alpha=1, sites=sites, charges=charges, barycentric=list(map(str, l)),
                 normalized_hessian=[[0, 0], [0, 2]], sextic_gradient=[0, 11830000],
-                bivariate_gcd=1, chart=["13/2", "1/2"])
+                bivariate_gcd=bivariate_gcd, chart=["13/2", "1/2"])
 
 
 def mutations(F, jac):

@@ -26,11 +26,11 @@ The normalized Hessian is $\operatorname{diag}(0,2)$. The critical curve has hor
 
 ## Reading the result
 
-We use $V_\alpha=\sum q_i |p-a_i|^{-2\alpha}$ with $\alpha>0$. Coulomb is $\alpha=1/2$. The [paper by Moran and Cordella](https://arxiv.org/abs/2612.22234) gives the possible equilibrium counts and asks for the degenerate configurations of general triangles. At Coulomb see also [Kintali](https://shivakintali.github.io/Shiva-Kintali-Maxwell3.pdf) and [Besevic](https://hexagonmath.org/pdf/2612.01132v2).
+We use $V_\alpha=\sum q_i |p-a_i|^{-2\alpha}$ with $\alpha>0$. Coulomb is $\alpha=1/2$. The [paper by Moran and Cordella](https://arxiv.org/abs/2612.22234) gives the possible equilibrium counts and asks for the degenerate configurations of general triangles. At Coulomb see also [Kintali](https://shivakintali.github.io/papers/Maxwell3.pdf) and [Besevic](https://hexagonmath.org/pdf/2612.01132v2).
 
 | Scope | Result |
 |---|---|
-| N0, already in the supplied work | Incenter isotropy, one regular physical oval, three ordinary image cusps, the four possible equilibrium counts |
+| N0, already in the supplied work | Incenter isotropy, one regular physical oval, three ordinary image cusps, the equilibrium count in each of the four charge regions |
 | N1, relative to that work | Rational coordinates for each labelled cusp, a sign certificate for their shape Jacobian, the limiting vertex cubic, a transverse derivative bound and the continuation of saddle branches |
 | N1, finite certificates | 27 enclosed solutions for nine triangle and exponent pairs, 90 exact eliminations and the integer scalene witness |
 
