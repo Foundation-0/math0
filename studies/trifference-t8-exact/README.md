@@ -23,7 +23,7 @@ There is also a separate analytic consequence of looking at which third words a 
 
 ## Reproduce
 
-Use Python 3.10 or newer and a C++20 compiler available as `c++` on Linux. The single verifier embeds the entire integer search, compiles it in a temporary directory and runs six worker threads. Both parts use only their respective standard libraries. No solver, downloaded tables, installed packages or network access are needed.
+Use Python 3.10 or newer and a C++20 compiler available as `c++` on Linux or macOS. The single verifier embeds the entire integer search, compiles it in a temporary directory and runs six worker threads. Both parts use only their respective standard libraries. No solver, downloaded tables, installed packages or network access are needed.
 
 ```sh
 sha256sum -c SHA256SUMS

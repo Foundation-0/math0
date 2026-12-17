@@ -298,6 +298,9 @@ SOURCE = r"""
 #include <bit>
 #include <cstdint>
 #include <iostream>
+#ifndef _WIN32
+#include <pthread.h>
+#endif
 #include <set>
 #include <stdexcept>
 #include <thread>
@@ -550,11 +553,45 @@ List start() {
 }
 
 constexpr int workers = 6;
+// The recursive search keeps large arrays on the stack, which overflows the
+// small default stack of secondary threads on macOS. Ask for the same 8 MiB
+// stack the main thread gets on Linux.
+constexpr size_t worker_stack = size_t(8) << 20;
 template <class F> void distribute(const List &prev, F task) {
     vector<const Code *> jobs;
     for (auto &b : prev)
         jobs.push_back(&b);
     atomic<size_t> index{0};
+#ifndef _WIN32
+    struct Worker {
+        const vector<const Code *> *jobs;
+        atomic<size_t> *index;
+        F *task;
+        int id;
+        static void *run(void *raw) {
+            Worker &self = *static_cast<Worker *>(raw);
+            for (;;) {
+                size_t i = self.index->fetch_add(1);
+                if (i >= self.jobs->size())
+                    return nullptr;
+                (*self.task)(self.id, *(*self.jobs)[i]);
+            }
+        }
+    };
+    Worker args[workers];
+    pthread_t pool[workers];
+    pthread_attr_t attr;
+    if (pthread_attr_init(&attr) || pthread_attr_setstacksize(&attr, worker_stack))
+        throw logic_error("worker stack");
+    for (int w = 0; w < workers; w++) {
+        args[w] = Worker{&jobs, &index, &task, w};
+        if (pthread_create(&pool[w], &attr, Worker::run, &args[w]))
+            throw logic_error("worker thread");
+    }
+    pthread_attr_destroy(&attr);
+    for (auto &p : pool)
+        pthread_join(p, nullptr);
+#else
     thread pool[workers];
     for (int w = 0; w < workers; w++)
         pool[w] = thread([&, w]() {
@@ -567,6 +604,7 @@ template <class F> void distribute(const List &prev, F task) {
         });
     for (auto &p : pool)
         p.join();
+#endif
 }
 template <int N> List build(Cube<N> &c, const List &prev, int lo, int hi) {
     List local[workers], result;
