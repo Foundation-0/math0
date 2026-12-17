@@ -440,7 +440,7 @@ def stable_cases():
     return data
 
 
-def check_classes():
+def check_classes(polynomial=polynomial, evaluate=evaluate):
     checked = 0
     for p in primes(23):
         tab = Tables(p)
@@ -592,6 +592,31 @@ def mutations():
         1409,
         replay(3967, 2152, [1])[0] // 3967**2,
         3967,
+    )
+
+    def perturbed(index, delta):
+        def poly(tab, d, r):
+            out = list(polynomial(tab, d, r))
+            out[index] = (out[index] + delta * tab.p ** (index % 3 == 2)) % tab.p**2
+            return out
+
+        return poly
+
+    def survive(name, **override):
+        # Alter the code under test, not the expected value. The checks must reject it.
+        try:
+            check_classes(**override)
+        except ArithmeticError as error:
+            records[name] = ["rejected", str(error)]
+            return
+        raise ArithmeticError("verifier accepted " + name)
+
+    survive("perturb constant term of step polynomial", polynomial=perturbed(0, 1))
+    survive("perturb linear term at stable heights", polynomial=perturbed(7, 1))
+    survive("perturb quadratic term of step polynomial", polynomial=perturbed(2, 1))
+    survive(
+        "perturb evaluate by one",
+        evaluate=lambda tab, s, h: (evaluate(tab, s, h) + 1) % tab.p**3,
     )
     return records
 

@@ -13,7 +13,9 @@ $$
  +\sum_{j=0}^p(-4)^{p-j}\binom pj\binom{2j}j\binom{p(X-1)+sj}{sj}.
 $$
 
-The [proofs](THEOREMS.md) give the all-step test, the first stable height at fixed $s$, and the two height corrections to the [earlier prefix test](https://github.com/Foundation-0/math0/pull/145). The [analysis](WHY_PEEL_ANALYSIS.md) works through the operator comparisons. [Further questions](FUTURE_BACK_UNLOCKS.md) separate the finite search from questions about primes.
+The [proofs](THEOREMS.md) give the all-step test, the first stable height at fixed $s$, and the two height corrections to the [earlier prefix test](https://github.com/Foundation-0/math0/pull/145), which is still open.
+
+The prefix criterion already merged is in [convex-pentagons-disphenoid-carry-walls](../convex-pentagons-disphenoid-carry-walls). The [analysis](WHY_PEEL_ANALYSIS.md) works through the operator comparisons. [Further questions](FUTURE_BACK_UNLOCKS.md) separate the finite search from questions about primes.
 
 ## The original range of steps
 
@@ -51,9 +53,11 @@ python3 -I -O -B verify_fermat_quotient_lifts.py
 python3 -I -B -W error verify_fermat_quotient_lifts.py
 ```
 
-The [verifier](verify_fermat_quotient_lifts.py) compares the product expansion with ordinary binomials, stripped factorial tables and a separate interpolation of factorial blocks. It includes 15 negative controls. The infinite statements have written proofs.
+The [verifier](verify_fermat_quotient_lifts.py) compares the product expansion with ordinary binomials, stripped factorial tables and a separate interpolation of factorial blocks.
+
+The verifier includes 15 negative controls that compare a wrong value with the true residue. It also runs 4 mutations that alter the step polynomial or `evaluate` in the code itself and require the checks to reject the result. The infinite statements have written proofs.
 
 * `prefix.hits` gives $p,s,k$, target, $L,D,B$ modulo $p$, then $\Delta/p^2$ modulo $p^2$ at heights 1, 2 and in the limit, the constant order, first stable height and orders at heights 1, 2, 3.
 * `steps.classes` gives $p,d,r$ followed by three triples of coefficients in ascending order for $\Delta/p^2\bmod p^2$ at heights 1, 2 and every height from 3. The quadratic coefficient includes its factor of $p$. Use $s=(a_hp^{h+1}+r)/d+zp^{h+1}$ with the least nonnegative solution $a_h$ from Section 3. The three triples determine every surviving step.
 * `steps.by_prime` gives the prime, first count and successive pairs of counts for orders at least three and four in the same height order. `steps.square_lifts` records $p,s,\Delta(p)/p^2\bmod p^2$ in the strip above.
-* `stable` records $p,s,t_*,a_*,h^*$. `replay` records $p,s$ and three independent residues modulo $p^4$. Each mutation gives the modulus, altered residue and correct residue.
+* `stable` records $p,s,t_*,a_*,h^*$. `replay` records $p,s$ and three independent residues modulo $p^4$. Each of the first 15 mutations gives the modulus, altered residue and correct residue. Each code mutation gives `rejected` and the label of the check that failed.

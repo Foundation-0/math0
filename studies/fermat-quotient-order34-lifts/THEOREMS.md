@@ -174,7 +174,7 @@ A_*=\Delta(0)=4+\sum_{j=0}^{\lfloor(p-1)/s\rfloor}
  a_*=v(A_*),\quad t_*=\max\big(\{0\}\cup\{v(b_j):1\le j<p,\ b_j>0\}\big).
 $$
 
-The rising product at zero is zero if $b_j>0$. The remaining binomials give the indicated signs. Since $p-j\ge2$ in the sum, $A_*\equiv4\bmod16$, so $1\le a_*<\infty$. Let $h^*$ be the least positive height from which **every** order equals $a_*$.
+The rising product at zero is zero if $b_j>0$. The remaining binomials give the indicated signs. Since $p-j\ge2$ in the sum, $A_*\equiv4\bmod16$, so $A_*\ne0$ and $a_*<\infty$. For $a_*\ge1$, Theorem 1 gives $p\mid\Delta(p^h)$ and the estimate $v(\Delta(p^h)-A_*)\ge1+h-t_*$ proved under Theorem 3 holds for any $h>t_*$, so $A_*\equiv\Delta(p^h)\equiv0\bmod p$. Let $h^*$ be the least positive height from which **every** order equals $a_*$.
 
 **Theorem 3.** Write $a=a_*$ and $t=t_*$. For $s\ge p$ and $p\nmid q$,
 
