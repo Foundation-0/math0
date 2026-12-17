@@ -54,44 +54,90 @@ def cutoff(j, upper):
     return envelope(1800*j+5, 2, n, b, upper) + int(upper)
 
 
-def limits(j):
+INTERCEPTS = (59, 67, 53)
+
+
+def limits(j, c=INTERCEPTS):
     # (denominator of exponent, integer upper bound on that power)
-    return [(1, 1 << (12*j+59)), (4, 1 << (47*j+268)),
-            (11, j**33 << (129*j+583))]
+    return [(1, 1 << (12*j+c[0])), (4, 1 << (47*j+4*c[1])),
+            (11, j**33 << (129*j+11*c[2]))]
+
+
+def gap_ok(a, c, bound):
+    """LogGap claim: for x > bound, 0 < x-(a+c) < a*floor((x-c)/a)."""
+    return all(0 < x-(a+c) < a*((x-c)//a)
+               for i in range(1, 1500) for x in [bound+Q(i, 13)])
+
+
+def tail_fits(c, window=2200):
+    """2*2^54 j^2 (j+300) n^3 <= 2^(c+129j/11) j^3 for j >= 704, on a window."""
+    for j in range(704, 704+window):
+        n = (1 << (4*j - j//11 - 2)) + 1
+        if (2**55*j**2*(j+300)*n**3)**11 > j**33 << (11*c+129*j):
+            return False
+    return True
 
 
 def heights():
-    fits = [True]*3
-    for j in range(2, 704):
-        e = cutoff(j, True)+1
-        for i, (b, bound) in enumerate(limits(j)):
-            fits[i] &= e**b <= bound
-    check("three finite ranges with conversion bit", all(fits))
-    walls = []
+    uppers = {j: cutoff(j, True)+1 for j in range(2, 704)}
+
+    def fits(c):
+        out = [True]*3
+        for j, e in uppers.items():
+            for i, (b, bound) in enumerate(limits(j, c)):
+                out[i] &= e**b <= bound
+        return out
+
+    check("three finite ranges with conversion bit", all(fits(INTERCEPTS)))
+    lowered = [list(INTERCEPTS) for _ in range(3)]
+    for i in range(3):
+        lowered[i][i] -= 1
+    check("reject lowered intercepts on the finite range",
+          all(not fits(c)[i] for i, c in enumerate(lowered)))
+    ends = {j: (cutoff(j, False), cutoff(j, True)) for j in (10, 142, 2)}
+
+    def walls(c):
+        return all((2*ends[j][0])**limits(j, c)[i][0] > limits(j, c)[i][1]
+                   for i, j in enumerate([10, 142, 2]))
+
+    walls_data = []
     for i, j in enumerate([10, 142, 2]):
         b, bound = limits(j)[i]
-        lo, hi = cutoff(j, False), cutoff(j, True)
+        lo, hi = ends[j]
         check(f"intercept at {j}", (2*lo)**b > bound and lo <= hi)
-        walls.append(dict(j=j, lower=str(lo), upper=str(hi), power=b))
-    data["height"] = dict(finite_indices=702, witnesses=walls)
+        walls_data.append(dict(j=j, lower=str(lo), upper=str(hi), power=b))
+    raised = [list(INTERCEPTS) for _ in range(3)]
+    for i in range(3):
+        raised[i][i] += 1
+    check("reject raised intercept witnesses",
+          walls(INTERCEPTS) and not any(
+              (2*ends[j][0])**limits(j, c)[i][0] > limits(j, c)[i][1]
+              for i, (j, c) in enumerate(zip([10, 142, 2], raised))))
+    data["height"] = dict(finite_indices=702, witnesses=walls_data)
     # HeightBound with K = 2^26 n, n >= 65.
     check("tail growth", 7*200 <= 65**2 and 801*growth(65) <= 2**26*65
           and 801*530*85 < 2**26 and 801*growth(2000) <= 2**26*2000)
     check("tail cubic with room for one bit",
-          4*(704+300)*65**3 < 7*704*64**3
-          and 7**11 < 2**36 and 54*11-36+36-11 == 53*11)
+          4*(704+300)*65**3 < 7*704*64**3 and 7**11 < 2**36
+          and all(33*(4*j - j//11 - 2) <= 129*j - 36
+                  for j in range(704, 704+2200))
+          and not all(33*(4*j - j//11 - 2) <= 129*j - 37
+                      for j in range(704, 704+2200))
+          and tail_fits(INTERCEPTS[2]) and not tail_fits(INTERCEPTS[2]-1))
     check("affine domination at 704 and forward ratio",
           47*11-129*4 == 1 and 704 == 44*16 and 704**3 <= 2**30
           and 705**132 < 2*704**132 and 12*704+59 >= 47*704//4+67)
     check("reject smaller constants",
           cutoff(10, False) > 2**178 and cutoff(142, False)**4 > 2**(47*142+264)
           and cutoff(2, False)**11 > 2**(258+572+33))
+    (a1, c1), (a2, c2) = (12, INTERCEPTS[0]), (Q(47, 4), INTERCEPTS[1])
     check("inverse and fixed index arithmetic",
-          59+12 == 71 and 59+24 == 83 and Q(47, 4)+67 == Q(315, 4)
-          and Q(47, 2)+67 == Q(181, 2)
-          and all(0 < x-(a+c) < a*((x-c)//a)
-                  for a, c in [(12, 59), (Q(47, 4), 67)]
-                  for i in range(1, 1500) for x in [a+c+Q(i, 13)]))
+          gap_ok(a1, c1, a1+c1) and gap_ok(a2, c2, a2+c2)
+          and (a1+c1, a2+c2) == (71, Q(315, 4))
+          and [a1*(n+2)+c1 for n in range(50)] == [12*n+83 for n in range(50)])
+    check("reject lowered LogGap thresholds",
+          not gap_ok(a1, c1, a1+c1-1) and not gap_ok(a2, c2, a2+c2-1)
+          and [a1*(n+2)+c1 for n in range(50)] != [12*n+82 for n in range(50)])
     check("factorial lower sum",
           all(sum(i.bit_length()-1 for i in range(1, 2**(h+1)+1))
               == (h-1)*2**(h+1)+h+3 for h in range(1, 14)))
@@ -306,8 +352,10 @@ def local_law():
     data["local"] = dict(denominators=count, precision_probes=probes)
 
 
-def partition():
+def tail_rows(extra):
+    """Normalised tails; extra=True moves every lattice threshold one step up."""
     rows = 0
+    ok = True
     for p, m, y in product((2, 3), (1, 2, 3), (Q(2, 3), Q(9, 10))):
         weights = [p**k for k in range(1, m+1)]
         ratios = [y**(k*w) for k, w in enumerate(weights, 1)]
@@ -322,13 +370,19 @@ def partition():
         last = Q(0)
         for g, term in enumerate(coeff):
             mass += term
-            cut = p*(g//p+1)
+            cut = p*(g//p+1+extra)
             normal = (1-mass/Z)/y**cut
-            require(last <= normal <= C and (m > 1 or normal == 1), "partition tail")
+            ok &= last <= normal <= C and (m > 1 or normal == 1)
             last = normal
             rows += 1
+    return ok, rows
+
+
+def partition():
+    ok, rows = tail_rows(False)
+    require(ok, "partition tail")
     check("strict lattice tail", rows == 588)
-    check("reject extra lattice step", Q(1, 2)**2 > Q(1, 2)**4)
+    check("reject extra lattice step", not tail_rows(True)[0])
     data["tail_thresholds"] = rows
 
 

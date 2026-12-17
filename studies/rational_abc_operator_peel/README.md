@@ -14,8 +14,12 @@ input. Keeping the factors inside the height until the last comparison
 gives **$12j+59$**, and this time $j=10$ rules out the next integer even
 for the defining expression itself.
 
-These are written arguments with exact arithmetic checks against the
+These are written arguments with exact arithmetic checks. The verifier does
+not read the
 [reading edition](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/tree/047631f8f9d7279aa479579e60ac30e918137ed5).
+It checks a hand transcription of the definitions it cites from that edition,
+so the cutoff results below are only as good as that transcription. The
+definitions are linked by line where they are used.
 The radical estimates below assume the same threshold implication as that
 edition. No compilation or kernel verification is claimed. Novelty here
 is relative to the two linked studies.
@@ -137,6 +141,22 @@ $A$ bounds the amplification cost and $D$ the auxiliary height cost.
 The argument of growth is the successor of the amplification times
 the squared auxiliary height. The upper cost of the base of growth
 therefore adds $600+200\cdot7+200n^2$.
+
+The constants $600$, $200\cdot7$ and $200n^2$ come from the growth function
+in [`Growth.lean`](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/047631f8f9d7279aa479579e60ac30e918137ed5/RationalAbc/Growth.lean#L15-L21).
+There `growthParameter n` is $84n+94+\max(n,10,2000)$ and
+`explicitGrowth n m` is
+$\big((100m^3)^{200}3^{100n^2}\big)^{530\,\mathtt{growthParameter}(n)}$.
+So its binary logarithm is $530\,\mathtt{growthParameter}(n)\,
+(200\log_2(100m^3)+100n^2\log_2 3)$. This is at most the growth coefficient
+times $600\log_2m+1400+200n^2$ and at least that coefficient times
+$600\log_2m$. The coefficient is `growth` in `verify.py`, since
+$\max(n,10,2000)=\max(n,2000)$. The envelope pieces `amplificationFactor`,
+`squareEnvelope`, `auxiliaryHeight`, `scaledGrowth`, `inputScale`,
+`amplifiedGrowth` and `heightEnvelope` are on
+[lines 21 to 36 of `Height.lean`](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/047631f8f9d7279aa479579e60ac30e918137ed5/RationalAbc/Height.lean#L21-L36),
+and `cutoffAt` is on
+[line 33 of `Size.lean`](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/047631f8f9d7279aa479579e60ac30e918137ed5/RationalAbc/Size.lean#L33).
 The two outer successors and $10^4$ cost at most $1+1+14$ bits.
 The final square doubles everything. The cutoff adds 2 to this height (which already exceeds 2),
 so $E+u$ bounds $\log_2 B_j$ in the chosen direction.
@@ -278,5 +298,7 @@ the homogeneous identity for supplied coefficients in either chart, with
 ascending powers of $Y$ and explicit zero padding. The tests use 1,772
 chart instances, independent minors, 186 modular lattice comparisons
 and 588 tail thresholds. They also reject corrupted certificates.
+Each claimed intercept, threshold and tail step is also run against a
+perturbed version that the computation refutes.
 The finite comparisons are executable. The arguments extending them to
 arbitrary parameters are given above.
