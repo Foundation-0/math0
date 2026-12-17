@@ -17,6 +17,8 @@ as presented in the reading edition
   borrow from the proof; [`PROPOSAL_SNF.md`](PROPOSAL_SNF.md), a draft
   theorem candidate; and [`snf_probe.py`](snf_probe.py), the numerical
   probe that proposal quotes. The last three are proposals, not readings.
+  [`counts.sh`](counts.sh) re-derives the math0-side counts quoted in
+  `CONVERGENCES.md`.
 
 ## Summary
 

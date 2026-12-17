@@ -14,7 +14,7 @@ named. Every mechanism attributed to the abc proof was read in its source.
 ## What was checked
 
 Each count is the number of files that `grep -rlE '<pattern>' lean/ | wc -l`
-reports on `main` at `acdce3e`.
+reports on `main` at `acdce3e`; [`counts.sh`](counts.sh) prints all of them.
 
 - `WittVector`: no occurrence in `lean/`. The abc proof's p-typical derivative
   calculus has no counterpart here yet.
