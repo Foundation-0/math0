@@ -1,6 +1,6 @@
 # Reduced quotient and inertia for Riesz charges on dependent sites
 
-When the sites are affinely dependent, the quotient $F=-\log Q$ of Moran and Cordella ([arXiv:2612.22234](https://arxiv.org/abs/2612.22234)) is strictly concave along every barycentric fiber. Its critical points are therefore saddles, never minima, as soon as there are more sites than the affine span needs. Maximising out the fiber removes exactly those directions. The reduced quotient $\widetilde F(x)=\max_{\lambda\in K_x}F(\lambda)$ has, at every equilibrium, the paper's own Hessian form and the inertia of the potential:
+When the sites are affinely dependent, the quotient $F=-\log Q$ of Moran and Cordella ([arXiv:2612.22234](https://arxiv.org/abs/2612.22234)) is strictly concave along every barycentric fiber. Its critical points are therefore never local minima as soon as there are more sites than the affine span needs. They are saddles, or local maxima when $m\ge3$ and $\alpha<(m-2)/2$. The verifier's five-site space configuration with uniform weights at $\alpha=1/4$ is a local maximum. Maximising out the fiber removes exactly those directions. The reduced quotient $\widetilde F(x)=\max_{\lambda\in K_x}F(\lambda)$ has, at every equilibrium, the paper's own Hessian form and the inertia of the potential:
 
 ```math
 \operatorname{Hess}\widetilde F=\frac1J\Bigl(2I-\frac1dS^{-1}\Bigr),\qquad \operatorname{In}\bigl(d^2F|_{T_\Delta}\bigr)=\operatorname{In}\bigl(\operatorname{Hess}V_\alpha|_\Pi\bigr)+(0,\ N-1-m,\ 0).
@@ -21,7 +21,7 @@ Full statements and proofs are in [THEOREMS_AND_PEEL.md](THEOREMS_AND_PEEL.md).
 * **Fiber concavity.** For $x$ in the open hull, $F$ on the fiber $K_x$ is $\tfrac1r\log G$ composed with a projective change of variables, so it has one critical point, a nondegenerate maximum, and $\widetilde F$ is real-analytic. At a critical point $d^2F[v,v]=-\frac1{dJ}\sum_i\frac{R_i}{\lambda_i}(v_i-\lambda_i\tau)^2$ on $K$, with $\tau=\sum_iv_iR_i/J$.
 * **Inertia law.** $d^2F$ splits as the reduced Hessian in $w=\sum_iv_ia_i$ minus a nonnegative fiber residual, by the Gauss–Markov identity with weights $R_i/\lambda_i$. Haynsworth additivity and Sylvester's law then give the displayed formula.
 * **An ordered pair of envelopes.** $\widetilde F$ and $\alpha^{-1}\log V_\alpha$ are the maxima of the same Hölder pairing over the fiber and over the whole simplex. They touch only at equilibria, where $\alpha^{-1}\operatorname{Hess}\log V_\alpha-\operatorname{Hess}\widetilde F=\frac1{dJ}S^{-1}(2dS-I)^2\succeq0$. This sharpens Lemma 3.2 on a simplex as well.
-* **Corrected Proposition 7.2.** The converse half goes through $\Theta(y)=\sum_i\Lambda_i(y)a_i$, whose differential at an equilibrium is $2dS$, invertible whatever the rank of the sites. The unqualified statement holds for a configuration exactly when the sites are independent or $V_\alpha|_\Pi$ has no local minimum. It fails for every $N\ge m+2$ once $\alpha>(m-2)/2$.
+* **Corrected Proposition 7.2.** The converse half goes through $\Theta(y)=\sum_i\Lambda_i(y)a_i$, whose differential at an equilibrium is $2dS$, invertible whatever the rank of the sites. The unqualified statement holds for a configuration exactly when the sites are independent or $V_\alpha|_\Pi$ has no local minimum. For every $N\ge m+2$ and $\alpha>(m-2)/2$, some positive charges make it fail.
 
 ## Reproduce
 

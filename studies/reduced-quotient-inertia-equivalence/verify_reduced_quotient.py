@@ -589,12 +589,21 @@ def section_minimal_family():
             rows.append({"name": name, "N": res["N"], "m": res["m"], "alpha": a,
                          "lambda": [str(x) for x in lam],
                          "inertia_V": list(res["In_V"]), "inertia_F_simplex": list(res["In_HT"])})
-    # space5 at alpha = 1/2 and 1: tr(2dS - I) = 2d - 3 <= 1 caps the cone; check no minimum
-    for a in ["1/2"]:
+    # space5 at alpha = 1/2 and 1: tr(2dS - I) = 2d - 3 is 0 and 1, so check no minimum
+    for a in ["1/2", "1"]:
         res = analyse(SPACE5, [Fr(1, 5)] * 5, a)
         tr = sum(res["twodS_I"][t][t] for t in range(3))
-        require(tr == 2 * res["d"] - 3 == 0, "harmonic in R^3 at alpha = 1/2")
-        require(res["In_V"][0] < 3, "no minimum in the harmonic case")
+        require(tr == 2 * res["d"] - 3, "trace of 2dS - I in R^3")
+        require(res["In_V"][0] < 3, "no minimum for alpha >= (m-2)/2 here")
+        if a == "1/2":
+            require(tr == 0, "harmonic in R^3 at alpha = 1/2")
+        else:
+            require(tr == 1 and res["In_V"] == (2, 1, 0), "alpha = 1: trace 1, inertia (2,1,0)")
+    # space5 at alpha = 1/4 < (m-2)/2: V has a nondegenerate local maximum, and the
+    # critical point of F is a local maximum, not a saddle (README line 3)
+    res = analyse(SPACE5, [Fr(1, 5)] * 5, "1/4")
+    require(res["In_V"] == (0, 3, 0), "V local maximum at alpha = 1/4")
+    require(res["In_HT"] == (0, 4, 0), "F local maximum at alpha = 1/4")
     return rows
 
 
