@@ -17,7 +17,9 @@ $$
 \Psi_{p,p-1}(q)\equiv -pL_{p-1}(q)+\frac{p^2}{2}L_{(p-1)/2}(q)^2\pmod p.
 $$
 
-The congruence measures the valuation of the difference. For $p=5,7,11,13,17,19$ in that order, exact arithmetic over $\mathbb Q$ through $q^{20}$ gives $v_p(\Psi_{p,M_2})=-1$ in the constant term and minimum valuation $0$ in positive degrees. The linear error has valuation $0$ at the constant term and $1$ in positive degrees. Adding the square brings both to $1$. The full quadratic reaches $2$.
+The congruence measures the valuation of the difference. For $p=5,7,11,13,17,19$ in that order, exact arithmetic over $\mathbb Q$ through $q^{20}$ gives $v_p(\Psi_{p,M_2})=-1$ in the constant term and minimum valuation $0$ in positive degrees. 
+
+The linear error has valuation $0$ at the constant term and $1$ in positive degrees. Adding the square brings both to at least $1$ (the constant term has valuation $2$ at $p=17$ and $1$ at the other five primes). The full quadratic reaches $2$.
 
 The dimensions of $S_{2p-2}$ are $(0,1,1,2,2,3)$. With normalised Eisenstein series, $E_{p-1}^2-E_{2p-2}$ vanishes at $5$ and gives a nonzero cusp form of valuation $2$ at each of the other five primes.
 
@@ -28,7 +30,7 @@ $-pL_{3a}+p^2L_aL_{2a}-p^3L_a^3/6$ still leaves a unit error. Restricting to mul
 
 The eight algebraic lemmas are `Nat` binomial identities, associativity and `newton_second_order` over `Nat`. None is used by the eight `decide +kernel` checks (`Paper3SecondWallM2.lean:185-210`), and none proves the congruence displayed above. Lean therefore certifies the finite error valuations for $p=5,7,11,13$ through $q^{12}$ only: the congruence is a finite check for those primes, not a theorem for all $p$.
 
-All 16 theorems are checked by eye to have empty axiom lists (`[]`); this PR commits no `#print axioms` audit or `leanchecker` log, and no CI job builds this lakefile, so the fresh kernel replay is not reproduced here.
+The axiom lists of the 16 theorems have not been audited. A theorem can inherit axioms from the core lemmas it cites (for example `Nat.left_distrib` in `massoc` and `Nat.eq_of_mul_eq_mul_left` in `vp_shift`), so the lists cannot be read off this file. This PR commits no `#print axioms` output or `leanchecker` log, and no CI job builds this lakefile, so no kernel replay is reproduced here.
 
 ## A single Fermat quotient across depths
 
@@ -83,4 +85,4 @@ python3 -I -B verify_artin_hasse_kummer_w4.py
 sha256sum -c SHA256SUMS
 ```
 
-Both Python verifiers rewrite their certificates (`PAPER3_M2_CERT.json`, `artin_hasse_kummer_cert.json`); `sha256sum -c SHA256SUMS` checks the committed files. On a two-core machine the two verifiers took about 233 s and 545 s respectively. The Lean build could not be run on the machine where this review was addressed, so no Lean runtime is reported.
+Both Python verifiers rewrite their certificates (`PAPER3_M2_CERT.json`, `artin_hasse_kummer_cert.json`). `sha256sum -c SHA256SUMS` checks the committed files. On a two-core machine the two verifiers took about 233 s and 545 s respectively. The Lean file has not been built in this PR, so no Lean runtime is recorded.

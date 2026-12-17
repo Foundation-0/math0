@@ -69,7 +69,7 @@ theorem vp_shift (p k c : Nat) (hp : 0 < p) (hk : p ^ k ∣ c) (hn : ¬ p ^ (k +
 /-- The quadratic term `p^2 x` vanishes mod `p` (it is `p · (p x)`). -/
 theorem quad_term_dvd (p x : Nat) : p ∣ p * p * x := ⟨p * x, massoc p p x⟩
 
-/-! ## (B) Finite kernel checks of truncated q-series certificates (axiom lists checked by eye; no audit log or CI build) -/
+/-! ## (B) Finite kernel checks of truncated q-series certificates (axiom lists not audited, no audit log, no CI build) -/
 
 structure CertData where
   p : Nat
