@@ -2,7 +2,9 @@
 
 **Ahraz Arifuddin**
 
-This project pins down, in exact arithmetic over ℚ, precisely when the classical characteristic-polygon degrees of a totally nonnegative matrix coincide with their tropical counterparts, and exhibits the exact places where they do not. The verifier `verify_tropical_tn_breakpoints.py` runs 91 checks using integers and fractions only — zero floats, zero bare asserts, standard library only — and emits `TROPICAL_TN_BREAKPOINTS_CERT.json`. All 91 checks pass.
+This project compares, in exact arithmetic over ℚ, the classical characteristic-polygon degrees of totally nonnegative matrices with their tropical counterparts on eight families and three standalone instances, and gives exact witnesses where the two differ. It states no general criterion for when they coincide.
+
+The verifier `verify_tropical_tn_breakpoints.py` runs 91 checks using integers and fractions only: zero floats, zero bare asserts, standard library only. It emits `TROPICAL_TN_BREAKPOINTS_CERT.json`. All 91 checks pass.
 
 Conventions follow arXiv:2610.06887, "Spectral Equality for Tropical Totally Nonnegative Matrices: Dominant Cancellation and Newton Polygons": entries `A_ij = c_ij t^{w_ij}` with positive rational coefficients, degrees taken at `t → ∞`, and `B(A)` the set of upper-hull slopes of the points `(k, deg e_k)`, counted with multiplicity.
 
@@ -12,7 +14,9 @@ The spectral-equality question and the Karp max-cycle-mean / Bellman–Ford dual
 
 The verifier runs 91 checks. Each item below says whether it is checked, and how directly.
 
-**Rank-one valuations are checked only on constructed families, where the degree equality survives maximal ties.** The three `TP_rank1_LW` families are built as `A_ij = a_ij t^{r_i + c_j}` with `a` a constant totally positive matrix, so `W_ij = r_i + c_j` holds by construction and the verifier's rank-one test restates that rather than deriving it. On these families every cycle cover of every principal submatrix ties, yet `deg e_k = trop e_k` for every `k` with a positive leading coefficient, because the totally positive coefficient matrix blocks leading cancellation. The equality holds even at the maximal tie observed: 120 tied cycle covers at `e_5` of a 5×5 Loewner–Whitney family. The stronger claim that total positivity alone forces rank-one valuations is a prose argument, not a checked result.
+**Rank-one valuations are checked only on constructed families, where the degree equality survives maximal ties.** The three `TP_rank1_LW` families are built as `A_ij = a_ij t^{r_i + c_j}` with `a` a constant totally positive matrix, and `Cauchy3_TP` is a constant Cauchy matrix scaled by diagonal powers of `t`, so `W_ij = r_i + c_j` holds by construction in all four and the verifier's rank-one test restates that rather than deriving it. On these families every cycle cover of every principal submatrix ties, yet `deg e_k = trop e_k` for every `k` with a positive leading coefficient, because the totally positive coefficient matrix blocks leading cancellation. The equality holds even at the maximal tie observed: 120 tied cycle covers at `e_5` of a 5×5 Loewner–Whitney family.
+
+The stronger claim that global total positivity (positivity for all `t > 0`) alone forces rank-one valuations is a prose argument, not a checked result. The verifier tests total positivity only on `[2, ∞)`, and `Vandermonde3_TP` and the block `[[t⁴, t²], [t³, t⁴]]` below pass that test without being rank-one.
 
 **The naive total-nonnegativity claim is false, with an exact bidiagonal witness.** The claim, suggested by the path-family positivity discussed in arXiv:2610.06887 rather than stated there as a theorem, is that leading-term positivity transfers from path families to all permutation covers. For `LW3_bidiag_TN` — the product `L(2t, 3t²) · D(t, 2t³, t²) · U(t, 2t²)` — the classical determinant is `2t⁶` while the tropical permanent degree is 11: the three tied degree-11 covers cancel exactly, `48 − 24 − 24 = 0`. The witness has non-monomial entries (its `(3,3)` entry is `12t⁷ + t²`), so it sits outside the monomial convention above, and it refutes the claim only for the leading-term valuation of this bidiagonal product. Zeros in the support break the rank-one valuation structure, so the positivity that path families enjoy does not transfer to permutation covers.
 
