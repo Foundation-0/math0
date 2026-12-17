@@ -18,6 +18,10 @@ For the ternary pair relaxation alone, take $A_0=1$ and $A_i=\binom ni2^i/(2^n-1
 
 ## What can transfer to the moment estimate?
 
-The improvement from $190/81$ to $373/162$ uses the possible prefixes of **all** other rows once the closest few are fixed. The largest remaining row estimate involves a triangle of supports, with one singleton prefix and one large tail. To improve it, ask when two endpoints can simultaneously realise that local picture. The first test is to classify the intersection of their two growth events. Replacing either probability by an independent copy would require a proof.
+The improvement from $190/81$ to $377/162$ uses the possible prefixes of **all** other rows once the closest few are fixed. The largest remaining row estimate is the repeated support with three neighbours, where every further row starts with $202$. That prefix is at distance two from zero, so the whole tail cost enters with weight $1/9$. The estimate uses $1/2$ for that tail cost.
+
+A trifferent code of length ten with 17 words reaches $h_x=679/2187$ in this case, and its tail cost is only $85/243$. To improve the constant, ask for a sharper bound on the row sum of the trifferent code formed by those tails and zero, which has size $m-3$. A constant below $377/162$ needs that bound proved.
+
+To go further after that, classify the intersection of the growth events of two endpoints. Replacing either probability by an independent copy would require a proof.
 
 The [partition and projection estimate](https://github.com/Foundation-0/math0/blob/d136c9a8c1d8bedb1695bf29c00e7558a5bbedac/studies/six-exact-thresholds/SECOND_PROOFS.md) still gives $2+o(1)$ with a different error, sharp for the specified rules. The private-pair construction there gives a lower barrier $2+2/27$ for the unpartitioned component majorant. Neither lower barrier is a lower bound on the actual moment. Its asymptotic supremum remains separate, as does the exponential growth rate of the code size.

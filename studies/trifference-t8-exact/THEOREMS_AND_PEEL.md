@@ -92,10 +92,12 @@ Even retaining balance and the individual box rows misses the obstruction. The s
 For the weighted fourth moment in [the projection argument](https://github.com/Foundation-0/math0/blob/d136c9a8c1d8bedb1695bf29c00e7558a5bbedac/studies/six-exact-thresholds/SECOND_PROOFS.md), a direct estimate without partitioning gives
 
 $$
-\boxed{F\le 373/162+3(5/6)^n}.
+\boxed{F\le 377/162+3(5/6)^n}.
 $$
 
 This improves $190/81$ with the same error. The analytic proof follows. The verifier checks its finite prefix lists and rational inequalities.
+
+An earlier draft of this section claimed $373/162$. Its repeated-support case weighted the prefix $202$ by $1/27$, but that prefix is at distance two from zero and carries weight $1/9$. The corrected case is below, and the verifier now computes the prefix weights instead of assuming them.
 
 ### The projection coefficient
 
@@ -130,7 +132,7 @@ For positive sum this is at least $1/3$ by integrality, and at least $1/2$ if ex
 
 For size $m\ge3$, $R_3(x)\le1/2+1/(6\cdot3^{m-3})$. At size three use $2/3$. At size at least four a distance-one neighbour forces all other words to use the third letter there, so there is at most one such neighbour. Deleting it and puncturing gives the recurrence $(1+R'_3(x))/3$. Without one use $R_2\le1$ to get $4/9$.
 
-Assume $m\ge13$ and first take $x$ with no distance-one neighbour. Normalise it to zero. Set $H=49/162$ and $\delta_m=1/(6\cdot3^{m-5})$. We prove $h_x\le H+\delta_m$. Let $j$ count neighbours at distance two. The box row gives $j\le3$ and
+Assume $m\ge13$ and first take $x$ with no distance-one neighbour. Normalise it to zero. Set $H=53/162$ and $\delta_m=1/(6\cdot3^{m-5})$. We prove $h_x\le H+\delta_m$. Let $j$ count neighbours at distance two. The box row gives $j\le3$ and
 
 $$R_3(x)\le j/9+(1-j/4)8/27.$$
 
@@ -147,10 +149,20 @@ With three neighbours, three equal supports are impossible because their three w
 
 In a fixed prefix with at least two further rows, their tails together with zero form a trifferent code. Indeed a pair from that prefix cannot separate with $x$ in the prefix, nor can a triple from it. Thus their tail row at zero costs at most $2/3$. A singleton costs at most one.
 
-For three neighbours with a repeated support this gives $R_3\le1/3+2/81$ and $P_x\ge5/27$. For the triangle, omission of the union of any two of the three supports requires all three coordinates, so $P_x\ge7/27$. If neither prefix is a singleton, their total tail cost is at most $4/3$. Otherwise the other prefix has $m-5$ rows and its tail cost is at most $1/2+1/(6\cdot3^{m-7})$. Hence
+For three neighbours with a repeated support the only prefix is $202$. It has two nonzero letters, so every further row costs $1/9$ times its tail cost. There are $m-4$ further rows and their tails together with zero form a trifferent code of size $m-3$. The estimate above for that size gives
+
+$$R_3\le 1/3+(1/9)\left(1/2+1/(6\cdot3^{m-6})\right)=7/18+\delta_m/3 .$$
+
+The three neighbours give $P_x\ge5/27$, since the supports $\{1,2\},\{1,2\},\{1,3\}$ are all omitted with probability $(1/3)(1-(2/3)^2)$. Further rows add nothing, because their prefix has support $\{1,3\}$. So $h_x\le7/18-5/81+\delta_m/3=53/162+\delta_m/3=H+\delta_m/3$. This case fixes $H$.
+
+A trifferent code of length ten with 17 words shows that $h_x\le49/162+\delta_m$ is false in this case. Its rows are $0000000000$, $1100000000$, $1200000000$, $2010000000$, $2020000001$ and $202d2$ for the twelve nonzero words $d$ of the length-six witness. It has $R_3=814/2187$, $P_x=5/27$ and $h_x=679/2187>49/162+\delta_{17}$. The verifier recomputes this example exactly.
+
+The tail cost in it is $85/243$, well below the $1/2$ used above, so a sharper tail estimate could lower $H$ again. That would need its own proof.
+
+For the triangle, omission of the union of any two of the three supports requires all three coordinates, so $P_x\ge7/27$. Both prefixes have weight three. If neither prefix is a singleton, their total tail cost is at most $4/3$. Otherwise the other prefix has $m-5$ rows and its tail cost is at most $1/2+1/(6\cdot3^{m-7})$. Hence
 
 $$
-h_x\le1/3+(1+1/2)/27-7/81+\delta_m=H+\delta_m .
+h_x\le1/3+(1+1/2)/27-7/81+\delta_m/3=49/162+\delta_m/3\le H+\delta_m .
 $$
 
 It remains to handle exactly two neighbours on one support. The other rows start with $20$ and their tails together with zero have no distance-one neighbour at zero. Denote the corresponding tail row and growth probability by $R',P'$. Growth occurs if both prefix coordinates disappear, or if just the first disappears and the tail grows. Thus
@@ -164,10 +176,10 @@ The following pairs are upper bounds on $R'$ and lower bounds on $P'$ in the fiv
 | 0 | $8/27$ | $0$ |
 | 1 | $1/3$ | $1/9$ |
 | 2 | $10/27$ | $1/9$ |
-| 3 with repetition | $29/81$ | $5/27$ |
+| 3 with repetition | $7/18+3\delta_m$ | $5/27$ |
 | 3 in a triangle | $32/81$ | $7/27$ |
 
-Substitution gives at most $73/243<H$.
+The tail has size $m-2$, so the repeated row uses the corrected estimate with its $m-6$ further rows: $1/3+(1/9)(1/2+1/(6\cdot3^{m-8}))=7/18+3\delta_m$. Substitution gives $70/243$, $73/243$ and $217/729$ for the rows with one neighbour, two neighbours and a triangle, below $H$. With zero neighbours it gives $23/81$. The repeated row gives $439/1458+\delta_m$, the largest, and it is below $H+\delta_m$.
 
 ### Charging distance-one pairs
 

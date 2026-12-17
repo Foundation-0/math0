@@ -85,7 +85,12 @@
   ],
   "lower_at_nine": 27,
   "moment": {
-    "leading": "373/162",
+    "example": {
+      "excess": "679/2187",
+      "growth": "5/27",
+      "row": "814/2187"
+    },
+    "leading": "377/162",
     "prefixes": {
       "00 11 12": [
         "20"
@@ -99,8 +104,8 @@
         "212"
       ]
     },
-    "repeated": "73/243",
-    "row": "49/162"
+    "repeated": "439/1458",
+    "row": "53/162"
   },
   "pair_information": {
     "failed_triples": 105,

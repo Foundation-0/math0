@@ -179,8 +179,42 @@ def pair_tests():
                 failed_triples=failures, histogram=sorted(Counter(distances(code)).items()))
 
 
-def moment():
-    prefixes = {}
+def weight(word):
+    return sum(c != "0" for c in word)
+
+
+def row(code):
+    """Row sum of 3^-distance from the first word of the code to all others."""
+    return sum(Q(1, 3**sum(a != b for a, b in zip(code[0], y))) for y in code[1:])
+
+
+def growth(code):
+    """Probability that some other word agrees with the first outside the omitted set.
+
+    Each coordinate is omitted independently with probability 1/3.
+    """
+    x, n = code[0], len(code[0])
+    return sum(Q(1, 3)**sum(om)*Q(2, 3)**(n-sum(om))
+               for om in product((0, 1), repeat=n)
+               if any(all(o or a == b for o, a, b in zip(om, x, y)) for y in code[1:]))
+
+
+def further(prefixes):
+    """Leading cost of every row beyond a normal form, from the weights of its prefixes.
+
+    A prefix of weight w scales the cost of its tails by 3^-w. A class of several rows has
+    tail cost at most 1/2 up to the small term, or the flat 2/3 when two classes compete.
+    A singleton costs at most 1.
+    """
+    w = [Q(1, 3**weight(p)) for p in prefixes]
+    if len(w) == 1:
+        return w[0]/2
+    require(len(w) == 2, "at most two prefixes")
+    return max(Q(2, 3)*sum(w), w[0]+w[1]/2, w[1]+w[0]/2)
+
+
+def moment(six):
+    prefixes, lead = {}, {}
     for family, expected in (("00 11 22", []), ("00 11 12", ["20"]),
                              ("000 110 120 201", ["202"]),
                              ("000 110 201 022", ["121", "212"])):
@@ -190,22 +224,50 @@ def moment():
                    if all(rainbow((x, y, t)) for x, y in combinations(words, 2))]
         require(allowed == expected, "residual prefixes")
         prefixes[family] = allowed
+        if len(words) == 4:
+            require(words[0] == "000" and all(weight(w) == 2 for w in words[1:]),
+                    "neighbours at distance two")
+            # The prefix weight is measured from zero, so the bound is derived here.
+            lead[family] = (row(words)+further(allowed), growth(words))
+    repeated_row, repeated_growth = lead["000 110 120 201"]
+    triangle_row, triangle_growth = lead["000 110 201 022"]
+    require(repeated_row == Q(7, 18) and repeated_growth == Q(5, 27), "repeated support")
+    require(triangle_row == Q(7, 18) and triangle_growth == Q(7, 27), "triangle values")
+    h = repeated_row-repeated_growth/3
+    require(h == Q(53, 162), "row constant")
+    require(triangle_row-triangle_growth/3 <= h, "triangle")
     # Bounds for (row, growth) with zero, one, two or three neighbours at distance two.
     rows = [(Q(j, 9)+(1-Q(j, 4))*Q(8, 27), Q(int(j > 0), 9)) for j in range(3)]
-    triangle = Q(1, 3)+Q(1, 27)+Q(1, 8)*Q(16, 81)
-    rows += [(Q(1, 3)+Q(2, 81), Q(5, 27)), (triangle, Q(7, 27))]
-    h = Q(49, 162)
-    require(all(r-p/3 <= h for r, p in rows[:2]+rows[3:4]), "short rows")
+    tail_triangle = Q(1, 3)+Q(1, 27)+Q(1, 8)*Q(16, 81)
+    rows += [(repeated_row, repeated_growth), (tail_triangle, triangle_growth)]
+    require(all(r-p/3 <= h for r, p in rows[:2]), "short rows")
     require(Q(2, 9)+Q(3, 27)+Q(1, 8)*Q(16, 81)-Q(5, 81) <= h, "two distinct supports")
     repeated = max(Q(5, 27)+r/3-Q(2, 27)*p for r, p in rows)
-    require(repeated <= h, "repeated support")
-    require(Q(1, 3)+(1+Q(1, 2))/27-Q(7, 81) == h, "triangle")
+    require(repeated == Q(439, 1458) and repeated <= h, "two neighbours on one support")
     require(Q(7, 18)-Q(4, 27) <= h and (Q(7, 18)+h)/2-Q(4, 81) <= h, "partners")
+    # The small terms stay within delta_m = 1/(6*3^(m-5)) once the tail code has size m-3
+    # (or m-5 inside the tail of two neighbours on one support).
+    for m in range(13, 60):
+        delta = Q(1, 6*3**(m-5))
+        require(Q(1, 9)*Q(1, 6*3**(m-6)) <= delta, "small term, repeated support")
+        require(Q(1, 3)*Q(1, 9)*Q(1, 6*3**(m-8)) <= delta, "small term, shared prefix")
     require(Q(8, 3)*Q(6, 7) <= 2+h, "small size")
     require(all((Q(5, 2)+Q(1, 6*3**(m-3)))*(1-Q(1, m)) <= 2+h
                 for m in range(8, 13)), "middle sizes")
     require(12 < 6*3**8 and 2+h < Q(190, 81), "absorption")
-    return dict(prefixes=prefixes, repeated=str(repeated), row=str(h), leading=str(2+h))
+    # A trifferent code of length ten with 17 words whose excess exceeds the earlier 49/162
+    # plus delta_17, so no argument can bound this case by that constant.
+    require(six[0] == "0"*6 and len(six) == 13, "length six witness")
+    example = ["0"*10, "1100000000", "1200000000", "2010000000", "2020000001"]
+    example += ["202"+d+"2" for d in six[1:]]
+    check_words(example, 10, 17)
+    excess = row(example)-growth(example)/3
+    delta = Q(1, 6*3**12)
+    require(excess > Q(49, 162)+delta, "earlier constant")
+    require(excess <= h+delta/3, "corrected constant")
+    return dict(prefixes=prefixes, repeated=str(repeated), row=str(h), leading=str(2+h),
+                example=dict(row=str(row(example)), growth=str(growth(example)),
+                             excess=str(excess)))
 
 
 def reproduce():
@@ -214,7 +276,7 @@ def reproduce():
     codes = witnesses(rows[5])
     return dict(exact_through_eight=list(map(len, codes[:8])), lower_at_nine=len(codes[8]),
                 witnesses=codes, boxes=[box_profile(code) for code in codes],
-                refutation=tree, pair_information=pair_tests(), moment=moment())
+                refutation=tree, pair_information=pair_tests(), moment=moment(codes[5]))
 
 
 def main():

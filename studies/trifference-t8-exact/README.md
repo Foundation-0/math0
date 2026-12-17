@@ -19,7 +19,7 @@ This reverses the search. We start with the common part, build its two extension
 
 At nine, 30 follows by puncturing and [Kurz's enumeration](https://arxiv.org/pdf/2310.13563) gives the matching upper bound 27. No external classification enters the replay through eight.
 
-There is also a separate analytic consequence of looking at which third words a pair permits. Resolving the repeated supports and triangles in the second distance shell gives $F\le373/162+3(5/6)^n$ without partitioning. The partition estimate still has leading constant two. The [remaining questions](FUTURE_BACK_UNLOCKS.md) distinguish these two statements.
+There is also a separate analytic consequence of looking at which third words a pair permits. Resolving the repeated supports and triangles in the second distance shell gives $F\le377/162+3(5/6)^n$ without partitioning. The partition estimate still has leading constant two. The [remaining questions](FUTURE_BACK_UNLOCKS.md) distinguish these two statements.
 
 ## Reproduce
 
