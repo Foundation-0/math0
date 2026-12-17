@@ -12,6 +12,7 @@ Each degree pair is a linear system A x = b, x ≥ 0, with one variable per admi
 * 3,785 pairs have a degree class with no admissible type; for these the minimum support is exactly 1, and 27 upstream certificates there are longer than needed (44 nonzeros).
 * For 611 of the remaining 2,234 pairs, an exact minimum-support certificate is given together with a proof that no certificate with fewer nonzeros exists. 413 of those are strictly shorter than upstream.
 * Over the whole corpus, 440 certificates are strictly shorter, saving 2,829 nonzeros (total support 28,213 → 25,384); total L1 norm falls by 80,943 (462,833 → 381,890).
+* The `l1_saved` field in `CERT.json` (81,722) counts only the 440 certificates whose support dropped. The other 198 listed pairs keep the same support but use the minimum-support certificate found by the search. Those add 779 to the L1 total in net, and 12 of them are heavier than upstream. Only minimum support is claimed for them. The L1 norm is reported and not minimised.
 * The remaining 1,623 nontrivial pairs keep their upstream certificate; minimum support is not claimed for them.
 
 ## How the minimum is proved
@@ -29,4 +30,4 @@ sha256sum -c SHA256SUMS
 
 Python standard library only, integers only, no floating point. The verifier enumerates the 750 column profiles and 6,019 degree pairs, regenerates every admissible type, checks coverage, both certificate readings, every minimum-support certificate, every lower-bound witness, and 12 mutations that must be rejected (sign flip, deleted support coordinate, zero-margin vector, negative witness entry, dropped-row witness claimed total, perturbed right side, inadmissible type, removed witness, overstated bound, permuted incidence block, shifted multipliers, missing degree pair). It prints one JSON line ending in `"verdict": "PASS"`, and the summary must match `CERT.json` exactly.
 
-Files: [THEOREMS.md](THEOREMS.md), [WHY_PEEL_ANALYSIS.md](WHY_PEEL_ANALYSIS.md), [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md), `CERT.json` (convention, summary, all minimum-support certificates), `MIN_SUPPORT_WITNESSES.json` (lower-bound witnesses).
+Files: [THEOREMS.md](THEOREMS.md), [WHY_PEEL_ANALYSIS.md](WHY_PEEL_ANALYSIS.md), [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md), `CERT.json` (convention, summary, all minimum-support certificates), `MIN_SUPPORT_WITNESSES.json` (lower-bound witnesses), `search_min_support.py` (the search that finds certificates and witnesses, not part of the verification) and `convert_search_output.py` (turns the search output into the stored formats of `CERT.json` and `MIN_SUPPORT_WITNESSES.json`). The other `CERT.json` fields come from the verifier summary.

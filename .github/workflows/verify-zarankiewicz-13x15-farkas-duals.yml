@@ -35,4 +35,7 @@ jobs:
       - name: verify (warnings as errors)
         run: python3 -I -B -W error verify_zarankiewicz_farkas.py | tee out3.json
       - name: byte-identical outputs
-        run: cmp out1.json out2.json && cmp out1.json out3.json && grep -q '"verdict": "PASS"' out1.json
+        run: |
+          cmp out1.json out2.json
+          cmp out1.json out3.json
+          grep -q '"verdict": "PASS"' out1.json
