@@ -100,12 +100,18 @@ Extend them at their assigned caps. The lower bound and
 $|q(A)|\le\prod_i |\operatorname{im}q_i|\le\prod_i b_i$
 force equality throughout, including all the claimed factors. $\square$
 
-Consequently the minimum fixed-length binary encoding of **the extra output
-alone**, jointly packed and valid on all of $A$, uses
-$\lceil\log_2\prod_i b_i\rceil$ bits. If the decoder and encoder both know
-the upper observation, the possible extra values in its fibre are a coset of
-$q(K)$. The construction has kernel exactly $J$ on $K$, giving the sharp
-conditional cost $\lceil\log_2|D|\rceil$. These are lossless coding costs.
+Consequently, for a homomorphic bank, the minimum fixed-length binary
+encoding of **the extra output alone**, jointly packed and valid on all of
+$A$, uses $\lceil\log_2\prod_i b_i\rceil$ bits. The product of the $b_i$ is
+the cost of a homomorphic bank's output. An arbitrary encoder sees $x$,
+which already fixes the coset $x+K$ once the upper observation is known, so
+it may send $x$ minus a fixed coset representative, taken modulo $J$. That
+costs $\lceil\log_2|D|\rceil$ bits with no conditioning. The gap between
+the two figures, 32 against 4 in L4, is therefore a cost of linearity.
+If the decoder and encoder both know the upper observation, the possible
+extra values in its fibre are a coset of $q(K)$. The homomorphic construction
+has kernel exactly $J$ on $K$, giving the sharp conditional cost
+$\lceil\log_2|D|\rceil$ among such banks. These are lossless coding costs.
 A fixed bank of actual parity homomorphisms requires the cap-two criterion.
 
 ## 3. Integer algorithm
@@ -168,20 +174,20 @@ For listed characters use their integer numerator rows and denominators.
    change. For an individual target one can similarly solve for $\psi,c_i$
    by clearing denominators and adjoining diagonal modulus columns.
 
-**Bit complexity.** Use a polynomial-bit Smith algorithm with multipliers,
-as in [Kannan and Bachem](https://doi.org/10.1137/0208040).
-There are at most $1+\lfloor\log_2 r\rfloor$ layer evaluations per index
-after feasibility, since every strict update at least doubles a divisor
-of $r$. Each layer starts again from the input and $t$. Each slot uses a
-constant depth of normal forms and exact linear solves on polynomial-size
-matrices. Previously selected columns are reduced modulo $S$ before reuse,
-so multiplier growth cannot accumulate between slots. Inverses have
-polynomial bit size by the minor bounds, and output residues can be reduced
-in their displayed moduli. This proves polynomial bit time in the input
-presentations and binary parameters, including construction. The small
-Euclidean routine and exhaustive comparison in the verifier are reference
-implementations for finite tests. The complexity claim uses the bounded
-normal-form algorithm.
+**Bit complexity (sketch, not a proof).** One expects polynomial bit time
+using a polynomial-bit Smith algorithm with multipliers, as in
+[Kannan and Bachem](https://doi.org/10.1137/0208040). There are at most
+$1+\lfloor\log_2 r\rfloor$ layer evaluations per index after feasibility,
+since every strict update at least doubles a divisor of $r$. Each layer
+starts again from the input and $t$. Each slot takes a Smith form of a
+relation matrix that gains a column per slot, so the construction would
+need exact linear solves on polynomial-size matrices at each step.
+Reducing previously selected columns modulo $S$ is intended to stop
+multiplier growth from accumulating between slots, but this study gives no
+size estimate for it. The polynomial bit bound for the whole construction is
+therefore not established here. The small Euclidean routine and exhaustive
+comparison in the verifier are reference implementations for finite tests
+and do not test this claim.
 
 ## 4. Sharp examples
 

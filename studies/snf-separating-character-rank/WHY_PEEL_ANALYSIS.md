@@ -38,8 +38,8 @@ two independent bits. Both survive in $2A$ and one survives in $4A$.
 Thus two even-order rows suffice only if both orders are divisible by four
 and at least one by eight. Reading $x$ and $y$ attains the bound. Knowing
 the upper value reduces a fibre to four possibilities, yet the extra output
-alone has at least 32 values. The sequence of subgroups $E_t$ measures this
-difference exactly.
+of a homomorphic bank has at least 32 values.
+The sequence of subgroups $E_t$ measures this difference exactly.
 
 **L5. Why stop here?** For any observation map, two indistinguishable
 inputs demanding different outputs defeat every deterministic decoder.
