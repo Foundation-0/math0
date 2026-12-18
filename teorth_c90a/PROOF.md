@@ -1,6 +1,8 @@
 # Excluding minimum modulus 13082
 
-**Theorem.** Every finite covering system of the integers with distinct moduli greater than one has a modulus at most 13081.
+**Theorem (conditional).** Assume inequality (1) of Section 1, that is, the bound $1-Q+\widetilde{\mathbb E}V^*\le I_0^++L_{\rm fin}^++L_{\rm mid}^++L_{\rm tail}^+-G^--\Lambda^--R^-$ with the directed endpoints printed in [the MPFR log](mpfr.txt) and [the Arb log](arb.txt). Then every finite covering system of the integers with distinct moduli greater than one has a modulus at most 13081.
+
+**Status.** Inequality (1) is taken from [Sonny's](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/blob/1114c5b51b0cd78d1145a5005fed5047445457e1/PROOF.md) unrefereed Theorem 1++, Corollary 3.2 and Sections 4–6, together with the seven numerical estimates at 13100 recorded in those two logs. No script in this directory recomputes those estimates; `check.py` and `oracle.py` check the extension *given* the printed endpoints (after verifying the hashes of the pinned certificate and logs). So the result is conditional on Sonny's argument and on the correctness of his computation of the endpoints. The computation can be repeated with `verify_mpfr.c` and `verify_arb.py` from the pinned repository, as described in the [README](README.md); that replay has not been done as part of this PR. The result is unrefereed.
 
 There are eighteen new moduli between 13082 and the cutoff 13100 in [Sonny's proof](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/blob/1114c5b51b0cd78d1145a5005fed5047445457e1/PROOF.md). Only 13090 is 31-smooth. Set that one aside as in [Wright's deletion argument](https://github.com/d3lefts/d3lefts/blob/2652e8d15945e2c2caf46db946866679b7b11fd7/research/optimization/2026-12-16-replays/90a/ONE_PRIME.md). Put the other seventeen into the distortion comparison. Below the loss threshold, each changes the continuation value at a rate controlled by a second moment. For the infinite tail, averaging the cubic bound over a block of primes reduces its coefficient to less than 22% of its previous value.
 
@@ -321,7 +323,7 @@ M=\Big(\sum_{T\subseteq P}W(T)\prod_{q\in T}\frac{8q^3-5q^2+4q-1}{q(q-1)^3}\prod
 \prod_{37\le q\le10^7}M_q .
 $$
 
-Here $M_q=1+c_q(7q^2-2q+1)/(q-1)^3$ as in Section 3. For $q\in P$, $(8q^3-5q^2+4q-1)/(q-1)^3=\mathbb E[D_q^3\mid T_q\ge1]$, which equals $\sum_{t\ge1}(t+1)^3q^{-t}\cdot q/(q-1)$. [Sonny's program](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/blob/1114c5b51b0cd78d1145a5005fed5047445457e1/verify_mpfr.c#L1824-L1856) computes $L_{\rm tail}^+$ as the rational prefactor in (4), rounded up, times an upward-rounded product for $M$.
+Here $M_q=1+c_q(7q^2-2q+1)/(q-1)^3$ as in Section 3. For $q\in P$, $(8q^3-5q^2+4q-1)/(q-1)^3=\mathbb E[D_q^3\mid T_q\ge1]$, which equals $(q-1)\sum_{t\ge1}(t+1)^3q^{-t}$. [Sonny's program](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/blob/1114c5b51b0cd78d1145a5005fed5047445457e1/verify_mpfr.c#L1824-L1856) computes $L_{\rm tail}^+$ as the rational prefactor in (4), rounded up, times an upward-rounded product for $M$.
 
 Both checkers recompute $M$ from the pinned certificate and do not use Sonny's moment.
 

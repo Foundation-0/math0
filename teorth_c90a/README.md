@@ -1,4 +1,6 @@
-# A distinct covering system has a modulus at most 13081
+# A distinct covering system has a modulus at most 13081 (conditional on Sonny's estimates at 13100)
+
+**Status: conditional, unrefereed.** The extension below starts from [Sonny's](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1) unrefereed Theorem 1++ (inequality (1) in [PROOF.md](PROOF.md)) and the seven numerical estimates at 13100, as printed in `mpfr.txt` and `arb.txt`. The scripts here check the extension given those printed endpoints; they do not recompute the endpoints. The statement "every finite covering system with distinct moduli greater than one has a modulus at most 13081" therefore holds conditional on Sonny's Theorem 1++ and those estimates. The endpoint computation can be replayed with the commands in the section below; that replay has not been run as part of this PR, and even a successful replay would leave the result resting on the unrefereed Theorem 1++.
 
 The seventeen moduli in $[13082,13099]$ with a prime factor above 31 all have different largest prime factors. That lets us bound the change each makes to the distortion argument at a single prime. We can charge the remaining modulus, 13090, directly to the initial measure.
 
