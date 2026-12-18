@@ -1,0 +1,7 @@
+replay.*/
+.replay.*/
+.regen.*/
+.audit.*/
+.lake/
+__pycache__/
+*.pyc
