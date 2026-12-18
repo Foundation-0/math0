@@ -1,8 +1,8 @@
 # An obstruction for every prime of small multiplicative order
 
-This strengthens the escape statement in [the character sieve](ANALYTIC.md) for the exponents actually tested by problem 1142. It uses the same external inputs, in particular the external ERH theorem for Dedekind zeta functions and primitive Dirichlet characters ([independent verification](https://math.mit.edu/~drew/erh/)). All asymptotics here are as the integer $K$ tends to infinity. Logarithms are natural.
+This strengthens the escape statement in [the character sieve](ANALYTIC.md) for the exponents actually tested by problem 1142. It uses the same external inputs, in particular the external ERH theorem for Dedekind zeta functions and primitive Dirichlet characters ([independent verification](https://math.mit.edu/~drew/erh/)), which was not rebuilt or checked here. **Everything below, including the count in the Statement, holds under ERH and is not claimed unconditionally.** All asymptotics here are as the integer $K$ tends to infinity. Logarithms are natural.
 
-## Statement
+## Statement (under ERH)
 
 Let $A$ be Artin's constant, $1\le\lambda<\log(2)/A$, $b=\log 2-\lambda A$, $L=\log K$ and
 \[

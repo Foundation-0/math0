@@ -8,7 +8,7 @@ Write $E(X)$ for the number of integers $2<n\le X$ for which all the differences
  \beta_\lambda=\log 2-\lambda A,\qquad \beta=\beta_1 .
 \]
 
-**Theorem 1.** As $X\to\infty$,
+**Theorem 1 (assuming ERH for Dedekind zeta functions; see "External theorem inputs").** As $X\to\infty$,
 \[
  E(X)\le X^{\,1-A/\log 2}
  \exp\left[-\left(\frac{\sqrt\beta}{\log 2}+o(1)\right)
@@ -16,7 +16,7 @@ Write $E(X)$ for the number of integers $2<n\le X$ for which all the differences
 \]
 The exponent of $X$ before the exponential factor is the classical Narkiewicz exponent. The extra saving is obtained here by controlling the sum of $\log(p/K)$ over sets of sieve primes, where $K$ is the number of shifts. The resulting upper bound still tends to infinity.
 
-**Theorem 2.** Fix $1\le\lambda<(\log 2)/A$ and $0<a<\sqrt{\beta_\lambda/2}$. Set
+**Theorem 2 (assuming ERH for Dedekind zeta functions; see "External theorem inputs").** Fix $1\le\lambda<(\log 2)/A$ and $0<a<\sqrt{\beta_\lambda/2}$. Set
 \[
  L=\log K,\qquad z=K\exp(a\sqrt L),\qquad D=\lfloor\lambda K\rfloor .
 \]
@@ -35,7 +35,7 @@ In particular, even a sieve using every prime through $K\exp(a\sqrt{\log K})$ to
 
 ### External theorem inputs
 
-These are paper proofs. Both use the December 2026 external formalization of the extended Riemann hypothesis for Dedekind zeta functions, including its consequence for primitive Dirichlet characters; see [Andrew Sutherland's independent verification](https://math.mit.edu/~drew/erh/), which links the formalization and manuscript. The deductions use the earlier GRH-conditional literature with this theorem as input. No extra conjecture on primes or their independence is assumed. The external Lean developments were not rerun here. Readers setting aside that recent input can read both theorems as implications of ERH. Section 7 gives a separate classical unconditional estimate.
+**Theorems 1 and 2 are conditional on ERH; neither is claimed unconditionally.** These are paper proofs. Both take as an input theorem the December 2026 external formalization of the extended Riemann hypothesis for Dedekind zeta functions, including its consequence for primitive Dirichlet characters; see [Andrew Sutherland's independent verification](https://math.mit.edu/~drew/erh/), which links the formalization and manuscript. The deductions use the earlier GRH-conditional literature with this theorem as input. No extra conjecture on primes or their independence is assumed. The external Lean developments were not rerun here and the input was not checked here, so both theorems should be cited only in the form "under ERH". Section 7 gives a separate classical unconditional estimate.
 
 For an odd prime $p$ put $h_p=\operatorname{ord}_p(2)$. Define
 \[
