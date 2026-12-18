@@ -1,0 +1,76 @@
+name: Teorth C95a ring loading arithmetic CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/teorth_c95a/**"
+      - ".github/workflows/teorth-c95a-ci.yml"
+  pull_request:
+    paths:
+      - "studies/teorth_c95a/**"
+      - ".github/workflows/teorth-c95a-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-teorth-c95a:
+    name: verify.py, SHA256SUMS and margins.smt2 (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned z3 4.13.0.0
+        run: |
+          set -euo pipefail
+          printf 'z3-solver==4.13.0.0 --hash=sha256:8c42de82b6e3ff7ee61287d03c7af8a99f9f6554cdd1204c6b9bca96ff1cb7fb\n' > "${RUNNER_TEMP}/z3-requirements.txt"
+          python3 -m pip install --require-hashes -r "${RUNNER_TEMP}/z3-requirements.txt"
+          z3 --version | grep -F "Z3 version 4.13.0"
+
+      - name: Replay verify.py in three modes and compare outputs
+        working-directory: studies/teorth_c95a
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B verify.py > "${RUNNER_TEMP}/c95a-mode1.out" 2> "${RUNNER_TEMP}/c95a-mode1.err"
+          python3 -I -O -B verify.py > "${RUNNER_TEMP}/c95a-mode2.out" 2> "${RUNNER_TEMP}/c95a-mode2.err"
+          python3 -I -B -W error verify.py > "${RUNNER_TEMP}/c95a-mode3.out" 2> "${RUNNER_TEMP}/c95a-mode3.err"
+          test ! -s "${RUNNER_TEMP}/c95a-mode1.err"
+          test ! -s "${RUNNER_TEMP}/c95a-mode2.err"
+          test ! -s "${RUNNER_TEMP}/c95a-mode3.err"
+          cmp "${RUNNER_TEMP}/c95a-mode1.out" "${RUNNER_TEMP}/c95a-mode2.out"
+          cmp "${RUNNER_TEMP}/c95a-mode1.out" "${RUNNER_TEMP}/c95a-mode3.out"
+          grep -Fx "checks 1656 rejected mutations 22" "${RUNNER_TEMP}/c95a-mode1.out"
+          grep -Fx "C95 <= 24895/19996 gain 1/999800" "${RUNNER_TEMP}/c95a-mode1.out"
+          sha256sum "${RUNNER_TEMP}"/c95a-mode?.out
+
+      - name: Check SHA256SUMS
+        working-directory: studies/teorth_c95a
+        run: sha256sum -c SHA256SUMS
+
+      - name: Replay margins.smt2 with z3
+        working-directory: studies/teorth_c95a
+        run: |
+          set -euo pipefail
+          z3 margins.smt2 > "${RUNNER_TEMP}/c95a-z3.out"
+          test "$(wc -l < "${RUNNER_TEMP}/c95a-z3.out")" -eq 45
+          test "$(grep -cx unsat "${RUNNER_TEMP}/c95a-z3.out")" -eq 45
+
+      - name: Working tree is clean
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"

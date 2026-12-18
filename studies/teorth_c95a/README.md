@@ -1,8 +1,10 @@
-# A rational quarter width for ring loading
+# A rational quarter width for ring loading (conditional on an unrefereed proof)
 
 Ahraz Arifuddin · 18 December 2026 · Working proof for review
 
-For every $m\ge1$ and every list of real pairs $u_i,v_i\ge0$ with $u_i+v_i\le1$, there is a single choice $z_i\in\{-u_i,v_i\}$ for which
+**Status: conditional.** The bound below is **not** a machine-checked result. It follows from the all-length argument in parts 1–8, which is unrefereed, has not been independently checked and is not formalised. The scripts in this directory check only finite arithmetic used by that argument. Treat the statement as a claim conditional on parts 1–8 until they have been refereed.
+
+Claim (conditional on parts 1–8): for every $m\ge1$ and every list of real pairs $u_i,v_i\ge0$ with $u_i+v_i\le1$, there is a single choice $z_i\in\{-u_i,v_i\}$ for which
 
 $$
  \max_{0\le k\le m}\left|2\sum_{i\le k}z_i-\sum_{i=1}^m z_i\right|
@@ -32,7 +34,7 @@ All terminating decimals are exact. The labels used in the proof are auxiliary. 
 
 ### Verification
 
-Run the following commands in this directory with Python 3.10 or later.
+Run the following commands in this directory with Python 3.11 or later (CI runs 3.11, 3.12 and 3.13, see [the workflow](../../.github/workflows/teorth-c95a-ci.yml)).
 
 ~~~sh
 export PYTHONDONTWRITEBYTECODE=1
@@ -42,11 +44,11 @@ python3 -I -B -W error verify.py
 sha256sum -c SHA256SUMS
 ~~~
 
-[The checker](verify.py) reads [the parameters](certificate.json), reconstructs the cycles and winding grid and records 1,656 checks, including one schema check. These include 12 anchor conditions, with three exact interval bounds covering all real pairs of coordinates at distance at most 22.90. The largest bound on the diameter after clamping and rounding is 22.905. The count also includes 99 infeasibility checks for the descent classification and all 36 systems for the antipodal count, by rational Fourier–Motzkin elimination. Each elimination combines inequalities with nonnegative multipliers. A strict summand remains strict under positive scaling. The final contradiction is a constant inequality. The checker also rejects 22 mutations of the parameters and the claimed result. The retained-descent test uses the advance margins proved in part 4 independently of the proposed long-edge threshold. For example, with threshold $W+5$, the advance $a=4.5$ and signed edge $z-p=W+4.5$ satisfy the ordinary advance bounds at $W=H+T$ but invalidate (D3). The negation of (D3) under those bounds is feasible, so the checker rejects the mutation during elimination.
+[The checker](verify.py) reads [the parameters](certificate.json), reconstructs the cycles and winding grid and records 1,656 checks, including one schema check. These include 12 anchor conditions, with three exact interval bounds covering all real pairs of coordinates at distance at most 22.90. The largest bound on the diameter after clamping and rounding is 22.905. The count also includes 99 infeasibility checks for the descent classification and all 36 systems for the antipodal count, by rational Fourier–Motzkin elimination. Each elimination combines inequalities with nonnegative multipliers. A strict summand remains strict under positive scaling. The final contradiction is a constant inequality. The checker also rejects 22 mutations of the parameters and the claimed result. These controls show that the checker is sensitive to those parameter changes, not that the constants are derived: 21 of the 22 are rejected by direct comparisons of the parameters with fixed values or by short arithmetic checks (for example `odd=22` fails `2*n+1 == 47` and an anchor of 2491 fails `left <= 2490`), and only `long=5` reaches the Fourier–Motzkin elimination. Constants such as 24.09, 37.5 and 12.1 are entered as literals taken from the proofs in parts 1–8, so the checker confirms the stated inequalities among them but does not rederive them. The retained-descent test uses the advance margins proved in part 4 independently of the proposed long-edge threshold. For example, with threshold $W+5$, the advance $a=4.5$ and signed edge $z-p=W+4.5$ satisfy the ordinary advance bounds at $W=H+T$ but invalidate (D3). The negation of (D3) under those bounds is feasible, so the checker rejects the mutation during elimination.
 
-A separate [linear real arithmetic file](margins.smt2) tests 45 negated implications, including the paired prices, trial intervals and the change of representative. Running `z3 margins.smt2` should give 45 lines of `unsat`. The numerals in this file denote exact rationals.
+A separate [linear real arithmetic file](margins.smt2) tests 45 negated implications, including the paired prices, trial intervals and the change of representative. Running `z3 margins.smt2` gives 45 lines of `unsat` (checked with z3 4.13.0.0, the version pinned in CI by `pip install z3-solver==4.13.0.0`). The numerals in this file denote exact rationals. The CI workflow runs the three `verify.py` commands, compares their outputs, checks `SHA256SUMS` and replays `margins.smt2` with that pinned z3.
 
-The all-length proof is the mathematical argument in parts 1–8. The automated checks cover finite arithmetic and do not formalise the path arguments. This work is unrefereed. AI assistance was used in the mathematics, writing and verification code.
+The all-length proof is the mathematical argument in parts 1–8. The automated checks cover finite arithmetic and do not formalise the path arguments, so the bound above rests on parts 1–8 and is conditional on them. This work is unrefereed. AI assistance was used in the mathematics, writing and verification code.
 
 ### Sources
 

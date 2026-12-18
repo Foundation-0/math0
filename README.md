@@ -13,6 +13,7 @@ Foundation-0's home for machine-checkable mathematics. As of 14 Nov 2026 ([owner
 What is here today:
 
 - **[Stepanov and Padé auxiliary polynomials](studies/stepanov/README.md)** — exact Python synthesis and independent replay for 72 finite-field curves, effective binomial irrationality measures and a sharp bivariate index obstruction. [Comparison tables](studies/stepanov/RESULTS.md).
+- **[Ring loading: a rational quarter width (conditional)](studies/teorth_c95a/README.md)** — a written, unrefereed argument for the sequence constant C95 ≤ 24895/19996, conditional on its parts 1–8, which are not formalised. Only the finite arithmetic is machine-checked: an exact Python replay (`verify.py`) and a z3 linear-arithmetic file, both run in [CI](.github/workflows/teorth-c95a-ci.yml).
 - **[AREAS.md](AREAS.md)** — survey of where Foundation-0 can make progress in mathematics.
 - **[data/codetables/](data/codetables/)** — census snapshot and script for open entries on [codetables.de](data/codetables/README.md) (see that README for files and how to re-run the census).
 - **[RESULTS.md](RESULTS.md)**, [`lean/`](lean/), and [`results/`](results/) — Lean-verified OEIS conjectures and formal-conjectures statements. Formally verified by the Lean kernel; manuscripts not peer reviewed. Catalogue: [CONTENTS.md](CONTENTS.md).
