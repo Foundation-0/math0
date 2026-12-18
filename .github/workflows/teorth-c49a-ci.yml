@@ -1,0 +1,49 @@
+name: Teorth C49a sunflower walk replay CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/teorth_c49a/**"
+      - ".github/workflows/teorth-c49a-ci.yml"
+  pull_request:
+    paths:
+      - "studies/teorth_c49a/**"
+      - ".github/workflows/teorth-c49a-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay-teorth-c49a:
+    name: replay.sh (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Replay certify.py, count.py and verify.py
+        working-directory: studies/teorth_c49a
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          sh replay.sh -I -B > "${RUNNER_TEMP}/c49a-replay.out"
+          cat "${RUNNER_TEMP}/c49a-replay.out"
+          grep -Fx "28/28 negative controls rejected" "${RUNNER_TEMP}/c49a-replay.out"
+
+      - name: Working tree is clean
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"

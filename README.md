@@ -13,6 +13,7 @@ Foundation-0's home for machine-checkable mathematics. As of 14 Nov 2026 ([owner
 What is here today:
 
 - **[Stepanov and Padé auxiliary polynomials](studies/stepanov/README.md)** — exact Python synthesis and independent replay for 72 finite-field curves, effective binomial irrationality measures and a sharp bivariate index obstruction. [Comparison tables](studies/stepanov/RESULTS.md).
+- **[A 15-state walk for three-sunflower-free families](studies/teorth_c49a/README.md)** — a lower bound C49 > 1.571689079515775735 for the sunflower-capacity constant, replayed by exact integer arithmetic in Python (no solver). Replayed in [CI](.github/workflows/teorth-c49a-ci.yml).
 - **[AREAS.md](AREAS.md)** — survey of where Foundation-0 can make progress in mathematics.
 - **[data/codetables/](data/codetables/)** — census snapshot and script for open entries on [codetables.de](data/codetables/README.md) (see that README for files and how to re-run the census).
 - **[RESULTS.md](RESULTS.md)**, [`lean/`](lean/), and [`results/`](results/) — Lean-verified OEIS conjectures and formal-conjectures statements. Formally verified by the Lean kernel; manuscripts not peer reviewed. Catalogue: [CONTENTS.md](CONTENTS.md).
