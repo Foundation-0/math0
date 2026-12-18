@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Replay the exact checks for Erdős #155 from this directory.
+#   ./replay.sh            both oracle pairs, the translation search and the m = 5, 6
+#                          endpoint-window searches; every Python program under -I -B,
+#                          -I -O -B and -I -B -W error (about five minutes)
+#   ./replay.sh --lean     also build and fresh-replay the Lean files (lean/check.sh)
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+lean=0
+for arg in "$@"; do
+  case "$arg" in
+    --lean) lean=1 ;;
+    *) echo "unknown option $arg" >&2; exit 2 ;;
+  esac
+done
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+modes=("-I -B" "-I -O -B" "-I -B -W error")
+mkdir -p logs
+
+timeout -k 5 60 gcc -std=c11 -O2 -Wall -Wextra -Werror -o "$tmp/endpoint_a" endpoint/oracle_a.c
+timeout -k 5 60 g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -o "$tmp/cyclic_a" cyclic/oracle_a.cpp
+timeout -k 5 60 g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -o "$tmp/block" translation/block.cpp
+
+# run NAME DIR REFERENCE PYTHON-ARGS... : three modes, each byte-identical to REFERENCE
+run() {
+  local name=$1 dir=$2 ref=$3; shift 3
+  local i=0
+  for mode in "${modes[@]}"; do
+    i=$((i+1))
+    # shellcheck disable=SC2086
+    (cd "$dir" && timeout -k 5 900 python3 $mode "$@") > "$tmp/$name.$i" 2> "$tmp/$name.$i.err"
+    if [ -s "$tmp/$name.$i.err" ]; then cat "$tmp/$name.$i.err" >&2; exit 1; fi
+    cmp "$ref" "$tmp/$name.$i"
+    echo "$name [python3 $mode] matches $(basename "$ref")"
+  done
+}
+
+{
+  (cd endpoint && timeout -k 5 300 "$tmp/endpoint_a" claims.txt) > logs/endpoint.txt
+  run endpoint endpoint logs/endpoint.txt oracle_b.py claims.txt
+
+  (cd cyclic && timeout -k 5 300 "$tmp/cyclic_a" sets.txt claims.txt) > logs/cyclic.txt
+  run cyclic cyclic logs/cyclic.txt oracle_b.py sets.txt claims.txt
+
+  i=0
+  for mode in "${modes[@]}"; do
+    i=$((i+1)); mkdir "$tmp/gen$i"
+    # shellcheck disable=SC2086
+    (cd "$tmp/gen$i" && timeout -k 5 300 python3 $mode "$OLDPWD/cyclic/make_inputs.py") > "$tmp/gen$i/sets.txt"
+    cmp cyclic/sets.txt "$tmp/gen$i/sets.txt"
+    cmp cyclic/construction.txt "$tmp/gen$i/construction.txt"
+    echo "make_inputs [python3 $mode] reproduces sets.txt and construction.txt"
+  done
+
+  (cd translation && timeout -k 5 300 "$tmp/block" test.txt) > logs/translation.txt
+  run translation translation logs/translation.txt moves.py test.txt
+
+  i=0
+  for mode in "${modes[@]}"; do
+    i=$((i+1))
+    # shellcheck disable=SC2086
+    timeout -k 5 60 python3 $mode audit.py > "$tmp/audit.$i"
+    cmp "$tmp/audit.1" "$tmp/audit.$i"
+  done
+  cp "$tmp/audit.1" logs/audit.txt
+  echo "audit [3 modes] identical"
+
+  tail -1 logs/endpoint.txt
+  tail -1 logs/cyclic.txt
+  grep '^T13 ' logs/translation.txt
+  grep '^CORE_FLOATS' logs/audit.txt
+  if find . -name __pycache__ -o -name '*.pyc' | grep -q .; then echo 'PYCACHE found' >&2; exit 1; fi
+  sha256sum logs/endpoint.txt logs/cyclic.txt logs/translation.txt
+  echo 'R4_PARITY=3/3'
+} 2>&1 | tee logs/replay.txt
+
+# Single-implementation search for the m = 5, 6 rows; by monotonicity, infeasibility at the
+# starting width covers every smaller width.
+timeout -k 5 60 gcc -std=c11 -O2 -Wall -Wextra -Werror -o "$tmp/local_gap" endpoint/local_gap.c
+for args in "5 1 30" "5 0 30" "6 1 50" "6 0 50"; do
+  # shellcheck disable=SC2086
+  timeout -k 5 600 "$tmp/local_gap" $args 2>&1
+done | tee logs/local_gap.txt
+
+if [ "$lean" = 1 ]; then
+  ./lean/check.sh
+fi
