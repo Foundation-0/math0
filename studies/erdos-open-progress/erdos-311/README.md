@@ -1,5 +1,7 @@
 # Erdős #311
 
+**Status.** The upper bound, the converse and the density results are written proofs checked by exact finite computations; none has been peer reviewed. Lean 4 checks the finite and algebraic components; it proves the endpoint only from stated hypotheses on the record ratio, legal paths, three limiting counts and averaged inequalities, and the density estimate only from two explicit prime number theorem limits. That actual reciprocal subsets satisfy those hypotheses is paper mathematics. No formal proof of #311 is claimed. The Python runners are replayed in CI by [erdos-311-ci.yml](../../../.github/workflows/erdos-311-ci.yml); the Lean projects are not built in CI (see [Lean](#lean)).
+
 Open. Let $V_N$ be the set of reciprocal subset sums $\sum_{n\in A}1/n$ with $A\subseteq\{1,\ldots,N\}$, let $\delta(N)$ be the least nonzero distance from $V_N$ to one, and put $R_N=-\log\delta(N)/N$ and $c_*=\liminf_{N\to\infty}R_N$. The [problem](https://www.erdosproblems.com/311) asks whether $R_N$ converges to a constant in $(0,1)$. Nothing here decides convergence or even positivity of $c_*$. What the work does is push the upper bound on $c_*$ down, explain exactly where the method producing it stops, bound the opposite direction in terms of how fast distinct sums accumulate, and show that very small errors cannot be frequent.
 
 ## The new upper bound
@@ -40,11 +42,11 @@ $$
 
 against the $2900/13279$ in the fifteen-factor manuscript. Proof and scope are in [NEIGHBORS.md](NEIGHBORS.md).
 
-The same count gives a partial result on [#317](https://www.erdosproblems.com/317), for the lcm-threshold variant only. With $M(n)$ the least positive $|\sum_{k\le n}\epsilon_k/k|$, $\epsilon_k\in\{-1,0,1\}$, and $L_n=\operatorname{lcm}(1,\ldots,n)$, the upper density of $\{n: L_nM(n)\le e^{\alpha n}\}$ is at most $6\alpha$ for $0\le\alpha<1/8$, improving $\min(1,6\alpha/(1-8\alpha))$ from [iis:2612.00600](https://isitsolved.com/journal/2612.00600/a-density-one-lower-bound-for-signed-sums-of-reciprocals). The same density estimate, including the endpoint $\alpha=1/8$, is already in the open math0 pull request [#165](https://github.com/Foundation-0/math0/pull/165) by the same author; what is new here is its Lean formalisation and the transfer back to #311 above. Neither question in #317 is settled: the estimate permits infinitely many isolated cutoffs with $L_nM(n)=1$.
+The same count gives a partial result on [#317](https://www.erdosproblems.com/317), for the lcm-threshold variant only. With $M(n)$ the least positive $|\sum_{k\le n}\epsilon_k/k|$, $\epsilon_k\in\{-1,0,1\}$, and $L_n=\operatorname{lcm}(1,\ldots,n)$, the upper density of $\{n: L_nM(n)\le e^{\alpha n}\}$ is at most $6\alpha$ for $0\le\alpha<1/8$, improving $\min(1,6\alpha/(1-8\alpha))$ from [iis:2612.00600](https://isitsolved.com/journal/2612.00600/a-density-one-lower-bound-for-signed-sums-of-reciprocals). The same density estimate, including the endpoint $\alpha=1/8$, is already in the open math0 pull request [#165](https://github.com/Foundation-0/math0/pull/165) by the same author; what is new here is its Lean formalisation and the transfer back to #311 above. Nothing in this folder imports from or links to a file of #165, so the checks here do not depend on which of the two lands first. Neither question in #317 is settled: the estimate permits infinitely many isolated cutoffs with $L_nM(n)=1$.
 
 ## Lean
 
-Four Lean 4.33.1 projects, with Mathlib pinned in each `lake-manifest.json`, contain 72 audited theorems, with no proof placeholders, `admit` or native decision, and every `#print axioms` audit reports a subset of `propext`, `Classical.choice` and `Quot.sound`. Build, axiom audit and `leanchecker --fresh` all return 0.
+Four Lean 4.33.1 projects, with Mathlib pinned in each `lake-manifest.json`, contain 72 audited theorems, with no proof placeholders, `admit` or native decision, and every `#print axioms` audit reports a subset of `propext`, `Classical.choice` and `Quot.sound`. Build, axiom audit and `leanchecker --fresh` all return 0. These runs are local and recorded in the committed logs; no workflow builds these four projects, and the catalogue Lean build does not cover them. Each Mathlib replay takes up to about twenty minutes, so they are deliberately left out of CI.
 
 | Project | Theorems | Coverage |
 |---|---:|---|
@@ -74,6 +76,8 @@ The [neighbour sweep](probe_311_neighbors.py) reproduces [311_NEIGHBORS_CERT.jso
 On 18 December 2026 the [forum thread](https://www.erdosproblems.com/forum/thread/311) had eight posts and no proof claims, and the [teorth registry](https://github.com/teorth/erdosproblems) lists #311 as open. The product method goes back to [Sawin](https://www.erdosproblems.com/forum/thread/311#post-7308), the plateau inequality of [iis:2612.00594](https://isitsolved.com/journal/2612.00594/an-unconditional-record-spacing-bound-for-erdos-problem-311) and the fifteen-factor manuscript; [baseline/PRIOR.md](baseline/PRIOR.md) records the repository searches. The cited preprints were not independently audited. This is a bounded search and no priority is claimed.
 
 ## Reproduction
+
+The five Python runners below are run by [erdos-311-ci.yml](../../../.github/workflows/erdos-311-ci.yml) on every change to this folder. The four Lean replays are not.
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1

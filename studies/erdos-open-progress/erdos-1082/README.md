@@ -1,5 +1,7 @@
 # Erdős #1082
 
+**Status.** The bound and the special-family results are written proofs plus exact finite checks; there has been no human refereeing and no peer review. Lean covers only the finite tables and the scalar implications, not the point-set geometry, and there is no end-to-end formal proof of the point-set statement. The Python and C++ replays run in CI ([erdos-1082-ci.yml](../../../.github/workflows/erdos-1082-ci.yml)); the Lean 4.36.0 modules are not built in CI (see [Lean](#lean)).
+
 Open. For a set $P$ of $n$ points in the plane with no three collinear, write $D(P)$ for the number of distinct positive distances among its pairs. The [first question](https://www.erdosproblems.com/1082) asks whether always $D(P)\ge\lfloor n/2\rfloor$. Nothing here reaches that, and at $n=20$ the bound below still gives only seven distances where the conjecture needs ten. What the work does is raise the uniform linear coefficient with a proof that depends on no unrefereed preprint, show exactly how far the previous weighting argument could ever have gone, and prove the half-bound on several special families.
 
 ## The bound
@@ -39,7 +41,7 @@ For two circles, failure of the bound forces the angular difference set to be pe
 
 ## Lean
 
-Every module uses Lean 4.36.0 ([lean-toolchain](lean-toolchain)) and imports only the core library, with relative paths. There are no proof placeholders, the arithmetic tables reduce in the kernel, and every `#print axioms` audit reports either no axioms or a subset of `propext`, `Classical.choice` and `Quot.sound`. Both `leanchecker --fresh` replays return 0 ([lean.log](lean.log), [legacy.log](legacy.log)).
+Every module uses Lean 4.36.0 ([lean-toolchain](lean-toolchain)) and imports only the core library, with relative paths. There are no proof placeholders, the arithmetic tables reduce in the kernel, and every `#print axioms` audit reports either no axioms or a subset of `propext`, `Classical.choice` and `Quot.sound`. Both `leanchecker --fresh` replays return 0 ([lean.log](lean.log), [legacy.log](legacy.log)). These are local runs recorded in the committed logs; no workflow runs `lean.sh`, so the Lean modules are not rebuilt in CI.
 
 | Module | Coverage |
 |---|---|
@@ -62,6 +64,8 @@ To read `Tail.feasible`, take the floor of $100000$ times each normalised remova
 The coefficient $79/234$ is below $17/50$, and no claim is made that this deletion scheme has been optimised. The weighted method needs a small excess budget; at $n=2k+2$ the relevant parameter $3k/n-1$ approaches $1/2$, far outside the certified regime, so the half-bound for arbitrary sets is untouched. Every step of the written proofs was re-derived in a separate review and the computations are checked as above, but there has been no human refereeing. The search for prior work was bounded, the problem page and preprints were checked on 18 December 2026, and no priority is claimed.
 
 ## Reproduction
+
+`replay.sh` and `baseline/replay.sh` are run by [erdos-1082-ci.yml](../../../.github/workflows/erdos-1082-ci.yml) on every change to this folder. `lean.sh` is not.
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
