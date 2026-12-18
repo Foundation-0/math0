@@ -134,7 +134,11 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--full", action="store_true", help="rerun the complete search")
     mode.add_argument("--transcript", type=Path, help="compare a previous search output")
+    parser.add_argument("--scalar", action="store_true", help="use the scalar recurrence for --full")
+    parser.add_argument("--save-transcript", type=Path, help="save the verified --full search output")
     args = parser.parse_args()
+    if (args.scalar or args.save_transcript) and not args.full:
+        parser.error("--scalar and --save-transcript require --full")
     raw = CERT.read_bytes()
     data = decode(raw)
     require(set(data) == {"chambers", "carry", "family"}, "schema")
@@ -148,9 +152,16 @@ def main():
     source_kills = load("mutations")["check"](data)
     require(source_kills == 25, "source mutation inventory")
     if args.full or args.transcript:
-        log = load("replay")["search"]() if args.full else args.transcript.read_bytes()
+        if args.full:
+            print("Full search:", "scalar" if args.scalar else "native", flush=True)
+            log = load("replay")["search"](scalar=args.scalar)
+        else:
+            log = args.transcript.read_bytes()
         require(canonical(from_transcript(log)) == canonical(data["chambers"]), "search mismatch")
+        if args.save_transcript:
+            args.save_transcript.write_bytes(log)
         print("Search transcript verified", sha256(log).hexdigest())
+        print("G(8) =", SCORES[-1], "with", SEARCH[-1], "score-63 refutations")
     print("PASS", count+2+cross+killed+source_kills, "checks including", cross, "independent and",
           killed, "data mutations and", source_kills, "source mutations")
     print("SHA256", sha256(raw).hexdigest())

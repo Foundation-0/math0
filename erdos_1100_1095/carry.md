@@ -2,7 +2,7 @@
 
 In [Erdős #1095](https://www.erdosproblems.com/1095), call $n$ admissible at $k$ if $n>k+1$ and every prime factor of $\binom nk$ exceeds $k$. Write $g(k)$ for the first such $n$ and $L_k=\operatorname{lcm}(1,\ldots,k)$.
 
-**Upper bound.** Put $C=1-\gamma-\log(\pi/4)$ where $\gamma$ is Euler's constant. Then
+**Upper bound.** Put $C=1-\gamma-\log(\pi/4)$ where $\gamma$ is Euler's constant ($C\approx0.66435$). Then
 
 $$
 \limsup_{k\to\infty}\frac{\log g(k)}k\le C<\frac23.
@@ -16,7 +16,7 @@ The same digit inequality that produces a sieve also restricts the distance betw
 
 [Ecklund, Erdős and Selfridge](https://doi.org/10.1090/S0025-5718-1974-0337732-2) obtained the upper bound $\exp(k+o(k))$. [Erdős, Lacampagne and Selfridge](https://doi.org/10.1090/S0025-5718-1993-1199990-6), [Granville and Ramaré](https://doi.org/10.1112/S0025579300011608) and [Konyagin](https://doi.org/10.1112/S0025579300007555) successively raised the lower bound, reaching $\exp(c(\log k)^2)$ for some $c>0$. [Sorenson, Sorenson and Webster](https://doi.org/10.2140/obs.2020.4.371) computed minima through 375 and studied the reciprocal of the full-period density. Their prediction $\log g(k)\asymp k/\log k$ uses a distribution heuristic.
 
-[Ethan Yang's manuscript](https://github.com/ethn-y/erdos-1095-lean/blob/main/paper/main.tex) removes primes just below $k$ from the modulus in a multiplier sieve and obtains $g(k)<L_k$ eventually. [The subsequent exception classification](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-1095-uniform-lcm/PROOF.md) reports exactly $2,3,6$ as the exceptions among $k\ge2$. We use the same progression and the disjoint residue decomposition in that work. Here the issue is how far to shorten the interval of multipliers. A square of a truncated expansion makes the degree cost twice the **mean** number of failed tests, up to a lower order term. This lets us remove primes from every range of $\lfloor k/p\rfloor$ where the local saving exceeds that cost.
+[Ethan Yang's manuscript](https://github.com/ethn-y/erdos-1095-lean/blob/main/paper/main.tex) removes primes just below $k$ from the modulus in a multiplier sieve and obtains $g(k)<L_k$ eventually. [Cinna Davis’s subsequent exception classification](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-1095-uniform-lcm/PROOF.md) reports exactly $2,3,6$ as the exceptions among $k\ge2$. We use the same progression and the disjoint residue decomposition in that work. Here the issue is how far to shorten the interval of multipliers. A square of a truncated expansion makes the degree cost twice the **mean** number of failed tests, up to a lower order term. This lets us remove primes from every range of $\lfloor k/p\rfloor$ where the local saving exceeds that cost.
 
 ## EXACT · Carries and a divisor obstruction
 
@@ -68,7 +68,7 @@ v_p\binom{x+1}{k+1}&=v_p(x+1)-v_p(k+1).
 \end{aligned}
 $$
 
-Both follow by dividing by $\binom{x}{k}$, a unit. The first is the change of height between consecutive coefficient points over $k,k+1$ for $(1+T)^x$. Its lower Newton polygon is horizontal because the two endpoint coefficients are units. Starting from a point on that face, a positive change excludes the next coefficient.
+Both follow by dividing by $\binom{x}{k}$, a unit.
 
 For $e=0,1$ with $x+e>k+2$, test that the corresponding differences vanish at every prime $p\le k$. If $k+1$ is prime, add the condition $\lfloor(x+e)/(k+1)\rfloor\not\equiv0\pmod{k+1}$ at the new prime, by the digit criterion. Together these conditions are necessary and sufficient for admissibility at $k+1$. In particular for composite $k+1$ the test is simply that $(x-k)/(k+1)$ or $(x+1)/(k+1)$, respectively, has no prime factor at most $k$. Passing the test gives an upper bound on the next minimum. It does not force equality.
 
@@ -168,4 +168,4 @@ For the upper bound use $Y=\lceil K^{2/3}\rceil$ and omit just $2K/3<p\le K$. Fo
 
 The replay also evaluates the polynomial on every Boolean input and checks the resulting expectation against the boundary identity for $k=19,31,43$, $h=0$, $Y=\lfloor\sqrt{2k}\rfloor$ and $d=0,1,2,3$. These examples only need $p^2>K$ for primes above the cutoff. Finally it reproduces the first 64 [known minima](https://oeis.org/A003458/b003458.txt) and checks the consecutive differences. The first pair, $3,6$, is checked directly since the composite-modulus argument starts at $k=2$. For each prime the admissible digits give all surviving residues modulo the least power above $k$. Combining a subset of these lists by the Chinese remainder theorem and scanning the resulting progressions in increasing order checks minimality, because only failed residue classes are discarded. The scan terminates since minus one modulo the product of all periods passes every test.
 
-**OPEN_ASYMPTOTIC.** The bound still has a positive linear exponent. Neither the scale of $\log g(k)$ nor the conjectured infinite limsup and zero liminf of $g(k+1)/g(k)$ follows. The divisor test rules out fixed rational values and bounds distances to individual slopes. It allows sequences of varying ratios.
+**OPEN_ASYMPTOTIC.** The bound still has a positive linear exponent. Neither the scale of $\log g(k)$ nor the conjectured infinite limsup and zero liminf of $g(k+1)/g(k)$ follows. The divisor test restricts recurrent exact rational ratios to the five listed above and bounds distances to individual slopes. It allows sequences of varying ratios.

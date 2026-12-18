@@ -26,7 +26,7 @@ The argument starts with [Ethan Yang's progression](https://github.com/ethn-y/er
 
 ## Replay
 
-From this directory, the following command runs the full exhaustion and verifies its output against [the certificate](certificate.json). It requires Python 3.10 or later and a C++17 compiler with OpenMP. The default compiler is `g++`. Set `CXX` and `OMP_NUM_THREADS` to change the compiler and thread count. The vector path is optional. A machine without the required instructions runs the slower scalar recurrence.
+From this directory, the following command runs the full exhaustion and verifies its output against [the certificate](certificate.json). It requires Python 3.10 or later and a C++17 compiler with OpenMP. The default compiler is `g++`. Set `CXX` and `OMP_NUM_THREADS` to change the compiler and thread count. The vector path is optional. A machine without the required instructions runs the slower scalar recurrence. Force that recurrence with `--scalar`.
 
 ```sh
 python3 -I -B verify.py --full
@@ -35,7 +35,7 @@ python3 -I -B verify.py --full
 For repeated checks, save the search output once. The three commands below verify the same output independently of Python optimisation and warning settings.
 
 ```sh
-python3 -I -B replay.py > orders.txt
+python3 -I -B verify.py --full --scalar --save-transcript orders.txt
 python3 -I -B verify.py --transcript orders.txt
 python3 -I -O -B verify.py --transcript orders.txt
 python3 -I -B -W error verify.py --transcript orders.txt
