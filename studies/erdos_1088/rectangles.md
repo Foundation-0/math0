@@ -16,12 +16,38 @@ The saving comes from asking for *smaller* variance before discarding any types.
 
 Put $R=r+2$ and $\lambda=1/(128R)$. Suppose $A$ has rank at most $R-1$, entries in $[0,2]$ and side lengths that are powers of two. If the entries lie in $b\ge1$ intervals of length at most $\lambda$, at most $2^{29}b\sqrt R$ halvings suffice to reach a singleton side or variance at most $\lambda^2$.
 
-Here are the details. A half keeps half the rows and half the columns. With $p,v$ the mean and population variance, put $\Delta=p-\min_H p(H)$ over all halves. By Eibl's Lemma 2 applied with $\operatorname{rank}(A-pJ)\le R$ for the all-ones matrix $J$, every half has mean at most $p+3\Delta$ and variance at most $4v$. If $v>0$ there is a half $H_0$ with
+Here are the details. A half keeps half the rows and half the columns, so four halves partition a matrix whose side lengths are even. With $p,v$ the mean and population variance, put $\Delta=p-\min_H p(H)$ over all halves. The next lemma is Lemma 2 of [Eibl's manuscript](https://github.com/friedrich-eibl/math/blob/45febcc0d7f1b361e62dc15ebd47e13b43fed078/erdos-1088/paper/Erdos1088.tex), written with $\sigma=\sqrt v$. We reproduce its statement and a derivation so that the constants can be checked here.
+
+**Lemma (halving).** Let $A$ have even side lengths $m,l$, mean $p$ and variance $v>0$. Suppose $\operatorname{rank}(A-pJ)\le R$, where $J$ is the all-ones matrix. Then every half $H$ satisfies
+
+$$
+-\Delta\le p(H)-p\le3\Delta,\qquad v(H)\le4v,
+$$
+
+and there is a half $H_0$ with
 
 $$
 \max_{H_0}|A_{ij}-p|\le2\sqrt{Rv},\qquad
 v(H_0)\le96\pi\sqrt{Rv}\,\Delta .
 $$
+
+We apply it to matrices of rank at most $R-1$, so that $\operatorname{rank}(A-pJ)\le R$, whose sides are powers of two larger than one.
+
+*Derivation.* Write $B=A-pJ$. The four halves of a partition have means of $B$ that sum to zero, each at least $-\Delta$, so none exceeds $3\Delta$. The four averages of $B_{ij}^2$ add to $4v$, and $v(H)$ is at most the average of $B_{ij}^2$ over $H$, so $v(H)\le4v$.
+
+Next, $|u^\top Bw|\le24\Delta\,ml$ for all $u\in[-1,1]^m$ and $w\in[-1,1]^l$. For balanced sign vectors $u_0,w_0$ (half the entries $+1$), $u_0^\top Bw_0=\frac{ml}4(b_1-b_2-b_3+b_4)$, where $b_1,\dots,b_4$ are the means of $B$ on the four halves cut out by the signs. Since $\sum b_i=0$ and each $b_i\ge-\Delta$, we get $b_1+b_4=-(b_2+b_3)\in[-2\Delta,2\Delta]$, so $|u_0^\top Bw_0|=\frac{ml}{2}|b_1+b_4|\le\Delta\,ml$. The same computation bounds a balanced sign against the constant vector $\mathbf 1$. A zero-mean vector in $[-1,1]^m$ is a convex combination of balanced signs. At a vertex of that slice of the cube two interior coordinates could be perturbed in opposite directions, so at most one is interior, and as $m$ is even the sum of $m-1$ signs is odd and cannot be cancelled by it. Write $u=\bar u\mathbf 1+2u_0$ and $w=\bar w\mathbf 1+2w_0$ with $|\bar u|,|\bar w|\le1$ and $u_0,w_0$ of zero mean in the cube. Then $u^\top Bw$ is a combination of $\mathbf 1^\top B\mathbf 1=0$ and three terms with coefficients of total size $2+2+4=8$, each at most $\Delta\,ml$ by convexity. So $|u^\top Bw|\le8\Delta\,ml$, which is below the stated $24\Delta\,ml$; we keep the weaker value because it is the one the constants below use.
+
+Factor $B=UV^\top$ with $U$ having $r\le R$ orthonormal columns and $V=B^\top U$. The sums of squared row norms of $U$ and of $V$ are $r\le R$ and $\lVert B\rVert_F^2=ml\,v$. Let $H_0$ keep the half of the rows with the smallest $U$-norms and the half of the columns with the smallest $V$-norms. A retained row norm of $U$ is at most $\sqrt{2R/m}$ and a retained row norm of $V$ at most $\sqrt{2mv}$. Their product is $L=2\sqrt{Rv}$, and $|B_{ij}|=|\langle U_i,V_j\rangle|\le L$ on $H_0$, which proves the first bound.
+
+Take a standard Gaussian vector $g$ and put $u_i=\operatorname{sign}\langle U_i,g\rangle$ and $w_j=\operatorname{sign}\langle V_j,g\rangle$ on the retained rows and columns, and $0$ elsewhere. If the angle between nonzero $U_i$ and $V_j$ has cosine $t$, then $\mathbb E[u_iw_j]=\frac2\pi\arcsin t$ and $t\arcsin t\ge t^2$. Hence $\mathbb E[u_iB_{ij}w_j]=\frac2\pi|U_i||V_j|\,t\arcsin t\ge\frac{2}{\pi L}B_{ij}^2$, and the same holds trivially when a vector is zero. Some choice of $g$ makes $u^\top Bw$ at least its expectation, so
+
+$$
+24\Delta\,ml\ \ge\ \frac2{\pi L}\sum_{H_0}B_{ij}^2\ \ge\ \frac2{\pi L}\cdot\frac{ml}4\,v(H_0),
+$$
+
+as the mean of $B^2$ on $H_0$ is at least $v(H_0)$. Hence $v(H_0)\le48\pi L\Delta=96\pi\sqrt{Rv}\,\Delta$. $\square$
+
+In what follows the first part gives mean at most $p+3\Delta$ and variance at most $4v$ for every half, and $H_0$ is the half used when $\Delta$ is small.
 
 Close the intervals, intersect with $[0,2]$, merge overlaps and include the singleton endpoints 0 and 2. In each complementary gap $(u,w)$ put
 
