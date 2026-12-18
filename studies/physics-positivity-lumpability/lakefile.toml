@@ -1,7 +1,0 @@
-name = "PhysicsPositivityLumpability"
-version = "0.1.0"
-defaultTargets = ["PhysicsPositivityLumpability"]
-
-[[lean_lib]]
-name = "PhysicsPositivityLumpability"
-moreLeanArgs = ["-DwarningAsError=true"]

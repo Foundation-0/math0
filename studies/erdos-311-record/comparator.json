@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Gap311.gap_lower",
+    "Gap311.threshold_iff",
+    "Gap311.weighted_spacing",
+    "Gap311.three_factor",
+    "Peel.endpoint",
+    "Peel.record_bound",
+    "Peel.limit_record",
+    "Dual311.valid",
+    "Dual311.phases",
+    "Dual311.obstruction",
+    "Dual311.extension",
+    "Frequent.unsigned_density"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

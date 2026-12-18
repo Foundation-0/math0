@@ -1,0 +1,21 @@
+name: Palomar preflight
+
+on:
+  push:
+    branches:
+      - palomar/erdos-311-record
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight311
+      mode: full
+      options: '{"project_path":"studies/erdos-311-record","comparator_config_path":"studies/erdos-311-record/comparator.json","formalization_metadata_path":"studies/erdos-311-record/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

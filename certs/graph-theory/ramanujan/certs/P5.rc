@@ -1,9 +1,0 @@
-graph 5 2 5 0
-edges 0 1 0 4 1 2 2 3 3 4
-incidence 1 0 5
-blocks 1
-factor 2 2 1 1 -1
-sturm 0 0 0 0
-bass 1 1 1 1 1
-jury 1
-verdict 0 1 1 1 1

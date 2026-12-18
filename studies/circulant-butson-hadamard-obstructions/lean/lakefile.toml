@@ -1,5 +1,0 @@
-name = "CirculantButsonHadamard"
-defaultTargets = ["CirculantButsonHadamard"]
-
-[[lean_lib]]
-name = "CirculantButsonHadamard"

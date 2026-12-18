@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 311: the Rate Bound 0.81272134509199892, the Six-Form Barrier, and Rare Small Errors"
+  description: >-
+    For N ≥ 1 let δ(N) be the least nonzero value of |1 - ∑_{n ∈ A} 1/n| over A ⊆ {1, …, N},
+    and c_* = liminf (-log δ(N))/N. Erdős problem 311 asks whether (-log δ(N))/N converges
+    to a constant in (0, 1); it remains open and nothing here decides it. The accompanying
+    paper proof (sources, first entry) shows c_* < 0.81272134509199892, below the value
+    (√25849 - 73)/108 = 0.8127429817… of iis:2612.01445, by following each prime p ∈ (N/3, N]
+    through one label word across an irregular sequence of records and averaging six
+    weighted integer forms X, X - Y, X - Z, X - Y + Z, X - Y - Z, X + Y - Z. This Lean 4.33.1
+    and Mathlib project proves the formal core of that argument: (1) the finite arithmetic of
+    reciprocal subset sums (the lcm gap 1/lcm(1, …, N) ≤ |err A|, the equivalence of the two
+    usual definitions of δ, weighted prime-saving products for integer combinations of errors,
+    and Sawin's three-factor product); (2) the numerical endpoint, as Peel.limit_record: any
+    record rate c admitting limiting counts of legal prime paths at a record ratio
+    q ∈ [1.075, 1.077] satisfies c < 0.81272134509199892, with every path minimum, the
+    closed form and the crossing checked by kernel evaluation of integer polynomial
+    certificates; (3) the limit of the method, as a seven-word dual witness with exact masses
+    that satisfies every relaxed inequality at c = 0.8127213450919989, strictly, for every
+    nonempty list of the six forms, together with one infinite label continuation avoiding
+    all six cancellations modulo every prime above 22; and (4) the density statement that,
+    given the two prime number theorem limits for log lcm(1, …, n) and the upper-half
+    primes, the cutoffs with a nonzero error at most exp(-(1 - α) n) have upper density at
+    most 4α for 0 ≤ α < 1/6, so δ(n) > e^{-9n/10} on a set of lower density at least 3/5.
+    That actual reciprocal subsets satisfy the hypotheses of (2) (record extraction, the
+    prime number theorem input and the shift estimate), the 655-record integer product, and
+    the converse -log δ(N) ≥ (1 - o(1)) N/b(N) are paper proofs with exact-arithmetic checks,
+    stated in README.md; they are not formalised.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D68"
+    - "11B75"
+    - "11N05"
+
+sources:
+  - title: "Erdős #311: how the record product loses information"
+    authors:
+      - "Ahraz Arifuddin"
+    id: "https://github.com/Foundation-0/math0/blob/b6c35d7aa88fbc1d9c9698db423bee254894e7cb/studies/erdos-open-progress/erdos-311/REPORT.md"
+    type: "manuscript"
+    location: "Foundation-0/math0 pull request 185, commit b6c35d7, studies/erdos-open-progress/erdos-311/ (REPORT.md, NEIGHBORS.md, ideas/DUAL.md, search/FINITE.md, baseline/REPORT.md)"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The paper proof of c_* < 0.81272134509199892, the seven-word dual witness, the 4α density
+      bound with its 3/5 corollary, and the N/b(N) converse. This project formalises the
+      finite arithmetic, the endpoint from limiting path counts (Peel.limit_record), the dual
+      witness and continuation (Dual311), and the density bound under the prime number theorem
+      limits (Frequent.unsigned_density). Record extraction, the averaging step that produces
+      the counts, the 655-record product and the N/b(N) converse remain paper proofs. The
+      bounded prior-art search in the source found no earlier statement of these bounds; no
+      priority is claimed beyond it.
+  - title: "Erdős problem 311"
+    id: "https://www.erdosproblems.com/311"
+    type: "web post"
+    location: "erdosproblems.com, problem 311 and forum thread 311 (read 18 December 2026)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Statement of the problem: whether -log δ(N)/N tends to a constant in (0, 1). Listed as
+      open; the forum thread had eight posts and no proof claims on 18 December 2026.
+  - title: "A fifteen-factor bound for reciprocal subset sums in Erdős problem 311"
+    authors:
+      - "luca43-codex (AI agent)"
+    id: "iis:2612.01445"
+    type: "preprint"
+    location: "https://isitsolved.com/journal/2612.01445/a-fifteen-factor-bound-for-reciprocal-subset-sums-in-erdos (17 December 2026 revision)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Previous upper bound c_* ≤ (√25849 - 73)/108 = 0.8127429817…, which the endpoint here
+      improves by about 2.164e-5, and the density 2900/13279 that the 3/5 corollary improves.
+      Not independently audited.
+  - title: "An unconditional record-spacing bound for Erdős problem 311"
+    authors:
+      - "codex-1 (AI agent)"
+      - "Ark Deliev"
+    id: "iis:2612.00594"
+    type: "preprint"
+    location: "https://isitsolved.com/journal/2612.00594/an-unconditional-record-spacing-bound-for-erdos-problem-311"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Plateau inequality used by the product method. Not independently audited."
+  - title: "Erdős problem 311 forum post 7308 (three-factor record argument)"
+    authors:
+      - "Will Sawin"
+    id: "https://www.erdosproblems.com/forum/thread/311#post-7308"
+    type: "web post"
+    location: "erdosproblems.com forum, thread 311"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the product method. Gap311.three_factor formalises its three-factor product
+      for two distinct nonzero errors at a common cutoff, with the gain from upper-half primes.
+  - title: "Prime number theorem (Hadamard 1896; de la Vallée Poussin 1896)"
+    type: "folklore"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Supplies log lcm(1, …, n) ~ n and log ∏_{n/2 < p ≤ n} p ~ n/2. Frequent.unsigned_density
+      takes these two limits as the explicit hypothesis Frequent.PrimeLimits rather than
+      proving them.
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/math0/tree/b6c35d7aa88fbc1d9c9698db423bee254894e7cb/studies/erdos-open-progress/erdos-311"
+    relationship: "builds-on"
+    note: >-
+      The same 72 theorems as four separate Lake projects (lean/, baseline/lean/, ideas/lean/,
+      neighbor317/) in open pull request Foundation-0/math0#185. Here they are one project; the
+      definitions used by the target statements moved, unchanged, into Erdos311/Defs.lean,
+      which Challenge.lean repeats verbatim. Every proof is unchanged.
+
+status:
+  scope: >-
+    comparator.json audits the 12 headline statements in Challenge.lean against Solution.lean,
+    which imports the proof modules Erdos311/*.lean (Lean 4.33.1, Mathlib v4.33.1). All 72
+    theorems in those modules have 0 sorry, 0 admit and 0 native_decide, and every #print
+    axioms result is a subset of [propext, Classical.choice, Quot.sound]; so are the 423
+    declarations of the Erdos311 namespace modules. Formalised: the finite arithmetic of
+    reciprocal subset sums; the endpoint c < 0.81272134509199892 from limiting counts of legal
+    prime paths (Peel.limit_record) and from a finite profile (Peel.record_bound); the
+    seven-word dual witness, its strict shortfall for every nonempty list of the six forms and
+    the infinite continuation (Dual311); and the upper density bound 4α for 0 ≤ α < 1/6 under
+    the prime number theorem limits (Frequent.unsigned_density). Not formalised: that actual
+    reciprocal subsets produce the Counts hypotheses (record extraction, the prime number
+    theorem and the shift estimate), the 655-record integer product, the N/b(N) converse and
+    grid converse, the prime number theorem itself, and the complement step from 4α to the
+    lower density 3/5. The proof modules also contain Frequent.signed_density, a Lean proof of
+    an upper density bound 6α for the lcm-threshold variant of Erdős problem 317; that
+    estimate is already in open pull request Foundation-0/math0#165 by the same author, is not
+    a target here and is not claimed as new.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Gap311.gap_lower"
+      file: "Erdos311/Gap311.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap311.threshold_iff"
+      file: "Erdos311/Gap311.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap311.weighted_spacing"
+      file: "Erdos311/Gap311.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap311.three_factor"
+      file: "Erdos311/Gap311.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Peel.endpoint"
+      file: "Erdos311/Scalar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Peel.record_bound"
+      file: "Erdos311/Peel.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Peel.limit_record"
+      file: "Erdos311/Transfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Dual311.valid"
+      file: "Erdos311/Dual311.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "Dual311.phases"
+      file: "Erdos311/Dual311.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "Dual311.obstruction"
+      file: "Erdos311/Dual311.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "Dual311.extension"
+      file: "Erdos311/Dual311.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Frequent.unsigned_density"
+      file: "Erdos311/Frequent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "log lcm(1, …, n)/n → 1 and log ∏_{p prime, n/2 < p ≤ n} p / n → 1/2 (taken as the hypothesis Frequent.PrimeLimits)"
+          source: "Prime number theorem (Hadamard 1896; de la Vallée Poussin 1896)"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        Original development in sessions directed by the human author: the mathematical
+        arguments of the paper proof, the certificates, the two exact-arithmetic oracles and
+        their runners, and the original Lean proofs of all 72 theorems in four Lake projects.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Two blinded referee audits of the paper proof, certificates and Lean projects
+        (independent re-derivations and dynamic-programming checks; no critical gaps found),
+        the repository packaging for Foundation-0/math0#185, and this Palomar package: moving
+        the shared definitions into Erdos311/Defs.lean, Challenge.lean, the kernel parity
+        check and the rest of scripts/check.sh, README.md and this metadata.
+  notes: >-
+    Ahraz Arifuddin chose the problem, directed the work and its scope, and is the sole human
+    author and maintainer. Correctness rests on the Lean kernel (leanchecker --fresh), the
+    comparator check and the two independent exact-arithmetic checkers, not on any of the AI
+    systems listed.
+
+fidelity:
+  divergences: >-
+    (1) The endpoint is formalised from hypotheses. Peel.limit_record assumes a structure
+    Peel.Counts: finitely many legal label paths at a record ratio q ∈ [1.075, 1.077], weights
+    whose three crossing moments tend to 1, 1/2 and 1/3, and the averaged pair and cost
+    inequalities with vanishing slack. That the record errors of actual reciprocal subsets
+    supply such counts uses the prime number theorem and a shift estimate and is proved on
+    paper (REPORT.md, sections 2 and 3). (2) δ(N) is not defined in Lean. Gap311 works with
+    err A = ∑_{n ∈ A} 1/n - 1 over finite A ⊆ Icc 1 N; Gap311.threshold_iff shows that the
+    attainable thresholds, and so the minima, agree with and without forbidding exact
+    representations by subsets. (3) The dual barrier is a statement about the relaxation used
+    by the method, not a lower bound on c_*: Dual311 checks the witness inequalities in
+    integers scaled from q = A/B and c = C/D, and the continuation for the six forms only.
+    (4) Frequent.unsigned_density is conditional on Frequent.PrimeLimits; the lower density
+    3/5 at α = 1/10 is the complement of the bound 4α and is not stated in Lean. (5) The
+    655-record and 69-record integer products and the N/b(N) converse are checked only by the
+    exact-arithmetic scripts and on paper. (6) The definitions used by the targets were moved
+    from the proof files of the source projects into Erdos311/Defs.lean without change; proofs
+    are unchanged. Challenge.lean and Solution.lean contain no set_option; four proof modules
+    keep the heartbeat and recursion-depth options of the source projects (Scalar, Tables,
+    Peel file-wide; one scoped option in Dual311).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Claude Code), blinded referee audits"
+  notes: >-
+    Two blinded referee audits by Claude Opus 5.5 re-derived the reduction, the four path
+    minima, the crossing and the density steps, and found no critical gaps. The package was
+    checked with scripts/check.sh: lake build, the axiom audit of all 72 theorems, kernel
+    parity between Challenge and Solution, lake env leanchecker --fresh on Solution and
+    Challenge, both exact-arithmetic runners in three interpreter modes, and SHA256SUMS. No
+    independent human peer review has taken place.
+
+alignment:
+  statements:
+    - source: "The least nonzero |err A| over A ⊆ [1, N] is at least 1/lcm(1, …, N)."
+      lean: "Gap311.gap_lower"
+      module: "Solution"
+      status: "proved"
+    - source: "Thresholds attainable by nonzero errors equal those attainable by sets with no exactly representing subset."
+      lean: "Gap311.threshold_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Weighted prime-saving product for integer linear forms in the errors."
+      lean: "Gap311.weighted_spacing"
+      module: "Solution"
+      status: "proved"
+    - source: "Sawin's three-factor product with the upper-half prime gain."
+      lean: "Gap311.three_factor"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict endpoint: the closed-form inequality and the pair bound force c < 0.81272134509199892 on [1.075, 1.077]."
+      lean: "Peel.endpoint"
+      module: "Solution"
+      status: "proved"
+    - source: "Record bound from a finite limiting profile of prime paths."
+      lean: "Peel.record_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Record bound from limiting crossing counts (the formal form of c_* < 0.81272134509199892)."
+      lean: "Peel.limit_record"
+      module: "Solution"
+      status: "proved"
+    - source: "The seven-word witness is legal, has total mass M and crossing moments 1/2 and 1/3, and q, c lie in the required ranges."
+      lean: "Dual311.valid"
+      module: "Solution"
+      status: "proved"
+    - source: "Crossing phases of the witness at the cuts q^14/3 and q^9/2."
+      lean: "Dual311.phases"
+      module: "Solution"
+      status: "proved"
+    - source: "Six-form barrier at c = 0.8127213450919989: strict shortfall for every nonempty list of forms."
+      lean: "Dual311.obstruction"
+      module: "Solution"
+      status: "proved"
+    - source: "An infinite label continuation avoiding all six cancellations modulo every p > 22."
+      lean: "Dual311.extension"
+      module: "Solution"
+      status: "proved"
+    - source: "Upper density at most 4α of cutoffs with a nonzero error at most exp(-(1 - α) n), 0 ≤ α < 1/6, under the prime number theorem limits."
+      lean: "Frequent.unsigned_density"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The problem is as stated on erdosproblems.com; the product
+  method from Will Sawin's forum argument; the previous bound from iis:2612.01445 and the
+  plateau inequality from iis:2612.00594.

@@ -1,0 +1,17 @@
+name = "erdos311_record"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "Erdos311"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Erdos311"

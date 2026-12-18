@@ -1,5 +1,0 @@
-name = "haar-spherical-designs"
-defaultTargets = ["HaarSphericalDesigns"]
-
-[[lean_lib]]
-name = "HaarSphericalDesigns"

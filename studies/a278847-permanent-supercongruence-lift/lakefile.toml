@@ -1,5 +1,0 @@
-name = "A278847"
-defaultTargets = ["A278847"]
-
-[[lean_lib]]
-name = "A278847"
