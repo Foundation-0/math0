@@ -28,4 +28,5 @@ lake env leanchecker --fresh Sidon44
 ```
 
 The module prints axiom dependencies for all eight theorems. The build and
-checker transcripts are in `build.log` and `leanchecker.log`.
+checker transcripts are not committed; `bash ../replay.sh --lean` writes them to
+`build.log` and `leanchecker.log`.

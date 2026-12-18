@@ -47,7 +47,7 @@ The script runs each Python check in all three modes, compares the output byte f
 | [triples_check.py](triples_check.py) | Arithmetic of a uniform bound and exact-prefix searches for all 504 Sidon triples through 16 in five fields. |
 | [structure_check.py](structure_check.py) | 57 residue maxima, a symbolic recurrence, energy and convolution checks, 15,330 nonempty conflict forests and rational checks of load inequalities. |
 | [curve_check.py](curve_check.py) | Singer parameters, output discriminants, branch resultants, Hasse bounds on simultaneous output counts, and directed path counts over eight fields, including three of characteristic two. |
-| [Lean](lean/README.md) | Eight theorems on separated unions, mixed differences and local conflict structure. [Build](lean/build.log) and [fresh replay](lean/leanchecker.log) use no proof holes or custom axioms. |
+| [Lean](lean/README.md) | Eight theorems on separated unions, mixed differences and local conflict structure. The author reports that the build and a fresh `leanchecker` replay use no proof holes or custom axioms; `bash replay.sh --lean` writes those transcripts (`lean/build.log`, `lean/leanchecker.log`), which are not committed. |
 
 The independent oracle covers the finite search table. Finite checks of proof ingredients do not certify limiting distributions. The precise checks and the proof dependencies are described in each note.
 

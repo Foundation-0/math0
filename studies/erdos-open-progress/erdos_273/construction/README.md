@@ -28,6 +28,7 @@ g++ -O3 -march=native -std=c++20 count.cpp -lgmpxx -lgmp -o count
 ./base 9979200 2026 6 10 base9979200.txt 2>log9979200
 ./attach 9979200 base9979200.txt 4999 20000 replay.txt 2>replay.log
 cmp replay.txt best.txt
+cmp replay.log best.log
 ./count best.txt >recount
 cmp recount best.count
 ```

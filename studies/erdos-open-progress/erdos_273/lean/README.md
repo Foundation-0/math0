@@ -9,4 +9,4 @@
 * `Tree.sound` proves the induction for finite trees of unrestricted depth. All leaves refer to a common table with one residue and one parity per half-modulus. Repeated references can only use the same row.
 * `forest` turns designated classes covering the two parities into a finite ordinary system with distinct admissible moduli. Existence of such a table and trees remains a hypothesis.
 
-Run `bash check.sh` in this directory. It uses the same Mathlib package path as the half-cover in ../half, overridable with PACKAGES. The [axiom reports](check.log) list only propext, Classical.choice and Quot.sound.
+Run `bash check.sh` in this directory. It uses the same Mathlib package path as the half-cover in ../half, overridable with PACKAGES. The author reports that the axiom reports list only propext, Classical.choice and Quot.sound. No transcript (`check.log`) is committed; `check.sh` prints the fresh output and compares it only if that file is added.
