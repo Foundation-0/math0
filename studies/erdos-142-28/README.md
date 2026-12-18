@@ -23,7 +23,7 @@ python3 -I -O -B verify.py
 python3 -I -B -W error verify.py
 ```
 
-Each command prints the same JSON. The [driver](verify.py) compares four independently implemented programs running in separate interpreters. The only shared numerical input file is [the five moment rows](rows.json).
+Each command prints the same JSON, which is committed as [expected.json](expected.json). The [erdos-142-28-ci workflow](../../.github/workflows/erdos-142-28-ci.yml) runs the three commands on Python 3.11, 3.12 and 3.13 and compares each output byte for byte with it. The [driver](verify.py) compares four independently implemented programs running in separate interpreters. The only shared numerical input file is [the five moment rows](rows.json).
 
 * [Fibre equations](fibres.py) and [exact cover](normal_oracle.py) classify the omissions, count compatible assignments and test completions.
 * [Binary decisions](horizons.py) and [successive elements](horizon_oracle.py) enumerate 25 finite cases with their extremal support counts.
