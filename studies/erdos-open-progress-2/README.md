@@ -1,6 +1,6 @@
 # Progress on six open Erdős problems
 
-All six problems remain open. Each directory proves restrictions on where a solution or counterexample can live, either theorems for unbounded parameters or conditions a counterexample must meet, and backs the finite ingredients with independent exact checkers. This is a second batch alongside [erdos-open-progress](../erdos-open-progress) and shares its conventions.
+All six problems remain open. Each directory proves restrictions on where a solution or counterexample can live, either theorems for unbounded parameters or conditions a counterexample must meet, and backs the finite ingredients with independent exact checkers. This is a second batch following the conventions of the `erdos-open-progress` study (added in a separate pull request, so there is no link here); those conventions are summarised under Verification below.
 
 | Problem | Result | Directory |
 |---|---|---|

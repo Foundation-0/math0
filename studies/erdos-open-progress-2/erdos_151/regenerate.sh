@@ -33,7 +33,7 @@ if [[ "$what" == all || "$what" == cayley ]]; then
     grep -F "cayley/certificates.txt" OMITTED.sha256 | cmp - "$work/sum"
     "$work/verify" 2 45 <"$work/certificates.txt" | cmp - cayley/verification.txt
     "$work/cubes" 2>"$work/cubes.err" | cmp - cayley/binary.txt
-    cmp "$work/cubes.err" cayley/binary.log
+    cmp "$work/cubes.err" cayley/binary-tally.txt
     echo "cayley: digest matches, verifier agrees, binary witnesses reproduced"
 fi
 

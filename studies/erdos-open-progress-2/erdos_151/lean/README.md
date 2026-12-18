@@ -16,4 +16,4 @@ lean -DwarningAsError=true Erdos151.lean
 lake env leanchecker --fresh Erdos151
 ```
 
-`../replay.sh --lean` runs these and writes [build.log](build.log) and [leanchecker.log](leanchecker.log). Both theorems depend only on `propext`, `Classical.choice` and `Quot.sound`; the file has no `sorry`, `admit` or custom axioms.
+`../replay.sh --lean` runs these and writes `build.log` and `leanchecker.log` (untracked scratch files, since the repository ignores `*.log`); the same output is the Lean section of [../logs/replay.txt](../logs/replay.txt). Both theorems depend only on `propext`, `Classical.choice` and `Quot.sound`; the file has no `sorry`, `admit` or custom axioms.

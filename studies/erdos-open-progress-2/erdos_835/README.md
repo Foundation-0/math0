@@ -58,7 +58,7 @@ The script runs every checker under `python3 -I -B`, `-I -O -B` and `-I -B -W er
 | [cyclic_restriction.py](checks/cyclic_restriction.py) | The 3,857 matchings, 8 transition functions and all $7\times64$ two-direction cases of the additive restriction; recomputes `seed.txt` | 0 |
 | [verify_stars.py](checks/verify_stars.py) | All 43,384 blocks through their 300,952 touched 15-sets | 30 collisions rejected |
 | [verify_tops.py](checks/verify_tops.py) | The same domain through its 300,952 touched 17-sets, by separate code | 30 collisions rejected |
-| [Lean](lean/README.md) | Eleven theorems: the finite arithmetic above, the full cycle-type table, and the field lemma closing the determinant argument. [Build log](lean/build.log): no `sorry`, standard axioms only | — |
+| [Lean](lean/README.md) | Eleven theorems: the finite arithmetic above, the full cycle-type table, and the field lemma closing the determinant argument. Build and axiom report: [Lean section of logs/replay.txt](logs/replay.txt); no `sorry`, standard axioms only | — |
 
 The negative controls test the checkers, not the missing parts of a colouring. The search programs and their reproduction commands are in [search/](search/README.md); `orbit_search.cpp` and `extend_triples.py` were rerun and reproduced the saved data byte for byte. Every proof in the notes is written mathematics checked by hand and by the finite tests above; apart from the Lean arithmetic it is neither formalised nor refereed.
 

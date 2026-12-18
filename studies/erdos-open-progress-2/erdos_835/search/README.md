@@ -25,10 +25,10 @@ The general multiplier run is `./search affine b s CYCLES BUDGET`, with the para
 
 ```sh
 mkdir work && cp ../data/partial/seed.txt work/ && cd work
-python3 -I -B ../extend_triples.py > extension.log
+python3 -I -B ../extend_triples.py > extension.txt
 cmp triples.txt ../../data/partial/triples.txt
 ```
 
-The rerun took under two minutes and reproduced `triples.txt` and [extension.log](extension.log) exactly. Each log line gives the orbit representative, its number of interacting assigned translates, whether a cover was found within budget, and the number of orbits assigned so far. A `False` entry is a budget failure, not a proof that the orbit cannot be added.
+The rerun took under two minutes and reproduced `triples.txt` exactly; the output of that run is saved as [extension.txt](extension.txt). Each log line gives the orbit representative, its number of interacting assigned translates, whether a cover was found within budget, and the number of orbits assigned so far. A `False` entry is a budget failure, not a proof that the orbit cannot be added.
 
 The seed itself is recomputed and compared by `../checks/cyclic_restriction.py`.

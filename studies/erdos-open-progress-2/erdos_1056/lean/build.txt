@@ -1,0 +1,13 @@
+== ThreeBlocks.lean
+'no_three_unit_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'block_prod_one_of_factorial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_eq_of_block_prod_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_pred_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Center.lean
+'Center.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Blocks.lean
+'Blocks.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Multiplicity.lean
+'Multiplicity.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]

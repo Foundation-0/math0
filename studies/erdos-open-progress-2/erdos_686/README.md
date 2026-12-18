@@ -58,7 +58,7 @@ The script runs each check under `python3 -I -B`, `-I -O -B` and `-I -B -W error
 | [gap_a.py](gap_a.py), [gap_b.py](gap_b.py) | Independent prime-power gap exclusions for $k\ge201$. A has 171 triples and B 258 before their different filters. Both leave 162 digit trees, all extinct by level 53, and settle 13 and 79 small-exponent cases. | 145 and 44 harmonic-sum mutations |
 | [evenk_check.py](evenk_check.py) | The polynomial facts of the even-length argument for each even $k\le200$. | 100 |
 | [witnesses/check_a.py](witnesses/check_a.py), [witnesses/check_b.py](witnesses/check_b.py) | All 9,928 witnesses for $N\le10^4$ and the $k=2$ decision for the 99 squares. Matching digests. | 27 and 27 |
-| [Lean](lean/README.md) | $X^k<NY^k$ and $N^2(Y^2-(k-1)^2)^k\le(X^2-(k-1)^2)^k$ for every $N$, $k\ge2$, and $Y>k^2$ for $N=4$. [Build](lean/build.log) and [fresh replay](lean/leanchecker.log), standard axioms only, no proof holes. | |
+| [Lean](lean/README.md) | $X^k<NY^k$ and $N^2(Y^2-(k-1)^2)^k\le(X^2-(k-1)^2)^k$ for every $N$, $k\ge2$, and $Y>k^2$ for $N=4$. Build and fresh `leanchecker` replay: [Lean section of logs/replay.txt](logs/replay.txt), standard axioms only, no proof holes. | |
 
 The four $N=4$ programs reject 288 controls per mode. Controls test the implementations. Completeness of each search rests on the written reductions, which take the analytic inequalities as hypotheses; in particular the logarithm enclosures, the harmonic congruences and the size estimates in [GAP.md](GAP.md) are proved on paper, not in Lean.
 

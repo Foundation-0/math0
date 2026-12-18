@@ -17,4 +17,4 @@ From this directory, with the Mathlib cache fetched once in `../../lean-env` (`l
 bash run.sh
 ~~~
 
-or set `LEAN_PATH_OVERRIDE` to the `LEAN_PATH` of another build of the same Mathlib revision. Each file is compiled with `-DwarningAsError=true`. The transcript is [build.log](build.log).
+or set `LEAN_PATH_OVERRIDE` to the `LEAN_PATH` of another build of the same Mathlib revision. Each file is compiled with `-DwarningAsError=true`. The transcript is [build.txt](build.txt); `../replay.sh --lean` compares a fresh run against it.

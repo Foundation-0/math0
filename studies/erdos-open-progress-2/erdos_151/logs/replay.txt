@@ -11,7 +11,7 @@ matches seeds/profile-results.json (93023 bytes)
 == seeds/check_profiles.py ==
 matches seeds/checked-profiles.json (776 bytes)
 == cayley/check_binary.py ==
-matches cayley/checked-binary.log (89 bytes)
+matches cayley/checked-binary.txt (89 bytes)
 == folkman/quotient.py ==
 PASS induced orders 476..941
 == folkman/walkcheck.py ==

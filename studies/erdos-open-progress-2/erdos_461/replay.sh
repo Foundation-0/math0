@@ -42,23 +42,23 @@ echo 'PYCACHE=0'
 if [[ "${1:-}" == "--lean" ]]; then
     (
         cd lean
-        lake build > build.log 2>&1
-        lake env leanchecker --fresh Sieve461 > leanchecker.log 2>&1
-        echo "leanchecker --fresh Sieve461 exit=0" >> leanchecker.log
-        cat build.log leanchecker.log
+        lake build > build.txt 2>&1
+        lake env leanchecker --fresh Sieve461 > leanchecker.txt 2>&1
+        echo "leanchecker --fresh Sieve461 exit=0" >> leanchecker.txt
+        cat build.txt leanchecker.txt
     )
     (
         cd lean-mathlib
         : "${MATHLIB_LEAN_PATH:?set MATHLIB_LEAN_PATH to the LEAN_PATH of a Mathlib v4.36.0 build}"
-        LEAN_PATH="$MATHLIB_LEAN_PATH" lean -DwarningAsError=true Erdos461Lemmas.lean > build.log 2>&1
-        echo "lean -DwarningAsError=true Erdos461Lemmas.lean exit=0" >> build.log
-        cat build.log
+        LEAN_PATH="$MATHLIB_LEAN_PATH" lean -DwarningAsError=true Erdos461Lemmas.lean > build.txt 2>&1
+        echo "lean -DwarningAsError=true Erdos461Lemmas.lean exit=0" >> build.txt
+        cat build.txt
     )
     if grep -n -E '\b(sorry|admit|native_decide)\b|^axiom ' lean/Sieve461.lean lean-mathlib/Erdos461Lemmas.lean; then
         echo "proof hole or custom axiom" >&2
         exit 1
     fi
-    if grep -h 'depends on axioms' lean/build.log lean-mathlib/build.log | grep -v -E "axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]"; then
+    if grep -h 'depends on axioms' lean/build.txt lean-mathlib/build.txt | grep -v -E "axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]"; then
         echo "nonstandard axiom" >&2
         exit 1
     fi

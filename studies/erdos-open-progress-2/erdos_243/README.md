@@ -45,7 +45,7 @@ Run from this directory with Python 3, and optionally gcc with GMP and Lean 4.36
 ./replay.sh --c --lean # also the C/GMP orbit checker and both Lean files
 ~~~
 
-The script runs each Python check under `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error`, compares the outputs byte for byte, audits the Python sources for bare assertions, float or complex literals and conversions, and true division outside the `Fraction` arithmetic of `local/enumerate.py`, and fails if any bytecode cache exists. It prints `MODE_PARITY=3/3` and `PYCACHE=0`. Logs: [base](logs/base.txt), [optimized](logs/optimized.txt), [warnings as errors](logs/warnings.txt), [full replay](logs/replay.txt), [C parity](logs/c_parity.txt), [Lean build](lean/build.log).
+The script runs each Python check under `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error`, compares the outputs byte for byte, audits the Python sources for bare assertions, float or complex literals and conversions, and true division outside the `Fraction` arithmetic of `local/enumerate.py`, and fails if any bytecode cache exists. It prints `MODE_PARITY=3/3` and `PYCACHE=0`. Logs: [base](logs/base.txt), [optimized](logs/optimized.txt), [warnings as errors](logs/warnings.txt), [full replay](logs/replay.txt), [C parity](logs/c_parity.txt), and the Lean build and axiom report is the last section of [full replay](logs/replay.txt).
 
 | Check | Scope | Controls |
 |---|---|---|

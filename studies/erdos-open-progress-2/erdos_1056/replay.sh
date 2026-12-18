@@ -78,7 +78,7 @@ echo 'PAIRS=4/4 (resultants, central family, record checkers, tetrad list)'
 echo 'MODE_PARITY=3/3'
 echo 'PYCACHE=0'
 if [[ "${1:-}" == "--lean" ]]; then
-    bash lean/run.sh | tee "$work/lean.log"
-    cmp lean/build.log "$work/lean.log"
+    bash lean/run.sh | tee "$work/lean.txt"
+    cmp lean/build.txt "$work/lean.txt"
     echo 'LEAN=PASS'
 fi

@@ -7,7 +7,7 @@ lake build
 lake env leanchecker --fresh Sieve461
 ```
 
-The transcripts are [build.log](build.log) and [leanchecker.log](leanchecker.log). The file has no proof holes or custom axioms, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` (a subset for some theorems).
+`../replay.sh --lean` writes the transcripts `build.txt` and `leanchecker.txt` here; they are not committed in this PR, no CI job builds this file, and `../logs/replay.txt` has no Lean section. The source has no proof holes or custom axioms; `#print axioms` is expected to report only `propext`, `Classical.choice` and `Quot.sound` (a subset for some theorems), which `replay.sh --lean` checks when run.
 
 ## Statement
 

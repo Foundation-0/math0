@@ -6,7 +6,7 @@
 LEAN_PATH=<LEAN_PATH of a Mathlib v4.36.0 build> lean -DwarningAsError=true Erdos461Lemmas.lean
 ```
 
-The transcript is [build.log](build.log). There are no proof holes or custom axioms and every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+`../replay.sh --lean` writes the transcript `build.txt` here; it is not committed in this PR and no CI job builds this file. The source has no proof holes or custom axioms; every theorem is expected to depend only on `propext`, `Classical.choice` and `Quot.sound`, which `replay.sh --lean` checks when run.
 
 * `smooth_mul_rough`: $n=s_t(n)\cdot r_t(n)$ for $n\ne0$, where $r_t$ is the product of the prime factors $\ge t$.
 * `rough_prime_ge`, `rough_odd`: every prime factor of $r_t(n)$ is at least $t$, so $r_t(n)$ is odd for $t\ge3$.

@@ -16,4 +16,4 @@ lake build
 lake env leanchecker --fresh --verbose Strip
 ```
 
-The lakefile sets `warningAsError`. The file contains no `sorry`, `admit` or `axiom` declarations, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for `slope`, `high` and `lowerSlope`. Transcripts: [build.log](build.log), [leanchecker.log](leanchecker.log).
+The lakefile sets `warningAsError`. The file contains no `sorry`, `admit` or `axiom` declarations, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for `slope`, `high` and `lowerSlope`. The transcripts are the Lean section of [../logs/replay.txt](../logs/replay.txt); `../replay.sh --lean` also writes them to `build.log` and `leanchecker.log` here, which are untracked scratch files (the repository ignores `*.log`).

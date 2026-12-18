@@ -43,8 +43,8 @@ For any nonzero x in P choose the functional on P vanishing on x. In each new ke
 
 ## Files and replay
 
-* `summary.txt` and `verification.txt` (columns described above) and the binary-group witnesses `binary.txt` (rows `rank, mask of A, witness mask`), with `binary.log` the per-rank tally printed by `cubes.cpp`.
-* [check_binary.py](check_binary.py) is the independent checker for the binary group; it runs in [../replay.sh](../replay.sh) and reproduces [checked-binary.log](checked-binary.log).
+* `summary.txt` and `verification.txt` (columns described above) and the binary-group witnesses `binary.txt` (rows `rank, mask of A, witness mask`), with [binary-tally.txt](binary-tally.txt) the per-rank tally printed by `cubes.cpp` on standard error (columns: rank, sets enumerated, triangle-free, with a witness, no witness found, excluded by minimality).
+* [check_binary.py](check_binary.py) is the independent checker for the binary group; it runs in [../replay.sh](../replay.sh) and reproduces [checked-binary.txt](checked-binary.txt).
 * The dihedral certificate stream `certificates.txt` (98 MB uncompressed, 25 MB gzipped) is omitted. `bash ../regenerate.sh cayley` rebuilds it with [layers.cpp](layers.cpp), checks it against [../OMITTED.sha256](../OMITTED.sha256), runs [verify.cpp](verify.cpp) on it and compares with `verification.txt`, and reruns [cubes.cpp](cubes.cpp) against `binary.txt`. The log is [../logs/regenerate.txt](../logs/regenerate.txt).
 
 These finite results give no general reduction to Cayley graphs.

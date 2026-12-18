@@ -1,6 +1,6 @@
 # Scope of the Lean verification
 
-Two files, both compiled with Lean 4.36.0 by [run.sh](run.sh) with warnings as errors. [Obstruction.lean](Obstruction.lean) imports Mathlib, pinned at v4.36.0 in [../../lean-env](../../lean-env) (`lake exe cache get` there once, or point `LEAN_PATH_OVERRIDE` at an existing Mathlib v4.36.0 build). [Backward.lean](Backward.lean) imports only core Lean. Neither contains `sorry`, `admit` or a custom axiom, and `#print axioms` lists at most `propext`, `Classical.choice` and `Quot.sound` ([build.log](build.log)).
+Two files, both compiled with Lean 4.36.0 by [run.sh](run.sh) with warnings as errors. [Obstruction.lean](Obstruction.lean) imports Mathlib, pinned at v4.36.0 in [../../lean-env](../../lean-env) (`lake exe cache get` there once, or point `LEAN_PATH_OVERRIDE` at an existing Mathlib v4.36.0 build). [Backward.lean](Backward.lean) imports only core Lean. Neither contains `sorry`, `admit` or a custom axiom, and `#print axioms` lists at most `propext`, `Classical.choice` and `Quot.sound` (recorded in the Lean section of [../logs/replay.txt](../logs/replay.txt); `../replay.sh --lean` also writes it to `build.log`, an untracked scratch file because the repository ignores `*.log`).
 
 `Obstruction.lean`, for [TAIL.md](../TAIL.md):
 

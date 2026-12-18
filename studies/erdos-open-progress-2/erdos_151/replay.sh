@@ -17,7 +17,7 @@ checks=(
     "seeds/check_slack.py       seeds/slack-summary.json"
     "seeds/profiles.py          seeds/profile-results.json"
     "seeds/check_profiles.py    seeds/checked-profiles.json"
-    "cayley/check_binary.py     cayley/checked-binary.log"
+    "cayley/check_binary.py     cayley/checked-binary.txt"
     "folkman/quotient.py        -"
     "folkman/walkcheck.py       -"
     "folkman/controls.py        -"

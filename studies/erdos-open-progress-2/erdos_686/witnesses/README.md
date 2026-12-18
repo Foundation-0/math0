@@ -17,4 +17,4 @@ gcc -O2 -fopenmp -o /tmp/msearch msearch.c
 python3 -I -B generate.py 10000 12 200000 /tmp/msearch
 ```
 
-This took about one minute on 16 threads. Its output is [generate.log](generate.log). [bracket.py](bracket.py) supplies the rational bracket for $N^{1/k}$ passed to [msearch.c](msearch.c), which filters candidates modulo two 61-bit primes before an exact recheck in Python.
+This took about one minute on 16 threads. Its output is [generate.txt](generate.txt); the generator digest in it equals the digest quoted above. [bracket.py](bracket.py) supplies the rational bracket for $N^{1/k}$ passed to [msearch.c](msearch.c), which filters candidates modulo two 61-bit primes before an exact recheck in Python.
