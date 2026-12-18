@@ -1,0 +1,3 @@
+timeout -k 5 200 lake build
+Build completed successfully (1454 jobs).
+RC=0
