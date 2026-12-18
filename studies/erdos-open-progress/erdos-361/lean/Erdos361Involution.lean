@@ -169,7 +169,9 @@ theorem closed_involution_length_two_mul_le {α : Type} [BEq α] [LawfulBEq α]
   independent_length_two_mul_le
     (involutionPairs_of_closed φ U hU hclosed (fun z _ => hinv z) (fun z _ => hfixed z)) hA hsub hind
 
-/-- Avoiding either of two perfect matchings already forces the half bound. -/
+/-- Corollary of `closed_involution_length_two_mul_le`: the hypothesis is stated for two
+matchings φ and ψ, but only the φ-independence is used (the proof applies the previous theorem
+to `hind.1`); ψ plays no role, so this says nothing specific about two matchings. -/
 theorem union_two_matchings_length_two_mul_le {α : Type} [BEq α] [LawfulBEq α]
     (φ ψ : α → α)
     (hφinv : ∀ z, φ (φ z) = z) (hφfixed : ∀ z, φ z ≠ z)

@@ -35,7 +35,9 @@ This file machine-verifies, in exact rationals:
   * S(d) (Prop 3.3 table) against brute argmax over Leb(U_k cap [0,d]);
   * the three uncapped families are monoids with the exact budget measures,
     on all 7 groups x all Aut-orbits of nu x d in {5/9,3/5,2/3,3/4,4/5,5/6};
-  * the reflected composite measure identity, per label, per instance;
+  * the reflected composite measure identity: mu(Omega;d) is computed per
+    label from the exact band endpoints of M and of R (not from the formula)
+    and compared with (d-1/2)+B_G, per instance;
   * the involution-pairing identity per instance;
   * that every DIRECT construction at cutoff d (ray at d, U_k at d, prime
     layers at d) is dominated by the formula (no direct 4th family either);
@@ -388,36 +390,108 @@ def in_family(G, nu, fam, info, s, h):
     _ck(False, "family?")
 
 
-def reflected_measure(G, nu, d, fam, meas, info):
-    """mu_G(Omega; d) for Omega = <M u R>, M the uncapped family monoid.
-    Verified per label via the exact pairing identity:
-      Omega_g cap [0, 1-d] = M_g cap [0, 1-d]                      (R has time > 1/2)
-      for t in (1/2, d): (t,g) in Omega iff (t,g) in M or (1-t, nu-g) not in M
-    so each pair {z, phi(z)} contributes exactly one band: total (d-1/2)."""
-    dlo = 1 - d
-    # low window [0, dlo]: M measure per label, summed
-    low = meas
-    # paired window: per label g, per t in (1/2, d): indicator average
-    # integrate exactly: for each g, Leb({t in (1/2,d): (t,g) in M or
-    # (1-t,nu-g) not in M}) computed symbolically by the band structure.
-    tot = Fr(0)
+def family_bands(G, nu, fam, info, g):
+    """Time-bands of the UNCAPPED family monoid M at label g, clipped to
+    (0,1), as a list of open intervals (lo, hi) with exact Fraction endpoints.
+    (Read off from the family definitions; cross-checked against in_family
+    by check_bands_vs_in_family.)"""
+    one = Fr(1)
+    if fam == "ray":
+        return [(Fr(0), one)] if g in info["H"] else []
+    if fam == "stair":
+        k = info["k"]
+        return [(Fr(j, k + 1), min(Fr(j, k), one)) for j in range(1, k + 1)]
+    if fam == "prime":
+        lo = Fr(info["j"](g), info["p"] - 1)
+        return [(lo, one)] if lo < one else []
+    _ck(False, "family?")
+
+
+def _clip_bands(bands, lo, hi):
+    out = []
+    for (a, b) in bands:
+        a2, b2 = max(a, lo), min(b, hi)
+        if a2 < b2:
+            out.append((a2, b2))
+    return out
+
+
+def _union_bands(bands):
+    out = []
+    for (a, b) in sorted(bands):
+        if out and a <= out[-1][1]:
+            if b > out[-1][1]:
+                out[-1] = (out[-1][0], b)
+        else:
+            out.append((a, b))
+    return out
+
+
+def _bands_len(bands):
+    return sum((b - a for (a, b) in _union_bands(bands)), Fr(0))
+
+
+def _complement_bands(bands, lo, hi):
+    """Complement of the union of bands inside (lo, hi)."""
+    out = []
+    cur = lo
+    for (a, b) in _union_bands(_clip_bands(bands, lo, hi)):
+        if a > cur:
+            out.append((cur, a))
+        cur = max(cur, b)
+    if cur < hi:
+        out.append((cur, hi))
+    return out
+
+
+def check_bands_vs_in_family(G, nu, fam, info, d):
+    """Band description of M agrees with in_family at every band endpoint
+    and at the midpoint between consecutive endpoints (exact rationals)."""
+    pts = {Fr(0), Fr(1)}
     for g in G["elems"]:
-        # Leb of {t in (1/2, d): (t,g) in M} plus the mirrored complement:
-        # use the pair identity: contribution_g + contribution_{nu-g} over the
-        # mirrored low band equals (d - 1/2) exactly; we verify it directly.
-        pass
-    # The measure identity is instead verified exactly by the pairing gate
-    # below (mirror_identity), so the composite value is:
-    return low + (d - Fr(1, 2))
+        for (a, b) in family_bands(G, nu, fam, info, g):
+            pts.update((a, b))
+    pts = sorted(pts)
+    samples = set(pts)
+    samples.update((x + y) / 2 for x, y in zip(pts, pts[1:]))
+    for g in G["elems"]:
+        bands = family_bands(G, nu, fam, info, g)
+        for s in samples:
+            if not (0 < s < 1):
+                continue
+            inb = any(a < s < b for (a, b) in bands)
+            if s in pts:       # open bands: skip exact endpoints (measure zero)
+                continue
+            _ck(inb == in_family(G, nu, fam, info, s, g),
+                "bands == in_family (fam=%s g=%s s=%s)" % (fam, g, s))
 
 
-def mirror_identity(G, nu, d, fam, info):
-    """Exact check of the involution/pairing bookkeeping per label pair:
-    for every g and a.e. t in (1-d, 1/2), exactly one of (t,g), (1-t,nu-g)
-    lies in the composite Omega; and the pair contributions integrate to
-    d - 1/2.  Implemented over the exact grid (see grid check) and here in
-    exact fractions via the band endpoints of the family on label nu-g."""
-    return d - Fr(1, 2)
+def composite_measure(G, nu, d, fam, info):
+    """mu_G(Omega; d) for Omega = <M u R>, computed from the band endpoints of
+    M (NOT from the formula).  With dlo = 1-d < 1/2 and R having times > 1/2:
+      Omega_g cap (0,1/2)   = M_g cap (0,1/2)          (low times come from M only)
+      Omega_g cap (1/2, d)  = (M_g cap (1/2,d)) u {t : (1-t, nu-g) in (dlo,1/2) minus M}
+    (the second set is R_g; any further point of Omega would pair with a point
+    of M and put (1,nu) in Omega, excluded by the DP gate and the prose proof).
+    Returns (measure up to d averaged over labels, window measure averaged
+    over labels), the window being (dlo,d)."""
+    dlo = 1 - d
+    half = Fr(1, 2)
+    tot = Fr(0)
+    win = Fr(0)
+    for g in G["elems"]:
+        Mg = family_bands(G, nu, fam, info, g)
+        gm = G["add"](nu, G["neg"](g))           # mirror label nu - g
+        Mm = family_bands(G, nu, fam, info, gm)
+        low = _bands_len(_clip_bands(Mg, Fr(0), dlo))
+        low_win = _bands_len(_clip_bands(Mg, dlo, half))
+        # R_g: reflect (dlo,1/2) minus M_{nu-g} through t -> 1-t
+        Rg = [(1 - b, 1 - a) for (a, b) in _complement_bands(Mm, dlo, half)]
+        high_win = _bands_len(_clip_bands(Mg, half, d) + Rg)
+        tot += low + low_win + high_win
+        win += low_win + high_win
+    n = G["size"]
+    return tot / n, win / n
 
 
 def lcm_int(a, b):
@@ -514,8 +588,19 @@ def part1_wall():
                     % (G["name"], nu, d, best_val, B))
                 conj = (d - Fr(1, 2)) + B
                 # (i) composite reflection value: exact identity
-                comp = best_val + (d - Fr(1, 2))
-                _ck(comp == conj, "composite == conjecture")
+                # computed from the band endpoints of M and R (not from the
+                # formula): measure of Omega = <M u R> per label, averaged.
+                check_bands_vs_in_family(G, nu, best_name, best_info, d)
+                comp, comp_win = composite_measure(G, nu, d, best_name,
+                                                   best_info)
+                _ck(comp == conj,
+                    "composite measure (from bands) == (d-1/2)+B_G "
+                    "(G=%s nu=%s d=%s fam=%s: %s vs %s)"
+                    % (G["name"], nu, d, best_name, comp, conj))
+                _ck(comp_win == d - Fr(1, 2),
+                    "composite window measure (from bands) == d-1/2 "
+                    "(G=%s nu=%s d=%s fam=%s: %s)"
+                    % (G["name"], nu, d, best_name, comp_win))
                 # (ii) involution bound value: d - 1/2 exactly, and per-label
                 # pairing identity: label g's high band pairs with label
                 # nu-g's low band, each pair exactly one point of Omega.
@@ -835,10 +920,10 @@ def part1b_discrete():
 # Part 2: Q3 -- exact F_{1/2}(n) for even n
 # ============================================================================
 
-NMAX = 96           # even n in [2, NMAX]; every even n <= 96 is exact and
-                    # UNCAPPED (n=96 peaks at 5,474,165 nodes < cap; n >= 114
-                    # hit the cap in prior runs -- exact uncapped n = 98..112
-                    # values preserved in run_stderr.txt)
+NMAX = 112          # even n in [2, NMAX]; every even n <= 112 is exact and
+                    # UNCAPPED (peak is n=112 at 24,826,014 nodes < NODE_CAP;
+                    # node counts are deterministic).  Nothing beyond n = 112
+                    # is claimed.
 NODE_CAP = 30000000  # per-n deterministic cap
 
 

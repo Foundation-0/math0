@@ -7,9 +7,12 @@
 #           (ii) two-target avoidance {(1,nu1),(1,nu2)} on Z/mZ
 #           (iii) discrete cylinder defect |G_cyl(nu;m) - L*|G|*V_G(nu;d)|
 #
-# R4 parity: zero bare asserts, exact int/Fraction, deterministic stdout.
+# R4 parity: zero bare asserts, exact int/Fraction, deterministic stdout
+# (wall-clock timings go to stderr only; all search caps are node counts).
 # Run: python3 -I -B verify_q3_and_neighbors.py
 import sys
+import time
+from math import isqrt
 from fractions import Fraction
 from itertools import combinations
 
@@ -75,14 +78,15 @@ def max_q_bnb(T, U, h, cap_nodes=500000):
     return best[0], nodes[0], capped[0]
 
 
-def verify_charging_N(N, node_cap=80_000_000, time_cap=3.0):
-    """Verify no A ⊆ [1,N] with |A| >= h+2 avoids 2N (charging lemma at N)."""
-    import time as _time
+def verify_charging_N(N, node_cap=80_000_000):
+    """Verify no A ⊆ [1,N] with |A| >= h+2 avoids 2N (charging lemma at N).
+    The only cut-off is the deterministic node cap (no wall-clock cap), so
+    whether the lemma is verified does not depend on the machine."""
     t = (2 * N) // 3
     h = N - t
     target = 2 * N
     incumbent = h + 1
-    t0 = _time.time()
+    t0 = time.time()
     nodes = [0]
     capped = [False]
     counterexample = [None]
@@ -90,7 +94,7 @@ def verify_charging_N(N, node_cap=80_000_000, time_cap=3.0):
 
     def dfs(x, sigma, r, T, U):
         nodes[0] += 1
-        if nodes[0] > node_cap or (nodes[0] % 32768 == 0 and _time.time() - t0 > time_cap):
+        if nodes[0] > node_cap:
             capped[0] = True
             return
         if counterexample[0] is not None or capped[0]:
@@ -131,7 +135,7 @@ def verify_charging_N(N, node_cap=80_000_000, time_cap=3.0):
 
     dfs(t, 1, 0, set(), set())
     ok = counterexample[0] is None and not capped[0]
-    return ok, nodes[0], capped[0], counterexample[0], _time.time() - t0
+    return ok, nodes[0], capped[0], counterexample[0], time.time() - t0
 
 
 def lower_bound_construction(N):
@@ -156,11 +160,12 @@ def part_A():
 
     all_ok = True
     for N in range(24, 31):
-        ok, nodes, capped, cx, dt = verify_charging_N(N, time_cap=3.0)
+        ok, nodes, capped, cx, dt = verify_charging_N(N)
         t = (2 * N) // 3
         h = N - t
         status = "OK" if ok else ("CAPPED" if capped else "COUNTEREXAMPLE")
-        print("  N=%3d (n=%3d) h=%2d: %s nodes=%d time=%.1fs" % (N, 2*N, h, status, nodes, dt))
+        print("  N=%3d (n=%3d) h=%2d: %s nodes=%d" % (N, 2*N, h, status, nodes))
+        sys.stderr.write("  [timing] N=%d: %.1fs\n" % (N, dt))
         _ck(ok, "charging lemma holds at N=%d" % N)
         if not ok:
             all_ok = False
@@ -475,7 +480,7 @@ def B_G_abelian(nu, d, modulus):
                     best_delta = val
     best_P = Fraction(0)
     for p in range(2, modulus + 1):
-        is_prime = all(p % q != 0 for q in range(2, int(p**0.5) + 1))
+        is_prime = all(p % q != 0 for q in range(2, isqrt(p) + 1))
         if is_prime and modulus % p == 0:
             if nu % p != 0:
                 val = P_prime(p, d)
@@ -488,6 +493,8 @@ def B_G_abelian(nu, d, modulus):
 
 def part_B3_defect():
     print("=== PART B3: Discrete cylinder defect |G_cyl - L*|G|*V_G| ===")
+    max_defect = Fraction(0)
+    n_inst = 0
     for modulus in [2, 3]:
         elems, mul, inv, identity = make_abelian(modulus)
         nG = len(elems)
@@ -506,9 +513,14 @@ def part_B3_defect():
                 predicted = L * nG * V_cont
                 defect = abs(Fraction(g_cyl) - predicted)
                 print("  Z/%dZ nu=%d L=%d m=%d: G_cyl=%d, L*|G|*V=%s, |defect|=%s"
-                      % (modulus, nu, L, m_cut, g_cyl, float(predicted), float(defect)))
+                      % (modulus, nu, L, m_cut, g_cyl, predicted, defect))
+                max_defect = max(max_defect, defect)
+                n_inst += 1
+                # Only a sanity gate for THESE L=5 instances; it is not a general
+                # bound (the wall script's Part 1b has defects > |G| at larger L).
                 _ck(defect <= nG, "defect <= |G| at Z/%dZ nu=%d m=%d" % (modulus, nu, m_cut))
         print()
+    print("  max |defect| over the %d instances above = %s" % (n_inst, max_defect))
 
 # ---------- Main ----------
 
