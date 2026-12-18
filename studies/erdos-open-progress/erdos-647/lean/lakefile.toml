@@ -1,0 +1,5 @@
+name = "erdos647"
+defaultTargets = ["Obstruction647"]
+
+[[lean_lib]]
+name = "Obstruction647"

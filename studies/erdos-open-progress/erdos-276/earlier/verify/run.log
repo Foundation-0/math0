@@ -1,0 +1,8 @@
+verify_a normal OK
+verify_a optimized OK
+verify_a strict OK
+SUMMARY checks=10/10 negative_controls_rejected=30/30
+verify_b normal OK
+verify_b optimized OK
+verify_b strict OK
+SUMMARY checks=10/10 negative_controls_rejected=30/30

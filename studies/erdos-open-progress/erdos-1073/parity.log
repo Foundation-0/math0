@@ -1,0 +1,19 @@
+Fast checker parity (check.sh components), PYTHONDONTWRITEBYTECODE=1
+mode=(-I -B) audit_rc=0 combine_cmp=0 structure_rc=0 structure_cmp=0 audit_sha=74c98fa08824a8a74f07e32cbc151b9c1bccde6e226069902636ff347654ba0f
+mode=(-I -O -B) audit_rc=0 combine_cmp=0 structure_rc=0 structure_cmp=0 audit_sha=74c98fa08824a8a74f07e32cbc151b9c1bccde6e226069902636ff347654ba0f
+mode=(-I -B -W error) audit_rc=0 combine_cmp=0 structure_rc=0 structure_cmp=0 audit_sha=74c98fa08824a8a74f07e32cbc151b9c1bccde6e226069902636ff347654ba0f
+mode=(-I -B) boundaries_rc=0 cmp=0
+mode=(-I -O -B) boundaries_rc=0 cmp=0
+mode=(-I -B -W error) boundaries_rc=0 cmp=0
+NEGATIVE_CONTROLS=39/39
+R4_PARITY=3/3
+
+bash check.sh RC=0:
+mode (-I -B): audit, combine, boundaries and structure match
+mode (-I -O -B): audit, combine, boundaries and structure match
+mode (-I -B -W error): audit, combine, boundaries and structure match
+C and C++ sources 3 Python sources 4
+CORE_FLOATS=0
+BARE_ASSERTS=0
+Lean placeholders=0
+PYCACHE=0

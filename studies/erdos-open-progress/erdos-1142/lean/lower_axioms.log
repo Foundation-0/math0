@@ -1,0 +1,9 @@
+timeout -k 5 120 lake env lean AuditLower.lean
+'Lower1142.size' depends on axioms: [propext]
+'Lower1142.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lower1142.gcd_first' depends on axioms: [propext, Quot.sound]
+'Lower1142.gcd_last' depends on axioms: [propext]
+'Lower1142.no_divisor' depends on axioms: [propext, Quot.sound]
+'Lower1142.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lower1142.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0
