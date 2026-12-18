@@ -77,6 +77,9 @@ struct Potential {
     }
 #endif
 
+    // With the vector path, the vector tables are compared with the scalar tables only when audit
+    // is set, which happens for the first seven-atom order each thread completes. That is a spot
+    // check. The replay that certifies the census is the scalar build (-DSCALAR, verify.py --scalar).
     void compute(const Order& a, const Order& rank, bool audit) {
         limits(a,rank);
 #ifdef USE_LANES

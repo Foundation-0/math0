@@ -13,6 +13,7 @@ Foundation-0's home for machine-checkable mathematics. As of 14 Nov 2026 ([owner
 What is here today:
 
 - **[Stepanov and Padé auxiliary polynomials](studies/stepanov/README.md)** — exact Python synthesis and independent replay for 72 finite-field curves, effective binomial irrationality measures and a sharp bivariate index obstruction. [Comparison tables](studies/stepanov/RESULTS.md).
+- **[Coprime neighbours and small prime factors of binomial coefficients](studies/erdos_1100_1095/README.md)** — Erdős #1100 and #1095. An exhaustive search over subset orders gives G(k) = 1, 2, 4, 7, 13, 22, 38, 62 for k = 1..8, checked against a stored certificate, together with an upper bound on the growth of g(k) that rests on an analytic argument, not on a machine check. The check is a Python verifier with a C++ search, run by [its CI workflow](.github/workflows/erdos-1100-1095-ci.yml). Not Lean-verified.
 - **[AREAS.md](AREAS.md)** — survey of where Foundation-0 can make progress in mathematics.
 - **[data/codetables/](data/codetables/)** — census snapshot and script for open entries on [codetables.de](data/codetables/README.md) (see that README for files and how to re-run the census).
 - **[RESULTS.md](RESULTS.md)**, [`lean/`](lean/), and [`results/`](results/) — Lean-verified OEIS conjectures and formal-conjectures statements. Formally verified by the Lean kernel; manuscripts not peer reviewed. Catalogue: [CONTENTS.md](CONTENTS.md).

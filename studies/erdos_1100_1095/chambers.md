@@ -67,7 +67,7 @@ $$
 
 The second line is needed only for $j>0$. If $j+1>c_{s+1}$ use zero for $y$. This forbidden choice then gives at most one, dominated by the old choice. Two shifted entries always intersect. These maxima are feasible dual potentials since every edge reward is at most the potential drop. Summing along any continuation proves the pruning rule. Drop a branch when its score so far plus the potential falls below 63, or a comparison fails.
 
-The optional vector implementation evaluates the same recurrence with one unsigned byte per $j$. Values are bounded by $129-s\le128$ for $s\ge1$. The shifted lane is masked before use and the last lane never requests a successor past 63. The search compares the scalar and vector tables on the first order assigned to each thread. A full run with `verify.py --full --scalar` uses the scalar recurrence at every seven-atom order, and checks the resulting complete census and leaf list against the same certificate.
+The optional vector implementation evaluates the same recurrence with one unsigned byte per $j$. Values are bounded by $129-s\le128$ for $s\ge1$. The shifted lane is masked before use and the last lane never requests a successor past 63. The vector build compares the scalar and vector tables only on the first seven-atom order each thread completes, so that audit is a spot check. A full run with `verify.py --full --scalar` uses the scalar recurrence at every seven-atom order, and checks the resulting complete census and leaf list against the same certificate. That scalar run is the replay to cite for the exhaustion. The vector build is a faster check of the same search.
 
 ## Exhaustion and verification
 

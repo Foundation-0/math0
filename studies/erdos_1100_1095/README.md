@@ -26,21 +26,26 @@ The argument starts with [Ethan Yang's progression](https://github.com/ethn-y/er
 
 ## Replay
 
-From this directory, the following command runs the full exhaustion and verifies its output against [the certificate](certificate.json). It requires Python 3.10 or later and a C++17 compiler with OpenMP. The default compiler is `g++`. Set `CXX` and `OMP_NUM_THREADS` to change the compiler and thread count. The vector path is optional. A machine without the required instructions runs the slower scalar recurrence. Force that recurrence with `--scalar`.
+**What CI runs.** [The workflow](../../.github/workflows/erdos-1100-1095-ci.yml) runs the short check `python3 -I -B verify.py` on every pull request that touches this directory. It runs the full scalar search, `verify.py --full --scalar`, on every push to `main` and on manual dispatch. The short check assumes that the stored list of 128 orders is complete. Only the full search establishes that completeness, and so the value $G(8)=62$.
 
-```sh
-python3 -I -B verify.py --full
-```
-
-For repeated checks, save the search output once. The three commands below verify the same output independently of Python optimisation and warning settings.
+**The full search.** The command below runs the complete exhaustion with the scalar recurrence and verifies its output against [the certificate](certificate.json). It requires Python 3.10 or later and a C++17 compiler with OpenMP. The default compiler is `g++`. Set `CXX` and `OMP_NUM_THREADS` to change the compiler and thread count (the default is 8 threads).
 
 ```sh
 python3 -I -B verify.py --full --scalar --save-transcript orders.txt
+```
+
+Measured runtime: 44 CPU minutes, which took 40 minutes of wall time with `OMP_NUM_THREADS=4` on a shared four-core sandbox. It scales with the number of free cores. The run uses under 100 MB of memory.
+
+Replay the saved output independently of Python optimisation and warning settings. Each command takes a few seconds.
+
+```sh
 python3 -I -B verify.py --transcript orders.txt
 python3 -I -O -B verify.py --transcript orders.txt
 python3 -I -B -W error verify.py --transcript orders.txt
 ```
 
-Without either option, `verify.py` checks the listed orders and their common contradiction, the witnesses, the small simplex census, the Fibonacci construction and the sieve calculations. This short run assumes completeness of the stored list. The checks include 25 source mutations and 27 corrupted inputs. The two independent modules import no project code. The analytic bounds require the arguments in the notes.
+**The vector path.** Running `python3 -I -B verify.py --full` without `--scalar` compiles with `-march=native` and uses an AVX-512 vector recurrence when the machine has the instructions. It is faster, but it compares the vector tables with the scalar tables only on the first seven-atom order each thread completes. Cite the scalar run, not this one, for the exhaustion.
+
+Without `--full` or `--transcript`, `verify.py` checks the listed orders and their common contradiction, the witnesses, the small simplex census, the Fibonacci construction and the sieve calculations. This short run assumes completeness of the stored list. The checks include 25 source mutations and 27 corrupted inputs. The two independent modules import no project code. The analytic bounds require the arguments in the notes.
 
 The certificate is sorted compact JSON with one final newline. Its SHA-256 is `efe5bca702bc894ea7dd6a6ef02adb9ce398759d6195e112b863b55ed9b50f72`.
