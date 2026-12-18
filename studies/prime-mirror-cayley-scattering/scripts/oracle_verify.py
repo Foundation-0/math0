@@ -19,7 +19,8 @@ Positive checks
       or all |z_k| > 1; prime-mirror instance z_k(s) = p_k^{-(s-1/2)} at s = 1/2 + m + it
       with a rational unit phase standing in for p_k^{-it}.
   T6  helicoid: sqrt(r^2 + a^2) - r = a^2/(sqrt(r^2 + a^2) + r), 0 <= . <= a^2/(2r).
-Negative controls (NC01..NC26) must each be rejected.
+Negative controls (NC01..NC23) perturb a statement and must each be rejected. Three further
+positive checks (PC01..PC03) only restate a property shown above and are reported separately.
 """
 from fractions import Fraction as Q
 from itertools import permutations
@@ -29,6 +30,7 @@ import sys
 FAILS = []
 COUNTS = {}
 NEG = {"pass": 0, "total": 0}
+POS = {"pass": 0, "total": 0, "tags": []}
 
 
 def check(tag, cond, detail=""):
@@ -45,6 +47,17 @@ def reject(tag, claim_holds, detail=""):
         FAILS.append(f"{tag} NOT REJECTED: {detail}")
     else:
         NEG["pass"] += 1
+
+
+def confirm(tag, ok, detail=""):
+    """A positive check: restates a property already established. It is not a negative control,
+    because no wrong claim is perturbed, and it is reported separately."""
+    POS["total"] += 1
+    POS["tags"].append(tag)
+    if ok:
+        POS["pass"] += 1
+    else:
+        FAILS.append(f"{tag} FAILED: {detail}")
 
 
 # ---------------------------------------------------------------- Gaussian rationals
@@ -332,12 +345,12 @@ for V in UNITARIES:
         check("T4", sumsq(mvec(V, Zeta)) == sumsq(Zeta), "isometry")
         check("T4", not det(msub(eye(n), mmul(V, diag(z)))).is_zero(), "no fixed vector")
 W2 = mscale(2, eye(2))
-reject("NC23-noniso", det(msub(eye(2), mmul(W2, diag([G(Q(1, 2)), G(Q(1, 2))])))).is_zero() is False,
+reject("NC20-noniso", det(msub(eye(2), mmul(W2, diag([G(Q(1, 2)), G(Q(1, 2))])))).is_zero() is False,
        "W = 2I is not an isometry; W Z(rho) with |z| = 1/2 has fixed vectors")
 # mixed-sign weights: a x + b / x = a + b with x = e^{-2 delta w} has the root x = b/a != 1
 a_, b_ = Q(1), Q(4)
 x_ = b_ / a_
-reject("NC24-weights", not (a_ * x_ + b_ / x_ == a_ + b_ and x_ != 1),
+reject("NC21-weights", not (a_ * x_ + b_ / x_ == a_ + b_ and x_ != 1),
        "balance with weights (+1, -1) holds at delta != 0")
 
 # ---------------------------------------------------------------- T5a Cayley taming
@@ -390,7 +403,7 @@ for V in UNITARIES:
             check("T5b-prime", DV(V, zm) == det(mneg(V)) * D.conj(), f"prime reflection m={m}")
             check("T5b-prime", not D.is_zero(), f"D_V(s) != 0 at Re s = 1/2 + {m}")
             if n == 2 and m == 1 and shift == 0 and V is UNITARIES[2]:
-                reject("NC25-mirror-point", all(G(Q(PR[k]) ** (-m)) * u[k].conj() == zs[k].conj().inv()
+                reject("NC22-mirror-point", all(G(Q(PR[k]) ** (-m)) * u[k].conj() == zs[k].conj().inv()
                                                 for k in range(n)), "1 + conj s in place of 1 - conj s")
 
 # Beurling non-discrimination: the identities hold verbatim for non-integer 'primes'
@@ -403,7 +416,7 @@ for V in UNITARIES[2:6]:
     ok = DV(V, zm) == det(mneg(V)) * DV(V, zs).conj() and not DV(V, zs).is_zero()
     check("T5b-beurling", ok, "q_k rational > 1")
     beurling_ok = beurling_ok and ok
-reject("NC22-beurling", not beurling_ok, "reflection/nonvanishing discriminate integer primes")
+confirm("PC03-beurling", beurling_ok, "reflection and nonvanishing hold verbatim for non-integer q_k > 1")
 
 # negative controls for T5b
 U2, U3 = UNITARIES[2], UNITARIES[4]
@@ -427,7 +440,7 @@ reject("NC11-mixed-moduli", not DV(SWAP, [G(2), G(Q(1, 2))]).is_zero(),
 reject("NC12-critical-line", not DV(eye(2), [G(1), UNIT_PHASES[1]]).is_zero(), "|z| = 1: D = 0")
 Hbad = [[G(1), G(1)], [G(0), G(1)]]
 Vh = cayley_unitary(Hbad)
-reject("NC26-nonhermitian", meq(mmul(adj(Vh), Vh), eye(2)), "Cayley of a non-Hermitian H")
+reject("NC23-nonhermitian", meq(mmul(adj(Vh), Vh), eye(2)), "Cayley of a non-Hermitian H")
 
 
 # ---------------------------------------------------------------- s = 1: finite D_V vs pole of b*
@@ -482,7 +495,7 @@ for V in UNITARIES[2:7]:
     finite_nonzero = d[0].excludes_zero() or d[1].excludes_zero()
     check("S1-finite", finite_nonzero, "D_V(1) certified finite and nonzero")
     if V is UNITARIES[4]:
-        reject("NC21-s1-finite", not finite_nonzero, "finite-dimensional D_V vanishes or blows up at s = 1")
+        confirm("PC02-s1-finite", finite_nonzero, "finite-dimensional D_V(1) is finite and nonzero")
 # b_N(1) = prod_{p <= P} (1 - p^{-2}) / (1 - p^{-1}) = prod (1 + 1/p) grows without bound (Mertens)
 PRIMES = [p for p in range(2, 3000) if factor(p) == {p: 1}]
 bN, hit = Q(1), {}
@@ -492,7 +505,7 @@ for p in PRIMES:
         if K not in hit and bN > K:
             hit[K] = p
 check("S1-pole", all(K in hit for K in (2, 3, 4, 5, 6, 7)), "b_N(1) exceeds 2..7")
-reject("NC20-s1-bounded", not all(K in hit for K in (2, 3, 4, 5, 6, 7)), "b_N(1) bounded by 7")
+confirm("PC01-s1-unbounded", all(K in hit for K in (2, 3, 4, 5, 6, 7)), "b_N(1) exceeds 7")
 
 # ---------------------------------------------------------------- T6 helicoid
 for (rr, aa, ss) in [(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (20, 21, 29), (7, 0, 7)]:
@@ -522,10 +535,14 @@ for tag in sorted(COUNTS):
 total = sum(COUNTS.values())
 sys.stdout.write(f"TOTAL checks={total} fails={len(FAILS)}\n")
 sys.stdout.write(f"NEGATIVE_CONTROLS={NEG['pass']}/{NEG['total']}\n")
+sys.stdout.write(f"POSITIVE_CHECKS={POS['pass']}/{POS['total']}\n")
 sys.stdout.write(f"S1 b_N(1) first exceeds K at P = {', '.join(f'{K}:{hit[K]}' for K in sorted(hit))}\n")
-EXPECTED_NC = 26
+EXPECTED_NC = 23
+EXPECTED_PC = 3
 if len(set(NEG["tags"])) != EXPECTED_NC or NEG["total"] != EXPECTED_NC:
     FAILS.append(f"negative-control registry: ran {NEG['total']} of {EXPECTED_NC}")
+if len(set(POS["tags"])) != EXPECTED_PC or POS["total"] != EXPECTED_PC:
+    FAILS.append(f"positive-check registry: ran {POS['total']} of {EXPECTED_PC}")
 if FAILS:
     for f in FAILS[:20]:
         sys.stdout.write(f"FAIL {f}\n")

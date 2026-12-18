@@ -78,7 +78,7 @@ The zeros and poles of each finite $b_P$ sit on single lines. Zeros need $\lvert
 
 **The archimedean factor.** By §6, $\lvert D_V(1 - \bar s)\rvert = \lvert D_V(s)\rvert$. For $\zeta$, $\zeta(1 - \bar s) = \overline{\zeta(1 - s)} = \overline{\chi(1 - s)\,\zeta(s)}$, and $\lvert\chi(1 - s)\rvert$ grows like $(\lvert t\rvert/2\pi)^{\sigma - 1/2}$. If $\zeta = E\,D_V$ on a reflection-symmetric region, $E$ has to carry that growth.
 
-**Beurling primes.** `T5b_prime_mirror` takes arbitrary reals $p_k > 1$, so integers never enter Theorem 5. Theorems 3 and 4 hold for any $q > 1$ with $\log q > 0$. Generalised prime systems with zeros off the line exist (Diamond, Montgomery and Vorhauer, *Math. Ann.* 2006). A proof built on this backbone therefore has to use additive structure of $\mathbb{Z}$ at a step that is not in it, such as Poisson summation, the functional equation, or the integer lattice in some essential way.
+**Beurling primes.** `T5b_prime_mirror` takes arbitrary reals $p_k > 1$, so integers never enter Theorem 5. Informally, Theorems 3 and 4 should hold for any real $q > 1$ with $\log q > 0$, since their arguments appear to use only $\lvert q^{1/2 - s}\rvert = q^{1/2 - \operatorname{Re} s}$; this extension is not formalised or checked in Lean, because `T3c_sign_gap` takes a natural number $p \ge 2$ and `T4_isometric_fixed_point_confinement` is stated on $\ell^2$ of the natural primes. Generalised prime systems with zeros off the line exist (Diamond, Montgomery and Vorhauer, *Math. Ann.* 2006). A proof built on this backbone therefore has to use additive structure of $\mathbb{Z}$ at a step that is not in it, such as Poisson summation, the functional equation, or the integer lattice in some essential way.
 
 **Circularity.** With $\rho_0 = \sigma_0 + it_0$ and $s = \sigma + it$,
 
@@ -94,7 +94,7 @@ So the mirror factor $B$ of the README is unimodular on the line. For $\sigma_0 
 | Unfinished proofs / added axioms | 0 / 0 |
 | `#print axioms`, 48 theorems | `propext`, `Classical.choice`, `Quot.sound` only (`T5a_cayley_taming_ring` uses `propext` alone) |
 | `leanchecker --fresh` on both modules | exit 0 |
-| `oracle_verify.py` | 7,999 exact checks, 0 failures, 26/26 negative controls |
-| `blaschke_diagnostic.py` | 12,400 exact checks, 0 failures, 7/7 negative controls |
+| `oracle_verify.py` | 7,999 exact checks, 0 failures, 23/23 negative controls, 3/3 positive checks |
+| `blaschke_diagnostic.py` | 12,400 exact checks, 0 failures, 2/2 negative controls, 5/5 positive checks |
 | Interpreter parity (`-I -B`, `-I -O -B`, `-I -B -W error`) | byte-identical output, 3/3 |
 | Floats or `assert` statements in either script | 0 |

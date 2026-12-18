@@ -34,6 +34,7 @@ import sys
 FAILS = []
 COUNTS = {}
 NEG = {"pass": 0, "total": 0, "tags": []}
+POS = {"pass": 0, "total": 0, "tags": []}
 
 
 def check(tag, cond, detail=""):
@@ -49,6 +50,17 @@ def reject(tag, claim_holds, detail=""):
         FAILS.append(f"{tag} NOT REJECTED: {detail}")
     else:
         NEG["pass"] += 1
+
+
+def confirm(tag, ok, detail=""):
+    """A positive check: restates a property of the diagnostic that holds. It is not a negative
+    control, because no wrong claim is perturbed, and it is reported separately."""
+    POS["total"] += 1
+    POS["tags"].append(tag)
+    if ok:
+        POS["pass"] += 1
+    else:
+        FAILS.append(f"{tag} FAILED: {detail}")
 
 
 class G:
@@ -143,31 +155,40 @@ for rho in PLANTS:
         prev = v
     check("K4", prev < Q(1, 100), "|B(rho0 + 1/2000)|^2 < 1/100")
 
-# ---------------------------------------------------------------- negative controls
+# ---------------------------------------------------------------- positive checks
+# These restate K1-K3 at the planted zero RHO0 (and two variants). They pass when the stated
+# property holds; no wrong claim is perturbed, so they are not negative controls.
 blind = all(num_den(G(Q(1, 2), t), RHO0)[0].n2() == num_den(G(Q(1, 2), t), RHO0)[1].n2() for t in T_GRID)
-reject("BC01-line-test", not blind, "a critical-line |E| check separates E from E/B")
+confirm("PC01-line-blind", blind, "|B| = 1 on Re s = 1/2, so a critical-line |E| check cannot separate E from E/B")
 anchor_clean = all(not B(G(sig, t), RHO0).is_zero() for sig in [Q(1), Q(2), Q(3)] for t in T_GRID[::3])
-reject("BC02-anchor-test", not anchor_clean, "an anchor-region (Re s >= 1) check flags E/B")
-reject("BC03-holomorphic", not num_den(RHO0, RHO0)[0].is_zero(), "E/B holomorphic on Re s > 1/2")
+confirm("PC02-anchor-clean", anchor_clean, "B is zero-free on Re s >= 1, so an anchor-region check does not flag E/B")
+confirm("PC03-zero-at-rho0", num_den(RHO0, RHO0)[0].is_zero(), "B(rho0) = 0, so E/B has a pole at rho0 inside Re s > 1/2")
+on_line = G(Q(1, 2), Q(1413, 100))
+confirm("PC04-on-line-plant", all(B(G(sig, t), on_line) == G(1) for sig in [Q(1, 3), Q(2)] for t in T_GRID[::13]),
+        "an on-line planted zero cancels identically (B = 1)")
+left = G(Q(3, 10), Q(1413, 100))
+confirm("PC05-left-plant", num_den(G(1) - left.conj(), left)[1].is_zero(),
+        "B has a pole at 1 - conj rho0 for a left-planted zero")
+
+# ---------------------------------------------------------------- negative controls
+# Each perturbs a statement; the perturbed claim must be shown to fail.
 bad_pair = all((G(Q(1, 2), t) - RHO0).n2() * (G(Q(1, 2), t) - RHO0.conj()).n2()
                == (G(Q(1, 2), t) - (G(1) + RHO0.conj())).n2() * (G(Q(1, 2), t) - (G(1) + RHO0)).n2()
                for t in T_GRID[::9])
-reject("BC04-wrong-pairing", bad_pair, "mis-paired mirror (1 + conj rho0) is unimodular on the line")
-on_line = G(Q(1, 2), Q(1413, 100))
-reject("BC05-on-line-plant", not all(B(G(sig, t), on_line) == G(1) for sig in [Q(1, 3), Q(2)] for t in T_GRID[::13]),
-       "an on-line planted zero changes B (it cancels identically)")
-left = G(Q(3, 10), Q(1413, 100))
-reject("BC06-left-plant", num_den(G(1) - left.conj(), left)[1].is_zero() is False,
-       "left-planted mock leaves E/B zero-free on Re s > 1/2 (B has a pole at 1 - conj rho0)")
-reject("BC07-off-line-unimodular", B(G(Q(3, 4), Q(1413, 100)), RHO0).n2() == 1, "|B| = 1 at sigma = 3/4")
+reject("BC01-wrong-pairing", bad_pair, "mis-paired mirror (1 + conj rho0) is unimodular on the line")
+reject("BC02-off-line-unimodular", B(G(Q(3, 4), Q(1413, 100)), RHO0).n2() == 1, "|B| = 1 at sigma = 3/4")
 
-EXPECTED_NC = 7
+EXPECTED_NC = 2
+EXPECTED_PC = 5
 if len(set(NEG["tags"])) != EXPECTED_NC or NEG["total"] != EXPECTED_NC:
     FAILS.append(f"negative-control registry: ran {NEG['total']} of {EXPECTED_NC}")
+if len(set(POS["tags"])) != EXPECTED_PC or POS["total"] != EXPECTED_PC:
+    FAILS.append(f"positive-check registry: ran {POS['total']} of {EXPECTED_PC}")
 for tag in sorted(COUNTS):
     sys.stdout.write(f"{tag} checks={COUNTS[tag]}\n")
 sys.stdout.write(f"TOTAL checks={sum(COUNTS.values())} fails={len(FAILS)}\n")
 sys.stdout.write(f"NEGATIVE_CONTROLS={NEG['pass']}/{NEG['total']}\n")
+sys.stdout.write(f"POSITIVE_CHECKS={POS['pass']}/{POS['total']}\n")
 if FAILS:
     for f in FAILS[:20]:
         sys.stdout.write(f"FAIL {f}\n")
