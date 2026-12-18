@@ -14,11 +14,12 @@ Pure-`Init` Lean 4.36.0 formalization (`0 sorry`, `0 admit`, `0 native_decide`, 
    - ALL monotone 4-APs with `4 ∤ d`,
    - ALL monotone 5-APs of any nonzero difference — strictly strengthening Adenwalla [Ad22] Thm 2.
 4. `every_perm_int_has_monotone_3ap` (Theorem 3c): Every bijection `f : ℕ ≃ ℤ` contains a monotone 3-AP
-   (yielding `3 ≤ k(ℤ) ≤ 4` together with Theorem 1).
+   (yielding `3 ≤ k(ℤ) ≤ 4` together with Theorem 1, for ℕ-indexed enumerations of `ℤ`; the lower
+   bound for ℤ-indexed bijections `ℤ ≃ ℤ` is not formalised here).
 5. `finite_reflection_rigidity` (Theorem 3a): Any finite nonempty `A₀ ⊂ ℤ` closed under reflection
    `x ↦ 2b - x` for `b₁, b₂` forces `b₁ = b₂`.
 6. `cross_zero_deadlock` (Theorem 3b): Sign-reversed 2-adic preference across zero forces a monotone 4-AP
-   on `{(10, 6, 2, -2), (-10, -6, -2, 2)}`.
+   on `{(10, 6, 2, -2), (-10, -6, -2, 2)}` (conditional: the required index order is a hypothesis).
 7. `adenwalla_z_lift_counterexample`: Exact odd-difference monotone 4-AP `(-8900, 901, 10702, 20503)`
    (`d = 9801`) in the symmetric `ℤ`-lift of Adenwalla [Ad22] Thm 4 (`n = 2, a = 10`).
 -/
@@ -2026,7 +2027,8 @@ theorem exists_strong_doubly_infinite_bijection :
 /-! ## Section 7: Theorem 3 — Lower Bound & Exact Structural Obstructions -/
 
 /-- **Theorem 3c (Lower Bound)**: Every bijection `f : ℕ ≃ ℤ` contains a monotone 3-AP.
-    Combined with Theorem 1, this formally certifies `3 ≤ k(ℤ) ≤ 4`. -/
+    Combined with Theorem 1, this formally certifies `3 ≤ k(ℤ) ≤ 4` for ℕ-indexed enumerations of `ℤ`
+    (it says nothing about ℤ-indexed bijections as in Theorem 2). -/
 theorem every_perm_int_has_monotone_3ap (f : Bijection Nat Int) :
     HasMonotoneAP f.toFun 3 := by
   let x₀ := f.toFun 0

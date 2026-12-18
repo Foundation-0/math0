@@ -8,8 +8,12 @@
     2. Uniform k-Blowup & 2-Blowup Inequality:
          ∀ k m, k ≥ 1 → k * k * F 2 m ≤ F (k + 1) (m * k)
          ∀ m, 4 * F 2 m ≤ F 3 (2 * m)
-    3. Unconditional Telescoping, General limsup = ∞, Dyadic sup ≥ 3 F_2(n_0),
-       and Super-Near-Quadratic r = 2 Separation (exponent 2 - 1/q for all q ≥ 2):
+    3. Telescoping (unconditional) and three CONDITIONAL results: General limsup = ∞,
+       Dyadic sup ≥ 3 F_2(n_0), and Super-Near-Quadratic r = 2 Separation (exponent
+       2 - 1/q for all q ≥ 2). The three conditional results take their asymptotic
+       inputs (Ruzsa–Szemerédi `F_r = o(n²)`, the Behrend-type lower bound on `F_2`)
+       as explicit hypotheses `h_superlin`, `h_subquad`, `h_behrend`; these hypotheses
+       are NOT proved in this file. All statements are additive gaps, not relative gaps:
          - General r: ∀ C N0, ∃ n > N0, F (r + 1) n > F r n + C
          - Dyadic r = 2: ∀ n0 ≥ 1, ∀ M < 3 * F 2 n0, ∃ j ≥ 1, F 3 (2^j * n0) > F 2 (2^j * n0) + M
          - Super-near-quadratic r = 2: ∀ q ≥ 2, ∀ C N0, ∃ n > N0, (F 3 n - F 2 n)^q > C^q * n^(2*q - 1)
@@ -738,7 +742,7 @@ theorem two_blowup_F_bound (m : Nat) :
   rw [heq] at h
   exact h
 
-/-! ## Section 5: Theorem 3 — Unconditional Telescoping, `limsup = ∞`, and Super-Near-Quadratic Gap -/
+/-! ## Section 5: Theorem 3 — Telescoping (unconditional), then conditional `limsup = ∞` and Super-Near-Quadratic Gap -/
 
 /-- Pure-`Nat` exact telescoping invariant for Theorem 1 (`r ≥ 2`). -/
 theorem telescoping_general (r N0 M C : Nat) (hN0 : N0 ≥ 1) (hNM : N0 ≤ M)
@@ -799,8 +803,10 @@ theorem telescoping_general (r N0 M C : Nat) (hN0 : N0 ≥ 1) (hNM : N0 ≤ M)
       have hcancel := Nat.le_of_mul_le_mul_left hfull hk_pos
       exact Nat.le_of_add_le_add_right hcancel
 
-/-- **Theorem 3a (General `r ≥ 2` Unconditional `limsup = ∞` under Ruzsa–Szemerédi):**
-    Given the Ruzsa–Szemerédi hypotheses `F_r(n)/n → ∞` and `F_r(n)/n² → 0`,
+/-- **Theorem 3a (General `r ≥ 2` `limsup = ∞`, CONDITIONAL on the hypotheses `h_superlin`
+    and `h_subquad`, which are not proved in this file):**
+    Given the Ruzsa–Szemerédi-type hypotheses `F_r(n)/n → ∞` and `F_r(n)/n² → 0` (along
+    subsequences, as stated precisely by the two hypotheses),
     for every `r`, `C`, and `N0`, there exists `n > N0` with `F (r + 1) n > F r n + C`. -/
 theorem limsup_unbounded_general (r : Nat)
     (h_superlin : ∀ B N, ∃ n, n ≥ N ∧ n ≥ 1 ∧ F r n > B * n)
@@ -863,9 +869,11 @@ theorem dyadic_telescoping (n0 K M : Nat)
       exact Nat.mul_le_mul_left 3 hcomb
     omega
 
-/-- **Theorem 3b (Dyadic Ray Lower Bound for `r = 2`):**
+/-- **Theorem 3b (Dyadic Ray Lower Bound for `r = 2`, CONDITIONAL on `h_subquad`,
+    which is not proved in this file):**
     Under `F_2(n) = o(n²)`, along EVERY dyadic ray `{2^j * n0}`,
-    `sup_{j ≥ 1} (F 3 (2^j * n0) - F 2 (2^j * n0)) ≥ 3 * F 2 n0`. -/
+    `sup_{j ≥ 1} (F 3 (2^j * n0) - F 2 (2^j * n0)) ≥ 3 * F 2 n0`.
+    This is an ADDITIVE bound only; it does not give a lower bound on the relative gap. -/
 theorem dyadic_sup_ge_3F2 (n0 M : Nat) (hM : M < 3 * F 2 n0)
     (h_subquad : ∀ p q, p > 0 → q > 0 → ∃ K, p * F 2 (2 ^ K * n0) < q * 4 ^ K) :
     ∃ j ≥ 1, F 3 (2 ^ j * n0) > F 2 (2 ^ j * n0) + M := by
@@ -1022,7 +1030,7 @@ theorem multi_block_telescoping (n0 q B M0 : Nat)
     omega
 
 /-- **Theorem 3c (Super-Near-Quadratic `r = 2` Separation — Pure `Nat` Exponent `2 - 1/q`):**
-    Assuming Ruzsa–Szemerédi (`F_2(n) = o(n²)`) and Behrend (`∀ q ≥ 2, ∀ A, ∃ m0, F_2(m0^q) > A * m0^(2q-1)`),
+    CONDITIONAL on Ruzsa–Szemerédi (`F_2(n) = o(n²)`, hypothesis `h_subquad`) and Behrend (hypothesis `h_behrend`; neither is proved in this file) (`∀ q ≥ 2, ∀ A, ∃ m0, F_2(m0^q) > A * m0^(2q-1)`),
     for EVERY integer `q ≥ 2`, EVERY `C`, and EVERY `N0`, there exists `n > N0` such that
     `(F 3 n - F 2 n) ^ q > C ^ q * n ^ (2 * q - 1)` (i.e. `e(n,3) - e(n,2) > C * n^(2 - 1/q)`). -/
 theorem super_near_quadratic_r2 (q : Nat) (hq : q ≥ 2)
