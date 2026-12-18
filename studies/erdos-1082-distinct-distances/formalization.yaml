@@ -42,7 +42,7 @@ sources:
     authors:
       - "Ahraz Arifuddin"
     id: "https://github.com/Foundation-0/math0/pull/185"
-    type: "original-proof"
+    type: "manuscript"
     location: "Foundation-0/math0, studies/erdos-open-progress/erdos-1082 at commit b6c35d7aa88fbc1d9c9698db423bee254894e7cb (PEEL.md, SECOND.md, UPSTREAM.md, CEILING.md, OPTIMIZATION.md)"
     relationship: "formalizes"
     author_endorsement: "participated"
