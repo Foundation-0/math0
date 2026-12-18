@@ -33,25 +33,25 @@ For $k=3$ a large witness must have $D^+(A)+D^+(A)$ covering the interval above,
 Run from this directory with Python 3, a C11/C++17 compiler and GNU coreutils; the Lean step needs elan.
 
 ~~~sh
-./replay.sh          # about five minutes
+./replay.sh          # about twelve minutes
 ./replay.sh --lean   # also lake build and three fresh kernel replays
 ~~~
 
-Every Python program runs under `python3 -I -B`, `-I -O -B` and `-I -B -W error`, and each output is compared byte for byte with the compiled independent implementation. Compiled oracles are built in a temporary directory and removed. [audit.py](audit.py) rejects `assert` statements, true division, float literals and conversions in the Python, floating types and literals in the C and C++, proof holes or axiom declarations in the Lean, and any cached bytecode. Transcripts: [replay](logs/replay.txt), [endpoint](logs/endpoint.txt), [cyclic](logs/cyclic.txt), [translation](logs/translation.txt), [window search](logs/local_gap.txt), [audit](logs/audit.txt).
+Every Python program runs under `python3 -I -B`, `-I -O -B` and `-I -B -W error`, and each output is compared byte for byte with the compiled independent implementation. Compiled oracles are built in a temporary directory and removed. [audit.py](audit.py) rejects `assert` statements, true division, float literals and conversions in the Python, floating types and literals in the C and C++, proof holes or axiom declarations in the Lean, and any cached bytecode. Transcripts: [replay](logs/replay.txt), [endpoint](logs/endpoint.txt), [cyclic](logs/cyclic.txt), [translation](logs/translation.txt), [window search](logs/local_gap.txt), [second window search](logs/local_gap2.txt) and its [Python run](logs/local_gap2_py.txt), [audit](logs/audit.txt).
 
 | Check | Scope |
 |---|---|
 | [endpoint/oracle_a.c](endpoint/oracle_a.c) and [oracle_b.py](endpoint/oracle_b.py) | $L_1,\ldots,L_{11}$, $F(1),\ldots,F(73)$, Theorem 1 for $k\le23$, $c_m$ and $w_m$ for $m\le4$, both $k=3$ patterns, Theorems 3 and 5 in range, and [40 claims](endpoint/claims.txt): 10 true, 30 negative controls, all rejected. |
-| [endpoint/local_gap.c](endpoint/local_gap.c) | The $m=5,6$ rows of the $c_m$ and $w_m$ table. Single implementation. |
+| [endpoint/local_gap.c](endpoint/local_gap.c), [local_gap2.cpp](endpoint/local_gap2.cpp) and [local_gap2.py](endpoint/local_gap2.py) | The $m=5,6$ rows of the $c_m$ and $w_m$ table. `local_gap.c` builds all of $P$ and then all of $Q$; `local_gap2.cpp` (and, for $m=5$ only, `local_gap2.py`) builds both level by level using the equivalent dominance form $p_j\le h-q_{m-j}$ of the split inequalities, with the known minimal Sidon lengths $0,1,3,6,11,17,25,34$ as a pruning bound. Replay requires the two to agree on the last infeasible and first feasible width: $c_5=36$ ($h=35$ infeasible), $c_6=52$ ($h=51$ infeasible), $w_5=34$. $w_6=51$ is checked by `local_gap.c` alone. |
 | [cyclic/oracle_a.cpp](cyclic/oracle_a.cpp) and [oracle_b.py](cyclic/oracle_b.py) | 30 cyclic inputs from [make_inputs.py](cyclic/make_inputs.py) (regenerated and compared in all three modes), every unit image and additive shift; inequality (4) of §3 on 552,750 parameter tuples; all 2,884 triples $(N,k,A)$ with $N\le20$, $N+k\le25$ and $\lvert A\rvert=F(N)+2$, with 12,990 deletions and 203,360 displacement assignments; 12,532 gap representations and 598 robust-interval memberships on the 26-mark optimal ruler at $N=480$, $k=13$; [44 claims](cyclic/claims.txt): 12 true accepted, 32 negative controls rejected. |
 | [translation/block.cpp](translation/block.cpp) and [moves.py](translation/moves.py) | Zero successful (deletion, shift, subset) triples for the 13-mark ruler at $N=112$; 23, 1 and 5 successes for the optimal 8, 10 and 11-mark rulers, and 6,048 for the competing 13-mark ruler, as controls ([inputs](translation/test.txt)). [prospect.cpp](translation/prospect.cpp) only selected the input. |
-| [Lean](lean/) | Eleven-file development below; [build](lean/build.log) and [fresh replay](lean/leanchecker.log). |
+| [Lean](lean/) | Eleven-file development below. [lean/check.sh](lean/check.sh) builds it and runs `leanchecker --fresh`, but its logs are not committed (`*.log` is ignored by git) and no CI job builds this lake project, so nothing in the repository currently records a successful build. |
 
 The two implementations in each pair share no code or tables of answers; they share the specification, inputs and claim files, and the public optimal-ruler data. Optimality of the 26-mark ruler is external ([distributed.net](https://faq.distributed.net/cache/229.html), A003022) and is not established here. The cyclic scan is finite and covers neither arbitrary fields nor arbitrary integer rulers.
 
 ### Lean
 
-Lean 4.33.1 with the Mathlib revision pinned in [lean/lake-manifest.json](lean/lake-manifest.json); run `lake exe cache get` in `lean/` once. No file has a proof hole, `native_decide` or an axiom declaration, and `leanchecker --fresh` exits 0 on the three root modules `Exclusion`, `OrbitExamples` and `Rigid`, which import everything else.
+Lean 4.33.1 with the Mathlib revision pinned in [lean/lake-manifest.json](lean/lake-manifest.json); run `lake exe cache get` in `lean/` once. [audit.py](audit.py) checks that no file has a proof hole, `native_decide` or an axiom declaration. [lean/check.sh](lean/check.sh) is meant to build the files and run `leanchecker --fresh` on the three root modules `Exclusion`, `OrbitExamples` and `Rigid`, which import everything else; no build or `leanchecker` log is committed and no CI job runs it, so these Lean files are not replayed by anything in this repository, and the statements below about them are unverified until someone runs the script.
 
 | File | Content |
 |---|---|
