@@ -6,7 +6,9 @@ from itertools import combinations
 import json
 
 
-# One four-digit hex code for each row of Sloane's five files, in file order.
+# One four-digit hex code for each row of the five matrices, intended to follow Sloane's had.16.0
+# to had.16.4 in file order. Not compared with Sloane's files; orbit.py builds the same rows from
+# XOR generators.
 DATA = [
     '0000 5555 3333 6666 0f0f 5a5a 3c3c 6969 00ff 55aa 33cc 6699 0ff0 5aa5 3cc3 6996',
     '0000 5555 3333 6666 0f0f 5a5a 3c3c 6969 00ff 56a9 33cc 659a 0ff0 59a6 3cc3 6a95',

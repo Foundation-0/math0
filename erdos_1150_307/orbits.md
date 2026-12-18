@@ -18,7 +18,7 @@ $$
 
 ## Sharp minima
 
-Write $H_i$ for the representatives [had.16.0](https://neilsloane.com/hadamard/had.16.0.txt), [had.16.1](https://neilsloane.com/hadamard/had.16.1.txt), [had.16.2](https://neilsloane.com/hadamard/had.16.2.txt), [had.16.3](https://neilsloane.com/hadamard/had.16.3.txt), [had.16.4](https://neilsloane.com/hadamard/had.16.4.txt), in that order. $H_0$ is Sylvester in binary order. Define
+Write $H_i$ for the five matrices constructed in [`orbit.py`](orbit.py) and tabulated independently in [`orbit_oracle.py`](orbit_oracle.py). They are intended to be the representatives [had.16.0](https://neilsloane.com/hadamard/had.16.0.txt), [had.16.1](https://neilsloane.com/hadamard/had.16.1.txt), [had.16.2](https://neilsloane.com/hadamard/had.16.2.txt), [had.16.3](https://neilsloane.com/hadamard/had.16.3.txt), [had.16.4](https://neilsloane.com/hadamard/had.16.4.txt), in that order, but they were generated from XOR generators and have **not** been compared with Sloane's files. The values $B_i$ do not depend on the row and column order. The values $S_i$ and the row statements below are about the matrices as constructed here. $H_0$ is Sylvester in binary order. Define
 
 $$
 S_i=\min_{D} W(H_iD),\qquad B_i=\min_{D,\Pi} W(H_iD\Pi)

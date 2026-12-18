@@ -22,20 +22,33 @@ $$
 
 Here $C$ is absolute. The permutation may depend on the selected rows, the matrix and the polynomial. In fact, a proportion $1-o(1)$ of the ordered $k$-tuples of distinct rows admit a permutation satisfying (1).
 
-For the upper bound in [Erdős problem 1150](https://www.erdosproblems.com/1150), take the seed from *Asymptotically minimal maxima of real Littlewood polynomials* (23 September 2026, Theorem 1.1). It gives
+## What the transfer does and does not prove
+
+Estimate (1) is unconditional. Everything below about maxima and flatness of the rows $x_i$ is **conditional on a seed**, a sign polynomial $P$ of length $M$ with the stated flatness. This repository neither proves nor cites a verified source for either seed. The two papers that were previously named here by title and date have been removed, because they cannot be identified or checked from the repository.
+
+* **(S1), one-sided seed.** For the lengths $M=N-\lfloor N/L^2\rfloor$ that occur, there are sign polynomials with $\|P\|_\infty\le(1+o(1))\sqrt M$.
+* **(S2), two-sided seed.** For those lengths, there are sign polynomials with $\sup_{|z|=1}\left|\,|P(z)|/\sqrt M-1\right|=o(1)$.
+
+(S2) implies (S1), and either implies the norm hypothesis $\|P\|_\infty\le2\sqrt M$ of the theorem for large $M$.
+
+**Consequence of (S1).** Since $\|P_{x_i}\|_\infty\le\|P\|_\infty+C\sqrt{N/L}$,
 
 $$
 \max_i\|P_{x_i}\|_\infty=(1+o(1))\sqrt N .
 $$
 
-Parseval supplies the lower bound on each maximum. Using the stronger seed from *Ultraflat real Littlewood polynomials* (5 October 2026, Theorem 1) gives
+Parseval supplies the lower bound $\sqrt N$ on each maximum.
+
+**Consequence of (S2).** Likewise
 
 $$
 \max_i\ \sup_{|z|=1}\left|
 \frac{|P_{x_i}(z)|}{\sqrt N}-1\right|=o(1).
 $$
 
-Both deductions use $M/N\to1$. The rate in (1) measures the extra cost of imposing a common Hadamard matrix. The convergence of the seed is a separate input.
+Both deductions use $M/N\to1$. The rate in (1) measures the extra cost of imposing a common Hadamard matrix.
+
+**Relation to [Erdős problem 1150](https://www.erdosproblems.com/1150).** That problem is listed as open. A seed (S1) for infinitely many lengths $M$ would by itself answer it negatively, with $n=M-1$ and $\sqrt{n+1}/\sqrt n\to1$, and no Hadamard matrix is needed for that step. So the transfer gives no independent evidence about Erdős 1150. It would show only that such a seed can be placed simultaneously in $k$ rows of a Hadamard matrix. Establishing (S1) or (S2) requires a source that is not part of this repository.
 
 ## Proof
 
@@ -156,7 +169,7 @@ The class counts give the common signed permutation by Step 1. This proves (1), 
 
 ## Tensor powers
 
-Fix any real Hadamard matrix $B$ of order $b\ge2$, for example either of the order-16 matrices in the finite comparison. Let $N=b^r$. For each fixed positive integer $d$, one signed column permutation of $B^{\otimes r}$ gives at least $c_{b,d}(\log N)^d$ simultaneously ultraflat rows as $r\to\infty$, using the two-sided seed. The one-sided seed gives the corresponding bound on the maxima.
+Fix any real Hadamard matrix $B$ of order $b\ge2$, for example either of the order-16 matrices in the finite comparison. Let $N=b^r$. For each fixed positive integer $d$, one signed column permutation of $B^{\otimes r}$ gives at least $c_{b,d}(\log N)^d$ simultaneously ultraflat rows as $r\to\infty$, if the two-sided seed (S2) holds. The one-sided seed (S1) gives the corresponding bound on the maxima.
 
 Indeed, split the $r$ factors into $d$ groups whose sizes differ by at most one. Apply (1) to each group and take the tensor product of their signed permutations. All combinations of selected rows occur, and the identity
 

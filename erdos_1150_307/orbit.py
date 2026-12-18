@@ -12,7 +12,16 @@ def check(flag, detail):
 
 
 def representatives():
-    """Sloane had.16.0 through had.16.4, first sign in the high bit."""
+    """Five order-16 Hadamard matrices, first sign in the high bit.
+
+    They are built from XOR generators (the fifth as a reordered transpose of the fourth) to
+    stand for the classes had.16.0 through had.16.4 on Sloane's Hadamard page, in that order.
+    Nothing here compares them with Sloane's files. orbit_oracle.py holds the same rows as a hex
+    table, and check.py requires both programs to give the same full report.
+    The class minima B_i do not depend on the row or column order. The quantities S_i, the
+    statements about rows 10 and 14 and the ratio 31/15 do depend on it, so they are statements
+    about these matrices as constructed here.
+    """
     matrices = []
     for generators in [(85, 51, 15), (86, 51, 15), (15, 53, 86), (23, 46, 75)]:
         lower = [0]
