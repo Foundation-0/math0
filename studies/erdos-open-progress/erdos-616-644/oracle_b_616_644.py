@@ -1,6 +1,7 @@
 """
 oracle_b_616_644.py — Zero-Shared-Code Pure-Integer Exact Verifier
-for Erdős Problem #616 and Erdős Problem #644.
+for Erdős Problem #616 and Erdős Problem #644 (not including Theorem A, erdos644_alpha_half_closure,
+which is covered by the Lean proof only).
 
 Strictly ZERO floats, ZERO fractions.Fraction, ZERO bare asserts, ZERO shared code
 with oracle_a_616_644.py. Uses direct brute-force bitmask / truth-table / integer
@@ -171,7 +172,7 @@ def verify_star_rigidity_exhaustive():
 
 
 # ============================================================================
-# 4. Direct Bitmask Verification of #644 Fano Static Killing Lemma & Theorem A
+# 4. Direct Bitmask Verification of #644 Fano Static Killing Lemma ingredients & P(7,2) examples
 # ============================================================================
 def verify_644_fano_and_small_hypergraphs():
     # (a) Exhaustive verification of the 7 Fano lines in our Lean 4 proof (indices 0..6):
@@ -202,18 +203,7 @@ def verify_644_fano_and_small_hypergraphs():
                 mx = max(a0 + a1 + a2, a0 + b1 + b2, b0 + a1 + b2, b0 + b1 + a2)
                 check(mx <= U // 2 + 1, f"Rounding failed at ({p0},{p1},{p2}): mx={mx} > {U//2+1}")
 
-    # (c) Exhaustive exact hypergraph test of Theorem A on complete hypergraphs ([N] choose k)
-    #     that satisfy alpha >= 1/2 (i.e. 2*(2k - N) >= k <=> 3k >= 2N)!
-    for k in range(2, 11):
-        for N in range(k, (3 * k) // 2 + 1):
-            # Minimum pairwise intersection = 2*k - N, satisfies 2*(2*k - N) >= k
-            check(2 * (2 * k - N) >= k, "alpha < 1/2")
-            tau = N - k + 1
-            # Theorem A asserts tau <= 3*k // 4 + 1 whenever P(7, 2) holds!
-            # Notice N <= 3*k//2 => tau = N - k + 1 <= k//2 + 1 <= 3*k//4 + 1 automatically here!
-            check(tau <= (3 * k) // 4 + 1, f"Theorem A violated at N={N}, k={k}")
-
-    # (d) Exhaustive P(7, 2) bitmask check on ([6] choose 4) (k=4, tau=3, P(7,2) holds)
+    # (c) Exhaustive P(7, 2) bitmask check on ([6] choose 4) (k=4, tau=3, P(7,2) holds)
     #     vs Adversarial Negative Control ([7] choose 4) (k=4, tau=4, P(7,2) FAILS)!
     def check_complete_p72(N, k):
         edges = [sum(1 << x for x in c) for c in combinations(range(N), k)]
@@ -233,7 +223,10 @@ def verify_644_fano_and_small_hypergraphs():
 
     check(check_complete_p72(6, 4) is True, "([6] choose 4) must satisfy P(7, 2)!")
     check(check_complete_p72(7, 4) is False, "Adversarial negative control ([7] choose 4) must FAIL P(7, 2)!")
-    print("[PASS] Oracle B: #644 Fano 7-line intersection, rounding bound (31^3 triples), Theorem A, and ([6] choose 4) vs ([7] choose 4) P(7,2) bitmask check verified.")
+    # NOTE: erdos644_alpha_half_closure (Theorem A) is NOT tested here. Complete hypergraphs
+    # ([N] choose k) with 2*(2k - N) >= k have tau <= k/2 + 1, so the bound holds trivially and
+    # such a test would never exercise P(7, 2). Theorem A rests on the Lean proof alone.
+    print("[PASS] Oracle B: #644 Fano 7-line intersection, rounding bound (31^3 triples), and ([6] choose 4) vs ([7] choose 4) P(7,2) bitmask check verified.")
 
 
 if __name__ == "__main__":

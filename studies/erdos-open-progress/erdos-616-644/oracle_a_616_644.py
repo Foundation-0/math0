@@ -1,7 +1,7 @@
 """
 oracle_a_616_644.py — Independent Exact-Rational (fractions.Fraction) Verifier
 for Erdős Problem #616 (Helly-Order & Pairwise-Overlap Closure + Star Rigidity)
-and Erdős Problem #644 (Fano Static Killing Lemma + alpha >= 1/2 Closure + gamma(7) = 3/7).
+and Erdős Problem #644 (Fano plane / P(7,2) ingredients; gamma(r) and the complete-hypergraph lower bound).
 
 Rules enforced:
   - Pure Python stdlib (fractions.Fraction + itertools) only.
@@ -167,7 +167,11 @@ def verify_616_helly_lp():
 # 3. Verify #616 k-Edge Symmetric All-4-Empty Venn LP Formula: r_min(k) = 6 - 4/(k-2)
 # ============================================================================
 def verify_616_symmetric_all4_empty():
-    for k in (4, 5, 6, 7):
+    # Exact simplex optimum of the k-edge all-4-empty Venn LP (every vertex lies in at most 3 of the k
+    # edges; every edge has size r; pairwise intersections >= 1; every 4 edges have union >= 3r).
+    # k = 8 takes about half a minute in pure-Fraction arithmetic; k = 9 exceeds the simplex
+    # iteration cap, so for k >= 9 only primal witnesses (upper bounds on r_min) are checked below.
+    for k in (4, 5, 6, 7, 8):
         vmasks = [mask for mask in range(1, 1 << k) if mask.bit_count() <= 3]
         nv = len(vmasks)
         obj = [Fraction(0)] * nv + [Fraction(1)]
@@ -184,8 +188,10 @@ def verify_616_symmetric_all4_empty():
         r_opt, _ = exact_simplex_min(obj, eqs, geqs)
         expected = Fraction(6) - Fraction(4, k - 2)
         require(r_opt == expected, f"k={k}: r_opt={r_opt} != expected={expected}")
-    # Also verify exact algebraic closed-form for k = 8..12 via symmetric triple/private primal witness!
-    for k in range(8, 13):
+    # For k = 9..12 ONLY the primal side is checked: an explicit feasible symmetric point
+    # (triple/private weights) attains r = 6 - 4/(k-2), i.e. r_min(k) <= 6 - 4/(k-2).
+    # No dual/optimality certificate is computed for k >= 9.
+    for k in range(9, 13):
         x3 = Fraction(1, k - 2)
         tri_hit = Fraction(k * (k - 1) * (k - 2) // 6 - (k - 4) * (k - 5) * (k - 6) // 6)
         x1 = Fraction(3 * (k - 1), 2) - tri_hit * x3
@@ -196,7 +202,7 @@ def verify_616_symmetric_all4_empty():
         # Verify 4-union == 3*r_val and pairwise == 1
         require((k - 2) * x3 == Fraction(1), f"k={k}: pairwise != 1")
         require(4 * x1 + tri_hit * x3 == 3 * r_val, f"k={k}: 4-union != 3r")
-    print("[PASS] Oracle A: #616 k-edge symmetric all-4-empty LP formula r_min(k) = 6 - 4/(k-2) verified for k=4..12.")
+    print("[PASS] Oracle A: #616 k-edge all-4-empty Venn LP optimum r_min(k) = 6 - 4/(k-2) verified by exact simplex for k=4..8 (k=8: 16/3 = 1/(3/16)); primal witnesses only (r_min(k) <= 6 - 4/(k-2)) for k=9..12.")
 
 
 # ============================================================================
@@ -267,7 +273,175 @@ def verify_616_constructions_and_neg_control():
 
 
 # ============================================================================
-# 5. Verify #644 Exact gamma(7) = 3/7, Fano 7-Line Intersection, & Theorem A Negative Control
+# 5a. gamma(r) and the complete-hypergraph lower bound for f(k, r)
+# ============================================================================
+# Complete hypergraph ([N] choose k) has tau = N - k + 1.  It FAILS P(r, 2) iff there are r sets
+# C_1..C_r of size c = N - k (the complements of r edges) such that every pair {x, y} of [N] lies
+# inside some C_i (then no pair {x, y} meets every one of the r edges).  For v in [N] let
+# S_v = {i : v in C_i}.  Covering all pairs means S_u & S_v != {} for all u != v, and S_v != {}
+# (N >= 2); so the empirical distribution of S_v is supported on a pairwise intersecting family
+# F on [r] and each marginal P(i in S) equals |C_i| / N = c / N.  Hence covering forces
+# c / N >= gamma(r), where
+#     gamma(r) := min over intersecting families F on [r] and probability weights on F
+#                 of the largest marginal max_i P(i in S).
+# So ([N] choose k) satisfies P(r, 2) whenever (N - k) / N < gamma(r).
+
+
+def maximal_intersecting_families(r):
+    """All maximal intersecting families on [r] (up-sets containing exactly one set of each
+    complementary pair), by backtracking.  Every intersecting family lies in one of them, so the
+    minimum defining gamma(r) may be taken over these."""
+    full = (1 << r) - 1
+    status = [None] * (1 << r)
+    out = []
+
+    def set_in(s0, trail):
+        stack = [s0]
+        while stack:
+            x = stack.pop()
+            if status[x] is True:
+                continue
+            if status[x] is False:
+                return False
+            status[x] = True
+            trail.append(x)
+            y = full ^ x
+            if status[y] is True:
+                return False
+            if status[y] is None:
+                status[y] = False
+                trail.append(y)
+            for i in range(r):
+                if not (x >> i) & 1:
+                    stack.append(x | (1 << i))
+        return True
+
+    def rec(idx):
+        while idx <= full and status[idx] is not None:
+            idx += 1
+        if idx > full:
+            out.append([x for x in range(1 << r) if status[x] is True])
+            return
+        for pick in (idx, full ^ idx):
+            trail = []
+            if set_in(pick, trail):
+                rec(idx + 1)
+            for x in trail:
+                status[x] = None
+
+    rec(0)
+    return out
+
+
+def gamma_of_family(fam, r):
+    """min over probability weights w on fam of max_i sum_{S in fam, i in S} w_S (exact LP)."""
+    n = len(fam)
+    obj = [Fraction(0)] * n + [Fraction(1)]
+    eqs = [([Fraction(1)] * n + [Fraction(0)], Fraction(1))]
+    geqs = []
+    for i in range(r):
+        geqs.append(([Fraction(-1 if (s >> i) & 1 else 0) for s in fam] + [Fraction(1)], Fraction(0)))
+    val, _ = exact_simplex_min(obj, eqs, geqs)
+    require(val is not None, f"gamma LP infeasible for r={r}")
+    return val
+
+
+def gamma_exact_by_enumeration(r):
+    fams = maximal_intersecting_families(r)
+    for fam in fams:
+        require(len(fam) == 1 << (r - 1), f"r={r}: family is not maximal intersecting")
+        for a in fam:
+            for b in fam:
+                require((a & b) != 0, f"r={r}: family is not intersecting")
+    return len(fams), min(gamma_of_family(fam, r) for fam in fams)
+
+
+def coverable(n_pts, c, r):
+    """Exact search: do r subsets of [n_pts], each of size c, cover every pair {x, y} (x < y)
+    (i.e. every pair lies inside one of the subsets)?  Branches on the first uncovered pair."""
+    sets_with = {}
+    for x in range(n_pts):
+        for y in range(x + 1, n_pts):
+            sets_with[(x, y)] = [m for m in (sum(1 << z for z in comb) for comb in combinations(range(n_pts), c))
+                                 if (m >> x) & 1 and (m >> y) & 1]
+    all_pairs = [(x, y) for x in range(n_pts) for y in range(x + 1, n_pts)]
+    per_set = c * (c - 1) // 2
+
+    def search(chosen, left):
+        unc = [p for p in all_pairs if not any(((m >> p[0]) & 1) and ((m >> p[1]) & 1) for m in chosen)]
+        if not unc:
+            return True
+        if left == 0 or len(unc) > left * per_set:
+            return False
+        for m in sets_with[unc[0]]:
+            if search(chosen + [m], left - 1):
+                return True
+        return False
+
+    return search([], r)
+
+
+def verify_644_gamma_and_lower_bound():
+    # gamma(r) for r = 3..6: exhaustive exact LP over ALL maximal intersecting families on [r].
+    expected_gamma = {3: Fraction(2, 3), 4: Fraction(3, 5), 5: Fraction(5, 9), 6: Fraction(1, 2)}
+    expected_count = {3: 4, 4: 12, 5: 81, 6: 2646}
+    gamma = {}
+    for r in (3, 4, 5, 6):
+        count, g = gamma_exact_by_enumeration(r)
+        require(count == expected_count[r], f"r={r}: found {count} maximal intersecting families")
+        require(g == expected_gamma[r], f"r={r}: gamma={g} != {expected_gamma[r]}")
+        gamma[r] = g
+    # gamma(7) = 3/7.  Upper bound: the Fano plane (uniform weights on its 7 lines, checked in
+    # verify_644_exact: lines pairwise intersect, every point on 3 of 7 lines).  Lower bound: let m be
+    # the minimum size of a set S0 in F.  Every set of F meets S0, so sum_{i in S0} p_i >= 1 and
+    # max p_i >= 1/m; and sum_i p_i = E|S| >= m so max p_i >= m/7.  Hence
+    # gamma(7) >= min_m max(m/7, 1/m) = 3/7 (attained at m = 3).  The same two-line argument gives
+    # the exact value 1/2 at r = 6 and 2/3 at r = 3 (cross-checked against the LP values above).
+    def size_bound(r):
+        return min(max(Fraction(m, r), Fraction(1, m)) for m in range(1, r + 1))
+    require(size_bound(7) == Fraction(3, 7), "size-argument lower bound for r=7 is not 3/7")
+    require(size_bound(6) == gamma[6] and size_bound(3) == gamma[3], "size argument disagrees with LP at r=3 or 6")
+    for r in (4, 5):
+        require(size_bound(r) <= gamma[r], f"size argument exceeds LP gamma at r={r}")
+    gamma[7] = Fraction(3, 7)
+
+    for r, g in gamma.items():
+        one_minus_g = 1 - g
+        num, den = one_minus_g.numerator, one_minus_g.denominator
+        c_exp = g / one_minus_g
+        c_num, c_den = c_exp.numerator, c_exp.denominator
+        for k in range(4, 25):
+            # Largest N with (N - k) / N < gamma(r), i.e. N * (1 - gamma) < k.
+            n_max = (k * den - 1) // num
+            require(Fraction(n_max - k, n_max) < g, f"r={r}, k={k}: (N-k)/N >= gamma(r)")
+            require(Fraction(n_max + 1 - k, n_max + 1) >= g, f"r={r}, k={k}: N not maximal")
+            tau_lb = n_max - k + 1
+            ceil_ck = (c_num * k + c_den - 1) // c_den
+            require(tau_lb == ceil_ck, f"r={r}, k={k}: tau={tau_lb} != ceil(gamma k/(1-gamma))={ceil_ck}")
+    # Direct brute-force confirmation of the covering lemma on small instances: at the largest N
+    # with (N - k) / N < gamma(r), no r sets of size N - k cover all pairs of [N], i.e.
+    # ([N] choose k) really has P(r, 2).
+    checked = 0
+    for r in (3, 4, 5, 6, 7):
+        g = gamma[r]
+        num, den = (1 - g).numerator, (1 - g).denominator
+        for k in range(2, 5):
+            n_max = (k * den - 1) // num
+            if n_max < k:
+                continue
+            require(not coverable(n_max, n_max - k, r), f"r={r}, k={k}, N={n_max}: pairs coverable, P(r,2) fails")
+            checked += 1
+    require(checked >= 10, "too few brute-force covering checks ran")
+    # Tightness witnesses for the gamma values themselves: r = 3 (three disjoint complements) and r = 7 (Fano).
+    require(coverable(6, 4, 3), "r=3: three 4-sets must cover all pairs of [6]")
+    require(coverable(7, 3, 7), "r=7: seven 3-sets (Fano lines) must cover all pairs of [7]")
+    print("[PASS] Oracle A: #644 gamma(r) computed (r=3..6 by exact LP over all maximal intersecting families: "
+          "2/3, 3/5, 5/9, 1/2; r=7: 3/7 by the size argument + Fano witness) and lower bound "
+          "tau >= ceil(gamma k/(1-gamma)) for ([N] choose k) with brute-force P(r,2) confirmation on small k.")
+
+
+# ============================================================================
+# 5. Verify #644 Fano 7-Line Intersection / degrees 3/7 & P(7, 2) Negative Control
 # ============================================================================
 def verify_644_exact():
     fano = [
@@ -282,38 +456,7 @@ def verify_644_exact():
         deg = sum(1 for line in fano if (line >> j) & 1)
         require(Fraction(deg, 7) == Fraction(3, 7), f"Fano degree at {j} != 3/7")
 
-    # Verify exact lower bound gamma(r) for r = 3, 4, 5, 6, 7:
-    # For any intersecting family F on [7] and weights w >= 0 summing to 1:
-    #   - If any S in F has |S| <= 2, say S = {i, j}, then every T in F hits {i, j},
-    #     so p_i + p_j >= 1 => max(p_i, p_j) >= 1/2 > 3/7!
-    #   - Otherwise every S in F has |S| >= 3, so sum_{j=0}^6 p_j = E[|S|] >= 3 => max_j p_j >= 3/7!
-    # Verify by exact LP that on [r] for r = 3..6 the optimal gamma(r) = 2/3, 3/5, 5/9, 1/2
-    # (so gamma/(1-gamma) = 2, 3/2, 5/4, 1)!
-    expected_gamma = {
-        3: Fraction(2, 3),
-        4: Fraction(3, 5),
-        5: Fraction(5, 9),
-        6: Fraction(1, 2),
-        7: Fraction(3, 7),
-    }
-    for r, g_exp in expected_gamma.items():
-        c_exp = g_exp / (1 - g_exp)
-        # Verify ([N] choose k) with N = ceil(k / (1 - g_exp)) - 1 satisfies 1 - k/N < g_exp!
-        for k in range(4, 25):
-            # Largest N with (N - k) / N < g_exp <=> N * (1 - g_exp) < k
-            # Exact integer: num/den = 1 - g_exp
-            one_minus_g = 1 - g_exp
-            num, den = one_minus_g.numerator, one_minus_g.denominator
-            # Largest N with N * num < k * den:
-            N = (k * den - 1) // num
-            require(Fraction(N - k, N) < g_exp, f"r={r}, k={k}: (N-k)/N >= gamma(r)")
-            require(Fraction(N + 1 - k, N + 1) >= g_exp, f"r={r}, k={k}: N not maximal")
-            tau_lb = N - k + 1
-            # Verify tau_lb >= ceil(c_exp * k)
-            c_num, c_den = c_exp.numerator, c_exp.denominator
-            ceil_ck = (c_num * k + c_den - 1) // c_den
-            require(tau_lb >= ceil_ck, f"r={r}, k={k}: tau_lb={tau_lb} < ceil(c*k)={ceil_ck}")
-
+    # gamma(r) is computed (not hard-coded) below by verify_644_gamma_and_lower_bound().
     # ADVERSARIAL NEGATIVE CONTROL 3 (#644):
     # Complete hypergraph ([7] choose 4) has k=4, tau=4, alpha = (4+4-7)/4 = 1/4 < 1/2,
     # AND FAILS P(7, 2) via the 7 complements of Fano lines!
@@ -327,7 +470,7 @@ def verify_644_exact():
             if all((e & mask_uv) != 0 for e in comp_fano):
                 has_2_trans = True
     require(not has_2_trans, "Adversarial negative control 3 failed: Fano complements unexpectedly had 2-transversal!")
-    print("[PASS] Oracle A: #644 exact gamma(r) (r=3..7), universal lower bound, and Fano negative control verified.")
+    print("[PASS] Oracle A: #644 Fano plane (pairwise-intersecting lines, all degrees 3/7) and Fano-complement negative control verified.")
 
 
 if __name__ == "__main__":
@@ -335,4 +478,5 @@ if __name__ == "__main__":
     verify_616_symmetric_all4_empty()
     verify_616_constructions_and_neg_control()
     verify_644_exact()
+    verify_644_gamma_and_lower_bound()
     print("ORACLE_A_ALL_CHECKS_PASSED")

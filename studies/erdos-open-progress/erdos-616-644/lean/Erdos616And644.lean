@@ -10,13 +10,15 @@
        - Exact m=4 knife-edge triple bound (`erdos616_m4_triple_bound`): 3 * s + 2 * y ≤ r + 2.
        - Universal Helly-order Case B (`erdos616_universal_helly_caseB`) & Case A (`erdos616_universal_helly_caseA`) for ALL m ≥ 4.
        - Complete unconditional closure of ALL 4-intersecting hypergraphs (`erdos616_four_intersecting_closure`):
-           11 * t ≤ 2 * r + 9  (strictly below EHT91's conjectured 3r/16!).
+           11 * t ≤ 2 * r + 9  ((2r + 9)/11 < 3r/16 exactly when r > 144; the EHT91-type
+           constructions with 16 * τ = 3 * r + 6 are not 4-intersecting, so this does not
+           bound them).
        - Complement-Design Star Rigidity Theorem (`erdos616_complement_star_rigidity`) for all t ≥ 2.
     3. Erdős Problem #644 (EFKT92 / FKW99 property P(7, 2)):
        - Sharpened Fano Static Killing Lemma (`erdos644_fano_static_killing`):
            t ≤ card (E₀ ∪ E₁ ∪ E₂) / 2 + 1.
        - Theorem A (`erdos644_alpha_half_closure`): if every pair has 2 * |E ∩ E'| ≥ k,
-           then t ≤ 3 * k / 4 + 1 (matches Erdős's exact conjectured constant 3/4!).
+           then t ≤ 3 * k / 4 + 1 (the constant 3/4 of the conjectured f(k,7) ~ 3k/4; a conjecture, not proved here).
 
   Complete machine-checked proofs in pure Init Lean 4 (standard foundational principles only).
 -/
