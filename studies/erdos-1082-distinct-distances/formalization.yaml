@@ -1,0 +1,389 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1082: Arithmetic Core of the Bound D(P) > 79n/234"
+  description: >-
+    For a set P of n >= 4 points in the plane with no three collinear, D(P) denotes the number
+    of distinct distances. The written proof shows D(P) > 79n/234 (about 0.337607 n) by
+    successive deletion of a point farthest from the moving centroid, and depends on no
+    unrefereed preprint: Altman's hull inequality H <= 2k + 1 and the rounding 3k >= n + 1 are
+    proved from scratch. This package formalises, in Lean 4.36.0 with the core library only,
+    the arithmetic layer of that proof: (1) the scalar chain from the cleared inequalities
+    (10)-(12) to the strict test (14) and the four row charges (15), over any ordered
+    commutative ring; (2) the six terminal tables (160 entries) for the order classes
+    d = 3k - n = 1, ..., 5 and d >= 6, evaluated in the kernel; (3) the prefix induction that
+    turns a valid table into the exclusion of its geometric premises, and the case split giving
+    79n < 234k from 3k >= n + 1 and the premises Tail.inputs n k; (4) the exact ceiling of the
+    earlier scalar argument, namely the 75 lower tests and the simultaneous witness at
+    (n, k) = (107, 36) showing that no reweighting passes 36/107, together with the 107 tests of
+    the four-point affine refinement toward 106/315; and (5) the scalar projection steps of the
+    earlier 1009/3000 argument. The point-set geometry that supplies Tail.inputs, the passage
+    from real inequalities to the integer encodings, and the special families (two concentric
+    circles, with or without the centre, and real hyperbolas) are written mathematics and are
+    not formalised.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "05D99"
+    - "68V20"
+
+sources:
+  - title: "Erdős Problem 1082: a successive-deletion proof of D(P) > 79n/234 and the ceiling of the scalar method"
+    authors:
+      - "Ahraz Arifuddin"
+    id: "https://github.com/Foundation-0/math0/pull/185"
+    type: "original-proof"
+    location: "Foundation-0/math0, studies/erdos-open-progress/erdos-1082 at commit b6c35d7aa88fbc1d9c9698db423bee254894e7cb (PEEL.md, SECOND.md, UPSTREAM.md, CEILING.md, OPTIMIZATION.md)"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Written proof whose arithmetic layer this package formalises. Tail.inputs records exactly
+      the two premises per row that the written geometric argument supplies (the prefix budget
+      cap and the single-step charge); Tail.bound is conditional on them and on 3k >= n + 1.
+      The proof has had an AI-assisted adversarial review but no human refereeing, and no
+      priority is claimed beyond a bounded literature search on 18 December 2026.
+  - title: "Erdős Problem #1082"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1082"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Statement of the problem: is D(P) >= floor(n/2) for every n points with no three collinear? Open; not resolved here."
+  - title: "A refinement of Szemerédi's distinct-distance bound for points in general position"
+    authors:
+      - "Péter Ágoston"
+      - "Krishnendu Bhowmick"
+    id: "arXiv:2611.25148v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.25148"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 1 gives D(P) >= floor(n/3) + 1, equivalently 3k >= n + 1, the previous linear
+      coefficient 1/3. The rounding used here is re-proved from scratch in the written source,
+      so this package does not depend on the preprint.
+  - title: "HAL preprint hal-05864246 (title not independently retrieved)"
+    authors:
+      - "Krishnendu Bhowmick"
+    id: "hal-05864246"
+    type: "paper"
+    location: "https://hal.science/hal-05864246"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Credited for the centroid and defect ideas used in the written proof. The document could
+      not be retrieved independently, so no statement or constant from it is quoted or compared,
+      and nothing here depends on it.
+  - title: "Some Theorems on Convex Polygons"
+    authors:
+      - "E. Altman"
+    id: "https://doi.org/10.4153/CMB-1972-060-0"
+    type: "paper"
+    location: "Canadian Mathematical Bulletin 15 (1972), 329-340"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Origin of the convex-hull inequality H <= 2k + 1, re-proved in Euclidean form in the written source."
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/math0/tree/b6c35d7aa88fbc1d9c9698db423bee254894e7cb/studies/erdos-open-progress/erdos-1082"
+    relationship: "builds-on"
+    note: >-
+      The same Lean content as standalone prelude files (Ceiling, Scalar, Tail, Projection)
+      in the open pull request Foundation-0/math0#185. This package moves the shared
+      definitions into a proof-free Challenge.lean, ports every file to the Lean 4.36.0 module
+      system, and leaves every proof unchanged apart from namespaces.
+
+status:
+  scope: >-
+    comparator.json audits all 26 declarations stated in Challenge.lean against Solution.lean
+    (Lean 4.36.0, core library only, no external dependencies, no sorry, no native_decide).
+    The 15 table theorems (Ceiling.*, Tail.pass1-6) use no axioms; the ordered-ring lemmas use
+    propext, Classical.choice and Quot.sound through grind, and Tail.exclude uses propext and
+    Quot.sound. Not formalised: the point-set geometry behind Tail.inputs, the identification of
+    the real quantities of the written proof with these integer encodings, the reading of the
+    ceiling for all orders, the special families, and the lens search.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1082.Ceiling.pass110"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.pass113"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.pass217"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.pass500"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.affine107"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.affine211"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.affine214"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.affine800"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Ceiling.dual"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.weighted"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.reduce"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.monotone"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.shift"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.test"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Scalar.charge"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass1"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass2"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass3"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass4"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass5"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.pass6"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.exclude"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Tail.bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Projection.weighted"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Projection.endpoint"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Erdos1082.Projection.reject"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        Produced the written proofs, the six tables, the exact-arithmetic oracles and the
+        original Lean files, in sessions directed by the human author. The arguments were not
+        supplied to it in finished form.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Blinded adversarial reviews of the earlier 1009/3000 proof and of the present one, with their certificates, packaging of
+        Foundation-0/math0#185, and this package: the module port, Challenge.lean and
+        Solution.lean, scripts/check.sh, the README and this metadata.
+  notes: >-
+    Ahraz Arifuddin chose the problem, directed the research and its scope, and is the sole
+    human author and maintainer. Correctness of the formalised layer rests on the Lean kernel,
+    comparator and leanchecker --fresh; the oracles in verification/ are independent
+    standard-library checks. None of the AI systems listed is relied on for correctness.
+
+fidelity:
+  divergences: >-
+    (1) Conditional statement: Tail.bound proves 79n < 234k from 3k >= n + 1 and Tail.inputs n k,
+    which states, for each order class, the existence of a block cost function meeting the
+    budget cap and the single-step charge implication. These are the premises the written
+    geometry supplies; they are not derived from point sets in Lean. (2) Integer encodings:
+    the tables record floors of 100000 times normalised removal costs; that this rounding is
+    sound is argued in the written proof and replayed in exact rationals and integers by
+    verification/rational.py and verification/integer.py, not proved in Lean. (3) Ceiling
+    scope: the Ceiling theorems certify finitely many exact tests and one simultaneous witness
+    for the scalar relaxation; they say nothing about actual point sets, and the reading for all
+    orders is written. (4) Compiler options: Challenge.lean, Solution.lean and Erdos1082/Defs.lean
+    contain no set_option; Erdos1082/Internal/Ceiling.lean and Tail.lean raise maxRecDepth and
+    maxHeartbeats for kernel evaluation of the tables.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on Lean 4.36.0 by scripts/check.sh: lake build, source hygiene, byte identity of
+    the definition blocks of Challenge.lean and Erdos1082/Defs.lean, theorem-name parity across
+    Challenge.lean, Solution.lean, comparator.json and this file, an axiom audit against
+    permitted_axioms, leanchecker --fresh on Challenge, Solution and Erdos1082, and both exact
+    oracles with 166 negative controls under python3 -I -B, -I -B -O and -I -B -W error. The
+    earlier and present written proofs each passed a blinded AI-assisted adversarial review with
+    no critical gap.
+    No independent human peer review has taken place.
+
+alignment:
+  namespace: "Erdos1082"
+  statements:
+    - source: "Ceiling, lower test at n = 110 (order class d = 1): the earlier weighting cannot certify k > 36n/107."
+      lean: "Erdos1082.Ceiling.pass110"
+      module: "Solution"
+      status: "proved"
+    - source: "Ceiling, lower test at n = 113 on the grid M = 1000 (d = 1)."
+      lean: "Erdos1082.Ceiling.pass113"
+      module: "Solution"
+      status: "proved"
+    - source: "Ceiling, lower test at n = 217 on the grid M = 1000 (d = 2)."
+      lean: "Erdos1082.Ceiling.pass217"
+      module: "Solution"
+      status: "proved"
+    - source: "Ceiling, uniform lower test from n = 500 on the grid M = 10000."
+      lean: "Erdos1082.Ceiling.pass500"
+      module: "Solution"
+      status: "proved"
+    - source: "Affine refinement (excess price 5/4), test at n = 107 toward k > 106n/315."
+      lean: "Erdos1082.Ceiling.affine107"
+      module: "Solution"
+      status: "proved"
+    - source: "Affine refinement, test at n = 211."
+      lean: "Erdos1082.Ceiling.affine211"
+      module: "Solution"
+      status: "proved"
+    - source: "Affine refinement, test at n = 214."
+      lean: "Erdos1082.Ceiling.affine214"
+      module: "Solution"
+      status: "proved"
+    - source: "Affine refinement, uniform test from n = 800."
+      lean: "Erdos1082.Ceiling.affine800"
+      module: "Solution"
+      status: "proved"
+    - source: "Simultaneous witness at (n, k) = (107, 36) satisfying all eleven threshold cutoffs, so 36/107 is the exact ceiling of the earlier scalar relaxation."
+      lean: "Erdos1082.Ceiling.dual"
+      module: "Solution"
+      status: "proved"
+    - source: "Inequalities (10)-(12) of the successive-deletion proof imply (13), denominators cleared."
+      lean: "Erdos1082.Scalar.weighted"
+      module: "Solution"
+      status: "proved"
+    - source: "Monotone replacements and completion of the square in (13)."
+      lean: "Erdos1082.Scalar.reduce"
+      module: "Solution"
+      status: "proved"
+    - source: "Replacement of l by a lower bound B in the reduced quadratic."
+      lean: "Erdos1082.Scalar.monotone"
+      module: "Solution"
+      status: "proved"
+    - source: "Comparison with the strict table test after shifting B to L and j to y."
+      lean: "Erdos1082.Scalar.shift"
+      module: "Solution"
+      status: "proved"
+    - source: "Test (14) forces l < L - (y - j)/2."
+      lean: "Erdos1082.Scalar.test"
+      module: "Solution"
+      status: "proved"
+    - source: "The four supporting lines of the integer row cost give the charges (15)."
+      lean: "Erdos1082.Scalar.charge"
+      module: "Solution"
+      status: "proved"
+    - source: "Terminal table for d = 3k - n = 1 (3 entries, n = 80)."
+      lean: "Erdos1082.Tail.pass1"
+      module: "Solution"
+      status: "proved"
+    - source: "Terminal table for d = 2 (12 entries, n = 157)."
+      lean: "Erdos1082.Tail.pass2"
+      module: "Solution"
+      status: "proved"
+    - source: "Terminal table for d = 3 (21 entries, n = 234)."
+      lean: "Erdos1082.Tail.pass3"
+      module: "Solution"
+      status: "proved"
+    - source: "Terminal table for d = 4 (23 entries, n = 314)."
+      lean: "Erdos1082.Tail.pass4"
+      module: "Solution"
+      status: "proved"
+    - source: "Terminal table for d = 5 (29 entries, n = 390)."
+      lean: "Erdos1082.Tail.pass5"
+      module: "Solution"
+      status: "proved"
+    - source: "Uniform terminal table for d >= 6 (72 entries, n = 468, grid 800)."
+      lean: "Erdos1082.Tail.pass6"
+      module: "Solution"
+      status: "proved"
+    - source: "A valid table excludes the geometric premises (budget cap and single-step charge) for its row."
+      lean: "Erdos1082.Tail.exclude"
+      module: "Solution"
+      status: "proved"
+    - source: "Tail closure: if 3k >= n + 1 and the geometric premises Tail.inputs n k hold, then 79n < 234k."
+      lean: "Erdos1082.Tail.bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Earlier argument: baseline inequalities (2), (4), (5) give (6)."
+      lean: "Erdos1082.Projection.weighted"
+      module: "Solution"
+      status: "proved"
+    - source: "Earlier argument: endpoint implication."
+      lean: "Erdos1082.Projection.endpoint"
+      module: "Solution"
+      status: "proved"
+    - source: "Earlier argument: a strict quadratic gap at L rejects every admissible radius r >= L."
+      lean: "Erdos1082.Projection.reject"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 (v4.36.0); Péter Ágoston and Krishnendu Bhowmick (arXiv:2611.25148), Krishnendu
+  Bhowmick (hal-05864246), E. Altman (1972), and the erdosproblems.com project.

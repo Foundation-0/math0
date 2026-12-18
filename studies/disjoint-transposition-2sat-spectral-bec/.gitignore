@@ -1,7 +1,0 @@
-lean/.lake/
-__pycache__/
-*.pyc
-*.pyo
-dt_2sat_bec_cert
-dt_2sat_bec_cert_asan
-*.tmp

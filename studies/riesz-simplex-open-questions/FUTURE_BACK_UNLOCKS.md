@@ -1,8 +1,0 @@
-# What would settle the remaining questions?
-
-These are research targets arising from the [proofs and witnesses](DEEP_ANALYSIS_AND_GENERALIZATIONS.md).
-
-- **[Foundation-0/point-charges](https://github.com/Foundation-0/point-charges)**. Enclose the nine recovered roots near the cubic wall and the nine planar wells at seven sites. The [three convex wells](RIESZ_BOUNDARY.md) rule out a cap of two. Can three persist down to Coulomb? The [triangle and simplex proofs](RIESZ_CLASSIFICATION.md) settle the all-exponent cusp count and all regular face rays. Which ray counts survive a perturbation of the Gram matrix?
-- **[Foundation-0/math0](https://github.com/Foundation-0/math0)**. Formalise the moment residual and three-square identity in Lean, tracking positive variance and the affine exception. Replay the two negative excesses and the square-root chord counterexample exactly. Check the trirectangular obstruction and both cubic zero lines by polynomial reduction. A mismatch after clearing positive denominators would invalidate the corresponding identity.
-- **[Foundation-0/quotient-lp-bounds](https://github.com/Foundation-0/quotient-lp-bounds)**. Determine which quotient lifts retain the weighted projection and chord inequality. Reproduce the square's strict fiber deficit first. A pair of minima with deficit at or below the horizontal curvature sum plus chord term would falsify the extension.
-- **[Foundation-0/incentre-lattices](https://github.com/Foundation-0/incentre-lattices)**. Classify the coincidence locus of the isotropic centre and incenter on the rank-one metric family. The unit trirectangular example separates them. A nonregular coincidence would rule out a regular-only classification.

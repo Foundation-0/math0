@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1082.Ceiling.pass110",
+    "Erdos1082.Ceiling.pass113",
+    "Erdos1082.Ceiling.pass217",
+    "Erdos1082.Ceiling.pass500",
+    "Erdos1082.Ceiling.affine107",
+    "Erdos1082.Ceiling.affine211",
+    "Erdos1082.Ceiling.affine214",
+    "Erdos1082.Ceiling.affine800",
+    "Erdos1082.Ceiling.dual",
+    "Erdos1082.Scalar.weighted",
+    "Erdos1082.Scalar.reduce",
+    "Erdos1082.Scalar.monotone",
+    "Erdos1082.Scalar.shift",
+    "Erdos1082.Scalar.test",
+    "Erdos1082.Scalar.charge",
+    "Erdos1082.Tail.pass1",
+    "Erdos1082.Tail.pass2",
+    "Erdos1082.Tail.pass3",
+    "Erdos1082.Tail.pass4",
+    "Erdos1082.Tail.pass5",
+    "Erdos1082.Tail.pass6",
+    "Erdos1082.Tail.exclude",
+    "Erdos1082.Tail.bound",
+    "Erdos1082.Projection.weighted",
+    "Erdos1082.Projection.endpoint",
+    "Erdos1082.Projection.reject"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

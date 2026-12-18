@@ -1,6 +1,0 @@
-name = "EchelonDelsarteSchur"
-version = "0.1.0"
-defaultTargets = ["EchelonDelsarteSchur"]
-
-[[lean_lib]]
-name = "EchelonDelsarteSchur"

@@ -1,0 +1,15 @@
+name = "erdos_1082"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "Erdos1082"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Erdos1082"

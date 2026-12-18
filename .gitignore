@@ -1,17 +1,9 @@
 # Lean / Lake
-lean/.lake/
-packages/*/.lake/
-# LaTeX build products
-*.aux
-*.log
-*.out
-*.toc
-*.fdb_latexmk
-*.fls
-*.synctex.gz
-*.bbl
-*.blg
+.lake/
+*.olean
+*.ilean
+
 # Python
 __pycache__/
-site/data.json
-site/repo.json
+*.pyc
+*.pyo

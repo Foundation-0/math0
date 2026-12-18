@@ -1,7 +1,0 @@
-name = "ErhTensor"
-version = "0.1.0"
-defaultTargets = ["ErhTensor"]
-
-[[lean_lib]]
-name = "ErhTensor"
-moreLeanArgs = ["-DwarningAsError=true"]

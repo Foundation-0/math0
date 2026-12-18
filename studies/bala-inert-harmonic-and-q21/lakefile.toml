@@ -1,6 +1,0 @@
-name = "BalaInert"
-version = "0.1.0"
-defaultTargets = ["BalaInert"]
-
-[[lean_lib]]
-name = "BalaInert"

@@ -1,6 +1,0 @@
-/build/
-__pycache__/
-*.py[cod]
-*.o
-/catalogue.txt
-/matroid_cert

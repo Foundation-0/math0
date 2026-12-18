@@ -1,6 +1,0 @@
-name = "qldpc_w6_cert"
-version = "0.1.0"
-defaultTargets = ["QldpcW6Cert"]
-
-[[lean_lib]]
-name = "QldpcW6Cert"
