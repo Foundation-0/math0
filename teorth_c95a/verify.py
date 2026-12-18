@@ -50,11 +50,16 @@ def impossible(name, rows):
 
 def descent(H, M, short, long):
     # Variables a, W. The signed edge is z = a + j W.
+    # In the retained case, the advance bounds in (D3) are established
+    # independently of the threshold L. Test the proposed threshold
+    # against these bounds, including the exceptional negative advance.
+    retained_margin = F(41, 10)
     for mode, j, sign, large in product(range(4), range(-3, 4), (-1, 1), (False, True)):
         if j == sign * int(large) - int(sign < 0):
             continue
         delta = (0, -short, long, long)[mode]
-        lo, margin = ((0, 0), (-short, -short), (long, long), (-long, 0))[mode]
+        lo, margin = ((0, 0), (-short, -short), (retained_margin, retained_margin),
+                      (-retained_margin, 0))[mode]
         rows = [((0, -1), -H-(9 if mode == 1 else 0), mode == 1),
                 ((-1, 0), -lo, mode != 3),
                 ((1, -1), -margin, True),
@@ -143,11 +148,18 @@ def replay(data):
     check("anchors", left >= 2490 and right <= 2610)
     check("anchors", 2*rad + 1 <= 4594 and F(4594, 100)+2*T+12 < H+T)
     check("anchors", F(4601, 100)+F(419, 10)+12 < H)
-    for x in range(200, 4900):
-        # Clamp the lesser coordinate. The farthest permitted partner
-        # is the right endpoint or 2290 hundredths away.
-        c = min(max(left, x), right)
-        check("anchors", max(abs(c-x), abs(c-min(4899, x+2290))) < rad)
+    # The fixed endpoints include the anchors used in the chains in part 2.
+    # For real coordinates 2 <= x <= y <= a+1 with y-x <= 22.90,
+    # clamp x to the anchor interval and round to the nearest anchor.
+    # If x is to the left, the diameter is at most max(y-x, left_edge-2). If x is
+    # inside, rounding adds at most half a step to y-x. If x is to the
+    # right, the diameter is at most (a+1)-right_edge. These bounds
+    # cover every point of the closed interval, including ties.
+    left_edge, right_edge, radius = (F(x, 100) for x in (left, right, rad))
+    maximum_gap, step = F(229, 10), F(1, 100)
+    check("anchors", 0 <= left_edge-2 <= radius)
+    check("anchors", maximum_gap+step/2 <= radius)
+    check("anchors", 0 <= a+1-right_edge <= radius)
     for k in (0, T):
         W, A, b = H+k, F(k, 2)+3, F(k, 2)+8
         check("anchors", 40+2*k+16 < W and F(rad, 100)+A < W/2)
@@ -222,7 +234,6 @@ def replay(data):
     check("trials", H-price < 17+price and 17+2 < price)
     check("terminal", Q-20 > gamma and Q+2 < 2*gamma and Q-18 > 31)
     check("terminal", T+junction < 62 and H+T < N-Q)
-    check("parameters", (short, long, junction) == (F("2.1"), F("4.1"), F("19.8")))
     descent(H, M, short, long)
     antipodes(Q)
     return bound, gain
@@ -242,26 +253,28 @@ def mutants(data):
     ]:
         altered = deepcopy(data)
         altered[key] = value
-        yield altered
+        yield key, value, altered
 
 
 def main():
     data = json.loads(Path(__file__).with_name("certificate.json").read_text(encoding="utf-8"))
     bound, gain = replay(data)
     original = dict(counts)
-    killed = 0
-    for mutant in mutants(data):
+    rejected = []
+    for key, value, mutant in mutants(data):
         try:
             replay(mutant)
-        except ArithmeticError:
-            killed += 1
+        except ArithmeticError as error:
+            rejected.append((key, value, str(error)))
         else:
-            raise ArithmeticError("undetected mutation")
-    if killed != 22:
+            raise ArithmeticError(f"undetected mutation: {key}={value}")
+    if len(rejected) != 22:
         raise ArithmeticError("missing controls")
     print("C95 <=", bound, "gain", gain)
     print(" ".join(f"{k}={v}" for k, v in sorted(original.items())))
-    print("checks", sum(original.values()), "rejected mutations", killed)
+    print("checks", sum(original.values()), "rejected mutations", len(rejected))
+    for key, value, reason in rejected:
+        print(f"rejected {key}={value}: {reason}")
 
 
 if __name__ == "__main__":

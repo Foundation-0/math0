@@ -9,7 +9,7 @@ $$
  \le\frac{24895}{19996}=\frac{249}{200}-\frac1{999800}.
 $$
 
-This is the sequence constant in [the Schrijver–Seymour–Winkler problem](https://github.com/teorth/optimizationproblems/blob/965c866653906f1a4bf5373ff30e21528bca0b3c/constants/95a.md). At cut zero the discrepancy is the negative of the total. The two end cuts therefore agree in modulus.
+The hypotheses are those of the sequence constant in [the Schrijver–Seymour–Winkler problem](https://github.com/teorth/optimizationproblems/blob/965c866653906f1a4bf5373ff30e21528bca0b3c/constants/95a.md). Each pair consists of arbitrary nonnegative reals with its sum at most one. The normalization is by the maximum pair sum, as in [Xu's sequence theorem](https://github.com/kryptonite309/ring-loading-249-200/blob/1afd7f6fb730e2bd20ca6e2954052c04d800def7/paper/introduction.tex), where $d_{\max}=\max_i(u_i+v_i)$ multiplies the coefficient. In the catalogue convention $d_{\max}\le1$. At cut zero the discrepancy is the negative of the total. The two end cuts therefore agree in modulus.
 
 The small change in the number comes from separating two choices of scale. In [Jiarui Xu’s proof of 249/200](https://github.com/kryptonite309/ring-loading-249-200/tree/1afd7f6fb730e2bd20ca6e2954052c04d800def7/paper), a quarter of the strip has width 50, and the grid travels from 2 to 48 in 23 ordinary steps. Keep the 23 steps and the radius 42 at which rows are marked. Take the quarter width down to $Q=4999/100$. An odd cycle can distribute the difference evenly among its steps. The grid used for the final comparison puts the entire difference in the middle step.
 
@@ -35,13 +35,14 @@ All terminating decimals are exact. The labels used in the proof are auxiliary. 
 Run the following commands in this directory with Python 3.10 or later.
 
 ~~~sh
+export PYTHONDONTWRITEBYTECODE=1
 python3 -I -B verify.py
 python3 -I -O -B verify.py
 python3 -I -B -W error verify.py
 sha256sum -c SHA256SUMS
 ~~~
 
-[The checker](verify.py) reads [the parameters](certificate.json), reconstructs both grids and checks 6,354 arithmetic conditions. These include 99 infeasibility checks for the descent classification and all 36 systems for the antipodal count, by rational Fourier–Motzkin elimination. Each elimination combines inequalities with nonnegative multipliers. A strict summand remains strict under positive scaling. The final contradiction is a constant inequality. The checker also rejects 22 mutations of the parameters and the claimed result.
+[The checker](verify.py) reads [the parameters](certificate.json), reconstructs the cycles and winding grid and records 1,656 checks, including one schema check. These include 12 anchor conditions, with three exact interval bounds covering all real pairs of coordinates at distance at most 22.90. The largest bound on the diameter after clamping and rounding is 22.905. The count also includes 99 infeasibility checks for the descent classification and all 36 systems for the antipodal count, by rational Fourier–Motzkin elimination. Each elimination combines inequalities with nonnegative multipliers. A strict summand remains strict under positive scaling. The final contradiction is a constant inequality. The checker also rejects 22 mutations of the parameters and the claimed result. The retained-descent test uses the advance margins proved in part 4 independently of the proposed long-edge threshold. For example, with threshold $W+5$, the advance $a=4.5$ and signed edge $z-p=W+4.5$ satisfy the ordinary advance bounds at $W=H+T$ but invalidate (D3). The negation of (D3) under those bounds is feasible, so the checker rejects the mutation during elimination.
 
 A separate [linear real arithmetic file](margins.smt2) tests 45 negated implications, including the paired prices, trial intervals and the change of representative. Running `z3 margins.smt2` should give 45 lines of `unsat`. The numerals in this file denote exact rationals.
 

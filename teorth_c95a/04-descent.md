@@ -39,7 +39,7 @@ $$
  \end{cases}
 $$
 
-Use the retained descent case for $\sigma=1$, $v_0<0$ and also for $\sigma=-1$, $v_0=-W-\epsilon$ with $0<\epsilon\le0.02$ in the additional case at $\tau>41.9$. Both have $\beta=0$. Here $L\ge L_0\ge\max(H,d)$ and $L_0+d\ge N-2.1$. At either exterior mark put $L=L_0=W=H$. For an edge with successive heights $p,z$ use the tracked outputs at the entrance and the tracked inputs at the exit. A long edge has $|z-p|>L$. Let $J$ count long increases minus long decreases. We will show
+Use the retained descent case for $\sigma=1$, $v_0<0$ and also for $\sigma=-1$, $v_0=-W-\epsilon$ with $0<\epsilon\le0.01$ in the additional case at $k>41.9$ (so $\tau>0$). Both have $\beta=0$. Here $L\ge L_0\ge\max(H,d)$ and $L_0+d\ge N-2.1$. At either exterior mark put $L=L_0=W=H$. For an edge with successive heights $p,z$ use the tracked outputs at the entrance and the tracked inputs at the exit. A long edge has $|z-p|>L$. Let $J$ count long increases minus long decreases. We will show
 
 $$
  D_0=(47-\sigma)/2+J. \tag{D2}
