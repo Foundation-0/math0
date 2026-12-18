@@ -10,7 +10,7 @@ from pathlib import Path
 PIN = "5d5b71771a6b115f152cc7798a1fefd3faf9951d9c733213e4e5c11049bfe707"
 
 
-def parameters(data):
+def parameters(data, low=1000):
     sieve = bytearray(10**7 + 1)
     for p in range(2, isqrt(10**7) + 1):
         if not sieve[p]:
@@ -26,7 +26,7 @@ def parameters(data):
             if p > data["mid_breaks"][band]:
                 band += 1
             d, b = data["mid_deltas_num"][band], data["mid_deltas_den"]
-        if p > 1000:
+        if p > low:
             yield p, d, b
 
 

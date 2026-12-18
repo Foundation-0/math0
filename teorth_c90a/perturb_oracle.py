@@ -121,7 +121,7 @@ def evaluate(path):
         result[n] = value
         print(n, "ceil(cost * 10^30)", -(-value * 10**30 // 1), flush=True)
     total = sum(result.values())
-    require(total < Fraction(336, 1000000), "cost exceeds target")
+    require(total < Fraction("0.000335173962"), "cost exceeds target")
     print("ceil(sum * 10^30)", -(-total * 10**30 // 1))
     return total
 

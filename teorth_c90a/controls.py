@@ -47,9 +47,15 @@ def run():
     reject('above fibre cap', smooth['tables'], {**c, 'deltas_num': [990000]}, 13100)
     reject('missing primes', smooth['tables'], {**c, 'deltas_num': [65000]}, 13100)
     reject('negative tilted mass', tilt['factor'], {1009: (1008, 1009)})
+    rows = perturb['schedule'](c)
+    reject('tilt block size', tilt['factor'], {p: v for p, v in rows.items() if p != 1009})
     reject('unconditioned factor', perturb['savings'], {53: (1, 10)}, 53, 59, F(1, 10), [2, 3])
     u, t = check['parent'](root / 'mpfr.txt')
-    good = [u, t, F('0.219')-F(1, 10**6), F('0.000088465441'), F('0.000335174')]
+    law = smooth['prices'](13100, c['P0'])[2]
+    check['tail_credit'](c, rows, law, t)
+    reject('lowered printed majorant', check['tail_credit'], c, rows, law, t*(1-F(1, 10**9)))
+    reject('raised first distortion', check['tail_credit'], c, rows | {37: (rows[37][0]+1, rows[37][1])}, law, t)
+    good = [u, t, F('0.218636'), F('0.000088465441'), F('0.000335173961')]
     check['finish'](*good)
     for index, value in enumerate([F(1), F(0), F(1), F(0), F(1, 1000)]):
         changed = good.copy()

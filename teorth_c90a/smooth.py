@@ -55,6 +55,7 @@ def prices(k, base):
     density = prod(F(q-1, q) for q in base)
     mass = F()
     scaled = []
+    law = []
     for t in range(size):
         b = size - 1 - t
         v = Q[b]
@@ -64,10 +65,11 @@ def prices(k, base):
                 break
             prefix *= F(q-1, q)
             v -= (Q[b ^ (1 << i)] - Q[b]) / (prefix * q)
-        mass += v * w_support(t, base) * density
+        law.append(v * w_support(t, base) * density)
+        mass += law[-1]
         scaled.append(int(v * density * S))
     check(min(scaled) > 0 and mass == Q[-1], "invalid effective measure")
-    return scaled, Q[-1]
+    return scaled, Q[-1], law
 
 
 def w_support(t, base):
@@ -96,7 +98,7 @@ def tables(c, k):
 def compute(k, file):
     c = parameters(file, k)
     base = c['P0']
-    price, q = prices(k, base)
+    price, q, _ = prices(k, base)
     tab = tables(c, k)
     end = len(tab) - 1
     cap = len(tab[0]) - 1

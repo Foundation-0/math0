@@ -145,7 +145,7 @@ def evaluate(path, cutoff):
             (p * first + second) * scale, (scale - deltas[p]) * p * p * denom
         )
     require(count == 3745563 and len(targets) == 130, "enumeration")
-    require(gain > Fraction(88, 10**6), "insufficient gain")
+    require(gain > Fraction("0.000088465440"), "insufficient gain")
     print("K", cutoff, "smooth integers", count, "stages", len(targets))
     print("floor(gain * 10^30)", gain * 10**30 // 1)
     return gain, q

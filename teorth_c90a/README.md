@@ -21,6 +21,7 @@ python3 -I -B controls.py
 | Extra divisor term | Integer floors per smooth integer | Exact common denominators by threshold |
 | Tail multiplier | Upper bound from elementary symmetric sums | Lower bounds on 32 atoms, charging missing mass in full |
 | Seventeen stage costs | Sparse distribution at scale $10^{35}$ | Dense convolution at scale $2^{128}$ |
+| Printed $L_{\rm tail}^+$ against the cubic majorant | Exact Shearer moment, product rounded up at scale $2^{512}$ | Exact Shearer moment, product rounded up at scale $2^{600}$ |
 | Strict margin | $>0.00000385546$ | $>0.00000418054$ |
 
 The two verifiers share no implementation code. The supporting certificate `cert_90a_ub.json` and logs `mpfr.txt` and `arb.txt` come from [Sonny's pinned repository](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1) under [MIT](LICENSE-Sonny). The MPFR log has LF line endings here. Both scripts check their input hashes and recompute the extension from the individual endpoints. The full computation behind those endpoints is separate. To repeat it with GMP, MPFR and FLINT installed, run the following in a fresh directory.
@@ -40,7 +41,7 @@ The two [cover checks](lower/LOWER.md) agree on a 369,537-bit LCM and zero uncov
 
 Only $22+48\mathbb Z$ covers 1894. If the other classes stay fixed, [a repair requires at least one modulus of 249001 or more](lower/OBSTRUCTION.md). A [second restriction](lower/LOWER.md) allows unbounded exponents on a smaller set of primes. Neither gives a global obstruction to minimum modulus 49.
 
-To repeat all checks, including 21 upper and 20 lower negative controls, use an empty directory for the four source files. Run these commands from the directory containing `replay.py`.
+To repeat all checks, including 24 upper and 20 lower negative controls, use an empty directory for the four source files. Run these commands from the directory containing `replay.py`.
 
 ```sh
 data=$(mktemp -d)

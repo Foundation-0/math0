@@ -36,6 +36,32 @@ def tail(c):
     require(1/(4*d*(1-d)*225*n*(1-exponent)) < F(1, 50000000), "tail budget")
 
 
+def majorant(c, rows, law, base):
+    """Upper bound for 4cM/(27 delta^2 225 (30-7.001c) N^2), M the cubic moment."""
+    m = F()
+    for t, w in enumerate(law):
+        for i, q in enumerate(base):
+            if t >> i & 1:
+                w *= F(8*q**3 - 5*q*q + 4*q - 1, (q-1)**3)
+        m += w
+    scale = 2**512
+    x = -(-m.numerator*scale // m.denominator)
+    for p, (a, b) in rows.items():
+        cube = (b-a)*(p-1)**3
+        x = -(-x*(cube + b*(7*p*p - 2*p + 1)) // cube)
+    d = F(c['delta_tail_num'], c['delta_tail_den'])
+    k = 1/(1-d)
+    require(len(rows) + len(base) == c['pi_P1'], "moment primes")
+    return 4*k*F(x, scale)/(27*d*d*225*(30 - F(7001, 1000)*k)*c['pi_P1']**2)
+
+
+def tail_credit(c, rows, law, old_tail):
+    """Section 3 rescales the printed L_tail_hi, so it must dominate the cubic majorant."""
+    cubic = majorant(c, rows, law, c['P0'])
+    require(cubic <= old_tail, "printed majorant below cubic bound")
+    return cubic
+
+
 def parent(file):
     raw = file.read_bytes()
     require(sha256(raw).hexdigest() == MPFR, "wrong parent MPFR endpoints")
@@ -48,11 +74,17 @@ def parent(file):
 
 
 def finish(u, old_tail, factor, gain, charge):
-    require(0 < factor < F(219, 1000), "cubic factor")
+    """Enforce each rounded value in PROOF.md, Section 6, then the exact total."""
+    stated = (F('0.999885171263') - F('0.781')*F('0.000173715890')
+              - F('0.000088465440') + F('0.000335173962'))
+    require(stated == F('0.99999620767491'), "stated sum")
+    require(u < F('0.999885171263'), "parent sum")
+    require(old_tail > F('0.000173715890'), "printed majorant")
+    require(0 < factor < F('0.218637'), "cubic factor")
     require(gain > F('0.000088465440'), "smooth credit")
-    require(0 < charge < F('0.0003355'), "excess charge")
+    require(0 < charge < F('0.000335173962'), "excess charge")
     total = u - old_tail*(1-factor) - gain + charge
-    require(total < F('0.999997'), "insufficient margin")
+    require(total < stated, "insufficient margin")
     return total
 
 
@@ -63,6 +95,9 @@ def run():
     tail(c)
     u, old_tail = parent(ROOT / 'mpfr.txt')
     rows = stage['schedule'](c)
+    law = sm['prices'](13100, c['P0'])[2]
+    cubic = tail_credit(c, rows, law, old_tail)
+    print('L_tail_hi minus cubic majorant floor_2^256', (old_tail-cubic)*2**256//1)
     factor = run_path(str(ROOT / 'tilt.py'))['factor'](rows)
     gain = sm['compute'](13100, PARENT)
     charge = stage['charges'](c, rows)
