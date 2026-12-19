@@ -14,7 +14,7 @@ import MultiContrastSchur
 #print axioms Ports.count
 #print axioms Ports.rows
 #print axioms Ports.lower
-#print axioms Ports.vertex_count_exact
+#print axioms Ports.vertex_count_arith
 #print axioms Ports.mem_distinct
 #print axioms Ports.distinct_nodup
 #print axioms Ports.expandFrom_length
@@ -39,4 +39,4 @@ import MultiContrastSchur
 #print axioms Ports.sumPoles_mul
 #print axioms Ports.cap_necessity
 #print axioms Ports.prescribed_pole_necessity
-#print axioms Ports.prescribed_pole_threshold_iff
+#print axioms Ports.prescribed_pole_threshold_arith_iff

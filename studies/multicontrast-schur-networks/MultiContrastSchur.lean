@@ -341,6 +341,11 @@ theorem upper (s : R) (ps : List R) (g : ∀ p ∈ ps, Grid s p)
       unfold M
       grind
 
+/-- Algebraic identity behind one "Schur-complement cell": a rational term
+`(x-a)(x-b) w u v/(x-p)` equals an affine term minus `(c u)(c v)/(c (x-p))` with `c = -w(p-a)(p-b)`,
+and the denominator `c (x-p)` is nonzero. Pure field arithmetic over `Rat`; no graph, vertex or
+Kirchhoff matrix is defined in this file, the "interior vertex" reading is only an interpretation
+(oracle-checked in `verify_multicontrast_schur.py`). -/
 theorem cell (a b p x w u v : Q) (ha : p ≠ a) (hb : p ≠ b) (h : x ≠ p) (hw : w ≠ 0) :
     -(w*(p-a)*(p-b))*(x-p) ≠ 0 ∧
     (x-a)*(x-b)*(w*u*v/(x-p)) =
@@ -425,6 +430,11 @@ theorem rows (s : R) (d : Nat) (h : s.Nodup) :
       rw [len,Nat.add_mul]
       omega
 
+/-- Abstract rank bound. For arbitrary linear maps `A, B` on coordinate vectors, lifts `v i` supported
+on the first `d + r` coordinates, pinned to the standard basis on the first `d` coordinates and
+satisfying `A (v i) = (b - t) B (v i)` (`i = (t, j)`), plus the regularity hypothesis `reg`, one
+has `s.length * d ≤ d + r`. Nothing here refers to a graph or Kirchhoff pencil; the connection
+`r = number of interior vertices` is an interpretation made in the README. -/
 theorem lower (d r : Nat) (s : R) (nd : s.Nodup) (b : Q) (hb : b ∉ s)
     (v : Idx → V) (A B : V → V)
     (reg : ∀ f, Lin f → ∃ g, Lin g ∧ Lin (fun u => g (B u)) ∧
@@ -490,9 +500,14 @@ theorem lower (d r : Nat) (s : R) (nd : s.Nodup) (b : Q) (hb : b ∉ s)
   obtain ⟨f,hf,h1,h0⟩ := sep (gridRows s d)
   exact ⟨f,hf,h1,fun k hk ne => h0 k hk (.inr ⟨hk,ne⟩)⟩
 
-/-! ### Exact Vertex Count and Prescribed-Pole Classification -/
+/-! ### Arithmetic equivalences used in the vertex-count / pole-threshold statements
 
-theorem vertex_count_exact (k m r : Nat) (hk : 2 ≤ k) (hm : 2 ≤ m) :
+The two theorems below are *purely arithmetic* equivalences about natural numbers. They do not
+mention graphs, vertices or networks; the graph-level statements are only oracle-checked. -/
+
+/-- Arithmetic only: `(m-1)(k-1) ≤ (k-1) + r ↔ k + (k-1)(m-2) ≤ k + r`. Not a graph-level vertex
+count theorem. -/
+theorem vertex_count_arith (k m r : Nat) (hk : 2 ≤ k) (hm : 2 ≤ m) :
     (m - 1) * (k - 1) ≤ (k - 1) + r ↔ k + (k - 1) * (m - 2) ≤ k + r := by
   have _ : 1 ≤ k := by omega
   have hmul : (m - 1) * (k - 1) = (k - 1) + (k - 1) * (m - 2) := by
@@ -1412,10 +1427,10 @@ theorem prescribed_pole_necessity (d : Nat) (s poles : R) (nd : s.Nodup) (b : Q)
     (fun t ht i j hi hj => by rw [hsumEq t i j hi hj]; exact hZero t ht i j hi hj)
     (fun i j hi hj => by rw [hsumEq b i j hi hj]; exact hId i j hi hj)
 
-/-- Prescribed-pole iff threshold corollary: for `m = q + 2` contrasts (`a`, `b`, and
-    `q` interior contrasts `s`), diagonal pole multiplicity universality holds iff
-    `∑_p min(c(p), d) ≥ d * q`. -/
-theorem prescribed_pole_threshold_iff (d q : Nat) (poles : R) :
+/-- Arithmetic only: `d * q ≤ cap d poles ↔ (q + 1) * d ≤ d + cap d poles`. This reformulates the
+threshold between the sufficiency theorem `cap_sufficiency` and the necessity theorem
+`prescribed_pole_necessity`; it is not itself a universality statement about networks. -/
+theorem prescribed_pole_threshold_arith_iff (d q : Nat) (poles : R) :
     d * q ≤ cap d poles ↔ (q + 1) * d ≤ d + cap d poles := by
   have : (q + 1) * d = d + d * q := by
     rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm, Nat.add_comm]
