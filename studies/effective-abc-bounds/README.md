@@ -12,6 +12,31 @@ theorem `Theorems.abc_explicit`. **They inherit the validity of that upstream
 `abc` theorem and do not provide an independent proof of `abc`.** Every
 conclusion below is conditional on `abc` exactly as formalised there.
 
+## Reproduce the Lean build
+
+Install [Elan](https://github.com/leanprover/elan) and run from the repository root:
+
+```sh
+cd studies/effective-abc-bounds
+lake exe cache get Mathlib  # optional Mathlib build cache
+lake build EffectiveAbcBounds
+for module in WieferichCount HallPillai BrocardBound; do
+  lake env leanchecker "$module" || exit 1
+done
+```
+
+The checked-in Lake manifest pins Lean dependencies, including Mathlib at
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the `Arithmetic`
+package at the upstream commit above. There is no local-checkout dependency.
+The first build compiles the upstream `Theorems.Abc` dependency and can take
+substantially longer than the three local modules. The replay commands cover
+the named local modules, not a fresh replay of their full import closure.
+
+`WieferichCount.lean` uses `Real.log_natCast_le_log_natCast` from abc-lean's
+`Lib.Growth.Logarithm`, through `Theorems.Abc`'s transitive imports. This identifier is not provided by plain
+Mathlib at the pinned revision; do not substitute a Mathlib-only build or a
+stub of the upstream theorem for the commands above.
+
 ## What is genuinely upgraded relative to `lsernau/abc-lean`
 
 The upstream repository already contains qualitative results
