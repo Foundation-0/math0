@@ -13,14 +13,16 @@ their hypotheses explicit. They leave the underlying $abc$ inequalities open.
 **Novelty label: N0.** The ordering of the three towers is new bookkeeping
 on public statements. No proof of any $abc$ inequality is claimed or supplied.
 
-**Dependency on #97.** The links labelled "Alpöge" point into the
+**Source statements (#97).** The links labelled "Alpöge" point into the
 `statements_only/` directory at commit `2e8a9f6a9c2e280b448530402d148d9451bfcdba`,
-the head of #97. They resolve only if #97 merges first with that commit in its
-history. The statements are not vendored here: all 41 files are in the archive
-`https://alpo.ge/statements_only.tar.gz`, SHA-256
-`8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`.
-If #97 does not land with that commit, use the archive and its hash.
-Redistribution permission for those files is not confirmed.
+the head of #97. That commit and `statements_only/` are in this branch's
+history (the branch merges #97), so the links resolve once this branch is on
+main, whichever of the two PRs merges first. The 41 files are byte-identical to
+the archive `https://alpo.ge/statements_only.tar.gz`, SHA-256
+`8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. They are
+the author's public release, redistributed unchanged by decision of the
+repository owner (2026-12-19). The Apache-2.0 licence of this repository does
+not apply to them; see `statements_only/README.md`.
 
 ## What changes when the increment is fixed?
 
