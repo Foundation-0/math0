@@ -284,7 +284,7 @@ theorem ternary_chart_bridge {L : Type} [Field L] [NumberField L] (Y : Filtratio
 
 end CurvatureRigidity
 /- Clock linear algebra and Gibbs increments adapted from the companion
-   STRIKES_LPI152/BrownianGramDirichlet.lean, included for standalone checking. -/
+   BrownianGramDirichlet.lean, duplicated here so this file can be checked standalone. The same 20 theorems are counted once in the README total of distinct theorems. -/
 open Matrix
 open scoped BigOperators
 
