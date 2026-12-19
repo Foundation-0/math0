@@ -1,0 +1,88 @@
+== symmetry_sieve.py ==
+p ground_cycles fixed_points colour_cycles fixed_colours status
+3 10 2 5 2 not excluded
+5 6 2 3 2 not excluded
+7 4 4 2 3 not excluded
+11 2 10 1 6 excluded: odd middle-layer slice
+13 2 6 1 4 excluded: odd middle-layer slice
+17 1 15 1 0 not excluded
+19 1 13 0 17 excluded: colour kernel
+23 1 9 0 17 excluded: colour kernel
+29 1 3 0 17 excluded: colour kernel
+31 1 1 0 17 excluded: colour kernel
+orbit lower bounds without / with complement: 28622876 14311438
+== check_local.py ==
+outer_vertices, star_size_histogram: (4114, [(2, 14280), (3, 10200), (17, 392)])
+outer_certificate_negative_controls: 30 / 30
+a3_2_2.txt verified blocks, rainbow stars: 969 171
+derived2.txt verified blocks, rainbow stars: 153 18
+joined_vertices, star_size_histogram: (5474, [(1, 8840), (2, 14144), (3, 8840), (4, 3740), (17, 528)])
+== check_syndromes.py ==
+k 2 blocks 2 even differences 8 zero mismatch 4
+k 4 blocks 14 even differences 128 zero mismatch 16
+k 6 blocks 132 even differences 2048 zero mismatch 134
+controls rejected 14 of 14
+k 16 forced distinct up to 3 group order at least 4960
+k 18 forced distinct up to 3 group order at least 7140
+k 22 forced distinct up to 3 group order at least 13244
+k 28 forced distinct up to 3 group order at least 27720
+k 30 forced distinct up to 3 group order at least 34220
+k 36 forced distinct up to 4 group order at least 1028790
+k 40 forced distinct up to 4 group order at least 1581580
+k 126 forced distinct up to 5 group order at least 8137369800
+k 256 forced distinct up to 5 group order at least 287515515392
+== check_profiles.py ==
+S(3,4,8) observed profile counts and marks pass
+k 2 profiles 12 negative patterns 0
+k 4 profiles 57 negative patterns 0
+k 6 profiles 176 negative patterns 0
+k 10 profiles 876 negative patterns 0
+k 12 profiles 1617 negative patterns 0
+k 16 profiles 4401 negative patterns 0
+k 18 profiles 6700 negative patterns 0
+k 22 profiles 13872 negative patterns 0
+k 28 profiles 33825 negative patterns 0
+k 30 profiles 43776 negative patterns 0
+control composite k 8 non-integral patterns 460
+control composite k 14 non-integral patterns 7896
+control composite k 20 non-integral patterns 14614
+control composite k 24 non-integral patterns 37557
+control composite k 26 non-integral patterns 41530
+control k 16 with D+1 non-integral patterns 22005
+controls rejected 6 of 6
+== cyclic_restriction.py ==
+endpoints 2 0 paths 66 cumulative viable transitions 8
+endpoints 0 1 paths 34 cumulative viable transitions 8
+endpoints 1 0 paths 34 cumulative viable transitions 8
+starters 3857
+ratio 2 no cover 64 has cover 0
+ratio 3 no cover 64 has cover 0
+ratio 4 no cover 64 has cover 0
+ratio 5 no cover 64 has cover 0
+ratio 6 no cover 64 has cover 0
+ratio 7 no cover 64 has cover 0
+ratio 8 no cover 64 has cover 0
+one direction seed reproduced
+== verify_stars.py ==
+orbits 11 sets 43384 stars 300952 full 3197
+star histogram [(1, 116025), (2, 66045), (3, 101405), (6, 12495), (7, 1785), (17, 3197)]
+negative controls 30 of 30
+== verify_tops.py ==
+blocks 43384 tops 300952 complete 3197
+top histogram [(1, 116025), (2, 66045), (3, 101405), (6, 12495), (7, 1785), (17, 3197)]
+mutations rejected 30 of 30
+SOURCE_AUDIT=PASS 8 Python sources
+MODE_PARITY=3/3
+PYCACHE=0
+'Erdos835.middle_layer' does not depend on any axioms
+'Erdos835.lambda_integral_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos835.exchange_count' does not depend on any axioms
+'Erdos835.domain_sizes' does not depend on any axioms
+'Erdos835.orbit_bounds' does not depend on any axioms
+'Erdos835.involution_counts' depends on axioms: [propext]
+'Erdos835.sieve_table' does not depend on any axioms
+'Erdos835.additive_k16' depends on axioms: [propext]
+'Erdos835.binary_k8' depends on axioms: [propext]
+'Erdos835.window_k16' does not depend on any axioms
+'Erdos835.three_equal_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN=PASS

@@ -1,0 +1,14 @@
+sha256 168907637906c86dd7fa44cf1947a50f8f8890f2b10f1748dbebc2a67811ca36 checks/a.py
+sha256 49247dcedead35d3138e8f186d78d5efb0788fabad4fbfb25fc50d79053b6b66 checks/b.py
+sha256 ad64d2d5494f5e3364ad6185519fe75eaefe2e09bc3142c1319a35cde1bff326 audit.py
+sha256 6f93b0fe819620d97c8f90519cea89a8618396afc60c59463519f935e1f46c41 lean/Audit.lean
+sha256 93c45c83f61d0590d4b0f697d3205d6f705e63199ba559981d81168f8b6211e2 lean/Erdos850.lean
+Lean build, axioms and fresh check RC=0
+CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+sha256 3a9746f749a5316320bb0e378c3e7bdce15063a17f00e78a04ab32ea561268f4 proof1.txt
+a range 1 500000 small_support direct_square branched 120522 341159 38319 rejected 37 3/3
+b range 1 500000 small_support direct_square branched 120522 341159 38319 rejected 32 3/3
+sha256 82e0334d07fee4a906a856af6a45449ce27b8a5c1727776a2563a4e6c371a0cb proof2.txt
+a range 500001 1000000 small_support direct_square branched 107410 352918 39672 rejected 37 3/3
+b range 500001 1000000 small_support direct_square branched 107410 352918 39672 rejected 32 3/3
+All arithmetic logs agree on all categories in all modes.

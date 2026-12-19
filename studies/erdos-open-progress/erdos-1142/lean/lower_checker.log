@@ -1,0 +1,3 @@
+timeout -k 5 600 lake env leanchecker --fresh -v Lower1142
+replaying Lower1142 with --fresh
+RC=0

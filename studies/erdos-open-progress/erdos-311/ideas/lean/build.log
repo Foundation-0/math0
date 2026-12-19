@@ -1,0 +1,4 @@
+timeout -k 5 180 lake build
+✔ [2/3] Built Dual311 (2.4s)
+Build completed successfully (3 jobs).
+RC=0

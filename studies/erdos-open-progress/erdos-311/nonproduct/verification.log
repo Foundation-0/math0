@@ -1,0 +1,40 @@
+SHA256 3b9f9eaf19bd711dc37b3a746b426e94fdbccda8996d4aaba6c6140ac72eed27 3.14.8
+blocks.py -I -B PASS and 32 rejections
+blocks.py -I -O -B PASS and 32 rejections
+blocks.py -I -B -W error PASS and 32 rejections
+split.py -I -B PASS and 32 rejections
+split.py -I -O -B PASS and 32 rejections
+split.py -I -B -W error PASS and 32 rejections
+R4_PARITY=3/3 CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+method 1 fault 0
+method 1 fault 1
+method 1 fault 2
+method 1 fault 3
+method 1 fault 4
+method 1 fault 5
+method 1 fault 6
+method 2 fault 0
+method 2 fault 1
+method 2 fault 2
+method 2 fault 3
+method 2 fault 4
+method 2 fault 5
+method 2 fault 6
+method 3 fault 0
+method 3 fault 1
+method 3 fault 2
+method 3 fault 3
+method 3 fault 4
+method 3 fault 5
+method 3 fault 6
+method 4 fault 0
+method 4 fault 1
+method 4 fault 2
+method 4 fault 3
+method 4 fault 4
+method 4 fault 5
+method 4 fault 6
+height
+boolean
+decimal
+extra

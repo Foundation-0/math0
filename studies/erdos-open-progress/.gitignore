@@ -1,0 +1,6 @@
+replay.*/
+.replay.*/
+.regen.*/
+.audit.*/
+# The root .gitignore ignores *.log; the transcripts under this directory are evidence cited by the READMEs and compared by the replay drivers, so track them.
+!*.log

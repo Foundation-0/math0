@@ -1,0 +1,512 @@
+{
+  "elimination": {
+    "cases": 90,
+    "common_curve_components": 0,
+    "exponents": [
+      "1/100",
+      "1/2",
+      "1",
+      "3/2",
+      "2",
+      "3",
+      "4",
+      "19",
+      "100"
+    ],
+    "records": [
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "d21afb24c40c103afebe29b0693cb40dbf41769ff3bcae1f7447afe3109cdde0",
+        "shape": "3-4-5",
+        "squared_sides": [
+          25,
+          9,
+          16
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "0352337a76d3b444c2679c8ff19ae7efb55aca4a8f5ad59ce8ec55c2e525de3e",
+        "shape": "5-12-13",
+        "squared_sides": [
+          169,
+          144,
+          25
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "b147aa72fc11881c351ab5c2137f7132acfcdd2d99c2d0e088f0bb5f1939632e",
+        "shape": "13-14-15",
+        "squared_sides": [
+          225,
+          169,
+          196
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "0d2f4a62de50bb455dbeb9161b550c1b1fdc3cc72f9e1128007208fa2dfb8455",
+        "shape": "equilateral",
+        "squared_sides": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          38,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "eaedd7745586967900cf4bcf3efab95b7fdc8325baeeefa0be22c6dab043adaa",
+        "shape": "isosceles",
+        "squared_sides": [
+          5,
+          5,
+          4
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "f458c5d7286397f1738c19553b4b729b40c346ff7b617139660b746634df4d8f",
+        "shape": "right isosceles",
+        "squared_sides": [
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "a4344546b05e3acc804445d1a6f282c2795a3a07fba85a7c7530a0c93e90dc31",
+        "shape": "obtuse scalene",
+        "squared_sides": [
+          17,
+          2,
+          25
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "36d767528ff85e716b5a4e826a4b17a4d6d48b783ca70fd24aee7992e3b894fb",
+        "shape": "thin scalene",
+        "squared_sides": [
+          966290,
+          290,
+          1000000
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "8bbe1af71b73db4cd9c68ba1f15ec6609ebcdd7c59c72c3bf12fcfb79e046daf",
+        "shape": "tall",
+        "squared_sides": [
+          10001,
+          10001,
+          4
+        ]
+      },
+      {
+        "gcd_of_projections_degrees": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "projections_sha256": "42111282545dfc480bf7512a1df7b454b5d51e4f31932e0f3091fe2f0e288dd8",
+        "shape": "flat",
+        "squared_sides": [
+          10001,
+          10001,
+          40000
+        ]
+      }
+    ],
+    "residual_degrees": {
+      "12": 89,
+      "14": 1
+    }
+  },
+  "enclosures": {
+    "contraction_bound": "2474149/500000000",
+    "count": 27,
+    "radius_units": 100,
+    "records": [
+      {
+        "alpha": "1/2",
+        "centres": [
+          [
+            58877463864399,
+            100662947325407
+          ],
+          [
+            244533224259207,
+            179457618400439
+          ],
+          [
+            69396983618422,
+            536039308787654
+          ]
+        ],
+        "squared_sides": [
+          25,
+          9,
+          16
+        ]
+      },
+      {
+        "alpha": "1",
+        "centres": [
+          [
+            59464187294400,
+            112606932568056
+          ],
+          [
+            241913794065545,
+            202544549270067
+          ],
+          [
+            69496357599680,
+            621179533267131
+          ]
+        ],
+        "squared_sides": [
+          25,
+          9,
+          16
+        ]
+      },
+      {
+        "alpha": "2",
+        "centres": [
+          [
+            60706870806555,
+            138183201719546
+          ],
+          [
+            236564820370250,
+            253023805524355
+          ],
+          [
+            69694714388922,
+            810650226828704
+          ]
+        ],
+        "squared_sides": [
+          25,
+          9,
+          16
+        ]
+      },
+      {
+        "alpha": "1/2",
+        "centres": [
+          [
+            25108297291921,
+            283504872290000
+          ],
+          [
+            133957230084629,
+            52478360747048
+          ],
+          [
+            297874659683220,
+            548276531784820
+          ]
+        ],
+        "squared_sides": [
+          169,
+          144,
+          25
+        ]
+      },
+      {
+        "alpha": "1",
+        "centres": [
+          [
+            25359476272100,
+            321799456628692
+          ],
+          [
+            132975495234156,
+            58145400811938
+          ],
+          [
+            296743609938914,
+            633035938911594
+          ]
+        ],
+        "squared_sides": [
+          169,
+          144,
+          25
+        ]
+      },
+      {
+        "alpha": "2",
+        "centres": [
+          [
+            25884237711219,
+            406577957405434
+          ],
+          [
+            130957261036557,
+            69986715967980
+          ],
+          [
+            294495191883286,
+            821911024111410
+          ]
+        ],
+        "squared_sides": [
+          169,
+          144,
+          25
+        ]
+      },
+      {
+        "alpha": "1/2",
+        "centres": [
+          [
+            88268840614082,
+            176376436149606
+          ],
+          [
+            126857500175896,
+            215515476412253
+          ],
+          [
+            89303480532006,
+            273292746961579
+          ]
+        ],
+        "squared_sides": [
+          225,
+          169,
+          196
+        ]
+      },
+      {
+        "alpha": "1",
+        "centres": [
+          [
+            88415687289594,
+            200054463890106
+          ],
+          [
+            126520899061604,
+            245429228846495
+          ],
+          [
+            89393554818829,
+            312888827360869
+          ]
+        ],
+        "squared_sides": [
+          225,
+          169,
+          196
+        ]
+      },
+      {
+        "alpha": "2",
+        "centres": [
+          [
+            88720125659194,
+            251585876619415
+          ],
+          [
+            125830860409274,
+            310915613257286
+          ],
+          [
+            89577845201245,
+            400054512746291
+          ]
+        ],
+        "squared_sides": [
+          225,
+          169,
+          196
+        ]
+      }
+    ],
+    "scale": 100000000000000
+  },
+  "incenter_determinant": "1/4",
+  "jacobian": {
+    "coefficients_sha256": "8ee66f5aa24c00294c17aea8f10ef39d8d30341034993f4e7686f6b9677e92f9",
+    "degrees": [
+      14,
+      16,
+      5
+    ],
+    "greatest": -576,
+    "least": -114325772544,
+    "side_degrees": [
+      [
+        4,
+        6,
+        2
+      ],
+      [
+        6,
+        6,
+        2
+      ],
+      [
+        6,
+        6,
+        2
+      ]
+    ],
+    "terms": 919
+  },
+  "rejected": [
+    "Jacobian sign",
+    "balance",
+    "contraction",
+    "triangle and exponent",
+    "triangle and exponent"
+  ],
+  "vertex_cubic": "identity",
+  "witness": {
+    "alpha": 1,
+    "barycentric": [
+      "5/18",
+      "13/36",
+      "13/36"
+    ],
+    "bivariate_gcd": 1,
+    "charges": [
+      2197,
+      1690,
+      10
+    ],
+    "chart": [
+      "13/2",
+      "1/2"
+    ],
+    "normalized_hessian": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "sextic_gradient": [
+      0,
+      11830000
+    ],
+    "sites": [
+      [
+        -13,
+        26
+      ],
+      [
+        5,
+        -25
+      ],
+      [
+        5,
+        5
+      ]
+    ]
+  }
+}

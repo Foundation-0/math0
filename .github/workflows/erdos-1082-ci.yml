@@ -1,0 +1,65 @@
+name: Erdos 1082 CI
+
+# Replays the exact oracles, ceiling tests and tails table (replay.sh) and the
+# special-family replay including the lens search with its C++ elimination
+# (baseline/replay.sh).
+#
+# Lean waiver: lean.sh (Lean 4.36.0, core library only, plus leanchecker --fresh,
+# also with --legacy) is NOT run here. The committed lean.log and legacy.log record
+# local runs. lean.sh needs the pinned toolchain from lean-toolchain, and the
+# catalogue Lean build in lean.yml does not cover these modules.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-open-progress/erdos-1082/**"
+      - ".github/workflows/erdos-1082-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-open-progress/erdos-1082/**"
+      - ".github/workflows/erdos-1082-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay-erdos-1082:
+    name: Erdos 1082 replay, three modes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Oracles, ceiling tests and tails table
+        working-directory: studies/erdos-open-progress/erdos-1082
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          bash replay.sh
+
+      - name: Special families, earlier table and lens search (g++)
+        working-directory: studies/erdos-open-progress/erdos-1082/baseline
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          g++ --version | head -n 1
+          bash replay.sh
+
+      - name: No stray files after the runs
+        run: |
+          set -euo pipefail
+          if git status --porcelain --untracked-files=all | grep -q .; then
+            git status --porcelain --untracked-files=all
+            echo "Dirty working tree"
+            exit 1
+          fi

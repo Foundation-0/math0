@@ -1,0 +1,9 @@
+36743e316d3ca5f81bf8fec8c8ecbf2d46719d2b72ccd1f724096fcd89631d7d  build/mode-1.log
+36743e316d3ca5f81bf8fec8c8ecbf2d46719d2b72ccd1f724096fcd89631d7d  build/mode-2.log
+36743e316d3ca5f81bf8fec8c8ecbf2d46719d2b72ccd1f724096fcd89631d7d  build/mode-3.log
+i=4 passed_poly=232 largest=2140238318123876355 Legendre_tests=6771 bad=0
+i=5 passed_poly=301 largest=134217732 Legendre_tests=4025 bad=0
+i=6 passed_poly=277 largest=72453125 Legendre_tests=2008 bad=0
+i=8 passed_poly=472 largest=69636 Legendre_tests=4673 bad=0
+range=[2^768,2^332193) bands=125 boxes=15690 small_differences=0
+PASS

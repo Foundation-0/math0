@@ -1,0 +1,1810 @@
+{
+ "all_checks_passed": true,
+ "arithmetic": "exact int/Fraction; 0 floats; 0 bare asserts",
+ "checks": [
+  {
+   "detail": "certificate=coeff_nonneg TP=True",
+   "name": "TP_rank1_LW3:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "coeff_nonneg",
+   "name": "TP_rank1_LW3:TP_strict",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 3, 6, 8] tropical_deg=[0, 3, 6, 8] tie_counts=[1, 2, 2, 6] valid_covers=[1, 3, 6, 6] equality=True",
+   "name": "TP_rank1_LW3:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "tie_counts=[1, 2, 2, 6]",
+   "name": "TP_rank1_LW3:equality_holds_even_at_ties",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(3, 1), Fraction(3, 1), Fraction(2, 1)] tropical=[Fraction(3, 1), Fraction(3, 1), Fraction(2, 1)]",
+   "name": "TP_rank1_LW3:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
+   "name": "TP_rank1_LW3:W_rank1_r_i+c_j",
+   "passed": true
+  },
+  {
+   "detail": "mult=2 S=(0, 1, 2) critical_cycle=(0,)",
+   "name": "TP_rank1_LW3:slope_3_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=9 potentials={0: '0/1', 1: '-1/1', 2: '-3/1'} zero_slack_cycle=(0,)",
+   "name": "TP_rank1_LW3:Karp_dual_slope_3",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(1,) critical_cycle=(1,)",
+   "name": "TP_rank1_LW3:slope_2_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=1 potentials={1: '0/1'} zero_slack_cycle=(1,)",
+   "name": "TP_rank1_LW3:Karp_dual_slope_2",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=3",
+   "name": "TP_rank1_LW3:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=coeff_nonneg TP=True",
+   "name": "TP_rank1_LW4:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "coeff_nonneg",
+   "name": "TP_rank1_LW4:TP_strict",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 4, 8, 11, 14] tropical_deg=[0, 4, 8, 11, 14] tie_counts=[1, 2, 2, 12, 24] valid_covers=[1, 4, 12, 24, 24] equality=True",
+   "name": "TP_rank1_LW4:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "tie_counts=[1, 2, 2, 12, 24]",
+   "name": "TP_rank1_LW4:equality_holds_even_at_ties",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(4, 1), Fraction(4, 1), Fraction(3, 1), Fraction(3, 1)] tropical=[Fraction(4, 1), Fraction(4, 1), Fraction(3, 1), Fraction(3, 1)]",
+   "name": "TP_rank1_LW4:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
+   "name": "TP_rank1_LW4:W_rank1_r_i+c_j",
+   "passed": true
+  },
+  {
+   "detail": "mult=2 S=(0, 1, 2, 3) critical_cycle=(0,)",
+   "name": "TP_rank1_LW4:slope_4_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=16 potentials={0: '0/1', 1: '-1/1', 2: '-2/1', 3: '-4/1'} zero_slack_cycle=(0,)",
+   "name": "TP_rank1_LW4:Karp_dual_slope_4",
+   "passed": true
+  },
+  {
+   "detail": "mult=2 S=(1, 2) critical_cycle=(1,)",
+   "name": "TP_rank1_LW4:slope_3_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=4 potentials={1: '0/1', 2: '-1/1'} zero_slack_cycle=(1,)",
+   "name": "TP_rank1_LW4:Karp_dual_slope_3",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=4",
+   "name": "TP_rank1_LW4:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=coeff_nonneg TP=True",
+   "name": "TP_rank1_LW5:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "coeff_nonneg",
+   "name": "TP_rank1_LW5:TP_strict",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 5, 10, 14, 18, 22] tropical_deg=[0, 5, 10, 14, 18, 22] tie_counts=[1, 2, 2, 18, 72, 120] valid_covers=[1, 5, 20, 60, 120, 120] equality=True",
+   "name": "TP_rank1_LW5:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "tie_counts=[1, 2, 2, 18, 72, 120]",
+   "name": "TP_rank1_LW5:equality_holds_even_at_ties",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(5, 1), Fraction(5, 1), Fraction(4, 1), Fraction(4, 1), Fraction(4, 1)] tropical=[Fraction(5, 1), Fraction(5, 1), Fraction(4, 1), Fraction(4, 1), Fraction(4, 1)]",
+   "name": "TP_rank1_LW5:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
+   "name": "TP_rank1_LW5:W_rank1_r_i+c_j",
+   "passed": true
+  },
+  {
+   "detail": "mult=2 S=(0, 1, 2, 3, 4) critical_cycle=(0,)",
+   "name": "TP_rank1_LW5:slope_5_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=25 potentials={0: '0/1', 1: '-1/1', 2: '-2/1', 3: '-3/1', 4: '-5/1'} zero_slack_cycle=(0,)",
+   "name": "TP_rank1_LW5:Karp_dual_slope_5",
+   "passed": true
+  },
+  {
+   "detail": "mult=3 S=(1, 2, 3) critical_cycle=(1,)",
+   "name": "TP_rank1_LW5:slope_4_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=9 potentials={1: '0/1', 2: '-1/1', 3: '-2/1'} zero_slack_cycle=(1,)",
+   "name": "TP_rank1_LW5:Karp_dual_slope_4",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=5",
+   "name": "TP_rank1_LW5:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=taylor_shift_at_2 TP=False",
+   "name": "Jacobi4_TN:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 3, 6, 9, 12] tropical_deg=[0, 3, 6, 9, 12] tie_counts=[1, 4, 6, 4, 1] valid_covers=[1, 4, 9, 10, 5] equality=True",
+   "name": "Jacobi4_TN:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "tie_counts=[1, 4, 6, 4, 1]",
+   "name": "Jacobi4_TN:equality_holds_even_at_ties",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(3, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1)] tropical=[Fraction(3, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1)]",
+   "name": "Jacobi4_TN:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "mult=4 S=(0, 1, 2, 3) critical_cycle=(0,)",
+   "name": "Jacobi4_TN:slope_3_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=10 potentials={0: '0/1', 1: '0/1', 2: '0/1', 3: '0/1'} zero_slack_cycle=(0,)",
+   "name": "Jacobi4_TN:Karp_dual_slope_3",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=3",
+   "name": "Jacobi4_TN:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=taylor_shift_at_2 TP=True",
+   "name": "Vandermonde3_TP:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "taylor_shift_at_2",
+   "name": "Vandermonde3_TP:TP_strict",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 8, 10, 10] tropical_deg=[0, 8, 10, 10] tie_counts=[1, 1, 1, 1] valid_covers=[1, 3, 6, 6] equality=True",
+   "name": "Vandermonde3_TP:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(8, 1), Fraction(2, 1), Fraction(0, 1)] tropical=[Fraction(8, 1), Fraction(2, 1), Fraction(0, 1)]",
+   "name": "Vandermonde3_TP:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1, 2) critical_cycle=(2,)",
+   "name": "Vandermonde3_TP:slope_8_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=9 potentials={0: '0/1', 1: '0/1', 2: '0/1'} zero_slack_cycle=(2,)",
+   "name": "Vandermonde3_TP:Karp_dual_slope_8",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1) critical_cycle=(1,)",
+   "name": "Vandermonde3_TP:slope_2_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=4 potentials={0: '0/1', 1: '0/1'} zero_slack_cycle=(1,)",
+   "name": "Vandermonde3_TP:Karp_dual_slope_2",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0,) critical_cycle=(0,)",
+   "name": "Vandermonde3_TP:slope_0_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=1 potentials={0: '0/1'} zero_slack_cycle=(0,)",
+   "name": "Vandermonde3_TP:Karp_dual_slope_0",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=8",
+   "name": "Vandermonde3_TP:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=coeff_nonneg TP=True",
+   "name": "Cauchy3_TP:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "coeff_nonneg",
+   "name": "Cauchy3_TP:TP_strict",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 9, 14, 16] tropical_deg=[0, 9, 14, 16] tie_counts=[1, 1, 2, 6] valid_covers=[1, 3, 6, 6] equality=True",
+   "name": "Cauchy3_TP:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "tie_counts=[1, 1, 2, 6]",
+   "name": "Cauchy3_TP:equality_holds_even_at_ties",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(9, 1), Fraction(5, 1), Fraction(2, 1)] tropical=[Fraction(9, 1), Fraction(5, 1), Fraction(2, 1)]",
+   "name": "Cauchy3_TP:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "tested on this constructed rank-one family only (built as r_i + c_j); the forcing implication from global TP is a prose argument, not checked here",
+   "name": "Cauchy3_TP:W_rank1_r_i+c_j",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1, 2) critical_cycle=(2,)",
+   "name": "Cauchy3_TP:slope_9_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=9 potentials={0: '0/1', 1: '0/1', 2: '0/1'} zero_slack_cycle=(2,)",
+   "name": "Cauchy3_TP:Karp_dual_slope_9",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1) critical_cycle=(1,)",
+   "name": "Cauchy3_TP:slope_5_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=4 potentials={0: '0/1', 1: '0/1'} zero_slack_cycle=(1,)",
+   "name": "Cauchy3_TP:Karp_dual_slope_5",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0,) critical_cycle=(0,)",
+   "name": "Cauchy3_TP:slope_2_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=1 potentials={0: '0/1'} zero_slack_cycle=(0,)",
+   "name": "Cauchy3_TP:Karp_dual_slope_2",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=9",
+   "name": "Cauchy3_TP:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=coeff_nonneg TP=False",
+   "name": "LW3_bidiag_TN_counterexample:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 7, 10, 6] tropical_deg=[0, 7, 10, 11] tie_counts=[1, 1, 2, 3] valid_covers=[1, 3, 5, 3] equality=False",
+   "name": "LW3_bidiag_TN_counterexample:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "deg(e_3)=6 < trop=11; tied leading coeffs ['48/1', '-24/1', '-24/1'] sum to 0",
+   "name": "LW3_bidiag_TN_counterexample:naive_equality_fails_witnessed",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(7, 1), Fraction(3, 1), Fraction(-4, 1)] tropical=[Fraction(7, 1), Fraction(3, 1), Fraction(1, 1)]",
+   "name": "LW3_bidiag_TN_counterexample:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1, 2) critical_cycle=(2,)",
+   "name": "LW3_bidiag_TN_counterexample:slope_7_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=7 potentials={0: '0/1', 1: '0/1', 2: '0/1'} zero_slack_cycle=(2,)",
+   "name": "LW3_bidiag_TN_counterexample:Karp_dual_slope_7",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1) critical_cycle=(1,)",
+   "name": "LW3_bidiag_TN_counterexample:slope_3_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=4 potentials={0: '0/1', 1: '0/1'} zero_slack_cycle=(1,)",
+   "name": "LW3_bidiag_TN_counterexample:Karp_dual_slope_3",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0,) critical_cycle=(0,)",
+   "name": "LW3_bidiag_TN_counterexample:slope_1_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=1 potentials={0: '0/1'} zero_slack_cycle=(0,)",
+   "name": "LW3_bidiag_TN_counterexample:Karp_dual_slope_1",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=7",
+   "name": "LW3_bidiag_TN_counterexample:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "certificate=taylor_shift_at_2 TP=True",
+   "name": "TN_asym2:TN_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "classical_deg=[0, 7, 10] tropical_deg=[0, 7, 10] tie_counts=[1, 1, 1] valid_covers=[1, 2, 2] equality=True",
+   "name": "TN_asym2:deg(e_k)==trop_e_k,leading>0",
+   "passed": true
+  },
+  {
+   "detail": "classical=[Fraction(7, 1), Fraction(3, 1)] tropical=[Fraction(7, 1), Fraction(3, 1)]",
+   "name": "TN_asym2:hull_slopes_classical==tropical",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0, 1) critical_cycle=(1,)",
+   "name": "TN_asym2:slope_7_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=4 potentials={0: '-1/1', 1: '0/1'} zero_slack_cycle=(1,)",
+   "name": "TN_asym2:Karp_dual_slope_7",
+   "passed": true
+  },
+  {
+   "detail": "mult=1 S=(0,) critical_cycle=(0,)",
+   "name": "TN_asym2:slope_3_is_principal_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "edges=1 potentials={0: '0/1'} zero_slack_cycle=(0,)",
+   "name": "TN_asym2:Karp_dual_slope_3",
+   "passed": true
+  },
+  {
+   "detail": "lambda_max=7",
+   "name": "TN_asym2:tropical_Perron==max_cycle_mean",
+   "passed": true
+  },
+  {
+   "detail": "W=[[3, 2, 0], [4, 3, 1], [5, 4, 2]]",
+   "name": "signed:W_identical",
+   "passed": true
+  },
+  {
+   "detail": "coeff_nonneg",
+   "name": "signed:positive_witness_TP",
+   "passed": true
+  },
+  {
+   "detail": "trop_deg=[0, 3, 6, 8]",
+   "name": "signed:tropical_polygons_identical",
+   "passed": true
+  },
+  {
+   "detail": "c1+c2=1+(-1)=0 at b=3 in B(A); deg e_1: pos=3 signed=2 trop=3; e_1_pos=['0/1', '0/1', '1/1', '2/1'] e_1_signed=['0/1', '0/1', '1/1']",
+   "name": "signed:exact_leading_cancellation_at_breakpoint",
+   "passed": true
+  },
+  {
+   "detail": "taylor_shift_at_2",
+   "name": "puiseux:block_TP_on_[2,inf)",
+   "passed": true
+  },
+  {
+   "detail": "e_1=['0/1', '0/1', '0/1', '0/1', '2/1'] tie_covers=2 B=[Fraction(4, 1), Fraction(4, 1)]",
+   "name": "puiseux:two_way_tie_at_b=4",
+   "passed": true
+  },
+  {
+   "detail": "correction exponent 5/2 in t (gap 3/2, half-integer); verified by exact substitution in z with t = z^2",
+   "name": "puiseux:exact_eigen_split_z^8+/-z^5",
+   "passed": true
+  },
+  {
+   "detail": "cycles=6 critical=[(0, 3), (0, 2), (1, 2)] zero_slack=[(0, 3), (0, 2), (1, 2)] 2v+2=[Fraction(2, 1), Fraction(0, 1), Fraction(1, 1), Fraction(3, 1)]",
+   "name": "karp:four_node_ring_lambda_3/2",
+   "passed": true
+  }
+ ],
+ "convention": "A_ij = c_ij t^w_ij, c_ij > 0; degrees at t -> infinity; B(A) = upper-hull slopes of (k, deg e_k) with multiplicity; Karp certificate in min-plus orientation u_i - u_j <= w_ij - lambda",
+ "families": {
+  "Cauchy3_TP": {
+   "B_of_A": [
+    "9/1",
+    "5/1",
+    "2/1"
+   ],
+   "classical_degrees": [
+    0,
+    9,
+    14,
+    16
+   ],
+   "classical_hull_slopes": [
+    "9/1",
+    "5/1",
+    "2/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/2",
+     "0/1",
+     "0/1",
+     "1/4",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/7"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/72",
+     "0/1",
+     "0/1",
+     "0/1",
+     "3/140",
+     "0/1",
+     "0/1",
+     "1/420"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/25200"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1",
+      "2": "0/1"
+     },
+     "slope": "9/1",
+     "subset": [
+      0,
+      1,
+      2
+     ],
+     "zero_slack_cycle": [
+      2
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1"
+     },
+     "slope": "5/1",
+     "subset": [
+      0,
+      1
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1"
+     },
+     "slope": "2/1",
+     "subset": [
+      0
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    }
+   ],
+   "max_cycle_mean": "9/1",
+   "n": 3,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    1,
+    2,
+    6
+   ],
+   "tn_certificate": "coeff_nonneg",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    9,
+    14,
+    16
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 1,
+     "slope": "9/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "5/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "2/1"
+    }
+   ]
+  },
+  "Jacobi4_TN": {
+   "B_of_A": [
+    "3/1"
+   ],
+   "classical_degrees": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "classical_hull_slopes": [
+    "3/1",
+    "3/1",
+    "3/1",
+    "3/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "22/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "-3/1",
+     "0/1",
+     "179/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "-33/1",
+     "0/1",
+     "638/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1",
+     "0/1",
+     "-90/1",
+     "0/1",
+     "840/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 4,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1",
+      "2": "0/1",
+      "3": "0/1"
+     },
+     "slope": "3/1",
+     "subset": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    }
+   ],
+   "max_cycle_mean": "3/1",
+   "n": 4,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    4,
+    6,
+    4,
+    1
+   ],
+   "tn_certificate": "taylor_shift_at_2",
+   "tp": false,
+   "tropical_degrees": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 4,
+     "slope": "3/1"
+    }
+   ]
+  },
+  "LW3_bidiag_TN_counterexample": {
+   "B_of_A": [
+    "7/1",
+    "3/1",
+    "1/1"
+   ],
+   "classical_degrees": [
+    0,
+    7,
+    10,
+    6
+   ],
+   "classical_hull_slopes": [
+    "7/1",
+    "3/1",
+    "-4/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "1/1",
+     "1/1",
+     "4/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "12/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1",
+     "2/1",
+     "4/1",
+     "0/1",
+     "0/1",
+     "12/1",
+     "0/1",
+     "24/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "2/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1",
+      "2": "0/1"
+     },
+     "slope": "7/1",
+     "subset": [
+      0,
+      1,
+      2
+     ],
+     "zero_slack_cycle": [
+      2
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1"
+     },
+     "slope": "3/1",
+     "subset": [
+      0,
+      1
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1"
+     },
+     "slope": "1/1",
+     "subset": [
+      0
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    }
+   ],
+   "max_cycle_mean": "7/1",
+   "n": 3,
+   "naive_equality_holds": false,
+   "tie_cover_counts": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "tn_certificate": "coeff_nonneg",
+   "tp": false,
+   "tropical_degrees": [
+    0,
+    7,
+    10,
+    11
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 1,
+     "slope": "7/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "3/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "1/1"
+    }
+   ]
+  },
+  "TN_asym2": {
+   "B_of_A": [
+    "7/1",
+    "3/1"
+   ],
+   "classical_degrees": [
+    0,
+    7,
+    10
+   ],
+   "classical_hull_slopes": [
+    "7/1",
+    "3/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "-1/1",
+     "0/1",
+     "1/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "-1/1",
+      "1": "0/1"
+     },
+     "slope": "7/1",
+     "subset": [
+      0,
+      1
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1"
+     },
+     "slope": "3/1",
+     "subset": [
+      0
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    }
+   ],
+   "max_cycle_mean": "7/1",
+   "n": 2,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    1,
+    1
+   ],
+   "tn_certificate": "taylor_shift_at_2",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    7,
+    10
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 1,
+     "slope": "7/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "3/1"
+    }
+   ]
+  },
+  "TP_rank1_LW3": {
+   "B_of_A": [
+    "3/1",
+    "2/1"
+   ],
+   "classical_degrees": [
+    0,
+    3,
+    6,
+    8
+   ],
+   "classical_hull_slopes": [
+    "3/1",
+    "3/1",
+    "2/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "19/1",
+     "31/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "112/1",
+     "22/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "4/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 2,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "-1/1",
+      "2": "-3/1"
+     },
+     "slope": "3/1",
+     "subset": [
+      0,
+      1,
+      2
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "1": "0/1"
+     },
+     "slope": "2/1",
+     "subset": [
+      1
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    }
+   ],
+   "max_cycle_mean": "3/1",
+   "n": 3,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    2,
+    2,
+    6
+   ],
+   "tn_certificate": "coeff_nonneg",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    3,
+    6,
+    8
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 2,
+     "slope": "3/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "2/1"
+    }
+   ]
+  },
+  "TP_rank1_LW4": {
+   "B_of_A": [
+    "4/1",
+    "3/1"
+   ],
+   "classical_degrees": [
+    0,
+    4,
+    8,
+    11,
+    14
+   ],
+   "classical_hull_slopes": [
+    "4/1",
+    "4/1",
+    "3/1",
+    "3/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "19/1",
+     "181/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "14/1",
+     "1011/1",
+     "164/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "102/1",
+     "312/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "4/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 2,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "-1/1",
+      "2": "-2/1",
+      "3": "-4/1"
+     },
+     "slope": "4/1",
+     "subset": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    },
+    {
+     "multiplicity": 2,
+     "potentials_min_plus": {
+      "1": "0/1",
+      "2": "-1/1"
+     },
+     "slope": "3/1",
+     "subset": [
+      1,
+      2
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    }
+   ],
+   "max_cycle_mean": "4/1",
+   "n": 4,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    2,
+    2,
+    12,
+    24
+   ],
+   "tn_certificate": "coeff_nonneg",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    4,
+    8,
+    11,
+    14
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 2,
+     "slope": "4/1"
+    },
+    {
+     "multiplicity": 2,
+     "slope": "3/1"
+    }
+   ]
+  },
+  "TP_rank1_LW5": {
+   "B_of_A": [
+    "5/1",
+    "4/1"
+   ],
+   "classical_degrees": [
+    0,
+    5,
+    10,
+    14,
+    18,
+    22
+   ],
+   "classical_hull_slopes": [
+    "5/1",
+    "5/1",
+    "4/1",
+    "4/1",
+    "4/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "216/1",
+     "1905/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1227/1",
+     "68751/1",
+     "3710/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "166/1",
+     "51376/1",
+     "69742/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "624/1",
+     "5476/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "8/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 2,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "-1/1",
+      "2": "-2/1",
+      "3": "-3/1",
+      "4": "-5/1"
+     },
+     "slope": "5/1",
+     "subset": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    },
+    {
+     "multiplicity": 3,
+     "potentials_min_plus": {
+      "1": "0/1",
+      "2": "-1/1",
+      "3": "-2/1"
+     },
+     "slope": "4/1",
+     "subset": [
+      1,
+      2,
+      3
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    }
+   ],
+   "max_cycle_mean": "5/1",
+   "n": 5,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    2,
+    2,
+    18,
+    72,
+    120
+   ],
+   "tn_certificate": "coeff_nonneg",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    5,
+    10,
+    14,
+    18,
+    22
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 2,
+     "slope": "5/1"
+    },
+    {
+     "multiplicity": 3,
+     "slope": "4/1"
+    }
+   ]
+  },
+  "Vandermonde3_TP": {
+   "B_of_A": [
+    "8/1",
+    "2/1",
+    "0/1"
+   ],
+   "classical_degrees": [
+    0,
+    8,
+    10,
+    10
+   ],
+   "classical_hull_slopes": [
+    "8/1",
+    "2/1",
+    "0/1"
+   ],
+   "e_k_coeffs": [
+    [
+     "1/1"
+    ],
+    [
+     "1/1",
+     "0/1",
+     "2/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "9/1"
+    ],
+    [
+     "0/1",
+     "-1/1",
+     "1/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "-3/1",
+     "0/1",
+     "18/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "-2/1",
+     "4/1",
+     "3/1",
+     "0/1",
+     "-12/1",
+     "-9/1",
+     "18/1"
+    ]
+   ],
+   "karp_certificates": [
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1",
+      "2": "0/1"
+     },
+     "slope": "8/1",
+     "subset": [
+      0,
+      1,
+      2
+     ],
+     "zero_slack_cycle": [
+      2
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1",
+      "1": "0/1"
+     },
+     "slope": "2/1",
+     "subset": [
+      0,
+      1
+     ],
+     "zero_slack_cycle": [
+      1
+     ]
+    },
+    {
+     "multiplicity": 1,
+     "potentials_min_plus": {
+      "0": "0/1"
+     },
+     "slope": "0/1",
+     "subset": [
+      0
+     ],
+     "zero_slack_cycle": [
+      0
+     ]
+    }
+   ],
+   "max_cycle_mean": "8/1",
+   "n": 3,
+   "naive_equality_holds": true,
+   "tie_cover_counts": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "tn_certificate": "taylor_shift_at_2",
+   "tp": true,
+   "tropical_degrees": [
+    0,
+    8,
+    10,
+    10
+   ],
+   "tropical_spectrum": [
+    {
+     "multiplicity": 1,
+     "slope": "8/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "2/1"
+    },
+    {
+     "multiplicity": 1,
+     "slope": "0/1"
+    }
+   ]
+  }
+ },
+ "paper_title": "Spectral Equality for Tropical Totally Nonnegative Matrices: Dominant Cancellation and Newton Polygons",
+ "probe": "tropical_TN_breakpoints_exact_Q",
+ "test1_signed_separation": {
+  "A_positive": [
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/2"
+    ],
+    [
+     "1/4"
+    ]
+   ],
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/2"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "3/4"
+    ]
+   ],
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/4"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "3/4"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/1"
+    ]
+   ]
+  ],
+  "A_signed": [
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/2"
+    ],
+    [
+     "1/4"
+    ]
+   ],
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/2"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "-1/1"
+    ],
+    [
+     "0/1",
+     "3/4"
+    ]
+   ],
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/4"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "3/4"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/1"
+    ]
+   ]
+  ],
+  "B_of_A": [
+   "3/1",
+   "2/1"
+  ],
+  "W": [
+   [
+    3,
+    2,
+    0
+   ],
+   [
+    4,
+    3,
+    1
+   ],
+   [
+    5,
+    4,
+    2
+   ]
+  ],
+  "cancellation": "1 + (-1) = 0 at t-exponent 3 (b in B(A))",
+  "classical_deg_e1": 2,
+  "e1_positive": [
+   "0/1",
+   "0/1",
+   "1/1",
+   "2/1"
+  ],
+  "e1_signed": [
+   "0/1",
+   "0/1",
+   "1/1"
+  ],
+  "e_k_signed": [
+   [
+    "1/1"
+   ],
+   [
+    "0/1",
+    "0/1",
+    "1/1"
+   ],
+   [
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "-5/8",
+    "-5/4"
+   ],
+   [
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "0/1",
+    "-25/16"
+   ]
+  ],
+  "tropical_deg_e1": 3
+ },
+ "test2_karp_ring_instance": {
+  "critical_cycles": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "eigenvector_v": {
+   "0": "0/1",
+   "1": "-1/1",
+   "2": "-1/2",
+   "3": "1/2"
+  },
+  "lambda": "3/2",
+  "n_cycles_checked": 6,
+  "two_v_plus_two": [
+   "2/1",
+   "0/1",
+   "1/1",
+   "3/1"
+  ],
+  "zero_slack_cycles": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "test2_puiseux_two_way_tie": {
+  "B_of_A": [
+   "4/1"
+  ],
+  "block": [
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "1/1"
+    ]
+   ],
+   [
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ],
+    [
+     "0/1",
+     "0/1",
+     "0/1",
+     "0/1",
+     "1/1"
+    ]
+   ]
+  ],
+  "eigenvalues": "t^4 +/- t^(5/2)",
+  "leading_gap": "3/2",
+  "puiseux_correction_exponent": "5/2",
+  "tie_multiplicity": 2
+ },
+ "test3_law5_audit": [
+  {
+   "classification": "EXACT_ISOMORPHISM",
+   "content": "max-plus lambda_max = max cycle mean; the certificate u_i - u_j <= w_ij - lambda is exactly the Bellman-Ford dual verified here with exact Fraction potentials and zero-slack critical cycles for every tropical eigenvalue slope of every family, plus a standalone 4-node ring instance (lambda = 3/2, 2v+2 = (2,0,1,3)).",
+   "pair": "tropical_spectral_radius <-> Karp_BellmanFord_dual",
+   "scope": "valuation/tropical layer only; says nothing about classical coefficients or signs"
+  },
+  {
+   "classification": "STRUCTURAL_ANALOGUE_WITH_OBSTRUCTION",
+   "content": "both are Legendre-Fenchel Newton-polygon breakpoint phenomena on a valuation tie locus Sigma_trop; the shared operator is the hull-slope map on (k, deg e_k). On the three constructed rank-one families the degree equality is exact and tie-robust: they are built with W_ij = r_i + c_j, so all cycle covers tie, and the TP coefficient matrix forbids cancellation. Whether TP alone forces rank-one valuations is a prose argument, not a checked result here.",
+   "obstruction": "the finite-field 11-vs-12 bend is DRIVEN by F_p residue cancellation on Sigma_trop (phase erasure at the residue level), whereas TP positivity cone R_{>0} forbids leading cancellation. Equality vs strict inequality are opposite outcomes of the same tie geometry, separated by the sign/residue datum. Moreover the naive TN claim (permanent of valuation matrix == dominant degree for ALL TN matrices) is FALSIFIED here: LW3_bidiag_TN has det = 2 t^6 while trop-perm = 11, tied covers cancelling 48 - 24 - 24 = 0; zeros in the support break the rank-1 valuation structure.",
+   "pair": "TN_spectral_equality <-> finite_field_Faulhaber_bend_11_vs_12"
+  },
+  {
+   "classification": "REJECTED_VOCAB_SMUGGLING",
+   "content": "identifying the cancellation-driven p-adic bend with the cancellation-free TP equality erases exactly the datum (R_{>0} cone vs F_p residues) that decides whether the tropical polygon is attained; the signed witness here shows the equality fails the moment signs are allowed, and the TN counterexample shows it fails even with positivity once zeros break rank-1 valuations.",
+   "obstruction": "positivity cone R_{>0} blocking cancellation vs ultrametric residue cancellation in F_p",
+   "pair": "claim: finite_field_cancellation_jump == TN_spectral_equality as one operator"
+  }
+ ]
+}

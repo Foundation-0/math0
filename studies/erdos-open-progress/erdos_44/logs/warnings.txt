@@ -1,0 +1,37 @@
+== experiment.py ==
+PASS experiment.py 113 small maxima, 36 affine rows, 82230 parameter pairs including multiplicities
+== oracle.py ==
+INDEPENDENT_ORACLE=PASS
+SMALL_ROWS=113
+AFFINE_ROWS=36
+AFFINE_PAIRS=82230
+NEGATIVE_CONTROLS=42/42
+== lower_check.py ==
+exact integrated costs for r=1..6 at delta=1/(2r) 1/16 55277/1966080 2127302895163/117023818383360 259128977257326220581756617/19286522505358260624351559680 68455986874540690820286847576567044615661/6423702405120000000000000000000000000000000 81188785079282200294643429626587674881190960886946978414775837/9193921313822205951907647818178315854604037656622714334604165120
+PASS averaged cases 12 two-stage cases 18 conflicts 1912 survivors 9385
+== triples_check.py ==
+q=10000019 m=100000390000381 N=16 D_max=19 lower=925847959603020760/100000390000381
+19 (504, 26, 0, 18)
+29 (504, 0, 3, 33)
+43 (504, 0, 9, 39)
+61 (504, 0, 9, 54)
+101 (504, 0, 69, 135)
+TRIPLES_CHECK=PASS
+== structure_check.py ==
+SUPPORT_MAXIMA=57
+BLOCKED_PREFIX=1,2,4,9,31
+ENERGY_AND_TRIPLES_ROWS=113
+FOREST_NONEMPTY_CASES=15330
+RATIONAL_PROFILE_WINDOWS=780
+STRUCTURE_CHECK=PASS
+== curve_check.py ==
+q 5 maps 25 disjoint branch pairs 240 max error 4 two-step paths 1
+q 7 maps 36 disjoint branch pairs 534 max error 4 two-step paths 3
+q 8 maps 36 disjoint branch pairs 568 max error 5 two-step paths 0
+q 11 maps 36 disjoint branch pairs 594 max error 6 two-step paths 5
+q 16 maps 36 disjoint branch pairs 591 max error 7 two-step paths 10
+q 17 maps 36 disjoint branch pairs 586 max error 8 two-step paths 7
+q 31 maps 36 disjoint branch pairs 607 max error 10 two-step paths 12
+q 32 maps 36 disjoint branch pairs 604 max error 11 two-step paths 12
+CURVE_CHECK=PASS
+SOURCE_AUDIT=PASS 6 Python sources

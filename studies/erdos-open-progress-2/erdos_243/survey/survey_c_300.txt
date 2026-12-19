@@ -1,0 +1,6 @@
+DMAX=300 STEPCAP=60 BITCAP=4194304
+orbits=27397 terminated=27397 unterminated_within_cap=0
+longest_transient=17 start=3/179
+longest_plus1_run=14 start=3/179
+negative_e_steps=52049
+lemma3_violations=0

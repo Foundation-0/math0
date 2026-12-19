@@ -1,0 +1,58 @@
+MATCH 2c8ccdcf7fc248f08dd45b47b1bd58d76d6f2258cfb5c7625a048e181a05f320 pairs 29985
+distinct u 29985 maximum witnesses 1
+distinct n 23071 sum n 4980881144
+prime records 251638 lifted [(4, 5, 2), (5, 11, 2), (7, 71, 2), (12, 13, 2), (23, 47, 2), (229, 613, 2), (562, 563, 2)]
+A(10^1) 0
+A(10^2) 1
+A(10^3) 7
+A(10^4) 28
+A(10^5) 60
+A(10^6) 131
+A(10^7) 290
+A(10^8) 719
+A(10^9) 1837
+A(10^10) 4562
+A(10^11) 11602
+A(10^12) 29985
+matched OEIS A256519 4562
+PASS positive sample
+PASS neg 01 direct rejection prime p = 5
+PASS neg 02 direct rejection prime p = 23
+PASS neg 03 direct rejection prime interior hit
+PASS neg 04 direct rejection small composite
+PASS neg 05 direct rejection even composite
+PASS neg 06 direct rejection power does not lift
+PASS neg 07 direct rejection too high valuation
+PASS neg 08 direct rejection wrong power
+PASS neg 09 direct rejection overlapping factor
+PASS neg 10 direct rejection forged cofactor
+PASS neg 11 direct rejection too early witness
+PASS neg 12 direct rejection too late witness
+PASS neg 13 direct rejection fake common index
+PASS neg 14 direct rejection additional witness
+PASS neg 15 direct rejection index zero
+PASS neg 16 direct rejection composite boundary
+PASS neg 17 direct rejection index above cutoff
+PASS neg 18 direct rejection zero
+PASS neg 19 direct rejection one
+PASS neg 20 direct rejection equal to X
+PASS neg 21 direct rejection above X
+PASS neg 22 direct rejection overflow
+PASS neg 23 direct rejection negative
+PASS neg 24 direct rejection empty
+PASS neg 25 direct rejection trailing column
+PASS neg 26 direct rejection blank row
+PASS neg 27 direct rejection missing newline
+PASS neg 28 direct rejection leading zero u
+PASS neg 29 direct rejection leading zero n
+PASS neg 30 direct rejection extra separator
+PASS neg 31 direct rejection duplicate pair
+PASS neg 32 direct rejection unsorted rows
+PASS neg 33 direct rejection hex notation
+PASS neg 34 direct rejection non-integer
+PASS neg 35 dual reference rejection, delete first
+PASS neg 36 dual reference rejection, delete middle
+PASS neg 37 dual reference rejection, delete last
+PASS neg 38 dual reference rejection, delete last 39
+PASS neg 39 dual reference rejection, delete last 1000
+NEGATIVE_CONTROLS=39/39

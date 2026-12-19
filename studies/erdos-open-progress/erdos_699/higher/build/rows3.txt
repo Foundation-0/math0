@@ -1,0 +1,6 @@
+range=[1,2^512) raw_rows=65535 boxes=539160 crt_hits=321963 crt_rows=132568
+i=4 tested=198094 passed_poly=232 largest=2140238318123876355 crt_attempts=1476 lucas_checks=25 bad=0
+i=5 tested=198092 passed_poly=301 largest=134217732 crt_attempts=2078 lucas_checks=41 bad=0
+i=6 tested=198090 passed_poly=277 largest=72453125 crt_attempts=1689 lucas_checks=8 bad=0
+i=8 tested=198086 passed_poly=472 largest=69636 crt_attempts=3145 lucas_checks=31 bad=0
+range=[2^512,2^332193) bands=142 boxes=17976 classes=1150464 row_hits=0

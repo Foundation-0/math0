@@ -1,0 +1,4 @@
+timeout -k 5 480 lake build
+✔ [1939/1940] Built Powers1142
+Build completed successfully (1940 jobs).
+RC=0

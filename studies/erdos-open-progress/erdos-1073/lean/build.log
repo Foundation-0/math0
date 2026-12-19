@@ -1,0 +1,81 @@
+ℹ [2964/2981] Built Erdos1073Partial (4.5s)
+info: Erdos1073Partial.lean:195:0: 'Erdos1073Partial.lt_of_prime_dvd' depends on axioms: [propext]
+info: Erdos1073Partial.lean:196:0: 'Erdos1073Partial.sq_le_of_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:197:0: 'Erdos1073Partial.wilson_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:198:0: 'Erdos1073Partial.composite_set_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:199:0: 'Erdos1073Partial.wilson_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:200:0: 'Erdos1073Partial.pair_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:201:0: 'Erdos1073Partial.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073Partial.lean:202:0: 'Erdos1073Partial.reflection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2965/2981] Built Factor (7.6s)
+info: Factor.lean:65:0: 'Erdos1073.weight_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Factor.lean:66:0: 'Erdos1073.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2966/2981] Built Triangle (7.7s)
+info: Triangle.lean:38:0: 'Erdos1073.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2967/2981] Built Moment (8.0s)
+info: Moment.lean:65:0: 'Erdos1073.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2968/2981] Built Thin (8.2s)
+ℹ [2969/2981] Built Incidence (9.3s)
+info: Incidence.lean:297:0: 'Incidence.gap_dvd' depends on axioms: [propext]
+info: Incidence.lean:298:0: 'Incidence.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:299:0: 'Incidence.incidence_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:300:0: 'Incidence.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:301:0: 'Incidence.heavy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:302:0: 'Incidence.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:303:0: 'Incidence.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2970/2981] Built Exclusions (9.6s)
+info: Exclusions.lean:179:0: 'Erdos1073.thirds_cube_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Exclusions.lean:180:0: 'Erdos1073.thirds_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2971/2981] Built Rankin (10s)
+info: Rankin.lean:187:0: 'Erdos1073.factorial_prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:188:0: 'Erdos1073.rankin_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:189:0: 'Erdos1073.rankin_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:190:0: 'Erdos1073.rankin_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:191:0: 'Erdos1073.mem_initialDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:192:0: 'Erdos1073.rankin_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rankin.lean:193:0: 'Erdos1073.rankin_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2972/2981] Built Cheb (10s)
+info: Cheb.lean:112:0: 'Erdos1073.mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cheb.lean:113:0: 'Erdos1073.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2973/2981] Built Gaps (11s)
+info: Gaps.lean:97:0: 'Gaps.resultant_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gaps.lean:194:0: 'Gaps.common_roots_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gaps.lean:269:0: 'Gaps.centers_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gaps.lean:378:0: 'Gaps.sum_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2974/2981] Built OddFamily (11s)
+info: OddFamily.lean:157:0: 'OddFamily.odd_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddFamily.lean:158:0: 'OddFamily.combined_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddFamily.lean:182:0: 'OddFamily.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddFamily.lean:251:0: 'OddFamily.even_nonwilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddFamily.lean:272:0: 'OddFamily.even_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2975/2981] Built Dirichlet (5.5s)
+info: Dirichlet.lean:290:0: 'Erdos1073.mass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dirichlet.lean:291:0: 'Erdos1073.erdos1073_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2976/2981] Built Quarters (6.0s)
+info: Quarters.lean:167:0: 'Erdos1073.quarters_choose_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quarters.lean:168:0: 'Erdos1073.quarters_fourth_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quarters.lean:169:0: 'Erdos1073.quarters_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2977/2981] Built Average (5.1s)
+info: Average.lean:271:0: 'Average.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Average.lean:272:0: 'Average.semiprimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Average.lean:273:0: 'Average.total_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Average.lean:274:0: 'Average.semiprime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Average.lean:275:0: 'Average.global_semiprimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2978/2981] Built Upper (6.7s)
+info: Upper.lean:204:0: 'Erdos1073.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2979/2981] Built Scale (9.9s)
+info: Scale.lean:83:0: 'Erdos1073.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2980/2981] Built Erdos1073 (5.2s)
+info: Erdos1073.lean:10:0: 'Erdos1073.mass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:11:0: 'Erdos1073.erdos1073_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:12:0: 'Erdos1073.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:13:0: 'Erdos1073.rankin_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:14:0: 'Incidence.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:15:0: 'OddFamily.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:16:0: 'OddFamily.even_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:17:0: 'Gaps.sum_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:18:0: 'Erdos1073.thirds_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:19:0: 'Erdos1073.quarters_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:20:0: 'Average.global_semiprimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1073.lean:21:0: 'Erdos1073.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2981 jobs).

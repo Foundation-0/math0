@@ -3,10 +3,25 @@ name: Petersen Dials Exact CI
 on:
   push:
     branches: [main]
+    paths:
+      - "studies/petersen-snark-unit-dials-had163/**"
+      - ".github/workflows/petersen-dials-ci.yml"
   pull_request:
+    paths:
+      - "studies/petersen-snark-unit-dials-had163/**"
+      - ".github/workflows/petersen-dials-ci.yml"
+  # Each run above checks only what a change touches; a weekly run checks everything again.
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   verify-petersen-dials:

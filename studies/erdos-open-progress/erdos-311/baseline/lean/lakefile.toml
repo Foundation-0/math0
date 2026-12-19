@@ -1,0 +1,10 @@
+name = "gap311"
+defaultTargets = ["Gap311"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Gap311"

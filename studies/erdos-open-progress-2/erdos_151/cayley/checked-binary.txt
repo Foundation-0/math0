@@ -1,0 +1,1 @@
+{'no_triangle': 9476, 'witness': 1682, 'excluded_by_minimality': 38686, 'exception': 15}

@@ -1,0 +1,6 @@
+name = "sidon44"
+version = "0.1.0"
+defaultTargets = ["Sidon44"]
+
+[[lean_lib]]
+name = "Sidon44"

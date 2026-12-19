@@ -1,0 +1,70 @@
+name: Erdos 1100 and 1095 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos_1100_1095/**"
+      - ".github/workflows/erdos-1100-1095-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos_1100_1095/**"
+      - ".github/workflows/erdos-1100-1095-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stored-list:
+    name: Stored list of 128 orders (assumes the list is complete)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Run verify.py without the search, three interpreter modes
+        working-directory: studies/erdos_1100_1095
+        run: |
+          set -euo pipefail
+          python3 -I -B verify.py
+          python3 -I -O -B verify.py
+          python3 -I -B -W error verify.py
+
+  full-search:
+    name: Full scalar search (certifies completeness of the list)
+    # The scalar search took 44 CPU minutes (40 minutes wall on four shared cores) when measured
+    # in a sandbox. It runs on pushes to main and on demand, not on every pull request.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Run the scalar exhaustive search and compare with the certificate
+        working-directory: studies/erdos_1100_1095
+        env:
+          OMP_NUM_THREADS: "4"
+        run: |
+          set -euo pipefail
+          python3 -I -B verify.py --full --scalar --save-transcript "${RUNNER_TEMP}/orders.txt"
+
+      - name: Replay the saved transcript in three interpreter modes
+        working-directory: studies/erdos_1100_1095
+        run: |
+          set -euo pipefail
+          python3 -I -B verify.py --transcript "${RUNNER_TEMP}/orders.txt"
+          python3 -I -O -B verify.py --transcript "${RUNNER_TEMP}/orders.txt"
+          python3 -I -B -W error verify.py --transcript "${RUNNER_TEMP}/orders.txt"
