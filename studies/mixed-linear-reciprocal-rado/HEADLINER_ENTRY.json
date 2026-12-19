@@ -1,0 +1,8 @@
+{
+  "title": "Exact progressions and uniform additive bounds for mixed linear-reciprocal Rado numbers",
+  "tex": "k\\ell+k-1\\le F(k,\\ell)\\le k\\ell+k(2-(\\ell\\bmod 2)),\\qquad kt+k-1\\mid(k-1)(\\ell-t)\\implies F(k,\\ell)=k\\ell+k-1",
+  "text": "For $k\\ge4$ and $\\ell\\ge k^2$, any avoiding two-colouring reaching $k\\ell$ forces $1,\\dots,k-1$ red by reciprocal splitting, which pins $k$ blue, $k\\ell$ red, and blue bands on both sides of $k\\ell$. Balancing two opposite-side denominators yields $F(k,\\ell)=k\\ell+k-1$ on infinite arithmetic progressions for every $k\\ge4$ (including $\\ell=1+(2k-1)j$), beating the eventual $(k+1)\\ell$ bound by $\\ell-k+1$, and forces $F(k,\\ell)\\le k\\ell+k$ for odd $\\ell$ and $k\\ell+2k$ for even $\\ell$.",
+  "evidence": "Standalone Init-only Lean 4.36.0 proof replayed with leanchecker (-v and --fresh); axioms restricted to propext, Classical.choice, Quot.sound; exact-arithmetic Python oracle verified across three execution modes on 680 uniform bounds, 510 exact thresholds and 16 negative controls.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/mixed-linear-reciprocal-rado",
+  "problem": "Determine the mixed off-diagonal Rado number F(k,l) for x_1+...+x_k=y in red against 1/x_1+...+1/x_l=1/y in blue when k>=4 and l>=k^2, tightening prior 3kl and eventual (k+1)l upper bounds."
+}
