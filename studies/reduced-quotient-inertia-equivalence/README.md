@@ -33,7 +33,7 @@ for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
 done
 ```
 
-The verifier uses only the standard library, about ten seconds per run. It makes 116,821 exact rational checks over 2,164 equilibria: triangles as the independent control, quadrilaterals, pentagons, hexagons and octagons in the plane, sites on a line and in space, a degenerate Coulomb equilibrium, a vanishing fourth charge, and six rejected wrong claims. A small floating-point section maximises $F$ along the fiber directly and confirms the Hessian of $\widetilde F$ by finite differences. It reports booleans only, so the certificate is byte-identical across the three modes.
+The verifier uses only the standard library, about ten seconds per run. It makes 116,935 exact rational checks over 2,164 equilibria: triangles as the independent control, quadrilaterals, pentagons, hexagons and octagons in the plane, sites on a line and in space, a degenerate Coulomb equilibrium, a vanishing fourth charge, and six rejected wrong claims. A small floating-point section maximises $F$ along the fiber directly and confirms the Hessian of $\widetilde F$ by finite differences. It reports booleans only, so the certificate is byte-identical across the three modes.
 
 ## Open
 

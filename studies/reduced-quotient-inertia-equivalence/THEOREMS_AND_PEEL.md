@@ -135,7 +135,7 @@ Inertia is computed by symmetric elimination with $2\times2$ pivots and, indepen
 | `mutations_rejected` | six wrong claims rejected, including the unqualified equivalence, the infimum convention, a missing $1/d$, $\widetilde F=\alpha^{-1}\log V$ and a shift of $N-m$ |
 | `float_envelope` | $\widetilde F$ by direct fiber maximisation: finite-difference Hessian equals the Schur formula, contact with $\alpha^{-1}\log V$ at $p$, strict gap nearby; booleans only |
 
-All 116,821 checks pass. The certificate is byte-identical under `-I -B`, `-I -O -B` and `-I -B -W error`. Source mutations that drop the $1/d$, flip the fiber sign, remove the shift $k$, change the gap factor, halve $D\Theta$ or alter $-32/3$ each make the verifier fail.
+All 116,935 checks pass. The certificate is byte-identical under `-I -B`, `-I -O -B` and `-I -B -W error`. Source mutations that drop the $1/d$, flip the fiber sign, remove the shift $k$, change the gap factor, halve $D\Theta$ or alter $-32/3$ each make the verifier fail.
 
 ## 5. Why-peel
 
