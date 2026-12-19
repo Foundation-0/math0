@@ -3,10 +3,10 @@ import IteratedShiftedProducts
 import PolynomialExpansion
 
 /-!
-# Settlement of Erdős Problem #52 (Sum-Product Conjecture) and Shifted/Polynomial Upgrades
+# Formalisation of Erdős Problem #52 (Sum-Product Conjecture) and Shifted/Polynomial Upgrades
 
 We formalize:
-1. **Canonical settlement of Erdős Problem #52 (`erdos_52`):** exact verbatim statement from
+1. **Canonical formalisation of Erdős Problem #52 (`erdos_52`):** statement intended to match
    `FormalConjectures/ErdosProblems/52.lean`, bridging `Theorems.erdos_szemeredi` from
    `lsernau/abc-lean` (including the `A = ∅` boundary case and `0 < ε < 1`).
 2. **Iterated integer sum-product (`erdos_52_iterated_int`):** `h`-fold sums vs. `h`-fold products
@@ -31,7 +31,7 @@ namespace Erdos52
 /-! ### Part 1: Canonical Erdős #52 and Iterated Sum-Product over `ℤ` -/
 
 /-- **Canonical Erdős Problem #52 (Erdős–Szemerédi Sum-Product Conjecture, $250).**
-Verbatim statement from `FormalConjectures/ErdosProblems/52.lean`.
+Intended to match (upstream file not in this repository; not checked) `FormalConjectures/ErdosProblems/52.lean`.
 Bridge to `Theorems.erdos_szemeredi` (`lsernau/abc-lean`), handling `A = ∅`. -/
 theorem erdos_52 : ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), 0 < C ∧ ∀ (A : Finset ℤ),
     (max (A + A).card (A * A).card : ℝ) ≥ C * (A.card : ℝ) ^ (2 - ε) := by

@@ -1,7 +1,7 @@
 import UniformHyperelliptic
 
 /-!
-# Unconditional settlement of Erdős Problem #782 (Parts I and II)
+# Formal proof (over abc-lean, no further hypotheses) of Erdős Problem #782 (Parts I and II)
 
 Both open questions of Erdős Problem #782 (Brown–Erdős–Freedman 1990; Solymosi 2007;
 Cilleruelo–Granville 2007) are answered in the negative with explicit quantitative upper bounds:
@@ -31,13 +31,13 @@ namespace Erdos782
 
 /-- `ContainsQuasiProgression S C k` says that `S` contains a `k`-term quasi-progression of
 diameter `C`: terms `x 0, ..., x (k - 1) ∈ S` and a step `d ≥ 1` with
-`x i + d ≤ x (i + 1) ≤ x i + d + C` for all `i + 1 < k`. Verbatim match to
+`x i + d ≤ x (i + 1) ≤ x i + d + C` for all `i + 1 < k`. Intended to match (the upstream file is not in this repository; not checked)
 `FormalConjectures/ErdosProblems/782.lean`. -/
 def ContainsQuasiProgression (S : Set ℕ) (C k : ℕ) : Prop :=
   ∃ (x : ℕ → ℕ) (d : ℕ), 0 < d ∧ (∀ i < k, x i ∈ S) ∧
     ∀ i, i + 1 < k → x i + d ≤ x (i + 1) ∧ x (i + 1) ≤ x i + d + C
 
-/-- The Hilbert cube with presentation `(a₀; b₁, ..., b_d)`. Verbatim match to
+/-- The Hilbert cube with presentation `(a₀; b₁, ..., b_d)`. Intended to match (the upstream file is not in this repository; not checked)
 `FormalConjectures/ErdosProblems/782.lean`. -/
 def hilbertCube {d : ℕ} (a₀ : ℤ) (b : Fin d → ℤ) : Set ℤ :=
   {x | ∃ ε : Finset (Fin d), x = a₀ + ∑ i ∈ ε, b i}
@@ -182,7 +182,7 @@ theorem quasiProgression_squares_length_le {C k : ℕ}
   have hle : T.card ≤ M := card_five_shift_squares_le hs hT_sq
   omega
 
-/-- **Unconditional disproof of Erdős Problem #782 (Part I).** There is no diameter `C > 0` for
+/-- **Formal disproof (over abc-lean, no further hypotheses) of Erdős Problem #782 (Part I).** There is no diameter `C > 0` for
 which the squares contain arbitrarily long quasi-progressions of diameter `C`. -/
 theorem not_erdos_782_parts_i :
     ¬ (∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ContainsQuasiProgression {n : ℕ | IsSquare n} C k) := by
@@ -368,7 +368,7 @@ theorem hilbertCube_squares_dim_le {d : ℕ} {a : ℤ} {b : Fin d → ℤ} (hb :
   have hle : T.card ≤ M := card_five_shift_squares_le hs hT_sq
   omega
 
-/-- **Unconditional disproof of Erdős Problem #782 (Part II).** The squares do not contain
+/-- **Formal disproof (over abc-lean, no further hypotheses) of Erdős Problem #782 (Part II).** The squares do not contain
 arbitrarily large Hilbert cubes with nonzero generators. -/
 theorem not_erdos_782_parts_ii :
     ¬ (∀ d : ℕ, ∃ (a : ℤ) (b : Fin d → ℤ),

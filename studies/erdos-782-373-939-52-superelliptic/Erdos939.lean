@@ -3,16 +3,16 @@ import Theorems.Bridge.SmallRadical
 import GenericManyTermAbc
 
 /-!
-# Settlement of Erdős Problem #939 Finiteness Frontiers ($r = 4$, Generic $r \ge 5$, and Sharp $r = 6$ Control)
+# Formalisation of Erdős Problem #939 Finiteness Frontiers ($r = 4$, Generic $r \ge 5$, and Sharp $r = 6$ Control)
 
 In `FormalConjectures/ErdosProblems/939.lean`, `Erdos939Sums r` denotes the set of `r - 2`-element
 sets `S : Finset ℕ` of positive, globally coprime `r`-powerful numbers whose sum `∑ s ∈ S, s` is
 also `r`-powerful. As documented there, finiteness of `Erdos939Sums r` is **open for `r = 4` and
 `r = 5`**, while for `r ≥ 6` infinitely many solutions exist along algebraic curves.
 
-We establish three sharp, kernel-verified results:
-1. **Unconditional full settlement of open `r = 4` finiteness (`erdos_939_four_finite`):**
-   `(Erdos939Sums 4).Finite`, proved unconditionally via `abc`.
+We establish three sharp, formalised results:
+1. **Formal proof (over abc-lean, no further hypotheses) of open `r = 4` finiteness (`erdos_939_four_finite`):**
+   `(Erdos939Sums 4).Finite`, proved with no hypotheses beyond abc-lean via `abc`.
 2. **Generic finiteness for every `r ≥ 4` — including open `r = 5` (`erdos_939_generic_finite` and
    `erdos_939_five_generic_finite`):** Firing the post-`abc` direct Jacobian engine
    `GenericAbc.generic_many_term_abc_int` (where classical 3-term `abc` does not apply and upstream
@@ -24,7 +24,7 @@ We establish three sharp, kernel-verified results:
    - Nitaj's `r = 3` coprime 3-powerful sum `2^3 * 3^5 * 73^3 + 271^3 = 919^3` (sharpness of `r ≥ 4`).
    - An explicit infinite prime-indexed family in `Erdos939Sums 6` (`erdos_939_six_infinite`) from
      `(q^6 + 30^6)^6 = (q^6 - 30^6)^6 + 12 q^30 30^6 + 40 q^18 30^18 + 12 q^6 30^30` for all primes
-     `q > 60`, **together with a kernel-verified proof (`erdos_939_six_family_has_relation_size_7`)**
+     `q > 60`, **together with a formalised proof (`erdos_939_six_family_has_relation_size_7`)**
      that every member lies on the explicit quadratic relation `100 X₀ X₂ - 9 X₁² = 0` of size `≤ 7`,
      proving that the relation-exclusion hypothesis of `erdos_939_generic_finite` is sharp and
      necessary at `r = 6`.
@@ -77,9 +77,9 @@ theorem full_prod {ι : Type*} {r : ℕ} (s : Finset ι) (f : ι → ℕ) (hf : 
     exact (hf a (Finset.mem_insert_self a t)).mul
       (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
 
-/-! ### Part 1: Unconditional full settlement of open `r = 4` finiteness -/
+/-! ### Part 1: Formal proof (over abc-lean, no further hypotheses) of open `r = 4` finiteness -/
 
-/-- **Unconditional settlement of open Erdős #939 finiteness at `r = 4`.** There are only finitely
+/-- **Formal proof (over abc-lean, no further hypotheses) of open Erdős #939 finiteness at `r = 4`.** There are only finitely
 many coprime pairs `{a, b}` of positive `4`-powerful numbers whose sum `a + b` is also
 `4`-powerful. -/
 theorem erdos_939_four_finite : (Erdos939Sums 4).Finite := by

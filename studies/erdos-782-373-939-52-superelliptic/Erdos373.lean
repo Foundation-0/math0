@@ -2,9 +2,9 @@ import Theorems.Bridge.Radical
 import Theorems.Bridge.SmallRadical
 
 /-!
-# Unconditional settlement of Erdős Problem #373
+# Formal proof (over abc-lean, no further hypotheses) of Erdős Problem #373
 
-We prove unconditionally that the factorial product equation
+We prove with no hypotheses beyond abc-lean that the factorial product equation
 `n! = a₁! a₂! ⋯ aₖ!` with `n - 1 > a₁ ≥ a₂ ≥ ⋯ ≥ aₖ ≥ 2` has only finitely many solutions
 (`Erdos373.erdos_373`), matching the exact canonical statement in
 `FormalConjectures/ErdosProblems/373.lean`.
@@ -36,7 +36,7 @@ open UniqueFactorizationMonoid Real Filter
 namespace Erdos373
 
 /-- The set `S` of non-trivial solutions to `n! = a₁! ⋯ aₖ!` with `n - 1 > a₁ ≥ ⋯ ≥ aₖ ≥ 2`.
-Verbatim match to `FormalConjectures/ErdosProblems/373.lean`. -/
+Intended to match (the upstream file is not in this repository; not checked) `FormalConjectures/ErdosProblems/373.lean`. -/
 abbrev S : Set (ℕ × List ℕ) :=
   {(n, l) | n ! = (l.map Nat.factorial).prod ∧ l.Pairwise (· ≥ ·)
     ∧ l.headI < (n - 1 : ℕ) ∧ ∀ a ∈ l, 1 < a }
@@ -862,7 +862,7 @@ theorem exists_bound_fst_mem_S : ∃ N₀ : ℕ, ∀ s ∈ S, s.1 ≤ N₀ := by
       Real.log_mul (by norm_num) (by positivity), Real.log_pow, hlog4] at hlog_abc
     nlinarith
 
-/-- **Unconditional settlement of Erdős Problem #373.** The equation `n! = a₁! a₂! ⋯ aₖ!` with
+/-- **Formal proof (over abc-lean, no further hypotheses) of Erdős Problem #373.** The equation `n! = a₁! a₂! ⋯ aₖ!` with
 `n - 1 > a₁ ≥ a₂ ≥ ⋯ ≥ aₖ ≥ 2` has only finitely many solutions. -/
 theorem erdos_373 : S.Finite := by
   obtain ⟨N₀, hN₀⟩ := exists_bound_fst_mem_S
