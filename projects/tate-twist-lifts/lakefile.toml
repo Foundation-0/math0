@@ -1,0 +1,5 @@
+name = "tate"
+version = "0.1.0"
+defaultTargets = ["TateLift"]
+[[lean_lib]]
+name = "TateLift"

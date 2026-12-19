@@ -1,0 +1,5 @@
+name = "TropicalFarkasZ5"
+defaultTargets = ["TropicalFarkasZ5"]
+
+[[lean_lib]]
+name = "TropicalFarkasZ5"

@@ -133,12 +133,14 @@
       label: "Koch curve", tex: "\\dim_H = \\log 4/\\log 3 \\approx 1.2619" },
     hilbert: { axiom: "A", rules: { A: "+BF-AFA-FB+", B: "-AF+BFB+FA-" }, angle: 90, n: 4, copies: 8, gap: 1,
       label: "Hilbert curve H₄", tex: "H:[0,1]\\twoheadrightarrow[0,1]^2" },
-    arrowhead: { axiom: "A", rules: { A: "B-A-B", B: "A+B+A" }, angle: 60, n: 6, copies: 4, gap: 0,
+    arrowhead: { axiom: "A", rules: { A: "B-A-B", B: "A+B+A" }, angle: 60, n: 6, copies: 4, gap: 0, draw: "AB",
       label: "Sierpiński arrowhead", tex: "\\dim_H = \\log 3/\\log 2 \\approx 1.585" },
     levy: { axiom: "F", rules: { F: "+F--F+" }, angle: 45, n: 10, copies: 5, gap: 0,
       label: "Lévy C curve", tex: "\\dim_H = 2" },
     dragon: { axiom: "FX", rules: { X: "X+YF+", Y: "-FX-Y" }, angle: 90, n: 11, copies: 3, gap: 0,
       label: "Heighway dragon", tex: "\\dim_H \\partial D \\approx 1.5236" },
+    gosper: { axiom: "A", rules: { A: "A-B--B+A++AA+B-", B: "+A-BB--B-A++A+B" }, angle: 60, n: 3, copies: 6, gap: 0, draw: "AB",
+      label: "Gosper flowsnake", tex: "\\dim_H \\partial G = 2\\log 3/\\log 7 \\approx 1.1292" },
   };
   G.lsystems = LSYS;
   G.lcurve = function (name) {
@@ -147,9 +149,9 @@
     for (let i = 0; i < L.n; i++) s = s.replace(/./g, (c) => L.rules[c] || c);
     let x = 0, y = 0, h = 0;
     const da = (L.angle * Math.PI) / 180;
-    const pts = [[0, 0]];
+    const pts = [[0, 0]], draw = L.draw || "F";
     for (const c of s) {
-      if (c === "F" || (name === "arrowhead" && (c === "A" || c === "B"))) {
+      if (draw.includes(c)) {
         x += Math.cos(h); y += Math.sin(h); pts.push([x, y]);
       } else if (c === "+") h += da;
       else if (c === "-") h -= da;

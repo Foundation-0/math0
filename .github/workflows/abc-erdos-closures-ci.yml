@@ -1,0 +1,65 @@
+name: abc-erdos-closures-ci
+
+# Builds the ten Mathlib-only modules of studies/abc-erdos-closures, replays them with
+# leanchecker, and checks the axiom list of the headline theorems. The modules that need
+# upstream abc-lean (about 15 minutes for Theorems.Abc) are not built here.
+
+on:
+  pull_request:
+    paths:
+      - 'studies/abc-erdos-closures/**'
+      - '.github/workflows/abc-erdos-closures-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/abc-erdos-closures/**'
+      - '.github/workflows/abc-erdos-closures-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mathlib-only-modules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/abc-erdos-closures
+          use-github-cache: false
+          build: false
+
+      - name: Build the Mathlib-only library
+        working-directory: studies/abc-erdos-closures
+        run: lake build
+
+      - name: Replay each module with leanchecker
+        working-directory: studies/abc-erdos-closures
+        run: |
+          set -euo pipefail
+          for m in Erdos936FromAbc Erdos977FromAbc Wave4ABC Wave4Block Wave4Factorial \
+                   Erdos367FromAbc Erdos935FromAbc Erdos364FromAbc Erdos393FromAbc \
+                   FermatCatalanBealFromAbc; do
+            echo "== $m"
+            lake env leanchecker "$m"
+          done
+
+      - name: Headline theorems use only the three standard axioms
+        working-directory: studies/abc-erdos-closures
+        run: |
+          set -euo pipefail
+          lake env lean PrintAxioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 14
+          # Join wrapped lines, then check that every line lists exactly the standard set.
+          tr -d '\n' < axioms.txt | sed "s/'[^']*' depends on axioms:/\n&/g" | tail -n +2 > flat.txt
+          test "$(grep -c "" flat.txt)" -eq 14
+          if grep -v 'axioms: \[propext, *Classical.choice, *Quot.sound\]' flat.txt; then
+            echo "unexpected axioms"; exit 1
+          fi
+          rm -f axioms.txt flat.txt
