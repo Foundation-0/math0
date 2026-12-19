@@ -12,18 +12,22 @@ f2a2d449c38be790fe30d32cf64d13f5fdcc3997ac1145ff8f6fa516ce6cab95  ArtinClosure.l
 6f1e004a67836566c0881616682101a24dab1c5cb3a2a6daefab6f79cc1e5b76  Erdos373Closure.lean
 89d435e38131cf87bb6fc5f5328f036c33da654907f2affc53df080b15f6f640  Erdos373Conditional.lean
 973da3dc61492397957a96e78f4c56701f56e0fc32e69fc7ca2269a15f2db74c  HooleyFromErh.lean
-6406d51a42e8bf8e56f7c505992a7169e6c1ce4f3f5453d3c7b389da791af43f  lakefile.toml
+ed745fc52a22fc80d461d96946049d0cd745697ed4ffa4c83d970f9588ad1be0  PillaiClosure.lean
+37a5500907b40948a7e2500b6a1b3d2622890053baedeea038c3f3d8eaee1036  lakefile.toml
 d7938e131718e6b0fc13a39bd826d205cee23bea5bada5d657ba0edce01500d1  lake-manifest.json
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
 c7fce57e932e5bd8ba08d52f26d78bf025834f1b6496bb075048160a0980252c  patches/hooley-lean-4.36.patch
 
-== lake build Erdos373Conditional Erdos373Closure HooleyFromErh ArtinClosure
-   (final run on the files above; the upstream closures of Theorems.Abc and
-   Theorems.Riemann and the 20 modules of the Hooley proof were built earlier
+== lake build Erdos373Conditional Erdos373Closure HooleyFromErh ArtinClosure PillaiClosure
+   (final run on the files above; the upstream closures of Theorems.Abc,
+   Theorems.Riemann and Theorems.PerfectPowers and the 20 modules of the Hooley proof were built earlier
    in the same workspace, so this run replays them)
 info: Erdos373Conditional.lean:43:0: 'Erdos373.erdos_373.variants.of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Erdos373Conditional.lean:44:0: 'PostAbc.erdos373S_eq' does not depend on any axioms
 info: Erdos373Conditional.lean:45:0: 'PostAbc.sixteen_mem' does not depend on any axioms
+info: Erdos373Closure.lean:55:0: 'PostAbc.fcAbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos373Closure.lean:56:0: 'Erdos373.erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos373Closure.lean:57:0: 'PostAbc.fc_erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HooleyFromErh.lean:56:0: 'PostAbc.FC.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HooleyFromErh.lean:57:0: 'PostAbc.FC.extendedRiemannHypothesis'' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HooleyFromErh.lean:58:0: 'PostAbc.FC.hooleyHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,10 +46,8 @@ info: ArtinClosure.lean:159:0: 'PostAbc.FCText.artin_parts_i' depends on axioms:
 info: ArtinClosure.lean:160:0: 'PostAbc.FCText.artin_parts_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ArtinClosure.lean:161:0: 'PostAbc.FCText.artin_power_not_modeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ArtinClosure.lean:162:0: 'PostAbc.FCText.artin_power_modeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Erdos373Closure.lean:55:0: 'PostAbc.fcAbc' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Erdos373Closure.lean:56:0: 'Erdos373.erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Erdos373Closure.lean:57:0: 'PostAbc.fc_erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (19614 jobs).
+info: PillaiClosure.lean:35:0: 'PostAbc.fc_pillais_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19631 jobs).
 EXIT=0
 
 == ulimit -s unlimited; lake env leanchecker <module>, one module at a time
@@ -53,11 +55,12 @@ Erdos373Conditional  exit 0
 Erdos373Closure      exit 0
 HooleyFromErh        exit 0
 ArtinClosure         exit 0
+PillaiClosure        exit 0
    With the default 8 MB stack leanchecker exits with a segmentation fault on the
-   three modules that import the upstream proofs; with an unlimited stack it
-   exits 0. Each run replays the named module only, not its imports.
+   modules that import the upstream proofs (seen on Erdos373Closure, HooleyFromErh
+   and ArtinClosure run together); with an unlimited stack each exits 0. Each run replays the named module only, not its imports.
 
-What this does and does not show. The kernel accepted the five statements
+What this does and does not show. The kernel accepted the statements
 listed in README.md, each with axioms [propext, Classical.choice, Quot.sound].
 They are exactly as strong as the two upstream proofs they compose, which this
 study did not audit. The comparison with Formal Conjectures is against

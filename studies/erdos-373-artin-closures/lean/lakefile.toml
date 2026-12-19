@@ -48,3 +48,8 @@ roots = ["HooleyFromErh"]
 [[lean_lib]]
 name = "ArtinClosure"
 roots = ["ArtinClosure"]
+
+# Group 5: needs upstream Theorems.PerfectPowers (Theorems.Abc plus 7 modules).
+[[lean_lib]]
+name = "PillaiClosure"
+roots = ["PillaiClosure"]

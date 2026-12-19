@@ -1,18 +1,19 @@
-# Erdős 373 and Artin's primitive root conjecture, with their hypotheses discharged
+# Erdős 373, Artin's primitive root conjecture and Pillai's conjecture, with their hypotheses discharged
 
-**Status: Lean-checked on one machine, relative to two upstream proofs that this
-study did not audit. No new mathematics.** Each result below is a composition
-of two formal proofs written by other people. What is new is that the
-compositions exist, compile, and are checked against the Formal Conjectures
-wording.
+**Status: Lean-checked on one machine, relative to public formal proofs by
+other people that this study did not audit. No new mathematics.** Each result
+below is a composition of two such proofs, or (Pillai) a restatement of one.
+What is new is that the compositions exist, compile, and are checked against
+the Formal Conjectures wording.
 
 Authorship: written by an AI agent and checked by the Lean kernel. No person
 has read the Lean line by line.
 
 ## What is proved
 
-Formal Conjectures (commit `b160bce`) marks all five statements
-`research open`.
+Formal Conjectures (commit `b160bce`) marks all six statements
+`research open`. Two of them, `artin_primitive_roots.parts.i` and
+`Catalan.pillais_conjecture`, are in its curated list `FC100OpenSet2`.
 
 | Statement | Formal Conjectures name | Here |
 |---|---|---|
@@ -21,6 +22,7 @@ Formal Conjectures (commit `b160bce`) marks all five statements
 | For `a = a₀ b²` not a perfect power, `a₀` squarefree and `a₀ ≢ 1 (mod 4)`, that density is Artin's constant | `artin_primitive_roots.parts.ii` | same file; `PostAbc.FCText.artin_parts_ii` |
 | For `a = b^m`, `m > 1` odd, `b` not a perfect power, squarefree part of `b` not `≡ 1 (mod 4)`: density is Artin's constant times the power correction factor | `artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` | same file; `PostAbc.FCText.artin_power_not_modeq_one` |
 | The same with squarefree part `≡ 1 (mod 4)`: one more factor, the entanglement factor | `artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` | same file; `PostAbc.FCText.artin_power_modeq_one` |
+| Pillai's conjecture: for positive `a`, `b`, `c`, the equation `a xⁿ − b yᵐ = c` has finitely many solutions with `x, y, m, n > 1` and `(m, n) ≠ (2, 2)` | `Catalan.pillais_conjecture` | `PostAbc.fc_pillais_conjecture` in `lean/PillaiClosure.lean` |
 
 Two supporting statements, in `lean/HooleyFromErh.lean`:
 
@@ -38,14 +40,17 @@ Every theorem above depends on the axioms `propext`, `Classical.choice`,
 
 | Ingredient | Source | Licence |
 |---|---|---|
-| abc (`Theorems.abc_finite`) and the extended Riemann hypothesis (`Theorems.extendedRiemannHypothesis`) | [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) at `6b1a33c`, the readable rewrite of the December 2026 proofs | Apache-2.0 |
+| abc (`Theorems.abc_finite`), Pillai (`Theorems.pillai`) and the extended Riemann hypothesis (`Theorems.extendedRiemannHypothesis`) | [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) at `6b1a33c`, the readable rewrite of the December 2026 proofs | Apache-2.0 |
 | Erdős 373 from abc (`Erdos373.erdos_373.variants.of_abc`) | [`markprizmic1-source/erdos373-abc-lean`](https://github.com/markprizmic1-source/erdos373-abc-lean) at `7645045`, by Mark Vladimir Prizmic; Palomar entry `PALOMAR-2026-12-10-000029`. Its README says an AI agent wrote the argument and the code | MIT |
 | Hooley's theorem: the four Artin statements under `HooleyHypothesis a` | [`ChironTheCentaur/formal-conjectures-proofs`](https://github.com/ChironTheCentaur/formal-conjectures-proofs) at `4f4dc23`, by Skyler Niedzielski; Palomar entry `PALOMAR-2026-12-09-000042`. About 20,000 lines in 20 modules | Apache-2.0 |
 | From upstream abc to the Formal Conjectures abc statement | the same six lines as `fc_abc` in `studies/abc-erdos-closures/lean/FCBridge.lean` of this repository, repeated so this package builds alone | |
 
 What this study adds:
 
-1. The two compositions (`Erdos373Closure.lean`, `ArtinClosure.lean`).
+1. The two compositions (`Erdos373Closure.lean`, `ArtinClosure.lean`), and
+   for Pillai a renaming: the upstream theorem `Theorems.pillai` is the same
+   statement with the two exponent names swapped and the equation written
+   without truncated subtraction (`PillaiClosure.lean`).
 2. `HooleyHypothesis a` from the upstream theorem. The proof is three lines.
    The one thing that is not obvious: the number field structure on the
    splitting field is not a class instance, so the upstream theorem has to be
@@ -70,8 +75,8 @@ What this study adds:
   wrong in a way the kernel cannot see (a mis-stated definition), so is this.
 - **One local build.** Only `Erdos373Conditional.lean` is built in CI. The
   rest needs the upstream closures (649 modules) and was built once, on one
-  machine. `leanchecker` passes on each of the four modules, but only with an
-  unlimited stack; with the default stack it crashes on the three that import
+  machine. `leanchecker` passes on each of the five modules, but only with an
+  unlimited stack; with the default stack it crashes on modules that import
   the upstream proofs.
 - **The comparison with Formal Conjectures is against copied text.** Formal
   Conjectures itself is on Lean 4.34.1 and was not built here. A copying
@@ -101,8 +106,9 @@ Lean 4.36.0, Mathlib `fc4f59e`.
     lake build HooleyFromErh          # adds upstream Theorems.Riemann, 52 more modules
     git -C .lake/packages/FormalConjecturesProofs apply ../../../patches/hooley-lean-4.36.patch
     lake build ArtinClosure           # builds the 20 modules of the Hooley proof
+    lake build PillaiClosure          # adds upstream Theorems.PerfectPowers, 7 more modules
     ulimit -s unlimited
-    lake env leanchecker ArtinClosure # and the other three, one at a time
+    lake env leanchecker ArtinClosure # and the other four, one at a time
 
 After the patch Lake warns that the package has local changes. That is
 expected.
@@ -118,7 +124,7 @@ elaborators) and found none.
 
 1. **Register the compositions.** Formal Conjectures accepts a `formal_proof`
    link for a solved statement. A Palomar-style package (challenge file,
-   solution file, comparator configuration) for these five statements would
+   solution file, comparator configuration) for these six statements would
    let the open labels be changed upstream.
 2. **Upstream the port.** The patch is small and its author may want it.
 3. **Close the universe gap** for `ERH.extended_riemann_hypothesis`: a number
