@@ -1,0 +1,10 @@
+# bash regenerate.sh all, 18 December 2026, x86-64, 16 threads, g++ (GCC) 16.2.1 20260810
+== circulant: all distance sets on Z/n, 1 <= n <= 68 ==
+circulant: summaries match, independent checker agrees, digest matches
+== cayley: dihedral and C_m x C_2, 2 <= m <= 45; binary group F_2^7 ==
+cayley: digest matches, verifier agrees, binary witnesses reproduced
+== seeds: punctured Ramsey seeds, degree budgets ==
+seeds: all six budget tables reproduced
+== edits: one- and two-pair edits of the 41-vertex graph; support census to order 10 ==
+edits: edit distribution and support census reproduced
+exit=0 elapsed_seconds=193

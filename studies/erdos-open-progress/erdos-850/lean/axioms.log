@@ -1,0 +1,14 @@
+timeout -k 5 60 lake env lean Audit.lean
+'Erdos850.G_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.lcm_dvd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.cubic_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.gcd_and_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.valuation_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.rad_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.rad_dvd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.rad_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.adjacent_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.endpoints_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos850.Triple.two_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0

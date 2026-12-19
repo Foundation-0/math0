@@ -1,0 +1,28 @@
+import ConjecturesAndHeritage
+
+-- Section 1: Sidon / B_2[1], Singer Difference Sets, C1a, & OQP #23 (7 theorems)
+#print axioms ConjecturesAndHeritage.sidon_difference_counting_bound_universal
+#print axioms ConjecturesAndHeritage.singer_q2_mod7_exact_sidon
+#print axioms ConjecturesAndHeritage.singer_q3_mod13_exact_sidon
+#print axioms ConjecturesAndHeritage.singer_q4_mod21_exact_sidon
+#print axioms ConjecturesAndHeritage.non_sidon_collision_and_erdos_turan_sharpness
+#print axioms ConjecturesAndHeritage.c1a_autoconv_sum_and_step_bound
+#print axioms ConjecturesAndHeritage.oqp23_welch_etf_d2_sic_gramian_exact
+
+-- Section 2: LuminaBench +4 (2026-11-28) Constructive Cores (8 theorems)
+#print axioms ConjecturesAndHeritage.unit_diameter_elim_budget_universal
+#print axioms ConjecturesAndHeritage.unit_diameter_n36_vs_a136184_counterexample
+#print axioms ConjecturesAndHeritage.consecutive_cycle_step_and_formula_bounds
+#print axioms ConjecturesAndHeritage.consecutive_cycle_0_to_j_path_universal
+#print axioms ConjecturesAndHeritage.heisenberg_group_assoc_and_word_sandwich
+#print axioms ConjecturesAndHeritage.heisenberg_pair_variance_cleared_universal
+#print axioms ConjecturesAndHeritage.rank_two_sharp_lower_bound_universal
+#print axioms ConjecturesAndHeritage.rank_two_q5_extension_witness
+
+-- Section 3: ISMI / OpenITI Classical Algebraic Heritage (6 theorems)
+#print axioms ConjecturesAndHeritage.al_karaji_sum_cubes_eq_sum_sq
+#print axioms ConjecturesAndHeritage.al_karaji_sum_cubes_cleared_universal
+#print axioms ConjecturesAndHeritage.al_samawal_laurent_monomial_index_law
+#print axioms ConjecturesAndHeritage.al_samawal_laurent_table_mul_exact
+#print axioms ConjecturesAndHeritage.ibn_al_haytham_cube_to_fourth_identity
+#print axioms ConjecturesAndHeritage.ibn_al_haytham_sum_fourth_powers_universal

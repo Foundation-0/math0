@@ -1,0 +1,12 @@
+name = "TuranCircCSSHalfTie"
+version = "0.1.0"
+defaultTargets = ["TuranTrace", "CircCSS", "HalfTie"]
+
+[[lean_lib]]
+name = "TuranTrace"
+
+[[lean_lib]]
+name = "CircCSS"
+
+[[lean_lib]]
+name = "HalfTie"

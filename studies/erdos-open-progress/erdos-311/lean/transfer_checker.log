@@ -1,0 +1,3 @@
+timeout -k 5 840 lake env leanchecker --fresh -v Transfer
+replaying Transfer with --fresh
+RC=0

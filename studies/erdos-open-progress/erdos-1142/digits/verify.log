@@ -1,0 +1,7 @@
+before=110 after=21 checked_rotations=651
+-I -B PASS
+-I -O -B PASS
+-I -B -W error PASS
+84f387a092d23c9ec6b4c2d7df9b4097b29baa5bbbcb0ee45349da43e0b883b9  rotate.cpp
+adc8eccde361818d39c7d5bc09bec81cae91dc073cfe5ba50b94357e9c5efd6b  lift.py
+ad6f1269b2fdbf1a139392bff3b4d6a5f3f8120e460462b1851a0d0d7e8b3c3c  rotation.txt

@@ -1,0 +1,83 @@
+11 21
+13 36
+15 64
+17 111
+19 193
+21 380
+23 562
+25 835
+27 1741
+29 2619
+31 4364
+33 8283
+35 11544
+37 19456
+39 36304
+41 51410
+43 83668
+demo 29 7 3 split; Schrijver packings 60
+38/38 distinct corruptions rejected by both readers
+circulant PASS normal
+circulant PASS optimized
+circulant PASS warnings
+sources audited 13; core floats=0; bare asserts=0; proof holes=0; pycache=0
+Critical graph check regular
+critical 7 excluded 7
+critical 8 excluded 7
+critical 9 excluded 124
+root 5 pairs 112 survivors 0
+root 6 pairs 108 survivors 0
+Critical graph check optimized
+critical 7 excluded 7
+critical 8 excluded 7
+critical 9 excluded 124
+root 5 pairs 112 survivors 0
+root 6 pairs 108 survivors 0
+Critical graph check checked
+critical 7 excluded 7
+critical 8 excluded 7
+critical 9 excluded 124
+root 5 pairs 112 survivors 0
+root 6 pairs 108 survivors 0
+catalogue archives match pinned SHA-256 values
+regenerated 45.cert and 47.cert match OMITTED.sha256
+3 valid baselines, 46 distinct negative controls
+regular controls PASS, counts match
+21 240 93 147
+25 464 93 371
+27 1434 347 1087
+33 6768 868 5900
+35 11150 988 10162
+39 48462 3343 45119
+45 399420 14267 385153
+47 364724 8771 355953
+39/6919 chi=7 omega=3 alpha=6 asymmetric-edge=0,1
+optimized controls PASS, counts match
+21 240 93 147
+25 464 93 371
+27 1434 347 1087
+33 6768 868 5900
+35 11150 988 10162
+39 48462 3343 45119
+45 399420 14267 385153
+47 364724 8771 355953
+39/6919 chi=7 omega=3 alpha=6 asymmetric-edge=0,1
+checked controls PASS, counts match
+21 240 93 147
+25 464 93 371
+27 1434 347 1087
+33 6768 868 5900
+35 11150 988 10162
+39 48462 3343 45119
+45 399420 14267 385153
+47 364724 8771 355953
+39/6919 chi=7 omega=3 alpha=6 asymmetric-edge=0,1
+catalogue PASS 3/3
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Tihany.alphaFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tihany.orderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tihany.rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tihany.order23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tihany.checkRanges' does not depend on any axioms
+leanchecker --fresh Transfer RC=0
+replay PASS

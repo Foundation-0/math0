@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "F4OctonionCert"
+version = "0.1.0"
+defaultTargets = ["F4OctonionCert", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "F4OctonionCert"
+
+[[lean_lib]]
+name = "VerifyAxioms"

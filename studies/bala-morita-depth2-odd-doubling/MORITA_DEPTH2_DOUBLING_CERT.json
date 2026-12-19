@@ -1,0 +1,277 @@
+{
+  "checks": 92777,
+  "failures": 0,
+  "invariant_tests": {
+    "algebraic_log_series_verified_degree": 24,
+    "binomial_shadow_and_tauraso_checks": 516,
+    "coeff_set_size": 37,
+    "feature_set": [
+      "q2",
+      "q3",
+      "q5",
+      "H3",
+      "H4",
+      "H6",
+      "E_pm3",
+      "B_pm3",
+      "ap3",
+      "ap4",
+      "c3",
+      "c4"
+    ],
+    "residue_class_mod12_non_reduction_7_250": {
+      "p_mod12_eq_1": {
+        "B1_3": {
+          "best": "5/4*q2 + 1/6*q3",
+          "best_count": 3,
+          "n_primes": 11
+        },
+        "B1_4": {
+          "best": "-5/4*q2 + 3*E_pm3",
+          "best_count": 3,
+          "n_primes": 11
+        },
+        "n_primes": 11
+      },
+      "p_mod12_eq_11": {
+        "B1_3": {
+          "best": "-1/3*q2 + -1/4*q3",
+          "best_count": 4,
+          "n_primes": 13
+        },
+        "B1_4": {
+          "best": "-3*H3 + 5/4*E_pm3",
+          "best_count": 4,
+          "n_primes": 13
+        },
+        "n_primes": 13
+      },
+      "p_mod12_eq_5": {
+        "B1_3": {
+          "best": "-3/2*H6 + -3/4*ap4",
+          "best_count": 4,
+          "n_primes": 12
+        },
+        "B1_4": {
+          "best": "6*q3 + 1*ap4",
+          "best_count": 4,
+          "n_primes": 12
+        },
+        "n_primes": 12
+      },
+      "p_mod12_eq_7": {
+        "B1_3": {
+          "best": "-5/4*q3 + -2*H6",
+          "best_count": 4,
+          "n_primes": 14
+        },
+        "B1_4": {
+          "best": "-2/3*ap3 + -2/3*c4",
+          "best_count": 4,
+          "n_primes": 14
+        },
+        "n_primes": 14
+      }
+    },
+    "verdict": "FINITE_SEARCH: exact series is 2*ln(2/(1+sqrt(1-x))), whose full half-sum collapses via (-1)^k C((p-1)/2,k)/k to -H_{(p-1)/2} == 2*q_p(2) (mod p), while incomplete truncations at floor(p/3) and floor(p/4) resist all 1- and 2-feature rational combinations of q_p(2,3,5), H_{p/3,p/4,p/6}, E_{p-3}, B_{p-3}, a_p(E_3,E_4), and C(2*floor(p/s),floor(p/s))/4^floor(p/s) even when split by p mod 12."
+  },
+  "q47_cancellation": {
+    "c1_val2_count_s_ge3_p_le101": 22,
+    "c1_val3_hits_s_ge3_p_le101": [
+      [
+        4,
+        7
+      ]
+    ],
+    "half_range_neg1_checks": 181,
+    "half_range_neg1_val3_hits_le53": [
+      [
+        4,
+        7
+      ],
+      [
+        10,
+        17
+      ]
+    ],
+    "rational_c2_minus_c3": "196/45 = 4 * 7^2 / 45 (mod 7 == 0, even mod 49 == 0)",
+    "structural_m2_Qii_cancellation": "H_5 == H_1 == 1 (mod 7) forces [m^2] Q_ii(4,7) = H_1 * B_1(4,7) == 0 (mod 7)",
+    "verdict": "HYBRID_COLLISION_NON_UNIVERSAL: [m^2]Q_ii=0 is structural (harmonic reflection), c2-c3=196/45=4*7^2/45 is finite-rational p=7 coincidence, and Q(-1)=3-2*H_4=0 mod 7 is sporadic (same law hits (10,17), not (9,17)); together they force c1=(c2-c3)-Q(-1)=0 mod 7 (3 sources 2+3+2=7=0). Falsified as universal by (3,3109) where c1=2131!=0 and Q(-1)=125!=0."
+  },
+  "theorem_a_morita_depth2": {
+    "Q_3_3109": {
+      "E_3106_from_Halt2": 840,
+      "H_alt2_3109": 1680,
+      "Q_i": [
+        0,
+        386
+      ],
+      "Q_ia_B1_lift_div_p": [
+        0,
+        1224
+      ],
+      "Q_ib_neg_wHprev": [
+        0,
+        2271
+      ],
+      "Q_ii_by_ak": [
+        [
+          0,
+          2096
+        ],
+        [
+          0,
+          2056,
+          2056
+        ]
+      ],
+      "Q_ii_morita_digamma": [
+        0,
+        1043,
+        2056
+      ],
+      "Q_iii_upper_double_carry": [
+        0,
+        702,
+        200
+      ],
+      "Q_tot": [
+        0,
+        2131,
+        2256
+      ],
+      "formula": "2256*m^2 + 2131*m (mod 3109)",
+      "upper_buckets": [
+        0,
+        102,
+        400
+      ],
+      "upper_sum_mod_3109": 502
+    },
+    "Q_4_7": {
+      "Q_i": [
+        0,
+        2
+      ],
+      "Q_ia_B1_lift_div_p": [
+        0,
+        6
+      ],
+      "Q_ib_neg_wHprev": [
+        0,
+        3
+      ],
+      "Q_ii_by_ak": [
+        [
+          0,
+          3
+        ],
+        []
+      ],
+      "Q_ii_morita_digamma": [
+        0,
+        3
+      ],
+      "Q_iii_upper_double_carry": [
+        0,
+        2,
+        3,
+        3
+      ],
+      "Q_tot": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "formula": "3*m^3 + 3*m^2 (mod 7)",
+      "upper_buckets": [
+        0,
+        0,
+        5,
+        4
+      ]
+    },
+    "degree_bound_checks": 480,
+    "general_mod_p3_residual_checks": 784,
+    "genus0_s1_s2_harmonic_euler_checks": 16,
+    "morita_digamma_checks": 1152,
+    "upper_weight_duality_checks": 155,
+    "wolstenholme_kazandzidis_checks": 176
+  },
+  "theorem_b_divisor_and_odd_doubling": {
+    "P_6_3109": {
+      "B_3_3109": [
+        2349,
+        0
+      ],
+      "B_6_3109": [
+        2827,
+        2631,
+        0
+      ],
+      "evals": {
+        "-1": {
+          "Delta1_mod_p2": 1486102,
+          "P_6_3109": 478
+        },
+        "0": {
+          "Delta1_mod_p2": 0,
+          "P_6_3109": 0
+        },
+        "1": {
+          "Delta1_mod_p2": 8179779,
+          "P_6_3109": 2631
+        },
+        "2": {
+          "Delta1_mod_p2": 6693677,
+          "P_6_3109": 2153
+        },
+        "3": {
+          "Delta1_mod_p2": 5207575,
+          "P_6_3109": 1675
+        },
+        "7": {
+          "Delta1_mod_p2": 8929048,
+          "P_6_3109": 2872
+        }
+      },
+      "formula": "2631*m (mod 3109), degree 1 (dropped from generic degree 2)",
+      "second_diff_mod_3109": 0
+    },
+    "control_P_6_3119": {
+      "B_6_3119": [
+        126,
+        2488,
+        655
+      ],
+      "P_values_m0_3": [
+        0,
+        679,
+        2013,
+        883
+      ],
+      "degree": 2,
+      "second_diff_mod_3119": 655
+    },
+    "divisor_refinement_Fp_checks": 1377,
+    "divisor_refinement_Q_checks": 777,
+    "even_split_witness_4_7_to_8_7": {
+      "B_4_7": [
+        2,
+        0
+      ],
+      "B_8_7": [
+        0,
+        2,
+        6,
+        1
+      ]
+    },
+    "odd_doubling_Fp_checks": 92,
+    "odd_doubling_Q_checks": 56,
+    "sharpness_split_controls": 145
+  },
+  "title": "Morita Gamma_p Depth-2 Shadow, Q(4,7), Odd-Doubling, & Invariant Tests",
+  "verdict": "CERTIFIED"
+}

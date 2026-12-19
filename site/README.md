@@ -1,0 +1,78 @@
+# math0 website
+
+A static GitHub Pages site for Math0. The homepage showcases original theorems and settled
+questions; the full interactive catalogue lives at `catalog.html`. The mathematics can be read
+and re-checked on GitHub.
+
+- `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
+- `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
+  `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
+  the folders that **open pull requests** add, which are tagged "in review".
+- `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`, every two hours (to
+  pick up new or updated PRs), and on demand. A merged PR's work loses its tag at the next build,
+  so the page never needs editing when PRs merge.
+- Each open PR on the Blackboard shows three checkboxes and nothing more: **Math checked**,
+  **Computations reproduce** and, when the PR has Lean files, **Lean proof checked**, plus a short
+  status. A math PR reads "checked · held for final fixes and polish" only when someone other than
+  its author has added the `held:polish` label after the latest standing change request, Math
+  checked is ticked, and no current review or comment reports an open problem: a proof gap, a
+  reproducibility problem, a verifier defect or a Lean problem. "Current" means each reviewer's
+  latest verdict review and everything they posted after it (inline and conversation comments
+  included), plus anything posted after the latest change request. The parser can stop that status but
+  cannot set it; on the Repo page it suggests the label when every change request reads as polish
+  only. A reported problem also clears the box it concerns. Approved PRs read "approved". Verdicts
+  are counted as GitHub counts them, and the PR author's own reviews never tick a box. The boxes come from the PR's code reviews (see `repo/` below);
+  review text never reaches the public page. `scripts/test_build_site_reviews.py` tests these rules
+  against real review sentences from this repository and many invented ones.
+- `repo/` is the **Repo** page, a working view for contributors and maintainers. It reads
+  `repo.json`, which is also generated and not committed. It shows the review queue with each PR's
+  next step, verdicts per reviewer and whether each saw the current head, two sentences quoted from
+  one review, which the card names and links (the most recent standing review, preferring the
+  current head), blocker kinds gathered from every standing change request, CI at the head commit,
+  size and merge state. It also shows PRs merged in the last 14 days, people, and which folders on
+  `main` have no CI job or checksum file. Its views (Queue, Merged, People, Coverage, Guide) sit
+  behind hash routes, so a filtered queue can be linked (`repo/#queue?lane=author&q=lean`); the
+  Guide view gives the rules. To
+  override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
+  `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
+- `records.json` is the hand-written data file. Its `headliners` object holds two uncapped
+  shelves: `theorems` for results developed here, and `solves` for stated problems. Use a proof,
+  a counterexample, or an exactly settled case (name its scope and what remains open), not a
+  tighter bound, an open PR or a conjectural claim. Each card links its research record or
+  original question, and its proof or certificate. The same file
+  supplies the catalogue’s **Hall of Records** (§0). It lists the
+  records (previous best, new result, how it is checked, where the proof is, and a "since improved"
+  note when a later result beats it), the results the tracking issue picks to show first, and the
+  smaller Erdős results. Prose fields are plain text with `$...$` for inline TeX. The builder checks
+  the file and stops on a missing field, a duplicate id, a link that is not https or a bad PR
+  reference. `scripts/test_build_site_records.py` runs the same checks in CI. At each build it also
+  looks up every PR not recorded as merged, so tags change from "in review" to "merged" on their
+  own. New results and "since improved" notes are added by hand.
+- `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
+  as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
+  listed on its Blackboard entry.
+
+New entries need no page changes when they land in one of those folders. Unproved statements
+(`statements_only/`, each ending in `:= sorry`) are shown as open targets and never counted as theorems.
+
+## Preview locally
+
+```sh
+python scripts/build_site.py            # reads open PRs through the GitHub API (GITHUB_TOKEN optional)
+python scripts/build_site.py --no-prs   # offline: the checked-out tree only
+python -m http.server -d site 8000      # then open http://localhost:8000 and /repo/
+```
+
+## Link previews
+
+`index.html` carries Open Graph and Twitter card tags pointing at `og.jpg` (1200 × 630) and
+`apple-touch-icon.png` (180 × 180). Both are rendered from `og/card.html`, which reuses the
+page's own shader and 600-cell code, and show no counts, so they do not go stale. To re-render:
+
+```sh
+python -m http.server -d site 8765 &
+node scripts/render_previews.js      # needs Playwright with Chromium
+```
+
+The preview tags use absolute URLs on `https://foundation-0.github.io/math0/`; update them if the
+site moves to a custom domain.

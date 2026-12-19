@@ -1,0 +1,62 @@
+f290bc51524e10c0d4bf99c70fbb47aeea68db9ad7fa53c5095962b34fb952bf certificate.json
+0af7e5b274722f1f72c81bb1b585f274055b43096533dd294b7492d37c3348ce census.txt
+164744c063120fa8aab3ebd0b255a9ea1e947dafda1bd7e8b732035590daf021 check_a.py
+fc1e673853f5e101f7960af6742bfd0acf31f279071e0203caa12e9c336e4670 check_b.py
+c40a5fd4f4d27048ac8e4e0b2fa11e8033bc747ac2dc86de6f4fdb261845f529 verify.py
+Python 3.14.8
+check_a.py -I -B PASS 48 rejections
+check_a.py -I -O -B PASS 48 rejections
+check_a.py -I -B -W error PASS 48 rejections
+check_b.py -I -B PASS 48 rejections
+check_b.py -I -O -B PASS 48 rejections
+check_b.py -I -B -W error PASS 48 rejections
+R4_PARITY=3/3 CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+48 different controls, 288 rejections
+1 zero exponent
+2 skip two
+3 allow vacuity
+4 skip first solution
+5 omit equality example 7
+6 misclassify one as prime
+7 omit 105
+8 invent late example
+9 shift initial boundary
+10 unproved endpoint
+11 omit last block
+12 skip block 128
+13 duplicate block
+14 wrong exponent
+15 spurious forced prime
+16 remove primitive prime
+17 wrong parity
+18 skip first odd multiple
+19 off by one length
+20 wrapped unsigned length
+21 change intermediate count
+22 change second count
+23 unrecorded residual
+24 claim 499 suffices
+25 nonminimal prime cutoff
+26 composite peak divider
+27 change earliest hard case
+28 move past end
+29 truncate extension
+30 include untested multiplier
+31 witness off by two
+32 wrong power
+33 wrong factor
+34 improper quotient
+35 false quotient
+36 miscount all candidates
+37 miscount first survivors
+38 miscount second survivors
+39 boolean version
+40 zero as boolean
+41 numeric text
+42 missing cofactor
+43 negative prime
+44 extraneous field
+45 duplicate key
+46 floating token
+47 infinity
+48 trailing object

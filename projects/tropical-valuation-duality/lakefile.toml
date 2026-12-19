@@ -1,0 +1,9 @@
+name = "tropical_valuation_duality"
+version = "0.1.0"
+defaultTargets = ["TropicalValuationCone", "KarpBellmanFordDual"]
+
+[[lean_lib]]
+name = "TropicalValuationCone"
+
+[[lean_lib]]
+name = "KarpBellmanFordDual"

@@ -1,0 +1,148 @@
+{
+ "payload": {
+  "all_checks_passed": true,
+  "checks": {
+   "A10_size_bound_j2": true,
+   "A10_size_bound_j3": true,
+   "A1_bookkeeping_12j_plus_64": true,
+   "A1_floor_terms_cancel_3h_plus_3q": true,
+   "A2_library_K_admissible_arithmetic": true,
+   "A3_polynomial_factor_bound": true,
+   "A4_all_j_proof_12j_plus_63": true,
+   "A4_library_K_fails_12j_plus_62_at_j10": true,
+   "A4_library_K_fits_12j_plus_63": true,
+   "A4_library_K_fits_12j_plus_64": true,
+   "A5_growth_exponent_758_inadmissible_at_n65": true,
+   "A5_growth_exponent_759_admissible": true,
+   "A6_all_j_proof_12j_plus_62": true,
+   "A6_sharp_K_fits_12j_plus_62": true,
+   "A7_12j_plus_61_unreachable_at_j10": true,
+   "A8_abc_tower_argument": true,
+   "A8_loggap_shift": true,
+   "A9_tower_squaring_and_four_power": true,
+   "B1_frobenius_shift_mod_p_p2_L3": true,
+   "B1_frobenius_shift_mod_p_p3_L2": true,
+   "B1_frobenius_shift_mod_p_p3_L3": true,
+   "B1_frobenius_shift_mod_p_p5_L2": true,
+   "B2_shift_fails_over_Z_p2_L3": true,
+   "B2_shift_fails_over_Z_p3_L2": true,
+   "B2_shift_fails_over_Z_p3_L3": true,
+   "B2_shift_fails_over_Z_p5_L2": true,
+   "B3_additive_pth_power_nilpotent_p2_L3": true,
+   "B3_additive_pth_power_nilpotent_p3_L2": true,
+   "B3_additive_pth_power_nilpotent_p3_L3": true,
+   "B3_additive_pth_power_nilpotent_p5_L2": true,
+   "B4_shift_defect_valuation_one_attained_p2_L3": true,
+   "B4_shift_defect_valuation_one_attained_p3_L2": true,
+   "B4_shift_defect_valuation_one_attained_p3_L3": true,
+   "B4_shift_defect_valuation_one_attained_p5_L2": true,
+   "B5_additive_has_no_shift_p2_L3": true,
+   "B5_additive_has_no_shift_p3_L2": true,
+   "B5_additive_has_no_shift_p3_L3": true,
+   "B5_additive_has_no_shift_p5_L2": true,
+   "B6_no_skip_level_shift_p2_L3": true,
+   "B6_no_skip_level_shift_p3_L3": true,
+   "B7_weight_shift_by_p": true,
+   "D1_library_condition_suffices": true,
+   "D2_relaxed_condition_suffices": true,
+   "D3_relaxed_condition_sharp_for_X_power": true,
+   "D4_involution_exchanges_linear_forms": true,
+   "D5_application_slack_one_unit": true,
+   "MUT_M1_cutoff_12j_plus_61_with_sharp_K_rejected": true,
+   "MUT_M2_cutoff_12j_plus_62_with_library_K_rejected": true,
+   "MUT_M3_growth_exponent_758_rejected": true,
+   "MUT_M4_binary_form_condition_plus_two_rejected": true,
+   "MUT_M5_skip_level_shift_rejected": true,
+   "MUT_M6_shift_with_power_p_minus_1_rejected": true,
+   "MUT_M8_polynomial_block_2_pow_14_rejected": true
+  },
+  "checks_passed": 53,
+  "checks_total": 53,
+  "claims": {
+   "abc_constant": "tower 3 (12n+87)",
+   "binary_form_condition": "delta + G <= 2G' + 1 (sharp)",
+   "cutoff_exponent_growth_exponent_759": "12j+62",
+   "cutoff_exponent_recorded": "12j+64",
+   "cutoff_exponent_same_growth_exponent": "12j+63",
+   "cutoff_exponent_unreachable_through_height_bound": "12j+61",
+   "frobenius_shift": "D_(i,s)^p = D_(i+1,s) mod p, Witt addition, p in {2,3,5}",
+   "loggap": "LogGap 12 75"
+  },
+  "data": {
+   "A_cutoff_chain": {
+    "block_ratio_coefficients_8f_q_minus_f_q_plus_1": [
+     106439,
+     401247,
+     275517,
+     9317
+    ],
+    "j10_exponent_bit_lengths": {
+     "budget_12j+62": 183,
+     "budget_12j+63": 184,
+     "growth_759_K": 182,
+     "library_K": 183
+    },
+    "j10_margin_ppm": {
+     "any_K_over_12j+61_lower_bound": 926814,
+     "growth_759_K_vs_12j+62": 35952,
+     "library_K_vs_12j+63": 53955
+    },
+    "polynomial_factor_at_10": [
+     31000,
+     32768
+    ],
+    "size_bound_slack_bits": {
+     "2": 2151,
+     "3": 57322
+    }
+   },
+   "B_frobenius_shift": {
+    "p2_L3": {
+     "defect_valuations": [
+      1,
+      2
+     ],
+     "fails_over_Z": 98,
+     "identities_checked": 140,
+     "skip_level_mismatches": 41
+    },
+    "p3_L2": {
+     "defect_valuations": [
+      1,
+      2,
+      3
+     ],
+     "fails_over_Z": 19,
+     "identities_checked": 30,
+     "skip_level_mismatches": 0
+    },
+    "p3_L3": {
+     "defect_valuations": [
+      1,
+      2
+     ],
+     "fails_over_Z": 11,
+     "identities_checked": 20,
+     "skip_level_mismatches": 7
+    },
+    "p5_L2": {
+     "defect_valuations": [
+      1,
+      2
+     ],
+     "fails_over_Z": 6,
+     "identities_checked": 10,
+     "skip_level_mismatches": 0
+    }
+   },
+   "D_binary_forms": {
+    "instances": 560,
+    "sharpness_family_size": 10
+   }
+  },
+  "mutants_rejected": 7,
+  "mutants_total": 7,
+  "schema": "rational_abc_cutoff_constant.v1"
+ },
+ "payload_sha256": "f3a9b13d717297443e80f213e4c336cf7134051d493eaef67082dee2148e6815"
+}

@@ -1,0 +1,6 @@
+name = "StronglyPolyLPAndParity"
+version = "0.1.0"
+defaultTargets = ["StronglyPolyLPAndParity"]
+
+[[lean_lib]]
+name = "StronglyPolyLPAndParity"

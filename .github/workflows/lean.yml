@@ -1,0 +1,110 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same pull request supersedes an older run.
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  # Four runners each rebuild a quarter of the math0 modules from scratch (scripts/lean_shards.py
+  # decides which), so the build takes about a quarter of the time it takes on one runner.
+  shard:
+    name: Build results (shard ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      # At most two Lean processes at once: heavy proof files peak at about 8 GB each.
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ matrix.shard == 1 && '0' || '1' }}  # the freeze check reads the history of FROZEN.sha256
+      - name: Add swap (single proof files need up to 8 GB; the runner has 16 GB)
+        run: |
+          swap=/mnt/math0.swap
+          if [ ! -d /mnt ] || [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -lt 30 ]; then swap=/math0.swap; fi
+          sudo fallocate -l 20G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" >/dev/null && sudo swapon "$swap"
+          free -h
+      - name: Frozen statements are unchanged, append-only, and committed before their proofs
+        if: matrix.shard == 1
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          ORDER: ${{ github.event_name == 'pull_request' && '--order' || '' }}
+        run: |
+          if [ -n "$BASE" ]; then python3 scripts/check_freeze.py --base "$BASE" $ORDER
+          else python3 scripts/check_freeze.py; fi
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          # No GitHub cache: every math0 module (and every formal-conjectures module it imports)
+          # is elaborated and checked by the kernel again on every run, never replayed from an
+          # earlier run.
+          use-github-cache: false
+          build: false
+      - name: Rebuild this shard's results from scratch and re-run their audits
+        run: scripts/verify.sh --clean --shard ${{ matrix.shard }}/4
+      - name: Pack this run's build outputs for the final check
+        run: |
+          dirs=(.lake/build)
+          [ -d lean/.lake/packages/formal_conjectures/.lake/build ] && dirs+=(.lake/packages/formal_conjectures/.lake/build)
+          tar -C lean -cf - "${dirs[@]}" | zstd -T0 -3 -q -o "$RUNNER_TEMP/shard-${{ matrix.shard }}.tar.zst"
+          ls -lh "$RUNNER_TEMP/shard-${{ matrix.shard }}.tar.zst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  build:
+    name: Build and audit every result
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add swap (single proof files need up to 8 GB; the runner has 16 GB)
+        run: |
+          swap=/mnt/math0.swap
+          if [ ! -d /mnt ] || [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -lt 30 ]; then swap=/math0.swap; fi
+          sudo fallocate -l 20G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" >/dev/null && sudo swapon "$swap"
+          free -h
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-github-cache: false
+          build: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-shard-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      # Only outputs the shards built from scratch in this same run are restored.
+      - name: Restore the shards' build outputs
+        run: |
+          for f in "$RUNNER_TEMP"/shards/shard-*.tar.zst; do zstd -dc "$f" | tar -C lean -xf -; done
+      - name: Build the root modules and re-run every audit and statement check
+        run: |
+          expected=$(python3 -c 'import json; print(len(json.load(open("catalog.json"))["results"]))')
+          scripts/verify.sh --roots-only --expect "$expected"
+      - name: The audit commands reject what they should
+        run: scripts/test_audit.sh

@@ -1,0 +1,3 @@
+timeout -k 5 1200 lake env leanchecker --fresh -v Powers1142
+replaying Powers1142 with --fresh
+RC=0

@@ -1,0 +1,9 @@
+name = "sieve461"
+version = "0.1.0"
+defaultTargets = ["Sieve461"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Sieve461"

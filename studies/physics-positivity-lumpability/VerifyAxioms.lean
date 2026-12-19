@@ -1,0 +1,32 @@
+import PhysicsPositivityLumpability
+
+open PhysicsPositivityLumpability
+
+#print axioms p6_moment_c2_nonneg
+#print axioms p6_moment_c3_nonneg
+#print axioms p6_moment_c4_nonneg
+#print axioms p6_single_mass_hankel_sharp_eq
+#print axioms p6_hankel_psd_universal
+#print axioms p6_shifted_stieltjes_psd_universal
+#print axioms p6_farkas_poly_nonneg
+#print axioms p6_farkas_certificate_soundness
+#print axioms p6_farkas_exclusion_contradiction
+#print axioms p6_canonical_farkas_sound
+#print axioms p6_hankel_violation_excluded_by_farkas
+#print axioms p6_concrete_acausal_1_2_3_excluded
+#print axioms p11_contraction_iter_sound
+#print axioms p11_lumpability_commutation_telescope
+#print axioms p11_exact_lumpability_zero_error
+#print axioms p11_lumpability_defect_monotone
+#print axioms natAbsDiff_self
+#print axioms natAbsDiff_symm
+#print axioms natAbsDiff_tri
+#print axioms natAbsDiff_add_le
+#print axioms natAbsDiff_mul_left
+#print axioms p11_block_sum_l1_contraction
+#print axioms p11_general_coarse_graining_monotonicity
+#print axioms p11_4to2_coarse_graining_monotonicity
+#print axioms p11_intra_block_strict_capacity_loss
+#print axioms p11_scaled_stochastic_2x2_contraction
+#print axioms physics_peel_total_buildable_eq_15
+#print axioms physics_peel_yield_monotone_and_halts

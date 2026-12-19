@@ -1,0 +1,10 @@
+# Verification Report: DDlog/DBSP Z-Set Incremental Algebra & 0hq/mean CoC / Welford Invariants
+
+- **Verdict:** `PASS_VERIFIED_CPU_PURE_Q_ZERO_AXIOMS` (`LIVE_LEAN_436_VERIFIED`)
+- **Spec SHA-256:** `0f78d2857b861f693e6c92f6a938893ebddafdba5a96becdbf6f9bcee7a5f816`
+- **Gates:** `lean_zero_axioms=True` (live kernel + leanchecker --fresh passed), `ddlog_zset=True`, `mean_coc=True`, `heritage_r5=True`
+- **Lean 4.36.0 (`ZSetIncrementalAndCoC`):** `24/24` zero-axiom theorems, `mode=live_lean`, `leanchecker_fresh_executed=True`, `live_lean_verified_by_this_run=True`, `live_exit_codes={"lake_build": 0, "leanchecker_fresh": 0, "verify_axioms": 0}`
+- **Family 1 (DDlog Z-Sets & Auto-Ontology DAG):** Abelian group + bilinear join + filter/projection linearity + `distinct` nonlinearity & `ddlog_distinct.rs` `-1 -> +1` bug vs exact `delta_distinct` retraction safety, `i64` overflow (`2^63-1+1 -> -2^63`) vs `PR #1081`, negative-cycle period-2 oscillation vs stratified DAG convergence, `PR #725` lineage, and `120` incremental=batch transactions (`final_distinct_edges=11`)
+- **Family 2 (`0hq/mean` CoC Kernel, PR#1 & Rational/Welford):** Partition sum-splitting + `Q` weighted-mean associativity, shift-invariant variance decomposition (`scaledVar=6`, shifted `5 < 2^53` vs 53-bit binary64 `0`), Chan parallel Welford merge, `PR #1` truncating int div (`2 != 3`) + checked `i64`, and `220` CoC differential kernel cases (`proved=56`, `not_proved=114`, `inconclusive=50`, `unique_ast_pairs=220`, `unique_proved_asts=56`)
+- **Family 3 (Historical Corpus & Relational Bridges):** Al-Khwarizmi group-completion equivalence (`3` pairs + Z-sets), Al-Kashi base-60 positional carry (`[5, 1, 2, 1]`, `60*sin(1 deg)=814259474/60^5`), fixed-radix remainder wall, and `Auto-Ontology` `>= 9/10` FK containment (`9/10` pass vs `4/5` fail + dense `1..N` surrogate-ID trap)
+- **R5 Negative Controls & AST Hygiene:** `24/24` killed, `0` AST float/complex/Div/Pow/Assert/AnnAssign/NamedExpr/dunder escapes, `0` CRLF, `0` leaks, `0` `__pycache__`/`.lake`

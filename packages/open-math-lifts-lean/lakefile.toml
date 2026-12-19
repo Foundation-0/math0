@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "OpenMathLifts"
+version = "0.1.0"
+defaultTargets = ["OpenMathLifts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "OpenMathLifts"
+
+[[lean_lib]]
+name = "VerifyAxioms"

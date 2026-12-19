@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+name = "StrassenPositivstellensatz"
+version = "0.1.0"
+defaultTargets = ["StrassenPositivstellensatz"]
+
+[[lean_lib]]
+name = "StrassenPositivstellensatz"

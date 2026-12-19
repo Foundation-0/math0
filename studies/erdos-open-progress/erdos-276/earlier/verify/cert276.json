@@ -1,0 +1,20 @@
+{
+ "witness_index": 403,
+ "second_witness_index": 3691,
+ "prime_bound_B": 10000000,
+ "rank_bound_Z": 10000,
+ "identity_check_range": 1500,
+ "covered_sequence_control": {
+  "name": "Vsemirnov 2004 Graham-type pair",
+  "a0": 106276436867,
+  "a1": 35256392432,
+  "n_range": 600,
+  "prime_bound": 10000
+ },
+ "anchor_box": 40,
+ "anchor_index_window": 40,
+ "legendre_prime_bound": 400,
+ "legendre_seed_box": 6,
+ "fib_tail_start": 100,
+ "fib_tail_moduli_max": 300
+}

@@ -1,0 +1,6 @@
+name = "HypersphereTensorsTorus"
+version = "0.1.0"
+defaultTargets = ["HypersphereTensorsTorus"]
+
+[[lean_lib]]
+name = "HypersphereTensorsTorus"

@@ -1,0 +1,25 @@
+graph 6 3 9 1
+edges 0 3 0 4 0 5 1 3 1 4 1 5 2 3 2 4 2 5
+incidence 1 1 5
+kernel 1 1 1 -1 -1 -1
+blocks 1
+factor 4 1 1 0
+sturm 0 0 0 0
+bass 1 0 2
+jury 1
+verdict 3 1 1 0 0
+signing 512 480 480 16 1 0 -9 0 18 0 -6 1 0 -9 0 16 0 0 0 0 0 0 1 0 -9 0 18 0 -6 1 0 -9 0 20 0 -8 1 0 -9 0 20 0 -8 1 0 -9 0 20 0 -8 1 0 -9 0 16 0 0
+graph 12 3 18 0
+edges 0 3 0 4 0 5 1 3 1 5 1 10 2 3 2 4 2 5 4 7 6 9 6 10 6 11 7 9 7 11 8 9 8 10 8 11
+incidence 1 1 11
+kernel 1 1 1 -1 -1 -1 1 1 1 -1 -1 -1
+blocks 2
+factor 1 4 1 0 -9 0 16
+sturm 0 0 0 0
+bass 1 0 -1 0 4 0 -4 0 16
+jury 1
+factor 6 1 1 0
+sturm 0 0 0 0
+bass 1 0 2
+jury 1
+verdict 6 1 1 0 0

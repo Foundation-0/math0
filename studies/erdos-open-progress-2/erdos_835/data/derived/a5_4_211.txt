@@ -1,0 +1,2 @@
+mode=affine b=5 order=4 fixed_site_cycles=211 bundle_rows=3933 columns=1889 budget=300000
+status=EXHAUSTED nodes=1 max_depth=0

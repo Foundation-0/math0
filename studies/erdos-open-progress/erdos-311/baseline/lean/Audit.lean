@@ -1,0 +1,24 @@
+import Gap311
+#print axioms Gap311.D_ne
+#print axioms Gap311.dvd_D
+#print axioms Gap311.clear_error
+#print axioms Gap311.error_eq
+#print axioms Gap311.gap_lower
+#print axioms Gap311.next_power
+#print axioms Gap311.power_dvd
+#print axioms Gap311.weight_dvd_iff
+#print axioms Gap311.residue
+#print axioms Gap311.binary_block
+#print axioms Gap311.binary
+#print axioms Gap311.prime_product
+#print axioms Gap311.form_product
+#print axioms Gap311.binary_pair
+#print axioms Gap311.dominant
+#print axioms Gap311.weighted_spacing
+#print axioms Gap311.err_mono
+#print axioms Gap311.err_insert
+#print axioms Gap311.greedy
+#print axioms Gap311.overshoot
+#print axioms Gap311.threshold_iff
+#print axioms Gap311.three_factor
+#print axioms Gap311.three_uniform

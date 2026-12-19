@@ -1,0 +1,16 @@
+name = "erdos276"
+defaultTargets = ["Projection", "Selection", "Erdos276"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Erdos276"

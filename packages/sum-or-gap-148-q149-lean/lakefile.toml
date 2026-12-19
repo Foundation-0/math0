@@ -1,0 +1,8 @@
+name = "f0_sum_or_gap_148"
+defaultTargets = ["SumOrGap154Tighten", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "SumOrGap154Tighten"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,11 @@
+name = "erdos1210"
+defaultTargets = ["Erdos1210"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Erdos1210"
+roots = ["Erdos1210Partial", "Primorial", "Prefix", "PrefixMax", "Covariance", "Factors", "Dual", "Structure1210", "Analysis1210", "Mean", "Fractional", "Tail", "Premium", "Final1210"]

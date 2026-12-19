@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "GeodesicInterp"
+version = "0.1.0"
+defaultTargets = ["GeodesicInterp"]
+
+[[lean_lib]]
+name = "GeodesicInterp"

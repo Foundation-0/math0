@@ -1,0 +1,32 @@
+== witness41/tight_oracle.py ==
+matches witness41/tight-41.json (12138 bytes)
+== witness41/plant.py ==
+matches witness41/plant-results.json (840 bytes)
+== witness41/equality.py ==
+matches witness41/equality.tsv (101 bytes)
+== seeds/check_slack.py ==
+matches seeds/slack-summary.json (1818 bytes)
+== seeds/profiles.py ==
+matches seeds/profile-results.json (93023 bytes)
+== seeds/check_profiles.py ==
+matches seeds/checked-profiles.json (776 bytes)
+== cayley/check_binary.py ==
+matches cayley/checked-binary.txt (89 bytes)
+== folkman/quotient.py ==
+PASS induced orders 476..941
+== folkman/walkcheck.py ==
+PASS induced orders 476..941
+== folkman/controls.py ==
+PASS induced orders 476..941
+rejected by both 37 graph changes, 13 spectral changes, 2 invalid bounds
+SOURCE_AUDIT=PASS 10 Python sources
+MODE_PARITY=3/3
+PYCACHE=0
+ℹ [2/4] Built Erdos151 (301ms)
+info: Erdos151.lean:111:0: 'Erdos151.edge_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos151.lean:112:0: 'Erdos151.triple_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
+'Erdos151.edge_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.triple_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -DwarningAsError=true Erdos151.lean exit=0
+leanchecker --fresh Erdos151 exit=0

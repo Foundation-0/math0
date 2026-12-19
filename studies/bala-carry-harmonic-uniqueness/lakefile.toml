@@ -1,0 +1,5 @@
+name = "carryHarmonic"
+defaultTargets = ["CarryHarmonic"]
+
+[[lean_lib]]
+name = "CarryHarmonic"

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+name = "StrassenSpectrumDSI"
+version = "0.1.0"
+defaultTargets = ["StrassenSpectrumDSI"]
+
+[[lean_lib]]
+name = "StrassenSpectrumDSI"

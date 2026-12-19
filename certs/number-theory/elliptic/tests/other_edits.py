@@ -1,0 +1,55 @@
+"""Matched errors in the two invariant, CM and rational point computations."""
+
+MODELS = [
+    ("b2", "a1**2 + 4 * a2", "a1**2 + 3 * a2", "u*u + 4*a.a2", "u*u + 3*a.a2"),
+    ("b4", "2 * a4", "3 * a4", "v*u + 2*a.a4", "v*u + 3*a.a4"),
+    ("b6", "a3**2 + 4 * a6", "a3**2 - 4 * a6",
+     "v*v + 4*(i128)a.a6", "v*v - 4*(i128)a.a6"),
+    ("b8", "a2 * a3**2 - a4**2", "a2 * a3**2 + a4**2",
+     "(h*m - k*k)/4", "(h*m + k*k)/4"),
+    ("c4", "24 * b4", "12 * b4", "24*k", "12*k"),
+    ("c6-linear", "36 * b2 * b4", "18 * b2 * b4", "36*k - h*h", "18*k - h*h"),
+    ("c6-constant", "216 * b6", "108 * b6", "216*m", "108*m"),
+    ("delta-square", "27 * b6**2", "9 * b6**2", "27*m*m", "9*m*m"),
+    ("delta-mixed", "9 * b2 * b4 * b6", "8 * b2 * b4 * b6", "9*k*m", "8*k*m"),
+    ("delta-cube", "8 * b4**3", "4 * b4**3", "8*k*k*k", "4*k*k*k"),
+    ("j-weight", "self.c4**3", "self.c4**2", "w.c4*w.c4*w.c4", "w.c4*w.c4"),
+    ("j-sign", "self.delta)", "-self.delta)", "n/g", "-n/g"),
+]
+
+CM = [
+    ("forms-imprimitive", "gcd(a, b, c) != 1", "False",
+     "common(common(a,b),c)==1", "1"),
+    ("forms-boundary", "a > c or", "a >= c or", "a==c && b>=0", "0"),
+    ("machin", "16*a - 4*e", "15*a - 4*e", "cm_scale(cm_atan(5),16)", "cm_scale(cm_atan(5),15)"),
+    ("exp-bisection", "low**64", "low**63 * scale", "i<6", "i<5"),
+    ("nome-sign", "(-1)**(d*n)", "1", "d%2 ? -1 : 1", "1"),
+    ("eisenstein-scale", "4, 240", "4, 24", "240*sigma", "24*sigma"),
+    ("weight-four", "m**(weight-1)", "m**(weight-2)", "i*i*i", "i*i"),
+    ("factor-offset", "j - 1728", "j + 1728", "j-1728", "j+1728"),
+]
+
+MORDELL = [
+    ("tangent", "3*x*x + 2*a[1]*x", "2*x*x + 2*a[1]*x",
+     "3*x+2*a.a2", "2*x+2*a.a2"),
+    ("secant", "Fraction(y - v, x - u)", "Fraction(v - y, x - u)",
+     "p.Y - w*p.Z", "w*p.Z - p.Y"),
+    ("sum-x", "m*m - x - u - a[1]", "m*m - x - u + a[1]",
+     "(a.a2+x)*Z", "(x-a.a2)*Z"),
+    ("sum-y", "m*(x - X) - y - 1", "m*(x - X) - y",
+     "w*d*Z", "(w-2)*d*Z"),
+    ("short-y", "216*v + 108", "216*v - 108", "108*p.Y", "108*(p.Y-2*p.Z)"),
+    ("short-x", "36*u + 3*inv.b2", "36*u - 3*inv.b2",
+     "36*p.X+12*a.a2*p.Z", "36*p.X-12*a.a2*p.Z"),
+    ("lutz", "X.denominator > 1", "X.denominator == 1", "(36*p.X)%p.Z", "(36*p.X)%p.Z==0"),
+    ("minkowski", "isqrt(16*D)", "isqrt(12*D)", "16*D", "12*D"),
+    ("class-split", "len(roots) == 3", "len(roots) == 2", "n-start==3", "n-start==2"),
+    ("norm-parity", "mask ^= 1 << i", "mask |= 1 << i", "1<<i", "(1<<i) & ~mask"),
+    ("sign-cut", "F(1) == -1", "F(1) == 1", "m_eval(a,1)==-1", "m_eval(a,1)==1"),
+    ("height-index", "_bits(z, P, 3)", "_bits(z, P, 2)",
+     "m_bits(a,gen[i],3)", "m_bits(a,gen[i],2)"),
+    ("polarization", "3*(s-t) - 12, 3*(s-t)", "3*(t-s) - 12, 3*(t-s)", "plus-minus", "minus-plus"),
+    ("error-bound", "3*b - 5", "3*b - 3", "3*b-5", "3*b-3"),
+    ("duplication", "2*z.b6*u*v**3", "z.b6*u*v**3", "2*x+a.a2*z", "x+a.a2*z"),
+    ("small-range", "range(-3, 4)", "range(-3, 3)", "x<=3", "x<3"),
+]

@@ -1,0 +1,15 @@
+k=8 ratios=13 records=221 centered_exponents=[64,2097200] PASS
+k=9 ratios=31 records=465 centered_exponents=[64,524336] PASS
+k=10 ratios=37 records=555 centered_exponents=[64,524336] PASS
+k=11 ratios=157 records=1884 centered_exponents=[64,65584] PASS
+k=12 ratios=121 records=1452 centered_exponents=[64,65584] PASS
+k=13 ratios=472 records=4248 centered_exponents=[64,8240] PASS
+k=14 ratios=337 records=3033 centered_exponents=[64,8240] PASS
+k=15 ratios=283 records=2547 centered_exponents=[64,8240] PASS
+k=16 ratios=202 records=1818 centered_exponents=[64,8240] PASS
+k=17 ratios=1822 records=10932 centered_exponents=[64,1072] PASS
+k=18 ratios=850 records=5100 centered_exponents=[64,1072] PASS
+k=19 ratios=5467 records=32802 centered_exponents=[64,1072] PASS
+k=20 ratios=3037 records=18222 centered_exponents=[64,1072] PASS
+k=21 ratios=3280 records=19680 centered_exponents=[64,1072] PASS
+k=22 ratios=4252 records=25512 centered_exponents=[64,1072] PASS

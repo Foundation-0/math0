@@ -1,0 +1,547 @@
+{
+  "payload": {
+    "arithmetic": "exact_Z_Q_fractions_only_zero_floats",
+    "measured_live_experiment": false,
+    "schema": "math0.physics_positivity_lumpability.v1",
+    "suite_p11_lumpability_coarse_graining": {
+      "chains": [
+        {
+          "R_matrix": [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "detailed_balance_verified": true,
+          "exact_lumpable": true,
+          "name": "quotient_symmetrised_reversible",
+          "norm_R_l1": "0/1",
+          "trajectory_T1_to_T8": [
+            {
+              "T": 1,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 2,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 3,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 4,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 5,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 6,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 7,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            },
+            {
+              "T": 8,
+              "commutation_error_l1": "0/1",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "0/1"
+            }
+          ]
+        },
+        {
+          "R_matrix": [
+            [
+              "-1/8",
+              "1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "1/8",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "detailed_balance_verified": true,
+          "exact_lumpable": false,
+          "name": "broken_symmetry_reversible",
+          "norm_R_l1": "1/4",
+          "trajectory_T1_to_T8": [
+            {
+              "T": 1,
+              "commutation_error_l1": "1/4",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "1/4"
+            },
+            {
+              "T": 2,
+              "commutation_error_l1": "5/32",
+              "slack_l1": "11/32",
+              "telescope_bound_T_norm_R": "1/2"
+            },
+            {
+              "T": 3,
+              "commutation_error_l1": "21/256",
+              "slack_l1": "171/256",
+              "telescope_bound_T_norm_R": "3/4"
+            },
+            {
+              "T": 4,
+              "commutation_error_l1": "83/2048",
+              "slack_l1": "1965/2048",
+              "telescope_bound_T_norm_R": "1/1"
+            },
+            {
+              "T": 5,
+              "commutation_error_l1": "319/16384",
+              "slack_l1": "20161/16384",
+              "telescope_bound_T_norm_R": "5/4"
+            },
+            {
+              "T": 6,
+              "commutation_error_l1": "1209/131072",
+              "slack_l1": "195399/131072",
+              "telescope_bound_T_norm_R": "3/2"
+            },
+            {
+              "T": 7,
+              "commutation_error_l1": "4549/1048576",
+              "slack_l1": "1830459/1048576",
+              "telescope_bound_T_norm_R": "7/4"
+            },
+            {
+              "T": 8,
+              "commutation_error_l1": "17051/8388608",
+              "slack_l1": "16760165/8388608",
+              "telescope_bound_T_norm_R": "2/1"
+            }
+          ]
+        },
+        {
+          "R_matrix": [
+            [
+              "-1/8",
+              "1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "1/8",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "detailed_balance_verified": true,
+          "exact_lumpable": false,
+          "name": "slow_intrablock_broken_reversible",
+          "norm_R_l1": "1/4",
+          "trajectory_T1_to_T8": [
+            {
+              "T": 1,
+              "commutation_error_l1": "1/4",
+              "slack_l1": "0/1",
+              "telescope_bound_T_norm_R": "1/4"
+            },
+            {
+              "T": 2,
+              "commutation_error_l1": "17/64",
+              "slack_l1": "15/64",
+              "telescope_bound_T_norm_R": "1/2"
+            },
+            {
+              "T": 3,
+              "commutation_error_l1": "231/1024",
+              "slack_l1": "537/1024",
+              "telescope_bound_T_norm_R": "3/4"
+            },
+            {
+              "T": 4,
+              "commutation_error_l1": "2953/16384",
+              "slack_l1": "13431/16384",
+              "telescope_bound_T_norm_R": "1/1"
+            },
+            {
+              "T": 5,
+              "commutation_error_l1": "37031/262144",
+              "slack_l1": "290649/262144",
+              "telescope_bound_T_norm_R": "5/4"
+            },
+            {
+              "T": 6,
+              "commutation_error_l1": "461481/4194304",
+              "slack_l1": "5829975/4194304",
+              "telescope_bound_T_norm_R": "3/2"
+            },
+            {
+              "T": 7,
+              "commutation_error_l1": "5739271/67108864",
+              "slack_l1": "111701241/67108864",
+              "telescope_bound_T_norm_R": "7/4"
+            },
+            {
+              "T": 8,
+              "commutation_error_l1": "71329865/1073741824",
+              "slack_l1": "2076153783/1073741824",
+              "telescope_bound_T_norm_R": "2/1"
+            }
+          ]
+        }
+      ],
+      "finite_capacity_monotonicity": [
+        {
+          "capacity_loss": "0/1",
+          "l1_macro": "2/1",
+          "l1_micro": "2/1",
+          "label": "inter_block_tight_equality"
+        },
+        {
+          "capacity_loss": "2/1",
+          "l1_macro": "0/1",
+          "l1_micro": "2/1",
+          "label": "intra_block_complete_horizon_collapse"
+        },
+        {
+          "capacity_loss": "3/2",
+          "l1_macro": "0/1",
+          "l1_micro": "3/2",
+          "label": "mixed_partial_collapse"
+        },
+        {
+          "capacity_loss": "3/5",
+          "l1_macro": "1/5",
+          "l1_micro": "4/5",
+          "label": "general_fractional_distributions"
+        }
+      ],
+      "slow_vs_fast_T2_ratio": "17/10",
+      "verification_gates": {
+        "gate_p11_1_exact_lumpable_zero_defect_and_detailed_balance": true,
+        "gate_p11_2_broken_symmetry_positive_defect_and_telescope_bound": true,
+        "gate_p11_3_finite_capacity_monotonicity_and_strict_collapse": true
+      }
+    },
+    "suite_p6_positivity_bootstrap": {
+      "acausal_farkas_3moment": [
+        {
+          "certificate": {
+            "alpha": "4/1",
+            "beta": "-4/1",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "1/1",
+            "reason": "hankel_minor_c2c4_lt_c3sq",
+            "witness_value": "-1/1"
+          },
+          "det_H2": "-1/1",
+          "name": "acausal_hankel_integer",
+          "tuple_c2_c3_c4": [
+            "1/1",
+            "2/1",
+            "3/1"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "25/16",
+            "beta": "-15/8",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "9/16",
+            "reason": "hankel_minor_c2c4_lt_c3sq",
+            "witness_value": "-3/64"
+          },
+          "det_H2": "-1/16",
+          "name": "acausal_hankel_rational",
+          "tuple_c2_c3_c4": [
+            "3/4",
+            "5/4",
+            "2/1"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "9/1",
+            "beta": "12/1",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "4/1",
+            "reason": "hankel_minor_c2c4_lt_c3sq",
+            "witness_value": "-2/1"
+          },
+          "det_H2": "-1/1",
+          "name": "acausal_negative_c3_hankel",
+          "tuple_c2_c3_c4": [
+            "2/1",
+            "-3/1",
+            "4/1"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "1/1",
+            "beta": "0/1",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "0/1",
+            "reason": "c2_negative",
+            "witness_value": "-1/5"
+          },
+          "det_H2": "-9/20",
+          "name": "acausal_negative_c2",
+          "tuple_c2_c3_c4": [
+            "-1/5",
+            "1/2",
+            "1/1"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "1/1",
+            "reason": "c4_negative",
+            "witness_value": "-1/7"
+          },
+          "det_H2": "-11/28",
+          "name": "acausal_negative_c4",
+          "tuple_c2_c3_c4": [
+            "1/1",
+            "1/2",
+            "-1/7"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "4/1",
+            "beta": "-4/1",
+            "cone_type": "hamburger_quadratic_nonneg",
+            "discriminant_4ag_minus_b2": "0/1",
+            "excluded": true,
+            "gamma": "1/1",
+            "reason": "hankel_minor_c2c4_lt_c3sq",
+            "witness_value": "-1/1"
+          },
+          "det_H2": "-1/4",
+          "name": "acausal_c2_zero_nonzero_c3",
+          "tuple_c2_c3_c4": [
+            "0/1",
+            "1/2",
+            "1/1"
+          ]
+        },
+        {
+          "certificate": {
+            "alpha": "0/1",
+            "beta": "1/1",
+            "cone_type": "stieltjes_halfline_nonneg",
+            "discriminant_4ag_minus_b2": "-1/1",
+            "excluded": true,
+            "gamma": "0/1",
+            "reason": "c3_negative_tachyon_free_violation",
+            "witness_value": "-1/2"
+          },
+          "det_H2": "3/4",
+          "name": "acausal_stieltjes_only_neg_c3",
+          "tuple_c2_c3_c4": [
+            "1/1",
+            "-1/2",
+            "1/1"
+          ]
+        }
+      ],
+      "acausal_farkas_h3_sos": {
+        "det_H2": "1/16",
+        "det_H3": "-1/256",
+        "det_S2": "1/32",
+        "name": "h3_sos_exclusion_passing_h2_s2",
+        "positive_uv_checks": [
+          {
+            "name": "single_mass_sharp_boundary",
+            "vT_H3_v": "0/1"
+          },
+          {
+            "name": "two_mass_h2_interior_h3_boundary",
+            "vT_H3_v": "0/1"
+          },
+          {
+            "name": "three_mass_full_interior",
+            "vT_H3_v": "5/729"
+          },
+          {
+            "name": "four_mass_fractional_interior",
+            "vT_H3_v": "619031801/139968000000"
+          }
+        ],
+        "sos_vector_v": [
+          "1/2",
+          "-3/2",
+          "1/1"
+        ],
+        "tuple_c2_to_c6": [
+          "5/4",
+          "9/8",
+          "17/16",
+          "33/32",
+          "61/64"
+        ],
+        "vT_H3_v": "-1/16"
+      },
+      "uv_positive_cases": [
+        {
+          "c2": "3/4",
+          "c3": "3/8",
+          "c4": "3/16",
+          "c5": "3/32",
+          "c6": "3/64",
+          "det_H2": "0/1",
+          "det_H3": "0/1",
+          "det_S2": "0/1",
+          "false_exclusion_attempt": false,
+          "h2_sos_residual": "0/1",
+          "h3_sos_residual": "0/1",
+          "name": "single_mass_sharp_boundary",
+          "regime": "exact_h2_boundary",
+          "s2_sos_residual": "0/1",
+          "spectrum": [
+            [
+              "2/1",
+              "3/1"
+            ]
+          ]
+        },
+        {
+          "c2": "13/4",
+          "c3": "21/8",
+          "c4": "37/16",
+          "c5": "69/32",
+          "c6": "133/64",
+          "det_H2": "5/8",
+          "det_H3": "0/1",
+          "det_S2": "5/16",
+          "false_exclusion_attempt": false,
+          "h2_sos_residual": "0/1",
+          "h3_sos_residual": "0/1",
+          "name": "two_mass_h2_interior_h3_boundary",
+          "regime": "h2_strict_interior_h3_boundary",
+          "s2_sos_residual": "0/1",
+          "spectrum": [
+            [
+              "1/1",
+              "2/1"
+            ],
+            [
+              "2/1",
+              "5/1"
+            ]
+          ]
+        },
+        {
+          "c2": "83/36",
+          "c3": "337/216",
+          "c4": "1619/1296",
+          "c5": "8665/7776",
+          "c6": "49163/46656",
+          "det_H2": "289/648",
+          "det_H3": "5/3888",
+          "det_S2": "173/972",
+          "false_exclusion_attempt": false,
+          "h2_sos_residual": "0/1",
+          "h3_sos_residual": "0/1",
+          "name": "three_mass_full_interior",
+          "regime": "h3_strict_interior",
+          "s2_sos_residual": "0/1",
+          "spectrum": [
+            [
+              "1/1",
+              "1/1"
+            ],
+            [
+              "2/1",
+              "3/1"
+            ],
+            [
+              "3/1",
+              "5/1"
+            ]
+          ]
+        },
+        {
+          "c2": "10841/10800",
+          "c3": "497279/648000",
+          "c4": "25519121/38880000",
+          "c5": "1392305279/2332800000",
+          "c6": "78653822321/139968000000",
+          "det_H2": "27191099/388800000",
+          "det_H3": "33593807/155520000000",
+          "det_S2": "634855559/23328000000",
+          "false_exclusion_attempt": false,
+          "h2_sos_residual": "0/1",
+          "h3_sos_residual": "0/1",
+          "name": "four_mass_fractional_interior",
+          "regime": "h3_strict_interior",
+          "s2_sos_residual": "0/1",
+          "spectrum": [
+            [
+              "1/1",
+              "1/2"
+            ],
+            [
+              "3/2",
+              "2/3"
+            ],
+            [
+              "5/2",
+              "3/4"
+            ],
+            [
+              "4/1",
+              "7/5"
+            ]
+          ]
+        }
+      ],
+      "verification_gates": {
+        "gate_p6_1_all_positive_psd_and_sos_exact": true,
+        "gate_p6_2_sharp_single_mass_boundary_and_strict_interior": true,
+        "gate_p6_3_all_acausal_excluded_zero_false_exclusions": true
+      }
+    }
+  },
+  "payload_sha256": "6e1c26c9bb58d61cde4dd3b0d1be85c97c5fa6aa36142200b7d39b5da95ff911"
+}
