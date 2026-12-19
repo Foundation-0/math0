@@ -1,0 +1,17 @@
+m=5 mixed=1 h=30 infeasible
+m=5 mixed=1 h=31 infeasible
+m=5 mixed=1 h=32 infeasible
+m=5 mixed=1 h=33 infeasible
+m=5 mixed=1 h=34 infeasible
+m=5 mixed=1 h=35 infeasible
+m=5 mixed=1 min_h=36 P=0,1,9,19,32,35 Q=0,4,6,21,28,33
+m=5 mixed=0 h=30 infeasible
+m=5 mixed=0 h=31 infeasible
+m=5 mixed=0 h=32 infeasible
+m=5 mixed=0 h=33 infeasible
+m=5 mixed=0 min_h=34 P=0,2,13,29,30,34 Q=0,7,10,19,25,33
+m=6 mixed=1 h=50 infeasible
+m=6 mixed=1 h=51 infeasible
+m=6 mixed=1 min_h=52 P=0,1,14,19,30,40,52 Q=0,3,7,27,35,44,50
+m=6 mixed=0 h=50 infeasible
+m=6 mixed=0 min_h=51 P=0,1,10,23,42,48,50 Q=0,5,12,16,33,36,51

@@ -1,0 +1,72 @@
+Dual witness SHA256 25e7bb422c1be40bf2da1b8ba9aac7c86fc601c544f156bb48f3b1b6776b4155
+Python 3.14.8
+by_integer.py -I -B PASS 63 rejected
+by_integer.py -I -O -B PASS 63 rejected
+by_integer.py -I -B -W error PASS 63 rejected
+by_fraction.py -I -B PASS 63 rejected
+by_fraction.py -I -O -B PASS 63 rejected
+by_fraction.py -I -B -W error PASS 63 rejected
+R4_PARITY=3/3 CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+1 missing digit
+2 unattainable sixth
+3 repeated digit
+4 boolean zero
+5 missing transition row
+6 tail X
+7 tail X-Y
+8 tail X-Z
+9 tail X-Y-Z
+10 tail X-Y+Z
+11 tail X+Y-Z
+12 tail outside alphabet
+13 tail null transition
+14 tail bad transition type
+15 mass +1 on 0
+16 bad binary digit 0
+17 bad later digit 0
+18 flip first bit 0
+19 bad duration 0
+20 preserve total crossing phases 0
+21 mass +1 on 1
+22 bad binary digit 1
+23 bad later digit 1
+24 flip first bit 1
+25 bad duration 1
+26 mass +1 on 2
+27 bad binary digit 2
+28 bad later digit 2
+29 flip first bit 2
+30 bad duration 2
+31 mass +1 on 3
+32 bad binary digit 3
+33 bad later digit 3
+34 flip first bit 3
+35 bad duration 3
+36 mass +1 on 4
+37 bad binary digit 4
+38 bad later digit 4
+39 flip first bit 4
+40 bad duration 4
+41 preserve total crossing phases 4
+42 mass +1 on 5
+43 bad binary digit 5
+44 bad later digit 5
+45 flip first bit 5
+46 bad duration 5
+47 mass +1 on 6
+48 bad binary digit 6
+49 bad later digit 6
+50 flip first bit 6
+51 bad duration 6
+52 preserve total crossing phases 6
+53 alter test_rate
+54 alter ratio
+55 negative total
+56 string
+57 null
+58 bool
+59 duplicate key
+60 trailing object
+61 unsupported field
+62 noninteger
+63 nonfinite

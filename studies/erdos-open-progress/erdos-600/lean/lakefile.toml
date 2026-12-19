@@ -1,0 +1,6 @@
+name = "lean_erdos600"
+version = "0.1.0"
+defaultTargets = ["Erdos600"]
+
+[[lean_lib]]
+name = "Erdos600"

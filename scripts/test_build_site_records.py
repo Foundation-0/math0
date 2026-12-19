@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Tests for site/records.json and how scripts/build_site.py refreshes the PR states it names.
+
+Run from the repository root:  python scripts/test_build_site_records.py
+Standard library only; no network.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_site as B  # noqa: E402
+
+
+def committed() -> dict:
+    return json.loads(B.RECORDS.read_text(encoding="utf-8"))
+
+
+def tiny(state="open") -> dict:
+    pr = {"repo": "Foundation-0/math0", "number": 7, "state": state}
+    return {
+        "groups": {"g": {"title": "G"}},
+        "headliners": committed()["headliners"],
+        "records": [{"id": "a", "group": "g", "badge": "x", "title": "t", "claim": "c", "text": "t",
+                     "evidence": "e", "url": "https://example.invalid/a", "prs": [dict(pr)]}],
+        "showcase": [{"title": "t", "tex": "x", "text": "t", "evidence": "e",
+                      "url": "https://example.invalid/s", "prs": [dict(pr)]}],
+        "progress": [{"n": "1", "text": "t", "url": "https://example.invalid/p", "prs": [dict(pr)]}],
+    }
+
+
+class CommittedFile(unittest.TestCase):
+    def test_committed_file_has_no_problems(self):
+        self.assertEqual(B.check_records(committed()), [])
+
+    def test_homepage_headliners_are_present(self):
+        for shelf in ("theorems", "solves"):
+            self.assertGreater(len(committed()["headliners"][shelf]), 0)
+
+    def test_headliner_checks_reject_duplicates_and_unsafe_links(self):
+        r = committed()
+        r["headliners"]["theorems"][0]["problem"] = "javascript:alert(1)"
+        r["headliners"]["solves"][0]["url"] = r["headliners"]["theorems"][0]["url"]
+        self.assertIn("headliners.theorems[0]: problem must be https", B.check_records(r))
+        self.assertIn("headliners.solves[0]: repeated proof link", B.check_records(r))
+
+    def test_writeup_must_be_an_existing_site_subpage(self):
+        for link in ("javascript:alert(1)", "../", "does-not-exist/"):
+            with self.subTest(link=link):
+                r = committed()
+                r["headliners"]["theorems"][0]["writeup"] = link
+                self.assertIn("headliners.theorems[0]: writeup must name an existing site subpage",
+                              B.check_records(r))
+
+    def test_missing_records_file_fails_the_build(self):
+        with TemporaryDirectory() as tmp, patch.object(B, "RECORDS", Path(tmp) / "records.json"):
+            with self.assertRaisesRegex(SystemExit, "records.json is required"):
+                B.build_records(online=False)
+
+    def test_missing_headliners_are_rejected(self):
+        r = committed()
+        del r["headliners"]
+        self.assertIn("headliners: expected theorem and solve shelves", B.check_records(r))
+
+    def test_missing_repository_proof_path_is_rejected(self):
+        r = committed()
+        r["headliners"]["theorems"][0]["url"] = B.REPO_URL + "/blob/main/no-such-proof.md"
+        self.assertIn("headliners.theorems[0]: missing repository proof path no-such-proof.md",
+                      B.check_records(r))
+
+    def test_every_record_names_at_least_one_pr(self):
+        for e in committed()["records"]:
+            self.assertTrue(e["prs"], e["id"])
+
+
+class Checks(unittest.TestCase):
+    def test_tiny_file_passes(self):
+        self.assertEqual(B.check_records(tiny()), [])
+
+    def test_missing_field_is_reported(self):
+        r = tiny()
+        del r["records"][0]["claim"]
+        self.assertIn("records[0] (a): missing claim", B.check_records(r))
+
+    def test_unknown_group_is_reported(self):
+        r = tiny()
+        r["records"][0]["group"] = "nope"
+        self.assertTrue(any("unknown group" in e for e in B.check_records(r)))
+
+    def test_duplicate_id_is_reported(self):
+        r = tiny()
+        r["records"].append(copy.deepcopy(r["records"][0]))
+        self.assertTrue(any("duplicate id" in e for e in B.check_records(r)))
+
+    def test_bad_pr_state_is_reported(self):
+        r = tiny(state="pending")
+        self.assertTrue(any("bad PR reference" in e for e in B.check_records(r)))
+
+    def test_non_https_link_is_reported(self):
+        r = tiny()
+        r["progress"][0]["url"] = "javascript:alert(1)"
+        self.assertTrue(any("not https" in e for e in B.check_records(r)))
+
+    def test_previous_source_without_previous_value_is_reported(self):
+        r = tiny()
+        r["records"][0]["was_by"] = "someone"
+        self.assertTrue(any("was_by without was" in e for e in B.check_records(r)))
+
+    def test_unpaired_dollar_in_text_is_reported(self):
+        r = tiny()
+        r["showcase"][0]["text"] = "costs $5 and $x^2$"
+        self.assertTrue(any("unpaired $ in text" in e for e in B.check_records(r)))
+
+
+class Refresh(unittest.TestCase):
+    def fetch_from(self, answers):
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            a = answers[url.rsplit("/", 1)[1]]
+            if isinstance(a, Exception):
+                raise a
+            return a
+        return fetch, seen
+
+    def test_open_pr_that_merged_becomes_merged_everywhere(self):
+        r = tiny()
+        fetch, seen = self.fetch_from({"7": {"state": "closed", "merged_at": "2026-12-19T00:00:00Z"}})
+        self.assertEqual(B.refresh_record_prs(r, fetch), 3)
+        self.assertEqual({p["state"] for p in B.record_prs(r)}, {"merged"})
+        self.assertEqual(len(seen), 1)  # one lookup per distinct PR
+
+    def test_closed_without_merge_becomes_closed(self):
+        r = tiny()
+        fetch, _ = self.fetch_from({"7": {"state": "closed", "merged_at": None}})
+        B.refresh_record_prs(r, fetch)
+        self.assertEqual({p["state"] for p in B.record_prs(r)}, {"closed"})
+
+    def test_still_open_is_unchanged(self):
+        r = tiny()
+        fetch, _ = self.fetch_from({"7": {"state": "open", "merged_at": None}})
+        self.assertEqual(B.refresh_record_prs(r, fetch), 0)
+
+    def test_failed_lookup_keeps_recorded_state(self):
+        r = tiny()
+        fetch, _ = self.fetch_from({"7": OSError("offline")})
+        self.assertEqual(B.refresh_record_prs(r, fetch), 0)
+        self.assertEqual({p["state"] for p in B.record_prs(r)}, {"open"})
+
+    def test_merged_prs_are_not_looked_up(self):
+        r = tiny(state="merged")
+        fetch, seen = self.fetch_from({})
+        B.refresh_record_prs(r, fetch)
+        self.assertEqual(seen, [])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

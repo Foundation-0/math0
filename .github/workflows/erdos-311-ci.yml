@@ -1,0 +1,61 @@
+name: Erdos 311 CI
+
+# Replays the five exact-arithmetic Python runners of the Erdos 311 record study.
+# Each runner executes its oracles in the three isolated modes (-I -B, -I -O -B,
+# -I -B -W error), requires identical output and rejects its negative controls.
+#
+# Lean waiver: the four Lean 4.33.1 + Mathlib projects (lean/, ideas/lean/,
+# neighbor317/, baseline/lean/) are NOT built here. Their replays need a Mathlib
+# cache and take up to about twenty minutes each; the committed build, axiom and
+# leanchecker logs in those folders record local runs. The catalogue Lean build in
+# lean.yml does not cover them either. The Python runners below do not depend on Lean.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-open-progress/erdos-311/**"
+      - ".github/workflows/erdos-311-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-open-progress/erdos-311/**"
+      - ".github/workflows/erdos-311-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay-erdos-311:
+    name: Erdos 311 exact runners, three modes each
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record, dual, density, non-product and baseline runners
+        working-directory: studies/erdos-open-progress/erdos-311
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          timeout -k 5 300 python3 -I -B -W error verify.py
+          timeout -k 5 200 python3 -I -B -W error ideas/verify_dual.py
+          timeout -k 5 250 python3 -I -B -W error neighbor317/verify.py
+          timeout -k 5 350 python3 -I -B -W error nonproduct/verify.py
+          (cd baseline && timeout -k 5 300 python3 -I -B -W error verify.py)
+
+      - name: No stray files after the runs
+        run: |
+          set -euo pipefail
+          if git status --porcelain --untracked-files=all | grep -q .; then
+            git status --porcelain --untracked-files=all
+            echo "Dirty working tree"
+            exit 1
+          fi

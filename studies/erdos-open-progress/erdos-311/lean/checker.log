@@ -1,0 +1,3 @@
+timeout -k 5 650 lake env leanchecker --fresh -v Peel
+replaying Peel with --fresh
+RC=0

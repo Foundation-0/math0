@@ -1,0 +1,33 @@
+N01 ORB REJECT: error list length != K
+N02 ORB REJECT: termination step mismatch
+N03 ORB REJECT: error list mismatch
+N04 ORB REJECT: error list mismatch
+N05 ORB REJECT: error list length != K
+N06 ORB REJECT: final denominator digest mismatch
+N07 ORB REJECT: start not reduced
+N08 ORB REJECT: start not in (0,1)
+N09 ORB REJECT: nonpositive start
+N10 ORB REJECT: nonpositive start
+N11 ORB REJECT: final denominator digest mismatch
+N12 ORB REJECT: termination step mismatch
+N13 RUN REJECT: step is not +1/no-reduction
+N14 RUN REJECT: run not maximal on the right
+N15 RUN REJECT: run not maximal on the left
+N16 RUN REJECT: ell does not divide a_N
+N17 RUN REJECT: ell not prime
+N18 RUN REJECT: step is not +1/no-reduction
+N19 RUN REJECT: step is not +1/no-reduction
+N20 RUN REJECT: run not maximal on the left
+N21 SYL REJECT: sum mismatch
+N22 SYL REJECT: not strictly increasing
+N23 SYL REJECT: not strictly increasing
+N24 SYL REJECT: a_k < 2
+N25 SYL REJECT: P/Q not in lowest terms
+N26 SYL REJECT: sum mismatch
+N27 SYL REJECT: sum mismatch
+N28 ORB REJECT: not an integer: x
+N29 FOO REJECT: unknown record type
+N30 CEX REJECT: claimed non-terminating orbit terminates
+N31 CEX REJECT: claimed non-terminating orbit terminates
+N32 CEX REJECT: claimed non-terminating orbit terminates
+N33 CEX REJECT: claimed non-terminating orbit terminates

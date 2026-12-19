@@ -3,7 +3,8 @@
 
 Reads catalog.json, packages/, certs/, studies/, projects/, dec12_engines/ and
 statements_only/, plus the folders that open pull requests add (tagged "in review") and each
-open PR's code-review status, and writes site/data.json (the public page) and site/repo.json
+open PR's code-review status, and the hand-written site/records.json (the Hall of Records, with
+the state of each PR it names looked up again), and writes site/data.json (the public page) and site/repo.json
 (the Repo page for maintainers), which the static pages in site/ render from.
 
 Usage (from the repository root):
@@ -1275,6 +1276,145 @@ def build_statements(ov: PROverlay):
     }
 
 
+# --------------------------------------------------------------------------- the Hall of Records
+#
+# site/records.json is written by hand from the tracking issues (#173 for Erdős problems and
+# records, #54 for the showcase). Each entry names the pull requests that hold its proof, with the
+# state each had when the entry was written. At build time every PR not yet recorded as merged is
+# looked up again, so a merge or a close shows on the next rebuild without editing the file.
+
+RECORDS = ROOT / "site" / "records.json"
+PR_STATES = ("merged", "open", "closed")
+RECORD_KEYS = {
+    "records": ("id", "group", "badge", "title", "claim", "text", "evidence", "url", "prs"),
+    "showcase": ("title", "tex", "text", "evidence", "url", "prs"),
+    "progress": ("n", "text", "url", "prs"),
+}
+
+
+def record_prs(rec: dict) -> list[dict]:
+    return [p for sec in RECORD_KEYS for e in rec.get(sec, []) for p in e.get("prs", [])]
+
+
+def check_records(rec: dict) -> list[str]:
+    """What is wrong with a parsed records.json, one readable line per problem; empty if nothing."""
+    errs: list[str] = []
+    groups = rec.get("groups") or {}
+    for g, v in groups.items():
+        if not (isinstance(v, dict) and v.get("title")):
+            errs.append(f"groups.{g}: needs a title")
+    ids: set[str] = set()
+    for sec, keys in RECORD_KEYS.items():
+        entries = rec.get(sec)
+        if not isinstance(entries, list) or not entries:
+            errs.append(f"{sec}: missing or empty")
+            continue
+        for i, e in enumerate(entries):
+            where = f"{sec}[{i}]" + (f" ({e['id']})" if isinstance(e, dict) and e.get("id") else "")
+            if not isinstance(e, dict):
+                errs.append(f"{where}: not an object")
+                continue
+            errs += [f"{where}: missing {k}" for k in keys if not e.get(k)]
+            if sec == "records":
+                if e.get("group") not in groups:
+                    errs.append(f"{where}: unknown group {e.get('group')!r}")
+                if e.get("id") in ids:
+                    errs.append(f"{where}: duplicate id")
+                ids.add(e.get("id"))
+                if e.get("was_by") and not e.get("was"):
+                    errs.append(f"{where}: was_by without was")
+            # prose fields carry inline TeX between $ signs; an odd count would swallow the rest of the text
+            errs += [f"{where}: unpaired $ in {k}" for k in ("text", "since") if str(e.get(k) or "").count("$") % 2]
+            urls = [e.get("url")] + [l.get("url") for l in e.get("links", [])]
+            errs += [f"{where}: link is not https: {u!r}" for u in urls if u and not str(u).startswith("https://")]
+            for p in e.get("prs", []):
+                ok = (isinstance(p, dict) and re.fullmatch(r"[\w.-]+/[\w.-]+", str(p.get("repo", "")))
+                      and isinstance(p.get("number"), int) and p.get("state") in PR_STATES)
+                if not ok:
+                    errs.append(f"{where}: bad PR reference {p!r}")
+    picks = rec.get("headliners")
+    if not isinstance(picks, dict) or set(picks) != {"theorems", "solves"}:
+        errs.append("headliners: expected theorem and solve shelves")
+    else:
+        seen_proofs: set[str] = set()
+        for shelf, entries in picks.items():
+            if not isinstance(entries, list) or not entries:
+                errs.append(f"headliners.{shelf}: expected a nonempty list")
+                continue
+            for i, pick in enumerate(entries):
+                where = f"headliners.{shelf}[{i}]"
+                fields = ("title", "tex", "text", "evidence", "url", "problem")
+                if not isinstance(pick, dict) or any(
+                    not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
+                ):
+                    errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
+                    continue
+                for k in ("url", "problem"):
+                    if not pick[k].startswith("https://"):
+                        errs.append(f"{where}: {k} must be https")
+                if "writeup" in pick:
+                    writeup = pick["writeup"]
+                    if not (isinstance(writeup, str) and re.fullmatch(r"[a-z0-9-]+/", writeup)
+                            and (ROOT / "site" / writeup / "index.html").is_file()):
+                        errs.append(f"{where}: writeup must name an existing site subpage")
+                proof_url = pick["url"]
+                for kind in ("blob", "tree"):
+                    prefix = f"{REPO_URL}/{kind}/{BRANCH}/"
+                    if proof_url.startswith(prefix):
+                        relative_url = urllib.parse.urlsplit(proof_url[len(prefix):]).path
+                        rel = Path(urllib.parse.unquote(relative_url))
+                        proof_path = ROOT / rel
+                        exists = proof_path.is_file() if kind == "blob" else proof_path.is_dir()
+                        if not exists or not proof_path.resolve().is_relative_to(ROOT):
+                            errs.append(f"{where}: missing repository proof path {rel}")
+                        break
+                if pick["url"] in seen_proofs:
+                    errs.append(f"{where}: repeated proof link")
+                seen_proofs.add(pick["url"])
+    return errs
+
+
+def refresh_record_prs(rec: dict, fetch) -> int:
+    """Look up every PR not yet recorded as merged; update its state in place. Returns the number changed.
+
+    `fetch(url)` returns the GitHub API's JSON for one pull request. A failed lookup keeps the
+    recorded state, so an API outage never turns a PR into something it is not.
+    """
+    todo = sorted({(p["repo"], p["number"]) for p in record_prs(rec) if p["state"] != "merged"})
+
+    def one(key):
+        repo, n = key
+        try:
+            pr = fetch(f"{API}/repos/{repo}/pulls/{n}")
+        except Exception as e:
+            print(f"warning: could not read {repo}#{n} ({e}); keeping its recorded state", file=sys.stderr)
+            return key, None
+        return key, "merged" if pr.get("merged_at") else ("closed" if pr.get("state") == "closed" else "open")
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        found = {k: st for k, st in ex.map(one, todo) if st}
+    changed = 0
+    for p in record_prs(rec):
+        st = found.get((p["repo"], p["number"]))
+        if st and st != p["state"]:
+            p["state"] = st
+            changed += 1
+    return changed
+
+
+def build_records(online: bool, fetch=None) -> dict:
+    if not RECORDS.is_file():
+        raise SystemExit("site/records.json is required for the homepage")
+    rec = json.loads(RECORDS.read_text(encoding="utf-8"))
+    errs = check_records(rec)
+    if errs:
+        raise SystemExit("site/records.json has problems:\n  " + "\n  ".join(errs))
+    if online:
+        n = refresh_record_prs(rec, fetch or _api)
+        print(f"records: {len(record_prs(rec))} PR references, {n} changed state since the file was written")
+    return rec
+
+
 def build_results_with_overlay(ov: PROverlay):
     results = build_results()
     have = {r["slug"] for r in results}
@@ -1432,9 +1572,10 @@ def main() -> int:
     args = ap.parse_args()
 
     merged_recent: list[dict] = []
+    online = not args.no_prs and os.environ.get("SITE_SKIP_PRS") != "1"
     with tempfile.TemporaryDirectory(prefix="math0-site-") as tmp:
         ov: PROverlay = NoOverlay()
-        if not args.no_prs and os.environ.get("SITE_SKIP_PRS") != "1":
+        if online:
             try:
                 ov = PROverlay(Path(tmp))
                 ov.load()
@@ -1454,6 +1595,7 @@ def main() -> int:
         studies = build_studies(ov)
         projects = build_projects(ov)
         statements = build_statements(ov)
+    records = build_records(online)
 
     # repository-wide Lean totals for the merged tree (statements_only/ is excluded: it holds sorry)
     files, lines, thms, all_samples = lean_stats(ROOT)
@@ -1509,6 +1651,7 @@ def main() -> int:
         "studies": studies,
         "projects": projects,
         "statements": statements,
+        "records": records,
         "theorems": marquee,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

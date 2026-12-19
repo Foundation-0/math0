@@ -1,0 +1,13 @@
+rational.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+integer.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+PASS Lean table parity, no proof holes, core floats, bare assertions or bytecode
+PASS isolated
+rational.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+integer.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+PASS Lean table parity, no proof holes, core floats, bare assertions or bytecode
+PASS optimized
+rational.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+integer.py PASS 160 unit decrements of L and 6 terminal undercharges rejected
+PASS Lean table parity, no proof holes, core floats, bare assertions or bytecode
+PASS warnings
+PASS R4 3/3, 166 negative controls per mode per oracle

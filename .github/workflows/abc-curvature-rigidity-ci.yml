@@ -1,0 +1,154 @@
+name: ABC Curvature Rigidity Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/abc-curvature-rigidity/**"
+      - ".github/workflows/abc-curvature-rigidity-ci.yml"
+  pull_request:
+    paths:
+      - "studies/abc-curvature-rigidity/**"
+      - ".github/workflows/abc-curvature-rigidity-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abc-curvature-rigidity-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ABC_LEAN_REPO: https://github.com/lsernau/abc-lean
+  ABC_LEAN_COMMIT: 6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+  LEAN_VERSION: "4.36.0"
+
+jobs:
+  replay-abc-curvature-rigidity:
+    runs-on: ubuntu-latest
+    # Mathlib comes from its cache, but abc-lean itself is built here. Its
+    # Theorems.Abc alone takes about 15 minutes, so the limit is generous.
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA256SUMS
+        working-directory: studies/abc-curvature-rigidity
+        run: sha256sum -c SHA256SUMS
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned abc-lean
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/abc-lean"
+          cd "$RUNNER_TEMP/abc-lean"
+          git remote add origin "$ABC_LEAN_REPO"
+          git fetch --depth 1 origin "$ABC_LEAN_COMMIT"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$ABC_LEAN_COMMIT"
+          grep -Fx "leanprover/lean4:v${LEAN_VERSION}" lean-toolchain
+
+      - name: Cache abc-lean build outputs
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/abc-lean/.lake
+          key: abc-lean-${{ env.ABC_LEAN_COMMIT }}-lean${{ env.LEAN_VERSION }}-${{ runner.os }}-v1
+
+      - name: Fetch Mathlib cache and build abc-lean
+        working-directory: ${{ runner.temp }}/abc-lean
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          # Build the import closure of the five study files, not every upstream target.
+          lake build \
+            Lib.Growth.Logarithm New.Vojta.Abc.AuxiliaryPolynomial New.Vojta.Abc.Chart \
+            New.Vojta.Abc.WittVanishingOnLine New.Vojta.AuxiliaryPolynomial.Gibbs \
+            New.WittVanishing.Atlas.Basic New.WittVanishing.Atlas.OrderWithModulus \
+            New.WittVanishing.Gluing.PartitionOfUnity New.WittVanishing.Interpolant.Subrings \
+            New.WittVanishing.JetElimination.Main New.WittVanishing.OneDenominator.Main \
+            New.Zeta.CastelnuovoSeveri Theorems.Abc Theorems.AbcManyTerms \
+            Theorems.Bridge.GeneralizedFermat Theorems.Bridge.Radical Theorems.FourTerm \
+            Theorems.SumProduct 2>&1 | tee "$RUNNER_TEMP/abc-lean-build.log"
+
+      - name: Replay the five study files
+        env:
+          STUDY: ${{ github.workspace }}/studies/abc-curvature-rigidity
+          LOG_DIR: ${{ runner.temp }}/replay-logs
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOG_DIR"
+          cd "$RUNNER_TEMP/abc-lean"
+          mkdir -p studies/abc-curvature-rigidity
+          cp -R "$STUDY/lean" studies/abc-curvature-rigidity/lean
+          for f in UniversalCurvatureRigidity AbcSharp70 Erdos977OrderClass ManyTermsUnlocks BrownianGramDirichlet; do
+            echo "=== $f ==="
+            lake env lean "studies/abc-curvature-rigidity/lean/${f}.lean" > "$LOG_DIR/${f}.log" 2>&1
+            tail -n 200 "$LOG_DIR/${f}.log"
+          done
+          # Theorems.abc_many_terms has no #print axioms line in the study files.
+          printf 'import Theorems.AbcManyTerms\n#print axioms Theorems.abc_many_terms\n' > Extra.lean
+          lake env lean Extra.lean > "$LOG_DIR/Extra.log" 2>&1
+          cat "$LOG_DIR/Extra.log"
+
+      - name: Fail on warnings, check axioms of the headline theorems
+        env:
+          LOG_DIR: ${{ runner.temp }}/replay-logs
+        run: |
+          python3 -I -B - "$LOG_DIR" <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          log_dir = Path(sys.argv[1])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          headline = [
+              "universal_curvature_rigidity", "at70", "abc_explicit",
+              "fermat_last_theorem_sharp", "erdos_977", "four_uniform",
+              "Theorems.abc", "Theorems.abc_many_terms",
+          ]
+          pat = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]$")
+          seen = {}
+          bad = []
+          for log in sorted(log_dir.glob("*.log")):
+              text = log.read_text(encoding="utf-8")
+              if re.search(r"(?m)^.*\b(warning|error)\b.*:", text):
+                  bad.append(f"{log.name}: compiler warning or error")
+              # an axiom list can wrap over lines: join continuations
+              flat = re.sub(r"\n(?!')", " ", text)
+              for line in flat.splitlines():
+                  m = pat.match(line.strip())
+                  if m:
+                      axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                      seen[m.group(1)] = axs
+                      if not axs <= allowed:
+                          bad.append(f"{log.name}: {m.group(1)} uses {sorted(axs - allowed)}")
+          for h in headline:
+              hits = [k for k in seen if k == h or k.endswith("." + h)]
+              if not hits:
+                  bad.append(f"no #print axioms output for {h}")
+              elif not all(seen[k] == allowed for k in hits):
+                  bad.append(f"{h}: axiom set is not exactly {sorted(allowed)}")
+          print(f"axiom lines checked: {len(seen)}")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("ABC_CURVATURE_RIGIDITY_AXIOMS_PASS=1")
+          PY
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-curvature-rigidity-replay-logs
+          path: |
+            ${{ runner.temp }}/replay-logs
+            ${{ runner.temp }}/abc-lean-build.log

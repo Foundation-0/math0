@@ -1,0 +1,6 @@
+lake env leanchecker --fresh Projection
+leanchecker_exit=0
+lake env leanchecker --fresh Selection
+leanchecker_exit=0
+lake env leanchecker --fresh Erdos276
+leanchecker_exit=0

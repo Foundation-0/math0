@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Picture on the Box · one curvature-rigidity law inside lsernau/abc-lean · math0</title>
+<meta name="description" content="The shared core of lsernau/abc-lean compresses into one universal curvature-rigidity law inside a CAT(0) cone, with an exact erasure boundary. Five Lean 4 modules against the pinned abc-lean (checked in CI; local replay logs committed under studies/abc-curvature-rigidity/replay).">
+<link rel="canonical" href="https://math0.fdn0.org/curvature-rigidity/">
+<meta name="theme-color" content="#07060f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="math0 · Foundation-0">
+<meta property="og:url" content="https://math0.fdn0.org/curvature-rigidity/">
+<meta property="og:title" content="The Picture on the Box: one curvature-rigidity law inside lsernau/abc-lean">
+<meta property="og:description" content="One distance law in a CAT(0) cone is the common geometric spine of the abc-lean development. Five Lean 4 modules against the pinned abc-lean (checked in CI; local replay logs committed under studies/abc-curvature-rigidity/replay).">
+<meta property="og:image" content="https://math0.fdn0.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Picture on the Box: one curvature-rigidity law inside lsernau/abc-lean">
+<meta name="twitter:description" content="One distance law in a CAT(0) cone, its exact erasure boundary, and five Lean 4 modules (compiled in a CI replay).">
+<meta name="twitter:image" content="https://math0.fdn0.org/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307060f'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='%23ffd166' font-family='serif'%3E%E2%88%8E%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./article.css">
+</head>
+<body class="article">
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Site">
+  <a class="logo" href="../">math<sub>0</sub></a>
+  <div class="links">
+    <a href="#master-law"><span class="g">d²</span>Law</a>
+    <a href="#foundation"><span class="g">∂</span>Spine</a>
+    <a href="#unlocks"><span class="g">∃</span>Unlocks</a>
+    <a href="#ledger"><span class="g">⊢</span>Ledger</a>
+    <a class="gh" href="https://github.com/Foundation-0/math0/pull/191">PR #191 ↗</a>
+  </div>
+</nav>
+
+<header class="a-hero" id="top">
+  <p class="kicker"><a href="../">math<sub>0</sub></a> <span aria-hidden="true">/</span> writeup <span aria-hidden="true">·</span> <code>studies/abc-curvature-rigidity</code></p>
+  <h1 class="a-title">The Picture on the Box</h1>
+  <p class="a-sub">One curvature-rigidity law inside <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>lsernau/abc-lean</code></a></p>
+  <p class="byline">Ahraz Arifuddin · 18 December 2026 · Lean 4.36.0 against upstream <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>6b1a33c</code></a> · companion modules in <a href="https://github.com/Foundation-0/math0/pull/191">#191</a></p>
+
+  <div class="hero-law" role="math" aria-label="Universal curvature-rigidity law">
+    <div class="eq eq-wide">$$0 \le d(\zeta_b,\; \zeta_c \mathbin{\dot+} t\mathcal{I}(Z))^2 \;=\; \|b - c\|_{\mathrm{Haar}}^2 - 2t\big(M(b) - M(c)\big) + t^2 H(Z)$$</div>
+    <div class="eq eq-narrow">$$\begin{aligned} 0 &amp;\le d(\zeta_b,\; \zeta_c \mathbin{\dot+} t\mathcal{I}(Z))^2 \\ &amp;= \|b - c\|_{\mathrm{Haar}}^2 - 2t\big(M(b) - M(c)\big) + t^2 H(Z) \end{aligned}$$</div>
+    <p class="law-cap"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L51"><code>CurvatureRigidity.haar_entropy_energy</code></a> <span class="pill pill-lean">Verified Lean 4</span></p>
+  </div>
+
+  <div class="a-stats">
+    <div class="stat"><div class="n">5</div><div class="l">Lean 4 modules, compiled in CI replay</div></div>
+    <div class="stat"><div class="n">0</div><div class="l"><code>sorry</code> · 0 warnings, as reported by the author</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">axioms reported: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></div></div>
+    <div class="stat"><div class="n">≈490</div><div class="l">modules shared below <code>Rules.lean</code></div></div>
+    <div class="stat"><div class="n">−3</div><div class="l">$\mathbf{1}^\top G_{\mathrm{tripod}}\mathbf{1}$, the curved-cone failure</div></div>
+  </div>
+
+  <figure class="explorer" id="explorer" aria-labelledby="ex-title">
+    <div class="ex-head">
+      <h2 class="fig-title" id="ex-title"><span class="fig-no">Figure 1</span> The distance law as an energy in $t$</h2>
+      <label class="switch" title="Toggle the full-norm hypothesis">
+        <input type="checkbox" id="ex-fullnorm" checked>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        <span class="switch-label"><code>HasFullNorm a V</code></span>
+      </label>
+    </div>
+    <p class="ex-lede" id="ex-lede-fn">Normalise $\|b-c\|_{\mathrm{Haar}} = 1$ and write $\rho = \Delta M / \|b-c\|_{\mathrm{Haar}}$ with $\Delta M = M(b) - M(c) \ge 0$ (swap $b$ and $c$ otherwise). The right-hand side becomes $E(t) = 1 - 2t\rho + t^2 H(Z)$, a parabola whose minimum is the transverse energy that bounds the adelic height.</p>
+    <p class="ex-lede" id="ex-lede-tri" hidden>Without <code>HasFullNorm</code> the pairing need not come from any Hilbert space. On the tripod cone, three half-lines glued at one apex, the pairing is $+rs$ on a shared ray and $-rs$ across rays, so the Gram form of unit points $x_1, x_2, x_3$ on the three rays is $Q(w) = \sum_i w_i^2 - 2\sum_{i\lt j} w_i w_j$.</p>
+    <div class="ex-grid">
+      <div class="ex-plot">
+        <svg id="ex-svg" viewBox="0 0 640 360" role="img" aria-label="Plot of the distance-law energy against t"></svg>
+      </div>
+      <div class="ex-panel">
+        <div id="ex-fn">
+          <div class="slider">
+            <label for="ex-t"><span class="sl-name">$t$</span><output id="ex-t-out" for="ex-t"></output></label>
+            <input type="range" id="ex-t" min="0" max="4" step="0.01" value="0.6">
+          </div>
+          <div class="slider">
+            <label for="ex-rho"><span class="sl-name">$\rho = \Delta M / \|b-c\|$</span><output id="ex-rho-out" for="ex-rho"></output></label>
+            <input type="range" id="ex-rho" min="0" max="2.5" step="0.01" value="0.8">
+          </div>
+          <div class="slider">
+            <label for="ex-h"><span class="sl-name">$H(Z)$</span><output id="ex-h-out" for="ex-h"></output></label>
+            <input type="range" id="ex-h" min="0.05" max="4" step="0.01" value="1.2">
+          </div>
+          <dl class="readout">
+            <dt>$\|b-c\|^2_{\mathrm{Haar}}$</dt><dd id="ro-d2">1.000</dd>
+            <dt>$-2t\,\Delta M$</dt><dd id="ro-lin"></dd>
+            <dt>$t^2 H(Z)$</dt><dd id="ro-quad"></dd>
+            <dt class="sum">$E(t) = d^2$</dt><dd class="sum" id="ro-e"></dd>
+            <dt>$t^\ast = \Delta M / H(Z)$</dt><dd id="ro-tstar"></dd>
+            <dt>$E(t^\ast) = \|b-c\|^2 - \Delta M^2 / H(Z)$</dt><dd id="ro-emin"></dd>
+          </dl>
+          <div class="hbar" aria-live="polite">
+            <div class="hbar-row"><span class="hbar-k">Lipschitz $\Lambda\|b-c\|$</span><span class="hbar-track"><span class="hbar-fill base" style="width:100%"></span></span><span class="hbar-v">1.000</span></div>
+            <div class="hbar-row"><span class="hbar-k">tightened $\Lambda\sqrt{E(t^\ast)}$</span><span class="hbar-track"><span class="hbar-fill" id="hb-fill"></span></span><span class="hbar-v" id="hb-v"></span></div>
+            <p class="ex-note" id="ex-note"></p>
+          </div>
+          <div class="presets" role="group" aria-label="Presets">
+            <button class="chip" data-preset="tstar" type="button">jump to $t^\ast$</button>
+            <button class="chip" data-preset="equal" type="button">equality case</button>
+            <button class="chip" data-preset="forbid" type="button">break Bessel</button>
+          </div>
+        </div>
+        <div id="ex-tri" hidden>
+          <div class="slider"><label for="ex-w1"><span class="sl-name">$w_1$</span><output id="ex-w1-out"></output></label><input type="range" id="ex-w1" min="-2" max="2" step="0.05" value="1"></div>
+          <div class="slider"><label for="ex-w2"><span class="sl-name">$w_2$</span><output id="ex-w2-out"></output></label><input type="range" id="ex-w2" min="-2" max="2" step="0.05" value="1"></div>
+          <div class="slider"><label for="ex-w3"><span class="sl-name">$w_3$</span><output id="ex-w3-out"></output></label><input type="range" id="ex-w3" min="-2" max="2" step="0.05" value="1"></div>
+          <div class="gram" id="ex-gram"></div>
+          <dl class="readout">
+            <dt>$Q(w) = w^\top G_{\mathrm{tripod}}\, w$</dt><dd class="sum" id="ro-q"></dd>
+          </dl>
+          <p class="ex-note" id="ex-tri-note"></p>
+          <div class="presets" role="group" aria-label="Tripod presets">
+            <button class="chip" data-w="1,1,1" type="button">$w = \mathbf{1}$</button>
+            <button class="chip" data-w="1,1,0" type="button">$w = (1,1,0)$</button>
+            <button class="chip" data-w="1,-1,0" type="button">$w = (1,-1,0)$</button>
+          </div>
+          <p class="law-cap"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L961"><code>CurvatureRigidity.tripod_gram_not_psd</code></a> <span class="pill pill-obs">Verified Obstruction</span></p>
+        </div>
+      </div>
+    </div>
+  </figure>
+</header>
+
+<div class="a-layout">
+  <details class="toc" id="toc">
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#picture">The picture on the box</a></li>
+      <li><a href="#master-law">The master distance law</a></li>
+      <li><a href="#consequences">What the law buys you</a></li>
+      <li><a href="#scope">Unified skeleton, branch-specific flesh</a></li>
+      <li><a href="#foundation">Why Strassen and Cantor sit at the foundation</a></li>
+      <li><a href="#unlocks">Four verified unlocks, one honest negative result</a></li>
+      <li><a href="#ledger">Verification ledger and open slots</a></li>
+    </ol>
+    <div class="toc-legend">
+      <span class="pill pill-lean">Verified Lean 4</span>
+      <span class="pill pill-exact">Exact Analysis</span>
+      <span class="pill pill-obs">Verified Obstruction</span>
+      <p><b>Verified Lean 4</b>: the five companion modules compile against the pinned upstream with the standard axioms reported; the compiler and <code>#print axioms</code> logs from a local macOS replay are committed under <code>studies/abc-curvature-rigidity/replay/</code>. Upstream declarations that are not among those five modules carry no such tag. <b>Exact Analysis</b>: a derivation or a dependency count over the pinned tree. <b>Verified Obstruction</b>: a compiled counterexample.</p>
+    </div>
+  </details>
+
+  <article class="prose" id="article">
+    <section id="picture" aria-label="Introduction">
+      <p class="lead">Open a formalisation like <code>lsernau/abc-lean</code>, over five hundred Lean 4 modules, pinned at commit <code>6b1a33c</code>, and your first instinct is to check edges. Sorting networks here, a <code>+1/4 mod 1</code> shift there, Strassen duality in one corner, Haar integrals and Gibbs measures and Witt jets in others. It looks like a jigsaw assembled piece by piece, and the natural reading strategy is to keep verifying that neighbouring pieces fit.</p>
+      <p>Stop checking edges and step back. The picture on the box is this: the entire shared core of the development compresses into <strong>one universal curvature-rigidity law</strong> inside a $\mathrm{CAT}(0)$ cone, paired with an exact erasure boundary where the combinatorial scaffolding that built the cone vanishes completely from the mathematical surface. Our companion formalisations are published in Foundation-0/math0 under <a href="https://github.com/Foundation-0/math0/tree/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean"><code>studies/abc-curvature-rigidity/lean/</code></a>, pinned against <code>lsernau/abc-lean</code> commit <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code></a>. The companion modules are Lean 4.36.0 source. The <a href="https://github.com/Foundation-0/math0/actions/runs/50506187944">Lean CI replay</a> checks the five modules against the pinned upstream. The merged study includes local macOS compiler output and <code>#print axioms</code> logs. The claim is not that one inequality proves every theorem in the repository — it is sharper and more honest than that: one law is the common geometric spine, and we show exactly where each branch must supply its own flesh.</p>
+    </section>
+
+    <section id="master-law">
+      <h2>The Master Distance Law</h2>
+      <p class="pills"><span class="pill pill-lean">Verified Lean 4</span> <span class="pill pill-exact">Exact Analysis</span></p>
+      <p>Take two digit profiles $b, c \le a$ under a shared full-norm envelope <code>HasFullNorm a V</code>, determined by a uniform variable $Z$, and write $\zeta_b$ for the digit point of $b$ in the filtration cone. For every real $t \ge 0$:</p>
+      <div class="eq">$$0 \le d(\zeta_b,\; \zeta_c \mathbin{\dot+} t\mathcal{I}(Z))^2 = \|b - c\|_{\mathrm{Haar}}^2 - 2t\big(M(b) - M(c)\big) + t^2 H(Z)$$</div>
+      <p>with equality exactly when $\zeta_b = \zeta_c \mathbin{\dot+} t\mathcal{I}(Z)$. This is <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L33"><code>CurvatureRigidity.universal_curvature_rigidity</code></a> at line 33, with the exact information case <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L51"><code>CurvatureRigidity.haar_entropy_energy</code></a> at line 51, in <code>studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean</code>. Read the right-hand side slowly. $\|b-c\|_{\mathrm{Haar}}^2$ is the squared Haar distance between the profiles; $M(b)$ is the profile mass; $H(Z)$ is the Shannon entropy of the determining variable, which equals $\|\mathcal{I}(Z)\|^2$ by the bedrock identity <code>ModP.norm_info_sq</code>. The left side uses only the metric, the cone dilation and the midpoint sum. No basis of the filtration cone, no choice of digit coordinates, no inverse of a Gram matrix enters the identity. Only the scalar expression on the right ever subtracts.</p>
+      <p>The derivation is worth seeing because it shows what the law is actually made of. Put $x = \zeta_b$, $y = \zeta_c$ and take <strong>any</strong> test point $z$ in the cone, defining the defect $D(x,y,z) = \langle x, y \mathbin{\dot+} z\rangle - \langle x,y\rangle - \langle x,z\rangle$. The cone axiom <code>inner_add_inner_le</code> says $D \ge 0$ — superadditivity of the midpoint sum — and polarisation plus the squared-norm formula for a cone sum give</p>
+      <div class="eq">$$d(x, y \mathbin{\dot+} z)^2 + 2D(x,y,z) = \|b-c\|_{\mathrm{Haar}}^2 + \|z\|^2 - 2\big(\langle x,z\rangle - \langle y,z\rangle\big)$$</div>
+      <p>The excess cancels the mixed pairing with the sum, and the remaining pairing $\langle x, y\rangle$ equals $I(b,c)$ by the full-norm bridge <code>HasFullNorm.inner_digitPoint_of_le</code>. The information case then needs exactly three facts, each playing a distinct role: the bridge evaluates $\langle \zeta_b, \mathcal{I}(Z)\rangle$ as $M(b)$; the entropy identity gives $\|\mathcal{I}(Z)\|^2 = H(Z)$; and because the information point and its opposite both depend on $Z$, the pair $y$ and $t\mathcal{I}(Z)$ splits $x$, forcing the defect $D$ to vanish. Substitution proves the headline and its equality criterion — which uses more than the bare superadditivity axiom.</p>
+      <p>The complementary dual form is the absorption bound at the exact lowest common ancestor of the two arithmetic highways — <code>New/Lift/Height/DigitPoints.lean</code> and <code>New/Lift/FullNorm/Interpolation.lean</code>, both importing <code>New/Lift/FullNorm/Rules.lean</code>:</p>
+      <div class="eq">$$\langle a, b \rangle_{d\mu/\mu} \le \langle \zeta(a, V), y \rangle_C$$</div>
+      <p>Curvature rigidity forces arithmetic $d\mu/\mu$-inner products to respect the $\mathrm{CAT}(0)$ geometry: no arithmetic conspiracy can pack more $\int a_i b_i \, d\mu/\mu$ into the cone than the geometry allows. And the dependency check behind this statement is exact. All roughly <strong>490 modules</strong> in the transitive import closure below <code>New/Lift/FullNorm/Rules.lean</code> are shared by both highways — zero Zeta-only files, zero Vojta-only files. The fork happens strictly above <code>Rules.lean</code>, at the importers of <code>DigitPoints.lean</code> and <code>Interpolation.lean</code>; the highways do not diverge at <code>AdelicModel</code> or <code>CatZeroCone</code>, which sit roughly ten levels deeper.</p>
+    </section>
+
+    <section id="consequences">
+      <h2>What the Law Buys You</h2>
+      <p>Four consequences, which the author reports compile directly under the standard axioms; the fourth is closed end-to-end.</p>
+
+      <h3><span class="pill pill-lean">Verified Lean 4</span> Information Bessel and augmented Gram PSD.</h3>
+      <p>For any finite signed family of profiles $f_i \le a$ with Gram matrix $G_{ij} = I(f_i, f_j)$ and mass vector $m_i = M(f_i)$, and any real weights $w$, <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L151"><code>CurvatureRigidity.augmented_gram_psd</code></a> compiles</p>
+      <div class="eq">$$w^\top G w - 2t\, w^\top m + t^2 H(Z) \ge 0 \quad \text{for all } t \in \mathbb{R},$$</div>
+      <p>which says the Gram matrix augmented by the information vector is positive semidefinite. Whenever $Gw = m$ — even for singular $G$, since the proof accepts any solution of the normal equations — <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L165"><code>CurvatureRigidity.information_bessel</code></a> takes $t = 1$ to give $H(Z) - w^\top m \ge 0$, with equality exactly when the two signed cone points differ by $\mathcal{I}(Z)$. When $G$ is invertible this reads $m^\top G^{-1} m \le H(Z)$: an information Bessel inequality. Setting $c = 0$ and testing all $t$ also yields the Parseval-style bound $M(b)^2 \le I(b,b)\,H(Z)$, including at zero entropy; for indicator profiles, where $I(b,b) = M(b)$, this collapses to $M(b) \le H(Z)$ — mass is bounded by the entropy of anything that determines it. The inequality $I(b,b) \le H(Z)$ fails in general, and scaling a nonzero full-norm profile by a large constant shows why: the law knows exactly which direction it may and may not bound.</p>
+
+      <h3><span class="pill pill-lean">Verified Lean 4</span> Strictly tightened adelic height rigidity.</h3>
+      <p>Motion along the determining information direction is invisible to the adelic height:</p>
+      <div class="eq">$$|h_\Lambda(\zeta_b) - h_\Lambda(\zeta_c)|^2 \le \Lambda^2 \left(\|b - c\|_{\mathrm{Haar}}^2 - \frac{\big(M(b) - M(c)\big)^2}{H(Z)}\right)$$</div>
+      <p><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L188"><code>CurvatureRigidity.height_variation</code></a> proves the one-parameter family behind this and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L214"><code>CurvatureRigidity.height_rigidity</code></a> completes the square at $t = |M(b)-M(c)|/H(Z)$ under the hypothesis $0 < H(Z)$, after observing that adding $t\mathcal{I}(Z)$ costs the height nothing — subadditivity, homogeneity and zero information height give one direction, removing information with its opposite gives the other. This strictly improves the standard $\Lambda$-Lipschitz bound whenever $\Lambda > 0$ and the masses differ, and zero transverse energy forces equal heights. <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L236"><code>CurvatureRigidity.height_cut_rigidity</code></a> stabilises the actual shared height cut: for independent $V, W$ with full norms, the height of the clipped combination is bounded by the height of the joint point plus $\Lambda$ times the square root of the parenthesis above. I found no single statement of this optimised estimate in the checkout; that is a claim about this formalisation, not a priority claim in the literature.</p>
+
+      <h3><span class="pill pill-lean">Verified Lean 4</span> Nested-filtration Dirichlet–Bessel energy, now verified in full.</h3>
+      <p>On orthogonal-increment digit filtrations — including nested indicator cuts — the Haar Gram matrix equals the Brownian covariance matrix $G_{ij} = \min(t_i, t_j)$, compiled as <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L662"><code>CurvatureRigidity.filtration_gram_eq_brownian</code></a>. Its exact factorisation and inverse are compiled in <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/BrownianGramDirichlet.lean"><code>BrownianGramDirichlet.lean</code></a>:</p>
+      <div class="eq">$$G = L\,\operatorname{diag}(\delta)\,L^\top, \qquad \det G = \prod_i \delta_i > 0, \qquad v^\top G^{-1} v = \sum_i \frac{(v_i - v_{i-1})^2}{\delta_i}$$</div>
+      <p>with $G^{-1}$ tridiagonal — the inverse of a covariance matrix is a differentiation operator, $\Delta^\top \operatorname{diag}(\delta^{-1}) \Delta$, and the factorisation $G = L\,\operatorname{diag}(\delta)\,L^\top$ is the discrete fundamental theorem of calculus $\Delta L = I$ read backwards. The clock itself is live: <code>meanDeficit_step</code> proves the Gibbs mean deficit satisfies $E(k+1) = E(k) + \Pr(U \le k)$, and <code>eqAClock</code> sets $t_i = \log q \cdot E(i)$, giving genuinely positive increments $\delta_i = \log q \cdot \Pr(U \le i) > 0$; <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L569"><code>CurvatureRigidity.gibbs_brownian_gram</code></a> ties the lifted arithmetic Gram matrix to this clock, its determinant and its Dirichlet energy in one statement. Plugged back through the full-norm bridge, <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L704"><code>CurvatureRigidity.dirichlet_bessel</code></a> now compiles the bound outright, with $b_0 = 0$, $b_k = \sum_{j \le k} d_j$ and $\delta_k = I(d_k, d_k)$:</p>
+      <div class="eq">$$\sum_k \frac{M(d_k)^2}{\delta_k} = \sum_k \frac{\big(M(b_k) - M(b_{k-1})\big)^2}{\delta_k} \le H(Z)$$</div>
+      <p>and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L714"><code>CurvatureRigidity.dirichlet_bessel_eq_iff</code></a> pins the equality case exactly: equality holds if and only if the lift of $\sum_k (M(d_k)/\delta_k)\,d_k$ equals $\mathcal{I}(Z)$. Nested indicator cuts admit a direct inverse-Gram proof that never requires the increments themselves to be digit profiles — <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L747"><code>CurvatureRigidity.indicator_dirichlet_bessel</code></a> — including the low digits of uniform prime-power residues in <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L782"><code>CurvatureRigidity.residue_dirichlet_bessel</code></a>, where each window step contributes exactly $\log q$ and the total is bounded by the entropy of the residue. Order alone delivers none of this: <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L817"><code>CurvatureRigidity.nested_profile_counterexample</code></a> doubles a unit-mass window to exhibit $b \le c$ with $I(b,b) = 1$ yet $I(b,c) = 2$, so the minimum law is a theorem about orthogonal increments, not about nesting.</p>
+
+      <h3><span class="pill pill-obs">Verified Obstruction</span> Why <code>HasFullNorm</code> is genuinely load-bearing — with the obstruction now built, not just cited.</h3>
+      <p>On a general $\mathrm{CAT}(0)$ cone the Gram matrix is not even positive semidefinite. The tripod was previously only a remark in a comment; the companion file now constructs the entire instance: three half-lines glued at a single apex, a complete metric space, and a verified <code>CatZeroCone</code> structure whose pairing is $+rs$ on a shared ray and $-rs$ across distinct rays. <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L961"><code>CurvatureRigidity.tripod_gram_not_psd</code></a> proves $\mathbf{1}^\top G_{\mathrm{tripod}} \mathbf{1} = -3 \lt 0$. The honest scope note follows exactly: the raw-cone Dirichlet–Bessel bound — a general curved cone without <code>HasFullNorm</code> — fails by this tripod obstruction, and only the <code>HasFullNorm</code> orthogonal-increment filtration version holds universally. Flat Euclidean Hilbert intuition genuinely fails here; the full-norm bridge — compact support, finite-site dependence, and saturation of the squared norm of the limiting mod-prime filtration — is what licenses every pairing used above. Neither separate full norms on unrelated vectors nor a nonzero error tolerance supplies the joint pairing. This is not a technicality; it is the theorem's hinge.</p>
+      <p class="aside-link"><a href="#explorer" data-tripod="1">Switch Figure 1 to the tripod cone ↑</a></p>
+    </section>
+
+    <section id="scope">
+      <h2>Unified Skeleton, Branch-Specific Flesh</h2>
+      <p class="pills"><span class="pill pill-exact">Exact Analysis</span></p>
+      <p>The honest scope table, because the lazy version of this story is wrong:</p>
+      <div class="table-wrap" role="region" aria-label="Scope table" tabindex="0">
+        <table class="scope">
+          <caption>Unified geometric skeleton vs. branch-specific flesh</caption>
+          <thead><tr><th scope="col">Branch</th><th scope="col">The shared geometric law supplies</th><th scope="col">The branch must add independently</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zeta / RH</th><td><code>zeta_witt_bridge</code> connects the curvature law to the Castelnuovo–Severi framework</td><td>The actual zero-free region and functional equation inputs</td></tr>
+            <tr><th scope="row">Vojta / <code>abc</code></th><td><code>ternary_chart_bridge</code> links the distance law to the chart estimate; <code>AbcSharp70</code> states the slope-two bound with additive log error $2^{2^{70}}$, conditional on the pinned upstream development</td><td>The specific auxiliary polynomial construction and Gibbs count</td></tr>
+            <tr><th scope="row">Mordell</th><td>The height rigidity inequality bounds height variation by Haar distance</td><td>The specific height machinery on elliptic curves</td></tr>
+            <tr><th scope="row">Artin</th><td>The Parseval and mass inequalities constrain information content</td><td>The specific $L$-function and density inputs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This is not a claim that all four theorems are literal one-line projections with zero extra arithmetic input. It identifies the exact common geometric spine and the exact branch-specific flesh, and any stronger claim would not survive expert review. The Zeta highway also carries the compiled chart bridge <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L254"><code>CurvatureRigidity.zeta_witt_bridge</code></a>, which identifies distances between Witt digit-uniform tuples and Zeta chart points even across different number fields. One further dependency finding worth stating plainly: both highways have <em>access</em> to the bridge theorem <code>HasFullNorm.inner_digitPoint_info</code>, but only the Zeta highway actually references it — the Vojta side reaches the same foundational layer by a different route and never invokes it.</p>
+    </section>
+
+    <section id="foundation">
+      <h2>Why Strassen and Cantor Sit at the Foundation</h2>
+      <p class="pills"><span class="pill pill-exact">Exact Analysis</span></p>
+      <p>The deepest structural question is why a sorting network and a duality theorem from theoretical computer science are load-bearing for number theory. The answer is a dual-piston mechanism, and the two pistons are logical opposites. Strassen duality (<code>rel_of_forall_lt</code>, <a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Seed/Tensor/Duality.lean#L244"><code>Seed/Tensor/Duality.lean:244</code></a>) is the repository's only semantic-to-syntactic reflection bridge, built from Hahn–Banach via minimal subfunctionals: it converts "all semantic valuations obey the bound" into "the syntactic preorder implies the bound", certifying non-emptiness and pushing witnesses up. No local inequality can replace it. Cantor diagonalisation pushes down: a two-reduction loop over surfaces whose local values differ by <code>+1/4 mod 1</code> — exactly $2\times$ margin over the $1/8$ tolerance, since the two quarter shifts sum to a half and $\|1/2\|_{\mathbb{R}/\mathbb{Z}} = 1/2 > 1/4$ is the contradiction — paired with an $O(t^2)$ Pratt Shellsort ($4k^2$ distributed ring passes on bounded-genus ribbons, <a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Circuit/Sort.lean#L14-L16"><code>Sort.lean:14-16</code></a>), needed because nodes must verify port-multiset equality using only local communication. The bounded-genus ribbons (genus $\le 2^k \rho$) are what allow patch cutting with $8n/2^g$ ports and close the loop. Neither piston alone suffices: duality says "if all functionals were tree-like, reduction would work"; diagonalisation says "reduction cannot work". Their collision forces the existence of a non-tree functional, and renormalisation then extracts $\kappa > 0$ and rescales by $1/\sqrt{\kappa}$ to the unique quadratic fixed point $\nu(t,1) = 1 + t^2 + o(t^2)$ — with zero memory of Shellsort.</p>
+      <p>And then the scaffold erases itself. <a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Geodesic/Main.lean#L3"><code>Model/Geodesic/Main.lean:3</code></a> is the main downstream import of <code>New.Seed.*</code> (other files in the same directory also import <code>New.Seed.Tensor.Duality</code>); at <a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Geodesic/Main.lean#L135">line 135</a> it converts <code>hasNonTreeFunctional</code> into the curved, homogeneous, Liouville-obeying structure everything else uses. Shellsort, Pratt passes and <code>+1/4 mod 1</code> appear <strong>zero times</strong> across <code>Model/</code>, <code>Lift/</code>, <code>Zeta/</code> and <code>Vojta/</code>. The discrete combinatorial engine builds the infinite-dimensional $\mathrm{CAT}(0)$ cone and then completely disappears from the mathematical surface. That erasure boundary is the reason the picture on the box is a curvature law rather than a circuit lower bound.</p>
+
+      <figure class="spine" id="spine" aria-labelledby="spine-title">
+        <h3 class="fig-title" id="spine-title"><span class="fig-no">Figure 2</span> Four acts and an erasure boundary</h3>
+        <p class="fig-help">Select a stage to see its Lean anchors, what it contributes, and what crosses or vanishes at the boundary.</p>
+        <div class="spine-svg-wrap"><svg id="spine-svg" role="group" aria-label="Seed, erasure boundary, Model, Lift and the four arithmetic branches"></svg></div>
+        <div class="spine-detail" id="spine-detail" aria-live="polite"></div>
+      </figure>
+    </section>
+
+    <section id="unlocks">
+      <h2>Four Verified Unlocks, and One Honest Negative Result</h2>
+
+      <div class="unlock">
+        <h3><span class="u-no">1</span> Slope-two <code>abc</code> bound with error $2^{2^{70}}$, conditional on the pinned upstream.</h3>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/AbcSharp70.lean"><code>AbcSharp70.lean</code></a></p>
+        <p><code>AbcSharp70.lean</code> states, for positive coprime $a+b=c$, the slope-two bound below. It is not the <code>abc</code> conjecture, which has exponent $1+\varepsilon$ on the radical, and it depends on the pinned upstream development, whose compiled <code>Theorems.abc</code> is outside this page's companion modules. The Fermat threshold is far weaker than Wiles' theorem:</p>
+        <div class="eq">$$c \le \exp\!\big(2^{2^{70}}\big)\,\operatorname{rad}(abc)^2, \qquad \text{FLT for } N > 2^{2^{70}} + 6$$</div>
+        <p>The structural surprise is where $70$ comes from: the exact $p$-independent scale invariance $\beta \cdot 256A = \frac{\log 2}{2}$ (with $A = p^{128}$, $r = 1800$, first-moment surplus $3A - 2 > 0$) colliding with the vanishing exponent $1{,}034{,}822{,}493{,}844{,}992{,}000{,}000 \lt 2^{70}$. The constant is born in a scale-invariance identity, not in the Gibbs counting itself.</p>
+      </div>
+
+      <div class="unlock">
+        <h3><span class="u-no">2</span> Erdős problem #977 and full non-Wieferich prime mass.</h3>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean"><code>Erdos977OrderClass.lean</code></a></p>
+        <p><code>Erdos977OrderClass.lean</code> proves $P^+(a^n \pm 1) > n^{2-\eta}$ conditional on the upstream theorem <code>Theorems.abc</code> — closing the open target statement in <code>facebookresearch/atlas-lean</code> and sharpening Stewart's $n^{1+c/\log\log n}$ — together with the full simple-prime mass law</p>
+        <div class="eq">$$\sum_{\substack{p \,\|\, a^n \pm 1 \\ p > n^{2-\eta}}} \log p = n\log a - o(n)$$</div>
+        <p>The decoupling is clean and worth copying: the entire order-class counting engine (<a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean#L86"><code>filtered_order_bound</code></a>, which bounds the filtered log sum by $\tau(m)\sqrt{Y \log Y \log a}$, and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean#L228"><code>small_mass_tendsto</code></a>) is pure Mathlib with zero dependency on <code>abc</code>; the divisibility backbone <code>radical_sq_dvd_mul_simple</code> and the simple-prime case <code>simple_non_wieferich</code> are likewise <code>abc</code>-free. <code>abc</code> enters only at the final line as a pluggable interface (<code>AbcAt</code> / <code>FullAbc</code>), discharged there by the upstream <code>Theorems.abc</code>, whose proof is outside the companion modules. The headline statements are conditional on that theorem.</p>
+      </div>
+
+      <div class="unlock">
+        <h3><span class="u-no">3</span> Many-term Diophantine unlocks — and why $k = 8$ is a real wall.</h3>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <span class="pill pill-exact">Exact Analysis</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean"><code>ManyTermsUnlocks.lean</code></a></p>
+        <p><code>ManyTermsUnlocks.lean</code> proves, conditional on the pinned upstream theorems it calls, <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L20"><code>sparse_overlap</code></a> (a sum-product intersection bound over degree-$d$ number fields, via the compiled Erdős–Szemerédi three-sets theorem), <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L308"><code>four_uniform</code></a> (finiteness for $x_0^k + x_1^k + x_2^k = x_3^k$ when $k = 7$ and $k \ge 9$), and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L223"><code>factorial_three_high</code></a> (finiteness for $1 + a! + b! = y^k$ when $k \ge 4$, via the bound $y^k \le K^8 4^{28b}$ with $\operatorname{rad}(a!\,b!) \le 4^b$). The two-regime split is doing the work: $k \ge 13$ falls to <code>abc</code> alone with $\varepsilon = 1/5$ and the gap $5k > 64$, while $k \in \{7, 9, \dots, 12\}$ needs the compiled Fermat-surface theorem over $\mathbb{Q}$. The missing case $k = 8$ is not a careless gap. It is a genuine geometric obstruction (<a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/FourTerm.lean#L17-L19"><code>FourTerm.lean:17-19</code></a>): the proof needs lines to be the only genus-$\le 1$ curves on the Fermat surface, and the separate $N = 7$ and $N \ge 9$ arguments genuinely leave degree $8$ open.</p>
+      </div>
+
+      <div class="unlock">
+        <h3><span class="u-no">4</span> Exact Brownian–Gram geometry and discrete Dirichlet energy — closed end-to-end.</h3>
+        <p class="pills"><span class="pill pill-lean">Verified Lean 4</span> <span class="pill pill-obs">Verified Obstruction</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/BrownianGramDirichlet.lean"><code>BrownianGramDirichlet.lean</code></a></p>
+        <p><code>BrownianGramDirichlet.lean</code> compiles the closed form $G = L\,\operatorname{diag}(\delta)\,L^\top$, $\det G = \prod_i \delta_i > 0$, the tridiagonal inverse, the Dirichlet energy identity, and the live Gibbs clock bridge. <code>UniversalCurvatureRigidity.lean</code> then carries the whole chain through the full-norm bridge to <code>CurvatureRigidity.dirichlet_bessel</code> and its equality criterion, with direct inverse-Gram proofs for nested indicators and for the low digits of uniform prime-power residues, and a fully constructed tripod cone proving the raw-cone version false. This is the one unlock that couples strongly to the universal law rather than sitting beside it — it is now the law's own consequence, not an adjacent result.</p>
+      </div>
+
+      <div class="unlock negative">
+        <h3><span class="u-no">5</span> Where the analogies stop: the Gaussian GHZ rate.</h3>
+        <p class="pills"><span class="pill pill-exact">Exact Analysis</span> <span class="pill">Author analysis</span> <a class="mod" href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Layout/RateAdditivity.lean"><code>RateAdditivity.lean</code> (upstream)</a></p>
+        <p><code>Model/Gaussian/Layout/RateAdditivity.lean</code> proves both polymatroid submodularity (<code>ghzRateOn_submodular</code>, by a fibre-refinement counting argument) and exact Minkowski additivity (<code>ghzRateOn_add</code>, proved <em>from</em> submodularity), a striking surface resemblance to holographic strong subadditivity. The author's analysis is that <strong>no holographic or Ryu–Takayanagi bridge follows</strong>; this is an analysis, not a Lean-verified statement, and the named declarations are not among the five modules published here. The obstructions are minimal and statable: <code>ghzRateOn</code> is a classical supremum of log-GHZ values, not a von Neumann entropy; the monoid structures mismatch (Kronecker versus state-tensor-plus-partial-trace versus Minkowski); and the proved valuation is exactly degree-1 homogeneous, Minkowski-additive and a metric on pairs, which quantum entropy is none of. What is proved is a degree-1 homogeneous, Minkowski-additive valuation on compact sets, nothing more. Documenting where a structural analogy stops is as valuable as documenting where it holds; the bare operators in the theorem statement are compact sets, $\sqcup$, $\le$ and $+$, with zero quantum content smuggled in.</p>
+      </div>
+    </section>
+
+    <section id="ledger">
+      <h2>Verification Ledger and Open Slots</h2>
+      <p>All modules below are published in Foundation-0/math0 under <code>studies/abc-curvature-rigidity/lean/</code>, pinned against upstream commit <code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code> and checked in the Lean 4.36.0 replay:</p>
+      <p class="note-review">The links below pin merge commit <code>52b5075</code> of <a href="https://github.com/Foundation-0/math0/pull/191">pull request #191</a>. The <a href="https://github.com/Foundation-0/math0/tree/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/replay"><code>replay/</code> directory</a> contains the local macOS compiler and <code>#print axioms</code> logs.</p>
+      <div class="table-wrap" role="region" aria-label="Verification ledger" tabindex="0">
+        <table class="ledger">
+          <caption>Local macOS replay logs committed (<code>replay/</code>): 0 <code>sorry</code> · 0 warnings · axioms <code>[propext, Classical.choice, Quot.sound]</code></caption>
+          <thead><tr><th scope="col">Module</th><th scope="col" class="num">Theorems</th><th scope="col">Key declarations</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean"><code>UniversalCurvatureRigidity.lean</code></a><span class="sha" title="SHA-256">ff246fa28e38ec57…</span></th>
+              <td class="num">50</td>
+              <td class="decls">under <code>CurvatureRigidity.*</code>: <code>universal_curvature_rigidity</code>, <code>haar_entropy_energy</code>, <code>information_bessel</code>, <code>augmented_gram_psd</code>, <code>height_variation</code>, <code>height_rigidity</code>, <code>height_cut_rigidity</code>, <code>zeta_witt_bridge</code>, <code>gibbs_brownian_gram</code>, <code>filtration_gram_eq_brownian</code>, <code>dirichlet_bessel</code>, <code>dirichlet_bessel_eq_iff</code>, <code>indicator_dirichlet_bessel</code>, <code>residue_dirichlet_bessel</code>, <code>tripod_gram_not_psd</code></td>
+              <td><span class="pill pill-lean">Verified Lean 4.36.0</span> author reports 53/53 <code>#print axioms</code> checks returning exactly <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 warnings</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/AbcSharp70.lean"><code>AbcSharp70.lean</code></a><span class="sha" title="SHA-256">b45f080d831eb6d4…</span></th>
+              <td class="num">88</td>
+              <td class="decls"><code>at70</code>, <code>abc_explicit</code>, <code>fermat_last_theorem_sharp</code>, <code>few_of_two_le</code></td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> CI replay: 0 <code>sorry</code>, standard axioms</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean"><code>Erdos977OrderClass.lean</code></a><span class="sha" title="SHA-256">f0f15bc7b4126210…</span></th>
+              <td class="num">12</td>
+              <td class="decls"><code>filtered_order_bound</code>, <code>small_mass_tendsto</code>, <code>full_mass</code>, <code>erdos_977</code></td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> CI replay: 0 <code>sorry</code>, standard axioms</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean"><code>ManyTermsUnlocks.lean</code></a><span class="sha" title="SHA-256">46cfdf092a7448df…</span></th>
+              <td class="num">7<span class="sub-n">14 decls</span></td>
+              <td class="decls"><code>sparse_overlap</code>, <code>four_uniform</code>, <code>factorial_three_high</code></td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> CI replay: 0 <code>sorry</code>, standard axioms</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/BrownianGramDirichlet.lean"><code>BrownianGramDirichlet.lean</code></a><span class="sha" title="SHA-256">fec489d09b199571…</span></th>
+              <td class="num">20</td>
+              <td class="decls"><code>gram_eq_L_D_Lt</code>, <code>det_gram_pos</code>, <code>gramInv_tridiagonal</code>, <code>dirichlet_energy</code>, <code>eqAClock</code></td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> CI replay: 0 <code>sorry</code>, standard axioms</td>
+            </tr>
+            <tr class="neg">
+              <th scope="row"><a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Layout/RateAdditivity.lean"><code>Model/Gaussian/Layout/RateAdditivity.lean</code></a><span class="sha">upstream · negative result</span></th>
+              <td class="num">—</td>
+              <td class="decls"><code>ghzRateOn_submodular</code>, <code>ghzRateOn_add</code></td>
+              <td><span class="pill">Author analysis</span> upstream declarations, not among the five published modules</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-left">Full SHA-256 digests are in <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/SHA256SUMS"><code>studies/abc-curvature-rigidity/SHA256SUMS</code></a>; the per-module counts are public theorem counts from the companion pull request, with the Brownian-Gram clock development counted in both files that contain it.</p>
+
+      <h3 class="slots-h">Open slots</h3>
+      <p>Once you see the picture on the box, the open slots are crisp: the degree-8 Fermat genus-$\le 1$ curve classification; Lucas/Lehmer and elliptic-divisibility extensions of Erdős #977, plus number-field non-Wieferich variants; quantitative defect bounds for curved cones beyond the tripod obstruction; and compressing $K$ further below $70$, which the scale-invariance analysis suggests requires a different counting idea rather than a better parameter. Two further slots are structural rather than arithmetic. The raw-cone Dirichlet–Bessel bound is not open but false — the compiled tripod obstruction settles that — so what remains is to chart exactly which additional cone hypotheses (full norm, orthogonal increments, positive clocks) restore a universal energy bound, and how sharp the constants of the <code>HasFullNorm</code> version are. And the reverse arrow — reading arithmetic back off the Brownian–Gram Dirichlet energy into new combinatorial lower bounds, through the <code>HasFullNorm</code> bridge — is completely unexplored. That is where I would look next.</p>
+    </section>
+  </article>
+</div>
+
+<footer class="a-foot">
+  <div class="qed" aria-hidden="true">∎</div>
+  <p class="foot-main">Companion modules: <a href="https://github.com/Foundation-0/math0/pull/191">Foundation-0/math0 #191</a> · upstream: <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>lsernau/abc-lean@6b1a33c</code></a> · tracker: <a href="https://github.com/Foundation-0/math0/issues/54">#54</a></p>
+  <p class="credits">Written by Ahraz Arifuddin. The formalisation and this page were built with AI assistance; the Lean kernel, not the prose, is what checks every claim tagged Verified Lean 4.</p>
+  <p class="credits"><a href="../#theorems">← back to Math0 theorems</a></p>
+</footer>
+
+<script defer src="./interactive.js"></script>
+</body>
+</html>

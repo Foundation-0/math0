@@ -12,6 +12,7 @@ on:
       - "site/**"
       - "scripts/build_site.py"
       - "scripts/test_build_site_reviews.py"
+      - "scripts/test_build_site_records.py"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "23 */2 * * *"
@@ -44,6 +45,9 @@ jobs:
 
       - name: Test how reviews are read
         run: python scripts/test_build_site_reviews.py
+
+      - name: Check the Hall of Records file
+        run: python scripts/test_build_site_records.py
 
       - name: Build site/data.json
         env:
