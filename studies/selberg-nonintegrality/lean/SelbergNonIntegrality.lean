@@ -3,7 +3,7 @@ Unconditional local arithmetic rigidity for Henriksson's degree-25 factor.
 
 The polynomial is P(t,X) = 1 - tX - X^24(X-t). Its quotient by 1-X
 has 23 intermediate coefficients 1-t, hence Q(1)=25-23t and Q(-1)=1+t.
-The upper necessary bound 25/23 is sharper than 12/11.
+The upper necessary bound 25/23 is tighter than 12/11.
 
 The strict-tail and finite-product lemmas are the arithmetic core of a
 pole obstruction argument. The analytic continuation step and the
