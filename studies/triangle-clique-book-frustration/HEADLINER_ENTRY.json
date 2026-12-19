@@ -1,0 +1,8 @@
+{
+  "title": "Exact maximum frustration of arbitrary clique books over a triangle",
+  "tex": "F\\!\\left(K_3\\vee\\Bigl(nK_1\\sqcup\\bigsqcup_{i=1}^{m}K_{k_i}\\Bigr)\\right)=\\left\\lfloor\\frac{6+3n+\\sum_{i=1}^{m}\\bigl(4\\lfloor(k_i+2)^2/4\\rfloor-6\\bigr)}{4}\\right\\rfloor",
+  "text": "Every clique book built over a shared triangle, $G = K_3 \\vee (nK_1 \\sqcup \\bigsqcup_{i=1}^m K_{k_i})$ with arbitrary $n, m \\ge 0$ and page sizes $k_i \\ge 2$, has exact maximum switching frustration $\\lfloor(6 + 3n + \\sum_{i=1}^m (4\\lfloor(k_i+2)^2/4\\rfloor - 6))/4\\rfloor$. In the two-parameter $K_2$-page family this gives $\\lfloor(6 + 3n + 10m)/4\\rfloor$, whereas the all-negative signing on $K_3 \\vee mK_2$ only achieves $m + 3$, proving an unbounded gap between the all-negative signing and the extremal frustration on chordal graphs.",
+  "evidence": "Standalone Init-only Lean 4.36.0 formalisation (exactBook) compiled with -DwarningAsError=true and replayed with leanchecker (-v and --fresh); all 14 public theorems depend only on [propext, Quot.sound] (one uses zero axioms), with no sorry, admit, custom axioms, native_decide, or unsafe. Independent exact integer Python verifier (0 asserts, 0 floats) passed byte-identically under -I -B, -I -O -B, and -I -B -W error across exhaustive page maxima (k=1..4), full cycle-space graph checks, 1,728 randomized mixed clique books, and 36 all-negative gap controls.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/triangle-clique-book-frustration",
+  "problem": "Determine the exact maximum frustration under vertex switching across an infinite mixed-page family of chordal clique books over a triangle, and measure its gap over the all-negative signing."
+}
