@@ -54,6 +54,17 @@ All seven theorems compile with warnings treated as errors under Lean 4.36.0 wit
 
 [verify.py](verify.py) uses a separate rational construction based on the inverse relative gap $w_i/(w_i-w_{i-1})$. It clears denominators once, multiplies the polynomials directly and computes the determinant of every coefficient. It checks the interpolation squares, exact signed factors at individual knots, symmetry and the global inequality. The tests cover 1,652 prescribed vectors and 23,224 dilation cases, including 1,564 sharp finite boundaries, 88 vectors with no finite threshold, 19,198 rejected dilations and four explicit negative controls. All three execution modes return identical output using exact arithmetic.
 
-To reproduce the checks from this directory with Lean 4.36.0 selected, compile with `lean -DwarningAsError=true -o TriangularDilationLogConcavity.olean TriangularDilationLogConcavity.lean` and run `python3 -I -B verify.py`.
+The directory pins `lean-toolchain` to `leanprover/lean4:v4.36.0`; `axioms_audit.txt` is the output of `lean -DwarningAsError=true CheckAxioms.lean` under that toolchain, and `SHA256SUMS` covers the committed files.
+
+Run from this directory (elan selects 4.36.0 from `lean-toolchain`):
+
+```sh
+lean -DwarningAsError=true -o TriangularDilationLogConcavity.olean TriangularDilationLogConcavity.lean
+LEAN_PATH="$PWD" leanchecker -v TriangularDilationLogConcavity
+LEAN_PATH="$PWD" leanchecker --fresh TriangularDilationLogConcavity
+LEAN_PATH="$PWD" lean -DwarningAsError=true CheckAxioms.lean   # reproduces axioms_audit.txt
+python3 -I -B verify.py
+sha256sum -c SHA256SUMS
+```
 
 Publication priority remains unconfirmed.

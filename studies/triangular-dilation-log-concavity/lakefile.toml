@@ -1,0 +1,6 @@
+name = "TriangularDilationLogConcavity"
+version = "0.1.0"
+defaultTargets = ["TriangularDilationLogConcavity"]
+
+[[lean_lib]]
+name = "TriangularDilationLogConcavity"
