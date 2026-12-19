@@ -1,0 +1,5 @@
+name = "dual311"
+defaultTargets = ["Dual311"]
+
+[[lean_lib]]
+name = "Dual311"

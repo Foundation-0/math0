@@ -1,0 +1,57 @@
+SHA256 252669a28201171421053091295dcfb4cd78775697bd44a29da1ada4bd8479e6
+Python 3.14.8 Controls 46
+oracle_a.py -I -B PASS 46 rejected
+oracle_a.py -I -O -B PASS 46 rejected
+oracle_a.py -I -B -W error PASS 46 rejected
+oracle_b.py -I -B PASS 46 rejected
+oracle_b.py -I -O -B PASS 46 rejected
+oracle_b.py -I -B -W error PASS 46 rejected
+Exact lattice experiment matches in all three modes
+R4_PARITY=3/3 CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+Controls checked by both oracles in each mode
+1 zero excluded
+2 negated extremum
+3 nonreduced gap
+4 smaller lattice point
+5 larger attainable error
+6 false record on plateau
+7 wrong late denominator
+8 false last plateau
+9 truncated gap list
+10 empty prime list
+11 duplicate prime
+12 composite
+13 prime in core
+14 cutoff too small
+15 zero numerator
+16 perturbed CRT target
+17 oversized numerator
+18 repeated denominator
+19 illegal denominator zero
+20 missing dyadic term
+21 missing prime term
+22 oversize core
+23 foreign prime
+24 weight sign
+25 degree
+26 out of range support
+27 preserve degree wrong profile
+28 preserve degree wrong form
+29 truncated rows
+30 lost step
+31 move transition
+32 premature wildcard
+33 false cost too low
+34 false cost too high
+35 stale final value
+36 crossed events
+37 rate digit
+38 zero divisor
+39 boolean disguised as one
+40 string weight
+41 null value
+42 ambiguous duplicate key
+43 unexpected result flag
+44 noninteger JSON syntax
+45 nonfinite token
+46 trailing data
