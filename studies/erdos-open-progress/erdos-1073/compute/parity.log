@@ -1,0 +1,14 @@
+mode=1 compiler=(-O2) Python=(-I -B)
+generated prefix agreement cf059aaff6484ee2b20ffe8f0709bc5dd36e7712ccfd5275819fbecad1d119fe  -
+full direct check 2c8ccdcf7fc248f08dd45b47b1bd58d76d6f2258cfb5c7625a048e181a05f320  -
+mode=2 compiler=(-O3 -march=native) Python=(-I -B -O)
+generated prefix agreement cf059aaff6484ee2b20ffe8f0709bc5dd36e7712ccfd5275819fbecad1d119fe  -
+full direct check 2c8ccdcf7fc248f08dd45b47b1bd58d76d6f2258cfb5c7625a048e181a05f320  -
+mode=3 compiler=(-O2 -march=native -fsanitize=undefined -fno-sanitize-recover) Python=(-I -B -W error)
+generated prefix agreement cf059aaff6484ee2b20ffe8f0709bc5dd36e7712ccfd5275819fbecad1d119fe  -
+full direct check 2c8ccdcf7fc248f08dd45b47b1bd58d76d6f2258cfb5c7625a048e181a05f320  -
+mode 1 full dual audit 8cf35b6d95a7bcb5b9023e5fc9f1074bb6e3107989960f0d653fb503f253666b  -
+mode 2 full dual audit 8cf35b6d95a7bcb5b9023e5fc9f1074bb6e3107989960f0d653fb503f253666b  -
+mode 3 full dual audit 8cf35b6d95a7bcb5b9023e5fc9f1074bb6e3107989960f0d653fb503f253666b  -
+R4_PARITY=3/3
+PYCACHE=0

@@ -1,0 +1,18 @@
+a normal OK
+a optimized OK
+a strict OK
+A negatives rejected 56 of 56
+b normal OK
+b optimized OK
+b strict OK
+B PASS: 56/56 invalid certificates rejected
+exact syntax, no asserts, no cache 4 files
+0e3aecbbe3cc1e07998087c4b5a4dd59fb69cf6e67b92e5d3f6babd2482b567d  oracle_a.py
+c8c84fc1e3644d60cbb065ec95257e6d1c15ba27219c3365e0de242b5436d8df  oracle_b.py
+5f7cfca1f49cc99c19b6e091cb4da00ed80c5a0a9c423572fe57c8a424e1198c  certificate.json
+d8d45d10718df9d4a755d8b8f68bc67cc6846dd932eace13e35ca34f030f56a7  logs/a.normal
+d8d45d10718df9d4a755d8b8f68bc67cc6846dd932eace13e35ca34f030f56a7  logs/a.optimized
+d8d45d10718df9d4a755d8b8f68bc67cc6846dd932eace13e35ca34f030f56a7  logs/a.strict
+02b031c40d60bcd80c03e8767e50ab8c59649afbc101fe227a8ef5de35c83b5e  logs/b.normal
+02b031c40d60bcd80c03e8767e50ab8c59649afbc101fe227a8ef5de35c83b5e  logs/b.optimized
+02b031c40d60bcd80c03e8767e50ab8c59649afbc101fe227a8ef5de35c83b5e  logs/b.strict
