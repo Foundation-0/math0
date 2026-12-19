@@ -82,7 +82,7 @@
     "sharpened": {
       "log_K_nats": "2^(2^107)",
       "n": 2,
-      "note": "constant exp(2^(2^(floor(23n/2)+84))) from the open study abc-erdos-closures; not rechecked here",
+      "note": "constant exp(2^(2^(floor(23n/2)+84))) from the study abc-erdos-closures; not rechecked here",
       "waring_threshold": "2^(2^107 + 6)"
     },
     "upstream": {

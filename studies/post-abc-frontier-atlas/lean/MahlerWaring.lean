@@ -338,16 +338,6 @@ end PostAbc
 #print axioms PostAbc.waringIdeal_of_upstream
 
 /-
-Intended bridge (requires lsernau/abc-lean; not compiled here):
-
-  import MahlerWaring
-  -- plus the upstream module providing `Theorems.abc_explicit`
-
-  open PostAbc in
-  theorem waringIdeal_unconditional_of_upstream {k : ℕ} (hk : 2 ^ (2 ^ 113 + 6) ≤ k) :
-      WaringIdeal k :=
-    waringIdeal_of_upstream_shape
-      (fun _ _ _ ha hb hco hadd => Theorems.abc_explicit 2 ha hb hco hadd) hk
-
-  -- equivalently: `waringIdeal_of_upstream Theorems.abc_explicit hk`
+The bridge to the upstream theorem is compiled in `MahlerWaringBridge.lean`
+(`PostAbc.waringIdeal_of_upstream_abc`), which imports `Theorems.Abc` from lsernau/abc-lean.
 -/

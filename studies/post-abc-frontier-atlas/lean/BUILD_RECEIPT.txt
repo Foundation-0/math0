@@ -1,0 +1,18 @@
+Build receipt for studies/post-abc-frontier-atlas/lean
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+abc-lean (package Arithmetic): 6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+
+== lake build   (library MahlerWaringMathlib: MahlerWaring.lean, Mathlib only)
+MahlerWaring.lean:332:0: 'PostAbc.waringIdeal_of_abcCubed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:333:0: 'PostAbc.abcCubed_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:334:0: 'PostAbc.waringIdeal_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:335:0: 'PostAbc.waringIdeal_of_upstream_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:336:0: 'PostAbc.waringIdeal_of_doubleExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:337:0: 'PostAbc.threshold_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MahlerWaring.lean:338:0: 'PostAbc.waringIdeal_of_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18252 jobs).
+DEFAULT_EXIT=0
+
+== lake build MahlerWaringUpstream   (MahlerWaringBridge.lean, needs Theorems.Abc)
+NOT FINISHED when this receipt was written. The bridge is uncompiled source at this commit.

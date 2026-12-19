@@ -9,9 +9,15 @@ The release proves abc with an explicit constant,
     c ≤ K_n · rad(abc)^(1 + 1/(n+1)),   K_n = exp(2^(2^(12n+89))).
 
 Every finiteness statement that follows from abc is therefore effective, and
-none is closed by computation: `log K_n` is a double exponential. The open study
-`abc-erdos-closures` lowers the inner exponent to `⌊23n/2⌋ + 84`, which changes
-nothing at this scale. So the useful question is quantitative: for each named
+none is closed by computation: `log K_n` is a double exponential. The study
+`abc-erdos-closures` lowers the inner exponent to `⌊23n/2⌋ + 84` (its
+`Abc.abc_explicit_sharp`, built locally there and not in CI), which would turn
+the Waring threshold below into `2^(2^107 + 6)` and changes nothing at this
+scale. Open pull requests (#201, #214) sharpen the constant further.
+`waringIdeal_of_doubleExp` is stated for every constant `exp(2^2^e)` with
+`e ≥ 3`, so each sharpened constant gives its Waring threshold `2^(2^e + 6)` by
+one application. The study `effective-abc-bounds` proves the explicit Brocard bound
+`n ≤ 2^(2^101)` in Lean from the same upstream theorem. So the useful question is quantitative: for each named
 problem that has a published search limit, how small must `log₂ K` be for the
 abc bound to meet the search? The answer is a number of bits. I call the list of
 those numbers the prize ladder, because each rung is a complete theorem that a

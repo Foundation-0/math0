@@ -3,7 +3,13 @@
 
 Everything is integer arithmetic. No floats, no true division. The script
 recomputes the constants quoted in the study, checks them a second way where
-a second way exists, and writes CERT.json. With --check it compares the
+a second way exists, and writes CERT.json.
+
+Scope: the script certifies arithmetic only. It takes the inequalities of
+PRIZE_LADDER.md as given (for example rad(n!) <= 4^n, n! >= (n/3)^n and
+z^n <= K (xyz)^2) and checks the numbers that follow from them. It does not
+check the derivations, and some checks, such as fermat_budget, are close to
+restating a definition. With --check it compares the
 recomputed certificate with the committed one byte for byte.
 
 Run in the three modes:
@@ -166,7 +172,7 @@ def main():
     # We only record the exponent tower, exactly.
     upstream = {"n": 2, "log_K_nats": "2^(2^113)", "waring_threshold": "2^(2^113 + 6)"}
     sharpened = {"n": 2, "log_K_nats": "2^(2^107)", "waring_threshold": "2^(2^107 + 6)",
-                 "note": "constant exp(2^(2^(floor(23n/2)+84))) from the open study abc-erdos-closures; not rechecked here"}
+                 "note": "constant exp(2^(2^(floor(23n/2)+84))) from the study abc-erdos-closures; not rechecked here"}
 
     # bits of the budget numbers, to make the gap legible
     def bitlen(x):

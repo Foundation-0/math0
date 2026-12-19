@@ -104,7 +104,7 @@ Darmon–Granville, Beal (parts); Goormaghtigh (part); `ABC.abc` and variants;
 `Erdos935.parts.i`; `Erdos366` (part); `Erdos208.parts.i`; `Erdos145`; and
 bridges for abc over `ℚ` and for ERH.
 
-*This repository, open studies:* `abc-erdos-closures` (sharpened constant
+*This repository (`abc-erdos-closures`, `effective-abc-bounds`, `abc-curvature-rigidity`, `rational-abc-cutoff-constant` and `rational_abc_operator_peel` are on the default branch as of `7e3f336`; the others were in open pull requests when read):* `abc-erdos-closures` (sharpened constant
 `⌊23n/2⌋ + 84`; Erdős #936, #977, #367, #935, #393, #364 finiteness;
 Fermat–Catalan and Beal); `effective-abc-bounds` (Wieferich count, explicit
 Hall and Pillai, Brocard `n ≤ 2^(2^101)`); `abc-curvature-rigidity` (slope-two

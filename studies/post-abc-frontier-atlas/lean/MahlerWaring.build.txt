@@ -1,8 +1,0 @@
-'PostAbc.waringIdeal_of_abcCubed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.abcCubed_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.waringIdeal_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.waringIdeal_of_upstream_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.waringIdeal_of_doubleExp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.threshold_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostAbc.waringIdeal_of_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
-EXIT=0

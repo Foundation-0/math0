@@ -107,7 +107,7 @@ entry is missing: non-split Cartan modular curves `X_ns^+(p)` for the next open
 primes, genus-3 Picard curves of rank at least 3, the remaining generalized
 Fermat signatures.
 
-The study `rational-abc-commentary` (open) already proposes the first step:
+The study `rational-abc-commentary` (open pull request #147, not yet on the default branch) already proposes the first step:
 "an exact certificate checker" for the tuple `{h, δ, q₁, q₂, κ, nodes}`. I
 would promote that from a suggestion to the main line: the certificate format
 is the interface between the unreadable proof and usable mathematics.
@@ -295,7 +295,8 @@ to work:
 3. Cross-proof agreement: `openai/math` proves overlapping statements by a
    different route (tensor geometry) with different definitions. Where both
    have Lean statements, prove them equivalent or exhibit the difference. The
-   open study `alpoge-oai-tower-fidelity-bridge` started this for abc; the
+   study `alpoge-oai-tower-fidelity-bridge` (open pull request #98, not yet on the
+   default branch) started this for abc; the
    Riemann, Vojta and Zilber–Pink statements are next.
 
 ## 9. What I think is *not* newly reachable

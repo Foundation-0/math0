@@ -32,6 +32,9 @@ taken, so that nothing below is rediscovered work.
 | 0.4 | Robin's inequality `σ(n) < e^γ n log log n` for `n > 5040`; Lagarias's inequality `σ(n) ≤ H_n + e^(H_n) log H_n`; positivity of all Li coefficients; Nyman–Beurling density; Weil positivity | Formal Conjectures `Paper/RiemannHypothesisEquivalents.lean` has the five equivalences with formal proofs | apply each equivalence to `riemannHypothesis` | `source_claim` |
 | 0.5 | Our own conditional results: `studies/erdos-open-progress/erdos-1142` Theorems 1–2 ("conditional on ERH for Dedekind zeta functions") | the hypothesis is `Theorems.extendedRiemannHypothesis` | restate as "unconditional relative to the upstream theorem", in the wording `abc-erdos-closures` uses | `source_claim` |
 | 0.6 | Our own ineffective inputs: `erdos_699` uses Ridout ("this finiteness result is ineffective"); `erdos_677` uses Thue–Siegel; `erdos_243` uses Siegel's `L(1, χ) ≫ k^(−ε)`; `erdos-647` keeps a possible exceptional character | `Theorems.ridout_effective`; classical Baker for Thue; GRH gives `L(1, χ) ≫ 1/log log k` effectively and removes exceptional characters | rerun each argument with the effective input and see what explicit statement comes out. For #699 the remaining indices `3, 4, 5, 6, 8` become a finite problem with an explicit, if enormous, bound | `hypothesis` on what comes out |
+| 0.7 | Stale labels: about twenty Formal Conjectures statements still marked open that the release or `studies/abc-erdos-closures` already closes (`ABC.abc`, `erdos_936` variants, `erdos_977.variants.factorial`, `erdos_393`, `erdos_935.parts.i`, `erdos_367.parts.i`, Fermat–Catalan, the extended Riemann hypothesis, Büchi, and others) | proofs exist | a pull request to Formal Conjectures that flips the labels and cites the proofs | `source_claim` for the release's bridges, `verified` present on this repository's default branch; `FC_COMPOSITIONS.md` §A |
+| 0.8 | One step left: `erdos_373`, `erdos_935.parts.iii`, `Catalan.pillais_conjecture`, `SerreUniformity.serre_uniformity` | a formal proof from abc in Formal Conjectures or in this repository, and `fc_abc`; or an upstream theorem of the same name | apply, rename, or compare definitions | `verified` that both halves exist; `FC_COMPOSITIONS.md` §B |
+| 0.9 | `density_hypothesis_zeta_zeros` in Formal Conjectures | `riemannHypothesis` plus the classical bound `N(T) ≪ T log T` | formalise the zero count | `hypothesis`; `FC_COMPOSITIONS.md` §B |
 
 *Kill for the tier:* a definitional mismatch found when the two developments
 are actually built together.
@@ -148,7 +151,7 @@ Each is described in `STRATEGIES.md` with its kill test.
 | 3.6 | Definition and statement audit of the release | adversarial sanity lemmas; extremal-data tests; cross-proof equivalences | 8 |
 | 3.7 | Collapse of the double exponential | see below | — |
 
-**3.7 in detail.** The open study `abc-erdos-closures` records why the constant
+**3.7 in detail.** The study `abc-erdos-closures` records why the constant
 is a double exponential: in `New/Vojta/Abc/SlopeOne.lean`, "Witt vectors of
 length `m + 1 = 2^l + 1` allow `r = 512 (l + 3)`, and `ε` is about `3000 / r`".
 So the slope parameter grows like the logarithm of the Witt length, the Witt
