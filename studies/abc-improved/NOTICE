@@ -1,0 +1,25 @@
+AbcImproved — sharpened explicit abc bound and effective consequences, in Lean 4
+Copyright 2026 The Foundation-0/math0 contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product builds on the public Lean proof in
+lsernau/abc-lean (https://github.com/lsernau/abc-lean) at commit
+6b1a33c1a32933e35fb9584b09ac00f74f4eea16, which is a rewriting of the public
+Lean proof in the release of Alpöge et al.
+(https://math.mit.edu/~drew/alpoge-anon-claude/). The upstream work is included
+under Apache 2.0; see the upstream LICENSE and NOTICE for its copyright notices.
+
+The nine lean/AbcImproved/* modules are modified copies of upstream files
+(New.WittVanishing.*, New.Vojta.Abc.*) with tightened constants. The
+lean/Effective/* modules derive explicit quantitative consequences from the
+upstream theorem Theorems.abc_explicit. The lean/Consequences/* modules prove
+ABC-conditional Erdős problem closures following the public
+google-deepmind/formal-conjectures statement signatures (Apache-2.0).
+
+This product depends on, but does not include, Lean 4
+(https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache
+License, Version 2.0, and Mathlib's dependencies. The build tool fetches
+Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json.

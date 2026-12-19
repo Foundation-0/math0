@@ -1,0 +1,87 @@
+# abc-improved
+
+A maintained Lake package for sharpened explicit `abc` bounds and their effective Diophantine consequences, living in `Foundation-0/math0` as the ongoing home for that work. It consolidates two predecessor efforts — the sharpened bound with Erdős closures proposed in #190 and the effective Silverman / Hall–Pillai / Brocard consequences proposed in #196 — so the constants, the proofs that consume them, and the verification receipts move together in one tree.
+
+## Lineage and attribution
+
+The package pins [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) at commit `6b1a33c` (Apache-2.0), a Lean rewriting of the public proof released by Alpöge et al. Upstream proves the explicit inequality `Theorems.abc_explicit`: for coprime positive integers with `a + b = c`, and every `n : ℕ`,
+
+```
+c ≤ exp(2^(2^(12n+89))) · rad(a·b·c)^(1 + 1/(n+1)).
+```
+
+This package reproves the inequality with the inner tower exponent tightened to `⌊23n/2⌋ + 84`, and proves in `lean/AbcImproved/Comparison.lean` that the resulting constant is strictly smaller than the upstream constant for every `n`. The nine proof modules under `lean/AbcImproved/` are modified copies of upstream files (`New.WittVanishing.*`, `New.Vojta.Abc.*`) with tightened constants; `Comparison.lean` is new. The copies reuse upstream names such as `Abc.abc_explicit_sharp`, so do not import an `AbcImproved` module and its matching upstream module in the same file. Statement signatures in `lean/Consequences/` follow `google-deepmind/formal-conjectures` (Apache-2.0). Full attribution is in `NOTICE`; the license is Apache-2.0 (see `LICENSE`).
+
+## What was copied and what remains in place
+
+This is a deliberate partial copy of already-merged #190 and #196, not a
+move. The original trees and their CI stay in place so existing links, imports
+and verification receipts continue to work. Use this package for the curated
+sharpened chain and selected consequences; the older studies remain the sources
+for the material not carried over here.
+
+The #190 material left in `studies/abc-erdos-closures/` includes Erdős #977,
+#935, #364 and #393; `FermatCatalanBealFromAbc`, `Erdos936Unconditional`,
+`FCBridge`, `Wave4Factorial`, `SeedCatalytic`, `PQ07TightMoves`,
+`PrintAxioms.lean` and `VERIFICATION_RECEIPT.md`.
+
+The Effective modules still use the **upstream** constant, not the sharpened
+one. Their conclusions inherit the validity of the upstream `abc` theorem;
+they do not provide an independent proof of `abc`. The upstream Alpöge et al.
+release is a publicly released Lean formalization, not a peer-reviewed result
+for purposes of this study. The separate numeric comparison in
+`Comparison.lean` only compares constants; the sharp inequality itself is
+`Abc.abc_explicit_sharp`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `lean/AbcImproved.lean` | root facade: pure imports plus one `export`, no theorems of its own |
+| `lean/AbcImproved/` | the sharpened proof chain, 10 modules |
+| `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
+| `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
+| `scripts/` | exact-arithmetic Python checks of the numeric coefficients |
+
+## Theorems
+
+Status column: **sharp chain** = proved inside this package from the tightened constants, with no `abc` hypothesis; **via upstream `abc`** = unconditional in Lean but proved by instantiating `Theorems.abc_explicit` from `lsernau/abc-lean@6b1a33c`; **conditional** = the theorem takes an `AbcConjecture` / `FCAbc` hypothesis as an explicit argument.
+
+| Theorem | File | Bound | Status |
+|---|---|---|---|
+| `Abc.abc_explicit_sharp`, `Abc.log_le_of_add_eq` | `lean/AbcImproved/Rational.lean` | coprime `a + b = c` ⟹ `c ≤ exp(2^(2^(⌊23n/2⌋+84))) · rad(abc)^(1+1/(n+1))` | sharp chain |
+| `Abc.sharp_rat` | `lean/AbcImproved/Slope.lean` | `absLogHeight₁ x ≤ (1 + 1/(t+1)) · logRadical x + 2^(2^(⌊23t/2⌋+84))` for `x ∈ ℚ`, `x ≠ 0, 1` | sharp chain |
+| `AbcImproved.abc_sharp_strictly_better_than_upstream` | `lean/AbcImproved/Comparison.lean` | `exp(2^(2^(⌊23n/2⌋+84))) < exp(2^(2^(12n+89)))` for every `n : ℕ` | sharp chain |
+| `silverman_non_wieferich_lower_bound`, `infinitely_many_non_wieferich`, `infinitely_many_non_wieferich_base2` | `lean/Effective/WieferichCount.lean` | at least `log X / (12 log a)` non-Wieferich primes `p ≤ X` for base `a` once `X ≥ X₀(a) = exp(12 · (2 log a + 4D/3))` with `D = 2^(2^101)`; hence infinitely many non-Wieferich primes | via upstream `abc` (at `n = 1`) |
+| `effective_hall_explicit`, `hall_explicit_x`, `hall_conjecture` | `lean/Effective/HallPillai.lean` | `exp(−D n / r n) · x^(1/2 − 3/(n+2)) ≤ \|x³ − y²\|`, with `D n = 2^(2^(12n+89))`, `r n = 1 + 1/(n+1)`; weak Hall with an explicit positive constant for every `ε > 0` | via upstream `abc` |
+| `weighted_pillai_explicit_bound`, `pillai_explicit_bound`, `pillai_finite` | `lean/Effective/HallPillai.lean` | `a^x − b^y = c ≠ 0` ⟹ `max(a^x, b^y) ≤ exp(36 · D 5) · \|c\|^42`; finitely many solutions for each `c` | via upstream `abc` |
+| `brocard_explicit_bound`, `brocard_pairs_finite` | `lean/Effective/BrocardBound.lean` | `n! + 1 = m²` ⟹ `n ≤ 2^(2^101)`; finitely many Brocard pairs | via upstream `abc` (at `n = 1`) |
+| `erdos_936_two_pow_add_one_of_abc` and three siblings | `lean/Consequences/ErdosPowerfulFromAbc.lean` | `{n : 2^n ± 1 powerful}` and `{n : n! ± 1 powerful}` are finite | conditional on `AbcConjecture` |
+| `Erdos367.full_bound`, `erdos_367.variants.higher_full_parts_abc_two`, `erdos_367.variants.parts_i_of_abc` | `lean/Consequences/ErdosPowerfulBlocksFromAbc.lean` | products of full parts `B r` over consecutive blocks decay against `n^(1+ε)` | conditional on `FCAbc` |
+| `Wave4.gap`, `Wave4.block_bound` | `lean/Consequences/Wave4ABC.lean`, `lean/Consequences/Wave4Block.lean` | a product over a consecutive block exceeds its radical by at most `n^(1+ε)` eventually | conditional on `FCAbc` |
+
+The remaining `AbcImproved.*` modules (`Defs`, `GluedSystem`, `OnLine`, `Pullback`, `Range`, `Vanishing`, `Count`) are the supporting Witt-vanishing and auxiliary-polynomial machinery the sharp chain is built from.
+
+## Verification
+
+The path-scoped workflow checks the sharp and conditional libraries. The Effective library is outside that CI scope. See [the replay receipt](VERIFICATION_RECEIPT.md) for the exact commands and evidence. The Python scripts check the coefficient arithmetic, not Lean statements.
+
+Originally reported on `leanprover/lean4:v4.36.0`:
+
+- `leanchecker -v` passes on all 17 theorem-bearing modules: the 10 `AbcImproved.*` modules including `Comparison`, the 3 `Effective.*` modules, and the 4 `Consequences.*` modules. The root `AbcImproved.lean` is a pure import/export facade and carries no theorems; an earlier layout that kept the comparison theorem inside the facade made `leanchecker` replay every module under the namespace prefix and segfault, which is why `Comparison.lean` is split out.
+- `#print axioms` on the headline theorems reports only the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
+- A scan for `sorry`, `admit`, `axiom`, `native_decide` and `unsafe` across the package finds zero occurrences.
+- Both scripts in `scripts/` pass under three interpreter configurations each (`python3 -I -B`, `-I -O -B`, `-I -B -W error`) and contain no bare `assert`.
+
+## Building
+
+```sh
+lake build                                             # fetches mathlib v4.36.0 and lsernau/abc-lean@6b1a33c per lake-manifest.json
+lake env leanchecker -v AbcImproved.Comparison         # with leanchecker on PATH; repeat per module
+python3 -I -B scripts/verify_brocard_bound.py
+python3 -I -B scripts/verify_wieferich_threshold.py
+```
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE` for the attribution to `lsernau/abc-lean@6b1a33c`, the Alpöge et al. release, and the Formal Conjectures authors.
