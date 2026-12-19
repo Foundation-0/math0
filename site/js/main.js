@@ -152,7 +152,10 @@
   // ---------------------------------------------------------------- stats
   function stats(D) {
     const S = D.stats, Rv = D.review || {};
-    const tiles = [
+    const tiles = $("#headliners[data-headliners]") ? [
+      [S.new, "new results in the Lean catalogue (assessed as routine)", 0],
+      [S.results, "Lean-verified results in the catalogue", 0],
+    ] : [
       [S.results, "Lean-verified results", Rv.results],
       [S.new, "conjectures settled (new results)", 0],
       [S.theorems, "Lean theorems & lemmas", 0],
@@ -181,6 +184,28 @@
       });
       io.observe(el);
     });
+  }
+
+  function headliners(D) {
+    const data = D.records?.headliners || {};
+    const shelves = [
+      ["theorems", "Theorems from Math0", "Results developed here. Evidence labels distinguish written proofs from Lean-checked results and identify partial formalizations. Manuscripts have not been peer reviewed; literature priority is not implied.", "Source and context"],
+      ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked. Math0 formalized the OEIS statements in-house; an independent assessor rated those results routine. The manuscripts have not been peer reviewed.", "Original problem"],
+    ];
+    $("#records-lede").innerHTML = 'Jump to <a href="#theorems">theorems</a> or <a href="#solves">problems settled</a>. Better bounds and ongoing work live in the catalogue.';
+    $("#hall").innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
+      <h3 class="shelf-h">${title}<span class="cnt">${(data[key] || []).length}</span></h3>
+      <p class="shelf-lede">${intro}</p><div class="exhibits">${(data[key] || []).map((r, i) => `<article class="exhibit">
+      <div class="no">Nº ${i + 1}</div><h4>${esc(r.title)}</h4>
+      <div class="f tex" data-tex="${esc(r.tex)}"></div><p>${esc(r.text)}</p>
+      <div class="rec-foot"><span class="ev">${esc(r.evidence)}</span>
+      <a class="lk" href="${esc(r.problem)}">${source} ↗</a>
+      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a>
+      ${r.writeup ? `<a class="lk" href="${esc(r.writeup)}">Interactive writeup ↗</a>` : ""}</div></article>`).join("")}</div></div>`).join("");
+    if (location.hash === "#theorems" || location.hash === "#solves") {
+      requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
+    }
+    renderAllTex($("#hall"));
   }
 
   // ---------------------------------------------------------------- hall of records (site/records.json)
@@ -581,13 +606,20 @@
     const repo = D.repo || "https://github.com/Foundation-0/math0";
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
     stats(D);
-    try { hall(D); } catch (e) { console.error("hall of records:", e); }
-    results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
+    if ($("#headliners[data-headliners]")) headliners(D);
+    else {
+      try { hall(D); } catch (e) { console.error("hall of records:", e); }
+      results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
+    }
     const sha = (D.commit || "").slice(0, 7);
     $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs · <a href="repo/">repo</a>`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    if ($("#headliners[data-headliners]") && /^(#(?:records|hall|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
+      location.replace("catalog.html" + location.hash);
+      return;
+    }
     renderAllTex();
     floatingFormulae();
     heroPolytope();

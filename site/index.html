@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>math0 · machine-checked mathematics</title>
-<meta name="description" content="Lean-verified theorems, exact certificates and float-free studies from Foundation-0's math0, on a tour through hyperbolic tilings, 4D polytopes and Julia sets.">
+<title>math0 · theorems and solved problems</title>
+<meta name="description" content="Original mathematics from Foundation-0, with written proofs, exact certificates, and Lean formalizations.">
 <link rel="canonical" href="https://foundation-0.github.io/math0/">
 <meta name="theme-color" content="#07060f">
 <meta name="color-scheme" content="dark">
@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="math0 · Foundation-0">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://foundation-0.github.io/math0/">
-<meta property="og:title" content="math₀ · machine-checked mathematics">
-<meta property="og:description" content="Lean-verified theorems, exact certificates and float-free studies from Foundation-0. Every claim re-checkable by a machine.">
+<meta property="og:title" content="math₀ · theorems and solved problems">
+<meta property="og:description" content="Original theorems and solved problems, with links to written proofs, exact certificates, and Lean formalizations.">
 <meta property="og:image" content="https://foundation-0.github.io/math0/og.jpg">
 <meta property="og:image:secure_url" content="https://foundation-0.github.io/math0/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,8 +24,8 @@
 <meta property="og:image:alt" content="math₀ := {φ | Lean ⊢ φ}: the math0 title over a hyperbolic {7,3} tiling of the Poincaré disk, with a rotating 600-cell.">
 <!-- X / Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="math₀ · machine-checked mathematics">
-<meta name="twitter:description" content="Lean-verified theorems, exact certificates and float-free studies from Foundation-0.">
+<meta name="twitter:title" content="math₀ · theorems and solved problems">
+<meta name="twitter:description" content="Original mathematics, with written proofs, exact certificates, and Lean formalizations.">
 <meta name="twitter:image" content="https://foundation-0.github.io/math0/og.jpg">
 <meta name="twitter:image:alt" content="The math0 title over a hyperbolic tiling of the Poincaré disk, with a rotating 600-cell.">
 
@@ -43,12 +43,8 @@
 <nav id="nav">
   <a class="logo" href="#top">math<sub>0</sub></a>
   <div class="links">
-    <a href="#records"><span class="g">★</span>Records</a>
-    <a href="#results"><span class="g">∃</span>Results</a>
-    <a href="#kernel"><span class="g">λ</span>Kernel</a>
-    <a href="#certs"><span class="g">⊨</span>Certificates</a>
-    <a href="#studies"><span class="g">ℚ</span>Studies</a>
-    <a href="#frontier"><span class="g">∞</span>Frontier</a>
+    <a href="#headliners"><span class="g">★</span>Headliners</a>
+    <a href="catalog.html">Catalogue</a>
     <a class="repo-link" href="repo/" title="Review queue and repo health, for contributors and maintainers">Repo</a>
     <a class="gh" id="gh-link" href="https://github.com/Foundation-0/math0">GitHub ↗</a>
   </div>
@@ -57,115 +53,32 @@
 <header id="top" class="hero" data-scene="0" data-dim="0.72">
   <canvas id="poly" title="Click to change the polytope"></canvas>
   <div class="hero-inner">
-    <div class="tex hero-def" data-tex="\mathrm{math}_0 \;:=\; \{\, \varphi \;\mid\; \mathsf{Lean} \vdash \varphi \,\}"></div>
+    <div class="tex hero-def" data-tex="\mathrm{math}_0 \;:=\; \{\, \varphi \;\mid\; \varphi\text{ has a proof} \,\}"></div>
     <h1 class="title" aria-label="math0">math<span class="sub">0</span></h1>
-    <p class="tagline">Foundation-0's machine-checked mathematics: Lean-verified theorems, exact certificates, and studies with no floats. Every claim can be re-checked by a machine.</p>
+    <p class="tagline">Original theorems and problems settled by Math0 at Foundation-0. Each result says what was proved and how it was checked.</p>
     <p class="poly-label" id="poly-label"></p>
   </div>
   <div class="stats" id="stats"></div>
-  <a class="scroll-hint" href="#records" aria-label="Scroll to the records"><span class="tex" data-tex="\displaystyle\lim_{y\to\infty}"></span></a>
+  <a class="scroll-hint" href="#headliners" aria-label="Scroll to the headliners"><span class="tex" data-tex="\displaystyle\lim_{y\to\infty}"></span></a>
 </header>
 
 <div class="divider" data-curve="gosper"></div>
 
-<section id="records" data-scene="0" data-dim="0.5">
+<section id="headliners" data-headliners data-scene="0" data-dim="0.5">
   <div class="sec-head">
     <div class="sec-num">§0</div>
-    <h2>The Hall of Records</h2>
-    <div class="tex sec-tex" data-tex="\text{best known bound} \;\xrightarrow{\ \text{proof}\ }\; \text{a better one}"></div>
+    <h2>The Headliners</h2>
+    <div class="tex sec-tex" data-tex="\text{question} \;\xrightarrow{\ \text{proof}\ }\; \text{answer}"></div>
     <p class="sec-lede" id="records-lede"></p>
   </div>
   <div id="hall"></div>
-  <p class="fine" id="records-fine"></p>
-</section>
-
-<div class="divider" data-curve="koch"></div>
-
-<section id="results" data-scene="1" data-dim="0.55">
-  <div class="sec-head">
-    <div class="sec-num">§1</div>
-    <h2>The Proof Garden</h2>
-    <div class="tex sec-tex" id="results-tex"></div>
-    <p class="sec-lede">Each result is a complete Lean 4 proof against a statement that someone else wrote, or that math0 froze before the proof, using no axioms beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Each sigil is drawn from its result's name. Click a card for the proof.</p>
-  </div>
-  <div class="legend" id="legend"></div>
-  <div class="toolbar">
-    <div class="chips" id="filters" role="tablist"></div>
-    <label class="search"><span class="tex" data-tex="\exists\,x:"></span><input id="q" type="search" placeholder="search titles, OEIS ids, Erdős…" autocomplete="off"></label>
-  </div>
-  <div class="cards" id="cards"></div>
-  <div class="more"><button id="more" class="btn"></button></div>
-  <p class="fine">Status as recorded in the repository: formally verified by the Lean kernel; manuscripts not peer reviewed. An independent assessor judged every new result routine. Most of these conjectures stayed open for lack of attention, not because they were hard.</p>
-</section>
-
-<div class="divider" data-curve="hilbert"></div>
-
-<section id="kernel" data-scene="2" data-dim="0.8">
-  <div class="sec-head">
-    <div class="sec-num">§2</div>
-    <h2>The Kernel</h2>
-    <div class="tex sec-tex" data-tex="\texttt{\#print axioms}\ \;\leadsto\;\ [\,\mathtt{propext},\ \mathtt{Quot.sound}\,]\ \text{ or even }\ [\;]"></div>
-    <p class="sec-lede" id="kernel-lede"></p>
-  </div>
-  <div class="marquee" id="marquee" aria-hidden="true"></div>
-  <div class="pkgs" id="pkgs"></div>
-</section>
-
-<div class="divider" data-curve="arrowhead"></div>
-
-<section id="certs" data-scene="3" data-dim="0.5">
-  <div class="sec-head">
-    <div class="sec-num">§3</div>
-    <h2>The Certificate Astrolabe</h2>
-    <div class="tex sec-tex" data-tex="\forall\, c \in \mathcal{C}:\quad \mathrm{check}_{\mathtt{py}}(c) \;=\; \mathrm{check}_{\mathtt{C}}(c) \;=\; \top"></div>
-    <p class="sec-lede" id="certs-lede"></p>
-  </div>
-  <div class="astro-wrap">
-    <svg id="astro" viewBox="-560 -560 1120 1120" role="img" aria-label="Certificate families by domain"></svg>
-    <div class="astro-info" id="astro-info"></div>
-  </div>
-</section>
-
-<div class="divider" data-curve="levy"></div>
-
-<section id="studies" data-scene="4" data-dim="0.5">
-  <div class="sec-head">
-    <div class="sec-num">§4</div>
-    <h2>The Periodic Table of Studies</h2>
-    <div class="tex sec-tex" data-tex="x \in \mathbb{Q} \quad\wedge\quad x \notin \texttt{float}"></div>
-    <p class="sec-lede" id="studies-lede"></p>
-  </div>
-  <div class="ptable-legend" id="ptable-legend"></div>
-  <div class="ptable" id="ptable"></div>
-  <div class="element-card" id="element-card" aria-live="polite"></div>
-</section>
-
-<div class="divider" data-curve="dragon"></div>
-
-<section id="frontier" data-scene="5" data-dim="0.55">
-  <div class="sec-head">
-    <div class="sec-num">§5</div>
-    <h2>The Frontier</h2>
-    <div class="tex sec-tex" data-tex="\text{project} \;\xrightarrow{\ \text{outgrows a tree}\ }\; \text{repository}"></div>
-    <p class="sec-lede">Projects, engines and data that keep growing here, along with the work that open pull requests will add.</p>
-  </div>
-  <div class="projects" id="projects"></div>
-
-  <div class="blackboard" id="blackboard">
-    <div class="bb-head">
-      <h3>The Blackboard <span class="dim">· work in review</span></h3>
-      <div class="tex" data-tex="\mathrm{PR} \;\xrightarrow{\ \text{merge}\ }\; \texttt{main} \;\xrightarrow{\ \text{rebuild}\ }\; \text{this page}"></div>
-    </div>
-    <p class="bb-lede" id="bb-lede"></p>
-    <ol class="prs" id="prs"></ol>
-    <div class="open-statements" id="open-statements"></div>
-  </div>
+  <p class="fine" id="records-fine"><a href="catalog.html">Browse the full catalogue ↗</a></p>
 </section>
 
 <footer data-scene="5" data-dim="0.7">
   <div class="qed">∎</div>
   <div class="tex foot-tex" data-tex="e^{i\pi} + 1 = 0"></div>
-  <p class="foot-main">The mathematics lives on <a id="foot-gh" href="https://github.com/Foundation-0/math0">GitHub</a>, where it can be read and re-checked. This page is just for fun.</p>
+  <p class="foot-main">The mathematics lives on <a id="foot-gh" href="https://github.com/Foundation-0/math0">GitHub</a>, where it can be read and re-checked. Browse the <a href="catalog.html">full catalogue</a> for proofs, records, studies and work in review.</p>
   <p class="credits">Directed by Ahraz Arifuddin · researched and verified by model families across Gemini, Claude, Grok, OpenAI and Muse.</p>
   <p class="build" id="build"></p>
 </footer>
