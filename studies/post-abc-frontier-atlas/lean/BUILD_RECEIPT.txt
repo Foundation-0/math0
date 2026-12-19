@@ -1,18 +1,35 @@
 Build receipt for studies/post-abc-frontier-atlas/lean
 Toolchain: leanprover/lean4:v4.36.0
+  Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 abc-lean (package Arithmetic): 6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+Machine: 4 cores, 15 GB, Linux x86_64. Local build on 2026-12-19; not rerun by anyone else.
 
-== lake build   (library MahlerWaringMathlib: MahlerWaring.lean, Mathlib only)
-MahlerWaring.lean:332:0: 'PostAbc.waringIdeal_of_abcCubed' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:333:0: 'PostAbc.abcCubed_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:334:0: 'PostAbc.waringIdeal_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:335:0: 'PostAbc.waringIdeal_of_upstream_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:336:0: 'PostAbc.waringIdeal_of_doubleExp' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:337:0: 'PostAbc.threshold_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
-MahlerWaring.lean:338:0: 'PostAbc.waringIdeal_of_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18252 jobs).
-DEFAULT_EXIT=0
+Files built (SHA-256):
+ce91a70cc75877c82d49463b8193d14b9b8279566ed80d781f4058c0f1aaff5b  MahlerWaring.lean
+30ae97c14f500768fc5cf8a9e27932cf0cb5f29917ca798f204a553f72ee59b5  MahlerWaringBridge.lean
+fe70c52976f073e4fb54d1ebf806cc6e44aa48a379f54808aad37511dd2170c0  lakefile.toml
+78da32d35276b3dd6798ee306d93588347a2f1c119f9ec8c33c6cd4260cf0744  lake-manifest.json
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
 
-== lake build MahlerWaringUpstream   (MahlerWaringBridge.lean, needs Theorems.Abc)
-NOT FINISHED when this receipt was written. The bridge is uncompiled source at this commit.
+== lake build MahlerWaringMathlib MahlerWaringUpstream
+   (first full build of the upstream import closure of Theorems.Abc took about
+   28 minutes; the lines below are from the final run on the committed files)
+info: MahlerWaring.lean:332:0: 'PostAbc.waringIdeal_of_abcCubed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:333:0: 'PostAbc.abcCubed_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:334:0: 'PostAbc.waringIdeal_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:335:0: 'PostAbc.waringIdeal_of_upstream_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:336:0: 'PostAbc.waringIdeal_of_doubleExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:337:0: 'PostAbc.threshold_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaring.lean:338:0: 'PostAbc.waringIdeal_of_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaringBridge.lean:30:0: 'PostAbc.upstreamAbcExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaringBridge.lean:31:0: 'PostAbc.waringIdeal_of_upstream_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19450 jobs).
+EXIT=0
+
+What this does and does not show. The kernel accepted
+  PostAbc.waringIdeal_of_upstream_abc : 2 ^ (2 ^ 113 + 6) ≤ k → WaringIdeal k
+with the hypothesis supplied by Theorems.abc_explicit of abc-lean at the commit
+above. It is exactly as strong as that upstream theorem. The CI job runs
+leanchecker on MahlerWaring; leanchecker was not run on the bridge or on the
+upstream closure.

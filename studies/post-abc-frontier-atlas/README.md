@@ -22,7 +22,7 @@ three settles a named problem; each is stated below with its exact status.
 | `CURVES_SHORT_CERTIFICATES.md` | Hilbert's tenth problem in two variables is decidable; integer points on curves have polynomial bit-length; NP membership and NP-hardness statements | written proof relative to `Theorems.siegel_effective` and `Theorems.mordell_effective`; not machine-checked |
 | `PRIZE_LADDER.md`, `ladder.py`, `CERT.json` | How small the abc constant must be to settle Waring's `g(k)`, Brocard's problem, and (as calibration) Fermat, against published search limits | the script checks the arithmetic of the budgets in exact integers (17 checks, three interpreter modes, certificate compared byte for byte); the inequalities the budgets come from are derived in prose in `PRIZE_LADDER.md` and are not checked by the script |
 | `lean/MahlerWaring.lean` | The arithmetic condition `3^k mod 2^k + ⌊3^k / 2^k⌋ ≤ 2^k` holds for every `k ≥ 2^(2^113 + 6)`, from a hypothesis that copies the statement of the upstream abc theorem | Lean 4.36.0 with Mathlib `fc4f59e`; built and replayed with `leanchecker` in CI; axioms `propext`, `Classical.choice`, `Quot.sound` |
-| `lean/MahlerWaringBridge.lean` | The same threshold with the hypothesis discharged by `Theorems.abc_explicit` of `lsernau/abc-lean` at `6b1a33c` | not built in CI (it compiles upstream `Theorems.Abc`, 597 modules); a local build was in progress when this commit was made, and `lean/BUILD_RECEIPT.txt` says whether it has finished |
+| `lean/MahlerWaringBridge.lean` | The same threshold with the hypothesis discharged by `Theorems.abc_explicit` of `lsernau/abc-lean` at `6b1a33c` | compiled locally against upstream `Theorems.Abc` (597 modules, about 28 minutes on 4 cores); axioms `propext`, `Classical.choice`, `Quot.sound`; output in `lean/BUILD_RECEIPT.txt`; not built in CI |
 | `LEDGER.md` | Pinned sources, the toolbox by theorem name, and everything already taken by the release, by this repository's other studies, and by `openai/math` | read from the sources; nothing rebuilt |
 | `FC_COMPOSITIONS.md` | Open number-theory statements in Formal Conjectures, reconciled against the release, this repository's merged studies and upstream: which are already closed elsewhere, which are one composition away, and which look-alikes are not unlocked | each row read against the sources; no builds |
 | `portals.json` | The 16 main targets in the `aletheia.frontier_portal.v1` schema | strict JSON |
@@ -87,8 +87,10 @@ coverage of 15 of the 41 announced statements; no complete human reading.
 `UpstreamAbcExplicit` is a hand copy of the statement of
 `Theorems.abc_explicit`. `lean/MahlerWaringBridge.lean` imports the upstream
 theorem and discharges the hypothesis with it, so the copy cannot have drifted.
-CI builds only the first file. Until `lean/BUILD_RECEIPT.txt` records a
-finished build of the bridge, treat the bridge as uncompiled source.
+CI builds only the first file. The bridge was built locally from the committed
+files; `lean/BUILD_RECEIPT.txt` has the commands, the output and the file
+digests. That local build is the only evidence for the bridge: nobody else has
+rerun it.
 
 Novelty: N0 throughout. I ran short searches for finding 1 and found it only as
 an open problem; that is not a prior-art search. No claim of priority is made.

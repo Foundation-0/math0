@@ -121,7 +121,7 @@ flavour recorded here. Rows tagged `recall` have not had that read.
 | 2.1 | Hilbert's tenth problem in two variables is decidable | `CURVES_SHORT_CERTIFICATES.md` Theorem A | written proof; relative to `siegel_effective` |
 | 2.2 | Integer points on a curve with finitely many of them have polynomial bit-length; `CURVE-ℤ` is in NP off a genus-0 corner; `CURVE-ℕ` is NP-hard | same, Theorem B, Corollary C | written; one gap named (Pell-type genus-0 certificates) |
 | 2.3 | Rational points on curves of genus at least 2 are computable, existence in NP; two-variable equations over `ℚ` reduce to genus 1 | same, Theorem D | written |
-| 2.4 | Waring's ideal value holds for all `k ≥ 2^(2^113 + 6)` | `lean/MahlerWaring.lean` | Lean, abc as hypothesis of the upstream shape; bridge to `Theorems.abc_explicit` is a comment, not compiled here |
+| 2.4 | Waring's ideal value holds for all `k ≥ 2^(2^113 + 6)` | `lean/MahlerWaring.lean` | Lean, abc as hypothesis of the upstream shape; `lean/MahlerWaringBridge.lean` discharges it with `Theorems.abc_explicit` (compiled locally, see `lean/BUILD_RECEIPT.txt`) |
 | 2.5 | Erdős–Szemerédi over `ℂ` is equivalent to degree-uniform Erdős–Szemerédi in number fields | `STRATEGIES.md` §6 | observation, standard transfer |
 | 2.6 | A complexity ledger of the release: for each explicit bound, the class it puts a decision problem in | `STRATEGIES.md` §1 | proposed; items 1–4 there are the first rows |
 
