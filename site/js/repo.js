@@ -50,6 +50,30 @@
     ["suggest", "polish only? a maintainer can confirm", "var(--author)", (p) => p.polish && p.polish.suggest],
   ];
 
+  // a sigil for each pull request, drawn from its number the way the public site draws one for each result:
+  // a hypotrochoid for mathematics, a rose for statements, a Lissajous figure for site and tooling
+  const G = window.M0G;
+  const SHAPE = { math: "new", statements: "first", site: "independent" };
+  const sigils = {};
+  const sigil = (p) => {
+    if (!G) return "<span></span>";
+    const d = sigils[p.number] || (sigils[p.number] = G.sigil(G.hash("pr#" + p.number), SHAPE[p.kind] || "new").d);
+    return `<svg class="sgl" viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/></svg>`;
+  };
+
+  // TeX lines under the headings: KaTeX when it has loaded, the plain-text fallback otherwise
+  const tex = (el, src, plain) => {
+    if (!el) return;
+    if (src != null) { el.dataset.tex = src; el.textContent = plain; }
+    if (!window.katex || !el.dataset.tex) return;
+    try { window.katex.render(el.dataset.tex, el, { throwOnError: false }); el.classList.remove("raw"); } catch (e) { /* keep the fallback */ }
+  };
+  window.addEventListener("load", () => $$("[data-tex]").forEach((el) => tex(el)));
+  const hex = { maint: "#ffd166", review: "#67e8f9", author: "#c4a1ff", wait: "#9d97b2" };
+
+  // the backdrop fades in once its one frame is drawn
+  requestAnimationFrame(() => requestAnimationFrame(() => { const bg = $("#bg"); if (bg) bg.classList.add("on"); }));
+
   let D = null;
   const built = { queue: false, merged: false, people: false, coverage: false, guide: false };
 
@@ -76,6 +100,7 @@
     $("#gh").href = D.repo;
     $("#n-queue").textContent = (D.prs || []).length;
     $("#n-merged").textContent = (D.merged || []).length;
+    $$("[data-tex]").forEach((el) => tex(el));
     window.addEventListener("hashchange", route);
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
@@ -136,6 +161,10 @@
         <div class="parts">${parts.length ? parts.map(([s, n]) => `<span><b>${n}</b> ${esc(s)}</span>`).join("") : "<span>nothing here</span>"}</div>
       </button>`;
     }).join("");
+    const n = LANES.map((l) => byLane[l.k].length);
+    tex($("#queue-tex"),
+      `\\#\\{\\text{open PRs}\\} \\;=\\; ${prs.length} \\;=\\; ${LANES.map((l, i) => `{\\color{${hex[l.k]}}${n[i]}}`).join(" + ")}`,
+      `#{open PRs} = ${prs.length} = ${n.join(" + ")}`);
     $("#lanes").addEventListener("click", (e) => { const b = e.target.closest(".lane"); if (b && !b.disabled) set({ lane: Q.lane === b.dataset.k ? "" : b.dataset.k }); });
 
     // kinds
@@ -230,12 +259,12 @@
     const list = visible().sort(SORT[Q.sort]);
     const n = list.length, total = Q.prs.length;
     $("#queue-sub").textContent = n === total
-      ? `${plural(total, "open pull request")}, grouped by what each needs next and whose move that is.`
+      ? "Grouped by what each needs next, coloured by whose move it is. Click a row for its reviews."
       : `Showing ${n} of ${plural(total, "open pull request")}.`;
     const allOpen = n && list.every((p) => Q.open.has(p.number));
     $("#expand-all").textContent = allOpen ? "Collapse all" : "Expand all";
     if (!n) {
-      $("#prs").innerHTML = `<div class="empty">No open pull request matches. <button class="btn-ghost" type="button" id="clear">Clear filters</button></div>`;
+      $("#prs").innerHTML = `<div class="empty">No open pull request matches. <button class="btn" type="button" id="clear">Clear filters</button></div>`;
       $("#clear").onclick = () => set({ lane: "", kind: "all", flag: "", q: "" });
       return;
     }
@@ -246,10 +275,10 @@
         if (!g.length) return "";
         return `<section class="group" style="--c:${laneColor(laneOf(s))}">
           <header><span class="dot"></span><h2>${esc(s)}</h2><span class="cnt">${g.length}</span><p>${esc((STEPS[s] || {}).d || "")}</p></header>
-          <div class="rows">${g.map((p) => row(p, false)).join("")}</div></section>`;
+          <div class="rows brk">${g.map((p) => row(p, false)).join("")}</div></section>`;
       }).join("");
     } else {
-      $("#prs").innerHTML = `<div class="rows">${list.map((p) => row(p, true)).join("")}</div>`;
+      $("#prs").innerHTML = `<div class="rows brk">${list.map((p) => row(p, true)).join("")}</div>`;
     }
   }
 
@@ -314,6 +343,7 @@
     ].join("");
     return `<article class="pr${open ? " open" : ""}" id="pr-${p.number}" data-n="${p.number}" style="--c:${laneColor(lane)}">
       <div class="pr-head">
+        ${sigil(p)}
         <div class="pr-main">
           <div class="pr-title"><span class="pr-num">#${p.number}</span><a href="${esc(p.url)}" ${extAttr} title="${esc(p.title)}">${esc(p.title)}</a>${p.draft ? `<span class="draft">Draft</span>` : ""}</div>
           <div class="pr-meta">${meta}</div>
@@ -389,7 +419,11 @@
     const label = (d, opts) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, opts));
     let sel = "", who = "", q = "";
 
-    $("#merged-sub").innerHTML = `${plural(M.length, "pull request")} merged into <code>main</code> in the last 14 days.`;
+    $("#merged-sub").innerHTML = `${plural(M.length, "pull request")} merged into <code>main</code> in the last 14 days. Click a day to see only its merges.`;
+    const perDay = (M.length / 14).toFixed(1);
+    tex($("#merged-tex"),
+      `\\#\\{\\,\\mathrm{PR} \\xrightarrow{\\ \\text{merge}\\ } \\texttt{main}\\,\\}_{\\text{14 days}} \\;=\\; ${M.length} \\;\\approx\\; ${perDay}\\ \\text{a day}`,
+      `#{PR → main} over 14 days = ${M.length} ≈ ${perDay} a day`);
 
     // per-day column chart: one series, so no legend; the peak is labelled, every column has a tooltip
     const counts = span.map((d) => M.filter((m) => dayOf(m) === d).length);
@@ -430,7 +464,7 @@
       $("#merged-list").innerHTML = ds.map((d) => {
         const g = list.filter((m) => dayOf(m) === d);
         return `<section class="day"><header><h2>${label(d, { weekday: "long", day: "numeric", month: "long" })}</h2><span>${plural(g.length, "merged", "merged")}</span></header>
-          <ul class="mrows">${g.map((m) => `<li><span class="num">#${m.number}</span><a href="${esc(m.url)}" ${extAttr}>${esc(m.title)}</a><span class="mm"><span class="au">${esc(m.author)}</span><span class="t">${esc((m.merged || "").slice(11))} UTC</span></span></li>`).join("")}</ul></section>`;
+          <ul class="mrows brk">${g.map((m) => `<li><span class="num">#${m.number}</span><a href="${esc(m.url)}" ${extAttr}>${esc(m.title)}</a><span class="mm"><span class="au">${esc(m.author)}</span><span class="t">${esc((m.merged || "").slice(11))} UTC</span></span></li>`).join("")}</ul></section>`;
       }).join("");
     }
     draw();
@@ -462,6 +496,10 @@
       + meter("Pinned by checksums", C.filter(has.sums).length, "SHA256SUMS present")
       + meter("Has a README", C.filter(has.readme).length, "README.md at the top");
     const gap = (c) => !has.ci(c) || !has.sums(c) || !has.readme(c);
+    const gaps = C.filter(gap).length;
+    tex($("#coverage-tex"),
+      `\\#\\{\\text{folders}\\} \\;=\\; ${total} \\;=\\; {\\color{#9be564}${total - gaps}}\\ \\text{complete} \\;+\\; {\\color{#ff6b8b}${gaps}}\\ \\text{with a gap}`,
+      `#{folders} = ${total} = ${total - gaps} complete + ${gaps} with a gap`);
     const F = [["gaps", "Any gap", gap], ["noci", "No CI job", (c) => !has.ci(c)], ["nosums", "No checksums", (c) => !has.sums(c)], ["noreadme", "No README", (c) => !has.readme(c)], ["all", "All", () => true]];
     const tops = [...new Set(C.map((c) => c.path.split("/")[0]))];
     let cur = "gaps", top = "", q = "";
@@ -491,7 +529,7 @@
 
   // ------------------------------------------------------------------ guide: a key built from the same pieces the queue uses
   function guideView() {
-    const lanes = LANES.map((l) => `<li><span class="lane-dot" style="--c:${l.c}"></span><span><b>${l.name}</b>
+    const lanes = LANES.map((l) => `<li style="--c:${l.c}"><span class="lane-dot"></span><span><b>${l.name}</b>
       <span class="steps">${STEP_ORDER.filter((s) => STEPS[s].lane === l.k).join(" · ")}</span></span></li>`).join("");
     const ck = (on, letter) => `<span class="checks"><span class="ck${on ? " on" : ""}">${letter}</span></span>`;
     $("#key").innerHTML = `<div class="key">
