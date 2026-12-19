@@ -1,0 +1,6 @@
+name = "BellPeriods"
+version = "0.1.0"
+defaultTargets = ["BellPeriods"]
+
+[[lean_lib]]
+name = "BellPeriods"
