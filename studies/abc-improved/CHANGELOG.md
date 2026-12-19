@@ -9,7 +9,7 @@ Version ledger for the explicit `abc` constant and the package around it. `v0` i
 ## v1 — sharpened constant, consolidated package (this tree)
 
 - Inner tower exponent tightened from `12n + 89` to `⌊23n/2⌋ + 84`: the explicit constant becomes `exp(2^(2^(⌊23n/2⌋+84)))`, proved strictly smaller than the upstream constant for every `n : ℕ` (`lean/AbcImproved/Comparison.lean`).
-- Consolidated into one maintained package: the sharpened chain and Erdős closures proposed in #190 (`lean/AbcImproved/`, `lean/Consequences/`) together with the effective consequences proposed in #196 (`lean/Effective/`, `scripts/`).
+- Deliberately copied the sharpened chain and selected conditional consequences from merged #190, plus the Effective modules and scripts from merged #196. The original trees remain in place; the README lists the #190 material not carried over. Effective results still use the upstream theorem and constant.
 - Verified on `leanprover/lean4:v4.36.0`: all 17 theorem-bearing modules pass `leanchecker -v`; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`; zero `sorry` / `admit` / `axiom` / `native_decide` / `unsafe`; both Python verifiers pass three interpreter configurations each.
 
 ## v2+ — planned, not yet started

@@ -27,8 +27,7 @@ roots = ["AbcImproved"]
 
 # Effective quantitative consequences (Silverman, Hall, Pillai, Brocard).
 # These import upstream `Theorems.Abc` and apply `Theorems.abc_explicit`.
-# They can equally instantiate the sharpened `AbcImproved.abc_explicit_sharp`
-# in place of the upstream constant.
+# No instantiation of the sharpened constant is included for this library.
 [[lean_lib]]
 name = "AbcImprovedEffective"
 srcDir = "lean"

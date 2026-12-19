@@ -12,6 +12,27 @@ c ≤ exp(2^(2^(12n+89))) · rad(a·b·c)^(1 + 1/(n+1)).
 
 This package reproves the inequality with the inner tower exponent tightened to `⌊23n/2⌋ + 84`, and proves in `lean/AbcImproved/Comparison.lean` that the resulting constant is strictly smaller than the upstream constant for every `n`. The nine proof modules under `lean/AbcImproved/` are modified copies of upstream files (`New.WittVanishing.*`, `New.Vojta.Abc.*`) with tightened constants; `Comparison.lean` is new. The copies reuse upstream names such as `Abc.abc_explicit_sharp`, so do not import an `AbcImproved` module and its matching upstream module in the same file. Statement signatures in `lean/Consequences/` follow `google-deepmind/formal-conjectures` (Apache-2.0). Full attribution is in `NOTICE`; the license is Apache-2.0 (see `LICENSE`).
 
+## What was copied and what remains in place
+
+This is a deliberate partial copy of already-merged #190 and #196, not a
+move. The original trees and their CI stay in place so existing links, imports
+and verification receipts continue to work. Use this package for the curated
+sharpened chain and selected consequences; the older studies remain the sources
+for the material not carried over here.
+
+The #190 material left in `studies/abc-erdos-closures/` includes Erdős #977,
+#935, #364 and #393; `FermatCatalanBealFromAbc`, `Erdos936Unconditional`,
+`FCBridge`, `Wave4Factorial`, `SeedCatalytic`, `PQ07TightMoves`,
+`PrintAxioms.lean` and `VERIFICATION_RECEIPT.md`.
+
+The Effective modules still use the **upstream** constant, not the sharpened
+one. Their conclusions inherit the validity of the upstream `abc` theorem;
+they do not provide an independent proof of `abc`. The upstream Alpöge et al.
+release is a publicly released Lean formalization, not a peer-reviewed result
+for purposes of this study. The separate numeric comparison in
+`Comparison.lean` only compares constants; the sharp inequality itself is
+`Abc.abc_explicit_sharp`.
+
 ## Layout
 
 | Path | Contents |
@@ -43,7 +64,9 @@ The remaining `AbcImproved.*` modules (`Defs`, `GluedSystem`, `OnLine`, `Pullbac
 
 ## Verification
 
-Verified on `leanprover/lean4:v4.36.0`:
+The path-scoped workflow checks the sharp and conditional libraries. The Effective library is outside that CI scope. See [the replay receipt](VERIFICATION_RECEIPT.md) for the exact commands and evidence. The Python scripts check the coefficient arithmetic, not Lean statements.
+
+Originally reported on `leanprover/lean4:v4.36.0`:
 
 - `leanchecker -v` passes on all 17 theorem-bearing modules: the 10 `AbcImproved.*` modules including `Comparison`, the 3 `Effective.*` modules, and the 4 `Consequences.*` modules. The root `AbcImproved.lean` is a pure import/export facade and carries no theorems; an earlier layout that kept the comparison theorem inside the facade made `leanchecker` replay every module under the namespace prefix and segfault, which is why `Comparison.lean` is split out.
 - `#print axioms` on the headline theorems reports only the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
