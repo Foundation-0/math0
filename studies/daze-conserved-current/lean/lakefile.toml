@@ -1,0 +1,16 @@
+name = "DazeConservedCurrent"
+defaultTargets = ["DazeConservedCurrent"]
+
+[leanOptions]
+autoImplicit = false
+
+# Mathlib at tag v4.36.0, the toolchain this study claims. The repository's root Lean
+# project (lean/) pins v4.33.1 separately; this study is its own Lake package and is built
+# by its own workflow, not by lean/Math0 or catalog.json.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+[[lean_lib]]
+name = "DazeConservedCurrent"
