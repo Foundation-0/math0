@@ -54,6 +54,17 @@ The file imports only `Init`. All six theorems compile with warnings treated as 
 
 [verify.py](verify.py) checks 324 constructions, verifies that deleting any witness point loses coverage, computes 32 exact optima by finite set cover on line intersections and checks three counterexamples outside the separation hypothesis. All three execution modes produce identical successful output, using integers throughout.
 
-To reproduce the checks from this directory with Lean 4.36.0 selected, compile with `lean -DwarningAsError=true -o ThreeDirectionLatticePiercing.olean ThreeDirectionLatticePiercing.lean` and run `python3 -I -B verify.py`.
+The directory pins `lean-toolchain` to `leanprover/lean4:v4.36.0`; `axioms_audit.txt` is the output of `lean -DwarningAsError=true CheckAxioms.lean` under that toolchain, and `SHA256SUMS` covers the committed files.
+
+Run from this directory (elan selects 4.36.0 from `lean-toolchain`):
+
+```sh
+lean -DwarningAsError=true -o ThreeDirectionLatticePiercing.olean ThreeDirectionLatticePiercing.lean
+LEAN_PATH="$PWD" leanchecker -v ThreeDirectionLatticePiercing
+LEAN_PATH="$PWD" leanchecker --fresh ThreeDirectionLatticePiercing
+LEAN_PATH="$PWD" lean -DwarningAsError=true CheckAxioms.lean   # reproduces axioms_audit.txt
+python3 -I -B verify.py
+sha256sum -c SHA256SUMS
+```
 
 Publication priority remains unconfirmed.
