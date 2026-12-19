@@ -450,3 +450,18 @@ theorem exists_isMaxOn_affinePotential (τ : Refinement A B C) (large : k * m < 
 end Refinement
 
 end SumProduct
+
+#print axioms SumProduct.affineLogDegree_le_add
+#print axioms SumProduct.affineLogDegree_eq_of_log_card_le
+#print axioms SumProduct.log_le_expect_affineLogDegree
+#print axioms SumProduct.NoAffineCut.mul_prob_le_one_of_small_parts
+#print axioms SumProduct.NoAffineCut.hasLargeComponents
+#print axioms SumProduct.NoAffineCut.lt_log_card
+#print axioms SumProduct.NoAffineCut.mul_prob_le_one_of_degree_le
+#print axioms SumProduct.NoAffineCut.mul_prob_eq_le_one
+#print axioms SumProduct.Refinement.affineTerm_add_le
+#print axioms SumProduct.Refinement.affineHidesEntropy_classFibre
+#print axioms SumProduct.Refinement.affineHidesEntropy_slope
+#print axioms SumProduct.Refinement.noAffineCut
+#print axioms SumProduct.Refinement.exists_le_affinePotential
+#print axioms SumProduct.Refinement.exists_isMaxOn_affinePotential

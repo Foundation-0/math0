@@ -362,3 +362,10 @@ theorem lt_card_affine_or_lt_card_mul (ρ : F → Fˣ) (n : ℕ) {B C : Finset F
 
 #print axioms lt_card_affine_or_lt_card_mul
 end SumProduct
+
+#print axioms SumProduct.Refinement.affineSpread_lt
+#print axioms SumProduct.Refinement.affineApproximation
+#print axioms SumProduct.Refinement.affine_lt_mul_expect_closeShare
+#print axioms SumProduct.Refinement.affine_lt_mul_expect_closeShare_max
+#print axioms SumProduct.Refinement.affine_two_pow_lt_encard_of_prob_div
+#print axioms SumProduct.Refinement.affine_many_units
