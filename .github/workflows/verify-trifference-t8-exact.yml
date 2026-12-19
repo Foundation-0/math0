@@ -1,0 +1,38 @@
+name: Verify trifference through length eight
+
+on:
+  pull_request:
+    paths:
+      - "studies/trifference-t8-exact/**"
+      - ".github/workflows/verify-trifference-t8-exact.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/trifference-t8-exact/**"
+      - ".github/workflows/verify-trifference-t8-exact.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: studies/trifference-t8-exact
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay the search in three isolated modes
+        run: |
+          set -euo pipefail
+          ulimit -v 1331200
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify_trifference_t8.py | cmp - TRIFFERENCE_T8_CERT.json
+          python3 -I -O -B verify_trifference_t8.py | cmp - TRIFFERENCE_T8_CERT.json
+          python3 -I -B -W error verify_trifference_t8.py | cmp - TRIFFERENCE_T8_CERT.json
+          sha256sum -c SHA256SUMS
