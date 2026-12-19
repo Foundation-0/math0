@@ -1,0 +1,15 @@
+{
+  "title": "Sub-62.02 unrestricted and sub-56.84 binary degree-2 variance–influence records and non-Hilbert Krein duality",
+  "tex": "\\operatorname{Var}(f)^2 \\le \\frac{24226084}{390625}\\,B^2 M = 62.01877504\\,B^2 M \\quad (\\text{all finite alphabets}),\\qquad \\operatorname{Var}(f)^2 \\le \\frac{56837}{1000}\\,B^2 M \\quad (m_i \\le 2)",
+  "text": "Integrated four-point square-domain switching removes the 69.9411 simplex-switching wall by reducing the unrestricted finite-product section-variation budget from $2(1+\\sqrt{2})B$ to $4B$, while ordering binary coordinates by minority atom weight $q_i \\le 1/2$ directs every interaction edge into a rooted forest splitting into two star-forests of total increment budget $\\frac{3\\sqrt{3}}{2}B$ (with the underlying $8B$ forest bound asymptotically sharp via $D$-ary branching trees reaching $72/11 > 6$). Coupling a pure-algebra square-root Bellman backward induction on $c/t \\le 3/250$ with two-square $\\theta$-elimination and five positive degree-6 Bernstein intervals on $c/t \\ge 3/250$ breaks the $(L^1, L^2, L^4)$ Hölder ceiling $\\alpha = \\sqrt{3}$ down to $(\\alpha, \\beta) = (1729/1000, 1199/5000)$, yielding $C = 24226084/390625 = 62.01877504 < 62.02$ for all finite heterogeneous rational product spaces and $C < 56837/1000 = 56.837 < 57$ in the binary heterogeneous regime. Companion duality theorems prove an exact perfect-square super-heat curvature identity separating Hilbert positivity from every indefinite Krein signature for all $p \\ge 1$, a universal integer hypermetric theorem with a minimal five-point $\\ell_2^2 \\setminus \\mathrm{CUT}_5$ integer witness, and universal Schatten-2/4 matrix duality; closing the gap down to the 2-bit OR lower bound $9/8$ remains open.",
+  "evidence": "Standalone Pure-Init Lean 4.36.0 formalisation (251 public theorems across NonHilbertKreinDuality.lean [89], Q2BellmanCertificates.lean [53], and Q2Sub63Sub57Record.lean [109]) compiled with -DwarningAsError=true, replayed via leanchecker (-v and --fresh), and audited with #print axioms strictly within [propext, Classical.choice, Quot.sound], plus an exact-rational stdlib Python oracle (0 floats, 0 AST Assert nodes, 5 rejected negative controls) passing byte-identically under -I -B, -I -O -B, and -I -B -W error.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/q2-sub63-nonhilbert-duality",
+  "problem": "Sharpen the universal variance–influence constant Q_2 for bounded Efron–Stein degree-<=2 functions on arbitrary heterogeneous finite product spaces (unrestricted and binary) and characterise the Hilbert/Krein geometric obstructions behind super-heat smoothing and metric embeddings.",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
