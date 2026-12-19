@@ -1,0 +1,52 @@
+{
+  "corpora": {
+    "examples": {
+      "records": 145,
+      "sha256": "73f6aa6f7af4c5559cc3db19770f91d0634df0f2a327229074c24ed3f2200bbb"
+    },
+    "grid": {
+      "records": 3120,
+      "sha256": "7d31eec1dbd79815cbfcda0d08d7753258fa7e0e51b690c0b9fb9efbabac2bf2"
+    }
+  },
+  "negative_controls": {
+    "false_claims": {
+      "records": 3264,
+      "sha256": "9db0c98ae7325b8575791a281fb3d164a8ccea7d6623bdcfc29af548a88ad55a"
+    },
+    "malformed": {
+      "records": 692,
+      "sha256": "d3764502d8ef689ede87e19a0f01866b141a26e4df684867cded63dbb44b96be"
+    },
+    "omissions": {
+      "records": 184,
+      "sha256": "9c71bfd1907b87af2ab604c324092dc527a5af4071518bff387399f6b15d45dc"
+    }
+  },
+  "schemas": {
+    "BOX": 6,
+    "BRL": 8,
+    "CARE": 7,
+    "CT": 1587,
+    "DARE": 7,
+    "DIP": 1,
+    "DT": 1588,
+    "EDGE": 2,
+    "FLIP": 2,
+    "OBSTRUCT": 17,
+    "PLACE": 21,
+    "SEG": 1,
+    "SYS": 18
+  },
+  "stability": {
+    "CT": {
+      "non_strict_or_unstable": 1555,
+      "strict": 32
+    },
+    "DT": {
+      "non_strict_or_unstable": 1475,
+      "strict": 113
+    }
+  },
+  "unit_tests": 13
+}

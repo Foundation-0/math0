@@ -1,0 +1,10 @@
+# Verification Report: Echelon Pure-Init, Delsarte LP, & Schur Certificates
+
+- **Verdict:** `PASS_VERIFIED_CPU_PURE_Q_ZERO_AXIOMS` (`LIVE_LEAN_436_VERIFIED`)
+- **Spec SHA-256:** `b84b6f15f1e7c3573b2ab4076bc67782682bf78eff2328bdad47e793a1190099`
+- **Gates:** `lean_zero_axioms=True` (live kernel + leanchecker --fresh passed), `hexagon_delsarte=True`, `echelon_bareiss=True`, `heritage_r5=True`
+- **Lean 4.36.0 (`EchelonDelsarteSchur`):** `24/24` zero-axiom theorems, `mode=live_lean`, `leanchecker_fresh_executed=True`, `live_lean_verified_by_this_run=True`, `live_exit_codes={"lake_build": 0, "leanchecker_fresh": 0, "verify_axioms": 0}`
+- **Family 1 (HexagonMath `174v1/175v1`):** Eighth-turn `R_8^4=-I, R_8^8=I` (`Z[sqrt(2)]` scale `-16/256`), `Z[sqrt(3)]` Hagedorn `y_H=[2, -1], x_H=[7, -4], z(x_H)=1`, `PT-13` Schur scheme invariance (`317`), App. G Row 8 `I(0) >= 19484529637/5604318720 > 869/250` + `A_2` shells `{"1": 6, "3": 6, "4": 6, "7": 12}`, `-4/3` cutoff counterterm exact cancellation (`res=-4/51`) vs `>=2/3` omission obstruction, Delsarte LP (`N<=2d`, `E_8 <= 240`, `S^3` `s=17/21 -> N <= 132 < 720`), and `p in [7, 11]` Gauss-sum/Paley + `H_16` orthogonality + `192x192` Kronecker
+- **Family 2 (Echelon Pure-Init):** Universal `HeadTail` `tail_perp`/`gram_split`/`frob_tail`/`align` (`frob_tt=66`), `FastMuon.Cost` `O(slr)` vs `NS-5` (`4096x4096 r=16: 1151x`, `4096x16384 r=32: 452x`), row-swap/scale/elim/Bareiss condensation (`det3=-6`, `<= 3mnr` op bound), and rank-2 singular witness (`det3=0`, `nonzero_2x2_minors=9`, `v=[1, -2, 1]`)
+- **Family 3 (Al-Samaw'al & Al-Kashi):** Al-Samaw'al polynomial table homomorphism & Ruffini division (`al-Bahir` `quot=[7, 5, 3], rem=11`), Al-Kashi Horner table & `Echelon` non-vacuous `Z[sqrt(2)]` + rational-bracket 1-step cubic polish contraction (`beta=sqrt(2) -> 1/sqrt(2) <= 1`), pyramidal sum `sumSq(10)=385`, and `3x3` upper-triangular back-substitution uniqueness
+- **R5 Negative Controls & AST Hygiene:** `28/28` killed (`spec_expected=24`), `0` AST float/complex/Div/Pow/Assert/AnnAssign/NamedExpr/dunder escapes, `0` CRLF, `0` leaks, `0` `__pycache__`/`.lake`

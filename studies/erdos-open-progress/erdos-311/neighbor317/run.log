@@ -1,0 +1,30 @@
+timeout -k 5 180 lake build
+✔ [1951/1952] Built Frequent (2.7s)
+Build completed successfully (1952 jobs).
+RC=0
+timeout -k 5 120 lake env lean Audit.lean
+'Frequent.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.Lpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.Ppos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.signed_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.signed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.unsigned_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.unsigned_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.log_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.norm_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.signed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.unsigned_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.signed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequent.unsigned_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0
+timeout -k 5 600 lake env leanchecker --fresh -v Frequent
+replaying Frequent with --fresh
+RC=0

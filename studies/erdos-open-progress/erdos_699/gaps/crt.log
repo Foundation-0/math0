@@ -1,0 +1,3 @@
+CRT=1 n=116454478140+k*200560490130 k=1..128 rows=128 triples=3604592613322534117529044800 gap_max_offset=103 at=6734950652430 pairs_after_gap_and_i_le_2=5754 intervals=128 splits=0 direct_j=2912 failures=0
+CRT=2 n=116454478139+k*200560490130 k=1..128 rows=128 triples=3604592613321698750739187328 gap_max_offset=102 at=6734950652429 pairs_after_gap_and_i_le_2=5626 intervals=128 splits=0 direct_j=1365 failures=0
+CRT=3 n=4966844465152+k*12842119987200 k=1..128 rows=128 triples=14712297971915439301874784665600 gap_max_offset=141 at=865388883607552 pairs_after_gap_and_i_le_2=3982 intervals=128 splits=0 direct_j=320 failures=0

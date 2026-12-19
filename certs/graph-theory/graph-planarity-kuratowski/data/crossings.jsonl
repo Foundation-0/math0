@@ -1,0 +1,4 @@
+{"E":15,"V":6,"cubic":[3375,2304],"dense":false,"dense_sample":[],"divisor":1296,"linear":3,"lower":3,"name":"K6","weights":[0,0,0,0,0,1458,2187]}
+{"E":21,"V":7,"cubic":[9261,3136],"dense":false,"dense_sample":[],"divisor":5184,"linear":6,"lower":7,"name":"K7","weights":[0,0,0,0,0,5103,15309,13122]}
+{"E":16,"V":8,"cubic":[4096,4096],"dense":false,"dense_sample":[],"divisor":20736,"linear":-2,"lower":4,"name":"K4,4","weights":[0,0,0,0,0,0,11664,34992,26244]}
+{"E":45,"V":10,"cubic":[91125,6400],"dense":true,"dense_sample":[40,45],"divisor":331776,"linear":21,"lower":28,"name":"K10","weights":[0,0,0,0,0,61236,459270,1574640,2952450,2952450,1240029]}

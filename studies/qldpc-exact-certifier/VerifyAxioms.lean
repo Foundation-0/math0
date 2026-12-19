@@ -1,0 +1,43 @@
+import GroupAlgebra2BGA
+import LogicalDistanceTheory
+import CouplerSchurQi
+
+-- GroupAlgebra2BGA theorems
+#print axioms QldpcExactCertifier.sumFin_bijection
+#print axioms QldpcExactCertifier.xorFin_bijection
+#print axioms QldpcExactCertifier.FinGroup.left_right_comm
+#print axioms QldpcExactCertifier.FinGroup.twoBGA_css_orthogonal
+#print axioms QldpcExactCertifier.FinGroup.twoBGA_css_orthogonal_transpose
+#print axioms QldpcExactCertifier.FinGroup.centralizer_preserves_leftMat
+#print axioms QldpcExactCertifier.FinGroup.centralizer_preserves_rightMat
+#print axioms QldpcExactCertifier.FinGroup.abelian_inv_transposes_leftMat
+#print axioms QldpcExactCertifier.FinGroup.abelian_inv_transposes_rightMat
+#print axioms QldpcExactCertifier.bb_css_orthogonal
+#print axioms QldpcExactCertifier.bbGroup_abelian
+#print axioms QldpcExactCertifier.d3_nonabelian
+#print axioms QldpcExactCertifier.d3_nonabelian_2bga_orthogonal
+
+-- LogicalDistanceTheory theorems
+#print axioms QldpcExactCertifier.hammingWt_bijection
+#print axioms QldpcExactCertifier.hammingWt_sub_add_xor
+#print axioms QldpcExactCertifier.even_wt_xor_closed
+#print axioms QldpcExactCertifier.min_weight_logical_support_minimal
+#print axioms QldpcExactCertifier.orbit_rep_search_exact
+#print axioms QldpcExactCertifier.css_logical_dim_identity
+#print axioms QldpcExactCertifier.farkas_even_bin_css_impossible
+#print axioms QldpcExactCertifier.steaneFarkas_r0_eq
+#print axioms QldpcExactCertifier.steane_7_1_4_impossible
+
+-- CouplerSchurQi theorems
+#print axioms QldpcExactCertifier.Zi.normSq_nonneg
+#print axioms QldpcExactCertifier.Zi.conj_mul_self
+#print axioms QldpcExactCertifier.Zi.mul_conj_self
+#print axioms QldpcExactCertifier.Zi.scalar_cayley_passivity_identity
+#print axioms QldpcExactCertifier.Zi.scalar_cayley_passive_iff
+#print axioms QldpcExactCertifier.Mat2Zi.cayley_core_identity
+#print axioms QldpcExactCertifier.Mat2Zi.mat2_cayley_passivity_identity
+#print axioms QldpcExactCertifier.Mat2Zi.herm2_neg_det_witness
+#print axioms QldpcExactCertifier.dyadic_exact_witness_nonpassive
+#print axioms QldpcExactCertifier.dyadic_float64_truncation_false_passive
+#print axioms QldpcExactCertifier.pole_det_eq_zero
+#print axioms QldpcExactCertifier.pole_null_mode_exact

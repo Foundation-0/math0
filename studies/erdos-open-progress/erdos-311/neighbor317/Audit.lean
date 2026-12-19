@@ -1,0 +1,22 @@
+import Frequent
+#print axioms Frequent.charge
+#print axioms Frequent.pack
+#print axioms Frequent.upper
+#print axioms Frequent.Lpos
+#print axioms Frequent.Ppos
+#print axioms Frequent.clear
+#print axioms Frequent.signed_clear
+#print axioms Frequent.grid
+#print axioms Frequent.signed_floor
+#print axioms Frequent.unsigned_floor
+#print axioms Frequent.signed_product
+#print axioms Frequent.unsigned_product
+#print axioms Frequent.costs
+#print axioms Frequent.log_pair
+#print axioms Frequent.norm_pair
+#print axioms Frequent.late
+#print axioms Frequent.density
+#print axioms Frequent.signed_model
+#print axioms Frequent.unsigned_model
+#print axioms Frequent.signed_density
+#print axioms Frequent.unsigned_density

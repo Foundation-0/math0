@@ -1,0 +1,20 @@
+timeout -k 5 180 lake build
+✔ [2/3] Built Dual311 (2.4s)
+Build completed successfully (3 jobs).
+RC=0
+timeout -k 5 120 lake env lean Audit.lean
+'Dual311.valid' does not depend on any axioms
+'Dual311.component' depends on axioms: [propext]
+'Dual311.sum_strict' does not depend on any axioms
+'Dual311.obstruction' depends on axioms: [propext]
+'Dual311.phases' does not depend on any axioms
+'Dual311.transition_table' does not depend on any axioms
+'Dual311.transition' depends on axioms: [propext, Quot.sound]
+'Dual311.safe_mod' depends on axioms: [propext, Quot.sound]
+'Dual311.stream_valid' depends on axioms: [propext, Quot.sound]
+'Dual311.rescale' depends on axioms: [propext, Quot.sound]
+'Dual311.extension' depends on axioms: [propext, Quot.sound]
+RC=0
+timeout -k 5 600 lake env leanchecker --fresh -v Dual311
+replaying Dual311 with --fresh
+RC=0

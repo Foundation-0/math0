@@ -1,0 +1,42 @@
+[
+  {
+    "complexes": 1,
+    "cyclic": 0,
+    "cyclic_reversals": 0,
+    "gradients": 1,
+    "multiple": 0,
+    "nontrivial_unique": 0,
+    "unique": 0,
+    "vertices": 1
+  },
+  {
+    "complexes": 2,
+    "cyclic": 0,
+    "cyclic_reversals": 0,
+    "gradients": 4,
+    "multiple": 0,
+    "nontrivial_unique": 0,
+    "unique": 2,
+    "vertices": 2
+  },
+  {
+    "complexes": 9,
+    "cyclic": 4,
+    "cyclic_reversals": 36,
+    "gradients": 90,
+    "multiple": 18,
+    "nontrivial_unique": 24,
+    "unique": 162,
+    "vertices": 3
+  },
+  {
+    "complexes": 114,
+    "cyclic": 5752,
+    "cyclic_reversals": 65376,
+    "gradients": 40930,
+    "multiple": 32688,
+    "nontrivial_unique": 52176,
+    "unique": 206860,
+    "vertices": 4
+  }
+]

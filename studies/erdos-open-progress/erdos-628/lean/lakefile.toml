@@ -1,0 +1,5 @@
+name = "erdos628"
+defaultTargets = ["Transfer"]
+
+[[lean_lib]]
+name = "Transfer"

@@ -1,0 +1,4 @@
+timeout -k 5 180 lake build
+✔ [1951/1952] Built Frequent (2.7s)
+Build completed successfully (1952 jobs).
+RC=0

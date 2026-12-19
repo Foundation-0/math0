@@ -1,0 +1,4 @@
+ordinary rejected=56/56 numeric_equalities=9/9 38b4eb239ffed74d2b2cbc026e42cd1341ec73e89c6444148edd9fbaa8fcb6e3
+-O rejected=56/56 numeric_equalities=9/9 38b4eb239ffed74d2b2cbc026e42cd1341ec73e89c6444148edd9fbaa8fcb6e3
+-I -OO rejected=56/56 numeric_equalities=9/9 38b4eb239ffed74d2b2cbc026e42cd1341ec73e89c6444148edd9fbaa8fcb6e3
+pairs 199140 exact value parity PASS aa412dc6d2498639ba43934a47a943898d2f0f1a307cf3287c59f546eca4749c

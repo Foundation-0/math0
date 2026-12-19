@@ -1,0 +1,137 @@
+{
+  "checks": {
+    "Roth lower": true,
+    "Roth uniform upper": true,
+    "affine domination at 704 and forward ratio": true,
+    "asymmetric charts": true,
+    "both charts and independent minors": true,
+    "exact size bracket 2": true,
+    "exact size bracket 3": true,
+    "exact size bracket 4": true,
+    "factorial lower sum": true,
+    "fourth root": true,
+    "harmonic remainder": true,
+    "intercept at 10": true,
+    "intercept at 142": true,
+    "intercept at 2": true,
+    "inverse and fixed index arithmetic": true,
+    "modular re-solution": true,
+    "prime power boundary": true,
+    "reject altered coefficient": true,
+    "reject discarded cofactor": true,
+    "reject extra lattice step": true,
+    "reject false degree": true,
+    "reject incorrect budget": true,
+    "reject lowered LogGap thresholds": true,
+    "reject lowered intercepts on the finite range": true,
+    "reject missing divisibility": true,
+    "reject raised intercept witnesses": true,
+    "reject smaller constants": true,
+    "reject swapped chart": true,
+    "reject zero form": true,
+    "sharp integer coefficient": true,
+    "sharp scale": true,
+    "strict lattice tail": true,
+    "subspace lower": true,
+    "subspace uniform upper": true,
+    "tail criterion": true,
+    "tail cubic with room for one bit": true,
+    "tail growth": true,
+    "three finite ranges with conversion bit": true
+  },
+  "data": {
+    "binary": {
+      "G": 5,
+      "X_plus_Y": [
+        [
+          "3",
+          "13",
+          "21",
+          "15",
+          "4",
+          "0"
+        ],
+        [
+          "-6",
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "0",
+          "0",
+          "0",
+          "1/2",
+          "5/4",
+          "0"
+        ],
+        [
+          "7/4",
+          "1"
+        ]
+      ],
+      "charts": 1772,
+      "denominators": [
+        4,
+        1
+      ],
+      "h": [
+        2,
+        1
+      ],
+      "kappa": 1
+    },
+    "height": {
+      "finite_indices": 702,
+      "witnesses": [
+        {
+          "j": 10,
+          "lower": "564296053438967379620741388191223135471126707396596912",
+          "power": 1,
+          "upper": "576658355136688170770095199371322354971226309325855249"
+        },
+        {
+          "j": 142,
+          "lower": "1543922089132270061981347465667119522084536498354345108438005423860247035524185757350281074432552608168621235924598325910358815430349346280059138076103419544124172901840779041580747729066112782091255779048633403838141601817416625297680472077821971788507469133038428865353876560794634701876030076320982532780522664095726553023006907765080694226960541103070234456094977123808825059384213581075515518671573856483107215823510111205871857779247874141341076893325586775311571929529117755483264820331200055959999070492788126424240",
+          "power": 4,
+          "upper": "1545654731162543698321872698169291519240349711611876514874007260638195357605309793942119196581019864523080583623725211771681533846680418468539938798294321340480804983337970925024180159959342382177214720878000737089562853691817294886503080449561685737755475371303325101679044965275562353703959660243153579700498360793719918268749493064815021913718107912514943898418801373045128386538626332826588947014202789064702707985498153723844766636397276020130385808360286011679734710569501787651909802120860100722732006904872323153473"
+        },
+        {
+          "j": 2,
+          "lower": "469279581338190554277808",
+          "power": 11,
+          "upper": "517634309908689459180177"
+        }
+      ]
+    },
+    "local": {
+      "denominators": 270,
+      "precision_probes": 186
+    },
+    "normalised_cost_intervals": {
+      "Roth": [
+        "9540752520699350620/19773",
+        "19655869338823420/39"
+      ],
+      "subspace": [
+        "303184585384734992594297/4",
+        "89136323853188241782224"
+      ]
+    },
+    "required_coefficient_millionths": {
+      "10": [
+        76965333,
+        76993512
+      ],
+      "9": [
+        77021560,
+        77049739
+      ],
+      "limit": [
+        76459291,
+        76487470
+      ]
+    },
+    "tail_thresholds": 588
+  }
+}

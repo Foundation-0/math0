@@ -1,0 +1,9 @@
+Identical output under -I -B, -I -O -B and -I -B -W error:
+A rejected 37 controls
+{"negative_controls": 38, "examples": 8}
+validated 4066 rows, 3031 coherent; result mutations rejected 32
+36/36 mathematical negatives rejected separately by each output
+4b65824c960493e5f9a871d7df4e692ce2b2c915024002aed4a0a4b08b46e713  input.json
+0e4355b87a3989df024bab9fde5ff3f359cf88c3d989621c542daf1673667277  a.json
+0e4355b87a3989df024bab9fde5ff3f359cf88c3d989621c542daf1673667277  b.json
+R4_PARITY=3/3 PYCACHE=0

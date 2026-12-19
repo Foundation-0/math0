@@ -1,0 +1,5 @@
+name = "gcd-covariance-cholesky"
+defaultTargets = ["GcdCovarianceCholesky"]
+
+[[lean_lib]]
+name = "GcdCovarianceCholesky"

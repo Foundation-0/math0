@@ -1,0 +1,51 @@
+name: Erdos 1088 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos_1088/**"
+      - ".github/workflows/erdos-1088-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos_1088/**"
+      - ".github/workflows/erdos-1088-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay-erdos-1088:
+    name: Erdos 1088 exact replay, three modes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Replay verify.py under -I -B, -I -O -B and -I -B -W error
+        working-directory: studies/erdos_1088
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          out_b="$(mktemp)"
+          out_ob="$(mktemp)"
+          out_we="$(mktemp)"
+          python3 -I -B verify.py > "$out_b"
+          python3 -I -O -B verify.py > "$out_ob"
+          python3 -I -B -W error verify.py > "$out_we"
+          cmp -s "$out_b" "$out_ob"
+          cmp -s "$out_b" "$out_we"
+          rm -f "$out_b" "$out_ob" "$out_we"
+          git status --porcelain --untracked-files=all | grep -q . && { echo "Dirty working tree"; exit 1; } || true

@@ -1,0 +1,45 @@
+== central_binomial.txt
+common_gcd=5171 cuts=1,21,867,1571,2585,3599,4303,5149,5169
+central=4
+negative_controls=32/32
+== central_field.txt
+common_gcd=5171 cuts=1,21,867,1571,2585,3599,4303,5149,5169
+central=4
+negative_controls=32/32
+== corollary_f_L3.txt
+COROLLARY_F_PATTERNS_OK=27/27
+== corollary_f_L5.txt
+COROLLARY_F_PATTERNS_OK=125/125
+== fibre_scan.txt
+p=5171 max_fibre=9 residue=1 next=6
+== records_check.txt
+SUMMARY expected_matches=68/68 negative_controls=35/35
+== resultant_norm.txt
+triples=18 gcd_fibres=89
+pairs=1953
+negative_controls=32/32
+== resultant_sylvester.txt
+triples=18 gcd_fibres=89
+pairs=1953
+negative_controls=32/32
+== source_audit.txt
+SOURCE_AUDIT=PASS 8 Python sources
+== tetrad_instances.txt
+20
+PAIRS=4/4 (resultants, central family, record checkers, tetrad list)
+MODE_PARITY=3/3
+PYCACHE=0
+== ThreeBlocks.lean
+'no_three_unit_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'block_prod_one_of_factorial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_eq_of_block_prod_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_pred_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Center.lean
+'Center.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Blocks.lean
+'Blocks.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Multiplicity.lean
+'Multiplicity.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN=PASS

@@ -1,0 +1,13 @@
+PASS 16/16 overstated thresholds rejected, 16/16 invalid orbits rejected, 16/16 thresholds accepted per oracle
+PASS 497 certificate rows agree with Lean data, 174 orbit decisions per oracle, no floats, bare asserts, proof holes or bytecode
+PASS isolated
+PASS 16/16 overstated thresholds rejected, 16/16 invalid orbits rejected, 16/16 thresholds accepted per oracle
+PASS 497 certificate rows agree with Lean data, 174 orbit decisions per oracle, no floats, bare asserts, proof holes or bytecode
+PASS optimized
+PASS 16/16 overstated thresholds rejected, 16/16 invalid orbits rejected, 16/16 thresholds accepted per oracle
+PASS 497 certificate rows agree with Lean data, 174 orbit decisions per oracle, no floats, bare asserts, proof holes or bytecode
+PASS warnings
+PASS mode=1 controls=64/64 positive=9/9 both oracles, byte parity
+PASS mode=2 controls=64/64 positive=9/9 both oracles, byte parity
+PASS mode=3 controls=64/64 positive=9/9 both oracles, byte parity
+PASS R4 3/3, negative controls 96/96 per mode, both implementations

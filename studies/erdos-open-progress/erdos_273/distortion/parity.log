@@ -1,0 +1,12 @@
+PASS exact.py -I -B
+PASS exact.py -I -O -B
+PASS exact.py -I -B -W error
+PASS check.py -I -B
+PASS check.py -I -O -B
+PASS check.py -I -B -W error
+PASS smooth.py -I -B
+PASS smooth.py -I -O -B
+PASS smooth.py -I -B -W error
+PASS smooth_check.py -I -B
+PASS smooth_check.py -I -O -B
+PASS smooth_check.py -I -B -W error

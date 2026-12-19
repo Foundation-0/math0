@@ -1,0 +1,45 @@
+name: Erdos 142 and 28 Exact CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-142-28/**"
+      - ".github/workflows/erdos-142-28-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-142-28/**"
+      - ".github/workflows/erdos-142-28-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-erdos-142-28:
+    name: 3x -I Python Parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Replay verify.py in three isolated modes and compare every output with expected.json
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/erdos-142-28
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode verify.py | cmp - expected.json
+          done
+          test -z "$(find . "(" -name __pycache__ -o -name '*.pyc' ")" -print -quit)"

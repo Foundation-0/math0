@@ -1,0 +1,55 @@
+name = "AbcErdosClosures"
+version = "0.1.0"
+# Default target: the ten modules that need only Mathlib.
+defaultTargets = ["AbcErdosMathlib"]
+# The files are written without Lean's module system, like abc-lean and Mathlib's own use here.
+allowNonModules = true
+
+[leanOptions]
+weak.linter.concreteInstances = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+# Upstream proof of the explicit rational abc conjecture. Large: building Theorems.Abc takes
+# about 15 minutes. Only the AbcErdosUpstream library needs it.
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16" # 6b1a33c
+
+# Sibling study, used only by PQ07TightMoves. It has no dependencies.
+[[require]]
+name = "StrassenPositivstellensatz"
+path = "../strassen-positivstellensatz-converse"
+
+# Group 1: Mathlib only. Built by plain `lake build`.
+[[lean_lib]]
+name = "AbcErdosMathlib"
+srcDir = "lean"
+roots = [
+  "Erdos936FromAbc", "Erdos977FromAbc",
+  "Wave4ABC", "Wave4Block", "Wave4Factorial",
+  "Erdos367FromAbc", "Erdos935FromAbc",
+  "Erdos364FromAbc", "Erdos393FromAbc", "FermatCatalanBealFromAbc",
+]
+
+# Group 2: needs upstream abc-lean. Build with `lake build AbcErdosUpstream`.
+# The Astra modules are modified copies of upstream files and reuse upstream names. Do not
+# import an Astra module and the matching upstream module in the same file.
+[[lean_lib]]
+name = "AbcErdosUpstream"
+srcDir = "lean"
+roots = [
+  "Astra.Range", "Astra.Defs", "Astra.GluedSystem", "Astra.Pullback",
+  "Astra.OnLine", "Astra.Vanishing", "Astra.Count", "Astra.Slope", "Astra.Rational",
+  "Erdos936Unconditional", "FCBridge", "SeedCatalytic",
+]
+
+# Group 3: needs the sibling Strassen study. Build with `lake build AbcErdosStrassen`.
+[[lean_lib]]
+name = "AbcErdosStrassen"
+srcDir = "lean"
+roots = ["PQ07TightMoves"]

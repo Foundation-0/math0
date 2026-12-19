@@ -1,0 +1,13 @@
+{"a":19,"chain":[19,1,1],"d":11,"euler":1,"euler_liar":1,"factor":9,"factors":[[3,2],[5,1]],"jacobi":1,"n":45,"root":19,"s":2,"strong_liar":0}
+{"a":14,"chain":[14,1,1,1,1,1,1],"d":1,"euler":1,"euler_liar":1,"factor":13,"factors":[[5,1],[13,1]],"jacobi":1,"n":65,"root":14,"s":6,"strong_liar":0}
+{"a":13,"chain":[13,84,1],"d":21,"euler":84,"euler_liar":1,"factor":null,"factors":[[5,1],[17,1]],"jacobi":-1,"n":85,"root":null,"s":2,"strong_liar":1}
+{"a":9,"chain":[1,1],"d":45,"euler":1,"euler_liar":1,"factor":null,"factors":[[7,1],[13,1]],"jacobi":1,"n":91,"root":null,"s":1,"strong_liar":1}
+{"a":10,"chain":[90,1],"d":45,"euler":90,"euler_liar":1,"factor":null,"factors":[[7,1],[13,1]],"jacobi":-1,"n":91,"root":null,"s":1,"strong_liar":1}
+{"a":2,"chain":[32,1,1],"d":85,"euler":1,"euler_liar":0,"factor":31,"factors":[[11,1],[31,1]],"jacobi":-1,"n":341,"root":32,"s":2,"strong_liar":0}
+{"a":4,"chain":[1,1,1],"d":85,"euler":1,"euler_liar":1,"factor":null,"factors":[[11,1],[31,1]],"jacobi":1,"n":341,"root":null,"s":2,"strong_liar":1}
+{"a":2,"chain":[263,166,67,1,1],"d":35,"euler":1,"euler_liar":1,"factor":33,"factors":[[3,1],[11,1],[17,1]],"jacobi":1,"n":561,"root":67,"s":4,"strong_liar":0}
+{"a":2,"chain":[967,259,781,1,1],"d":69,"euler":1,"euler_liar":1,"factor":65,"factors":[[5,1],[13,1],[17,1]],"jacobi":1,"n":1105,"root":781,"s":4,"strong_liar":0}
+{"a":2,"chain":[645,1065,1,1,1,1,1],"d":27,"euler":1,"euler_liar":1,"factor":133,"factors":[[7,1],[13,1],[19,1]],"jacobi":1,"n":1729,"root":1065,"s":6,"strong_liar":0}
+{"a":2,"chain":[1,1],"d":1023,"euler":1,"euler_liar":1,"factor":null,"factors":[[23,1],[89,1]],"jacobi":1,"n":2047,"root":null,"s":1,"strong_liar":1}
+{"a":3,"chain":[1565,1013],"d":1023,"euler":1565,"euler_liar":0,"factor":null,"factors":[[23,1],[89,1]],"jacobi":-1,"n":2047,"root":null,"s":1,"strong_liar":0}
+{"a":2,"chain":[1902,1449,1886,1,1,1],"d":77,"euler":1,"euler_liar":1,"factor":145,"factors":[[5,1],[17,1],[29,1]],"jacobi":1,"n":2465,"root":1886,"s":5,"strong_liar":0}

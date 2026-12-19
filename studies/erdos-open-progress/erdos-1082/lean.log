@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Ceiling.affine800' does not depend on any axioms
+'Ceiling.dual' does not depend on any axioms
+'Ceiling.pass500' does not depend on any axioms
+'Tail.pass6' does not depend on any axioms
+'Tail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scalar.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.dual' does not depend on any axioms
+replaying Verify with --fresh
+leanchecker --fresh RC=0

@@ -1,0 +1,9 @@
+parity q>=3 rows 126 max_q 226800 leaves 906 mass 381024000 / 381024000
+passed 126 period 381024000 checked 381024000 using 453600 fibres of length 840
+rejected by each verifier {'drop': 10, 'composite': 10, 'repeat': 10, 'shift': 10}
+parity q>=3 rows 126 max_q 226800 leaves 906 mass 381024000 / 381024000
+passed 126 period 381024000 checked 381024000 using 453600 fibres of length 840
+rejected by each verifier {'drop': 10, 'composite': 10, 'repeat': 10, 'shift': 10}
+parity q>=3 rows 126 max_q 226800 leaves 906 mass 381024000 / 381024000
+passed 126 period 381024000 checked 381024000 using 453600 fibres of length 840
+rejected by each verifier {'drop': 10, 'composite': 10, 'repeat': 10, 'shift': 10}

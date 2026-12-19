@@ -1,0 +1,6 @@
+triples=18 gcd_fibres=89
+pairs=1953
+prime_pairs=1055
+root_total=1056
+sha256=d6dc1cce19f514f08bc58516e039fd904d72a303e0a4876a8cb31ab39ebb0d70
+negative_controls=32/32
