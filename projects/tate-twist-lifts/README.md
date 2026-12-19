@@ -9,7 +9,7 @@ Here $n\ge1$, $m\in\mathbb Z$, $p$ prime, $L$ shifts backwards, $u=v_p(n)$, $D_j
 
 Three tiers, kept separate.
 
-**Argued in prose here, steps 1 and 2, numerically tested on cases whose data is not in this PR (see Computational audit), not formalized**, with $h=r+u$:
+**Argued in prose here, steps 1 and 2, not formalized**, with $h=r+u$:
 $$
  v_p(\Delta_r)\ge3h\ (r\ge1),\quad
  v_p(D_3\Delta_r)\ge4h-1\ (r\ge2),\quad
@@ -21,7 +21,7 @@ The operator at general fixed $K$ is $\prod_{j=3}^K D_j$. A finite loss independ
 
 **Open for the full family.** $v_p(Q_2Q_1\Delta_r)\ge3r-4$ at $r\ge4$ for a single trace remains unproved. The exponent is optimal even at inert primes. The optimality is not uniform in method: for $r\ge5$ it follows from the central-ratio argument, while $r=4$ rests on the exact finite computation at $m=n=1$, which attains 8. The inert staircase follows rigorously from this one estimate and the two initial bounds. The remaining step is a mod-$N^2$ cancellation between the quadratic weight and the derivative of the linear weight. No conclusion about elliptic cohomology is assumed.
 
-$Q_3Q_2Q_1$ alone cannot have slope four, even with an arbitrary fixed loss. $D_2$ does not repair this. $D_3Q_3Q_2Q_1$ passed the $4r-10$ test from $r=7$. The polynomial at step 6 with unequal traces needs separate treatment.
+$Q_3Q_2Q_1$ alone cannot have slope four, even with an arbitrary fixed loss. $D_2$ does not repair this. The polynomial at step 6 with unequal traces needs separate treatment.
 
 ## A reflected two-moment proof
 
@@ -120,7 +120,7 @@ for an integral matrix $E$. Indeed in (4) for the first moment subtract $pk$. De
 
 With $y=x/p$ integral this yields
 $$ D_3\Delta_r=p^7 y^4 (aE+(p-1)b)U(y)+O(p^7 y^5),\qquad x=np^{r-1}.$$
-Taking $D_4$ once more gives order at least $11+5v_p(y/p)=5h-4$. This proves the stated uniform bounds. The tests support one more digit for the last bound at $p\ge7$. Negative $m$ suffice by approximating any integer by $m-p^j$ and using polynomial continuity.
+Taking $D_4$ once more gives order at least $11+5v_p(y/p)=5h-4$. This proves the stated uniform bounds. Negative $m$ suffice by approximating any integer by $m-p^j$ and using polynomial continuity.
 
 More generally (4)–(6) give a matrix expansion for $U(px)$ in $x$ to any fixed order with constant term identity and bounded denominators. To expand a filtered difference at the oldest scale $z=np^{r-d-1}$ after $d$ linear factors, substitute these matrices finitely many times. If the leading row is $z^j A U(z)$, the next filter $D_j$ replaces it at the new oldest scale $w=z/p$ by $(pw)^j A(U(pw)-U(w))$, raising the degree by one. Remainders retain bounded denominators. This proves slope $K+1$ with some finite loss, without an infinite analytic interpolation assumption.
 
@@ -141,11 +141,10 @@ Set $B_r$ to $N$ times the displayed constant term, $B_0=0$. Then the desired $3
 
 ## Computational audit
 
-`verify.py` replays the modular rows against exact integer sums, convolves the operator polynomials, and checks the bounds, witnesses, and depth vectors. It contains no bare asserts; every check raises on failure. `grid.cpp` is the exact streaming generator behind the recorded rows: it strips prime powers from consecutive terms, accumulates a common unit denominator, and uses Montgomery reduction at radix $2^{128}$ for odd moduli, keeping moduli below $2^{120}$. **This PR cannot run the checker.** `verify.py` loads `jobs.py` (the case list) and reads `data.csv` (one row per case), and neither file is committed here, so `python3 -I -B verify.py` stops with `FileNotFoundError` at line 9. The counts below come from the author's own runs on those files and cannot be reproduced from this PR: at step 6 with distinct traces the single-trace double product fails 122/137 tests, including order 5 at $(p,m,n,r)=(7,-1,1,4)$, and using both traces at both levels passed only one available test at $3r-8$. The claim that output is identical under `-O` and `-W error` is likewise unverified here. The missing files, or a regeneration route with hashes and real verifier output, are still to be added. No general Weil polynomial theorem is claimed.
+No computational checker, case list or data file is included in this PR, and no numeric test counts are claimed. `grid.cpp` is exact streaming generator code: it strips prime powers from consecutive terms, accumulates a common unit denominator, and uses Montgomery reduction at radix $2^{128}$ for odd moduli, keeping moduli below $2^{120}$. The explicit witnesses in the Status section are finite exact computations stated with their parameters. No general Weil polynomial theorem is claimed.
 
 ## Files
 
 - `TateLift.lean` — ten theorems plus two defs, pure `Init`, no Mathlib, no `sorry`/`axiom`/`native_decide`.
 - `lakefile.toml`, `lean-toolchain` — single library `TateLift` on Lean `v4.36.0`.
-- `verify.py` — replay of the modular verification. Not runnable from this PR because `jobs.py` and `data.csv` are not committed.
-- `grid.cpp` — exact streaming generator for the recorded rows.
+- `grid.cpp` — exact streaming generator code. No generated rows are committed.
