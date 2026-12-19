@@ -183,6 +183,87 @@
     });
   }
 
+  // ---------------------------------------------------------------- hall of records (site/records.json)
+  // A laurel wreath: two mirrored branches of leaves along a circle, drawn in currentColor.
+  function laurel() {
+    const cx = 60, cy = 58, R = 43, N = 8, a0 = 104, a1 = 246;
+    const P = (deg, r) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+    const leaf = (x, y, deg, s) => `<ellipse rx="${(7.2 * s).toFixed(2)}" ry="${(2.7 * s).toFixed(2)}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"/>`;
+    const along = (deg, dir, d, s) => { const [x, y] = P(deg, R), r = (dir * Math.PI) / 180; return leaf(x + Math.cos(r) * d * s, y + Math.sin(r) * d * s, dir, s); };
+    let leaves = "";
+    for (let i = 0; i < N; i++) {
+      const t = i / (N - 1), deg = a0 + t * (a1 - a0), s = 1 - 0.32 * t, tan = deg + 90;
+      leaves += along(deg, tan - 38, 6.4, s) + along(deg, tan + 38, 6.4, s); // outer leaf, inner leaf
+    }
+    leaves += along(a1, a1 + 90, 6, 0.6); // the tip
+    const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R);
+    const branch = `<path class="stem" d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}"/>${leaves}`;
+    return `<svg viewBox="0 0 120 120" aria-hidden="true"><g>${branch}</g><g transform="translate(120 0) scale(-1 1)">${branch}</g>` +
+      `<path class="rib" d="M50 100Q60 105 66 116M70 100Q60 105 54 116"/></svg>`;
+  }
+
+  function hall(D) {
+    const R = D.records, sec = $("#records");
+    if (!R) { // an older data.json: drop the section and its links
+      sec.remove();
+      document.querySelectorAll('a[href="#records"]').forEach((a) => { if (a.closest("#nav")) a.remove(); else a.href = "#results"; });
+      return;
+    }
+    const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"];
+    const word = (n) => WORDS[n] || String(n);
+    const ST = { merged: "merged", open: "in review", closed: "closed" };
+    const prTag = (p) => {
+      const what = p.label || (p.repo === "Foundation-0/math0" ? "PR" : p.repo.split("/")[1]);
+      return `<a class="pr-tag ${esc(p.state)}" href="https://github.com/${esc(p.repo)}/pull/${p.number}" target="_blank" rel="noopener" title="${esc(p.repo)}#${p.number}">${esc(ST[p.state] || p.state)} · ${esc(what)} #${p.number}</a>`;
+    };
+    // Plain text, with $...$ for inline TeX.
+    const prose = (s) => String(s == null ? "" : s).split(/\$([^$]+)\$/).map((part, i) => (i % 2 ? `<span class="tex" data-tex="${esc(part)}"></span>` : esc(part))).join("");
+    const ext = (url, label) => `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+    const wreath = laurel();
+    const plaque = (r) => `<article class="plaque g-${esc(r.group)}${r.since ? " since" : ""}" id="rec-${esc(r.id)}">
+        <div class="wreath">${wreath}<span class="badge tex" data-tex="${esc(r.badge)}"></span></div>
+        <div class="pb"><div class="kind">${esc(r.evidence)}</div><h4>${esc(r.title)}</h4>
+        <div class="claim tex" data-tex="${esc(r.claim)}"></div>
+        ${r.was ? `<div class="was">before: <span class="tex" data-tex="${esc(r.was)}"></span>${r.was_by ? ` <span class="by">· ${esc(r.was_by)}</span>` : ""}</div>` : ""}
+        <p>${prose(r.text)}</p>${r.since ? `<p class="since"><b>Since improved.</b> ${prose(r.since)}</p>` : ""}
+        <div class="rec-foot">${ext(r.url, "proof")}${(r.links || []).map((l) => ext(l.url, l.label)).join("")}${r.prs.map(prTag).join("")}</div></div></article>`;
+    const exhibit = (s, i) => `<article class="exhibit"><div class="no">Nº ${i + 1}</div><h4>${esc(s.title)}</h4>
+        <div class="f tex" data-tex="${esc(s.tex)}"></div><p>${prose(s.text)}</p>
+        <div class="rec-foot"><span class="ev">${esc(s.evidence)}</span>${ext(s.url, "files")}${s.prs.map(prTag).join("")}</div></article>`;
+    const tileState = (p) => (p.prs.every((x) => x.state === "merged") ? "merged" : p.prs.some((x) => x.state === "open") ? "open" : "closed");
+
+    const groups = Object.keys(R.groups).map((g) => [g, R.groups[g], R.records.filter((r) => r.group === g)]).filter((x) => x[2].length);
+    let h = groups.map(([g, G, list]) => `<div class="shelf"><h3 class="shelf-h">${esc(G.title)}<span class="cnt">${list.length}</span></h3>
+        ${G.lede ? `<p class="shelf-lede">${esc(G.lede)}</p>` : ""}<div class="plaques">${list.map(plaque).join("")}</div></div>`).join("");
+    h += `<div class="shelf"><h3 class="shelf-h">${word(R.showcase.length)} to show first</h3>
+        <p class="shelf-lede">The project's tracking issue picks these as the first results to show a visitor. Not all of them are records, and each says how far its proof is checked.</p>
+        <div class="exhibits">${R.showcase.map(exhibit).join("")}</div></div>`;
+    h += `<div class="shelf"><h3 class="shelf-h">More progress on Erdős problems<span class="cnt">${R.progress.length}</span></h3>
+        <p class="shelf-lede">Partial results, finite ranges closed and independent checks. Hover or focus a number to read the result, and click it to open the proof. A dashed medal is still in review.</p>
+        <div class="medals" id="medals">${R.progress.map((p, i) => `<a class="medal${tileState(p) === "merged" ? "" : " in-review"}${p.n.length > 4 ? " long" : ""}" href="${esc(p.url)}" target="_blank" rel="noopener" data-i="${i}" aria-label="Erdős ${esc(p.n)}: ${esc(p.text.replace(/\$/g, ""))}"><span class="h">#</span>${esc(p.n)}</a>`).join("")}</div>
+        <div class="medal-card" id="medal-card" aria-live="polite"></div></div>`;
+    $("#hall").innerHTML = h;
+
+    const nRec = R.records.length, nCon = R.records.filter((r) => r.group === "constants").length;
+    $("#records-lede").innerHTML = `${nRec} records from this repository: new best bounds, exact values and corrected statements, ${nCon} of them entered in Terence Tao's table of optimization constants. ` +
+      `Below them are ${R.showcase.length} results to show first and ${R.progress.length} further results on Erdős problems. Each plaque gives the previous best, the new result, how it is checked and where the proof is. ` +
+      `Written ${esc(R.asof)}. These tables move fast, and a plaque says so when a later result has beaten it.`;
+    $("#records-fine").innerHTML = `Taken from the tracking issues ${(R.sources || []).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">#${esc(u.split("/").pop())}</a>`).join(" and ")}. ` +
+      `Each pull request tag shows its state at the last rebuild of this page. These are research results, not peer-reviewed publications.`;
+
+    const card = $("#medal-card");
+    const show = (i) => {
+      const p = R.progress[i];
+      card.innerHTML = `<h4>Erdős #${esc(p.n)} ${p.prs.map(prTag).join(" ")}</h4><p>${prose(p.text)}</p>`;
+      renderAllTex(card);
+      $("#medals").querySelectorAll(".medal").forEach((m) => m.classList.toggle("on", +m.dataset.i === i));
+    };
+    $("#medals").addEventListener("pointerover", (e) => { const m = e.target.closest(".medal"); if (m) show(+m.dataset.i); });
+    $("#medals").addEventListener("focusin", (e) => { const m = e.target.closest(".medal"); if (m) show(+m.dataset.i); });
+    show(0);
+    renderAllTex(sec);
+  }
+
   // ---------------------------------------------------------------- dividers
   function dividers() {
     let uid = 0;
@@ -197,7 +278,15 @@
       const svg = $("svg", div), path = $("path", div);
       const sw = () => path.setAttribute("stroke-width", ((w + 2 * pad) / Math.max(1, svg.clientWidth)) * Math.max(1.2, Math.min(2, 96 / Math.max(1, svg.clientHeight) * 1.4)));
       sw(); window.addEventListener("resize", sw);
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { path.setAttribute("stroke-dashoffset", "0"); path.style.strokeDashoffset = "0"; io.disconnect(); } }, { threshold: 0.3 }).observe(div);
+      // With a non-scaling stroke Chrome measures the dash in screen pixels, so the one-dash trick
+      // leaves gaps once the curve is wider on screen than in its own units. Drop the dash after drawing.
+      const solid = () => { path.style.strokeDasharray = "none"; };
+      new IntersectionObserver((es, io) => {
+        if (!es[0].isIntersecting) return;
+        path.setAttribute("stroke-dashoffset", "0"); path.style.strokeDashoffset = "0"; io.disconnect();
+        path.addEventListener("transitionend", solid, { once: true });
+        setTimeout(solid, 3600);
+      }, { threshold: 0.3 }).observe(div);
       tex($(".tex", div));
     });
   }
@@ -491,7 +580,9 @@
   function boot(D) {
     const repo = D.repo || "https://github.com/Foundation-0/math0";
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
-    stats(D); results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
+    stats(D);
+    try { hall(D); } catch (e) { console.error("hall of records:", e); }
+    results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
     const sha = (D.commit || "").slice(0, 7);
     $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs · <a href="repo/">repo</a>`;
   }

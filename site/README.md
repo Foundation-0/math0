@@ -32,6 +32,14 @@ re-checked on GitHub; this page is for fun.
   `main` have no CI job or checksum file. "How this works" on that page gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
   `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
+- `records.json` is the **Hall of Records** (§0), and the one hand-written data file. It lists the
+  records (previous best, new result, how it is checked, where the proof is, and a "since improved"
+  note when a later result beats it), the results the tracking issue picks to show first, and the
+  smaller Erdős results. Prose fields are plain text with `$...$` for inline TeX. The builder checks
+  the file and stops on a missing field, a duplicate id, a link that is not https or a bad PR
+  reference. `scripts/test_build_site_records.py` runs the same checks in CI. At each build it also
+  looks up every PR not recorded as merged, so tags change from "in review" to "merged" on their
+  own. New results and "since improved" notes are added by hand.
 - `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
   as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
   listed on its Blackboard entry.
