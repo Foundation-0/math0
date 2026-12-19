@@ -15,6 +15,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   verify-positive-kernel-obstruction-cone:
     name: Pure-Init Lean 4.36.0 ([] Axioms, leanchecker) & 3x Exact-Q R5 Suite
