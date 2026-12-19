@@ -1,0 +1,15 @@
+{
+  "title": "Three-moment rational realisation reaches the sharp eventual slope two",
+  "tex": "n_{\\min}(r) = 2r + 3 \\qquad (r \\ge 1369)",
+  "text": "Stacking $D I_r$ with the squared-distance perturbation $M_{ij} = (D+1)\\delta_{ij} + 2(i-j)^2 - 2$ yields a diagonal coercivity margin inside the unit-sphere norm budget whose entire off-diagonal defect has rank $3$, so three global moment-correction rows suffice to close the Schur residual. Paired with the universal lower barrier $n_{\\min}(r) > 2r + 2$ from PR #203, this fixes the exact minimum arm count $n_{\\min}(r) = 2r + 3$ for every $r \\ge 1369$.",
+  "evidence": "Pure-Init Lean 4.36.0 integer energy and row-norm certificate compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh, standard axioms only), plus an exact-integer Sylvester Schur oracle passing 48,632 ranks and rejecting 10 negative controls across three strict Python modes; geometric equality uses Foundation-0/math0#203.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/hilbert-book-exact-slope-2",
+  "problem": "Sharp asymptotic Hilbert-Book signed-inertia realisation count",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
