@@ -27,7 +27,7 @@ Together, items 1–4 give the *algebraic* two-sided statement: a rational-funct
 
 ## Verification
 
-- **Lean 4.36.0 kernel replay (reviewer-reproduced at head adf561f before the renames/docstring changes in this revision; the changed file has not been re-compiled):**
+- **Lean 4.36.0 kernel replay (reviewer-reproduced at head adf561f; re-run on this revision with Lean 4.36.0: compile with `-DwarningAsError=true`, `leanchecker -v` and `--fresh` exit 0; real output of `CheckAxioms.lean` committed as `axioms_audit.txt`, 40 theorems, each axiom list a subset of `[propext, Classical.choice, Quot.sound]`):**
   ```bash
   lean -DwarningAsError=true -o MultiContrastSchur.olean MultiContrastSchur.lean
   LEAN_PATH=. leanchecker -v MultiContrastSchur
