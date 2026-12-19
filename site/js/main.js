@@ -187,14 +187,23 @@
   }
 
   function headliners(D) {
-    const list = D.records?.headliners || [];
-    $("#records-lede").textContent = "A proof, a counterexample and an exact finite answer. Better bounds and ongoing work live in the catalogue.";
-    $("#hall").innerHTML = list.length ? `<div class="exhibits">${list.map((r, i) => `<article class="exhibit">
+    const data = D.records?.headliners || {};
+    const shelves = [
+      ["theorems", "Theorems from Math0", "Results developed here. The evidence label says which parts are formalized; literature priority is not implied.", "Research record"],
+      ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked.", "Original problem"],
+    ];
+    $("#records-lede").innerHTML = 'Jump to <a href="#theorems">theorems</a> or <a href="#solves">problems settled</a>. Better bounds and ongoing work live in the catalogue.';
+    $("#hall").innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
+      <h3 class="shelf-h">${title}<span class="cnt">${(data[key] || []).length}</span></h3>
+      <p class="shelf-lede">${intro}</p><div class="exhibits">${(data[key] || []).map((r, i) => `<article class="exhibit">
       <div class="no">Nº ${i + 1}</div><h4>${esc(r.title)}</h4>
       <div class="f tex" data-tex="${esc(r.tex)}"></div><p>${esc(r.text)}</p>
       <div class="rec-foot"><span class="ev">${esc(r.evidence)}</span>
-      <a class="lk" href="${esc(r.problem)}">Original problem ↗</a>
-      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a></div></article>`).join("")}</div>` : "";
+      <a class="lk" href="${esc(r.problem)}">${source} ↗</a>
+      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a></div></article>`).join("")}</div></div>`).join("");
+    if (location.hash === "#theorems" || location.hash === "#solves") {
+      requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
+    }
     $("#records-fine").innerHTML = '<a href="catalog.html">Browse the full catalogue ↗</a>';
     renderAllTex($("#hall"));
   }

@@ -1334,24 +1334,28 @@ def check_records(rec: dict) -> list[str]:
                     errs.append(f"{where}: bad PR reference {p!r}")
     if "headliners" in rec:
         picks = rec["headliners"]
-        if not isinstance(picks, list) or not 1 <= len(picks) <= 4:
-            errs.append("headliners: expected one to four results")
+        if not isinstance(picks, dict) or set(picks) != {"theorems", "solves"}:
+            errs.append("headliners: expected theorem and solve shelves")
         else:
             seen_proofs: set[str] = set()
-            for i, pick in enumerate(picks):
-                where = f"headliners[{i}]"
-                fields = ("title", "tex", "text", "evidence", "url", "problem")
-                if not isinstance(pick, dict) or any(
-                    not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
-                ):
-                    errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
+            for shelf, entries in picks.items():
+                if not isinstance(entries, list) or not entries:
+                    errs.append(f"headliners.{shelf}: expected a nonempty list")
                     continue
-                for k in ("url", "problem"):
-                    if not pick[k].startswith("https://"):
-                        errs.append(f"{where}: {k} must be https")
-                if pick["url"] in seen_proofs:
-                    errs.append(f"{where}: repeated proof link")
-                seen_proofs.add(pick["url"])
+                for i, pick in enumerate(entries):
+                    where = f"headliners.{shelf}[{i}]"
+                    fields = ("title", "tex", "text", "evidence", "url", "problem")
+                    if not isinstance(pick, dict) or any(
+                        not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
+                    ):
+                        errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
+                        continue
+                    for k in ("url", "problem"):
+                        if not pick[k].startswith("https://"):
+                            errs.append(f"{where}: {k} must be https")
+                    if pick["url"] in seen_proofs:
+                        errs.append(f"{where}: repeated proof link")
+                    seen_proofs.add(pick["url"])
     return errs
 
 

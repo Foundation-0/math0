@@ -37,14 +37,15 @@ class CommittedFile(unittest.TestCase):
         self.assertEqual(B.check_records(committed()), [])
 
     def test_homepage_headliners_are_present(self):
-        self.assertTrue(1 <= len(committed()["headliners"]) <= 4)
+        for shelf in ("theorems", "solves"):
+            self.assertGreater(len(committed()["headliners"][shelf]), 0)
 
     def test_headliner_checks_reject_duplicates_and_unsafe_links(self):
         r = committed()
-        r["headliners"][0]["problem"] = "javascript:alert(1)"
-        r["headliners"][1]["url"] = r["headliners"][0]["url"]
-        self.assertIn("headliners[0]: problem must be https", B.check_records(r))
-        self.assertIn("headliners[1]: repeated proof link", B.check_records(r))
+        r["headliners"]["theorems"][0]["problem"] = "javascript:alert(1)"
+        r["headliners"]["solves"][0]["url"] = r["headliners"]["theorems"][0]["url"]
+        self.assertIn("headliners.theorems[0]: problem must be https", B.check_records(r))
+        self.assertIn("headliners.solves[0]: repeated proof link", B.check_records(r))
 
     def test_every_record_names_at_least_one_pr(self):
         for e in committed()["records"]:

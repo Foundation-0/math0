@@ -551,32 +551,180 @@
       "since": "Thomas Prellberg, starting from this bound, raised it to 1.568118214279455 on 18 December 2026."
     }
   ],
-  "headliners": [
-    {
-      "title": "Shannon’s polygon conjecture proved",
-      "tex": "n\\in\\{3,4,6\\}\\;\\text{for triple intersections}",
-      "text": "In Shannon’s construction for drawing nested regular polygons, three drawn sides can meet at one point only for triangles, squares and hexagons. For the other polygons, the proof also gives the exact number of regions.",
-      "evidence": "Conjecture proved · Lean 4",
-      "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a357216/README.md",
-      "problem": "https://oeis.org/A357216"
-    },
-    {
-      "title": "Hilliard’s squarefree conjecture refuted",
-      "tex": "31^2\\mid 3^{3^{18}}+2",
-      "text": "Hilliard asked whether this family of numbers is always squarefree. The term at index 18 is divisible by 31 squared, so the conjecture is false.",
-      "evidence": "Conjecture refuted · Lean 4",
-      "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a083020/README.md",
-      "problem": "https://oeis.org/A083020"
-    },
-    {
-      "title": "Erdős #1100: the eight-prime case settled",
-      "tex": "G(8)=62",
-      "text": "An integer with eight distinct prime factors and no repeated factors can have at most 62 coprime pairs of consecutive divisors, and an example attains 62. The general growth question remains open.",
-      "evidence": "Exact finite optimum · exhaustive certificate",
-      "url": "https://github.com/Foundation-0/math0/tree/main/studies/erdos_1100_1095",
-      "problem": "https://www.erdosproblems.com/1100"
-    }
-  ],
+  "headliners": {
+    "theorems": [
+      {
+        "title": "Curvature–rigidity: an exact law for distance",
+        "tex": "d^2=\\text{Haar energy}-2t\\,\\Delta M+t^2H",
+        "text": "For two arithmetic digit profiles under the same full-norm envelope, one identity gives their squared distance after an information shift. The residual vanishes exactly when the shifted points coincide. This is the cone theorem, not a claim to solve abc or RH.",
+        "evidence": "Lean replay against pinned dependencies",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/abc-curvature-rigidity/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/191"
+      },
+      {
+        "title": "Four vertices suffice to reproduce a resistor network’s response",
+        "tex": "4\\text{ suffice};\\quad 3\\text{ can fail}",
+        "text": "At one chosen rational contrast, three energy measurements determine every possible gain. A network of four vertices can realize every allowed value, and some values cannot be realized on three. Floating components are allowed.",
+        "evidence": "Lean proof and exact oracle",
+        "url": "https://github.com/Foundation-0/math0/blob/main/packages/graph-rayleigh-lean/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/87"
+      },
+      {
+        "title": "Extra charge sites add exactly predictable negative directions",
+        "tex": "\\Delta n_-=N-1-m",
+        "text": "For Riesz charges on dependent sites, maximizing over each barycentric fiber removes exactly one negative direction per redundant site. The reduced quotient and the original potential have the same local minima, even at degenerate equilibria.",
+        "evidence": "Written proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/reduced-quotient-inertia-equivalence/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/149"
+      },
+      {
+        "title": "Positive charges can make arbitrarily many nearby wells",
+        "tex": "2m-1\\text{ sites suffice}",
+        "text": "For any positive Riesz exponent and any m at least three, a ring of positively charged sites can put m strict minima inside an arbitrarily small ball. The construction proves sufficiency; the unrestricted minimum site count is open.",
+        "evidence": "Written proof and exact finite checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/riesz-tao-braid-transcendence/CONVEX_POLYGONS.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/137"
+      },
+      {
+        "title": "When simplex equilibria collide, the threshold is transcendental",
+        "tex": "\\sigma_m\\notin\\overline{\\mathbb Q}",
+        "text": "On the stated equal-weight regular-simplex rays, every interior fold threshold is transcendental. This does not extend to arbitrary charge weights or polytope families.",
+        "evidence": "Written proof; finite arithmetic checked",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/riesz-tao-braid-transcendence/BRAID_ANALYSIS.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/137"
+      },
+      {
+        "title": "Only two nontrivial Bala filters gain three digits per depth",
+        "tex": "c=-4,\\quad s\\in\\{1,2\\}",
+        "text": "For this family of binomial sums, requiring the congruence at every depth and every prime at least five leaves the trivial base zero and exactly two nontrivial step choices at base minus four.",
+        "evidence": "Written classification; Lean checks the algebraic core",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/bala-supercongruence-classification/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/113"
+      },
+      {
+        "title": "A finite tensor comparison gives a certificate or a separator",
+        "tex": "\\text{certificate}\\quad\\text{or}\\quad\\text{separator}",
+        "text": "With a finite list of moves on tensor profiles, rational elimination either produces a certificate for the comparison or a weighting that separates the two profiles. This is not the infinite-dimensional Strassen theorem.",
+        "evidence": "Lean proof and independent exact checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/strassen-positivstellensatz-converse/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/106"
+      },
+      {
+        "title": "Two singleton blocks force a sharp divisibility law",
+        "tex": "60,\\quad48,\\quad54",
+        "text": "An equitable partition of the 64-vertex Hamming graph with two singleton blocks must put at least 60, 48 or 54 vertices in blocks divisible by three, depending on the singleton distance. The three counts are sharp. The genetic-code block sizes put only 24 vertices in such blocks, so no equitable partition has those sizes.",
+        "evidence": "Lean proof and exact certificates",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/hamming-h34-equitable-partition/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/103"
+      },
+      {
+        "title": "One compositional flow connects Hanna’s two triangles",
+        "tex": "F_r(u)=\\Phi(u F_r(u)^r)",
+        "text": "Hanna’s two triangles are the parameter values zero and one of a single family. The core flow identities are formalized; the link to the original bivariate series is checked separately on finite cases.",
+        "evidence": "Lean for the core; exact checks for the series bridge",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-all-r-fuss-catalan-quasimodular/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/112"
+      },
+      {
+        "title": "Connected swaps give an exact reset threshold",
+        "tex": "\\frac{n(n+1)}2-2",
+        "text": "For path swaps with an end merge, this is the exact length of the shortest reset word. More generally the theorem gives the length for connected swap graphs with a single idempotent merge. It does not settle the general Černý conjecture.",
+        "evidence": "Written proof and exact finite checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/cerny-connected-swap-and-trifference-lp/README.md",
+        "problem": "https://github.com/Foundation-0/math0/pull/139"
+      },
+      {
+        "title": "Each Riesz cusp can be assigned to its triangle vertex",
+        "tex": "\\text{one cusp per vertex}",
+        "text": "For three positive charges on a noncollinear triangle, the theorem gives coordinates and a Hessian rule that labels each cusp by a different vertex. The cusp count itself is not the new claim.",
+        "evidence": "Written proof and exact sign checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/triangle_caustic_classification/README.md",
+        "problem": "https://arxiv.org/abs/2612.22234"
+      }
+    ],
+    "solves": [
+      {
+        "title": "Shannon’s polygon conjecture proved",
+        "tex": "n\\in\\{3,4,6\\}\\;\\text{for triple intersections}",
+        "text": "In Shannon’s construction of internal polygons, three drawn sides can meet at one point only for triangles, squares and hexagons. For the other polygons, the proof also gives the exact number of regions.",
+        "evidence": "Conjecture proved · Lean 4",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a357216/README.md",
+        "problem": "https://oeis.org/A357216"
+      },
+      {
+        "title": "Hilliard’s squarefree conjecture refuted",
+        "tex": "31^2\\mid 3^{3^{18}}+2",
+        "text": "Hilliard asked whether this family of numbers is always squarefree. The term at index 18 is divisible by 31 squared, so the conjecture is false.",
+        "evidence": "Conjecture refuted · Lean 4",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a083020/README.md",
+        "problem": "https://oeis.org/A083020"
+      },
+      {
+        "title": "Erdős #1100: the eight-prime case settled",
+        "tex": "G(8)=62",
+        "text": "An integer with eight distinct prime factors and no repeated factors can have at most 62 coprime pairs of consecutive divisors, and an example attains 62. The general growth question remains open.",
+        "evidence": "Exact finite optimum · exhaustive certificate",
+        "url": "https://github.com/Foundation-0/math0/tree/main/studies/erdos_1100_1095",
+        "problem": "https://www.erdosproblems.com/1100"
+      },
+      {
+        "title": "Moving the circle off the grid can make the largest lattice polygon bigger",
+        "tex": "r=7",
+        "text": "Huber’s conjecture fails at radius seven: a disk centered off the lattice contains a lattice polygon with greater area than is possible with a lattice-centered disk.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a386538/README.md",
+        "problem": "https://oeis.org/A386538"
+      },
+      {
+        "title": "A cube is optimal for a cubic pile of dice",
+        "tex": "a(k^3)=6k(k+2)",
+        "text": "For k greater than one, arrange exactly k cubed standard dice in a face-connected solid. A cube attains the fewest visible pips, and the proof rules out a smaller total.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a363609/README.md",
+        "problem": "https://oeis.org/A363609"
+      },
+      {
+        "title": "Four conjectures about domino towers proved",
+        "tex": "\\text{height }2,\\quad n-1,\\quad n-2,\\quad n-3",
+        "text": "The proof settles the four Kagey–Luschny formulas for these heights, rather than just checking a finite table.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a333650/README.md",
+        "problem": "https://oeis.org/A333650"
+      },
+      {
+        "title": "Kurkov’s rook-tour conjecture proved",
+        "tex": "2n!\\,a(n)",
+        "text": "This expression counts opposite-line Hamiltonian paths in the specified rook graph, as conjectured by Kurkov.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a001040/README.md",
+        "problem": "https://oeis.org/A001040"
+      },
+      {
+        "title": "Mathar’s three formulas for collinear grid subsets proved",
+        "tex": "\\{0,1,2,3,4\\}^{n}",
+        "text": "The proof settles all three proposed counts for collinear four-point subsets of the grid.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a178295/README.md",
+        "problem": "https://oeis.org/A178295"
+      },
+      {
+        "title": "Bar tilings of the smallest-perimeter rectangle",
+        "tex": "a(n+1)=4a(n),\\quad n\\ge3\\text{ odd}",
+        "text": "The conjectured fourfold recurrence holds for every odd n at least three. The proof also explains why the case n = 1 is excluded.",
+        "evidence": "Lean 4 proof or refutation",
+        "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a394981/README.md",
+        "problem": "https://oeis.org/A394981"
+      },
+      {
+        "title": "Erdős #361: an exact reduction above half width",
+        "tex": "V_G(\\nu;d)=(d-\\frac12)+B_G(\\nu;1-d)",
+        "text": "For the stated finite abelian group model, the regime above half width reduces exactly to the complementary budget problem. The general half-width formula is not proved.",
+        "evidence": "Written reduction; Lean checks the involution argument",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/erdos-open-progress/erdos-361/README.md",
+        "problem": "https://www.erdosproblems.com/361"
+      }
+    ]
+  },
   "showcase": [
     {
       "title": "Two of Hanna's triangles come from one flow",
