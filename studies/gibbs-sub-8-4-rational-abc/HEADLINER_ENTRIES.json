@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Sub-7.65 rational abc via three-puncture Gibbs counting and infinity deduplication",
+    "tex": "c \\le \\exp\\!\\left(2^{2^{E(n)}}\\right)\\operatorname{rad}(abc)^{1+\\frac{1}{n+1}},\\qquad \\lim_{n\\to\\infty}\\frac{E(n)}{n} = \\frac{12233}{1600} = 7.645625 < \\frac{153}{20} < 8",
+    "text": "Inside the Witt-vector auxiliary polynomial engine on stock upstream `abc-lean`, combining the exact harmonic sandwich $H_m/\\beta - p^m \\le \\mathbb{E}_{\\beta}[U] \\le H_m/\\beta$, free unit-order scaling at $e = +1$, and infinity deduplication — observing that $c + u^e w = u^e(c u^{-e} + w)$ transfers every negative-exponent pole bound from $0$ to $1$ with zero extra linear conditions — collapses four pole series to the three punctures $\\{0, 1, \\infty\\}$ and cuts the double-exponential inner slope unconditionally from $12$ and $1437/128$ down to $12233/1600 = 7.645625 < 153/20 < 8$, with linear corollaries $153n/20 + 120$ and $8n + 100$. A companion parametric module unifies every $k$-step rational envelope to the $12233/1600$ infimum, while a matching three-puncture obstruction $2L + 2P_+ + P_- < U + H_m/\\beta + m e^{-\\beta U}/\\beta$ certifies sharpness within $0.0014$ of the linear-tail infimum $7.64422$.",
+    "evidence": "Lean 4.36.0 (GibbsBreakthroughAbc + ParametricRationalAbc, leanchecker -v clean, standard axioms only), exact-Q oracle verified",
+    "url": "https://github.com/Foundation-0/math0/tree/main/studies/gibbs-sub-8-4-rational-abc",
+    "problem": "Tightening the unconditional explicit double-exponential inner slope of the rational abc inequality below 1437/128, 8.4, and 8"
+  },
+  {
+    "title": "Baker-free rational-point Schinzel-Tijdeman superelliptic finiteness over arbitrary number fields",
+    "tex": "\\#\\left\\{(x,y,m) \\in K \\times K \\times \\mathbb{N} : m \\ge 4,\\; h(y) > 0,\\; A y^m = P(x)\\right\\} < \\infty",
+    "text": "Evaluating the cross-ratio $z$ of three distinct roots of a squarefree polynomial $P \\in K[X]$ of degree at least $3$ compresses the logarithmic radical at every good prime by a factor of $3/m$, giving $\\operatorname{logRadical}(z) \\le \\operatorname{truncatedCount}(S) + (3/m)\\,h(z) + (\\log 2)/m$. Paired with the slope-one number-field $abc$ inequality at $t = 7$ (slope $9/8$, margin $5/32$), this yields an explicit Baker-free height bound on $h(x)$ uniform across all exponents $m \\ge 4$, and via the splitting field of $P$ settles rational-point Schinzel-Tijdeman finiteness for every number field $K$, every $A \\in K^\\times$, and every squarefree $P$ with $\\deg P \\ge 3$; unit-height and non-squarefree counterexamples certify sharpness of both hypotheses.",
+    "evidence": "Lean 4.36.0 (EffectiveSuperellipticPillai, leanchecker -v clean, standard axioms only), exact-Q oracle verified",
+    "url": "https://github.com/Foundation-0/math0/tree/main/studies/gibbs-sub-8-4-rational-abc",
+    "problem": "Uniform-in-exponent height bounds and rational-point Schinzel-Tijdeman finiteness for A y^m = P(x) over arbitrary number fields without Baker's method"
+  },
+  {
+    "title": "Explicit closed-form bounds for Generalised Fermat-Catalan, Pillai-Tijdeman, and Catalan-Tijdeman",
+    "tex": "C z^r \\le \\exp\\!\\left(903\\cdot 2^{2^{415}}\\right)(ABC)^{1827},\\qquad x^p - y^q = 1 \\implies \\max(p,q) \\le \\frac{903\\cdot 2^{2^{415}}}{\\log 2}",
+    "text": "Evaluating the sub-7.65 rational $abc$ theorem at $n = 42$ gives inner exponent $E(42) = 415$ in place of upstream $593$, saving $178$ powers of two in the double exponential. Feeding this bound through the $1/42$ Egyptian-fraction gap for $1/p + 1/q + 1/r < 1$ produces completely explicit closed-form height and exponent bounds for the generalised Fermat-Catalan equation $A x^p + B y^q = C z^r$, Pillai's equation $A x^p - B y^q = C$ for $(p,q) \\ne (2,2)$, and Catalan's equation $x^p - y^q = 1$, upgrading qualitative finiteness to kernel-verified explicit ceilings.",
+    "evidence": "Lean 4.36.0 (EffectiveSuperellipticPillai + GibbsBreakthroughAbc, leanchecker -v clean, standard axioms only), exact-Q oracle verified",
+    "url": "https://github.com/Foundation-0/math0/tree/main/studies/gibbs-sub-8-4-rational-abc",
+    "problem": "Explicit closed-form effective height and exponent bounds for Generalised Fermat-Catalan, Pillai-Tijdeman, and Catalan-Tijdeman equations"
+  },
+  {
+    "title": "Universal varying-exponent multi-term Fermat-Catalan and five-term Diophantine finiteness",
+    "tex": "1 - \\sum_{i=0}^{m}\\frac{1}{p_i} \\ge \\frac{1}{D_{m+1}},\\qquad \\#\\left\\{(c_i z_i^{p_i})_{i=0}^{m} \\text{ primitive} : \\sum c_i z_i^{p_i} = 0,\\; \\sum \\frac{1}{p_i} < 1,\\; \\notin \\mathcal{R}_{E_m}\\right\\} < \\infty",
+    "text": "An elementary recursive Egyptian-fraction lower bound $1 - \\sum_{i=0}^{m} 1/p_i \\ge 1/D_{m+1}$ depending solely on the arity $m$ fixes a single precision $B_m = \\max(m+1, 2 D_{m+1})$ and a single exceptional polynomial-relation locus $\\mathcal{R}_{E_m}$ valid simultaneously across all varying exponent tuples with $\\sum 1/p_i < 1$. This establishes explicit height bounds and finiteness for all $(m+1)$-term primitive Fermat-Catalan hypersurfaces ($m \\ge 2$) outside $\\mathcal{R}_{E_m}$, settles $x^5 + y^6 + z^7 + w^8 = u^9$ (margin $137/2520$) and five-term generalised Beal equations ($p_i \\ge 6$, margin $1/42$), and pairs both with infinite non-primitive and relation-locus families proving necessity of the hypotheses.",
+    "evidence": "Lean 4.36.0 (MultiTermFermatCatalan + GenericFermatCatalan, leanchecker -v clean, standard axioms only), exact-Q oracle verified",
+    "url": "https://github.com/Foundation-0/math0/tree/main/studies/gibbs-sub-8-4-rational-abc",
+    "problem": "Uniform varying-exponent height bounds and finiteness for (m+1)-term Fermat-Catalan hypersurfaces and five-term generalised Beal equations"
+  }
+]
