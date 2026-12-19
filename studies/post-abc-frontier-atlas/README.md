@@ -21,7 +21,7 @@ map.
 | `ATLAS.md` | Tiered list of about 60 targets: compose two formal proofs (Tier 0), published theorems whose hypothesis is now proved (Tier 1), new short corollaries (Tier 2), programmes (Tier 3) | per-row provenance tags; rows tagged `recall` are from memory |
 | `CURVES_SHORT_CERTIFICATES.md` | Hilbert's tenth problem in two variables is decidable; integer points on curves have polynomial bit-length; NP membership and NP-hardness statements | written proof relative to `Theorems.siegel_effective` and `Theorems.mordell_effective`; not machine-checked |
 | `PRIZE_LADDER.md`, `ladder.py`, `CERT.json` | How small the abc constant must be to settle Waring's `g(k)`, Brocard's problem, and (as calibration) Fermat, against published search limits | exact integer arithmetic, 17 checks, three interpreter modes, certificate compared byte for byte |
-| `lean/MahlerWaring.lean`, `lean/MahlerWaring.build.log` | Waring's ideal value `g(k) = 2^k + ⌊(3/2)^k⌋ − 2` condition holds for every `k ≥ 2^(2^113 + 6)`, from abc in the exact shape of the upstream theorem | Lean 4.36.0 with Mathlib `fc4f59e`; axioms `propext`, `Classical.choice`, `Quot.sound`; abc is a hypothesis, see below |
+| `lean/MahlerWaring.lean`, `lean/MahlerWaring.build.txt` | Waring's ideal value `g(k) = 2^k + ⌊(3/2)^k⌋ − 2` condition holds for every `k ≥ 2^(2^113 + 6)`, from abc in the exact shape of the upstream theorem | Lean 4.36.0 with Mathlib `fc4f59e`; axioms `propext`, `Classical.choice`, `Quot.sound`; abc is a hypothesis, see below |
 | `LEDGER.md` | Pinned sources, the toolbox by theorem name, and everything already taken by the release, by this repository's open studies, and by `openai/math` | read from the sources; nothing rebuilt |
 | `portals.json` | The 16 main targets in the `aletheia.frontier_portal.v1` schema | strict JSON |
 
@@ -104,7 +104,7 @@ about a minute with a Mathlib cache):
 
     cd lean && lake exe cache get && lake env lean MahlerWaring.lean
 
-The committed `lean/MahlerWaring.build.log` is the output of that command,
+The committed `lean/MahlerWaring.build.txt` is the output of that command,
 including the `#print axioms` lines.
 
 ## Credits

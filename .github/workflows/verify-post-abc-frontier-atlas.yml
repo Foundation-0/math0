@@ -43,7 +43,7 @@ jobs:
           cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/optimized"
           cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/warnings"
           python3 -I -B -c "import json; d = json.load(open('portals.json')); print(len(d['portals']), 'portals')"
-          grep -Fxq "EXIT=0" lean/MahlerWaring.build.log
+          grep -Fxq "EXIT=0" lean/MahlerWaring.build.txt
           if grep -nE "sorry|native_decide|^axiom " lean/MahlerWaring.lean; then exit 1; fi
           sha256sum -c SHA256SUMS
           test -z "$(find . -name '*.pyc')"
