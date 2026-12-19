@@ -662,7 +662,7 @@
       {
         "title": "Erdős #1100: the eight-prime case settled",
         "tex": "G(8)=62",
-        "text": "An integer with eight distinct prime factors and no repeated factors can have at most 62 coprime pairs of consecutive divisors, and an example attains 62. The general growth question remains open.",
+        "text": "farilyaz found the first seven exact values and an eight-prime example with 61 coprime consecutive divisor pairs. Math0 exhibits 62 and certifies that no eight-prime example can do better. The general growth question remains open.",
         "evidence": "Exact finite optimum · exhaustive certificate",
         "url": "https://github.com/Foundation-0/math0/tree/main/studies/erdos_1100_1095",
         "problem": "https://www.erdosproblems.com/1100"
@@ -671,7 +671,7 @@
         "title": "Moving the circle off the grid can make the largest lattice polygon bigger",
         "tex": "r=7",
         "text": "Huber’s conjecture fails at radius seven: a disk centered off the lattice contains a lattice polygon with greater area than is possible with a lattice-centered disk.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Counterexample verified · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a386538/README.md",
         "problem": "https://oeis.org/A386538"
       },
@@ -679,7 +679,7 @@
         "title": "A cube is optimal for a cubic pile of dice",
         "tex": "a(k^3)=6k(k+2)",
         "text": "For k greater than one, arrange exactly k cubed standard dice in a face-connected solid. A cube attains the fewest visible pips, and the proof rules out a smaller total.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Exact optimum proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a363609/README.md",
         "problem": "https://oeis.org/A363609"
       },
@@ -687,7 +687,7 @@
         "title": "Four conjectures about domino towers proved",
         "tex": "\\text{height }2,\\quad n-1,\\quad n-2,\\quad n-3",
         "text": "The proof settles the four Kagey–Luschny formulas for these heights, rather than just checking a finite table.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Four formulas proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a333650/README.md",
         "problem": "https://oeis.org/A333650"
       },
@@ -695,7 +695,7 @@
         "title": "Kurkov’s rook-tour conjecture proved",
         "tex": "2n!\\,a(n)",
         "text": "This expression counts opposite-line Hamiltonian paths in the specified rook graph, as conjectured by Kurkov.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Conjecture proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a001040/README.md",
         "problem": "https://oeis.org/A001040"
       },
@@ -703,7 +703,7 @@
         "title": "Mathar’s three formulas for collinear grid subsets proved",
         "tex": "\\{0,1,2,3,4\\}^{n}",
         "text": "The proof settles all three proposed counts for collinear four-point subsets of the grid.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Three formulas proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a178295/README.md",
         "problem": "https://oeis.org/A178295"
       },
@@ -711,7 +711,7 @@
         "title": "Bar tilings of the smallest-perimeter rectangle",
         "tex": "a(n+1)=4a(n),\\quad n\\ge3\\text{ odd}",
         "text": "The conjectured fourfold recurrence holds for every odd n at least three. The proof also explains why the case n = 1 is excluded.",
-        "evidence": "Lean 4 proof or refutation",
+        "evidence": "Recurrence proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a394981/README.md",
         "problem": "https://oeis.org/A394981"
       },

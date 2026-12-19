@@ -1332,30 +1332,40 @@ def check_records(rec: dict) -> list[str]:
                       and isinstance(p.get("number"), int) and p.get("state") in PR_STATES)
                 if not ok:
                     errs.append(f"{where}: bad PR reference {p!r}")
-    if "headliners" in rec:
-        picks = rec["headliners"]
-        if not isinstance(picks, dict) or set(picks) != {"theorems", "solves"}:
-            errs.append("headliners: expected theorem and solve shelves")
-        else:
-            seen_proofs: set[str] = set()
-            for shelf, entries in picks.items():
-                if not isinstance(entries, list) or not entries:
-                    errs.append(f"headliners.{shelf}: expected a nonempty list")
+    picks = rec.get("headliners")
+    if not isinstance(picks, dict) or set(picks) != {"theorems", "solves"}:
+        errs.append("headliners: expected theorem and solve shelves")
+    else:
+        seen_proofs: set[str] = set()
+        for shelf, entries in picks.items():
+            if not isinstance(entries, list) or not entries:
+                errs.append(f"headliners.{shelf}: expected a nonempty list")
+                continue
+            for i, pick in enumerate(entries):
+                where = f"headliners.{shelf}[{i}]"
+                fields = ("title", "tex", "text", "evidence", "url", "problem")
+                if not isinstance(pick, dict) or any(
+                    not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
+                ):
+                    errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
                     continue
-                for i, pick in enumerate(entries):
-                    where = f"headliners.{shelf}[{i}]"
-                    fields = ("title", "tex", "text", "evidence", "url", "problem")
-                    if not isinstance(pick, dict) or any(
-                        not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
-                    ):
-                        errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
-                        continue
-                    for k in ("url", "problem"):
-                        if not pick[k].startswith("https://"):
-                            errs.append(f"{where}: {k} must be https")
-                    if pick["url"] in seen_proofs:
-                        errs.append(f"{where}: repeated proof link")
-                    seen_proofs.add(pick["url"])
+                for k in ("url", "problem"):
+                    if not pick[k].startswith("https://"):
+                        errs.append(f"{where}: {k} must be https")
+                proof_url = pick["url"]
+                for kind in ("blob", "tree"):
+                    prefix = f"{REPO_URL}/{kind}/{BRANCH}/"
+                    if proof_url.startswith(prefix):
+                        relative_url = urllib.parse.urlsplit(proof_url[len(prefix):]).path
+                        rel = Path(urllib.parse.unquote(relative_url))
+                        proof_path = ROOT / rel
+                        exists = proof_path.is_file() if kind == "blob" else proof_path.is_dir()
+                        if not exists or not proof_path.resolve().is_relative_to(ROOT):
+                            errs.append(f"{where}: missing repository proof path {rel}")
+                        break
+                if pick["url"] in seen_proofs:
+                    errs.append(f"{where}: repeated proof link")
+                seen_proofs.add(pick["url"])
     return errs
 
 
@@ -1387,9 +1397,9 @@ def refresh_record_prs(rec: dict, fetch) -> int:
     return changed
 
 
-def build_records(online: bool, fetch=None) -> dict | None:
-    if not RECORDS.exists():
-        return None
+def build_records(online: bool, fetch=None) -> dict:
+    if not RECORDS.is_file():
+        raise SystemExit("site/records.json is required for the homepage")
     rec = json.loads(RECORDS.read_text(encoding="utf-8"))
     errs = check_records(rec)
     if errs:

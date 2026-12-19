@@ -152,7 +152,7 @@
   // ---------------------------------------------------------------- stats
   function stats(D) {
     const S = D.stats, Rv = D.review || {};
-    const tiles = $("#records[data-headliners]") ? [
+    const tiles = $("#headliners[data-headliners]") ? [
       [S.new, "conjectures settled", 0],
       [S.results, "Lean-verified results in the catalogue", 0],
     ] : [
@@ -190,7 +190,7 @@
     const data = D.records?.headliners || {};
     const shelves = [
       ["theorems", "Theorems from Math0", "Results developed here. The evidence label says which parts are formalized; literature priority is not implied.", "Research record"],
-      ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked.", "Original problem"],
+      ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked. Math0 formalized the OEIS statements in-house; an independent assessor rated those results routine. The manuscripts have not been peer reviewed.", "Original problem"],
     ];
     $("#records-lede").innerHTML = 'Jump to <a href="#theorems">theorems</a> or <a href="#solves">problems settled</a>. Better bounds and ongoing work live in the catalogue.';
     $("#hall").innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
@@ -606,7 +606,7 @@
     const repo = D.repo || "https://github.com/Foundation-0/math0";
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
     stats(D);
-    if ($("#records[data-headliners]")) headliners(D);
+    if ($("#headliners[data-headliners]")) headliners(D);
     else {
       try { hall(D); } catch (e) { console.error("hall of records:", e); }
       results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
@@ -616,7 +616,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if ($("#records[data-headliners]") && /^(#(?:hall|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
+    if ($("#headliners[data-headliners]") && /^(#(?:records|hall|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
       location.replace("catalog.html" + location.hash);
       return;
     }
