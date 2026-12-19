@@ -44,7 +44,9 @@ Each strict inequality is individually necessary for the universal law. The foll
 
 The axiom audit of all 15 theorems uses only subsets of `[propext, Classical.choice, Quot.sound]`. Compilation with warnings as errors and ordinary and fresh kernel replay pass. The three verifier runs produce byte-identical output.
 
-With Lean 4.36.0 active, run from this directory.
+The directory pins `lean-toolchain` to `leanprover/lean4:v4.36.0`; `axioms_audit.txt` is the output of `lean -DwarningAsError=true CheckAxioms.lean` under that toolchain, and `SHA256SUMS` covers the committed files.
+
+Run from this directory (elan selects 4.36.0 from `lean-toolchain`).
 
 ```sh
 lean -DwarningAsError=true -o CubicOrbitHankel2Adic.olean CubicOrbitHankel2Adic.lean
@@ -53,6 +55,8 @@ LEAN_PATH="$PWD" leanchecker --fresh CubicOrbitHankel2Adic
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B verify.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error verify.py
+LEAN_PATH="$PWD" lean -DwarningAsError=true CheckAxioms.lean   # reproduces axioms_audit.txt
+sha256sum -c SHA256SUMS
 ```
 
 Publication priority remains unverified.
