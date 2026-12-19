@@ -1,0 +1,15 @@
+{
+  "title": "Exact distinct-variable Rado thresholds for k congruent to 1 modulo 4 (completing all odd k >= 9)",
+  "tex": "R_2^{\\ne}(4t + 1) = 4t^2 + 6t + 3 = \\frac{k^2 + 4k + 7}{4} \\qquad (t \\ge 2)",
+  "text": "For every $t \\ge 2$ and $k = 4t + 1$, every two-colouring of $[1, 4t^2 + 6t + 3]$ forces four pairwise distinct monochromatic integers with $x + y = z + kw$, proved by a minimally two-colour-UNSAT $66$-equation forcing core on $23$ parametric integer coordinates whose edges remain pairwise distinct in $[1, 4t^2 + 6t + 3]$ for every $t \\ge 2$. Colouring $[1, 2t + 1] \\cup \\{4t + 1, 8t + 2\\}$ red avoids every distinct monochromatic solution on $[1, 4t^2 + 6t + 2]$, and the cutoff $t \\ge 2$ is sharp because $k = 5$ ($t = 1$) admits an avoiding colouring on $[1, 13]$ ($R_2^{\\ne}(5) = 14$). Together with the companion $k = 4t - 1$ ($t \\ge 3$) study, this establishes $R_2^{\\ne}(k) = (k^2 + 4k + 7)/4$ for every odd integer $k \\ge 9$.",
+  "evidence": "Pure-Init Lean 4.36.0 proofs (exactOne, exactShift, upperShift, lowerGeneral, force, thresholdControl) compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh, standard axioms only), plus an independent exact-integer Python oracle checking all 66 single-edge-deletion negative controls, universal Newton-difference polynomial identities, 1,001 explicit parameters up to t = 10^100, and exact SAT thresholds for k = 3, 5, 7, 9, 11, 13 across three strict Python modes.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/towell-distinct-rado-4t-plus-1",
+  "problem": "Complementary odd residue class k = 4t + 1 of Towell's fourth distinct-variable Rado conjecture (DOI 10.5281/zenodo.19154853), completing every odd k >= 9",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
