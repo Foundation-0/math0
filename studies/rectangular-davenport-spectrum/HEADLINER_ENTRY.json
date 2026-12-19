@@ -1,0 +1,8 @@
+{
+  "title": "Exact three-support Davenport spectrum of centered integer rectangles",
+  "tex": "D^{(3)}\\big(([-m,m]\\times[-n,n])\\cap\\mathbb{Z}^2\\big)=4mn-\\min_{\\substack{i,j\\ge1\\\\\\gcd(i,m)=\\gcd(j,n)=\\gcd(2m-i,2n-j)=1}}ij",
+  "text": "For integers $2\\le m\\le n$, every minimal zero-sum sequence supported on exactly three vectors in $[-m,m]\\times[-n,n]$ with length $L>4mn-2m$ is forced to be rank two, span the full box, have unit index, and satisfy $L=4mn-ij$ for a coprime corner pair $(i,j)$. The witness $(2m-1,1)$ keeps $D^{(3)}(R)\\ge 4mn-2m+1$, and whenever $\\gcd(2m-1,2n-1)=1$ (such as $n=m+1$) the extremum hits $4mn-1$, a ceiling squares never reach.",
+  "evidence": "Full end-to-end Init-only Lean 4.36.0 formalization (collinear exclusion, rank-two normalization, Bezout-coprimality equivalence, exact spectrum and extremum) replayed with leanchecker (-v and --fresh); exact-integer Python oracle checked all 13,420,684 triples across 27 rectangles and rejected 208 negative controls across three execution modes.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/rectangular-davenport-spectrum",
+  "problem": "Determine the maximum length D^(3)(R) and near-extremal length spectrum of minimal zero-sum sequences supported on exactly three vectors in centered integer rectangles R = ([-m,m] x [-n,n]) cap Z^2 for 2 <= m <= n."
+}
