@@ -1,0 +1,14 @@
+name = "gap311"
+defaultTargets = ["Gap311", "Peel"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Gap311"
+
+[[lean_lib]]
+name = "Peel"
+roots = ["Peel", "Paths", "Tables", "Scalar", "Transfer"]

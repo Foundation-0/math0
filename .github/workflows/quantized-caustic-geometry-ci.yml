@@ -1,0 +1,53 @@
+name: Quantized caustic geometry
+
+on:
+  pull_request:
+    paths:
+      - "studies/quantized-caustic-geometry/**"
+      - ".github/workflows/quantized-caustic-geometry-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/quantized-caustic-geometry/**"
+      - ".github/workflows/quantized-caustic-geometry-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Quantized geometry (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Regenerate, verify and reject mutations
+        working-directory: studies/quantized-caustic-geometry
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for file in Path(".").glob("*.py"):
+              for node in ast.walk(ast.parse(file.read_bytes())):
+                  if isinstance(node, ast.Assert) or isinstance(getattr(node, "value", None), float):
+                      raise SystemExit(f"Unexpected assertion or float in {file} at {node.lineno}")
+          PY
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags generate.py | cmp - CERT.json
+            python3 $flags verify.py
+            python3 $flags test_mutations.py
+          done
+          sha256sum -c SHA256SUMS
+          test -z "$(git status --porcelain --untracked-files=all)"

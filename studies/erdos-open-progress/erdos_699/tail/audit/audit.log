@@ -1,0 +1,9 @@
+bounds 7 9 indices 2 target 3 5 minimum_log_margin_floor_and_index 4 7
+bounds 10 24 indices 15 target 16 25 minimum_log_margin_floor_and_index 6 14
+bounds 25 49 indices 25 target 3 4 minimum_log_margin_floor_and_index 41 25
+bounds 50 119 indices 70 target 87 100 minimum_log_margin_floor_and_index 368 50
+bounds 120 999 indices 880 target 1 1 minimum_log_margin_floor_and_index 2049 120
+cover 7 9 pairs 9669 rows 463 survivors 0
+cover 10 24 pairs 23989 rows 1234 survivors 0
+cover 25 49 pairs 30046 rows 33 survivors 0
+cover 50 119 pairs 35441 rows 0 survivors 0

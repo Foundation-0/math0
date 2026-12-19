@@ -1,0 +1,11 @@
+{
+  "determinant":2, "neighbors":[2,3], "weight_den":100, "weight_sum":300,
+  "cutoff_mass":630, "chi_bits":40, "smooth_bits":50, "kernel_bits":60,
+  "shift_bits":70, "empty_factor":8, "tile_sum":128, "low_bits":160,
+  "coarse_den":8, "linear_bits":240, "mixed_bits":330,
+  "gap_order":8, "kernel_osc_bits":22, "horizontal_bits":12, "vertical_bits":14, "global_L2_bits":19,
+  "moment_degree":2, "term_choices":256, "coefficient":16, "atom_bound":8, "cutoffs":5,
+  "local_symbol_bits":500, "high_bits":550, "sum_den":100, "series_factor":150,
+  "pair_bits":600, "threshold_bits":614, "disk_radius_fourth_num":16, "disk_radius_fourth_den":27,
+  "lattice_radius_den":3
+}

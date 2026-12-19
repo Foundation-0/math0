@@ -1,0 +1,80 @@
+AST of both checkers and driver: 0 floating/complex literals, 0 asserts
+PASS integer inequalities and Taylor majorants, 35/35 controls rejected
+  determinant FAIL unsigned area normalization
+  neighbors[0] FAIL parents
+  neighbors[1] FAIL parents
+  weight_den FAIL geometric sum
+  weight_sum FAIL geometric sum
+  cutoff_mass FAIL normalization
+  chi_bits FAIL cutoff
+  smooth_bits FAIL two dilated derivatives
+  kernel_bits FAIL inverse kernel decay
+  shift_bits FAIL FTC derivative
+  empty_factor FAIL zero set and variation
+  tile_sum FAIL tile sum
+  low_bits FAIL two low cutoffs
+  coarse_den FAIL mixed exponent
+  linear_bits FAIL linear budget
+  mixed_bits FAIL one low cutoff
+  gap_order FAIL amplitude
+  kernel_osc_bits FAIL monotone van der Corput
+  horizontal_bits FAIL squared autocorrelation
+  vertical_bits FAIL D and square root factors
+  global_L2_bits FAIL weighted convolution
+  moment_degree FAIL moments
+  term_choices FAIL product rule
+  coefficient FAIL product rule
+  atom_bound FAIL product rule
+  cutoffs FAIL windows
+  local_symbol_bits FAIL symbol budget
+  high_bits FAIL sector overlap
+  sum_den FAIL two high exponents
+  series_factor FAIL geometric sum
+  pair_bits FAIL sum of bands
+  threshold_bits FAIL global strict margin
+  disk_radius_fourth_num FAIL disk
+  disk_radius_fourth_den FAIL disk
+  lattice_radius_den FAIL lattice
+verify.py -I -B 35/35 nonzero substitutions rejected
+verify.py -I -O -B 35/35 nonzero substitutions rejected
+verify.py -I -B -W error 35/35 nonzero substitutions rejected
+PASS arithmetic oracle | threshold 2^614 | zero mutations rejected 35/35
+  determinant FAIL area normalization
+  neighbors[0] FAIL cover
+  neighbors[1] FAIL cover
+  weight_den FAIL geometric series
+  weight_sum FAIL geometric series
+  cutoff_mass FAIL cutoff integral
+  chi_bits FAIL coefficient majorant
+  smooth_bits FAIL transition dilation
+  kernel_bits FAIL kernel decay
+  shift_bits FAIL shift and derivative
+  empty_factor FAIL zero line
+  tile_sum FAIL sheared tile sum
+  low_bits FAIL low integral
+  coarse_den FAIL mixed decay
+  linear_bits FAIL linear symbol
+  mixed_bits FAIL mixed integral
+  gap_order FAIL oscillatory amplitude
+  kernel_osc_bits FAIL kernel Fourier bound
+  horizontal_bits FAIL horizontal squaring
+  vertical_bits FAIL vertical rescaling
+  global_L2_bits FAIL global L2
+  moment_degree FAIL quadratic moments
+  term_choices FAIL Leibniz choices
+  coefficient FAIL coefficient
+  atom_bound FAIL atom size
+  cutoffs FAIL cutoff count
+  local_symbol_bits FAIL localized multiplier
+  high_bits FAIL localized L1
+  sum_den FAIL high decay
+  series_factor FAIL geometric series
+  pair_bits FAIL summed normalized pair bound
+  threshold_bits FAIL strict threshold
+  disk_radius_fourth_num FAIL equilateral endpoint
+  disk_radius_fourth_den FAIL equilateral endpoint
+  lattice_radius_den FAIL disjoint lattice disks
+pinned/oracle.py -I -B 35/35 nonzero substitutions rejected
+pinned/oracle.py -I -O -B 35/35 nonzero substitutions rejected
+pinned/oracle.py -I -B -W error 35/35 nonzero substitutions rejected
+PASS 3/3 interpreter modes per verifier. 70/70 distinct controls rejected by both.

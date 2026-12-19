@@ -1,0 +1,49 @@
+A PASS prime proofs, seed, CRT rotation, both covers, identities, wheel, Selberg inequalities, bank capacities
+bound 310154128721618568923081281616213919266258719251901005937373023182621806829345914138298640316243487772041024603691224409332239501772248661627033608747817970329465253569342866605536837905736302046719242915637643442971617487185172716451008269128338132855807431788630262164738469467107420448502774282691374291107737456043270775129651797493193236184388883289584775017350626378313024168213846046957720910273482526062117759603249537633665143566697559137047074180869205721964994257786627823836249941763534098623689195918588944879527665189071261650320534634059
+reject wrong root 2 by zero index
+reject wrong root 5 by zero index
+reject wrong root 13 by zero index
+reject wrong root 17 by zero index
+reject wrong root 29 by zero index
+reject wrong root 41 by zero index
+reject wrong root 61 by zero index
+reject wrong root 181 by zero index
+reject wrong root 241 by zero index
+reject wrong root 281 by zero index
+reject wrong root 421 by zero index
+reject wrong root 541 by zero index
+reject wrong root 1009 by zero index
+reject wrong root 1601 by zero index
+reject wrong root 2161 by zero index
+reject wrong root 2521 by zero index
+reject wrong root 3041 by zero index
+reject wrong root 8641 by zero index
+reject wrong root 20641 by zero index
+reject wrong root 31249 by zero index
+reject wrong root 103681 by zero index
+reject wrong root 109441 by zero index
+reject wrong root 141961 by zero index
+reject wrong root 721561 by zero index
+reject wrong root 1461601 by zero index
+reject wrong root 35239681 by zero index
+reject wrong root 764940961 by zero index
+reject wrong root 8288823481 by zero index
+reject wrong root 10783342081 by zero index
+reject wrong root 571385160581761 by zero index
+reject wrong q by q order
+reject wrong T by T order
+reject wrong base by q shape
+reject wrong k by q shape
+reject wrong width by rank lcm
+reject wrong q0 by CRT
+reject wrong J by reconstruction choices
+reject wrong M by cover product
+reject wrong R by rotation
+reject wrong shift by reconstruction choices
+reject wrong bound by claimed number of terms
+reject altered row 0 by minimal rank
+reject altered row 2 by minimal rank
+reject altered row 12 by minimal rank
+reject altered row 29 by cover product
+reject altered row 6 by published residues
+A negatives rejected 56 of 56

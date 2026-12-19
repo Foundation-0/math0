@@ -1,0 +1,11 @@
+# Three-mode parity, PYTHONDONTWRITEBYTECODE=1, verifiers run from outside the folder
+verify_orders.py [python3 -I -B] RC=0 sha256=06dd8dd94ed037c0
+verify_orders.py [python3 -I -O -B] RC=0 sha256=06dd8dd94ed037c0
+verify_orders.py [python3 -I -B -W error] RC=0 sha256=06dd8dd94ed037c0
+verify_lucas.py [python3 -I -B] RC=0 sha256=06dd8dd94ed037c0
+verify_lucas.py [python3 -I -O -B] RC=0 sha256=06dd8dd94ed037c0
+verify_lucas.py [python3 -I -B -W error] RC=0 sha256=06dd8dd94ed037c0
+audit.py [python3 -I -B] RC=0 sha256=94c0da74d3651262
+audit.py [python3 -I -O -B] RC=0 sha256=94c0da74d3651262
+audit.py [python3 -I -B -W error] RC=0 sha256=94c0da74d3651262
+audit output: core_floats=0 bare_asserts=0 pycache=0; normal/optimized/werror PASS; 157 search controls + 220 certificate mutations

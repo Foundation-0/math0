@@ -1,0 +1,167 @@
+name: Erdos 616/644 Exact CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-open-progress/erdos-616-644/**"
+      - ".github/workflows/erdos-616-644-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-open-progress/erdos-616-644/**"
+      - ".github/workflows/erdos-616-644-ci.yml"
+
+permissions:
+  contents: read
+
+env:
+  STUDY_DIR: studies/erdos-open-progress/erdos-616-644
+
+jobs:
+  hygiene-and-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Hygiene (no build artifacts, no forbidden Lean tokens, no floats or bare asserts in the oracles)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          import os
+          import re
+          from pathlib import Path
+
+          study = Path(os.environ["STUDY_DIR"])
+          for p in sorted(study.rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Symlink forbidden: {p}")
+              if ".lake" in p.parts or p.name == "__pycache__" or p.suffix in (".pyc", ".pyo", ".olean", ".ilean"):
+                  raise SystemExit(f"Build/bytecode artifact forbidden: {p}")
+              if p.is_file() and b"\r" in p.read_bytes():
+                  raise SystemExit(f"CRLF forbidden: {p}")
+
+          # README: "zero sorry/admit/axiom/native_decide/unsafe" in the main Lean file.
+          lean = (study / "lean" / "Erdos616And644.lean").read_text(encoding="utf-8")
+          for tok in ("sorry", "admit", "axiom", "native_decide", "unsafe"):
+              if re.search(r"\b" + tok + r"\b", lean):
+                  raise SystemExit(f"Forbidden Lean token {tok!r} in Erdos616And644.lean")
+
+          # README: oracle A uses Fraction only, oracle B is pure int; no floats or bare asserts.
+          for name in ("oracle_a_616_644.py", "oracle_b_616_644.py"):
+              txt = (study / name).read_text(encoding="utf-8")
+              tree = ast.parse(txt, filename=name)
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assert):
+                      raise SystemExit(f"Bare assert in {name}:{node.lineno}")
+                  if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                      raise SystemExit(f"Float literal in {name}:{node.lineno}")
+          b_tree = ast.parse((study / "oracle_b_616_644.py").read_text(encoding="utf-8"))
+          for node in ast.walk(b_tree):
+              if isinstance(node, ast.ImportFrom) and node.module == "fractions":
+                  raise SystemExit("oracle B must not import fractions")
+              if isinstance(node, ast.Import) and any(a.name == "fractions" for a in node.names):
+                  raise SystemExit("oracle B must not import fractions")
+          print("ERDOS_616_644_HYGIENE_PASS=1")
+          PY
+
+      - name: Both oracles under the three interpreter configurations (outputs must be byte-identical)
+        run: |
+          set -euo pipefail
+          cd "$STUDY_DIR"
+          for o in oracle_a_616_644 oracle_b_616_644; do
+            python3 -I -B "$o.py" > "/tmp/$o.1.out"
+            python3 -I -O -B "$o.py" > "/tmp/$o.2.out"
+            python3 -I -B -W error "$o.py" > "/tmp/$o.3.out"
+            cmp "/tmp/$o.1.out" "/tmp/$o.2.out"
+            cmp "/tmp/$o.1.out" "/tmp/$o.3.out"
+          done
+          tail -n 1 /tmp/oracle_a_616_644.1.out | grep -Fx ORACLE_A_ALL_CHECKS_PASSED
+          tail -n 1 /tmp/oracle_b_616_644.1.out | grep -Fx ORACLE_B_ALL_CHECKS_PASSED
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: lake build, leanchecker --fresh, and axiom audit of the 13 main theorems
+        run: |
+          set -euo pipefail
+          cd "$STUDY_DIR/lean"
+          lake build
+          lake env leanchecker --fresh Erdos616And644
+          lake env lean VerifyAxioms.lean | tee /tmp/axioms.txt
+          python3 -I -B - <<'PY'
+          import re
+          from pathlib import Path
+
+          audited = re.findall(r"^#print axioms (\S+)$", Path("VerifyAxioms.lean").read_text(encoding="utf-8"), re.M)
+          lean_src = Path("Erdos616And644.lean").read_text(encoding="utf-8")
+          main = re.findall(r"^theorem (s_intersecting_tau_bound|erdos6(?:16|44)_\w+)", lean_src, re.M)
+          if len(audited) != 13 or sorted(audited) != sorted("Erdos616And644." + m for m in main):
+              raise SystemExit(f"VerifyAxioms.lean must audit exactly the 13 main theorems; got {len(audited)}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = {}
+          for line in Path("/tmp/axioms.txt").read_text(encoding="utf-8").splitlines():
+              m = re.fullmatch(r"'(\S+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+              if not m:
+                  raise SystemExit(f"Unexpected Lean output line: {line!r}")
+              axs = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              if not axs <= allowed:
+                  raise SystemExit(f"{m.group(1)} depends on forbidden axioms {sorted(axs - allowed)}")
+              seen[m.group(1)] = axs
+          if sorted(seen) != sorted(audited):
+              raise SystemExit("axiom output does not cover exactly the audited theorems")
+          print("ERDOS_616_644_AXIOM_AUDIT_PASS=1")
+          PY

@@ -1,0 +1,4 @@
+timeout -k 5 120 lake build
+✔ [3/5] Built Erdos850 (2.2s)
+Build completed successfully (5 jobs).
+RC=0
