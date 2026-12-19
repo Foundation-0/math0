@@ -1,0 +1,15 @@
+{
+  "title": "Complete exact maximum frustration of mixed K5/K6 hyperbooks over a common K4 spine",
+  "tex": "F(K_4\\vee(mK_1\\sqcup nK_2))=\\left\\lfloor\\frac{24+10m+25n}{8}\\right\\rfloor-\\mathbf{1}_{(m,n)\\in\\mathcal{E}}\\quad(\\forall m,n\\ge 0)",
+  "text": "For every $m, n \\ge 0$, the maximum frustration index $F(G_{m,n})$ of $m$ copies of $K_5$ and $n$ copies of $K_6$ glued along a common $K_4$ equals $\\lfloor(24 + 10m + 25n)/8\\rfloor$ on all $m \\ge 5, n \\ge 1$, and across the full quadrant $\\mathbb{N}^2$ drops by exactly $1$ precisely on three infinite congruence families—$(4t, 0)$ via a mod-2 spine parity lock, and $(0, 8t)$ ($t \\ge 1$) and $(1, 8t + 7)$ via a distance-2 neighbourhood $N_2(u)$ inversion identity $\\sum_{x \\in N_2(u)} B_{25}[v][x] = 9 + 3\\delta_{u,v}$ modulo $3$—together with exactly five sporadic boundary points $(0,2), (1,6), (2,5), (3,2), (4,8)$. Every signing satisfies the defect inequality $8\\ell(G_{m,n}, \\sigma) + 3b(\\sigma) \\le 24 + 10m + 25n$, forcing $b(\\sigma) = 0$ whenever $24 + 10m + 25n \\bmod 8 < 3$. Worldwide publication priority remains unconfirmed.",
+  "evidence": "Standalone Pure-Init Lean 4.36.0 formalisation (34 public theorems, including complete_exact_frustration for all m, n >= 0, sharp, rigidity_mod8, upper_n0_even, n2_obstruction, and all five sporadic bounds) compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh) with zero axiom dependencies across all 34 public theorems, and zero sorry, admit, custom axioms, native_decide, or unsafe. Independent exact-integer Python verifier (0 bare asserts, 0 floats) passed byte-identically under -I -B, -I -O -B, and -I -B -W error across 1,024 main witnesses, 197 boundary witnesses, 128 rigidity negative controls, 4,160 infinite mod-3 obstruction checks, and 50,048 sporadic non-attainability checks.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/k4-spine-hyperbook-frustration",
+  "problem": "Determine the exact maximum frustration index F(K_4 v (m K_1 + n K_2)) over all signings of m copies of K_5 and n copies of K_6 glued along a common K_4 spine for all m, n >= 0.",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
