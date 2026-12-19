@@ -945,6 +945,78 @@
         "evidence": "Lean 4 proof and exact checks",
         "url": "https://github.com/Foundation-0/math0/pull/243",
         "problem": "https://github.com/Foundation-0/math0/blob/ab54e4e8cbe3b968f118f94c552f8ebe716b03c5/four_variable_rado_threshold/README.md"
+      },
+      {
+        "title": "Exact frustration of K₅-spine hyperbooks",
+        "tex": "F(K_5\\vee mK_1)=\\left\\lfloor\\frac{80+25m}{16}\\right\\rfloor-\\mathbf{1}_{\\{m\\bmod16\\in\\{0,11\\}\\,\\lor\\,m\\in\\{4,9\\}\\}},\\quad m\\geq0",
+        "text": "The maximum switching frustration is exact for every number of pages. Residues 0 and 11 lose one unit from the averaging bound, as do the two additional exceptions at m = 4 and m = 9. Eighteen seed signings and uniform sixteen-page blocks attain the formula. Total switching defect one forces a balanced spine and m ≥ 25.",
+        "evidence": "Kernel-checked proof of both bounds and independent exact integer checks",
+        "url": "https://github.com/Foundation-0/math0/pull/244",
+        "problem": "https://github.com/Foundation-0/math0/blob/4ca63afd16e49c9db4b820d676eb4de0ac0b5f2c/k5_spine_hyperbook_frustration/README.md"
+      },
+      {
+        "title": "Which leaf controls a tree determinant? Which cycles attain trace equality?",
+        "tex": "v_p(\\det M_{kp}(z,D_T))=W+v_p(V)\\iff p\\nmid a_{*,kp},\\qquad |\\operatorname{tr}(A_1\\cdots A_q)|^q\\le\\prod_i S_q(A_i),\\quad q=2^m",
+        "text": "In a tree of iterated polynomial differences, every leaf contributes to the scale and only the rightmost leaf supplies the surviving polynomial. For a nonzero Vandermonde product, its top coefficient decides whether the determinant attains the valuation bound. The formal derivative classification gives an exact count of root-free Frobenius towers and an executable lift on each residue class. For rectangular matrices, the moment of a product is itself an alternating Gram cycle. Contracting adjacent pairs gives dyadic trace bounds and recursive equality tests, including weighted and zero cases.",
+        "evidence": "Lean 4.36.0 with Init, 224 public theorems and 11 modules checked in both replay modes. Independent exact arithmetic gives 171,389 checks including 78 negative controls.",
+        "url": "https://github.com/Foundation-0/math0/pull/245",
+        "problem": "https://github.com/Foundation-0/math0/blob/6f979af1fcdfc824b451196716bfb8f415ffe376/studies/higher-frobenius-and-schatten-2m/README.md"
+      },
+      {
+        "title": "Differential-ideal mod-2 tree classification, odd-prime impossibility, and higher-order Bessel–Vandermonde rigidity versus Hensel cancellation",
+        "tex": "B \\in (1+x+x^2+x^4(x+1)^4\\mathbb{Z}[x]+2\\mathbb{Z}[x]) \\cup (x+x^2+x^3(x+1)^3\\mathbb{Z}[x]+2\\mathbb{Z}[x]);\\quad v_2(\\Delta_4)-v_2(V_4)\\in\\{1+4v_2(x),1,3\\},\\quad 2^{v_V+v_0+k}\\mid\\Delta_3",
+        "text": "Step-$4$ nested nonlinear binary-tree displacements preserve exact $2$-adic Vandermonde determinant valuations across all finite trees if and only if $B \\in C_1 \\cup C_0$, where $C_1 = 1+x+x^2+x^4(x+1)^4\\mathbb{Z}[x]+2\\mathbb{Z}[x]$ (uniquely selected when adding the odd-displacement orbit law, strictly larger than $\\mathbb{F}_2[x^2]$, while $1+x+x^2+x^3(x+1)^3$ fails at a two-leaf fork) and $C_0 = x+x^2+x^3(x+1)^3\\mathbb{Z}[x]+2\\mathbb{Z}[x]$. At step $2$, exact valuation holds if and only if every leaf count $n_\\ell$ is odd, while for every odd prime $p \\ge 3$ exact $p$-adic tree valuation fails universally on $\\{T_1, T_4\\}$ by an involution parity obstruction on $\\mathbb{F}_p$. For actual Bessel–Vandermonde determinants $\\Delta_d$, a universal parity-count cutoff $2^m \\mid P_j[u_0,\\dots,u_d]$ for $j \\ge 2(d+m)$ drives global rigidity at $d = 4$ ($v_2(\\Delta_4)-v_2(V_4) = 1+4v_2(x), 1, 3$) and for all $d \\ge 1$ when $v_2(x) \\ge s_2(d)$, whereas $d = 3$ splits cleanly into five exact rigid regimes and three walls where order-$4$ rigidity acts as a $2$-adic isometry, lifting via Hensel's lemma and triangular surjectivity to actual Bessel indices with unbounded valuation excess $2^{v_V+v_0+k} \\mid \\Delta_3$ ($v_0 \\in \\{5,3,6\\}$).",
+        "evidence": "Two standalone Pure-Init Lean 4.36.0 modules (180 public theorems: 98 + 82, zero Mathlib, -DwarningAsError=true, replayed with leanchecker -v and --fresh; all 180 theorems audited within [propext, Classical.choice, Quot.sound]) plus an exact-arithmetic Python oracle passing 29,132 positive and negative-control checks byte-identically across three execution modes (0 AST asserts, 0 floats, 0 / operators).",
+        "url": "https://github.com/Foundation-0/math0/pull/246",
+        "problem": "https://github.com/Foundation-0/math0/blob/fccb8f6a3a65f884d51c16a388663934c8e55971/studies/higher-order-padic-divided-difference-walls/README.md"
+      },
+      {
+        "title": "A lower bound for signed autoconvolution more than triples the margin above 4/3",
+        "tex": "C_{1d}\\geq\\frac{10^{12}}{749999999769}",
+        "text": "The first Fourier crossing forces mass into one or two short intervals. Measuring distance there by cumulative mass sharpens the quartic estimate and raises the proposed lower bound from 100000000009/75000000000 to 1000000000000/749999999769. The margin above 4/3 grows by a factor of 3.42. The claim is unrefereed.",
+        "evidence": "Sixteen Lean theorems check finite arithmetic and algebraic reductions. An independent rational verifier passes 1,051 primary comparisons and 208 parameter checks and rejects 16 mutations. The continuous proof uses Tomar’s published validation of all 2,048 parts. Part 000 and its header were authenticated here.",
+        "url": "https://github.com/Foundation-0/math0/pull/247",
+        "problem": "https://github.com/Foundation-0/math0/blob/12e5513ee9a4fd8968d5efa8c1ee04ef934fde63/studies/extremal-optimization-records-wave3/README.md"
+      },
+      {
+        "title": "Symmetric Laurent-jet Hankel obstruction and realization",
+        "tex": "H_{ab}=E(V_a,V_b),\\qquad \\operatorname{Budget}(R,r)\\iff\\operatorname{Fits}(H_R,r)",
+        "text": "The Laurent-jet recurrence forces a Hankel Gram factorisation and an exact abstract span-budget criterion for symmetric rational principal parts. Given a Hankel row basis, a symmetric affine pencil has trivial kernel off the poles and realizes the prescribed response over any distinct pole list. Pole-restricted shifts give the corresponding shifted budget criteria. Finite-basis extraction and numerical Jordan multiplicities remain outside the formalisation.",
+        "evidence": "Init-only Lean 4.36.0 compilation with warnings as errors, ordinary and fresh kernel replay, and axiom audit of 27 theorems within propext, Classical.choice and Quot.sound. Exact rational verification produces identical successful output in three isolated execution modes on 15 families, 60 off-pole evaluations, 31 negative controls and a double-pole rank example.",
+        "url": "https://github.com/Foundation-0/math0/pull/248",
+        "problem": "https://github.com/Foundation-0/math0/blob/8ea0961f721ddd89f9a6850758a7f4050f423099/symmetric_laurent_jet_hankel/README.md"
+      },
+      {
+        "title": "Sharp four-term 5/n Egyptian fraction thresholds with a rigidity gap",
+        "tex": "M_5^{(4)}(N)=M,\\qquad h(h+1)\\le dt\\implies (x,y,z,w)=(X,M,M,M)\\ \\text{when }w\\le M+h",
+        "text": "For t≥0 and 1≤d≤4, put N=d(5t+4)(15t+11), X=d(4t+3)(15t+11) and M=d(4t+3)(15t+12). The smallest cap on four positive denominators representing 5/N is M. Every sorted representation within the rigidity gap h(h+1)≤dt is (X,M,M,M). These families cover all four nonzero residue classes modulo 5, and four equal denominators at d=5 strictly improve the proposed cap. Publication priority remains unconfirmed.",
+        "evidence": "Init-only Lean 4.36.0 compilation with warnings as errors, ordinary and fresh kernel replay, and axiom audit of 16 theorems within propext, Classical.choice and Quot.sound. Exact residual-fraction enumeration produces identical successful output in three isolated execution modes, checking 104 thresholds and gaps, 104 mutations and 26 scale-five controls.",
+        "url": "https://github.com/Foundation-0/math0/pull/249",
+        "problem": "https://github.com/Foundation-0/math0/blob/1da21760a3c6ec3411dbc7a72652e297996eace3/four_term_egyptian_5n/README.md"
+      },
+      {
+        "title": "Exact six-row bipartite Ramsey multiplicity",
+        "tex": "\\min_{\\chi}N_{K_{2,t}}^{\\mathrm{mono}}(\\chi)=30\\binom qt+6r\\binom q{t-1}+\\begin{cases}4\\binom{q-1}{t-2}&n\\equiv5\\pmod{10},\\\\0&\\text{otherwise},\\end{cases}\\quad n=5q+r,\\ 0\\leq r<5,\\ t\\geq2",
+        "text": "For every n, one explicit red–blue colouring of the bipartite graph with six rows and n columns simultaneously minimises all nondecreasing discrete convex costs of the 30 pair-and-colour codegrees. The residue n ≡ 5 (mod 10) forces four units of excess by parity, and a ten-column block with explicit remainders attains the exact multiplicity formula.",
+        "evidence": "Kernel-checked proof of the universal lower bound and attaining constructions, with independent exact integer checks",
+        "url": "https://github.com/Foundation-0/math0/pull/250",
+        "problem": "https://github.com/Foundation-0/math0/blob/08a0bb4854cbe5b7b245fbd12c05b147441f6ed1/six_row_bipartite_ramsey/README.md"
+      },
+      {
+        "title": "An isolated peak in the interval-weighted Davenport spectrum",
+        "tex": "\\bigl(D_q(C_{2q-1}^R),D_q(C_{2q}^R),D_q(C_{2q+1}^R)\\bigr)=(R+1,R+2,R+1),\\quad q=2^{R-1},\\ R\\geq3",
+        "text": "For q = (m−1)m^(R−1) with R,m ≥ 2, the interval-weighted Davenport constant is R+1 for q ≤ n < mq and R+2 at n = mq when m^R < q². Cyclic fibre packing gives the upper bounds and the standard basis augmented by a geometric tower attains the peak. At 2q+1 a kernel relation forces the subsequent drop for every R ≥ 3 when m = 2.",
+        "evidence": "Kernel-checked proof of sharp bounds and witnesses, with independent exact integer checks",
+        "url": "https://github.com/Foundation-0/math0/pull/251",
+        "problem": "https://github.com/Foundation-0/math0/blob/6044895dfda1f077207b684e85a64cb897b81f6f/interval_weighted_davenport_peak/README.md"
+      },
+      {
+        "title": "Power-of-two dichotomy and unique lifting for Bessel divided differences",
+        "tex": "\\left[\\forall n\\ge d,\\ \\forall u_0,\\ldots,u_d\\in\\mathbb Z,\\quad v_2(y_n[2u_0,\\ldots,2u_d])=v_2(\\lfloor(n+d)/(2d)\\rfloor)\\right]\\iff d=2^r\\ (r\\ge1)",
+        "text": "For order d≥2 and degree n≥d, write n+d=2dq+s with 0≤s<2d. The universal valuation of the even-node Bessel divided difference is v₂(q) exactly when d is a power of two, including confluent nodes. Each non-dyadic order has an entire even-valued family at n=2b−d for the next dyadic order b. At dyadic d, the adjacent divided difference has exact slope v₂(q)+1+v₂(x−y), a sharp interior exponent and a unique constructive lifting class for every admissible target at all binary depths, with an explicit sibling witness of exact valuation at each depth.",
+        "evidence": "Init-only Lean 4.36.0 proof of the coefficient and lifting laws in 22 theorem declarations with warnings treated as errors. Both kernel replay modes succeed, including fresh reconstruction. Axiom dependencies are propext, Classical.choice and Quot.sound. Exact fraction verification covers 486 degree/order pairs at eight lifting steps and 26 non-dyadic order controls with byte-identical output in three isolated execution modes.",
+        "url": "https://github.com/Foundation-0/math0/pull/252",
+        "problem": "https://github.com/Foundation-0/math0/blob/a3ad6685e8cea4b48c11150a93dadd3e70f4fa8a/bessel_power_of_two_dichotomy/README.md"
       }
     ],
     "solves": [
