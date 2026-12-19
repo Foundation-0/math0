@@ -68,11 +68,13 @@ jobs:
           from pathlib import Path
 
           root = Path("studies/erdos-open-progress")
-          for tc in sorted(root.glob("*/lean/lean-toolchain")):
+          # Only the two projects this workflow builds; other studies here pin their own toolchains.
+          projects = [root / "erdos-195" / "lean", root / "erdos-600" / "lean"]
+          for tc in (d / "lean-toolchain" for d in projects):
               if tc.read_text(encoding="utf-8").strip() != "leanprover/lean4:v4.36.0":
                   raise SystemExit(f"{tc}: toolchain is not leanprover/lean4:v4.36.0")
           n = 0
-          for src in sorted(root.glob("*/lean/*.lean")):
+          for src in sorted(f for d in projects for f in d.glob("*.lean")):
               txt = src.read_text(encoding="utf-8")
               # drop comments before looking for tokens
               body = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
