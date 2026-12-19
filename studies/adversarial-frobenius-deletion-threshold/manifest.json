@@ -1,0 +1,49 @@
+{
+  "title": "Sharp Frobenius theorem under adversarial generator deletions",
+  "branch": "feat/adversarial-frobenius-deletion-threshold",
+  "study_path": "studies/adversarial-frobenius-deletion-threshold",
+  "lean_version": "4.36.0",
+  "lean_imports": ["Init"],
+  "lean_flags": "-DwarningAsError=true",
+  "theorem_count": 9,
+  "theorems": [
+    "Erasure.pack",
+    "Erasure.pair",
+    "Erasure.small",
+    "Erasure.triple",
+    "Erasure.pad",
+    "Erasure.cover",
+    "Erasure.upper",
+    "Erasure.sharp",
+    "Erasure.threshold"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "axiom_audit": "Every public theorem depends on a subset of [propext, Classical.choice, Quot.sound]; Erasure.pad does not depend on any axioms.",
+  "lean_compile": {
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "leanchecker": {
+    "v_exit_code": 0,
+    "fresh_exit_code": 0
+  },
+  "python_verification": {
+    "engine": "exact integer arithmetic with Dijkstra Apery minima",
+    "float_nodes": 0,
+    "assert_nodes": 0,
+    "parameter_cases": 1240,
+    "deletion_patterns": 519182,
+    "runs": [
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error"
+    ],
+    "stdout_byte_identical": true,
+    "stdout": "1240 cases, 519182 patterns passed"
+  },
+  "files": {
+    "AdversarialFrobenius.lean": "3b49286ca94ea739188851354a2754939013bdf2b4755c5a25ae6dd978a66bd0",
+    "verify_adversarial_frobenius.py": "9f3883f1eed2c41ed5934a1778654ced06c696e59a33276c0955ea678d337ce0",
+    "README.md": "2903c7e89dd9d2d376e60bd40cf756a158c5c1e5ee69a70a477587bb5621e09a"
+  }
+}
