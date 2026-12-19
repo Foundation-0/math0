@@ -39,6 +39,8 @@ The Lean 4.36.0 module formalises the exact threshold `exact4` (`upper` and `low
 
 ## Reproducing
 
+The study root pins `lean-toolchain` to `leanprover/lean4:v4.36.0` (elan selects it automatically); `axioms_audit.txt` is the output of `lean -DwarningAsError=true CheckAxioms.lean` under that toolchain.
+
 ```bash
 lean -DwarningAsError=true -o MixedRadoPrimeObstruction.olean MixedRadoPrimeObstruction.lean
 LEAN_PATH=. leanchecker -v MixedRadoPrimeObstruction
@@ -46,5 +48,6 @@ LEAN_PATH=. leanchecker --fresh MixedRadoPrimeObstruction
 python3 -I -B verify_mixed_rado_prime_obstruction.py
 python3 -I -O -B verify_mixed_rado_prime_obstruction.py
 python3 -I -B -W error verify_mixed_rado_prime_obstruction.py
+LEAN_PATH=. lean -DwarningAsError=true CheckAxioms.lean   # reproduces axioms_audit.txt
 sha256sum -c SHA256SUMS
 ```
