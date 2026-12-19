@@ -1,0 +1,127 @@
+PASS base early a
+PASS base early b
+PASS base small a
+PASS base small b
+PASS base growth a
+PASS base growth b
+PASS base wide a
+PASS base wide b
+PASS optimized early a
+PASS optimized early b
+PASS optimized small a
+PASS optimized small b
+PASS optimized growth a
+PASS optimized growth b
+PASS optimized wide a
+PASS optimized wide b
+PASS warnings early a
+PASS warnings early b
+PASS warnings small a
+PASS warnings small b
+PASS warnings growth a
+PASS warnings growth b
+PASS warnings wide a
+PASS warnings wide b
+77095d0ea7a89638e9bd3f1b45db10c076ab732cc33353b0a364a4f4f2319d0e  early.txt
+ecc7732258e16061b9b22d37a93b8ec8664fbdf1602dee8527b7552aa23ec4a1  small.txt
+ec62527867e0c5d51e5280c1f55473cdaa2aafc9a74f42b8ae4e7e5a35cbff58  growth.txt
+9087d943e0f46fd264d9ab6f4f56823c79d5df0155343170f1e1227e6f0f6bf0  wide.txt
+early_a.py Fraction division lines []
+early_b.py Fraction division lines []
+growth_a.py Fraction division lines [14, 29, 36, 42, 65, 65]
+growth_b.py Fraction division lines []
+small_a.py Fraction division lines []
+small_b.py Fraction division lines []
+wide_a.py Fraction division lines [230, 235, 241, 251, 254, 273]
+wide_b.py Fraction division lines []
+detected early_a 2**d - 2**h -> 2**d - 1
+detected early_a 4**h-1 -> 4**h+1
+detected early_a 2**h+sgn -> 2**h+1
+detected early_a 1139 -> 1140
+detected early_a 2*y*t//3 -> y*t//3
+detected early_a -(1 << (tri(d)-t)) -> -1
+detected early_a 9-d -> 8-d
+detected early_a 2*v, other-v -> v, other-v
+detected early_a if reflect else 1 -> if False else 1
+detected early_a index*(2**t-1) -> index*(2**t+1)
+detected early_b 3 * even + odd -> 2 * even + odd
+detected early_b (dimension - 1) -> dimension
+detected early_b count << free -> count << (free+1)
+detected early_b 32 if power -> 31 if power
+detected small_a 6 if q==7 -> 3 if q==7
+detected small_a if simple and 0<h<r -> if False
+detected small_a [[0,0],[1,1,1] -> [[0,0],[1,1]
+detected small_a (t,2) for t -> (t,3) for t
+detected small_a (1-p))**d -> (1-p))**(d+1)
+detected small_b step=degree.get(q,1) -> step=1
+detected small_b (2,3,1) -> (2,3,0)
+detected small_b 3*i-3 -> 3*i
+detected wide_a max(5,q.bit_length()) -> 9
+detected wide_a if i==v -> if False
+detected wide_a prime**((e-x)*h) -> prime**((e-x)*(h+1))
+detected wide_a (c**3+19)//20 -> (c**3+19)//21
+detected wide_a 2*c) -> 3*c)
+detected wide_a a-5-below -> a-4-below
+detected wide_b p**k*gauss -> p**(k+1)*gauss
+detected wide_b order*=comb(atoms+e,e) -> order*=1
+detected growth_a Q(1, 28) -> Q(1, 29)
+detected growth_b 3507*a -> 3506*a
+detected growth_b 112*units**3 -> 113*units**3
+detected growth_b 28*rest -> 27*rest
+34 / 34 mutations detected
+Early.lean inputs verified against oracle B and early.txt for 11 through 63
+Bridge.lean inputs match small.txt and A
+catalogue odd bands: both engines match odd-bands.json in 3 modes
+A000001.txt: OK
+horn.json: OK
+PASS base catalogue a b
+PASS optimized catalogue a b
+PASS warnings catalogue a b
+a forget square data detected: ValueError
+a floor orbit count detected: changed certificate
+a miss full-dimensional plane detected: changed certificate
+a wrong target action detected: ValueError
+a omit odd automorphism valuation detected: changed certificate
+a lose Frobenius detected: changed certificate
+a misidentify scalar field detected: changed certificate
+a forget top-lift choices detected: changed certificate
+a undercount center detected: changed certificate
+a double-count core budget detected: changed certificate
+a wrong Sylow order detected: changed certificate
+a use previous exact endpoint detected: ValueError
+a drop 15 cofactors detected: changed certificate
+a discard odd alternating rank detected: changed certificate
+a stop one bit early detected: changed certificate
+a reverse missing sentinel detected: ValueError
+b change Gaussian field detected: changed certificate
+b omit ceiling bit detected: changed certificate
+b lose rank-one GL factor detected: ArithmeticError
+b omit elementary orbit detected: changed certificate
+b ignore factorial valuation detected: changed certificate
+b count GL not semilinear normalizer detected: changed certificate
+b ignore fixed summand detected: changed certificate
+b remove moving multiplicity detected: changed certificate
+b one fewer free generator detected: changed certificate
+b substitute 1024 cores detected: ArithmeticError
+b use minimum core cost detected: changed certificate
+b erase exceptional upper label detected: changed certificate
+b wrong endpoint exponent detected: ArithmeticError
+b omit highest ternary exponent detected: changed certificate
+b treat nine as prime detected: changed certificate
+b drop nonsolvable groups detected: changed certificate
+NEGATIVE_CONTROLS 32 CORE_FLOATS=0 BARE_ASSERTS=0
+e18167f2db3a6f72cf2e0822d492ff3877e0e11be6166320a19896b6a82cea72  catalogue/certificate.json
+37cb8f48dfb7b0e17093ef31fc89ed336b99cf167d72d6cd4dd0b7d2ace62a4d  catalogue/odd-bands.json
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+leanchecker --fresh Finite RC=0
+Finite: 3 declarations, axioms [Classical.choice, Quot.sound, propext]
+leanchecker --fresh Early RC=0
+Early: 38 declarations, axioms [Classical.choice, Quot.sound, propext]
+leanchecker --fresh Growth RC=0
+Growth: 28 declarations, axioms [Classical.choice, Quot.sound, propext]
+leanchecker --fresh Wide RC=0
+Wide: 36 declarations, axioms [Classical.choice, Quot.sound, propext]
+leanchecker --fresh Bridge RC=0
+Bridge: 29 declarations, axioms [Classical.choice, Quot.sound, propext]
+PYCACHE=0
+R4_PARITY=3/3
