@@ -1,0 +1,27 @@
+Sub75RationalAbc — sub-7.5 projective rational abc, threshold decoupling, and Belyi-Syzygy fusion in Lean 4
+Copyright 2026 The Foundation-0/math0 contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product builds on the stock, unmodified Lean proof in
+lsernau/abc-lean (https://github.com/lsernau/abc-lean) at commit
+6b1a33c1a32933e35fb9584b09ac00f74f4eea16, which is a rewriting of the public
+Lean proof in the release of Alpöge et al.
+(https://math.mit.edu/~drew/alpoge-anon-claude/). No files of lsernau/abc-lean
+are copied or modified here; all new modules import the upstream library as a
+stock dependency under Apache 2.0 (see the upstream LICENSE and NOTICE for its
+copyright notices).
+
+The standalone module lean/Sub75ExactCertificateInit.lean imports only Lean 4
+Init. The modules lean/DiscreteGumbelProjective.lean, lean/Sub74ProjectiveAbc.lean,
+and lean/BelyiSyzygyAbcFusion.lean build the two-variable homogeneous projective
+auxiliary polynomial, direct Q-projective atlas decoupling FormBounds.threshold,
+and unconditional Belyi-Syzygy Diophantine cutoffs on top of stock upstream
+Atlas.affineAbsLogHeight_lt and Witt-ring infrastructure.
+
+This product depends on, but does not include, Lean 4
+(https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache
+License, Version 2.0, and Mathlib's dependencies. The build tool fetches
+Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json.
