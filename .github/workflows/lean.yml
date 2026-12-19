@@ -3,7 +3,28 @@ name: Lean verification
 on:
   push:
     branches: [main]
+    paths:
+      - "lean/**"
+      - "catalog.json"
+      - "scripts/verify.sh"
+      - "scripts/check_freeze.py"
+      - "scripts/lean_shards.py"
+      - "scripts/test_audit.sh"
+      - "tests/audit/**"
+      - ".github/workflows/lean.yml"
   pull_request:
+    paths:
+      - "lean/**"
+      - "catalog.json"
+      - "scripts/verify.sh"
+      - "scripts/check_freeze.py"
+      - "scripts/lean_shards.py"
+      - "scripts/test_audit.sh"
+      - "tests/audit/**"
+      - ".github/workflows/lean.yml"
+  # Rebuild the integrated theorem library even in weeks with no Lean changes.
+  schedule:
+    - cron: "29 6 * * 2"
   workflow_dispatch:
 
 # A newer push to the same pull request supersedes an older run.
@@ -45,8 +66,10 @@ jobs:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
           ORDER: ${{ github.event_name == 'pull_request' && '--order' || '' }}
         run: |
-          if [ -n "$BASE" ]; then python3 scripts/check_freeze.py --base "$BASE" $ORDER
-          else python3 scripts/check_freeze.py; fi
+          args=()
+          if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
+          if [ -n "$ORDER" ]; then args+=("$ORDER"); fi
+          python3 scripts/check_freeze.py "${args[@]}"
       - name: Install Lean and fetch Mathlib's prebuilt cache
         uses: leanprover/lean-action@v1
         with:
