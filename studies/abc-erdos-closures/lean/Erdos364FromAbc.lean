@@ -48,7 +48,7 @@ theorem erdos_364.variants.finite_of_abc (habc : FCAbc) :
   obtain ⟨M, hM⟩ := exists_nat_ge (64 * K ^ 4)
   refine (Set.finite_Iio (M + 1)).subset ?_
   intro n hn
-  rw [Set.mem_setOf_eq] at hn
+  rw [Set.mem_ofPred_eq] at hn
   obtain ⟨hn0, hn1, hn2⟩ := hn
   rw [Set.mem_Iio]
   have hn1' : 1 ≤ n := by
