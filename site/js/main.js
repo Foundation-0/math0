@@ -153,7 +153,7 @@
   function stats(D) {
     const S = D.stats, Rv = D.review || {};
     const tiles = $("#headliners[data-headliners]") ? [
-      [S.new, "conjectures settled", 0],
+      [S.new, "new results in the Lean catalogue (assessed as routine)", 0],
       [S.results, "Lean-verified results in the catalogue", 0],
     ] : [
       [S.results, "Lean-verified results", Rv.results],
@@ -189,7 +189,7 @@
   function headliners(D) {
     const data = D.records?.headliners || {};
     const shelves = [
-      ["theorems", "Theorems from Math0", "Results developed here. The evidence label says which parts are formalized; literature priority is not implied.", "Research record"],
+      ["theorems", "Theorems from Math0", "Results developed here. Evidence labels distinguish written proofs from Lean-checked results and identify partial formalizations. Manuscripts have not been peer reviewed; literature priority is not implied.", "Source and context"],
       ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked. Math0 formalized the OEIS statements in-house; an independent assessor rated those results routine. The manuscripts have not been peer reviewed.", "Original problem"],
     ];
     $("#records-lede").innerHTML = 'Jump to <a href="#theorems">theorems</a> or <a href="#solves">problems settled</a>. Better bounds and ongoing work live in the catalogue.';
@@ -205,7 +205,6 @@
     if (location.hash === "#theorems" || location.hash === "#solves") {
       requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
     }
-    $("#records-fine").innerHTML = '<a href="catalog.html">Browse the full catalogue ↗</a>';
     renderAllTex($("#hall"));
   }
 
