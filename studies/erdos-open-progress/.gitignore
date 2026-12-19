@@ -2,5 +2,8 @@ replay.*/
 .replay.*/
 .regen.*/
 .audit.*/
+.lake/
+__pycache__/
+*.pyc
 # The root .gitignore ignores *.log; the transcripts under this directory are evidence cited by the READMEs and compared by the replay drivers, so track them.
 !*.log

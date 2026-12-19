@@ -5,7 +5,7 @@
   "use strict";
   const canvas = document.getElementById("bg");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FIX = window.M0BG_FIXED || null; // {scale, time, scene, dim, mouse} for still renders
+  const FIX = window.M0BG_FIXED || null; // {scale, time, scene, dim, mouse, still} for still renders; still: draw once, and again on resize
   const gl = canvas && (canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }) ||
     canvas.getContext("experimental-webgl"));
   if (!gl) { document.documentElement.classList.add("no-webgl"); return; }
@@ -191,6 +191,7 @@ void main(){
     canvas.width = Math.max(2, Math.round(w * s));
     canvas.height = Math.max(2, Math.round(h * s));
     gl.viewport(0, 0, canvas.width, canvas.height);
+    if (FIX && FIX.still) requestAnimationFrame(frame);
   }
   window.addEventListener("resize", resize);
   resize();
@@ -229,6 +230,7 @@ void main(){
       else if (avg < 1 / 58 && state.scale < 0.6) { state.scale *= 1.1; resize(); }
       frames = 0; acc = 0;
     }
+    if (FIX && FIX.still) return;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -1,0 +1,31 @@
+# S/B: x^d = sum c_i x^i, coefficients low first. R: primitive root.
+S2 1 0 1
+S3 2 0 1
+B3 1 1
+S5 2 0 1
+B5 2 2
+R5 2
+S7 3 0 1
+B7 2 2
+R7 3
+S11 2 0 1
+B11 3 1
+R11 2
+S13 2 0 1
+B13 2 4
+R13 2
+S17 3 0 2
+B17 3 4
+R17 3
+S19 2 0 4
+B19 4 4
+R19 2
+S23 5 0 1
+B23 2 5
+R23 5
+S29 2 0 3
+B29 2 2
+R29 2
+S31 3 0 2
+B31 7 1
+R31 3

@@ -1,0 +1,21 @@
+endpoint [python3 -I -B] matches endpoint.txt
+endpoint [python3 -I -O -B] matches endpoint.txt
+endpoint [python3 -I -B -W error] matches endpoint.txt
+cyclic [python3 -I -B] matches cyclic.txt
+cyclic [python3 -I -O -B] matches cyclic.txt
+cyclic [python3 -I -B -W error] matches cyclic.txt
+make_inputs [python3 -I -B] reproduces sets.txt and construction.txt
+make_inputs [python3 -I -O -B] reproduces sets.txt and construction.txt
+make_inputs [python3 -I -B -W error] reproduces sets.txt and construction.txt
+translation [python3 -I -B] matches translation.txt
+translation [python3 -I -O -B] matches translation.txt
+translation [python3 -I -B -W error] matches translation.txt
+audit [3 modes] identical
+SUMMARY reform=1 bound=1 exceptional=1 positive=10/10 negative_controls=30/30 badlines=0 ALL=PASS
+PASS 12 32
+T13 112 13 0 0
+CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0 SORRY=0
+875f611eb07e748370d04c72540b1404857ac6f467b21ea880fe9e85946dc954  logs/endpoint.txt
+456292962afe70624f2625f40f19d1287492e0d621700e31959f347034dc92f7  logs/cyclic.txt
+817db1ace5920c7233cb7938eb67da2b99316474d51b01d21a7cf0aa62296a55  logs/translation.txt
+R4_PARITY=3/3

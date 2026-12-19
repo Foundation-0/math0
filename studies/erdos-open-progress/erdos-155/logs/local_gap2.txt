@@ -1,0 +1,6 @@
+m=5 mixed=1 h=35 infeasible
+m=5 mixed=1 h=36 feasible P=0,1,14,20,31,35 Q=0,3,10,12,28,36
+m=5 mixed=0 h=33 infeasible
+m=5 mixed=0 h=34 feasible P=0,2,14,15,24,32 Q=0,6,11,27,31,34
+m=6 mixed=1 h=51 infeasible
+m=6 mixed=1 h=52 feasible P=0,1,14,20,38,46,49 Q=0,2,9,25,30,42,52

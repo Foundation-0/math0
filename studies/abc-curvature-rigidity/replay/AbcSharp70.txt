@@ -1,0 +1,4 @@
+'Abc.Sharp70.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Sharp70.at70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Sharp70.abc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Sharp70.fermat_last_theorem_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

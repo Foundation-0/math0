@@ -1,0 +1,3 @@
+growth high gain at 64 163/189
+v5 rectangles 4284 10 7183/22649241600
+quadratic rectangles 3369 9 392317/158544691200
