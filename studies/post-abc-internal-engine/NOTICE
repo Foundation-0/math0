@@ -1,0 +1,21 @@
+Post-abc internal engine
+Copyright 2026 The Foundation-0/math0 contributors
+
+Licensed under the Apache License, Version 2.0 (see ../../LICENSE).
+
+RationalAbcStep16.lean and RationalAbcStep32.lean extend the modified Witt
+range and Vojta slope analysis in Foundation-0/math0, commit
+cf04df1db9ca0b7366fb674a7a3a9ae52e796c8c, studies/abc-improved.
+Original attribution and licence:
+https://github.com/Foundation-0/math0/blob/cf04df1db9ca0b7366fb674a7a3a9ae52e796c8c/studies/abc-improved/NOTICE
+
+The rational refinements and InternalEngineBeyondAbc.lean build on
+the Witt and Vojta infrastructure of lsernau/abc-lean (Apache-2.0),
+commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16.
+InternalEngineBeyondAbc.lean adapts portions of
+New/Corollaries/ManyTermAbc/Main.lean, Theorems/AbcManyTerms.lean,
+and New/Vojta/TangentVectors/{Parameters,Main}.lean.
+Copyright and attribution notices for the upstream material:
+https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/NOTICE
+https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/ATTRIBUTION.md
+https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/LICENSE
