@@ -178,7 +178,7 @@ body.article .katex { font-size: 1.08em; }
 .eq::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb, body.article .katex-display::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 3px; }
 
 /* tables */
-.table-wrap { max-width: 100%; overflow-x: auto; margin: 0.6em 0 1.2em; border: 1px solid var(--faint); background: rgba(10, 9, 22, 0.7); }
+.table-wrap { position: relative; max-width: 100%; overflow-x: auto; margin: 0.6em 0 1.2em; border: 1px solid var(--faint); background: rgba(10, 9, 22, 0.7); }
 .table-wrap table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.45; }
 .table-wrap caption { caption-side: top; text-align: left; padding: 9px 12px; font-family: var(--mono); font-size: 12px; color: var(--dim); border-bottom: 1px solid var(--faint); }
 .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid rgba(245, 241, 232, 0.08); }
