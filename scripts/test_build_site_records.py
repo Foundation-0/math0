@@ -11,6 +11,8 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site as B  # noqa: E402
@@ -24,6 +26,7 @@ def tiny(state="open") -> dict:
     pr = {"repo": "Foundation-0/math0", "number": 7, "state": state}
     return {
         "groups": {"g": {"title": "G"}},
+        "headliners": committed()["headliners"],
         "records": [{"id": "a", "group": "g", "badge": "x", "title": "t", "claim": "c", "text": "t",
                      "evidence": "e", "url": "https://example.invalid/a", "prs": [dict(pr)]}],
         "showcase": [{"title": "t", "tex": "x", "text": "t", "evidence": "e",
@@ -35,6 +38,41 @@ def tiny(state="open") -> dict:
 class CommittedFile(unittest.TestCase):
     def test_committed_file_has_no_problems(self):
         self.assertEqual(B.check_records(committed()), [])
+
+    def test_homepage_headliners_are_present(self):
+        for shelf in ("theorems", "solves"):
+            self.assertGreater(len(committed()["headliners"][shelf]), 0)
+
+    def test_headliner_checks_reject_duplicates_and_unsafe_links(self):
+        r = committed()
+        r["headliners"]["theorems"][0]["problem"] = "javascript:alert(1)"
+        r["headliners"]["solves"][0]["url"] = r["headliners"]["theorems"][0]["url"]
+        self.assertIn("headliners.theorems[0]: problem must be https", B.check_records(r))
+        self.assertIn("headliners.solves[0]: repeated proof link", B.check_records(r))
+
+    def test_writeup_must_be_an_existing_site_subpage(self):
+        for link in ("javascript:alert(1)", "../", "does-not-exist/"):
+            with self.subTest(link=link):
+                r = committed()
+                r["headliners"]["theorems"][0]["writeup"] = link
+                self.assertIn("headliners.theorems[0]: writeup must name an existing site subpage",
+                              B.check_records(r))
+
+    def test_missing_records_file_fails_the_build(self):
+        with TemporaryDirectory() as tmp, patch.object(B, "RECORDS", Path(tmp) / "records.json"):
+            with self.assertRaisesRegex(SystemExit, "records.json is required"):
+                B.build_records(online=False)
+
+    def test_missing_headliners_are_rejected(self):
+        r = committed()
+        del r["headliners"]
+        self.assertIn("headliners: expected theorem and solve shelves", B.check_records(r))
+
+    def test_missing_repository_proof_path_is_rejected(self):
+        r = committed()
+        r["headliners"]["theorems"][0]["url"] = B.REPO_URL + "/blob/main/no-such-proof.md"
+        self.assertIn("headliners.theorems[0]: missing repository proof path no-such-proof.md",
+                      B.check_records(r))
 
     def test_every_record_names_at_least_one_pr(self):
         for e in committed()["records"]:
