@@ -42,7 +42,7 @@ with equality exactly when `ζ_{∑(M(d_k)/δ_k)d_k} = ℐ(Z)` (`dirichlet_besse
 
 | Branch | What the skeleton provides | What remains branch-specific |
 |---|---|---|
-| Zeta / RH | `zeta_witt_bridge` connects the curvature law to the Castelnuovo–Severi framework | The actual zero-free region and functional equation inputs |
+| Zeta / RH | `zeta_witt_bridge` says a chart from the Zeta upper bound and a Witt digit-uniform tuple give equal distances for common weights | The actual zero-free region and functional equation inputs |
 | Vojta / abc | `ternary_chart_bridge` links the distance law to the chart estimate; `AbcSharp70` states the slope-two abc bound with additive log error $2^{2^{70}}$, conditional on the pinned upstream development | The specific auxiliary polynomial construction and Gibbs count |
 | Mordell | The height rigidity inequality bounds height variation by Haar distance | The specific height machinery on elliptic curves |
 | Artin | The parseval/mass inequalities constrain information content | The specific L-function and density inputs |

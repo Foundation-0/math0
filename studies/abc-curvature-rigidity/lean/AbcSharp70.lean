@@ -10,7 +10,7 @@ import New.WittVanishing.JetElimination.Main
 import New.Vojta.Abc.Chart
 
 /-!
-# Unconditional rational abc and Fermat at 2^(2^70)
+# Slope-two rational abc and Fermat at 2^(2^70), relative to the pinned upstream development
 
 The first section proves the strict Gibbs count for the sharp parameters by a discrete
 first-moment estimate. The middle sections include the tightened vanishing argument
@@ -2740,7 +2740,7 @@ theorem budget {r n : ℕ} (hr : 1 ≤ r) (small : 64 * (r + 128 + (5632+2730)) 
   grw [le, ← pow_mul, ← pow_mul]
   exact pow_le_pow_right₀ (by norm_num) (by rw [← mul_assoc]; exact bound)
 
-/-- Unconditional slope-two bound over the rationals at height threshold 2^(2^70). -/
+/-- Slope-two bound (additive log error 2^(2^70)) over the rationals, relative to the pinned upstream development. -/
 theorem at70 (x : ℚ) (h₀ : x ≠ 0) (h₁ : x ≠ 1) :
     absLogHeight₁ x ≤ 2 * logRadical x + (2:ℝ) ^ (2^70 : ℕ) := by
   let B := params 1800 (by decide)
