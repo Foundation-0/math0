@@ -1,0 +1,10 @@
+m=[8,1000000000] k>=8 max_possible_k=281 starts=639623204 mk_pairs=11083087448 after_gcd=3401344 t_trials=17094534 surviving_t=15 lcm_tests=0 hits=0
+m=[1000000001,2000000000] k>=8 max_possible_k=291 starts=661259941 mk_pairs=12349177997 after_gcd=3112282 t_trials=17143302 surviving_t=6 lcm_tests=0 hits=0
+m=[2000000001,3000000000] k>=8 max_possible_k=319 starts=668559605 mk_pairs=12834860769 after_gcd=3017648 t_trials=17411289 surviving_t=2 lcm_tests=0 hits=0
+m=[3000000001,4000000000] k>=8 max_possible_k=335 starts=673110562 mk_pairs=13149454007 after_gcd=2961543 t_trials=17915285 surviving_t=0 lcm_tests=0 hits=0
+m=[4000000001,5000000000] k>=8 max_possible_k=353 starts=676440739 mk_pairs=13384839458 after_gcd=2920031 t_trials=18227896 surviving_t=0 lcm_tests=0 hits=0
+m=[5000000001,6000000000] k>=8 max_possible_k=331 starts=679003666 mk_pairs=13567812415 after_gcd=2889236 t_trials=18434087 surviving_t=0 lcm_tests=0 hits=0
+m=[6000000001,7000000000] k>=8 max_possible_k=329 starts=681135104 mk_pairs=13721121828 after_gcd=2860094 t_trials=18502446 surviving_t=4 lcm_tests=0 hits=0
+m=[7000000001,8000000000] k>=8 max_possible_k=325 starts=682946322 mk_pairs=13857523527 after_gcd=2835122 t_trials=18818818 surviving_t=0 lcm_tests=0 hits=0
+m=[8000000001,9000000000] k>=8 max_possible_k=339 starts=684489302 mk_pairs=13976242692 after_gcd=2814000 t_trials=18803113 surviving_t=0 lcm_tests=0 hits=0
+m=[9000000001,10000000000] k>=8 max_possible_k=329 starts=685850532 mk_pairs=14081425602 after_gcd=2800265 t_trials=19088330 surviving_t=4 lcm_tests=0 hits=0

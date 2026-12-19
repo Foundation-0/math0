@@ -1,0 +1,10 @@
+H 1000000 P 43 rows 4744 virtual states 62647
+ternary rate numerator 65536 of 65536 boxes visited 6283
+ternary rate numerator 98304 of 65536 boxes visited 57
+ternary rate numerator 196608 of 65536 boxes visited 1
+PASS lower 1000001522438 / 1000000000000 visits 6341
+H 10000000 P 73 rows 26466 virtual states 137310
+ternary rate numerator 65536 of 65536 boxes visited 8553
+ternary rate numerator 98304 of 65536 boxes visited 57
+ternary rate numerator 196608 of 65536 boxes visited 1
+PASS lower 1010000255350 / 1000000000000 visits 8611
