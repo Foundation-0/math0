@@ -1,0 +1,134 @@
+import Algebra
+import DyadicRigidity
+import KrylovHankel
+import Witnesses
+
+-- Algebra: 47 theorems
+#print axioms SchattenHankel.fsum_congr
+#print axioms SchattenHankel.fsum_zero
+#print axioms SchattenHankel.fsum_eq_zero_of
+#print axioms SchattenHankel.fsum_add
+#print axioms SchattenHankel.fsum_sub
+#print axioms SchattenHankel.fsum_mul_left
+#print axioms SchattenHankel.fsum_mul_right
+#print axioms SchattenHankel.fsum_swap
+#print axioms SchattenHankel.sq_nonneg
+#print axioms SchattenHankel.fsum_nonneg
+#print axioms SchattenHankel.fsum_eq_zero
+#print axioms SchattenHankel.mul_assoc
+#print axioms SchattenHankel.tp_tp
+#print axioms SchattenHankel.tp_mul
+#print axioms SchattenHankel.tr_mul_comm
+#print axioms SchattenHankel.tr_rot
+#print axioms SchattenHankel.tr_tp
+#print axioms SchattenHankel.tr_add
+#print axioms SchattenHankel.tr_sub
+#print axioms SchattenHankel.mul_sub_left
+#print axioms SchattenHankel.mul_sub_right
+#print axioms SchattenHankel.tp_sub
+#print axioms SchattenHankel.ip_comm
+#print axioms SchattenHankel.ip_tr
+#print axioms SchattenHankel.ip_tp
+#print axioms SchattenHankel.ip_self_nonneg
+#print axioms SchattenHankel.ip_self_eq_zero
+#print axioms SchattenHankel.ip_sub_sub
+#print axioms SchattenHankel.sub_eq_zero
+#print axioms SchattenHankel.sub_self
+#print axioms SchattenHankel.mul_zero
+#print axioms SchattenHankel.ip_mul_self
+#print axioms SchattenHankel.pw_succ_right
+#print axioms SchattenHankel.pw_add
+#print axioms SchattenHankel.pw_sq
+#print axioms SchattenHankel.pw_tp
+#print axioms SchattenHankel.sym_pw
+#print axioms SchattenHankel.intertwine
+#print axioms SchattenHankel.tr_pw_cyc
+#print axioms SchattenHankel.gram_sym
+#print axioms SchattenHankel.gram_sq
+#print axioms SchattenHankel.dot_comm
+#print axioms SchattenHankel.dot_self_nonneg
+#print axioms SchattenHankel.dot_self_eq_zero
+#print axioms SchattenHankel.dot_mv
+#print axioms SchattenHankel.vpow_add
+#print axioms SchattenHankel.dot_vpow
+
+-- DyadicRigidity: 22 theorems
+#print axioms SchattenHankel.dy_succ_eq
+#print axioms SchattenHankel.tr_self_eq_ip
+#print axioms SchattenHankel.base_gap
+#print axioms SchattenHankel.pair_gap
+#print axioms SchattenHankel.gram_annihilates
+#print axioms SchattenHankel.gram_quad_nonneg
+#print axioms SchattenHankel.tr_zero
+#print axioms SchattenHankel.gram_root
+#print axioms SchattenHankel.dyadic_root
+#print axioms SchattenHankel.normal_sq
+#print axioms SchattenHankel.sym_normal
+#print axioms SchattenHankel.ladder_zero
+#print axioms SchattenHankel.tr_square_gram
+#print axioms SchattenHankel.tr_pair_gram
+#print axioms SchattenHankel.ladder_succ
+#print axioms SchattenHankel.ladder
+#print axioms SchattenHankel.power_lock
+#print axioms SchattenHankel.power_equality
+#print axioms SchattenHankel.power_gap
+#print axioms SchattenHankel.pair_lock
+#print axioms SchattenHankel.pair_equality
+#print axioms SchattenHankel.equality_monotone
+
+-- KrylovHankel: 28 theorems
+#print axioms SchattenHankel.nsum_congr
+#print axioms SchattenHankel.nsum_zero
+#print axioms SchattenHankel.nsum_eq_zero_of
+#print axioms SchattenHankel.nsum_mul_right
+#print axioms SchattenHankel.nsum_add
+#print axioms SchattenHankel.nsum_mul_left
+#print axioms SchattenHankel.nsum_shift
+#print axioms SchattenHankel.nsum_fsum
+#print axioms SchattenHankel.mv_mul
+#print axioms SchattenHankel.dot_gram
+#print axioms SchattenHankel.mv_zero
+#print axioms SchattenHankel.vpow_gram
+#print axioms SchattenHankel.contract
+#print axioms SchattenHankel.hank_eq
+#print axioms SchattenHankel.quad_eq
+#print axioms SchattenHankel.hankel_psd
+#print axioms SchattenHankel.kernel_law
+#print axioms SchattenHankel.quad_zero_iff
+#print axioms SchattenHankel.kry_shift
+#print axioms SchattenHankel.recursively_generated
+#print axioms SchattenHankel.stieltjes_shift
+#print axioms SchattenHankel.shifted_hankel_psd
+#print axioms SchattenHankel.flat_psd
+#print axioms SchattenHankel.flat_psd_nonneg
+#print axioms SchattenHankel.flat_obstruction
+#print axioms SchattenHankel.negOne_vpow
+#print axioms SchattenHankel.sign_realized
+#print axioms SchattenHankel.sign_not_gram
+
+-- Witnesses: 25 theorems
+#print axioms SchattenHankel.fin2
+#print axioms SchattenHankel.fsum2
+#print axioms SchattenHankel.mul_m2
+#print axioms SchattenHankel.tp_m2
+#print axioms SchattenHankel.tr_m2
+#print axioms SchattenHankel.m2_congr
+#print axioms SchattenHankel.m2_entry01
+#print axioms SchattenHankel.m2_entry00
+#print axioms SchattenHankel.pw_idem
+#print axioms SchattenHankel.J_sq
+#print axioms SchattenHankel.J_pw_zero
+#print axioms SchattenHankel.J_not_normal
+#print axioms SchattenHankel.J_power_sym
+#print axioms SchattenHankel.J_gap
+#print axioms SchattenHankel.R_normal
+#print axioms SchattenHankel.R_sq
+#print axioms SchattenHankel.R_fourth
+#print axioms SchattenHankel.R_power_sym
+#print axioms SchattenHankel.R_depth
+#print axioms SchattenHankel.Ys_sym
+#print axioms SchattenHankel.Ws_sym
+#print axioms SchattenHankel.Ys_ne_Ws
+#print axioms SchattenHankel.Ys_Ws_noncommuting
+#print axioms SchattenHankel.signed_pair_depth
+#print axioms SchattenHankel.quarter_turn_indefinite
