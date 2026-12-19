@@ -1,0 +1,7 @@
+{
+  "title": "Sharp threshold for simultaneous minimum–maximum multiplicity avoidance",
+  "tex": "M(N,k)=(k+1)^{\\lfloor N/2\\rfloor}+(k+1)^{\\lceil N/2\\rceil}-2",
+  "text": "The exact maximum length of a word over an ordered N-letter alphabet with at most k occurrences of each extremum in every nonempty contiguous factor follows from a balanced alphabet split. Recursively inserting extremal pairs attains the upper bound for both parities of N.",
+  "evidence": "Init-only Lean 4.36.0 compilation with warnings as errors, ordinary and fresh kernel replay, and axiom audit of 11 theorems. Exact-arithmetic Python oracle passed three execution modes. Checks cover 26 exhaustive parameter pairs, 125 additional construction checks, 49 one-symbol extension rejections and 12 single-extremum violation controls per execution. Publication priority remains unconfirmed.",
+  "problem": "Determine the extremal length under simultaneous lower-rank and upper-rank multiplicity constraints for arbitrary positive alphabet size and multiplicity cap."
+}
