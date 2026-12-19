@@ -551,6 +551,32 @@
       "since": "Thomas Prellberg, starting from this bound, raised it to 1.568118214279455 on 18 December 2026."
     }
   ],
+  "headliners": [
+    {
+      "title": "Shannon’s polygon conjecture proved",
+      "tex": "n\\in\\{3,4,6\\}\\;\\text{for triple intersections}",
+      "text": "In Shannon’s construction for drawing nested regular polygons, three drawn sides can meet at one point only for triangles, squares and hexagons. For the other polygons, the proof also gives the exact number of regions.",
+      "evidence": "Conjecture proved · Lean 4",
+      "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a357216/README.md",
+      "problem": "https://oeis.org/A357216"
+    },
+    {
+      "title": "Hilliard’s squarefree conjecture refuted",
+      "tex": "31^2\\mid 3^{3^{18}}+2",
+      "text": "Hilliard asked whether this family of numbers is always squarefree. The term at index 18 is divisible by 31 squared, so the conjecture is false.",
+      "evidence": "Conjecture refuted · Lean 4",
+      "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a083020/README.md",
+      "problem": "https://oeis.org/A083020"
+    },
+    {
+      "title": "Erdős #1100: the eight-prime case settled",
+      "tex": "G(8)=62",
+      "text": "An integer with eight distinct prime factors and no repeated factors can have at most 62 coprime pairs of consecutive divisors, and an example attains 62. The general growth question remains open.",
+      "evidence": "Exact finite optimum · exhaustive certificate",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/erdos_1100_1095",
+      "problem": "https://www.erdosproblems.com/1100"
+    }
+  ],
   "showcase": [
     {
       "title": "Two of Hanna's triangles come from one flow",

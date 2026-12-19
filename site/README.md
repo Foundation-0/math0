@@ -1,7 +1,8 @@
 # math0 website
 
-A static GitHub Pages site that shows off what is in this repository. The mathematics is read and
-re-checked on GitHub; this page is for fun.
+A static GitHub Pages site for Math0. The homepage leads with a short selection of settled
+questions; the full interactive catalogue lives at `catalog.html`. The mathematics can be read
+and re-checked on GitHub.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
 - `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
@@ -34,7 +35,11 @@ re-checked on GitHub; this page is for fun.
   Guide view gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
   `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
-- `records.json` is the **Hall of Records** (§0), and the one hand-written data file. It lists the
+- `records.json` is the hand-written data file. Its `headliners` list holds one to four settled
+  questions for the homepage. Use a proof, a counterexample, or a fully settled finite case
+  (name that case and say what remains open), not a tighter bound, an open PR or a conjectural
+  claim. Each card links the original question and its proof or certificate. The same file
+  supplies the catalogue’s **Hall of Records** (§0). It lists the
   records (previous best, new result, how it is checked, where the proof is, and a "since improved"
   note when a later result beats it), the results the tracking issue picks to show first, and the
   smaller Erdős results. Prose fields are plain text with `$...$` for inline TeX. The builder checks

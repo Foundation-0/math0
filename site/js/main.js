@@ -152,7 +152,10 @@
   // ---------------------------------------------------------------- stats
   function stats(D) {
     const S = D.stats, Rv = D.review || {};
-    const tiles = [
+    const tiles = $("#records[data-headliners]") ? [
+      [S.new, "conjectures settled", 0],
+      [S.results, "Lean-verified results in the catalogue", 0],
+    ] : [
       [S.results, "Lean-verified results", Rv.results],
       [S.new, "conjectures settled (new results)", 0],
       [S.theorems, "Lean theorems & lemmas", 0],
@@ -181,6 +184,19 @@
       });
       io.observe(el);
     });
+  }
+
+  function headliners(D) {
+    const list = D.records?.headliners || [];
+    $("#records-lede").textContent = "A proof, a counterexample and an exact finite answer. Better bounds and ongoing work live in the catalogue.";
+    $("#hall").innerHTML = list.length ? `<div class="exhibits">${list.map((r, i) => `<article class="exhibit">
+      <div class="no">Nº ${i + 1}</div><h4>${esc(r.title)}</h4>
+      <div class="f tex" data-tex="${esc(r.tex)}"></div><p>${esc(r.text)}</p>
+      <div class="rec-foot"><span class="ev">${esc(r.evidence)}</span>
+      <a class="lk" href="${esc(r.problem)}">Original problem ↗</a>
+      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a></div></article>`).join("")}</div>` : "";
+    $("#records-fine").innerHTML = '<a href="catalog.html">Browse the full catalogue ↗</a>';
+    renderAllTex($("#hall"));
   }
 
   // ---------------------------------------------------------------- hall of records (site/records.json)
@@ -581,13 +597,20 @@
     const repo = D.repo || "https://github.com/Foundation-0/math0";
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
     stats(D);
-    try { hall(D); } catch (e) { console.error("hall of records:", e); }
-    results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
+    if ($("#records[data-headliners]")) headliners(D);
+    else {
+      try { hall(D); } catch (e) { console.error("hall of records:", e); }
+      results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
+    }
     const sha = (D.commit || "").slice(0, 7);
     $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs · <a href="repo/">repo</a>`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    if ($("#records[data-headliners]") && /^(#(?:hall|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
+      location.replace("catalog.html" + location.hash);
+      return;
+    }
     renderAllTex();
     floatingFormulae();
     heroPolytope();

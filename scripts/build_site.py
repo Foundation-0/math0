@@ -1332,6 +1332,26 @@ def check_records(rec: dict) -> list[str]:
                       and isinstance(p.get("number"), int) and p.get("state") in PR_STATES)
                 if not ok:
                     errs.append(f"{where}: bad PR reference {p!r}")
+    if "headliners" in rec:
+        picks = rec["headliners"]
+        if not isinstance(picks, list) or not 1 <= len(picks) <= 4:
+            errs.append("headliners: expected one to four results")
+        else:
+            seen_proofs: set[str] = set()
+            for i, pick in enumerate(picks):
+                where = f"headliners[{i}]"
+                fields = ("title", "tex", "text", "evidence", "url", "problem")
+                if not isinstance(pick, dict) or any(
+                    not isinstance(pick.get(k), str) or not pick[k].strip() for k in fields
+                ):
+                    errs.append(f"{where}: needs a title, formula, summary, evidence, and two links")
+                    continue
+                for k in ("url", "problem"):
+                    if not pick[k].startswith("https://"):
+                        errs.append(f"{where}: {k} must be https")
+                if pick["url"] in seen_proofs:
+                    errs.append(f"{where}: repeated proof link")
+                seen_proofs.add(pick["url"])
     return errs
 
 
