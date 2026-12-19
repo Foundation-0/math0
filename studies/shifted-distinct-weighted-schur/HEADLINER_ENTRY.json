@@ -1,0 +1,15 @@
+{
+  "title": "Exact shifted distinct weighted Schur thresholds for all k >= 1 and s >= 1",
+  "tex": "D_k(s)=\\begin{cases}9&(k,s)=(1,1),\\\\(k^2+3k+1)s+k+2&\\text{otherwise}\\end{cases}",
+  "text": "Every two-colouring of $[s, N]$ forces pairwise distinct monochromatic solutions to $x + ky = z$ precisely at $N = (k^2 + 3k + 1)s + k + 2$ for every $k \\ge 1$ and $s \\ge 1$ except $(k, s) = (1, 1)$, where $D_1(1) = 9$ exceeds $5s + 3 = 8$ via $\\{1,2,4,8\\} \\sqcup \\{3,5,6,7\\}$. For $k \\ge 2$, the upper bound first forces $[s, 2s]$ monochromatic and then pulls $q = (k+1)s + 2 - k$ into the same colour class to trigger an endpoint contradiction; for $k = 1$ and $s \\ge 4$, a single 12-vertex symbolic forcing core closes $D_1(s) = 5s + 3$, while at $s = 1$ and $k \\ge 3$ the avoiding colouring at $D_k(1) - 1$ is non-unique because $2k + 2 = 2 + k \\cdot 2$ is protected purely by distinctness. Worldwide publication priority remains unconfirmed.",
+  "evidence": "Standalone Pure-Init Lean 4.36.0 formalisation (17 public theorems, including complete_threshold for all k >= 1, s >= 1 and nonunique_s1_ge3) compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh); axioms strictly within [propext, Classical.choice, Quot.sound], with zero sorry, admit, custom axioms, native_decide, or unsafe. Independent exact-integer Python verifier (0 bare asserts, 0 floats) passed byte-identically under -I -B, -I -O -B, and -I -B -W error across 70 k >= 2 cases (140 negative controls), 20 k = 1 cases (41 negative controls), 13 non-uniqueness witnesses with a k = 2 negative control, and 12 exhaustive uniqueness enumerations.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/shifted-distinct-weighted-schur",
+  "problem": "Determine the exact two-colour distinct-variable weighted Schur threshold D_k(s) for x + k*y = z on arbitrary positive integer intervals [s, N] for all k >= 1 and s >= 1.",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
