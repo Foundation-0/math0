@@ -640,6 +640,22 @@
         "evidence": "Written proof and exact sign checks",
         "url": "https://github.com/Foundation-0/math0/blob/main/studies/triangle_caustic_classification/README.md",
         "problem": "https://arxiv.org/abs/2612.22234"
+      },
+      {
+        "title": "An exact reflection law above half width",
+        "tex": "V_G(\\nu;d)=(d-\\frac12)+B_G(\\nu;1-d)",
+        "text": "In the finite abelian group model for Erdős #361, Math0 reduces cutoffs above one-half to complementary cutoffs using Theorem 1.6 of Zhuang, Li, Cai and Yang. Their paper gives the asymptotic answer to the original problem.",
+        "evidence": "Written reduction; Lean checks only an abstract pairing lemma",
+        "url": "https://github.com/Foundation-0/math0/blob/main/studies/erdos-open-progress/erdos-361/README.md",
+        "problem": "https://arxiv.org/abs/2612.28414"
+      },
+      {
+        "title": "Big-descent polynomials have non-real roots from size 11 onward",
+        "tex": "B_n(t;123,132)\\text{ has a non-real root for }n\\ge11",
+        "text": "For permutations avoiding 123 and 132, the original paper already identified this exceptional class. Math0 proves non-real-rootedness for every size from 11 onward; this does not settle ordinary log-concavity.",
+        "evidence": "Written proof with exact checks",
+        "url": "https://github.com/Foundation-0/math0/blob/main/docs/FUTURE_BACK_UNLOCKS.md",
+        "problem": "https://arxiv.org/abs/2408.15111"
       }
     ],
     "solves": [
@@ -714,14 +730,6 @@
         "evidence": "Recurrence proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a394981/README.md",
         "problem": "https://oeis.org/A394981"
-      },
-      {
-        "title": "Erdős #361: an exact reduction above half width",
-        "tex": "V_G(\\nu;d)=(d-\\frac12)+B_G(\\nu;1-d)",
-        "text": "For the stated finite abelian group model, the regime above half width reduces exactly to the complementary budget problem. The general half-width formula is not proved.",
-        "evidence": "Written reduction; Lean checks the involution argument",
-        "url": "https://github.com/Foundation-0/math0/blob/main/studies/erdos-open-progress/erdos-361/README.md",
-        "problem": "https://www.erdosproblems.com/361"
       }
     ]
   },
