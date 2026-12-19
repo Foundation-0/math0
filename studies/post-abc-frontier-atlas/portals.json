@@ -1,0 +1,313 @@
+{
+  "schema": "aletheia.frontier_portal.v1",
+  "generated_by": "post-abc-frontier-atlas study (AI-assisted)",
+  "updated_date": "2026-12-19",
+  "domain": "number-theory",
+  "sources": [
+    "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "google-deepmind/formal-conjectures@836bc68",
+    "openai/math@d8a83e9"
+  ],
+  "portals": [
+    {
+      "id": "PAF-01",
+      "title": "Two-variable Diophantine equations over Z are decidable",
+      "status": "probing",
+      "priority": "critical",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Siegel.lean#siegel_effective",
+        "studies/post-abc-frontier-atlas/CURVES_SHORT_CERTIFICATES.md"
+      ],
+      "prototype_friction": [
+        "The release states effective Siegel for plane curves but no decidability or complexity corollary; the genus-0 branch is classical and not formalised."
+      ],
+      "steelmanned_hypothesis": "There is an algorithm deciding whether F(x,y)=0 has an integer solution; when there are finitely many solutions their bit-length is polynomial in the degree and coefficient height.",
+      "exact_operator_or_object": "height bound h(P) <= (225 d^3)^(2*10^8) (H + ...) + (225 d^3 (1+log deg K))^(10^15) for S-integral points",
+      "oracle_class": "exact",
+      "falsification_criterion": "An absolutely irreducible F with 2g+n>2 and an integer point above (225 d^3)^(2*10^8) H + (225 d^3)^(10^15) on the log scale, or a misreading of the Lean hypotheses."
+    },
+    {
+      "id": "PAF-02",
+      "title": "Integer points on curves: membership in NP",
+      "status": "open",
+      "priority": "high",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "studies/post-abc-frontier-atlas/CURVES_SHORT_CERTIFICATES.md",
+        "Manders-Adleman 1978, J. Comput. System Sci. 16",
+        "Lagarias 1979, succinct certificates for binary quadratic Diophantine equations"
+      ],
+      "prototype_friction": [
+        "Polynomial certificates are missing for genus-0 curves with two real-quadratic conjugate points at infinity (Pell type)."
+      ],
+      "steelmanned_hypothesis": "CURVE-N (two-variable Diophantine equations over the naturals, dense encoding) is NP-complete.",
+      "exact_operator_or_object": "compact representations of units in real quadratic orders",
+      "oracle_class": "exact",
+      "falsification_criterion": "A family of Pell-type genus-0 curves whose least integer point has no certificate of polynomial size verifiable in polynomial time."
+    },
+    {
+      "id": "PAF-03",
+      "title": "Explicit threshold for Waring's ideal value g(k)",
+      "status": "verified",
+      "priority": "high",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/PerfectPowers.lean#mahler_waring",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Abc.lean#abc_explicit",
+        "studies/post-abc-frontier-atlas/lean/MahlerWaring.lean"
+      ],
+      "prototype_friction": [
+        "Upstream mahler_waring is qualitative (eventually in k); Mahler 1957 is ineffective."
+      ],
+      "steelmanned_hypothesis": "3^k mod 2^k + floor(3^k/2^k) <= 2^k for every k >= 2^(2^113+6), given abc in the upstream explicit shape at n=2.",
+      "exact_operator_or_object": "256^k <= 41472 K^3 243^k on failure",
+      "oracle_class": "exact",
+      "falsification_criterion": "The Lean file fails to compile under the pinned toolchain, or the hypothesis shape does not match Theorems.abc_explicit."
+    },
+    {
+      "id": "PAF-04",
+      "title": "Waring endgame by Pade approximants with Witt-coordinate vanishing",
+      "status": "open",
+      "priority": "high",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "studies/stepanov/README.md",
+        "Zudilin 2007, A new lower bound for ||(3/2)^k||",
+        "Kubina-Wunderlich 1990, Math. Comp. 55",
+        "studies/post-abc-frontier-atlas/PRIZE_LADDER.md"
+      ],
+      "prototype_friction": [
+        "Known effective exponent is 0.5803; Waring needs 0.75 for k > 471600000; the general abc constant is 2^(2^113) bits against a budget of 11819467 bits."
+      ],
+      "steelmanned_hypothesis": "Adding p-adic (Witt coordinate) vanishing conditions at 2 and 3 to the hypergeometric Pade construction raises the effective exponent in ||(3/2)^k|| > theta^k above 0.5803.",
+      "exact_operator_or_object": "auxiliary polynomial with prescribed archimedean and Witt-coordinate vanishing",
+      "oracle_class": "exact",
+      "falsification_criterion": "The reproduced exponent does not move under the added conditions at any parameter size the engine reaches."
+    },
+    {
+      "id": "PAF-05",
+      "title": "Artin's primitive root conjecture by composing two formal proofs",
+      "status": "open",
+      "priority": "high",
+      "trigger_type": "peer_seam",
+      "raw_anchors": [
+        "google-deepmind/formal-conjectures@836bc68:FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+        "google-deepmind/formal-conjectures@836bc68:FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Riemann.lean#extendedRiemannHypothesis"
+      ],
+      "prototype_friction": [
+        "Formal Conjectures marks the unconditional statements open while the conditional ones have a registered formal proof; the two developments are on different Lean versions."
+      ],
+      "steelmanned_hypothesis": "artin_primitive_roots.parts.i and .parts.ii follow by discharging HooleyHypothesis with Theorems.extendedRiemannHypothesis.",
+      "exact_operator_or_object": "ExtendedRiemannHypothesis K := forall Z, IsDedekindZeta K Z -> zeros in the strip have real part 1/2",
+      "oracle_class": "exact+reference_replay",
+      "falsification_criterion": "A definitional mismatch between ExtendedRiemannHypothesis and the upstream statement when built on a common Mathlib, or the registry proof failing to replay."
+    },
+    {
+      "id": "PAF-06",
+      "title": "Harvest of theorems conditional on number-field GRH",
+      "status": "probing",
+      "priority": "high",
+      "trigger_type": "raw_source",
+      "raw_anchors": [
+        "Freitas-Naskrecki-Stoll, Compositio 2020, arXiv:1703.05058",
+        "Klagsbrun-Sherman-Weigandt, Math. Comp. 2019, arXiv:1606.07178",
+        "studies/post-abc-frontier-atlas/ATLAS.md#tier-1"
+      ],
+      "prototype_friction": [
+        "Each paper states 'assume GRH' without always saying for which L-functions; modular and elliptic L-functions are not covered."
+      ],
+      "steelmanned_hypothesis": "x^2+y^3=z^11 is solved unconditionally; all Bach-bound class group computations are unconditional; the Elkies curve has rank exactly 28.",
+      "exact_operator_or_object": "hypothesis-flavour matrix",
+      "oracle_class": "anchor",
+      "falsification_criterion": "A section-level read showing a use of GRH for a non-Artin L-function in the result being harvested."
+    },
+    {
+      "id": "PAF-07",
+      "title": "Polynomial-shape audit of the release's explicit bounds",
+      "status": "open",
+      "priority": "critical",
+      "trigger_type": "anomaly",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Siegel.lean",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Mordell.lean",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Skolem.lean#skolem_explicit",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Roth.lean#roth_effective"
+      ],
+      "prototype_friction": [
+        "The bounds are polynomial in degree and height with fixed exponents; nobody has tested them against extremal data, and the definitions are hand-written."
+      ],
+      "steelmanned_hypothesis": "Every known integral point on a curve with 2g+n>2 satisfies the bound; the bound is a correct consequence of textbook definitions.",
+      "exact_operator_or_object": "(225 d^3)^(2*10^8) H + (225 d^3)^(10^15)",
+      "oracle_class": "sampled+anchor",
+      "falsification_criterion": "One tabulated curve with an integral or rational point above the stated bound."
+    },
+    {
+      "id": "PAF-08",
+      "title": "Per-curve certificates extracted from the Mordell proof (Witt-Chabauty)",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "peer_seam",
+      "raw_anchors": [
+        "studies/rational-abc-commentary/COMMENTARY.md",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/New/WittVanishing/Main.lean",
+        "studies/stepanov/README.md"
+      ],
+      "prototype_friction": [
+        "The general proof exists by a diagonal argument and yields Ackermann-size constants; no instance-level object has been exhibited."
+      ],
+      "steelmanned_hypothesis": "For a specific curve the jet-vanishing object can be found by direct search and gives a height bound small enough to enumerate.",
+      "exact_operator_or_object": "certificate tuple {h, delta, q1, q2, kappa, nodes}",
+      "oracle_class": "exact",
+      "falsification_criterion": "On a curve where Chabauty-Coleman already works the extracted certificate is no smaller than the generic bound."
+    },
+    {
+      "id": "PAF-09",
+      "title": "GRH for Hecke Groessencharacters as the first step beyond Artin",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Artin.lean",
+        "studies/stream-alpoge-deligne-audit098r"
+      ],
+      "prototype_friction": [
+        "The release covers finite-image Galois representations only; CM and modular L-functions are untouched."
+      ],
+      "steelmanned_hypothesis": "The step that passes from finite to infinite monodromy in the short proof of Deligne's bound has an analogue for the height on filtrations.",
+      "exact_operator_or_object": "Castelnuovo-Severi type inequality with coefficients",
+      "oracle_class": "exact",
+      "falsification_criterion": "The infinite-monodromy step uses a geometric Frobenius on cohomology with no counterpart in the arithmetic proof."
+    },
+    {
+      "id": "PAF-10",
+      "title": "Erdos-Szemeredi over the reals as degree-uniformity",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/SumProduct.lean#erdos_szemeredi_explicit",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/AbcNumberField.lean#abc_numberField_all_degrees"
+      ],
+      "prototype_friction": [
+        "The number-field constant depends on the degree; the file disclaims real and complex sets."
+      ],
+      "steelmanned_hypothesis": "The degree dependence in erdos_szemeredi_explicit can be removed, which is equivalent to the conjecture over C.",
+      "exact_operator_or_object": "specialisation of a finite configuration to algebraic numbers preserving sum and product coincidences",
+      "oracle_class": "exact",
+      "falsification_criterion": "The degree enters through an intermediate estimate that fails uniformly for an explicit family of fields."
+    },
+    {
+      "id": "PAF-11",
+      "title": "Collapse of the double exponential in abc",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/New/Vojta/Abc/SlopeOne.lean",
+        "studies/abc-erdos-closures/README.md",
+        "studies/post-abc-frontier-atlas/PRIZE_LADDER.md"
+      ],
+      "prototype_friction": [
+        "r = 512(l+3) for Witt length 2^l+1 forces log K to be doubly exponential in 1/epsilon."
+      ],
+      "steelmanned_hypothesis": "The maximal admissible r grows faster than linearly in l, so the logarithm is an artefact.",
+      "exact_operator_or_object": "maximal slope parameter r as a function of Witt length",
+      "oracle_class": "exact",
+      "falsification_criterion": "A rank computation over F_p for l <= 6 that matches the logarithmic law."
+    },
+    {
+      "id": "PAF-12",
+      "title": "Higher correlations of primes from k-fold positivity",
+      "status": "open",
+      "priority": "low",
+      "trigger_type": "coincidence",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:README.md",
+        "Sawin-Shusterman, Annals 2022 (twin primes and Chowla over F_q[T])"
+      ],
+      "prototype_friction": [
+        "The proof of RH uses a two-factor positivity; function-field correlation theorems use more factors."
+      ],
+      "steelmanned_hypothesis": "A k-fold version of the height on filtrations is sign-definite and bounds k-point correlations of the von Mangoldt function.",
+      "exact_operator_or_object": "intersection-type pairing on k copies",
+      "oracle_class": "exact",
+      "falsification_criterion": "The k=3 expression is not sign-definite in the function-field model."
+    },
+    {
+      "id": "PAF-13",
+      "title": "Undecidability of diagonal quadratic systems over Z",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "raw_source",
+      "raw_anchors": [
+        "google-deepmind/formal-conjectures@836bc68:FormalConjectures (Buchi.buchi_problem)",
+        "Pasten-Pheidas-Vidaux 2010, A survey on Buchi's problem"
+      ],
+      "prototype_friction": [
+        "Buchi's problem is bridged formally; its classical logical consequence is not recorded."
+      ],
+      "steelmanned_hypothesis": "No algorithm decides solvability of systems of diagonal quadratic equations over Z.",
+      "exact_operator_or_object": "second differences of squares equal to 2",
+      "oracle_class": "exact",
+      "falsification_criterion": "The formal Buchi statement differs from the one the implication needs (length of the sequence, sign conventions)."
+    },
+    {
+      "id": "PAF-14",
+      "title": "Effective S-unit equations in three or more unknowns",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "sharpness_wall",
+      "raw_anchors": [
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/Subspace.lean#schmidt_subspace_effective",
+        "lsernau/abc-lean@6b1a33c1a32933e35fb9584b09ac00f74f4eea16:src/Theorems/AbcNumberField.lean#unit_equation_finite"
+      ],
+      "prototype_friction": [
+        "Only the number of solutions was effectively bounded before; heights were not."
+      ],
+      "steelmanned_hypothesis": "Non-degenerate solutions of x1+...+xn=1 in S-units have height bounded by an explicit function of n, S and the field.",
+      "exact_operator_or_object": "linear forms with S-unit arguments",
+      "oracle_class": "exact",
+      "falsification_criterion": "The effective subspace statement bounds only the number or the height of the subspaces, not of the points."
+    },
+    {
+      "id": "PAF-15",
+      "title": "Rerun our own studies with effective inputs",
+      "status": "open",
+      "priority": "high",
+      "trigger_type": "peer_seam",
+      "raw_anchors": [
+        "studies/erdos-open-progress/erdos-1142/README.md",
+        "studies/erdos-open-progress/erdos_699/approximation/README.md",
+        "studies/erdos-open-progress-2/erdos_243/RISES.md",
+        "studies/erdos-open-progress/erdos-647/README.md"
+      ],
+      "prototype_friction": [
+        "These studies state results as conditional on ERH or as ineffective because of Ridout or Siegel."
+      ],
+      "steelmanned_hypothesis": "Each becomes unconditional or explicit relative to the upstream theorems, and #699 becomes a finite problem for indices 3,4,5,6,8.",
+      "exact_operator_or_object": "Ridout with S = {2,3,...}; L(1,chi) lower bound",
+      "oracle_class": "exact",
+      "falsification_criterion": "The argument uses the ineffective input in a way that the effective statement's shape does not support."
+    },
+    {
+      "id": "PAF-16",
+      "title": "Cross-proof statement equivalence between the two routes",
+      "status": "open",
+      "priority": "medium",
+      "trigger_type": "peer_seam",
+      "raw_anchors": [
+        "studies/alpoge-oai-tower-fidelity-bridge/LEDGER.md",
+        "openai/math@d8a83e9 families 382-385"
+      ],
+      "prototype_friction": [
+        "Two independent routes state overlapping theorems with different hand-written definitions."
+      ],
+      "steelmanned_hypothesis": "The Riemann, Vojta and Zilber-Pink statements of the two routes are equivalent, or differ in a nameable way.",
+      "exact_operator_or_object": "statement-level bridge theorems",
+      "oracle_class": "exact",
+      "falsification_criterion": "A statement pair that neither implies the other."
+    }
+  ]
+}
