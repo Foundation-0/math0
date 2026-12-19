@@ -1,0 +1,49 @@
+'NineWells.geometry' does not depend on any axioms
+'NineWells.nine_certificates' does not depend on any axioms
+'NineWells.reject_shift' does not depend on any axioms
+'NineWells.reject_site' does not depend on any axioms
+'NineWells.reject_duplicate' does not depend on any axioms
+'NineWells.variation' does not depend on any axioms
+'NineWells.positive_margin' does not depend on any axioms
+'NineWells.clearance' does not depend on any axioms
+'NineWells.scale_checks' does not depend on any axioms
+'PlanarIsotropyAndSplitting.physical_distance_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_force_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_hessian_isotropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_P_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_T_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_T_minus_P_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_cubic_fourier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_Rpoly_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.planar_cubic_splitting_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.c3_orbit_isotropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarIsotropyAndSplitting.mobius_disc_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctahedralWells.distances' does not depend on any axioms
+'OctahedralWells.equilibrium' does not depend on any axioms
+'OctahedralWells.exact_spectrum' does not depend on any axioms
+'OctahedralWells.positive_definite' does not depend on any axioms
+'OctahedralWells.determinant_positive' does not depend on any axioms
+'OctahedralWells.eight_sign_choices' does not depend on any axioms
+'OctahedralWells.wrong_central_mass_rejected' does not depend on any axioms
+'CrossPolytopeUniversal.choose_self' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.choose_gt_zero' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.choose_one' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.sumUpTo_add' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.sumUpTo_mul_left' depends on axioms: [propext]
+'CrossPolytopeUniversal.sumUpTo_succ_shift' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.choose_two_pow_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.multiSupportRays_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.total_equilibria_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.poincare_hopf_signed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.radial_taylor_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.central_threshold_independent_of_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.interior_onset_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.taylor_coeff_strictly_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.central_onset_all_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.vertex_ray_all_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.unimodal_at_most_one_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.face_boundary_negative' depends on axioms: [propext, Quot.sound]
+'CrossPolytopeUniversal.off_ray_force_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.active_tangential_eigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.inactive_tangential_eigenvalue_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossPolytopeUniversal.onset_counts_d3_to_24' does not depend on any axioms
