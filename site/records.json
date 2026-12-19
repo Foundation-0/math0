@@ -657,6 +657,294 @@
         "evidence": "Written proof with exact checks",
         "url": "https://github.com/Foundation-0/math0/blob/main/docs/FUTURE_BACK_UNLOCKS.md",
         "problem": "https://arxiv.org/abs/2408.15111"
+      },
+      {
+        "title": "Sharper rational abc thresholds and short-tangent bounds",
+        "tex": "\\frac{91}{8},\\quad\\frac{181}{16},\\qquad O(q\\log(q+1))",
+        "text": "Exact Witt-range multipliers sharpen the finite-step rational abc slopes to 91/8 and 181/16. Separating relation complexity from the height budget gives a fixed-arity short-tangent exponent of order q log(q+1), and a four-point cycle certifies a stable non-tree metric obstruction.",
+        "evidence": "Lean 4 for finite-step bounds and written analysis",
+        "url": "https://github.com/Foundation-0/math0/pull/201",
+        "problem": "https://github.com/Foundation-0/math0/blob/0b4a960a118a19cb3ac765e6d2bdb47f857db736/studies/post-abc-internal-engine/README.md"
+      },
+      {
+        "title": "Near-unit slopes for many-term abc and uniform product expansion",
+        "tex": "\\left(1-\\frac1B\\right)\\frac{\\log H(x)}{[K:\\mathbb Q]}\\le N_S+\\log m+\\log\\operatorname{rd}(K)+\\frac EB",
+        "text": "Outside a bounded-size polynomial relation locus, a logarithmic-Jacobian estimate gives simultaneous near-unit radical and discriminant slopes. The same engine gives coefficient-uniform affine, shifted-product and polynomial expansion, four single-zero Möbius families and primitive mixed-exponent finiteness within the stated generic regime.",
+        "evidence": "72 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/202",
+        "problem": "https://github.com/Foundation-0/math0/blob/89edf01ae1e777518403e4fde7a6a530e4ecec5e/studies/generic-many-term-abc-and-expansion/README.md"
+      },
+      {
+        "title": "Hilbert–Book cones realise inverse Pick kernels",
+        "tex": "n_{\\min}(1,\\ldots,7)=(11,14,16,19,20,22,24)",
+        "text": "Gluing Hilbert sheets along a convex cone produces complete CAT(0) geometry carrying signed star inertia and inverse Pick kernels. Seven exact arm counts, a sub-3r construction and a common inertia, rank, winding and curvature law connect the geometry with the kernel.",
+        "evidence": "204 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/203",
+        "problem": "https://github.com/Foundation-0/math0/blob/3e2e8b291c20572dc5868944c2589cdd1ae6649c/studies/hilbert-book-signed-inertia/README.md"
+      },
+      {
+        "title": "Causal-interval redundancy saturates at a three-colour cut",
+        "tex": "\\Delta(k)=\\min\\{A+k,B\\}",
+        "text": "With calibrated spatial positions, absolute times and one trusted orientation, additional target intervals improve separation until a three-colour cut becomes the obstruction. Recovery from e substitutions and z erasures is possible exactly when B exceeds 2e+z, with minimum redundancy max(0, 2e+z+1−A).",
+        "evidence": "Lean 4 for calibrated distance model and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/204",
+        "problem": "https://github.com/Foundation-0/math0/blob/9906dad69b8afaf018ea2a4bfb77d28c0dd08e1d/studies/lorentzian-causal-reconstruction/README.md"
+      },
+      {
+        "title": "Tighter five- and six-clique Ramsey multiplicity upper bounds",
+        "tex": "c_5\\le P_5\\!\\left(\\frac{157879}{456634}\\right),\\quad c_6\\le P_6\\!\\left(\\frac{88766}{313467}\\right)",
+        "text": "Sharper rational parameters in the 512-part and 2048-part signed 4-cube graphons improve the catalogue bounds for K₅ and K₆ by small exact amounts. The functions P₅ and P₆ are their respective monochromatic clique-density polynomials. A four-cycle inequality identifies the barrier for balanced refinements of these constructions.",
+        "evidence": "Lean 4 rational certificates and written graphon analysis",
+        "url": "https://github.com/Foundation-0/math0/pull/206",
+        "problem": "https://github.com/Foundation-0/math0/blob/20debb72ffabfb9757999f8292cf2c09cce3e13f/studies/ramsey-multiplicity-k5-k6/README.md"
+      },
+      {
+        "title": "Mixed linear–reciprocal Rado numbers have uniform additive bounds",
+        "tex": "k\\ell+k-1\\le F(k,\\ell)\\le k\\ell+k(2-\\ell\\bmod 2)",
+        "text": "For k at least 4 and ℓ at least k², every two-colouring forces a red k-term sum or a blue ℓ-term reciprocal sum within a gap of at most k+1. The lower endpoint is attained along explicit infinite arithmetic progressions, including ℓ congruent to 1 modulo 2k−1.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/207",
+        "problem": "https://github.com/Foundation-0/math0/blob/13f5081e486dd25786c2a1b6bfacf9ba5d4164a3/studies/mixed-linear-reciprocal-rado/README.md"
+      },
+      {
+        "title": "Exact three-support Davenport constants for integer rectangles",
+        "tex": "D^{(3)}(R)=4mn-\\min_{(i,j)\\in A(m,n)}ij",
+        "text": "For centred integer rectangles of half-widths 2 ≤ m ≤ n, all three-support minimal zero-sum lengths above 4mn−2m come from primitive corner triangles. The admissible offsets satisfy gcd(i,m)=gcd(j,n)=gcd(2m−i,2n−j)=1. This determines the exact extremum and extends the square formula.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/208",
+        "problem": "https://github.com/Foundation-0/math0/blob/bb4b7c4b5afc9d766dca0ba17d27ebd1a6000e70/studies/rectangular-davenport-spectrum/README.md"
+      },
+      {
+        "title": "Variance–influence bounds below 87 and 63",
+        "tex": "\\operatorname{Var}(f)^2\\le C B^2 M,\\qquad C<87,\\quad C_{\\rm binary}<63",
+        "text": "For heterogeneous finite product spaces and functions of Efron–Stein degree at most two, Hilbert-norm covering reduces the variance–influence constant below 87 and below 63 for binary alphabets. A companion general-dimension Krein calculus separates metric and signature-dependent curvature obstructions.",
+        "evidence": "115 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/209",
+        "problem": "https://github.com/Foundation-0/math0/blob/7c0c7409371e2af58f61271cd4145262d98f77b3/studies/q2-sub-87-and-krein-hierarchy/README.md"
+      },
+      {
+        "title": "The Belyi–syzygy master criterion",
+        "tex": "Q_{\\rm syz}=\\frac{D}{D+2+R_{\\rm out}-s}>1\\iff s>2+R_{\\rm out}",
+        "text": "For positive radical weight on the projective line, three-fibre Riemann–Hurwitz balance fixes the exact surplus of marked-factor savings. This recovers sharp reciprocal gaps, Chebyshev and duplication syzygies, and two arithmetic obstructions. Analytic height estimates enter through explicit hypotheses.",
+        "evidence": "60 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/210",
+        "problem": "https://github.com/Foundation-0/math0/blob/f77e7175f9394f37ce11fbe371508d872760ff0b/studies/belyi-syzygy-master-criterion/README.md"
+      },
+      {
+        "title": "Three global moments give the eventual Hilbert–Book slope two",
+        "tex": "n_{\\min}(r)=2r+3\\quad(r\\ge1369)",
+        "text": "A squared-distance perturbation confines the off-diagonal defect to three moments, allowing only three correction rows. The exact integer energy inequality combines with the geometric realisation and lower bound in PR #203 to give the sharp arm count from rank 1369.",
+        "evidence": "Lean 4 energy inequality and written geometric bridge",
+        "url": "https://github.com/Foundation-0/math0/pull/212",
+        "problem": "https://github.com/Foundation-0/math0/blob/0e8fd002260afc8599cd12afc7c4e14f17d7191b/studies/hilbert-book-exact-slope-2/README.md"
+      },
+      {
+        "title": "Rational abc below 7.65 and uniform Diophantine bounds",
+        "tex": "\\lim_{n\\to\\infty}\\frac{E(n)}n=\\frac{12233}{1600}=7.645625",
+        "text": "Harmonic counting, unit-order pole elimination and identification of redundant poles reduce the inner double-exponential slope of rational abc to 7.645625. Parametric envelopes approach this value, yielding Baker-free Schinzel–Tijdeman finiteness for squarefree degree at least three, exponents at least four and positive height of y, and varying-exponent Fermat–Catalan bounds outside a fixed relation locus.",
+        "evidence": "Seven Lean 4 modules and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/214",
+        "problem": "https://github.com/Foundation-0/math0/blob/5ef785b77a0ed1cb4634afdb6ade2b16e809f31d/studies/gibbs-sub-8-4-rational-abc/README.md"
+      },
+      {
+        "title": "Seven coefficients determine a sharp 2-adic Newton law",
+        "tex": "(c_1,\\ldots,c_7)\\equiv(b,b,2,-b,2,2e,2f)\\pmod4",
+        "text": "For odd x and same-parity nodes, precisely eight residue patterns give the required triangular Newton divided differences, with every later coefficient free. The resulting unique 2-adic lifting yields exact valuations of three-index Bessel determinants and rules out collinear triples at nonzero integer x.",
+        "evidence": "Lean 4 classification and lifting, written Bessel proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/215",
+        "problem": "https://github.com/Foundation-0/math0/blob/28fbc6608f2fc590cc093e5ae45975733e015dc7/studies/bessel-2adic-divided-differences/README.md"
+      },
+      {
+        "title": "Nested nonlinear orbit differences have additive 2-adic valuations",
+        "tex": "v_2(M_T)=\\sum_{\\ell\\in L(T)}(2+v_2(n_\\ell))+v_2((b-a)(c-a)(c-b))",
+        "text": "For arbitrary finite binary trees of orbit differences of x+4(1+x+x²+2P(x)), each leaf contributes a fixed valuation weight. The determinant on three distinct integer nodes gains exactly that total in addition to its Vandermonde valuation, independently of tree shape and the integer polynomials P.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/216",
+        "problem": "https://github.com/Foundation-0/math0/blob/c27512e7029bc6af05d4d0af62f0cacc3dbd01f4/studies/nested-nonlinear-2adic-determinants/README.md"
+      },
+      {
+        "title": "Sharp vertex counts for multi-contrast signed networks",
+        "tex": "V(k,m)=k+(k-1)(m-2)",
+        "text": "For k terminals and m distinct rational contrasts, grounding one terminal and interpolating the residual after two contrasts gives an exact worst-case vertex count. Prescribed pole multiplicities c(p) suffice precisely when the sum of min(c(p),k−1) reaches (k−1)(m−2).",
+        "evidence": "40 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/217",
+        "problem": "https://github.com/Foundation-0/math0/blob/adf561fa9a53fe8e5faa0cf4d4fabb83c5694498/studies/multicontrast-schur-networks/README.md"
+      },
+      {
+        "title": "Every third-order quadratic-orbit Hankel minor has a weighted valuation law",
+        "tex": "D=q^{3i+2j+k+3r+2s+t}v^6(dm-2)",
+        "text": "For u₀=v and uₙ₊₁=q uₙ(1+uₙ), arbitrary increasing row and column triples have a factored residual dm−2 for each common divisor d of q and v. This fixes valuations at odd common primes and at 2 when both q and v are divisible by four, with an explicit sharp dyadic exception.",
+        "evidence": "19 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/218",
+        "problem": "https://github.com/Foundation-0/math0/blob/1641eb69facd6728a38d59c64408ab1848633d6d/studies/quadratic-orbit-hankel-valuations/README.md"
+      },
+      {
+        "title": "Exact maximum switching frustration of triangle-spine clique books",
+        "tex": "F(G)=\\left\\lfloor\\frac{6+3n+\\sum_i(4\\lfloor(k_i+2)^2/4\\rfloor-6)}4\\right\\rfloor",
+        "text": "For a triangle joined to n isolated vertices and cliques of sizes kᵢ≥2, four switching states of the spine determine the maximum frustration. Rotated extremal signings meet the formula and can exceed the all-negative signing by an unbounded amount.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/219",
+        "problem": "https://github.com/Foundation-0/math0/blob/4301119caa910ee1dcb181d04f83521fe23f3929/studies/triangle-clique-book-frustration/README.md"
+      },
+      {
+        "title": "A prime endpoint makes the mixed Rado gap sharp infinitely often",
+        "tex": "F(4,\\ell)=4\\ell+4\\quad(\\ell\\ge13\\text{ odd},\\ 4\\ell+3\\text{ prime})",
+        "text": "When 4ℓ+3 is prime, a reciprocal divisibility obstruction forces the mixed Rado number to its upper endpoint. The infinite progression of primes congruent to 7 modulo 8 gives infinitely many exceptions to eventual equality at 4ℓ+3.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/220",
+        "problem": "https://github.com/Foundation-0/math0/blob/39ed8a10a83cc36aa981e3e7a1ee2a727e0cbaf6/studies/mixed-rado-prime-obstruction/README.md"
+      },
+      {
+        "title": "Exact binary Gram spectra and the singleton obstruction",
+        "tex": "D=([\\ell,h]\\cap(L(0)+2\\mathbb Z))\\setminus(E,O),\\quad O-E\\le S",
+        "text": "For two binary rows on an even number of column blocks with bounded common weight shifts, attainable Hamming distances form a parity interval with at most one gap. Only singleton blocks can contribute positively to the gap bound, giving a sharp obstruction for the off-diagonal Gram spectrum.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/223",
+        "problem": "https://github.com/Foundation-0/math0/blob/8f20c48ccf706a210a5b49f906d390f3991c89d1/studies/binary-gram-singleton-obstruction/README.md"
+      },
+      {
+        "title": "Seven positive planar charges create nine Riesz wells",
+        "tex": "M_{2,s}(7)\\ge9,\\quad M_{2,s}(N)\\ge2N-O_s(\\sqrt N)",
+        "text": "Three-way splitting of isotropic wells gives nine strict minima from seven charges for every positive Riesz exponent, and a lattice construction gives asymptotically two minima per site. In dimension d with s>d−2, a centrally charged cross-polytope has exactly 2ᵈ minima and 2(3ᵈ−1−d) equilibria.",
+        "evidence": "Written analytic proof, Lean 4 algebra and exact finite certificates",
+        "url": "https://github.com/Foundation-0/math0/pull/225",
+        "problem": "https://github.com/Foundation-0/math0/blob/79ea592be3a37b0ed45c64d986f8e7528d1161fa/studies/riesz-nine-wells-cross-polytope/README.md"
+      },
+      {
+        "title": "The exact Hilbert–Book transition ranks are 37 and 42",
+        "tex": "N_0(r)=2r+3\\iff r\\ge37,\\qquad N_2(r)=2r+3\\iff r\\ge42",
+        "text": "Joint coordinate and all-ones tests exclude 2r+3 rows below rank 37 for ordinary centring and below rank 42 for star-cone centring. Rescaled three-moment constructions attain both thresholds, extending the geometric realisation in PR #203.",
+        "evidence": "Lean 4 integer matrix bounds and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/226",
+        "problem": "https://github.com/Foundation-0/math0/blob/4440e2592ef5d99edd3b2c77a940b5adac6467b4/studies/hilbert-book-sharp-threshold/README.md"
+      },
+      {
+        "title": "Two prime-indexed Egyptian fraction thresholds",
+        "tex": "M(p(p-2))=p(p-1),\\qquad M(2p(p-1))=p(2p-1)",
+        "text": "For each prime p>7, M(n) is the smallest possible largest denominator in a decomposition of 3/n into three distinct unit fractions. Divisibility forces the stated lower bounds and explicit triples attain them.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/227",
+        "problem": "https://github.com/Foundation-0/math0/blob/24bb32ea7770e3d82e2b6a58286668bdc94eca1b/studies/three-term-egyptian-fraction-thresholds/README.md"
+      },
+      {
+        "title": "Exact simultaneous minimum–maximum multiplicity threshold",
+        "tex": "M(N,k)=(k+1)^{\\lfloor N/2\\rfloor}+(k+1)^{\\lceil N/2\\rceil}-2",
+        "text": "A word on N ordered letters may contain each factor’s minimum and maximum at most k times apiece. Splitting the alphabet at its centre gives this exact maximum length, reached by a recursive construction for all N,k≥1.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/228",
+        "problem": "https://github.com/Foundation-0/math0/blob/23ff63030c6f53326727aae4ce7c87a2b0a2b218/studies/minmax-multiplicity-avoidance-words/README.md"
+      },
+      {
+        "title": "A quadratic interval of attainable Schatten-4 moments",
+        "tex": "\\|A\\|_{S_4}^4=2bn^2+8b(b-1)+8x,\\quad x\\bmod4\\in\\{0,1\\}",
+        "text": "For 2b-row sign matrices of width n congruent to 2 modulo 4, row-sign products force the displayed residue restriction. At widths n=2^(k+1)+2 with 2b≤2ᵏ, constructions attain every permitted x from 0 to b²+4b−4. Maximality of that interval remains open.",
+        "evidence": "Lean 4 integer energy proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/229",
+        "problem": "https://github.com/Foundation-0/math0/blob/9d4e0524a7ecae4abdfe03372d55e32acf2a1597/studies/schatten4-sign-matrix-quadratic-spectrum/README.md"
+      },
+      {
+        "title": "Artin–Schreier tree valuations and curvature–moment obstructions",
+        "tex": "v_p(\\det M_p(a;D_T))=W_p(T)+v_p(V(a)),\\quad rB^2T_2\\le Q(nrB^2-Q)",
+        "text": "A root-free polynomial of degree at most p with constant unit derivative over the prime field belongs to the Artin–Schreier family, giving arbitrary-depth determinant valuations and unique Hensel lifting. A second master identity unifies centred Gram, Hilbert–Book and rectangular Schatten-4 obstructions and recovers sharp coding and graphon bounds.",
+        "evidence": "168 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/231",
+        "problem": "https://github.com/Foundation-0/math0/blob/6d0f7b29c8bb84c117fe9e78a02083cea132d1c2/studies/grand-convergence-universal-obstructions/README.md"
+      },
+      {
+        "title": "The full positive-rank Hilbert–Book spectrum",
+        "tex": "N_2(41)=86,\\qquad N_2(r)=2r+3\\quad(r\\ge42)",
+        "text": "The finite exceptional ranks are now determined for both ordinary centred matrices and star-cone matrices. Explicit matrices and universal lower certificates give the full spectrum, with ordinary centring reaching 2r+3 at rank 37 and the star reaching it at rank 42.",
+        "evidence": "Eight Lean 4 modules, exact checks and written real-vector bridge",
+        "url": "https://github.com/Foundation-0/math0/pull/232",
+        "problem": "https://github.com/Foundation-0/math0/blob/a92b588ed832f47e839b18a4894ea1eacf3db4ca/studies/hilbert-book-small-ranks-closure/README.md"
+      },
+      {
+        "title": "Exact reset thresholds for interval maps and bounded rotations",
+        "tex": "\\operatorname{rt}(n,k,d)=1+\\left\\lfloor\\frac{n-2}{k}\\right\\rfloor\\left(1+\\left\\lceil\\frac{n-k}{d}\\right\\rceil\\right)",
+        "text": "For circular automata with arbitrary forward maps on [0,k] and clockwise rotations of at most d steps, each lap must pay a whole number of rotations. This gives the exact shortest reset word for 1≤k<n and d≥1, including the Černý benchmark at k=d=1.",
+        "evidence": "28 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/233",
+        "problem": "https://github.com/Foundation-0/math0/blob/c2c823ceb11507736148ac204e886dbdc540e6b8/studies/synchronizing-interval-automata/README.md"
+      },
+      {
+        "title": "Four-orbit super-Vandermonde and all-depth p-adic lifting",
+        "tex": "D_q(X)=q^{10}abcd\\,\\Delta(X)R_q(X),\\qquad R_q(X)>0",
+        "text": "The quadratic orbit x↦qx(1+x) has an explicit positive residual after extracting its four-point Vandermonde factor on positive inputs. Its quadratic jet controls every lifting depth at odd primes and the shifted quartic-rate regime at 2, and yields positive order-four orbit Hankel determinants.",
+        "evidence": "29 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/234",
+        "problem": "https://github.com/Foundation-0/math0/blob/5c0ade9919259d1d082b4f58a1a4fec6eb000173/studies/four-orbit-super-vandermonde/README.md"
+      },
+      {
+        "title": "Exact mixed-path list-colouring obstruction threshold",
+        "tex": "q_{\\min}=\\lceil d/2\\rceil+(p+s-k)_++(p-k)_+",
+        "text": "For two terminals joined by k length-two paths and q length-three paths, the minimum q needed to obstruct every allowed pair of terminal colours is determined by d diagonal, p reversible and s singly oriented pairs. Two-element internal lists attain the bound for every finite relation.",
+        "evidence": "Lean 4 path-obstruction proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/235",
+        "problem": "https://github.com/Foundation-0/math0/blob/4cba6ee2b8545a7d9cfbf178bf0df4ce6d34d247/mixed_path_list_coloring/README.md"
+      },
+      {
+        "title": "Exact 2-adic valuations for lacunary cubic-orbit Hankel minors",
+        "tex": "v_2(D_{ijk})=3m+(2i+j)s+t+w",
+        "text": "For the translated cubic orbit xₙ=u+rₙ with rₙ₊₁=arₙ³+brₙ²+crₙ+d and r₀=0, let (m,s,t,w) be the 2-adic valuations of (d,c,b,u). Under bcdu≠0, 0<s<m+t, t<m and w<m, every three-row minor with columns 0,1,2 is nonzero with the displayed valuation. Each strict bound is sharp.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/236",
+        "problem": "https://github.com/Foundation-0/math0/blob/88c65e5df3ea7cca131ba790ce6cf9e3cd19cfa2/cubic_orbit_hankel_2adic/README.md"
+      },
+      {
+        "title": "Exact piercing of separated three-direction lattice arrangements",
+        "tex": "\\tau_{\\mathbb Z^2}(\\mathcal L_{b,n,m})=3(n+m)\\quad(b>0,\\ b\\ge6n)",
+        "text": "Take x=s, y=s and x+y=b−s at levels −2m,…,−1, 1,…,2n and b−4i−3 for 0≤i<n. Each lattice point covers at most 2b of the total weight 6b(n+m), and cyclic triples of levels give a matching set of lattice points.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/237",
+        "problem": "https://github.com/Foundation-0/math0/blob/f28b3316ca320b495710e9486ea923cb181e364c/three_direction_lattice_piercing/README.md"
+      },
+      {
+        "title": "Arbitrary rational log-concavity thresholds under triangular dilation",
+        "tex": "F_m(x)=(1+\\cdots+x^{m-1})^2W(x^m),\\quad F_m\\text{ log-concave}\\iff mq_i\\le p_i\\ (\\forall i)",
+        "text": "For any finite list of integers 0≤qᵢ<pᵢ, an explicit palindromic positive integer polynomial makes each knot determinant affine in the dilation m. The largest integer dilation is the minimum of the floors of pᵢ/qᵢ over positive qᵢ, and all dilations work when every qᵢ vanishes.",
+        "evidence": "Lean 4 coefficient-grid proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/238",
+        "problem": "https://github.com/Foundation-0/math0/blob/2bacaa3a3adbf0bfab35a6d84025b2ba9b1e8976/triangular_dilation_log_concavity/README.md"
+      },
+      {
+        "title": "A 32.93% higher candidate lower bound for seven-clique Ramsey multiplicity",
+        "tex": "c_7\\ge\\frac{323}{31\\,250\\,000\\,000}=1.0336\\times10^{-8}",
+        "text": "Mixed common neighbourhoods allow a degree-weighted change of measure on seven-cliques, improving the listed lower bound by 32.93%. The formal finite-kernel inequality assumes two prior flag inequalities, independently checked by integer enumeration. The averaging and asymptotic passage are given in the written proof.",
+        "evidence": "Lean 4 conditional finite inequality, exact recounts and written proof",
+        "url": "https://github.com/Foundation-0/math0/pull/239",
+        "problem": "https://github.com/Foundation-0/math0/blob/ebc6ae8b710acc1f0665a167e711ea7d4c4781bb/studies/extremal-optimization-records-wave2/README.md"
+      },
+      {
+        "title": "The first prime-power ambiguity in Belyi–syzygy towers",
+        "tex": "C_A(m)-C_B(m)=4(\\mathbf1_{10\\mid m}-\\mathbf1_{6\\mid m})",
+        "text": "Two connected degree-18 covers agree on every prime-power fixed-space count yet have qualities 54/53 and 54/55 at orders (6,1,1). This is the first such ambiguity at fixed degree. After power-t postcomposition, the strictness decisions differ exactly when m/gcd(m,t)=6. A numerical Riemann–Hurwitz inequality tracks the correction under arbitrary marked-fibre refinements.",
+        "evidence": "64 Lean 4 theorems on finite ramification data and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/240",
+        "problem": "https://github.com/Foundation-0/math0/blob/aad280ecad98cc0f768f3f6d3307e93d27b8aa21/studies/belyi-syzygy-towers/README.md"
+      },
+      {
+        "title": "Sharp iterated expansion and unilateral Case-4 Möbius rigidity",
+        "tex": "\\max(|A' A'|,|Y' Y'|)\\ge\\frac{n^{13/12}}{6(\\log(2n))^{1/4}}",
+        "text": "Geometric-mean volume sharpens the iterated shifted-product exponent to h−h(h−1)/(2(n+1)), and stratified descent attains slope two on the Browkin–Brzeziński curve. For a normalised Case-4 Möbius map on n=|A′| inputs with poles and zeros removed and image Y′, unilateral expansion has exponent 5/4 over ordered fields, the displayed complex bound, and full exponent two on bounded-rank subgroups over number fields. The unrestricted near-quadratic bound remains open.",
+        "evidence": "56 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/241",
+        "problem": "https://github.com/Foundation-0/math0/blob/d4cba1b88ccef9415b35c938dc52e85910da4d93/studies/sharp-expansion-subspace-descent/README.md"
+      },
+      {
+        "title": "Exact six-weight Davenport constants in ternary intervals",
+        "tex": "D_{\\{\\pm1,\\pm4,\\pm5\\}}(C_{3^jm})=t+j+1",
+        "text": "For nonnegative integers j,t with gcd(m,10)=1 and 5(3ᵗ−1)/2<m<3^(t+1), collisions of ternary digit assignments give the upper bound and powers of three give a matching avoiding sequence. This includes an explicit infinite family of moduli.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/242",
+        "problem": "https://github.com/Foundation-0/math0/blob/2311df1b148ae0ab766f1e3ab68544d2393959bd/six_weight_davenport_egz/README.md"
+      },
+      {
+        "title": "Exact shifted four-variable Rado threshold",
+        "tex": "D(k,s)=(k^2+5k+5)s+3k+10\\quad(k,s\\ge6)",
+        "text": "For x+y+kz=w on integer intervals starting at s, a three-block avoiding colouring gives the lower bound. Overlapping translations force a monochromatic initial interval and an endpoint contradiction, determining the exact distinct-variable threshold for all k,s≥6.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/243",
+        "problem": "https://github.com/Foundation-0/math0/blob/ab54e4e8cbe3b968f118f94c552f8ebe716b03c5/four_variable_rado_threshold/README.md"
       }
     ],
     "solves": [
@@ -731,6 +1019,46 @@
         "evidence": "Recurrence proved · Lean 4",
         "url": "https://github.com/Foundation-0/math0/blob/main/results/oeis-a394981/README.md",
         "problem": "https://oeis.org/A394981"
+      },
+      {
+        "title": "Exact three- and four-edge threshold families for Erdős #1157",
+        "tex": "V_7(t)=23+35t,\\quad V_8(t)=24+38t,\\quad V_7^{(4)}(t)=10+35t",
+        "text": "Rounding incidence counts separately in each block strengthens the generalised Johnson bound. Explicit set constructions meet the resulting threshold orders in the stated complement families for every nonnegative integer t. The unrestricted Brown–Erdős–Sós problem remains open.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/205",
+        "problem": "https://www.erdosproblems.com/1157"
+      },
+      {
+        "title": "Towell’s fourth conjecture for coefficients congruent to 3 modulo 4",
+        "tex": "R_2^{\\ne}(4t-1)=4t^2+2t+1\\quad(t\\ge3)",
+        "text": "For x+y=z+kw with four distinct positive integers, a two-colour avoiding construction and a forcing hypergraph of 66 equations on 21 affine vertices give matching bounds for k=4t−1. The cutoff t=3 is sharp.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/213",
+        "problem": "https://doi.org/10.5281/zenodo.19154853"
+      },
+      {
+        "title": "Towell’s fourth conjecture for coefficients congruent to 1 modulo 4",
+        "tex": "R_2^{\\ne}(4t+1)=4t^2+6t+3\\quad(t\\ge2)",
+        "text": "A parametric avoiding colouring and a finite affine forcing certificate give the sharp threshold for k=4t+1 in x+y=z+kw. With PR #213 this completes the formula for every odd coefficient k≥9.",
+        "evidence": "Lean 4 proof and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/222",
+        "problem": "https://doi.org/10.5281/zenodo.19154853"
+      },
+      {
+        "title": "Uniform superelliptic bounds and four Erdős problem advances",
+        "tex": "\\#\\{(x,y)\\in\\mathbb Q^2:y^2=f(x)\\}\\le\\operatorname{ack}(9,6)",
+        "text": "A uniform point bound for squarefree quintic hyperelliptic curves bounds quasi-progressions and Hilbert cubes in the squares, disproving both parts of Erdős #782. The study proves factorial-product finiteness (#373), finiteness at r=4 and generic finiteness at r≥4 (#939), and formalises the canonical integer sum-product statement (#52) from the upstream theorem with new uniform shifted-product and polynomial extensions.",
+        "evidence": "34 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/224",
+        "problem": "https://github.com/Foundation-0/math0/blob/423d7d3fc525a29edac53137410195ddb8fc78b6/studies/erdos-782-373-939-52-superelliptic/README.md"
+      },
+      {
+        "title": "Towell’s fourth conjecture completed for every positive coefficient",
+        "tex": "R_2^{\\ne}(2m)=m^2+\\lceil5m/2\\rceil+2\\quad(m\\ge6)",
+        "text": "Symbolic forcing trees settle both even residue classes of x+y=z+kw, with exact thresholds 10, 14, 20, 28 and 41 at k=2,4,6,8,10 and 11 at k=1. Together with the odd families in PRs #213 and #222 and their finite odd checks, this completes the conjecture for every k≥1.",
+        "evidence": "Lean 4 proofs and independent exact finite checks",
+        "url": "https://github.com/Foundation-0/math0/pull/230",
+        "problem": "https://doi.org/10.5281/zenodo.19154852"
       }
     ]
   },
