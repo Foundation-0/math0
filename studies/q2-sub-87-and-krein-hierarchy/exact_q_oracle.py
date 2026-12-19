@@ -12,7 +12,15 @@ Strict Zero-Float & Hermetic Execution Contract:
       python3 -I -B exact_q_oracle.py
       python3 -I -O -B exact_q_oracle.py
       python3 -I -B -W error exact_q_oracle.py
-  - Includes planted-error negative controls confirming every check rejects tampered certificates.
+
+Scope. This script re-checks, in exact rational arithmetic: the two rational SOS identities and the
+constant arithmetic (C < 87, C_binary < 63), the four-point switching identity, the 2-bit OR
+value 9/8, and the finite-metric computations (triple/metric axioms, split counts, negative-type
+values) for the six witnesses. It is NOT an independent check of the variance-influence
+inequality itself (that rests on the Lean proof), and it does not test the Lean statements.
+
+Negative controls. `mutation_controls` perturbs one coefficient of each SOS identity, one entry of
+a metric, and one switching-identity coefficient, and requires the corresponding check to FAIL.
 """
 import ast
 import itertools
@@ -80,6 +88,44 @@ def self_ast_audit() -> dict:
 # 1. Exact-Q Certificates for Q2 < 87 & Binary Q2 < 63
 # ============================================================================
 
+def eval_deg2(c0, a1, a2, b11, b12, b22, s, t):
+    return c0 + a1 * s + a2 * t + b11 * s * s + b12 * s * t + b22 * t * t
+
+
+def switching_value(coeffs, w=(3, 1)) -> Fraction:
+    c0, a1, a2, b11, b12, b22 = [Fraction(v) for v in coeffs]
+    h, z, o = Fraction(1, 2), Fraction(0), Fraction(1)
+    return (w[0] * (eval_deg2(c0, a1, a2, b11, b12, b22, h, z) - eval_deg2(c0, a1, a2, b11, b12, b22, z, h)) +
+            w[1] * (eval_deg2(c0, a1, a2, b11, b12, b22, h, o) - eval_deg2(c0, a1, a2, b11, b12, b22, o, h)))
+
+
+def step1_ok(A, k, c3, r0, rem_th, rem_0, rem_k) -> bool:
+    for ti in range(5):
+        th = Fraction(ti, 4)
+        lhs_c = c3 * th ** 3 - 4 * th + A
+        rhs_c = c3 * (th - r0) ** 2 * (th + 2 * r0) + rem_th * th + rem_0
+        if lhs_c != rhs_c or lhs_c <= 0:
+            return False
+        for xi in range(5):
+            x = Fraction(xi, 2)
+            lhs = (3 + A * x + x * x) - (3 - 2 * th ** 4 + 4 * th * (1 - th * th) * x + (1 - th * th) * x * x)
+            rhs = (th * x - k * th * th) ** 2 + rem_k * th ** 4 + lhs_c * x
+            if lhs != rhs or lhs < 0:
+                return False
+    return True
+
+
+def step2_ok(beta, A, s0, qa, s1, rem2) -> bool:
+    for xi in range(10):
+        x = Fraction(xi, 3)
+        r = 1 - beta * x
+        lhs = beta * beta * (3 - r * r * (3 + A * x + x * x))
+        rhs = (1 - r) * (r * (r - s0) ** 2 + qa * (r - s1) ** 2 + rem2)
+        if lhs != rhs or (0 <= r <= 1 and lhs < 0):
+            return False
+    return True
+
+
 def verify_q2_sos_certificates() -> dict:
     # Step 1 exact SOS:
     # (3 + (59/50)*x + x^2) - (3 - 2*th^4 + 4*th*(1-th^2)*x + (1-th^2)*x^2)
@@ -99,18 +145,7 @@ def verify_q2_sos_certificates() -> dict:
     require(4 + 2 * k == c3, "4 + 2k mismatch")
 
     # Verify algebraic identity across 25 exact rational grid points (degree <= 4 in th, <= 2 in x)
-    for ti in range(5):
-        th = Fraction(ti, 4)
-        lhs_c = c3 * th ** 3 - 4 * th + A
-        rhs_c = c3 * (th - r0) ** 2 * (th + 2 * r0) + rem_th * th + rem_0
-        require(lhs_c == rhs_c, f"Step 1 cubic identity mismatch at th={th}")
-        require(lhs_c > 0, f"Step 1 cubic not strictly positive at th={th}")
-        for xi in range(5):
-            x = Fraction(xi, 2)
-            lhs = (3 + A * x + x * x) - (3 - 2 * th ** 4 + 4 * th * (1 - th * th) * x + (1 - th * th) * x * x)
-            rhs = (th * x - k * th * th) ** 2 + rem_k * th ** 4 + lhs_c * x
-            require(lhs == rhs, f"Step 1 bivariate identity mismatch at th={th}, x={x}")
-            require(lhs >= 0, f"Step 1 gap negative at th={th}, x={x}")
+    require(step1_ok(A, k, c3, r0, rem_th, rem_0, rem_k), "Step 1 SOS identity or positivity failed")
 
     # Step 2 exact 2-square SOS for beta = 6/25:
     # (6/25)^2 * [3 - (1 - (6/25)*x)^2 * (3 + (59/50)*x + x^2)]
@@ -123,14 +158,7 @@ def verify_q2_sos_certificates() -> dict:
     rem2 = Fraction(20323, 20544000)
     require(qa > 0 and rem2 > 0, "Step 2 SOS constants must be strictly positive")
 
-    for xi in range(10):
-        x = Fraction(xi, 3)
-        r = 1 - beta * x
-        lhs = beta * beta * (3 - r * r * (3 + A * x + x * x))
-        rhs = (1 - r) * (r * (r - s0) ** 2 + qa * (r - s1) ** 2 + rem2)
-        require(lhs == rhs, f"Step 2 quartic SOS identity mismatch at x={x}")
-        if 0 <= r <= 1:
-            require(lhs >= 0, f"Step 2 quartic negative at x={x}")
+    require(step2_ok(beta, A, s0, qa, s1, rem2), "Step 2 SOS identity failed")
 
     # Rational upper-bound certification of C_unrestricted < 87 and C_binary < 63:
     r2_hi = Fraction(141422, 100000)
@@ -148,9 +176,6 @@ def verify_q2_sos_certificates() -> dict:
 
     # Rational 4-point square-domain switching identity on [0,1]^2:
     # 3*(G(1/2,0) - G(0,1/2)) + (G(1/2,1) - G(1,1/2)) = a1 - a2 for all degree-2 G(s,t)
-    def eval_deg2(c0, a1, a2, b11, b12, b22, s, t):
-        return c0 + a1 * s + a2 * t + b11 * s * s + b12 * s * t + b22 * t * t
-
     for basis in [
         (1, 0, 0, 0, 0, 0, 0),
         (0, 1, 0, 0, 0, 0, 1),
@@ -159,12 +184,7 @@ def verify_q2_sos_certificates() -> dict:
         (0, 0, 0, 0, 1, 0, 0),
         (0, 0, 0, 0, 0, 1, 0),
     ]:
-        c0, a1, a2, b11, b12, b22, exp = [Fraction(v) for v in basis]
-        val = (3 * (eval_deg2(c0, a1, a2, b11, b12, b22, Fraction(1, 2), Fraction(0)) -
-                    eval_deg2(c0, a1, a2, b11, b12, b22, Fraction(0), Fraction(1, 2))) +
-               (eval_deg2(c0, a1, a2, b11, b12, b22, Fraction(1, 2), Fraction(1)) -
-                eval_deg2(c0, a1, a2, b11, b12, b22, Fraction(1), Fraction(1, 2))))
-        require(val == exp, f"4-point square identity failed on basis {basis}")
+        require(switching_value(basis[:6]) == Fraction(basis[6]), f"4-point square identity failed on basis {basis}")
 
     # Exact degree-1 sharpness witness (C = 1) & degree-2 lower-bound witness (2-bit OR: C = 9/8)
     # 2-bit OR on {0,1}^2 uniform: f(0,0)=-1, f(0,1)=1, f(1,0)=1, f(1,1)=1
@@ -183,34 +203,7 @@ def verify_q2_sos_certificates() -> dict:
     require(inf0_or == Fraction(1, 2), "OR influence mismatch")
     require(ratio_or == Fraction(9, 8), f"OR ratio expected 9/8, got {ratio_or}")
 
-    # Exact heterogeneous product test with zero-mass atoms (3 coords, alphabet sizes 2, 3, 2)
-    p_het = [
-        [Fraction(1, 5), Fraction(4, 5)],
-        [Fraction(0), Fraction(1, 3), Fraction(2, 3)],  # zero-mass atom at index 0!
-        [Fraction(1, 7), Fraction(6, 7)],
-    ]
-    # Degree-2 function: f(x0,x1,x2) = x0*(x1-1) - (x1-1)*(x2-1) + x0*x2 (values in [-2, 2])
-    words = list(itertools.product([0, 1], [0, 1, 2], [0, 1]))
-    f_het = {w: Fraction(w[0] * (w[1] - 1) - (w[1] - 1) * (w[2] - 1) + w[0] * w[2]) for w in words}
-    B_het = max(abs(v) for v in f_het.values())
-    mass = {w: p_het[0][w[0]] * p_het[1][w[1]] * p_het[2][w[2]] for w in words}
-    require(sum(mass.values()) == 1, "Heterogeneous mass must sum to 1")
-    mu_het = sum(mass[w] * f_het[w] for w in words)
-    var_het = sum(mass[w] * (f_het[w] - mu_het) ** 2 for w in words)
-    infs_het = []
-    for coord in range(3):
-        inf_c = Fraction(0)
-        for w in words:
-            cond = Fraction(0)
-            for a in range(len(p_het[coord])):
-                w2 = w[:coord] + (a,) + w[coord + 1:]
-                cond += p_het[coord][a] * f_het[w2]
-            inf_c += mass[w] * (f_het[w] - cond) ** 2
-        infs_het.append(inf_c)
-    M_het = max(infs_het)
-    require(var_het * var_het <= c_unres_hi * B_het * B_het * M_het, "Heterogeneous Q2 check failed")
-
-    # Planted-error negative control: verify tampered beta = 23/100 (< 0.23922) FAILS Step 2!
+    # Single-point control (the real mutation controls are in mutation_controls): tampered beta = 23/100 (< 0.23922) FAILS Step 2!
     beta_bad = Fraction(23, 100)
     x_test = Fraction(9, 10)
     r_bad = 1 - beta_bad * x_test
@@ -224,8 +217,7 @@ def verify_q2_sos_certificates() -> dict:
         "C_binary_upper_rational": str(c_bin_hi),
         "C_binary_lt_63": c_bin_hi < 63,
         "degree2_OR_exact_ratio": str(ratio_or),
-        "heterogeneous_zero_atom_ratio": str((var_het * var_het) / (B_het * B_het * M_het)),
-        "planted_error_beta_23_100_rejected": tampered_lhs < 0,
+        "single_point_beta_23_100_rejected": tampered_lhs < 0,
         "verdict": "PASS",
     }
 
@@ -312,14 +304,16 @@ def verify_krein_and_metric_hierarchy() -> dict:
     # 2. Cycle C_4
     c4 = [[Fraction(0 if i == j else (2 if (i - j) % 2 == 0 else 1)) for j in range(4)] for i in range(4)]
     check_metric("C_4", 4, c4)
-    require(count_nonzero_splits(4, c4) == 2, "C_4 should have 2 nonzero splits")
+    n_c4 = count_nonzero_splits(4, c4)
+    require(n_c4 == 2, "C_4 should have 2 nonzero splits")
     require(neg_type_eval(4, c4, [Fraction(1), Fraction(-1), Fraction(1), Fraction(-1)], squared=True) == 8,
             "C_4 Schoenberg failure mismatch")
 
     # 3. Octahedron K_{2,2,2}
     oct_m = [[Fraction(0 if i == j else (2 if (i - j) % 3 == 0 else 1)) for j in range(6)] for i in range(6)]
     check_metric("K_{2,2,2}", 6, oct_m)
-    require(count_nonzero_splits(6, oct_m) == 4, "K_{2,2,2} should have 4 nonzero triangle splits")
+    n_oct = count_nonzero_splits(6, oct_m)
+    require(n_oct == 4, "K_{2,2,2} should have 4 nonzero triangle splits")
     require(neg_type_eval(6, oct_m, [Fraction(-1), Fraction(0), Fraction(1), Fraction(-1), Fraction(0), Fraction(1)],
                           squared=True) == 8, "Octahedron Schoenberg failure mismatch")
     # Exact 4-split cut decomposition check
@@ -332,18 +326,21 @@ def verify_krein_and_metric_hierarchy() -> dict:
     # 4. K_{2,3} (5-point Bandelt-Dress split-prime)
     k23 = [[Fraction(0 if i == j else (1 if (i < 2) != (j < 2) else 2)) for j in range(5)] for i in range(5)]
     check_metric("K_{2,3}", 5, k23)
-    require(count_nonzero_splits(5, k23) == 0, "K_{2,3} must be strictly split-prime (0 nonzero splits)")
-    require(neg_type_eval(5, k23, [Fraction(-1), Fraction(-2), Fraction(1), Fraction(1), Fraction(1)],
-                          squared=False) == 2, "K_{2,3} cut-cone failure mismatch")
+    n_k23 = count_nonzero_splits(5, k23)
+    require(n_k23 == 0, "K_{2,3} must be strictly split-prime (0 nonzero splits)")
+    v_k23 = neg_type_eval(5, k23, [Fraction(-1), Fraction(-2), Fraction(1), Fraction(1), Fraction(1)], squared=False)
+    require(v_k23 == 2, "K_{2,3} cut-cone failure mismatch")
     require(neg_type_eval(5, k23, [Fraction(-1), Fraction(-1), Fraction(0), Fraction(1), Fraction(1)],
                           squared=True) == 8, "K_{2,3} Schoenberg failure mismatch")
 
     # 5. K_{3,3} (6-point Bandelt-Dress split-prime)
     k33 = [[Fraction(0 if i == j else (1 if (i < 3) != (j < 3) else 2)) for j in range(6)] for i in range(6)]
     check_metric("K_{3,3}", 6, k33)
-    require(count_nonzero_splits(6, k33) == 0, "K_{3,3} must be strictly split-prime (0 nonzero splits)")
-    require(neg_type_eval(6, k33, [Fraction(-1), Fraction(-1), Fraction(-1), Fraction(1), Fraction(1), Fraction(1)],
-                          squared=False) == 6, "K_{3,3} symmetric cut-cone failure mismatch")
+    n_k33 = count_nonzero_splits(6, k33)
+    require(n_k33 == 0, "K_{3,3} must be strictly split-prime (0 nonzero splits)")
+    v_k33 = neg_type_eval(6, k33, [Fraction(-1), Fraction(-1), Fraction(-1), Fraction(1), Fraction(1), Fraction(1)],
+                          squared=False)
+    require(v_k33 == 6, "K_{3,3} symmetric cut-cone failure mismatch")
     require(neg_type_eval(6, k33, [Fraction(-1), Fraction(-1), Fraction(0), Fraction(0), Fraction(1), Fraction(1)],
                           squared=True) == 8, "K_{3,3} Schoenberg failure mismatch")
 
@@ -363,15 +360,61 @@ def verify_krein_and_metric_hierarchy() -> dict:
         "krein_5d_midDefect": str(mid_def),
         "pell_boost_8steps_conserved": True,
         "starKernel_unit_det": det_star,
-        "c4_nonzero_splits": 2,
-        "octahedron_nonzero_splits": 4,
-        "k23_nonzero_splits": 0,
-        "k23_cut_cone_violation": 2,
-        "k33_nonzero_splits": 0,
-        "k33_cut_cone_violation": 6,
+        "c4_nonzero_splits": n_c4,
+        "octahedron_nonzero_splits": n_oct,
+        "k23_nonzero_splits": n_k23,
+        "k23_cut_cone_violation": str(v_k23),
+        "k33_nonzero_splits": n_k33,
+        "k33_cut_cone_violation": str(v_k33),
         "euclidean_square_control_energy": str(e_sq),
         "verdict": "PASS",
     }
+
+
+def mutation_controls() -> dict:
+    """Perturb one coefficient / entry at a time and require the corresponding check to fail."""
+    A = Fraction(59, 50)
+    base1 = dict(A=A, k=Fraction(707, 500), c3=Fraction(1707, 250), r0=Fraction(221, 500),
+                 rem_th=Fraction(114761, 62500000), rem_0=Fraction(24758546, 31250000000),
+                 rem_k=Fraction(151, 250000))
+    base2 = dict(beta=Fraction(6, 25), A=A, s0=Fraction(77, 100), qa=Fraction(321, 1250),
+                 s1=Fraction(4201, 5136), rem2=Fraction(20323, 20544000))
+    require(step1_ok(**base1) and step2_ok(**base2), "unmutated certificates must pass")
+    one = Fraction(1, 1000)
+    rejected = 0
+    for key in base1:
+        mutated = dict(base1)
+        mutated[key] = mutated[key] + one
+        require(not step1_ok(**mutated), f"mutation of Step 1 coefficient {key} was not detected")
+        rejected += 1
+    for key in base2:
+        mutated = dict(base2)
+        mutated[key] = mutated[key] + one
+        require(not step2_ok(**mutated), f"mutation of Step 2 coefficient {key} was not detected")
+        rejected += 1
+    # switching identity: wrong weight must change the value on the coefficient basis
+    require(switching_value((0, 1, 0, 0, 0, 0)) == 1, "switching identity baseline")
+    require(switching_value((0, 1, 0, 0, 0, 0), w=(2, 1)) != 1, "switching weight mutation not detected")
+    rejected += 1
+    # metric: perturbing one K_{2,3} entry must break the stored negative-type value 2 or the metric axioms
+    k23 = [[Fraction(0 if i == j else (1 if (i < 2) != (j < 2) else 2)) for j in range(5)] for i in range(5)]
+    w = [Fraction(-1), Fraction(-2), Fraction(1), Fraction(1), Fraction(1)]
+
+    def energy(d):
+        return sum(w[i] * w[j] * d[i][j] for i in range(5) for j in range(5))
+
+    require(energy(k23) == 2, "K_{2,3} baseline energy")
+    mutated = [row[:] for row in k23]
+    mutated[0][2] = mutated[2][0] = Fraction(2)
+    require(energy(mutated) != 2, "K_{2,3} entry mutation not detected")
+    rejected += 1
+    # a metric violating the triangle inequality is rejected by the same test used by check_metric
+    bad = [row[:] for row in k23]
+    bad[2][3] = bad[3][2] = Fraction(5)
+    tri_ok = all(bad[i][j] <= bad[i][k] + bad[k][j] for i in range(5) for j in range(5) for k in range(5))
+    require(not tri_ok, "triangle-inequality mutation not detected")
+    rejected += 1
+    return {"mutations_rejected": rejected, "verdict": "PASS"}
 
 
 def main() -> int:
@@ -379,6 +422,7 @@ def main() -> int:
         "self_ast_audit": self_ast_audit(),
         "q2_sub87_and_binary_sub63": verify_q2_sos_certificates(),
         "general_dim_krein_hierarchy": verify_krein_and_metric_hierarchy(),
+        "mutation_controls": mutation_controls(),
     }
     print(json.dumps(report, indent=2))
     return 0

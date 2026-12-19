@@ -6,8 +6,8 @@ Unrestricted Finite-Product Degree-2 Variance-Influence Bounds (`Q2 < 87`, Binar
     Efron–Stein degree ≤ 2, `|f x| ≤ B`, `∀ i, nativeInfluence A p f i ≤ M`):
         `(nativeVariance A p f)^2 ≤ (2 * √3 * (1 + √2) + 24 / 25)^2 * B^2 * M`
         `< 87 * B^2 * M < 100 * B^2 * M`
-    (improving the prior formalised `C ≈ 105.41624` constant by > 18.496 and settling
-     the unrestricted sub-100 threshold).
+    (for comparison only: the study text mentions a larger constant `C ≈ 105.41624`; its source,
+     and the source of a "sub-100 threshold", have not been identified, so no priority is claimed).
   - Heterogeneous binary/Boolean finite product spaces (`∀ i, Fintype.card (A i) ≤ 2`,
     arbitrary heterogeneous Bernoulli marginals including 0 and 1):
         `(nativeVariance A p f)^2 ≤ (4 * √3 + 24 / 25)^2 * B^2 * M < 63 * B^2 * M`
@@ -3456,11 +3456,14 @@ theorem degree2_lower_bound_nine_eighths :
   refine ⟨fun x => by dsimp [f]; split_ifs <;> norm_num, hdeg, hvar, hinf0, hinf1, ?_⟩
   rw [hvar]; norm_num
 
-/-- **Control 3 (Exact Pointwise Simplex Section-Budget Sharpness):**
+/-- **Control 3 (pointwise simplex switching lemma: bound and slope):**
     On the 2D simplex `Δ = {s ≥ 0, t ≥ 0, s + t ≤ 1}`, the degree-2 polynomial
-    `G(s, t) = 2(1+√2)(s - t) - (3 + 2√2)(s² - t²)` satisfies `|G(s, t)| ≤ 1` everywhere on `Δ`
-    and achieves `∂_s G(0, 0) - ∂_t G(0, 0) = 4(1 + √2)`, proving that `2(1 + √2) B` is exact
-    for pointwise simplex switching! -/
+    `G(s, t) = 2(1+√2)(s - t) - (3 + 2√2)(s² - t²)` satisfies `|G(s, t)| ≤ 1` everywhere on `Δ`.
+    This theorem proves only that bound. The companion theorem
+    `simplex_section_budget_slope` states `G(ε, 0) - G(0, ε) = 4(1+√2) ε - 2(3+2√2) ε²`, i.e. the
+    directional slope `∂_s G(0,0) - ∂_t G(0,0) = 4(1+√2)`. Together they show that the constant
+    `2(1+√2)` in this pointwise switching lemma cannot be improved by this lemma alone; they do
+    not show that the final constant `C` of the variance-influence inequality is sharp. -/
 theorem simplex_section_budget_sharpness (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t ≤ 1) :
     |2 * (1 + Real.sqrt 2) * (s - t) - (3 + 2 * Real.sqrt 2) * (s ^ 2 - t ^ 2)| ≤ 1 := by
   have hr2_sq : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -3500,6 +3503,13 @@ theorem simplex_section_budget_sharpness (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ 
     · rw [abs_of_neg hneg]; linarith
   exact h1.trans h2
 
+/-- The slope fact referred to in the docstring of `simplex_section_budget_sharpness`. -/
+theorem simplex_section_budget_slope (ε : ℝ) :
+    (2 * (1 + Real.sqrt 2) * (ε - 0) - (3 + 2 * Real.sqrt 2) * (ε ^ 2 - 0 ^ 2)) -
+      (2 * (1 + Real.sqrt 2) * (0 - ε) - (3 + 2 * Real.sqrt 2) * (0 ^ 2 - ε ^ 2)) =
+    4 * (1 + Real.sqrt 2) * ε - 2 * (3 + 2 * Real.sqrt 2) * ε ^ 2 := by
+  ring
+
 end Controls
 
 end Q2Sub100
@@ -3521,3 +3531,4 @@ end Q2Sub100
 #print axioms Q2Sub100.degree1_sharpness_witness
 #print axioms Q2Sub100.degree2_lower_bound_nine_eighths
 #print axioms Q2Sub100.simplex_section_budget_sharpness
+#print axioms Q2Sub100.simplex_section_budget_slope

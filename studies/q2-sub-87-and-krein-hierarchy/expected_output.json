@@ -1,0 +1,37 @@
+{
+  "self_ast_audit": {
+    "float_literals": 0,
+    "bare_asserts": 0,
+    "banned_imports": [],
+    "banned_calls": [],
+    "raw_int_div": 0,
+    "verdict": "PASS"
+  },
+  "q2_sub87_and_binary_sub63": {
+    "beta_exact": "6/25",
+    "C_unrestricted_upper_rational": "135814194761023781289/1562500000000000000",
+    "C_unrestricted_lt_87": true,
+    "C_binary_upper_rational": "9722551609/156250000",
+    "C_binary_lt_63": true,
+    "degree2_OR_exact_ratio": "9/8",
+    "single_point_beta_23_100_rejected": true,
+    "verdict": "PASS"
+  },
+  "general_dim_krein_hierarchy": {
+    "krein_5d_midDefect": "0",
+    "pell_boost_8steps_conserved": true,
+    "starKernel_unit_det": -4,
+    "c4_nonzero_splits": 2,
+    "octahedron_nonzero_splits": 4,
+    "k23_nonzero_splits": 0,
+    "k23_cut_cone_violation": "2",
+    "k33_nonzero_splits": 0,
+    "k33_cut_cone_violation": "6",
+    "euclidean_square_control_energy": "0",
+    "verdict": "PASS"
+  },
+  "mutation_controls": {
+    "mutations_rejected": 16,
+    "verdict": "PASS"
+  }
+}
