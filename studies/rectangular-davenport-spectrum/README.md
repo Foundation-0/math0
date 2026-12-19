@@ -3,6 +3,8 @@
 Let $2 \le m \le n$ be integers and write $R = ([-m, m] \times [-n, n]) \cap \mathbb{Z}^2$. Let $D^{(3)}(R)$ denote the maximum length $a_1 + a_2 + a_3$ of a minimal zero-sum sequence $a_1 v_1 + a_2 v_2 + a_3 v_3 = (0, 0)$ ($a_i \in \mathbb{Z}_{>0}$) supported on exactly three pairwise distinct vectors $v_1, v_2, v_3 \in R$. Define
 $$A(m, n) = \{(i, j) \in \mathbb{Z}_{>0}^2 : \gcd(i, m) = \gcd(j, n) = \gcd(2m - i, 2n - j) = 1\}, \qquad \delta(m, n) = \min_{(i, j) \in A(m, n)} ij.$$
 
+**Status.** Formally verified by the Lean 4.36.0 kernel (`import Init` only; the build, `leanchecker` replay and axiom list are re-run in [CI](../../.github/workflows/rectangular-davenport-spectrum-ci.yml)). The Lean statements have not been independently read against this prose, and the result has not been peer reviewed.
+
 **Theorem.** For all integers $2 \le m \le n$:
 1. **Exact near-extremal spectrum.** An integer $L > 4mn - 2m$ occurs as the length of a minimal zero-sum sequence in $R$ supported on exactly three distinct vectors if and only if $L = 4mn - ij$ for some $(i, j) \in A(m, n)$.
 2. **Exact extremum.**
@@ -26,24 +28,32 @@ Whether the unrestricted Davenport constant $D(R)$ equals $D^{(3)}(R)$ on rectan
 
 ## Files
 
-- [`RectangularDavenportSpectrum.lean`](RectangularDavenportSpectrum.lean): complete end-to-end `Init`-only Lean 4.36.0 proof covering collinear exclusion, Bézout primitivity, rank-two normalization, converse minimality, coprimality equivalence, exact near-extremal spectrum (`spectrum_above_threshold`), and exact extremum (`exact_davenport_three_support`), depending only on `[propext, Classical.choice, Quot.sound]`.
-- [`verify_rectangular_davenport.py`](verify_rectangular_davenport.py): exact-integer Python oracle exhaustively checking all 13,420,684 triples across 27 rectangles ($2 \le m \le 7$, $m \le n \le 8$) and rejecting 208 single-element spectrum perturbations.
-- [`HEADLINER_ENTRY.json`](HEADLINER_ENTRY.json): structured summary record.
-- [`SHA256SUMS`](SHA256SUMS): integrity checksums.
+- [`RectangularDavenportSpectrum.lean`](RectangularDavenportSpectrum.lean): `Init`-only Lean 4.36.0 proof covering collinear exclusion, Bézout primitivity, rank-two normalization, converse minimality, coprimality equivalence, exact near-extremal spectrum (`spectrum_above_threshold`) and exact extremum (`exact_davenport_three_support`).
+- [`CheckAxioms.lean`](CheckAxioms.lean), [`axioms_audit.txt`](axioms_audit.txt): the `#print axioms` output for the ten headline lemmas, produced by `lake env lean CheckAxioms.lean`; every line lists exactly `[propext, Classical.choice, Quot.sound]`. CI regenerates it and fails on any difference.
+- [`verify_rectangular_davenport.py`](verify_rectangular_davenport.py), [`expected_output.txt`](expected_output.txt): exact-integer Python oracle, three parts (below).
+- [`lakefile.toml`](lakefile.toml), [`lean-toolchain`](lean-toolchain), [`SHA256SUMS`](SHA256SUMS): build configuration and integrity checksums.
+
+## What the oracle does and does not check
+
+1. **Spectrum above the threshold, via the gcd criterion.** All 13,420,684 triples of distinct points across 27 rectangles ($2 \le m \le 7$, $m \le n \le 8$) are enumerated; the lengths $L > 4mn - 2m$ of minimal rank-two triples are compared with $\{4mn - ij : (i,j) \in A(m,n)\}$. This uses the same "minimal iff $\gcd = 1$" reduction that Lean proves (`minimal3_bezout`), so it tests the corner-area and coprimality parts, not that reduction. Only lengths above $4mn - 2m$ and only $m \le 7$, $n \le 8$ are exercised.
+2. **Direct-definition cross-check, no gcd shortcut.** For $(m,n) \in \{(2,2),(2,3),(3,3),(2,4),(3,4),(2,5)\}$ every triple of distinct points (collinear triples and triples through the origin included) is examined, all non-negative integer solutions with entries $\le 2mn$ are listed, the componentwise-minimal ones with all multiplicities positive are kept, and the maximum length is compared with $4mn - \delta(m,n)$. This covers collinear exclusion on small boxes.
+3. **Negative controls.** Six mutations of the criterion (drop each of the three gcd conditions, lower the bound $ij \le 2m-1$ by one, swap $m$ and $n$ in the first two gcds, shift every length by one) are each compared with the data of part 1; the script fails unless every mutation disagrees with the data on at least one rectangle.
+
+The oracle is a finite check on the stated range and does not substitute for the Lean proof for larger boxes.
 
 ## Reproduce
 
-Requires Lean 4.36.0 (`lean`, `leanchecker`) and Python 3.10+ (standard library only).
+Requires Lean 4.36.0 (`lake`, `lean`, `leanchecker`) and Python 3.10+ (standard library only). CI runs all of this.
 
 ```sh
 sha256sum -c SHA256SUMS
-lean -DwarningAsError=true -o RectangularDavenportSpectrum.olean RectangularDavenportSpectrum.lean
-LEAN_PATH=. leanchecker -v RectangularDavenportSpectrum
-LEAN_PATH=. leanchecker --fresh RectangularDavenportSpectrum
-rm -f RectangularDavenportSpectrum.olean
-python3 -I -B verify_rectangular_davenport.py
-python3 -I -O -B verify_rectangular_davenport.py
-python3 -I -B -W error verify_rectangular_davenport.py
+lake build
+lake env leanchecker -v RectangularDavenportSpectrum
+lake env leanchecker --fresh RectangularDavenportSpectrum
+lake env lean -DwarningAsError=true CheckAxioms.lean | diff - axioms_audit.txt
+python3 -I -B verify_rectangular_davenport.py | diff - expected_output.txt
+python3 -I -O -B verify_rectangular_davenport.py | diff - expected_output.txt
+python3 -I -B -W error verify_rectangular_davenport.py | diff - expected_output.txt
 ```
 
-All three Python invocations produce byte-identical output: `27 13420684 208`.
+The output `27 13420684 6 6` is: rectangles checked, triples enumerated in part 1, direct cross-check rectangles, mutations rejected.
