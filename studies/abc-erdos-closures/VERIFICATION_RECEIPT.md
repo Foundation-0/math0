@@ -21,4 +21,9 @@ All Lean files in `studies/abc-erdos-closures/lean/` were compiled from source u
 | `FCBridge` | `[propext, Classical.choice, Quot.sound]` | `PASS (5s)` |
 | `SeedCatalytic` | `[propext, Classical.choice, Quot.sound]` | `PASS (4s)` |
 | `Astra.Range` .. `Astra.Rational` (9 modules) | `[propext, Classical.choice, Quot.sound]` | `PASS (9/9, 4–6s each)` |
-| `Wave4ABC`, `Wave4Block`, `Wave4Factorial`, `Erdos367FromAbc`, `Erdos935FromAbc` | Zero-error Lean 4.36.0 compile (`0`-byte logs); independent `leanchecker` replay in follow-up commit | Compiled `RC=0` |
+| `Wave4ABC`, `Wave4Block`, `Wave4Factorial`, `Erdos367FromAbc`, `Erdos935FromAbc` | `[propext, Classical.choice, Quot.sound]` on the #367/#935 headline theorems | `PASS` |
+| `Erdos393FromAbc` | No axiom declarations in source; headline `#print axioms` not separately recorded | `PASS` |
+| `Erdos364FromAbc` | No axiom declarations in source; headline `#print axioms` not separately recorded | `PASS` |
+| `FermatCatalanBealFromAbc` | No axiom declarations in source; headline `#print axioms` not separately recorded | `PASS` |
+
+The `Wave4*`/`Erdos367`/`Erdos935` row and the three rows below it were replayed from source on Mathlib v4.36.0 (`fc4f59e`) with `lean` and `leanchecker`, replacing the earlier deferred entry. `Erdos364FromAbc.lean` compiles with one deprecation warning for `Set.mem_setOf_eq` at line 51.
