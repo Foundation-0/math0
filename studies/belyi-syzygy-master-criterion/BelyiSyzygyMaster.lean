@@ -14,7 +14,11 @@ Self-contained Pure-Init Lean 4 formalization (`import Init` only, zero Mathlib)
    - **Master Slope–Scale Inequality:** `(d - λ w) L ≤ E + a₀ + λ b₀`, explicit
      scale cutoff when `d - λ w > 0`, exact sharpness counterexample `(h, ρ) = (dL, wL)`
      when `d ≤ λ w`, and existence of an admissible slope loss `ε > 0` iff `λ₀ w < d`.
-2. **Exact Classical Diophantine & Erdős Recovery:**
+2. **Classical Diophantine & Erdős bookkeeping (weights assumed by the model):**
+   The two reciprocal-gap theorems below are proved number theory. The rows named after
+   Erdős problems are evaluations of `Qsyz` at weights `(d, w)` that the model *assumes* for
+   each problem; nothing in this file derives `(d, w)` from the problem statements or defines
+   which factors are marked.
    - Universal proofs of the sharp Fermat–Catalan reciprocal gap
      (`1/p + 1/q + 1/r < 1 → ≤ 41/42`, witnessed by `(2, 3, 7)`, `Q_syz = 42/41`)
      and the sharp Beal reciprocal gap (`p, q, r ≥ 3, ≠ (3, 3, 3) → ≤ 11/12`,
@@ -308,8 +312,11 @@ theorem beal_sharp_gap (p q r : Nat) (hp : 3 ≤ p) (hq : 3 ≤ q) (hr : 3 ≤ r
       · have h := beal_gap_ordered q r p hq h3 (by omega) (by omega); grind
       · have h := beal_gap_ordered r q p hr (by omega) (by omega) (by omega); grind
 
-/-- Exact classical quality ratios: Fermat–Catalan `(2,3,7) → 42/41`, Beal `(3,3,4) → 12/11`,
-Erdős #364 (`4/3`, adjacent pair `1`), #936 (`2`), #977/#393 allowance `1/4` (`4`). -/
+/-- Closed rational evaluations of `Qsyz` (decided by the kernel): Fermat–Catalan `(2,3,7) → 42/41`
+and Beal `(3,3,4) → 12/11` follow from the proved reciprocal gaps. The entries `Qsyz 2 (3/2) = 4/3`,
+`Qsyz 1 1 = 1`, `Qsyz 1 (1/2) = 2`, `Qsyz 1 (1/4) = 4` are the weights *assumed* by the model for
+the problems informally labelled Erdős #364 (adjacent pair `1`), #936 and #977/#393; this theorem
+does not connect those weights to the problem statements. -/
 theorem classical_qualities :
     (1 / 2 + 1 / 3 + 1 / 7 : Rat) = 41 / 42 ∧
     Qsyz 1 (41 / 42) = 42 / 41 ∧
@@ -477,9 +484,13 @@ theorem poly_chebyshev_recurrence (j : Nat) :
 
 end CommRingIdentities
 
-/-- **Universal Chebyshev Defect Quality (`∀ j ≥ 1`):**
-For the powerful triple `{X - 1, X, X + 1}` (`s = 5/2, R_out = 0, D = 2j`),
-`Q_syz = 4 j / (4 j - 1) > 1`; for the two outer marks (`s = 2`), `Q_syz = 1`. -/
+/-- **Chebyshev defect quality as a function of an assumed saving `s` (`∀ j ≥ 1`):**
+This is rational arithmetic only: with `D = 2j`, `R_out = 0`, the value `s = 5/2` taken as a bare
+number gives `Q_syz = 4 j / (4 j - 1) > 1`, and `s = 2` gives `Q_syz = 1`. Nothing here links `s`
+to the factors `{X - 1, X, X + 1}` or to `poly_chebyshev_all_orders`. For `T_j^2 - (X^2-1) U^2 = 1`
+the support has `2j + 1` distinct finite roots, i.e. equality in Mason–Stothers, so the radical
+quality of the identity itself is exactly `1`; `Q_syz > 1` here is conditional on an unformalised
+arithmetic hypothesis that would supply `s = 5/2`. -/
 theorem chebyshev_quality_all_orders (j : Rat) (hj : 1 ≤ j) :
     Qsyz (2 * j) (orbifoldWeight (2 * j) 0 (5 / 2)) = (4 * j) / (4 * j - 1) ∧
     1 < Qsyz (2 * j) (orbifoldWeight (2 * j) 0 (5 / 2)) ∧
@@ -606,7 +617,7 @@ theorem residual_degree_certificates :
 
 /-! ## Section 4: Two Certified Arithmetic Obstructions -/
 
-/-! ### Obstruction 1: Moving-Step Square Collapse (#938) & Infinite van Doorn 3-AP Family -/
+/-! ### Obstruction 1: Moving-Step Square Collapse (problem label #938 is the author's citation; not verified here) & Infinite van Doorn 3-AP Family -/
 
 /-- **Moving-Step Square Collapse (`r = 2`, `d ≤ X^θ`):**
 For `θ ≥ 0`, `Q_syz(2, 3/2 + θ) > 1 ↔ θ < 1/2`; at `θ = 1/2`, `Q_syz = 1`.

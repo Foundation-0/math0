@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Independent exact-Q verification oracle for the Belyi-Syzygy Master Criterion.
+"""Exact-Q consistency oracle for the Belyi-Syzygy Master Criterion.
+
+Scope. Section 1 re-derives the same linear algebra as the Lean theorems (z_card and r_out are both
+defined from e_sum, d, g, so the Riemann-Hurwitz identity holds by construction); it can catch an
+arithmetic slip but not a wrong geometric or arithmetic model, and its negative controls only shift
+the constants being compared. The family table evaluates q_syz at weights taken from the Lean/README
+model (it does not derive them from the Erdos problems), and the Chebyshev line
+q_syz(2j, 2j+2-5/2) re-evaluates the formula at the hard-coded s = 5/2. The genuinely independent
+content is the polynomial identities, the squarefreeness (gcd(S, S') = 1) checks and the Pell /
+van Doorn arithmetic. This is a consistency check, not an independent verification of the inputs.
 
 Uses Python standard-library exact integer and rational arithmetic ONLY
 (int, fractions.Fraction, math.gcd). Zero floating-point operations,

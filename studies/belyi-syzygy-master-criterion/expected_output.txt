@@ -1,0 +1,1 @@
+R4 PASS: exact-Q master criterion, 18 family ratios, symbolic Z[X]/Q[X] syzygies, van Doorn + Pell obstructions verified; 39 negative controls rejected
