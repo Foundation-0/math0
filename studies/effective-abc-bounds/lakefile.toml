@@ -1,0 +1,19 @@
+name = "EffectiveAbcBounds"
+version = "0.1.0"
+defaultTargets = ["EffectiveAbcBounds"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+
+[[lean_lib]]
+name = "EffectiveAbcBounds"
+srcDir = "lean"
+roots = ["WieferichCount", "HallPillai", "BrocardBound"]

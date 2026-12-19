@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Picture on the Box · one curvature-rigidity law inside lsernau/abc-lean · math0</title>
-<meta name="description" content="The shared core of lsernau/abc-lean compresses into one universal curvature-rigidity law inside a CAT(0) cone, with an exact erasure boundary. Five Lean 4 modules against the pinned abc-lean (compiled in a CI replay of #191; logs committed under studies/abc-curvature-rigidity/replay).">
+<meta name="description" content="The shared core of lsernau/abc-lean compresses into one universal curvature-rigidity law inside a CAT(0) cone, with an exact erasure boundary. Five Lean 4 modules against the pinned abc-lean (checked in CI; local replay logs committed under studies/abc-curvature-rigidity/replay).">
 <link rel="canonical" href="https://foundation-0.github.io/math0/curvature-rigidity/">
 <meta name="theme-color" content="#07060f">
 <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="math0 · Foundation-0">
 <meta property="og:url" content="https://foundation-0.github.io/math0/curvature-rigidity/">
 <meta property="og:title" content="The Picture on the Box: one curvature-rigidity law inside lsernau/abc-lean">
-<meta property="og:description" content="One distance law in a CAT(0) cone is the common geometric spine of the abc-lean development. Five Lean 4 modules against the pinned abc-lean (compiled in a CI replay of #191; logs committed under studies/abc-curvature-rigidity/replay).">
+<meta property="og:description" content="One distance law in a CAT(0) cone is the common geometric spine of the abc-lean development. Five Lean 4 modules against the pinned abc-lean (checked in CI; local replay logs committed under studies/abc-curvature-rigidity/replay).">
 <meta property="og:image" content="https://foundation-0.github.io/math0/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -147,14 +147,14 @@
       <span class="pill pill-lean">Verified Lean 4</span>
       <span class="pill pill-exact">Exact Analysis</span>
       <span class="pill pill-obs">Verified Obstruction</span>
-      <p><b>Verified Lean 4</b>: the five companion modules compile against the pinned upstream with the standard axioms reported; the compiler and <code>#print axioms</code> logs from the CI replay are committed under <code>studies/abc-curvature-rigidity/replay/</code>. Upstream declarations that are not among those five modules carry no such tag. <b>Exact Analysis</b>: a derivation or a dependency count over the pinned tree. <b>Verified Obstruction</b>: a compiled counterexample.</p>
+      <p><b>Verified Lean 4</b>: the five companion modules compile against the pinned upstream with the standard axioms reported; the compiler and <code>#print axioms</code> logs from a local macOS replay are committed under <code>studies/abc-curvature-rigidity/replay/</code>. Upstream declarations that are not among those five modules carry no such tag. <b>Exact Analysis</b>: a derivation or a dependency count over the pinned tree. <b>Verified Obstruction</b>: a compiled counterexample.</p>
     </div>
   </details>
 
   <article class="prose" id="article">
     <section id="picture" aria-label="Introduction">
       <p class="lead">Open a formalisation like <code>lsernau/abc-lean</code>, over five hundred Lean 4 modules, pinned at commit <code>6b1a33c</code>, and your first instinct is to check edges. Sorting networks here, a <code>+1/4 mod 1</code> shift there, Strassen duality in one corner, Haar integrals and Gibbs measures and Witt jets in others. It looks like a jigsaw assembled piece by piece, and the natural reading strategy is to keep verifying that neighbouring pieces fit.</p>
-      <p>Stop checking edges and step back. The picture on the box is this: the entire shared core of the development compresses into <strong>one universal curvature-rigidity law</strong> inside a $\mathrm{CAT}(0)$ cone, paired with an exact erasure boundary where the combinatorial scaffolding that built the cone vanishes completely from the mathematical surface. Our companion formalisations are published in Foundation-0/math0 under <a href="https://github.com/Foundation-0/math0/tree/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean"><code>studies/abc-curvature-rigidity/lean/</code></a>, pinned against <code>lsernau/abc-lean</code> commit <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code></a>. The companion modules are Lean 4.36.0 source. The author reports compilation against the standard axioms <code>[propext, Classical.choice, Quot.sound]</code> with zero <code>sorry</code> and zero warnings; that output is not committed with the modules. The claim is not that one inequality proves every theorem in the repository — it is sharper and more honest than that: one law is the common geometric spine, and we show exactly where each branch must supply its own flesh.</p>
+      <p>Stop checking edges and step back. The picture on the box is this: the entire shared core of the development compresses into <strong>one universal curvature-rigidity law</strong> inside a $\mathrm{CAT}(0)$ cone, paired with an exact erasure boundary where the combinatorial scaffolding that built the cone vanishes completely from the mathematical surface. Our companion formalisations are published in Foundation-0/math0 under <a href="https://github.com/Foundation-0/math0/tree/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean"><code>studies/abc-curvature-rigidity/lean/</code></a>, pinned against <code>lsernau/abc-lean</code> commit <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code></a>. The companion modules are Lean 4.36.0 source. The <a href="https://github.com/Foundation-0/math0/actions/runs/50506187944">Lean CI replay</a> checks the five modules against the pinned upstream. The merged study includes local macOS compiler output and <code>#print axioms</code> logs. The claim is not that one inequality proves every theorem in the repository — it is sharper and more honest than that: one law is the common geometric spine, and we show exactly where each branch must supply its own flesh.</p>
     </section>
 
     <section id="master-law">
@@ -235,7 +235,7 @@
 
       <div class="unlock">
         <h3><span class="u-no">1</span> Slope-two <code>abc</code> bound with error $2^{2^{70}}$, conditional on the pinned upstream.</h3>
-        <p class="pills"><span class="pill pill-lean">Verified Lean 4</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/AbcSharp70.lean"><code>AbcSharp70.lean</code></a></p>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/AbcSharp70.lean"><code>AbcSharp70.lean</code></a></p>
         <p><code>AbcSharp70.lean</code> states, for positive coprime $a+b=c$, the slope-two bound below. It is not the <code>abc</code> conjecture, which has exponent $1+\varepsilon$ on the radical, and it depends on the pinned upstream development, whose compiled <code>Theorems.abc</code> is outside this page's companion modules. The Fermat threshold is far weaker than Wiles' theorem:</p>
         <div class="eq">$$c \le \exp\!\big(2^{2^{70}}\big)\,\operatorname{rad}(abc)^2, \qquad \text{FLT for } N > 2^{2^{70}} + 6$$</div>
         <p>The structural surprise is where $70$ comes from: the exact $p$-independent scale invariance $\beta \cdot 256A = \frac{\log 2}{2}$ (with $A = p^{128}$, $r = 1800$, first-moment surplus $3A - 2 > 0$) colliding with the vanishing exponent $1{,}034{,}822{,}493{,}844{,}992{,}000{,}000 \lt 2^{70}$. The constant is born in a scale-invariance identity, not in the Gibbs counting itself.</p>
@@ -243,7 +243,7 @@
 
       <div class="unlock">
         <h3><span class="u-no">2</span> Erdős problem #977 and full non-Wieferich prime mass.</h3>
-        <p class="pills"><span class="pill pill-lean">Verified Lean 4</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean"><code>Erdos977OrderClass.lean</code></a></p>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean"><code>Erdos977OrderClass.lean</code></a></p>
         <p><code>Erdos977OrderClass.lean</code> proves $P^+(a^n \pm 1) > n^{2-\eta}$ conditional on the upstream theorem <code>Theorems.abc</code> — closing the open target statement in <code>facebookresearch/atlas-lean</code> and sharpening Stewart's $n^{1+c/\log\log n}$ — together with the full simple-prime mass law</p>
         <div class="eq">$$\sum_{\substack{p \,\|\, a^n \pm 1 \\ p > n^{2-\eta}}} \log p = n\log a - o(n)$$</div>
         <p>The decoupling is clean and worth copying: the entire order-class counting engine (<a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean#L86"><code>filtered_order_bound</code></a>, which bounds the filtered log sum by $\tau(m)\sqrt{Y \log Y \log a}$, and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean#L228"><code>small_mass_tendsto</code></a>) is pure Mathlib with zero dependency on <code>abc</code>; the divisibility backbone <code>radical_sq_dvd_mul_simple</code> and the simple-prime case <code>simple_non_wieferich</code> are likewise <code>abc</code>-free. <code>abc</code> enters only at the final line as a pluggable interface (<code>AbcAt</code> / <code>FullAbc</code>), discharged there by the upstream <code>Theorems.abc</code>, whose proof is outside the companion modules. The headline statements are conditional on that theorem.</p>
@@ -251,7 +251,7 @@
 
       <div class="unlock">
         <h3><span class="u-no">3</span> Many-term Diophantine unlocks — and why $k = 8$ is a real wall.</h3>
-        <p class="pills"><span class="pill pill-lean">Verified Lean 4</span> <span class="pill pill-exact">Exact Analysis</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean"><code>ManyTermsUnlocks.lean</code></a></p>
+        <p class="pills"><span class="pill pill-lean">Lean-checked · pinned upstream inputs</span> <span class="pill pill-exact">Exact Analysis</span> <a class="mod" href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean"><code>ManyTermsUnlocks.lean</code></a></p>
         <p><code>ManyTermsUnlocks.lean</code> proves, conditional on the pinned upstream theorems it calls, <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L20"><code>sparse_overlap</code></a> (a sum-product intersection bound over degree-$d$ number fields, via the compiled Erdős–Szemerédi three-sets theorem), <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L308"><code>four_uniform</code></a> (finiteness for $x_0^k + x_1^k + x_2^k = x_3^k$ when $k = 7$ and $k \ge 9$), and <a href="https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean#L223"><code>factorial_three_high</code></a> (finiteness for $1 + a! + b! = y^k$ when $k \ge 4$, via the bound $y^k \le K^8 4^{28b}$ with $\operatorname{rad}(a!\,b!) \le 4^b$). The two-regime split is doing the work: $k \ge 13$ falls to <code>abc</code> alone with $\varepsilon = 1/5$ and the gap $5k > 64$, while $k \in \{7, 9, \dots, 12\}$ needs the compiled Fermat-surface theorem over $\mathbb{Q}$. The missing case $k = 8$ is not a careless gap. It is a genuine geometric obstruction (<a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/FourTerm.lean#L17-L19"><code>FourTerm.lean:17-19</code></a>): the proof needs lines to be the only genus-$\le 1$ curves on the Fermat surface, and the separate $N = 7$ and $N \ge 9$ arguments genuinely leave degree $8$ open.</p>
       </div>
 
@@ -270,11 +270,11 @@
 
     <section id="ledger">
       <h2>Verification Ledger and Open Slots</h2>
-      <p>All modules below are published in Foundation-0/math0 under <code>studies/abc-curvature-rigidity/lean/</code>, pinned against upstream commit <code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code> and, according to the author, checked with Lean 4.36.0:</p>
-      <p class="note-review">The five companion modules are linked at commit <code>3a14b4c</code> of <a href="https://github.com/Foundation-0/math0/pull/191">pull request #191</a>, so the links keep working after that branch is deleted. #191 is merged: its <code>replay/</code> directory holds the committed compiler and <code>#print axioms</code> logs from a CI replay against the pinned upstream, and the links below point at the merge on <code>main</code>.</p>
+      <p>All modules below are published in Foundation-0/math0 under <code>studies/abc-curvature-rigidity/lean/</code>, pinned against upstream commit <code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code> and checked in the Lean 4.36.0 replay:</p>
+      <p class="note-review">The links below pin merge commit <code>52b5075</code> of <a href="https://github.com/Foundation-0/math0/pull/191">pull request #191</a>. The <a href="https://github.com/Foundation-0/math0/tree/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/replay"><code>replay/</code> directory</a> contains the local macOS compiler and <code>#print axioms</code> logs.</p>
       <div class="table-wrap" role="region" aria-label="Verification ledger" tabindex="0">
         <table class="ledger">
-          <caption>CI replay logs committed (<code>replay/</code>): 0 <code>sorry</code> · 0 warnings · axioms <code>[propext, Classical.choice, Quot.sound]</code></caption>
+          <caption>Local macOS replay logs committed (<code>replay/</code>): 0 <code>sorry</code> · 0 warnings · axioms <code>[propext, Classical.choice, Quot.sound]</code></caption>
           <thead><tr><th scope="col">Module</th><th scope="col" class="num">Theorems</th><th scope="col">Key declarations</th><th scope="col">Status</th></tr></thead>
           <tbody>
             <tr>
@@ -328,7 +328,7 @@
   <div class="qed" aria-hidden="true">∎</div>
   <p class="foot-main">Companion modules: <a href="https://github.com/Foundation-0/math0/pull/191">Foundation-0/math0 #191</a> · upstream: <a href="https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16"><code>lsernau/abc-lean@6b1a33c</code></a> · tracker: <a href="https://github.com/Foundation-0/math0/issues/54">#54</a></p>
   <p class="credits">Written by Ahraz Arifuddin. The formalisation and this page were built with AI assistance; the Lean kernel, not the prose, is what checks every claim tagged Verified Lean 4.</p>
-  <p class="credits"><a href="../">← back to math<sub>0</sub></a></p>
+  <p class="credits"><a href="../#theorems">← back to Math0 theorems</a></p>
 </footer>
 
 <script defer src="./interactive.js"></script>

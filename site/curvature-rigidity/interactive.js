@@ -263,7 +263,7 @@
 
   // ---------------------------------------------------------------- Figure 2: four acts and the erasure boundary
   const UP = "https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/";
-  const CO = "https://github.com/Foundation-0/math0/blob/feat/universal-curvature-rigidity-wave/studies/abc-curvature-rigidity/lean/";
+  const CO = "https://github.com/Foundation-0/math0/blob/52b5075b3be968ebadcf29a41eed6a861234a290/studies/abc-curvature-rigidity/lean/";
   const link = (href, label) => `<a href="${href}"><code>${label}</code></a>`;
 
   const STAGES = [
@@ -279,9 +279,9 @@
     },
     {
       id: "boundary", c: "var(--misformal)", boundary: true, k: "", t: "Erasure boundary",
-      kick: "Erasure boundary", title: "One import, one conversion",
+      kick: "Erasure boundary", title: "The main import and conversion",
       rows: [
-        ["Lean anchors", `${link(UP + "Model/Geodesic/Main.lean#L3", "Model/Geodesic/Main.lean:3")}, the only downstream import of <code>New.Seed.*</code> anywhere in the tree · ${link(UP + "Model/Geodesic/Main.lean#L135", "Main.lean:135")}, the conversion`],
+        ["Lean anchors", `${link(UP + "Model/Geodesic/Main.lean#L3", "Model/Geodesic/Main.lean:3")}, the main downstream import of <code>New.Seed.*</code> (other files in this directory also import <code>New.Seed.Tensor.Duality</code>) · ${link(UP + "Model/Geodesic/Main.lean#L135", "Main.lean:135")}, the conversion`],
         ["Crosses", "One fact: a non-tree functional exists. Line 135 turns <code>hasNonTreeFunctional</code> into the curved, homogeneous, Liouville-obeying structure that everything downstream uses."],
         ["Vanishes", "The whole discrete engine: sorting network, diagonal loop, ribbons, ports. Nothing combinatorial reaches the mathematical surface, which is why the picture on the box is a curvature law and not a circuit lower bound."],
       ],
@@ -296,23 +296,21 @@
       ],
     },
     {
-      id: "lift", c: "var(--review)", k: "ACT III", t: "Lift", s: ["488 shared modules", "Lift/FullNorm/*"], chips: ["DigitPoints", "Interpolation"],
+      id: "lift", c: "var(--review)", k: "ACT III", t: "Lift", s: ["≈490 shared modules", "Lift/FullNorm/*"], chips: ["DigitPoints", "Interpolation"],
       kick: "Act III · Lift", title: "The full-norm bridge and the master law",
       rows: [
         ["Lean anchors", `${link(UP + "Lift/FullNorm/Rules.lean", "New/Lift/FullNorm/Rules.lean")} · <code>HasFullNorm.inner_digitPoint_of_le</code> · ${link(CO + "UniversalCurvatureRigidity.lean#L33", "universal_curvature_rigidity")}`],
-        ["Contributes", "<ul><li>All 488 modules below <code>Rules.lean</code> are shared by both highways: zero Zeta-only files, zero Vojta-only files.</li><li>The bridge evaluates the pairing as $I(b,c)$, which turns the cone into $d^2 = \\|b-c\\|^2_{\\mathrm{Haar}} - 2t\\,\\Delta M + t^2 H(Z)$.</li><li>The absorption bound $\\langle a,b\\rangle_{d\\mu/\\mu} \\le \\langle \\zeta(a,V), y\\rangle_C$ sits at the common ancestor of <code>DigitPoints.lean</code> and <code>Interpolation.lean</code>.</li></ul>"],
+        ["Contributes", "<ul><li>All roughly 490 modules below <code>Rules.lean</code> are shared by both highways: zero Zeta-only files, zero Vojta-only files.</li><li>The bridge evaluates the pairing as $I(b,c)$, which turns the cone into $d^2 = \\|b-c\\|^2_{\\mathrm{Haar}} - 2t\\,\\Delta M + t^2 H(Z)$.</li><li>The absorption bound $\\langle a,b\\rangle_{d\\mu/\\mu} \\le \\langle \\zeta(a,V), y\\rangle_C$ sits at the common ancestor of <code>DigitPoints.lean</code> and <code>Interpolation.lean</code>.</li></ul>"],
         ["Load-bearing", `Drop <code>HasFullNorm</code> and the tripod cone gives $\\mathbf{1}^\\top G\\mathbf{1} = -3 < 0$. <a href="#explorer" data-tripod="1">Show it in Figure 1 ↑</a>`],
       ],
     },
     {
       id: "branches", c: "var(--new)", k: "ACT IV", t: "Branches", s: ["shared law,", "own flesh"], chips: ["Zeta/RH", "Vojta/abc", "Mordell", "Artin L"],
       kick: "Act IV · Branches", title: "Shared skeleton, branch-specific flesh",
-      rows: [
-        ["Zeta / RH", "Law: $D \\cdot D \\le 2 d_1 d_2$ as a $\\mathrm{CAT}(0)$ superadditivity instance. Adds: multiplicative convolution of correspondences, Frobenius shift $\\mu \\mapsto \\mu/p$."],
-        ["Vojta / abc", "Law: the height-bound shape $h \\le \\varepsilon h + C$. Adds: discrete Gibbs counting, Siegel's lemma, jet combinatorics."],
-        ["Mordell", "Law: the $\\mathrm{CAT}(0)$ volume constraint. Adds: Roth/Siegel diophantine input."],
-        ["Artin $L$", "Law: the cone and the digit-profile embedding. Adds: character orthogonality, the functional equation."],
-      ],
+      rows: Array.from(document.querySelectorAll("#scope tbody tr"), (row) => {
+        const [branch, shared, extra] = row.cells;
+        return [branch.innerHTML, `From the law: ${shared.innerHTML}. Additional inputs: ${extra.innerHTML}.`];
+      }),
     },
   ];
 

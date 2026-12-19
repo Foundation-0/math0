@@ -1,7 +1,8 @@
 # math0 website
 
-A static GitHub Pages site that shows off what is in this repository. The mathematics is read and
-re-checked on GitHub; this page is for fun.
+A static GitHub Pages site for Math0. The homepage showcases original theorems and settled
+questions; the full interactive catalogue lives at `catalog.html`. The mathematics can be read
+and re-checked on GitHub.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
 - `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
@@ -34,6 +35,19 @@ re-checked on GitHub; this page is for fun.
   Guide view gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
   `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
+- `records.json` is the hand-written data file. Its `headliners` object holds two uncapped
+  shelves: `theorems` for results developed here, and `solves` for stated problems. Use a proof,
+  a counterexample, or an exactly settled case (name its scope and what remains open), not a
+  tighter bound, an open PR or a conjectural claim. Each card links its research record or
+  original question, and its proof or certificate. The same file
+  supplies the catalogue’s **Hall of Records** (§0). It lists the
+  records (previous best, new result, how it is checked, where the proof is, and a "since improved"
+  note when a later result beats it), the results the tracking issue picks to show first, and the
+  smaller Erdős results. Prose fields are plain text with `$...$` for inline TeX. The builder checks
+  the file and stops on a missing field, a duplicate id, a link that is not https or a bad PR
+  reference. `scripts/test_build_site_records.py` runs the same checks in CI. At each build it also
+  looks up every PR not recorded as merged, so tags change from "in review" to "merged" on their
+  own. New results and "since improved" notes are added by hand.
 - `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier
   as kind "result"; files a PR adds outside the known folders (for example a note under `docs/`) are
   listed on its Blackboard entry.
