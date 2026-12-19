@@ -1,0 +1,36 @@
+{
+  "headliners": [
+    {
+      "problem": "Erdos #782 (Parts I & II)",
+      "title": "Unconditional disproof of Erdős Problem #782 via uniform hyperelliptic cardinality bounds",
+      "tex": "\\#\\{(x,y)\\in\\mathbb{Q}^2 : y^2=f(x)\\}\\le \\operatorname{ack}(9,6),\\quad k\\le \\operatorname{ack}(9,6)(C+1)^4+4,\\quad d\\le 2\\operatorname{ack}(9,6)+7",
+      "text": "Both open parts of Erdős Problem #782 are unconditionally disproved: the squares contain neither arbitrarily long quasi-progressions of bounded diameter nor Hilbert cubes of arbitrarily large dimension. We first prove a general uniform superelliptic cardinality bound over number fields for squarefree curves with 2N < (N - 1) deg f, specialising to at most ack(9, 6) rational points on every squarefree quintic hyperelliptic curve y^2 = f(x). Pigeonholing differences in a diameter-C quasi-progression or signed partial sums of nonzero cube generators then forces five strictly increasing shifts whose translates are all squares, bounding the quasi-progression length by ack(9, 6)(C + 1)^4 + 4 and the Hilbert cube dimension by 2 ack(9, 6) + 7. Sharp non-vacuity controls exhibit a 3-term arithmetic progression (C = 0), a 4-term diameter-4 quasi-progression, and a 3-dimensional Hilbert cube 4 + {0, 4485} + {0, 7392} + {0, 20160} whose eight vertices are all exact squares.",
+      "evidence": "Kernel-verified in Lean 4.36.0 (UniformHyperelliptic.lean, Erdos782.lean) with zero warnings, replayed by leanchecker -v, axioms restricted to [propext, Classical.choice, Quot.sound], and cross-checked by an exact-Q Python oracle.",
+      "url": "https://www.erdosproblems.com/782"
+    },
+    {
+      "problem": "Erdos #373",
+      "title": "Unconditional finiteness of non-trivial factorial products (Erdős Problem #373)",
+      "tex": "\\left\\{(n,(a_1,\\dots,a_k)) : n!=\\prod_{i=1}^k a_i!,\\ n-1>a_1\\ge\\dots\\ge a_k\\ge 2\\right\\}\\text{ is finite}",
+      "text": "Erdős Problem #373 is settled unconditionally in Lean 4: the factorial equation n! = a_1! a_2! ... a_k! with n - 1 > a_1 >= a_2 >= ... >= a_k >= 2 has only finitely many solutions. Combining Bertrand's postulate with a 2-adic Legendre valuation bootstrap and an elementary Stirling upper bound m! 7^m <= 3(3m)^m forces a_2 <= 1.56 log n for large n. Small gaps j = n - a_1 <= 4 are ruled out by applying abc to (n - 1) + 1 = n, whilst larger gaps j >= 5 bypass the Prime Number Theorem altogether via the Prouhet-Tarry-Escott cubic identity m(m + 3)^2 + 4 = (m + 1)^2(m + 4) applied to m = n - 4, whose radical is supported on primes <= a_2. All four classical solutions (9, [7,3,3,2]), (10, [7,6]), (10, [7,5,3]), and (16, [14,5,2]) are verified alongside the sharp relaxed-threshold infinite family (k!, [k! - 1, k]).",
+      "evidence": "Kernel-verified in Lean 4.36.0 (Erdos373.lean) with zero warnings, replayed by leanchecker -v, axioms restricted to [propext, Classical.choice, Quot.sound], and cross-checked by an exact-Q Python oracle.",
+      "url": "https://www.erdosproblems.com/373"
+    },
+    {
+      "problem": "Erdos #939 (r = 4 unconditional, generic r >= 5, sharp r = 6)",
+      "title": "Finiteness frontiers for Erdős Problem #939 on sums of r-powerful numbers",
+      "tex": "|\\operatorname{Erdos939Sums}(4)|<\\infty,\\quad |\\operatorname{Erdos939GenericSums}(r,E)|<\\infty\\ (r\\ge 4),\\quad 100 X_0 X_2 - 9 X_1^2 = 0\\ (r=6)",
+      "text": "We settle the open r = 4 case of Erdős Problem #939 unconditionally: only finitely many coprime pairs of positive 4-powerful numbers have a 4-powerful sum. For every r >= 4, including the open r = 5 frontier where classical many-term abc with exponent C(3, 2) = 3 stalls at 12/5 > 1, we deploy the direct Jacobian many-term abc inequality with slope 2r/(2r - 1) to obtain exponent (2r - 2)/(2r - 1) < 1 (giving 8/9 < 1 at r = 5) and prove finiteness outside the explicit bounded-size polynomial relation locus. Sharp boundary controls verify Cambie's coprime r = 5 witness, Nitaj's r = 3 coprime cube triple, and a prime-indexed infinite family in Erdos939Sums(6) arising from (q^6 + 30^6)^6 = (q^6 - 30^6)^6 + 12 q^30 30^6 + 40 q^18 30^18 + 12 q^6 30^30 whose members all satisfy the explicit size-7 quadratic relation 100 X_0 X_2 - 9 X_1^2 = 0, certifying that relation exclusion is necessary at r = 6.",
+      "evidence": "Kernel-verified in Lean 4.36.0 (Erdos939.lean) with zero warnings, replayed by leanchecker -v, axioms restricted to [propext, Classical.choice, Quot.sound], and cross-checked by an exact-Q Python oracle.",
+      "url": "https://www.erdosproblems.com/939"
+    },
+    {
+      "problem": "Erdos #52 ($250)",
+      "title": "Canonical Erdős Problem #52 closure with uniform integer shifted-product and polynomial-image upgrades",
+      "tex": "\\max(|A+A|,|A\\cdot A|)\\ge C|A|^{2-\\varepsilon},\\quad \\max(|A^h|,|(A+t)^h|)\\ge C|A|^{h-\\varepsilon}\\ (t\\ne 0)",
+      "text": "We formally close the verbatim canonical statement of Erdős Problem #52 (the $250 Erdős-Szemerédi sum-product conjecture over finite subsets of Z, including the empty-set boundary) by bridging the verified sum-product theorem from lsernau/abc-lean, and extend it with two new uniform integer expansion theorems lifted from the rational shifted-product and bivariate polynomial engines. For every h >= 2 and 0 < eps < h, max(|A^h|, |(A + t)^h|) >= C |A|^(h - eps) holds uniformly over all nonzero integer shifts t and all finite integer sets A; for integer polynomials g, h with g != 0, deg g <= r, and 1 <= deg h <= f, max(|A*A|, |{g(y)a + h(y) : a, y in A}|) >= C |A|^(2 - eps) holds uniformly in the coefficients. Arithmetic and geometric progression controls confirm that neither term in the maximum can be omitted and that the nonzero-shift hypothesis t != 0 is sharp.",
+      "evidence": "Kernel-verified in Lean 4.36.0 (Erdos52.lean) with zero warnings, replayed by leanchecker -v, axioms restricted to [propext, Classical.choice, Quot.sound], and cross-checked by an exact-Q Python oracle.",
+      "url": "https://www.erdosproblems.com/52"
+    }
+  ]
+}
