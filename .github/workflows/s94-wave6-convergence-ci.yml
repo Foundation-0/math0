@@ -1,14 +1,35 @@
 name: S94 Wave-6 Convergence CI
 
 on:
+  # Include all declared pin paths: a missing external pin may later enter this repository.
   push:
     branches: [main]
     paths:
-      - "studies/**"
+      - "studies/s94-wave6-convergence/**"
+      - "studies/s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json"
+      - "studies/track-s31-aletheia-v22-society-misfolding-tomography/aletheia_v22_misfolding_certificate.json"
+      - "studies/track-s50-zero-dw-state-transport-tomography/zero_dw_state_transport_certificate.json"
+      - "studies/track-s59-exact-e8-vs-a16-hadamard-law/e8_vs_a16_hadamard_certificate.json"
+      - "studies/track-s70-cross-layer-and-sorted-blockh4-lean4/s70_certificate.json"
+      - "studies/track-s73-lowbit-and-sharednorm-quad-snake/rtx3080_s73_certificate.json"
+      - "studies/track-s78-engram-lora-capacity-siliquant-mdl/s78_engram_lora_siliquant_certificate.json"
+      - "studies/track-s79-2dsd-multipole-dense-sparse-laws/s79_2dsd_multipole_certificate.json"
+      - "studies/track-s80-rocket-songe-unsloth-optimizations/s80_certificate.json"
+      - "studies/track-s86-sovereign-8gb-fourth-order-stack/s86_sovereign_stack_certificate.json"
       - ".github/workflows/s94-wave6-convergence-ci.yml"
   pull_request:
     paths:
-      - "studies/**"
+      - "studies/s94-wave6-convergence/**"
+      - "studies/s76-circular-pc-loop-schur-holonomy/s76_circular_pc_certificate.json"
+      - "studies/track-s31-aletheia-v22-society-misfolding-tomography/aletheia_v22_misfolding_certificate.json"
+      - "studies/track-s50-zero-dw-state-transport-tomography/zero_dw_state_transport_certificate.json"
+      - "studies/track-s59-exact-e8-vs-a16-hadamard-law/e8_vs_a16_hadamard_certificate.json"
+      - "studies/track-s70-cross-layer-and-sorted-blockh4-lean4/s70_certificate.json"
+      - "studies/track-s73-lowbit-and-sharednorm-quad-snake/rtx3080_s73_certificate.json"
+      - "studies/track-s78-engram-lora-capacity-siliquant-mdl/s78_engram_lora_siliquant_certificate.json"
+      - "studies/track-s79-2dsd-multipole-dense-sparse-laws/s79_2dsd_multipole_certificate.json"
+      - "studies/track-s80-rocket-songe-unsloth-optimizations/s80_certificate.json"
+      - "studies/track-s86-sovereign-8gb-fourth-order-stack/s86_sovereign_stack_certificate.json"
       - ".github/workflows/s94-wave6-convergence-ci.yml"
   # Each run above checks only what a change touches; a weekly run checks everything again.
   schedule:
