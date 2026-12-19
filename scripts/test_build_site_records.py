@@ -50,6 +50,14 @@ class CommittedFile(unittest.TestCase):
         self.assertIn("headliners.theorems[0]: problem must be https", B.check_records(r))
         self.assertIn("headliners.solves[0]: repeated proof link", B.check_records(r))
 
+    def test_writeup_must_be_an_existing_site_subpage(self):
+        for link in ("javascript:alert(1)", "../", "does-not-exist/"):
+            with self.subTest(link=link):
+                r = committed()
+                r["headliners"]["theorems"][0]["writeup"] = link
+                self.assertIn("headliners.theorems[0]: writeup must name an existing site subpage",
+                              B.check_records(r))
+
     def test_missing_records_file_fails_the_build(self):
         with TemporaryDirectory() as tmp, patch.object(B, "RECORDS", Path(tmp) / "records.json"):
             with self.assertRaisesRegex(SystemExit, "records.json is required"):

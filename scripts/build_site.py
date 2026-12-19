@@ -1352,6 +1352,11 @@ def check_records(rec: dict) -> list[str]:
                 for k in ("url", "problem"):
                     if not pick[k].startswith("https://"):
                         errs.append(f"{where}: {k} must be https")
+                if "writeup" in pick:
+                    writeup = pick["writeup"]
+                    if not (isinstance(writeup, str) and re.fullmatch(r"[a-z0-9-]+/", writeup)
+                            and (ROOT / "site" / writeup / "index.html").is_file()):
+                        errs.append(f"{where}: writeup must name an existing site subpage")
                 proof_url = pick["url"]
                 for kind in ("blob", "tree"):
                     prefix = f"{REPO_URL}/{kind}/{BRANCH}/"

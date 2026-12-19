@@ -200,7 +200,8 @@
       <div class="f tex" data-tex="${esc(r.tex)}"></div><p>${esc(r.text)}</p>
       <div class="rec-foot"><span class="ev">${esc(r.evidence)}</span>
       <a class="lk" href="${esc(r.problem)}">${source} ↗</a>
-      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a></div></article>`).join("")}</div></div>`).join("");
+      <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a>
+      ${r.writeup ? `<a class="lk" href="${esc(r.writeup)}">Interactive writeup ↗</a>` : ""}</div></article>`).join("")}</div></div>`).join("");
     if (location.hash === "#theorems" || location.hash === "#solves") {
       requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
     }

@@ -559,7 +559,8 @@
         "text": "For two arithmetic digit profiles under the same full-norm envelope, one identity gives their squared distance after an information shift. The residual vanishes exactly when the shifted points coincide. This is the cone theorem, not a claim to solve abc or RH.",
         "evidence": "Lean replay against pinned dependencies",
         "url": "https://github.com/Foundation-0/math0/blob/main/studies/abc-curvature-rigidity/README.md",
-        "problem": "https://github.com/Foundation-0/math0/pull/191"
+        "problem": "https://github.com/Foundation-0/math0/pull/191",
+        "writeup": "curvature-rigidity/"
       },
       {
         "title": "Four vertices suffice to reproduce a resistor network’s response",
