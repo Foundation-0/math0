@@ -8,7 +8,7 @@ Foundation-0's home for machine-checkable mathematics. As of 14 Nov 2026 ([owner
 | **CrocSwap math** | **Incoming.** No CrocSwap-specific tree in the repo yet. |
 | **Base math** | **Incoming.** Shared numeric and proof scaffolding will land here; nothing dedicated is checked in yet. |
 
-**Website:** [foundation-0.github.io/math0](https://foundation-0.github.io/math0/), a tour of everything below, rebuilt on each merge (source in [`site/`](site/README.md)).
+**Website:** [math0.fdn0.org](https://math0.fdn0.org/), a tour of everything below, rebuilt on each merge (source in [`site/`](site/README.md)).
 
 What is here today:
 
