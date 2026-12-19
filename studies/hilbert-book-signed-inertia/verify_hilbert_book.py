@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Independent exact-Q oracle and negative-control suite for Hilbert-Book signed-inertia theorems.
+"""Exact-arithmetic cross-check and negative-control suite for Hilbert-Book signed-inertia theorems.
 
-Verifies all exact algebraic identities, thresholds, negative controls, and falsifiers
-without relying on Python's assert statement (safe under -O, -I, -B, -W error).
+Verifies exact algebraic identities, integer thresholds, explicit witness matrices (over Q, and
+over Q(sqrt r) for the sub-3r block construction), negative controls and falsifiers, without
+relying on Python's assert statement (safe under -O, -I, -B, -W error).
+
+This is a cross-check, not an independent proof: the sharp minima n_min(1..7) and the lower
+barriers rest on the kernel-checked Lean development. Here the upper side is tested by exact
+witnesses (tilted family for r = 3..7 at n = n_min; block construction for r = 19, 20, 22, 23),
+while the lower side is covered only by the integer inequalities (n-3)^2 <= 64r < (n-2)^2.
 """
 from fractions import Fraction
 import math
@@ -127,6 +133,121 @@ def ldl_inertia_q(mat: list[list[Fraction]]) -> tuple[int, int, int]:
                 a[r][i + 1] = a[i + 1][r] = Fraction(0)
             i += 2
     return (pos, neg, zero)
+
+
+class QS:
+    """Exact element a + b*sqrt(R) of Q(sqrt R); R is a fixed non-square positive integer."""
+
+    R = 2
+    __slots__ = ("a", "b")
+
+    def __init__(self, a, b=0) -> None:
+        self.a = Fraction(a)
+        self.b = Fraction(b)
+
+    def __add__(self, o):
+        o = o if isinstance(o, QS) else QS(o)
+        return QS(self.a + o.a, self.b + o.b)
+
+    def __neg__(self):
+        return QS(-self.a, -self.b)
+
+    def __sub__(self, o):
+        o = o if isinstance(o, QS) else QS(o)
+        return QS(self.a - o.a, self.b - o.b)
+
+    def __mul__(self, o):
+        o = o if isinstance(o, QS) else QS(o)
+        return QS(self.a * o.a + QS.R * self.b * o.b, self.a * o.b + self.b * o.a)
+
+    def inv(self):
+        n = self.a * self.a - QS.R * self.b * self.b
+        return QS(self.a / n, -self.b / n)
+
+    def sign(self) -> int:
+        a, b = self.a, self.b
+        if a >= 0 and b >= 0:
+            return 0 if (a == 0 and b == 0) else 1
+        if a <= 0 and b <= 0:
+            return -1
+        d = a * a - QS.R * b * b  # nonzero for non-square R and (a, b) != (0, 0)
+        return (1 if a > 0 else -1) if d > 0 else (1 if b > 0 else -1)
+
+
+def block_construction_residual(m: int, t: int):
+    """Exact Schur form (over Q(sqrt r)) of the sub-3r block construction with r = 3m + t.
+
+    Mirrors `blockMatrix` in lean/TiltedSharp.lean: m blocks of the 8-row (5,12,13) block,
+    t one-coordinate blocks of three rows, and five arms with every entry -1/sqrt(r).
+    Returns (residual, rows_ok, arm_count).
+    """
+    r = 3 * m + t
+    QS.R = r
+    b3 = [[-1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, -1, 0], [0, 0, -1],
+          [Fraction(-5, 13), 0, Fraction(-12, 13)], [0, Fraction(-5, 13), Fraction(-12, 13)],
+          [Fraction(-6, 13), Fraction(-6, 13), 0]]
+    b1 = [Fraction(-1), Fraction(-1), Fraction(-11, 13)]
+    rows = []  # (rational part per coordinate, coefficient of sqrt r applied to every coordinate)
+    for b in range(m):
+        for row in b3:
+            vec = [Fraction(0)] * r
+            for j in range(3):
+                vec[3 * b + j] = Fraction(row[j])
+            rows.append((vec, Fraction(0)))
+    for c in range(t):
+        for x in b1:
+            vec = [Fraction(0)] * r
+            vec[3 * m + c] = x
+            rows.append((vec, Fraction(0)))
+    for _ in range(5):
+        rows.append(([Fraction(0)] * r, Fraction(-1, r)))  # entry -1/sqrt(r) = -(1/r) sqrt(r)
+    # row constraints: entries <= 0 and squared norm <= 1 (a sqrt-row has norm^2 = r * (c^2 * r))
+    rows_ok = all(
+        all(x <= 0 for x in vec) and irr <= 0
+        and sum(x * x for x in vec) + r * irr * irr * r <= 1
+        for vec, irr in rows)
+    n = len(rows)
+    k = n - 2
+    ent = [[QS(rows[i][0][j], rows[i][1]) for j in range(r)] for i in range(n)]
+    colsum = [sum((ent[i][j] for i in range(n)), QS(0)) for j in range(r)]
+    gram = [[sum((ent[i][a] * ent[i][b2] for i in range(n)), QS(0)) for b2 in range(r)]
+            for a in range(r)]
+    half, inv2k = Fraction(1, 2), Fraction(1, 2 * k)
+    resid = [[QS(int(a == b2)) - gram[a][b2] * half + colsum[a] * colsum[b2] * inv2k
+              for b2 in range(r)] for a in range(r)]
+    return resid, rows_ok, n
+
+
+def negative_definite_qs(mat) -> bool:
+    """Exact test that a symmetric matrix over Q(sqrt R) is negative definite (LDL, all pivots < 0)."""
+    n = len(mat)
+    a = [[-x for x in row] for row in mat]
+    for i in range(n):
+        piv = a[i][i]
+        if piv.sign() <= 0:
+            return False
+        pinv = piv.inv()
+        for j in range(i + 1, n):
+            f = a[j][i] * pinv
+            for c in range(i + 1, n):
+                a[j][c] = a[j][c] - f * a[i][c]
+    return True
+
+
+def tilted_witness_inertia(r: int, n: int, t: Fraction):
+    """Exact inertia of the Schur form of the tilted witness: two axis rows per coordinate,
+    r tilted rows with rational unit-norm entries (b, c), and n - 3r zero rows."""
+    scale = 1 + (r - 1) * t * t
+    b, c = (1 - (r - 1) * t * t) / scale, 2 * t / scale
+    rows = [[Fraction(-int(i == j)) for j in range(r)] for i in range(r) for _ in range(2)]
+    rows.extend([-(b if i == j else c) for j in range(r)] for i in range(r))
+    rows.extend([Fraction(0)] * r for _ in range(n - 3 * r))
+    cols = list(zip(*rows))
+    resid = [[star_schur_q(Fraction(int(i == j)), cols[i], cols[j]) for j in range(r)]
+             for i in range(r)]
+    ok_rows = (len(rows) == n and b >= 0 and c >= 0 and all(
+        max(row) <= 0 and sum(x * x for x in row) <= 1 for row in rows))
+    return ldl_inertia_q(resid), ok_rows
 
 
 def main() -> int:
@@ -484,20 +605,47 @@ def main() -> int:
     D3 = [[sum(row[i] * row[j] for row in b3_rows) - (Fraction(2) if i == j else Fraction(0))
            for j in range(3)] for i in range(3)]
     v.check(ldl_inertia_q(D3) == (3, 0, 0), "Sub-3r 3-block M - 2*I_3 strictly positive definite")
+    # 7b'. Explicit exact witnesses at n = n_min (upper side), r = 5, 6, 7, with tilt t = 1/3, and the
+    # same family one arm short (n_min - 1), which must NOT give a negative definite form.
+    for r_val, n_min in [(5, 20), (6, 22), (7, 24)]:
+        inertia, rows_ok = tilted_witness_inertia(r_val, n_min, Fraction(1, 3))
+        v.check(rows_ok and inertia == (0, r_val, 0),
+                f"Exact tilted witness r={r_val}, n={n_min}: rows valid, Schur form negative definite")
+        inertia_short, _ = tilted_witness_inertia(r_val, n_min - 1, Fraction(1, 3))
+        v.check(inertia_short != (0, r_val, 0),
+                f"Same family with n={n_min - 1} is not negative definite (r={r_val})")
     # 7b. Exact-Q check of all five new sharp integer thresholds r = 3..7:
     # (n_min - 3)^2 <= 64*r < (n_min - 2)^2  AND  (n_min - 2 - r - 4)^2 > 16*r (tilted feasibility!)
     for r_val, n_min in [(3, 16), (4, 19), (5, 20), (6, 22), (7, 24)]:
         v.check((n_min - 3) ** 2 <= 64 * r_val < (n_min - 2) ** 2,
-                f"Sharp lower threshold r={r_val}, n_min={n_min}")
+                f"Integer lower threshold r={r_val}, n_min={n_min}")
         v.check(n_min >= 3 * r_val and n_min - r_val - 6 > 0 and (n_min - r_val - 6) ** 2 > 16 * r_val,
                 f"Tilted upper feasibility r={r_val}, n_min={n_min}")
     # 7c. Exact-Q check of the sub-3r construction at r = 21 (7 blocks of 3, n = 61 < 63 = 3*21):
     # Check 3613*r - 3990 > 14430*sqrt(r) <=> (3613*r - 3990)^2 > 14430^2 * r for r = 19, 21, 30
-    for r_big in [19, 21, 30]:
+    for r_big in [19, 20, 21, 22, 30]:
         n_sub = 8 * (r_big // 3) + 3 * (r_big % 3) + 5
         v.check(n_sub < 3 * r_big, f"Sub-3r strict improvement r={r_big}: {n_sub} < {3 * r_big}")
         v.check((3613 * r_big - 3990) ** 2 > (14430 ** 2) * r_big,
                 f"Sub-3r polynomial margin r={r_big}")
+    # 7d. Exact witnesses over Q(sqrt r) for the sub-3r block construction at r not divisible by 3
+    # (r = 19, 20, 22, 23: n = 56, 59, 64, 67 arms) and r divisible by 3 would use only 8-row blocks;
+    # the construction is only claimed for r >= 19, so smaller r serve as negative controls.
+    for r_blk in [19, 20, 22, 23]:
+        m_blk, t_blk = divmod(r_blk, 3)
+        resid, rows_ok, n_arms = block_construction_residual(m_blk, t_blk)
+        v.check(n_arms == 8 * m_blk + 3 * t_blk + 5 and rows_ok,
+                f"Block construction r={r_blk}: {n_arms} arms, rows nonpositive with norm <= 1")
+        v.check(negative_definite_qs(resid),
+                f"Block construction r={r_blk}: exact Schur form over Q(sqrt r) negative definite")
+        v.check(3 * m_blk + t_blk == r_blk and 8 * m_blk + 3 * t_blk + 5 > Fraction(8, 3) * r_blk + 5
+                and 8 * m_blk + 3 * t_blk + 5 <= Fraction(8, 3) * r_blk + Fraction(17, 3),
+                f"Block count r={r_blk} exceeds (8/3)r+5 and obeys (8/3)r+17/3")
+    for r_blk in [7, 10]:  # not claimed below r = 19; checker must be able to reject
+        m_blk, t_blk = divmod(r_blk, 3)
+        resid, _, _ = block_construction_residual(m_blk, t_blk)
+        v.check(not negative_definite_qs(resid),
+                f"Negative control: block construction at r={r_blk} < 19 is rejected")
 
     if v.failed:
         for d in v.details:

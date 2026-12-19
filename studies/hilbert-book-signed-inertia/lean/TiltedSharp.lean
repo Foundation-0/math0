@@ -9,7 +9,8 @@ This module narrows the general signed-arm upper bound from `8r + 3` to:
    `n_min(r) ≤ 3r` for all `r ≥ 10` and five new exact sharp minima
    `n_min(3) = 16`, `n_min(4) = 19`, `n_min(5) = 20`, `n_min(6) = 22`,
    and `n_min(7) = 24`.
-2. `n_min(r) ≤ 8(r/3) + 3(r%3) + 5 ≤ (8/3)r + 5 < 3r` for all `r ≥ 19`,
+2. `n_min(r) ≤ 8(r/3) + 3(r%3) + 5 ≤ (8/3)r + 17/3 < 3r` for all `r ≥ 19`
+   (the intermediate bound `(8/3)r + 5` holds only when `3 ∣ r`),
    via a rational 8-vector 3-block with uniform column sum `37/13` paired
    with five diagonal arms.
 -/
@@ -660,8 +661,9 @@ theorem block_residual_neg {m t r : ℕ} (hmt : 3 * m + t = r) (hr : 19 ≤ r)
     exact mul_le_mul_of_nonneg_right hcoeff (by positivity)
   linarith [h1, h2]
 
-/-- Sub-`3r` breakthrough: for every `r ≥ 19`, `8(r/3) + 3(r%3) + 5 ≤ (8/3)r + 5 < 3r`
-arms realize a strictly negative definite Schur form on `ℝ^r`. -/
+/-- Sub-`3r` construction: for every `r ≥ 19`, `n = 8(r/3) + 3(r%3) + 5` arms realize a strictly
+negative definite Schur form on `ℝ^r`. Here `n = (8/3)r + 5 + (r%3)/3 ≤ (8/3)r + 17/3 < 3r` (the
+bound `(8/3)r + 5` holds only when `3 ∣ r`; for `r%3 = 1, 2` the excess is `1/3, 2/3`). -/
 theorem feasible_sub_three (r : ℕ) (hr : 19 ≤ r) :
     feasibleDim r (8 * (r / 3) + 3 * (r % 3) + 5) := by
   set m := r / 3

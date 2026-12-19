@@ -5,6 +5,10 @@ Compiles all 22 modules with `lean -DwarningAsError=true`, runs `leanchecker -v`
 on each compiled `.olean`, scans all sources for forbidden tokens
 (`sorry|admit|native_decide|unsafe|^axiom`), and independently audits `#print axioms`
 for every named theorem in the final environment.
+
+Note: the theorem enumeration matches non-`private` `theorem`/`lemma` declarations only (private
+names are not addressable from the final environment); `private` declarations are therefore
+covered only through the public theorems that depend on them.
 """
 from __future__ import annotations
 

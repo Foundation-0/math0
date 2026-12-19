@@ -1,17 +1,20 @@
 import Mathlib
 
 /-!
-# Complete CAT(0) Euclidean cones
+# An axiomatisation of complete CAT(0) Euclidean cones (`CatZeroCone`)
 
-Self-contained axiomatization of a complete CAT(0) Euclidean cone (`CatZeroCone`),
-following Bridson–Haefliger (Metric Spaces of Non-Positive Curvature, 1999,
-I.5.6, II.1, II.3.14), Berg–Nikolaev (Quasilinearization and curvature of
-Aleksandrov spaces, 2008), and Reshetnyak (1968).
+`CatZeroCone` is a custom class that axiomatises properties which a genuine complete CAT(0)
+Euclidean cone satisfies (Bridson–Haefliger, Metric Spaces of Non-Positive Curvature, 1999,
+I.5.6, II.1, II.3.14; Berg–Nikolaev 2008; Reshetnyak 1968): an apex `0`, nonnegative scaling
+`t • x`, an inner product determined by the law of cosines at `0`, and a binary operation
+`x ∔ y` satisfying superadditivity of `⟪z, ·⟫` and the Bruhat–Tits norm-square inequality.
 
-A `CatZeroCone` carries an apex `0`, nonnegative scaling `t • x`, an inner
-product determined by the law of cosines at `0`, and a cone sum `x ∔ y`
-(twice the geodesic midpoint of `x` and `y`) satisfying superadditivity of
-`⟪z, ·⟫` and the Bruhat–Tits norm-square inequality.
+**Scope.** In informal sources `x ∔ y` is twice the geodesic midpoint of `x` and `y`, but nothing
+in this file ties `∔` to midpoints or geodesics, and the CAT(0) comparison inequality is not
+stated. So every genuine complete CAT(0) cone is a `CatZeroCone` (the lower barriers therefore
+apply to CAT(0) cones), but showing that a space is a `CatZeroCone` (as for `Book.cone`
+and the upper-bound witnesses) does **not** show it is CAT(0). Equivalence with CAT(0) cones is
+cited, not formalised.
 -/
 
 open Set Filter Topology NNReal RealInnerProductSpace
@@ -35,8 +38,9 @@ class ConeAdd (X : Type*) where
 
 open scoped CatZeroCone
 
-/-- A complete CAT(0) Euclidean cone with apex `0`, scaling by `ℝ≥0`,
-law-of-cosines inner product, and superadditive cone addition `x ∔ y`. -/
+/-- The axiom class described above: apex `0`, scaling by `ℝ≥0`, law-of-cosines inner product,
+and a binary operation `x ∔ y` with superadditivity of `⟪z, ·⟫` and the Bruhat–Tits inequality
+(see the module docstring: this is not proved equivalent to CAT(0)). -/
 class CatZeroCone (X : Type*) extends
     MetricSpace X, CompleteSpace X, Zero X, SMul ℝ≥0 X, Inner ℝ X, ConeAdd X where
   inner_eq : ∀ x y : X, ⟪x, y⟫ = (dist x 0 ^ 2 + dist y 0 ^ 2 - dist x y ^ 2) / 2
