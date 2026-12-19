@@ -1,0 +1,35 @@
+import Erdos1157ThreeEdgeThresholds
+
+#print axioms ThreeEdges.addS
+#print axioms ThreeEdges.mulS
+#print axioms ThreeEdges.constS
+#print axioms ThreeEdges.monoS
+#print axioms ThreeEdges.swapS
+#print axioms ThreeEdges.eraseS
+#print axioms ThreeEdges.binary
+#print axioms ThreeEdges.point
+#print axioms ThreeEdges.pairs
+#print axioms ThreeEdges.link
+#print axioms ThreeEdges.row
+#print axioms ThreeEdges.bound
+#print axioms ThreeEdges.upper
+#print axioms ThreeEdges.appendS
+#print axioms ThreeEdges.extend
+#print axioms ThreeEdges.build
+#print axioms ThreeEdges.six
+#print axioms ThreeEdges.seven
+#print axioms ThreeEdges.eightLower
+#print axioms ThreeEdges.eight
+#print axioms ThreeEdges.jump
+#print axioms FourEdges.point4
+#print axioms FourEdges.triples
+#print axioms FourEdges.link4
+#print axioms FourEdges.row4
+#print axioms FourEdges.bound4
+#print axioms FourEdges.upper4
+#print axioms FourEdges.extend4
+#print axioms FourEdges.build4
+#print axioms FourEdges.good4_of_ordered
+#print axioms FourEdges.six4
+#print axioms FourEdges.seven4Lower
+#print axioms FourEdges.seven4

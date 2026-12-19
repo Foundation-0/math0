@@ -1,3 +1,24 @@
+"""Exact-integer oracle for the Erdos #1157 three-edge and four-edge thresholds.
+
+Python floor: 3.10 (uses `int.bit_count`).  Standard library only; no floating
+point and no bare `assert`.  Run with `python3 -I -B`.
+
+Sections, in output order
+  1. Seven explicit incidence certificates for s = 3 (also the row-fee
+     inequality and the local-rounding bound for each), plus the pointwise
+     inequality 5d <= 12 + d*fee(d) for d <= 10000.
+  2. For t = 0..1000: the exact local-rounding thresholds b = 7, 8, the
+     unrounded global slack at the excluded boundary, the `jump` arithmetic, and
+     (t <= 12) the additive constructions.  Also: for these parameters the
+     window of arXiv:2410.22607's exact-packing-number theorem is empty.
+  3. Eight negative controls (mutated certificates rejected for the expected tag).
+  4. Transversal family b = 12m: the arithmetic is checked for m <= 100 and
+     q in {0, 1, floor(9m^2/2), 9m^2}; the explicit family(m, q) is only
+     constructed and verified for m <= 3.  Nothing here proves the family for all m.
+  5. The s = 4 extension (4-edge certificates, t = 0..1000 arithmetic,
+     t <= 8 constructions) and three negative controls.
+Only (s, q) = (3, 3) and (4, 4) are covered; no general-(s, q) claim is checked.
+"""
 from fractions import Fraction as F
 from itertools import combinations as choose
 
@@ -66,6 +87,10 @@ for t in range(1001):
         r = b*w-3*v
         check(0 <= r < v, "average")
         check(u*b*(b-1)*(b-2)//6 - (v+3*r) == slack, "global")
+    # arXiv:2410.22607: PDN_{s-1}(v,w,u+1) = n needs n*w - u*C(n,s) <= (s-1)v < (n+1)*w - u*C(n+1,s),
+    # a nonempty window only if w > u*C(n,s-1); here w < u*C(b,2) for b = 6, 7, 8.
+    check(all(w < u*(b*(b-1)//2) for b in (6,7,8)), "window3")
+    check(all(w4 < u4*(b*(b-1)*(b-2)//6) for b in (6,7) for w4,u4 in [(6+20*t,t+1)]), "window4")
     check(2*gap(9,c,w,u) == 558+963*t+9*(t%2)-24*c, "nine")
     check((gap(9,c,w,u)>0) == (t>0), "jump")
     if t <= 12:
@@ -128,9 +153,9 @@ for m in range(1,101):
         check(gap(b,n,w,1) == 0 < gap(b+1,n,w,1), "equality")
         old = F(3*b*w-b*(b-1)*(b-2)//6,8)
         check(n-old == F(b,24), "saving")
-        if m <= 2:
+        if m <= 3:
             verify(family(m,q),b,n,w,1)
-print("8 transversal constructions OK, exact improvement b/24 OK")
+print("transversal: arithmetic m<=100 (q in {0,1,floor(9m^2/2),9m^2}) OK; explicit constructions m<=3 OK")
 
 # --- 4-edge (s=4) extension: 20v >= b*(6w - L4(b,w,u)) and exact threshold V_7^(4)(t) = 10 + 35t ---
 X6_4 = [54, 46, 30, 53, 45, 29, 51, 43, 27]
