@@ -1,0 +1,16 @@
+'Causal.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Causal.intervals' depends on axioms: [propext, Quot.sound]
+'Causal.localColour' does not depend on any axioms
+'Causal.localFixed' does not depend on any axioms
+'Causal.changed' does not depend on any axioms
+'Causal.fixedChange' does not depend on any axioms
+'Causal.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Causal.cost' depends on axioms: [propext, Quot.sound]
+'Causal.doubled' does not depend on any axioms
+'Causal.project' depends on axioms: [propext, Quot.sound]
+'Causal.liftCost' depends on axioms: [propext, Quot.sound]
+'Causal.channel' depends on axioms: [propext, Quot.sound]
+'Causal.pointwise' depends on axioms: [propext, Quot.sound]
+'Causal.copies' depends on axioms: [propext, Quot.sound]
+'Causal.uniform' depends on axioms: [propext, Quot.sound]
+'Causal.minimumCopies' depends on axioms: [propext, Quot.sound]

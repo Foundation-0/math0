@@ -9,19 +9,22 @@ def readout (mag s t : Bool) : Int :=
   if s = t then 0 else if mag || s then 1 else -1
 
 def time (a : Int) (s : Bool) := if s then a else -a
-def cone (x y d : Int) : Int :=
-  if y < x ∧ d ≤ x - y then 1 else if x < y ∧ d ≤ y - x then -1 else 0
 
-theorem geometry (a b d : Int) (ha : 0 < a) (hb : 0 < b) (s t : Bool) :
-    cone (time a s) (time b t) d =
-      if b < a ∧ d ≤ a - b then time 1 s
-      else if a < b ∧ d ≤ b - a then -time 1 t
-      else if d ≤ a + b then readout false s t else 0 := by
-  cases s <;> cases t <;> simp [cone, time, readout] <;>
-    repeat' first | rfl | split
-  all_goals
-    try simp only [Decidable.not_and_iff_or_not] at *
-    omega
+/-- Directed causal comparison of events at times `x`, `y` whose squared spatial
+separation is `D`.  The condition is stated in the squared form
+`D ≤ (x - y)^2`, so `D` may be any (rational, after scaling) squared distance and
+the spatial distance `√D` itself is never required to be rational. -/
+def cone (x y D : Int) : Int :=
+  if y < x ∧ D ≤ (x - y) * (x - y) then 1
+  else if x < y ∧ D ≤ (y - x) * (y - x) then -1 else 0
+
+theorem geometry (a b D : Int) (ha : 0 < a) (hb : 0 < b) (s t : Bool) :
+    cone (time a s) (time b t) D =
+      if b < a ∧ D ≤ (a - b) * (a - b) then time 1 s
+      else if a < b ∧ D ≤ (b - a) * (b - a) then -time 1 t
+      else if D ≤ (a + b) * (a + b) then readout false s t else 0 := by
+  have hab : 0 < a * b := Int.mul_pos ha hb
+  cases s <;> cases t <;> simp only [cone, time, readout] <;> grind
 
 def sq (x : Int) := x * x
 
@@ -64,16 +67,16 @@ variable {V : Type}
 abbrev Sign (V : Type) := V → Bool
 abbrev Graph (V : Type) := List (Edge V)
 def obs (s : Sign V) (e : Edge V) := readout e.mag (s e.i) (s e.j)
-def normal (r i j : V) (a b d : Int) : Edge V :=
-  if b < a ∧ d ≤ a - b then ⟨r,i,false⟩
-  else if a < b ∧ d ≤ b - a then ⟨r,j,false⟩
-  else if d ≤ a + b then ⟨i,j,false⟩ else ⟨r,r,false⟩
+def normal (r i j : V) (a b D : Int) : Edge V :=
+  if b < a ∧ D ≤ (a - b) * (a - b) then ⟨r,i,false⟩
+  else if a < b ∧ D ≤ (b - a) * (b - a) then ⟨r,j,false⟩
+  else if D ≤ (a + b) * (a + b) then ⟨i,j,false⟩ else ⟨r,r,false⟩
 
-theorem normalise (r i j : V) (a b d : Int) (ha : 0 < a) (hb : 0 < b)
+theorem normalise (r i j : V) (a b D : Int) (ha : 0 < a) (hb : 0 < b)
     (s t : Sign V) (hs : s r = true) (ht : t r = true) :
-    cone (time a (s i)) (time b (s j)) d = cone (time a (t i)) (time b (t j)) d ↔
-    obs s (normal r i j a b d) = obs t (normal r i j a b d) := by
-  rw [geometry a b d ha hb, geometry a b d ha hb]
+    cone (time a (s i)) (time b (s j)) D = cone (time a (t i)) (time b (t j)) D ↔
+    obs s (normal r i j a b D) = obs t (normal r i j a b D) := by
+  rw [geometry a b D ha hb, geometry a b D ha hb]
   unfold normal
   split
   · simp only [obs, hs, ht]
