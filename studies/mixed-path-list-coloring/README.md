@@ -24,7 +24,9 @@ For equality, put the reversible pairs first and use the length-two paths to cov
 
 The axiom audit of all eight theorems uses only subsets of `[propext, Classical.choice, Quot.sound]`. The formalisation compiles with warnings as errors and passes ordinary and fresh kernel replay. Each exact verifier run produces `524288 509952` followed by a newline.
 
-With Lean 4.36.0 active, run from this directory.
+The directory pins `lean-toolchain` to `leanprover/lean4:v4.36.0`; `axioms_audit.txt` is the output of `lean -DwarningAsError=true CheckAxioms.lean` under that toolchain, and `SHA256SUMS` covers the committed files.
+
+Run from this directory (elan selects 4.36.0 from `lean-toolchain`).
 
 ```sh
 lean -DwarningAsError=true -o MixedPathListColoring.olean MixedPathListColoring.lean
@@ -33,6 +35,8 @@ LEAN_PATH="$PWD" leanchecker --fresh MixedPathListColoring
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B verify.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error verify.py
+LEAN_PATH="$PWD" lean -DwarningAsError=true CheckAxioms.lean   # reproduces axioms_audit.txt
+sha256sum -c SHA256SUMS
 ```
 
 Publication priority remains unverified.
