@@ -470,13 +470,8 @@
       "was_by": "Manan Gupta",
       "text": "A fifteen-state refinement of Gupta's walk: exchange words on eight states and add seven more. A positive integer eigenvector certifies the growth rate.",
       "evidence": "integer eigenvector certificate",
-      "url": "https://github.com/Foundation-0/math0/pull/174",
+      "url": "https://github.com/Foundation-0/sunflower-c49a",
       "prs": [
-        {
-          "repo": "Foundation-0/math0",
-          "number": 174,
-          "state": "open"
-        },
         {
           "repo": "teorth/optimizationproblems",
           "number": 1170,
