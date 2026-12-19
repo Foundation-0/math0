@@ -71,8 +71,8 @@ against the literature today: the generalized Fermat equation `x² + y³ = z¹¹
 (Freitas, Naskręcki, Stoll) needed GRH only for class groups of five number
 fields and is now solved outright; every class-group computation certified by
 Bach's bound is unconditional; the Elkies curve very likely has rank exactly
-28. Artin's primitive root conjecture needs one line once two existing formal
-proofs are built together. `ATLAS.md` lists about forty more, and names the
+28. Artin's primitive root conjecture needed one line once two existing formal
+proofs were built together; that build is in `studies/erdos-373-artin-closures`. `ATLAS.md` lists about forty more, and names the
 results that are *not* unlocked because they need GRH for modular L-functions.
 
 ## How strong is any of this

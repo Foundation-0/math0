@@ -1,0 +1,55 @@
+diff --git a/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean b/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
+index 2e3e8e4..489cf3a 100644
+--- a/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
++++ b/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
+@@ -216,9 +216,8 @@ private lemma exists_gauss_elt {k p : ℕ} [NeZero k] (hp : p.Prime) (hp2 : p 
+     set e := IsCyclotomicExtension.autEquivPow F (cyclotomic.irreducible_rat hk_pos)
+     set a : (ZMod k)ˣ := e σ
+     let u : (ZMod p)ˣ := Units.map (ZMod.castHom hpk (ZMod p)).toMonoidHom a
+-    have hσζ : σ ζ = ζ ^ (a : ZMod k).val := by
+-      have hspec := hζ.autToPow_spec ℚ σ
+-      simp [e, a]
++    have hσζ : σ ζ = ζ ^ (a : ZMod k).val :=
++      IsCyclotomicExtension.autEquivPow_spec F (cyclotomic.irreducible_rat hk_pos) σ
+     have hcast_u : (u : ZMod p) = ((a : ZMod k).val : ZMod p) := by
+       change ZMod.castHom hpk (ZMod p) (a : ZMod k) = ((a : ZMod k).val : ZMod p)
+       rw [← map_natCast (ZMod.castHom hpk (ZMod p)), ZMod.natCast_zmod_val]
+diff --git a/FormalConjecturesProofs/Artin/DedekindContinuation.lean b/FormalConjecturesProofs/Artin/DedekindContinuation.lean
+index dd03e07..392022d 100644
+--- a/FormalConjecturesProofs/Artin/DedekindContinuation.lean
++++ b/FormalConjecturesProofs/Artin/DedekindContinuation.lean
+@@ -786,10 +786,10 @@ lemma lintegral_product_gaussian {K : Type*} [Field K] [NumberField K]
+       positivity
+     have hcont : ContinuousOn (fun t : ℝ => t ^ ((w.mult : ℝ) * σ - 1) *
+         Real.exp (-(Real.pi * (w.mult : ℝ) * (w x) ^ 2) * t ^ (2 : ℝ))) (Set.Ioi 0) :=
+-      (ContinuousOn.rpow_const continuousOn_id (fun t ht => Or.inl ht.ne')).mul
++      (ContinuousOn.rpow_const continuousOn_id (fun t (ht : t ∈ Set.Ioi (0 : ℝ)) => Or.inl (ne_of_gt ht))).mul
+         (Real.continuous_exp.comp_continuousOn
+           (continuousOn_const.mul (ContinuousOn.rpow_const continuousOn_id
+-            (fun t ht => Or.inl ht.ne'))))
++            (fun t (ht : t ∈ Set.Ioi (0 : ℝ)) => Or.inl (ne_of_gt ht)))))
+     have hne : (∫ t in Set.Ioi (0 : ℝ), t ^ ((w.mult : ℝ) * σ - 1) *
+         Real.exp (-(Real.pi * (w.mult : ℝ) * (w x) ^ 2) * t ^ (2 : ℝ))) ≠ 0 := by
+       have hev := hg_eval w
+@@ -1865,7 +1865,7 @@ lemma heckeWeakFEPair_Λ_eq_of_real (K : Type*) [Field K] [NumberField K] {σ :
+       intro c _
+       refine (ENNReal.measurable_ofReal.comp_aemeasurable ?_)
+       have hc : ContinuousOn (fun t : ℝ => t ^ (σ - 1) * ((heckeF (rep c) t).re - 1)) (Set.Ioi 0) :=
+-        (ContinuousOn.rpow_const continuousOn_id fun t ht => Or.inl ht.ne').mul
++        (ContinuousOn.rpow_const continuousOn_id fun t (ht : t ∈ Set.Ioi (0 : ℝ)) => Or.inl (ne_of_gt ht)).mul
+           ((Complex.continuous_re.comp_continuousOn
+             (continuousOn_heckeF (rep c))).sub continuousOn_const)
+       exact hc.aemeasurable measurableSet_Ioi
+diff --git a/FormalConjecturesProofs/Erdos418CototientFC.lean b/FormalConjecturesProofs/Erdos418CototientFC.lean
+index 702f207..2a1a93a 100644
+--- a/FormalConjecturesProofs/Erdos418CototientFC.lean
++++ b/FormalConjecturesProofs/Erdos418CototientFC.lean
+@@ -274,7 +274,7 @@ theorem no_odd_solution (u : ℕ) (hu : Odd u) (h : 2 * u - φ u = 2 * bsM) : Fa
+     have hqu : q ∣ u := ⟨q * c, by rw [hc]; ring⟩
+     have hqφ : q ∣ φ u := by
+       have : u = q * (q * c) := by rw [hc]; ring
+-      rw [this, Nat.totient_mul_of_prime_of_dvd hq (dvd_mul_right q c)]
++      rw [this, Nat.totient_mul_of_dvd (dvd_mul_right q c)]
+       exact dvd_mul_right _ _
+     have h2M : q ∣ 2 * bsM := h ▸ Nat.dvd_sub (dvd_mul_of_dvd_right hqu 2) hqφ
+     have hqodd : ¬ q ∣ 2 := by

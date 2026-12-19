@@ -43,9 +43,9 @@ what everyone downstream believes is open.
 
 | Open statement | The two halves | Step |
 |---|---|---|
-| `erdos_373` (`n! = a₁! ⋯ a_k!` has finitely many non-trivial solutions) | Formal Conjectures proves `erdos_373.variants.of_abc` (Luca 2007); `fc_abc` proves the hypothesis | apply one to the other in one build |
+| `erdos_373` (`n! = a₁! ⋯ a_k!` has finitely many non-trivial solutions) | Formal Conjectures records `erdos_373.variants.of_abc` as proved (Palomar `PALOMAR-2026-12-10-000029`); `fc_abc` proves the hypothesis | **done** in `studies/erdos-373-artin-closures`: built together, local build |
 | `erdos_935.parts.iii` | `erdos_935.variants.parts_iii_of_abc` in `Erdos935FromAbc.lean`; `fc_abc` | apply |
-| `artin_primitive_roots.parts.i`, `.parts.ii`, and the two power variants | `conditional_artin_primitive_roots.*` proved in Formal Conjectures assuming `HooleyHypothesis a`; `Theorems.extendedRiemannHypothesis` | show `HooleyHypothesis a` from the upstream theorem (the two statements of the extended Riemann hypothesis agree after reordering arguments), then apply |
+| `artin_primitive_roots.parts.i`, `.parts.ii`, and the two power variants | `conditional_artin_primitive_roots.*` proved in Formal Conjectures assuming `HooleyHypothesis a`; `Theorems.extendedRiemannHypothesis` | **done** in `studies/erdos-373-artin-closures`: `HooleyHypothesis a` from the upstream theorem, the Hooley proof ported from Lean 4.35.0 to 4.36.0 with a five-line patch, all four statements composed; local build |
 | `Catalan.pillais_conjecture` | `Theorems.pillai` | the same set after swapping the names of the two exponents; Formal Conjectures writes `a x^n − b y^m = c` with truncated subtraction, which agrees because `c > 0` |
 | `SerreUniformity.serre_uniformity` | `Theorems.serre_uniformity_rat` | a real definitional comparison: thirteen listed `j`-invariants against `HasComplexMultiplication`; "every additive automorphism of `E[p]` is Galois" against upstream's `GeometricPoint` |
 | `density_hypothesis_zeta_zeros` | `riemannHypothesis` (already solved in Formal Conjectures) and the classical bound `N(T) ≪ T log T` | under the Riemann hypothesis `N(σ, T) = 0` for `σ > 1/2`; formalise the zero count for `σ = 1/2` |
