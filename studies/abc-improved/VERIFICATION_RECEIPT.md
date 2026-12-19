@@ -1,0 +1,59 @@
+# Verification receipt and replay instructions
+
+## Pins
+
+| Dependency | Revision |
+|---|---|
+| Lean | `leanprover/lean4:v4.36.0` |
+| Mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
+| lsernau/abc-lean (Lake name `Arithmetic`) | `6b1a33c1a32933e35fb9584b09ac00f74f4eea16` |
+
+## What is checked
+
+- **Sharp:** `Defs`, `GluedSystem`, `OnLine`, `Pullback`, `Range`,
+  `Vanishing`, `Count`, `Rational`, `Slope`, `Comparison`
+  under `AbcImproved.*`. This target still imports pinned upstream
+  infrastructure. It does not replay the separate upstream `Theorems.Abc`
+  endpoint for the Effective library.
+- **Conditional consequences:** `Wave4ABC`, `Wave4Block`,
+  `ErdosPowerfulFromAbc`, `ErdosPowerfulBlocksFromAbc` under `Consequences.*`.
+- **Outside this workflow:** `Effective.WieferichCount`,
+  `Effective.HallPillai`, `Effective.BrocardBound`. They depend on the
+  upstream abc endpoint and use its original constant. The README records
+  the author's earlier local report, not a run of this workflow.
+
+The path-scoped **Verify abc-improved package** workflow runs both targets.
+Each job logs the toolchain and resolved upstream pin, builds the target,
+replays the listed modules with `leanchecker -v`, and prints the axiom
+lists for the exact names in `scripts/Audit-*.lean`. It rejects any axiom
+outside `propext`, `Classical.choice`, and `Quot.sound`, and rejects a
+missing or duplicate report. See the GitHub job log for the actual order and
+subset for each theorem. This document does not substitute for a completed
+run on the current commit.
+
+```sh
+lake exe cache get
+bash scripts/check-package.sh sharp
+bash scripts/check-package.sh consequences
+```
+
+The two existing Python scripts check exact coefficient arithmetic separately.
+
+## Local checkpoint
+
+On macOS arm64, Lean 4.36.0 built the four conditional modules. The first
+two module kernel replays completed; the interactive runner stopped the
+remaining replay and the concurrent sharp build before completion. The
+separately invoked conditional audit printed the following eight reports;
+the complete target runs are for CI to confirm.
+
+```text
+'Wave4.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave4.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.two_pow_add_one_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.two_pow_sub_one_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.factorial_add_one_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.factorial_sub_one_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos367.erdos_367.variants.higher_full_parts_abc_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos367.erdos_367.variants.parts_i_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
