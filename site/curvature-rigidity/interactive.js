@@ -151,7 +151,7 @@
           svgText(`E(t*) = ${fmt(emin)}`, { class: "tv-l", x: xt + (xt > W - 190 ? -8 : 8), y: (ys(0) + ye) / 2 + 4, "text-anchor": xt > W - 190 ? "end" : "start" }, svg);
         }
         svgEl("circle", { class: "star", cx: xt, cy: ye, r: 6 }, svg);
-        svgText(`t* = ${fmt(tstar, 2)}`, { class: "star-l", x: xt, y: T + 14, "text-anchor": xt > W - 70 ? "end" : "middle" }, svg);
+        svgText(`t* = ${fmt(tstar, 2)}`, { class: "star-l", x: Math.max(xt, L + 125), y: T + 14, "text-anchor": xt > W - 70 ? "end" : "middle" }, svg);
       } else {
         svgText(`t* = ${fmt(tstar, 2)} →`, { class: "star-l", x: W - R - 6, y: T + 14, "text-anchor": "end" }, svg);
       }

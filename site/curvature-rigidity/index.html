@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Picture on the Box · one curvature-rigidity law inside lsernau/abc-lean · math0</title>
-<meta name="description" content="The shared core of lsernau/abc-lean compresses into one universal curvature-rigidity law inside a CAT(0) cone, with an exact erasure boundary. 177 compiled Lean 4 theorems, 0 sorry, standard axioms.">
+<meta name="description" content="The shared core of lsernau/abc-lean compresses into one universal curvature-rigidity law inside a CAT(0) cone, with an exact erasure boundary. Five Lean 4 modules against the pinned abc-lean (author-reported compile; no log committed).">
 <link rel="canonical" href="https://foundation-0.github.io/math0/curvature-rigidity/">
 <meta name="theme-color" content="#07060f">
 <meta name="color-scheme" content="dark">
@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="math0 · Foundation-0">
 <meta property="og:url" content="https://foundation-0.github.io/math0/curvature-rigidity/">
 <meta property="og:title" content="The Picture on the Box: one curvature-rigidity law inside lsernau/abc-lean">
-<meta property="og:description" content="One distance law in a CAT(0) cone is the common geometric spine of the abc-lean development. 177 compiled Lean 4 theorems, 0 sorry, standard axioms.">
+<meta property="og:description" content="One distance law in a CAT(0) cone is the common geometric spine of the abc-lean development. Five Lean 4 modules against the pinned abc-lean (author-reported compile; no log committed).">
 <meta property="og:image" content="https://foundation-0.github.io/math0/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Picture on the Box: one curvature-rigidity law inside lsernau/abc-lean">
-<meta name="twitter:description" content="One distance law in a CAT(0) cone, its exact erasure boundary, and 177 compiled Lean 4 theorems.">
+<meta name="twitter:description" content="One distance law in a CAT(0) cone, its exact erasure boundary, and five Lean 4 modules (author-reported compile).">
 <meta name="twitter:image" content="https://foundation-0.github.io/math0/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307060f'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='%23ffd166' font-family='serif'%3E%E2%88%8E%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -55,9 +55,9 @@
   </div>
 
   <div class="a-stats">
-    <div class="stat"><div class="n">177</div><div class="l">compiled theorems across 5 modules</div></div>
-    <div class="stat"><div class="n">0</div><div class="l"><code>sorry</code> · 0 warnings</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></div></div>
+    <div class="stat"><div class="n">5</div><div class="l">Lean 4 modules, compile author-reported</div></div>
+    <div class="stat"><div class="n">0</div><div class="l"><code>sorry</code> · 0 warnings, as reported by the author</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">axioms reported: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></div></div>
     <div class="stat"><div class="n">488</div><div class="l">modules shared below <code>Rules.lean</code></div></div>
     <div class="stat"><div class="n">−3</div><div class="l">$\mathbf{1}^\top G_{\mathrm{tripod}}\mathbf{1}$, the curved-cone failure</div></div>
   </div>
@@ -173,7 +173,7 @@
 
     <section id="consequences">
       <h2>What the Law Buys You</h2>
-      <p>Four consequences compile directly under the standard axioms, and the fourth is now closed end-to-end.</p>
+      <p>Four consequences, which the author reports compile directly under the standard axioms; the fourth is closed end-to-end.</p>
 
       <h3><span class="pill pill-lean">Verified Lean 4</span> Information Bessel and augmented Gram PSD.</h3>
       <p>For any finite signed family of profiles $f_i \le a$ with Gram matrix $G_{ij} = I(f_i, f_j)$ and mass vector $m_i = M(f_i)$, and any real weights $w$, <a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean#L151"><code>CurvatureRigidity.augmented_gram_psd</code></a> compiles</p>
@@ -270,48 +270,48 @@
 
     <section id="ledger">
       <h2>Verification Ledger and Open Slots</h2>
-      <p>All modules below are published in Foundation-0/math0 under <code>studies/abc-curvature-rigidity/lean/</code>, pinned against upstream commit <code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code> and checked with Lean 4.36.0:</p>
+      <p>All modules below are published in Foundation-0/math0 under <code>studies/abc-curvature-rigidity/lean/</code>, pinned against upstream commit <code>6b1a33c1a32933e35fb9584b09ac00f74f4eea16</code> and, according to the author, checked with Lean 4.36.0:</p>
       <p class="note-review">The five companion modules are linked at commit <code>3a14b4c</code> of <a href="https://github.com/Foundation-0/math0/pull/191">pull request #191</a>, so the links keep working after that branch is deleted. Compile success inside the pinned upstream checkout is the author's claim; no compiler log is committed with the modules.</p>
       <div class="table-wrap" role="region" aria-label="Verification ledger" tabindex="0">
         <table class="ledger">
-          <caption>177 theorems · 0 <code>sorry</code> · 0 warnings · axioms <code>[propext, Classical.choice, Quot.sound]</code></caption>
+          <caption>Author-reported, no log committed: 0 <code>sorry</code> · 0 warnings · axioms <code>[propext, Classical.choice, Quot.sound]</code></caption>
           <thead><tr><th scope="col">Module</th><th scope="col" class="num">Theorems</th><th scope="col">Key declarations</th><th scope="col">Status</th></tr></thead>
           <tbody>
             <tr>
               <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/UniversalCurvatureRigidity.lean"><code>UniversalCurvatureRigidity.lean</code></a><span class="sha" title="SHA-256">ff246fa28e38ec57…</span></th>
               <td class="num">50</td>
               <td class="decls">under <code>CurvatureRigidity.*</code>: <code>universal_curvature_rigidity</code>, <code>haar_entropy_energy</code>, <code>information_bessel</code>, <code>augmented_gram_psd</code>, <code>height_variation</code>, <code>height_rigidity</code>, <code>height_cut_rigidity</code>, <code>zeta_witt_bridge</code>, <code>gibbs_brownian_gram</code>, <code>filtration_gram_eq_brownian</code>, <code>dirichlet_bessel</code>, <code>dirichlet_bessel_eq_iff</code>, <code>indicator_dirichlet_bessel</code>, <code>residue_dirichlet_bessel</code>, <code>tripod_gram_not_psd</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4.36.0</span> 53/53 <code>#print axioms</code> checks return exactly <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 warnings</td>
+              <td><span class="pill pill-lean">Verified Lean 4.36.0</span> author reports 53/53 <code>#print axioms</code> checks returning exactly <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 warnings</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/AbcSharp70.lean"><code>AbcSharp70.lean</code></a><span class="sha" title="SHA-256">eab0d0c347556d77…</span></th>
               <td class="num">88</td>
               <td class="decls"><code>at70</code>, <code>abc_explicit</code>, <code>fermat_last_theorem_sharp</code>, <code>few_of_two_le</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4</span> 0 <code>sorry</code>, standard axioms</td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> author-reported: 0 <code>sorry</code>, standard axioms</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/Erdos977OrderClass.lean"><code>Erdos977OrderClass.lean</code></a><span class="sha" title="SHA-256">f0f15bc7b4126210…</span></th>
               <td class="num">12</td>
               <td class="decls"><code>filtered_order_bound</code>, <code>small_mass_tendsto</code>, <code>full_mass</code>, <code>erdos_977</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4</span> 0 <code>sorry</code>, standard axioms</td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> author-reported: 0 <code>sorry</code>, standard axioms</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/ManyTermsUnlocks.lean"><code>ManyTermsUnlocks.lean</code></a><span class="sha" title="SHA-256">46cfdf092a7448df…</span></th>
               <td class="num">7<span class="sub-n">14 decls</span></td>
               <td class="decls"><code>sparse_overlap</code>, <code>four_uniform</code>, <code>factorial_three_high</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4</span> 0 <code>sorry</code>, standard axioms</td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> author-reported: 0 <code>sorry</code>, standard axioms</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/Foundation-0/math0/blob/3a14b4c7ef27dde5bd6b2c8c5b6141f14574b909/studies/abc-curvature-rigidity/lean/BrownianGramDirichlet.lean"><code>BrownianGramDirichlet.lean</code></a><span class="sha" title="SHA-256">fec489d09b199571…</span></th>
               <td class="num">20</td>
               <td class="decls"><code>gram_eq_L_D_Lt</code>, <code>det_gram_pos</code>, <code>gramInv_tridiagonal</code>, <code>dirichlet_energy</code>, <code>eqAClock</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4</span> 0 <code>sorry</code>, standard axioms</td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> author-reported: 0 <code>sorry</code>, standard axioms</td>
             </tr>
             <tr class="neg">
               <th scope="row"><a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Layout/RateAdditivity.lean"><code>Model/Gaussian/Layout/RateAdditivity.lean</code></a><span class="sha">upstream · negative result</span></th>
               <td class="num">—</td>
               <td class="decls"><code>ghzRateOn_submodular</code>, <code>ghzRateOn_add</code></td>
-              <td><span class="pill pill-lean">Verified Lean 4</span> 0 <code>sorry</code>, standard axioms</td>
+              <td><span class="pill pill-lean">Verified Lean 4</span> author-reported: 0 <code>sorry</code>, standard axioms</td>
             </tr>
           </tbody>
         </table>
