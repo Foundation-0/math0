@@ -1,0 +1,35 @@
+family	path	lines	sha256	evidence
+382	lean/docs/382.md	53	261dd4017a88163863643474f11802241f4a58c1850d114142d40609b10ce56a	1:# Arithmetic tensor geometry, periods and transcendence
+382	lean/ComparatorChallenges/AlgebraicIndependenceEPi.lean	35	55b6569587cff1f2e9a17d8849f56504ab64af37155944c4bcd80fa9391bab53	31:theorem algebraicIndependent_e_pi
+382	lean/ComparatorChallenges/AlgebraicIndependenceExpPi.lean	20	608f361d5d5887acad3704dfefb31fafe355be4a7c515d47507e2081043b8c9d	12:theorem algebraicIndependent_exp_pi~16:theorem algebraicIndependent_e_add_pi_e_mul_pi
+382	lean/ComparatorChallenges/ComplexFourExponentials.lean	17	1aa92dcbfe319bfceb020a3f933742dd549d5a5b07dfc6e44c6bc7d66bd5c4f9	12:theorem four_exponentials_logarithm
+382	lean/ComparatorChallenges/ComplexLogarithms.lean	26	833b519843124728dca3f0da7ea33a0a4bdb1bee8e9f6289890cf461a36da50e	15:theorem algebraicIndependent_logarithms.{u}~21:theorem algebraicIndependent_pi_primeLogs
+382	lean/ComparatorChallenges/CurvePeriodApproximation.lean	64	62fc4b79af849382de733b71a71a886f20b5e3db374b82abf28936c59dc7f312	37:theorem irrationality_exponent~44:theorem polynomial_approximation~55:theorem simultaneous_approximation
+382	lean/ComparatorChallenges/CurvePeriodSubspace.lean	97	51594693e8dcbf6b3ec6891168808bbf76c6f478e3d147fbe3da129a91746a97	62:theorem projective_subspace~84:theorem integer_subspace
+382	lean/ComparatorChallenges/ExponentialPowers.lean	16	020e8cab7c27d0ae0bcd467a8ee6b2b27f5244e11c91165a2f8ae8ca2e89fd92	9:theorem transcendental_two_pow_e~12:theorem transcendental_e_pow_e_mul_two_pow_e
+382	lean/ComparatorChallenges/FourExponentials.lean	52	f01415dd34043a16786f521e1b64ef07e53da4642596f76b13901cec002f9609	39:theorem four_exponentials_conjecture~48:theorem two_pow_three_pow_transcendental
+382	lean/ComparatorChallenges/HoffmanBasis.lean	68	6b7926aae5863267924f8ab942b7a37a538c4cfe85c7a902220cf6286aec5cdf	56:theorem algebraicIndependent_pi_oddZeta~62:theorem hoffman_basis_rat~65:theorem hoffman_basis_alg
+382	lean/ComparatorChallenges/PadicLogarithms.lean	107	a13385c5dca992b4dcf4bdff8e803bdf0f0262f6098a60e2687491e110d75ae9	38:theorem algebraicIndependent_logarithms~45:theorem logarithmRelationIdeal~54:theorem logarithmMeasure~64:theorem fourExponentials~79:theorem leopoldt~93:theorem grossKuzmin_localNormLog
+382	lean/ComparatorChallenges/PadicSchanuel.lean	39	42ee503cdfb93bc915a788d469492e0797703842a7a0ef0ccdc8f9892b764541	29:theorem trdeg_ge_rationalRank~35:theorem finrank_span_discrepancy
+382	lean/ComparatorChallenges/PiPolynomialApproximation.lean	31	9ff9c1ad011353395031cbb6417214e92a7a8c1149f69bb567d52fffb0608382	13:theorem polynomial_approximation~23:theorem simultaneous_approximation
+382	lean/ComparatorChallenges/RiemannZetaValues.lean	67	44fc9aa00e10e1bdb92a1205a2487117b8a3347aa386ce8e61f1a70e5c57ed13	37:theorem irrational_seven~43:theorem irrational_nine~49:theorem irrational_eleven~55:theorem irrational_odd~64:theorem transcendental_three
+382	lean/ComparatorChallenges/Schanuel.lean	44	8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3	40:theorem schanuel
+382	lean/ComparatorChallenges/SchanuelDiscrepancies.lean	29	284ef61f5606df681c94d374f217269059ae4e274991955bbc479620d5da9589	18:theorem finrank_span_discrepancy~25:theorem exists_derivation_discrepancy_eq
+382	lean/ComparatorChallenges/TranscendentalExpExp.lean	34	b307ec1bce1ee59e87ff75a3758261b80637d07cc09d0adcb98367d05fe52ce7	31:theorem exp_exp_transcendental
+382	lean/ComparatorChallenges/ZagierMZV.lean	100	4bc8e5eb9acbf12f7ea30ce0b2939a9214baf9781cf60c0555d8e398d846364f	96:theorem zagier_conjecture
+383	lean/docs/383.md	36	efd54b3d954716cce5e3d9d98b8c755f35125f9f3f8de86f54cc1289140f31ea	1:# Diophantine problems
+383	lean/ComparatorChallenges/ClassicalABC.lean	69	2ce60a2cf1345c89ca95999580db5c51f149a0a5d46548a303efc8de1204b27c	46:theorem abc~55:theorem abc.variants.lt_constant_mul~64:theorem abc.variants.quality
+383	lean/ComparatorChallenges/EffectiveABC.lean	108	6a2d2b454bceeb687029a981fb7bbbaa9acbdcc2249794799e371364b87cdc87	19:δ / (1 + 2 * δ)~22:2 ^ ⌈64000 / η⌉₊~25:2 ^ ((wittLength η) ^ 50)~28:2 ^ ((digitCount η) ^ 3)~31:3 ^ heightThreshold (eta δ)~69:(cutoff δ : ℝ) *~59:theorem log_radical_bound~67:theorem explicit_abc_bound~73:theorem strict_cutoff~79:theorem optimal_multiplier~86:theorem primrec_maximizers~96:theorem primrec_optimum
+383	lean/ComparatorChallenges/EffectiveVojta.lean	1056	f3c3a370e897939a1dae4b1e94a5bf1e8880697d7e157c881eea801aa4ced60e	1035:theorem coverage~1042:theorem solve_correct~1049:theorem prescribed_correct
+383	lean/ComparatorChallenges/EffectiveZilberPink.lean	1022	90a8c42302d76d217229abcb0c3c41ccccfcc8c30c7fe69c5849708cdac70be3	996:theorem computable_degree_bound~1008:theorem computable_optimal_listing
+383	lean/ComparatorChallenges/MinimalFourTermException.lean	382	68a3673755704ca3de4a75974bc3e280611e449dc0d38e986a3a938ab15e50d4	378:theorem minimal_four_term_exception
+383	lean/ComparatorChallenges/SharpHigherABC.lean	68	7be493e05e8b2224ef672cb71fcb61e55343137a2ecf2f648333ece9fe5c5eef	50:theorem sharp_higher_abc
+383	lean/ComparatorChallenges/TruncatedVojta.lean	425	40579f10fd952a2a24a3642dadcc10ccbeac8b6eb8e855a7f70341d2960b770b	281:theorem truncated_height_inequality~381:theorem height_bound_on_open~405:theorem strong_bombieri_lang
+383	lean/ComparatorChallenges/UnboundedVojta.lean	301	dc706e6e543595241c64ee08eafae88b99c327da906b2300b558e06ac8205b2a	284:theorem relative_truncated_height_inequality
+384	lean/docs/384.md	21	6767a0a01636c6dd8c0a048f5a831a11c3aaea1796c72c71974d01efd052248f	1:# The extended Riemann hypothesis for Dedekind zeta functions
+384	lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean	116	871202bd1c397cdce9d8c8a1621c0d3e3414fc2abf8db4759e1e708ee209ef3d	98:IsDedekindZeta~105:0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2~58:theorem riemannHypothesis~81:theorem generalized_riemann_hypothesis~110:theorem extended_riemann_hypothesis
+384	lean/ComparatorChallenges/HeckeArtin.lean	111	a7c8beb0386687afb40244e7c6549b3a4fe1120a541c5e38199e9ece270f4ee8	28:RegularOffCriticalLine~29:AnalyticAt ℂ L s ∧ L s ≠ 0~107:∀ S, ∃ L~66:theorem exists_heckeLFunction~102:theorem exists_artinLFunction
+383	preprints/The-abc-conjecture-December-11-2026/build/main.tex	7129	107a60261f60a2e39ff4b4d6e007b571ad4a49a0401e7a17bc237d619539a4a7	125:\tow_0(t)=t~126:\tow_{j+1}(t)=2^{\tow_j(t)}~129:N=1+\lceil 1/\eps\rceil~132:\max\big\{\tow_6(10^{15}N),\,\rad(abc)^{1+\eps}~134:c\le K_\eps\rad(abc)^{1+\eps}~135:K_\eps=\tow_6(10^{15}N)~136:computable
+-	lean/lean-toolchain	1	d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b	1:leanprover/lean4:v4.34.1
+-	lean/lake-manifest.json	596	b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168	8:d13f23b723b8a846827a245b89c10fc7d3f11612
+-	pull/8	9	199532d3781a9095500365ddf193cec07f96a2ff4bc125604d3d772d41bf52d8	9:Lean and Comparator were not run while preparing this PR.
