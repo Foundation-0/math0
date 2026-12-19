@@ -29,7 +29,9 @@ re-checked on GitHub; this page is for fun.
   one review, which the card names and links (the most recent standing review, preferring the
   current head), blocker kinds gathered from every standing change request, CI at the head commit,
   size and merge state. It also shows PRs merged in the last 14 days, people, and which folders on
-  `main` have no CI job or checksum file. "How this works" on that page gives the rules. To
+  `main` have no CI job or checksum file. Its views (Queue, Merged, People, Coverage, Guide) sit
+  behind hash routes, so a filtered queue can be linked (`repo/#queue?lane=author&q=lean`); the
+  Guide view gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
   `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
 - `results/<slug>/` folders that an open PR adds without a `catalog.json` entry appear under Frontier

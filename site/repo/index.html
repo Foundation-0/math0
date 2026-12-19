@@ -12,81 +12,179 @@
 <link rel="stylesheet" href="repo.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="home" href="../">math<sub>0</sub></a>
-  <h1>Repo</h1>
-  <nav>
-    <a href="#queue">Queue</a>
-    <a href="#merged">Merged</a>
-    <a href="#people">People</a>
-    <a href="#coverage">Coverage</a>
-    <a href="#how">How this works</a>
-    <a id="gh" href="https://github.com/Foundation-0/math0">GitHub ↗</a>
-  </nav>
+  <div class="top-in">
+    <a class="brand" href="../" title="Back to the public site">math<sub>0</sub></a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <span class="brand-page">Repo</span>
+    <nav class="tabs" aria-label="Views">
+      <a href="#queue" data-view="queue">Queue <span class="n" id="n-queue"></span></a>
+      <a href="#merged" data-view="merged">Merged <span class="n" id="n-merged"></span></a>
+      <a href="#people" data-view="people">People <span class="n" id="n-people"></span></a>
+      <a href="#coverage" data-view="coverage">Coverage <span class="n" id="n-coverage"></span></a>
+      <a href="#guide" data-view="guide">Guide</a>
+    </nav>
+    <div class="top-meta">
+      <span id="built" class="built"></span>
+      <a id="gh" class="gh" href="https://github.com/Foundation-0/math0" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
 </header>
 
-<main>
-  <p class="lede">A working view for contributors and maintainers. It shows each open pull request's next step, what its reviewers confirmed and what still holds it, CI at its head commit, what merged recently, and which folders on <code>main</code> have no CI job or checksum file. It rebuilds with the public site. <span id="built"></span></p>
+<main id="main" tabindex="-1">
 
-  <section id="queue">
-    <h2>Review queue <span class="dim" id="queue-count"></span></h2>
-    <div class="tiles" id="tiles"></div>
-    <div class="bar">
-      <div class="chips" id="filters" role="tablist"></div>
-      <input id="q" type="search" placeholder="filter: title, author, folder, blocker…" autocomplete="off">
-      <select id="sort" aria-label="Sort">
-        <option value="next">sort: next step</option>
-        <option value="updated">sort: recently updated</option>
-        <option value="idle">sort: longest idle</option>
-        <option value="age">sort: oldest</option>
-        <option value="size">sort: largest</option>
-      </select>
+  <!-- ============================================================ queue -->
+  <section class="view" id="v-queue" data-view="queue" aria-labelledby="h-queue">
+    <div class="view-head">
+      <h1 id="h-queue">Review queue</h1>
+      <p class="view-sub" id="queue-sub">Every open pull request, grouped by what it needs next and whose move that is.</p>
     </div>
-    <div class="prs" id="prs"></div>
-  </section>
 
-  <section id="merged">
-    <h2>Merged in the last 14 days <span class="dim" id="merged-count"></span></h2>
-    <ol class="merged" id="merged-list"></ol>
-  </section>
+    <div class="lanes" id="lanes" role="group" aria-label="Filter by whose move it is"></div>
 
-  <section id="people">
-    <h2>People</h2>
-    <p class="sub">Open PRs authored, PRs merged in the last 14 days, and reviews on open PRs. A review is out of date when the author has pushed new commits since it was written.</p>
-    <table class="grid" id="people-table"></table>
-  </section>
-
-  <section id="coverage">
-    <h2>Coverage on main <span class="dim" id="coverage-count"></span></h2>
-    <p class="sub">Each folder under <code>studies/</code>, <code>projects/</code>, <code>packages/</code> and <code>dec12_engines/</code>. "CI" means some workflow in <code>.github/workflows/</code> names the folder's path. The checksum column looks for a <code>SHA256SUMS</code> file. Reviewers most often block a PR for a missing CI job, so gaps here are good first fixes.</p>
-    <div class="bar">
-      <div class="chips" id="cov-filters"></div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="q" type="search" placeholder="Filter by title, author, folder, blocker…" autocomplete="off" aria-label="Filter pull requests">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="seg" id="kinds" role="group" aria-label="Kind of pull request"></div>
+      <label class="select">
+        <span class="sr">Sort</span>
+        <select id="sort">
+          <option value="next">Group by next step</option>
+          <option value="updated">Recently updated</option>
+          <option value="idle">Longest idle</option>
+          <option value="age">Oldest first</option>
+          <option value="size">Largest first</option>
+        </select>
+      </label>
+      <button class="btn-ghost" id="expand-all" type="button">Expand all</button>
     </div>
-    <table class="grid" id="coverage-table"></table>
+    <div class="flags" id="flags"></div>
+
+    <div class="list-head" aria-hidden="true">
+      <span>Pull request</span>
+      <span class="lh-sig"><span title="Math checked · Computations reproduce · Lean proof checked">Checks</span><span>CI at head</span><span>Reviews</span><span>Updated</span></span>
+    </div>
+    <div id="prs" class="prs"></div>
   </section>
 
-  <section id="how">
-    <h2>How this works</h2>
-    <dl class="how">
-      <dt>Next step</dt>
-      <dd><b>needs review</b>: no review yet. <b>needs re-review</b>: changes were requested, and every standing change request predates the latest commits. <b>author fixes</b>: changes were requested at the current head. <b>maintainer call</b>: the open item needs a maintainer decision or a licence answer. <b>waiting on another PR</b>: the open item names another open PR. <b>waiting on CI</b> / <b>fix CI</b> / <b>ready to merge</b>: approved, then sorted by CI state.</dd>
-      <dt>Verdicts</dt>
-      <dd>Counted the way GitHub counts them. A reviewer's verdict is their latest approve, request-changes or dismissed review, and a later comment review does not replace it. A comment counts only for a reviewer who has no verdict review. A comment whose text says "verdict: changes requested" counts as a change request only while it is at the current head and no approval has landed after it. Dismissed and bot reviews do not count. ⟳ marks a verdict given on an earlier commit.</dd>
-      <dt>The three boxes</dt>
-      <dd>These also appear, without the review text, on the public page. <b>Math checked</b>: some reviewer's latest review has a sentence confirming the mathematics (re-derived, recomputed, checks out). <b>Computations reproduce</b>: a sentence confirming the verifiers re-run to the same certificates or hashes. <b>Lean proof checked</b> (shown only when the PR has Lean files): a sentence confirming the Lean build or axiom audit passes. A checked Lean proof also ticks Math checked. A box is cleared when any current review or comment (see Polish only?) reports an open problem of its kind, even if another review confirmed it: a proof gap clears Math checked, a reproducibility or verifier problem clears Computations reproduce, and a Lean problem (a <code>sorry</code>, an extra axiom, a file that does not build, "not built", "checked by eye") clears Lean proof checked. A sentence that both confirms and reports a problem ("the rest checks out, but the verifier returns 999 for zero") counts only as the problem. Dismissed reviews, bot reviews and the PR author's own reviews do not count: a box means someone other than the author checked.</dd>
-      <dt>Overriding a box</dt>
-      <dd>Add a label to the PR: <code>verified:math</code>, <code>verified:repro</code> or <code>verified:lean</code> ticks the box, and <code>unverified:math</code> and so on clears it. The page picks up the change at the next build, which runs every two hours, on every push to <code>main</code>, or on demand from the Pages workflow.</dd>
-      <dt>Public status</dt>
-      <dd>"Checked · held for final fixes and polish" is a claim that only polish is left, so a maintainer makes it, not the parser. It needs all three of these. First, the <code>held:polish</code> label on the PR, applied after the latest standing change request by someone other than the PR's author: a new change request takes the status off until a maintainer removes the label and adds it again, and a label in the same second as a change request does not count, since the order cannot be told. Second, Math checked ticked. Third, no current review or comment reporting an open problem: a proof gap (an invalid, unproved or incomplete step, a false bound, a missing case), a reproducibility problem, a verifier defect, or a Lean problem. Everything else shows "in review", and approved PRs show "approved". Review text, reviewer names, CI and blockers appear only on this page.</dd>
-      <dt>Polish only?</dt>
-      <dd>When every standing change request reads as polish only (CI, wording and citations, a licence answer, a maintainer call, or another PR), Math checked is ticked, and no problem is reported, the card says so and suggests the label. The parser can miss a problem stated in words it does not know, so read the reviews before adding the label. The parser can stop the public status but cannot set it. Problems are looked for in every sentence of every current review or comment, not only in sentences worded as blockers. That is each reviewer's latest verdict review and everything they posted after it (comment reviews, inline comments filed on their own, conversation comments), plus anything anyone posted after the latest change request, so a problem reported after the label is applied still takes the status off. A later comment never changes a verdict. The PR author's own replies are not read for problems, since they quote the findings they answer. A sentence saying a problem is "not fixed", "not addressed" or "needs to be fixed" counts as open. Words quoted from the PR, and absences such as "no sorry" or "found no counterexample", do not count. Tags in red are reported problems.</dd>
-      <dt>Quoted sentences</dt>
-      <dd>The ✓ and ◇ lines both come from one review: the most recent standing review at the current head, or the most recent standing review if none is at the head. The card names that review and links it, and the ◇ line appears only when that review requests changes. The blocker tags, by contrast, gather the open items of every standing change request, including its inline comments. A simple rule picks the sentences, so open the full review before acting on one.</dd>
-    </dl>
+  <!-- ============================================================ merged -->
+  <section class="view" id="v-merged" data-view="merged" aria-labelledby="h-merged" hidden>
+    <div class="view-head">
+      <h1 id="h-merged">Merged</h1>
+      <p class="view-sub" id="merged-sub">Pull requests merged into <code>main</code> in the last 14 days.</p>
+    </div>
+    <figure class="chart-card">
+      <figcaption><span id="chart-title">Merges per day</span><span class="dim" id="chart-hint">Click a day to show only it</span></figcaption>
+      <div class="cols" id="cols"></div>
+      <div class="tip" id="tip" role="status" hidden></div>
+    </figure>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="mq" type="search" placeholder="Filter merged pull requests…" autocomplete="off" aria-label="Filter merged pull requests">
+      </label>
+      <div class="seg" id="m-authors" role="group" aria-label="Author"></div>
+    </div>
+    <div id="merged-list" class="days"></div>
   </section>
+
+  <!-- ============================================================ people -->
+  <section class="view" id="v-people" data-view="people" aria-labelledby="h-people" hidden>
+    <div class="view-head">
+      <h1 id="h-people">People</h1>
+      <p class="view-sub">Who has work open, what landed in the last 14 days, and who is reviewing. A review is <em>out of date</em> when the author has pushed since it was written. Click a name to see their pull requests in the queue.</p>
+    </div>
+    <div class="table-wrap"><table class="tbl" id="people-table"></table></div>
+  </section>
+
+  <!-- ============================================================ coverage -->
+  <section class="view" id="v-coverage" data-view="coverage" aria-labelledby="h-coverage" hidden>
+    <div class="view-head">
+      <h1 id="h-coverage">Coverage on main</h1>
+      <p class="view-sub">Each folder under <code>studies/</code>, <code>projects/</code>, <code>packages/</code> and <code>dec12_engines/</code>. A folder has <b>CI</b> when some workflow in <code>.github/workflows/</code> names its path, and <b>checksums</b> when it holds a <code>SHA256SUMS</code> file. A missing CI job is the most common reason reviewers block a PR, so these gaps make good first fixes.</p>
+    </div>
+    <div class="meters" id="meters"></div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="cq" type="search" placeholder="Filter folders…" autocomplete="off" aria-label="Filter folders">
+      </label>
+      <div class="seg" id="cov-filters" role="group" aria-label="Show"></div>
+      <div class="seg" id="cov-tops" role="group" aria-label="Top-level folder"></div>
+    </div>
+    <div class="table-wrap"><table class="tbl cov" id="coverage-table"></table></div>
+  </section>
+
+  <!-- ============================================================ guide -->
+  <section class="view" id="v-guide" data-view="guide" aria-labelledby="h-guide" hidden>
+    <div class="view-head">
+      <h1 id="h-guide">Guide</h1>
+      <p class="view-sub">How to read this page, and the exact rules behind every status it shows. The page rebuilds with the public site: every two hours, on every push to <code>main</code>, and on demand from the Pages workflow.</p>
+    </div>
+    <div class="guide">
+      <nav class="toc" aria-label="On this page">
+        <a href="#g-key">Visual key</a>
+        <a href="#g-next">Next step</a>
+        <a href="#g-verdicts">Verdicts</a>
+        <a href="#g-boxes">The three boxes</a>
+        <a href="#g-override">Overriding a box</a>
+        <a href="#g-public">Public status</a>
+        <a href="#g-polish">Polish only?</a>
+        <a href="#g-quotes">Quoted sentences</a>
+      </nav>
+      <div class="guide-body">
+        <article id="g-key" class="g-card">
+          <h2>Visual key</h2>
+          <div id="key"></div>
+        </article>
+        <article id="g-next" class="g-card">
+          <h2>Next step</h2>
+          <p><b>needs review</b>: no review yet. <b>needs re-review</b>: changes were requested, and every standing change request predates the latest commits. <b>author fixes</b>: changes were requested at the current head. <b>maintainer call</b>: the open item needs a maintainer decision or a licence answer. <b>waiting on another PR</b>: the open item names another open PR. <b>waiting on CI</b> / <b>fix CI</b> / <b>ready to merge</b>: approved, then sorted by CI state. <b>needs verdict</b>: reviewed, but no standing review approves or requests changes.</p>
+        </article>
+        <article id="g-verdicts" class="g-card">
+          <h2>Verdicts</h2>
+          <p>Counted the way GitHub counts them. A reviewer's verdict is their latest approve, request-changes or dismissed review, and a later comment review does not replace it. A comment counts only for a reviewer who has no verdict review. A comment whose text says "verdict: changes requested" counts as a change request only while it is at the current head and no approval has landed after it. Dismissed and bot reviews do not count. A dashed ring (or ⟳) marks a verdict given on an earlier commit.</p>
+        </article>
+        <article id="g-boxes" class="g-card">
+          <h2>The three boxes</h2>
+          <p>These also appear, without the review text, on the public page. <b>Math checked</b>: some reviewer's latest review has a sentence confirming the mathematics (re-derived, recomputed, checks out). <b>Computations reproduce</b>: a sentence confirming the verifiers re-run to the same certificates or hashes. <b>Lean proof checked</b> (shown only when the PR has Lean files): a sentence confirming the Lean build or axiom audit passes. A checked Lean proof also ticks Math checked.</p>
+          <p>A box is cleared when any current review or comment (see <a href="#g-polish">Polish only?</a>) reports an open problem of its kind, even if another review confirmed it: a proof gap clears Math checked, a reproducibility or verifier problem clears Computations reproduce, and a Lean problem (a <code>sorry</code>, an extra axiom, a file that does not build, "not built", "checked by eye") clears Lean proof checked. A sentence that both confirms and reports a problem ("the rest checks out, but the verifier returns 999 for zero") counts only as the problem. Dismissed reviews, bot reviews and the PR author's own reviews do not count: a box means someone other than the author checked.</p>
+        </article>
+        <article id="g-override" class="g-card">
+          <h2>Overriding a box</h2>
+          <p>Add a label to the PR: <code>verified:math</code>, <code>verified:repro</code> or <code>verified:lean</code> ticks the box, and <code>unverified:math</code> and so on clears it. The page picks up the change at the next build, which runs every two hours, on every push to <code>main</code>, or on demand from the Pages workflow.</p>
+        </article>
+        <article id="g-public" class="g-card">
+          <h2>Public status</h2>
+          <p>"Checked · held for final fixes and polish" is a claim that only polish is left, so a maintainer makes it, not the parser. It needs all three of these:</p>
+          <ol>
+            <li>The <code>held:polish</code> label on the PR, applied after the latest standing change request by someone other than the PR's author. A new change request takes the status off until a maintainer removes the label and adds it again, and a label in the same second as a change request does not count, since the order cannot be told.</li>
+            <li>Math checked ticked.</li>
+            <li>No current review or comment reporting an open problem: a proof gap (an invalid, unproved or incomplete step, a false bound, a missing case), a reproducibility problem, a verifier defect, or a Lean problem.</li>
+          </ol>
+          <p>Everything else shows "in review", and approved PRs show "approved". Review text, reviewer names, CI and blockers appear only on this page.</p>
+        </article>
+        <article id="g-polish" class="g-card">
+          <h2>Polish only?</h2>
+          <p>When every standing change request reads as polish only (CI, wording and citations, a licence answer, a maintainer call, or another PR), Math checked is ticked, and no problem is reported, the card says so and suggests the label. The parser can miss a problem stated in words it does not know, so read the reviews before adding the label. The parser can stop the public status but cannot set it.</p>
+          <p>Problems are looked for in every sentence of every current review or comment, not only in sentences worded as blockers. That is each reviewer's latest verdict review and everything they posted after it (comment reviews, inline comments filed on their own, conversation comments), plus anything anyone posted after the latest change request, so a problem reported after the label is applied still takes the status off. A later comment never changes a verdict. The PR author's own replies are not read for problems, since they quote the findings they answer. A sentence saying a problem is "not fixed", "not addressed" or "needs to be fixed" counts as open. Words quoted from the PR, and absences such as "no sorry" or "found no counterexample", do not count. Tags in red are reported problems.</p>
+        </article>
+        <article id="g-quotes" class="g-card">
+          <h2>Quoted sentences</h2>
+          <p>The ✓ and ◇ lines both come from one review: the most recent standing review at the current head, or the most recent standing review if none is at the head. The card names that review and links it, and the ◇ line appears only when that review requests changes. The blocker tags, by contrast, gather the open items of every standing change request, including its inline comments. A simple rule picks the sentences, so open the full review before acting on one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="load" id="load" role="status">Loading…</div>
 </main>
 
-<footer><p id="foot"></p></footer>
+<footer class="foot"><p id="foot"></p></footer>
 <script src="../js/repo.js"></script>
 </body>
 </html>
