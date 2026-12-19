@@ -8,7 +8,7 @@ Four Lean 4.36.0 modules (56 public theorems, 6,263 lines) built over [`lsernau/
 |---|---:|---|
 | `SharpIteratedExpansion.lean` | 9 | Geometric-mean three-set affine expansion; sharp triangular $h$-fold exponent $h - \frac{h(h-1)}{2(n+1)}$; max-budget $h=3$ negative control; arbitrary-degree rational and full $\mathrm{PGL}_2(F)$ bivariate expansion |
 | `StratifiedSubspaceDescent.lean` | 15 | Single explicit integer polynomial $Q_{m,E}$ cutting out `HasRelationOfSize E`; recursive dimension stratification $0 \le r \le m-1$ through `Vojta.LogJacobiansLE`; unconditional slope $2$ on $(x_2/x_3)^2 = 4(x_1/x_3)$ over every number field $K$; generic Northcott finiteness for diagonal surfaces ($N = 5, 6, 8$) and primitive mixed powers including $(4,5,6,7)$ |
-| `MobiusCrossRatioRigidity.lean` | 11 | Cardinality-preserving normal form $\varphi_u(x) = (x+u)/(x+1)$ ($u \notin \{0,1\}$); 4-point cross-ratio rigidity and 3-point linear pole recovery; involution $\varphi_u(u/a) = u/\varphi_u(a)$ and ghost-branch slope invariance; uniform two-step Case-4 expansion; three kernel-verified single-place obstructions |
+| `MobiusCrossRatioRigidity.lean` | 11 | Cardinality-preserving normal form $\varphi_u(x) = (x+u)/(x+1)$ ($u \notin \{0,1\}$); 4-point cross-ratio rigidity and 3-point linear pole recovery; involution $\varphi_u(u/a) = u/\varphi_u(a)$ and ghost-branch slope invariance; uniform two-step Case-4 expansion; three formalised single-place obstructions |
 | `UnilateralMobiusCase4.lean` | 21 | Reversed-Cartesian incidence injection and exact Vieta curve multiplicity $\le 2$; uniform-$u$ unilateral $5/4$ and uniform-$h$ $3/2 - 2^{-h}$ in every linearly ordered field; topology-free VC-dimension-$3$ complex and all-number-field $13/12 - o(1)$; direct 3-chart hyperelliptic `IsGeneralType` + uniform Bombieri–Lang bounded-rank quadratic expansion, sharp multiplicative energy, and exact $u = -1$ double-fiber control |
 
 ---
@@ -19,31 +19,31 @@ Replacing the uniform ambient cardinality $\max(|A|,|B|,|C|) \le N$ in the three
 
 $$\max\bigl(|A^h|,\; |(A+t)^h|\bigr) \;\ge\; |A|^{\,h - \frac{h(h-1)}{2(n+1)}} \qquad (h \ge 2)$$
 
-(`iterated_shifted_products_sharp_large`), which is strictly stronger for every $h \ge 3$ (`iterated_shifted_products_sharp_strict_improvement`). A kernel-verified negative control (`max_budget_two_sequence_obstruction`) proves that the max-budgeted two-sequence game cannot even attain $3 - 3/(n+1)$ at $h = 3$, certifying that the geometric-mean volume upgrade is load-bearing rather than cosmetic. Clearing denominators lifts coefficient-uniform bivariate expansion from polynomials to arbitrary-degree rational functions $P_1(y)/Q_1(y)\cdot a + P_2(y)/Q_2(y)$ and to every non-degenerate $\mathrm{PGL}_2(F)$ Möbius family across all four coefficient regimes (`rational_bivariate_expansion`, `full_pgl2_bivariate_expansion`).
+(`iterated_shifted_products_sharp_large`), which is strictly stronger for every $h \ge 3$ (`iterated_shifted_products_sharp_strict_improvement`). A formalised negative control (`max_budget_two_sequence_obstruction`) is stated to prove that the max-budgeted two-sequence game cannot even attain $3 - 3/(n+1)$ at $h = 3$, certifying that the geometric-mean volume upgrade is load-bearing rather than cosmetic. Clearing denominators lifts coefficient-uniform bivariate expansion from polynomials to arbitrary-degree rational functions $P_1(y)/Q_1(y)\cdot a + P_2(y)/Q_2(y)$ and to every non-degenerate $\mathrm{PGL}_2(F)$ Möbius family across all four coefficient regimes (`rational_bivariate_expansion`, `full_pgl2_bivariate_expansion`).
 
 ## 2. Stratified Subspace Descent and Unconditional Browkin–Brzeziński Slope $2$ (`StratifiedSubspaceDescent.lean`)
 
-Every nonzero hyperplane solution $\sum_{i=0}^m x_i = 0$ over a number field $K$ either avoids all bounded-size polynomial relations—landing on the generic top stratum with simultaneous $1 + 1/(B-1)$ slopes on both radical and discriminant—or satisfies a single explicit nonzero integer polynomial $Q_{m,E}(\mathrm{independentRatios}\,x) = 0$ (`exists_single_poly_of_hasRelationOfSize`). Recursing on coordinate bases stratifies the exceptional locus across dimensions $0 \le r \le m-1$ (`stratified_hyperplane_descent`): each intermediate stratum $1 \le r \le m-2$ carries $r$ algebraically free coordinates, keeps all remaining ratios inside `smallPolyRoots`, and furnishes an explicit $r$-frame of stratum-tangent vectors obeying `Vojta.LogJacobiansLE`, whilst the $r=0$ stratum is explicitly finite in projective space.
+Every nonzero hyperplane solution $\sum_{i=0}^m x_i = 0$ over a number field $K$ either avoids all bounded-size polynomial relations—landing on the generic top stratum with simultaneous $1 + 1/(B-1)$ slopes on both radical and discriminant—or satisfies a single explicit nonzero integer polynomial $Q_{m,E}(\mathrm{independentRatios}\,x) = 0$ (`exceptional_locus_single_hypersurface`). Recursing on coordinate bases stratifies the exceptional locus across dimensions $0 \le r \le m-1$ (`stratified_hyperplane_descent`): each intermediate stratum $1 \le r \le m-2$ carries $r$ algebraically free coordinates, keeps all remaining ratios inside `smallPolyRoots`, and furnishes an explicit $r$-frame of stratum-tangent vectors obeying `Vojta.LogJacobiansLE`, whilst the $r=0$ stratum is explicitly finite in projective space.
 
 On the Browkin–Brzeziński curve stratum $(x_2/x_3)^2 = 4(x_1/x_3)$, parametrising by $t = x_2/(2x_3)$ turns any bounded-size one-variable relation into a direct height bound, eliminating all relation exclusions over every number field $K$ (`browkin_brzezinski_stratum_unconditional`):
 
 $$\Bigl(1 - \frac{1}{B}\Bigr)\frac{\log H(x)}{[K:\mathbb{Q}]} \;\le\; 2\,N_{S_x} + 2\log(\mathrm{rootDiscr}\,K) + 4E(K,B) + 6\log 2.$$
 
-This matches the kernel-verified lower bound $2\log\mathrm{rad}(x) - 2\log 2$ on the Browkin–Brzeziński family, proving that slope $2$ on this stratum is exact. Combining the generic height inequality with projective Northcott finiteness further establishes finiteness of $K$-rational solutions outside $Q = 0$ for every diagonal hypersurface $\sum c_i z_i^N = 0$ with $N > m + 1$—covering the degrees $N \in \{5, 6, 8\}$ omitted by the upstream four-term theorem (`generic_fermat_surface_568_finite`)—and for primitive integer solutions of mixed-exponent Fermat–Catalan equations with $\sum 1/p_i < 1$, including $c_0 z_0^4 + c_1 z_1^5 + c_2 z_2^6 + c_3 z_3^7 = 0$ (`generic_mixed_4567_int_finite`).
+The Lean development proves only this upper bound. The matching lower bound $2\log\mathrm{rad}(x) - 2\log 2$ on the Browkin–Brzeziński family is **not formalised** (no such theorem exists in the Lean files); it is only sampled numerically for small $k$ in `oracle.py`, so exactness of slope $2$ on this stratum is oracle-checked, not formalised. Combining the generic height inequality with projective Northcott finiteness further establishes finiteness of $K$-rational solutions outside $Q = 0$ for every diagonal hypersurface $\sum c_i z_i^N = 0$ with $N > m + 1$—covering the degrees $N \in \{5, 6, 8\}$ omitted by the upstream four-term theorem (`generic_fermat_surface_568_finite`)—and for primitive integer solutions of mixed-exponent Fermat–Catalan equations with $\sum 1/p_i < 1$, including $c_0 z_0^4 + c_1 z_1^5 + c_2 z_2^6 + c_3 z_3^7 = 0$ (`generic_mixed_4567_int_finite`).
 
 ## 3. Case-4 $\mathrm{PGL}_2$ Cross-Ratio Rigidity and Three Single-Place Obstructions (`MobiusCrossRatioRigidity.lean`)
 
-Scaling input and output reduces every Case-4 Möbius map $(\alpha x + \beta)/(\gamma x + \delta)$ ($\alpha,\beta,\gamma,\delta \ne 0$, $\alpha\delta - \beta\gamma \ne 0$) to the one-parameter normal form $\varphi_u(x) = (x+u)/(x+1)$ ($u \notin \{0,1\}$) whilst preserving all $h$-fold product cardinalities $|A^h|$ and $|Y^h|$ (`mobius_case4_normal_form_reduction`). On the incidence hyperbola $d(z+c) = b(z+uc)$, four-point cross-ratio rigidity $\mathrm{CR}(z_0,z_1;z_2,z_3) = \mathrm{CR}(b_0,b_1;b_2,b_3)$ and three-point linear pole recovery $\mathrm{CR}(b_0,b_1;b_2,d) = (z_0-z_2)/(z_1-z_2)$ determine the curve uniquely without the quadratic ghost root (`mobius_three_point_unique_curve`). Inserting the pole shift $Z = (A \setminus \{-\delta/\gamma\}) + \delta/\gamma$ gives uniform two-step expansion with the sharp $h - h(h-1)/(2(n+1))$ exponent (`full_pgl2_two_step_sharp_large`).
+Scaling input and output reduces every Case-4 Möbius map $(\alpha x + \beta)/(\gamma x + \delta)$ ($\alpha,\beta,\gamma,\delta \ne 0$, $\alpha\delta - \beta\gamma \ne 0$) to the one-parameter normal form $\varphi_u(x) = (x+u)/(x+1)$ ($u \notin \{0,1\}$) whilst preserving all $h$-fold product cardinalities $|A^h|$ and $|Y^h|$ (`mobius_case4_normal_form`). On the incidence hyperbola $d(z+c) = b(z+uc)$, four-point cross-ratio rigidity $\mathrm{CR}(z_0,z_1;z_2,z_3) = \mathrm{CR}(b_0,b_1;b_2,b_3)$ and three-point linear pole recovery $\mathrm{CR}(b_0,b_1;b_2,d) = (z_0-z_2)/(z_1-z_2)$ determine the curve uniquely without the quadratic ghost root (`mobius_three_point_unique_curve`). Inserting the pole shift $Z = (A \setminus \{-\delta/\gamma\}) + \delta/\gamma$ gives uniform two-step expansion with the sharp $h - h(h-1)/(2(n+1))$ exponent (`full_pgl2_two_step_sharp_large`).
 
-Three kernel-verified obstruction certificates isolate why single-place metric slope clustering cannot settle unilateral Case-4 expansion $\max(|A\cdot A|, |\varphi_u(A)\cdot\varphi_u(A)|)$ directly:
+Three formalised obstruction certificates isolate why single-place metric slope clustering cannot settle unilateral Case-4 expansion $\max(|A\cdot A|, |\varphi_u(A)\cdot\varphi_u(A)|)$ directly:
 
 1. **Two-branch entropy hiding** (`case4_two_branch_entropy_obstruction`, `mobius_slope_involution_invariance`): the involution $\varphi_u(u/a) = u/\varphi_u(a)$ leaves the first-order curve slope algebraically invariant under the ghost-branch swap $c \mapsto z^2/(uc)$, whilst a $2\times 2$ product law satisfies `HidesEntropy s W E 2` with zero-error two-valued prediction.
-2. **Monomial-annulus flattening** (`case4_monomial_annulus_flattening`): for $u = 2^{3k}$ on the annulus $a \in [2^k, 2^{2k}]$, $\varphi_u(a)$ agrees with the monomial $u/a$ within relative error $2/2^k$ and derivative flattening $3/2^k$.
+2. **Monomial-annulus flattening** (`case4_monomial_annulus_flattening`): for $u = 2^{3k}$ on the annulus $a \in [2^k, 2^{2k}]$, $\varphi_u(a)$ agrees with the monomial $u/a$ within relative error $2/2^k$ and derivative flattening $5/2^k$.
 3. **Exponential-spacing quantile rigidity** (`case4_exponential_quantile_rigidity`): on $B_N = \{2^i\}$, the strict archimedean ball $|2^j - x| < 2^{j-1}$ isolates $2^j$, blocking radius contraction below $|b|/2$.
 
 ## 4. Breaking the Unilateral Case-4 Möbius Wall (`UnilateralMobiusCase4.lean`)
 
-`UnilateralMobiusCase4.lean` depends directly on `lsernau/abc-lean` alone (no dependency on the three sibling modules) and bypasses single-place slope clustering through three independent, uniform-in-$u$ pillars built over a common reversed-Cartesian incidence engine:
+`UnilateralMobiusCase4.lean` imports `MobiusCrossRatioRigidity` (and, through it, `SharpIteratedExpansion` and the vendored sibling modules) in addition to `lsernau/abc-lean` (`Theorems.UniformBombieriLang`, `Theorems.Bridge.FermatForms`), and bypasses single-place slope clustering through three independent, uniform-in-$u$ pillars built over a common reversed-Cartesian incidence engine:
 
 - **Reversed-Cartesian incidence & Vieta multiplicity $\le 2$ (any field $K$):** Curves $C_{s,t} : y(ux+s) = t(x+s)$ over points $(x,y) \in X \times B$ and parameters $(s,t) \in (X\cdot C) \times (B\cdot \varphi_u(C))$ admit the exact injection $(x,y,c) \mapsto ((x,y),(xc, y\varphi_u(c)))$ (`case4_reversed_incidence_injective`). Any two distinct nonzero points on $C_{s,t}$ force a quadratic in $s$ whose distinct roots obey $s_1 s_2 = u x_1 x_2$, capping curves through any pair of distinct points at $2$ (`case4_two_curves_vieta_and_card_le_two`). The ghost-branch involution becomes a harmless factor of $2$.
 - **Pillar 1 — Every linearly ordered field $K$ (`case4_ordered_unilateral_five_fourths`, `case4_ordered_unilateral_hfold_bootstrap`):** The zero-calculus difference identity $y_2 - y_1 = \frac{t s(1-u)(x_2-x_1)}{(ux_1+s)(ux_2+s)}$ yields branch monotonicity on each side of the pole, giving $\le 2(m_1+m_2-1)$ occupied grid cells per curve and an exact three-set grid inequality. For every $u \in K \setminus \{0,1\}$, every finite $A \subset K$ with trimmed subset $A' = A \setminus \{0,-1,-u\}$, $Y' = \varphi_u(A')$, $n = |A'| \ge 1$, and every $h \ge 2$:
@@ -64,10 +64,33 @@ Unrestricted unilateral Case-4 expansion $\max(|A\cdot A|, |\varphi_u(A)\cdot\va
 
 ## Verification and Reproduction
 
-- **Lean toolchain:** `leanprover/lean4:v4.36.0` against [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16` (and the nine sibling modules `AffineRefinement`, `AffineExpansion`, `ShiftedProducts`, `IteratedShiftedProducts`, `PolynomialExpansion`, `GenericHyperplaneJacobian`, `GenericManyTermAbc`, `GenericFermatCatalan`, `FrontierNegativeControls` for the first three modules; `UnilateralMobiusCase4.lean` builds directly against `lsernau/abc-lean` alone).
-- **Compilation & kernel replay:** Every module compiles with `lean -DwarningAsError=true` (0 errors, 0 warnings, default 200,000 heartbeats) and passes independent kernel replay via `leanchecker -v`.
-- **Axiom & hygiene audit:** All 56 public theorems depend solely on standard Lean axioms `[propext, Classical.choice, Quot.sound]`; 0 occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe` (including comments).
-- **Exact-rational Python oracle (`oracle.py`):** 702 exact-$\mathbb{Q}$ and exact-$\mathbb{Q}(i)$ checks (0 floats, 0 bare `assert`s) verified byte-identically across three interpreter modes:
+**Status of the Lean claims.** The Lean toolchain was not available in the environment where this study's
+dependency wiring was last edited, so no compile, `leanchecker` or axiom-audit result in this directory has
+been re-run since the wiring was added. The compile / kernel-replay / axiom statements below are the
+author's original claims for the four modules and should be treated as *unreproduced* until the commands
+below have been run and `axioms_audit.txt` has been generated from real output. A grep of the sources finds no
+`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` (a text search, not a kernel check).
+
+- **Pinned dependencies** (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`):
+  - Lean `leanprover/lean4:v4.36.0`; Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (tag v4.36.0).
+  - [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16` (package name `Arithmetic`): provides `Lib.Elimination.*`, `Theorems.UniformBombieriLang`, `Theorems.Bridge.FermatForms`, `Theorems.Bridge.Northcott`, `New.*`, `Definitions.*`.
+  - The nine sibling modules `AffineRefinement`, `AffineExpansion`, `ShiftedProducts`, `IteratedShiftedProducts`, `PolynomialExpansion`, `GenericHyperplaneJacobian`, `GenericManyTermAbc`, `GenericFermatCatalan`, `FrontierNegativeControls` are **not in abc-lean**. They live in the open PR #202 (branch `feat/generic-many-term-abc-and-expansion`, commit `89edf01ae1e777518403e4fde7a6a530e4ecec5e`, Foundation-0/math0) and are vendored verbatim, with its LICENSE and NOTICE, in `vendored/generic-many-term-abc-and-expansion/` (hashes in `SHA256SUMS`). When #202 is merged, the vendored copy should be replaced by a path dependency on `studies/generic-many-term-abc-and-expansion`. Their own Lean verification is that PR's responsibility.
+  - `lake-manifest.json` was derived by hand from `studies/abc-erdos-closures/lake-manifest.json` (same Mathlib and abc-lean revisions, so identical transitive pins) and has not been regenerated by `lake`; run `lake update` / `lake build` to confirm.
+- **Replay** (from this directory; builds abc-lean first, which is slow):
+  ```bash
+  lake build -KwarningAsError=true SharpExpansionSubspaceDescent   # or: lake env lean -DwarningAsError=true <file>.lean
+  for m in SharpIteratedExpansion StratifiedSubspaceDescent MobiusCrossRatioRigidity UnilateralMobiusCase4; do
+    lake env leanchecker -v "$m"
+  done
+  # each module ends with `#print axioms ...` lines; collect them (expected: only propext, Classical.choice, Quot.sound)
+  for m in SharpIteratedExpansion StratifiedSubspaceDescent MobiusCrossRatioRigidity UnilateralMobiusCase4; do
+    lake env lean "$m.lean"
+  done | tee axioms_audit.txt
+  sha256sum -c SHA256SUMS
+  ```
+  `axioms_audit.txt` is intentionally **not committed**: it must come from a real run.
+- **Claimed results (unreproduced):** 56 public theorems; every module compiles with `-DwarningAsError=true`; `leanchecker -v` replay; all axiom lists `⊆ [propext, Classical.choice, Quot.sound]`.
+- **Exact-rational Python oracle (`oracle.py`)** — reproduced independently by the reviewer: 702 exact-$\mathbb{Q}$ and exact-$\mathbb{Q}(i)$ checks (0 floats, 0 bare `assert`s), identical across three interpreter modes:
   ```bash
   python3 -I -B oracle.py
   python3 -I -O -B oracle.py
@@ -77,4 +100,4 @@ Unrestricted unilateral Case-4 expansion $\max(|A\cdot A|, |\varphi_u(A)\cdot\va
 
 ## License and Attribution
 
-Apache-2.0 (`LICENSE`, `NOTICE`). Built on [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) (Apache-2.0, Copyright 2026 Anthropic, PBC, rewriting the public release of Alpöge et al.), Lean 4, and Mathlib.
+Apache-2.0 (`LICENSE`, `NOTICE`). Built on [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) (Apache-2.0, Copyright 2026 Anthropic, PBC, rewriting the public release of Alpöge et al.), Lean 4, and Mathlib. The vendored sibling modules come from Foundation-0/math0 PR #202 (Apache-2.0; see `vendored/generic-many-term-abc-and-expansion/NOTICE`).

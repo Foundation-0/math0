@@ -1,0 +1,43 @@
+name = "SharpExpansionSubspaceDescent"
+version = "0.1.0"
+defaultTargets = ["SharpExpansionSubspaceDescent"]
+# The files are written without Lean's module system, like abc-lean and Mathlib's own use here.
+allowNonModules = true
+
+[leanOptions]
+weak.linter.concreteInstances = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+# Upstream proof of the explicit rational abc conjecture and the Lib / New / Theorems tree
+# (Lib.Elimination.*, Theorems.UniformBombieriLang, Theorems.Bridge.*, New.Vojta.*, ...).
+# Large: building it takes a long time. The package name `Arithmetic` is upstream's own.
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16" # 6b1a33c
+
+# Nine sibling modules (AffineRefinement ... FrontierNegativeControls) that the four modules of this
+# study import by their bare names. They are vendored verbatim from the open PR #202
+# (branch feat/generic-many-term-abc-and-expansion, commit 89edf01ae1e777518403e4fde7a6a530e4ecec5e);
+# see vendored/generic-many-term-abc-and-expansion/ and the README. Once #202 is merged this
+# library can be replaced by a path dependency on studies/generic-many-term-abc-and-expansion.
+[[lean_lib]]
+name = "VendoredGenericManyTermAbc"
+srcDir = "vendored/generic-many-term-abc-and-expansion"
+roots = [
+  "AffineRefinement", "AffineExpansion", "ShiftedProducts", "IteratedShiftedProducts",
+  "PolynomialExpansion", "GenericHyperplaneJacobian", "GenericManyTermAbc",
+  "GenericFermatCatalan", "FrontierNegativeControls",
+]
+
+# The four modules of this study.
+[[lean_lib]]
+name = "SharpExpansionSubspaceDescent"
+roots = [
+  "SharpIteratedExpansion", "StratifiedSubspaceDescent",
+  "MobiusCrossRatioRigidity", "UnilateralMobiusCase4",
+]

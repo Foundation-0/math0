@@ -549,8 +549,9 @@ theorem browkin_brzezinski_stratum_sharp_slope_two {K : Type} [Field K] [NumberF
 /-- **Unconditional Sharp Slope-2 Bound on the Entire Browkin–Brzeziński Stratum.**
 Eliminates ALL relation exclusions on the 1-dimensional Browkin–Brzeziński curve stratum
 `(x 2 / x 3)^2 = 4 * (x 1 / x 3)` over every number field `K` (since a 1-variable relation of
-size `E` immediately bounds `absLogHeight₁ t ≤ 2 * E`). Pairs with
-`browkin_brzezinski_height_ge_two_log_rad` to certify exact two-sided tightness of slope `2`. -/
+size `E` immediately bounds `absLogHeight₁ t ≤ 2 * E`). This file proves only the upper bound.
+The matching lower bound `2 log rad(x) - 2 log 2` on the Browkin–Brzeziński family is NOT
+formalised here; it is only sampled numerically in `oracle.py`. -/
 theorem browkin_brzezinski_stratum_unconditional {K : Type} [Field K] [NumberField K]
     {B : ℕ} (hB : 2 ≤ B)
     {x : Fin 4 → K} (hx : ∀ i, x i ≠ 0) (sum : ∑ i, x i = 0)
