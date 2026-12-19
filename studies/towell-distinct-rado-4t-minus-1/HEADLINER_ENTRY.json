@@ -1,0 +1,15 @@
+{
+  "title": "Exact distinct-variable Rado thresholds for k congruent to 3 modulo 4",
+  "tex": "R_2^{\\ne}(4t - 1) = 4t^2 + 2t + 1 = \\frac{k^2 + 4k + 7}{4} \\qquad (t \\ge 3)",
+  "text": "For every $t \\ge 3$ and $k = 4t - 1$, every two-colouring of $[1, 4t^2 + 2t + 1]$ forces four pairwise distinct monochromatic integers with $x + y = z + kw$, proved by $66$ parametrically valid equations over $21$ affine points whose $4$-uniform hypergraph is two-colour-UNSAT. The bound is sharp: colouring $[1, 2t] \\cup \\{4t - 1, 8t - 2\\}$ red and the complement blue avoids every distinct monochromatic solution on $[1, 4t^2 + 2t]$, and the cutoff $t \\ge 3$ is sharp because $k = 7$ ($t = 2$) admits an avoiding colouring of $[1, 21]$.",
+  "evidence": "Pure-Init Lean 4.36.0 proofs (lower, upper, sharp) compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh, standard axioms only), plus an independent exact-integer/Fraction Python oracle checking t = 3..8 lower bounds, 12 endpoint extensions, exhaustive UNSAT, and the k = 7 exception across three strict Python modes.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/towell-distinct-rado-4t-minus-1",
+  "problem": "Infinite subfamily of Towell's fourth distinct-variable Rado conjecture (DOI 10.5281/zenodo.19154853)",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
