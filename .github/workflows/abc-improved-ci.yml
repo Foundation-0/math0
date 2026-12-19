@@ -1,0 +1,39 @@
+name: Verify abc-improved package
+
+on:
+  pull_request:
+    paths:
+      - 'studies/abc-improved/**'
+      - '.github/workflows/abc-improved-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/abc-improved/**'
+      - '.github/workflows/abc-improved-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [sharp, consequences]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/abc-improved
+          use-github-cache: false
+          build: false
+      - name: Build, kernel-replay and audit the standalone targets
+        working-directory: studies/abc-improved
+        env:
+          TARGET: ${{ matrix.target }}
+        run: bash scripts/check-package.sh "$TARGET"
