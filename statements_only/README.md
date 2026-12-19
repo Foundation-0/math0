@@ -25,16 +25,45 @@ the Extended Riemann Hypothesis, Artin, Dedekind or their corollaries). The
 files state definitions and targets only. Whether a statement is the intended
 one, or is provable, is not checked here.
 
+## What is checked
+
+`statements_only/` is a Lake package (`lakefile.toml`, `lean-toolchain`,
+`lake-manifest.json`) pinned to Lean v4.36.0 and Mathlib v4.36.0 (commit
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), the same pins as the
+`erdos-open-progress` study. The workflow
+`.github/workflows/statements-only-ci.yml` runs on any change under
+`statements_only/`. It fetches Mathlib's prebuilt cache and runs `lake build`,
+which elaborates all 41 files. Any error fails the job.
+
+Result of a local build with these pins: all 41 files elaborate. The only
+diagnostics are one `declaration uses sorry` warning per file (41 in total),
+a Lake note that `import Mathlib` predates Lean's module system (40 files),
+and one linter note about a repeated namespace in `PolynomialValues.lean`. The
+workflow fails on any other warning or error.
+
 ## What is not checked
 
-The files sit outside any Lake package, import Mathlib (one file imports
-individual modules) with no pinned Mathlib revision or toolchain, and no CI
-job compiles them. They are not known to typecheck in this repository.
+Elaborating a statement only shows that it is well formed. It does not show
+that the statement says what its name suggests, or that it is true. No proof is
+checked here, because there are none.
 
 ## Licence
 
-Redistribution permission is unconfirmed. This repository is Apache-2.0, and
-that licence does not apply to these files by default. The files cannot be
-treated as Apache-2.0 until the owner confirms in writing that the author
-permits redistribution and under which terms. That decision is pending the
-owner (the pull request carries the `needs decision` label).
+Decision of the repository owner, 2026-12-19: the 41 `.lean` files are the
+author's public release at `https://alpo.ge/statements_only.tar.gz` (SHA-256
+above). They are redistributed here unchanged and with attribution to Levent
+Alpöge, by decision of the repository owner.
+
+The repository's Apache-2.0 licence does not apply to these 41 files. They
+remain the author's work, under whatever terms the author's release carries.
+The author has not been recorded here as granting Apache-2.0 or any other
+named licence, and no written permission from the author is claimed.
+
+The release states no terms that we could find. The files carry no licence or
+copyright header, and the author's home page (`https://alpo.ge`, checked
+2026-12-19) does not mention a licence for them. Anyone reusing the files
+beyond reading them should ask the author.
+
+The files added next to them (`lakefile.toml`, `lean-toolchain`,
+`lake-manifest.json`, `.gitignore`) and the workflow are new work in this
+repository.
