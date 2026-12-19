@@ -1,0 +1,6 @@
+name = "Sieve25"
+version = "0.1.0"
+defaultTargets = ["Sieve25"]
+
+[[lean_lib]]
+name = "Sieve25"

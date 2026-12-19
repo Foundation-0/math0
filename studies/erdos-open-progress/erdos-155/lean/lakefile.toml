@@ -1,0 +1,40 @@
+name = "erdos155"
+defaultTargets = ["Exclusion", "OrbitExamples", "Rigid"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Erdos155Partial"
+
+[[lean_lib]]
+name = "Cyclic"
+
+[[lean_lib]]
+name = "Phase"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "Transport"
+
+[[lean_lib]]
+name = "Deficit"
+
+[[lean_lib]]
+name = "Surgery"
+
+[[lean_lib]]
+name = "Density"
+
+[[lean_lib]]
+name = "Exclusion"
+
+[[lean_lib]]
+name = "OrbitExamples"
+
+[[lean_lib]]
+name = "Rigid"

@@ -1,0 +1,185 @@
+SECTION L
+L t=1 len=0
+L t=2 len=1
+L t=3 len=3
+L t=4 len=6
+L t=5 len=11
+L t=6 len=17
+L t=7 len=25
+L t=8 len=34
+L t=9 len=44
+L t=10 len=55
+L t=11 len=72
+SECTION F nmax=73
+F N=1 val=1
+F N=2 val=2
+F N=3 val=2
+F N=4 val=3
+F N=5 val=3
+F N=6 val=3
+F N=7 val=4
+F N=8 val=4
+F N=9 val=4
+F N=10 val=4
+F N=11 val=4
+F N=12 val=5
+F N=13 val=5
+F N=14 val=5
+F N=15 val=5
+F N=16 val=5
+F N=17 val=5
+F N=18 val=6
+F N=19 val=6
+F N=20 val=6
+F N=21 val=6
+F N=22 val=6
+F N=23 val=6
+F N=24 val=6
+F N=25 val=6
+F N=26 val=7
+F N=27 val=7
+F N=28 val=7
+F N=29 val=7
+F N=30 val=7
+F N=31 val=7
+F N=32 val=7
+F N=33 val=7
+F N=34 val=7
+F N=35 val=8
+F N=36 val=8
+F N=37 val=8
+F N=38 val=8
+F N=39 val=8
+F N=40 val=8
+F N=41 val=8
+F N=42 val=8
+F N=43 val=8
+F N=44 val=8
+F N=45 val=9
+F N=46 val=9
+F N=47 val=9
+F N=48 val=9
+F N=49 val=9
+F N=50 val=9
+F N=51 val=9
+F N=52 val=9
+F N=53 val=9
+F N=54 val=9
+F N=55 val=9
+F N=56 val=10
+F N=57 val=10
+F N=58 val=10
+F N=59 val=10
+F N=60 val=10
+F N=61 val=10
+F N=62 val=10
+F N=63 val=10
+F N=64 val=10
+F N=65 val=10
+F N=66 val=10
+F N=67 val=10
+F N=68 val=10
+F N=69 val=10
+F N=70 val=10
+F N=71 val=10
+F N=72 val=10
+F N=73 val=11
+SECTION REFORM
+REFORM k=1 bad=0 maxbadN=0 agree=1
+REFORM k=2 bad=0 maxbadN=0 agree=1
+REFORM k=3 bad=1 maxbadN=1 agree=1
+REFORM k=4 bad=2 maxbadN=3 agree=1
+REFORM k=5 bad=3 maxbadN=3 agree=1
+REFORM k=6 bad=4 maxbadN=6 agree=1
+REFORM k=7 bad=6 maxbadN=11 agree=1
+REFORM k=8 bad=8 maxbadN=11 agree=1
+REFORM k=9 bad=10 maxbadN=17 agree=1
+REFORM k=10 bad=13 maxbadN=25 agree=1
+REFORM k=11 bad=17 maxbadN=34 agree=1
+REFORM k=12 bad=21 maxbadN=44 agree=1
+REFORM k=13 bad=25 maxbadN=44 agree=1
+REFORM k=14 bad=29 maxbadN=44 agree=1
+REFORM k=15 bad=32 maxbadN=44 agree=1
+REFORM k=16 bad=35 maxbadN=44 agree=1
+REFORM k=17 bad=38 maxbadN=44 agree=1
+REFORM k=18 bad=41 maxbadN=55 agree=1
+REFORM k=19 bad=43 maxbadN=54 agree=1
+REFORM k=20 bad=44 maxbadN=53 agree=1
+REFORM k=21 bad=45 maxbadN=52 agree=1
+REFORM k=22 bad=45 maxbadN=51 agree=1
+REFORM k=23 bad=45 maxbadN=50 agree=1
+SECTION LOCAL
+LOCAL m=1 c=2 w=2
+LOCAL m=2 c=7 w=7
+LOCAL m=3 c=13 w=13
+LOCAL m=4 c=23 w=22
+PATTERN m=1 h=2 P=0,1 Q=0,2
+PATTERN m=1 h=2 P=0,2 Q=0,1
+PATTERNS m=1 h=2 count=2
+SECTION BOUND
+BOUND k=1 M=1 max_inc_N_ge_k=1 max_inc_N_lt_k=-1 ok=1
+BOUND k=2 M=1 max_inc_N_ge_k=1 max_inc_N_lt_k=1 ok=1
+BOUND k=3 M=2 max_inc_N_ge_k=1 max_inc_N_lt_k=2 ok=1
+BOUND k=4 M=2 max_inc_N_ge_k=1 max_inc_N_lt_k=2 ok=1
+BOUND k=5 M=2 max_inc_N_ge_k=1 max_inc_N_lt_k=2 ok=1
+BOUND k=6 M=2 max_inc_N_ge_k=2 max_inc_N_lt_k=3 ok=1
+BOUND k=7 M=2 max_inc_N_ge_k=2 max_inc_N_lt_k=3 ok=1
+BOUND k=8 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=3 ok=1
+BOUND k=9 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=3 ok=1
+BOUND k=10 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=3 ok=1
+BOUND k=11 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=12 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=13 M=3 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=14 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=15 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=16 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=4 ok=1
+BOUND k=17 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=5 ok=1
+BOUND k=18 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=5 ok=1
+BOUND k=19 M=4 max_inc_N_ge_k=2 max_inc_N_lt_k=5 ok=1
+BOUND k=20 M=4 max_inc_N_ge_k=3 max_inc_N_lt_k=5 ok=1
+BOUND k=21 M=4 max_inc_N_ge_k=3 max_inc_N_lt_k=5 ok=1
+BOUND k=22 M=4 max_inc_N_ge_k=3 max_inc_N_lt_k=5 ok=1
+BOUND k=23 M=4 max_inc_N_ge_k=3 max_inc_N_lt_k=5 ok=1
+EXCEPTIONAL_BOUND ok=1
+SECTION CLAIMS
+CLAIM P01 type=SIDON computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P02 type=LVAL computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P03 type=LVAL computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P04 type=FVAL computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P05 type=LOCALFEAS computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P06 type=LOCALWIT computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P07 type=LOCALWIT computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P08 type=GLOBALINC computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P09 type=GLOBALINC computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM P10 type=RULER computed=TRUE expected=TRUE verdict=ACCEPT PASS
+CLAIM N01 type=SIDON computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N02 type=SIDON computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N03 type=SIDON computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N04 type=LVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N05 type=LVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N06 type=LVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N07 type=LVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N08 type=FVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N09 type=FVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N10 type=FVAL computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N11 type=LOCALFEAS computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N12 type=LOCALFEAS computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N13 type=LOCALFEAS computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N14 type=LOCALFEAS computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N15 type=LOCALWIT computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N16 type=LOCALWIT computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N17 type=LOCALWIT computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N18 type=LOCALWIT computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N19 type=LOCALWIT computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N20 type=INC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N21 type=INC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N22 type=GLOBALINC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N23 type=GLOBALINC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N24 type=GLOBALINC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N25 type=GLOBALINC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N26 type=RULER computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N27 type=RULER computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N28 type=RULER computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N29 type=INC computed=FALSE expected=FALSE verdict=REJECT PASS
+CLAIM N30 type=LOCALFEAS computed=FALSE expected=FALSE verdict=REJECT PASS
+SUMMARY reform=1 bound=1 exceptional=1 positive=10/10 negative_controls=30/30 badlines=0 ALL=PASS
