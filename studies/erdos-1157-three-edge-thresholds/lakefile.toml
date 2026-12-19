@@ -1,0 +1,6 @@
+name = "erdos1157ThreeEdgeThresholds"
+defaultTargets = ["Erdos1157ThreeEdgeThresholds"]
+
+[[lean_lib]]
+name = "Erdos1157ThreeEdgeThresholds"
+moreLeanArgs = ["-DwarningAsError=true"]
