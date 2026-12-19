@@ -1,14 +1,15 @@
-import New.Seed.Tensor.Functional
+import Mathlib
 
 /-!
-# Explicit four-point violation: concrete geometric content of `HasNonTreeFunctional`
+# Explicit four-point violation on `Fin 4` (the four-cycle metric)
 
 The upstream development proves `Tensor.HasNonTreeFunctional K` for every number field `K` via Cantor
 diagonalisation over planar tensor networks (`New/Seed/Main.lean`). That proof is non-constructive:
 it shows that *some* functional's wire metric breaks the four-point condition of tree metrics,
 without exhibiting the metric explicitly.
 
-This file supplies the **explicit metric shadow**: a concrete metric `d` on `Fin 4` with rational
+This file is self-contained (Mathlib only) and imports nothing from the upstream development.
+It supplies a concrete metric `d` on `Fin 4` with rational
 distances that
 
 1. satisfies the triangle inequality,
@@ -17,8 +18,9 @@ distances that
 3. is *stable*: every metric within L∞-distance `< 1/2` also violates the condition.
 
 The four-point condition characterises metrics embeddable in a tree. This finite
-witness exhibits the metric inequality used by the upstream seed construction.
-Realisation of these specific distances by a tensor functional is a separate question.
+witness is the textbook non-tree example (the four-cycle). The link to the upstream
+`HasNonTreeFunctional` statement is by prose only: nothing here refers to that definition, and
+realisation of these specific distances by a tensor functional is an open separate question.
 
 ## Distance values
 
@@ -163,14 +165,13 @@ theorem not_tree_four_point : ¬ TreeFourPointCondition explicitDistR := by
   rw [side_sum_1, side_sum_2, diagonal_sum]
   norm_num
 
-/-! ### Connection to `HasNonTreeFunctional` -/
+/-! ### Summary theorem -/
 
 /-- The geometric shadow theorem: the explicit metric `explicitDistR` on `Fin 4` satisfies the
-triangle inequality but violates the tree four-point condition. This is the concrete metric
-content behind `Tensor.HasNonTreeFunctional K` (proved abstractly in `New/Seed/Main` via Cantor
-diagonalisation): any functional whose wire metric equals `explicitDistR` would witness
-`HasNonTreeFunctional`. The upstream existence proof produces a non-tree functional.
-The realisation of this particular metric by such a functional is a separate question. -/
+triangle inequality but violates the tree four-point condition. This is only a statement about
+this finite metric. The upstream `Tensor.HasNonTreeFunctional K` (proved abstractly in
+`New/Seed/Main`) is not referenced or used here, and whether this metric is realised by a tensor
+functional is not addressed. -/
 theorem geometric_shadow :
     (∀ i j k, explicitDistR i j ≤ explicitDistR i k + explicitDistR k j) ∧
     ¬ TreeFourPointCondition explicitDistR := by

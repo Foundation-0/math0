@@ -3,8 +3,8 @@
 
 The checks comprise a valuation-distance control, an explicit four-point
 violation, discrete log-volume experiments, an exact multiplicative ratio,
-and a perturbation enumeration. Only the explicit witness is a certified
-metric violation; the log-volume search tests the inequality alone.
+and a perturbation enumeration. Only the explicit witness (Test 2) is a certified
+metric violation; Tests 3-4 concern candidate distances that need not be metrics.
 All comparisons use exact rational arithmetic.
 """
 
@@ -32,6 +32,13 @@ def check_four_point(d):
         "violates": diag > mx,
         "slack": diag - mx,
     }
+
+
+def check_four_point_symmetric(d):
+    """Order-independent four-point test: the largest of the three pairing sums must be
+    attained at least twice. Returns (sorted sums descending, violates)."""
+    sums = sorted([d[0][1] + d[2][3], d[0][2] + d[1][3], d[0][3] + d[1][2]], reverse=True)
+    return sums, sums[0] != sums[1]
 
 
 def check_triangle(d, n=4):
@@ -149,20 +156,28 @@ def run_tests():
     # ------------------------------------------------------------------
     # Test 1: valuation distances (selected negative control)
     # ------------------------------------------------------------------
-    print("Test 1: p-adic valuation distances (negative control)")
+    print("Test 1: L1 valuation distances (checker discrimination on two examples)")
     print("-" * 50)
-    nums = [2, 3, 6, 30]
-    primes = [2, 3, 5, 7]
-    d = padic_distance_matrix(nums, primes)
-    r = check_four_point(d)
-    tri_ok, _ = check_triangle(d)
-    print(f"  numbers={nums} primes={primes}")
-    print(f"  d02+d13={r['diag']}  max(sides)={r['max_side']}  slack={r['slack']}")
-    print(f"  triangle_ok={tri_ok}  violates={r['violates']}")
-    ok = (not r['violates']) and tri_ok
-    results.append(("T1_padic_negctrl", ok,
-                    f"tree-like={not r['violates']}, tri={tri_ok}"))
-    print(f"  [{'PASS' if ok else 'FAIL'}] Selected four-point inequality holds")
+    # The L1 valuation distance is NOT tree-like in general. [2,3,6,30] over primes
+    # [2,3,5,7] satisfies the four-point condition, while [1,2,3,6] over primes [2,3]
+    # reproduces exactly the C4 metric (pairing sums 4, 2, 2). Both outcomes are asserted,
+    # so this test fails if the checker cannot tell the two cases apart.
+    t1_ok = True
+    for nums, primes, expect_violation, expect_sums in (
+            ([2, 3, 6, 30], [2, 3, 5, 7], False, [3, 3, 3]),
+            ([1, 2, 3, 6], [2, 3], True, [4, 2, 2])):
+        d = padic_distance_matrix(nums, primes)
+        sums, violates = check_four_point_symmetric(d)
+        tri_ok, _ = check_triangle(d)
+        print(f"  numbers={nums} primes={primes}")
+        print(f"  pairing sums (descending)={[int(x) for x in sums]}  triangle_ok={tri_ok}  "
+              f"violates={violates} (expected {expect_violation})")
+        t1_ok = (t1_ok and tri_ok and violates == expect_violation
+                 and [int(x) for x in sums] == expect_sums)
+    ok = t1_ok
+    results.append(("T1_valuation_examples", ok,
+                    "pairing sums [3,3,3] accepted; [4,2,2] (C4 metric) rejected"))
+    print(f"  [{'PASS' if ok else 'FAIL'}] Checker accepts the first example and rejects the second")
     print()
 
     # ------------------------------------------------------------------
@@ -216,12 +231,15 @@ def run_tests():
     print(f"  d03+d12={r['s2']}={float(r['s2']):.6f}")
     print(f"  slack={r['slack']}={float(r['slack']):.6f}  violates={r['violates']}")
     print(f"  triangle_ok={tri_ok}")
-    # For this mechanism we just report what we find; the distance may or may
-    # not satisfy triangle inequality (it's a heuristic geometric model).
-    ok = True  # We report findings, not pass/fail on violation
+    # Exact values for this fixed label set, asserted so that any change is detected.
+    # For this label set the four-point inequality holds (with equality) and the
+    # candidate distance does NOT satisfy the triangle inequality, so it is neither a
+    # four-point violation nor a metric; it is recorded as a non-example.
+    ok = (not r['violates'] and r['slack'] == 0 and not tri_ok)
     results.append(("T3_logvolume", ok,
                     f"slack={float(r['slack']):.6f}, viol={r['violates']}, tri={tri_ok}"))
-    print(f"  [INFO] log-volume model: violates={r['violates']}, tri={tri_ok}")
+    print(f"  [{'PASS' if ok else 'FAIL'}] no four-point violation (slack 0) and triangle inequality "
+          f"fails (recorded non-example)")
     print()
 
     # ------------------------------------------------------------------
@@ -250,12 +268,13 @@ def run_tests():
             if len(found) >= 3:
                 break
     print(f"  Searched {total} combinations")
-    print(f"  Found {len(found)} four-point violations")
+    print(f"  Found {len(found)} four-point violations (triangle inequality not required)")
     for combo, slack in found:
         print(f"    slack={slack}={float(slack):.6f} labels={combo}")
     ok = len(found) > 0
     results.append(("T4_search", ok, f"found={len(found)}"))
-    print(f"  [{'PASS' if ok else 'FAIL'}] Log-volume labels can violate four-point")
+    print(f"  [{'PASS' if ok else 'FAIL'}] Search finds candidate-distance violations of the "
+          f"four-point inequality (not evidence about metrics)")
     print()
 
     # ------------------------------------------------------------------
@@ -266,13 +285,16 @@ def run_tests():
     # For the explicit distances, exponentiation gives 2^4 / 2^2 = 4.
     # A corresponding tensor functional would require an additional
     # realisation argument before applying spectral duality.
-    slack = Fraction(2)  # from Test 2
-    ratio_num = 2 ** int(slack)  # 2^2 = 4
-    print(f"  sides bound: d01+d23 = 2, d03+d12 = 2")
-    print(f"  diagonals:   d02+d13 = 4")
+    d2 = make_distance_matrix(dists)          # the explicit metric of Test 2
+    r2 = check_four_point(d2)
+    slack = r2['slack']
+    ratio_num = 2 ** int(r2['diag']) // 2 ** int(r2['max_side'])
+    assert slack.denominator == 1 and 2 ** int(slack) == ratio_num
+    print(f"  sides bound: d01+d23 = {r2['s1']}, d03+d12 = {r2['s2']}")
+    print(f"  diagonals:   d02+d13 = {r2['diag']}")
     print(f"  slack = {slack}")
     print(f"  F(diagonals)/F(sides) = 2^slack = {ratio_num} > 1")
-    ok = ratio_num > 1
+    ok = ratio_num == 4 and r2['diag'] == 4 and r2['max_side'] == 2
     results.append(("T5_ratio", ok, f"ratio={ratio_num}"))
     print(f"  [{'PASS' if ok else 'FAIL'}] Multiplicative ratio verified")
     print()
@@ -286,28 +308,32 @@ def run_tests():
         (0, 1): Fraction(1), (0, 2): Fraction(2), (0, 3): Fraction(1),
         (1, 2): Fraction(1), (1, 3): Fraction(2), (2, 3): Fraction(1),
     }
-    eps = Fraction(1, 10)
-    stable_count = 0
+    violation_count = 0
+    triangle_count = 0
     total_pert = 0
-    # Perturb each distance by +/- eps and check if violation persists
+    # Perturb each distance by +/- eps (all 2^6 corner perturbations) for several eps < 1/2.
+    # The four-point violation (the claim of stability_under_perturbation) must persist in
+    # every case. The triangle inequality is counted separately: it is not claimed.
     keys = list(base_dists.keys())
-    for mask in range(2 ** len(keys)):
-        total_pert += 1
-        perturbed = {}
-        for idx, k in enumerate(keys):
-            sign = 1 if (mask >> idx) & 1 else -1
-            perturbed[k] = base_dists[k] + sign * eps
-        d = make_distance_matrix(perturbed)
-        r = check_four_point(d)
-        tri_ok, _ = check_triangle(d)
-        if r['violates'] and tri_ok:
-            stable_count += 1
-    stability = Fraction(stable_count, total_pert)
-    print(f"  Perturbations preserving violation+triangle: {stable_count}/{total_pert}")
-    print(f"  Stability rate: {float(stability):.4f}")
-    ok = stable_count > 0
-    results.append(("T6_stability", ok, f"rate={float(stability):.4f}"))
-    print(f"  [{'PASS' if ok else 'FAIL'}] Violation is stable")
+    epsilons = [Fraction(1, 10), Fraction(1, 4), Fraction(2, 5), Fraction(49, 100)]
+    for eps in epsilons:
+        for mask in range(2 ** len(keys)):
+            total_pert += 1
+            perturbed = {}
+            for idx, k in enumerate(keys):
+                sign = 1 if (mask >> idx) & 1 else -1
+                perturbed[k] = base_dists[k] + sign * eps
+            d = make_distance_matrix(perturbed)
+            r = check_four_point(d)
+            tri_ok, _ = check_triangle(d)
+            violation_count += bool(r['violates'])
+            triangle_count += bool(tri_ok)
+    print(f"  Perturbations with four-point violation: {violation_count}/{total_pert}")
+    print(f"  Perturbations that also keep the triangle inequality (not claimed): "
+          f"{triangle_count}/{total_pert}")
+    ok = violation_count == total_pert
+    results.append(("T6_stability", ok, f"violations={violation_count}/{total_pert}"))
+    print(f"  [{'PASS' if ok else 'FAIL'}] Four-point violation persists in every corner perturbation")
     print()
 
     # ------------------------------------------------------------------

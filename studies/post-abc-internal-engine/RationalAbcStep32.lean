@@ -1,6 +1,6 @@
 /-
 SPDX-License-Identifier: Apache-2.0
-Adapted from Foundation-0/math0 cf04df1, AbcImproved/{Slope,Rational}.lean
+Adapted from Foundation-0/math0 e9e3b1fa9aa70091d77058950a9a2271e1ce035a (studies/abc-improved, #199; first introduced at cf04df1), AbcImproved/{Slope,Rational}.lean
 (Copyright 2026 The Foundation-0/math0 contributors), based on
 lsernau/abc-lean 6b1a33c. See NOTICE for the upstream copyright and attribution notices.
 Induction step k=32 (was k=16), rational slope 181/16 = 11.3125
@@ -149,5 +149,17 @@ theorem strict (n : ℕ) (hn : 4464 ≤ n) : 181 * n / 16 + 362 < 91 * n / 8 + 8
 #print axioms log_le_of_add_eq
 #print axioms abc_explicit
 #print axioms strict
+
+/-- Comparison of the full minimum exponents. Step 32 is strictly better than step 16 for every
+`n ≥ 4462` (the step-16 exponent is restated here because the two modules are not imported
+together). Below this the comparison is mixed: step 32 is strictly worse for some `n ≤ 4445` and
+only occasionally better for `4451 ≤ n ≤ 4461`; the practical improvement is therefore at
+astronomically large `n`. -/
+theorem exponent_lt_step16 (n : ℕ) (hn : 4462 ≤ n) :
+    exponent n < min (23 * n / 2 + 82) (91 * n / 8 + 84) := by
+  unfold exponent
+  omega
+
+#print axioms exponent_lt_step16
 
 end RationalAbcStep32

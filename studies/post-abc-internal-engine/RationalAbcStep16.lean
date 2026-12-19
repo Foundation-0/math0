@@ -1,6 +1,6 @@
 /-
 SPDX-License-Identifier: Apache-2.0
-Adapted from Foundation-0/math0 cf04df1, AbcImproved/{Slope,Rational}.lean
+Adapted from Foundation-0/math0 e9e3b1fa9aa70091d77058950a9a2271e1ce035a (studies/abc-improved, #199; first introduced at cf04df1), AbcImproved/{Slope,Rational}.lean
 (Copyright 2026 The Foundation-0/math0 contributors), based on
 lsernau/abc-lean 6b1a33c. See NOTICE for the upstream copyright and attribution notices.
 New threshold analysis and smaller exponents. This module uses the modified
@@ -152,5 +152,19 @@ theorem strict (n : ℕ) :
 #print axioms log_le_of_add_eq
 #print axioms abc_explicit
 #print axioms strict
+
+/-- For `n ≥ 17` the minimum defining `exponent` is attained by the slope-91/8 branch. -/
+theorem exponent_eq_second (n : ℕ) (hn : 17 ≤ n) : exponent n = 91 * n / 8 + 84 := by
+  unfold exponent
+  omega
+
+/-- The slope claim: the 91/8 branch is strictly below the slope-23/2 branch for `n ≥ 20`
+(with natural-number division the two branches tie at `n = 17` and `n = 19`). -/
+theorem second_branch_lt_first (n : ℕ) (hn : 20 ≤ n) :
+    91 * n / 8 + 84 < 23 * n / 2 + 82 := by
+  omega
+
+#print axioms exponent_eq_second
+#print axioms second_branch_lt_first
 
 end RationalAbcStep16

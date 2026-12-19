@@ -4,10 +4,11 @@ Copyright 2026 The Foundation-0/math0 contributors
 Licensed under the Apache License, Version 2.0 (see ../../LICENSE).
 
 RationalAbcStep16.lean and RationalAbcStep32.lean extend the modified Witt
-range and Vojta slope analysis in Foundation-0/math0, commit
-cf04df1db9ca0b7366fb674a7a3a9ae52e796c8c, studies/abc-improved.
+range and Vojta slope analysis in Foundation-0/math0, studies/abc-improved
+(on main as of commit e9e3b1fa9aa70091d77058950a9a2271e1ce035a, PR #199; first introduced at PR-branch commit
+cf04df1db9ca0b7366fb674a7a3a9ae52e796c8c).
 Original attribution and licence:
-https://github.com/Foundation-0/math0/blob/cf04df1db9ca0b7366fb674a7a3a9ae52e796c8c/studies/abc-improved/NOTICE
+https://github.com/Foundation-0/math0/blob/e9e3b1fa9aa70091d77058950a9a2271e1ce035a/studies/abc-improved/NOTICE
 
 The rational refinements and InternalEngineBeyondAbc.lean build on
 the Witt and Vojta infrastructure of lsernau/abc-lean (Apache-2.0),
