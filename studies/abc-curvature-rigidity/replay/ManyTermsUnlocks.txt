@@ -1,0 +1,28 @@
+'sparse_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.no_subsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.gcd_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.gcd_four_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.four_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.base_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManyTerms.four_high_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyTerms.factorial_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_three_high_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factorial_three_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.surface_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.studies.«abc-curvature-rigidity».lean.ManyTermsUnlocks.0.ManyTerms.surface_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'four_uniform_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

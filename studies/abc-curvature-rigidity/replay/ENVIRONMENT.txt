@@ -6,5 +6,5 @@ Host: macOS (arm64), local machine of the PR author's agent session
 Build: `lake build` on the import closure of the five files (20121 jobs), completed successfully.
 Replay: for each file F, `lake env lean studies/abc-curvature-rigidity/lean/F.lean` run in the abc-lean checkout.
   All five exited 0 with no output other than the #print axioms lines (no warnings, no errors).
-Extra.log: `import Theorems.AbcManyTerms` then `#print axioms Theorems.abc_many_terms`, because no study file prints it.
+Extra.txt: `import Theorems.AbcManyTerms` then `#print axioms Theorems.abc_many_terms`, because no study file prints it.
 Study file hashes at replay time: see SHA256SUMS in the parent directory.

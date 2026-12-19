@@ -2,7 +2,7 @@
 
 Five Lean 4 modules written against `lsernau/abc-lean` at commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16` with Lean 4.36.0. The files import `New.*`, `Theorems.*` and `Lib.*` modules from that repository, so they cannot be built from this repository alone. 
 
-**Compiled and replayed:** all five files compile against that commit with exit 0 and no warnings, and every one of the 96 `#print axioms` lines in them reports exactly `[propext, Classical.choice, Quot.sound]`. The recorded output is in [`replay/`](replay/) (one log per file, plus `ENVIRONMENT.txt` with the toolchain and commits), and the workflow `abc-curvature-rigidity-ci.yml` replays it on every change to this study. 
+**Compiled and replayed:** all five files compile against that commit with exit 0 and no warnings, and every one of the 96 `#print axioms` lines in them reports exactly `[propext, Classical.choice, Quot.sound]`. The recorded output is in [`replay/`](replay/) (one text file per source file, plus `ENVIRONMENT.txt` with the toolchain and commits), and the workflow `abc-curvature-rigidity-ci.yml` replays it on every change to this study. 
 
 This shows that Lean's kernel accepts the files with standard axioms only. The upstream proofs (`Theorems.abc`, `Theorems.abc_many_terms` and the Witt-vanishing development) were built, not re-derived or reviewed here. A grep of the five files finds no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `opaque`.
 
@@ -71,7 +71,7 @@ For positive coprime `a,b` with `a+b=c`: `c ≤ exp(2^(2^70)) · rad(abc)²` (`a
 
 ### `Erdos977OrderClass.lean`: 12 theorems
 
-Namespace `Erdos977`. **Erdős problem #977, conditional on the upstream theorem `Theorems.abc`.** `erdos_977` is proved by applying `Theorems.abc` from the pinned external repository, so it is unconditional only relative to that theorem, whose proof is outside this PR. Its axiom output is recorded in `replay/Erdos977OrderClass.log` (`'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]`). `P⁺(2ⁿ−1)/n → ∞` (`erdos_977`), with the Stewart variant `P⁺(2ⁿ−1) ≥ n^(1 + 1/(104·log log n))` eventually. The full simple-prime mass law: for `a ≥ 2`, the sum of `log p` over large simple prime divisors of `aⁿ ± 1`, divided by `n`, tends to `log a` (`full_mass`). The non-Wieferich refinement retains the same limit with an explicit odd non-Wieferich filter (`non_wieferich_mass`). The order argument and multiplicity estimates (`filtered_order_bound`, `radical_sq_dvd_mul_simple`, `simple_non_wieferich`, `small_mass_tendsto`) use no abc hypothesis.
+Namespace `Erdos977`. **Erdős problem #977, conditional on the upstream theorem `Theorems.abc`.** `erdos_977` is proved by applying `Theorems.abc` from the pinned external repository, so it is unconditional only relative to that theorem, whose proof is outside this PR. Its axiom output is recorded in `replay/Erdos977OrderClass.txt` (`'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]`). `P⁺(2ⁿ−1)/n → ∞` (`erdos_977`), with the Stewart variant `P⁺(2ⁿ−1) ≥ n^(1 + 1/(104·log log n))` eventually. The full simple-prime mass law: for `a ≥ 2`, the sum of `log p` over large simple prime divisors of `aⁿ ± 1`, divided by `n`, tends to `log a` (`full_mass`). The non-Wieferich refinement retains the same limit with an explicit odd non-Wieferich filter (`non_wieferich_mass`). The order argument and multiplicity estimates (`filtered_order_bound`, `radical_sq_dvd_mul_simple`, `simple_non_wieferich`, `small_mass_tendsto`) use no abc hypothesis.
 
 ### `ManyTermsUnlocks.lean`: 7 theorems
 
@@ -107,7 +107,7 @@ Recorded results (compiled and replayed locally on 2026-12-19, details in `repla
 | `Erdos977OrderClass.lean` | 0 | 0 | 13 | all standard |
 | `ManyTermsUnlocks.lean` | 0 | 0 | 14 | all standard |
 | `BrownianGramDirichlet.lean` | 0 | 0 | 12 | all standard |
-| `Theorems.abc_many_terms` (extra check, `replay/Extra.log`) | 0 | 0 | 1 | standard |
+| `Theorems.abc_many_terms` (extra check, `replay/Extra.txt`) | 0 | 0 | 1 | standard |
 
 Some of the lists wrap over two lines in the logs. The headline theorems `universal_curvature_rigidity`, `at70`, `abc_explicit`, `fermat_last_theorem_sharp`, `erdos_977`, `four_uniform`, `Theorems.abc` and `Theorems.abc_many_terms` are all in the logs. The files also compile together with the vendored section of `AbcSharp70.lean` (lines 265 to 2619) against the pinned imports, so that section does not clash with upstream names.
 
