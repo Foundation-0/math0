@@ -1,0 +1,12 @@
+t=2 F=1 period=1 first_minimiser=0 minimisers=1
+t=3 F=2 period=4 first_minimiser=0 minimisers=2
+t=4 F=3 period=72 first_minimiser=3 minimisers=24
+t=5 F=3 period=72 first_minimiser=9 minimisers=6
+t=6 F=4 period=1800 first_minimiser=56 minimisers=60
+t=7 F=4 period=1800 first_minimiser=176 minimisers=10
+t=8 F=5 period=176400 first_minimiser=1255 minimisers=280
+t=9 F=5 period=529200 first_minimiser=2515 minimisers=210
+t=10 F=6 period=529200 first_minimiser=2514 minimisers=420
+t=11 F=6 period=529200 first_minimiser=5034 minimisers=126
+t=12 F=7 period=64033200 first_minimiser=55433 minimisers=2772
+t=13 F=7 period=64033200 first_minimiser=55433 minimisers=1386
