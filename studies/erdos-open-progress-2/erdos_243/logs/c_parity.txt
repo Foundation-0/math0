@@ -1,0 +1,6 @@
+orbit_cook run 1 84029db2a244bdfbeca2100fc904d834ba07bcd9c1d0693f6b3b4c5f1ca9d5c6  -
+orbit_cook run 2 84029db2a244bdfbeca2100fc904d834ba07bcd9c1d0693f6b3b4c5f1ca9d5c6  -
+orbit_cook run 3 84029db2a244bdfbeca2100fc904d834ba07bcd9c1d0693f6b3b4c5f1ca9d5c6  -
+orbit_reduced     84029db2a244bdfbeca2100fc904d834ba07bcd9c1d0693f6b3b4c5f1ca9d5c6  -
+SUMMARY records=66 agree=66/66 negative_controls=33/33
+C_PARITY=3/3

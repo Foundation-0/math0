@@ -1,0 +1,79 @@
+Python 3.14.8 SHA256 b40886c1ef707973aabb413d7156e2c649d6be4e993a25c09b83d070aada8500
+oracle_a.py -I -B PASS 66 rejected
+oracle_a.py -I -O -B PASS 66 rejected
+oracle_a.py -I -B -W error PASS 66 rejected
+oracle_b.py -I -B PASS 66 rejected
+oracle_b.py -I -O -B PASS 66 rejected
+oracle_b.py -I -B -W error PASS 66 rejected
+finite products -I -B both PASS
+finite products -I -O -B both PASS
+finite products -I -B -W error both PASS
+Neighbor sweep and quadratic search identical in all three modes
+Python sources checked 26
+R4_PARITY=3/3 CORE_FLOATS=0 BARE_ASSERTS=0 PYCACHE=0
+1 missing weights
+2 missing phases
+3 missing H
+4 missing G
+5 missing F
+6 missing num
+7 missing den
+8 missing bound
+9 missing bracket
+10 perturb ('weights', 0, 0)
+11 perturb ('weights', 1, 1)
+12 perturb ('weights', 2, 3)
+13 perturb ('weights', 3, 5)
+14 perturb ('weights', 4, 3)
+15 perturb ('weights', 5, 2)
+16 perturb ('phases', 0, 0)
+17 perturb ('phases', 0, 1)
+18 perturb ('phases', 1, 0)
+19 perturb ('phases', 1, 1)
+20 perturb ('phases', 2, 0)
+21 perturb ('phases', 2, 1)
+22 perturb ('phases', 3, 0)
+23 perturb ('phases', 3, 1)
+24 perturb ('phases', 0, 2, 0)
+25 perturb ('phases', 0, 2, 5)
+26 perturb ('phases', 0, 2, -1)
+27 perturb ('phases', 1, 2, 0)
+28 perturb ('phases', 1, 2, 5)
+29 perturb ('phases', 1, 2, -1)
+30 perturb ('phases', 2, 2, 0)
+31 perturb ('phases', 2, 2, 5)
+32 perturb ('phases', 2, 2, -1)
+33 perturb ('phases', 3, 2, 0)
+34 perturb ('phases', 3, 2, 5)
+35 perturb ('phases', 3, 2, -1)
+36 perturb ('H', 0)
+37 perturb ('H', -1)
+38 perturb ('G', 0)
+39 perturb ('G', -1)
+40 perturb ('F', 0)
+41 perturb ('F', -1)
+42 perturb ('num', 0)
+43 perturb ('num', -1)
+44 perturb ('den', 0)
+45 perturb ('den', -1)
+46 perturb ('bound', 0)
+47 perturb ('bound', -1)
+48 perturb ('bracket', 0)
+49 perturb ('bracket', -1)
+50 malformed bracket
+51 malformed bound
+52 malformed weights
+53 malformed H
+54 malformed num
+55 malformed phases
+56 wrong type true
+57 wrong type null
+58 wrong type "4"
+59 wrong type 4.0
+60 wrong type 4e0
+61 wrong type NaN
+62 wrong type Infinity
+63 wrong type [4]
+64 duplicate
+65 extra
+66 junk

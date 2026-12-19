@@ -1,0 +1,2 @@
+mode=derived b=4 rows=4845 faces=1140 orbits=285 budget=300000
+status=BUDGET nodes=300000 max_depth=137

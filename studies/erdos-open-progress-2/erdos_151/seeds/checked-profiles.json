@@ -1,0 +1,59 @@
+{
+  "checked": 781,
+  "exceptions": [
+    {
+      "deleted": [
+        22,
+        35
+      ],
+      "minimal_profiles": [
+        [
+          37,
+          38
+        ]
+      ],
+      "pairwise_disjoint_triples": 0
+    },
+    {
+      "deleted": [
+        35,
+        36
+      ],
+      "minimal_profiles": [
+        [
+          1,
+          15,
+          33,
+          37,
+          38
+        ],
+        [
+          4,
+          6,
+          10,
+          16,
+          21,
+          23,
+          28,
+          34
+        ],
+        [
+          4,
+          6,
+          10,
+          16,
+          21,
+          23,
+          34,
+          37
+        ],
+        [
+          29,
+          37,
+          38
+        ]
+      ],
+      "pairwise_disjoint_triples": 0
+    }
+  ]
+}

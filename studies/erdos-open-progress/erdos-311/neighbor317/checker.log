@@ -1,0 +1,3 @@
+timeout -k 5 600 lake env leanchecker --fresh -v Frequent
+replaying Frequent with --fresh
+RC=0

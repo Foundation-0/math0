@@ -1,0 +1,10 @@
+Local replay of the five study files, 2026-12-19.
+Toolchain: leanprover/lean4:v4.36.0 (installed with elan)
+Dependency: lsernau/abc-lean at 6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (v4.36.0), olean cache from `lake exe cache get`
+Host: macOS (arm64), local machine of the PR author's agent session
+Build: `lake build` on the import closure of the five files (20121 jobs), completed successfully.
+Replay: for each file F, `lake env lean studies/abc-curvature-rigidity/lean/F.lean` run in the abc-lean checkout.
+  All five exited 0 with no output other than the #print axioms lines (no warnings, no errors).
+Extra.txt: `import Theorems.AbcManyTerms` then `#print axioms Theorems.abc_many_terms`, because no study file prints it.
+Study file hashes at replay time: see SHA256SUMS in the parent directory.

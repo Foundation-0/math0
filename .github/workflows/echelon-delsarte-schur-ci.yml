@@ -3,10 +3,25 @@ name: Echelon Delsarte Schur Exact CI
 on:
   push:
     branches: [main]
+    paths:
+      - "studies/echelon-delsarte-schur-lean4/**"
+      - ".github/workflows/echelon-delsarte-schur-ci.yml"
   pull_request:
+    paths:
+      - "studies/echelon-delsarte-schur-lean4/**"
+      - ".github/workflows/echelon-delsarte-schur-ci.yml"
+  # Each run above checks only what a change touches; a weekly run checks everything again.
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   verify-echelon-delsarte-schur:

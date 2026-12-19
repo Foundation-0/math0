@@ -1,0 +1,4 @@
+timeout -k 5 300 lake build Lower1142
+✔ [612/613] Built Lower1142
+Build completed successfully (613 jobs).
+RC=0

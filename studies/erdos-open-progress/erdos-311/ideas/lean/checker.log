@@ -1,0 +1,3 @@
+timeout -k 5 600 lake env leanchecker --fresh -v Dual311
+replaying Dual311 with --fresh
+RC=0

@@ -1,0 +1,5 @@
+name = "cm_asd"
+version = "0.1.0"
+defaultTargets = ["CmAsdCore"]
+[[lean_lib]]
+name = "CmAsdCore"

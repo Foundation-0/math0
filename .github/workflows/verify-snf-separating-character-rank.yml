@@ -1,0 +1,41 @@
+name: Verify separating characters
+
+on:
+  pull_request:
+    paths:
+      - "studies/snf-separating-character-rank/**"
+      - ".github/workflows/verify-snf-separating-character-rank.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/snf-separating-character-rank/**"
+      - ".github/workflows/verify-snf-separating-character-rank.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check hashes and compare all three isolated runs
+        working-directory: studies/snf-separating-character-rank
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify_parity_snf.py > "$RUNNER_TEMP/normal"
+          python3 -I -O -B verify_parity_snf.py > "$RUNNER_TEMP/optimised"
+          python3 -I -B -W error verify_parity_snf.py > "$RUNNER_TEMP/warnings"
+          cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/optimised"
+          cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/warnings"
+          grep -Fx "PASS $(sha256sum CERT.json | cut -d' ' -f1)" "$RUNNER_TEMP/normal"
+          sha256sum -c SHA256SUMS
+          git diff --exit-code -- .

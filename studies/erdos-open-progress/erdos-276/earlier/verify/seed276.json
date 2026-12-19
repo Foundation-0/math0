@@ -1,0 +1,157 @@
+{
+ "description": "Square-seed Lucas sequence x0=1+q^2, x1=q^2+2q (G0=1,G1=q). Even-index terms covered by primes P with classes j==c (mod w), w=rank or rank/2; odd-index terms factor as G_{n+1}(G_n+G_{n+2}).",
+ "q": "53435603881938383529336512400601430643045734963858840696390757096208103302881151333810627378152424266724888656513567092387242507",
+ "period_N": 5040,
+ "cover": [
+  {
+   "prime": 2,
+   "w": 3,
+   "class_j": 0
+  },
+  {
+   "prime": 5,
+   "w": 5,
+   "class_j": 0
+  },
+  {
+   "prime": 13,
+   "w": 7,
+   "class_j": 5
+  },
+  {
+   "prime": 17,
+   "w": 9,
+   "class_j": 1
+  },
+  {
+   "prime": 29,
+   "w": 7,
+   "class_j": 2
+  },
+  {
+   "prime": 41,
+   "w": 10,
+   "class_j": 8
+  },
+  {
+   "prime": 61,
+   "w": 15,
+   "class_j": 2
+  },
+  {
+   "prime": 181,
+   "w": 45,
+   "class_j": 14
+  },
+  {
+   "prime": 241,
+   "w": 60,
+   "class_j": 23
+  },
+  {
+   "prime": 281,
+   "w": 14,
+   "class_j": 6
+  },
+  {
+   "prime": 421,
+   "w": 21,
+   "class_j": 7
+  },
+  {
+   "prime": 541,
+   "w": 45,
+   "class_j": 44
+  },
+  {
+   "prime": 1009,
+   "w": 63,
+   "class_j": 22
+  },
+  {
+   "prime": 1601,
+   "w": 40,
+   "class_j": 21
+  },
+  {
+   "prime": 2161,
+   "w": 20,
+   "class_j": 13
+  },
+  {
+   "prime": 2521,
+   "w": 30,
+   "class_j": 26
+  },
+  {
+   "prime": 3041,
+   "w": 40,
+   "class_j": 1
+  },
+  {
+   "prime": 8641,
+   "w": 180,
+   "class_j": 169
+  },
+  {
+   "prime": 20641,
+   "w": 60,
+   "class_j": 11
+  },
+  {
+   "prime": 31249,
+   "w": 63,
+   "class_j": 4
+  },
+  {
+   "prime": 103681,
+   "w": 36,
+   "class_j": 7
+  },
+  {
+   "prime": 109441,
+   "w": 45,
+   "class_j": 29
+  },
+  {
+   "prime": 141961,
+   "w": 35,
+   "class_j": 24
+  },
+  {
+   "prime": 721561,
+   "w": 210,
+   "class_j": 136
+  },
+  {
+   "prime": 1461601,
+   "w": 126,
+   "class_j": 13
+  },
+  {
+   "prime": 35239681,
+   "w": 63,
+   "class_j": 43
+  },
+  {
+   "prime": 764940961,
+   "w": 126,
+   "class_j": 88
+  },
+  {
+   "prime": 8288823481,
+   "w": 105,
+   "class_j": 52
+  },
+  {
+   "prime": 10783342081,
+   "w": 90,
+   "class_j": 7
+  },
+  {
+   "prime": 571385160581761,
+   "w": 252,
+   "class_j": 31
+  }
+ ]
+}

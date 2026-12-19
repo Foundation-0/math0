@@ -1,0 +1,7 @@
+unterminated_within_cap 3/2879 steps=19 bits=5013119
+DMAX=3000 STEPCAP=60 BITCAP=4194304
+orbits=2736187 terminated=2736186 unterminated_within_cap=1
+longest_transient=20 start=1277/1432
+longest_plus1_run=19 start=3/2879
+negative_e_steps=7178165
+lemma3_violations=0
