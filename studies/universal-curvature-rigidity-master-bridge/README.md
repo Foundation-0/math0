@@ -1,18 +1,20 @@
 # Universal Curvature–Rigidity Master Bridge
 
+**Status:** machine-checked in Lean 4.36.0 (pure `Init`, no Mathlib) by `./verify.sh`, which is replayed by CI (`.github/workflows/universal-curvature-rigidity-master-bridge-ci.yml`). **Not peer reviewed.** The only review so far is the repository's automated PR review. The statements are formal results about the specific structures defined in these files; the surrounding motivation (the "bridge" narrative) is interpretation, not a theorem.
+
 Across spectral matrix theory, Hankel realisation, Floquet and helicoid geometry, Belyi ramification covers, and $p$-adic polynomial dynamics, exact zero-defect rigidity laws factor an observable into a principal invariant plus a second-order curvature defect measured through a gauge into a positively ordered commutative semiring $(\Gamma, \oplus, \odot, 0, 1, \preceq)$. Yet the Archimedean spectral engines and the ultrametric arithmetic engines never collapse onto a single scalar law: the bifurcation occurs simultaneously at the semiring target (where $1 \oplus 1$ splits idempotent targets from additively cancellative ones, alongside a genuine third regime $\Gamma_3$ that is neither) and at the ring gauge (where the integer gauge $\iota_N(n) = N(n \cdot 1_R)$ separates non-Archimedean strong-triangle gauges from Archimedean expanding gauges even inside a single ordered target $\mathbb{Q}_{\ge 0}$).
 
-This study formalises both halves of that curvature–rigidity bridge from bare algebraic operators in pure-`Init` Lean 4.36.0 (zero Mathlib, zero floating-point arithmetic, zero `sorry`, zero `native_decide`, zero custom axioms), together with four mechanism-independent minimal obstruction certificates proving that no single scalar collapse can unify the two regimes.
+This study formalises both halves of that curvature–rigidity bridge from bare algebraic operators in pure-`Init` Lean 4.36.0 (zero Mathlib, zero floating-point arithmetic, zero `sorry`, zero `native_decide`, zero custom axioms), together with four minimal obstruction certificates. Each certificate is a separate formal separation result (stated precisely in section 4 below); we read them together as evidence that the two regimes do not reduce to one scalar law, but that reading is an interpretation, and no theorem here states that *no* unifying scalar law exists.
 
 ## Architecture and Core Results
 
-### 1. `RigiditySemiring.lean` — Target Trichotomy, Gauge Bifurcation, and Binomial Gauge Law (135 public theorems)
+### 1. `RigiditySemiring.lean` — Target Trichotomy, Gauge Bifurcation, and Binomial Gauge Law (135 `theorem` declarations)
 
 - **Exact Semiring Bifurcation and Trichotomy:** For any multiplicatively cancellative `RigiditySemiring`, $1 \oplus 1 = 1 \iff \forall a, b,\; a \oplus b = \max(a, b)$ (`idempotent_iff_add_eq_max`) and $1 \prec 1 \oplus 1 \iff \forall a \succ 0,\; a \prec a \oplus a$ (`strict_two_iff_strict_double`), while idempotence and additive cancellation are mutually exclusive (`idempotent_not_addCancellative`). Exhaustiveness of a naive dichotomy fails: `LeadingTermSemiring` ($\Gamma_3 = \{(0,-\infty)\} \cup (\mathbb{N}_{\ge 1} \times \mathbb{Z})$ with lexicographic order, $(a,k) \oplus (b,m) = (a+b, \max(k,m))$, $(a,k) \odot (b,m) = (ab, k+m)$) inhabits the third regime (`semiring_trichotomy_all_three_inhabited`), being neither idempotent nor additively cancellative.
 - **Finite Rigidity Semirings and Polarisation Wall:** Every finite `RigiditySemiring` collapses to the two-element Boolean semiring (`finite_rigidity_semiring_boolean`), and additive inverses cannot exist in any positive semiring (`polarization_impossible_in_positive_semiring`), showing why polarisation-based rigidity must be sourced from an ordered ring rather than from $\Gamma$.
-- **Universal Binomial Gauge Law & Same-Target Orthogonality:** For every `RingGauge` $N : R \to \Gamma$, `universal_binomial_gauge_law` bounds $N((x+y)^n)$ by the semiring sum of $N(\binom{n}{k}) \odot N(x)^k \odot N(y)^{n-k}$. Under an idempotent target or strong-triangle gauge, $N(n \cdot 1_R) \preceq 1_\Gamma$ collapses the right-hand side to $\max(N(x), N(y))^n$ (`ultrametric_binomial_collapse_idempotent`, `strong_triangle_binomial_collapse`), whereas an Archimedean gauge forces growth (`archimedean_binomial_growth`). Both gauge classes coexist inside one additively cancellative target `ArchTarget Q`, witnessed by `absGauge Q` versus `padic2GaugeQ` (`same_target_gauge_orthogonality`).
+- **Universal Binomial Gauge Law & Same-Target Orthogonality:** For every `RingGauge` $N : R \to \Gamma$, `universal_binomial_gauge_law` bounds $N((x+y)^n)$ by the semiring sum of $N(\binom{n}{k}) \odot N(x)^k \odot N(y)^{n-k}$. Under an idempotent target or strong-triangle gauge, $N(n \cdot 1_R) \preceq 1_\Gamma$ collapses the right-hand side to $\max(N(x), N(y))^n$ (`ultrametric_binomial_collapse_idempotent`, `strong_triangle_binomial_collapse`), whereas for the Archimedean gauge `absGauge` on $\mathbb{Z}$ the binomial bound evaluates on $(1+1)^n$ to $2^n$ (`archimedean_binomial_growth`; this is an evaluation for one gauge, not a theorem that every Archimedean gauge forces growth). Both gauge classes coexist inside one additively cancellative target `ArchTarget Q`, witnessed by `absGauge Q` versus `padic2GaugeQ` (`same_target_gauge_orthogonality`).
 
-### 2. `OrderedCurvatureRigidity.lean` — Regime I: Coordinate-Free Spectral and Geometric Rigidity (107 public theorems)
+### 2. `OrderedCurvatureRigidity.lean` — Regime I: Coordinate-Free Spectral and Geometric Rigidity (107 `theorem` declarations)
 
 Working over an arbitrary linearly ordered integral domain `OrderedDomain R` (covering $\mathbb{Z}$ and $\mathbb{Q}$ without division):
 
@@ -21,7 +23,7 @@ Working over an arbitrary linearly ordered integral domain `OrderedDomain R` (co
 - **Coordinate-Free `SelfAdjointShift`:** Pure-ring Hankel symmetry, distinct-eigenspace orthogonality, and symmetric affine pencil realisation (`hankel_symm`, `distinct_eigenspace_orthogonal`, `affine_pencil_symm`), paired over definite Gram spaces with Hankel positivity, anisotropic kernel laws, recursive generation, and Stieltjes shifts (`hankel_psd`, `hankel_kernel_law`, `hankel_recursively_generated`, `stieltjes_shift_psd`).
 - **Quadratic Cone, Floquet, Helicoid, Euler, Belyi Slack, and Affine Wall:** Division-free `binary_cone_nonneg_iff` over any `OrderedDomain`, $\mathrm{SL}_2$ Floquet shear trace identity, Bézoutian circle characterisation and escaping-pair census (`floquet_shear_trace_identity`, `floquet_bezoutian_circle_iff`, `floquet_escaping_pair_census`), Cayley two-rotation band (`cayley_two_rotation_band`), warped-helicoid Fibonacci norm defect and $a \to 0$ recovery (`warped_helicoid_norm_defect`, `warped_helicoid_fibonacci_recovery`), prime-phase Euler minimum (`prime_phase_euler_minimum`), Belyi multipuncture slack rigidity (`belyi_multipuncture_slack_rigidity`), and the sharp Regime-I affine wall `archimedean_isometry_forces_affine` proving every $c$-isometry on any `OrderedDomain` is affine.
 
-### 3. `UltrametricCurvatureRigidity.lean` — Regime II: Ultrametric Dominance, Exact Hensel Hypothesis Table, and Arithmetic Specialisations (107 public theorems)
+### 3. `UltrametricCurvatureRigidity.lean` — Regime II: Ultrametric Dominance, Exact Hensel Hypothesis Table, and Arithmetic Specialisations (107 `theorem` declarations)
 
 Anchored on the exact typed homomorphism `padicTropGauge p : RingGauge ℤ TropTarget`:
 
@@ -37,10 +39,10 @@ Anchored on the exact typed homomorphism `padicTropGauge p : RingGauge ℤ TropT
   - Reversed Laguerre mixed-difference 2-adic parity dichotomy (`laguerre_poly_normal_form`, `laguerre_step_congruence`, `laguerre_curvature_dominant_iff_even_U`) with explicit odd-$U$ obstruction witnesses for even and odd $S$.
   - Power-of-two Bessel divided-difference 2-adic dichotomy via Legendre's 2-adic factorial law and `popcount` (`bessel_dyadic_curvature_dominant`, `bessel_nondyadic_gap_obstruction` at $n = 2b - d$).
 
-### 4. `MinimalObstructionQuartet.lean` — Four Mechanism-Independent Separation Certificates (12 public theorems)
+### 4. `MinimalObstructionQuartet.lean` — Four Mechanism-Independent Separation Certificates (12 `theorem` declarations)
 
 1. **(O1) Semiring, Gauge, and Isometry Exclusion:** Combines semiring trichotomy, polarisation impossibility, same-target gauge orthogonality, the affine-vs-nonlinear isometry wall on $x + px^2$, unit-square growth versus $p$-adic contraction, and the $\mathbb{F}_2$ isotropic Gram collapse $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \ne 0$ with $A^\top A = 0$.
-2. **(O2) Indefinite Signature Obstruction:** Krein signature $(1, -1)$ over $\mathbb{Z}^2$ with a non-diagonal self-adjoint shift preserves pure-ring Hankel symmetry while breaking isotropic-radical equivalence, Cauchy–Schwarz, Schoenberg negative type, and Hankel positivity.
+2. **(O2) Indefinite Signature Obstruction:** Krein signature $(1, -1)$ over $\mathbb{Z}^2$ with a non-diagonal self-adjoint shift preserves pure-ring Hankel symmetry while breaking isotropic-radical equivalence, Cauchy–Schwarz, and Hankel positivity. (`obs2_krein_indefinite_certificate` has five conjuncts: Hankel symmetry, the nonzero isotropic vector $(1,1)$, the Cauchy–Schwarz violation, $B((0,1),(0,1)) = -1$, and a negative Hankel form. It does **not** formally include a Schoenberg negative-type violation; that fact is true for the indefinite form but is not part of the certificate.)
 3. **(O3) Multi-Prime Cross-Coupling Obstruction:** On $A = (2,3,3,10)$ versus $B = (1,5,6,6)$, `obs3_belyi_exact_diff` proves $C_A(m) - C_B(m) = 4(\mathbf{1}_{10 \mid m} - \mathbf{1}_{6 \mid m})$ for all $m \in \mathbb{N}$, forcing prime-power marginal agreement across every prime power $p^k$ (`obs3_all_prime_powers_agree`) while flipping $Q_{\mathrm{syz}}(X) = 108 / (96 + C_X(6))$ across unity ($54/53 > 1 > 54/55$, `obs3_qsyz_flip`). A pure-algebraic defect-cost elimination (`obs3_degree18_minimal_and_unique`) proves degree 18 is sharp minimal and the witness pair is unique.
 4. **(O4) Single-Place Ultrametric Flattening versus Ordered Quadratic Expansion:** On $A_k = \{2^j : k \le j \le 2k\}$ with $u = 2^{3k}$ ($k \ge 1$), the exact rational identity $\varphi_u(a)\varphi_u(b) = u + \frac{(u-1)(u-ab)}{ab+1+a+b}$ (`obs4_mobius_product_identity`) shows that $v_2$ flattens the entire product set to $2k + 1$ values (`obs4_padic2_flattening`), while involution collapse on $i + j = 3k$ and Vieta separation off it (`obs4_mobius_collision_iff`) establish the exact quadratic cardinality $|\varphi_u(A_k) \cdot \varphi_u(A_k)| = \binom{k+2}{2} - \lfloor k/2 \rfloor$ for every $k \ge 1$ (`obs4_mobius_exact_quadratic_count`).
 
@@ -51,5 +53,20 @@ Run `./verify.sh` from this directory. It checks:
 1. Toolchain version `leanprover/lean4:v4.36.0` and pure-`Init` hygiene (zero forbidden tokens or external imports across all five Lean files).
 2. Compilation of all five modules with `lean -DwarningAsError=true` into a temporary out-of-tree build directory (cleaned on exit).
 3. Independent kernel replay via `leanchecker -v` on all five modules and `leanchecker --fresh` across the full transitive closure (`CheckAxioms`).
-4. Exhaustive axiom audit (`CheckAxioms.lean`) verifying 100% coverage of all 361 public theorems with axioms contained in `{propext, Classical.choice, Quot.sound}`.
+4. Exhaustive axiom audit (`CheckAxioms.lean`) verifying coverage of all 361 `theorem` declarations (the count includes helper lemmas and the library API for the study's own structures, e.g. 36 in `CommRing`, 32 in `OrderedDomain`, 37 in `StarAlgebroid`, so it is not a count of headline results; some named results are short rearrangements, e.g. `cayley_two_rotation_band`, `floquet_escaping_pair_census`, `floquet_bezoutian_circle_iff`) with axioms contained in `{propext, Classical.choice, Quot.sound}`.
 5. Exact-arithmetic Python verifier (`verify.py`): AST verification of zero bare `assert` statements and zero `float` literals/references, followed by three isolated execution modes (`python3 -I -B`, `python3 -I -O -B`, `python3 -I -B -W error`) confirmed byte-identical.
+
+Notes on `verify.py`: its checks are finite exact-integer/rational spot checks of the formal statements (not proofs). The Floquet check compares `tr(H_{-s} A H_s B)` with the closed form of `floquet_shear_trace_identity`, and the box-energy check evaluates the exact inequality of `box_energy_centered_trace_master` on integer arrays.
+
+## Prior work and references
+
+Within this repository (this study builds on and consolidates these; credit to their authors):
+
+- PRs #231 (box-energy centred trace), #240 (Belyi degree-18 cross-coupling), #241, #245, #248, #252, #258 (Floquet / warped helicoid), #260, #262.
+- `studies/abc-curvature-rigidity` (PR #191), the earlier curvature-rigidity study in this repository; this study is a separate, pure-`Init` development and does not import it.
+
+Standard background (cited for context, not re-proved here):
+
+- I. J. Schoenberg, "Metric spaces and positive definite functions", Trans. Amer. Math. Soc. 44 (1938), 522–536 (negative type).
+- G. V. Belyi, "On Galois extensions of a maximal cyclotomic field", Math. USSR Izv. 14 (1980) (Belyi maps / ramification data).
+- Hensel's lemma and the standard theory of non-Archimedean absolute values (e.g. Ostrowski's theorem).

@@ -191,8 +191,10 @@ def kreinShift : SelfAdjointShift intOrderedDomain.toCommRing int2Module kreinBi
 /-- `(O2)` Indefinite Krein `(1, -1)` certificate over `ℤ²`:
     pure-ring symmetric Hankel & affine pencil identities hold verbatim (`kreinShift`), while
     (i) nonzero isotropic `(1, 1)` breaks radical=isotropic, (ii) `(1, 0), (0, 1)` breaks
-    Cauchy–Schwarz, (iii) zero-sum weights `[1, -1]` break Schoenberg negative type, and
-    (iv) `H(v, v) = -1 < 0` breaks Hankel positivity. -/
+    Cauchy–Schwarz, (iii) `B (0, 1) (0, 1) = -1 < 0`, and
+    (iv) `H(v, v) = -1 < 0` breaks Hankel positivity. (A Schoenberg negative-type violation
+    also holds for this form, e.g. weights `(1, -1)` on `(1, 0)` and `(0, 0)`, but it is not
+    a conjunct of this theorem.) -/
 theorem obs2_krein_indefinite_certificate :
     (∀ d b v w, kreinShift.hankelForm d b v w = kreinShift.hankelForm d b w v) ∧
     (((1 : Int), (1 : Int)) ≠ (0, 0) ∧

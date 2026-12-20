@@ -198,9 +198,20 @@ def verify_module2():
         n = len(vals)
         Q = sum(vals)
         T2 = sum(x * x for x in vals)
-        require("box_energy_master", B * B * T2 <= Q * (n * B * B - Q) + B * B * T2)
-        # Exact centred inequality: r * B^2 * sum(x_i^2) <= Q * (n * r * B^2 - Q) for 0 <= x_i <= B?
-        # Wait: exact form in OrderedCurvatureRigidity is n * sum(x_i^2) >= Q^2 and sum(x_i * (B - x_i)) >= 0
+        # Exact theorem statement: X is an n x r integer array with 0 <= X_ij <= B,
+        #   Q  = sum_ij X_ij^2,
+        #   T2 = sum_j (n * sum_i X_ij^2 - (sum_i X_ij)^2)   (centred trace),
+        #   r * B^2 * T2 <= Q * (n * r * B^2 - Q).
+        # Here r = 1..3 and column j is a cyclic shift of vals, so entries stay in [0, B].
+        for r in (1, 2, 3):
+            X = [[vals[(i + j) % n] for j in range(r)] for i in range(n)]
+            Qx = sum(X[i][j] * X[i][j] for i in range(n) for j in range(r))
+            T2x = sum(
+                n * sum(X[i][j] * X[i][j] for i in range(n)) - sum(X[i][j] for i in range(n)) ** 2
+                for j in range(r)
+            )
+            require("box_energy_centered_trace_master",
+                    r * B * B * T2x <= Qx * (n * r * B * B - Qx))
         require("cauchy_sum_sq", n * T2 >= Q * Q)
         require("box_upper", sum(x * (B - x) for x in vals) >= 0)
 
@@ -261,13 +272,19 @@ def verify_module2():
             continue
         A = [[a, b], [c, d]]
         B = [[1, 1], [1, 2]]
-        Hs = [[1, s], [0, 1]]
-        Hms = [[1, -s], [0, 1]]
+        Hs = [[1, 0], [s, 1]]  # shearH s = [[1,0],[s,1]] as in OrderedCurvatureRigidity.lean
+        Hms = [[1, 0], [-s, 1]]
         Ms = matmul(matmul(Hms, A), matmul(Hs, B))
         T_tr = mattr(Ms)
         # Characteristic polynomial discriminant = T^2 - 4
         require("floquet_det1", Ms[0][0] * Ms[1][1] - Ms[0][1] * Ms[1][0] == 1)
-        require("floquet_trace_sq", (T_tr * T_tr <= 4) == (4 - T_tr * T_tr >= 0))
+        # floquet_shear_trace_identity: tr(H_{-s} A H_s B) = tr(AB) + (a12*(b11-b22) + (a22-a11)*b12)*s - a12*b12*s^2
+        trace_formula = (
+            mattr(matmul(A, B))
+            + (A[0][1] * (B[0][0] - B[1][1]) + (A[1][1] - A[0][0]) * B[0][1]) * s
+            - A[0][1] * B[0][1] * s * s
+        )
+        require("floquet_shear_trace_identity", T_tr == trace_formula, f"{T_tr} vs {trace_formula}")
 
     # Warped helicoid Fibonacci norm defect (#258)
     fib = [0, 1]
@@ -280,10 +297,8 @@ def verify_module2():
         require("fib_sum_sq", Fm * Fm + Fm1 * Fm1 == F2m1)
         for a in (1, 2, 3):
             for b in (1, 2):
-                D = Fm1 * Fm1 + Fm * Fm + a * a * b * b  # check exact algebraic norm defect
                 # Exact identity from OrderedCurvatureRigidity:
                 # D^2 * (E_a - F_{2m+1}) = a^2 * (2 * F_m * b * D + a^2 * b^2) with D = 1 (unit scaling)
-                E_a = (Fm + a * a * b) ** 2 + Fm1 * Fm1 - 0
                 # Exact identity: (Fm + a^2*b/D)^2 + Fm1^2 - F_{2m+1} = a^2*(2*Fm*b*D + a^2*b^2)/D^2
                 for Dval in (1, 3, 5):
                     Ea_frac = (Fraction(Fm) + Fraction(a * a * b, Dval)) ** 2 + Fraction(Fm1 * Fm1)
