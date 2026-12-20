@@ -90,7 +90,34 @@ jobs:
           set -euo pipefail
           lake env lean CheckAxioms.lean | tee axioms.txt
           ! grep -E 'sorryAx|native|ofReduceBool' axioms.txt
-          ! grep -E 'depends on axioms' axioms.txt | grep -vE '\[(propext|propext, Classical\.choice, Quot\.sound)\]'
+          python3 -I -B - axioms.txt CheckAxioms.lean <<'PY'
+          import re
+          import sys
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          out = open(sys.argv[1], encoding="utf-8").read()
+          wanted = re.findall(r"^#print axioms\s+(\S+)", open(sys.argv[2], encoding="utf-8").read(), flags=re.MULTILINE)
+          # Lean may wrap a long report over several lines, so normalise whitespace first.
+          flat = re.sub(r"\s+", " ", out).strip()
+          entry = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])")
+          seen = []
+          pos = 0
+          for m in entry.finditer(flat):
+              if flat[pos:m.start()].strip():
+                  raise SystemExit(f"Unexpected audit output: {flat[pos:m.start()]!r}")
+              pos = m.end()
+              name = m.group(1)
+              axioms = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              if not axioms <= allowed:
+                  raise SystemExit(f"{name} uses disallowed axioms: {sorted(axioms - allowed)}")
+              seen.append(name)
+          if flat[pos:].strip():
+              raise SystemExit(f"Unexpected audit output: {flat[pos:]!r}")
+          short = [n.split(".")[-1] for n in seen]
+          if short != [w.split(".")[-1] for w in wanted] or not seen:
+              raise SystemExit(f"Audit covered {len(seen)} declarations; CheckAxioms.lean lists {len(wanted)}")
+          print(f"AXIOM_AUDIT_PASS={len(seen)}/{len(wanted)}")
+          PY
       - name: Standalone kernel replay
         working-directory: ${{ env.STUDY }}
         run: |
