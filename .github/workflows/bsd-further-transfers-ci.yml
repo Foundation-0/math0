@@ -85,7 +85,7 @@ jobs:
           grep -Fx "1405 project modules, 188376 lines, 7211768 bytes" "$RUNNER_TEMP/closure.txt"
       - name: Build the 1,405 modules and the Hasse–Weil and modularity results
         working-directory: studies/bsd-further-transfers/hasse-weil
-        run: lake build HasseWeilRat HasseWeilFE ModularityObstruction HasseWeilParity ModularityRat HasseWeilZeros HasseWeilRealAxis CheckFE
+        run: lake build HasseWeilRat HasseWeilFE ModularityObstruction HasseWeilParity ModularityRat HasseWeilZeros HasseWeilRealAxis HasseWeilGlobalParity CheckFE
       - name: Check the statement and the axioms
         working-directory: studies/bsd-further-transfers/hasse-weil
         run: |
@@ -99,7 +99,7 @@ jobs:
           set -o pipefail
           lake env lean -DautoImplicit=false -DwarningAsError=true CheckFE.lean 2>&1 | tee "$RUNNER_TEMP/check-fe.log"
           grep -F "Hasse–Weil functional equation, analytic parity, modularity, obstruction, zeros and real axis: checks passed" "$RUNNER_TEMP/check-fe.log"
-          test "$(grep -c '^#print axioms ' CheckFE.lean)" = 52
+          test "$(grep -c '^#print axioms ' CheckFE.lean)" = 66
           tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check-fe.log" > "$RUNNER_TEMP/check-fe-normalized.log"
           while read -r _ _ theorem; do
             grep -Fq "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/check-fe-normalized.log"
@@ -113,4 +113,5 @@ jobs:
           lake env leanchecker -v ModularityRat
           lake env leanchecker -v HasseWeilZeros
           lake env leanchecker -v HasseWeilRealAxis
+          lake env leanchecker -v HasseWeilGlobalParity
           lake env leanchecker -v CheckFE

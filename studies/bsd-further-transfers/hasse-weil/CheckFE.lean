@@ -4,6 +4,7 @@ import HasseWeilParity
 import ModularityRat
 import HasseWeilZeros
 import HasseWeilRealAxis
+import HasseWeilGlobalParity
 import Lean.Util.CollectAxioms
 
 /-! Statement checks and allowed axioms for the functional equation, parity, modularity, obstruction, zeros and real axis. -/
@@ -59,7 +60,21 @@ run_cmd do
       ``Math0.HasseWeilRealAxis.analyticOrderAt_lambda_conj,
       ``Math0.HasseWeilRealAxis.analyticOrderAt_lambda_reflect_conj,
       ``Math0.HasseWeilRealAxis.finite_zeros_of_abs_im_le,
-      ``Math0.HasseWeilRealAxis.finite_L_zeros_in_strip_of_abs_im_le] do
+      ``Math0.HasseWeilRealAxis.finite_L_zeros_in_strip_of_abs_im_le,
+      ``Math0.HasseWeilGlobalParity.meromorphicOrderAt_L_one,
+      ``Math0.HasseWeilGlobalParity.analyticOrderAt_L_one,
+      ``Math0.HasseWeilGlobalParity.rank_eq_analyticOrderNatAt_L_one,
+      ``Math0.HasseWeilGlobalParity.global_parity_conjecture,
+      ``Math0.HasseWeilGlobalParity.even_rank_iff_sign_eq_one,
+      ``Math0.HasseWeilGlobalParity.odd_rank_iff_sign_eq_neg_one,
+      ``Math0.HasseWeilGlobalParity.rank_pos_of_sign_eq_neg_one,
+      ``Math0.HasseWeilGlobalParity.central_nonvanishing_iff_rank_zero,
+      ``Math0.HasseWeilGlobalParity.infinite_points_of_sign_eq_neg_one,
+      ``Math0.HasseWeilGlobalParity.two_le_rank_of_central_zero_and_sign_one,
+      ``Math0.HasseWeilGlobalParity.rank_one_of_simple_central_zero,
+      ``Math0.HasseWeilGlobalParity.deriv_L_zero_determines_rank_parity,
+      ``Math0.HasseWeilGlobalParity.central_nonvanishing_iff_finite_points_of_rank_eq,
+      ``Math0.HasseWeilGlobalParity.central_nonvanishing_iff_finite_points] do
     let actual ← collectAxioms theoremName
     unless actual.size == expected.size && expected.all actual.contains do
       throwError "unexpected axioms for {theoremName}: {actual}"
@@ -185,3 +200,46 @@ end RealAxis
 #print axioms Math0.HasseWeilRealAxis.analyticOrderAt_lambda_reflect_conj
 #print axioms Math0.HasseWeilRealAxis.finite_zeros_of_abs_im_le
 #print axioms Math0.HasseWeilRealAxis.finite_L_zeros_in_strip_of_abs_im_le
+
+section GlobalParity
+
+open Math0.HasseWeilGlobalParity
+
+variable (E : WeierstrassCurve ℚ) [e : E.IsElliptic] (hbsd : WeakBSDEndpoint E)
+local notation "r" => Module.finrank ℤ E.toAffine.Point
+#check (@meromorphicOrderAt_L_one E e hbsd : meromorphicOrderAt (L E) 1 = r)
+#check (@analyticOrderAt_L_one E e hbsd : analyticOrderAt (L E) 1 = (r : ℕ∞))
+#check (@rank_eq_analyticOrderNatAt_L_one E e hbsd : r = analyticOrderNatAt (L E) 1)
+#check (@global_parity_conjecture E e hbsd : (-1 : ℂ) ^ r = sign E)
+#check (@even_rank_iff_sign_eq_one E e hbsd : Even r ↔ sign E = 1)
+#check (@odd_rank_iff_sign_eq_neg_one E e hbsd : Odd r ↔ sign E = -1)
+#check (@rank_pos_of_sign_eq_neg_one E e hbsd : sign E = -1 → 1 ≤ r)
+#check (@central_nonvanishing_iff_rank_zero E e hbsd : L E 1 ≠ 0 ↔ r = 0)
+#check (@infinite_points_of_sign_eq_neg_one E e hbsd : sign E = -1 → Infinite E.toAffine.Point)
+#check (@two_le_rank_of_central_zero_and_sign_one E e hbsd : L E 1 = 0 → sign E = 1 → 2 ≤ r)
+#check (@rank_one_of_simple_central_zero E e hbsd : L E 1 = 0 → deriv (L E) 1 ≠ 0 →
+  r = 1 ∧ sign E = -1)
+#check (@deriv_L_zero_determines_rank_parity E e hbsd :
+  (Even r ↔ 0 < (deriv (L E) 0).re) ∧ (Odd r ↔ (deriv (L E) 0).re < 0) ∧
+  ((deriv (L E) 0).re < 0 → Infinite E.toAffine.Point))
+#check (@central_nonvanishing_iff_finite_points_of_rank_eq E e hbsd :
+  Module.rank ℤ E.toAffine.Point = (r : Cardinal) → (L E 1 ≠ 0 ↔ Finite E.toAffine.Point))
+variable [fg : Module.Finite ℤ E.toAffine.Point]
+#check (@central_nonvanishing_iff_finite_points E e hbsd fg : L E 1 ≠ 0 ↔ Finite E.toAffine.Point)
+
+end GlobalParity
+
+#print axioms Math0.HasseWeilGlobalParity.meromorphicOrderAt_L_one
+#print axioms Math0.HasseWeilGlobalParity.analyticOrderAt_L_one
+#print axioms Math0.HasseWeilGlobalParity.rank_eq_analyticOrderNatAt_L_one
+#print axioms Math0.HasseWeilGlobalParity.global_parity_conjecture
+#print axioms Math0.HasseWeilGlobalParity.even_rank_iff_sign_eq_one
+#print axioms Math0.HasseWeilGlobalParity.odd_rank_iff_sign_eq_neg_one
+#print axioms Math0.HasseWeilGlobalParity.rank_pos_of_sign_eq_neg_one
+#print axioms Math0.HasseWeilGlobalParity.central_nonvanishing_iff_rank_zero
+#print axioms Math0.HasseWeilGlobalParity.infinite_points_of_sign_eq_neg_one
+#print axioms Math0.HasseWeilGlobalParity.two_le_rank_of_central_zero_and_sign_one
+#print axioms Math0.HasseWeilGlobalParity.rank_one_of_simple_central_zero
+#print axioms Math0.HasseWeilGlobalParity.deriv_L_zero_determines_rank_parity
+#print axioms Math0.HasseWeilGlobalParity.central_nonvanishing_iff_finite_points_of_rank_eq
+#print axioms Math0.HasseWeilGlobalParity.central_nonvanishing_iff_finite_points
