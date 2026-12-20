@@ -1,0 +1,11 @@
+name = "belyi-syzygy-towers"
+version = "0.1.0"
+defaultTargets = ["BelyiTowers"]
+allowNonModules = true
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BelyiTowers"
+roots = ["BelyiTowers", "Balance", "Composition", "Divisibility", "Rigidity", "PrimeBands", "PowerFamily", "Witnesses"]
