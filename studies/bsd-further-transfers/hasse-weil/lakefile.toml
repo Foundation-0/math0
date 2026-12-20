@@ -1,6 +1,6 @@
 name = "hasse_weil_rat"
 version = "0.1.0"
-defaultTargets = ["HasseWeilRat"]
+defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "CheckFE"]
 
 [leanOptions]
 autoImplicit = false
@@ -14,3 +14,18 @@ rev = "1446e4a2e8e4e4ca21710aa47ace935c2db14e9f"
 
 [[lean_lib]]
 name = "HasseWeilRat"
+
+[[lean_lib]]
+name = "HasseWeilFE"
+
+[[lean_lib]]
+name = "ModularityObstruction"
+
+[[lean_lib]]
+name = "HasseWeilParity"
+
+[[lean_lib]]
+name = "ModularityRat"
+
+[[lean_lib]]
+name = "CheckFE"

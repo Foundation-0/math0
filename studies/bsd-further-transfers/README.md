@@ -4,7 +4,7 @@
 Birch and Swinnerton-Dyer conjecture over ℚ (weak BSD: the order of vanishing of an elliptic curve's L-function at
 1 equals the rank of its rational points). This study looked through that repository at commit `1446e4a` for work
 math0 can use. It found five things. Three are checked by a machine here, one is a list of leads, and one records what does not
-transfer.
+transfer. A follow-up proves the signed Hasse–Weil functional equation, analytic parity, width-one modularity and an obstruction to the formal modularity statement.
 
 **Status.** An AI coding agent did this work on 20 December 2026. No person has reviewed it. bsd-further's own notes
 say that nobody has yet built its full proof from start to finish, and nothing here changes that.
@@ -79,6 +79,67 @@ run on the final module only. The statement here is the pinned one with its defi
 hand; it cannot be compared by machine with the pinned upstream, because the two use different Mathlib commits. It
 is therefore not in math0's catalogue. One lemma, `atlas_tune`, is copied from bsd-further, where it is private.
 
+### 2a. The Hasse–Weil functional equation
+
+[`HasseWeilFE.lean`](hasse-weil/HasseWeilFE.lean) uses 1,378 modules from the same 1,405-module dependency
+closure. For every elliptic curve over ℚ, `Math0.HasseWeilFE.functionalEquation` proves the existence of a
+positive level `N`, a sign `w = ±1` and an entire function `L` agreeing with Mathlib's `E.LSeries` on
+`Re(s) > 3/2`, such that `Lambda N L (2 - s) = w * Lambda N L s` for every complex `s`.
+The proof uses bsd-further's closed modularity theorem and the Mellin transform of the resulting cusp form.
+The completed function `Lambda` is defined by the punctured limit of the product
+`(√N / (2π))^s Γ(s) L(s)`. This supplies the removable value at each Gamma pole.
+
+`certified` gives a single witness with `N > 1`, the entire completion, absolute convergence on that
+half-plane, the Gamma product formula away from poles, the bound `1/3 ≤ ‖L 4‖` and `Lambda N L 4 ≠ 0`.
+`Realized.support` identifies the primes dividing `N` exactly with the primes of bad reduction of `E`,
+including 2 and 3. The exact arithmetic conductor, including the exponents at additive primes, is left open.
+`raw_impossible` shows that a reflection formula using the literal product with Lean's totalized `Complex.Gamma`
+fails at −2 and 4. `widthOneLaws` proves all four normalized eigenform coefficient laws with `qExpansion 1`.
+
+### 2b. The formal modularity statement
+
+[`ModularityObstruction.lean`](hasse-weil/ModularityObstruction.lean) reproduces the definitions from
+[formal-conjectures at `e688457d92e4b8e29c5b1d9929df72c01d00191a`](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/ModularityConjecture.lean).
+The source file is byte-for-byte identical at math0's pin `c77fdd446d23539302aa73bcfae4a9fa962b8382`.
+The proof uses these definitions with the Mathlib revision of the Hasse–Weil package.
+
+That formulation defines the Fourier coefficients at level `N` via `qExpansion N`. The cusp at infinity
+of `Gamma0 N` has width one. Expanding with period `N` inserts zeros at indices that are not multiples of
+`N`, so the first coefficient is zero for `N > 1`. At `N = 1`, the space of weight-two cusp forms is zero.
+`ModularityConjecture.refute` therefore proves the negation of `modularityConjecture E` for every rational
+elliptic curve. The classical modularity theorem uses the width-one coefficients.
+
+A second issue concerns the raw `ap` from reduction of the supplied rational equation. The file proves that
+it agrees with the usual point-count trace when that reduction is smooth and gives explicit rational
+rescalings of the curve of discriminant 37 for which `ap` changes at the good primes 2 and 3.
+
+### 2c. Analytic parity
+
+[`HasseWeilParity.lean`](hasse-weil/HasseWeilParity.lean) proves that the completed and uncompleted
+L-functions have the same analytic order at `s = 1`. The bound at 4 ensures the order is finite.
+`Math0.HasseWeilParity.analyticParity` shows that the sign of the functional equation is
+`(-1)^r`, where `r` is that analytic order, using the same level, sign and continuation as the
+functional equation. `rootNumber_neg_one_vanishes` shows that sign −1 forces both central
+values to vanish. These results concern analytic order.
+
+### 2d. Width-one modularity over ℚ
+
+[`ModularityRat.lean`](hasse-weil/ModularityRat.lean) defines `WeierstrassCurve.eulerAp` from the
+negative linear coefficient of the minimal local Euler polynomial at each prime. It proves invariance
+under rational Weierstrass coordinate changes and, in `eulerAp_of_goodReduction`, the usual trace
+formula `p + 1 - #E(𝔽ₚ)` using the reduced minimal model and counting the point at infinity.
+
+`Math0.ModularityRat.modularity_rat` supplies a normalized weight-two eigenform using the width-one
+coefficients and the corrected prime traces. `modularity_rat_all` identifies every Fourier coefficient
+with Mathlib's `E.LFunction`, recovers the local Euler polynomials at all primes, and identifies the
+primes dividing the level with the bad primes of the curve. Equality with the arithmetic conductor
+remains open here.
+
+[`CheckFE.lean`](hasse-weil/CheckFE.lean) checks the seven headline declarations and enforces the
+exact axiom set `propext`, `Classical.choice` and `Quot.sound` for the principal and auxiliary
+theorems. CI builds all four follow-up modules, runs the axiom checks and replays each module
+through the kernel.
+
 ## 3. A check that every tracked Lean file is built
 
 bsd-further counts its proof with a script that follows imports from the theorem. Its pull request check also
@@ -120,12 +181,8 @@ say these depend on the generalized Riemann hypothesis, so weak BSD alone does n
 - **Sato–Tate.** The pinned upstream states the Sato–Tate conjecture as solved and unproved. bsd-further proves an
   equidistribution statement of its own (`HaarTraces`) and uses it to find two primes with prescribed trace
   angles. It is not Sato–Tate and does not give it.
-- **Modularity in the pinned wording.** bsd-further proves that every elliptic curve over ℚ has a weight-two cusp
-  form matching its Euler factor at every prime (`RankCircuits.LT.modularity`). The pinned
-  `ModularityConjecture.modularity_conjecture` instead counts solutions of the given equation modulo `p`. Getting
-  from one to the other needs a comparison at primes of good reduction, and a change of level at primes where the
-  given equation is not minimal. The second step appears to need oldforms, which bsd-further does not have. It
-  was not attempted.
+- **Modularity in the pinned wording.** The obstruction in Section 2b rules out this proposition. Section 2d proves a corrected
+  statement using the width-one coefficients and the minimal local Euler factors.
 
 Importing bsd-further into `lean/` is also not possible today. It needs Lean 4.34.1 and a later Mathlib than
 math0's Lean 4.33.1 pin, which is why findings 1 and 2 are separate packages.
@@ -140,10 +197,15 @@ cd studies/bsd-further-transfers/bridge
 lake exe cache get && lake build && lake env leanchecker -v WeakBSDBridge
 
 cd ../hasse-weil
-lake exe cache get && lake build HasseWeilRat && lake env lean Check.lean
+lake exe cache get && lake build && lake env lean Check.lean
+lake env lean CheckFE.lean
+lake env leanchecker -v HasseWeilFE
+lake env leanchecker -v ModularityObstruction
+lake env leanchecker -v HasseWeilParity
+lake env leanchecker -v ModularityRat
 ```
 
-The first two commands need only Python and git. The last line clones bsd-further and builds 1,405 modules.
+The first two commands need only Python and git. The Hasse–Weil package build clones bsd-further and builds the 1,405-module closure and all four follow-up modules.
 
 ## Sources and credit
 
