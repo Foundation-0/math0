@@ -1,0 +1,10 @@
+python3 -I -B verify_strong_bsd_cr.py            RC=0
+python3 -I -O -B verify_strong_bsd_cr.py         RC=0
+python3 -I -B -W error verify_strong_bsd_cr.py   RC=0
+
+22b3e304944e295b44eec4c8d86c2eb503a109a3e8993a904454484cefb00e25  mode1_I_B.txt
+22b3e304944e295b44eec4c8d86c2eb503a109a3e8993a904454484cefb00e25  mode2_I_O_B.txt
+22b3e304944e295b44eec4c8d86c2eb503a109a3e8993a904454484cefb00e25  mode3_I_B_Werror.txt
+
+stderr empty in all three modes; stdout byte-identical
+Python 3.14.8
