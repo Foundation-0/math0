@@ -13,14 +13,18 @@
       "figure": "ulam",
       "headline": "No dense set of points in the plane has all of its pairwise distances rational.",
       "claim": "\\begin{gathered}\\text{no dense }S\\subseteq\\mathbb{R}^2\\text{ has}\\\\ |x-y|\\in\\mathbb{Q}\\ \\text{ for all }x,y\\in S\\end{gathered}",
-      "breakthrough": "The Erdős–Ulam problem asks whether the plane contains a dense set of points whose pairwise distances are all rational. It does not. Every set of points with rational pairwise distances lies on a real algebraic curve, and a curve is nowhere dense.",
-      "before": "Shaffaf (2018) and Tao (2014) reduced the problem to the Bombieri–Lang conjecture, so it stayed open while that conjecture did.",
+      "breakthrough": "The Erdős–Ulam problem asks whether the plane contains a dense set of points whose pairwise distances are all rational. It does not: every such set lies on a real algebraic curve, and a curve is nowhere dense. The planar consequence was derived from uniform Bombieri–Lang in an 8 December 2026 preprint; Math0 #253 is a Lean formalization of it by a different construction.",
+      "before": "Tao (2014) and Shaffaf (2018) gave conditional reductions of the problem to the Bombieri–Lang conjecture. The 8 December 2026 preprint derives bounded-degree containment in every dimension from uniform Bombieri–Lang.",
       "method": "A rigid motion puts three points of the set in a standard position. Then every point, and its distances to five fixed points of the set, lie in one quadratic field. Those values are rational points on the double cover $w^2=\\prod_{j=0}^{4}(x-u_j)\\prod_{j=0}^{4}(y-v_j)$, which dominates a surface of general type.\n\nA uniform Bombieri–Lang theorem puts all such points on a hypersurface, and eliminating $w$ leaves a nonzero real polynomial in two variables that vanishes on the whole set.",
-      "proof": "Lean 4.36.0 proves the refutation against the exact statement in Google DeepMind's Formal Conjectures, with only the axioms propext, Classical.choice and Quot.sound. It applies the uniform Bombieri–Lang theorem proved in the abc-lean library. An exact rational oracle checks the controls, such as infinite rational-distance sets on a line and on a circle.",
+      "proof": "Lean 4.36.0 formalizes the planar consequence against the exact statement in Google DeepMind's Formal Conjectures, with only the axioms propext, Classical.choice and Quot.sound. It uses the imported upstream uniform Bombieri–Lang theorem from the abc-lean library in a different construction. An exact rational oracle checks the controls, such as infinite rational-distance sets on a line and on a circle.",
       "links": [
         {
           "label": "Proof and files",
           "url": "https://github.com/Foundation-0/math0/tree/19892621c57bc94b89d9d68b26828bcf31d78a17/studies/erdos-324-212-208-sidon-ulam-squarefree"
+        },
+        {
+          "label": "Preprint",
+          "url": "https://hexagonmath.org/pdf/2612.00825v3"
         },
         {
           "label": "Problem",
@@ -206,19 +210,23 @@
     {
       "id": "ramsey-k7",
       "name": "Ramsey multiplicity of K₇",
-      "tag": "New record",
+      "tag": "Provisional lower bound",
       "kind": "record",
       "figure": "ramsey",
-      "headline": "The lower bound for the Ramsey multiplicity constant of $K_7$ rises by 32.93%, to $1.0336\\times10^{-8}$.",
+      "headline": "A provisional lower-bound candidate for the Ramsey multiplicity constant of $K_7$ is $1.0336\\times10^{-8}$, 32.93% above the cited catalogue entry.",
       "claim": "C_{89d}\\ \\ge\\ \\frac{323}{31\\,250\\,000\\,000}\\approx1.0336\\times10^{-8}",
-      "breakthrough": "Colour the edges of a large complete graph red and blue. The Ramsey multiplicity constant of $K_7$ is the least possible share of 7-vertex sets whose 21 edges all have one colour. Its lower bound rises from $7.7755207\\times10^{-9}$ to $323/31{,}250{,}000{,}000$, an increase of 32.93%.",
+      "breakthrough": "Colour the edges of a large complete graph red and blue. The Ramsey multiplicity constant of $K_7$ is the least possible share of 7-vertex sets whose 21 edges all have one colour. A provisional lower-bound candidate raises it from $7.7755207\\times10^{-9}$ in the cited catalogue entry to $323/31{,}250{,}000{,}000$, an increase of 32.93%. The new value is an upstream submission, not yet an accepted entry in Tao's table.",
       "before": "The best lower bound in Tao's table of optimization constants was $7.7755207\\times10^{-9}$, by M. Gupta, building on work of Tirmizi, Pinho and Eriksson.",
       "method": "In the common neighbourhood of two vertices, a red six-clique extends to a red seven-clique through the first vertex and a blue one through the second. That turns six-clique counts into a weight on a marked vertex, which says how to reweight the sampling of vertices.\n\nIf the degree bias is large, an order-seven flag inequality already gives the bound. If it is small, the six-clique bound and the reweighting raise any current bound by a fixed margin, and repeating this reaches the target.",
-      "proof": "Lean 4.36.0 proves the reduction for finite rational kernels, taking Eriksson's order-seven flag inequality and Pinho's six-clique inequality as inputs. Exact integer recounts over 1,044 and 12,346 graph classes check those two flag certificates, and the averaging and limit steps are written proofs.",
+      "proof": "Lean 4.36.0 proves the reduction for finite rational kernels, taking Eriksson's order-seven flag inequality and Pinho's six-clique inequality as inputs. Exact integer recounts over 1,044 and 12,346 graph classes check those two flag certificates, and the averaging and limit steps are written proofs. This is a provisional lower-bound candidate; the value is an upstream submission and not yet an accepted Tao-table record.",
       "links": [
         {
           "label": "Proof and files",
           "url": "https://github.com/Foundation-0/math0/tree/ebc6ae8b710acc1f0665a167e711ea7d4c4781bb/studies/extremal-optimization-records-wave2"
+        },
+        {
+          "label": "Upstream submission",
+          "url": "https://github.com/teorth/optimizationproblems/pull/1307"
         },
         {
           "label": "Tao's table",

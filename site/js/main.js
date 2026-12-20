@@ -201,7 +201,7 @@
   function featured(D) {
     const KIND = {
       solved: ["Problem solved", "#ffd166"], refuted: ["Disproved", "#ff6b8b"], progress: ["Part settled", "#ff9f5a"],
-      record: ["New record", "#67e8f9"], theorem: ["New theorem", "#c4a1ff"],
+      record: ["Provisional record", "#67e8f9"], theorem: ["New theorem", "#c4a1ff"],
     };
     // a pick whose every pull request was closed unmerged drops out on the next build
     const F = ((D.records && D.records.featured) || []).filter((f) => !(f.prs && f.prs.length && f.prs.every((p) => p.state === "closed")));
