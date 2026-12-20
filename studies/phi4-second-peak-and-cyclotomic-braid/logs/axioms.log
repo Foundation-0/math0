@@ -1,0 +1,34 @@
+'Phi4SecondPeak.minkowski_gap_identity' depends on axioms: [propext, Quot.sound]
+'Phi4SecondPeak.lambdaInf_m2' does not depend on any axioms
+'Phi4SecondPeak.lambdaInf_m3' does not depend on any axioms
+'Phi4SecondPeak.lambdaInf_m4' does not depend on any axioms
+'Phi4SecondPeak.lambdaInf_m5' does not depend on any axioms
+'Phi4SecondPeak.lambdaInf_m6' does not depend on any axioms
+'Phi4SecondPeak.lambdaInf_m6_witness_222' does not depend on any axioms
+'Phi4SecondPeak.second_peak_m2' does not depend on any axioms
+'Phi4SecondPeak.second_peak_m3' does not depend on any axioms
+'Phi4SecondPeak.second_peak_m4' does not depend on any axioms
+'Phi4SecondPeak.second_peak_m5' does not depend on any axioms
+'Phi4SecondPeak.second_peak_m6' does not depend on any axioms
+'Phi4SecondPeak.phi4_eq' does not depend on any axioms
+'Phi4SecondPeak.n_eq_m_phi4' does not depend on any axioms
+'AllRankCrtLift.powNat_zero' does not depend on any axioms
+'AllRankCrtLift.powNat_succ' does not depend on any axioms
+'AllRankCrtLift.dichotomy_R2_m2_k1' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R2_m2_k2' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R2_m3_k1' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R2_m3_k2' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R3_m2_k1_lt' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R3_m2_k2' depends on axioms: [Quot.sound]
+'AllRankCrtLift.dichotomy_R3_m2_k3' depends on axioms: [Quot.sound]
+'AllRankCrtLift.first_break_R2_m2' does not depend on any axioms
+'AllRankCrtLift.first_break_R3_m2' does not depend on any axioms
+'CyclotomicBraidAndHenriksson.phi6Int_eq' does not depend on any axioms
+'CyclotomicBraidAndHenriksson.cube_plus_one_eq_succ_mul_phi6_int' depends on axioms: [propext]
+'CyclotomicBraidAndHenriksson.double_cube_plus_one_eq_int' depends on axioms: [propext]
+'CyclotomicBraidAndHenriksson.four_phi6_eq_int' depends on axioms: [propext]
+'CyclotomicBraidAndHenriksson.phi6_double_eq_int' depends on axioms: [propext]
+'CyclotomicBraidAndHenriksson.common_divisor_dvd_seven' depends on axioms: [propext, Quot.sound]
+'CyclotomicBraidAndHenriksson.gcd_phi6_law_finite' does not depend on any axioms
+'CyclotomicBraidAndHenriksson.henriksson_discriminant_identity' depends on axioms: [propext]
+'CyclotomicBraidAndHenriksson.henriksson_boundary_homogeneous' does not depend on any axioms
