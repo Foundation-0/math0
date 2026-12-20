@@ -1,4 +1,3 @@
-# lean -DwarningAsError=true CheckAxioms.lean  (Lean 4.36.0)
 Erdos635Window.S_mod3 [propext, Quot.sound]
 Erdos635Window.pairS [propext, Quot.sound]
 Erdos635Window.IsMaxCard.unique [propext, Quot.sound]
