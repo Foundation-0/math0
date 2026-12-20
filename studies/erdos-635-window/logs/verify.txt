@@ -1,0 +1,11 @@
+first N with M != F (t = 1..24): 1:8 2:16 3:24 4:24 5:32 6:32 7:40 8:40 9:64 10:64 11:64 12:64 13:80 14:80 15:80 16:80 17:96 18:96 19:120 20:120 21:120 22:120 23:120 24:120
+window: 4060
+boundary_exact: 35
+boundary_drop: 5
+upper_only: 780
+brute: 84
+constructions: 4100
+negative: 69
+first_failure: 24
+total checks: 9157
+ALL CHECKS PASSED
