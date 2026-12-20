@@ -1,14 +1,21 @@
 import Sub74ProjectiveAbc
 
 /-!
-# Unconditional Belyi–Syzygy × Sub-7.375 `abc` Fusion
+# Belyi–Syzygy × Sub-7.375 `abc` Fusion
 
 This module fuses the **Belyi–Syzygy Master Criterion** (`Q_syz(Φ; S) = d / w > 1 ↔ s + 2 g_X > 2 + R_out`)
 with the unconditional sub-7.375 rational `abc` theorems proven in `Sub74ProjectiveAbc` on stock
 upstream `lsernau/abc-lean`.
 
 Whereas standalone Belyi–Syzygy formalizations keep the analytic `abc` height inequality as an
-external hypothesis, this module discharges it unconditionally across:
+external hypothesis, this module discharges that inequality using the `Sub74ProjectiveAbc` theorems
+(which inherit the validity of the pinned upstream engine). **Scope:** the Fermat–Catalan, Beal,
+Pillai–Catalan and Hall cutoffs below are direct corollaries of those `abc` theorems and use no
+`BelyiSyzygyCert`. `master_belyi_syzygy_*` is conditional on a supplied `BelyiSyzygyCert`, whose
+Riemann–Hurwitz identity is a structure field (`hrh`), not derived here. The Chebyshev, elliptic
+duplication and binomial-block cutoffs are *conditional templates*: they take the scale
+realization (`h_ge`, `rad_le`) as hypotheses, and the certificates `chebyshevCert` etc. are chosen
+numerical tuples with no proved link to the named identities. Families:
 - General `BelyiSyzygyCert` covers (`master_belyi_syzygy_abc_cutoff`, `master_belyi_syzygy_L_le`)
 - **Generalized Fermat–Catalan** (`A x^p + B y^q = C z^r`, `1/p + 1/q + 1/r < 1` ⇒ `≤ 41/42`,
   `n = 41`, **`E(41) = 383`**)
@@ -18,11 +25,12 @@ external hypothesis, this module discharges it unconditionally across:
   ⇒ `≤ 5/6`, `n = 5`, **`E(5) = 110`**)
 - **Effective Hall's Conjecture** (`|x^3 - y^2| ≥ c x^{1/2 - ε}`, general `n ≥ 5`, plus explicit
   `7/26 > 1/4` exponent at `n = 11`, **`E(11) = 157`**)
-- **All-order Chebyshev powerful triples** (`Q_syz = 4j / (4j - 1)`, `n = 4j - 1`),
-  **Elliptic duplication** (`Q_syz = 16/15`, `n = 15`, **`E(15) = 187`**), and
-  **Binomial block / Erdős #364** (`Q_syz = 4/3`, `n = 3`, **`E(3) = 94`**)
-- **Boundary sharpness negative controls** (`Q_syz = 1`: Beal `(3,3,3)`, Fermat–Catalan `(2,3,6)` &
-  `(2,4,4)`, Hall `β = 1/2`, van Doorn `θ = 1/2`).
+- **Conditional templates** (hypothesis-parametrized, family names are indicative only):
+  Chebyshev-type tuple (`Q_syz = 4j / (4j - 1)`, `n = 4j - 1`),
+  elliptic-duplication-type tuple (`Q_syz = 16/15`, `n = 15`, **`E(15) = 187`**), and
+  binomial-block-type tuple (`Q_syz = 4/3`, `n = 3`, **`E(3) = 94`**)
+- **Boundary sharpness negative control** (`Q_syz ≤ 1` cannot bound `L`; see
+  `boundary_witnesses_Q_eq_one` for exactly what is proved).
 -/
 
 open Real UniqueFactorizationMonoid Sub74ProjectiveAbc
@@ -302,7 +310,7 @@ theorem canonicalN_admissible (cert : BelyiSyzygyCert) (hgt : 2 + cert.Rout < ce
 
 end BelyiSyzygyCert
 
-/-- **Master Unconditional Belyi–Syzygy × Sub-7.375 `abc` Fusion Theorem:**
+/-- **Master Belyi–Syzygy × Sub-7.375 `abc` Fusion Theorem (conditional on the supplied cert and scale hypotheses):**
 For ANY `cert : BelyiSyzygyCert` with `s + 2 g_X > 2 + R_out`, ANY `n : ℕ` satisfying
 `1 + 1 / (n + 1) < d / w`, and ANY coprime triple `a + b = c` realizing the syzygy at scale `L`
 (`d L - a₀ ≤ log c` and `log rad(a b c) ≤ w L + b₀`), the scale `L` is unconditionally bounded
@@ -356,9 +364,9 @@ theorem master_belyi_syzygy_of_point_abc (cert : BelyiSyzygyCert) {n E : ℕ}
   have h1 := mul_le_mul_of_nonneg_left rad_le hlam
   linarith
 
-/-! ### Section 3: Unconditional Explicit Diophantine Cutoffs Across Classic Families -/
+/-! ### Section 3: Direct Explicit Diophantine Cutoffs Across Classic Families -/
 
-/-- **Unconditional Generalized Fermat–Catalan Cutoff (`E(41) = 383`):**
+/-- **Direct (relative to the pinned upstream engine) Generalized Fermat–Catalan Cutoff (`E(41) = 383`):**
 For positive integers `A, B, C, x, y, z, p, q, r` with `p, q, r ≥ 2`, `1/p + 1/q + 1/r < 1`,
 `A x^p` coprime to `B y^q`, and `A x^p + B y^q = C z^r`:
 `log (C z^r) ≤ 1764 * 2 ^ 2 ^ 383 + 1806 * log (A B C)`.
@@ -422,7 +430,7 @@ theorem fermat_catalan_log_cutoff {A B C x y z p q r : ℕ}
   generalize (2 : ℝ) ^ 2 ^ 383 = D at habc ⊢
   linarith
 
-/-- **Unconditional Generalized Beal Cutoff (`E(11) = 157`):**
+/-- **Direct Generalized Beal Cutoff (`E(11) = 157`):**
 For positive integers `A, B, C, x, y, z, p, q, r` with `p, q, r ≥ 3`, not all `3`, `A x^p` coprime
 to `B y^q`, and `A x^p + B y^q = C z^r`:
 `log (C z^r) ≤ 144 * 2 ^ 2 ^ 157 + 156 * log (A B C)`. -/
@@ -484,7 +492,7 @@ theorem pure_beal_log_cutoff {x y z p q r : ℕ} (hx : 0 < x) (hy : 0 < y) (hz :
   have h := generalized_beal_log_cutoff one_pos one_pos one_pos hx hy hz hp hq hr hne hcop' (by simpa using heq)
   simpa using h
 
-/-- **Unconditional Effective Pillai–Tijdeman Cutoff (`E(5) = 110`):**
+/-- **Direct Effective Pillai–Tijdeman Cutoff (`E(5) = 110`):**
 For positive integers `A, B, K, x, y, p, q` with `p, q ≥ 2`, not both `2`, `B y^q` coprime to `K`,
 and `B y^q + K = A x^p`:
 `log (A x^p) ≤ 36 * 2 ^ 2 ^ 110 + 42 * log (A B K)`. -/
@@ -553,7 +561,7 @@ theorem catalan_log_cutoff {x y p q : ℕ} (hx : 0 < x) (hy : 0 < y)
     (by simp) (by simpa using heq)
   simpa using h
 
-/-- **Unconditional Effective Hall's Conjecture (All `n ≥ 5`, Exact `11799 / 1600` Constant):**
+/-- **Direct Effective Hall's Conjecture (All `n ≥ 5`, Exact `11799 / 1600` Constant):**
 For coprime `x^3` and `y^2` with `y^2 + k = x^3` (or `x^3 + k = y^2`, `k > 0`):
 `((n - 4) / (6 * (n + 2))) * log (max (x^3) (y^2)) ≤ log k + ((n + 1) / (n + 2)) * 2^2^E(n)`,
 approaching `|x^3 - y^2| ≥ c_ε * x^{1/2 - ε}` as `n → ∞`. -/
@@ -717,7 +725,12 @@ def chebyshevCert (j : ℕ) (hj : 1 ≤ j) : BelyiSyzygyCert where
   hw_pos := by omega
   hrh := by omega
 
-/-- Unconditional all-order Chebyshev Belyi–Syzygy cutoff (`n = 4 j - 1`, exact `11799/1600` slope). -/
+/-- **Conditional template** (not an unconditional Chebyshev result): given any scale `L` and
+constants `a₀ b₀` with `4j·L - a₀ ≤ log c` and `log rad(abc) ≤ (4j-1)·L + b₀` (hypotheses `h_ge`,
+`rad_le`), `L` is bounded with exact `11799/1600` slope at `n = 4j - 1`. `chebyshevCert` is a chosen
+tuple `(d, w, s, gX, Rout) = (4j, 4j-1, 3, 0, 0)` with no proved link to the Chebyshev identity;
+for `T_j² = 1 + (X² - 1) U_{j-1}²` the radical degree equals the degree (radical quality 1), so this
+tuple should not be read as describing that identity. -/
 theorem chebyshev_belyi_syzygy_cutoff (j : ℕ) (hj : 1 ≤ j)
     {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (coprime : a.Coprime b) (add_eq : a + b = c)
     {L a₀ b₀ : ℝ}
@@ -757,7 +770,8 @@ def ellipticDuplicationCert : BelyiSyzygyCert where
   hw_pos := by omega
   hrh := by omega
 
-/-- Unconditional elliptic duplication cutoff at exact point **`E(15) = 187`**:
+/-- **Conditional template** (hypotheses `h_ge`, `rad_le`; no proved link to an elliptic duplication
+relation) at point **`E(15) = 187`**:
 `(1 / 16) * L ≤ 2 ^ 2 ^ 187 + a₀ + (17 / 16) * b₀`. -/
 theorem elliptic_duplication_cutoff {a b c : ℕ} (ha : 0 < a) (hb : 0 < b)
     (coprime : a.Coprime b) (add_eq : a + b = c) {L a₀ b₀ : ℝ}
@@ -782,7 +796,8 @@ def binomialBlockCert : BelyiSyzygyCert where
   hw_pos := by omega
   hrh := by omega
 
-/-- Unconditional binomial-block / Erdős #364 cutoff at exact point **`E(3) = 94`**:
+/-- **Conditional template** (hypotheses `h_ge`, `rad_le`; no proved link to binomial-block / Erdős #364
+triples) at point **`E(3) = 94`**:
 `(1 / 4) * L ≤ 2 ^ 2 ^ 94 + a₀ + (5 / 4) * b₀`. -/
 theorem binomial_block_cutoff {a b c : ℕ} (ha : 0 < a) (hb : 0 < b)
     (coprime : a.Coprime b) (add_eq : a + b = c) {L a₀ b₀ : ℝ}
@@ -814,8 +829,11 @@ theorem belyi_syzygy_sharpness_at_boundary (cert : BelyiSyzygyCert)
   have hwL : 0 ≤ (cert.w : ℝ) * L := mul_nonneg hw_pos.le hL
   nlinarith
 
-/-- Concrete `Q_syz = 1` boundary witnesses (Beal `(3,3,3)`, Fermat–Catalan `(2,3,6)` & `(2,4,4)`,
-Hall `β = 1/2`, and van Doorn `θ = 1/2`). -/
+/-- Concrete `Q_syz = 1` boundary data: four rational-sum identities (`1/3+1/3+1/3`, `1/2+1/3+1/6`,
+`1/2+1/4+1/4`, `1/3+1/2+1/6`, all `= 1`) and one `BelyiSyzygyCert` with
+`(d, w, s, gX, Rout) = (2, 2, 2, 0, 0)`. No `BelyiSyzygyCert` is constructed for Beal,
+Fermat–Catalan or Hall here, and the rational sums are not tied to a syzygy; the Beal, Fermat–Catalan
+and Hall exponent sums are only the familiar boundary exponent triples. -/
 theorem boundary_witnesses_Q_eq_one :
     ((1 : ℚ) / 3 + 1 / 3 + 1 / 3 = 1) ∧
     ((1 : ℚ) / 2 + 1 / 3 + 1 / 6 = 1) ∧

@@ -2240,13 +2240,17 @@ end RationalAbc
 
 section NegativeControls
 
-/-- **Stock-Engine `O(m²)` Threshold Obstruction (Negative Control):**
+/-- **Conditional `O(m²)` threshold consequence (negative control):** this is a statement about the
+hypotheses as given (`le_e`, `le_W`, `hk_elim`), which transcribe the scale chain of stock
+`WittVanishing.hasVanishing_of_smallInterpolants`; it is *not* proved here that stock
+`hasVanishing_of_smallInterpolants` or `HeightScales` forces those hypotheses, and the closing remark
+about changing the core exponent coupling is informal prose, not a formal statement.
 Even though `DigitHeight.HeightScales` alone only requires `log S.J ≥ 2^21 * n * log (1000 * n)`
 (`Ω(n log n)`), combining the exact scale-chain hypotheses of stock
 `WittVanishing.hasVanishing_of_smallInterpolants` (`k^(160 * (s + 3)^2 * a * n) ≤ e`,
 `k^3 * e ≤ S.W`, `S.L^(2^21 * n) ≤ S.J`) with `eliminationDegree (r_v * n) N ≤ k` algebraically
 forces **`log S.J ≥ 2^16 * (3 + 160 * (s + 3)^2 * a * n) * (r_v * n + 2) * log (r_v * n * N + 2)`**
-(`Ω(n^2 log(n N))`, i.e., quadratic in the Witt depth `n = m + 1`). Consequently, reducing the
+(`Ω(n^2 log(n N))`, i.e., quadratic in the Witt depth `n = m + 1`). Informally (not formalized), reducing the
 doubly exponential outer slope below `2` per bit of `l = log₂ m` requires changing the core
 `OneDenominator` / `JetElimination` exponent coupling itself, not merely tuning the atlas. -/
 theorem threshold_quadratic_m_wall {F : Type} [Field F] [NumberField F] {n a s k e r_v N : ℕ}

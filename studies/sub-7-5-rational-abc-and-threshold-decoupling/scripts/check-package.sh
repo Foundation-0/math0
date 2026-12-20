@@ -5,6 +5,12 @@ lake env lean --version
 git -C .lake/packages/Arithmetic rev-parse HEAD
 
 lake build Sub75ExactCertificateInit
+
+echo "== Strict compile (-DwarningAsError=true) of all four theorem modules"
+lake build Sub75ProjectiveAbc
+for module in Sub75ExactCertificateInit DiscreteGumbelProjective Sub74ProjectiveAbc BelyiSyzygyAbcFusion; do
+  lake env lean -DwarningAsError=true "lean/$module.lean"
+done
 echo "== Kernel replay (-v and --fresh): Sub75ExactCertificateInit"
 lake env leanchecker -v Sub75ExactCertificateInit
 lake env leanchecker --fresh Sub75ExactCertificateInit

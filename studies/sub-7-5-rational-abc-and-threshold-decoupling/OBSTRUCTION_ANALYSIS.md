@@ -32,7 +32,7 @@ A second barrier controls the finite-index tower cutoffs $E(n)$ (such as $E(42)$
 
 $$\log S.J \;\ge\; 2^{16}\bigl(3 + 160 (s + 3)^2 a n\bigr)(r_v n + 2)\,\log(r_v n N + 2),$$
 
-which grows quadratically ($\Omega(n^2 \log(n N))$) in the Witt depth $n = m + 1$. Consequently, on stock upstream `hasVanishing_of_smallInterpolants`, the outer tower slope cannot drop below $2$ per bit of $\ell = \log_2 m$ without replacing the core `OneDenominator` / `JetElimination` exponent coupling itself.
+which grows quadratically ($\Omega(n^2 \log(n N))$) in the Witt depth $n = m + 1$. Informally (this is prose, not a formalized theorem), if the stock `hasVanishing_of_smallInterpolants` scale chain is taken as given, the outer tower slope cannot drop below $2$ per bit of $\ell = \log_2 m$ without replacing the core `OneDenominator` / `JetElimination` exponent coupling itself.
 
 Bypassing the generic wrapper without modifying a single upstream file requires building a direct `ℚ`-projective atlas (`projAtlas`) that calls stock `Atlas.affineAbsLogHeight_lt` directly:
 
@@ -41,7 +41,7 @@ Bypassing the generic wrapper without modifying a single upstream file requires 
 
 ### What still limits further drops in $E(n)$ on stock `Atlas.affineAbsLogHeight_lt`
 
-Decoupling the atlas width removes the wrapper overhead (`15 r + 13` instead of coupling `r` with `m`), leaving the intrinsic quadratic $\Omega(n^2 \log(n N))$ lower bound inside stock `WittVanishing.hasVanishing_of_smallInterpolants` (`threshold_quadratic_m_wall`). Dropping $E(42)$ below $300$ while keeping the proof strictly on top of unmodified `lsernau/abc-lean@6b1a33c` is therefore obstructed by that exact $O(m^2)$ inner-exponent wall unless the core `OneDenominator` / `JetElimination` engine itself is rewritten.
+Decoupling the atlas width removes the wrapper overhead (`15 r + 13` instead of coupling `r` with `m`), leaving the intrinsic quadratic $\Omega(n^2 \log(n N))$ lower bound that follows *conditionally* from the stock `WittVanishing.hasVanishing_of_smallInterpolants` scale-chain hypotheses (`threshold_quadratic_m_wall` takes them as premises; it does not prove stock forces them). Dropping $E(42)$ below $300$ while keeping the proof strictly on top of unmodified `lsernau/abc-lean@6b1a33c` is, heuristically, obstructed by that $O(m^2)$ inner-exponent wall unless the core `OneDenominator` / `JetElimination` engine itself is rewritten.
 
 ## 3. Sharpness boundary at $Q_{\mathrm{syz}} = 1$ for Belyi–Syzygy fusion
 
@@ -49,6 +49,6 @@ For a three-fibre Belyi-type cover of degree $d$ on a curve of genus $g_X$ with 
 
 $$Q_{\mathrm{syz}} > 1 \iff s + 2g_X > 2 + R_{\mathrm{out}}$$
 
-(`BelyiSyzygyCert.Q_syz_gt_one_iff`). Whenever $Q_{\mathrm{syz}} > 1$, the canonical index $n = \lfloor w / (d - w) \rfloor$ satisfies $1 + 1/(n + 1) < d/w$, and substituting our unconditional `11799/1600` (or sharp point $E(n)$) bound eliminates the external `abc` hypothesis completely (`master_belyi_syzygy_abc_cutoff`, `master_belyi_syzygy_L_le`).
+(`BelyiSyzygyCert.Q_syz_gt_one_iff`). Whenever $Q_{\mathrm{syz}} > 1$, the canonical index $n = \lfloor w / (d - w) \rfloor$ satisfies $1 + 1/(n + 1) < d/w$, and substituting our `11799/1600` (inheriting the upstream engine's validity) (or sharp point $E(n)$) bound eliminates the external `abc` hypothesis completely (`master_belyi_syzygy_abc_cutoff`, `master_belyi_syzygy_L_le`).
 
-Conversely, `belyi_syzygy_sharpness_at_boundary` (and `belyi_syzygy_sharpness_wall_init`) establishes an exact negative control at $Q_{\mathrm{syz}} \le 1$: whenever $s + 2g_X \le 2 + R_{\mathrm{out}}$, we have $d \le w$, and for *every* slope $\lambda \ge 1$, *every* additive constant $E \ge 0$, and *every* scale $L \ge 0$, the exact realization $(h, \rho) = (dL, wL)$ satisfies $h \le \lambda \rho + E$. Therefore no improvement to the explicit `abc` constant — not even the full conjectural `abc` bound for every $\varepsilon > 0$ — can bound the scale $L$ on the boundary $Q_{\mathrm{syz}} = 1$, which includes Beal $(3,3,3)$, Fermat–Catalan $(2,3,6)$ and $(2,4,4)$, Hall's exponent $\beta = 1/2$, and van Doorn's exponent $\theta = 1/2$ (`boundary_witnesses_Q_eq_one`).
+Conversely, `belyi_syzygy_sharpness_at_boundary` (and `belyi_syzygy_sharpness_wall_init`) establishes an exact negative control at $Q_{\mathrm{syz}} \le 1$: whenever $s + 2g_X \le 2 + R_{\mathrm{out}}$, we have $d \le w$, and for *every* slope $\lambda \ge 1$, *every* additive constant $E \ge 0$, and *every* scale $L \ge 0$, the exact realization $(h, \rho) = (dL, wL)$ satisfies $h \le \lambda \rho + E$. Therefore no improvement to the explicit `abc` constant — not even the full conjectural `abc` bound for every $\varepsilon > 0$ — can bound the scale $L$ on the boundary $Q_{\mathrm{syz}} = 1$, which is the regime of the exponent triples Beal $(3,3,3)$, Fermat–Catalan $(2,3,6)$ and $(2,4,4)$ and the exponents $\beta = 1/2$, $\theta = 1/2$. Note that `boundary_witnesses_Q_eq_one` only proves four rational-sum identities and one cert with $(d,w,s,g_X,R_{\mathrm{out}}) = (2,2,2,0,0)$; no cert is constructed for those families.
