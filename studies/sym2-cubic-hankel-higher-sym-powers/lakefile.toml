@@ -1,0 +1,10 @@
+name = "sym2cubichankel"
+version = "0.1.0"
+defaultTargets = ["Sym2CubicHankel"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Sym2CubicHankel"
