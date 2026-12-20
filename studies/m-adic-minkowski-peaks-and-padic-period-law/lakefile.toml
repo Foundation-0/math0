@@ -1,0 +1,9 @@
+name = "MAdicMinkowskiPeaks"
+version = "0.1.0"
+defaultTargets = ["MinkowskiPeaks", "PadicPeriodLaw"]
+
+[[lean_lib]]
+name = "MinkowskiPeaks"
+
+[[lean_lib]]
+name = "PadicPeriodLaw"
