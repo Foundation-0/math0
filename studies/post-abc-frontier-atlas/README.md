@@ -73,7 +73,7 @@ against the literature today: the generalized Fermat equation `x² + y³ = z¹¹
 fields and is now solved outright; every class-group computation certified by
 Bach's bound is unconditional; the Elkies curve very likely has rank exactly
 28. Artin's primitive root conjecture needed one line once two existing formal
-proofs were built together. That had been done in public a week before this
+proofs were built together. That had been done in public six days before this
 atlas was written (`markprizmic1-source/artin-lean`, 13 December 2026, over
 OpenAI's library), and the atlas missed it; a second build, over
 `lsernau/abc-lean`, is in `studies/erdos-373-artin-closures`. `ATLAS.md` lists about forty more, and names the

@@ -6,7 +6,7 @@ first closure of any of these statements.** Each result below is a
 composition of two such proofs, or (Pillai) a restatement of one.
 
 **All six statements had been closed before this study.** Erdős 373 and the
-four Artin statements were closed in public a week earlier by the same kind
+four Artin statements were closed in public six days earlier by the same kind
 of composition, on top of OpenAI's Lean proofs of abc and of the extended
 Riemann hypothesis; Erdős 373 also has a self-contained proof over
 `lsernau/abc-lean` in an open pull request of this repository; and Pillai's
@@ -93,7 +93,7 @@ reading the repositories and the pull request.
 | the four `artin_primitive_roots` statements | [`markprizmic1-source/artin-lean`](https://github.com/markprizmic1-source/artin-lean), first commit 13 December 2026, read at `2d3fe54`, same author, MIT | Niedzielski's proof of Hooley's theorem, composed with OpenAI's Lean proof of the extended Riemann hypothesis. It proves `HooleyHypothesis a` for every `a` in the same way as item 2 above, and it ports the same three files of Niedzielski's package to Lean 4.36.0 as item 3 above |
 
 So items 1 to 3 of the list above repeat, on a different underlying proof,
-work that was public a week before. I did not build either earlier
+work that was public six days before. I did not build either earlier
 repository.
 
 What differs here, and it is the only reason to keep these files:
@@ -176,7 +176,7 @@ or elsewhere on the default branch at `b56aa33`.
   needs.
 - **Novelty: N0, and the search that preceded this study failed.** Two short
   web searches found no announcement of either composition. Both had been
-  public for a week, in repositories by the author of a package this study
+  public for six days, in repositories by the author of a package this study
   depends on, and one of them is cited in that package's own successor. I
   did not look at that author's other repositories, at the Palomar registry
   beyond the two entries I was using, or at this repository's open pull
