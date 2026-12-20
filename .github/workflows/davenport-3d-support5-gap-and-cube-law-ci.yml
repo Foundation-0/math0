@@ -1,0 +1,132 @@
+name: Davenport 3D Support-5 Gap and Cube Law CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/davenport-3d-support5-gap-and-cube-law/**"
+      - ".github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml"
+  pull_request:
+    paths:
+      - "studies/davenport-3d-support5-gap-and-cube-law/**"
+      - ".github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-python:
+    name: 3x -I Python parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Source audit and three-mode verifier parity against committed log
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/davenport-3d-support5-gap-and-cube-law
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in sorted(Path(".").glob("*.py")):
+              tree = ast.parse(path.read_bytes(), filename=str(path))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assert):
+                      raise SystemExit("assert in %s:%d" % (path, node.lineno))
+                  if isinstance(node, ast.Constant) and type(node.value) is float:
+                      raise SystemExit("float literal in %s:%d" % (path, node.lineno))
+          print("SOURCE_AUDIT=PASS")
+          PY
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode verify.py > "$RUNNER_TEMP/out.txt"
+            cmp "$RUNNER_TEMP/out.txt" logs/verify.txt
+          done
+          grep -Fx "ALL CHECKS PASSED: 180189" logs/verify.txt
+
+  verify-lean:
+    name: Lean 4.36.0 build and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Reject sorry, admit, native_decide, custom axioms
+        run: |
+          set -euo pipefail
+          cd studies/davenport-3d-support5-gap-and-cube-law
+          if grep -nE '\b(sorry|native_decide|unsafe|partial|opaque)\b|\badmit *(;|$)|^axiom ' ./*.lean | grep -v 'custom axioms' ; then
+            echo "forbidden construct found"; exit 1
+          fi
+
+      - name: Build, warning-free per module, axiom audit
+        run: |
+          set -euo pipefail
+          cd studies/davenport-3d-support5-gap-and-cube-law
+          lake build
+          for m in DavenportSupport4And3DBox Box3DDavenportSpectrum Box3DSupport5Collapse \
+                   Box3DSecondOrderGap Box3DSupport5GapClosure Box3DCubeLaw; do
+            lake env lean -DwarningAsError=true "$m.lean"
+          done
+          lake env lean CheckAxioms.lean | tee "$RUNNER_TEMP/axioms.txt"
+          if grep -E 'sorryAx|ofReduceBool|Lean\.trustCompiler' "$RUNNER_TEMP/axioms.txt"; then
+            echo "unexpected axiom"; exit 1
+          fi
+
+      - name: leanchecker -v when available
+        run: |
+          set -euo pipefail
+          cd studies/davenport-3d-support5-gap-and-cube-law
+          if command -v leanchecker >/dev/null 2>&1; then
+            for m in DavenportSupport4And3DBox Box3DDavenportSpectrum Box3DSupport5Collapse \
+                     Box3DSecondOrderGap Box3DSupport5GapClosure Box3DCubeLaw CheckAxioms; do
+              lake env leanchecker -v "$m" < /dev/null
+            done
+          else
+            echo "leanchecker not on PATH in this toolchain; skipped (run replay.sh locally)"
+          fi

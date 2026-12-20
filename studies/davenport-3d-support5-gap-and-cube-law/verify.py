@@ -8,11 +8,14 @@ Sections
   1. Chiral ceiling tetrahedra: cofactors, ceiling identity, primitivity criterion.
   2. Diophantine exclusion: sum_i e_i v_i with sum_i e_i = 2 never lies in the box.
   3. Support-five gap on a chiral tetrahedron plus any fifth box vector (exhaustive in w).
-  4. Support-five gap on deterministic pseudo-random five-point configurations.
-  5. Cube law: explicit families for every m, exhaustive rank-3 search on [-2,2]^3,
-     recorded rank-3 maxima for m <= 13.
-  6. Two-dimensional support-five table: witnesses, minimality, D5 = D3 - 3.
-  7. Negative controls.
+  4. Cube law: explicit families for m = 2..40 (certified circuits); the table CUBE_TABLE
+     for m = 2..13 compared with the closed-form family value cube_formula(m) and checked
+     against the proved upper bound C3 - 2; exhaustive rank-3 support-4 search on [-2,2]^3
+     (m = 2 only).  The table is NOT the output of a search for m >= 3.
+  5. Two-dimensional support five: brute-force D3 on four boxes; 27 recorded 5-vector witnesses
+     are certified in-box, zero-sum, minimal, of length D3 - 3.  This is a LOWER bound
+     D5 >= D3 - 3; no upper bound for D5 is checked here.
+  6. Negative controls.
 """
 
 import sys
@@ -372,14 +375,15 @@ def section_cube():
             certify_circuit(vs, co, bez, (m, m, m))
             check(sum(co) == C - (2 * m - 1) ** 2, "odd family length")
             check(sum(co) == 16 * m ** 3 - 16 * m * m + 10 * m - 2, "odd family closed form")
-    print("[5] cube families certified for m = 2..40 (cofactors = coefficients, Bezout = 1)")
+    print("[4] cube families certified for m = 2..40 (cofactors = coefficients, Bezout = 1)")
     for (m, D) in CUBE_TABLE:
-        check(D == cube_formula(m), "recorded cube maximum differs from formula")
+        check(D == cube_formula(m), "table value differs from closed-form family value")
         check(D <= ceiling3(m, m, m) - 2, "recorded maximum above proved upper bound")
-    print("[5] recorded rank-3 four-point maxima m = 2..13 agree with C3 - (2m-1)^2 (odd) / C3 - 2m(2m-1) (even)")
+    print("[4] closed-form values m = 2..13 (family formula C3 - (2m-1)^2 odd / C3 - 2m(2m-1) even) "
+          "are <= C3 - 2; only m = 2 is backed by a search (see next line)")
     b2 = exhaustive_cube_2()
     check(b2 == 79, "exhaustive [-2,2]^3 rank-3 support-four maximum is not 79")
-    print("[5] exhaustive rank-3 four-point search on [-2,2]^3: maximum = %d" % b2)
+    print("[4] exhaustive rank-3 four-point search on [-2,2]^3: maximum = %d" % b2)
 
 
 # ---------------------------------------------------------------- 6. two-dimensional support five
@@ -504,9 +508,10 @@ def section_wallc():
         check(sum(c * v[0] for c, v in zip(co, vs)) == 0
               and sum(c * v[1] for c, v in zip(co, vs)) == 0, "witness not zero-sum")
         check(is_minimal_2d(vs, co), "witness not minimal")
-        check(D5 == d3_formula(m, n) - 3, "D5 != D3 - 3")
-    print("[6] 2D support five: D3 delta formula = brute force on %d boxes; %d recorded "
-          "maximisers certified (box, distinct, zero-sum, minimal), all with D5 = D3 - 3"
+        check(D5 == d3_formula(m, n) - 3, "witness length != D3 - 3")
+    print("[5] 2D support five: D3 delta formula = brute force on %d boxes; %d recorded "
+          "witnesses certified (box, distinct, zero-sum, minimal), each of length D3 - 3, "
+          "i.e. lower bound D5 >= D3 - 3 (no upper bound checked)"
           % (len(brute_boxes), len(WALLC_TABLE)))
 
 
@@ -536,7 +541,7 @@ def section_negative():
     check(raised, "cube circuit for m = 3 accepted in [-2,2]^3")
     for m in range(2, 13):
         check(gcd_list(chiral_d(m, m, m)) != 1, "cube chiral circuit unexpectedly primitive")
-    print("[7] negative controls: odd family non-primitive at even m, m = 1 breaks the "
+    print("[6] negative controls: odd family non-primitive at even m, m = 1 breaks the "
           "Diophantine exclusion, perturbed/doubled witnesses rejected, cube chiral circuits "
           "non-primitive")
 

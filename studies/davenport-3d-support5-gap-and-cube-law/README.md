@@ -2,6 +2,14 @@
 
 Ahraz Arifuddin
 
+**Status.** Formally verified by the Lean 4.36.0 kernel (`import Init` only; build, `leanchecker` replay, axiom audit and the exact-integer verifier are re-run in [CI](../../.github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml)). The Lean statements have not been independently read against this prose against this prose, and the result has not been peer reviewed. The Python verifier is a finite cross-check, not a proof.
+
+## Lineage, overlap and references
+
+* **Overlap with open PR #263** (`studies/davenport-support4-and-3d-box-spectrum/`). The modules `DavenportSupport4And3DBox.lean`, `Box3DDavenportSpectrum.lean` and `Box3DSupport5Collapse.lean` here are byte-identical copies of the three modules in #263 (147 of the 197 theorems here). This study is a *superset*: it adds `Box3DSecondOrderGap`, `Box3DSupport5GapClosure` and `Box3DCubeLaw`, which close the rank-3 support-5 gap $C_3-1$ that #263 leaves open and prove the cube sandwich. Intended landing order: #263 first, after which this study should be rebased to depend on it (or the three shared modules removed here); if this PR lands first, #263 becomes redundant and should be closed. Until a maintainer decides, both copies must not be merged unmodified.
+* **Related work in this repository.** The two-dimensional centered-rectangle result of PR #208 (`studies/rectangular-davenport-spectrum/`) is the 2D counterpart; `exact_davenport_four_support_rect` here is a support-4 statement in that setting.
+* **Prior literature.** Girard and Plagne, [arXiv:2610.16562](https://arxiv.org/abs/2610.16562), determine the square 2D extremum $D^{(3)}([-m,m]^2)$; this study concerns the three-dimensional analogue and higher supports and does not reproduce that paper. No other external references are cited; a literature search for prior three-dimensional box results has not been done, so priority of the statements below is unreviewed.
+
 ## Setting
 
 For integers $2 \le m_1 \le m_2 \le m_3$ let
@@ -96,10 +104,14 @@ theorems, are:
    $\ge C_3-1$; maxima $C_3-2$ on three sample boxes.
 4. Cube families certified for $m=2,\dots,40$ (cofactors equal coefficients, Bézout identity 1).
 5. Recorded rank-3 four-point maxima for $m=2,\dots,13$ agree with
-   $C_3-(2m-1)^2$ (odd $m$) and $C_3-2m(2m-1)$ (even $m$); exhaustive rank-3 support-4 search
-   on $[-2,2]^3$ gives maximum 79.
+   $C_3-(2m-1)^2$ (odd $m$) and $C_3-2m(2m-1)$ (even $m$) are only a comparison of a hard-coded
+   table with the closed form of the explicit families (and with the proved bound $\le C_3-2$);
+   they are not independent search results. The only exhaustive search is rank-3 support-4 on
+   $[-2,2]^3$ ($m=2$), which gives maximum 79 (matching the even-$m$ family value).
 6. Two-dimensional support five: the $D^{(3)}$ delta formula agrees with brute force on four
-   boxes; 27 recorded maximisers are certified minimal with $D^{(5)}=D^{(3)}-3$.
+   boxes; 27 recorded witnesses are certified in-box, zero-sum and minimal, each of length $D^{(3)}-3$.
+   This establishes only the lower bound $D^{(5)}\ge D^{(3)}-3$ on those boxes; no upper bound
+   for $D^{(5)}$ is checked, so equality $D^{(5)}=D^{(3)}-3$ is not claimed.
 7. Negative controls: the odd family is non-primitive at even $m$, $m=1$ breaks the Diophantine
    exclusion, perturbed or doubled witnesses are rejected, cube chiral circuits are
    non-primitive.
@@ -115,6 +127,8 @@ Run from this directory with Lean 4.36.0 and Python 3 (standard library only).
 lake build
 bash replay.sh
 ```
+
+CI is [`.github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml`](../../.github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml): it runs the Python audit, the three-mode verifier parity check with a comparison against `logs/verify.txt`, `lake build` plus `lake env lean -DwarningAsError=true` on each module, the axiom audit, and `leanchecker -v` on every module. The slow `leanchecker --fresh` pass is run by `replay.sh` locally and is not in CI.
 
 `replay.sh` audits the Python source (zero AST `assert`, zero `float`), runs the three
 interpreter modes and compares their outputs, rebuilds the Lean modules, prints the axiom audit

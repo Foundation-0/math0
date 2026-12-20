@@ -41,6 +41,11 @@ echo "MODE_PARITY=3/3"
 
 echo "== Lean build =="
 lake build
+for m in DavenportSupport4And3DBox Box3DDavenportSpectrum Box3DSupport5Collapse \
+         Box3DSecondOrderGap Box3DSupport5GapClosure Box3DCubeLaw; do
+    lake env lean -DwarningAsError=true "$m.lean"
+    echo "WARNING_FREE=$m"
+done
 
 echo "== Lean axiom audit =="
 lake env lean CheckAxioms.lean
