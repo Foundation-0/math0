@@ -1,5 +1,9 @@
 # m-adic Minkowski peaks and the odd-prime p-adic period law
 
+**Status:** Lean proofs checked by the Lean 4.36.0 kernel (`leanchecker`), Python oracle exact
+(integer arithmetic only); CI replays both on every change. Not peer reviewed; no external
+human review has been done.
+
 This directory contains a self-contained Lean 4.36.0 formalization, written against pure
 `Init` with no imports, together with an independent exact-integer Python verifier. The Lean
 development has two modules:
@@ -12,7 +16,9 @@ development has two modules:
 - **`PadicPeriodLaw.lean`** formalizes Fermat's little theorem and the exact cycle period of
   odd-prime \(p\)-adic polynomial maps
   \(F(x)=x+p(a_0+c(x-x^p)+pP(x))\) on every coset \(x+p\mathbb{Z}\) modulo \(p^k\), for every
-  integer \(c\) and every \(P\in\mathbb{Z}[x]\), with no divisibility hypothesis on \(c\).
+  integer \(c\) and every \(P\in\mathbb{Z}[x]\), with no divisibility hypothesis on \(c\)
+  but with the hypothesis \(p\nmid a_0\) (`ha0 : ¬ (p : Int) ∣ a0`). Without it the period
+  law fails: the verifier's negative controls reject \(p=3,a_0=3\) and \(p=5,a_0=5\).
 
 `CheckAxioms.lean` audits the logical dependencies of every theorem in both modules.
 `verify.py` shares no code with the Lean files and checks the same families exhaustively and
@@ -336,7 +342,9 @@ The verifier's final line is `ALL CHECKS PASSED: 932152`. Exact oracle counts:
     \((9,4\to3)\) and \((28,9\to8)\).
   - 135,114 vector checks of the divisor ceiling for all \(c\in(\mathbb{Z}/n)^3\),
     \(n\le20\), together with ceiling checks against the rank-two table.
-  - Exact dyadic triples for \(R=2,3,4\): \((3,4,3)\), \((5,8,7)\), \((13,16,11)\), plus
+  - Exact dyadic \(\mu\) triples (not the \(D\) triples; the proved \(D\) triple is
+    \((R+1,R+2,R+1)\), e.g. \((4,5,4)\) for \(R=3\) and \((5,6,5)\) for \(R=4\)) for
+    \(R=2,3,4\): \((3,4,3)\), \((5,8,7)\), \((13,16,11)\), plus
     \(R+1<2^R\) and post-peak pigeonhole inequalities for \(R=2,\ldots,63\).
   - Ternary peak: 4,096 mod-4 matrices, 19,152 primitive mod-28 vectors, and 400 random
     \(2\times3\) matrices modulo 28 (seed 2627); all pass.
@@ -360,7 +368,7 @@ The verifier's final line is `ALL CHECKS PASSED: 932152`. Exact oracle counts:
 pigeonhole on base expansions, the basis lower bound for modular kernel lattices, the
 Minkowski-equality count \(q^{R+1}=n^R\), the dual \(\ell_\infty\)-code formulation of
 weighted zero-sum relations (as studied in the \(\ell_\infty\)-code literature of
-Qureshi–Costa and Campello et al.), the discrete lonely-runner/K-method viewpoint, and
+Qureshi–Costa and Campello et al.; references below), the discrete lonely-runner/K-method viewpoint, and
 Fermat's little theorem with binomial expansion in the \(p\)-adic setting. Anashin's theory
 of ergodic compatible maps on \(\mathbb{Z}_p\) provides the broader context for cycle
 structure of polynomial maps modulo \(p^k\); the proof here is elementary and narrower,
@@ -375,9 +383,31 @@ all-rank isolated dyadic peaks, the rank-two ternary isolated peak at \(n=27\), 
 unconditional odd-prime period law including \(p\mid c\). The infimum of the \(m\)-adic
 argument is the classical pigeonhole/basis sandwich at Minkowski equality; the ternary peak
 requires the two finite kernel-checked certificates, and the period law's content is the
-removal of the \(p\nmid c\) hypothesis from earlier discriminant/Vandermonde discussions.
+absence of any \(p\nmid c\) hypothesis (the \(p\nmid a_0\) hypothesis is required). That
+hypothesis is relevant to Vandermonde-valuation questions as in open PR #262, which this
+directory does not depend on; no prior-work claim is made here for its removal.
+
+**Overlap with related open work.** PR #251 proves an isolated peak of the
+interval-weighted Davenport constant with the same weight convention at
+\(q=(m-1)m^{R-1}\). PR #274 proves the \(q=m^R\) peak for \(n\) from \(m^R\) to \(m^{R+1}\),
+the value \(R+2\) at \(n=m^{R+1}\), and the drop at \(n=m^{R+1}+1\) for all \(R\ge2\); that
+covers the \(m\)-adic endpoints and the dyadic dip proved here. This directory was developed
+independently, and its distinct parts are the \(\mu\)/\(\lambda_K\) kernel-lattice bridge, the
+odd-modulus dip, the rank-two ternary peak at \(n=27\) and Part B. Whichever of these PRs
+merges first, the overlapping statements here should be treated as duplicates, not new.
 No priority claim is made for individual classical ingredients, and the small-case tables
 verified by the Python oracle are finite computational evidence complementary to the Lean
 proofs. The formalization is deliberately self-contained in pure `Init`, so the proofs
 avoid external libraries at the cost of local arithmetic lemmas; this is an engineering
 choice, not an additional mathematical hypothesis beyond the displayed statements.
+
+---
+
+## 6. References
+
+- C. Qureshi and S. I. R. Costa, *On Cube Tilings of Tori and Classification of Perfect Codes
+  in the Maximum Metric*, arXiv:1512.05908.
+- S. I. R. Costa and A. Campello (with coauthors), *Codes and lattices in the \(\ell_p\)
+  metric*. (Bibliographic details beyond title and authors not verified here.)
+- V. S. Anashin, work on ergodic theory of compatible maps on \(\mathbb{Z}_p\) (see
+  Anashin–Khrennikov, *Applied Algebraic Dynamics*, de Gruyter, 2009).
