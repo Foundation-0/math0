@@ -3,7 +3,7 @@ DazeConservedCurrent.lean
 Lean 4 formalization of the DAZE local conserved-current confinement layer,
 the Julia-cell Möbius defect identity, and the Schur-inlet zero-division obstruction.
 Extends math0 PR#180 (finite Cayley–scattering algebra) with the half-density
-Mellin mode z_p = p^{1/2-s}. 0 sorry / 0 admit / 0 custom axioms.
+Mellin mode z_p = p^{1/2-s}. No placeholders or custom axioms.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
