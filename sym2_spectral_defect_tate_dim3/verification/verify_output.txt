@@ -1,0 +1,341 @@
+curve 11a: 1228 good primes <= 10000, a_p = 0 at 15, upper endpoint at [], table sha256 b72d48fd329afdd8
+  a_p (p < 100): [-2, -1, 1, -2, 4, -2, 0, -1, 0, 7, 3, -8, -6, 8, -6, 5, 12, -7, -3, 4, -10, -6, 15, -7]
+curve 14a: 1227 good primes <= 10000, a_p = 0 at 24, upper endpoint at [], table sha256 6a2661434406faa6
+  a_p (p < 100): [-2, 0, 0, -4, 6, 2, 0, -6, -4, 2, 6, 8, -12, 6, -6, 8, -4, 0, 2, 8, -6, -6, -10]
+curve 37a: 1228 good primes <= 10000, a_p = 0 at 9, upper endpoint at [3], table sha256 72f1561b1ef12e60
+  a_p (p < 100): [-2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4, -9, 2, -9, 1, 8, -8, 8, 9, -1, 4, -15, 4, 4]
+curve 389a: 1228 good primes <= 10000, a_p = 0 at 8, upper endpoint at [7], table sha256 d4cede49bc0e6287
+  a_p (p < 100): [-2, -2, -3, -5, -4, -3, -6, 5, -4, -6, 4, -8, -3, 12, -2, -6, 3, -8, -5, -10, -7, -13, -12, -8, -9]
+curve 27a: 1228 good primes <= 10000, a_p = 0 at 617, upper endpoint at [], table sha256 045ad7dbf14b85b5
+  a_p (p < 100): [0, 0, -1, 0, 5, 0, -7, 0, 0, -4, 11, 0, 8, 0, 0, 0, -1, 5, 0, -7, 17, 0, 0, -19]
+curve 32a: 1228 good primes <= 10000, a_p = 0 at 619, upper endpoint at [], table sha256 2cd6b4cfca37e082
+  a_p (p < 100): [0, -2, 0, 0, 6, 2, 0, 0, -10, 0, -2, 10, 0, 0, 14, 0, -10, 0, 0, -6, 0, 0, 10, 18]
+curve 49a: 1228 good primes <= 10000, a_p = 0 at 620, upper endpoint at [], table sha256 4d2fc15ad7f1469e
+  a_p (p < 100): [1, 0, 0, 4, 0, 0, 0, 8, 2, 0, -6, 0, -12, 0, -10, 0, 0, 4, 16, 0, 8, 0, 0, 0]
+  11a floor(10^6 m_1..m_4) over 1228 primes: [-8548, 953884, 874785, 2653078]
+  14a floor(10^6 m_1..m_4) over 1227 primes: [-18313, 992606, 966658, 2934588]
+  37a floor(10^6 m_1..m_4) over 1228 primes: [-12416, 952401, 942129, 2866588]
+  389a floor(10^6 m_1..m_4) over 1228 primes: [-16383, 982126, 954645, 2930335]
+  27a floor(10^6 m_1..m_4) over 1228 primes: [-4618, 1970837, 2901696, 9667161]
+  32a floor(10^6 m_1..m_4) over 1228 primes: [-22015, 1952202, 2846814, 9570305]
+  49a floor(10^6 m_1..m_4) over 1228 primes: [-20492, 1954617, 2850625, 9555538]
+non-CM moments m_0..m_10: [1, 0, 1, 1, 3, 6, 15, 36, 91, 232, 603]
+torus moments m_0..m_10: [1, 1, 3, 7, 19, 51, 141, 393, 1107, 3139, 8953]
+CM moments m_0..m_10: ['1', '0', '2', '3', '10', '25', '71', '196', '554', '1569', '4477']
+moment cone on [-1,3]: m2=1 -> m3 in [0, 8/3]; m2=2 -> m3 in [2, 14/3]; m2 <= 3
+E x E: 440 positive-gap pairs checked; det(G4) = t^2 - 4d, disc K0 = 2D, disc K1 = 6D (odd t) or 3D/2 (even t)
+spectral defect: (s+2)F - 2kc^2(n+2) = sum(2x+A)^2 + sum_{i,j}(x_i - x_j)^2
+PASS 11a p=2 brute force
+PASS 11a p=3 brute force
+PASS 11a p=5 brute force
+PASS 11a p=7 brute force
+PASS 11a p=13 brute force
+PASS 11a p=17 brute force
+PASS 11a p=19 brute force
+PASS 11a p=23 brute force
+PASS 11a p=29 brute force
+PASS 11a p=31 brute force
+PASS 11a p=37 brute force
+PASS 11a p=41 brute force
+PASS 11a p=43 brute force
+PASS 11a p=47 brute force
+PASS 11a p=53 brute force
+PASS 11a p=59 brute force
+PASS 11a p=61 brute force
+PASS 11a p=67 brute force
+PASS 11a p=71 brute force
+PASS 11a p=73 brute force
+PASS 11a p=79 brute force
+PASS 11a p=83 brute force
+PASS 11a p=89 brute force
+PASS 11a p=97 brute force
+PASS 11a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 11a -p <= b_p <= 3p - 3
+PASS 11a b_p = -p iff a_p = 0
+PASS 11a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 11a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 11a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 11a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 14a p=3 brute force
+PASS 14a p=5 brute force
+PASS 14a p=11 brute force
+PASS 14a p=13 brute force
+PASS 14a p=17 brute force
+PASS 14a p=19 brute force
+PASS 14a p=23 brute force
+PASS 14a p=29 brute force
+PASS 14a p=31 brute force
+PASS 14a p=37 brute force
+PASS 14a p=41 brute force
+PASS 14a p=43 brute force
+PASS 14a p=47 brute force
+PASS 14a p=53 brute force
+PASS 14a p=59 brute force
+PASS 14a p=61 brute force
+PASS 14a p=67 brute force
+PASS 14a p=71 brute force
+PASS 14a p=73 brute force
+PASS 14a p=79 brute force
+PASS 14a p=83 brute force
+PASS 14a p=89 brute force
+PASS 14a p=97 brute force
+PASS 14a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 14a -p <= b_p <= 3p - 3
+PASS 14a b_p = -p iff a_p = 0
+PASS 14a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 14a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 14a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 14a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 37a p=2 brute force
+PASS 37a p=3 brute force
+PASS 37a p=5 brute force
+PASS 37a p=7 brute force
+PASS 37a p=11 brute force
+PASS 37a p=13 brute force
+PASS 37a p=17 brute force
+PASS 37a p=19 brute force
+PASS 37a p=23 brute force
+PASS 37a p=29 brute force
+PASS 37a p=31 brute force
+PASS 37a p=41 brute force
+PASS 37a p=43 brute force
+PASS 37a p=47 brute force
+PASS 37a p=53 brute force
+PASS 37a p=59 brute force
+PASS 37a p=61 brute force
+PASS 37a p=67 brute force
+PASS 37a p=71 brute force
+PASS 37a p=73 brute force
+PASS 37a p=79 brute force
+PASS 37a p=83 brute force
+PASS 37a p=89 brute force
+PASS 37a p=97 brute force
+PASS 37a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 37a -p <= b_p <= 3p - 3
+PASS 37a b_p = -p iff a_p = 0
+PASS 37a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 37a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 37a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 37a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 389a p=2 brute force
+PASS 389a p=3 brute force
+PASS 389a p=5 brute force
+PASS 389a p=7 brute force
+PASS 389a p=11 brute force
+PASS 389a p=13 brute force
+PASS 389a p=17 brute force
+PASS 389a p=19 brute force
+PASS 389a p=23 brute force
+PASS 389a p=29 brute force
+PASS 389a p=31 brute force
+PASS 389a p=37 brute force
+PASS 389a p=41 brute force
+PASS 389a p=43 brute force
+PASS 389a p=47 brute force
+PASS 389a p=53 brute force
+PASS 389a p=59 brute force
+PASS 389a p=61 brute force
+PASS 389a p=67 brute force
+PASS 389a p=71 brute force
+PASS 389a p=73 brute force
+PASS 389a p=79 brute force
+PASS 389a p=83 brute force
+PASS 389a p=89 brute force
+PASS 389a p=97 brute force
+PASS 389a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 389a -p <= b_p <= 3p - 3
+PASS 389a b_p = -p iff a_p = 0
+PASS 389a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 389a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 389a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 389a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 27a p=2 brute force
+PASS 27a p=5 brute force
+PASS 27a p=7 brute force
+PASS 27a p=11 brute force
+PASS 27a p=13 brute force
+PASS 27a p=17 brute force
+PASS 27a p=19 brute force
+PASS 27a p=23 brute force
+PASS 27a p=29 brute force
+PASS 27a p=31 brute force
+PASS 27a p=37 brute force
+PASS 27a p=41 brute force
+PASS 27a p=43 brute force
+PASS 27a p=47 brute force
+PASS 27a p=53 brute force
+PASS 27a p=59 brute force
+PASS 27a p=61 brute force
+PASS 27a p=67 brute force
+PASS 27a p=71 brute force
+PASS 27a p=73 brute force
+PASS 27a p=79 brute force
+PASS 27a p=83 brute force
+PASS 27a p=89 brute force
+PASS 27a p=97 brute force
+PASS 27a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 27a -p <= b_p <= 3p - 3
+PASS 27a b_p = -p iff a_p = 0
+PASS 27a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 27a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 27a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 27a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 27a a_p = 0 iff p inert (good p <= 10000)
+PASS 32a p=3 brute force
+PASS 32a p=5 brute force
+PASS 32a p=7 brute force
+PASS 32a p=11 brute force
+PASS 32a p=13 brute force
+PASS 32a p=17 brute force
+PASS 32a p=19 brute force
+PASS 32a p=23 brute force
+PASS 32a p=29 brute force
+PASS 32a p=31 brute force
+PASS 32a p=37 brute force
+PASS 32a p=41 brute force
+PASS 32a p=43 brute force
+PASS 32a p=47 brute force
+PASS 32a p=53 brute force
+PASS 32a p=59 brute force
+PASS 32a p=61 brute force
+PASS 32a p=67 brute force
+PASS 32a p=71 brute force
+PASS 32a p=73 brute force
+PASS 32a p=79 brute force
+PASS 32a p=83 brute force
+PASS 32a p=89 brute force
+PASS 32a p=97 brute force
+PASS 32a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 32a -p <= b_p <= 3p - 3
+PASS 32a b_p = -p iff a_p = 0
+PASS 32a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 32a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 32a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 32a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 32a a_p = 0 iff p inert (good p <= 10000)
+PASS 49a p=2 brute force
+PASS 49a p=3 brute force
+PASS 49a p=5 brute force
+PASS 49a p=11 brute force
+PASS 49a p=13 brute force
+PASS 49a p=17 brute force
+PASS 49a p=19 brute force
+PASS 49a p=23 brute force
+PASS 49a p=29 brute force
+PASS 49a p=31 brute force
+PASS 49a p=37 brute force
+PASS 49a p=41 brute force
+PASS 49a p=43 brute force
+PASS 49a p=47 brute force
+PASS 49a p=53 brute force
+PASS 49a p=59 brute force
+PASS 49a p=61 brute force
+PASS 49a p=67 brute force
+PASS 49a p=71 brute force
+PASS 49a p=73 brute force
+PASS 49a p=79 brute force
+PASS 49a p=83 brute force
+PASS 49a p=89 brute force
+PASS 49a p=97 brute force
+PASS 49a a_p^2 <= 4p - 3 for all good p <= 10000
+PASS 49a -p <= b_p <= 3p - 3
+PASS 49a b_p = -p iff a_p = 0
+PASS 49a upper endpoint shape p = k^2 + k + 1, |a| = 2k + 1
+PASS 49a Frobenius gap 4p - a^2 = 3p - b_p >= 3 and = 0, 3 mod 4
+PASS 49a det(I - Y Sym^2 Frob) = 1 - bY + pbY^2 - p^3Y^3, eigenvalue p
+PASS 49a b_p = p^2 + p + 1 - #E(F_p^2) for good p <= 13
+PASS 49a a_p = 0 iff p inert (good p <= 10000)
+PASS Lean model 11a matches
+PASS Lean table 11a matches (24 primes)
+PASS Lean model 14a matches
+PASS Lean table 14a matches (23 primes)
+PASS Lean model 37a matches
+PASS Lean table 37a matches (24 primes)
+PASS Lean model 389a matches
+PASS Lean table 389a matches (25 primes)
+PASS Lean model 27a matches
+PASS Lean table 27a matches (24 primes)
+PASS Lean model 32a matches
+PASS Lean table 32a matches (24 primes)
+PASS Lean model 49a matches
+PASS Lean table 49a matches (24 primes)
+PASS 11a sample m2, m3, m4 closer to own law than to the other
+PASS 14a sample m2, m3, m4 closer to own law than to the other
+PASS 37a sample m2, m3, m4 closer to own law than to the other
+PASS 389a sample m2, m3, m4 closer to own law than to the other
+PASS 27a sample m2, m3, m4 closer to own law than to the other
+PASS 27a sample m3 closer to 3 than to the claimed 2
+PASS 27a sample m4 closer to 10 than to the claimed 7
+PASS 32a sample m2, m3, m4 closer to own law than to the other
+PASS 32a sample m3 closer to 3 than to the claimed 2
+PASS 32a sample m4 closer to 10 than to the claimed 7
+PASS 49a sample m2, m3, m4 closer to own law than to the other
+PASS 49a sample m3 closer to 3 than to the claimed 2
+PASS 49a sample m4 closer to 10 than to the claimed 7
+PASS non-CM: walk count = Weyl integral
+PASS semicircle E[Y^2j] = Catalan
+PASS non-CM: x = Y^2 - 1 binomial route
+PASS non-CM moments 1,0,1,1,3,6,15
+PASS torus moments 1,1,3,7,19,51,141
+PASS torus: x = Y^2 - 1 binomial route
+PASS CM moments 1,0,2,3,10,25,71
+PASS CM claim (m3, m4) = (2, 7) is false
+PASS CM via N(T) Haar measure
+PASS law sym moments (1, 0, 1, 0)
+PASS law sym supported in [-1, 3]
+PASS law max01 moments (1, 0, 1, Fraction(8, 3))
+PASS law max01 supported in [-1, 3]
+PASS law min02 moments (1, 0, 2, 2)
+PASS law min02 supported in [-1, 3]
+PASS law max02 moments (1, 0, 2, Fraction(14, 3))
+PASS law max02 supported in [-1, 3]
+PASS certificate x^3 - x^2 - x + 1 = (x + 1)(x - 1)^2
+PASS certificate x^3 - x^2 - x + 1 = (x + 1)(x - 1)^2 >= 0 on a grid of [-1, 3]
+PASS certificate 21x^2 + 17x + 3 - 9x^3 = (3 - x)(3x + 1)^2
+PASS certificate 21x^2 + 17x + 3 - 9x^3 = (3 - x)(3x + 1)^2 >= 0 on a grid of [-1, 3]
+PASS certificate x^3 - 3x^2 + 4 = (x + 1)(x - 2)^2
+PASS certificate x^3 - 3x^2 + 4 = (x + 1)(x - 2)^2 >= 0 on a grid of [-1, 3]
+PASS certificate 15x^2 + 32x + 12 - 9x^3 = (3 - x)(3x + 2)^2
+PASS certificate 15x^2 + 32x + 12 - 9x^3 = (3 - x)(3x + 2)^2 >= 0 on a grid of [-1, 3]
+PASS certificate -x^2 + 2x + 3 = (x + 1)(3 - x)
+PASS certificate -x^2 + 2x + 3 = (x + 1)(3 - x) >= 0 on a grid of [-1, 3]
+PASS slice (0,1): min 0 at sym, max 8/3 at max01
+PASS slice (0,2): min 2 at min02, max 14/3 at max02
+PASS box variance bound m2 <= 3 attained by (3/4)d_-1 + (1/4)d_3
+PASS rank 3 Gram det 2
+PASS rank 3 signature (1, 2)
+PASS charpoly of J - I at -5
+PASS charpoly of J - I at -4
+PASS charpoly of J - I at -3
+PASS charpoly of J - I at -2
+PASS charpoly of J - I at -1
+PASS charpoly of J - I at 0
+PASS charpoly of J - I at 1
+PASS charpoly of J - I at 2
+PASS charpoly of J - I at 3
+PASS charpoly of J - I at 4
+PASS charpoly of J - I at 5
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): det
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): sig
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): k0
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): k1
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): R
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): bar
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): proj
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): index
+PASS E x E lattice (440 pairs (t, d) with t^2 < 4d): sat
+PASS CM order (t, d) = (-1, 1): discriminants 6, 18
+PASS CM order (t, d) = (0, 1): discriminants 8, 6
+PASS CM order (t, d) = (1, 2): discriminants 14, 42
+PASS identity graph: gap 0 but -Q(2 P_H Gamma) = 8
+PASS order discriminant D = s^2 (4N - T^2)
+PASS square completion identity
+PASS spectral defect sum-of-squares identity (400 cases)
+PASS spectral defect bound (400 cases)
+PASS spectral defect equality at lambda = c(n + 2)/(s + 2)
+PASS defect constants 45/2, 5/2, 32/3, 8/3
+PASS defect table n=2: 8/3, 8; n=3: 5/2, 20/3, 15
+PASS conj by diag(1,-1) is diag(1,-1,-1)
+PASS conj by swap is diag(-1,1,-1)
+PASS each element fixes a line; common fixed space is 0
+313/313 checks passed
