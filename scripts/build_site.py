@@ -4,7 +4,8 @@
 Reads catalog.json, packages/, certs/, studies/, projects/, dec12_engines/ and
 statements_only/, plus the folders that open pull requests add (tagged "in review") and each
 open PR's code-review status, and the hand-written site/records.json (the Hall of Records, with
-the state of each PR it names looked up again), and writes site/data.json (the public page) and site/repo.json
+the state of each PR it names looked up again), plus reviewed catalogue cards in headliners/,
+and writes site/data.json (the public page) and site/repo.json
 (the Repo page for maintainers), which the static pages in site/ render from.
 
 Usage (from the repository root):

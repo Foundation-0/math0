@@ -117,6 +117,15 @@ class OptedInHeadliners(unittest.TestCase):
         self.assertIsNotNone(r["headliners"]["theorems"][0].get("evidence"))
         self.assertEqual(B.check_records(r), [])
 
+    def test_opt_in_changes_one_shelf_without_changing_wheel(self):
+        self.put("solves", "example.json", proof="docs/future_back_unlocks_checks.py")
+        baseline = committed()
+        actual = B.build_records(online=False)
+        self.assertEqual(actual["featured"], baseline["featured"])
+        self.assertEqual(actual["headliners"]["theorems"], baseline["headliners"]["theorems"])
+        self.assertEqual(actual["headliners"]["solves"][:-1], baseline["headliners"]["solves"])
+        self.assertEqual(actual["headliners"]["solves"][-1]["title"], "An exact result")
+
     def test_nonexistent_or_traversing_proof_rejects_build(self):
         for proof in ("docs/nonexistent.md", "docs/../README.md", "/tmp/proof"):
             with self.subTest(proof=proof):
