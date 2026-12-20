@@ -1,0 +1,19 @@
+name = "hessenberg-exponent-split"
+defaultTargets = ["HessenbergBasic", "HessenbergDet", "WindowBounds", "CheckAxioms"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "HessenbergBasic"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "HessenbergDet"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "WindowBounds"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CheckAxioms"
+srcDir = "lean"
