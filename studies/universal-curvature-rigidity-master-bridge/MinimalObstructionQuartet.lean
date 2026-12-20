@@ -42,7 +42,7 @@ namespace UnivCurvRigidity
 
 /-! ## Certificate (O1): Archimedean vs. Ultrametric Semiring & Gauge Exclusion -/
 
-/-- `(O1a)` Abstract semiring exclusion, trichotomy (`Γ₃`), polarization wall, and same-target
+/-- `(O1a)` Abstract semiring exclusion, trichotomy (`Γ₃`), polarisation wall, and same-target
     gauge orthogonality (`|·|_∞` vs `|·|_2` inside `ArchTarget Q`). -/
 theorem obs1_semiring_trichotomy_and_gauge_exclusion :
     (∀ {Γ : Type} (S : RigiditySemiring Γ), ¬ (S.Idempotent ∧ S.AddCancellative)) ∧
@@ -1531,7 +1531,7 @@ theorem obs4_mobius_collision_iff {k i1 j1 i2 j2 : Nat} (hk : 1 ≤ k)
     have hsum_ij : i1 + j1 = i2 + j2 := by omega
     by_cases h3k : i1 + j1 = 3 * k
     · exact Or.inr ⟨h3k, by omega⟩
-    · -- Step 2: Off the involution fiber `ab ≠ u`, Möbius product identity forces `2^i1 + 2^j1 = 2^i2 + 2^j2`
+    · -- Step 2: Off the involution fibre `ab ≠ u`, Möbius product identity forces `2^i1 + 2^j1 = 2^i2 + 2^j2`
       left
       rw [obs4_mobius_product_identity u (2 ^ i1) (2 ^ j1),
           obs4_mobius_product_identity u (2 ^ i2) (2 ^ j2)] at heq

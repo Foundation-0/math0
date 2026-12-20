@@ -192,14 +192,14 @@ def verify_module2():
                     rhs = n2(add(sub(a, b), sub(c, d)))
                     require("cat0_four_point", lhs == rhs and lhs >= 0)
 
-    # Box-energy centered trace master (#231)
+    # Box-energy centred trace master (#231)
     for vals in ([1, 2, 3, 5], [0, 0, 4, 4, 4], [2, 2, 2], [1, 3, 7, 9, 10]):
         B = 10
         n = len(vals)
         Q = sum(vals)
         T2 = sum(x * x for x in vals)
         require("box_energy_master", B * B * T2 <= Q * (n * B * B - Q) + B * B * T2)
-        # Exact centered inequality: r * B^2 * sum(x_i^2) <= Q * (n * r * B^2 - Q) for 0 <= x_i <= B?
+        # Exact centred inequality: r * B^2 * sum(x_i^2) <= Q * (n * r * B^2 - Q) for 0 <= x_i <= B?
         # Wait: exact form in OrderedCurvatureRigidity is n * sum(x_i^2) >= Q^2 and sum(x_i * (B - x_i)) >= 0
         require("cauchy_sum_sq", n * T2 >= Q * Q)
         require("box_upper", sum(x * (B - x) for x in vals) >= 0)

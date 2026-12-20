@@ -11,7 +11,7 @@ at the abstract layer):
 
 1. `OrderedGramSpace`: division-free Cauchy–Schwarz (`gram_cauchy_schwarz`),
    radical = isotropic cone, anisotropic equality law, CAT(0) four-point defect,
-   Schoenberg negative-type identity, and the two-regime box-and-energy centered
+   Schoenberg negative-type identity, and the two-regime box-and-energy centred
    Gram ceiling (`box_energy_centered_trace_master`).
 2. `StarAlgebroid`: coordinate-free rectangular dyadic Schatten-`2^m` cycle lock
    (`dyadic_cycle_lock`), non-commutative faithful Gram square-root uniqueness
@@ -26,7 +26,7 @@ at the abstract layer):
    `binary_cone_nonneg_iff` over any `OrderedDomain`, Floquet `SL₂` shear trace,
    Bézoutian circle test, escaping pair census, Cayley rotation band, warped-helicoid
    Fibonacci norm recovery, prime-phase Euler minimum, and Belyi multipuncture slack.
-5. Regime-I sharp wall: `archimedean_isometry_forces_affine` (quadratic polarization
+5. Regime-I sharp wall: `archimedean_isometry_forces_affine` (quadratic polarisation
    forces every global shifted isometry on an ordered domain to be affine).
 -/
 
@@ -606,7 +606,7 @@ theorem schoenberg_negative_type (n : Nat) (w : Nat → R) (u : Nat → M)
 
 end OrderedGramSpace
 
-/-! ### Box-and-energy centered-Gram master ceiling (`#231`) -/
+/-! ### Box-and-energy centred-Gram master ceiling (`#231`) -/
 
 def intFinSum : (n : Nat) → (Nat → Int) → Int
   | 0, _ => 0
@@ -2364,7 +2364,7 @@ theorem binary_cone_nonneg_iff {R : Type u} (O : OrderedDomain R) (α β γ : R)
       · have hα_pos : O.lt O.zero α := ⟨hα, fun e => hα0 e.symm⟩
         have h4α_pos : O.lt O.zero (O.mul four α) := O.mul_pos (O.mul_pos O.two_pos O.two_pos) hα_pos
         apply O.nonneg_of_mul_pos_nonneg h4α_pos
-        -- Polarization: `4α (α u^2 + β u v + γ v^2) = (2α u + β v)^2 + (4αγ - β^2) v^2 ≥ 0`
+        -- Polarisation: `4α (α u^2 + β u v + γ v^2) = (2α u + β v)^2 + (4αγ - β^2) v^2 ≥ 0`
         have hpol :
             O.mul (O.mul four α) (O.add (O.add (O.mul α (O.mul u u)) (O.mul β (O.mul u v))) (O.mul γ (O.mul v v))) =
             O.add (O.mul (O.add (O.mul two (O.mul α u)) (O.mul β v)) (O.add (O.mul two (O.mul α u)) (O.mul β v)))
@@ -2746,7 +2746,7 @@ theorem belyi_multipuncture_slack_rigidity (pairs : List (Nat × Nat))
         (ih hrest).2 (fun q hq => hall q (List.mem_cons_of_mem p hq))
       omega
 
-/-! ### Regime-I Sharp Wall: quadratic polarization forces every global shifted isometry to be affine -/
+/-! ### Regime-I Sharp Wall: quadratic polarisation forces every global shifted isometry to be affine -/
 
 theorem archimedean_isometry_forces_affine {R : Type u} (O : OrderedDomain R)
     (c : R) (hc : O.lt O.zero c) (f : R → R)
