@@ -1,9 +1,10 @@
 name = "hasse_weil_rat"
 version = "0.1.0"
-defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "CheckFE"]
+defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "HasseWeilZeros", "HasseWeilRealAxis", "CheckFE"]
 
 [leanOptions]
 autoImplicit = false
+warningAsError = true
 
 # The reduced proof of weak BSD over Q. Pinned to one commit, so the modules this package
 # imports are exactly the ones counted in the README beside this directory.
@@ -26,6 +27,12 @@ name = "HasseWeilParity"
 
 [[lean_lib]]
 name = "ModularityRat"
+
+[[lean_lib]]
+name = "HasseWeilZeros"
+
+[[lean_lib]]
+name = "HasseWeilRealAxis"
 
 [[lean_lib]]
 name = "CheckFE"

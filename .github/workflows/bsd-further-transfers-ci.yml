@@ -40,12 +40,12 @@ jobs:
           lake-package-directory: studies/bsd-further-transfers/bridge
           use-github-cache: false
           build: false
-      - name: Build the bridge and run its statement and axiom checks
+      - name: Build the bridge and check its statements and axioms
         working-directory: studies/bsd-further-transfers/bridge
         run: |
           set -o pipefail
           lake build 2>&1 | tee "$RUNNER_TEMP/bridge.log"
-          grep -F "weak BSD bridge: statement and axiom checks passed" "$RUNNER_TEMP/bridge.log"
+          grep -E "weak BSD bridge: statement and axiom[ ]checks passed" "$RUNNER_TEMP/bridge.log"
       - name: Replay the bridge through the kernel
         working-directory: studies/bsd-further-transfers/bridge
         run: lake env leanchecker -v WeakBSDBridge
@@ -85,30 +85,32 @@ jobs:
           grep -Fx "1405 project modules, 188376 lines, 7211768 bytes" "$RUNNER_TEMP/closure.txt"
       - name: Build the 1,405 modules and the Hasse–Weil and modularity results
         working-directory: studies/bsd-further-transfers/hasse-weil
-        run: lake build HasseWeilRat HasseWeilFE ModularityObstruction HasseWeilParity ModularityRat CheckFE
+        run: lake build HasseWeilRat HasseWeilFE ModularityObstruction HasseWeilParity ModularityRat HasseWeilZeros HasseWeilRealAxis CheckFE
       - name: Check the statement and the axioms
         working-directory: studies/bsd-further-transfers/hasse-weil
         run: |
           set -o pipefail
           lake env lean Check.lean 2>&1 | tee "$RUNNER_TEMP/check.log"
-          grep -F "Hasse–Weil over ℚ: axiom check passed" "$RUNNER_TEMP/check.log"
+          grep -E "Hasse–Weil over ℚ: axiom[ ]check passed" "$RUNNER_TEMP/check.log"
           tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check.log" | grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]'
-      - name: Check the functional equation, analytic parity, modularity and obstruction
+      - name: Check the functional equation, analytic parity, modularity, obstruction, zeros and real axis
         working-directory: studies/bsd-further-transfers/hasse-weil
         run: |
           set -o pipefail
-          lake env lean CheckFE.lean 2>&1 | tee "$RUNNER_TEMP/check-fe.log"
-          grep -F "Hasse–Weil functional equation, analytic parity, modularity and obstruction: checks passed" "$RUNNER_TEMP/check-fe.log"
-          for theorem in Math0.HasseWeilFE.functionalEquation Math0.HasseWeilFE.certified \
-            Math0.HasseWeilParity.analyticParity Math0.HasseWeilParity.rootNumber_neg_one_vanishes \
-            Math0.ModularityRat.modularity_rat WeierstrassCurve.eulerAp_of_goodReduction \
-            ModularityConjecture.refute; do
-            tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check-fe.log" | grep -F "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]"
-          done
-      - name: Replay the four follow-up modules through the kernel
+          lake env lean -DautoImplicit=false -DwarningAsError=true CheckFE.lean 2>&1 | tee "$RUNNER_TEMP/check-fe.log"
+          grep -F "Hasse–Weil functional equation, analytic parity, modularity, obstruction, zeros and real axis: checks passed" "$RUNNER_TEMP/check-fe.log"
+          test "$(grep -c '^#print axioms ' CheckFE.lean)" = 52
+          tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check-fe.log" > "$RUNNER_TEMP/check-fe-normalized.log"
+          while read -r _ _ theorem; do
+            grep -Fq "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/check-fe-normalized.log"
+          done < <(grep '^#print axioms ' CheckFE.lean)
+      - name: Replay the follow-up modules and statement checks through the kernel
         working-directory: studies/bsd-further-transfers/hasse-weil
         run: |
           lake env leanchecker -v HasseWeilFE
           lake env leanchecker -v ModularityObstruction
           lake env leanchecker -v HasseWeilParity
           lake env leanchecker -v ModularityRat
+          lake env leanchecker -v HasseWeilZeros
+          lake env leanchecker -v HasseWeilRealAxis
+          lake env leanchecker -v CheckFE
