@@ -146,6 +146,10 @@ The observations on the double exponential, the sharpened constant, the
 Formal Conjectures abc bridge and the Erdős 936, 977, 367, 935, 393 and 364
 closures are in `studies/abc-erdos-closures`. The explicit Brocard bound
 `n ≤ 2^(2^101)` and explicit Hall and Pillai bounds are in
-`studies/effective-abc-bounds`. The certificate-checker idea is from the study
+`studies/effective-abc-bounds`. Since this atlas was written, `studies/abc-improved`
+has been merged (default branch at `b56aa33`): it is the maintained package
+that consolidates the sharpened constant, the effective consequences and
+selected Erdős closures from those two studies, and is the place to build on.
+The certificate-checker idea is from the study
 `rational-abc-commentary`, which is in an open pull request (#147) and not yet
 on the default branch.

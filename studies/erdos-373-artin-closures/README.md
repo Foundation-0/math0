@@ -4,7 +4,9 @@
 other people that this study did not audit. No new mathematics.** Each result
 below is a composition of two such proofs, or (Pillai) a restatement of one.
 What is new is that the compositions exist, compile, and are checked against
-the Formal Conjectures wording.
+the Formal Conjectures wording. For Pillai less than that is new: a stronger
+theorem was already in this repository, and this study only puts it in the
+Formal Conjectures form (see "Related work in this repository" below).
 
 Authorship: written by an AI agent and checked by the Lean kernel. No person
 has read the Lean line by line.
@@ -22,7 +24,7 @@ Formal Conjectures (commit `b160bce`) marks all six statements
 | For `a = a₀ b²` not a perfect power, `a₀` squarefree and `a₀ ≢ 1 (mod 4)`, that density is Artin's constant | `artin_primitive_roots.parts.ii` | same file; `PostAbc.FCText.artin_parts_ii` |
 | For `a = b^m`, `m > 1` odd, `b` not a perfect power, squarefree part of `b` not `≡ 1 (mod 4)`: density is Artin's constant times the power correction factor | `artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` | same file; `PostAbc.FCText.artin_power_not_modeq_one` |
 | The same with squarefree part `≡ 1 (mod 4)`: one more factor, the entanglement factor | `artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` | same file; `PostAbc.FCText.artin_power_modeq_one` |
-| Pillai's conjecture: for positive `a`, `b`, `c`, the equation `a xⁿ − b yᵐ = c` has finitely many solutions with `x, y, m, n > 1` and `(m, n) ≠ (2, 2)` | `Catalan.pillais_conjecture` | `PostAbc.fc_pillais_conjecture` in `lean/PillaiClosure.lean` |
+| Pillai's conjecture: for positive `a`, `b`, `c`, the equation `a xⁿ − b yᵐ = c` has finitely many solutions with `x, y, m, n > 1` and `(m, n) ≠ (2, 2)` | `Catalan.pillais_conjecture` | `PostAbc.fc_pillais_conjecture_of_bound` in `lean/PillaiEffective.lean`, with every solution bounded by `exp(36 · 2^(2^149)) · (a·b·c)^42` (`PostAbc.fc_pillai_explicit`); the bound is the sibling study's theorem, see "Related work". Also `PostAbc.fc_pillais_conjecture` in `lean/PillaiClosure.lean`, by another route and without a bound |
 
 Two supporting statements, in `lean/HooleyFromErh.lean`:
 
@@ -68,6 +70,38 @@ What this study adds:
    Artin statements are restated on the copies and Lean accepts each
    restatement as it stands.
 
+## Related work in this repository
+
+**Pillai's conjecture was already in this repository in a stronger form.**
+This was found after the study was first written, when the default branch was
+merged in. It should have been found before.
+
+`weighted_pillai_explicit_bound` in `studies/effective-abc-bounds`
+(`lean/HallPillai.lean`), carried into `studies/abc-improved`
+(`lean/Effective/HallPillai.lean`), proves for positive `A`, `B`, for
+`a, b, x, y ≥ 2` with `(x, y) ≠ (2, 2)` and for `c ≠ 0`:
+
+    A·a^x − B·b^y = c   implies   max(A·a^x, B·b^y) ≤ exp(36 · 2^(2^149)) · (A·B·|c|)^42.
+
+That is Pillai's conjecture with coefficients and with an explicit bound,
+from upstream abc. The credit for it belongs to that study.
+
+What this study has, in two files:
+
+- `lean/PillaiEffective.lean` (added after the discovery) imports the sibling
+  file in place and restates its theorem in the variables and truncated
+  subtraction of `Catalan.pillais_conjecture`: `PostAbc.fc_pillai_explicit`
+  bounds every solution by `exp(36 · 2^(2^149)) · (a·b·c)^42`, and
+  `PostAbc.fc_pillais_conjecture_of_bound` derives the Formal Conjectures
+  finiteness statement from that. This is the version to register: it carries
+  a bound and its source is in this repository.
+- `lean/PillaiClosure.lean` (the first version) reaches the same finiteness
+  statement by restating upstream's `Theorems.pillai`. It has no bound. It is
+  kept because it is a second, independent route to the same statement.
+
+Erdős 373 and the four Artin statements have no counterpart in those studies
+or elsewhere on the default branch at `b56aa33`.
+
 ## Limits
 
 - **Only as strong as upstream.** This study did not audit
@@ -107,6 +141,7 @@ Lean 4.36.0, Mathlib `fc4f59e`.
     git -C .lake/packages/FormalConjecturesProofs apply ../../../patches/hooley-lean-4.36.patch
     lake build ArtinClosure           # builds the 20 modules of the Hooley proof
     lake build PillaiClosure          # adds upstream Theorems.PerfectPowers, 7 more modules
+    lake build PillaiEffective        # reads ../../abc-improved/lean/Effective/HallPillai.lean in place
     ulimit -s unlimited
     lake env leanchecker ArtinClosure # and the other four, one at a time
 
@@ -125,7 +160,8 @@ elaborators) and found none.
 1. **Register the compositions.** Formal Conjectures accepts a `formal_proof`
    link for a solved statement. A Palomar-style package (challenge file,
    solution file, comparator configuration) for these six statements would
-   let the open labels be changed upstream.
+   let the open labels be changed upstream. For Pillai, register
+   `PillaiEffective.lean`, not `PillaiClosure.lean`: it carries a bound.
 2. **Upstream the port.** The patch is small and its author may want it.
 3. **Close the universe gap** for `ERH.extended_riemann_hypothesis`: a number
    field is countable, so it has a copy in `Type`, and the Dedekind zeta

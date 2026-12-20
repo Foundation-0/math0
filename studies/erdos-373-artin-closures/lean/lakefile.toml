@@ -53,3 +53,15 @@ roots = ["ArtinClosure"]
 [[lean_lib]]
 name = "PillaiClosure"
 roots = ["PillaiClosure"]
+
+# Group 6: the weighted Pillai bound of the sibling study `abc-improved`, read in place
+# (not copied), and the Formal Conjectures form of Pillai's conjecture derived from it.
+# Needs upstream Theorems.Abc.
+[[lean_lib]]
+name = "SiblingEffective"
+srcDir = "../../abc-improved/lean"
+roots = ["Effective.HallPillai"]
+
+[[lean_lib]]
+name = "PillaiEffective"
+roots = ["PillaiEffective"]
