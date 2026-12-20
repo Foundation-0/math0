@@ -1,0 +1,12 @@
+[1] chiral tetrahedra: 50 boxes x 16 tuples, cofactors = closed forms, sum = C3, primitivity <-> gcd criterion; attaining boxes: 44
+[2] Diophantine exclusion: no solution in 64 boxes (|alpha|,|beta|,|gamma| <= 12); coordinate lemma on 38 x 61 grid
+[3] box (2, 2, 3): C3 = 141, max full-support atom on (chiral tetrahedron + w) = 139 = C3 - 2
+[3] box (2, 3, 3): C3 = 219, max full-support atom on (chiral tetrahedron + w) = 217 = C3 - 2
+[3] box (2, 2, 5): C3 = 241, max full-support atom on (chiral tetrahedron + w) = 239 = C3 - 2
+[3] support-five gap: 10928 (tetrahedron, w) configurations, no atom of length >= C3 - 1
+[5] cube families certified for m = 2..40 (cofactors = coefficients, Bezout = 1)
+[5] recorded rank-3 four-point maxima m = 2..13 agree with C3 - (2m-1)^2 (odd) / C3 - 2m(2m-1) (even)
+[5] exhaustive rank-3 four-point search on [-2,2]^3: maximum = 79
+[6] 2D support five: D3 delta formula = brute force on 4 boxes; 27 recorded maximisers certified (box, distinct, zero-sum, minimal), all with D5 = D3 - 3
+[7] negative controls: odd family non-primitive at even m, m = 1 breaks the Diophantine exclusion, perturbed/doubled witnesses rejected, cube chiral circuits non-primitive
+ALL CHECKS PASSED: 180189
