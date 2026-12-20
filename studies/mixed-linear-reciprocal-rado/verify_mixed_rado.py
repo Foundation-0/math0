@@ -1,5 +1,5 @@
 from fractions import Fraction as F
-from math import gcd
+from math import gcd, isqrt
 
 
 def need(ok, why):
@@ -24,7 +24,7 @@ def lower(k, l, n):
 
 
 def is_prime(p):
-    return p >= 2 and all(p % d for d in range(2, int(p**0.5)+1))
+    return p >= 2 and all(p % d for d in range(2, isqrt(p)+1))
 
 
 def extension(k, l):
