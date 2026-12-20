@@ -1,0 +1,171 @@
+name: Davenport Cube Tiling Peak CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/davenport-cube-tiling-peak/**"
+      - ".github/workflows/davenport-cube-tiling-peak-ci.yml"
+  pull_request:
+    paths:
+      - "studies/davenport-cube-tiling-peak/**"
+      - ".github/workflows/davenport-cube-tiling-peak-ci.yml"
+
+permissions:
+  contents: read
+
+env:
+  STUDY_DIR: studies/davenport-cube-tiling-peak
+
+jobs:
+  hygiene-and-verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Hygiene (no build artifacts, no forbidden Lean tokens, no floats or bare asserts, checksums match)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          import hashlib
+          import os
+          import re
+          from pathlib import Path
+
+          study = Path(os.environ["STUDY_DIR"])
+          for p in sorted(study.rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Symlink forbidden: {p}")
+              if ".lake" in p.parts or p.name == "__pycache__" or p.suffix in (".pyc", ".pyo", ".olean", ".ilean"):
+                  raise SystemExit(f"Build/bytecode artifact forbidden: {p}")
+              if p.is_file() and b"\r" in p.read_bytes():
+                  raise SystemExit(f"CRLF forbidden: {p}")
+
+          for lean in sorted((study / "lean").glob("*.lean")):
+              src = lean.read_text(encoding="utf-8")
+              for tok in ("sorry", "admit", "axiom", "native_decide", "unsafe", "implemented_by", "partial"):
+                  if re.search(r"^(?!#print axioms)(?:.*[^\w.])?" + tok + r"\b", src, re.M):
+                      raise SystemExit(f"Forbidden Lean token {tok!r} in {lean.name}")
+
+          txt = (study / "verify.py").read_text(encoding="utf-8")
+          for node in ast.walk(ast.parse(txt, filename="verify.py")):
+              if isinstance(node, ast.Assert):
+                  raise SystemExit(f"Bare assert in verify.py:{node.lineno}")
+              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                  raise SystemExit(f"Float literal in verify.py:{node.lineno}")
+
+          listed = set()
+          for line in (study / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              digest, name = line.split("  ", 1)
+              if hashlib.sha256((study / name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit(f"Checksum mismatch: {name}")
+              listed.add(name)
+          present = {str(p.relative_to(study)) for p in study.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
+          if listed != present:
+              raise SystemExit(f"SHA256SUMS does not cover exactly the study files: {sorted(listed ^ present)}")
+          print("DAVENPORT_CUBE_TILING_PEAK_HYGIENE_PASS=1")
+          PY
+
+      - name: Verifier under the three interpreter configurations (outputs must be byte-identical)
+        run: |
+          set -euo pipefail
+          cd "$STUDY_DIR"
+          python3 -I -B verify.py > /tmp/verify.1.out
+          python3 -I -O -B verify.py > /tmp/verify.2.out
+          python3 -I -B -W error verify.py > /tmp/verify.3.out
+          cmp /tmp/verify.1.out /tmp/verify.2.out
+          cmp /tmp/verify.1.out /tmp/verify.3.out
+          tail -n 1 /tmp/verify.1.out | grep -Fx DAVENPORT_CUBE_TILING_PEAK_ALL_CHECKS_PASSED
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: lake build, leanchecker --fresh, and axiom audit of the headline theorems
+        env:
+          HEADLINE: "cubeFree cubePeak cubeBelow cubeDip2 cubeDip peakTriple leftFree leftNeighbour"
+        run: |
+          set -euo pipefail
+          cd "$STUDY_DIR/lean"
+          lake build 2>&1 | tee /tmp/build.txt
+          if grep -Eq "^(warning|error)" /tmp/build.txt; then echo "build is not clean"; exit 1; fi
+          lake env leanchecker --fresh DavenportCubeTilingPeak
+          lake env lean VerifyAxioms.lean | tee /tmp/axioms.txt
+          python3 -I -B - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          headline = os.environ["HEADLINE"].split()
+          audited = re.findall(r"^#print axioms (\S+)$", Path("VerifyAxioms.lean").read_text(encoding="utf-8"), re.M)
+          src = Path("DavenportCubeTilingPeak.lean").read_text(encoding="utf-8")
+          declared = set(re.findall(r"^theorem (\S+)", src, re.M))
+          if sorted(audited) != sorted(headline) or not set(headline) <= declared:
+              raise SystemExit(f"VerifyAxioms.lean must audit exactly the headline theorems; got {audited}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = {}
+          for line in Path("/tmp/axioms.txt").read_text(encoding="utf-8").splitlines():
+              m = re.fullmatch(r"'(\S+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+              if not m:
+                  raise SystemExit(f"Unexpected Lean output line: {line!r}")
+              axs = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              if not axs <= allowed:
+                  raise SystemExit(f"{m.group(1)} depends on forbidden axioms {sorted(axs - allowed)}")
+              seen[m.group(1)] = axs
+          if sorted(seen) != sorted(audited):
+              raise SystemExit("axiom output does not cover exactly the audited theorems")
+          print("DAVENPORT_CUBE_TILING_PEAK_AXIOM_AUDIT_PASS=1")
+          PY
