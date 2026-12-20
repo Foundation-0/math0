@@ -1,0 +1,9 @@
+name = "wittWall"
+version = "1.0.0"
+defaultTargets = ["WittWall"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "WittWall"
