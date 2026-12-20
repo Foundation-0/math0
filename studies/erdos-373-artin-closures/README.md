@@ -129,6 +129,14 @@ merged in. It should have been found before.
 That is Pillai's conjecture with coefficients and with an explicit bound,
 from upstream abc. The credit for it belongs to that study.
 
+A better constant exists in pull request #268 (open):
+`pillai_tijdeman_log_cutoff` there gives
+`log(A x^p) ≤ 36 · 2^(2^110) + 42 log(A B K)` for `B y^q + K = A x^p`, with
+`2^110` in place of `2^149`. `PillaiEffective.lean` uses the merged theorem
+and so has `2^149`. When #268 is merged, the same few lines applied to its
+theorem give the Formal Conjectures form with the smaller constant; I have
+not done that, because it would make this file depend on an unmerged branch.
+
 What this study has, in two files:
 
 - `lean/PillaiEffective.lean` (added after the discovery) imports the sibling
