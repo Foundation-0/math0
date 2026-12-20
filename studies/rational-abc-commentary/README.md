@@ -18,7 +18,7 @@ as presented in the reading edition
   theorem candidate; and [`snf_probe.py`](snf_probe.py), the numerical
   probe that proposal quotes. The last three are proposals, not readings.
   [`counts.sh`](counts.sh) re-derives the math0-side counts quoted in
-  `CONVERGENCES.md`.
+  `CONVERGENCES.md`, at the commit they are quoted for.
 
 ## Summary
 
