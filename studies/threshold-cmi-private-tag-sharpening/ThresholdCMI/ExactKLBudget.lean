@@ -101,6 +101,15 @@ theorem two_lt_fr2_hi_pow4 : mkRat 2 1 < mkRat 1296 625 := by
   rw [Rat.lt_iff]
   decide  -- 2 < (6/5)⁴ = 1296/625
 
+/-! ## Fine-grained √2 algebraic brackets (exact, no transcendental hypotheses) -/
+
+theorem sqrt2_fine_lower : (mkRat 1414213 1000000) ^ 2 < mkRat 2 1 := by
+  rw [Rat.lt_iff]
+  decide
+theorem sqrt2_fine_upper : mkRat 2 1 < (mkRat 1414214 1000000) ^ 2 := by
+  rw [Rat.lt_iff]
+  decide
+
 /-! ## Positivity of key bounds -/
 
 theorem ln2_lo_pos : mkRat 0 1 < mkRat 2 3 := by

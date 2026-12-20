@@ -1,3 +1,4 @@
 import ThresholdCMI.ExactKLBudget
 import ThresholdCMI.PrivateTagSharpening
-import ThresholdCMI.TightnessBarrier
+import ThresholdCMI.ExpressionFloor
+import ThresholdCMI.StructuralTheorems

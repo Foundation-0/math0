@@ -10,8 +10,7 @@ Verifies:
   2. Algebraic certifications ((7/5)^2 < 2, (7/6)^4 < 2, etc.)
   3. All constant budget values (Lean 300, written <21, sharpened C*)
   4. All inequality theorems stated in the Lean modules
-  5. Tightness barrier (method floor, gap ratio)
-  6. Cross-checks against the Lean-generated fractions
+  5. Cross-checks against the Lean-generated fractions
 
 Run under 3× R4 modes:
   python3 -I -B verify_threshold_cmi.py
@@ -232,8 +231,6 @@ A_OPT = 128
 CI_FULLY_OPT_HI = budget_CI(LN2_HI, CS_TIGHT_HI, TRANSPORT_OPT_HI, OMH_LO, L_OPT, NODE_OPT, A_OPT)
 PROPER_FULLY_OPT_HI = budget_proper(CI_FULLY_OPT_HI, LN1PS2_HI)
 
-METHOD_FLOOR_LO = 2*LN2_LO + 2*LN1PS2_LO  # = 3
-
 # ============================================================
 # Checks: budget values
 # ============================================================
@@ -269,10 +266,6 @@ def _():
 @check("TRANSPORT_OPT_HI = 32/17")
 def _():
     require(TRANSPORT_OPT_HI == F(32, 17), f"{TRANSPORT_OPT_HI} != 32/17")
-
-@check("METHOD_FLOOR_LO = 3")
-def _():
-    require(METHOD_FLOOR_LO == 3, f"{METHOD_FLOOR_LO} != 3")
 
 # ============================================================
 # Checks: inequality theorems (matching the Lean module)
@@ -317,22 +310,17 @@ def _():
 @check("improvement_vs_written > 3")
 def _():
     ratio = PROPER_WRITTEN_EXACT_HI / PROPER_FULLY_OPT_HI
-    require(ratio > 3, f"ratio={ratio} (!= {float(ratio):.4f}) !> 3")
+    require(ratio > 3, f"ratio={ratio} !> 3")
 
 @check("improvement_vs_lean300 > 74")
 def _():
     ratio = F(300) / PROPER_FULLY_OPT_HI
-    require(ratio > 74, f"ratio={ratio} (!= {float(ratio):.4f}) !> 74")
+    require(ratio > 74, f"ratio={ratio} !> 74")
 
 @check("cs_ratio > 3")
 def _():
     ratio = CS_USED_HI / CS_TIGHT_HI
     require(ratio > 3, f"ratio={ratio} !> 3")
-
-@check("gap_ratio < 2")
-def _():
-    ratio = PROPER_FULLY_OPT_HI / METHOD_FLOOR_LO
-    require(ratio < 2, f"ratio={ratio} (!= {float(ratio):.4f}) !< 2")
 
 @check("ci_tightcs_hi < ci_written_exact_hi (tight CS improves)")
 def _():
@@ -341,10 +329,6 @@ def _():
 @check("ci_fully_opt_hi < ci_tightcs_hi (full opt improves)")
 def _():
     require(CI_FULLY_OPT_HI < CI_TIGHTCS_HI, f"{CI_FULLY_OPT_HI} !< {CI_TIGHTCS_HI}")
-
-@check("proper_fully_opt_hi > method_floor_lo (above floor)")
-def _():
-    require(PROPER_FULLY_OPT_HI > METHOD_FLOOR_LO, f"{PROPER_FULLY_OPT_HI} !> {METHOD_FLOOR_LO}")
 
 # ============================================================
 # Checks: transport bounds are valid (D_0 < 1)
@@ -398,7 +382,6 @@ def main():
             "proper_written_exact_hi": str(PROPER_WRITTEN_EXACT_HI),
             "ci_fully_opt_hi": str(CI_FULLY_OPT_HI),
             "proper_fully_opt_hi": str(PROPER_FULLY_OPT_HI),
-            "method_floor_lo": str(METHOD_FLOOR_LO),
         },
     }, indent=2)
 
