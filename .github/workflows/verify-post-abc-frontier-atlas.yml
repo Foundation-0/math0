@@ -43,13 +43,17 @@ jobs:
           cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/optimized"
           cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/warnings"
           python3 -I -B -c "import json; d = json.load(open('portals.json')); print(len(d['portals']), 'portals')"
-          if grep -nE "sorry|native_decide|^axiom " lean/MahlerWaring.lean lean/MahlerWaringBridge.lean; then exit 1; fi
+          if grep -nE "sorry|native_decide|^axiom " lean/*.lean; then exit 1; fi
           sha256sum -c SHA256SUMS
           test -z "$(find . -name '*.pyc')"
 
   # Builds the Mathlib-only Lean module, replays it with leanchecker, and checks the axiom
   # list. The bridge module, which needs upstream abc-lean (a long build of Theorems.Abc),
   # is not built here; lean/BUILD_RECEIPT.txt records a local build of it.
+  # MahlerWaringSub75 also needs the sibling study of pull request #268, which is not on
+  # this branch. Once that study is on the default branch, add `lake build MahlerWaringSub75`
+  # and `lake env leanchecker MahlerWaringSub75` to a job here, so that the 2^(2^86+6)
+  # threshold is replayed in CI and not only recorded in lean/BUILD_RECEIPT.txt.
   lean-mathlib-only:
     runs-on: ubuntu-latest
     timeout-minutes: 90
