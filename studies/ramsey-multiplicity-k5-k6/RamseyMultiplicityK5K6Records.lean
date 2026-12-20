@@ -124,6 +124,9 @@ theorem bound6_tight_exact : exactVal R6 B6 34 88766 313467
   unfold exactVal
   decide +kernel
 
+/-- Sign change of the derivative of `P5` on a rational interval, so `P5` has a
+stationary point there.  Uniqueness of the stationary point and irrationality of
+its location are NOT proved here. -/
 theorem stationary5 :
     71423 * 456634 < 157879 * 206577 ∧
     derivPos 5 71423 206577 < derivNeg 5 71423 206577 ∧
@@ -131,6 +134,7 @@ theorem stationary5 :
   unfold derivPos derivNeg
   decide +kernel
 
+/-- Same as `stationary5`, for `P6`. -/
 theorem stationary6 :
     88766 * 69028 < 19547 * 313467 ∧
     derivPos 6 88766 313467 < derivNeg 6 88766 313467 ∧
@@ -138,6 +142,9 @@ theorem stationary6 :
   unfold derivPos derivNeg
   decide +kernel
 
+/-- Numeric sanity check on literal numerals only.  It is not connected to `R5`, `B5`,
+`R6`, `B6`; the rank histogram behind the decomposition 2320 + 4515 + 1890 is
+recomputed (not kernel-checked) by `verify_ramsey_k5_k6.py`. -/
 theorem ranks :
     180 + 180 + 4*240 + 12*30 + 32*20 = 2320 ∧
     2520 + 315 + 4*420 = 4515 ∧

@@ -1,0 +1,6 @@
+name = "ramseyMultiplicityK5K6"
+defaultTargets = ["RamseyMultiplicityK5K6Records"]
+
+[[lean_lib]]
+name = "RamseyMultiplicityK5K6Records"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -183,11 +183,26 @@ signs(phase)
 balanced(((2,0),(0,2)))
 reject(balanced,((2,2),(0,0)))
 reject(balanced,((2,0),(2,0)))
-reject(balanced,((3,-1),(-1,3)))
 check(F(2**2+0**2,2)==2)
-check(F(sum((1+2*a*b)*(1+2*b*c)*(1+2*c*d)*(1-2*d*a)
-            for a in (-1,1) for b in (-1,1)
-            for c in (-1,1) for d in (-1,1)),16)==-15)
+def cycle4(M1,M2,M3,M4):
+    """t(C4; M1..M4) = tr(M1 M2 M3 M4) / n^4 for n x n matrices, computed directly."""
+    n=len(M1)
+    def mul(A,B):
+        return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(n)) for j in range(n))
+                     for i in range(n))
+    P=mul(mul(M1,M2),mul(M3,M4))
+    return F(sum(P[i][i] for i in range(n)),n**4)
+
+M=((3,-1),(-1,3))
+Mflip=((-1,3),(3,-1))
+# Both matrices have unit row and column averages (rows sum to 2) but negative entries.
+check(all(sum(row)==2 for A in (M,Mflip,tuple(zip(*M)),tuple(zip(*Mflip))) for row in A))
+# Four copies of M: t(C4;M) = 17.  Three copies of M and one of the flipped matrix:
+# t = -15, which is what non-negativity of the kernel rules out.
+check(cycle4(M,M,M,M)==17)
+check(cycle4(M,M,M,Mflip)==-15)
+reject(balanced,M)
+reject(balanced,Mflip)
 reject(signs,lambda x,i:0)
 reject(signs,lambda x,i:phase(x,i)^(x==0 and i==0))
 for n,old,prior,r,z,g,rt,gt,br in cases:
@@ -203,4 +218,4 @@ for n,old,prior,r,z,g,rt,gt,br in cases:
     reject(verify,n,bad,old,prior,r,z,g)
     reject(verify,n,H,old,prior,r,z,g,r,gt,br)
     reject(verify,n,H,old,prior,r,z,g,rt,gt,(br[1],br[0]))
-print("PASS 19 controls rejected")
+print("PASS 20 controls rejected")
