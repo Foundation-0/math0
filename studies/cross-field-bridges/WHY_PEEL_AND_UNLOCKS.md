@@ -134,4 +134,6 @@ Proved here by hand: the cliff for all $R\ge2$, the left neighbour in rank two, 
 
 [probe_peel_cliff.py](probes/probe_peel_cliff.py) checks the arithmetic of the proofs, the rank-one case where every count is an equality, and the finite claims. The independent check is recorded in [AUDIT_LOG.md](AUDIT_LOG.md).
 
-No novelty is claimed. Non-existence results near perfect codes are a natural topic for the field that owns this object, and its papers were not read in full.
+The theorems now stand as their own study, `studies/davenport-cube-tiling-peak` (pull request 274), with a Lean file that the kernel checks. The Lean proof of the cliff replaces step 1 above by a different lemma, so step 1 as written here is checked by hand only.
+
+No novelty is claimed. The two papers on perfect codes in the largest-coordinate metric have since been read. The tiling family for odd $m$ is Corollary 4.9 of arXiv:1512.05908. Neither paper has a bound for packings that are not tilings, so the cliff is not in them. The wider literature on cube packings in tori was not searched.

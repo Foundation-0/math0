@@ -136,12 +136,20 @@ Its limits: beyond the searched cases the cliff rests on reading the proof, the 
 - The first draft of this study listed the R2 link as an observation of its own. The prior-art search found it published in November 2026, and the entry was rewritten.
 - The helper pass over merged work spawned further helpers that were not requested. Its output was used after spot checks only, and only for the short section on merged work.
 
+## After the third pass: the theorems as a study
+
+- The peak, the cliff and the left neighbour were moved into `studies/davenport-cube-tiling-peak` (pull request 274), in the form merged studies use: Lean with `Init` only, an exact verifier, a workflow and checksums.
+- Lean 4.36.0 accepts the peak for all $R\ge1$, the cliff for all $R\ge2$ and the left neighbour in rank two. `leanchecker --fresh` passes, and each theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+- The Lean proof of the cliff does not formalise step 1 of the hand proof. It proves a different lemma in its place. Step 1 as written stays checked by hand and by the third checker only. No error was found in the hand proof.
+- arXiv:1512.05908 and arXiv:1506.02517 were read: full text searched, the sections on cyclic codes and the closing remarks read. **Corollary 4.9 of the first is the tiling family for odd $m$**, with generator $(1,t,\dots,t^{n-1})$ modulo $t^n$. This corrects the second pass, which treated the tiling family as possibly unrecorded.
+- Both papers treat cubes of odd side and tilings only. Neither has a bound for packings that are not tilings, and neither mentions zero-sum problems. So the cliff is not in them.
+
 ## Not done
 
 - No CI workflow was added. `verify.sh` is the replay.
 - No bridge in the "stated" list was executed.
 - The peeling pass was not run on the ten stated bridges.
-- No proof in this study is machine-checked.
-- No outside paper on perfect codes in the maximum metric was read in full, so the cliff may be known.
+- No proof is machine-checked inside this folder. The Lean file is in `studies/davenport-cube-tiling-peak`.
+- The literature on cube packings in tori beyond the two papers named below was not searched, so the cliff may be known.
 - No contact was made with the authors of the source pull requests. The lead in R1 and the citations in R3 and R4 are recorded here for them.
-- No outside paper was read in full.
+- Apart from those two papers, no outside paper was read in full.

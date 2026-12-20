@@ -8,6 +8,8 @@ A second pass, in [PEELING.md](PEELING.md), asks what kind of thing each tested 
 
 A third pass, in [WHY_PEEL_AND_UNLOCKS.md](WHY_PEEL_AND_UNLOCKS.md), asks why of each finding until the answer is a textbook fact. It proves that the value drops right after the tiling point in every rank from two up, which completes the peak. The questions it leaves are in [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md), each with a kill test.
 
+The theorems of that pass are packaged as a study of their own, `studies/davenport-cube-tiling-peak` (pull request 274), with a Lean file, an exact verifier and a workflow. This folder keeps the record of how they were found.
+
 Snapshot: main at `b56aa33`, open pull requests as of 19 December 2026.
 
 ## The bridges at a glance

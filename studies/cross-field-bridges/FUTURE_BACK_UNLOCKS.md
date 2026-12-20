@@ -11,7 +11,7 @@ Each row names what the peeling passes make testable and the result that would k
 | How far does the value fall after the tiling point? | Rank two gives 3, 8, 14, 23, 32 against $m^2=4,9,16,25,36$. The proof gives only "below $m^2$". Its count can be rerun with $t$ replaced by a smaller target. | A formula for $\mu(m^3+1,2)$ that fails at $m=7$, where $n=344$. |
 | Does the left neighbour attain the volume bound in any rank above two? | In rank three it does not: 5 against 7, and 22 against 26. Digit rotation explains rank two and fails for strings of 0 and $m-1$ in longer words. | A pair $(R,m)$ with $R\ge3$ and $\mu(m^{R+1}-1,R)$ equal to the bound. |
 | Can the family, the left neighbour and the cliff be checked in Lean with `Init` alone? | #251 has digit injectivity and the packing bound in that style. The three proofs here are digit arguments and one count. | A step of the cliff proof that does not formalise as written. That would mean the hand proof has a gap. |
-| Is the cliff already known as a non-existence result near perfect codes? | The owner field is identified: Qureshi and Costa on cube tilings of tori, Campello and coauthors on perfect codes in the maximum metric. | The statement in either paper, read in full. The entry then becomes a citation. |
+| Is the cliff already known as a non-existence result near perfect codes? (Partly answered: the two named papers were read and do not hold it. See the audit log.) | The owner field is identified: Qureshi and Costa on cube tilings of tori, Campello and coauthors on perfect codes in the maximum metric. | The statement in either paper, read in full. The entry then becomes a citation. |
 
 ## On the other bridges
 

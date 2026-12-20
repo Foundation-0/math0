@@ -106,7 +106,7 @@ The first pass set a kill test for R1: the bridge adds nothing if the exact valu
 
 A second checker, working without sight of the probe, verified every value, the reduction, the family and the eight drops by its own method. Its search without the reduction reaches $n=14$ in rank two. Beyond that the values rest on the reduction and its proof. The hand proofs are not machine-checked. Details are in [AUDIT_LOG.md](AUDIT_LOG.md).
 
-Novelty is not claimed. Cube tilings of tori and perfect codes in the maximum metric are a known subject. Two searches found no source that states the tiling family as a Davenport constant or records the drop after it, and no outside paper was read in full. Both stay at "treat as known".
+Novelty is not claimed. Cube tilings of tori and perfect codes in the maximum metric are a known subject. Two searches found no source that states the tiling family as a Davenport constant or records the drop after it, and no outside paper was read in full at the time. Both stay at "treat as known". A later reading found the tiling family for odd $m$ as Corollary 4.9 of arXiv:1512.05908, and the audit log records it.
 
 ## Finding 3: the next question for each bridge
 
