@@ -14,7 +14,7 @@ Equivalently, $R_2^{\neq}(2m)=m^2+\lceil 5m/2\rceil+2$ for $m\ge6$. The first fa
 
 The cutoffs are sharp since the family expressions give 11 at $k=4$ and 40 at $k=10$.
 
-Together with [Foundation-0/math0#213](https://github.com/Foundation-0/math0/pull/213) ($k=4t-1$), [Foundation-0/math0#222](https://github.com/Foundation-0/math0/pull/222) ($k=4t+1$, including the finite odd thresholds checked by its independent oracle), and the supplementary theorem $R_2^{\neq}(1)=11$, this completes Towell's fourth distinct-variable Rado conjecture for every positive integer $k$. In particular, the two companion families yield $(k^2+4k+7)/4$ for odd $k\ge9$, with $R_2^{\neq}(3)=11$, $R_2^{\neq}(5)=14$ and $R_2^{\neq}(7)=22$ covered by the finite checks.
+Together with [Foundation-0/math0#213](https://github.com/Foundation-0/math0/pull/213) ($k=4t-1$), [Foundation-0/math0#222](https://github.com/Foundation-0/math0/pull/222) ($k=4t+1$, including the finite odd thresholds checked by its independent oracle), and the supplementary theorem $R_2^{\neq}(1)=11$, the three results cover every positive integer $k$ once the two odd-case PRs land. In particular, the two companion families yield $(k^2+4k+7)/4$ for odd $k\ge9$, with $R_2^{\neq}(3)=11$, $R_2^{\neq}(5)=14$ and $R_2^{\neq}(7)=22$ covered by the finite Python oracle in #222, not by Lean.
 
 ## Proof
 
