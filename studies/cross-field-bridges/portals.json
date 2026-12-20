@@ -1,0 +1,356 @@
+{
+ "schema": "aletheia.frontier_portal.v1",
+ "generated_by": "studies/cross-field-bridges",
+ "updated_date": "2026-12-19",
+ "domain": "cross-field",
+ "sources": [
+  "Foundation-0/math0 main at b56aa33",
+  "Foundation-0/math0 open pull requests as of 2026-12-19",
+  "README.md Sources section of this study"
+ ],
+ "portals": [
+  {
+   "id": "XFB-R1",
+   "title": "Weighted Davenport constants as worst-case shortest vectors of modular lattices",
+   "status": "verified",
+   "priority": "high",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#251:interval_weighted_davenport_peak/README.md",
+    "math0#242",
+    "studies/cross-field-bridges/probes/probe_lattice_sis.py"
+   ],
+   "prototype_friction": [
+    "Moduli in the source are tiny next to cryptographic ones.",
+    "The restatement is elementary; one web search found no source that states it, which is not evidence of novelty."
+   ],
+   "steelmanned_hypothesis": "D_q(C_n^R) <= k if and only if every R x k matrix over Z/n has a nonzero kernel vector of sup norm below q; the exact worst case mu(n,2,3) sits below Minkowski's bound floor(n^(2/3)) at ten of the moduli 2..20.",
+   "exact_operator_or_object": "mu(n,R,k) = max over A in (Z/n)^(R x k) of the sup-norm shortest nonzero vector of {a in Z^k : A a = 0 mod n}",
+   "oracle_class": "exact",
+   "falsification_criterion": "An exhaustive search at some (n,R,k,q) in the source range gives mu(n,R,k) >= q where the source theorem says D_q(C_n^R) <= k, or the reverse."
+  },
+  {
+   "id": "XFB-R1a",
+   "title": "Isolated rank-two peak D_4(C_8^2) = 4 between D_4(C_7^2) = D_4(C_9^2) = 3",
+   "status": "probing",
+   "priority": "medium",
+   "trigger_type": "anomaly",
+   "raw_anchors": [
+    "studies/cross-field-bridges/probes/probe_lattice_sis.py",
+    "math0#251"
+   ],
+   "prototype_friction": [
+    "q = 4 is outside the family q = (m-1) m^(R-1) of the source study.",
+    "Exact for n = 7, 8, 9 only; no general family and no proof."
+   ],
+   "steelmanned_hypothesis": "There is an infinite family of (n,q), outside q = (m-1) m^(R-1), where D_q(C_n^2) is not monotone in n.",
+   "exact_operator_or_object": "witness (1,0),(0,1),(2,4) in (Z/8)^2 with sup-norm shortest kernel vector 4",
+   "oracle_class": "exact",
+   "falsification_criterion": "The second checker finds a nonzero kernel vector of sup norm below 4 for every triple over Z/8, or a triple over Z/7 or Z/9 with none."
+  },
+  {
+   "id": "XFB-R2",
+   "title": "Three-support Davenport constant of a rectangle as the largest circuit of a two-row integer program",
+   "status": "verified",
+   "priority": "high",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#208:studies/rectangular-davenport-spectrum/README.md",
+    "arXiv:2611.14140",
+    "arXiv:2611.14052",
+    "studies/cross-field-bridges/probes/probe_ip_circuits.py"
+   ],
+   "prototype_friction": [
+    "The link between Davenport constants and Graver basis norms is published (arXiv:2611.14140); only the exact value is from math0.",
+    "Circuits on three columns need not be the largest Graver elements."
+   ],
+   "steelmanned_hypothesis": "The maximum 1-norm of a circuit over all two-row integer matrices with columns in [-m,m] x [-n,n] is 4mn - delta(m,n).",
+   "exact_operator_or_object": "c(u,v,w) = (|det(v,w)| + |det(u,w)| + |det(u,v)|) / gcd, maximised over column triples of the box",
+   "oracle_class": "exact",
+   "falsification_criterion": "A triple of columns in the box with circuit 1-norm above 4mn - delta(m,n), or no triple reaching it, for some 2 <= m <= n."
+  },
+  {
+   "id": "XFB-R3",
+   "title": "Exact 2-adic orbit law as a full-period nonlinear congruential generator",
+   "status": "verified",
+   "priority": "medium",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#216:studies/nested-nonlinear-2adic-determinants",
+    "math0#231",
+    "arXiv:0710.1418",
+    "studies/cross-field-bridges/probes/probe_padic_generators.py"
+   ],
+   "prototype_friction": [
+    "The period statement follows from known 2-adic ergodic theory (single cycle modulo 8 implies single cycle modulo every power of two); recalled from memory as Larin's criterion and not re-read.",
+    "The source studies do not cite that literature."
+   ],
+   "steelmanned_hypothesis": "x -> x + 4(1 + x + x^2 + 2P(x)) mod 2^k has least period exactly 2^(k-2) from every seed and visits each residue of the seed's class mod 4 once per period; with step 2 the full period fails.",
+   "exact_operator_or_object": "induced map y -> y + B(x0+4y) + 2P(x0+4y), congruent mod 8 to y -> 5y + c with c odd",
+   "oracle_class": "exact",
+   "falsification_criterion": "A polynomial P, seed and k >= 3 where direct cycle detection gives a least period other than 2^(k-2)."
+  },
+  {
+   "id": "XFB-R4",
+   "title": "Maximum frustration of clique books as the highest ground-state energy of a +-J Ising cluster",
+   "status": "verified",
+   "priority": "medium",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#219",
+    "math0#244",
+    "math0#256",
+    "arXiv:2606.11108",
+    "studies/cross-field-bridges/probes/probe_ising_frustration.py"
+   ],
+   "prototype_friction": [
+    "The energy identity is textbook.",
+    "Instances have small treewidth, so they do not stress exact solvers.",
+    "The slice with no paired pages overlaps arXiv:2606.11108; only math0#219 cites it."
+   ],
+   "steelmanned_hypothesis": "max over +-1 couplings J on G of the Ising ground-state energy equals -|E| + 2 F(G), with F as given by the source formulas including their exceptional sizes.",
+   "exact_operator_or_object": "E0(J) = min_s ( - sum_e J_e s_u s_v ) = -|E| + 2 l(J)",
+   "oracle_class": "exact",
+   "falsification_criterion": "A full enumeration of couplings and spin states on a graph of the family whose maximum differs from the source formula."
+  },
+  {
+   "id": "XFB-R5",
+   "title": "Two-arc shear trace law as an exact stability test for periodic thin-lens cells",
+   "status": "verified",
+   "priority": "medium",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#258:studies/spectral-online-conservation/README.md",
+    "studies/cross-field-bridges/probes/probe_floquet_lens_cell.py"
+   ],
+   "prototype_friction": [
+    "One transverse plane and thin lenses only.",
+    "The special case with two free stretches is the textbook alternating-gradient condition."
+   ],
+   "steelmanned_hypothesis": "A cell H_{-s} A H_s B is stable for every lens strength between 0 and k exactly when the source's three-number test passes for both signs.",
+   "exact_operator_or_object": "T(s) = tr(AB) + L s - A12 B12 s^2, stability |T(s)| <= 2",
+   "oracle_class": "exact",
+   "falsification_criterion": "A rational unimodular pair A, B and a range k where the three-number test and exact evaluation of the quadratic on the interval disagree."
+  },
+  {
+   "id": "XFB-S1",
+   "title": "Schatten-4 spectrum of sign matrices and total squared correlation of binary spreading codes",
+   "status": "open",
+   "priority": "medium",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#229",
+    "math0#245",
+    "math0#231",
+    "Karystinos and Pados, IEEE Trans. Commun. 51 (2003)"
+   ],
+   "prototype_friction": [
+    "The minimum is likely the Karystinos and Pados bound; their formula for lengths 2 mod 4 was not reached."
+   ],
+   "steelmanned_hypothesis": "The set of total squared correlation values of K binary signatures of length L is the source's Schatten-4 spectrum, and its minimum equals the Karystinos and Pados bound.",
+   "exact_operator_or_object": "TSC(S) = sum_{i,j} <s_i,s_j>^2 = tr((S^T S)^2)",
+   "oracle_class": "anchor",
+   "falsification_criterion": "A length and count where the source minimum differs from the published bound and neither side has an error."
+  },
+  {
+   "id": "XFB-S2",
+   "title": "Signed Schur networks and Laurent-jet Hankel realization against circuit synthesis from response data",
+   "status": "open",
+   "priority": "medium",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#217",
+    "math0#248",
+    "packages/graph-rayleigh-lean",
+    "packages/series-parallel-resistance-lean"
+   ],
+   "prototype_friction": [
+    "The source allows negative elements; passivity of the realizations is not checked."
+   ],
+   "steelmanned_hypothesis": "A source realization with all elements nonnegative is a two-phase network with the prescribed conductance at each contrast.",
+   "exact_operator_or_object": "V(k,m) = k + (k-1)(m-2) vertices for k contrasts; Hankel matrix of a truncated Laurent series",
+   "oracle_class": "anchor",
+   "falsification_criterion": "Every source realization in the tested range needs a negative element."
+  },
+  {
+   "id": "XFB-S3",
+   "title": "Causal-interval reconstruction and codes that protect a function value",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#204"
+   ],
+   "prototype_friction": [
+    "Not searched."
+   ],
+   "steelmanned_hypothesis": "The source bound k_min = max(0, 2e + z + 1 - A) is the optimal redundancy of a function-correcting code for the interval function.",
+   "exact_operator_or_object": "k_min = max(0, 2e + z + 1 - A), valid iff B > 2e + z",
+   "oracle_class": "anchor",
+   "falsification_criterion": "The function-distance bound of that field gives a different optimum for the same function."
+  },
+  {
+   "id": "XFB-S4",
+   "title": "Wells of planar Riesz energy and trap sites for a probe particle",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#225",
+    "studies/reduced-quotient-inertia-equivalence"
+   ],
+   "prototype_friction": [
+    "Not searched."
+   ],
+   "steelmanned_hypothesis": "The lower bound 2N - O(sqrt N) on wells matches the count of interstitial sites of a finite triangular patch.",
+   "exact_operator_or_object": "local minima of x -> sum_i |x - x_i|^(-s)",
+   "oracle_class": "anchor",
+   "falsification_criterion": "A triangular patch with fewer wells than interstitial sites by more than O(sqrt N)."
+  },
+  {
+   "id": "XFB-S5",
+   "title": "Synchronizing interval-rotation automata and orienting parts without sensors",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#233"
+   ],
+   "prototype_friction": [
+    "Not searched."
+   ],
+   "steelmanned_hypothesis": "The reset threshold 1 + floor((n-2)/k)(1 + ceil((n-k)/d)) is the length of a shortest orienting plan for a part whose push map is an interval collapse and whose conveyor step is a rotation.",
+   "exact_operator_or_object": "rt(n,k,d) = 1 + floor((n-2)/k) (1 + ceil((n-k)/d))",
+   "oracle_class": "anchor",
+   "falsification_criterion": "No polygonal part has a push map of interval-collapse type."
+  },
+  {
+   "id": "XFB-S6",
+   "title": "Krein obstruction hierarchy and tests for tree-like distance data",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#209",
+    "math0#201",
+    "math0#203"
+   ],
+   "prototype_friction": [
+    "Not searched.",
+    "Shared word risk: 'Lorentzian' in the source studies is a signature count, not spacetime."
+   ],
+   "steelmanned_hypothesis": "The four-point condition for tree metrics sits at a definite level of the source hierarchy.",
+   "exact_operator_or_object": "signature of the Gram matrix of a finite metric; star metric gives 2I - J with signature (n-1,1)",
+   "oracle_class": "anchor",
+   "falsification_criterion": "Tree metrics occupy more than one level, so the hierarchy does not test tree-likeness."
+  },
+  {
+   "id": "XFB-S7",
+   "title": "Degree-2 variance and influence bound against one-query quantum algorithms",
+   "status": "open",
+   "priority": "medium",
+   "trigger_type": "sharpness_wall",
+   "raw_anchors": [
+    "math0#209:studies/q2-sub-87-and-krein-hierarchy/README.md",
+    "arXiv:2611.09773",
+    "arXiv:2611.11626"
+   ],
+   "prototype_friction": [
+    "The general conjecture has a claimed proof on the uniform cube (arXiv:2611.09773), not checked here.",
+    "Influence normalisations of the two sources were not matched."
+   ],
+   "steelmanned_hypothesis": "For one-query quantum algorithms over any finite alphabet and product distribution, the source bound gives a classical simulation with fewer queries than the bound of arXiv:2611.09773 at d = 2.",
+   "exact_operator_or_object": "Var(f)^2 <= 86.92 B^2 max_i Inf_i(f) for Efron-Stein degree <= 2",
+   "oracle_class": "anchor",
+   "falsification_criterion": "After matching normalisations the general bound is at least as strong at degree 2."
+  },
+  {
+   "id": "XFB-S8",
+   "title": "Zero index of power sums and termination of linear loops",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#201:studies/post-abc-internal-engine",
+    "math0#211:studies/post-abc-frontier-atlas",
+    "lsernau/abc-lean"
+   ],
+   "prototype_friction": [
+    "Conditional on upstream code not audited here.",
+    "Bounds far too large for practical use.",
+    "Already covered in part by math0#211."
+   ],
+   "steelmanned_hypothesis": "The source bound, applied to each minimal vanishing subsum, bounds the zero set of a simple non-degenerate linear recurrence.",
+   "exact_operator_or_object": "power_sum_index",
+   "oracle_class": "anchor",
+   "falsification_criterion": "A simple non-degenerate recurrence with a zero beyond the composed bound."
+  },
+  {
+   "id": "XFB-S9",
+   "title": "Periodic unsatisfiability certificate families and cutoff proofs in verification",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#213",
+    "math0#222",
+    "math0#230",
+    "math0#255"
+   ],
+   "prototype_friction": [
+    "Transfer of method, not of a theorem."
+   ],
+   "steelmanned_hypothesis": "One source certificate family can be recast as a cutoff proof that a model checker accepts.",
+   "exact_operator_or_object": "finite seed certificates plus a period-p extension step",
+   "oracle_class": "anchor",
+   "falsification_criterion": "The extension step has no counterpart for transition systems."
+  },
+  {
+   "id": "XFB-S10",
+   "title": "Pick-matrix inertia and counting unstable poles from samples",
+   "status": "open",
+   "priority": "low",
+   "trigger_type": "peer_seam",
+   "raw_anchors": [
+    "math0#203"
+   ],
+   "prototype_friction": [
+    "The identity is classical (Krein and Langer)."
+   ],
+   "steelmanned_hypothesis": "The source's exact rational certifier counts unstable poles of a rational transfer function from finitely many samples.",
+   "exact_operator_or_object": "number of negative eigenvalues of the Pick matrix = winding number",
+   "oracle_class": "anchor",
+   "falsification_criterion": "The certifier needs more samples than the classical count."
+  }
+ ],
+ "rejected": [
+  {
+   "link": "Jordan-Wigner sign split (math0#206) and fermion systems",
+   "reason": "no operator map to fermions is written down"
+  },
+  {
+   "link": "Lorentzian signature in the Hilbert book studies and spacetime",
+   "reason": "a signature count only; no metric, causal order or dynamics"
+  },
+  {
+   "link": "Cayley scattering cells (math0#197) and the Riemann hypothesis",
+   "reason": "the study lists the steps that would carry it as open"
+  },
+  {
+   "link": "Bessel polynomial valuations (math0#234, math0#236) and Bessel filters",
+   "reason": "root location against 2-adic valuation"
+  },
+  {
+   "link": "curvature rigidity and general relativity",
+   "reason": "the curvature is a quadratic defect on a finite set"
+  },
+  {
+   "link": "Belyi-map ambiguity and isospectral drums",
+   "reason": "no common group data exhibited"
+  },
+  {
+   "link": "Strassen spectrum package and quantum decoherence",
+   "reason": "the package README disclaims any quantum statement"
+  }
+ ]
+}

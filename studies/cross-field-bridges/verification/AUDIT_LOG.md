@@ -1,0 +1,38 @@
+# Audit log: independent verification of five claims
+
+Scripts: `checks/check_001_lattice.py` ... `check_005_lens_cell.py`. Python 3.14 standard library only, exact integer/Fraction arithmetic, no bare asserts.
+Three-mode result (all five scripts): `python3 -I -B`, `-I -O -B`, `-I -B -W error` all exit 0 with byte-identical stdout (compared with cmp). Each script ends with `PASS ...`.
+No file under probes/ or elsewhere in the study was read.
+
+## Claim 1 (lattices)
+Method: two independent exact methods. (X) Column search: for each n and target t, decide if columns c1,c2,c3 in (Z/n)^2 exist with no nonzero a in [-(t-1),t-1]^3 giving A a = 0; symmetry c1 ~ (d,0), d|n (GL2(Z/n) acts on rows and does not change the kernel), cross-checked against the symmetry-free search for n=2..6 (same results). (K) Kernel-code method (my own derivation, see below).
+Derivation for K: ker(A) mod n is a subgroup C of (Z/n)^k whose quotient embeds in (Z/n)^R, i.e. has rank <= R. Rank of the quotient mod p equals k - dim(image of C in (Z/p)^k). For k-R=1 this holds iff C contains an element nonzero mod every prime p|n. A cyclic <c> with such c suffices and shrinking C only raises lam. So mu = max over c of min_j cw(j c), cw(0)=n. It was validated against method X on all of (a), n=2..20.
+- (a) VERIFIED, exact. n=2..20 (19 of 19), both methods agree and give 1,1,2,2,2,3,4,3,4,4,4,4,5,5,5,5,6,6,6. mu(8)=4>mu(9)=3. Controls rejected: "mu(8)=3", "mu(9)=4".
+- (b) VERIFIED, exact, resting on the K-method reduction above. mu(7,3,4)=3, mu(8,3,4)=4, mu(9,3,4)=3, over all 7^4, 8^4, 9^4 generators c. The witness (1,0,0),(0,1,0),(0,0,1),(1,2,4) has lam=4 by direct enumeration. Caveat: R=3,k=4 was not independently enumerated column-wise (n^12 too large); the reduction was cross-validated only on R=2,k=3. A further sanity check: 300 random column sets (seed 20261219) never exceeded the K-method maximum. Controls rejected: wrong witness (1,2,3) has lam<4; the same columns over Z/9 have lam=3; "Z/9 admits lam>=4".
+- (c) VERIFIED, exact on 22 computed cases (19 for (2,3) plus n=7,8,9 for (3,4)). Minkowski bound (largest m with m^k <= n^R) never violated. Strict (mu<bound) at (n,R,k,mu,bound): (3,2,3,1,2), (6,2,3,2,3), (9,2,3,3,4), (12,2,3,4,5), (13,2,3,4,5), (15,2,3,5,6), (16,2,3,5,6), (17,2,3,5,6), (19,2,3,6,7), (20,2,3,6,7), (7,3,4,3,4), (9,3,4,3,5). Equality in the other 10. Controls (bound-1; wrong exponent) rejected.
+
+## Claim 2 (circuits)
+Method: all unordered triples of nonzero box vectors with all three determinants nonzero, c computed with Fractions; delta by search over i,j<=300 (min found <= 300 asserted, so the search is complete).
+- VERIFIED, exact, 14 of 14 cases (2<=m<=5, m<=n<=6), 1,397,232 triples. Max c = 4mn-delta in every case; 13 at (2,2), 34 at (3,3), 119 at (5,6). Controls rejected: delta+1, dropping the gcd(2m-i,2n-j)=1 condition, constant delta=3. Nothing beyond n=6 or m=5 was run.
+
+## Claim 3 (generators)
+- (a) VERIFIED within scope. Exact: all P of degree <=3 with coefficients mod 2^(k-3) (8P mod 2^k depends only on those), k=3..6, all 2^k seeds (270,600 cases). Exact for the family of 12 P (degree up to 13, negative, 10^20-size coefficients), k=3..10, all seeds (24,480). Sampled: k=11..16, 6 seeds each (seed 3003); random counterexample search of 4000 (P,k,x0) with deg<=12, coefficients up to 1e9, k=3..13 (seed 777): none found. Pure periodicity, least period 2^(k-2) and visited set = residues congruent to x0 mod 4 were all checked. Controls rejected: 4->2, 4->8, B replaced by x+x^2. Not covered by exhaustion: P of degree >3 beyond the family.
+- (b) VERIFIED, exact in scope: all P of degree <=3 with coefficients mod 4 plus the family, x0 in -8..23, y in -16..16 (283,008 checks): y' - 5y mod 8 is constant and odd. Hand proof: y' = y + B(x0+4y) + 2P(x0+4y) = 5y + B(x0) + 2P(x0) mod 8, and B(x0) is always odd. Control rejected: with 2 in place of 4 the map is not 5y+c.
+- (c) VERIFIED within scope. Exact: family, k=4..10 all seeds (24,384); all P deg<=2 coeffs mod 2^(k-2), k=4..6, all seeds (279,552). Sampled: family k=11..15, 5 seeds (seed 4004); 2000 random (P,k,x0) k=4..13 (seed 4005). Every eventual cycle length was < 2^(k-1). Controls rejected: x->x+1, and "B replaced by 1" (x->x+2, period 2^(k-1)).
+- (d) VERIFIED, exact in scope: full cycle structure (every seed) for p=3 k<=4, p=5,7 k<=3, p=11 k=2, over all unit (a0,c) mod p^(k-1); plus random large (a0,c) with all seeds for p=3,5,7,11 at k=3,4 (including 11^4 residues; seed 5005). All cycles have length exactly p^(k-1). Controls rejected: p|a0; prefactor p^2 instead of p.
+  Surprise (not a failure): p|c with a0 a unit does not break the period (tested p=5,k=3,c=5). The hypothesis "c not divisible by p" appears unnecessary, at least there.
+
+## Claim 4 (signed graphs)
+Method: l is switching invariant, so fix a spanning tree to +1 (each switching class of a connected graph has exactly one such representative), enumerate every sign on the remaining edges and every assignment (vertex 0 fixed, valid by global flip). The reduction was cross-checked against unreduced brute force (all 2^E signings, all 2^V assignments) on (r,a,b) = (3,1,0),(3,0,1),(3,2,0),(4,0,0),(4,1,0).
+- VERIFIED, exact. r=3: all seven requested (a,b); F = 1,3,4,4,6,6,5 for (0,0),(2,0),(0,1),(1,1),(3,1),(0,2),(5,0). r=4: all eight requested, F = 2,4,5,6,7,6,7,8 including the exceptions (0,0),(4,0),(0,2). r=5,b=0: F=4,6,8 for a=0,1,2. Plus 24 extra (r,a,b) cases with r in {3,4}, V<=9 and <=16 free signs: all match the formulas. 28 distinct cases total (the r=5 cases are checked against stated values only, no formula for r=5 was claimed).
+- Identity min_s(-sum sign s_u s_v) = -|E|+2l: verified on 300 random signed graphs (seed 4242, V 2..8, no fixed vertex; sampled over graphs, exact per graph).
+- Controls rejected: r=3 formula +1; r=3 ceil instead of floor; r=4 formula without the exceptional -1 (wrong at all three pairs); identity with +2.
+
+## Claim 5 (lens cell)
+- (a) VERIFIED, exact per case, sampled over inputs: 3000 random rational det-1 pairs x 7 values of s (seed 55555) with exact Fractions; T(s) is quadratic. Controls rejected: L sign flipped, +A12B12 s^2.
+- (b) VERIFIED. 3016 cases (3000 random d,s; exact boundary |sd|=2 and +-1e-9 around it). Control "|sd|<=1" rejected.
+- (c) VERIFIED, exact per case, sampled over cases. 46,838 (A,B,k) triples: 116 integer SL2 matrices with entries in [-3,3] (subsample with structured k: vertex, 2x vertex, roots of q=+-2, small values) plus 40,000 random rational (seed 55555, k of both signs, 0 not excluded). LHS decided independently by exact endpoint and vertex evaluation of the quadratic. Agreement in every case. Coverage: 6,488 stable, 40,350 unstable, 2,654 endpoint-equality hits (alpha or gamma = 0), 122 exact tangent cases (beta<0 and beta^2 = 4 alpha gamma), 4,736 cases with interior vertex. Mutant rules rejected: drop the discriminant clause (97 disagreements), keep only beta>=0 (144), flip the discriminant inequality (159). Note the rule is the Bernstein-form criterion for a quadratic on [0,1] after the substitution s = k u, so it also holds for negative k (tested).
+- (d) VERIFIED, exact: A = [[0,4],[-1/4,0]], B = [[9/2,4],[5/16,1/2]]; both have det 1, and T(s) = 1/4+16s(1-s) at 8 points (3 determine a quadratic). Controls rejected: J(-21/8) replaced by J(21/8); 16s(1+s).
+
+## Summary
+No claim was falsified. No FAIL. Residual limits: 1(b) relies on the K-method reduction (proved by hand, cross-validated on R=2,k=3 only); 3(a),(c) are exhaustive only for degree <=3 (resp. <=2) P and the 12-polynomial family, with higher degree sampled; Claim 2 and Claim 4 cover only the stated ranges.
