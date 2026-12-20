@@ -38,7 +38,26 @@ tractability*, arXiv:math/0005204; Waldschmidt, *Open Diophantine problems*,
 arXiv:math/0312440). For comparison, the problem is undecidable for 11 integer
 unknowns (Sun) and 9 natural-number unknowns (Matiyasevich, Jones).
 
-**Theorem B (relative to `siegel_effective`; polynomial size).** Let
+**Lemma P (not proved here; the one remaining obligation).** Let `C` be an
+absolutely irreducible plane curve over `ℚ` of genus 0 whose two points at
+infinity are conjugate over a real quadratic field. Then (i) if `C` has
+finitely many integer points, their bit-length is polynomial in `δ` and `H`;
+and (ii) if `C` has an integer point at all, there is a certificate of that
+fact of size polynomial in `δ` and `H`, checkable in polynomial time.
+
+Part (ii) cannot be "the point itself": already for `x² − dy² = 1` the least
+solution can have exponentially many digits. For conics it is the theorem of
+Lagarias, whose certificates are compact representations built from
+continued-fraction (Pell) steps, not written-out solutions. The lemma asks for
+the same for every genus-0 curve of this kind, which reduces to norm-form
+equations in an order of the real quadratic field together with congruence
+conditions on the unit exponent. A reviewer of this note asked that this be
+stated as an explicit hypothesis, and that is right: Theorem B below is proved
+outside this case and rests on part (i) inside it; Corollary C part 3 rests on
+part (ii).
+
+**Theorem B (relative to `siegel_effective` and, for one case, Lemma P (i);
+polynomial size).** Let
 `F ∈ ℤ[x, y]` have degree `δ` and coefficients of absolute value at most `e^H`.
 Suppose `F = 0` has finitely many integer points. Then every one of them has
 bit-length bounded by a fixed polynomial in `δ` and `H`. For the absolutely
@@ -55,10 +74,11 @@ by Gelfond's inequality).
    already for `αx² + βy = γ` (Manders and Adleman, 1978).
 3. The only instances not covered by 1 are those with a component of genus 0
    with one or two points at infinity. For conics these are in NP by Lagarias
-   (1979, succinct certificates for binary quadratic equations). Extending
-   Lagarias's certificates to all genus-0 curves with two conjugate real
-   quadratic points at infinity would put all of `CURVE-ℤ` and `CURVE-ℕ` in NP,
-   and make `CURVE-ℕ` NP-complete. I have not done this step.
+   (succinct certificates for binary quadratic equations; reference below).
+   **Conditional on Lemma P**, all of `CURVE-ℤ` and `CURVE-ℕ` are in NP and
+   `CURVE-ℕ` is NP-complete. Lemma P is the only thing missing, it is a
+   statement about Pell-type certificates and not about heights, and no
+   further height bound would help. I have not proved it.
 
 **Theorem D (relative to `mordell_effective`).** For plane curves over `ℚ` of
 geometric genus at least 2 the set of rational points is computable, and "is
@@ -137,8 +157,14 @@ quadratic points at infinity, where Runge's method applies and gives a bound
 polynomial in `δ` and `H` on the logarithmic scale (Walsh, *A quantitative
 version of Runge's theorem on Diophantine equations*, Acta Arith. 62 (1992));
 or `n = 2` with real quadratic points at infinity but no integer point of
-infinite order. The last case is the one I did not check line by line; it is
-the same gap as in Corollary C part 3.
+infinite order. The last case is Lemma P (i). The argument I expect to work,
+and did not check line by line: integer points correspond to solutions of a
+norm equation in an order, finitely many classes modulo units; the integrality
+conditions on the parametrisation are congruences, and the unit acts
+periodically modulo any integer, so each class gives either no integer points
+or infinitely many. Finitely many integer points would then mean none from
+this source, and only the singular and exceptional points remain, which the
+resultant argument bounds.
 
 Corollary C part 1: a certificate is a pair of integers of polynomial
 bit-length; checking `F(x, y) = 0` is polynomial time. The verifier does not
@@ -173,6 +199,17 @@ point above the displayed bound; or an error in reading `siegel_effective` (the
 quantities `δ`, `H`, `S`, the role of `rootDiscr`).
 
 ## Prior art
+
+References for Lemma P, from memory and to be checked before citing: J. C.
+Lagarias, *Succinct certificates for the solvability of binary quadratic
+Diophantine equations*, Proc. 20th IEEE Symposium on Foundations of Computer
+Science (1979), 47–54, with an expanded version posted as arXiv:math/0611209;
+and, for the hardness of deciding `x² − dy² = −1`, his paper in Trans. Amer.
+Math. Soc. 260 (1980). For genus-0 curves with at most two points at
+infinity: Poulakis and Voskos, *On the practical solution of genus zero
+Diophantine equations*, J. Symbolic Comput. 30 (2000), and *Solving genus zero
+Diophantine equations with at most two infinite valuations*, J. Symbolic
+Comput. 33 (2002).
 
 I searched for the decidability statement as a theorem and found it only as an
 open problem conditional on effective Siegel (the three references above). I

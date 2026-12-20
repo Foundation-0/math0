@@ -95,6 +95,43 @@ def ceil_div(a, b):
     return -((-a) // b)
 
 
+def sub75_least_exponent(n, l_max):
+    """Least E for which the side conditions of the lemma `projective_abc_of_Bexp`
+    (pull request #268, study sub-7-5-rational-abc-and-threshold-decoupling) can be met
+    at index n, searching l from 6 to l_max. For each l the least admissible r and then
+    the least admissible B_exp are used; the left sides of the last two conditions are
+    increasing in r and in B_exp, so nothing smaller is missed for that l.
+    Returns (E, l, r, B_exp)."""
+    best = None
+    for l in range(6, l_max + 1):
+        d = 3200 * l + 6900
+        gap = d - (n + 2) * 11799
+        if gap <= 0:
+            continue
+        r = max(2, ceil_div(8 * d * (n + 2), gap))
+        m = 2 ** l
+        k = ((20 * (r + m) + 1) * r + d - 1) // d
+        lhs_b = 2 * (m + 1) * k * (2 * d + 11799) + 2
+        b_exp = (lhs_b - 1).bit_length()
+        lhs_e = 2 ** 35 * 25 * (15 * r + 18) * (m + 1) * (1 + (m + 2) * b_exp)
+        e = (lhs_e - 1).bit_length()
+        if best is None or (e, l) < (best[0], best[1]):
+            best = (e, l, r, b_exp)
+    return best
+
+
+def sub75_conditions(n, l, r, b_exp, e):
+    """The five arithmetic hypotheses of `projective_abc_of_Bexp`, verbatim."""
+    d = 3200 * l + 6900
+    k = ((20 * (r + 2 ** l) + 1) * r + d - 1) // d
+    return (6 <= l and 2 <= r
+            and (n + 2) * 11799 < d
+            and 8 * d * (n + 2) <= r * (d - (n + 2) * 11799)
+            and 2 * (2 ** l + 1) * k * (2 * d + 11799) + 2 <= 2 ** b_exp
+            and 2 ** 35 * 25 * (15 * r + 18) * (2 ** l + 1) * (1 + (2 ** l + 2) * b_exp)
+            <= 2 ** e)
+
+
 def main():
     lo, hi = log2_3_bounds()
 
@@ -174,6 +211,23 @@ def main():
     sharpened = {"n": 2, "log_K_nats": "2^(2^107)", "waring_threshold": "2^(2^107 + 6)",
                  "note": "constant exp(2^(2^(floor(23n/2)+84))) from the study abc-erdos-closures; not rechecked here"}
 
+    # Pull request #268: its lemma has five arithmetic side conditions. Check the witness
+    # used in lean/MahlerWaringSub75.lean, that 86 is the least exponent the lemma gives at
+    # n = 2, and that the same search reproduces that study's published table.
+    check("sub75_witness_n2", sub75_conditions(2, 13, 1191, 43, 86),
+          "(n, l, r, B_exp, E) = (2, 13, 1191, 43, 86) meets the five side conditions")
+    check("sub75_least_exponent_n2", sub75_least_exponent(2, 200) == (86, 13, 1191, 43),
+          "86 is the least E the lemma gives at n = 2, for 6 <= l <= 200")
+    table = {0: (68, 6, 167, 28), 1: (77, 10, 267, 35), 3: (94, 17, 1064, 51),
+             5: (110, 24, 4235, 67), 11: (157, 46, 22478, 113)}
+    check("sub75_table_reproduced",
+          all(sub75_least_exponent(n, 200) == table[n] for n in sorted(table)),
+          "the search returns that study's witnesses at n = 0, 1, 3, 5, 11")
+    sub75 = {"n": 2, "log_K_nats": "2^(2^86)", "waring_threshold": "2^(2^86 + 6)",
+             "witness_l_r_Bexp_E": [13, 1191, 43, 86],
+             "note": "lemma projective_abc_of_Bexp of pull request #268; side conditions "
+                     "checked here, lemma built locally (lean/BUILD_RECEIPT.txt)"}
+
     # bits of the budget numbers, to make the gap legible
     def bitlen(x):
         return x.bit_length()
@@ -196,7 +250,7 @@ def main():
             "verified_through_n": N_FERMAT,
             "budget_bits_log2K_at_exponent_2": b_fermat,
         },
-        "lean_constants": {"upstream": upstream, "sharpened": sharpened},
+        "lean_constants": {"upstream": upstream, "sharpened": sharpened, "sub75": sub75},
         "checks": CHECKS,
     }
     text = json.dumps(cert, indent=2, sort_keys=True) + "\n"

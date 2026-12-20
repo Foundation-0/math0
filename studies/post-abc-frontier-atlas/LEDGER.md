@@ -112,6 +112,21 @@ abc with `2^(2^70)`; `P⁺(2^n − 1)/n → ∞`; four-term equations `k = 7`, `
 `alpoge-oai-tower-fidelity-bridge`; `rational-abc-commentary`;
 `rational-abc-cutoff-constant`; `rational_abc_operator_peel`.
 
+### Missed by this inventory, found in review
+
+The inventory above read the release, the rewrite, Formal Conjectures, two
+Palomar entries and this repository's default branch. It did not read the
+other repositories of the authors it was citing, nor this repository's open
+pull requests. A reviewer of pull request #211 supplied what follows; each was
+then checked by reading the source.
+
+| What | Where | Bears on |
+|---|---|---|
+| Erdős 373 with no hypothesis, over OpenAI's Lean proof of abc | `markprizmic1-source/erdos373-lean`, first commit 13 December 2026 | `FC_COMPOSITIONS.md` row `erdos_373`; `studies/erdos-373-artin-closures` |
+| The four Artin primitive root statements with no hypothesis, over OpenAI's Lean proof of the extended Riemann hypothesis | `markprizmic1-source/artin-lean`, first commit 13 December 2026 | `ATLAS.md` 0.1; the same study |
+| Erdős 373 self-contained over `lsernau/abc-lean`, without the prime number theorem; Erdős 782, 939, 52 | pull request #224 of this repository (open; author's claim, not reproduced) | the same |
+| abc with exact slope `11799/1600` in the exponent and per-index constants (`E(0) = 68`, `E(1) = 77`, `E(3) = 94`, `E(5) = 110`, against upstream `12n + 89`); a general lemma `projective_abc_of_Bexp` with arithmetic side conditions; a formal statement of why the stock vanishing step costs a quadratic in the Witt depth (`threshold_quadratic_m_wall`) | pull request #268 of this repository (open; its receipt reports a local build and replay) | `PRIZE_LADDER.md`; `ATLAS.md` 2.4 and 3.7; `lean/MahlerWaringSub75.lean` |
+
 ## C. Claimed in `openai/math` (weaker provenance; treat as claims)
 
 "Lean" means the repository lists a Lean page for the family; the repository

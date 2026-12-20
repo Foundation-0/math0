@@ -20,9 +20,10 @@ three settles a named problem; each is stated below with its exact status.
 | `STRATEGIES.md` | Nine attack plans, ordered by expected value, each with a first step and a kill test | reading; inputs are source claims |
 | `ATLAS.md` | Tiered list of about 60 targets: compose two formal proofs (Tier 0), published theorems whose hypothesis is now proved (Tier 1), new short corollaries (Tier 2), programmes (Tier 3) | per-row provenance tags; rows tagged `recall` are from memory |
 | `CURVES_SHORT_CERTIFICATES.md` | Hilbert's tenth problem in two variables is decidable; integer points on curves have polynomial bit-length; NP membership and NP-hardness statements | written proof relative to `Theorems.siegel_effective` and `Theorems.mordell_effective`; not machine-checked |
-| `PRIZE_LADDER.md`, `ladder.py`, `CERT.json` | How small the abc constant must be to settle Waring's `g(k)`, Brocard's problem, and (as calibration) Fermat, against published search limits | the script checks the arithmetic of the budgets in exact integers (17 checks, three interpreter modes, certificate compared byte for byte); the inequalities the budgets come from are derived in prose in `PRIZE_LADDER.md` and are not checked by the script |
+| `PRIZE_LADDER.md`, `ladder.py`, `CERT.json` | How small the abc constant must be to settle Waring's `g(k)`, Brocard's problem, and (as calibration) Fermat, against published search limits | the script checks the arithmetic of the budgets in exact integers (20 checks, three interpreter modes, certificate compared byte for byte); the inequalities the budgets come from are derived in prose in `PRIZE_LADDER.md` and are not checked by the script |
 | `lean/MahlerWaring.lean` | The arithmetic condition `3^k mod 2^k + ⌊3^k / 2^k⌋ ≤ 2^k` holds for every `k ≥ 2^(2^113 + 6)`, from a hypothesis that copies the statement of the upstream abc theorem | Lean 4.36.0 with Mathlib `fc4f59e`; built and replayed with `leanchecker` in CI; axioms `propext`, `Classical.choice`, `Quot.sound` |
 | `lean/MahlerWaringBridge.lean` | The same threshold with the hypothesis discharged by `Theorems.abc_explicit` of `lsernau/abc-lean` at `6b1a33c` | compiled locally against upstream `Theorems.Abc` (597 modules, about 28 minutes on 4 cores); axioms `propext`, `Classical.choice`, `Quot.sound`; output in `lean/BUILD_RECEIPT.txt`; not built in CI |
+| `lean/MahlerWaringSub75.lean` | The threshold `2^(2^86 + 6)`, from the lemma `projective_abc_of_Bexp` of pull request #268 at the witness `(l, r, B_exp, E) = (13, 1191, 43, 86)`, which its author supplied in review | compiled locally against that study's two modules; it cannot build on this branch until #268 is merged, because it reads that study's directory in place; `ladder.py` checks the witness's arithmetic and that 86 is the least exponent the lemma gives |
 | `LEDGER.md` | Pinned sources, the toolbox by theorem name, and everything already taken by the release, by this repository's other studies, and by `openai/math` | read from the sources; nothing rebuilt |
 | `FC_COMPOSITIONS.md` | Open number-theory statements in Formal Conjectures, reconciled against the release, this repository's merged studies and upstream: which are already closed elsewhere, which are one composition away, and which look-alikes are not unlocked | each row read against the sources; no builds |
 | `portals.json` | The 16 main targets in the `aletheia.frontier_portal.v1` schema | strict JSON |
@@ -72,7 +73,10 @@ against the literature today: the generalized Fermat equation `x² + y³ = z¹¹
 fields and is now solved outright; every class-group computation certified by
 Bach's bound is unconditional; the Elkies curve very likely has rank exactly
 28. Artin's primitive root conjecture needed one line once two existing formal
-proofs were built together; that build is in `studies/erdos-373-artin-closures`. `ATLAS.md` lists about forty more, and names the
+proofs were built together. That had been done in public a week before this
+atlas was written (`markprizmic1-source/artin-lean`, 13 December 2026, over
+OpenAI's library), and the atlas missed it; a second build, over
+`lsernau/abc-lean`, is in `studies/erdos-373-artin-closures`. `ATLAS.md` lists about forty more, and names the
 results that are *not* unlocked because they need GRH for modular L-functions.
 
 ## How strong is any of this
@@ -131,6 +135,7 @@ Lean. `lean/` is a Lake package pinning Lean 4.36.0, Mathlib at
     lake build                          # MahlerWaring, Mathlib only, about a minute
     lake env leanchecker MahlerWaring
     lake build MahlerWaringUpstream     # the bridge; compiles upstream Theorems.Abc first
+    lake build MahlerWaringSub75        # needs ../../sub-7-5-rational-abc-and-threshold-decoupling (pull request #268)
 
 CI runs the first three commands and checks the axiom lines. It does not build
 the bridge. `lean/BUILD_RECEIPT.txt` records the commands run for this commit

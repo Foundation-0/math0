@@ -1,6 +1,6 @@
 # The prize ladder: what a smaller abc constant would buy
 
-Status: exact arithmetic, checked by `ladder.py` (17 checks, three interpreter
+Status: exact arithmetic, checked by `ladder.py` (20 checks, three interpreter
 modes, `CERT.json`). The implications from abc are elementary and written out
 below; they are not machine-checked except for the Waring one (`lean/`).
 
@@ -14,6 +14,20 @@ none is closed by computation: `log K_n` is a double exponential. The study
 `Abc.abc_explicit_sharp`, built locally there and not in CI), which would turn
 the Waring threshold below into `2^(2^107 + 6)` and changes nothing at this
 scale. Open pull requests (#201, #214) sharpen the constant further.
+
+The best constant I know of at `n = 2` is from pull request #268 (open): its
+lemma `projective_abc_of_Bexp` has five arithmetic side conditions, and
+`(l, r, B_exp, E) = (13, 1191, 43, 86)` meets them, so abc at exponent 4/3
+holds with `log K = 2^(2^86)` and the Waring threshold becomes
+`2^(2^86 + 6)`. The witness was supplied in review by that study's author.
+Checked here in three ways: `ladder.py` verifies the five conditions in exact
+integers, finds by search that 86 is the least exponent the lemma gives at
+`n = 2`, and reproduces that study's published table at `n = 0, 1, 3, 5, 11`
+with the same search; and `lean/MahlerWaringSub75.lean` composes the lemma
+with `waringIdeal_of_doubleExp` (built locally against that study's two
+modules, which compiled here unchanged; see `lean/BUILD_RECEIPT.txt`). It
+changes the tower from `2^113` to `2^86` and, as the table below shows,
+nothing at the scale that matters: the budget is a 24-bit number.
 `waringIdeal_of_doubleExp` is stated for every constant `exp(2^2^e)` with
 `e ≥ 3`, so each sharpened constant gives its Waring threshold `2^(2^e + 6)` by
 one application. The study `effective-abc-bounds` proves the explicit Brocard bound
@@ -103,4 +117,4 @@ search limit (the Waring limit was confirmed against the literature on
     python3 -I -O -B ladder.py --check
     python3 -I -B -W error ladder.py --check
 
-Each prints `PASS 17 checks; CERT.json matches`.
+Each prints `PASS 20 checks; CERT.json matches`.

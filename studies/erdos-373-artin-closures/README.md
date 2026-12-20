@@ -1,12 +1,23 @@
 # Erdős 373, Artin's primitive root conjecture and Pillai's conjecture, with their hypotheses discharged
 
 **Status: Lean-checked on one machine, relative to public formal proofs by
-other people that this study did not audit. No new mathematics.** Each result
-below is a composition of two such proofs, or (Pillai) a restatement of one.
-What is new is that the compositions exist, compile, and are checked against
-the Formal Conjectures wording. For Pillai less than that is new: a stronger
-theorem was already in this repository, and this study only puts it in the
-Formal Conjectures form (see "Related work in this repository" below).
+other people that this study did not audit. No new mathematics, and not the
+first closure of any of these statements.** Each result below is a
+composition of two such proofs, or (Pillai) a restatement of one.
+
+**All six statements had been closed before this study.** Erdős 373 and the
+four Artin statements were closed in public a week earlier by the same kind
+of composition, on top of OpenAI's Lean proofs of abc and of the extended
+Riemann hypothesis; Erdős 373 also has a self-contained proof over
+`lsernau/abc-lean` in an open pull request of this repository; and Pillai's
+conjecture was already in this repository with a bound. See "Earlier
+closures" and "Related work in this repository" below. A reviewer pointed
+the first two out. This study did not find them.
+
+What is left that this study adds: the same five statements obtained from a
+second, separately written formal proof of abc and of the extended Riemann
+hypothesis (the Alpöge–Sernau rewrite in place of OpenAI's library), and the
+Formal Conjectures form of Pillai with a bound.
 
 Authorship: written by an AI agent and checked by the Lean kernel. No person
 has read the Lean line by line.
@@ -47,7 +58,8 @@ Every theorem above depends on the axioms `propext`, `Classical.choice`,
 | Hooley's theorem: the four Artin statements under `HooleyHypothesis a` | [`ChironTheCentaur/formal-conjectures-proofs`](https://github.com/ChironTheCentaur/formal-conjectures-proofs) at `4f4dc23`, by Skyler Niedzielski; Palomar entry `PALOMAR-2026-12-09-000042`. About 20,000 lines in 20 modules | Apache-2.0 |
 | From upstream abc to the Formal Conjectures abc statement | the same six lines as `fc_abc` in `studies/abc-erdos-closures/lean/FCBridge.lean` of this repository, repeated so this package builds alone | |
 
-What this study adds:
+What this study contains (see "Earlier closures" for what of it was done
+before):
 
 1. The two compositions (`Erdos373Closure.lean`, `ArtinClosure.lean`), and
    for Pillai a renaming: the upstream theorem `Theorems.pillai` is the same
@@ -69,6 +81,37 @@ What this study adds:
    from commit `b160bce`. The Erdős 373 set is compared by `rfl`. The four
    Artin statements are restated on the copies and Lean accepts each
    restatement as it stands.
+## Earlier closures
+
+Found by a reviewer (comment on pull request #211), then checked here by
+reading the repositories and the pull request.
+
+| Statement | Earlier closure | How |
+|---|---|---|
+| `Erdos373.erdos_373` | [`markprizmic1-source/erdos373-lean`](https://github.com/markprizmic1-source/erdos373-lean), first commit 13 December 2026, read at `9578942`, by Mark Vladimir Prizmic, MIT | the same "abc implies Erdős 373" package used here, composed with OpenAI's Lean proof of abc (`openai/math` at `0a7d702`, 585 modules included and ported to Lean 4.36.0) |
+| `Erdos373.erdos_373` | pull request #224 of this repository (open; branch head `993f678`), `studies/erdos-782-373-939-52-superelliptic/Erdos373.lean` | a self-contained proof over `lsernau/abc-lean` at the same commit as here. It avoids the prime number theorem: Bertrand's postulate, a 2-adic valuation argument, abc for small gaps and a cubic identity for large ones. Its description says the Lean results are the author's claim and have not been reproduced; I have not built it either |
+| the four `artin_primitive_roots` statements | [`markprizmic1-source/artin-lean`](https://github.com/markprizmic1-source/artin-lean), first commit 13 December 2026, read at `2d3fe54`, same author, MIT | Niedzielski's proof of Hooley's theorem, composed with OpenAI's Lean proof of the extended Riemann hypothesis. It proves `HooleyHypothesis a` for every `a` in the same way as item 2 above, and it ports the same three files of Niedzielski's package to Lean 4.36.0 as item 3 above |
+
+So items 1 to 3 of the list above repeat, on a different underlying proof,
+work that was public a week before. I did not build either earlier
+repository.
+
+What differs here, and it is the only reason to keep these files:
+
+- **A second underlying proof.** The earlier closures rest on OpenAI's
+  library (`OAI.NumberTheory.ABC.abc`,
+  `OAI.NumberTheory.ERH.extended_riemann_hypothesis`). These rest on
+  `Theorems.abc_finite` and `Theorems.extendedRiemannHypothesis` of
+  `lsernau/abc-lean`, the rewrite of the Alpöge proofs. The two libraries
+  were written separately. A statement closed over both does not depend on
+  either one alone being right, to the extent that the two are independent,
+  which nobody has measured.
+- **Size of what must be compiled.** The earlier Artin repository compiles
+  about 1,450 OpenAI modules ("a few hours on two cores", by its README).
+  Here the upstream closure is 649 modules.
+- Pull request #224 is the stronger result for Erdős 373 on this route: it
+  needs neither the third-party package nor the prime number theorem. If it
+  is merged and reproduced, `Erdos373Closure.lean` here is redundant.
 
 ## Related work in this repository
 
@@ -123,11 +166,15 @@ or elsewhere on the default branch at `b56aa33`.
   Conjectures is not closed here.** The upstream theorem is for `K : Type`.
   Splitting fields over `ℚ` live there, which is all Hooley's hypothesis
   needs.
-- **Novelty: N0.** Two short web searches found no announcement of either
-  composition. That is not a prior-art search. One search result reported a
-  separate claimed unconditional proof of the infinitude part of Artin's
-  conjecture, with a Lean formalisation, that does not go through the Riemann
-  hypothesis; I did not read it.
+- **Novelty: N0, and the search that preceded this study failed.** Two short
+  web searches found no announcement of either composition. Both had been
+  public for a week, in repositories by the author of a package this study
+  depends on, and one of them is cited in that package's own successor. I
+  did not look at that author's other repositories, at the Palomar registry
+  beyond the two entries I was using, or at this repository's open pull
+  requests. One search result reported a separate claimed unconditional proof
+  of the infinitude part of Artin's conjecture, with a Lean formalisation,
+  that does not go through the Riemann hypothesis; I did not read it.
 
 ## Reproduce
 
@@ -157,10 +204,11 @@ elaborators) and found none.
 
 ## What to do next
 
-1. **Register the compositions.** Formal Conjectures accepts a `formal_proof`
-   link for a solved statement. A Palomar-style package (challenge file,
-   solution file, comparator configuration) for these six statements would
-   let the open labels be changed upstream. For Pillai, register
+1. **Do not register these as closures.** The earlier repositories are
+   already packaged for the Palomar registry (challenge file, solution file,
+   comparator configuration) and have priority. What could be registered from
+   here is the Pillai statement, and for the others at most a note that a
+   second proof exists over a different library. For Pillai, register
    `PillaiEffective.lean`, not `PillaiClosure.lean`: it carries a bound.
 2. **Upstream the port.** The patch is small and its author may want it.
 3. **Close the universe gap** for `ERH.extended_riemann_hypothesis`: a number

@@ -27,6 +27,34 @@ info: MahlerWaringBridge.lean:31:0: 'PostAbc.waringIdeal_of_upstream_abc' depend
 Build completed successfully (19450 jobs).
 EXIT=0
 
+== Added later: lake build MahlerWaringSub75
+   Needs the directory studies/sub-7-5-rational-abc-and-threshold-decoupling of pull request
+   #268 (branch head 9e77947), which is not on this branch. Built with that directory placed
+   beside this study. Digests of the three files compiled:
+     692eba1f7f78d8d1fb0d3377d223faf17e3a50b6bf984eaab51af06e57d3e7e4  MahlerWaringSub75.lean
+     c46cf41ec9aa1d8322100c87dee5afc5e79f46ac7adac67905c5bf721278992d  (sibling) lean/DiscreteGumbelProjective.lean
+     320986e307444ccd89688f165621f6ef99d2c0752a71bc6546e5b20ba55ab201  (sibling) lean/Sub74ProjectiveAbc.lean
+ℹ [19445/19451] Built DiscreteGumbelProjective (74s)
+   (one informational message in the sibling file, line 2426: a `ring` call that suggests `ring_nf`)
+✔ [19447/19451] Built Sub74ProjectiveAbc (40s)
+ℹ [19449/19451] Built MahlerWaringSub75 (19s)
+info: MahlerWaringSub75.lean:60:0: 'PostAbc.abcExplicitShape_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaringSub75.lean:61:0: 'PostAbc.abc_log_le_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaringSub75.lean:62:0: 'PostAbc.abcExplicitShape_two_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MahlerWaringSub75.lean:63:0: 'PostAbc.waringIdeal_of_sub75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19451 jobs).
+EXIT=0
+== ulimit -s unlimited; lake env leanchecker MahlerWaringSub75
+exit 0
+   The kernel accepted
+     PostAbc.waringIdeal_of_sub75 : 2 ^ (2 ^ 86 + 6) ≤ k → WaringIdeal k
+   relative to the sibling lemma Sub74ProjectiveAbc.projective_abc_of_Bexp, which rests on
+   upstream abc-lean. A first version of the file hung: `linarith` was given a goal containing
+   the literal 2 ^ 2 ^ 86 and tried to evaluate it (13 GB before it was stopped). The committed
+   version proves the conversion for an arbitrary real constant first.
+   Without the sibling directory, `lake build` and `lake build MahlerWaringUpstream` still
+   succeed (checked).
+
 What this does and does not show. The kernel accepted
   PostAbc.waringIdeal_of_upstream_abc : 2 ^ (2 ^ 113 + 6) ≤ k → WaringIdeal k
 with the hypothesis supplied by Theorems.abc_explicit of abc-lean at the commit

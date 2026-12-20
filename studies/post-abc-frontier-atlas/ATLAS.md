@@ -26,14 +26,14 @@ taken, so that nothing below is rediscovered work.
 
 | # | Target | The two pieces | Step | Tag |
 |---|---|---|---|---|
-| 0.1 | Artin's primitive root conjecture: for `a` not a square and not `−1`, the primes with primitive root `a` have positive density, with the Artin-constant formula (Formal Conjectures `artin_primitive_roots.parts.i`, `.parts.ii`, two variants; all marked open) | Palomar registry entry `PALOMAR-2026-12-09-000042` proves them under `HooleyHypothesis a`; `Theorems.extendedRiemannHypothesis` proves that hypothesis for every number field | Build both on one Mathlib; the bridge is `fun Z ⟨hd, he⟩ s hp hl hz => extendedRiemannHypothesis K hd he hz hp hl` | done: compiled in `studies/erdos-373-artin-closures` (local build; see its `BUILD_RECEIPT.txt`) |
+| 0.1 | Artin's primitive root conjecture: for `a` not a square and not `−1`, the primes with primitive root `a` have positive density, with the Artin-constant formula (Formal Conjectures `artin_primitive_roots.parts.i`, `.parts.ii`, two variants; all marked open) | Palomar registry entry `PALOMAR-2026-12-09-000042` proves them under `HooleyHypothesis a`; `Theorems.extendedRiemannHypothesis` proves that hypothesis for every number field | Build both on one Mathlib; the bridge is `fun Z ⟨hd, he⟩ s hp hl hz => extendedRiemannHypothesis K hd he hz hp hl` | done: compiled in `studies/erdos-373-artin-closures` (local build; see its `BUILD_RECEIPT.txt`) **Correction after review:** this was already closed in public on 13 December 2026, over OpenAI's library, in `markprizmic1-source/artin-lean`. The build named here is a second one over a different library. |
 | 0.2 | Formal Conjectures `ERH.extended_riemann_hypothesis`, still marked open at head `836bc68` | same bridge | one line | `source_claim`; the verification notes list an ERH bridge as done separately, so this is a stale marker |
 | 0.3 | `erdos_233.variants.upper_bound` (sum of squared prime gaps under RH), `cramer_conjecture.variants.conditional_rh` (`p_{n+1} − p_n = O(√p log p)`), `Mills.lower_bound_of_RH`, `ChebyshevBias.knapowski_turan_natural_density_false` (under GRH) | each is marked solved with a formal proof taking RH or GRH as a hypothesis; RH and GRH are proved | discharge the hypothesis; record the unconditional theorems | `source_claim` |
 | 0.4 | Robin's inequality `σ(n) < e^γ n log log n` for `n > 5040`; Lagarias's inequality `σ(n) ≤ H_n + e^(H_n) log H_n`; positivity of all Li coefficients; Nyman–Beurling density; Weil positivity | Formal Conjectures `Paper/RiemannHypothesisEquivalents.lean` has the five equivalences with formal proofs | apply each equivalence to `riemannHypothesis` | `source_claim` |
 | 0.5 | Our own conditional results: `studies/erdos-open-progress/erdos-1142` Theorems 1–2 ("conditional on ERH for Dedekind zeta functions") | the hypothesis is `Theorems.extendedRiemannHypothesis` | restate as "unconditional relative to the upstream theorem", in the wording `abc-erdos-closures` uses | `source_claim` |
 | 0.6 | Our own ineffective inputs: `erdos_699` uses Ridout ("this finiteness result is ineffective"); `erdos_677` uses Thue–Siegel; `erdos_243` uses Siegel's `L(1, χ) ≫ k^(−ε)`; `erdos-647` keeps a possible exceptional character | `Theorems.ridout_effective`; classical Baker for Thue; GRH gives `L(1, χ) ≫ 1/log log k` effectively and removes exceptional characters | rerun each argument with the effective input and see what explicit statement comes out. For #699 the remaining indices `3, 4, 5, 6, 8` become a finite problem with an explicit, if enormous, bound | `hypothesis` on what comes out |
 | 0.7 | Stale labels: about twenty Formal Conjectures statements still marked open that the release or `studies/abc-erdos-closures` already closes (`ABC.abc`, `erdos_936` variants, `erdos_977.variants.factorial`, `erdos_393`, `erdos_935.parts.i`, `erdos_367.parts.i`, Fermat–Catalan, the extended Riemann hypothesis, Büchi, and others) | proofs exist | a pull request to Formal Conjectures that flips the labels and cites the proofs | `source_claim` for the release's bridges, `verified` present on this repository's default branch; `FC_COMPOSITIONS.md` §A |
-| 0.8 | One step left: `erdos_373` (now done, see `studies/erdos-373-artin-closures`), `erdos_935.parts.iii`, `Catalan.pillais_conjecture` (now done, same place), `SerreUniformity.serre_uniformity` | a formal proof from abc in Formal Conjectures or in this repository, and `fc_abc`; or an upstream theorem of the same name | apply, rename, or compare definitions | `verified` that both halves exist; `FC_COMPOSITIONS.md` §B |
+| 0.8 | One step left: `erdos_373` (closed before this atlas: `markprizmic1-source/erdos373-lean`, 13 December 2026, over OpenAI's library; also pull request #224 of this repository, self-contained over `lsernau/abc-lean`; a third build is in `studies/erdos-373-artin-closures`), `erdos_935.parts.iii`, `Catalan.pillais_conjecture` (already implied, with a bound, by `weighted_pillai_explicit_bound` in `studies/effective-abc-bounds`; the Formal Conjectures form is in `studies/erdos-373-artin-closures`), `SerreUniformity.serre_uniformity` | a formal proof from abc in Formal Conjectures or in this repository, and `fc_abc`; or an upstream theorem of the same name | apply, rename, or compare definitions | `verified` that both halves exist; `FC_COMPOSITIONS.md` §B |
 | 0.9 | `density_hypothesis_zeta_zeros` in Formal Conjectures | `riemannHypothesis` plus the classical bound `N(T) ≪ T log T` | formalise the zero count | `hypothesis`; `FC_COMPOSITIONS.md` §B |
 
 *Kill for the tier:* a definitional mismatch found when the two developments
@@ -121,7 +121,7 @@ flavour recorded here. Rows tagged `recall` have not had that read.
 | 2.1 | Hilbert's tenth problem in two variables is decidable | `CURVES_SHORT_CERTIFICATES.md` Theorem A | written proof; relative to `siegel_effective` |
 | 2.2 | Integer points on a curve with finitely many of them have polynomial bit-length; `CURVE-ℤ` is in NP off a genus-0 corner; `CURVE-ℕ` is NP-hard | same, Theorem B, Corollary C | written; one gap named (Pell-type genus-0 certificates) |
 | 2.3 | Rational points on curves of genus at least 2 are computable, existence in NP; two-variable equations over `ℚ` reduce to genus 1 | same, Theorem D | written |
-| 2.4 | Waring's ideal value holds for all `k ≥ 2^(2^113 + 6)` | `lean/MahlerWaring.lean` | Lean, abc as hypothesis of the upstream shape; `lean/MahlerWaringBridge.lean` discharges it with `Theorems.abc_explicit` (compiled locally, see `lean/BUILD_RECEIPT.txt`) |
+| 2.4 | Waring's ideal value holds for all `k ≥ 2^(2^113 + 6)` | `lean/MahlerWaring.lean` | Lean, abc as hypothesis of the upstream shape; `lean/MahlerWaringBridge.lean` discharges it with `Theorems.abc_explicit` (compiled locally, see `lean/BUILD_RECEIPT.txt`) With the constant of pull request #268 at `n = 2` the threshold is `2^(2^86 + 6)`: `lean/MahlerWaringSub75.lean`, built locally; it needs that study's directory and so cannot build on this branch until #268 is merged. |
 | 2.5 | Erdős–Szemerédi over `ℂ` is equivalent to degree-uniform Erdős–Szemerédi in number fields | `STRATEGIES.md` §6 | observation, standard transfer |
 | 2.6 | A complexity ledger of the release: for each explicit bound, the class it puts a decision problem in | `STRATEGIES.md` §1 | proposed; items 1–4 there are the first rows |
 
@@ -167,6 +167,40 @@ one exponential without any new idea. If it tracks `512 (l + 3)`, the wall is
 real and the Buium route is the only one.
 
 *Kill:* the rank computation matches the logarithmic law.
+
+**3.7, updated after review.** The experiment above has not been run. Part
+of what it asks is answered by pull request #268 of this repository (open;
+`studies/sub-7-5-rational-abc-and-threshold-decoupling`), which I read after
+its author pointed to it:
+
+- `r` and `l` are not tied as `r = 512 (l + 3)`. Its lemma
+  `projective_abc_of_Bexp` takes `r` and `l` as separate parameters (a
+  "decoupled" atlas of width `15r + 13`). Its witnesses use, for example,
+  `(l, r) = (13, 1191)` at `n = 2` and `(24, 4235)` at `n = 5`. So the
+  question "is `512 (l + 3)` the true maximal `r`" was the wrong question:
+  that coupling was a feature of one wrapper, and it is already gone.
+- What binds is the slope condition `(n + 2) · 11799 < 3200 l + 6900`: the
+  Witt length exponent `l` must exceed about `3.69 (n + 2)`, against about
+  `12 n` upstream. The double exponential stays, with a smaller rate. That
+  study reports walls for one-variable constructions at `7.64` and `7.55`
+  and reaches `7.374375` with a two-variable one.
+- Its theorem `threshold_quadratic_m_wall` states that on the unmodified
+  upstream vanishing step the height scale must grow at least quadratically
+  in the Witt depth, and concludes that going lower "requires changing the
+  core `OneDenominator` / `JetElimination` exponent coupling itself".
+
+The experiment that is still worth running, restated: for small `n`, compute
+the least `l` for which the interpolation system behind the auxiliary
+polynomial has a non-zero solution (a rank computation over `F_p` on the
+actual matrix, not on its dimension count), and compare with `3.69 (n + 2)`.
+If the true least `l` is sublinear in `n` on the range that exact arithmetic
+reaches, the rate is an artefact of the counting argument. If it is linear
+with a slope near `3.69`, the rate is real for this family of auxiliary
+polynomials. The reviewer suggested `l = 1..6` and offered help; I have not
+set up the matrix and so have no data point to record.
+
+*Kill (restated):* the least `l` tracks the slope condition within a constant
+on the computable range.
 
 ---
 

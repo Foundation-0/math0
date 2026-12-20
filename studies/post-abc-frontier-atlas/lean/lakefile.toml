@@ -26,3 +26,15 @@ roots = ["MahlerWaring"]
 [[lean_lib]]
 name = "MahlerWaringUpstream"
 roots = ["MahlerWaringBridge"]
+
+# Needs upstream abc-lean and the sibling study `sub-7-5-rational-abc-and-threshold-decoupling`
+# (pull request #268), read in place. Build with `lake build MahlerWaringSub75`. Until that
+# study is on the same branch, the directory below does not exist and this target cannot build.
+[[lean_lib]]
+name = "SiblingSub75"
+srcDir = "../../sub-7-5-rational-abc-and-threshold-decoupling/lean"
+roots = ["DiscreteGumbelProjective", "Sub74ProjectiveAbc"]
+
+[[lean_lib]]
+name = "MahlerWaringSub75"
+roots = ["MahlerWaringSub75"]
