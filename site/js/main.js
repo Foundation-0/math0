@@ -186,14 +186,149 @@
     });
   }
 
+  // ---------------------------------------------------------------- the headliners (homepage)
+  // records.json "featured": a short hand-picked list shown as one astrolabe-like wheel. Each
+  // medallion draws its own figure (js/figures.js); a click puts that figure in the hub and the
+  // full account in the panel. Built to fit one desktop screen, so the builder caps the list.
+  const PR_WORD = { merged: "merged", open: "in review", closed: "closed" };
+  const prTagHTML = (p) => {
+    const what = p.label || (p.repo === "Foundation-0/math0" ? "PR" : p.repo.split("/")[1]);
+    return `<a class="pr-tag ${esc(p.state)}" href="https://github.com/${esc(p.repo)}/pull/${p.number}" target="_blank" rel="noopener" title="${esc(p.repo)}#${p.number}">${esc(PR_WORD[p.state] || p.state)} · ${esc(what)} #${p.number}</a>`;
+  };
+  const proseHTML = (s) => String(s == null ? "" : s).split(/\$([^$]+)\$/).map((part, i) => (i % 2 ? `<span class="tex" data-tex="${esc(part)}"></span>` : esc(part))).join("");
+  const plain = (s) => String(s == null ? "" : s).replace(/\$/g, "");
+
+  function featured(D) {
+    const KIND = {
+      solved: ["Problem solved", "#ffd166"], refuted: ["Disproved", "#ff6b8b"], progress: ["Part settled", "#ff9f5a"],
+      record: ["New record", "#67e8f9"], theorem: ["New theorem", "#c4a1ff"],
+    };
+    // a pick whose every pull request was closed unmerged drops out on the next build
+    const F = ((D.records && D.records.featured) || []).filter((f) => !(f.prs && f.prs.length && f.prs.every((p) => p.state === "closed")));
+    const sec = $("#headliners"), wheel = $("#hl-wheel"), panel = $("#hl-panel");
+    if (!F.length || !window.M0F) { sec.querySelector(".hl").remove(); return; }
+    const n = F.length, col = (f) => (KIND[f.kind] || KIND.solved)[1];
+    const status = (f) => (!f.prs || !f.prs.length ? "" : f.prs.some((p) => p.state === "open") ? "in review" : "merged");
+    const RING = 34, NODE = n <= 8 ? 18 : n <= 10 ? 15.5 : 13.5, HUB = 2 * (RING - NODE / 2 - 3.5);
+    wheel.style.setProperty("--node", NODE + "%");
+    wheel.style.setProperty("--hub", HUB + "%");
+    const ang = (i) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+
+    // decoration: rings, rim ticks and spokes, in the astrolabe's manner (viewBox units: 1% = 10)
+    let g = `<g class="spin"><circle class="ring" r="478"/><circle class="ring" r="462"/>`;
+    for (let k = 0; k < 360; k += 3) {
+      const a = (k * Math.PI) / 180, l = k % 45 === 0 ? 16 : k % 15 === 0 ? 9 : 4;
+      g += `<line class="tick" x1="${(478 * Math.cos(a)).toFixed(1)}" y1="${(478 * Math.sin(a)).toFixed(1)}" x2="${((478 - l) * Math.cos(a)).toFixed(1)}" y2="${((478 - l) * Math.sin(a)).toFixed(1)}"/>`;
+    }
+    g += `</g><circle class="ring dash" r="${RING * 10}"/><circle class="ring" r="${(HUB / 2) * 10 + 6}"/>`;
+    F.forEach((f, i) => {
+      const a = ang(i), r0 = (HUB / 2) * 10 + 6, r1 = (RING - NODE / 2) * 10 - 4;
+      g += `<line class="spoke" data-i="${i}" x1="${(r0 * Math.cos(a)).toFixed(1)}" y1="${(r0 * Math.sin(a)).toFixed(1)}" x2="${(r1 * Math.cos(a)).toFixed(1)}" y2="${(r1 * Math.sin(a)).toFixed(1)}" stroke="${col(f)}"/>`;
+    });
+    const nodes = F.map((f, i) => {
+      const a = ang(i), x = 50 + RING * Math.cos(a), y = 50 + RING * Math.sin(a), up = Math.sin(a) < -0.35;
+      return `<button class="hl-node${up ? " up" : ""}${status(f) === "in review" ? " review" : ""}" type="button" data-i="${i}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--c:${col(f)}" aria-label="${esc(plain(f.name))}. ${esc(plain(f.headline))}">
+        <span class="disc"><canvas aria-hidden="true"></canvas></span>
+        <span class="lbl"><span class="nm">${proseHTML(f.name)}</span><span class="tg">${esc(f.tag || "")}</span></span></button>`;
+    }).join("");
+    wheel.innerHTML = `<svg class="hl-deco" viewBox="-500 -500 1000 1000" aria-hidden="true">${g}</svg>
+      <button class="hl-hub" type="button" aria-label="Show all headliners"><canvas aria-hidden="true"></canvas>
+      <span class="hub-idle"><span class="hub-n">${n}</span><span class="hub-w">headliners</span><span class="hub-h">pick one</span></span></button>${nodes}`;
+
+    const kinds = Object.keys(KIND).filter((k) => F.some((f) => f.kind === k));
+    const intro = () => `<div class="hl-k">math<sub>0</sub> · ${n} headliners</div>
+      <h3 class="hl-title">The results that settle something</h3>
+      <p>Each medallion is one result, drawn as a picture of its own mathematics. Click one to see what it settles, what was known before, how the proof works and how it is checked.</p>
+      <ul class="hl-list">${F.map((f, i) => `<li><button type="button" data-i="${i}" style="--c:${col(f)}"><i></i>${proseHTML(f.name)}<span>${esc(f.tag || "")}</span></button></li>`).join("")}</ul>
+      <div class="hl-legend">${kinds.map((k) => `<span style="--c:${KIND[k][1]}"><i></i>${KIND[k][0]}</span>`).join("")}<span class="rv"><i></i>in review</span></div>`;
+    const detail = (i) => {
+      const f = F[i], st = status(f), prev = F[(i - 1 + n) % n], next = F[(i + 1) % n];
+      const part = (h, s) => (s ? `<h5>${h}</h5>` + String(s).split(/\n\s*\n/).map((x) => `<p>${proseHTML(x)}</p>`).join("") : "");
+      const link = (l) => `<a class="lk" href="${esc(l.url)}"${/^https:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${proseHTML(l.label)} ↗</a>`;
+      return `<div class="hl-top"><span class="hl-k" style="color:${col(f)}">${KIND[f.kind] ? KIND[f.kind][0] : ""}${f.tag ? ` · ${esc(f.tag)}` : ""}</span>
+        ${st ? `<span class="hl-st ${st === "merged" ? "ok" : "rv"}">${st}</span>` : ""}<button type="button" class="hl-x" aria-label="Back to all headliners">×</button></div>
+        <h3 class="hl-title">${proseHTML(f.name)}</h3>
+        <p class="hl-head">${proseHTML(f.headline)}</p>
+        <div class="hl-claim" style="border-color:${col(f)}" data-tex="${esc(f.claim)}"></div>
+        ${part("What it settles", f.breakthrough)}${part("Before", f.before)}${part("How the proof works", f.method)}${part("How it is checked", f.proof)}
+        <div class="rec-foot">${(f.links || []).map(link).join("")}${(f.prs || []).map(prTagHTML).join("")}</div>
+        <div class="hl-nav"><button type="button" data-go="${(i - 1 + n) % n}">← ${proseHTML(prev.name)}</button><button type="button" data-go="${(i + 1) % n}">${proseHTML(next.name)} →</button></div>`;
+    };
+
+    let cur = -1;
+    const nodeEls = [...wheel.querySelectorAll(".hl-node")], spokes = [...wheel.querySelectorAll(".spoke")];
+    function pick(i, focus) {
+      cur = i;
+      wheel.classList.toggle("picked", i >= 0);
+      nodeEls.forEach((el, j) => { el.classList.toggle("on", j === i); el.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      spokes.forEach((el, j) => el.classList.toggle("on", j === i));
+      panel.innerHTML = i >= 0 ? detail(i) : intro();
+      panel.scrollTop = 0;
+      renderAllTex(panel);
+      const cl = $(".hl-claim", panel);
+      if (cl) tex(cl, null, true);
+      const id = i >= 0 ? "#hl-" + F[i].id : "#headliners";
+      if (location.hash !== id && (i >= 0 || location.hash.startsWith("#hl-"))) history.replaceState(null, "", id);
+      if (focus && i >= 0 && matchMedia("(max-width: 860px)").matches) panel.scrollIntoView({ block: "start" });
+    }
+    wheel.addEventListener("click", (e) => {
+      const nd = e.target.closest(".hl-node");
+      if (nd) pick(+nd.dataset.i === cur ? -1 : +nd.dataset.i, true);
+      else if (e.target.closest(".hl-hub")) pick(-1);
+    });
+    panel.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("hl-x")) pick(-1);
+      else if (b.dataset.go != null) pick(+b.dataset.go);
+      else if (b.dataset.i != null) pick(+b.dataset.i, true);
+    });
+    sec.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && cur >= 0) { pick(-1); nodeEls[0].focus(); }
+      else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && cur >= 0 && !e.target.closest("input")) {
+        pick((cur + (e.key === "ArrowRight" ? 1 : n - 1)) % n); e.preventDefault();
+      }
+    });
+    const fromHash = () => { const k = F.findIndex((f) => "#hl-" + f.id === location.hash); if (k >= 0) { pick(k); sec.scrollIntoView(); } return k; };
+    if (fromHash() < 0) pick(-1);
+    window.addEventListener("hashchange", fromHash);
+
+    // drawing: one loop, only while the section is on screen; sizes follow the wheel
+    const hubCv = $(".hl-hub canvas", wheel), cvs = nodeEls.map((el) => $("canvas", el));
+    const fit = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      [hubCv, ...cvs].forEach((cv) => { const w = Math.round(cv.clientWidth * dpr); if (w && cv.width !== w) { cv.width = w; cv.height = w; } });
+    };
+    new ResizeObserver(fit).observe(wheel);
+    fit();
+    let live = false, t = 7, last = performance.now(), frame = 0;
+    new IntersectionObserver((es) => { live = es[0].isIntersecting; }).observe(wheel);
+    const cols = F.map(col);
+    const paint = () => {
+      cvs.forEach((cv, i) => window.M0F.draw(F[i].figure, cv, t + i * 1.7, cols[i], false));
+      if (cur >= 0) window.M0F.draw(F[cur].figure, hubCv, t, cols[cur], true);
+      else window.M0F.idle(hubCv, t, n, cols);
+    };
+    (function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (live && !document.hidden) {
+        if (!reduce) t += dt;
+        if (!reduce || frame % 30 === 0) paint();
+        frame++;
+      }
+      requestAnimationFrame(loop);
+    })(last);
+  }
+
+  // The full shelves of theorems and settled problems, on the catalogue page.
   function headliners(D) {
     const data = D.records?.headliners || {};
     const shelves = [
       ["theorems", "Theorems from Math0", "Results developed here. Evidence labels distinguish written proofs from Lean-checked results and identify partial formalizations. Manuscripts have not been peer reviewed; literature priority is not implied.", "Source and context"],
       ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked. Math0 formalized the OEIS statements in-house; an independent assessor rated those results routine. The manuscripts have not been peer reviewed.", "Original problem"],
     ];
-    $("#records-lede").innerHTML = 'Jump to <a href="#theorems">theorems</a> or <a href="#solves">problems settled</a>. Better bounds and ongoing work live in the catalogue.';
-    $("#hall").innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
+    const host = $("#picks");
+    if (!host) return;
+    host.innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
       <h3 class="shelf-h">${title}<span class="cnt">${(data[key] || []).length}</span></h3>
       <p class="shelf-lede">${intro}</p><div class="exhibits">${(data[key] || []).map((r, i) => `<article class="exhibit">
       <div class="no">Nº ${i + 1}</div><h4>${esc(r.title)}</h4>
@@ -205,7 +340,7 @@
     if (location.hash === "#theorems" || location.hash === "#solves") {
       requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
     }
-    renderAllTex($("#hall"));
+    renderAllTex(host);
   }
 
   // ---------------------------------------------------------------- hall of records (site/records.json)
@@ -271,7 +406,9 @@
 
     const nRec = R.records.length, nCon = R.records.filter((r) => r.group === "constants").length;
     $("#records-lede").innerHTML = `${nRec} records from this repository: new best bounds, exact values and corrected statements, ${nCon} of them entered in Terence Tao's table of optimization constants. ` +
-      `Below them are ${R.showcase.length} results to show first and ${R.progress.length} further results on Erdős problems. Each plaque gives the previous best, the new result, how it is checked and where the proof is. ` +
+      `Below them are ${R.showcase.length} results to show first, ${R.progress.length} further results on Erdős problems` +
+      (R.headliners ? `, and the full lists of <a href="#theorems">${R.headliners.theorems.length} theorems</a> and <a href="#solves">${R.headliners.solves.length} problems settled</a>` : "") +
+      `. Each plaque gives the previous best, the new result, how it is checked and where the proof is. ` +
       `Written ${esc(R.asof)}. These tables move fast, and a plaque says so when a later result has beaten it.`;
     $("#records-fine").innerHTML = `Taken from the tracking issues ${(R.sources || []).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">#${esc(u.split("/").pop())}</a>`).join(" and ")}. ` +
       `Each pull request tag shows its state at the last rebuild of this page. These are research results, not peer-reviewed publications.`;
@@ -606,8 +743,10 @@
     const repo = D.repo || "https://github.com/Foundation-0/math0";
     $("#gh-link").href = repo; $("#foot-gh").href = repo;
     stats(D);
-    if ($("#headliners[data-headliners]")) headliners(D);
-    else {
+    if ($("#headliners[data-headliners]")) {
+      try { featured(D); } catch (e) { console.error("headliners:", e); }
+    } else {
+      try { headliners(D); } catch (e) { console.error("theorems and solves:", e); }
       try { hall(D); } catch (e) { console.error("hall of records:", e); }
       results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
     }
@@ -616,7 +755,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if ($("#headliners[data-headliners]") && /^(#(?:records|hall|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
+    if ($("#headliners[data-headliners]") && /^(#(?:records|hall|theorems|solves|results|kernel|certs|studies|frontier|blackboard|open-statements)$|#rec-)/.test(location.hash)) {
       location.replace("catalog.html" + location.hash);
       return;
     }

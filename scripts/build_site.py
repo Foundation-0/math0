@@ -1292,8 +1292,57 @@ RECORD_KEYS = {
 }
 
 
+# The homepage's one-screen display: a short, hand-picked list. Each entry names a figure that
+# site/js/figures.js draws, so a new figure needs code there before an entry can use it.
+FEATURED_MAX = 12
+FEATURED_KINDS = ("solved", "refuted", "progress", "record", "theorem")
+FEATURED_FIGURES = ("ulam", "cube", "sidon", "squarefree", "powerful", "rado", "ramsey", "cone")
+FEATURED_KEYS = ("id", "name", "kind", "figure", "headline", "claim", "breakthrough", "method", "proof", "links")
+FEATURED_PROSE = ("headline", "breakthrough", "before", "method", "proof")
+
+
 def record_prs(rec: dict) -> list[dict]:
-    return [p for sec in RECORD_KEYS for e in rec.get(sec, []) for p in e.get("prs", [])]
+    secs = list(RECORD_KEYS) + ["featured"]
+    return [p for sec in secs for e in rec.get(sec, []) if isinstance(e, dict) for p in e.get("prs", [])]
+
+
+def check_featured(entries) -> list[str]:
+    """Problems with records.json's "featured" list, one line each."""
+    if not isinstance(entries, list) or not entries:
+        return ["featured: expected a nonempty list"]
+    errs: list[str] = []
+    if len(entries) > FEATURED_MAX:
+        errs.append(f"featured: {len(entries)} entries; the display holds at most {FEATURED_MAX}")
+    ids: set[str] = set()
+    for i, e in enumerate(entries):
+        where = f"featured[{i}]" + (f" ({e['id']})" if isinstance(e, dict) and e.get("id") else "")
+        if not isinstance(e, dict):
+            errs.append(f"{where}: not an object")
+            continue
+        errs += [f"{where}: missing {k}" for k in FEATURED_KEYS if not e.get(k)]
+        if e.get("id") in ids:
+            errs.append(f"{where}: duplicate id")
+        ids.add(e.get("id"))
+        if e.get("kind") and e["kind"] not in FEATURED_KINDS:
+            errs.append(f"{where}: unknown kind {e['kind']!r}")
+        if e.get("figure") and e["figure"] not in FEATURED_FIGURES:
+            errs.append(f"{where}: unknown figure {e['figure']!r}")
+        if len(str(e.get("name") or "")) > 30:
+            errs.append(f"{where}: name longer than 30 characters")
+        # a field may hold several paragraphs, split by a blank line, and TeX may not cross one
+        errs += [f"{where}: unpaired $ in {k}" for k in FEATURED_PROSE
+                 if any(par.count("$") % 2 for par in re.split(r"\n\s*\n", str(e.get(k) or "")))]
+        for l in e.get("links") or []:
+            u = str(l.get("url") or "") if isinstance(l, dict) else ""
+            sub = re.fullmatch(r"[a-z0-9-]+/", u) and (ROOT / "site" / u / "index.html").is_file()
+            if not (isinstance(l, dict) and l.get("label") and (u.startswith("https://") or sub)):
+                errs.append(f"{where}: a link needs a label and an https URL or a site subpage: {l!r}")
+        for p in e.get("prs", []):
+            ok = (isinstance(p, dict) and re.fullmatch(r"[\w.-]+/[\w.-]+", str(p.get("repo", "")))
+                  and isinstance(p.get("number"), int) and p.get("state") in PR_STATES)
+            if not ok:
+                errs.append(f"{where}: bad PR reference {p!r}")
+    return errs
 
 
 def check_records(rec: dict) -> list[str]:
@@ -1332,6 +1381,7 @@ def check_records(rec: dict) -> list[str]:
                       and isinstance(p.get("number"), int) and p.get("state") in PR_STATES)
                 if not ok:
                     errs.append(f"{where}: bad PR reference {p!r}")
+    errs += check_featured(rec.get("featured"))
     picks = rec.get("headliners")
     if not isinstance(picks, dict) or set(picks) != {"theorems", "solves"}:
         errs.append("headliners: expected theorem and solve shelves")
