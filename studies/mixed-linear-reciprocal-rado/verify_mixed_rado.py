@@ -23,6 +23,45 @@ def lower(k, l, n):
     need(F(l, blue[-1]) > F(1, blue[0]), "blue range")
 
 
+def is_prime(p):
+    return p >= 2 and all(p % d for d in range(2, int(p**0.5)+1))
+
+
+def extension(k, l):
+    """The canonical colouring of [1, p], p = k*l+k-1 prime, with p coloured blue.
+
+    Checks (exactly) that it has no red solution of the k-sum equation and no blue
+    solution of the l-term reciprocal equation, which gives F(k, l) >= k*l+k.
+    This is Theorem 4.1 of Gaiser-Zavhorodko (arXiv:2612.02949v1); here it is only
+    checked for the (k, l) the oracle visits, not proved in Lean."""
+    z, p = k*l, k*l+k-1
+    need(is_prime(p) and k >= 4 and l >= k*k, "prime domain")
+    red = list(range(1, k)) + list(range(z, p))
+    mask = sum(1 << x for x in red)
+    sums = 1
+    for _ in range(k):
+        out = 0
+        for x in red:
+            out |= sums << x
+        sums = out & ((1 << (p+1))-1)
+    need(not sums & mask, "red collision")
+    # Blue vertices are [k, z-1] and p.  A blue solution avoiding p has
+    # sum >= l/(z-1) > 1/k >= 1/y (as in `lower`).  A solution using p exactly m
+    # times (1 <= m <= l): the other l-m terms have denominators < p, so their sum R
+    # has denominator coprime to p, hence so must 1/y - m/p; and R lies in
+    # [(l-m)/(z-1), (l-m)/k].
+    need(F(l, z-1) > F(1, k), "blue range")
+    for m in range(1, l+1):
+        for y in list(range(k, z)) + [p]:
+            t = F(1, y) - F(m, p)
+            if t.denominator % p == 0:
+                continue
+            if m == l:
+                need(t != 0, "blue solution through p")
+            else:
+                need(not F(l-m, z-1) <= t <= F(l-m, k), "blue solution through p")
+
+
 def edge(k, l, n, color, y, xs):
     need(color in (0, 1), "color")
     need(len(xs) == (l if color else k), "arity")
@@ -140,6 +179,8 @@ def controls():
         ("vertex", lambda: check(1, 4, [0]*22)),
         ("vertex", lambda: check(0, 92, [89, 1, 1, 1])),
         ("color", lambda: check(2, 4, [1]*4)),
+        ("prime domain", lambda: extension(4, 18)),
+        ("prime domain", lambda: extension(3, 17)),
         ("satisfiable", lambda: need(refute([check(0, 4, [1]*4)], {}),
                                      "satisfiable")),
     ]
@@ -170,7 +211,15 @@ def main():
                 lower(k, l, k*l+m-1)
                 upper(k, l, t, m, k*l+m)
                 exact += 1
-    print("bounds", near, "sharp", exact, "rejected", controls())
+    ext = 0
+    for k in range(4, 9):
+        for l in range(k*k, k*k+80):
+            if is_prime(k*l+k-1):
+                extension(k, l)
+                ext += 1
+    need(ext > 0, "no prime case")
+    print("bounds", near, "sharp", exact, "prime-extension", ext,
+          "rejected", controls())
 
 
 if __name__ == "__main__":
