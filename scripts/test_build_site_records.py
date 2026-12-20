@@ -27,6 +27,9 @@ def tiny(state="open") -> dict:
     return {
         "groups": {"g": {"title": "G"}},
         "headliners": committed()["headliners"],
+        "featured": [{"id": "f", "name": "A problem", "kind": "solved", "figure": "ulam", "headline": "h",
+                      "claim": "c", "breakthrough": "b", "method": "m", "proof": "p",
+                      "links": [{"label": "Proof", "url": "https://example.invalid/f"}], "prs": [dict(pr)]}],
         "records": [{"id": "a", "group": "g", "badge": "x", "title": "t", "claim": "c", "text": "t",
                      "evidence": "e", "url": "https://example.invalid/a", "prs": [dict(pr)]}],
         "showcase": [{"title": "t", "tex": "x", "text": "t", "evidence": "e",
@@ -79,6 +82,82 @@ class CommittedFile(unittest.TestCase):
             self.assertTrue(e["prs"], e["id"])
 
 
+class OptedInHeadliners(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.flags = Path(tmp.name) / "headliners"
+        for shelf in ("theorems", "solves"):
+            (self.flags / shelf).mkdir(parents=True)
+        self.p = patch.object(B, "HEADLINERS", self.flags)
+        self.p.start()
+        self.addCleanup(self.p.stop)
+        self.card = {"title": "An exact result", "tex": "x=1", "text": "Proved for x.",
+                     "evidence": "Written proof", "proof": "README.md",
+                     "problem": "https://example.org/problem"}
+
+    def put(self, shelf, name, **changes):
+        card = self.card | {"proof": "docs/FUTURE_BACK_UNLOCKS.md"} | changes
+        (self.flags / shelf / name).write_text(json.dumps(card), encoding="utf-8")
+
+    def test_only_flagged_paths_are_read(self):
+        (self.flags.parent / "HEADLINER_ENTRY.json").write_text("not a card")
+        self.assertEqual(B.build_records(online=False)["headliners"], committed()["headliners"])
+
+    def test_cards_append_to_the_selected_shelves(self):
+        self.put("solves", "z-flag.json", proof="studies/abc-curvature-rigidity/README.md")
+        self.put("theorems", "a-flag.json")
+        # Remove matching curated links in this fixture to test both paths without duplicates.
+        r = committed()
+        r["headliners"]["theorems"] = [r["headliners"]["theorems"][1]]
+        B.add_opted_in_headliners(r)
+        self.assertEqual(r["headliners"]["theorems"][-1]["url"],
+                         B.REPO_URL + "/blob/main/docs/FUTURE_BACK_UNLOCKS.md")
+        self.assertEqual(r["headliners"]["solves"][-1]["title"], "An exact result")
+        self.assertIsNotNone(r["headliners"]["theorems"][0].get("evidence"))
+        self.assertEqual(B.check_records(r), [])
+
+    def test_opt_in_changes_one_shelf_without_changing_wheel(self):
+        self.put("solves", "example.json", proof="docs/future_back_unlocks_checks.py")
+        baseline = committed()
+        actual = B.build_records(online=False)
+        self.assertEqual(actual["featured"], baseline["featured"])
+        self.assertEqual(actual["headliners"]["theorems"], baseline["headliners"]["theorems"])
+        self.assertEqual(actual["headliners"]["solves"][:-1], baseline["headliners"]["solves"])
+        self.assertEqual(actual["headliners"]["solves"][-1]["title"], "An exact result")
+
+    def test_nonexistent_or_traversing_proof_rejects_build(self):
+        for proof in ("docs/nonexistent.md", "docs/../README.md", "/tmp/proof"):
+            with self.subTest(proof=proof):
+                self.put("solves", "flag.json", proof=proof)
+                with self.assertRaisesRegex(SystemExit, "existing repository file"):
+                    B.build_records(online=False)
+
+    def test_duplicate_result_id_across_shelves_rejects_build(self):
+        self.put("solves", "same-id.json")
+        self.put("theorems", "same-id.json")
+        with self.assertRaisesRegex(SystemExit, "duplicate result ID"):
+            B.build_records(online=False)
+
+    def test_duplicate_of_curated_card_rejects_build(self):
+        self.put("theorems", "flag.json")
+        with self.assertRaisesRegex(SystemExit, "repeated proof link"):
+            B.build_records(online=False)
+
+    def test_non_https_source_and_malformed_json_reject_build(self):
+        self.put("solves", "flag.json", problem="javascript:alert(1)")
+        with self.assertRaisesRegex(SystemExit, "public HTTPS"):
+            B.build_records(online=False)
+        (self.flags / "solves" / "flag.json").write_text("[")
+        with self.assertRaisesRegex(SystemExit, "flag.json"):
+            B.build_records(online=False)
+
+    def test_review_only_proof_cannot_be_used(self):
+        self.put("theorems", "flag.json", proof="studies/only-in-open-pr/README.md")
+        with self.assertRaisesRegex(SystemExit, "existing repository file"):
+            B.build_records(online=True, fetch=lambda _: self.fail("validation must precede API calls"))
+
+
 class Checks(unittest.TestCase):
     def test_tiny_file_passes(self):
         self.assertEqual(B.check_records(tiny()), [])
@@ -118,6 +197,57 @@ class Checks(unittest.TestCase):
         self.assertTrue(any("unpaired $ in text" in e for e in B.check_records(r)))
 
 
+class Featured(unittest.TestCase):
+    def test_committed_list_fits_one_screen(self):
+        f = committed()["featured"]
+        self.assertGreater(len(f), 0)
+        self.assertLessEqual(len(f), B.FEATURED_MAX)
+
+    def test_committed_figures_are_all_drawn(self):
+        figures = (Path(__file__).resolve().parent.parent / "site" / "js" / "figures.js").read_text(encoding="utf-8")
+        for name in B.FEATURED_FIGURES:
+            self.assertIn(f"{name}(", figures, f"site/js/figures.js draws no {name!r} figure")
+
+    def test_too_many_entries_are_rejected(self):
+        r = tiny()
+        one = r["featured"][0]
+        r["featured"] = [dict(one, id=f"f{i}") for i in range(B.FEATURED_MAX + 1)]
+        self.assertTrue(any("at most" in e for e in B.check_records(r)))
+
+    def test_unknown_kind_and_figure_are_rejected(self):
+        r = tiny()
+        r["featured"][0].update(kind="big", figure="spiral")
+        errs = B.check_records(r)
+        self.assertTrue(any("unknown kind" in e for e in errs))
+        self.assertTrue(any("unknown figure" in e for e in errs))
+
+    def test_duplicate_id_and_missing_field_are_rejected(self):
+        r = tiny()
+        r["featured"].append(dict(r["featured"][0], method=""))
+        errs = B.check_records(r)
+        self.assertTrue(any("duplicate id" in e for e in errs))
+        self.assertTrue(any("missing method" in e for e in errs))
+
+    def test_links_must_be_https_or_an_existing_subpage(self):
+        r = tiny()
+        r["featured"][0]["links"] = [{"label": "x", "url": "javascript:alert(1)"}, {"label": "y", "url": "no-such-page/"}]
+        self.assertEqual(sum("a link needs" in e for e in B.check_records(r)), 2)
+        r["featured"][0]["links"] = [{"label": "x", "url": "curvature-rigidity/"}]
+        self.assertEqual(B.check_records(r), [])
+
+    def test_unpaired_dollar_in_prose_is_rejected(self):
+        r = tiny()
+        r["featured"][0]["method"] = "costs $5"
+        self.assertTrue(any("unpaired $ in method" in e for e in B.check_records(r)))
+
+    def test_tex_may_not_cross_a_paragraph_break(self):
+        r = tiny()
+        r["featured"][0]["method"] = "first $x$ paragraph\n\nsecond $y$ paragraph"
+        self.assertEqual(B.check_records(r), [])
+        r["featured"][0]["method"] = "first $x\n\ny$ paragraph"
+        self.assertTrue(any("unpaired $ in method" in e for e in B.check_records(r)))
+
+
 class Refresh(unittest.TestCase):
     def fetch_from(self, answers):
         seen = []
@@ -133,7 +263,7 @@ class Refresh(unittest.TestCase):
     def test_open_pr_that_merged_becomes_merged_everywhere(self):
         r = tiny()
         fetch, seen = self.fetch_from({"7": {"state": "closed", "merged_at": "2026-12-19T00:00:00Z"}})
-        self.assertEqual(B.refresh_record_prs(r, fetch), 3)
+        self.assertEqual(B.refresh_record_prs(r, fetch), 4)
         self.assertEqual({p["state"] for p in B.record_prs(r)}, {"merged"})
         self.assertEqual(len(seen), 1)  # one lookup per distinct PR
 
