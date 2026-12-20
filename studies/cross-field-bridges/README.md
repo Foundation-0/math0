@@ -4,13 +4,15 @@ This study reads the 58 open result pull requests and the merged studies of this
 
 A bridge counts only if both sides are written down as explicit objects and the map between them runs as a computation. No entry below is a claim that a result is new. Every entry stays at "treat as known" until someone reads the outside literature in full.
 
+A second pass, in [PEELING.md](PEELING.md), asks what kind of thing each tested bridge is. Its answer is that all five are translations between two names for one object, and that such a translation is worth only what moves across it. That pass also explains the odd peak found in R1 and turns it into a family with a tested prediction. Read the status column below with that in mind.
+
 Snapshot: main at `b56aa33`, open pull requests as of 19 December 2026.
 
 ## The bridges at a glance
 
 | Id | math0 result | Outside object | Status | What is already known |
 |---|---|---|---|---|
-| R1 | Interval-weighted Davenport constants (#251, #242) | Shortest vectors of modular lattices, as in lattice cryptography | Ran here | The restatement is elementary. One search found no source for it. |
+| R1 | Interval-weighted Davenport constants (#251, #242) | Shortest vectors of modular lattices, as in lattice cryptography | Ran here | The restatement is elementary. With labels removed the object is a cube packing on a torus, studied as perfect codes in the maximum metric. |
 | R2 | Three-support Davenport constant of a rectangle (#208) | Largest circuit of an integer program with two rows | Ran here | The link is published (Kuhlmann, Oertel, Wengiel 2026). The exact value is the new part. |
 | R3 | Exact 2-adic orbit laws (#216, #231) | Full-period nonlinear random number generators | Ran here | The period follows from known 2-adic ergodic theory. |
 | R4 | Maximum frustration of clique books (#219, #244, #256) | Highest ground-state energy of a small spin glass | Ran here | The link is textbook. Part of the family overlaps Gadouleau and Zeng 2026. |
@@ -30,7 +32,7 @@ Pull request #211 already maps the number theory that follows from the upstream 
 
 ## Bridges tested here
 
-Each probe is a standalone Python file in [probes](probes) that uses integers and exact fractions only and shares no code with the study it tests. [verify.sh](verify.sh) runs all five in three interpreter modes. A second checker, written without sight of the probes, is in [verification](verification), and [AUDIT_LOG.md](AUDIT_LOG.md) records every run.
+Each probe is a standalone Python file in [probes](probes) that uses integers and exact fractions only and shares no code with the study it tests. [verify.sh](verify.sh) runs every probe in three interpreter modes. A second checker, written without sight of the probes, is in [verification](verification), and [AUDIT_LOG.md](AUDIT_LOG.md) records every run.
 
 ### R1. Weighted zero-sums are shortest vectors of a lattice
 
@@ -49,11 +51,15 @@ $L(A)$ is the lattice of the Short Integer Solution problem, on which much latti
 | exact $\mu(n,2,3)$ | 1 | 1 | 2 | 2 | 2 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 6 | 6 | 6 |
 | Minkowski bound | 1 | 2 | 2 | 2 | 3 | 3 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 7 | 7 |
 
-**A lead for the source study.** The table is not monotone: $\mu(8,2,3)=4$ but $\mu(9,2,3)=3$. In the source's language, $D_4(C_7^2)=3$, $D_4(C_8^2)=4$ and $D_4(C_9^2)=3$. This is an isolated peak in rank two at $q=4$, which is outside the family $q=(m-1)m^{R-1}$ that #251 treats. The witness at $n=8$ is the sequence $(1,0),(0,1),(2,4)$. It is exact for this range only and has no proof for a general family yet.
+**A lead for the source study.** The table is not monotone: $\mu(8,2,3)=4$ but $\mu(9,2,3)=3$. In the source's language, $D_4(C_7^2)=3$, $D_4(C_8^2)=4$ and $D_4(C_9^2)=3$. This is an isolated peak in rank two at $q=4$, which is outside the family $q=(m-1)m^{R-1}$ that #251 treats. The witness at $n=8$ is the sequence $(1,0),(0,1),(2,4)$. It is exact for this range only.
+
+The second pass explains it. At $n=8$ the eight cubes of side 4 around the kernel points tile the torus exactly. The same happens at every $n=m^{R+1}$ with $q=m^R$, with a short proof, and the value dropped again just after that point in all eight cases tried. See [PEELING.md](PEELING.md).
 
 **What it could open.** Security estimates for lattice schemes use Minkowski's bound or a Gaussian estimate for the shortest vector. The source theorems give the exact worst case for whole ranges of the modulus, and they show the worst case can drop when the modulus grows. The moduli here are tiny next to cryptographic ones, so the use is as a test bed for those estimates, not as an attack or a parameter choice.
 
 **Next test.** Compute $\mu$ for rank three and four at small moduli and compare its gap to Minkowski's bound against the gap the Gaussian heuristic predicts. **Kill test.** If the exact values track $\lfloor n^{R/k}\rfloor$ with a bounded number of exceptions as $n$ grows, the bridge adds nothing to existing estimates.
+
+The second pass ran this in rank two up to $n=64$. The bound is missed at 48 of 63 moduli, so the kill test did not fire.
 
 ### R2. A Davenport constant is the largest circuit of a two-row integer program
 
@@ -189,6 +195,7 @@ Python 3 standard library only. The probes take about six minutes of processor t
 ## Sources
 
 - V. Anashin, *Non-Archimedean ergodic theory and pseudorandom generators*, arXiv:0710.1418.
+- A. Campello, G. C. Jorge, J. E. Strapasson, S. I. R. Costa, *Perfect codes in the $\ell_p$ metric*, arXiv:1506.02517.
 - M. Gadouleau, H. Zeng, *On the maximum frustration index of a graph*, arXiv:2606.11108.
 - B. Girard, A. Plagne, *The Davenport constant of balls and boxes*, arXiv:2510.20412.
 - T. E. Hull, A. R. Dobell, *Random number generators*, SIAM Review 4 (1962).
@@ -196,4 +203,5 @@ Python 3 standard library only. The probes take about six minutes of processor t
 - S. Kuhlmann, T. Oertel, N. Wengiel, *Davenport constants of high-dimensional integer sets*, arXiv:2611.14140.
 - S. Kuhlmann, L. Xu, *Sharp proximity bounds for integer programs with few rows*, arXiv:2611.14052.
 - L. E. Marchan, O. Ordaz, I. Santos, W. A. Schmid, *Multi-wise and constrained fully weighted Davenport constants and interactions with coding theory*, arXiv:1407.1966.
+- C. Qureshi, S. I. R. Costa, *On cube tilings of tori and classification of perfect codes in the maximum metric*, arXiv:1512.05908.
 - D. Turturean, *A proof of the Aaronson-Ambainis conjecture*, arXiv:2611.09773.

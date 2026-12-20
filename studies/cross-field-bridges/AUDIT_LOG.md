@@ -78,6 +78,31 @@ One web search per bridge, then four papers read in part through a fetch tool th
 
 No search was run for R5, S2 to S6, S9 or S10.
 
+## Second pass: peeling
+
+The method was read from `Foundation-0/aletheia` at commit `304cdf9`: Gate 5, the five-check transfer list and the label-stripping stage. The first pass had covered typed objects, a runnable map and the clean-room check. It had not tested discriminating power, direction of transfer or the point where each link breaks. [PEELING.md](PEELING.md) records that pass.
+
+| Probe | Claim tested | Label | Range | Checks | Result |
+|---|---|---|---|---|---|
+| `probe_peel_cube_packing.py` | Cyclic form of $\mu$, values for rank two, the tiling family, the drop after it | exact | $n=2..64$ plus 65, 125, 126, 217 in rank two, 23 family pairs, 17 and 82 in rank three, 33 in rank four, rank one for $m=2..7$ | 221 | PASS |
+
+- The cyclic form agrees with the 19 values that the first probe and the first independent check found by column search.
+- The drop after the family point was written down as a guess after $n=8$ and $n=27$, then tested at the six further cases. All six agreed.
+- No new null panel was run for layer 2. The random-case runs of the first pass are reused as that test for R4 and R5, and R1 and R2 hold by definition.
+- Two more web searches were run for the label-stripped object. They returned arXiv:1506.02517 and arXiv:1512.05908 on perfect codes in the maximum metric. Only search summaries were read.
+- The source pull requests #251 and #242 were searched for those names and for "tiling" and "perfect code". Neither cites that field.
+
+A second checker, again a different model, received the claims as plain statements and was told not to open `probes/` or the earlier checks. It wrote `verification/checks/check_006_cube_packing.py` and its own log, [verification/AUDIT_LOG_006.md](verification/AUDIT_LOG_006.md), kept as written. It verified all seven claims and found no value that differs.
+
+- Values for $n=2..64$, the attained and missed sets, and the two drops: verified, exact. For each $n$ it also built a matrix that attains the value.
+- The cyclic reduction: verified against a search with no reduction for $n\le14$ in rank two, $n\le40$ in rank one, and tiny cases in ranks three and four. Beyond those ranges the values rest on the reduction and its proof.
+- The tiling family and its proof: verified for the listed pairs, and each proof step was tested for every $j$. It judged the proof sound, composite $m$ included.
+- The eight drop values and the rank-one counter-case: verified, exact.
+- Its remark: inside the formula the prime condition is redundant, because a vector that vanishes modulo $p$ has a zero multiple. The condition matters only for the statement about kernels.
+- Thirteen false claims were each rejected by its script.
+
+`./verify.sh verification/checks` replayed all six check scripts in the three modes with byte-identical output. The new probe has output hash `473f010dc98e3e4e5d268712bd8bf3e61e53c8fa5015d5f6e21d613c5c1eaf58` and the new check `f3c7cbaf57537116c5340a2cabc5c90d97a85d91dca4ec8e75d7ebb659cd312c`. The hand proofs are not machine-checked.
+
 ## Failed and partial runs
 
 - The first version of the spin-glass probe did not finish in ten minutes. Its dominance pruning grew quadratically on paired pages. It was rewritten to build pruned sum sets for single and paired pages separately. The five-vertex range was then cut from 8 pages to 5, because one case took four minutes.
@@ -88,5 +113,7 @@ No search was run for R5, S2 to S6, S9 or S10.
 
 - No CI workflow was added. `verify.sh` is the replay.
 - No bridge in the "stated" list was executed.
+- The peeling pass was not run on the ten stated bridges.
+- The drop after the family point has no proof.
 - No contact was made with the authors of the source pull requests. The lead in R1 and the citations in R3 and R4 are recorded here for them.
 - No outside paper was read in full.
