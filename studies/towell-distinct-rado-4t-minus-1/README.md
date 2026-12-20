@@ -21,7 +21,7 @@ settling the $k \equiv 3 \pmod 4$ infinite subfamily of Towell's fourth distinct
    Once $N$ reaches $4t^2 + 2t + 1$, the top blue-ceiling equation $(N - 1) + N = (2t + 2) + (4t - 1)(2t + 1)$ enters $[1, N]$. Together with $65$ further linear equations on $21$ affine integers — thirteen low points $\{1, 2, t, t+1, t+2, 2t-1, 2t, 2t+1, 2t+2, 3t+1, 4t, 5t-1, 5t+1\}$ and eight high points $\{N-4t-1, N-4t+1, N-3t-1, N-3t+1, N-2t, N-2, N-1, N\}$ — it forms a $66$-edge $4$-uniform hypergraph with no avoiding two-colouring. All $21$ affine coordinates remain pairwise distinct in $[1, N]$ for every $t \ge 3$, so one finite Boolean refutation settles the entire infinite family.
 
 3. **Sharpness of $t \ge 3$:**
-   At $t = 2$ ($k = 7$), the affine coordinates collide (`2 = t`, `t + 1 = 2t - 1`) and the threshold itself departs from $(k^2 + 4k + 7)/4 = 21$: colouring $\{1, 2, 3, 4, 7, 21\}$ red avoids every distinct monochromatic solution on $[1, 21]$ (and exact search gives $R_2^{\neq}(7) = 22$).
+   At $t = 2$ ($k = 7$), the affine coordinates collide (`2 = t`, `t + 1 = 2t - 1`) and the threshold itself departs from $(k^2 + 4k + 7)/4 = 21$: colouring $\{1, 2, 3, 4, 7, 21\}$ red avoids every distinct monochromatic solution on $[1, 21]$. The committed oracle checks that avoiding colouring; the upper side at 22 was checked separately in [independent review](https://github.com/Foundation-0/math0/pull/213#discussion_r4990359428), not by this study’s oracle.
 
 ## Scope
 
