@@ -1,5 +1,7 @@
 # Bipartite Ramsey multiplicity for an even number of rows
 
+**Status:** Lean-kernel checked for the 68 theorems listed in `manifest.json` (Lean 4.36.0, `Init` only; axioms limited to `propext`, `Classical.choice`, `Quot.sound`), with an exact-integer Python verifier replaying the counts. Not peer reviewed and not independently replicated beyond the CI workflow `.github/workflows/even-row-bipartite-ramsey-multiplicity-ci.yml`.
+
 Let $M_{2k}(n,t)$ be the minimum number of monochromatic copies of $K_{2,t}$ in a red–blue colouring of $K_{2k,n}$. The two-vertex part lies on the $2k$ rows. We take $k\ge 1$, $n\ge 0$ and $t\ge 2$. Each copy is counted once.
 
 We prove a lower bound for every even number of rows. **A single explicit colouring at each width attains the minimum for every target size** in the ranges below.
@@ -117,6 +119,8 @@ sha256sum "$build/normal"
 ```
 
 The integer verifier reads all four tables from the Lean source. It checks 54,264 pair cases at widths 0 through 15, 230,242 comparisons of the hinge, anchor and residue formulas for $1\le k\le66$, and the boundary gap for $4\le k\le500$. It checks 22,940 constructed cases using each long seed with zero through four added blocks and all short seeds, for $2\le t\le n+2$. Controls include a bit flip, a weight-preserving swap, the width-nine gap and parity increments.
+
+`check.sh` in this directory runs all of the above (plus manifest hash, theorem-count and forbidden-construct checks) and is run by `.github/workflows/even-row-bipartite-ramsey-multiplicity-ci.yml` on every change under this directory.
 
 ## Related work and scope
 

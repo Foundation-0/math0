@@ -124,6 +124,7 @@
   "files": {
     "EvenRowBipartiteRamsey.lean": "93b091a28836e8979233cd0f7bb6c61bbf7b038c0857e365590f75895fbaba2d",
     "verify_even_row_bipartite_ramsey.py": "72d27d9e9a69f08395f2b2457b886eba4172e7d712181b091291e409acbe047a",
-    "README.md": "7fd0815dd02b94bc11a21d22622219bd7982480beea28d02746030a044d08bbd"
+    "README.md": "6d56b45e0fe7702d4c2216a366a5057c168dab606b352404f1cf3dddb5690205",
+    "check.sh": "0a2d0a568c3c79cacc18d15328d80c47dd41d800be38bba9cd2ee6f2cc304d88"
   }
 }
