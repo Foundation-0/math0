@@ -8,7 +8,7 @@ For every integer $t \ge 2$ and $k = 4t + 1$, this study proves the exact infini
 
 $$R_2^{\neq}(4t + 1) = 4t^2 + 6t + 3 = \frac{k^2 + 4k + 7}{4},$$
 
-settling the $k \equiv 1 \pmod 4$ infinite subfamily of Towell's fourth distinct-variable Rado conjecture (March 2026, [DOI 10.5281/zenodo.19154853](https://doi.org/10.5281/zenodo.19154853)). Paired with the companion $k = 4t - 1$ ($t \ge 3$) formalisation in `studies/towell-distinct-rado-4t-minus-1`, this completes the exact formula $R_2^{\neq}(k) = (k^2 + 4k + 7)/4$ for **every odd integer $k \ge 9$** (with the three finite small-odd exceptions $R_2^{\neq}(3) = 11$, $R_2^{\neq}(5) = 14$, and $R_2^{\neq}(7) = 22$).
+settling the $k \equiv 1 \pmod 4$ infinite subfamily of Towell's fourth distinct-variable Rado conjecture (March 2026, [DOI 10.5281/zenodo.19154853](https://doi.org/10.5281/zenodo.19154853)). Paired with the companion $k = 4t - 1$ ($t \ge 3$) formalisation in [companion PR #213](https://github.com/Foundation-0/math0/pull/213), this completes the exact formula $R_2^{\neq}(k) = (k^2 + 4k + 7)/4$ for **every odd integer $k \ge 9$** (with the three finite small-odd exceptions $R_2^{\neq}(3) = 11$, $R_2^{\neq}(5) = 14$, and $R_2^{\neq}(7) = 22$).
 
 ## Exact Lower Construction and Finite Parametric Forcing Core
 
