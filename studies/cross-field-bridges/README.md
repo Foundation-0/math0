@@ -6,6 +6,8 @@ A bridge counts only if both sides are written down as explicit objects and the 
 
 A second pass, in [PEELING.md](PEELING.md), asks what kind of thing each tested bridge is. Its answer is that all five are translations between two names for one object, and that such a translation is worth only what moves across it. That pass also explains the odd peak found in R1 and turns it into a family with a tested prediction. Read the status column below with that in mind.
 
+A third pass, in [WHY_PEEL_AND_UNLOCKS.md](WHY_PEEL_AND_UNLOCKS.md), asks why of each finding until the answer is a textbook fact. It proves that the value drops right after the tiling point in every rank from two up, which completes the peak. The questions it leaves are in [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md), each with a kill test.
+
 Snapshot: main at `b56aa33`, open pull requests as of 19 December 2026.
 
 ## The bridges at a glance
@@ -53,7 +55,7 @@ $L(A)$ is the lattice of the Short Integer Solution problem, on which much latti
 
 **A lead for the source study.** The table is not monotone: $\mu(8,2,3)=4$ but $\mu(9,2,3)=3$. In the source's language, $D_4(C_7^2)=3$, $D_4(C_8^2)=4$ and $D_4(C_9^2)=3$. This is an isolated peak in rank two at $q=4$, which is outside the family $q=(m-1)m^{R-1}$ that #251 treats. The witness at $n=8$ is the sequence $(1,0),(0,1),(2,4)$. It is exact for this range only.
 
-The second pass explains it. At $n=8$ the eight cubes of side 4 around the kernel points tile the torus exactly. The same happens at every $n=m^{R+1}$ with $q=m^R$, with a short proof, and the value dropped again just after that point in all eight cases tried. See [PEELING.md](PEELING.md).
+The second pass explains it. At $n=8$ the eight cubes of side 4 around the kernel points tile the torus exactly. The same happens at every $n=m^{R+1}$ with $q=m^R$, with a short proof, and the value dropped again just after that point in all eight cases tried. The third pass proves that drop for every rank from two up. See [PEELING.md](PEELING.md) and [WHY_PEEL_AND_UNLOCKS.md](WHY_PEEL_AND_UNLOCKS.md).
 
 **What it could open.** Security estimates for lattice schemes use Minkowski's bound or a Gaussian estimate for the shortest vector. The source theorems give the exact worst case for whole ranges of the modulus, and they show the worst case can drop when the modulus grows. The moduli here are tiny next to cryptographic ones, so the use is as a test bed for those estimates, not as an attack or a parameter choice.
 

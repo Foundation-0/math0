@@ -53,24 +53,45 @@
   },
   {
    "id": "XFB-R1b",
-   "title": "The value drops just after a perfect cube tiling in rank two and above",
+   "title": "The value drops just after a perfect cube tiling in every rank from two up",
+   "status": "verified",
+   "priority": "high",
+   "trigger_type": "anomaly",
+   "raw_anchors": [
+    "studies/cross-field-bridges/WHY_PEEL_AND_UNLOCKS.md",
+    "studies/cross-field-bridges/probes/probe_peel_cliff.py",
+    "studies/cross-field-bridges/probes/probe_peel_cube_packing.py",
+    "math0#251"
+   ],
+   "prototype_friction": [
+    "First seen in eight cases with no proof.",
+    "A hand proof now covers all R >= 2 and m >= 2. It is not machine-checked.",
+    "In rank one the same count is an equality and the code (1, m) modulo m^2 + 1 exists."
+   ],
+   "steelmanned_hypothesis": "For every R >= 2 and m >= 2, mu(m^(R+1)+1, R, R+1) < m^R. With the tiling family this gives (D_q(C_(n-1)^R), D_q(C_n^R), D_q(C_(n+1)^R)) = (R+1, R+2, R+1) at n = m^(R+1), q = m^R.",
+   "exact_operator_or_object": "the inequality m X^(R-1) <= (m-1)(X+1)^(R-1) + (X-m)^(R-1) with X = m^(R+1), forced by a code of distance m^R at n = m^(R+1)+1 and false for R >= 2",
+   "oracle_class": "exact",
+   "falsification_criterion": "A gap in one of the five proof steps, or one pair (R,m) with R >= 2 and a cyclic subgroup modulo m^(R+1)+1 of sup-norm distance at least m^R."
+  },
+  {
+   "id": "XFB-R1c",
+   "title": "Which q are free at n = m q: one rule in rank two, none yet above",
    "status": "probing",
    "priority": "high",
    "trigger_type": "anomaly",
    "raw_anchors": [
-    "studies/cross-field-bridges/probes/probe_peel_cube_packing.py",
-    "studies/cross-field-bridges/PEELING.md",
+    "studies/cross-field-bridges/probes/probe_peel_cliff.py",
+    "studies/cross-field-bridges/FUTURE_BACK_UNLOCKS.md",
     "math0#251"
    ],
    "prototype_friction": [
-    "Exact in eight cases only: rank 2 with m = 2..6, rank 3 with m = 2, 3, rank 4 with m = 2.",
-    "The volume bound does not force the drop.",
-    "In rank one there is no drop for m = 2..7."
+    "Exact for m = 2..5 in rank two only.",
+    "The guessed higher-rank form is false: rank three gives 2, 4, 8 for m = 2 and 2 to 12, 14, 15, 18, 27 for m = 3."
    ],
-   "steelmanned_hypothesis": "For every R >= 2 and m >= 2, mu(m^(R+1)+1, R, R+1) < m^R, so D_q(C_n^R) with q = m^R returns to R+1 at n = m^(R+1)+1.",
-   "exact_operator_or_object": "mu(m^(R+1)+1, R, R+1) against m^R; observed values 3, 8, 14, 23, 32 in rank 2, then 7 and 25 in rank 3, then 11 in rank 4",
+   "steelmanned_hypothesis": "In rank two a free sequence of length 3 exists at n = m q exactly when q <= (m-1) m or q = m^2. The family of math0#251 is the top of the first range and the tiling point is isolated.",
+   "exact_operator_or_object": "the set of q in [2, m^2] with mu(m q, 2, 3) >= q",
    "oracle_class": "exact",
-   "falsification_criterion": "One pair (R,m) with R >= 2 and a cyclic subgroup modulo m^(R+1)+1 of sup-norm distance at least m^R."
+   "falsification_criterion": "At m = 6, some q in 31..35 that is free at n = 6 q, or some q <= 30 that is not."
   },
   {
    "id": "XFB-R2",

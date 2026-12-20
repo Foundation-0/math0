@@ -90,7 +90,9 @@ After $n=8$ and $n=27$ the value drops: $\mu(9)=3<4$ and $\mu(28)=8<9$. The volu
 | 3 | 3 | 82 | 25 | 27 |
 | 4 | 2 | 33 | 11 | 16 |
 
-The drop appears in all eight cases. It does not appear in rank one, where the value at $m^2+1$ stays $m$ for $m=2..7$. So the peak pattern $(R+1,R+2,R+1)$ of #251 recurs at every $n=m^{R+1}$ tried in rank two and above. The left side and the peak are proved. The right side is exact in these eight cases only and has no proof.
+The drop appears in all eight cases. It does not appear in rank one, where the value at $m^2+1$ stays $m$ for $m=2..7$. So the peak pattern $(R+1,R+2,R+1)$ of #251 recurs at every $n=m^{R+1}$ tried in rank two and above. The left side and the peak are proved.
+
+At the time of this pass the right side was exact in these eight cases only. The third pass, [WHY_PEEL_AND_UNLOCKS.md](WHY_PEEL_AND_UNLOCKS.md), proves it for every rank from two up.
 
 ### The residual
 
@@ -112,7 +114,7 @@ Each row replaces a flat verdict with the question the peeling leaves open, and 
 
 | Bridge | Question | What would settle it |
 |---|---|---|
-| R1 | Why does the value drop just after a perfect tiling in rank two and above, and not in rank one? A lattice tiling by cubes always contains a full column (Hajós). Does one unit of slack per axis still force a column? | A proof for all $m$, or one pair $(R,m)$ with no drop. |
+| R1 | Why does the value drop just after a perfect tiling in rank two and above, and not in rank one? A lattice tiling by cubes always contains a full column (Hajós). Does one unit of slack per axis still force a column? | Settled in the third pass by a counting proof that does not use Hajós's theorem. |
 | R2 | The source counts sequences on three vectors, which are circuits. The full Davenport constant of the box allows more vectors, which are Graver elements. Is the longest one always a circuit? | An exhaustive run on the smallest box, $m=n=2$. |
 | R3 | The flow is inward. Do the source studies prove something finer than the known transitivity criterion, such as the exact orbit at every level? | Reading Anashin's criterion in full against the statements of #216 and #231. |
 | R3 | The independent check found full period with a constant term divisible by the prime. Is that hypothesis needed? | A proof without it, or a failing case at another prime. |
@@ -123,5 +125,5 @@ Each row replaces a flat verdict with the question the peeling leaves open, and 
 
 - The peeling ran on the five tested bridges only.
 - The owner column rests on search summaries and on memory for the older literature. No outside paper was read in full.
-- The drop after the family point is checked in eight cases. It is a conjecture.
+- The drop after the family point was a conjecture in this pass. The third pass proves it.
 - The classification into dictionaries is a judgment under the method's wording. A reader who finds a non-forced map in any entry should reopen it.

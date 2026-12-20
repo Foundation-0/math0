@@ -103,6 +103,33 @@ A second checker, again a different model, received the claims as plain statemen
 
 `./verify.sh verification/checks` replayed all six check scripts in the three modes with byte-identical output. The new probe has output hash `473f010dc98e3e4e5d268712bd8bf3e61e53c8fa5015d5f6e21d613c5c1eaf58` and the new check `f3c7cbaf57537116c5340a2cabc5c90d97a85d91dca4ec8e75d7ebb659cd312c`. The hand proofs are not machine-checked.
 
+## Third pass: why-peel
+
+The second pass used the Gate 5 audit and called it layer peeling. The procedure meant was the why-peel that `Foundation-0/aletheia` pull request 165 names. That pull request lists its parts and does not define them, so the form was taken from two worked examples in this repository: `studies/reduced-quotient-inertia-equivalence` and `results/bala-cm-asd-genus1`. The definition of the five neighbour lenses was not found in any repository read here.
+
+Parts of the procedure the second pass had not run: the look back from the solved state, the why-ladder down to a stated bedrock on each finding, the review of our own process, the neighbouring directions, and the follow-up file with kill tests. [WHY_PEEL_AND_UNLOCKS.md](WHY_PEEL_AND_UNLOCKS.md) and [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md) record them.
+
+| Probe | Claim tested | Label | Range | Checks | Result |
+|---|---|---|---|---|---|
+| `probe_peel_cliff.py` | Arithmetic of the cliff proof, rank-one control, left neighbour, rule at $n=mq$, recorded higher-rank values | exact | inequality for $R\le8$, $m\le40$, searches as listed in the file | 799 | PASS |
+
+- The cliff theorem and the left-neighbour theorem are hand proofs. The probe checks their arithmetic and their finite cases. It cannot check the proofs.
+- The rule at $n=mq$ was read off for $m=2,3,4$ and predicted for $m=5$ before that case was run. It held.
+- A second prediction failed. The same rule was guessed for higher rank and is false in rank three and four. The recorded values are in the probe and in the follow-up file.
+- A guess that the left neighbour attains the volume bound in rank three also failed: 5 against 7, and 22 against 26.
+- The probe's output hash is `14220d7096e331155e25a0df3c139b5f7739ba6e3973c01a553904e17a6dafda` in all three modes.
+
+A third checker, on a stronger model because the task was to judge a new proof, received the two theorems with their proofs and the finite claim as plain statements. It was told not to open `probes/` or any other file of the study. It wrote `verification/checks/check_007_cliff.py` and [verification/AUDIT_LOG_007.md](verification/AUDIT_LOG_007.md), kept as written.
+
+- Cliff theorem: each of the five steps judged sound for all $R\ge2$, $m\ge2$, with no gap and no repair needed. It confirmed that empty classes are covered by the count in step 2 and that the two forms of the final inequality are the same statement.
+- Left-neighbour theorem: judged sound, the case $m=2$ included.
+- Rule at $n=mq$: verified by exhaustive search for $m=2..5$.
+- Its script checks the final inequality for $R\le10$, $m\le60$, and finds the cliff by search in seven cases, with existence-only searches at $n=217$ in rank two and $n=65$ in rank five.
+- In rank one it enumerated every code that reaches $m$ at $n=m^2+1$ for $m=2..8$. Each has unit coordinates, full classes and the predicted pair count, as steps 1 to 3 say.
+- Six controls were each rejected.
+
+Its limits: beyond the searched cases the cliff rests on reading the proof, the slicing bound was tested in dimension two only, and the rule is unchecked for $m\ge6$. Its script has output hash `4fc003392851764e39f65f78cffecf741f4edee190c18d352d7f4d0ef074093b` in all three modes, replayed here.
+
 ## Failed and partial runs
 
 - The first version of the spin-glass probe did not finish in ten minutes. Its dominance pruning grew quadratically on paired pages. It was rewritten to build pruned sum sets for single and paired pages separately. The five-vertex range was then cut from 8 pages to 5, because one case took four minutes.
@@ -114,6 +141,7 @@ A second checker, again a different model, received the claims as plain statemen
 - No CI workflow was added. `verify.sh` is the replay.
 - No bridge in the "stated" list was executed.
 - The peeling pass was not run on the ten stated bridges.
-- The drop after the family point has no proof.
+- No proof in this study is machine-checked.
+- No outside paper on perfect codes in the maximum metric was read in full, so the cliff may be known.
 - No contact was made with the authors of the source pull requests. The lead in R1 and the citations in R3 and R4 are recorded here for them.
 - No outside paper was read in full.
