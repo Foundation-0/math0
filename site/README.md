@@ -48,7 +48,9 @@ mathematics can be read and re-checked on GitHub.
   The `headliners` object holds two uncapped shelves, shown in the catalogue: `theorems` for
   results developed here, and `solves` for stated problems. Use a proof,
   a counterexample, or an exactly settled case (name its scope and what remains open), not a
-  tighter bound, an open PR or a conjectural claim. Each card links its research record or
+  tighter bound, an open PR or a conjectural claim. New reviewed cards can opt in through
+  [`headliners/`](../headliners/README.md); this adds them to the catalogue, not the homepage wheel.
+  Each card links its research record or
   original question, and its proof or certificate. The same file
   supplies the catalogue’s **Hall of Records** (§0). It lists the
   records (previous best, new result, how it is checked, where the proof is, and a "since improved"
