@@ -5,7 +5,7 @@ boundary_drop: 5
 upper_only: 780
 brute: 84
 constructions: 4100
-negative: 69
+negative: 8224
 first_failure: 24
-total checks: 9157
+total checks: 17312
 ALL CHECKS PASSED

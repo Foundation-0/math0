@@ -187,11 +187,26 @@ def main():
                     break
             require(not found, f"control: admissible set of size M+1 at t={t} N={n}")
             neg += 1
-    # wrong claims are detected: F + 1 never matches, and F is not exact at (8, 40)
-    for t, n in [(3, 10), (5, 21), (8, 39), (8, 40), (16, 80)]:
-        m = max_independent(t, n)
-        require(m != formula(t, n) + 1, "control: F + 1 matched")
+    # the window check itself is sensitive: a perturbed formula (F + 1 or F - 1) must be
+    # rejected by the same comparison that section 1 applies, on every window pair checked
+    for delta in (1, -1):
+        for t in range(1, T_MAX + 1):
+            for n in range(1, min(5 * t - 1, N_CAP) + 1):
+                m = max_independent(t, n)
+                caught = False
+                try:
+                    require(m == formula(t, n) + delta, "perturbed formula")
+                except ValueError:
+                    caught = True
+                require(caught, f"control: perturbed formula F{delta:+d} not rejected t={t} N={n}")
+                neg += 1
+    # the boundary check is sensitive too: swapping the drop and no-drop cases is rejected
+    for t in range(1, T_MAX + 1):
+        m = max_independent(t, 5 * t)
+        wrong = formula(t, 5 * t) - (0 if t % 8 == 0 else 1)
+        require(m != wrong, f"control: swapped boundary law matched at t={t}")
         neg += 1
+    # F is not exact at (8, 40), the smallest failure at N = 5t
     require(max_independent(8, 40) == 28 and formula(8, 40) == 29, "control: (8, 40)")
     neg += 1
     # the 12-pair matching certifying M(8, 40) <= 28

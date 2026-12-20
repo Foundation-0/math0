@@ -19,7 +19,7 @@ For $N\ge2t$ this equals $(2t-1)+\#\{\text{odd } n\in[2t,N]\}+\#\{n\equiv0 \pmod
 
 **Theorem 2 (boundary).** For all $t\ge1$,
 $$M(t,5t)=\begin{cases}F(t,5t), & 8\nmid t,\\ F(t,5t)-1, & 8\mid t.\end{cases}$$
-So $F(t,5t)$ is the maximum at $N=5t$ if and only if $8\nmid t$, and Theorem 1 cannot be extended to $N\le5t$. The smallest failure is $t=8$, $N=40$: $F(8,40)=29$ but $M(8,40)=28$.
+So $F(t,5t)$ is the maximum at $N=5t$ if and only if $8\nmid t$, and Theorem 1 cannot be extended to $N\le5t$. The smallest failure at $N=5t$ is $t=8$, $N=40$: $F(8,40)=29$ but $M(8,40)=28$. (Over all pairs $(t,N)$ the formula fails earlier: $F(1,8)=5$ but $M(1,8)=4$, and $M(6,32)=22<23=F(6,32)$; these have $N>5t$, outside the window.)
 
 **Theorem 3 (upper bound).** For all $t\ge1$ and $N<6t$, $M(t,N)\le F(t,N)$.
 
@@ -92,8 +92,10 @@ No claim of priority is made. We have not found this formula stated elsewhere.
 * Theorem 2 at $N=5t$ for $t\le40$: 35 exact cases and 5 drops, at $t=8,16,24,32,40$;
 * $M\le F$ on all 780 pairs with $t\le40$ and $5t<N<6t$;
 * that the constructions are admissible and have the stated sizes, for $t\le40$ and $N\le5t$;
-* negative controls. Conflicting pairs are rejected. The undropped set fails at $N=5t$ when $8\mid t$. No admissible set of size $M+1$ exists, checked exhaustively for small $N$. $F+1$ never matches, and the explicit 12-pair matching gives $M(8,40)\le28$;
+* negative controls. Conflicting pairs are rejected. The undropped set fails at $N=5t$ when $8\mid t$. No admissible set of size $M+1$ exists, checked exhaustively for small $N$. the window comparison rejects the perturbed formulas $F\pm1$ on every window pair, the swapped boundary law is rejected, and the explicit 12-pair matching gives $M(8,40)\le28$;
 * the first-failure table above.
+
+A [CI workflow](../../.github/workflows/erdos-635-window-ci.yml) replays `verify.py` in the three interpreter modes (checked against `logs/verify.txt`) and runs `replay.sh` (Lean build, forbidden-token scan, axiom audit, `leanchecker -v`) on every change to this folder.
 
 Every mismatch raises `ValueError`. There are no `assert` statements and no floating-point arithmetic. The output is byte-identical under `python3 -I -B`, `-I -O -B` and `-I -B -W error`, and is saved in [logs/verify.txt](logs/verify.txt).
 
