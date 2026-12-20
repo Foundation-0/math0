@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-7943-4247"
   - family-names: "Arifuddin"
     given-names: "Shahid"
-version: "1.1.0"
-date-released: 2026-12-16
+version: "1.2.0"
+date-released: 2026-12-20
 doi: "10.5281/zenodo.24681474"
 repository-code: "https://github.com/Foundation-0/math0"
 url: "https://github.com/Foundation-0/math0"
