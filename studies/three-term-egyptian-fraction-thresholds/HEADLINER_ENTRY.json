@@ -1,0 +1,7 @@
+{
+  "title": "Two sharp prime-indexed Egyptian fraction threshold families",
+  "tex": "M(p(p-2))=p(p-1),\\quad M(2p(p-1))=p(2p-1)\\quad(p>7\\text{ prime})",
+  "text": "A prime-divisibility obstruction forces an additive denominator gap of p in representations of 3/(pt) by three distinct unit fractions. Two infinite prime-indexed families attain that gap with explicit triples.",
+  "evidence": "Init-only Lean 4.36.0 compilation with warnings as errors, ordinary and fresh kernel replay, and axiom audit of 2 theorems. Exact-arithmetic Python oracle passed three execution modes. Checks cover 182 threshold instances, 1,785 general obstruction instances and three composite counterexamples per execution. Publication priority remains unconfirmed.",
+  "problem": "Minimise the largest of three distinct positive denominators representing 3/n."
+}
