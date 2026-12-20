@@ -1,0 +1,100 @@
+name: Erdos 811 rainbow cliques CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-811-rainbow-cliques-conjecture/**"
+      - ".github/workflows/erdos-811-rainbow-cliques-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-811-rainbow-cliques-conjecture/**"
+      - ".github/workflows/erdos-811-rainbow-cliques-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STUDY: studies/erdos-811-rainbow-cliques-conjecture
+  EXPECTED_STDOUT_SHA256: 9c340e983bfa13246f6c05f1cee0b8fdb3223edba7e5e13e2f23248bb1e36fe0
+
+jobs:
+  replay-python:
+    name: Python exact replay, three modes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Replay verify_erdos811.py under -I -B, -I -O -B and -I -B -W error
+        working-directory: ${{ env.STUDY }}
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          out_b="$(mktemp)"; out_ob="$(mktemp)"; out_we="$(mktemp)"
+          python3 -I -B verify_erdos811.py > "$out_b"
+          python3 -I -O -B verify_erdos811.py > "$out_ob"
+          python3 -I -B -W error verify_erdos811.py > "$out_we"
+          cmp -s "$out_b" "$out_ob"
+          cmp -s "$out_b" "$out_we"
+          got="$(sha256sum "$out_b" | cut -d' ' -f1)"
+          echo "stdout sha256: $got"
+          test "$got" = "$EXPECTED_STDOUT_SHA256"
+          rm -f "$out_b" "$out_ob" "$out_we"
+          cd "$GITHUB_WORKSPACE"
+          git status --porcelain --untracked-files=all | grep -q . && { echo "Dirty working tree"; exit 1; } || true
+
+  lean:
+    name: Lean build, axiom audit, kernel replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain (pinned by lean-toolchain)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ env.STUDY }}
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - name: Fetch Mathlib cache and build all modules
+        working-directory: ${{ env.STUDY }}
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build
+      - name: Each Lean file elaborates with warnings as errors, no banned constructs
+        working-directory: ${{ env.STUDY }}
+        run: |
+          set -euo pipefail
+          for f in *.lean; do lake env lean -DwarningAsError=true "$f" > /dev/null; done
+          if grep -nE '\b(sorry|admit|native_decide|partial|unsafe|opaque|implemented_by)\b|^\s*axiom\b|set_option' *.lean | grep -v '^[^:]*:[0-9]*:\s*--' ; then
+            echo "banned construct found"; exit 1
+          fi
+      - name: Axiom audit
+        working-directory: ${{ env.STUDY }}
+        run: |
+          set -euo pipefail
+          lake env lean CheckAxioms.lean | tee axioms.txt
+          ! grep -E 'sorryAx|native|ofReduceBool' axioms.txt
+          ! grep -E 'depends on axioms' axioms.txt | grep -vE '\[(propext|propext, Classical\.choice, Quot\.sound)\]'
+      - name: Standalone kernel replay
+        working-directory: ${{ env.STUDY }}
+        run: |
+          set -euo pipefail
+          lake env leanchecker -v Erdos811CertCore
+          lake env leanchecker --fresh Erdos811CertCore
+          lake env leanchecker -v Erdos811CliquesConjecture

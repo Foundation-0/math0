@@ -725,7 +725,7 @@ theorem erdos_811_variants_k4 :
   exact not_hasRainbowProperty_of_base (by omega) (by omega) (by decide) C0 hbal0 hno0
 
 /-- Explicit balanced 10-colouring of $K_{21}$ avoiding rainbow $K_5$
-(to our knowledge, the first such construction). -/
+(an independent public Lean development, github.com/KitaKen1/erdos-811-lean, reports its own ten-colouring of $K_{21}$; no priority claim is made here). -/
 theorem k5_base_exists :
     ∃ C : TopEdgeLabeling (Fin 21) (Fin 10),
       IsBalancedDeg C 2 ∧ ∀ f : (⊤ : SimpleGraph (Fin 5)).Copy ⊤, ¬ IsRainbow f.toHom C := by
