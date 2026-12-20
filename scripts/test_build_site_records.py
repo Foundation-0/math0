@@ -82,6 +82,82 @@ class CommittedFile(unittest.TestCase):
             self.assertTrue(e["prs"], e["id"])
 
 
+class OptedInHeadliners(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.flags = Path(tmp.name) / "headliners"
+        for shelf in ("theorems", "solves"):
+            (self.flags / shelf).mkdir(parents=True)
+        self.p = patch.object(B, "HEADLINERS", self.flags)
+        self.p.start()
+        self.addCleanup(self.p.stop)
+        self.card = {"title": "An exact result", "tex": "x=1", "text": "Proved for x.",
+                     "evidence": "Written proof", "proof": "README.md",
+                     "problem": "https://example.org/problem"}
+
+    def put(self, shelf, name, **changes):
+        card = self.card | {"proof": "docs/FUTURE_BACK_UNLOCKS.md"} | changes
+        (self.flags / shelf / name).write_text(json.dumps(card), encoding="utf-8")
+
+    def test_only_flagged_paths_are_read(self):
+        (self.flags.parent / "HEADLINER_ENTRY.json").write_text("not a card")
+        self.assertEqual(B.build_records(online=False)["headliners"], committed()["headliners"])
+
+    def test_cards_append_to_the_selected_shelves(self):
+        self.put("solves", "z-flag.json", proof="studies/abc-curvature-rigidity/README.md")
+        self.put("theorems", "a-flag.json")
+        # Remove matching curated links in this fixture to test both paths without duplicates.
+        r = committed()
+        r["headliners"]["theorems"] = [r["headliners"]["theorems"][1]]
+        B.add_opted_in_headliners(r)
+        self.assertEqual(r["headliners"]["theorems"][-1]["url"],
+                         B.REPO_URL + "/blob/main/docs/FUTURE_BACK_UNLOCKS.md")
+        self.assertEqual(r["headliners"]["solves"][-1]["title"], "An exact result")
+        self.assertIsNotNone(r["headliners"]["theorems"][0].get("evidence"))
+        self.assertEqual(B.check_records(r), [])
+
+    def test_opt_in_changes_one_shelf_without_changing_wheel(self):
+        self.put("solves", "example.json", proof="docs/future_back_unlocks_checks.py")
+        baseline = committed()
+        actual = B.build_records(online=False)
+        self.assertEqual(actual["featured"], baseline["featured"])
+        self.assertEqual(actual["headliners"]["theorems"], baseline["headliners"]["theorems"])
+        self.assertEqual(actual["headliners"]["solves"][:-1], baseline["headliners"]["solves"])
+        self.assertEqual(actual["headliners"]["solves"][-1]["title"], "An exact result")
+
+    def test_nonexistent_or_traversing_proof_rejects_build(self):
+        for proof in ("docs/nonexistent.md", "docs/../README.md", "/tmp/proof"):
+            with self.subTest(proof=proof):
+                self.put("solves", "flag.json", proof=proof)
+                with self.assertRaisesRegex(SystemExit, "existing repository file"):
+                    B.build_records(online=False)
+
+    def test_duplicate_result_id_across_shelves_rejects_build(self):
+        self.put("solves", "same-id.json")
+        self.put("theorems", "same-id.json")
+        with self.assertRaisesRegex(SystemExit, "duplicate result ID"):
+            B.build_records(online=False)
+
+    def test_duplicate_of_curated_card_rejects_build(self):
+        self.put("theorems", "flag.json")
+        with self.assertRaisesRegex(SystemExit, "repeated proof link"):
+            B.build_records(online=False)
+
+    def test_non_https_source_and_malformed_json_reject_build(self):
+        self.put("solves", "flag.json", problem="javascript:alert(1)")
+        with self.assertRaisesRegex(SystemExit, "public HTTPS"):
+            B.build_records(online=False)
+        (self.flags / "solves" / "flag.json").write_text("[")
+        with self.assertRaisesRegex(SystemExit, "flag.json"):
+            B.build_records(online=False)
+
+    def test_review_only_proof_cannot_be_used(self):
+        self.put("theorems", "flag.json", proof="studies/only-in-open-pr/README.md")
+        with self.assertRaisesRegex(SystemExit, "existing repository file"):
+            B.build_records(online=True, fetch=lambda _: self.fail("validation must precede API calls"))
+
+
 class Checks(unittest.TestCase):
     def test_tiny_file_passes(self):
         self.assertEqual(B.check_records(tiny()), [])

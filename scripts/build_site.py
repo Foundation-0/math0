@@ -4,7 +4,8 @@
 Reads catalog.json, packages/, certs/, studies/, projects/, dec12_engines/ and
 statements_only/, plus the folders that open pull requests add (tagged "in review") and each
 open PR's code-review status, and the hand-written site/records.json (the Hall of Records, with
-the state of each PR it names looked up again), and writes site/data.json (the public page) and site/repo.json
+the state of each PR it names looked up again), plus reviewed catalogue cards in headliners/,
+and writes site/data.json (the public page) and site/repo.json
 (the Repo page for maintainers), which the static pages in site/ render from.
 
 Usage (from the repository root):
@@ -1284,6 +1285,7 @@ def build_statements(ov: PROverlay):
 # looked up again, so a merge or a close shows on the next rebuild without editing the file.
 
 RECORDS = ROOT / "site" / "records.json"
+HEADLINERS = ROOT / "headliners"
 PR_STATES = ("merged", "open", "closed")
 RECORD_KEYS = {
     "records": ("id", "group", "badge", "title", "claim", "text", "evidence", "url", "prs"),
@@ -1452,6 +1454,49 @@ def refresh_record_prs(rec: dict, fetch) -> int:
     return changed
 
 
+def add_opted_in_headliners(rec: dict) -> None:
+    """Read deliberately selected cards from this checkout, never from the open-PR overlay."""
+    paths = []
+    for shelf in ("theorems", "solves"):
+        folder = HEADLINERS / shelf
+        if folder.is_symlink() or HEADLINERS.is_symlink():
+            raise SystemExit(f"{folder}: headliner directories must not be symlinks")
+        paths.extend((shelf, card) for card in sorted(folder.glob("*.json")))
+    if not paths:
+        return
+    seen_ids: set[str] = set()
+    for shelf, path in paths:
+        try:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("expected a regular JSON file")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem):
+                raise ValueError("filename must be a lowercase hyphenated result ID")
+            if path.stem in seen_ids:
+                raise ValueError("duplicate result ID across shelves")
+            seen_ids.add(path.stem)
+            if path.stat().st_size > 16_384:
+                raise ValueError("card exceeds 16 KiB")
+            card = json.loads(path.read_text(encoding="utf-8"))
+            required = {"title", "tex", "text", "evidence", "proof", "problem"}
+            if not isinstance(card, dict) or not required <= card.keys() or card.keys() - required - {"writeup"}:
+                raise ValueError("expected title, tex, text, evidence, proof, problem, and optional writeup")
+            if any(not isinstance(v, str) or not v.strip() for v in card.values()):
+                raise ValueError("card fields must be nonempty strings")
+            source = urllib.parse.urlsplit(card["problem"])
+            if source.scheme != "https" or not source.hostname or source.username is not None:
+                raise ValueError("problem must be a public HTTPS source URL")
+            proof = card.pop("proof")
+            rel = Path(proof)
+            if (rel.is_absolute() or ".." in rel.parts or rel.as_posix() != proof
+                    or not rel.parts or rel.parts[0] not in {"studies", "results", "packages", "projects", "certs", "docs", "lean"}
+                    or not (ROOT / rel).is_file() or not (ROOT / rel).resolve().is_relative_to(ROOT)):
+                raise ValueError("proof must be an existing repository file in this checkout")
+            card["url"] = f"{REPO_URL}/blob/{BRANCH}/" + urllib.parse.quote(proof, safe="/")
+            rec["headliners"][shelf].append(card)
+        except (OSError, ValueError) as e:
+            raise SystemExit(f"{path.relative_to(HEADLINERS.parent)}: {e}") from e
+
+
 def build_records(online: bool, fetch=None) -> dict:
     if not RECORDS.is_file():
         raise SystemExit("site/records.json is required for the homepage")
@@ -1459,6 +1504,10 @@ def build_records(online: bool, fetch=None) -> dict:
     errs = check_records(rec)
     if errs:
         raise SystemExit("site/records.json has problems:\n  " + "\n  ".join(errs))
+    add_opted_in_headliners(rec)
+    errs = check_records(rec)
+    if errs:
+        raise SystemExit("Showcase has problems:\n  " + "\n  ".join(errs))
     if online:
         n = refresh_record_prs(rec, fetch or _api)
         print(f"records: {len(record_prs(rec))} PR references, {n} changed state since the file was written")
