@@ -7,8 +7,8 @@ case "${1:-}" in
     modules=(AbcImproved.Defs AbcImproved.GluedSystem AbcImproved.OnLine
              AbcImproved.Pullback AbcImproved.Range AbcImproved.Vanishing
              AbcImproved.Count AbcImproved.Rational AbcImproved.Slope AbcImproved.Comparison
-             AbcImproved.Tuned)
-    expected=4
+             AbcImproved.Tuned AbcImproved.StableLevel)
+    expected=8
     ;;
   consequences)
     target=AbcImprovedConsequences

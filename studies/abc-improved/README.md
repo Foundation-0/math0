@@ -37,11 +37,11 @@ for purposes of this study. The separate numeric comparison in
 
 | Path | Contents |
 |---|---|
-| `lean/AbcImproved.lean` | root facade: pure imports plus two `export`s, no theorems of its own |
-| `lean/AbcImproved/` | the sharpened proof chain, 11 modules |
+| `lean/AbcImproved.lean` | root facade: pure imports plus three `export`s, no theorems of its own |
+| `lean/AbcImproved/` | the sharpened proof chain, 11 modules, and `StableLevel.lean`, which explains the shape of the bound |
 | `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
 | `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
-| `scripts/` | exact-arithmetic Python checks of the numeric coefficients and of the certificate table of `Tuned.lean` |
+| `scripts/` | exact-arithmetic Python checks of the numeric coefficients, of the certificate table of `Tuned.lean` and of the level statements of `StableLevel.lean` |
 
 ## Theorems
 
@@ -57,6 +57,10 @@ Status column: **sharp chain** = proved inside this package from the tightened c
 | `Abc.Tuned.sharp_rat_of_certificate` | `lean/AbcImproved/Tuned.lean` | the height inequality with threshold `2^(2^e)` for any parameter tuple `(d, u, b, l)` and bounds `n`, `e` that satisfy six numerical side conditions | sharp chain |
 | `Abc.FormBounds.mul_absLogHeight₁_lt_mul_logRadical_add_tight` | `lean/AbcImproved/Tuned.lean` | `(D − j) h < D (rad + avg δ) + (48 (D + j) + 2) h / r`, the slope step of `OnLine.lean` with the error its proof spends, and without `j < D` | sharp chain |
 | `Abc.Tuned.exponent_le_closed_form`, `Abc.Tuned.exponent_add_five_le` | `lean/AbcImproved/Tuned.lean` | `e(n) ≤ ⌊23n/2⌋+84` for every `n`, and `e(n) + 5 ≤ ⌊23n/2⌋+84` for `n ≤ 12` | sharp chain |
+| `Abc.Tuned.endpoint_certificate` | `lean/AbcImproved/Tuned.lean` | the tuple `(d, u, b, l, n, e) = (12, 981, 1, 9, 19, 75)` satisfies the six side conditions at `n = 0`, and its product `19616883228635332608000` lies strictly between `2^74` and `2^75` | sharp chain |
+| `Abc.StableLevel.IsStable.superadditive`, `Abc.StableLevel.IsStable.levelWeight_le` | `lean/AbcImproved/StableLevel.lean` | a level `lvl` on Witt coordinates that products over `𝔽_p[T]` keep has `p^j · lvl i + p^i · lvl j ≤ lvl (i + j)`; if also `p ≤ lvl 1` then `j p^j ≤ lvl j` | no `abc` bound; uses Mathlib's Witt vector identities |
+| `Abc.StableLevel.isStable_levelWeight` | `lean/AbcImproved/StableLevel.lean` | the level `j p^j` of the upstream count is kept by products, so it is the least such level with `p ≤ lvl 1` | from upstream `WittVector.IsIsobaricWithPole.mul` |
+| `Abc.StableLevel.IsStable.gibbsMeanWeight_le` | `lean/AbcImproved/StableLevel.lean` | for every such level and `β > 0` the Gibbs mean weight `∑_{j=1}^m p^j / (exp(β · lvl j) − 1)` is at most `(1 + log m) / β` | no `abc` bound |
 | `silverman_non_wieferich_lower_bound`, `infinitely_many_non_wieferich`, `infinitely_many_non_wieferich_base2` | `lean/Effective/WieferichCount.lean` | at least `log X / (12 log a)` non-Wieferich primes `p ≤ X` for base `a` once `X ≥ X₀(a) = exp(12 · (2 log a + 4D/3))` with `D = 2^(2^101)`; hence infinitely many non-Wieferich primes | via upstream `abc` (at `n = 1`) |
 | `effective_hall_explicit`, `hall_explicit_x`, `hall_conjecture` | `lean/Effective/HallPillai.lean` | `exp(−D n / r n) · x^(1/2 − 3/(n+2)) ≤ \|x³ − y²\|`, with `D n = 2^(2^(12n+89))`, `r n = 1 + 1/(n+1)`; weak Hall with an explicit positive constant for every `ε > 0` | via upstream `abc` |
 | `weighted_pillai_explicit_bound`, `pillai_explicit_bound`, `pillai_finite` | `lean/Effective/HallPillai.lean` | `a^x − b^y = c ≠ 0` ⟹ `max(a^x, b^y) ≤ exp(36 · D 5) · \|c\|^42`; finitely many solutions for each `c` | via upstream `abc` |
@@ -71,7 +75,9 @@ The remaining `AbcImproved.*` modules (`Defs`, `GluedSystem`, `OnLine`, `Pullbac
 
 The path-scoped workflow checks the sharp and conditional libraries. The Effective library is outside that CI scope. See [the replay receipt](VERIFICATION_RECEIPT.md) for the exact commands and evidence. The Python scripts check the coefficient arithmetic, not Lean statements.
 
-`AbcImproved.Tuned` was added after the report below. It is in the `sharp` target of `scripts/check-package.sh` (build, `leanchecker -v`, axiom audit of `abc_explicit_tuned` and `abc_quadratic`); the receipt records the run.
+`AbcImproved.Tuned` and `AbcImproved.StableLevel` were added after the report below. Both are in the `sharp` target of `scripts/check-package.sh` (build, `leanchecker -v`, axiom audit of eight declarations); the receipt records the run.
+
+Two scope notes on `Tuned`. The floor `75` at `n = 0` is a statement about the certificate system, that is, about tuples that satisfy the six side conditions of `sharp_rat_of_certificate`; it is not a statement about other proofs. And two slopes should be kept apart: `e(n) ≤ ⌊23n/2⌋ + 84` is proved for every `n` (upper slope `23/2`, the v1 closed form, used for `n ≥ 13`), while every certificate needs `235 n + 387 ≤ 21 e` (lower slope `235/21 ≈ 11.19`). Whether certificates reach the lower slope for large `n` is open. The module docstring of `Tuned.lean` gives the argument for the floor.
 
 Originally reported on `leanprover/lean4:v4.36.0`:
 
@@ -88,6 +94,7 @@ lake env leanchecker -v AbcImproved.Comparison         # with leanchecker on PAT
 python3 -I -B scripts/verify_brocard_bound.py
 python3 -I -B scripts/verify_wieferich_threshold.py
 python3 -I -B scripts/verify_tuned_certificates.py    # the table of Tuned.lean: least exponents, best in the search box, floor at n = 0
+python3 -I -B scripts/verify_stable_level.py          # Witt sum and product polynomials for small p: which levels are kept
 ```
 
 ## License

@@ -88,3 +88,30 @@ per row, best row in the box `d ≤ 96`, `b ≤ 256`, and the floor `75` at
 itself fails if either changes. As a negative control, a copy of the file with
 all thirteen entries of `Abc.Tuned.exponent` lowered by one failed to build,
 with one unsolved goal in each of the thirteen table rows.
+
+## Local checkpoint: sharp target with `Tuned` review changes and `StableLevel`
+
+Same machine, toolchain and upstream commit as above. On the tree that adds
+`Abc.Tuned.endpoint_certificate`, the non-vacuity example for
+`abc_quadratic` and `lean/AbcImproved/StableLevel.lean`,
+`bash scripts/check-package.sh sharp` again exited 0:
+`lake build AbcImprovedSharp` completed (19,451 jobs), `leanchecker -v`
+replayed all twelve listed modules, and the audit printed eight reports, the
+four above and these:
+
+```text
+'Abc.Tuned.endpoint_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.IsStable.levelWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.isStable_levelWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.IsStable.gibbsMeanWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+`scripts/verify_tuned_certificates.py` and `scripts/verify_stable_level.py`
+printed `PASS` under `python3 -I -B`, `-I -O -B` and `-I -B -W error`. The
+second computes the Witt sum and product polynomials over the integers for
+`(p, n) = (2, 4), (3, 3), (5, 2)` and checks which levels they keep; two
+mutations of it (a bound lowered by one, and the superadditivity test
+dropped) were both detected. The consequences target and the Effective
+library were not rerun on this tree; neither imports the changed modules.
+The workflow was still disabled, so again no CI run accompanies this
+checkpoint.

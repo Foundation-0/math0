@@ -31,11 +31,44 @@ inequality and `abc_quadratic` its case `n = 0` with the numerals written out. T
 `Abc.exists_aux` and the range constant is the `211815584` of `AbcImproved.Range`, both unchanged.
 The gain is bookkeeping only, so the bound is still a double tower.
 
-For `n = 0` no tuple does better than `75` with the present count and range constant. The room
-condition forces `j > 89.52 d`, so the slope condition forces `l ≥ 9`. A tuple with `d > 96` or
-`b > 256` then has `r > 18000`, and its product exceeds `2 ^ 76`; the remaining tuples are
-enumerated by `scripts/verify_tuned_certificates.py`, which also checks that each entry of the
-table is the best with `d ≤ 96` and `b ≤ 256`.
+## Scope of the table
+
+*Floor at `n = 0`.* No tuple does better than `75` at `n = 0`. This is a statement about the
+certificate system, that is, about natural tuples `(d, u, b, l, n, e)` that satisfy the six side
+conditions of `sharp_rat_of_certificate` at `t = 0`; it says nothing about other proofs. The
+argument has three steps.
+
+* *Residue classes for the room condition.* Replacing `A` by `A + 63` adds `5136 d + 126` to the
+  left side of the room condition and `63 u` to the right side, because `33 d (A + 63) / 63` is
+  `33 d A / 63 + 33 d`. So the condition holds for every `A ≥ 512` exactly when
+  `5136 d + 126 ≤ 63 u` and it holds for the 63 values `A = 512, …, 574`. In particular
+  `63 j ≥ 5640 d + 189`, that is `j > 89.52 d`.
+* *The slope condition forces `l ≥ 9`.* It gives `2 j < D = 16 d (l + 3)`, hence
+  `235 · 2 < 42 (l + 3)`.
+* *Monotone cutoff.* The product is increasing in `r`, `l` and `n`. A tuple with `l ≥ 10`, or with
+  `l = 9` and `b d ≥ 13`, has product above `2 ^ 74`; so does every tuple with `d > 96` or
+  `b > 256`. The finitely many remaining tuples are enumerated.
+
+`scripts/verify_tuned_certificates.py` carries this out in exact integer arithmetic and also
+checks that each entry of the table is the best with `d ≤ 96` and `b ≤ 256`. Independently,
+`BareDefinition.S6Parent.TowerObstruction.t0_global_floor_e_ge_75_universal` in
+`ahrazzle/definiton` (commit `27406f3`) proves the floor for all natural tuples in Lean without
+Mathlib; its hypotheses are the six side conditions above. `endpoint_certificate` below records
+the tuple that attains `75` and that its product lies strictly between `2 ^ 74` and `2 ^ 75`
+(it is about `3.85 %` above `2 ^ 74`).
+
+*Two slopes.* They are different statements and neither implies the other.
+
+* Upper, proved here: `exponent n ≤ ⌊23 n / 2⌋ + 84` for every `n` (`exponent_le_closed_form`).
+  For `n ≥ 13` the table falls back to this closed form, which is `Abc.sharp_rat` of
+  `AbcImproved.Slope`; its slope is `23 / 2`.
+* Lower, necessary for every certificate: `235 (t + 2) < 42 (l + 3)` and `e ≥ 2 l + 2`, hence
+  `235 t + 387 ≤ 21 e`. So no certificate of this system has slope below `235 / 21 ≈ 11.19`
+  (`necessary_binary_log_slope_235_over_21_universal` in the module cited above).
+
+The table itself rises by about `11.75` per step for `n ≤ 12`, more than either slope, because
+the factors `n` and `r` of the product also grow. Whether certificates reach the lower slope for
+large `n` is not settled here.
 -/
 
 open WittJet Real Module NumberField WittVanishing OrderWithModulus UniqueFactorizationMonoid
@@ -421,6 +454,29 @@ theorem abc_quadratic {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (coprime : a.Copri
   have two : (1 + 1 / ((0 : ℕ) + 1 : ℝ)) = ((2 : ℕ) : ℝ) := by norm_num
   rw [two, rpow_natCast] at h
   exact h
+
+/-- **The endpoint certificate.** The tuple `(d, u, b, l, n, e) = (12, 981, 1, 9, 19, 75)`
+satisfies the six side conditions of `sharp_rat_of_certificate` at `t = 0` together, so the first
+row of the table is not vacuous. Its product is `19616883228635332608000`, strictly between
+`2 ^ 74` and `2 ^ 75`, so `75` is the least exponent for this tuple. -/
+theorem endpoint_certificate :
+    0 < 12 ∧ 512 ≤ 1 * (16 * 12 * (9 + 3)) ∧
+    (∀ A : ℕ, 512 ≤ A → (48 * 12 + 2) * A + 2 + 64 * (33 * 12 * A / 63 + 1) ≤ 981 * A) ∧
+    (1 * (16 * 12 * (9 + 3)) * (981 + 8 * 12 + 1) +
+      48 * (16 * 12 * (9 + 3) + (981 + 8 * 12 + 1)) + 2) * (0 + 2) ≤
+        1 * (16 * 12 * (9 + 3)) * (16 * 12 * (9 + 3)) ∧
+    64 * (1 * (16 * 12 * (9 + 3)) + 2 ^ 9 + (16 * 12 * (9 + 3) + (981 + 8 * 12 + 1))) ≤ 2 ^ 19 ∧
+    19 * (2 * 2 ^ 9 + 7) *
+      (211815584 * ((2 + 3) ^ 2 * (160 * (1 * (16 * 12 * (9 + 3)))) * (2 ^ 9 + 1))) =
+        19616883228635332608000 ∧
+    2 ^ 74 < 19616883228635332608000 ∧ 19616883228635332608000 ≤ 2 ^ 75 :=
+  ⟨by norm_num, by norm_num, fun A h ↦ by omega, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num⟩
+
+/-- `abc_quadratic` is not vacuous: its hypotheses hold for `1 + 8 = 9`, where
+`rad (1 · 8 · 9) = 6`. -/
+example : ((9 : ℕ) : ℝ) ≤ exp (2 ^ 2 ^ 75) * ((radical (1 * 8 * 9) : ℕ) : ℝ) ^ 2 :=
+  abc_quadratic (a := 1) (b := 8) (c := 9) one_pos (by norm_num) (by norm_num) rfl
 
 end Tuned
 
