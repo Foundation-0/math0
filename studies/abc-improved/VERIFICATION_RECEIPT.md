@@ -11,7 +11,7 @@
 ## What is checked
 
 - **Sharp:** `Defs`, `GluedSystem`, `OnLine`, `Pullback`, `Range`,
-  `Vanishing`, `Count`, `Rational`, `Slope`, `Comparison`
+  `Vanishing`, `Count`, `Rational`, `Slope`, `Comparison`, `Tuned`
   under `AbcImproved.*`. This target still imports pinned upstream
   infrastructure. It does not replay the separate upstream `Theorems.Abc`
   endpoint for the Effective library.
@@ -57,3 +57,26 @@ the complete target runs are for CI to confirm.
 'Erdos367.erdos_367.variants.higher_full_parts_abc_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos367.erdos_367.variants.parts_i_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Local checkpoint: sharp target with `Tuned`
+
+On Linux x86_64, Lean 4.36.0 (commit `611c117`), with upstream resolved to
+`6b1a33c1a32933e35fb9584b09ac00f74f4eea16`, `bash scripts/check-package.sh sharp`
+ran to completion with exit status 0 on the tree that adds
+`lean/AbcImproved/Tuned.lean`: `lake build AbcImprovedSharp` completed
+(19,449 jobs), `leanchecker -v` replayed all eleven listed modules, and the
+audit printed the four reports below. The `consequences` target and the
+Effective library were not run in that session; the complete target runs are
+for CI to confirm.
+
+```text
+'Abc.abc_explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcImproved.abc_sharp_strictly_better_than_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Tuned.abc_explicit_tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Tuned.abc_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+`Tuned.lean` also pins the last two reports with `#guard_msgs`, so the build
+itself fails if either changes. As a negative control, a copy of the file with
+all thirteen entries of `Abc.Tuned.exponent` lowered by one failed to build,
+with one unsolved goal in each of the thirteen table rows.

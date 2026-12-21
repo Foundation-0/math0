@@ -10,7 +10,7 @@ The package pins [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) at co
 c ≤ exp(2^(2^(12n+89))) · rad(a·b·c)^(1 + 1/(n+1)).
 ```
 
-This package reproves the inequality with the inner tower exponent tightened to `⌊23n/2⌋ + 84`, and proves in `lean/AbcImproved/Comparison.lean` that the resulting constant is strictly smaller than the upstream constant for every `n`. The nine proof modules under `lean/AbcImproved/` are modified copies of upstream files (`New.WittVanishing.*`, `New.Vojta.Abc.*`) with tightened constants; `Comparison.lean` is new. The copies reuse upstream names such as `Abc.abc_explicit_sharp`, so do not import an `AbcImproved` module and its matching upstream module in the same file. Statement signatures in `lean/Consequences/` follow `google-deepmind/formal-conjectures` (Apache-2.0). Full attribution is in `NOTICE`; the license is Apache-2.0 (see `LICENSE`).
+This package reproves the inequality with the inner tower exponent tightened to `⌊23n/2⌋ + 84`, and proves in `lean/AbcImproved/Comparison.lean` that the resulting constant is strictly smaller than the upstream constant for every `n`. The nine proof modules under `lean/AbcImproved/` are modified copies of upstream files (`New.WittVanishing.*`, `New.Vojta.Abc.*`) with tightened constants; `Comparison.lean` and `Tuned.lean` are new. `Tuned.lean` proves the same inequality with a tabulated inner exponent `e(n)` for `n ≤ 12` (`75, 87, 99, 111, …`) from the same count and the same range constant; see the changelog for what changed and what did not. The copies reuse upstream names such as `Abc.abc_explicit_sharp`, so do not import an `AbcImproved` module and its matching upstream module in the same file. Statement signatures in `lean/Consequences/` follow `google-deepmind/formal-conjectures` (Apache-2.0). Full attribution is in `NOTICE`; the license is Apache-2.0 (see `LICENSE`).
 
 ## What was copied and what remains in place
 
@@ -37,8 +37,8 @@ for purposes of this study. The separate numeric comparison in
 
 | Path | Contents |
 |---|---|
-| `lean/AbcImproved.lean` | root facade: pure imports plus one `export`, no theorems of its own |
-| `lean/AbcImproved/` | the sharpened proof chain, 10 modules |
+| `lean/AbcImproved.lean` | root facade: pure imports plus two `export`s, no theorems of its own |
+| `lean/AbcImproved/` | the sharpened proof chain, 11 modules |
 | `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
 | `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
 | `scripts/` | exact-arithmetic Python checks of the numeric coefficients |
@@ -52,6 +52,11 @@ Status column: **sharp chain** = proved inside this package from the tightened c
 | `Abc.abc_explicit_sharp`, `Abc.log_le_of_add_eq` | `lean/AbcImproved/Rational.lean` | coprime `a + b = c` ⟹ `c ≤ exp(2^(2^(⌊23n/2⌋+84))) · rad(abc)^(1+1/(n+1))` | sharp chain |
 | `Abc.sharp_rat` | `lean/AbcImproved/Slope.lean` | `absLogHeight₁ x ≤ (1 + 1/(t+1)) · logRadical x + 2^(2^(⌊23t/2⌋+84))` for `x ∈ ℚ`, `x ≠ 0, 1` | sharp chain |
 | `AbcImproved.abc_sharp_strictly_better_than_upstream` | `lean/AbcImproved/Comparison.lean` | `exp(2^(2^(⌊23n/2⌋+84))) < exp(2^(2^(12n+89)))` for every `n : ℕ` | sharp chain |
+| `Abc.Tuned.abc_explicit_tuned`, `Abc.Tuned.log_le_of_add_eq`, `Abc.Tuned.sharp_rat` | `lean/AbcImproved/Tuned.lean` | coprime `a + b = c` ⟹ `c ≤ exp(2^(2^e(n))) · rad(abc)^(1+1/(n+1))` with `e(n) = 75, 87, 99, 111, 123, 135, 147, 158, 170, 182, 193, 205, 216` for `n = 0, …, 12` and `e(n) = ⌊23n/2⌋+84` for `n ≥ 13` (`Abc.Tuned.exponent`) | sharp chain |
+| `Abc.Tuned.abc_quadratic` | `lean/AbcImproved/Tuned.lean` | coprime `a + b = c` ⟹ `c ≤ exp(2^(2^75)) · rad(abc)^2` | sharp chain |
+| `Abc.Tuned.sharp_rat_of_certificate` | `lean/AbcImproved/Tuned.lean` | the height inequality with threshold `2^(2^e)` for any parameter tuple `(d, u, b, l)` and bounds `n`, `e` that satisfy six numerical side conditions | sharp chain |
+| `Abc.FormBounds.mul_absLogHeight₁_lt_mul_logRadical_add_tight` | `lean/AbcImproved/Tuned.lean` | `(D − j) h < D (rad + avg δ) + (48 (D + j) + 2) h / r`, the slope step of `OnLine.lean` with the error its proof spends, and without `j < D` | sharp chain |
+| `Abc.Tuned.exponent_le_closed_form`, `Abc.Tuned.exponent_add_five_le` | `lean/AbcImproved/Tuned.lean` | `e(n) ≤ ⌊23n/2⌋+84` for every `n`, and `e(n) + 5 ≤ ⌊23n/2⌋+84` for `n ≤ 12` | sharp chain |
 | `silverman_non_wieferich_lower_bound`, `infinitely_many_non_wieferich`, `infinitely_many_non_wieferich_base2` | `lean/Effective/WieferichCount.lean` | at least `log X / (12 log a)` non-Wieferich primes `p ≤ X` for base `a` once `X ≥ X₀(a) = exp(12 · (2 log a + 4D/3))` with `D = 2^(2^101)`; hence infinitely many non-Wieferich primes | via upstream `abc` (at `n = 1`) |
 | `effective_hall_explicit`, `hall_explicit_x`, `hall_conjecture` | `lean/Effective/HallPillai.lean` | `exp(−D n / r n) · x^(1/2 − 3/(n+2)) ≤ \|x³ − y²\|`, with `D n = 2^(2^(12n+89))`, `r n = 1 + 1/(n+1)`; weak Hall with an explicit positive constant for every `ε > 0` | via upstream `abc` |
 | `weighted_pillai_explicit_bound`, `pillai_explicit_bound`, `pillai_finite` | `lean/Effective/HallPillai.lean` | `a^x − b^y = c ≠ 0` ⟹ `max(a^x, b^y) ≤ exp(36 · D 5) · \|c\|^42`; finitely many solutions for each `c` | via upstream `abc` |
@@ -65,6 +70,8 @@ The remaining `AbcImproved.*` modules (`Defs`, `GluedSystem`, `OnLine`, `Pullbac
 ## Verification
 
 The path-scoped workflow checks the sharp and conditional libraries. The Effective library is outside that CI scope. See [the replay receipt](VERIFICATION_RECEIPT.md) for the exact commands and evidence. The Python scripts check the coefficient arithmetic, not Lean statements.
+
+`AbcImproved.Tuned` was added after the report below. It is in the `sharp` target of `scripts/check-package.sh` (build, `leanchecker -v`, axiom audit of `abc_explicit_tuned` and `abc_quadratic`); the receipt records the run.
 
 Originally reported on `leanprover/lean4:v4.36.0`:
 

@@ -6,8 +6,9 @@ case "${1:-}" in
     target=AbcImprovedSharp
     modules=(AbcImproved.Defs AbcImproved.GluedSystem AbcImproved.OnLine
              AbcImproved.Pullback AbcImproved.Range AbcImproved.Vanishing
-             AbcImproved.Count AbcImproved.Rational AbcImproved.Slope AbcImproved.Comparison)
-    expected=2
+             AbcImproved.Count AbcImproved.Rational AbcImproved.Slope AbcImproved.Comparison
+             AbcImproved.Tuned)
+    expected=4
     ;;
   consequences)
     target=AbcImprovedConsequences
