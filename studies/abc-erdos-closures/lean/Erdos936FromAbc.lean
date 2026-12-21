@@ -152,3 +152,36 @@ theorem erdos_936_factorial_add_one_of_abc (h_abc : AbcConjecture) :
 theorem erdos_936_factorial_sub_one_of_abc (h_abc : AbcConjecture) :
     {n : ℕ | Nat.Powerful (n.factorial - 1)}.Finite :=
   finite_of_eventually (factorial_sub_one_of_abc h_abc)
+
+namespace Erdos936.FormalConjectures
+
+/-- The constant form of abc in Formal Conjectures, Wikipedia/ABC.lean. -/
+def Abc : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
+    ({a, b, c} : Set ℕ).Pairwise Nat.Coprime → a + b = c →
+    (c : ℝ) < K * (((a * b * c).primeFactors.prod id : ℕ) : ℝ) ^ (1 + ε)
+
+private theorem abc_of_pairwise (h : Abc) : AbcConjecture := by
+  intro ε hε
+  obtain ⟨K, hK⟩ := h ε hε
+  refine ⟨K, ?_⟩
+  rintro a b _ ha hb hab rfl
+  have hp : ({a, b, a + b} : Set ℕ).Pairwise Nat.Coprime := by
+    simp [Set.pairwise_insert_of_symm, Nat.coprime_self_add_right, Nat.coprime_add_self_right]
+    exact ⟨fun _ => hab.symm, fun _ => hab, fun _ => hab⟩
+  simpa only [Nat.radical_eq_prod_primeFactors, id_eq] using
+    (hK a b (a + b) ha hb (by omega) hp rfl).le
+
+theorem erdos_936.variants.two_pow_sub_one_of_abc (habc : Abc) :
+    EventuallyNotPowerful (2 ^ · - 1) :=
+  Erdos936.erdos_936.variants.two_pow_sub_one_of_abc (abc_of_pairwise habc)
+
+theorem erdos_936.variants.factorial_add_one_of_abc (habc : Abc) :
+    EventuallyNotPowerful (·! + 1) :=
+  Erdos936.erdos_936.variants.factorial_add_one_of_abc (abc_of_pairwise habc)
+
+theorem erdos_936.variants.factorial_sub_one_of_abc (habc : Abc) :
+    EventuallyNotPowerful (·! - 1) :=
+  Erdos936.erdos_936.variants.factorial_sub_one_of_abc (abc_of_pairwise habc)
+
+end Erdos936.FormalConjectures
