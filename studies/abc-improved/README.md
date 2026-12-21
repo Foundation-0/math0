@@ -41,7 +41,7 @@ for purposes of this study. The separate numeric comparison in
 | `lean/AbcImproved/` | the sharpened proof chain, 11 modules, and `StableLevel.lean`, which explains the shape of the bound |
 | `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
 | `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
-| `scripts/` | exact-arithmetic Python checks of the numeric coefficients, of the certificate table of `Tuned.lean` and of the level statements of `StableLevel.lean` |
+| `scripts/` | exact-arithmetic Python checks of the numeric coefficients, of the certificate table of `Tuned.lean` and of the level statements of `StableLevel.lean`; and `verify_auxiliary_rank.py`, which solves the linear system of the auxiliary polynomial exactly for small parameters |
 
 ## Theorems
 
@@ -95,6 +95,7 @@ python3 -I -B scripts/verify_brocard_bound.py
 python3 -I -B scripts/verify_wieferich_threshold.py
 python3 -I -B scripts/verify_tuned_certificates.py    # the table of Tuned.lean: least exponents, best in the search box, floor at n = 0
 python3 -I -B scripts/verify_stable_level.py          # Witt sum and product polynomials for small p: which levels are kept
+python3 -I -B scripts/verify_auxiliary_rank.py        # exact rank of the auxiliary system for m = 1, 2 and small p (about 90 s; --extended adds larger m = 2 cases)
 ```
 
 ## License

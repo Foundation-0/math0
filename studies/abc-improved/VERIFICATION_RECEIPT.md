@@ -115,3 +115,19 @@ dropped) were both detected. The consequences target and the Effective
 library were not rerun on this tree; neither imports the changed modules.
 The workflow was still disabled, so again no CI run accompanies this
 checkpoint.
+
+## Local checkpoint: `scripts/verify_auxiliary_rank.py`
+
+No Lean file changed after the previous checkpoint, so no build was rerun.
+`python3 -I -B scripts/verify_auxiliary_rank.py` printed `PASS` (about 90 s
+on the session container), and so did `-I -O -B` and `-I -B -W error`. The
+run with `--extended` (the larger `m = 2` cases, several minutes and about
+1 GB) also printed `PASS`. Six mutations of the script were each detected by
+one of its checks; the unmutated control passed.
+
+The script uses the Python standard library only. Its `m = 1` table rests on
+a monomial description of the conditions at the centre `0`, which the script
+compares with the symbolic computation for `p ≤ 7` and `D ≤ 5`; for larger
+parameters the description is used without that comparison. The arithmetic
+of a certificate with `m = 1` that the script prints is not backed by a Lean
+proof.
