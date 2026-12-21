@@ -1,0 +1,242 @@
+
+=== S0  source self-audit ===
+[PASS] no float/complex literals :: count=0
+[PASS] no float()/complex() calls :: count=0
+[PASS] no assert statements :: count=0
+[PASS] imports limited to ast, sys, fractions.Fraction, math.gcd, math.isqrt
+
+=== S1  fixed-point constants (W=256 bits) ===
+[PASS] zeta(2) [accelerated eta series] = pi^2/6 :: 1.6449340668482264364724151666460251892189
+[PASS] zeta(4) [accelerated eta series] = pi^4/90 :: 1.0823232337111381915160036965411679027748
+[PASS] zeta(3): accelerated eta series = Apery series :: 1.2020569031595942853997381615114499907650
+[PASS] exp(ln(7/3)) = 7/3
+[PASS] exp(ln 2) = 2
+       gamma = 0.5772156649015328606065120900824024310422
+       zeta(5) = 1.0369277551433699263313654864570341680571
+[PASS] G_r'(x) = -G_{r-1}(x)/x for r=1,2,3 (central difference, h=2^-40)
+
+=== S2  exact finite models of the algebraic lemmas (mirrors the Lean modules) ===
+[PASS] Gram covolume law det(M^T G M) = det(M)^2 det(G) and det(dG) = d^r det(G), r=2,3 :: 1200 exact instances
+[PASS] lattice index [Z^r : M Z^r] = |det M| by exhaustive coset count, r=2,3 :: 110 matrices
+[PASS] Cassels bookkeeping: Pi * (z'/z) * (|Sha'|/|Sha|) = 1 whenever the Selmer-ratio identity holds :: 500 rational instances
+[PASS] finite degree: prod(1-a_i) is a polynomial in the power sums (degrees 2,3) :: 300 instances each
+[PASS] explicit-formula jets (r, c1/c0, 2c2/c0-(c1/c0)^2) are invariant under c -> kappa*c; residue = r T^2/2 + a T + l :: 300 instances
+[PASS] normalised Gram correlation b^2/(ac) is invariant under P_i -> k_i P_i while det scales by (k1 k2)^2 :: 300 instances
+
+=== S3  function-field model: constant curve E0 x K over K = F_p(E0), exact leading term = Gram determinant ===
+[PASS] Weil relation #E0(F_{p^2}) = (p+1)^2 - a^2 and Hasse bound, by brute-force counts :: 328 curves over F_5,F_7,F_11,F_13
+[PASS] L*(E0/K,1)/(log p)^2 [from N1,N2] = det Gram(Z[pi]) / #E0(F_p)^2 = (4p-a^2)/N1^2 :: 328 curves, exact rationals
+       curves with Z[pi] maximal (then End = Z[pi], Reg = (4p-a^2)(log p)^2 and the formula forces |Sha| = 1): 156 of 328
+
+=== S4  rank 1, 2, 3 curves of minimal conductor: unnormalised lattice data vs leading coefficient ===
+[PASS] 37a1: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 0, 1, -1, 0] disc=37^1 N=37 w=-1
+[PASS] 37a1: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=1), c_p=37:1
+[PASS] 37a1: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 37a1: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       Omega      = 5.986917292463919259664019958905
+       Reg        = 0.051111408239968840235886099757
+       L^(1)(1)/1! = 0.305999773834052301820483683322
+[PASS] 37a1: listed points are saturated at 2,3,5,7,11,13 (exact reduction witnesses) :: index of <P_i> in E(Q) is prime to 30030
+[PASS] 37a1: canonical height is a quadratic form (h(2P)=4h(P), h(3P)=9h(P), parallelogram law) :: tolerance 2^-196
+[PASS] 37a1: sublattice law Gram(MP) = M Gram(P) M^T and covolume = index^2 * Reg (heights recomputed) :: indices |det M| = 2,3
+[PASS] 37a1: L^(1)(1)/1! = Omega * Reg * prod c_p / |tors|^2 to 30 digits (strong BSD with |Sha|=1) :: ratio=1.000000000000000000000000000000
+[PASS] 389a1: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 1, 1, -2, 0] disc=389^1 N=389 w=+1
+[PASS] 389a1: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=1), c_p=389:1
+[PASS] 389a1: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 389a1: lower central derivatives vanish numerically :: |L^(k)(1)/k!| < 2^-110 for k<2, k=0 mod 2
+[PASS] 389a1: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       Omega      = 4.980425121710110150642715583885
+       Reg        = 0.152460177943143751624324757049
+       L^(2)(1)/2! = 0.759316500288426770230192607895
+[PASS] 389a1: listed points are saturated at 2,3,5,7,11,13 (exact reduction witnesses) :: index of <P_i> in E(Q) is prime to 30030
+[PASS] 389a1: canonical height is a quadratic form (h(2P)=4h(P), h(3P)=9h(P), parallelogram law) :: tolerance 2^-196
+[PASS] 389a1: sublattice law Gram(MP) = M Gram(P) M^T and covolume = index^2 * Reg (heights recomputed) :: indices |det M| = 5,2
+[PASS] 389a1: L^(2)(1)/2! = Omega * Reg * prod c_p / |tors|^2 to 30 digits (strong BSD with |Sha|=1) :: ratio=1.000000000000000000000000000000
+[PASS] 5077a1: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 0, 1, -7, 6] disc=5077^1 N=5077 w=-1
+[PASS] 5077a1: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=1), c_p=5077:1
+[PASS] 5077a1: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 5077a1: lower central derivatives vanish numerically :: |L^(k)(1)/k!| < 2^-110 for k<3, k=1 mod 2
+[PASS] 5077a1: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       Omega      = 4.151687983086933049884175683507
+       Reg        = 0.417143558758383969817119544618
+       L^(3)(1)/3! = 1.731849900119300689791975085060
+[PASS] 5077a1: listed points are saturated at 2,3,5,7,11,13 (exact reduction witnesses) :: index of <P_i> in E(Q) is prime to 30030
+[PASS] 5077a1: canonical height is a quadratic form (h(2P)=4h(P), h(3P)=9h(P), parallelogram law) :: tolerance 2^-196
+[PASS] 5077a1: sublattice law Gram(MP) = M Gram(P) M^T and covolume = index^2 * Reg (heights recomputed) :: indices |det M| = 3,3
+[PASS] 5077a1: L^(3)(1)/3! = Omega * Reg * prod c_p / |tors|^2 to 30 digits (strong BSD with |Sha|=1) :: ratio=1.000000000000000000000000000000
+
+=== S5  isogeny classes: the full quotient is invariant, the individual factors jump ===
+--- class 11a (rank 0) ---
+[PASS] 11a: 3 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [0, -1, 1, 0, 0] | [0, -1, 1, -10, -20] | [0, -1, 1, -7820, -263580]
+[PASS] 11a[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, -1, 1, 0, 0] disc=11^1 N=11 w=+1
+[PASS] 11a[0]: torsion determined exactly; root number matches rank parity :: |tors|=5 (divides gcd #E(F_p)=5), c_p=11:1
+[PASS] 11a[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 11a[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, -1, 1, 0, 0]            Omega=6.346046521397767108  Reg=1.000000000000000000  prod c_p=1  |tors|=5  |Sha|_an=1
+[PASS] 11a[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, -1, 1, -10, -20] disc=11^5 N=11 w=+1
+[PASS] 11a[1]: torsion determined exactly; root number matches rank parity :: |tors|=5 (divides gcd #E(F_p)=5), c_p=11:5
+[PASS] 11a[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, -1, 1, -10, -20]        Omega=1.269209304279553422  Reg=1.000000000000000000  prod c_p=5  |tors|=5  |Sha|_an=1
+[PASS] 11a[2]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, -1, 1, -7820, -263580] disc=11^1 N=11 w=+1
+[PASS] 11a[2]: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=5), c_p=11:1
+[PASS] 11a[2]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, -1, 1, -7820, -263580]  Omega=0.253841860855910684  Reg=1.000000000000000000  prod c_p=1  |tors|=1  |Sha|_an=1
+[PASS] 11a: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=1/5 Reg'/Reg=1 Sha'/Sha=1; Om'/Om=1/25 Reg'/Reg=1 Sha'/Sha=1
+[PASS] 11a: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+--- class 37b (rank 0) ---
+[PASS] 37b: 3 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [0, 1, 1, -3, 1] | [0, 1, 1, -23, -50] | [0, 1, 1, -1873, -31833]
+[PASS] 37b[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 1, 1, -3, 1] disc=37^1 N=37 w=+1
+[PASS] 37b[0]: torsion determined exactly; root number matches rank parity :: |tors|=3 (divides gcd #E(F_p)=3), c_p=37:1
+[PASS] 37b[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 37b[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, 1, 1, -3, 1]            Omega=6.531129557425375041  Reg=1.000000000000000000  prod c_p=1  |tors|=3  |Sha|_an=1
+[PASS] 37b[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 1, 1, -23, -50] disc=37^3 N=37 w=+1
+[PASS] 37b[1]: torsion determined exactly; root number matches rank parity :: |tors|=3 (divides gcd #E(F_p)=3), c_p=37:3
+[PASS] 37b[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, 1, 1, -23, -50]         Omega=2.177043185808458347  Reg=1.000000000000000000  prod c_p=3  |tors|=3  |Sha|_an=1
+[PASS] 37b[2]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, 1, 1, -1873, -31833] disc=37^1 N=37 w=+1
+[PASS] 37b[2]: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=3), c_p=37:1
+[PASS] 37b[2]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [0, 1, 1, -1873, -31833]    Omega=0.725681061936152782  Reg=1.000000000000000000  prod c_p=1  |tors|=1  |Sha|_an=1
+[PASS] 37b: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=1/3 Reg'/Reg=1 Sha'/Sha=1; Om'/Om=1/9 Reg'/Reg=1 Sha'/Sha=1
+[PASS] 37b: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+--- class 681b (rank 0) ---
+[PASS] 681b: 4 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [1, 1, 0, -1154, -15345] | [1, 1, 0, -2369, 20862] | [1, 1, 0, -19, -42812] | [1, 1, 0, -1149, -15480]
+[PASS] 681b[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -1154, -15345] disc=3^10*227^2 N=681 w=+1
+[PASS] 681b[0]: torsion determined exactly; root number matches rank parity :: |tors|=4 (divides gcd #E(F_p)=4), c_p=3:2,227:2
+[PASS] 681b[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 681b[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=9.000000000000000000000000000000
+       [1, 1, 0, -1154, -15345]    Omega=0.819917869389698096  Reg=1.000000000000000000  prod c_p=4  |tors|=4  |Sha|_an=9
+[PASS] 681b[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -2369, 20862] disc=3^5*227^4 N=681 w=+1
+[PASS] 681b[1]: torsion determined exactly; root number matches rank parity :: |tors|=4 (divides gcd #E(F_p)=4), c_p=3:1,227:4
+[PASS] 681b[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=9.000000000000000000000000000000
+       [1, 1, 0, -2369, 20862]     Omega=0.819917869389698096  Reg=1.000000000000000000  prod c_p=4  |tors|=4  |Sha|_an=9
+[PASS] 681b[2]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -19, -42812] disc=3^20*227^1 N=681 w=+1
+[PASS] 681b[2]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=4), c_p=3:2,227:1
+[PASS] 681b[2]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=9.000000000000000000000000000000
+       [1, 1, 0, -19, -42812]      Omega=0.409958934694849048  Reg=1.000000000000000000  prod c_p=2  |tors|=2  |Sha|_an=9
+[PASS] 681b[3]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -1149, -15480] disc=3^5*227^1 N=681 w=+1
+[PASS] 681b[3]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=4), c_p=3:1,227:1
+[PASS] 681b[3]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=9.000000000000000000000000000000
+       [1, 1, 0, -1149, -15480]    Omega=0.819917869389698096  Reg=1.000000000000000000  prod c_p=1  |tors|=2  |Sha|_an=9
+[PASS] 681b: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=1 Reg'/Reg=1 Sha'/Sha=1; Om'/Om=1/2 Reg'/Reg=1 Sha'/Sha=1; Om'/Om=1 Reg'/Reg=1 Sha'/Sha=1
+[PASS] 681b: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+--- class N777 (rank 0) ---
+[PASS] N777: 4 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [1, 1, 0, -21, 0] | [1, 1, 0, -16, 19] | [1, 1, 0, 84, 105] | [1, 1, 0, -206, -1221]
+[PASS] N777[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -21, 0] disc=3^2*7^2*37^2 N=777 w=+1
+[PASS] N777[0]: torsion determined exactly; root number matches rank parity :: |tors|=4 (divides gcd #E(F_p)=4), c_p=3:2,7:2,37:2
+[PASS] N777[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] N777[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 1, 0, -21, 0]           Omega=2.519892277394653868  Reg=1.000000000000000000  prod c_p=8  |tors|=4  |Sha|_an=1
+[PASS] N777[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -16, 19] disc=3^1*7^1*37^1 N=777 w=+1
+[PASS] N777[1]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=4), c_p=3:1,7:1,37:1
+[PASS] N777[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 1, 0, -16, 19]          Omega=5.039784554789307735  Reg=1.000000000000000000  prod c_p=1  |tors|=2  |Sha|_an=1
+[PASS] N777[2]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, 84, 105] disc=3^1*7^1*37^4 N=777 w=+1
+[PASS] N777[2]: torsion determined exactly; root number matches rank parity :: |tors|=4 (divides gcd #E(F_p)=4), c_p=3:1,7:1,37:4
+[PASS] N777[2]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=4.000000000000000000000000000000
+       [1, 1, 0, 84, 105]          Omega=1.259946138697326934  Reg=1.000000000000000000  prod c_p=4  |tors|=4  |Sha|_an=4
+[PASS] N777[3]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -206, -1221] disc=3^4*7^4*37^1 N=777 w=+1
+[PASS] N777[3]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=4), c_p=3:2,7:2,37:1
+[PASS] N777[3]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 1, 0, -206, -1221]      Omega=1.259946138697326934  Reg=1.000000000000000000  prod c_p=4  |tors|=2  |Sha|_an=1
+[PASS] N777: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=2 Reg'/Reg=1 Sha'/Sha=1; Om'/Om=1/2 Reg'/Reg=1 Sha'/Sha=4; Om'/Om=1/2 Reg'/Reg=1 Sha'/Sha=1
+[PASS] N777: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+--- class 65a (rank 1) ---
+[PASS] 65a: 2 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [1, 0, 0, -1, 0] | [1, 0, 0, 4, 1]
+[PASS] 65a[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 0, 0, -1, 0] disc=5^1*13^1 N=65 w=-1
+[PASS] 65a[0]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=2), c_p=5:1,13:1
+[PASS] 65a[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 65a[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 0, 0, -1, 0]            Omega=5.382853470571800994  Reg=0.375514098661266322  prod c_p=1  |tors|=2  |Sha|_an=1
+[PASS] 65a[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 0, 0, 4, 1] disc=5^2*13^2 N=65 w=-1
+[PASS] 65a[1]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=2), c_p=5:2,13:2
+[PASS] 65a[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 0, 0, 4, 1]             Omega=2.691426735285900497  Reg=0.187757049330633161  prod c_p=4  |tors|=2  |Sha|_an=1
+[PASS] 65a: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=1/2 Reg'/Reg=1/2 Sha'/Sha=1
+[PASS] 65a: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+[PASS] 65a: exact Mordell-Weil index of the degree-2 isogeny and regulator law Reg' * index^2 = 2^1 * Reg :: phi(P_i) = sum M_ij P'_j + torsion with M=[[-2]], index=2
+       dual isogeny: M'=[[-1]], index'=1, index*index' = 2 = deg^rank
+[PASS] 65a: dual isogeny returns to the original curve and index * index' = deg^rank exactly
+[PASS] 65a: generators on both curves are saturated at 2,3,5,7
+       Reg*|Sha| ratio across the isogeny = 1/2  (not 1: Reg*|Sha| is not an isogeny invariant)
+--- class N2454 (rank 2) ---
+[PASS] N2454: 2 curves linked by exact Velu isogenies; a_p identical for every prime p <= 1500 :: [1, 1, 0, -6, 0] | [1, 1, 0, 24, 30]
+[PASS] N2454[0]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, -6, 0] disc=2^2*3^2*409^1 N=2454 w=+1
+[PASS] N2454[0]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=2), c_p=2:2,3:2,409:1
+[PASS] N2454[0]: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] N2454[0]: lower central derivatives vanish numerically :: |L^(k)(1)/k!| < 2^-110 for k<2, k=0 mod 2
+[PASS] N2454[0]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 1, 0, -6, 0]            Omega=3.515054267706145608  Reg=0.636859438157772172  prod c_p=4  |tors|=2  |Sha|_an=1
+[PASS] N2454[1]: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[1, 1, 0, 24, 30] disc=2^1*3^1*409^2 N=2454 w=+1
+[PASS] N2454[1]: torsion determined exactly; root number matches rank parity :: |tors|=2 (divides gcd #E(F_p)=2), c_p=2:1,3:1,409:2
+[PASS] N2454[1]: lower central derivatives vanish numerically :: |L^(k)(1)/k!| < 2^-110 for k<2, k=0 mod 2
+[PASS] N2454[1]: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=1.000000000000000000000000000000
+       [1, 1, 0, 24, 30]           Omega=1.757527133853072804  Reg=2.547437752631088687  prod c_p=2  |tors|=2  |Sha|_an=1
+[PASS] N2454: period and regulator ratios are rational; Omega*Reg*|Sha|*prod c_p/|tors|^2 is constant on the class (exact rational identity) :: Om'/Om=1/2 Reg'/Reg=4 Sha'/Sha=1
+[PASS] N2454: individual factors jump, and Omega*Reg*prod c_p/|tors|^2 changes only by rational squares (= |Sha|/|Sha'|)
+[PASS] N2454: exact Mordell-Weil index of the degree-2 isogeny and regulator law Reg' * index^2 = 2^2 * Reg :: phi(P_i) = sum M_ij P'_j + torsion with M=[[-1, 0], [0, -1]], index=1
+       dual isogeny: M'=[[-2, 0], [0, -2]], index'=4, index*index' = 4 = deg^rank
+[PASS] N2454: dual isogeny returns to the original curve and index * index' = deg^rank exactly
+[PASS] N2454: generators on both curves are saturated at 2,3,5,7
+       Reg*|Sha| ratio across the isogeny = 4  (not 1: Reg*|Sha| is not an isogeny invariant)
+[PASS] Reg*|Sha| is NOT a function of the L-function: it changes by 1/2 (rank 1) and by 4 (rank 2) inside an isogeny class
+[PASS] analytic |Sha| jumps 1 -> 4 inside the conductor-777 class; it is 9 on all four curves of 681b (2-isogenies preserve the odd part)
+[PASS] 571a1: model semistable and minimal at every bad prime; listed points lie on the curve :: a=[0, -1, 1, -929, -10595] disc=571^1 N=571 w=+1
+[PASS] 571a1: torsion determined exactly; root number matches rank parity :: |tors|=1 (divides gcd #E(F_p)=1), c_p=571:1
+[PASS] 571a1: functional-equation test F(1) = F(5/4) (validates N, w, a_n) :: |diff| < 2^-100
+[PASS] 571a1: analytic |Sha| = c_r |tors|^2/(Omega Reg prod c_p) is a perfect-square integer to 30 digits :: Sha_an=4.000000000000000000000000000000
+[PASS] 571a1 (rank 0): analytic |Sha| = 4, a perfect square as forced by the Cassels-Tate pairing :: Sha_an=4.000000000000000000000000000000
+
+=== S6  explicit formula: triangular (slope) functional vs logarithmic (constant-term) functional, X = 10^4 ===
+--- 11a[1]: r=0, N=11, alpha_1 = log(2pi/sqrt N)+gamma = 1.216145094912, Z2 = sum 1/gamma^2 = 0.255178020657, 1280 prime powers ---
+       n=  101  T=4.615121  T_L=2S/T^2=0.400898  R(T)=0.291780  exp(Ghat)=0.25331412  +-0.00327035
+       n= 1009  T=6.916715  T_L=2S/T^2=0.292857  R(T)=0.237502  exp(Ghat)=0.25392994  +-0.00136495
+       n= 9973  T=9.207637  T_L=2S/T^2=0.232094  R(T)=0.285533  exp(Ghat)=0.25375218  +-0.00076436
+       c_r = 0.253841860856   Omega*Reg*|Sha|*prod c_p/|tors|^2 = 0.253841860856
+[PASS] 11a[1]: RH window 0 <= R(T) <= 2*Z2 on all of [0, log X] (R concave between breakpoints) :: min R=0.13129010  sup R<=0.36376958  2*Z2=0.51035604  mean R=0.25573373
+[PASS] 11a[1]: the same window is violated if r is replaced by r+1 (it pins the rank, not c_r)
+[PASS] 11a[1]: bridge enclosure |Ghat(T) - log c_r| <= Z2/T^2 + 2e^-T/T^2 at every prime-power breakpoint :: worst |dev|/halfwidth = 0.4814
+[PASS] 11a[1]: the same prime-side enclosure contains log(Omega*Reg*|Sha|*prod c_p/|tors|^2) at every breakpoint
+--- 37a1: r=1, N=37, alpha_1 = log(2pi/sqrt N)+gamma = 0.609633774989, Z2 = sum 1/gamma^2 = 0.379218216127, 1280 prime powers ---
+       n=  101  T=4.615121  T_L=2S/T^2=1.147038  R(T)=0.387378  exp(Ghat)=0.30568490  +-0.00572668
+       n= 1009  T=6.916715  T_L=2S/T^2=1.125166  R(T)=0.421310  exp(Ghat)=0.30571114  +-0.00243593
+       n= 9973  T=9.207637  T_L=2S/T^2=1.102594  R(T)=0.380532  exp(Ghat)=0.30600397  +-0.00136946
+       c_r = 0.305999773834   Omega*Reg*|Sha|*prod c_p/|tors|^2 = 0.305999773834
+[PASS] 37a1: RH window 0 <= R(T) <= 2*Z2 on all of [0, log X] (R concave between breakpoints) :: min R=0.18789491  sup R<=0.53095572  2*Z2=0.75843643  mean R=0.38113470
+[PASS] 37a1: the same window is violated if r is replaced by r+1 or r-1 (it pins the rank, not c_r)
+[PASS] 37a1: bridge enclosure |Ghat(T) - log c_r| <= Z2/T^2 + 2e^-T/T^2 at every prime-power breakpoint :: worst |dev|/halfwidth = 0.4966
+[PASS] 37a1: the same prime-side enclosure contains log(Omega*Reg*|Sha|*prod c_p/|tors|^2) at every breakpoint
+--- 389a1: r=2, N=389, alpha_1 = log(2pi/sqrt N)+gamma = -0.566696940498, Z2 = sum 1/gamma^2 = 0.814095219519, 1280 prime powers ---
+       n=  101  T=4.615121  T_L=2S/T^2=1.659756  R(T)=0.626894  exp(Ghat)=0.76698723  +-0.03002856
+       n= 1009  T=6.916715  T_L=2S/T^2=1.797480  R(T)=0.719261  exp(Ghat)=0.76105988  +-0.01298226
+       n= 9973  T=9.207637  T_L=2S/T^2=1.858845  R(T)=0.879167  exp(Ghat)=0.75891200  +-0.00728916
+       c_r = 0.759316500288   Omega*Reg*|Sha|*prod c_p/|tors|^2 = 0.759316500288
+[PASS] 389a1: RH window 0 <= R(T) <= 2*Z2 on all of [0, log X] (R concave between breakpoints) :: min R=0.35542908  sup R<=1.20482075  2*Z2=1.62819044  mean R=0.77539251
+[PASS] 389a1: the same window is violated if r is replaced by r+1 or r-1 (it pins the rank, not c_r)
+[PASS] 389a1: bridge enclosure |Ghat(T) - log c_r| <= Z2/T^2 + 2e^-T/T^2 at every prime-power breakpoint :: worst |dev|/halfwidth = 0.5287
+[PASS] 389a1: the same prime-side enclosure contains log(Omega*Reg*|Sha|*prod c_p/|tors|^2) at every breakpoint
+--- 5077a1: r=3, N=5077, alpha_1 = log(2pi/sqrt N)+gamma = -1.851145176163, Z2 = sum 1/gamma^2 = 1.451838855815, 1280 prime powers ---
+       n=  101  T=4.615121  T_L=2S/T^2=2.255475  R(T)=2.249323  exp(Ghat)=1.67166671  +-0.11550092
+       n= 1009  T=6.916715  T_L=2S/T^2=2.464157  R(T)=1.630179  exp(Ghat)=1.72762636  +-0.05250020
+       n= 9973  T=9.207637  T_L=2S/T^2=2.581566  R(T)=0.951950  exp(Ghat)=1.74162514  +-0.02982887
+       c_r = 1.731849900119   Omega*Reg*|Sha|*prod c_p/|tors|^2 = 1.731849900119
+[PASS] 5077a1: RH window 0 <= R(T) <= 2*Z2 on all of [0, log X] (R concave between breakpoints) :: min R=0.87083310  sup R<=2.27876925  2*Z2=2.90367771  mean R=1.50598351
+[PASS] 5077a1: the same window is violated if r is replaced by r+1 or r-1 (it pins the rank, not c_r)
+[PASS] 5077a1: bridge enclosure |Ghat(T) - log c_r| <= Z2/T^2 + 2e^-T/T^2 at every prime-power breakpoint :: worst |dev|/halfwidth = 0.5458
+[PASS] 5077a1: the same prime-side enclosure contains log(Omega*Reg*|Sha|*prod c_p/|tors|^2) at every breakpoint
+
+=== S7  Tunnell / Monsky gate for the congruent-number curves E_n: y^2 = x^3 - n^2 x, squarefree n <= 2000 ===
+[PASS] root number -1 (n = 5,6,7 mod 8) forces R_8 = 2 R_32 :: 1215 squarefree n <= 2000
+[PASS] Monsky 2-Selmer rank s(n) has the parity of the root number for every n
+[PASS] refutation gate: no n with R_8 = 2 R_32 (L(E_n,1)=0) and 2-Selmer rank s(n) = 0 :: 719 n with R_8 = 2 R_32; all have s(n) >= 1
+[PASS] every n = 1,2,3 mod 8 with R_8 = 2 R_32 has s(n) >= 2 (room for rank 2) :: n = 34,41,65,137,138,145,154,161,194,210,219,226,257,265,291,299,313,323,330,353,371,386,395,410,... (106 values)
+[PASS] strong BSD at rank 0 is integral: (R_32 - R_8/2) / 2^omega(n) is an integer, |Sha|_an = its square :: |Sha|_an distribution: 1:240, 4:117, 9:67, 16:33, 25:21, 36:10, 49:5, 64:2, 81:1
+[PASS] 2-part: for L(E_n,1) != 0, |Sha|_an is odd exactly when the 2-Selmer rank s(n) is 0
+[PASS] every n with an explicit rational right triangle of area n has R_8 = 2 R_32 (Tunnell, unconditional direction) :: 208 of the 719 vanishing n have an explicit triangle with p,q <= 1200
+
+=== S8  precision stability (independent recomputation at W=320 bits, x_max=120) ===
+[PASS] 389a1: Omega, Reg, L^(r)(1)/r! agree between the two precisions to 2^-125 :: ratio at higher precision = 1.000000000000000000000000000000000000
+[PASS] 5077a1: Omega, Reg, L^(r)(1)/r! agree between the two precisions to 2^-125 :: ratio at higher precision = 1.000000000000000000000000000000000000
+
+SUMMARY checks=162 pass=162 fail=0

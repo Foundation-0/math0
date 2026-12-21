@@ -1,0 +1,12 @@
+name = "StrongBsdCovolumeBridge"
+version = "0.1.0"
+defaultTargets = ["StrongBsdCovolumeBridge"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "StrongBsdCovolumeBridge"
+srcDir = "."
+roots = ["GramCovolume", "BsdQuotientIsogeny", "ExplicitFormulaSeparation"]
