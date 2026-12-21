@@ -1,0 +1,12 @@
+$ leanchecker -v HessenbergBasic
+replaying HessenbergBasic
+$ leanchecker -v HessenbergDet
+replaying HessenbergDet
+$ leanchecker -v WindowBounds
+replaying WindowBounds
+$ leanchecker -v --fresh HessenbergBasic
+replaying HessenbergBasic with --fresh
+$ leanchecker -v --fresh HessenbergDet
+replaying HessenbergDet with --fresh
+$ leanchecker -v --fresh WindowBounds
+replaying WindowBounds with --fresh

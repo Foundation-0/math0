@@ -1,0 +1,13 @@
+$ lean lean/CheckAxioms.lean
+'Hessenberg.entry_identity' depends on axioms: [propext, Quot.sound]
+'Hessenberg.below_cancel' depends on axioms: [propext, Quot.sound]
+'Hessenberg.det_reads_lt' depends on axioms: [propext, Quot.sound]
+'Hessenberg.det_cut_diag' depends on axioms: [propext, Quot.sound]
+'Hessenberg.M_column_entries' depends on axioms: [propext, Quot.sound]
+'Hessenberg.M_row0_small' depends on axioms: [propext, Quot.sound]
+'WindowBounds.normalizedRatio' depends on axioms: [propext, Quot.sound]
+'WindowBounds.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowBounds.coeffStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowBounds.cubicBox' depends on axioms: [propext, Quot.sound]
+'WindowBounds.windowLoss' depends on axioms: [propext, Quot.sound]
+'WindowBounds.pairBound' depends on axioms: [propext, Quot.sound]
