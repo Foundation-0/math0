@@ -1,0 +1,114 @@
+name: bsd-further transfers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/bsd-further-transfers/**"
+      - ".github/workflows/bsd-further-transfers-ci.yml"
+  pull_request:
+    paths:
+      - "studies/bsd-further-transfers/**"
+      - ".github/workflows/bsd-further-transfers-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  bridge:
+    name: Weak BSD statement bridge (math0's pins)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: The bridge uses the same pins as lean/
+        run: |
+          cmp lean/lean-toolchain studies/bsd-further-transfers/bridge/lean-toolchain
+          diff <(sed 's/"name": "math0"/"name": "weak_bsd_bridge"/' lean/lake-manifest.json) \
+            studies/bsd-further-transfers/bridge/lake-manifest.json
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/bsd-further-transfers/bridge
+          use-github-cache: false
+          build: false
+      - name: Build the bridge and run its statement and axiom checks
+        working-directory: studies/bsd-further-transfers/bridge
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          grep -F "weak BSD bridge: statement and axiom checks passed" "$RUNNER_TEMP/bridge.log"
+      - name: Replay the bridge through the kernel
+        working-directory: studies/bsd-further-transfers/bridge
+        run: lake env leanchecker -v WeakBSDBridge
+
+  hasse-weil:
+    name: Hasse–Weil over Q from 1,405 modules of bsd-further
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Add swap
+        run: |
+          swap=/mnt/math0.swap
+          if [ ! -d /mnt ] || [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -lt 30 ]; then swap=/math0.swap; fi
+          sudo fallocate -l 20G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" >/dev/null && sudo swapon "$swap"
+          free -h
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/bsd-further-transfers/hasse-weil
+          use-github-cache: false
+          use-mathlib-cache: true
+          build: false
+      - name: The pinned bsd-further checkout is unmodified and has the counted size
+        working-directory: studies/bsd-further-transfers/hasse-weil
+        run: |
+          test "$(git -C .lake/packages/bsd-further rev-parse HEAD)" = 1446e4a2e8e4e4ca21710aa47ace935c2db14e9f
+          test -z "$(git -C .lake/packages/bsd-further status --porcelain)"
+          python3 ../../../scripts/lean_closure.py --base .lake/packages/bsd-further --local OAI \
+            --allow Mathlib,Lean,Std,Init \
+            OAI.NumberTheory.RankCircuits.LT.Coda OAI.NumberTheory.BSD.RADCOM.C09.Energy.Analytic \
+            OAI.NumberTheory.RankCircuits.Analytic.HW.Model OAI.NumberTheory.RankCircuits.XL.Classic.Song \
+            OAI.NumberTheory.Transcendence.Modularity.GalEC.Model OAI.NumberTheory.BSD.AtlasEuler \
+            2>&1 | tee "$RUNNER_TEMP/closure.txt"
+          grep -Fx "1405 project modules, 188376 lines, 7211768 bytes" "$RUNNER_TEMP/closure.txt"
+      - name: Build the 1,405 modules and the Hasse–Weil and modularity results
+        working-directory: studies/bsd-further-transfers/hasse-weil
+        run: lake build HasseWeilRat HasseWeilFE ModularityObstruction HasseWeilParity ModularityRat CheckFE
+      - name: Check the statement and the axioms
+        working-directory: studies/bsd-further-transfers/hasse-weil
+        run: |
+          set -o pipefail
+          lake env lean Check.lean 2>&1 | tee "$RUNNER_TEMP/check.log"
+          grep -F "Hasse–Weil over ℚ: axiom check passed" "$RUNNER_TEMP/check.log"
+          tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check.log" | grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]'
+      - name: Check the functional equation, analytic parity, modularity and obstruction
+        working-directory: studies/bsd-further-transfers/hasse-weil
+        run: |
+          set -o pipefail
+          lake env lean CheckFE.lean 2>&1 | tee "$RUNNER_TEMP/check-fe.log"
+          grep -F "Hasse–Weil functional equation, analytic parity, modularity and obstruction: checks passed" "$RUNNER_TEMP/check-fe.log"
+          for theorem in Math0.HasseWeilFE.functionalEquation Math0.HasseWeilFE.certified \
+            Math0.HasseWeilParity.analyticParity Math0.HasseWeilParity.rootNumber_neg_one_vanishes \
+            Math0.ModularityRat.modularity_rat WeierstrassCurve.eulerAp_of_goodReduction \
+            ModularityConjecture.refute; do
+            tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check-fe.log" | grep -F "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          done
+      - name: Replay the four follow-up modules through the kernel
+        working-directory: studies/bsd-further-transfers/hasse-weil
+        run: |
+          lake env leanchecker -v HasseWeilFE
+          lake env leanchecker -v ModularityObstruction
+          lake env leanchecker -v HasseWeilParity
+          lake env leanchecker -v ModularityRat

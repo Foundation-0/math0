@@ -1,0 +1,31 @@
+name = "hasse_weil_rat"
+version = "0.1.0"
+defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "CheckFE"]
+
+[leanOptions]
+autoImplicit = false
+
+# The reduced proof of weak BSD over Q. Pinned to one commit, so the modules this package
+# imports are exactly the ones counted in the README beside this directory.
+[[require]]
+name = "bsd-further"
+git = "https://github.com/1337isnot1337/bsd-further"
+rev = "1446e4a2e8e4e4ca21710aa47ace935c2db14e9f"
+
+[[lean_lib]]
+name = "HasseWeilRat"
+
+[[lean_lib]]
+name = "HasseWeilFE"
+
+[[lean_lib]]
+name = "ModularityObstruction"
+
+[[lean_lib]]
+name = "HasseWeilParity"
+
+[[lean_lib]]
+name = "ModularityRat"
+
+[[lean_lib]]
+name = "CheckFE"
