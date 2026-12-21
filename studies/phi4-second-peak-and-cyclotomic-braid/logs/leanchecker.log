@@ -1,0 +1,11 @@
+$ leanchecker -v Phi4SecondPeak AllRankCrtLift CyclotomicBraidAndHenriksson
+replaying CyclotomicBraidAndHenriksson
+replaying AllRankCrtLift
+replaying Phi4SecondPeak
+RC=0
+$ leanchecker --fresh Phi4SecondPeak
+RC=0
+$ leanchecker --fresh AllRankCrtLift
+RC=0
+$ leanchecker --fresh CyclotomicBraidAndHenriksson
+RC=0
