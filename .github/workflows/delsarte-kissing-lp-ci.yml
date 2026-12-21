@@ -1,0 +1,123 @@
+name: Delsarte Kissing LP CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/delsarte-kissing-lp-zero-import/**"
+      - ".github/workflows/delsarte-kissing-lp-ci.yml"
+  pull_request:
+    paths:
+      - "studies/delsarte-kissing-lp-zero-import/**"
+      - ".github/workflows/delsarte-kissing-lp-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: studies/delsarte-kissing-lp-zero-import
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Source hygiene and guarded axiom inventory
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          import re
+
+          for path in (Path("DelsarteKissingBounds.lean"),
+                       Path("verify_delsarte_kissing.py"), Path("README.md")):
+              src = path.read_text(encoding="utf-8")
+              if re.search(r"/(?:home|Users)/[^/\s]+", src):
+                  raise SystemExit(f"Host path in {path}")
+              if "\u2013" in src or "\u2014" in src:
+                  raise SystemExit(f"Forbidden dash in {path}")
+
+          lean = Path("DelsarteKissingBounds.lean").read_text(encoding="utf-8")
+          for token in ("import", "sorry", "admit", "axiom", "native_decide", "unsafe",
+                        "implemented_by", "partial"):
+              if re.search(r"\b" + token + r"\b", lean):
+                  raise SystemExit(f"Forbidden Lean token: {token}")
+
+          declared = re.findall(r"^theorem (\S+)", lean, re.M)
+          guarded = re.findall(r"^#guard_msgs in #print axioms (\S+)$", lean, re.M)
+          if len(declared) != 72 or sorted(declared) != sorted(guarded):
+              raise SystemExit("Guarded axiom inventory mismatch")
+          if lean.count("does not depend on any axioms") != 17:
+              raise SystemExit("Expected 17 axiom-free theorems")
+          if lean.count("depends on axioms: [propext]") != 55:
+              raise SystemExit("Expected 55 propext-only theorems")
+
+          py = Path("verify_delsarte_kissing.py")
+          for node in ast.walk(ast.parse(py.read_text(encoding="utf-8"), filename=str(py))):
+              if isinstance(node, ast.Assert):
+                  raise SystemExit(f"Bare assert in {py}:{node.lineno}")
+              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                  raise SystemExit(f"Float literal in {py}:{node.lineno}")
+              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "float":
+                  raise SystemExit(f"Float conversion in {py}:{node.lineno}")
+          print("DELSARTE_KISSING_LP_HYGIENE_PASS=1")
+          PY
+
+      - name: Compile the zero-import certificate and check guarded axioms
+        run: |
+          set -euo pipefail
+          lean DelsarteKissingBounds.lean
+
+      - name: Replay the exact verifier in three isolated modes
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          trap 'rm -rf "$out"' EXIT
+          python3 -I -B verify_delsarte_kissing.py > "$out/normal.out"
+          python3 -I -O -B verify_delsarte_kissing.py > "$out/optimized.out"
+          python3 -I -B -W error verify_delsarte_kissing.py > "$out/strict.out"
+          cmp "$out/normal.out" "$out/optimized.out"
+          cmp "$out/normal.out" "$out/strict.out"
+          tail -n 1 "$out/normal.out" | grep -Fx 'PASS exact expansions, signs, floors, E8, dual moments, cuts and cap probes'
+          printf '%s  %s\n' '65438813000c66cc5652440d07fc48d8bfe8db69cc611a524155af47d2a4c0dc' "$out/normal.out" | sha256sum -c -
