@@ -1,0 +1,10 @@
+S0 self-audit PASS (source hygiene: no floats, no bare asserts, whitelisted imports, no eval/exec)
+S1 five-model v2 exponents: 389a1=0, 433a1=0, 2454A=0, 2454B=-1, 5077a1=0
+S1 valuation splitting PASS (3189 checks so far)
+S2 Cassels-Tate readout PASS over 45 exponent lists (7665 checks)
+S3 Kodaira-Tamagawa + Mazur PASS (8241 checks)
+S4 isogeny/twist jumps PASS (10669 checks)
+S5 Weil-etale comparison + archimedean barrier PASS (11161 checks)
+S6 height determinants PASS (12463 checks)
+ALL SECTIONS PASS: 12463 checks
+output sha256: f3b226c6de229b35c26c2c34ce104e605b95cfb5d52546df0f411867bcb618c1
