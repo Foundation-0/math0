@@ -1,0 +1,6 @@
+name = "BudnitzBoundary"
+version = "0.1.0"
+defaultTargets = ["BudnitzBoundary"]
+
+[[lean_lib]]
+name = "BudnitzBoundary"
