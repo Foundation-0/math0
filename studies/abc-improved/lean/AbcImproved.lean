@@ -2,6 +2,7 @@ import AbcImproved.Rational
 import AbcImproved.Comparison
 import AbcImproved.Tuned
 import AbcImproved.StableLevel
+import AbcImproved.PlainCount
 
 /-!
 # AbcImproved: sharpened explicit `abc` bound
@@ -20,6 +21,10 @@ reuse upstream names such as `Abc.abc_explicit_sharp`. Do not import an
 proves no bound for `abc`; it shows that the level `j p ^ j` of the upstream
 count is the least one that Witt multiplication keeps, which is why the
 auxiliary degree grows like `log m`.
+`AbcImproved.PlainCount` is new and lives in `Abc.PlainCount`. It proves the
+quadratic `abc` inequality with the inner exponent `59`
+(`Abc.PlainCount.abc_quadratic`) from a count in two Witt coordinates, without
+`Abc.exists_aux`. Two of its lemmas are copied from upstream `Abc.SlopeTwo`.
 -/
 
 namespace AbcImproved
@@ -27,5 +32,6 @@ namespace AbcImproved
 export Abc (abc_explicit_sharp log_le_of_add_eq sharp_rat)
 export Abc.Tuned (abc_explicit_tuned abc_quadratic sharp_rat_of_certificate)
 export Abc.StableLevel (IsStable isStable_levelWeight)
+export Abc.PlainCount (sharp_rat_two exists_plain)
 
 end AbcImproved

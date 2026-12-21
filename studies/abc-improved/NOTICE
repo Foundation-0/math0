@@ -11,7 +11,9 @@ Lean proof in the release of Alpöge et al.
 under Apache 2.0; see the upstream LICENSE and NOTICE for its copyright notices.
 
 The nine lean/AbcImproved/* modules are modified copies of upstream files
-(New.WittVanishing.*, New.Vojta.Abc.*) with tightened constants. The
+(New.WittVanishing.*, New.Vojta.Abc.*) with tightened constants.
+lean/AbcImproved/PlainCount.lean contains two theorems copied without change
+from the upstream file New/Vojta/Abc/SlopeTwo.lean. The
 lean/Effective/* modules derive explicit quantitative consequences from the
 upstream theorem Theorems.abc_explicit. The lean/Consequences/* modules prove
 ABC-conditional Erdős problem closures following the public

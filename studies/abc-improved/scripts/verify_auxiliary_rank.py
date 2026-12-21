@@ -60,6 +60,13 @@ What the run checks:
    posted formula holds for M <= D + 1 and needs a correction beyond.  For
    m = 1, kerJ equals max(ker0 - E, 0) in 549 of the 567 systems, where E is
    the number of conditions the translates can violate.
+7. The count of lean/AbcImproved/PlainCount.lean: unknowns x_0^a x_1^b with
+   a + p b <= (D + j) p and a + 2 p b <= (2 D + j) p against the conditions
+   a + p b < D p at two centres.  The difference is
+   p s / 2 + (D + 1) + (j // 2) with the s of item 3; for (D, j) = (24, 11)
+   it is 600 p + 30 against 2 * 300 p.  Among the pairs with D < 400 the
+   certificate of that file gives no inner exponent below 59, and (24, 11)
+   has the least D that gives 59.
 
 Integer arithmetic only; no floating point, no third-party modules.
 """
@@ -904,16 +911,17 @@ def uniform_count_m1():
             pairs.append((D, j))
     print("  " + " ".join(f"({D},{j})" for D, j in pairs))
     # The hypotheses of AbcImproved.Tuned.sharp_rat_of_certificate at t = 0,
-    # read with m = 1 in place of 2^l.  The existence of the auxiliary
-    # polynomial is the count above; it is not formalised.
+    # read with m = 1 in place of 2^l.  lean/AbcImproved/PlainCount.lean
+    # proves the existence of the auxiliary polynomial from a slightly cruder
+    # count with the same leading term (`plain_count_certificates` below) and
+    # the inequality with this exponent.
     D, j, r, n, e = 24, 11, 1682, 17, 59
     check(count_slope_m1(D, j) >= 0 and D > 2 * j, "count for the certificate")
-    check(512 <= r, "r is at least 512")
     check((r * j + 48 * (D + j) + 2) * 2 <= r * D, "slope at t = 0")
     check(64 * (r + 1 + (D + j)) <= 2 ** n, "bound")
     product = n * (2 * 1 + 7) * 211815584 * ((2 + 3) ** 2 * (160 * r) * (1 + 1))
     check(2 ** (e - 1) < product <= 2 ** e, "threshold exponent")
-    print(f"  arithmetic of a certificate with m = 1 (not formalised): "
+    print(f"  certificate with m = 1 (proved in AbcImproved.PlainCount): "
           f"(D, j, r, n) = ({D}, {j}, {r}, {n}) gives the inner exponent {e}; "
           f"the table of AbcImproved.Tuned has 75")
 
@@ -1027,6 +1035,59 @@ def grid_laws():
           f"(p <= 7); far from equality, e.g. p=5, D=2, M=3: ker0=441, L0=38, kerJ=164")
 
 
+def plain_count(p, D, j):
+    """(unknowns, conditions at one centre) of AbcImproved.PlainCount, by enumeration."""
+    M = D + j
+    unknowns = sum(1 for b in range(M + 1) for a in range(p * M + 1)
+                   if a + p * b <= M * p and a + 2 * p * b <= (M + D) * p)
+    conditions = sum(1 for b in range(D) for a in range(p * D) if a + p * b < D * p)
+    return unknowns, conditions
+
+
+def plain_count_certificate(D, j):
+    """Least (r, n, e) for the form dx^D x^j with m = 1, e = 1 and t = 0.
+
+    The side conditions are those of Abc.PlainCount.sharp_rat_two_of_certificate
+    with (24, 11) replaced by (D, j): slope (r j + 48 (D + j) + 2) 2 <= r D,
+    bound 64 (r + 1 + D + j) <= 2^n, and n * 9 * 211815584 * 8000 r <= 2^e.
+    """
+    r = -(-(96 * (D + j) + 4) // (D - 2 * j))
+    check((r * j + 48 * (D + j) + 2) * 2 <= r * D, "slope at the least r")
+    check(((r - 1) * j + 48 * (D + j) + 2) * 2 > (r - 1) * D, "r is least")
+    n = (64 * (r + 1 + D + j) - 1).bit_length()
+    product = n * (2 * 1 + 7) * 211815584 * ((2 + 3) ** 2 * (160 * r) * (1 + 1))
+    return r, n, (product - 1).bit_length()
+
+
+def plain_count_certificates():
+    for p in (2, 3, 5, 7, 11):
+        for D in range(1, 13):
+            for j in range(D + 1):
+                unknowns, conditions = plain_count(p, D, j)
+                check(2 * (unknowns - 2 * conditions)
+                      == p * count_slope_m1(D, j) + 2 * ((D + 1) + j // 2),
+                      f"count of PlainCount, p={p}, D={D}, j={j}")
+    for p in (2, 3, 5, 7, 11, 13):
+        check(plain_count(p, 24, 11) == (600 * p + 30, 300 * p),
+              f"count of PlainCount at (24, 11), p={p}")
+    found = {}
+    for D in range(1, 400):
+        for j in range((D + 1) // 2):
+            if count_slope_m1(D, j) >= 0:
+                found[(D, j)] = plain_count_certificate(D, j)
+    least = min(e for _, _, e in found.values())
+    check(least == 59, "no pair with D < 400 gives less than 59")
+    check(min(pair for pair, (_, _, e) in found.items() if e == 59) == (24, 11),
+          "(24, 11) has the least D that gives 59")
+    check(found[(24, 11)] == (1682, 17, 59), "certificate at (24, 11)")
+    check(min(found) == (15, 7) and found[(15, 7)] == (2116, 18, 60),
+          "(15, 7) is the first pair with a solution for every prime")
+    print("plain count of AbcImproved.PlainCount: 600 p + 30 unknowns against 2 * 300 p "
+          "conditions at (D, j) = (24, 11);")
+    print(f"  {len(found)} pairs with D < 400 and 2 j < D have a positive count for every "
+          f"prime; none gives an inner exponent below {least}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--extended", action="store_true",
@@ -1044,6 +1105,7 @@ def main():
     replicate_posted_table()
     extend_m1()
     uniform_count_m1()
+    plain_count_certificates()
     if args.extended:
         extended_m2()
     if args.grid_laws:

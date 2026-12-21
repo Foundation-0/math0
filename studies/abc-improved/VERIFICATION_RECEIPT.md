@@ -134,3 +134,38 @@ compares with the symbolic computation for `p ≤ 7` and `D ≤ 5`; for larger
 parameters the description is used without that comparison. The arithmetic
 of a certificate with `m = 1` that the script prints is not backed by a Lean
 proof.
+
+## Local checkpoint: sharp target with `PlainCount`
+
+Run on the session container (Linux x86_64, Lean 4.36.0, upstream at
+`6b1a33c`), in a built copy of the package with the files of this commit.
+
+- `bash scripts/check-package.sh sharp` exited 0. `lake build
+  AbcImprovedSharp` completed (19,455 jobs). `leanchecker -v` replayed all
+  thirteen modules, including `AbcImproved.PlainCount`. The audit printed
+  eleven reports, each `[propext, Classical.choice, Quot.sound]`; the three new
+  ones are `Abc.PlainCount.exists_plain`,
+  `Abc.PlainCount.exists_imitatesDifferential` and
+  `Abc.PlainCount.abc_quadratic`.
+- `PlainCount.lean` pins the axioms of `sharp_rat_two` and `abc_quadratic`
+  with `#guard_msgs`. It contains no `sorry`, `admit`, `axiom`,
+  `native_decide`, `unsafe` or `set_option`.
+- Controls on `Abc.PlainCount.sharp_rat_two_of_certificate`: the call with
+  `(r, n, e) = (1682, 17, 59)` elaborates; the calls with `e = 58`, with
+  `r = 1681` and with `n = 16` each fail with an unsolved goal `False` at the
+  matching side condition.
+- `python3 -I -B scripts/verify_auxiliary_rank.py` printed `PASS` (about
+  100 s) with the new checks of the count: `600 p + 30` unknowns against
+  `2 · 300 p` conditions at `(24, 11)`, the closed form of the difference for
+  `D ≤ 12`, and no inner exponent below `59` among the 3846 admissible pairs
+  with `D < 400`.
+
+Not rerun for this checkpoint: `scripts/check-package.sh consequences` (it
+does not import the changed modules), the Effective library, and the
+`--extended` and `--grid-laws` runs of the rank script.
+
+Limits. The statement is for exponent `2` only. That `59` is the least value
+this count allows is checked by the Python script for `D < 400`, not proved in
+Lean. Two lemmas of `PlainCount.lean` are copied from upstream
+`New/Vojta/Abc/SlopeTwo.lean`; the copy was compared with the upstream text
+and differs only in two added docstring lines.
