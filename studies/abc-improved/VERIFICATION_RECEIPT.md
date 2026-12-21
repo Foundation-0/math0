@@ -65,9 +65,9 @@ On Linux x86_64, Lean 4.36.0 (commit `611c117`), with upstream resolved to
 ran to completion with exit status 0 on the tree that adds
 `lean/AbcImproved/Tuned.lean`: `lake build AbcImprovedSharp` completed
 (19,449 jobs), `leanchecker -v` replayed all eleven listed modules, and the
-audit printed the four reports below. The `consequences` target and the
-Effective library were not run in that session; the complete target runs are
-for CI to confirm.
+audit printed the four reports below. The Effective library was not run in
+that session. The path-scoped workflow was disabled in the repository's
+Actions settings at the time, so no CI run accompanies this checkpoint.
 
 ```text
 'Abc.abc_explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,6 +75,14 @@ for CI to confirm.
 'Abc.Tuned.abc_explicit_tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Abc.Tuned.abc_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+In the same session `bash scripts/check-package.sh consequences` also exited
+0 with the eight reports listed above, and
+`scripts/verify_tuned_certificates.py` printed `PASS` under `python3 -I -B`,
+`-I -O -B` and `-I -B -W error`. That script contains no bare `assert`. It
+checks the claims about the table that Lean does not state: least exponent
+per row, best row in the box `d ≤ 96`, `b ≤ 256`, and the floor `75` at
+`n = 0`.
 
 `Tuned.lean` also pins the last two reports with `#guard_msgs`, so the build
 itself fails if either changes. As a negative control, a copy of the file with

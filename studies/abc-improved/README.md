@@ -41,7 +41,7 @@ for purposes of this study. The separate numeric comparison in
 | `lean/AbcImproved/` | the sharpened proof chain, 11 modules |
 | `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
 | `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
-| `scripts/` | exact-arithmetic Python checks of the numeric coefficients |
+| `scripts/` | exact-arithmetic Python checks of the numeric coefficients and of the certificate table of `Tuned.lean` |
 
 ## Theorems
 
@@ -87,6 +87,7 @@ lake build                                             # fetches mathlib v4.36.0
 lake env leanchecker -v AbcImproved.Comparison         # with leanchecker on PATH; repeat per module
 python3 -I -B scripts/verify_brocard_bound.py
 python3 -I -B scripts/verify_wieferich_threshold.py
+python3 -I -B scripts/verify_tuned_certificates.py    # the table of Tuned.lean: least exponents, best in the search box, floor at n = 0
 ```
 
 ## License

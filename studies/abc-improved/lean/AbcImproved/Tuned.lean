@@ -33,8 +33,9 @@ The gain is bookkeeping only, so the bound is still a double tower.
 
 For `n = 0` no tuple does better than `75` with the present count and range constant. The room
 condition forces `j > 89.52 d`, so the slope condition forces `l ≥ 9`. A tuple with `d > 96` or
-`b > 256` then has `r > 18000`, and its product exceeds `2 ^ 76`; the remaining tuples were
-enumerated.
+`b > 256` then has `r > 18000`, and its product exceeds `2 ^ 76`; the remaining tuples are
+enumerated by `scripts/verify_tuned_certificates.py`, which also checks that each entry of the
+table is the best with `d ≤ 96` and `b ≤ 256`.
 -/
 
 open WittJet Real Module NumberField WittVanishing OrderWithModulus UniqueFactorizationMonoid
