@@ -1,0 +1,27 @@
+name = "compact_pell_curve_cert"
+defaultTargets = ["Poly", "PellCompactCert", "PellInstances", "CurveCert", "CurveInstances", "CheckAxioms"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Poly"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PellCompactCert"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PellInstances"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CurveCert"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CurveInstances"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CheckAxioms"
+srcDir = "lean"
