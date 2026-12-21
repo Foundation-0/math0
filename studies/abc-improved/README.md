@@ -95,7 +95,7 @@ python3 -I -B scripts/verify_brocard_bound.py
 python3 -I -B scripts/verify_wieferich_threshold.py
 python3 -I -B scripts/verify_tuned_certificates.py    # the table of Tuned.lean: least exponents, best in the search box, floor at n = 0
 python3 -I -B scripts/verify_stable_level.py          # Witt sum and product polynomials for small p: which levels are kept
-python3 -I -B scripts/verify_auxiliary_rank.py        # exact rank of the auxiliary system for m = 1, 2 and small p (about 90 s; --extended adds larger m = 2 cases)
+python3 -I -B scripts/verify_auxiliary_rank.py        # exact rank of the auxiliary system for m = 1, 2 and small p (about 90 s; --extended adds larger m = 2 cases, --grid-laws the laws of definiton#7)
 ```
 
 ## License

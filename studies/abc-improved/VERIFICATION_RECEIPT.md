@@ -125,6 +125,9 @@ run with `--extended` (the larger `m = 2` cases, several minutes and about
 1 GB) also printed `PASS`. Six mutations of the script were each detected by
 one of its checks; the unmutated control passed.
 
+The run with `--grid-laws` (added after that checkpoint; about a minute more)
+printed `PASS`. The mutation tests were not repeated for the checks it adds.
+
 The script uses the Python standard library only. Its `m = 1` table rests on
 a monomial description of the conditions at the centre `0`, which the script
 compares with the symbolic computation for `p ≤ 7` and `D ≤ 5`; for larger

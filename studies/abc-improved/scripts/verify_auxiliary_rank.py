@@ -52,6 +52,14 @@ What the run checks:
    441, and only 431 monomials satisfy the conditions on their own.
 5. With --extended, m = 2: M_min equals the value for m = 1 at p = 5,
    D = 4, 5, 6 and at p = 7, D = 3, 4.
+6. With --grid-laws, the laws posted on ahrazzle/definiton#7 for the
+   dimensions ker0 (solutions at the centre 0) and kerJ (both centres), on
+   567 systems with m = 1 and 36 with m = 2:
+   kerJ <= max(0, ker0 - L0) with L0 = ceil(D p^m (p - 2) / (p - 1)) holds
+   in all of them; for p = 2 the two dimensions are equal; for p = 3 the
+   posted formula holds for M <= D + 1 and needs a correction beyond.  For
+   m = 1, kerJ equals max(ker0 - E, 0) in 549 of the 567 systems, where E is
+   the number of conditions the translates can violate.
 
 Integer arithmetic only; no floating point, no third-party modules.
 """
@@ -922,10 +930,110 @@ def extended_m2():
               f"M_min={want} as for m=1")
 
 
+def level0_conditions(p, m, D):
+    """L0 = ceil(D p^m (p - 2) / (p - 1)), as on ahrazzle/definiton#7.
+
+    For m = 1 and p >= 3 this is the number of conditions on the coefficients
+    of x_1^0 x_0^e, that is `lower_bound_m1(p, D, 0)`.
+    """
+    return -(-(D * p ** m * (p - 2)) // (p - 1))
+
+
+def grid_laws():
+    """The laws posted on ahrazzle/definiton#7 (2026-12-21), on a wider grid.
+
+    ker0 is the dimension of the solutions at the centre 0 and kerJ that of
+    the solutions at both centres.  For m = 1, kerJ = ker0 - rank(T), where T
+    sends a solution at the centre 0 to the E coefficients of its translate
+    that the conditions for k > 0 require to vanish.
+    """
+    for p in (2, 3):
+        for D in range(1, 5):
+            for M in range(D, D + 3):
+                general = general_solution_space(p, 1, D, M)
+                check(general[:3] == fast_nullity_m1(p, D, M),
+                      f"fast route against the general one, p={p}, D={D}, M={M}")
+        check(level0_conditions(p, 1, 3) == lower_bound_m1(p, 3, 0) or p == 2,
+              "L0 is the number of conditions at level 0")
+    # Any n consecutive powers of 1 + x are a basis of F_p[x] / (x^n).  Hence
+    # the monomials x_0^a with L0 <= a < 2 L0, which are solutions at the
+    # centre 0 when 2 L0 <= p M + 1, have independent translates at level 0,
+    # and kerJ <= ker0 - L0 in that range.
+    for p in (3, 5, 7, 11):
+        for n in (1, 2, 5, 9, 14):
+            for start in (0, 3, n, 2 * n + 1):
+                rows = []
+                for a in range(start, start + n):
+                    row = [1] + [0] * (n - 1)
+                    for _ in range(a):
+                        row = [(row[e] + (row[e - 1] if e else 0)) % p for e in range(n)]
+                    rows.append(row)
+                check(packed_rank(rows, n, p) == n,
+                      f"powers of 1 + x from {start}, modulo x^{n}, p={p}")
+    cases = proved = exact = 0
+    largest = 0
+    for p in (2, 3, 5, 7, 11, 13, 17):
+        for D in range(1, 13):
+            for M in range(D, 2 * D + 1):
+                if p >= 11 and M > D + 6:
+                    continue
+                unknowns, ker0, kerJ = fast_nullity_m1(p, D, M)
+                allowed, conditions = count_m1(p, D, M)
+                L0 = level0_conditions(p, 1, D)
+                j = M - D
+                label = f"p={p}, D={D}, M={M}"
+                cases += 1
+                check(allowed == ker0, f"count of solutions at the centre 0, {label}")
+                check(kerJ <= max(0, ker0 - L0), f"kerJ <= max(0, ker0 - L0), {label}")
+                proved += 2 * L0 <= p * M + 1
+                excess = kerJ - max(ker0 - conditions, 0)
+                check(0 <= excess <= 4, f"kerJ against the count, {label}")
+                exact += excess == 0
+                largest = max(largest, excess)
+                if p == 2:
+                    check(kerJ == ker0, f"p = 2: kerJ = ker0, {label}")
+                if p == 3:
+                    check(kerJ == ker0 - conditions, f"p = 3: the count is exact, {label}")
+                    posted = 2 * ker0 - unknowns + j
+                    check(kerJ == posted + (3 * j * j) // 4 - j // 2,
+                          f"p = 3: corrected formula, {label}")
+                    check((kerJ == posted) == (j <= 1), f"p = 3: posted formula, {label}")
+    check((cases, proved, exact, largest) == (567, 285, 549, 4), "totals for m = 1")
+    print(f"grid laws, m = 1: {cases} systems (p <= 17, D <= 12, D <= M <= 2D, "
+          f"M <= D + 6 for p >= 11)")
+    print(f"  kerJ <= max(0, ker0 - L0) in all; {proved} of them have 2 L0 <= p M + 1, "
+          f"where it follows from the powers of 1 + x_0")
+    print(f"  kerJ = max(ker0 - E, 0) in {exact}; larger by at most {largest} in the rest")
+    print("  p = 2: kerJ = ker0.  p = 3: kerJ = ker0 - E; the posted formula "
+          "2 ker0 - N + (M - D) holds exactly for M <= D + 1,")
+    print("    and kerJ = 2 ker0 - N + j + floor(3 j^2 / 4) - floor(j / 2) "
+          "for j = M - D up to D")
+    count = 0
+    for p, degrees in ((2, (1, 2, 3, 4)), (3, (1, 2, 3, 4)), (5, (1, 2, 3)), (7, (1, 2))):
+        for D in degrees:
+            for M in (D, D + 1, D + 2):
+                if (p == 7 or (p, D) == (5, 3)) and M > D + 1:
+                    continue
+                unknowns, ker0, kerJ, _ = general_solution_space(p, 2, D, M)
+                check(kerJ <= max(0, ker0 - level0_conditions(p, 2, D)),
+                      f"m=2: kerJ <= max(0, ker0 - L0), p={p}, D={D}, M={M}")
+                if p == 2:
+                    check(kerJ == ker0, f"m=2, p=2: kerJ = ker0, D={D}, M={M}")
+                count += 1
+    check(count == 36, "number of systems for m = 2")
+    check(general_solution_space(5, 2, 2, 3)[1:3] == (441, 164), "m=2, p=5, D=2, M=3")
+    check(general_solution_space(7, 2, 2, 3)[1:3] == (1105, 316), "m=2, p=7, D=2, M=3")
+    print(f"grid laws, m = 2: kerJ <= max(0, ker0 - L0) in {count} systems "
+          f"(p <= 7); far from equality, e.g. p=5, D=2, M=3: ker0=441, L0=38, kerJ=164")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--extended", action="store_true",
                         help="also run the larger m = 2 cases (several minutes, about 1 GB)")
+    parser.add_argument("--grid-laws", action="store_true",
+                        help="also test the laws posted on ahrazzle/definiton#7 "
+                             "(about a minute)")
     args = parser.parse_args()
 
     check_witt_arithmetic()
@@ -938,6 +1046,8 @@ def main():
     uniform_count_m1()
     if args.extended:
         extended_m2()
+    if args.grid_laws:
+        grid_laws()
     print("PASS")
 
 
