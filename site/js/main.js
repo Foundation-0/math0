@@ -62,6 +62,9 @@
     return out;
   }
 
+  // the reader turned the background off (plain.js)
+  const bgOff = () => document.documentElement.classList.contains("plain");
+
   // ---------------------------------------------------------------- floating formulae
   const FORMULAE = [
     "e^{i\\pi}+1=0", "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}", "\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",
@@ -88,7 +91,12 @@
     });
     items.forEach((it) => { it.el.style.left = it.x + "vw"; it.el.style.fontSize = it.size + "px"; });
     let t = 0;
+    let queued = 0;
+    const queue = () => { if (!queued && !bgOff()) queued = requestAnimationFrame(tick); };
+    window.addEventListener("m0plain", queue);
     function tick() {
+      queued = 0;
+      if (bgOff()) return;
       const H = window.innerHeight + 300, y0 = window.scrollY;
       if (!reduce) t += 0.016;
       items.forEach((it) => {
@@ -96,7 +104,7 @@
         if (y < 0) y += H;
         it.el.style.transform = `translate3d(0, ${(y - 150).toFixed(1)}px, 0) rotate(${(it.rot + Math.sin(t * 0.3 + it.base * 9) * 4).toFixed(2)}deg)`;
       });
-      requestAnimationFrame(tick);
+      queue();
     }
     tick();
   }
@@ -118,6 +126,7 @@
     window.addEventListener("pointermove", (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; }, { passive: true });
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(cv);
     size(); setLabel();
+    window.addEventListener("m0plain", () => { if (!bgOff()) size(); }); // hidden, it had no size
     function draw(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (visible) {

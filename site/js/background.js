@@ -209,10 +209,14 @@ void main(){
     const s = FIX ? FIX.scale || best() : Math.min(state.scale, best());
     const w = Math.max(2, Math.round(window.innerWidth * s)), h = Math.max(2, Math.round(window.innerHeight * s));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-    if (FIX && FIX.still) requestAnimationFrame(frame);
+    if (FIX && FIX.still) queue();
   }
+  // the reader can turn the background off (plain.js): nothing is drawn until it is back on
+  const off = () => document.documentElement.classList.contains("plain");
+  let queued = 0;
+  function queue() { if (!queued && !off()) queued = requestAnimationFrame(frame); }
+  window.addEventListener("m0plain", () => { last = performance.now(); queue(); });
   window.addEventListener("resize", resize);
-  resize();
 
   window.addEventListener("pointermove", (e) => {
     const m = Math.min(window.innerWidth, window.innerHeight);
@@ -238,13 +242,15 @@ void main(){
   }
   let slow = 0;
   function frame(now) {
+    queued = 0;
+    if (off()) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!reduce && !FIX) time += dt;
     state.scene += (state.target - state.scene) * Math.min(1, dt * 2.2);
     state.dim += (state.dimTarget - state.dim) * Math.min(1, dt * 2);
     // a page that dims to near black for reading holds its last frame: no work until it brightens
-    if (!FIX && state.rest && state.dimTarget <= state.rest && Math.abs(state.dim - state.dimTarget) < 0.004) { requestAnimationFrame(frame); return; }
+    if (!FIX && state.rest && state.dimTarget <= state.rest && Math.abs(state.dim - state.dimTarget) < 0.004) { queue(); return; }
     if (!FIX && state.scale !== world().scale) { state.scale = world().scale; resize(); }
     state.mouse[0] += (state.mouseTarget[0] - state.mouse[0]) * Math.min(1, dt * 3);
     state.mouse[1] += (state.mouseTarget[1] - state.mouse[1]) * Math.min(1, dt * 3);
@@ -257,7 +263,8 @@ void main(){
 
     if (!FIX) tune(dt);
     if (FIX && FIX.still) return;
-    requestAnimationFrame(frame);
+    queue();
   }
-  requestAnimationFrame(frame);
+  resize();
+  queue();
 })();

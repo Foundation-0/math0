@@ -6,6 +6,8 @@ mathematics can be read and re-checked on GitHub. Every page links to the same f
 Headliners (the homepage), Catalogue, Blog and Repo.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
+- `js/plain.js` and `plain.css`: the menu button that turns the moving background off and makes the page plain
+  black. The choice is saved in the reader's browser and applies on every page.
 - `js/background.js`: the five shader worlds behind the pages. The canvas is drawn at the screen's own
   pixel density, up to 2 per CSS pixel. Each world starts at 1 and steps up while frames stay fast;
   the first slow stretch steps it back down and it keeps that size.
