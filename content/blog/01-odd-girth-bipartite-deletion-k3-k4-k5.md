@@ -11,17 +11,28 @@ tags:
   - exact-certificates
 summary: "A graph on N vertices with odd girth at least 2k+1 can be made bipartite by deleting at most N^2/(2k+1)^2 edges, proved here for k = 3, 4 and 5 by exact rational certificates. The triangle-free case k = 2, Erdős Problem 23, remains open."
 status: draft
+hero:
+  figure: blow-up
+  alt: >-
+    A rotating ring of eleven columns of seven vertices, each column joined completely to the
+    next. Vertices are coloured by the side of a cut. One gold bundle of 49 edges, the ones that
+    must be deleted, travels round the ring.
+  caption: >-
+    The extremal graph: each vertex of an odd cycle becomes seven copies, joined completely to
+    the copies next door. The two colours are the sides of a cut, and the gold edges have both
+    ends on one side, so they have to go. A class can cross over one vertex at a time, and the
+    count stays at $m^2=N^2/(2k+1)^2$ throughout.
 ---
 
-Take a graph with no short odd cycles and ask how many edges must be deleted before no odd cycles are left. Write $D_2(G)$ for that minimum. Equivalently, colour the vertices with two colours and count the edges whose ends agree: $D_2(G)$ is the smallest count possible, which is the number of edges minus the maximum cut.
+Take a graph with no short odd cycles and ask how many edges must be deleted before no odd cycles are left. Write $D_2(G)$ for that minimum. Equivalently, colour the vertices with two colours and count the edges whose ends agree: $D_2(G)$ is the smallest count possible, which is the number of edges minus the [maximum cut](https://en.wikipedia.org/wiki/Maximum_cut).
 
-The odd girth of $G$ is the length of its shortest odd cycle. A conjecture attributed to Erdős (Conjecture 14.12 in the survey of Füredi and Simonovits) says that every graph on $N$ vertices with odd girth at least $2k+1$ satisfies
+The [odd girth](https://mathworld.wolfram.com/OddGirth.html) of $G$ is the length of its shortest odd cycle. A conjecture [attributed to Erdős](https://doi.org/10.1007/BF01788092) (Conjecture 14.12 in the [survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167)) says that every graph on $N$ vertices with odd girth at least $2k+1$ satisfies
 
 $$D_2(G) \le \frac{N^2}{(2k+1)^2}.$$
 
 The bound cannot be improved for any $k$. Replace each vertex of the cycle $C_{2k+1}$ by $m$ independent copies and each edge by a complete join. This balanced blow-up has $N=(2k+1)m$ vertices and needs $m^2$ deletions, so it meets the bound with equality.
 
-The problem numbered 23 in the Erdős collection is the case $k=2$: triangle-free graphs and $N^2/25$. That case remains open, and nothing below settles it. What we prove is the next three cases, for every finite simple graph and every $N$.
+The [problem numbered 23 in the Erdős collection](https://www.erdosproblems.com/23) is the case $k=2$: triangle-free graphs and $N^2/25$. That case remains open, and nothing below settles it. What we prove is the next three cases, for every finite simple graph and every $N$.
 
 | Hypothesis | Bound | Sharp on |
 |---|---|---|
@@ -31,7 +42,7 @@ The problem numbered 23 in the Erdős collection is the case $k=2$: triangle-fre
 
 ## Colouring pairs by walk length
 
-The proofs are flag algebra arguments: sample a few random vertices, record the pattern they form, and show that a suitable combination of pattern densities is a sum of squares plus terms already known to be nonnegative. If the pattern records only edges and non-edges, a missing $C_9$ is invisible to a sample of four or five points.
+The proofs are [flag algebra](https://doi.org/10.2178/jsl/1203350785) arguments: sample a few random vertices, record the pattern they form, and show that a suitable combination of pattern densities is a [sum of squares](https://en.wikipedia.org/wiki/Sum-of-squares_optimization) plus terms already known to be nonnegative. If the pattern records only edges and non-edges, a missing $C_9$ is invisible to a sample of four or five points.
 
 So we record more. Colour a pair of vertices by the length of a shortest walk of positive length between them if that length is at most $k-1$, and by $0$ otherwise. Colour 1 is an edge. Every graph has this colouring, so no special subclass is being chosen.
 
@@ -41,7 +52,7 @@ There is a limit to how few colours can work. A three-point rule using positive 
 
 $$c_{\min}(k)=\left\lceil\frac{2k-1}{3}\right\rceil.$$
 
-This is sharp: at $c_{\min}(k)$ some triple on $C_{2k-1}$ is already forbidden. The barrier concerns three-point rules in this colouring only, and other proofs may avoid it.
+[This is sharp](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L198): at $c_{\min}(k)$ some triple on $C_{2k-1}$ is already forbidden. The barrier concerns three-point rules in this colouring only, and other proofs may avoid it.
 
 ## The certificates for k = 3, 4 and 5
 
@@ -80,11 +91,11 @@ The missing patterns were split cuts. In a blow-up of $C_{11}$, a class whose tw
 
 Suppose some graph of odd girth at least 11 has $D_2(G)>N^2/121$. Put probability weights on its vertices and choose them to maximise the cost $F$ of the cheapest cut. Then $F>1/121$, and a random cut shows $F<1/4$. This is an optimisation over one finite graph, so no limiting argument is needed.
 
-At the maximum, some random mixture of cheapest cuts treats all vertices of positive weight equally: on average, each has neighbours of total weight $2F$ on its own side (Gordan's theorem). This supplies 42 stationarity identities, alongside 8 identities saying that a minimum cut costs exactly $F$. Together with the cut labels, they let four sampled points do the work that took five before.
+At the maximum, some random mixture of cheapest cuts treats all vertices of positive weight equally: on average, each has neighbours of total weight $2F$ on its own side ([Gordan's theorem](https://en.wikipedia.org/wiki/Farkas%27_lemma)). This supplies 42 stationarity identities, alongside 8 identities saying that a minimum cut costs exactly $F$. Together with the cut labels, they let four sampled points do the work that took five before.
 
 These identities contain the unknown $F$, so checking the certificate at $F=1/121$ alone would leave a gap. The combination is affine in $F$. We therefore check all 1,359 orbits at both $F=1/121$, where every value is at most zero, and $F=1/4$, where every value is strictly negative. Everything between is then strictly negative, which contradicts an expectation that must be nonnegative.
 
-The arithmetic uses only integers and fractions. The 11 blocks are certified positive semidefinite by 234 positive rational pivots, and ten deliberately corrupted certificates are all rejected.
+The arithmetic uses only integers and fractions. The 11 blocks are certified [positive semidefinite](https://en.wikipedia.org/wiki/Definite_matrix) by 234 positive rational pivots, and [ten deliberately corrupted certificates](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/verify_erdos23_k5.py#L248) are all rejected.
 
 ## Blow-ups and split classes
 
@@ -94,47 +105,47 @@ It never is. Take any cut of $G[m]$ with cost $B$ and pick one random representa
 
 ## Stability for k = 3 and k = 4
 
-Let $n=2k+1\in\{7,9\}$ and let $\varepsilon=1-n^2D_2(G)/N^2$ measure how far $G$ is from the bound. The certificates also control the degrees:
+Let $n=2k+1\in\{7,9\}$ and let $\varepsilon=1-n^2D_2(G)/N^2$ measure how far $G$ is from the bound. The certificates also [control the degrees](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L252):
 
 $$\frac1N\sum_v\left(\frac{d(v)}N-\frac2n\right)^2\le C_n\,\varepsilon,\qquad C_7=650,\quad C_9=2942.$$
 
-It follows that equality holds only for balanced blow-ups of $C_n$. Near equality, $G$ can be turned into a balanced blow-up (class sizes differing by at most one) by changing $O(\varepsilon^{1/3}N^2)$ edges. We do not claim that the exponent $1/3$ is optimal, and the linear rate $O(\varepsilon N^2)$ is open.
+It follows that [equality holds only for balanced blow-ups](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L232) of $C_n$. Near equality, $G$ can be turned into a balanced blow-up (class sizes differing by at most one) by changing $O(\varepsilon^{1/3}N^2)$ edges. We do not claim that the exponent $1/3$ is optimal, and the linear rate $O(\varepsilon N^2)$ is open.
 
 ## How the proofs were checked
 
-**k = 3.** The bound and its sharpness are checked by the Lean 4 kernel, and a separate rational certificate gives the same bound.
+**k = 3.** The bound and its [sharpness](https://github.com/Foundation-0/math0/blob/8cee03834ed45f8728ea92480e0ea1c59e6d2eff/studies/erdos23-odd-girth-7-sharp/Erdos23EndToEnd.lean#L1965) are checked by the [Lean 4 kernel](https://github.com/Foundation-0/math0/blob/8cee03834ed45f8728ea92480e0ea1c59e6d2eff/studies/erdos23-odd-girth-7-sharp/Erdos23EndToEnd.lean#L1868), and a [separate rational certificate](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/probe_erdos23_neighbors.py#L1051) gives the same bound.
 
-**k = 4.** This rests on an exact rational certificate. The verifier shared by $k=3$ and $k=4$ rejects all 57 tampered variants in its test suite.
+**k = 4.** This rests on an [exact rational certificate](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/probe_erdos23_neighbors.py#L1123). The [verifier shared by](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/probe_erdos23_neighbors.py) $k=3$ and $k=4$ rejects all [57 tampered variants](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/probe_erdos23_neighbors.py#L815) in its test suite.
 
-**k = 5.** Here there is an exact rational certificate and a second verifier sharing no code with the first. The second verifier was written by a separate AI agent instructed to break the proof. It worked from the written argument and the certificate, without our project notes, and opened the original verifier only after its own was running.
+**k = 5.** Here there is an [exact rational certificate](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/ERDOS23_K5_CERT.json) and a [second verifier](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/independent_verify_k5.py) sharing no code with [the first](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/verify_erdos23_k5.py). The second verifier was written by a separate AI agent instructed to break the proof. It worked from the [written argument](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/README.md) and the certificate, without our project notes, and opened the original verifier only after its own was running.
 
 The audit passed the mathematics and found no gap. Its program reproduced the 1,359 orbits, both endpoint checks, the 234 pivots and the 190 tight orbits.
 
-It also compared the certificate's orbit sums with direct calculation on 23 test cases, 6,248,249 ordered quadruples in total, and every case agreed. Eleven cases are bipartite and twelve have odd girth 11 or more, including cycles, a Möbius ladder, generalised Petersen graphs, a Cayley graph and uneven blow-ups.
+It also compared the certificate's orbit sums with direct calculation on [23 test cases](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/independent_verify_k5.py#L483), 6,248,249 ordered quadruples in total, and every case agreed. Eleven cases are [bipartite](https://en.wikipedia.org/wiki/Bipartite_graph) and twelve have odd girth 11 or more, including cycles, a [Möbius ladder](https://en.wikipedia.org/wiki/M%C3%B6bius_ladder), [generalised Petersen graphs](https://en.wikipedia.org/wiki/Generalized_Petersen_graph), a [Cayley graph](https://en.wikipedia.org/wiki/Cayley_graph) and uneven blow-ups.
 
-The disagreements along the way were informative. The auditor's first reconstruction failed 333 endpoint tests, because our write-up had left two indexing conventions implicit. The audit also showed that the stationarity identities can fail at uniform weights: on $C_{11}$ plus an isolated vertex, one of them is off by $-5/15552$. The proof uses them only at the maximising weights, where they hold.
+The disagreements along the way were informative. The auditor's first reconstruction failed 333 endpoint tests, because our write-up had left two indexing conventions implicit. The audit also showed that the stationarity identities can [fail at uniform weights](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/independent_verify_k5.py#L452): on $C_{11}$ plus an isolated vertex, one of them is off by $-5/15552$. The proof uses them only at the maximising weights, where they hold.
 
-This is still a machine check of a machine-found certificate. It has not been refereed by a person, and it is weaker assurance than a Lean proof.
+This is still a machine check of a machine-found certificate. It has not been refereed by a person, and it is weaker assurance than a [Lean proof](https://en.wikipedia.org/wiki/Lean_(proof_assistant)).
 
 ## Prior work
 
-For triangle-free graphs, Erdős, Faudree, Pach and Spencer proved $N^2/18$. Balogh, Clemen and Lidický improved this to $N^2/23.5$ and confirmed $N^2/25$ outside an intermediate range of edge densities. Erdős, Győri and Simonovits had treated the dense range.
+For triangle-free graphs, [Erdős, Faudree, Pach and Spencer](https://doi.org/10.1016/0095-8956(88)90057-3) proved $N^2/18$. [Balogh, Clemen and Lidický](https://arxiv.org/abs/2103.14179) improved this to $N^2/23.5$ and confirmed $N^2/25$ outside an intermediate range of edge densities. [Erdős, Győri and Simonovits](https://zbmath.org/0785.05052) had treated the dense range.
 
-[Korándi, Roberts and Scott](https://arxiv.org/abs/2004.10685) determine which $K_{r+1}$-free graphs are farthest from being $r$-partite when the number of edges is close to Turán's maximum. For $r=2$ this is the same distance $D_2$, in the dense triangle-free setting.
+[Korándi, Roberts and Scott](https://arxiv.org/abs/2004.10685) determine which $K_{r+1}$-free graphs are farthest from being $r$-partite when the number of edges is close to [Turán's maximum](https://en.wikipedia.org/wiki/Tur%C3%A1n%27s_theorem). For $r=2$ this is the same distance $D_2$, in the dense triangle-free setting.
 
 [Beke and Janzer](https://arxiv.org/abs/2309.13027) work with odd cycle blow-ups as extremal graphs for a different quantity, the number of odd cycles of a given length. Neither paper states the deletion bounds above.
 
-Some cases under a minimum degree condition were already within reach. [Messuti and Schacht](https://arxiv.org/abs/1602.03904) show that odd girth at least $2k+1$ and minimum degree above $3N/(4k)$ force a homomorphism to $C_{2k+1}$. Deleting the edges between the cheapest pair of consecutive classes then gives $N^2/(2k+1)^2$.
+Some cases under a minimum degree condition were already within reach. [Messuti and Schacht](https://arxiv.org/abs/1602.03904) show that odd girth at least $2k+1$ and minimum degree above $3N/(4k)$ force a [homomorphism](https://en.wikipedia.org/wiki/Graph_homomorphism) to $C_{2k+1}$. Deleting the edges between the cheapest pair of consecutive classes then gives $N^2/(2k+1)^2$.
 
-We found no earlier proof of the unrestricted bound for $k=3$, $4$ or $5$. We have not searched MathSciNet, so the claim of novelty is provisional, and a pointer to anything we missed would be welcome.
+We found no earlier proof of the unrestricted bound for $k=3$, $4$ or $5$. We have not searched [MathSciNet](https://en.wikipedia.org/wiki/MathSciNet), so the claim of novelty is provisional, and a pointer to anything we missed would be welcome.
 
 ## What remains open
 
-- **k = 2.** Whether $N^2/25$ holds for all triangle-free graphs, which is Erdős Problem 23 itself.
+- **k = 2.** Whether $N^2/25$ holds for all triangle-free graphs, which is [Erdős Problem 23](https://www.erdosproblems.com/23) itself.
 - **k = 5 beyond the bound.** We have not proved that balanced blow-ups of $C_{11}$ are the only equality cases, and we have no stability statement.
 - **Formalisation.** Neither $k=4$ nor $k=5$ has a Lean proof yet.
 - **k at least 6.** Nothing is proved. The certificates so far use $k$ colours for case $k$, but three cases do not establish a pattern, and the list of patterns grows quickly.
 
-The Lean development for $k=3$ is in [pull request 309](https://github.com/Foundation-0/math0/pull/309), and the $k=3$ and $k=4$ certificates are in [pull request 310](https://github.com/Foundation-0/math0/pull/310). Both are open and not yet merged.
+The [Lean development](https://github.com/Foundation-0/math0/blob/8cee03834ed45f8728ea92480e0ea1c59e6d2eff/studies/erdos23-odd-girth-7-sharp/README.md) for $k=3$ is in [pull request 309](https://github.com/Foundation-0/math0/pull/309), and the $k=3$ and $k=4$ [certificates](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/README.md) are in [pull request 310](https://github.com/Foundation-0/math0/pull/310). Both are open and not yet merged.
 
-The $k=5$ certificate and its two verifiers are in [pull request 311](https://github.com/Foundation-0/math0/pull/311), which is also open. The certificate has SHA-256 `9486070a64a341defddc8e3dd96d457e83449d86e7f29a1ad37bd7678309179a`.
+The $k=5$ certificate and its [two verifiers](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/README.md) are in [pull request 311](https://github.com/Foundation-0/math0/pull/311), which is also open. The certificate has [SHA-256](https://en.wikipedia.org/wiki/SHA-2) `9486070a64a341defddc8e3dd96d457e83449d86e7f29a1ad37bd7678309179a`.
