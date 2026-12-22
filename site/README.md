@@ -2,9 +2,23 @@
 
 A static GitHub Pages site for Math0. The homepage shows the headline results on one screen. The
 full interactive catalogue, with every theorem and settled problem, lives at `catalog.html`. The
-mathematics can be read and re-checked on GitHub.
+mathematics can be read and re-checked on GitHub. Every page links to the same four places:
+Headliners (the homepage), Catalogue, Blog and Repo.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
+- `js/background.js`: the five shader worlds behind the pages. The canvas is drawn at the screen's own
+  pixel density, up to 2 per CSS pixel. Each world starts at 1 and steps up while frames stay fast;
+  the first slow stretch steps it back down and it keeps that size.
+- `blog/`: built from the Markdown files in [`content/blog/`](../content/blog/) by
+  `scripts/build_blog.py` (packages in `scripts/requirements-site.txt`, page layout in
+  `scripts/blog_templates/`, styles in `blog/blog.css`). To publish a writeup, add a file with the
+  same frontmatter as the others. `status: draft` shows a "draft" tag, `status: published` removes
+  it. `INDEX.md` is an editorial note and is not published. To link another post, write its file
+  name: `[text](01-name.md#heading)`. The homepage lists the first four posts.
+- `js/heroes.js`, `js/heroes/`: every post opens on a moving figure of something it discusses, named
+  in its frontmatter under `hero` (`figure`, `alt` for screen readers, `caption`). A new figure is one
+  file, `js/heroes/NAME.js`. `node scripts/test_heroes.js` checks what the figures claim, such as
+  edge counts and smallest cuts; add a check there for a new one.
 - `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
   `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
   the folders that **open pull requests** add, which are tagged "in review".
@@ -72,6 +86,7 @@ New entries need no page changes when they land in one of those folders. Unprove
 ```sh
 python scripts/build_site.py            # reads open PRs through the GitHub API (GITHUB_TOKEN optional)
 python scripts/build_site.py --no-prs   # offline: the checked-out tree only
+pip install -r scripts/requirements-site.txt && python scripts/build_blog.py   # the blog pages
 python -m http.server -d site 8000      # then open http://localhost:8000 and /repo/
 ```
 

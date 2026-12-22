@@ -78,12 +78,13 @@
   function floatingFormulae() {
     const host = $("#formulae");
     const R = G.rng(1729);
-    const items = FORMULAE.map((f) => {
+    // placed by the golden ratio, so neighbours in height start far apart in width
+    const items = FORMULAE.map((f, i) => {
       const el = document.createElement("div");
       el.className = "fx";
       tex(el, f);
       host.appendChild(el);
-      return { el, x: R() * 92, base: R(), speed: 0.04 + R() * 0.22, size: 18 + R() * 26, rot: (R() - 0.5) * 20, w: (R() - 0.5) * 0.02 };
+      return { el, x: ((i * 0.618034) % 1) * 88, base: (i + R() * 0.6) / FORMULAE.length, speed: 0.04 + R() * 0.22, size: 18 + R() * 26, rot: (R() - 0.5) * 20, w: (R() - 0.5) * 0.02 };
     });
     items.forEach((it) => { it.el.style.left = it.x + "vw"; it.el.style.fontSize = it.size + "px"; });
     let t = 0;
@@ -103,7 +104,7 @@
   // ---------------------------------------------------------------- hero polytope
   function heroPolytope() {
     const cv = $("#poly"), ctx = cv.getContext("2d"), label = $("#poly-label");
-    let which = 0, t = 0, visible = true, last = performance.now(), mx = 0, my = 0;
+    let which = Math.max(0, G.polytopes4.findIndex((P) => P.name === cv.dataset.start)), t = 0, visible = true, last = performance.now(), mx = 0, my = 0;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     function size() { cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; }
     function setLabel() {
@@ -156,16 +157,16 @@
       [S.new, "new results in the Lean catalogue (assessed as routine)", 0],
       [S.results, "Lean-verified results in the catalogue", 0],
     ] : [
-      [S.results, "Lean-verified results", Rv.results],
-      [S.new, "conjectures settled (new results)", 0],
-      [S.theorems, "Lean theorems & lemmas", 0],
-      [S.lean_lines, "lines of Lean", 0],
-      [S.cert_records, "certificate records", 0],
-      [S.studies, "exact studies", Rv.studies],
-      [Rv.prs || 0, "pull requests in review", 0],
+      [S.results, "Lean-verified results", Rv.results, "results"],
+      [S.new, "conjectures settled (new results)", 0, "results"],
+      [S.theorems, "Lean theorems & lemmas", 0, "kernel"],
+      [S.lean_lines, "lines of Lean", 0, "kernel"],
+      [S.cert_records, "certificate records", 0, "certs"],
+      [S.studies, "exact studies", Rv.studies, "studies"],
+      [Rv.prs || 0, "pull requests in review", 0, "blackboard"],
     ];
     const host = $("#stats");
-    host.innerHTML = tiles.map(([n, l, plus]) => `<div class="stat" data-n="${n}"><div class="n">0</div><div class="l">${esc(l)}${plus ? ` <span class="plus">+${plus} in review</span>` : ""}</div><div class="id"></div></div>`).join("");
+    host.innerHTML = tiles.map(([n, l, plus, to]) => `<${to ? `a href="#${to}"` : "div"} class="stat" data-n="${n}"><div class="n">0</div><div class="l">${esc(l)}${plus ? ` <span class="plus">+${plus} in review</span>` : ""}</div><div class="id"></div></${to ? "a" : "div"}>`).join("");
     host.querySelectorAll(".stat").forEach((el, i) => {
       const n = +el.dataset.n, F = facts(n), idEl = $(".id", el), nEl = $(".n", el);
       let k = 0;
@@ -226,8 +227,8 @@
       g += `<line class="spoke" data-i="${i}" x1="${(r0 * Math.cos(a)).toFixed(1)}" y1="${(r0 * Math.sin(a)).toFixed(1)}" x2="${(r1 * Math.cos(a)).toFixed(1)}" y2="${(r1 * Math.sin(a)).toFixed(1)}" stroke="${col(f)}"/>`;
     });
     const nodes = F.map((f, i) => {
-      const a = ang(i), x = 50 + RING * Math.cos(a), y = 50 + RING * Math.sin(a), up = Math.sin(a) < -0.35;
-      return `<button class="hl-node${up ? " up" : ""}${status(f) === "in review" ? " review" : ""}" type="button" data-i="${i}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--c:${col(f)}" aria-label="${esc(plain(f.name))}. ${esc(plain(f.headline))}">
+      const a = ang(i), x = 50 + RING * Math.cos(a), y = 50 + RING * Math.sin(a), side = Math.cos(a) > 0.5 ? " right" : Math.cos(a) < -0.5 ? " left" : Math.sin(a) < 0 ? " up" : "";
+      return `<button class="hl-node${side}${status(f) === "in review" ? " review" : ""}" type="button" data-i="${i}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--c:${col(f)}" aria-label="${esc(plain(f.name))}. ${esc(plain(f.headline))}">
         <span class="disc"><canvas aria-hidden="true"></canvas></span>
         <span class="lbl"><span class="nm">${proseHTML(f.name)}</span><span class="tg">${esc(f.tag || "")}</span></span></button>`;
     }).join("");
@@ -326,20 +327,25 @@
       ["theorems", "Theorems from Math0", "Results developed here. Evidence labels distinguish written proofs from Lean-checked results and identify partial formalizations. Manuscripts have not been peer reviewed; literature priority is not implied.", "Source and context"],
       ["solves", "Problems settled", "Proofs and counterexamples to stated questions, plus exact cases with their open remainder marked. Math0 formalized the OEIS statements in-house; an independent assessor rated those results routine. The manuscripts have not been peer reviewed.", "Original problem"],
     ];
-    const host = $("#picks");
+    const host = $("#picks"), SHOW = 9;
     if (!host) return;
     host.innerHTML = shelves.map(([key, title, intro, source]) => `<div class="shelf" id="${key}">
       <h3 class="shelf-h">${title}<span class="cnt">${(data[key] || []).length}</span></h3>
-      <p class="shelf-lede">${intro}</p><div class="exhibits">${(data[key] || []).map((r, i) => `<article class="exhibit">
+      <p class="shelf-lede">${intro}</p><div class="exhibits">${(data[key] || []).map((r, i) => `<article class="exhibit"${i < SHOW ? "" : " hidden"}>
       <div class="no">Nº ${i + 1}</div><h4>${esc(r.title)}</h4>
       <div class="f tex" data-tex="${esc(r.tex)}"></div><p>${esc(r.text)}</p>
       <div class="rec-foot"><span class="ev">${esc(r.evidence)}</span>
       <a class="lk" href="${esc(r.problem)}">${source} ↗</a>
       <a class="lk" href="${esc(r.url)}">Proof and verification ↗</a>
-      ${r.writeup ? `<a class="lk" href="${esc(r.writeup)}">Interactive writeup ↗</a>` : ""}</div></article>`).join("")}</div></div>`).join("");
-    if (location.hash === "#theorems" || location.hash === "#solves") {
-      requestAnimationFrame(() => $(location.hash)?.scrollIntoView());
-    }
+      ${r.writeup ? `<a class="lk" href="${esc(r.writeup)}">Interactive writeup ↗</a>` : ""}</div></article>`).join("")}</div>
+      ${(data[key] || []).length > SHOW ? `<div class="more"><button class="btn" type="button">show all ${data[key].length}</button></div>` : ""}</div>`).join("");
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest(".more .btn"); if (!b) return;
+      const rest = b.closest(".shelf").querySelectorAll(".exhibit[hidden]");
+      rest.forEach((x) => { x.hidden = false; });
+      $("a", rest[0]).focus({ preventScroll: true });
+      b.parentElement.remove();
+    });
     renderAllTex(host);
   }
 
@@ -366,7 +372,7 @@
     const R = D.records, sec = $("#records");
     if (!R) { // an older data.json: drop the section and its links
       sec.remove();
-      document.querySelectorAll('a[href="#records"]').forEach((a) => { if (a.closest("#nav")) a.remove(); else a.href = "#results"; });
+      document.querySelectorAll('a[href="#records"]').forEach((a) => { if (a.closest("#sections")) a.remove(); else a.href = "#results"; });
       return;
     }
     const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"];
@@ -464,15 +470,16 @@
     const review = all.filter((r) => r.pr).length;
     const filters = [["all", "∀", "All", all.length, "#f5f1e8"]].concat(Object.entries(CLS).map(([k, c]) => [k, c.glyph, c.name, all.filter((r) => r.cls === k).length, c.color]));
     if (review) filters.push(["review", "◌", "In review", review, "#9be564"]);
-    let cur = "all", q = "", limit = 36;
+    const FIRST = 24;
+    let cur = "all", q = "", limit = FIRST;
     $("#filters").innerHTML = filters.map(([k, g, n, c, col]) => `<button class="chip${k === cur ? " on" : ""}" data-k="${k}" style="--c:${col}" role="tab"><span class="k">${g}</span>${esc(n)}<span class="cnt">${c}</span></button>`).join("");
     $("#filters").addEventListener("click", (e) => {
       const b = e.target.closest(".chip"); if (!b) return;
-      cur = b.dataset.k; limit = 36;
+      cur = b.dataset.k; limit = FIRST;
       $("#filters").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
       draw();
     });
-    $("#q").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); limit = 36; draw(); });
+    $("#q").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); limit = FIRST; draw(); });
     $("#more").addEventListener("click", () => { limit = Infinity; draw(); });
     const modeWord = (m) => (/refute/.test(m) ? "¬ refutes" : "proves");
     function card(r) {
@@ -689,11 +696,19 @@
         `<span class="box${c[k] ? " on" : ""}" title="${esc(BOX[k][1])}"><i>${c[k] ? "☑" : "☐"}</i>${esc(BOX[k][0])}</span>`).join("")}
         <span class="st${p.status === "final fixes" ? " held" : ""}">${esc(STATUS[p.status] || p.status || "")}</span></div>`;
     };
-    $("#prs").innerHTML = prs.map((p) => {
+    const PRS = 18, more = $("#prs-more");
+    $("#prs").innerHTML = prs.map((p, i) => {
       const what = p.adds.map((a) => "+ " + a).concat(p.changes.map((c) => "Δ " + c), (p.other || []).map((o) => "+ " + o));
-      return `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="num">#${p.number}</span>${esc(p.title)}</a>${p.draft ? '<span class="draft">draft</span>' : ""}
+      return `<li${i < PRS ? "" : " hidden"}><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="num">#${p.number}</span>${esc(p.title)}</a>${p.draft ? '<span class="draft">draft</span>' : ""}
         ${what.length ? `<span class="adds">${what.map(esc).join(" · ")}</span>` : ""}${boxes(p)}</li>`;
     }).join("");
+
+    more.hidden = prs.length <= PRS;
+    more.textContent = `show all ${prs.length}`;
+    more.addEventListener("click", () => {
+      $("#prs").querySelectorAll("li[hidden]").forEach((li, i) => { li.hidden = false; if (!i) $("a", li).focus({ preventScroll: true }); });
+      more.hidden = true;
+    });
 
     const st = D.statements, os = $("#open-statements");
     if (!st) { os.remove(); return; }
@@ -703,13 +718,31 @@
     if (!prs.length && !st) $("#blackboard").remove();
   }
 
+  // ---------------------------------------------------------------- writeups (homepage; blog/posts.json)
+  function writeups() {
+    const host = $("#wr-list"), sec = $("#writeups");
+    if (!host) return;
+    const drop = () => { sec.previousElementSibling.remove(); sec.remove(); };
+    fetch("blog/posts.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((posts) => {
+      if (!posts.length) return drop();
+      host.innerHTML = posts.slice(0, 4).map((p, i) => {
+        const fam = ["new", "first", "independent"][i % 3], sg = G.sigil(G.hash(p.slug), fam);
+        return `<article class="wr c-${fam}"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><path d="${sg.d}"/></svg>
+          <div><p class="meta">${esc(p.category_label)} · ${esc(p.date_text)} · ${p.minutes} min read${p.status === "draft" ? ' <span class="draft-tag">draft</span>' : ""}</p>
+          <h3><a href="${esc(p.url)}">${p.title_html}</a></h3></div></article>`;
+      }).join("");
+    }).catch(drop);
+  }
+
   // ---------------------------------------------------------------- scroll: worlds, nav, HUD
   function scrollWorlds() {
-    const els = Array.from(document.querySelectorAll("[data-scene]"));
-    const navs = Array.from(document.querySelectorAll("#nav .links a[href^='#']"));
+    let els = Array.from(document.querySelectorAll("[data-scene]"));
+    const navs = Array.from(document.querySelectorAll("#nav .links a[href^='#'], #sections a"));
     const bg = window.M0BG;
+    let here = null;
     const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     function update() {
+      els = els.filter((el) => el.isConnected);
       const mid = window.innerHeight * 0.5;
       for (let i = 0; i < els.length; i++) {
         const r = els[i].getBoundingClientRect();
@@ -719,7 +752,15 @@
           const dim = +els[i].dataset.dim, ndim = els[i + 1] ? +els[i + 1].dataset.dim : dim;
           if (bg) { bg.target = sc + (nx - sc) * k; bg.dimTarget = dim + (ndim - dim) * k; }
           const id = els[i].id;
-          navs.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+          if (id !== here) {
+            here = id;
+            navs.forEach((a) => {
+              const on = a.getAttribute("href") === "#" + id, bar = a.parentElement;
+              a.classList.toggle("on", on);
+              if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+              if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+            });
+          }
           break;
         }
       }
@@ -738,6 +779,18 @@
     }, 120);
   }
 
+  // A link to a section is followed before the sections have their content, so go there again once
+  // they do, and once more when the fonts settle, unless the reader has moved by then.
+  function land() {
+    const id = decodeURIComponent(location.hash.slice(1)), el = id && !id.startsWith("hl-") && document.getElementById(id);
+    if (!el) return;
+    let moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    const go = () => { if (!moved) el.scrollIntoView({ behavior: "instant", block: "start" }); };
+    go();
+    document.fonts.ready.then(() => requestAnimationFrame(go));
+  }
+
   // ---------------------------------------------------------------- boot
   function boot(D) {
     const repo = D.repo || "https://github.com/Foundation-0/math0";
@@ -750,6 +803,7 @@
       try { hall(D); } catch (e) { console.error("hall of records:", e); }
       results(D); kernel(D); astrolabe(D); periodic(D); frontier(D);
     }
+    land();
     const sha = (D.commit || "").slice(0, 7);
     $("#build").innerHTML = `built ${esc(D.generated)}${sha ? ` from <a href="${esc(repo)}/commit/${esc(D.commit)}">${esc(sha)}</a>` : ""} · data: catalog.json, the tree, and ${(D.prs || []).length} open PRs · <a href="repo/">repo</a>`;
   }
@@ -763,6 +817,7 @@
     floatingFormulae();
     heroPolytope();
     dividers();
+    writeups();
     scrollWorlds();
     fetch("data.json", { cache: "no-cache" })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })

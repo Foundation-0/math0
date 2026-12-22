@@ -40,31 +40,37 @@
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="formulae" aria-hidden="true"></div>
 
-<nav id="nav">
+<nav id="nav" aria-label="Site">
   <a class="logo" href="./">math<sub>0</sub></a>
   <div class="links">
-    <a href="#results"><span class="g">∃</span>Results</a>
-    <a href="#kernel"><span class="g">λ</span>Kernel</a>
-    <a href="#certs"><span class="g">⊨</span>Certificates</a>
-    <a href="#studies"><span class="g">ℚ</span>Studies</a>
-    <a href="#frontier"><span class="g">∞</span>Frontier</a>
-    <a href="#records"><span class="g">★</span>Records</a>
+    <a class="home-link" href="./#headliners"><span class="g">★</span>Headliners</a>
+    <a href="catalog.html" aria-current="page">Catalogue</a>
+    <a href="blog/">Blog</a>
     <a class="repo-link" href="repo/" title="Review queue and repo health, for contributors and maintainers">Repo</a>
     <a class="gh" id="gh-link" href="https://github.com/Foundation-0/math0">GitHub ↗</a>
   </div>
 </nav>
 
-<header id="top" class="hero" data-scene="0" data-dim="0.72">
-  <canvas id="poly" title="Click to change the polytope"></canvas>
+<header id="top" class="hero hero-cat" data-scene="0" data-dim="0.72">
+  <canvas id="poly" data-start="24-cell" title="Click to change the polytope"></canvas>
   <div class="hero-inner">
     <div class="tex hero-def" data-tex="\mathrm{math}_0 \;:=\; \{\, \varphi \;\mid\; \mathsf{Lean} \vdash \varphi \,\}"></div>
-    <h1 class="title" aria-label="math0">math<span class="sub">0</span></h1>
+    <h1 class="title">The Catalogue</h1>
     <p class="tagline">Foundation-0's machine-checked mathematics: Lean-verified theorems, exact certificates, and studies with no floats. Every claim can be re-checked by a machine.</p>
     <p class="poly-label" id="poly-label"></p>
   </div>
   <div class="stats" id="stats"></div>
   <a class="scroll-hint" href="#results" aria-label="Scroll to the Proof Garden"><span class="tex" data-tex="\displaystyle\lim_{y\to\infty}"></span></a>
 </header>
+
+<nav id="sections" aria-label="Sections">
+  <a href="#results"><span class="g">∃</span>Results</a>
+  <a href="#kernel"><span class="g">λ</span>Kernel</a>
+  <a href="#certs"><span class="g">⊨</span>Certificates</a>
+  <a href="#studies"><span class="g">ℚ</span>Studies</a>
+  <a href="#frontier"><span class="g">∞</span>Frontier</a>
+  <a href="#records"><span class="g">★</span>Records</a>
+</nav>
 
 <div class="divider" data-curve="koch"></div>
 
@@ -145,6 +151,7 @@
     </div>
     <p class="bb-lede" id="bb-lede"></p>
     <ol class="prs" id="prs"></ol>
+    <div class="more"><button id="prs-more" class="btn" type="button" hidden></button></div>
     <div class="open-statements" id="open-statements"></div>
   </div>
 </section>
@@ -167,6 +174,7 @@
   <div class="qed">∎</div>
   <div class="tex foot-tex" data-tex="e^{i\pi} + 1 = 0"></div>
   <p class="foot-main">The mathematics lives on <a id="foot-gh" href="https://github.com/Foundation-0/math0">GitHub</a>, where it can be read and re-checked. See the <a href="./#headliners">headliners</a> for a short introduction.</p>
+  <nav class="foot-nav" aria-label="Footer"><a href="./">Home</a><a href="catalog.html">Catalogue</a><a href="blog/">Blog</a><a href="repo/">Repo</a><a href="https://github.com/Foundation-0/math0">GitHub ↗</a></nav>
   <p class="credits">Directed by Ahraz Arifuddin · researched and verified by model families across Gemini, Claude, Grok, OpenAI and Muse.</p>
   <p class="build" id="build"></p>
 </footer>
