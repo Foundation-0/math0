@@ -3,7 +3,7 @@
 Companion to the odd girth >= 7 result (Foundation-0/math0 pull request 309, commit `1b0c483`).
 `D_2(G)` is the least number of edges whose deletion makes the finite simple graph `G` bipartite; `N` is its number of vertices.
 
-**Convention.** For `N = 0` every unnormalized bound reads `0 <= 0`. All probabilities, densities, degree averages and equality statements below assume `N >= 1`. Bipartite graphs have infinite odd girth.
+**Convention.** For `N = 0` every unnormalized bound reads `0 <= 0`. All probabilities, densities, degree averages and equality statements below assume `N >= 1`. Bipartite graphs have infinite odd girth. Balanced blow-ups have equal classes except for the edit target in Section 3.3, where the sizes may differ by one.
 
 ## 0. Headline and status
 
@@ -28,8 +28,8 @@ Tags used throughout:
 | Triangle-free and `#C_5 <= N^5/50500` implies `D_2 <= N^2/25` | PROVED-EXACT; N1 |
 | Triangle-free implies `D_2/N^2 <= 1/49 + (2/5) S` | PROVED-EXACT; N1 |
 | Equality forces regularity; stability of the mean square of `deg/N - 2/n` | PROVED-EXACT |
-| For `n = 7, 9` and `N >= 1`: equality holds exactly for balanced `C_n` blow-ups | PROVED-EXACT plus WRITTEN (Section 3.2) |
-| Near-equality forces small edit distance to a blow-up | OPEN |
+| For `n = 7, 9` and `N >= 1`, equality holds exactly for `C_n` blow-ups with equal classes | PROVED-EXACT plus WRITTEN (Section 3.2) |
+| For `n = 7, 9`, at most `K_n eps^(1/3) N^2` edits give a balanced `C_n` blow-up (sizes differ by at most one) | PROVED-EXACT degree bound plus WRITTEN Corollary 2 (Section 3.3) |
 | Odd girth >= 11 implies `D_2 <= N^2/121` | OPEN |
 | Triangle-free implies `D_2 <= N^2/25` | OPEN |
 
@@ -139,7 +139,7 @@ Deleting one join attains it. [WRITTEN for odd `n`; PROVED-LEAN for `n = 7`]
 
 ### 2.1 Result
 
-**Theorem.** If `G` has no odd cycle of length at most 7, then `D_2(G) <= N^2/81`. For `N >= 1`, equality holds exactly for balanced `C_9` blow-ups (Section 3.2). [PROVED-EXACT plus WRITTEN]
+**Theorem.** If `G` has no odd cycle of length at most 7, then `D_2(G) <= N^2/81`. For `N >= 1`, equality holds exactly for `C_9` blow-ups with equal classes (Section 3.2). [PROVED-EXACT plus WRITTEN]
 
 The best rational bound achieved is `1/81`, which is also the best possible. There is no residual gap at `k = 4`.
 
@@ -220,7 +220,7 @@ All items are NUMERIC. A negative margin means the solver did not find a certifi
 
 - Five-point lift, `k = 5`: 3632 patterns, 22 blocks, largest block 66. Only the first cut-generation round (83 starting cuts) was logged, with margin about `-2.9e-3` at `1/121`; 49 further cuts were queued but no later result was logged. This is inconclusive, and no `k = 5` certificate exists here.
 
-## 3. U-2: `C_7` stability, sharpness and dual comparison
+## 3. U-2: `C_7` and `C_9` stability, sharpness and dual comparison
 
 ### 3.1 What the certificate gives at equality
 
@@ -231,7 +231,7 @@ Suppose `N >= 1` and `D_2 = N^2/n^2` for `n = 7` or `9`, under the matching odd-
 
 ### 3.2 Equality classification
 
-**Theorem.** Let `n` be 7 or 9, and let `G` have `N >= 1` vertices and odd girth at least `n`. Then `D_2(G) = N^2/n^2` if and only if `G` is a balanced blow-up of `C_n`. In particular, equality needs `n` to divide `N`. [PROVED-EXACT for regularity, WRITTEN for the rest]
+**Theorem.** Let `n` be 7 or 9, and let `G` have `N >= 1` vertices and odd girth at least `n`. Then `D_2(G) = N^2/n^2` if and only if `G` is a blow-up of `C_n` with all classes equal. In particular, equality needs `n` to divide `N`. [PROVED-EXACT for regularity, WRITTEN for the rest]
 
 **Regularity alone is not enough.** Take two copies of `Z_n` and join `a_i` to `b_i, b_(i+1), b_(i+2), b_(i+3)`. This bipartite graph has `N = 2n` and every degree `4 = 2N/n`, but `D_2 = 0`. The hypothesis `D_2 = N^2/n^2 > 0` excludes it, because it forces `G` to be nonbipartite.
 
@@ -251,16 +251,125 @@ Suppose `N >= 1` and `D_2 = N^2/n^2` for `n = 7` or `9`, under the matching odd-
 
 ### 3.3 Quantitative stability
 
-If `D_2 = (1 - eps) N^2/n^2`, then averaging over vertices gives
+Let `n = 7` or `9` and assume odd girth at least `n` and `N >= 1`. If `D_2 = (1 - eps) N^2/n^2`, averaging over vertices gives
 
 - `n = 7`: `E(deg/N - 2/7)^2 <= 650 eps`
 - `n = 9`: `E(deg/N - 2/9)^2 <= 2942 eps`
 
 [PROVED-EXACT] The constants come from exact linear solves and are rounded up. No optimality is claimed.
 
-This is a mean square about the **target** `2/n`, not a variance about the actual mean. The variance of `deg/N` is at most this quantity, so it obeys the same bounds. For unnormalized degrees, multiply by `N^2`. The integer functional used in the certificate evaluates to `2n deg(v)/N - 4`.
+This is a mean square about the **target** `2/n`, not a variance about the actual mean. The variance of `deg/N` is at most this quantity, so it obeys the same bounds. For unnormalized degrees, multiply by `N^2`.
 
-**Not proved.** That near-equality gives small edit distance to a balanced blow-up. The mean-square bound alone does not show this. [OPEN]
+To see how the degree bound follows from Section 2.2, fix a uniform root $v$ and let $p_v$ be the distribution of the colours on the root and two independent uniform vertices, sorting the two root colours. For an outcome with $j$ root colours equal to 1, set its entry in the vector $u$ to $nj-4$. Each root colour is 1 with probability $d_G(v)/N$, so $u^Tp_v=2n(d_G(v)/N-2/n)$.
+
+The verifier factors the one-root block as $RPR^T$ with $P$ positive definite. It solves $Rw=u$ and $Pz=w$ exactly. Write $b=w^Tz$. Cauchy-Schwarz in the inner product defined by $P$ gives
+
+$$
+(u^Tp_v)^2=(z^TPR^Tp_v)^2\le b\,p_v^TRPR^Tp_v.
+$$
+
+Averaging $p_v^TRPR^Tp_v$ gives the one-root contribution to the squares because the two sampled pairs are independent given $v$. The other blocks have nonnegative expectations. Section 2.2 bounds the sum by $8\varepsilon Z(G)\le8\varepsilon L$. Dividing by $4n^2$ gives the mean-square bound with coefficient $2bL/n^2$, which the verifier rounds up to the constants above.
+
+**Corollary 2 (edit-distance stability).** Let $n=7$ or $9$ and let $G$ be a finite simple graph on $N\ge1$ vertices with odd girth at least $n$. Put $\varepsilon=1-n^2D_2(G)/N^2$. Then
+
+$$
+\mathrm{ed}(G)\le K_n\varepsilon^{1/3}N^2,
+\qquad K_7=864,\quad K_9=2250.
+$$
+
+Here $\mathrm{ed}(G)$ counts the fewest edge insertions and deletions needed on the same vertex set to make a balanced blow-up of $C_n$. Its $n$ independent classes have all edges between cyclically consecutive classes and no others. For this target the sizes differ by at most one, with empty classes allowed when $N<n$. [WRITTEN, using the PROVED-EXACT bounds above]
+
+**Proof.** The bipartization bounds and $D_2(G)\ge0$ give $0\le\varepsilon\le1$. At $\varepsilon=0$, Section 3.2 gives equal classes and zero edits. Otherwise $N^2-n^2D_2(G)$ is a positive integer, so $\varepsilon\ge N^{-2}$ and $\varepsilon^{1/3}N\ge N^{1/3}\ge1$.
+
+Write $M$ for the mean-square constant above. Take $(M,d)=(650,9)$ for $n=7$ and $(2942,15)$ for $n=9$. Thus $M\le d^3$ since $9^3=729$ and $15^3=3375$. Set
+
+$$
+h=d\varepsilon^{1/3},\qquad \varepsilon_0(n)=(2dn^2)^{-3},
+\qquad K_n=3d(n+1)^2/2.
+$$
+
+If $\varepsilon>\varepsilon_0(n)$, choose any balanced target. Each unordered pair needs at most one edit, so
+$\mathrm{ed}(G)\le N^2/2<n^2hN^2\le K_n\varepsilon^{1/3}N^2$.
+This covers $N<n$, since then there is no odd cycle and $\varepsilon=1$. Henceforth $0<\varepsilon\le\varepsilon_0(n)$, so $h\le1/(2n^2)$ and $\varepsilon<1/2$.
+
+**1. Delete vertices with exceptional degrees.** Let $B$ consist of the vertices with $|d_G(v)/N-2/n|>h$. By Chebyshev's inequality,
+
+$$
+|B|h^2\le\sum_v(d_G(v)/N-2/n)^2\le M\varepsilon N\le h^3N.
+$$
+
+Thus $|B|\le hN$. In $H=G-B$ each remaining vertex has degree at least $(2/n-h)N-|B|\ge(2/n-2h)N$. If $H$ were bipartite, deleting all edges incident to $B$ would leave $H$ and isolated vertices. This would give $D_2(G)\le |B|N$, contradicting
+
+$$
+D_2(G)=(1-\varepsilon)N^2/n^2>N^2/(2n^2)\ge hN^2\ge |B|N.
+$$
+
+**2. Find a cycle of length $n$.** A graph without odd cycles is bipartite. Indeed, colour by distance parity from a root in each component. A same-colour edge would give a closed odd walk along the two root paths and that edge. Splitting at any repeated vertex other than the closing repetition leaves a shorter odd closed walk in one piece. Iterating gives an odd cycle of at most the original length.
+
+Take a shortest odd cycle $C=c_0\dots c_{\ell-1}$ of $H$, with $\ell\ge n$. A chord would split it into two shorter cycles of total length $\ell+2$, one odd. Thus each cycle vertex has exactly two neighbours on $C$.
+
+For a vertex outside $C$ in $H$, any two neighbours on $C$ cut it into an odd arc of length $s$ and a positive even arc of length $\ell-s$. The odd arc and the two edges to the outside vertex give an odd cycle of length $s+2\ge\ell$. Hence $\ell-s=2$. Three neighbours would have indices $0,2,-2$ after rotating, but $4\not\equiv\pm2\pmod\ell$ for $\ell\ge7$.
+
+Consequently distinct cycle vertices have disjoint neighbourhoods in $H$ unless their indices differ by $\pm2$, and no vertex lies in three such neighbourhoods. Write $r(x)$ for the number of neighbours of $x$ on $C$. Counting incidences gives
+
+$$
+\ell(2/n-2h)N\le\sum_{c\in C}d_H(c)=\sum_{x\in H}r(x)\le2|V(H)|\le2N.
+$$
+
+If $\ell\ge n+2$, then $2h\ge 2/n-2/\ell\ge4/(n(n+2))$, whereas $2h\le1/n^2<4/(n(n+2))$. Both lengths are odd, so $\ell=n$. This makes $C$ a shortest odd cycle in $G$ too. The same arc argument gives $r(x)\le2$ even for $x\in B$.
+
+**3. Partition by the two cycle neighbours.** Let $E$ consist of the vertices of $H$ with $r(x)<2$. The incidence count now gives
+
+$$
+|E|\le\sum_{x\in H}(2-r(x))
+=2|V(H)|-\sum_{c\in C}d_H(c)
+\le 2N-n(2/n-2h)N=2nhN.
+$$
+
+Put $T=B\cup E$ and $J=G-T$. Thus $|T|\le(2n+1)hN$ and $C$ survives in $J$. In indices modulo $n$, let $A_i$ consist of the vertices in $J$ whose neighbours on $C$ are $c_{i-1},c_{i+1}$. Each pair at distance two has a unique middle vertex, so these sets partition $J$, with $c_i\in A_i$. Each set is independent since its vertices share a neighbour and triangles are forbidden.
+
+Suppose $xy$ is an edge of $J$ with $x\in A_i$ and $y\in A_j$. For every $\sigma,\tau\in\lbrace -1,1\rbrace$ there is a walk $c_{i+\sigma},x,y,c_{j+\tau}$. Close it along the even arc of $C$ of length $e$, taking $e=0$ for equal endpoints. The closed odd walk has length $3+e\ge n$ by step 2, even if vertices repeat.
+
+The endpoints are therefore distinct and the other arc has odd length $n-e\le3$. Thus $j-i$ and both $j-i\pm2$ belong to $\lbrace\pm1,\pm3\rbrace$ modulo $n$. The value $3$ would require $5$ and $-3$ would require $-5$. Neither residue belongs to the set for $n=7$ or $9$. Hence only consecutive classes can be joined.
+
+Write $a_i=|A_i|$ and $q_i=a_{i-1}+a_{i+1}$. The definition of the classes gives $q_i=d_J(c_i)$ exactly. Since $c_i\notin B$, we have $q_i\le(2/n+h)N$. Each $x\in A_i$ has $d_J(x)\ge(2/n-h)N-|T|\ge(2/n-(2n+2)h)N$. The number of missing edges from $x$ to the two adjacent classes is $q_i-d_J(x)\le(2n+3)hN$.
+
+Summing counts each missing pair twice. Completing the joins therefore costs at most $(2n+3)hN^2/2$ insertions and no deletions. Within the completed graph on $V(J)$, vertices in each class are twins, meaning they have identical neighbourhoods.
+
+**4. Rebalance the classes.** Each $q_i$ differs from $d_G(c_i)$ by the number of neighbours of $c_i$ in $T$. Each vertex of $B$ accounts for at most two such incidences and each vertex of $E$ for at most one. Hence
+
+$$
+\sum_i |q_i-2N/n|\le nhN+2|B|+|E|\le(3n+2)hN.
+$$
+
+For each $i$, take the alternating sum
+
+$$
+\sum_{k=0}^{n-1}(-1)^k q_{i+1+2k}
+=\sum_{k=0}^{n-1}(-1)^k(a_{i+2k}+a_{i+2k+2})=2a_i.
+$$
+
+The interior terms cancel and both end terms equal $+a_i$ since $n$ is odd. The indices on the left visit every class once since $\gcd(2,n)=1$. The signs sum to one, so subtracting $2N/n$ and applying the preceding bound gives $|a_i-N/n|\le(3n+2)hN/2$.
+
+Write $N=nu+r$ with $0\le r<n$. Choose target sizes $s_i=u+1$ for $r$ classes and $s_i=u$ for the rest. These are the ceiling and floor of $N/n$ when $r>0$. Since $|s_i-N/n|\le1\le hN$, we have $|s_i-a_i|\le(3n+4)hN/2$.
+
+Keep $\min(a_i,s_i)$ vertices in each class. The unassigned vertices include all of $T$ and every surplus vertex. Their number equals the total deficit because $\sum_i s_i=N$.
+
+$$
+m=N-\sum_i\min(a_i,s_i)=\sum_i\max(s_i-a_i,0)\le n(3n+4)hN/2.
+$$
+
+Fill the deficits with these vertices. Every pair of kept vertices already agrees with the target after step 3. At most $mN$ pairs have a reassigned endpoint, including all possible extra edges. Thus
+
+$$
+\mathrm{ed}(G)\le\frac{2n+3}{2}hN^2+mN
+\le\frac{3(n+1)^2}{2}hN^2
+=K_n\varepsilon^{1/3}N^2.
+$$
+
+This gives $3\cdot9\cdot8^2/2=864$ and $3\cdot15\cdot10^2/2=2250$. QED
+
+The exponent $1/3$ comes from balancing the degree tolerance $h$ against the exceptional fraction $M\varepsilon/h^2$. The stronger rates with exponents $1/2$ and $1$ (linear) remain open here.
 
 ### 3.4 Invariants and comparison
 
@@ -378,7 +487,7 @@ The one historical link used is the documented attribution of the general conjec
 |---|---|
 | Formalize the `k = 4` certificate in Lean | Stop if kernel checking of the 777 patterns is infeasible with the structure used for 127 |
 | `k = 5` five-point, five-colour certificate for `1/121` | Stop if an exact dual pseudo-distribution on the 3632 patterns blocks the full cut family |
-| Edit-distance stability near the cycle blow-up (exact uniqueness is settled in Section 3.2) | Stop if a sequence with `eps` tending to 0 stays a fixed multiple of `N^2` edges from every balanced blow-up |
+| Improve the exponent `1/3` in Section 3.3 for `n = 7, 9` | Rule out a proposed exponent `p` if `ed(G)/(eps^p N^2)` is unbounded for fixed `n` and positive `eps` tending to zero |
 | Lower the trade-off slope from `2/5` towards `12/49` | Stop if an exact dual object blocks the family above `12/49`; then a new row type is needed |
 | Raise the threshold past `N^5/50000` | Stop if six-point, three-colour rows give no positive margin at `1/5000` ordered density |
 
@@ -400,7 +509,7 @@ The earlier uniqueness gate, a twin-free graph with all patterns in the cycle li
 
 2. Do `k` colours and five points suffice (at `k = 5` four colours `{0,1,2,3}` already forbid `C_9`, so four versus five is open) for every `k >= 3`? Falsifier for a given row family: an exact pseudo-distribution at `k = 5` that blocks that family. Negative numerical margins do not count.
 
-3. Does `D_2 >= (1 - eps) N^2/n^2` force edit distance `o(1) N^2` to a balanced `C_n` blow-up as `eps` tends to 0, for `n = 7, 9`? Falsifier: a sequence of graphs staying at positive distance.
+3. Section 3.3 proves the exponent `1/3` for `n = 7, 9`. Can the bound hold with exponent `p = 1/2` or even `p = 1`, allowing a new constant? A counterexample for a given `p` would be a sequence at fixed `n` with odd girth at least `n`, positive `eps` tending to zero and `ed(G)/(eps^p N^2)` tending to infinity.
 
 4. Is `12/49` the true slope in Section 4.2? Falsifier: a triangle-free graph with `D_2/N^2 > 1/49 + (12/49) S`.
 
@@ -412,18 +521,18 @@ The earlier uniqueness gate, a twin-free graph with all patterns in the cycle li
 
 | Run, in each of `-I -B`, `-I -O -B`, `-I -B -W error` | Exit code | Standard error | SHA-256 of standard output, same in all three |
 |---|---|---|---|
-| no option | 0 | empty | `97ccdf32524aa3f4fc6e4da4074aadb71d8df63be3ab07f1f36e1d3c2db47780` |
-| `--check-only` | 0 | empty | `97ccdf32524aa3f4fc6e4da4074aadb71d8df63be3ab07f1f36e1d3c2db47780` |
-| `--self-test` | 0 | empty | `ffb841b414dcc09179a3e1e89e653a5e7d85a56a7e8ed05fe3900c2d61f14c13` |
+| no option | 0 | empty | `4a7cd7bcad099e838bba178ae1ed84e27f9ca468d9c21a9058c7feda0e150531` |
+| `--check-only` | 0 | empty | `4a7cd7bcad099e838bba178ae1ed84e27f9ca468d9c21a9058c7feda0e150531` |
+| `--self-test` | 0 | empty | `c42abd0edcde0cb33155152d4a0ecdfd1c9c4a2b47c608a529c03a5bb32a4c75` |
 
 | File | SHA-256 |
 |---|---|
-| `probe_erdos23_neighbors.py` | `57a2a3248fde1badacff264c737bc87629f71e1047ab5812ba54eba9c4cc26cb` |
-| `ERDOS23_NEIGHBORS_CERT.json` | `d7747cd7af2bbb2198a492fc02cbab7af8b53675c21b28e880f3c62658b27ed1` |
+| `probe_erdos23_neighbors.py` | `bd969f16f62327684c96e929b52b91279c248867257eff58fd6aa32e03af01db` |
+| `ERDOS23_NEIGHBORS_CERT.json` | `f9c071eb5f8baacfbff3a9734a401fd57ef956f83948a254e85d8a53372cc947` |
 
 The JSON file is a receipt; the certificates are embedded in the script. Only `--write-cert` writes the receipt. The other modes are read-only.
 
-**Tamper tests.** `--self-test` rejected 56 of 56 altered inputs. They include float and exponent JSON numbers, wrong digests, missing or short matrix rows, rank-deficient bases, a negated diagonal entry, a diagonal entry raised by `10^9`, scaled multipliers that break the slack, and altered receipts.
+**Tamper tests.** `--self-test` rejected 57 of 57 altered inputs. They include float and exponent JSON numbers, a negative pentagon multiplier, wrong digests, missing or short matrix rows, rank-deficient bases, a negated diagonal entry, a diagonal entry raised by `10^9`, scaled multipliers that break the slack, and altered receipts.
 
 Digests were recomputed except in the digest cases, so the structural and arithmetic checks did the rejecting. A diagonal entry raised by 1 with a new digest is accepted, correctly: it is a different valid certificate.
 
@@ -433,11 +542,11 @@ Digests were recomputed except in the digest cases, so the structural and arithm
 |---|---|
 | Lean kernel, earlier development | Theorem A, `C_7` sharpness, and the `1/60000` form of Theorem B only. Not rebuilt for this note or by the audit |
 | Blinded audit, separate exact Python | all four certificates, 59417 labelled colourings and 777 patterns at `k = 4`, the 73 tight patterns, constants 650 and 2942, all 19 screened graphs |
-| Written proof only | the passage from certificates to graphs, and the classification steps in Section 3.2 |
+| Written proof only | the passage from certificates to graphs, the equality classification in Section 3.2 and the edit bound in Section 3.3 |
 | Neither | numerical discovery logs, and the order-6 pseudo-distribution behind wall L2 |
 
 The audit examined the previous script version. The four certificate digests are unchanged, but the added validation code has not been separately audited.
 
 **Lens numbering.** The script and this file use the same numbering: U-1 the `k = 4` bound, U-2 equality, stability and dual comparison, U-3 five-cycle threshold and trade-off, U-4 max-cut form and screening, U-5 cross-pillar audit.
 
-**Limits.** No statement about `n = 9`, the constant `1/50500`, the trade-off curve or the equality classification is Lean-checked.
+**Limits.** No statement about `n = 9`, the constant `1/50500`, the trade-off curve, the equality classification or the edit bound is Lean-checked.
