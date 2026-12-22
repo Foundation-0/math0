@@ -5,13 +5,15 @@
   "use strict";
   const canvas = document.getElementById("bg");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FIX = window.M0BG_FIXED || null; // {scale, time, scene, dim, mouse, still} for still renders; still: draw once, and again on resize
+  const FIX = window.M0BG_FIXED || null; // {scale, time, scene, dim, mouse, still} for still renders; still: draw once, and again on resize. No scale: the screen's own
   const gl = canvas && (canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }) ||
     canvas.getContext("experimental-webgl"));
   if (!gl) { document.documentElement.classList.add("no-webgl"); return; }
 
   const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
-  const FRAG = `
+  // screen-space derivatives give every hard edge in the shader a one-pixel soft step
+  const AA = !!gl.getExtension("OES_standard_derivatives");
+  const FRAG = `${AA ? "#extension GL_OES_standard_derivatives : enable\n#define FW(x) fwidth(x)" : "#define FW(x) ((x)*0.)"}
 precision highp float;
 uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float D;
 #define TAU 6.28318530718
@@ -20,6 +22,8 @@ vec2 cmul(vec2 a, vec2 b){return vec2(a.x*b.x-a.y*b.y, a.x*b.y+a.y*b.x);}
 vec2 cdiv(vec2 a, vec2 b){return vec2(a.x*b.x+a.y*b.y, a.y*b.x-a.x*b.y)/max(dot(b,b),1e-12);}
 vec3 pal(float t){return .5+.5*cos(TAU*(t+vec3(0.,.33,.67)));}
 vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
+/* a sawtooth whose drop from 1 to 0 takes w (one pixel) instead of being a hard step */
+float saw(float x,float w){float f=fract(x);w=clamp(w,1e-4,.5);return f<1.-w?f/(1.-w):(1.-f)/w;}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 
 /* 0 · enhanced phase portrait of f(z) = (z^3-1)(z-m) / (z^2+a(t)) */
@@ -30,8 +34,10 @@ vec3 domain(vec2 z){
   vec2 f=cdiv(cmul(cmul(z2,z)-vec2(1.,0.), z-M*2.1), z2+a);
   float ph=atan(f.y,f.x)/TAU;
   float lm=log(length(f)+1e-9);
-  float rings=fract(lm/log(2.)-T*.08);
-  float iso=fract(ph*12.);
+  float lr=lm/log(2.);
+  float wr=FW(lr), wp=min(FW(ph),FW(fract(ph+.5)))*12.;
+  float rings=mix(saw(lr-T*.08,wr*1.5),.5,smoothstep(.35,1.2,wr));
+  float iso=mix(saw(ph*12.,wp*1.5),.5,smoothstep(.35,1.2,wp));
   vec3 c=hue(ph+T*.01);
   c=mix(vec3(.08),c,.9);
   c*=.55+.45*pow(rings,.6);
@@ -64,10 +70,12 @@ vec3 hyper(vec2 p){
   float e=abs(length(p-C)-rr);
   float spoke=min(abs(p.y),abs(dot(p,n)));
   vec3 c=pal(inv*.11+T*.015+.6);
-  c*=mix(.55,1.,mod(flips,2.));
+  float px=length(FW(p))*.75+1e-5;
+  float par=mix(.5,mod(flips,2.),smoothstep(0.,px*1.2,min(spoke,e)));
+  c*=mix(.55,1.,par);
   float fade=smoothstep(1.,.86,r0<1.?r0:1./r0);
-  c+=vec3(1.,.95,.85)*smoothstep(.022,0.,e)*.9;
-  c+=vec3(.6,.8,1.)*smoothstep(.008,0.,spoke)*.25;
+  c+=vec3(1.,.95,.85)*smoothstep(max(.022,px*1.5),0.,e)*.9;
+  c+=vec3(.6,.8,1.)*smoothstep(max(.008,px*1.5),0.,spoke)*.25;
   c*=mix(1.,.0,1.-fade);
   return c*mix(1.,.32,outside);
 }
@@ -104,7 +112,7 @@ vec3 quasi(vec2 p){
     float a=float(k)*PI/7.;
     s+=cos(dot(p,vec2(cos(a),sin(a)))+T*.5);
   }
-  float b=.5+.5*cos(PI*s);
+  float b=.5+.5*cos(PI*s)*(1.-smoothstep(.5,1.4,FW(s)));
   return pal(s*.05+T*.02+length(p)*.004)*(.25+.75*b);
 }
 
@@ -119,9 +127,11 @@ vec3 julia(vec2 p){
     if(m2>256.) break;
     n++;
   }
-  if(m2<=256.) return vec3(.03,.01,.06);
-  float sn=n-log2(log2(m2))+4.;
-  return pal(sn*.022+T*.015+.15)*pow(clamp(sn/40.,0.,1.),.7);
+  float in0=step(m2,256.);
+  float sn=in0>.5?120.:n-log2(log2(m2))+4.;
+  float w=FW(sn);                       /* bands finer than a pixel fade to their mean instead of sparkling */
+  vec3 col=mix(pal(sn*.022+T*.015+.15),vec3(.5),smoothstep(6.,26.,w))*pow(clamp(sn/40.,0.,1.),.7);
+  return in0>.5?vec3(.03,.01,.06):col;
 }
 
 vec3 world(float i, vec2 p){
@@ -139,7 +149,9 @@ void main(){
   vec3 c=world(i,p);
   if(f>.002) c=mix(c,world(i+1.,p),f);
   float v=1.-.35*dot(p*.6,p*.6);
-  gl_FragColor=vec4(pow(max(c,0.),vec3(.95))*D*v,1.);
+  /* half a grey level of noise, so slow gradients do not band on a dark page */
+  float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;
+  gl_FragColor=vec4(pow(max(c,0.),vec3(.95))*D*v+g/255.,1.);
 }`;
 
   function shader(type, src) {
@@ -174,7 +186,7 @@ void main(){
   // ---------------------------------------------------------------- state shared with main.js
   const state = (window.M0BG = {
     scene: 0, target: 0, dim: 0.72, dimTarget: 0.72,
-    mouse: [0.3, 0.2], mouseTarget: [0.3, 0.2], scale: FIX && FIX.scale ? FIX.scale : 0.5,
+    mouse: [0.3, 0.2], mouseTarget: [0.3, 0.2], scale: 1,
     names: [
       ["phase portrait", "f(z) = (z³−1)(z−m) / (z²+a)"],
       ["Poincaré disk {7,3}", "z ↦ (z−a)/(1−āz)"],
@@ -185,35 +197,61 @@ void main(){
     ],
   });
 
+  // Canvas pixels per CSS pixel. The aim is the screen's own density (up to 2), inside a pixel budget.
+  // Each world starts at 1 and steps up while frames stay fast; the first slow stretch steps back down
+  // and that world keeps the size it can hold, because the five worlds cost very different amounts.
+  const FLOOR = 0.6, BUDGET = 6.5e6;
+  const best = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1), Math.sqrt(BUDGET / Math.max(1, window.innerWidth * window.innerHeight)));
+  const held = {}; // world -> {scale, done}
+  // two worlds are drawn at once during a crossfade, so that has a size of its own
+  const world = () => { const n = Math.round(state.scene), k = Math.abs(state.scene - n) > 0.02 ? "mix" : n % 5; return held[k] || (held[k] = { scale: Math.min(1, best()), done: false }); };
   function resize() {
-    const w = window.innerWidth, h = window.innerHeight;
-    const s = FIX ? state.scale : Math.min(state.scale, 1400 / Math.max(w, h));
-    canvas.width = Math.max(2, Math.round(w * s));
-    canvas.height = Math.max(2, Math.round(h * s));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    if (FIX && FIX.still) requestAnimationFrame(frame);
+    const s = FIX ? FIX.scale || best() : Math.min(state.scale, best());
+    const w = Math.max(2, Math.round(window.innerWidth * s)), h = Math.max(2, Math.round(window.innerHeight * s));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    if (FIX && FIX.still) queue();
   }
+  // the reader can turn the background off (plain.js): nothing is drawn until it is back on
+  const off = () => document.documentElement.classList.contains("plain");
+  let queued = 0;
+  function queue() { if (!queued && !off()) queued = requestAnimationFrame(frame); }
+  window.addEventListener("m0plain", () => { last = performance.now(); queue(); });
   window.addEventListener("resize", resize);
-  resize();
 
   window.addEventListener("pointermove", (e) => {
     const m = Math.min(window.innerWidth, window.innerHeight);
     state.mouseTarget = [((e.clientX - window.innerWidth / 2) / m) * 2, (-(e.clientY - window.innerHeight / 2) / m) * 2];
   }, { passive: true });
 
-  // adaptive resolution: keep the frame time reasonable on modest GPUs
   let t0 = performance.now(), frames = 0, acc = 0, last = t0, time = FIX && FIX.time != null ? FIX.time : 7.0;
   if (FIX) {
     if (FIX.scene != null) state.scene = state.target = FIX.scene;
     if (FIX.dim != null) state.dim = state.dimTarget = FIX.dim;
     if (FIX.mouse) state.mouse = state.mouseTarget = FIX.mouse.slice();
   }
+  // one decision every 30 frames; raw frame times, so a hidden tab's long gap is left out
+  function tune(dt) {
+    if (dt >= 0.05 && ++slow < 4) return;
+    slow = dt >= 0.05 ? slow : 0;
+    frames++; acc += dt;
+    if (frames < 30) return;
+    const avg = acc / frames, w = world();
+    frames = 0; acc = 0;
+    if (avg > 1 / 42 && w.scale > FLOOR) { w.scale = Math.max(FLOOR, w.scale / 1.3); w.done = true; }
+    else if (!w.done && avg < 1 / 52 && w.scale < best()) w.scale = Math.min(best(), w.scale * 1.3);
+  }
+  let slow = 0;
   function frame(now) {
+    queued = 0;
+    if (off()) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!reduce && !FIX) time += dt;
     state.scene += (state.target - state.scene) * Math.min(1, dt * 2.2);
     state.dim += (state.dimTarget - state.dim) * Math.min(1, dt * 2);
+    // a page that dims to near black for reading holds its last frame: no work until it brightens
+    if (!FIX && state.rest && state.dimTarget <= state.rest && Math.abs(state.dim - state.dimTarget) < 0.004) { queue(); return; }
+    if (!FIX && state.scale !== world().scale) { state.scale = world().scale; resize(); }
     state.mouse[0] += (state.mouseTarget[0] - state.mouse[0]) * Math.min(1, dt * 3);
     state.mouse[1] += (state.mouseTarget[1] - state.mouse[1]) * Math.min(1, dt * 3);
     gl.uniform2f(U.R, canvas.width, canvas.height);
@@ -223,15 +261,10 @@ void main(){
     gl.uniform1f(U.D, state.dim);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    frames++; acc += dt;
-    if (frames === 40 && !FIX) {
-      const avg = acc / frames;
-      if (avg > 1 / 40 && state.scale > 0.26) { state.scale *= 0.8; resize(); }
-      else if (avg < 1 / 58 && state.scale < 0.6) { state.scale *= 1.1; resize(); }
-      frames = 0; acc = 0;
-    }
+    if (!FIX) tune(dt);
     if (FIX && FIX.still) return;
-    requestAnimationFrame(frame);
+    queue();
   }
-  requestAnimationFrame(frame);
+  resize();
+  queue();
 })();
