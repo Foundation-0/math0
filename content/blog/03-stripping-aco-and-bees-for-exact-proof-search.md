@@ -1,0 +1,171 @@
+---
+title: "Stripping ant colonies and bees down to what exact proof search can use"
+slug: stripping-aco-and-bees-for-exact-proof-search
+date: 2026-12-22
+category: systems-and-methodology
+tags:
+  - proof-search
+  - ant-colony-optimisation
+  - bees-algorithm
+  - ablation
+  - exact-arithmetic
+  - lean4
+summary: >-
+  We grafted Ant Colony Optimisation and the Bees Algorithm onto Verge, a
+  search engine whose results are checked in exact rational arithmetic, then
+  removed the parts one at a time. Most of the gain came from symmetry, exact
+  blame and keeping solved blocks. Pheromone trails that rewarded unverified
+  progress made one family of traps harder to escape.
+status: draft
+---
+
+Verge searches for mathematical certificates and checks them with exact fractions. A certificate is a finite object, such as a sum of squares, that a short program can verify. The search decides where to look and the checker decides what counts.
+
+We wanted to know which parts of two classic nature-inspired methods survive in that setting. Ant Colony Optimisation (ACO) leaves a numerical trail on choices that did well, so later attempts follow them. The Bees Algorithm keeps several promising sites, searches around each and abandons the ones that stall.
+
+It is easy to add such parts, watch an aggregate score rise and credit the metaphor. So we removed components one at a time and compared the variants on paired random seeds. Most of the gain came from the algebra of the problems. Several biological parts did nothing we could detect, and some did harm.
+
+## How we measured
+
+The cost unit is one evaluation, meaning one call to the exact checker. Every method gets the same instances and budget. Comparisons use 20 seeds and an exact two-sided sign-flip test, which counts all $2^{20}$ ways of flipping the signs of the paired differences. Holm correction adjusts for the number of comparisons.
+
+| Suite | Task |
+|---|---|
+| S1 | Find the one correct recipe among many near-proofs of a polynomial identity |
+| S2 | Find the direction that fixes the sharp threshold of a matrix family |
+| S3 | Find three dependent columns in a sparse matrix |
+| S4a | S1 to S3 with the answers shuffled, so symmetry information is wrong |
+| S4b | S1 with the crowded class of candidates holding the answer |
+| A | Round a sum of squares to exact rational coefficients |
+| B | Find short column relations among dense decoys |
+| C | Colour 1 to 32 with four colours so that no class contains $x+y=z$ |
+| D | C with its structure scrambled, as a null control |
+| $G(K,s)$ | $K$ hidden blocks of $s$ bits, each with a wide trap beside a narrow correct basin |
+
+We ran two prototype studies first, one for ants and one for a hybrid of bees and ants. What survived went into Verge, which was then tested on new seeds with the prototypes rerun as controls.
+
+## Failure 1: repulsion that preferred refuted candidates
+
+When a candidate fails, an ant colony can lower the weight of its whole orbit, meaning every candidate that a symmetry of the problem maps it to. This negative update was the one ant operator that helped significantly on S1, S2, S3 and S4b.
+
+We combined it with an idea from electrical networks. Candidates sharing a port (a common entry point in the routing graph) split its current, so a crowded port gets no advantage from its size. On S1, where each port holds a single orbit, removing this routing raised the median from 49.5 evaluations to 128.
+
+On S2 the same routing did harm. Removing it improved the median from 125.5 to 80.5 (Holm $p = 1.7\times10^{-4}$). The reason is a comparison of two fractions. Write $k_p$ for the number of candidates in a port and $w$ for the repulsion ratio, the factor by which a refuted candidate is weakened. An untested candidate in the port gets weight proportional to $1/k_p$, and a refuted candidate alone in its port gets $1/w$.
+
+In the five-dimensional S2 problems $k_p = 16$ and $w = 11$. Since $1/16 < 1/11$, the search preferred a candidate already proved wrong to one it had never tried. This happens whenever $k_p > w$, which is now a Lean theorem in the repository.
+
+Verge therefore keeps the routing off unless the candidates are not already grouped by symmetry, each port holds one orbit, no port is larger than $w$, and the user has declared that crowded ports tend to fail. The final benchmark never switches it on, so only unit checks have exercised this guarded form.
+
+What fixed S2 was algebra. Each candidate direction $v$ gives a lower bound on the threshold (a Rayleigh quotient), so the candidate with the largest bound is the one to test. That solves 80 of 80 layers with one evaluation each, or 4 per seed. With this step disabled, grouping candidates with equal bounds takes a median of 72.5 per seed. The ant colony takes 129.5.
+
+## Failure 2: a tabu list that went round in circles
+
+If symmetry guarantees that all members of an orbit share the same verdict, one failure rules out the whole orbit. A plain loop that tests one candidate per orbit matched or beat the full ant colony on S1, S2, S3 and S4b in the first study. It then solved 2 of 80 problems on S4a, where the symmetry labels are wrong.
+
+We first read this as evidence that hard exclusion is fragile. The cause was a bug: with every orbit excluded, the loop cleared its memory and restarted in the same order, so it retried the same few representatives until the budget ran out.
+
+The repair tries one candidate per orbit, then sweeps every candidate not yet visited, without repeats. If the labels are right, the first stage finishes the job. If they are wrong, the cost is still at most one evaluation per candidate. A Lean theorem states this for an arbitrary labelling.
+
+On S4a with new seeds the repaired version solved 80 of 80 with median 458.5. The ant colony solved 48 of 80 with median 647.5. The raw $p$-value is $41/262144$, or $287/131072 \approx 0.0022$ corrected.
+
+Shuffled answers leave no structure to exploit, so the advantage is over a method that revisits candidates. In the first study a greedy sweep without repeats also solved 80 of 80, with median 420. The two-stage rule makes a bad symmetry label harmless, not useful.
+
+## Failure 3: trails that rewarded the trap
+
+The hybrid's trail reinforced the best current site even when it was not a solution. Components the checker had blamed for the remaining error still received a quarter of the normal deposit. With decoys around, the best current site is often a decoy, so the trail sent later scouts back to it.
+
+The first sign was on Suite B. Over 40 extra seeds the hybrid solved 13, against 25 with the trail off (raw $p = 0.032$, uncorrected). That switch also disabled its memory of solved blocks, so it could not isolate the trail.
+
+For this post we isolated it by changing one rule in the hybrid: a component earns a deposit only if the checker has certified its block as solved.
+
+| Problem | Seeds | Any progress earns credit | Verified only | Raw $p$ |
+|---|---|---:|---:|---:|
+| A | earlier | 11/20 | 15/20 | 0.15 |
+| A | new | 12/20 | 15/20 | 0.087 |
+| B | earlier | 3/20 | 4/20 | 0.77 |
+| B | new | 4/20 | 7/20 | 0.063 |
+| C | earlier | 17/20 | 20/20 | 0.36 |
+| C | new | 16/20 | 19/20 | 0.40 |
+| $G(16,8)$ | earlier | 13/20 | 20/20 | $3.8\times10^{-6}$ |
+| $G(16,8)$ | new | 11/20 | 20/20 | $1.5\times10^{-5}$ |
+
+On the trap blocks the harm survives correction over all eight rows. On A, B and C every row points the same way and none is significant. Crediting unverified progress is dangerous where traps are built in, and showed no benefit on A to C.
+
+### Keeping what is already proved
+
+Verge has no positive trail at all. It keeps a block only when the checker says it is exactly solved, and a restart resamples everything else. If the blocks are proved independent, every site shares a solved one. Switching parts of this off in the public benchmark gives:
+
+| Problem | Full search | Without sharing across sites | Without keeping solved blocks |
+|---|---:|---:|---:|
+| A | 13/20 | 9/20 | 1/20 |
+| B | 20/20, median 382 | 20/20, median 1128 | 8/20 |
+| $G(16,8)$ | 20/20, median 527.5 | 20/20, median 2502 | 0/20 |
+
+On $G(16,8)$ the hybrid solved 11 of 20 and plain Bees none.
+
+Suite B needed one more piece of algebra. Before searching, Verge tests every possible short column relation and proves which groups of slots can interact. Without that decomposition the search solves 11 of 20. With it, 20 of 20, against 8 for plain Bees and 4 for the hybrid. Changing the credit rule alone never got the hybrid past 7.
+
+### What the theory covers
+
+An exact argument on $G(K,8)$ explains the gap for simplified searches that change one bit at a time. If a stalled site is discarded whole, some scout must land near the correct basin in every block at once, so the cost grows exponentially in $K$. For $K = 32$ it is at least $5.9\times10^{13}$ evaluations. If solved blocks are kept, the blocks are paid for one after another, and the exact mean is 4,020.
+
+The proof uses only abandonment and the memory of solved blocks, with no trails. It does not cover the shipped engine, which uses several sites and larger moves.
+
+A second theorem concerns the ant side, on the S1 family with $m$ layers of $m^2+2$ candidates. Blind retry and a simple ant colony both need $m(m^2+2)$ evaluations on average. Orbit repulsion and electrical routing together bring that below $3.5m$, and dropping either one costs a factor of order $m$.
+
+Enumeration still beats it. Testing one candidate per orbit costs $m\left(\frac52 - \frac{1}{m^2+1}\right)$ on average. Summed over the benchmark sizes 4, 6 and 8, that predicts 44.48 evaluations, and the measured median was 44.5.
+
+## Failure 4: search must not certify itself
+
+A search engine accumulates scores, guesses and cached claims, and any of them can be wrong. In Verge every proposed solution leaves through one function. It receives the problem, its fixed settings and the proposed proof, and has no argument for scores, sites or any other search state. It replays the proof in exact arithmetic and rejects floating-point numbers.
+
+It also checks which rules or axioms each goal used, goal by goal. Comparing one combined list for all goals would let a proof borrow an axiom that only a different theorem was entitled to use.
+
+- The independent test script makes 1,671 checks and rejects 355 of 355 corrupted or false proposals, including searches fed false claims of success.
+- Seven guarantees behind the search rules are proved in Lean 4.36.0 using only its basic `Init` library.
+- All 128 theorems in the core (87 public, 41 private) have an empty axiom list, and there is no `sorry`, Lean's marker for a missing proof.
+- `lake build` and a fresh replay with `leanchecker` both exit with code 0.
+
+The Lean theorems concern the abstract rules. The Python code, and the adapter that tells Verge which symmetries and independent blocks a problem has, remain trusted.
+
+## What we removed, and how sure we are
+
+| Component | Evidence | Decision |
+|---|---|---|
+| Trail on unverified progress | Significant harm on trap blocks, no significant effect on A to C | Removed |
+| Trail carried between layers | Helped on S1, where the good position often repeats, and hurt on S2 (Holm $p = 0.044$) | Removed |
+| Local evaporation (weakening a choice as soon as it is used) | No detectable effect on any of S1 to S4b | Removed |
+| Physarum flow (a slime-mould model) | Solved 2 of 100 problems on S1 to S3 and 2 of 60 on A to C | Removed |
+| Repulsion from a single dead site | No detectable effect on A to D | Removed |
+| Electrical routing | Helps on S1, hurts on S2 and S4b | Off by default |
+| Exact feedback from the checker, mainly which components to blame | Significant benefit on C | Kept |
+
+No detectable effect with 20 seeds is not proof of no effect, and Physarum was one untuned variant. Repulsion from a dead site looked useful on $G(16,8)$ in the prototype (13 of 20 with it, 2 without), a comparison we did not test formally.
+
+The Bees Algorithm leaves several sites, extra effort on the best one, a search radius that shrinks after failure, and abandonment that spares solved blocks. Only the last has been isolated in the final engine.
+
+## Where it still stalls
+
+The final benchmark made 23 corrected comparisons and found no significant regression, but several results are weak.
+
+- **Suite A** solved 13 of 20. The hybrid solved 12 with a better median, 2395.5 against 2892.5.
+- **Suite C** solved 18 of 20. A greedy search that follows the checker's blame also solved 18, and the hybrid solved 16 with a better median, 923.5 against 1053.
+- **Suite D** solved 0 of 20 by design: it is a null control that cannot issue a certificate. None of its three comparisons was significant.
+
+These seeds were our second confirmation run. The first missed three targets we had set: B solved 6 of 20, C solved 17, and S2 without its analytical step had a median of 87.5. We then added the decomposition for B, grouping by equal bounds for S2 and an earlier move on improvement for C, and drew new seeds.
+
+The counts leave out the cost of symmetry labels, column decomposition and proof replay, so fewer evaluations need not mean less time.
+
+The suites are small and synthetic, built to test specific failures, and do not measure theorem proving in general. Exact structure won on problems that have it. Whether a trail earns its place when no symmetry or independent block is known remains open.
+
+The code, Lean proofs and benchmark are in [Verge pull request 34](https://github.com/Foundation-0/verge/pull/34), open at the time of writing, at commit `21971f5032815b8e3c62d5e86549f393f66d34e9`. To rerun them:
+
+```bash
+python3 -I -B tests/test_meta_search_independent.py
+python3 -I -B benchmarks/confirm.py
+cd lean && LEAN_NUM_THREADS=1 lake build
+LEAN_NUM_THREADS=1 lake env lean VerifyAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker --fresh VergeCore
+```
+
+The prototypes are not in that repository, so the first-study figures and the credit table cannot be reproduced from it. The switched-off variants can: in the `Product` class of `benchmarks/confirm.py`, empty `self.parts` to remove the decomposition, return an empty `closed` tuple to stop keeping solved blocks, or set the final feedback flag to `False` to stop sharing them.
