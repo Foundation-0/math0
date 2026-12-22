@@ -98,7 +98,7 @@ Its recolouring ratio is at least `3728561333/80150983996 > 93/2000 > 1/25`, so 
 
 So `C_5`-freeness, a five-point condition in the edge language, is a three-point condition in the lifted language. Exactly 127 five-point patterns survive. [PROVED-EXACT]
 
-**L4. What changes at `k = 4`?** The three shortest-walk colours with the `k = 3` rules are no longer enough. `C_7` obeys every three-colour rule and has `D_2/N^2 = 1/49`, so no argument using only those rules can go below `1/49`. A fourth colour, "joined by a shortest walk of length 3", exposes `C_7` through `1+3+3 = 7` and `2+2+3 = 7`.
+**L4. What changes at `k = 4`?** The three shortest-walk colours with the `k = 3` rules are no longer enough. `C_7` obeys every three-colour rule and has `D_2/N^2 = 1/49`, so no three-point rule in colours `{0,1,2}` can go below `1/49` (sums at most 6 < 7). A fourth colour, "joined by a shortest walk of length 3", exposes `C_7` through `1+3+3 = 7` and `2+2+3 = 7`.
 
 The sample size stays at five and the pattern count rises from 127 to 777. [PROVED-EXACT]
 
@@ -115,7 +115,7 @@ Deleting one join attains it. [WRITTEN for odd `n`; PROVED-LEAN for `n = 7`]
 | Wall | Exact form | Status |
 |---|---|---|
 | Two colours, order 6, `k = 2` | no proof at `93/2000` in the implemented family | exact, family-specific |
-| The shortest-walk rules with `k-1` colours, at level `k` | these rules alone cannot go below `1/(2k-1)^2`; other encodings are not excluded | exact for `k = 4, 5, 6` |
+| Three-point rules with positive colours at most `c`, `3c < 2k-1` | cannot exclude `C_(2k-1)`, so cannot go below `1/(2k-1)^2`; sharp threshold `c_min(k) = ceil((2k-1)/3)`; other encodings are not excluded | exact for `k = 3..10` (checked on the cycle) |
 | Hoffman spectral bound on `C_n` | `(1 - cos(pi/n))/(2n) < 1/n^2` | exact for `n = 5, 7, 9` |
 | Neighbourhood cuts on `C_n` | `(n-4)/n^2`, tight only at `n = 5` | exact for `n = 5, 7, 9` |
 | Triangle-free with many 5-cycles | the range `#C_5 > N^5/50500` | OPEN |
@@ -195,15 +195,18 @@ The five samples are exchangeable, so `E Phi = 120 E phi`, and hence `E phi <= 0
 
 **Positive semidefiniteness.** Each block is `R P R^T` with `P` an integer matrix whose leading principal minors are all positive, computed by fraction-free elimination.
 
-### 2.3 Why the preceding colour rules are not enough
+### 2.3 The sharp three-point colour barrier
 
-| `k` | Cycle | Passes the `k-1` colour rules, so they stop at | Violated `k`-colour triples |
-|---|---|---|---|
-| 4 | `C_7` | `1/49` | `(1,3,3) (2,2,3)` |
-| 5 | `C_9` | `1/81` | `(1,4,4) (2,3,4) (3,3,3)` |
-| 6 | `C_11` | `1/121` | `(1,5,5) (2,4,5) (3,3,5) (3,4,4)` |
+With positive colours at most `c`, a closed walk through three points has length at most `3c`. So if `3c < 2k-1`, no three-point rule can exclude `C_(2k-1)`. Conversely `3c >= 2k-1` is realised by pair distances on the cycle. The sharp threshold is `c_min(k) = ceil((2k-1)/3)`, checked directly on the cycle for `k = 3..10` by the verifier.
 
-For example, `C_7` with uniform weights blocks the three-colour shortest-walk rules at `k = 4`. This concerns those rules only. It is not a lower bound on the number of colours in every possible encoding or proof.
+| `k` | Cycle | `c_min = ceil((2k-1)/3)` | Minimal forbidden triple on the cycle | Do `k-2` positive colours already detect it? |
+|---|---|---|---|---|
+| 3 | `C_5` | 2 | `(1,2,2)` | no |
+| 4 | `C_7` | 3 | `(2,2,3)` or `(1,3,3)` | no: `k = 4` needs colour 3 |
+| 5 | `C_9` | 3 | `(3,3,3)` | yes |
+| 6 | `C_11` | 4 | `(3,4,4)` | yes |
+
+So the `k = 4` barrier survives (colours `{0,1,2}` give sums at most 6 < 7). At `k = 5` the four-colour alphabet `{0,1,2,3}` already forbids `C_9` by `(3,3,3)`, and at `k = 6` the five-colour alphabet `{0,1,2,3,4}` forbids `C_11` by `(3,4,4)`. Whether four colours (rather than five) suffice for `D_2 <= N^2/121` at `k = 5` is open. This concerns three-point rules only, not every possible encoding.
 
 ### 2.4 Numerical context, not proof
 
@@ -353,7 +356,7 @@ Only the odd cycles reach ratio 1. The closest other graph is `C_13(1,5)`, at `1
 
 ### 5.3 Falsified hypotheses
 
-1. "The shortest-walk rules with `k-1` colours suffice for odd girth `2k+1`." False: `C_(2k-1)` obeys them (checked for `k = 4, 5, 6`).
+1. "`k-2` positive colours cannot exclude `C_(2k-1)` at `k = 5, 6`." False: `(3,3,3)` on `C_9` (vertices 0, 3, 6) and `(3,4,4)` on `C_11` (vertices 0, 3, 7) are forbidden already. Only positive colours at most `c` with `3c < 2k-1` are blocked (see 2.3).
 
 2. "The four-colour five-point lift stops short of `1/81`." False: it is exact.
 
@@ -395,7 +398,7 @@ The earlier uniqueness gate, a twin-free graph with all patterns in the cycle li
 
 1. Does odd girth >= 11 imply `D_2 <= N^2/121`? Falsifier: one weighted graph of odd girth >= 11 above `1/121`.
 
-2. Do `k` colours and five points suffice for every `k >= 3`? Falsifier for a given row family: an exact pseudo-distribution at `k = 5` that blocks that family. Negative numerical margins do not count.
+2. Do `k` colours and five points suffice (at `k = 5` four colours `{0,1,2,3}` already forbid `C_9`, so four versus five is open) for every `k >= 3`? Falsifier for a given row family: an exact pseudo-distribution at `k = 5` that blocks that family. Negative numerical margins do not count.
 
 3. Does `D_2 >= (1 - eps) N^2/n^2` force edit distance `o(1) N^2` to a balanced `C_n` blow-up as `eps` tends to 0, for `n = 7, 9`? Falsifier: a sequence of graphs staying at positive distance.
 

@@ -42,3 +42,7 @@ Study: [`posdiff-small-n-exact-r2`](../studies/posdiff-small-n-exact-r2/README.m
 ## What ties them together
 
 The Brouwer and odd-girth arguments both lose information when restricted to a hub, and the report of the former records why the odd-girth cut rows do not transport. The positive-part study shares the decision-tree shape: order types cover coordinate comparisons. None of this is a theorem linking the three; it is a method comparison, not a result.
+
+## Correction: colour barrier
+
+The earlier claim that `k-2` positive colours cannot exclude `C_(2k-1)` is false at `k = 5, 6` (`(3,3,3)` on `C_9`, `(3,4,4)` on `C_11`). The sharp three-point barrier is `c_min(k) = ceil((2k-1)/3)`: `k = 4` still needs colour 3, but at `k = 5` four colours `{0,1,2,3}` already forbid `C_9`. Unlock: whether four colours suffice for `D_2 <= N^2/121` at `k = 5` is open.

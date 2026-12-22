@@ -23,3 +23,13 @@ All modes exit 0 with empty standard error. Standard output SHA-256: `--check-on
 | `ERDOS23_NEIGHBORS_CERT.json` | `d7747cd7af2bbb2198a492fc02cbab7af8b53675c21b28e880f3c62658b27ed1` |
 
 Status: exact Python verified, plus a written argument. Not Lean kernel-checked beyond the earlier odd girth 7 development.
+
+## Colour barrier (corrected)
+
+With positive colours at most `c`, any three-point closed walk has length at most `3c`. So no three-point rule can exclude `C_(2k-1)` when `3c < 2k-1`.
+
+The sharp threshold is `c_min(k) = ceil((2k-1)/3)`. The verifier checks it on the cycle for `k = 3..10` (receipt key `colour_barrier`).
+
+The `k = 4` barrier survives: colours `{0,1,2}` cannot forbid `C_7`. It does not extend to `k = 5, 6`: four colours already forbid `C_9` via `(3,3,3)`, and five colours forbid `C_11` via `(3,4,4)`.
+
+The pentagon multiplier in the B25 certificate is the exact rational `nu = 3672335/1 > 0`. The verifier rejects negative `nu` (self-test: 57 tampered inputs rejected).

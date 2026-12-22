@@ -208,7 +208,10 @@ def validate(c, name):
         need(is_int(c[key]) and c[key] == spec[key], name + " header " + key)
     if "inv" in spec["extra"]:
         need(is_int(c["inv"]) and c["inv"] == spec["extra"]["inv"], name + " header inv")
-        need(is_int(c["nu"]) and c["nu"] > 0, name + " header nu")
+        need(is_int(c["nu"]), name + " header nu")
+        if c["nu"] < 0:
+            raise RuntimeError("FAILED: " + name + " header nu is negative")
+        need(c["nu"] > 0, name + " header nu")
     if "alpha" in spec["extra"]:
         int_vector(c["alpha"], 2, name + " header alpha")
         need(c["alpha"] == spec["extra"]["alpha"], name + " header alpha")
@@ -531,7 +534,7 @@ def theorem_b_plus(S):
         worst = v if worst is None else max(worst, v)
     say("[B25] triangle-free and #C_5 <= N^5/%d: D_2 <= N^2/25  EXACT (279 orbits, max symmetrized Phi %d)" % (10 * inv, worst))
     say("   strict for N >= 1; max single-ordering score %d, so only the 120-sum is negative" % single)
-    OUT["B25"] = {"statement": "triangle-free, #C5 <= N^5/%d implies D_2 <= N^2/25" % (10 * inv),
+    OUT["B25"] = {"nu": [nu, 1], "nu_positive": True, "statement": "triangle-free, #C5 <= N^5/%d implies D_2 <= N^2/25" % (10 * inv),
                   "threshold": [1, 10 * inv], "old_threshold": [1, 60000],
                   "max_symmetrized_phi": worst, "max_single_ordering_phi": single, "sha256": CERTS["B25"][0]}
 
@@ -567,23 +570,35 @@ def tradeoff(S):
 
 # ---------------------------------------------------------------- lenses
 def obstruction_lower_colours():
-    """C_{2k-1} satisfies the shortest-walk rules with k-1 colours, so an argument using only
-    those rules cannot go below 1/(2k-1)^2. This says nothing about other encodings."""
+    """Sharp three-point colour barrier. A rule reads three pairwise colours. If every positive
+    colour is at most c, a closed walk through three points has length at most 3c, so C_{2k-1}
+    cannot be excluded by any three-point rule when 3c < 2k-1. Conversely 3c >= 2k-1 (with
+    c <= k-1) is realised by a triple of pair distances on C_{2k-1}. Both directions are
+    checked directly on the cycle, so c_min(k) = ceil((2k-1)/3) is verified, not assumed."""
     rows = []
-    for k in (4, 5, 6):
+    for k in range(3, 11):
         n = 2 * k - 1
-        f = cyc_colour(n, k - 1)
-        bad = rules(k - 1)
-        ok = all(tuple(sorted((f[a], f[b], f[(a - b) % n]))) not in bad for a in range(n) for b in range(n))
-        need(ok, "C_%d obeys the %d-colour rules" % (n, k - 1))
-        f = cyc_colour(n, k)
-        bad = rules(k)
-        viol = sorted({tuple(sorted((f[a], f[b], f[(a - b) % n]))) for a in range(n) for b in range(n)} & bad)
-        need(len(viol) > 0, "C_%d violates the %d-colour rules" % (n, k))
-        rows.append([k, n, [list(v) for v in viol]])
-        say("   k=%d: C_%d passes the %d-colour shortest-walk rules (these rules alone cannot go below 1/%d) and breaks the %d-colour rules at %s"
-            % (k, n, k - 1, n * n, k, viol))
-    OUT["colour_obstruction"] = rows
+        trip = {}
+        for x in range(n):
+            for y in range(n):
+                dx, dy, dz = (min(t % n, (-t) % n) for t in (x, y - x, y))
+                if min(dx, dy, dz) > 0 and dx + dy + dz == n:
+                    key = tuple(sorted((dx, dy, dz)))
+                    trip[key] = key
+        need(len(trip) > 0, "C_%d has a closed three-point walk of length %d" % (n, n))
+        best = min(trip, key=lambda t: (t[2], -t[0]))
+        cmin = best[2]
+        need(cmin == (n + 2) // 3, "c_min(%d) = ceil(%d/3)" % (k, n))
+        need(3 * (cmin - 1) < n <= 3 * cmin, "barrier is sharp at k = %d" % k)
+        direct = k - 2 >= cmin
+        need(direct == (k >= 5), "k-2 positive colours detect C_%d iff k >= 5" % n)
+        rows.append([k, n, cmin, list(best), direct])
+        say("   k=%d: C_%d needs positive colours up to c_min=%d, first triple %s; k-2 positive colours already detect it: %s"
+            % (k, n, cmin, best, direct))
+    OUT["colour_barrier"] = {
+        "statement": "positive colours at most c: 3c < 2k-1 means no three-point rule excludes C_{2k-1}; c_min(k) = ceil((2k-1)/3)",
+        "columns": ["k", "n=2k-1", "c_min", "minimal triple", "k-2 positive colours already detect C_n"],
+        "rows": rows}
 
 
 def poly_sign(co, x):
@@ -766,7 +781,7 @@ def verify_all():
     say("== U-1 / U-2: cycle theorems (U-1), degree stability (U-2)")
     cycle_theorem(3, "K3")
     cycle_theorem(4, "K4")
-    say("== U-1: what the preceding colour rules cannot do")
+    say("== U-1: sharp three-point colour barrier")
     obstruction_lower_colours()
     say("== U-2: equality classification, finite steps")
     equality_classification()
@@ -857,6 +872,7 @@ def tamper_cases():
         ("float in a matrix", "K4", "data", put("P", 0, 0, 0, lambda x: Marker(str(x) + ".0")), "non-integer JSON number"),
         ("boolean cut state", "K4", "data", put("cuts", 0, 2, 1, False), "cut states"),
         ("boolean in a basis", "K4", "data", put("R", 0, 0, 0, True), "basis dimension"),
+        ("negative nu", "B25", "data", put("nu", -1), "header nu"),
         ("boolean nu", "B25", "data", put("nu", True), "header nu"),
         ("string header", "K4", "data", put("kap", "81"), "header kap"),
         ("null matrix entry", "K4", "data", put("P", 0, 0, 0, None), "matrix dimension"),
@@ -1024,7 +1040,7 @@ def main():
 
 
 FALSIFIED = [
-    "the k-1 colour shortest-walk rules alone suffice for odd girth 2k+1 (C_{2k-1} obeys them; k = 4, 5, 6)",
+    "k-2 positive colours cannot exclude C_{2k-1} at k = 5, 6 (false: (3,3,3) on C_9 and (3,4,4) on C_11; only c < ceil((2k-1)/3) is blocked)",
     "the four-colour five-point lift stops short of 1/81 (it is exact)",
     "the least-eigenvalue bound is tight on odd cycles (strictly below 1/n^2 for n = 5, 7, 9)",
     "neighbourhood-cut averaging is tight beyond k = 2 (it gives (n-4)/n^2 on C_n; n = 7, 9)",
