@@ -103,5 +103,4 @@ python -m http.server -d site 8765 &
 node scripts/render_previews.js      # needs Playwright with Chromium
 ```
 
-The preview tags use absolute URLs on `https://foundation-0.github.io/math0/`; update them if the
-site moves to a custom domain.
+The preview tags use absolute URLs on `https://math0.fdn0.org/`.
