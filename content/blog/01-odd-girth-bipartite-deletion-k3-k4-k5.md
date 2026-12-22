@@ -52,7 +52,7 @@ There is a limit to how few colours can work. A three-point rule using positive 
 
 $$c_{\min}(k)=\left\lceil\frac{2k-1}{3}\right\rceil.$$
 
-[This is sharp](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L198): at $c_{\min}(k)$ some triple on $C_{2k-1}$ is already forbidden. The barrier concerns three-point rules in this colouring only, and other proofs may avoid it.
+[This is sharp](https://github.com/Foundation-0/math0/blob/433237f5e94cfcf996dc2a7d099ee195a2684ce3/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L198): at $c_{\min}(k)$ some triple on $C_{2k-1}$ is already forbidden. The barrier concerns three-point rules in this colouring only, and other proofs may avoid it.
 
 ## The certificates for k = 3, 4 and 5
 
@@ -105,11 +105,11 @@ It never is. Take any cut of $G[m]$ with cost $B$ and pick one random representa
 
 ## Stability for k = 3 and k = 4
 
-Let $n=2k+1\in\{7,9\}$ and let $\varepsilon=1-n^2D_2(G)/N^2$ measure how far $G$ is from the bound. The certificates also [control the degrees](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L252):
+Let $n=2k+1\in\{7,9\}$ and let $\varepsilon=1-n^2D_2(G)/N^2$ measure how far $G$ is from the bound. The certificates also [control the degrees](https://github.com/Foundation-0/math0/blob/433237f5e94cfcf996dc2a7d099ee195a2684ce3/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L252):
 
 $$\frac1N\sum_v\left(\frac{d(v)}N-\frac2n\right)^2\le C_n\,\varepsilon,\qquad C_7=650,\quad C_9=2942.$$
 
-It follows that [equality holds only for balanced blow-ups](https://github.com/Foundation-0/math0/blob/92341fd1e8456abdf56422e90db7d8ccd876ad71/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L232) of $C_n$. Near equality, $G$ can be turned into a balanced blow-up (class sizes differing by at most one) by changing $O(\varepsilon^{1/3}N^2)$ edges. We do not claim that the exponent $1/3$ is optimal, and the linear rate $O(\varepsilon N^2)$ is open.
+It follows that [equality holds only for balanced blow-ups](https://github.com/Foundation-0/math0/blob/433237f5e94cfcf996dc2a7d099ee195a2684ce3/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L232) of $C_n$. Near equality, $G$ can be [turned into a balanced blow-up](https://github.com/Foundation-0/math0/blob/433237f5e94cfcf996dc2a7d099ee195a2684ce3/studies/erdos23-odd-girth-9-and-stability/REPORT_GIRTH9_AND_STABILITY.md?plain=1#L273) (class sizes differing by at most one) by changing $O(\varepsilon^{1/3}N^2)$ edges. We do not claim that the exponent $1/3$ is optimal, and the linear rate $O(\varepsilon N^2)$ is open.
 
 ## How the proofs were checked
 
