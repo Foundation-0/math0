@@ -272,8 +272,8 @@
       kick: "Act I · Seed · erased downstream", title: "Strassen duality against Cantor diagonalisation",
       rows: [
         ["Lean anchors", `${link(UP + "Seed/Tensor/Duality.lean#L244", "Seed/Tensor/Duality.lean:244")} (<code>rel_of_forall_lt</code>) · <code>Sort.lean:14-16</code>`],
-        ["Contributes", `<ul><li>Duality pushes up: the only semantic-to-syntactic reflection bridge, from Hahn–Banach via minimal subfunctionals.</li><li>Diagonalisation pushes down: a two-reduction loop whose local values differ by $+1/4 \\bmod 1$, a $2\\times$ margin over the $1/8$ tolerance.</li><li>An $O(t^2)$ Pratt Shellsort on ribbons of genus $\\le 2^k\\rho$ lets nodes compare port multisets using local communication only.</li></ul>`],
-        ["Output", "Their collision forces a non-tree functional, <code>hasNonTreeFunctional</code>."],
+        ["Contributes", `<ul><li>Strassen duality gives the semantic-to-syntactic reflection principle, from Hahn–Banach via minimal subfunctionals.</li><li>Diagonalisation obstructs the reduction through a two-reduction loop whose local values differ by $+1/4 \\bmod 1$, a $2\\times$ margin over the $1/8$ tolerance.</li><li>An $O(t^2)$ Pratt Shellsort on ribbons of genus $\\le 2^k\\rho$ lets nodes compare port multisets using local communication only.</li></ul>`],
+        ["Output", "Together these imply the existence of a non-tree functional, <code>hasNonTreeFunctional</code>."],
         ["Vanishes", "Shellsort, Pratt passes and <code>+1/4 mod 1</code> appear zero times in <code>Model/</code>, <code>Lift/</code>, <code>Zeta/</code> and <code>Vojta/</code>."],
       ],
     },
@@ -283,7 +283,7 @@
       rows: [
         ["Lean anchors", `${link(UP + "Model/Geodesic/Main.lean#L3", "Model/Geodesic/Main.lean:3")}, the main downstream import of <code>New.Seed.*</code> (other files in this directory also import <code>New.Seed.Tensor.Duality</code>) · ${link(UP + "Model/Geodesic/Main.lean#L135", "Main.lean:135")}, the conversion`],
         ["Crosses", "One fact: a non-tree functional exists. Line 135 turns <code>hasNonTreeFunctional</code> into the curved, homogeneous, Liouville-obeying structure that everything downstream uses."],
-        ["Vanishes", "The whole discrete engine: sorting network, diagonal loop, ribbons, ports. Nothing combinatorial reaches the mathematical surface, which is why the picture on the box is a curvature law and not a circuit lower bound."],
+        ["Vanishes", "The sorting network, diagonal loop, ribbons and ports are absent from downstream statements; the subsequent theory concerns the resulting geometric structure."],
       ],
     },
     {
@@ -291,8 +291,8 @@
       kick: "Act II · Model", title: "The curved CAT(0) cone",
       rows: [
         ["Lean anchors", `${link(UP + "Model/Geodesic/Main.lean#L135", "Model/Geodesic/Main.lean:135")} · cone axiom <code>inner_add_inner_le</code>`],
-        ["Contributes", "<ul><li>Renormalisation extracts $\\kappa > 0$ and rescales by $1/\\sqrt{\\kappa}$ to the unique quadratic fixed point $\\nu(t,1) = 1 + t^2 + o(t^2)$, with no memory of Shellsort.</li><li>Midpoint superadditivity: the defect $D(x,y,z) \\ge 0$ that the master law cancels.</li></ul>"],
-        ["Crosses", "A complete homogeneous $\\mathrm{CAT}(0)$ cone with a superadditive pairing. It is not yet a Hilbert space; that takes the next act."],
+        ["Contributes", "<ul><li>Renormalisation extracts $\\kappa > 0$ and rescales by $1/\\sqrt{\\kappa}$ to the unique quadratic fixed point $\\nu(t,1) = 1 + t^2 + o(t^2)$; the sorting algorithm is not part of the resulting model.</li><li>Midpoint superadditivity: the defect $D(x,y,z) \\ge 0$ that the master law cancels.</li></ul>"],
+        ["Crosses", "A complete homogeneous $\\mathrm{CAT}(0)$ cone with a superadditive pairing. Its pairing need not be positive semidefinite; the shared full-norm hypothesis supplies the relevant Gram structure."],
       ],
     },
     {
@@ -300,13 +300,13 @@
       kick: "Act III · Lift", title: "The full-norm bridge and the master law",
       rows: [
         ["Lean anchors", `${link(UP + "Lift/FullNorm/Rules.lean", "New/Lift/FullNorm/Rules.lean")} · <code>HasFullNorm.inner_digitPoint_of_le</code> · ${link(CO + "UniversalCurvatureRigidity.lean#L33", "universal_curvature_rigidity")}`],
-        ["Contributes", "<ul><li>All roughly 490 modules below <code>Rules.lean</code> are shared by both highways: zero Zeta-only files, zero Vojta-only files.</li><li>The bridge evaluates the pairing as $I(b,c)$, which turns the cone into $d^2 = \\|b-c\\|^2_{\\mathrm{Haar}} - 2t\\,\\Delta M + t^2 H(Z)$.</li><li>The absorption bound $\\langle a,b\\rangle_{d\\mu/\\mu} \\le \\langle \\zeta(a,V), y\\rangle_C$ sits at the common ancestor of <code>DigitPoints.lean</code> and <code>Interpolation.lean</code>.</li></ul>"],
-        ["Load-bearing", `Drop <code>HasFullNorm</code> and the tripod cone gives $\\mathbf{1}^\\top G\\mathbf{1} = -3 < 0$. <a href="#explorer" data-tripod="1">Show it in Figure 1 ↑</a>`],
+        ["Contributes", "<ul><li>All roughly 490 modules below <code>Rules.lean</code> are shared by the Zeta and Vojta developments: zero Zeta-only files, zero Vojta-only files.</li><li>The bridge evaluates the pairing as $I(b,c)$, which turns the cone into $d^2 = \\|b-c\\|^2_{\\mathrm{Haar}} - 2t\\,\\Delta M + t^2 H(Z)$.</li><li>The absorption bound $\\langle a,b\\rangle_{d\\mu/\\mu} \\le \\langle \\zeta(a,V), y\\rangle_C$ sits at the common ancestor of <code>DigitPoints.lean</code> and <code>Interpolation.lean</code>.</li></ul>"],
+        ["Required hypothesis", `Drop <code>HasFullNorm</code> and the tripod cone gives $\\mathbf{1}^\\top G\\mathbf{1} = -3 < 0$. <a href="#explorer" data-tripod="1">Show it in Figure 1 ↑</a>`],
       ],
     },
     {
-      id: "branches", c: "var(--new)", k: "ACT IV", t: "Branches", s: ["shared law,", "own flesh"], chips: ["Zeta/RH", "Vojta/abc", "Mordell", "Artin L"],
-      kick: "Act IV · Branches", title: "Shared skeleton, branch-specific flesh",
+      id: "branches", c: "var(--new)", k: "ACT IV", t: "Branches", s: ["shared law,", "specific inputs"], chips: ["Zeta/RH", "Vojta/abc", "Mordell", "Artin L"],
+      kick: "Act IV · Branches", title: "Shared geometry and arithmetic inputs",
       rows: Array.from(document.querySelectorAll("#scope tbody tr"), (row) => {
         const [branch, shared, extra] = row.cells;
         return [branch.innerHTML, `From the law: ${shared.innerHTML}. Additional inputs: ${extra.innerHTML}.`];
