@@ -1,0 +1,46 @@
+{
+  "track": "simple-or-double",
+  "sourceSha256": "fac5a046a9c6a4b3186e41b4272765908ff86e21ca3eff13b5ebd2b447ed5a1a",
+  "bound": "1821503/1864813",
+  "gainOverPreviousBound": "26516187/248491926689",
+  "local": {
+    "lean": "4.35.0",
+    "nanoda": "0.4.32",
+    "foundation": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "exitCodes": {
+      "compile": 0,
+      "leanchecker --fresh": 0,
+      "leanexport": 0,
+      "check-export.sh": 0
+    },
+    "matchedTargets": [
+      "riemannHypothesis",
+      "candidate_strict_improvement",
+      "candidate_critical_line_bound",
+      "candidate_critical_line_bound_cumulative"
+    ],
+    "exportSha256": {
+      "reference": "c257e5a23bb0ba6c77b906cfa94b3c7694028e5b90274256f61264679100f7b0",
+      "solution": "b7faa92c13aaf3edcf1be10a495f6c2090e7e479dca9d3ccf09b03e9046e9080"
+    },
+    "axioms": [
+      "Classical.choice.",
+      "Quot.sound.",
+      "propext"
+    ],
+    "nanodaExitCode": 0,
+    "leancheckerFromExportExitCode": 0,
+    "arithmeticFreshExitCode": 0,
+    "placeholders": 0,
+    "declarationsChecked": 219777
+  },
+  "board": {
+    "checkedAt": "2026-12-24T00:26:29+00:00",
+    "before": "130144/133253",
+    "after": "130144/133253",
+    "dryRun": "validated-locally",
+    "admission": "queued",
+    "status": "queued",
+    "promotion": null
+  }
+}
