@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "schur_eig_and_s5_chirality",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

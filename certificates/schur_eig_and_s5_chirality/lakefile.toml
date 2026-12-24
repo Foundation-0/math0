@@ -1,0 +1,18 @@
+name = "schur_eig_and_s5_chirality"
+version = "0.1.0"
+defaultTargets = ["ExactMatrix", "SchurEig", "S5Chirality"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "ExactMatrix"
+globs = ["ExactMatrix", "ExactMatrix.*"]
+
+[[lean_lib]]
+name = "SchurEig"
+globs = ["SchurEig", "SchurEig.*"]
+
+[[lean_lib]]
+name = "S5Chirality"
+globs = ["S5Chirality", "S5Chirality.*"]
