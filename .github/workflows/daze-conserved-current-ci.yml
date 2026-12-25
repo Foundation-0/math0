@@ -1,0 +1,132 @@
+name: DAZE conserved-current CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/daze-conserved-current/**"
+      - ".github/workflows/daze-conserved-current-ci.yml"
+  pull_request:
+    paths:
+      - "studies/daze-conserved-current/**"
+      - ".github/workflows/daze-conserved-current-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean build, axiom audit, leanchecker and exact Python verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "2"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      # Installs the toolchain named in studies/daze-conserved-current/lean/lean-toolchain (Lean v4.36.0)
+      # and fetches the prebuilt cache for the Mathlib v4.36.0 pin in its lakefile. This study is
+      # its own Lake package: it is not part of lean/Math0 or catalog.json.
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/daze-conserved-current/lean
+          use-github-cache: false
+          build: false
+
+      - name: Toolchain is Lean 4.36.0
+        working-directory: studies/daze-conserved-current/lean
+        run: |
+          set -euo pipefail
+          lake env lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -Fq "version 4.36.0" "$RUNNER_TEMP/lean-version.txt"
+
+      - name: No unfinished proofs, added axioms or native evaluation in the Lean sources
+        working-directory: studies/daze-conserved-current/lean
+        run: |
+          set -euo pipefail
+          if grep -nE '\b(sorry|admit|native_decide)\b|^[[:space:]]*(axiom|unsafe|opaque)[[:space:]]' \
+              DazeConservedCurrent.lean Audit.lean; then
+            echo "Forbidden Lean token" >&2
+            exit 1
+          fi
+
+      - name: Audit.lean covers every theorem and lemma
+        working-directory: studies/daze-conserved-current/lean
+        run: |
+          set -euo pipefail
+          decls="$(grep -cE '^(theorem|lemma) ' DazeConservedCurrent.lean)"
+          audited="$(grep -cE '^#print axioms ' Audit.lean)"
+          echo "theorems/lemmas: $decls, audited: $audited"
+          test "$decls" = "$audited"
+
+      - name: lake build
+        working-directory: studies/daze-conserved-current/lean
+        run: lake build
+
+      - name: Axiom audit lists only propext, Classical.choice and Quot.sound
+        working-directory: studies/daze-conserved-current/lean
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean > "$RUNNER_TEMP/axioms.out"
+          cat "$RUNNER_TEMP/axioms.out"
+          python3 -I -B - "$RUNNER_TEMP/axioms.out" Audit.lean <<'PY'
+          import re
+          import sys
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          out = open(sys.argv[1], encoding="utf-8").read()
+          wanted = re.findall(r"^#print axioms\s+(\S+)", open(sys.argv[2], encoding="utf-8").read(), flags=re.MULTILINE)
+          # Lean may wrap a long report over several lines, so normalise whitespace first.
+          flat = re.sub(r"\s+", " ", out).strip()
+          entry = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])")
+          seen = []
+          pos = 0
+          for m in entry.finditer(flat):
+              if flat[pos:m.start()].strip():
+                  raise SystemExit(f"Unexpected audit output: {flat[pos:m.start()]!r}")
+              pos = m.end()
+              name = m.group(1)
+              axioms = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              if not axioms <= allowed:
+                  raise SystemExit(f"{name} uses disallowed axioms: {sorted(axioms - allowed)}")
+              seen.append(name)
+          if flat[pos:].strip():
+              raise SystemExit(f"Unexpected audit output: {flat[pos:]!r}")
+          short = [n.split(".")[-1] for n in seen]
+          if short != [w.split(".")[-1] for w in wanted] or not seen:
+              raise SystemExit(f"Audit covered {len(seen)} declarations; Audit.lean lists {len(wanted)}")
+          print(f"AXIOM_AUDIT_PASS={len(seen)}/{len(wanted)}")
+          PY
+
+      - name: leanchecker --fresh on the module
+        working-directory: studies/daze-conserved-current/lean
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh DazeConservedCurrent
+
+      - name: Exact-arithmetic verifier, 3x interpreter-mode parity
+        working-directory: studies/daze-conserved-current/scripts
+        run: |
+          set -euo pipefail
+          out="$(mktemp -d)"
+          trap 'rm -rf "${out:?}"' EXIT
+          python3 -I -B verify_daze_local_confinement.py > "$out/v.1"
+          python3 -I -O -B verify_daze_local_confinement.py > "$out/v.2"
+          python3 -I -B -W error verify_daze_local_confinement.py > "$out/v.3"
+          cmp "$out/v.1" "$out/v.2"
+          cmp "$out/v.1" "$out/v.3"
+          cat "$out/v.1"
+          tail -n 1 "$out/v.1" | grep -Fx 'Schur 2x2/3x3 regular/singular cases: 4 PASS'
+
+      - name: Verify clean working tree
+        run: |
+          git status --porcelain --untracked-files=all | grep -q . && { echo "Dirty working tree"; exit 1; } || true
