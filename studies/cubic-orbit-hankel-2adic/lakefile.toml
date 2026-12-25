@@ -1,0 +1,6 @@
+name = "CubicOrbitHankel2Adic"
+version = "0.1.0"
+defaultTargets = ["CubicOrbitHankel2Adic"]
+
+[[lean_lib]]
+name = "CubicOrbitHankel2Adic"
