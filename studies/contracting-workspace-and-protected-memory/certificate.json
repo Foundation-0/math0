@@ -1,0 +1,193 @@
+{
+ "autonomous": {
+  "3_states_2_letters": {
+   "H1_1": 9,
+   "H1_2": 216,
+   "H1_3": 504,
+   "H2_1": 57,
+   "H2_2": 168,
+   "H2_3": 504,
+   "H3_1": 57,
+   "H3_2": 168,
+   "H3_3": 504
+  },
+  "4_states_1_letters": {
+   "H1_1": 4,
+   "H1_2": 84,
+   "H1_3": 144,
+   "H1_4": 24,
+   "H2_1": 40,
+   "H2_2": 120,
+   "H2_3": 72,
+   "H2_4": 24,
+   "H3_1": 64,
+   "H3_2": 96,
+   "H3_3": 72,
+   "H3_4": 24
+  }
+ },
+ "checks": {
+  "autonomous": 12411,
+  "chain": 5437,
+  "cut": 1363,
+  "delay_formula": 2722,
+  "delay_image": 425,
+  "delay_rank": 8,
+  "delay_window": 26512,
+  "full_box": 513,
+  "group": 69,
+  "hall": 28,
+  "necklaces": 47,
+  "odd_grid": 6114,
+  "pairs": 5065,
+  "reset": 512,
+  "rounding": 1719,
+  "stochastic": 7296,
+  "ternary": 256
+ },
+ "delay_ranks": {
+  "n12_k1": 13,
+  "n16_k1": 17,
+  "n17_k1": 17,
+  "n25_k2": 26,
+  "n26_k2": 26,
+  "n26_k3": 27,
+  "n34_k3": 35,
+  "n35_k3": 35
+ },
+ "full_box": {
+  "constant_maps_on_square": 4
+ },
+ "horizon_one_assignments": {
+  "cyc6_all": 96,
+  "sym3_all": 0,
+  "sym3_three_letters": 12
+ },
+ "idle": {
+  "cut": 60,
+  "naive": 512,
+  "rounds": 55
+ },
+ "odd_grid": {
+  "1": [
+   4
+  ],
+  "2": [
+   8,
+   16
+  ],
+  "3": [
+   4,
+   12,
+   20,
+   28
+  ],
+  "4": [
+   8,
+   16,
+   24,
+   32
+  ],
+  "5": [
+   4,
+   12,
+   20,
+   28
+  ],
+  "6": [
+   8,
+   16,
+   24,
+   32
+  ],
+  "7": [
+   4,
+   12,
+   20,
+   28
+  ],
+  "8": [
+   8,
+   16,
+   24,
+   32
+  ]
+ },
+ "pairs": {
+  "cyclic_map_pairs_on_three_points": 672,
+  "unforced_truncation_horizon": 4
+ },
+ "rounding": {
+  "four_fifths": {
+   "away": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "even": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "floor": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "up": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "zero": [
+    0
+   ]
+  },
+  "half_up_at_one_half": [
+   0,
+   1
+  ],
+  "slopes": 343
+ },
+ "schedules": {
+  "cyclic_16": {
+   "order": 16,
+   "period": 8,
+   "symbols": 2
+  },
+  "dihedral_64": {
+   "order": 64,
+   "period": 7,
+   "symbols": 3
+  },
+  "dihedral_8": {
+   "order": 8,
+   "period": 8,
+   "symbols": 2
+  },
+  "sym3": {
+   "order": 6,
+   "period": 9,
+   "symbols": 2
+  }
+ },
+ "stochastic": {
+  "steps": 24
+ },
+ "ternary": {
+  "assignments": 1048576,
+  "keys_per_word": [
+   2560,
+   2560
+  ]
+ },
+ "total_checks": 70497
+}
