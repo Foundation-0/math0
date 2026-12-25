@@ -1,0 +1,4 @@
+name = "binaryPolyhedralTorsion"
+defaultTargets = ["BinaryPolyhedralTorsion"]
+[[lean_lib]]
+name = "BinaryPolyhedralTorsion"

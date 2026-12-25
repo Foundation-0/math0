@@ -1,0 +1,4 @@
+name = "hexagonFermat"
+defaultTargets = ["HexagonFermat"]
+[[lean_lib]]
+name = "HexagonFermat"
