@@ -1,0 +1,86 @@
+{
+ "checks": 9345,
+ "constants": {
+  "one_degree": {
+   "pi": "3.14159265358979323846264338327950288419716939937510",
+   "sin_1_degree": "0.01745240643728351281941897851631619247225272030713",
+   "sin_3_degrees": "0.05233595624294383272211862960907841873101825394016"
+  },
+  "witness": {
+   "conditional_variance": "2001/1001",
+   "determinant": "2001",
+   "diagonal_product": "1002001",
+   "gain": "1002001/2001",
+   "non_monotone_gains": [
+    "4/3",
+    "9/8"
+   ],
+   "rho": "1000",
+   "second_rho": "-1000/2001"
+  }
+ },
+ "runs": [
+  {
+   "checks": 3115,
+   "checks_by_section": {
+    "definiteness_controls": 35,
+    "gain_family": 117,
+    "kashi_contraction": 1335,
+    "kashi_one_degree": 85,
+    "loewner_order": 200,
+    "partial_isometries": 354,
+    "schur_determinants": 66,
+    "tusi_couple": 911,
+    "witness": 12
+   },
+   "converse_grid": {
+    "rectilinear": 8,
+    "triples_tested": 536
+   },
+   "draws_sha256": "c0766669f2dcab8b20b2a17575994d2daf18d258c7641a78bb2f1324d66fa654",
+   "seed": 1
+  },
+  {
+   "checks": 3115,
+   "checks_by_section": {
+    "definiteness_controls": 35,
+    "gain_family": 117,
+    "kashi_contraction": 1335,
+    "kashi_one_degree": 85,
+    "loewner_order": 200,
+    "partial_isometries": 354,
+    "schur_determinants": 66,
+    "tusi_couple": 911,
+    "witness": 12
+   },
+   "converse_grid": {
+    "rectilinear": 8,
+    "triples_tested": 536
+   },
+   "draws_sha256": "b2cce10f306c5671918302ad6cfbf50435b72800d48370f6980c51f7085b58b8",
+   "seed": 2
+  },
+  {
+   "checks": 3115,
+   "checks_by_section": {
+    "definiteness_controls": 35,
+    "gain_family": 117,
+    "kashi_contraction": 1335,
+    "kashi_one_degree": 85,
+    "loewner_order": 200,
+    "partial_isometries": 354,
+    "schur_determinants": 66,
+    "tusi_couple": 911,
+    "witness": 12
+   },
+   "converse_grid": {
+    "rectilinear": 9,
+    "triples_tested": 536
+   },
+   "draws_sha256": "d776de4e414b8d7e6cbf5e3be8d33a989aecd981f22c33d94864e0864630f4bc",
+   "seed": 3
+  }
+ ],
+ "schema": "tusi-kashi-schur-stiefel/1",
+ "status": "PASS"
+}
