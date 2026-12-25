@@ -1,0 +1,30 @@
+import SynchronizingIntervalAutomata
+
+#print axioms cost
+#print axioms track
+#print axioms lower
+#print axioms app
+#print axioms spin
+#print axioms win
+#print axioms threshold
+#print axioms cerny_letter_dichotomy
+#print axioms cerny_reduction
+#print axioms rots_add_gates
+#print axioms ceilDiv_mono
+#print axioms ceilDiv_zero
+#print axioms ceilDiv_le_one
+#print axioms ceilDiv_eq_one
+#print axioms ceilDiv_add_d
+#print axioms ceilDiv_mul_exact
+#print axioms ceilDiv_pos
+#print axioms ceilDiv_pred_mul_lt
+#print axioms lt_ceilDiv_mul_add
+#print axioms trackGen
+#print axioms lowerGen
+#print axioms rotBlock_length
+#print axioms spinBlock
+#print axioms wordGen_length
+#print axioms winGen
+#print axioms thresholdGen
+#print axioms threshold_unbounded_rotations
+#print axioms nondivisible_witness_4_1_2
