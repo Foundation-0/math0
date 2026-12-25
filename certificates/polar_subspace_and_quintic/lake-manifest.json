@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "polar_subspace_and_quintic",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
