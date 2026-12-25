@@ -1,0 +1,46 @@
+import Q2Sub100Record
+import GeneralDimensionKreinHierarchy
+
+#print axioms Q2Sub100.shifted_holder_sos_6_25
+#print axioms Q2Sub100.pairFn_hilbert_norm_le_half_delta
+#print axioms Q2Sub100.matching_delta_sum_le_four_B
+#print axioms Q2Sub100.exists_hilbert_owner_cover_4B
+#print axioms Q2Sub100.shifted_hilbert_moments
+#print axioms Q2Sub100.section_budget_simplex
+#print axioms Q2Sub100.section_budget_binary_square
+#print axioms Q2Sub100.heterogeneous_q2_sub87_unconditional
+#print axioms Q2Sub100.heterogeneous_q2_le_87_unconditional
+#print axioms Q2Sub100.common_alphabet_q2_sub87_unconditional
+#print axioms Q2Sub100.constant_sub87_strict
+#print axioms Q2Sub100.binary_heterogeneous_q2_sub63_unconditional
+#print axioms Q2Sub100.constant_sub63_strict
+#print axioms Q2Sub100.heterogeneous_q1_sharp_one
+#print axioms Q2Sub100.degree1_sharpness_witness
+#print axioms Q2Sub100.degree2_lower_bound_nine_eighths
+#print axioms Q2Sub100.simplex_section_budget_sharpness
+#print axioms Q2Sub100.simplex_section_budget_slope
+#print axioms KreinHierarchy.flat_rigidity_general
+#print axioms KreinHierarchy.gram_flat_general
+#print axioms KreinHierarchy.gram_nonneg_general
+#print axioms KreinHierarchy.schoenberg_psd_of_sig_nonneg
+#print axioms KreinHierarchy.indefinite_breaks_psd_keeps_flatness
+#print axioms KreinHierarchy.kreinKer_trivial_iff
+#print axioms KreinHierarchy.isotropic_cone_strictly_larger_than_radical
+#print axioms KreinHierarchy.midDefect_quot_eq_zero
+#print axioms KreinHierarchy.confinement_finset
+#print axioms KreinHierarchy.cat0_conserved_flat_finset
+#print axioms KreinHierarchy.defect_balanced_finset
+#print axioms KreinHierarchy.offline_forces_opposing_finset
+#print axioms KreinHierarchy.indefinite_boost_noncompact_general
+#print axioms KreinHierarchy.cutMetric_negative_type
+#print axioms KreinHierarchy.inCutCone_negative_type
+#print axioms KreinHierarchy.tripod_not_schoenbergPSD
+#print axioms KreinHierarchy.euclidSquare_not_tree
+#print axioms KreinHierarchy.c4_stability
+#print axioms KreinHierarchy.oct_inCutCone
+#print axioms KreinHierarchy.oct_not_schoenbergPSD
+#print axioms KreinHierarchy.k23_splitPrime
+#print axioms KreinHierarchy.k23_not_inCutCone
+#print axioms KreinHierarchy.k33_splitPrime
+#print axioms KreinHierarchy.k33_not_inCutCone
+#print axioms KreinHierarchy.metric_to_krein_curvature_rigidity_master

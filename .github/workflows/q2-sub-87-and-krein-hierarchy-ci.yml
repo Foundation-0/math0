@@ -1,0 +1,84 @@
+name: q2-sub-87-and-krein-hierarchy-ci
+
+# Replays the exact-rational Python oracle (3 modes, Python 3.11 to 3.13) and builds the two
+# Mathlib-based Lean modules, replays them with leanchecker and audits the axioms.
+
+on:
+  pull_request:
+    paths:
+      - 'studies/q2-sub-87-and-krein-hierarchy/**'
+      - '.github/workflows/q2-sub-87-and-krein-hierarchy-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/q2-sub-87-and-krein-hierarchy/**'
+      - '.github/workflows/q2-sub-87-and-krein-hierarchy-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Checksums
+        run: cd studies/q2-sub-87-and-krein-hierarchy && sha256sum -c SHA256SUMS
+      - name: Replay exact_q_oracle.py in three isolated modes and compare with expected_output.json
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/q2-sub-87-and-krein-hierarchy
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode exact_q_oracle.py | cmp - expected_output.json
+          done
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/q2-sub-87-and-krein-hierarchy
+          use-github-cache: false
+          build: false
+
+      - name: Build both modules
+        working-directory: studies/q2-sub-87-and-krein-hierarchy
+        run: lake build
+
+      - name: Replay each module with leanchecker
+        working-directory: studies/q2-sub-87-and-krein-hierarchy
+        run: |
+          set -euo pipefail
+          lake env leanchecker -v Q2Sub100Record
+          lake env leanchecker -v GeneralDimensionKreinHierarchy
+
+      - name: Axiom audit (only propext, Classical.choice, Quot.sound)
+        working-directory: studies/q2-sub-87-and-krein-hierarchy
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true CheckAxioms.lean | tee axioms_now.txt
+          diff axioms_now.txt axioms_audit.txt
+          test "$(grep -c 'depends on axioms' axioms_now.txt)" -eq 43
+          if grep -v 'axioms: \[propext, Classical.choice, Quot.sound\]$' axioms_now.txt; then
+            echo "unexpected axioms"; exit 1
+          fi
+          rm -f axioms_now.txt
