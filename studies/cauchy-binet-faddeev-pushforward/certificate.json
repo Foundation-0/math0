@@ -1,0 +1,98 @@
+{
+ "checks": 837,
+ "checks_by_section": {
+  "cauchy_binet": 5,
+  "chirality": 108,
+  "counts": 63,
+  "faddeev": 121,
+  "negative_controls": 7,
+  "ordered_tuples": 58,
+  "positivity": 247,
+  "resolvent": 166,
+  "vanishing": 22,
+  "weighted_expansion": 40
+ },
+ "data_sha256": "43ac19946be1d25482fed3e62e60cca1b143b3ad712a8a8bbe2ef8badb3cd053",
+ "expansions": [
+  {
+   "N": 1,
+   "d": 1,
+   "e": [
+    "1",
+    "1/2"
+   ]
+  },
+  {
+   "N": 3,
+   "d": 1,
+   "e": [
+    "1",
+    "1"
+   ]
+  },
+  {
+   "N": 4,
+   "d": 2,
+   "e": [
+    "1",
+    "-272/27",
+    "-31576/243"
+   ]
+  },
+  {
+   "N": 2,
+   "d": 3,
+   "e": [
+    "1",
+    "91/6",
+    "112/3",
+    "0"
+   ]
+  },
+  {
+   "N": 5,
+   "d": 3,
+   "e": [
+    "1",
+    "-194/27",
+    "-55393/486",
+    "-454225/2916"
+   ]
+  },
+  {
+   "N": 6,
+   "d": 3,
+   "e": [
+    "1",
+    "6121/36",
+    "1567021/324",
+    "-6431183/162"
+   ]
+  },
+  {
+   "N": 5,
+   "d": 4,
+   "e": [
+    "1",
+    "4217/54",
+    "3328/81",
+    "-4156079/2187",
+    "-5597860/2187"
+   ]
+  }
+ ],
+ "first_dominant_N_for_pairs": {
+  "0": 2,
+  "1": 4,
+  "2": 10,
+  "3": 20,
+  "4": 34,
+  "5": 52,
+  "6": 74
+ },
+ "mirror_pairs_separated": 4,
+ "schema": "cauchy-binet-faddeev/1",
+ "seed": 20261225,
+ "singular_resolvents_skipped": 0,
+ "status": "PASS"
+}
