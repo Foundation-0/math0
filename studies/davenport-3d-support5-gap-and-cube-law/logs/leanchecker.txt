@@ -1,0 +1,15 @@
+leanchecker -v DavenportSupport4And3DBox exit=0 17s
+leanchecker -v Box3DDavenportSpectrum exit=0 21s
+leanchecker -v Box3DSupport5Collapse exit=0 5s
+leanchecker -v Box3DSecondOrderGap exit=0 13s
+leanchecker -v Box3DSupport5GapClosure exit=0 8s
+leanchecker -v Box3DCubeLaw exit=0 1s
+leanchecker -v CheckAxioms exit=0 0s
+leanchecker --fresh DavenportSupport4And3DBox exit=0 64s
+leanchecker --fresh Box3DDavenportSpectrum exit=0 141s
+leanchecker --fresh Box3DSupport5Collapse exit=0 126s
+leanchecker --fresh Box3DSecondOrderGap exit=0 104s
+leanchecker --fresh Box3DSupport5GapClosure exit=0 116s
+leanchecker --fresh Box3DCubeLaw exit=0 113s
+leanchecker --fresh CheckAxioms exit=0 125s
+DONE

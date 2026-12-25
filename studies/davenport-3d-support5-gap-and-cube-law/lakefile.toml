@@ -1,0 +1,24 @@
+name = "Davenport3DSupport5GapAndCubeLaw"
+version = "0.1.0"
+defaultTargets = ["DavenportSupport4And3DBox", "Box3DDavenportSpectrum", "Box3DSupport5Collapse", "Box3DSecondOrderGap", "Box3DSupport5GapClosure", "Box3DCubeLaw", "CheckAxioms"]
+
+[[lean_lib]]
+name = "DavenportSupport4And3DBox"
+
+[[lean_lib]]
+name = "Box3DDavenportSpectrum"
+
+[[lean_lib]]
+name = "Box3DSupport5Collapse"
+
+[[lean_lib]]
+name = "Box3DSecondOrderGap"
+
+[[lean_lib]]
+name = "Box3DSupport5GapClosure"
+
+[[lean_lib]]
+name = "Box3DCubeLaw"
+
+[[lean_lib]]
+name = "CheckAxioms"
