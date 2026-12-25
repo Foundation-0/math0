@@ -1,0 +1,1618 @@
+{
+ "bundle_size": [
+  11.0,
+  0.869227
+ ],
+ "distinct_orders_first_3": [
+  40.4,
+  4.230051
+ ],
+ "false_rule_in_target": 0.05,
+ "first_choice_share": {
+  "band_neutrophils": 0.0198,
+  "base_excess": 0.0434,
+  "bicarbonate": 0.0888,
+  "c_reactive_protein": 0.0114,
+  "cd64_index": 0.0636,
+  "host_response_rna": 0.1039,
+  "interleukin_6": 0.1312,
+  "lymphocyte_ratio": 0.0884,
+  "mxa_protein": 0.1458,
+  "platelets": 0.1301,
+  "potassium": 0.0414,
+  "presepsin": 0.086,
+  "procalcitonin": 0.0462
+ },
+ "miss_target": 0.02,
+ "policies": {
+  "cheap_first_one_by_one": {
+   "matched": {
+    "accuracy": [
+     0.9522,
+     0.002973
+    ],
+    "dollars_mean": [
+     546.2097,
+     28.503074
+    ],
+    "extra_assays": [
+     18.7072,
+     0.367267
+    ],
+    "false_rule_in": [
+     0.049803,
+     0.005018
+    ],
+    "minutes_mean": [
+     413.0359,
+     11.135208
+    ],
+    "minutes_median": [
+     446.0,
+     6.716481
+    ],
+    "minutes_p90": [
+     578.2,
+     14.76392
+    ],
+    "miss_rate": [
+     0.024698,
+     0.004562
+    ],
+    "unresolved": [
+     0.0081,
+     0.002283
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.942,
+     0.003425
+    ],
+    "dollars_mean": [
+     521.5174,
+     26.807607
+    ],
+    "extra_assays": [
+     18.0612,
+     0.393851
+    ],
+    "false_rule_in": [
+     0.058452,
+     0.005038
+    ],
+    "minutes_mean": [
+     396.3946,
+     11.448153
+    ],
+    "minutes_median": [
+     438.0,
+     2.44949
+    ],
+    "minutes_p90": [
+     577.5,
+     13.925396
+    ],
+    "miss_rate": [
+     0.035914,
+     0.004819
+    ],
+    "unresolved": [
+     0.009,
+     0.002753
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9699,
+     0.002972
+    ],
+    "dollars_mean": [
+     674.3356,
+     27.428473
+    ],
+    "extra_assays": [
+     20.4208,
+     0.227015
+    ],
+    "false_rule_in": [
+     0.018349,
+     0.001857
+    ],
+    "minutes_mean": [
+     466.9366,
+     7.630791
+    ],
+    "minutes_median": [
+     470.5,
+     8.693868
+    ],
+    "minutes_p90": [
+     605.0,
+     12.128937
+    ],
+    "miss_rate": [
+     0.010241,
+     0.002111
+    ],
+    "unresolved": [
+     0.015,
+     0.00319
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.894323,
+     0.009571
+    ],
+    "rule_out": [
+     0.023432,
+     0.003458
+    ]
+   }
+  },
+  "cheap_first_tiers": {
+   "matched": {
+    "accuracy": [
+     0.9531,
+     0.004015
+    ],
+    "dollars_mean": [
+     1116.3459,
+     35.384194
+    ],
+    "extra_assays": [
+     21.1926,
+     0.363187
+    ],
+    "false_rule_in": [
+     0.048632,
+     0.004837
+    ],
+    "minutes_mean": [
+     170.506,
+     3.657404
+    ],
+    "minutes_median": [
+     212.5,
+     7.5
+    ],
+    "minutes_p90": [
+     220.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.018859,
+     0.003694
+    ],
+    "unresolved": [
+     0.0102,
+     0.001756
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9396,
+     0.006483
+    ],
+    "dollars_mean": [
+     1065.7568,
+     40.508887
+    ],
+    "extra_assays": [
+     20.3968,
+     0.459829
+    ],
+    "false_rule_in": [
+     0.059872,
+     0.008082
+    ],
+    "minutes_mean": [
+     163.393,
+     4.217484
+    ],
+    "minutes_median": [
+     212.5,
+     7.5
+    ],
+    "minutes_p90": [
+     220.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.0337,
+     0.004902
+    ],
+    "unresolved": [
+     0.0114,
+     0.002548
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9678,
+     0.003791
+    ],
+    "dollars_mean": [
+     1515.4231,
+     22.38619
+    ],
+    "extra_assays": [
+     24.5012,
+     0.172434
+    ],
+    "false_rule_in": [
+     0.007179,
+     0.001532
+    ],
+    "minutes_mean": [
+     204.592,
+     1.882008
+    ],
+    "minutes_median": [
+     220.0,
+     0.0
+    ],
+    "minutes_p90": [
+     220.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.002525,
+     0.000857
+    ],
+    "unresolved": [
+     0.0269,
+     0.004401
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.826671,
+     0.011944
+    ],
+    "rule_out": [
+     0.04216,
+     0.002814
+    ]
+   }
+  },
+  "clinischur_adaptive": {
+   "matched": {
+    "accuracy": [
+     0.9615,
+     0.002353
+    ],
+    "dollars_mean": [
+     316.9543,
+     14.365541
+    ],
+    "extra_assays": [
+     3.3966,
+     0.347121
+    ],
+    "false_rule_in": [
+     0.045199,
+     0.005121
+    ],
+    "minutes_mean": [
+     87.2344,
+     4.208538
+    ],
+    "minutes_median": [
+     76.1,
+     4.617479
+    ],
+    "minutes_p90": [
+     148.02,
+     8.591738
+    ],
+    "miss_rate": [
+     0.020709,
+     0.003856
+    ],
+    "unresolved": [
+     0.0031,
+     0.000994
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.944,
+     0.00561
+    ],
+    "dollars_mean": [
+     304.1446,
+     14.995482
+    ],
+    "extra_assays": [
+     3.316,
+     0.363771
+    ],
+    "false_rule_in": [
+     0.066331,
+     0.008322
+    ],
+    "minutes_mean": [
+     84.396,
+     4.847324
+    ],
+    "minutes_median": [
+     72.4,
+     5.202991
+    ],
+    "minutes_p90": [
+     143.88,
+     9.262803
+    ],
+    "miss_rate": [
+     0.030246,
+     0.005695
+    ],
+    "unresolved": [
+     0.0048,
+     0.001744
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9802,
+     0.00278
+    ],
+    "dollars_mean": [
+     415.83,
+     19.219363
+    ],
+    "extra_assays": [
+     4.4329,
+     0.381107
+    ],
+    "false_rule_in": [
+     0.008842,
+     0.001492
+    ],
+    "minutes_mean": [
+     115.1852,
+     6.217141
+    ],
+    "minutes_median": [
+     92.25,
+     5.91197
+    ],
+    "minutes_p90": [
+     194.13,
+     12.861865
+    ],
+    "miss_rate": [
+     0.006667,
+     0.001718
+    ],
+    "unresolved": [
+     0.0118,
+     0.002225
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.825177,
+     0.014023
+    ],
+    "rule_out": [
+     0.029744,
+     0.005511
+    ]
+   }
+  },
+  "clinischur_dollars_only": {
+   "matched": {
+    "accuracy": [
+     0.9602,
+     0.001794
+    ],
+    "dollars_mean": [
+     301.2709,
+     15.475831
+    ],
+    "extra_assays": [
+     5.8678,
+     0.39258
+    ],
+    "false_rule_in": [
+     0.045364,
+     0.00376
+    ],
+    "minutes_mean": [
+     147.1359,
+     8.812619
+    ],
+    "minutes_median": [
+     125.5,
+     11.64808
+    ],
+    "minutes_p90": [
+     270.09,
+     13.412659
+    ],
+    "miss_rate": [
+     0.019458,
+     0.00391
+    ],
+    "unresolved": [
+     0.0049,
+     0.001169
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9444,
+     0.004568
+    ],
+    "dollars_mean": [
+     288.381,
+     15.798417
+    ],
+    "extra_assays": [
+     5.6398,
+     0.411565
+    ],
+    "false_rule_in": [
+     0.059461,
+     0.006246
+    ],
+    "minutes_mean": [
+     141.7186,
+     9.201548
+    ],
+    "minutes_median": [
+     118.75,
+     11.234681
+    ],
+    "minutes_p90": [
+     264.73,
+     14.988181
+    ],
+    "miss_rate": [
+     0.037294,
+     0.006571
+    ],
+    "unresolved": [
+     0.0054,
+     0.001688
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.977,
+     0.002196
+    ],
+    "dollars_mean": [
+     392.4802,
+     18.407722
+    ],
+    "extra_assays": [
+     7.0595,
+     0.381582
+    ],
+    "false_rule_in": [
+     0.012853,
+     0.001688
+    ],
+    "minutes_mean": [
+     182.3857,
+     10.993498
+    ],
+    "minutes_median": [
+     158.95,
+     13.718894
+    ],
+    "minutes_p90": [
+     318.2,
+     17.095607
+    ],
+    "miss_rate": [
+     0.007468,
+     0.00148
+    ],
+    "unresolved": [
+     0.0123,
+     0.00215
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.863084,
+     0.009917
+    ],
+    "rule_out": [
+     0.024526,
+     0.003557
+    ]
+   }
+  },
+  "clinischur_minutes_only": {
+   "matched": {
+    "accuracy": [
+     0.9661,
+     0.001935
+    ],
+    "dollars_mean": [
+     359.3766,
+     16.226148
+    ],
+    "extra_assays": [
+     2.2767,
+     0.180189
+    ],
+    "false_rule_in": [
+     0.041357,
+     0.002749
+    ],
+    "minutes_mean": [
+     76.6777,
+     3.409299
+    ],
+    "minutes_median": [
+     62.0,
+     3.179797
+    ],
+    "minutes_p90": [
+     129.56,
+     9.283333
+    ],
+    "miss_rate": [
+     0.016503,
+     0.00308
+    ],
+    "unresolved": [
+     0.0025,
+     0.001067
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.945,
+     0.004679
+    ],
+    "dollars_mean": [
+     344.03,
+     17.00454
+    ],
+    "extra_assays": [
+     2.2442,
+     0.198076
+    ],
+    "false_rule_in": [
+     0.064604,
+     0.007679
+    ],
+    "minutes_mean": [
+     74.3668,
+     3.853637
+    ],
+    "minutes_median": [
+     61.0,
+     3.05505
+    ],
+    "minutes_p90": [
+     128.37,
+     8.628687
+    ],
+    "miss_rate": [
+     0.030749,
+     0.006533
+    ],
+    "unresolved": [
+     0.0044,
+     0.001392
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9816,
+     0.002609
+    ],
+    "dollars_mean": [
+     462.6709,
+     18.738714
+    ],
+    "extra_assays": [
+     3.1798,
+     0.194355
+    ],
+    "false_rule_in": [
+     0.008981,
+     0.002016
+    ],
+    "minutes_mean": [
+     103.3419,
+     4.298926
+    ],
+    "minutes_median": [
+     81.4,
+     2.324746
+    ],
+    "minutes_p90": [
+     178.13,
+     10.992665
+    ],
+    "miss_rate": [
+     0.005675,
+     0.001479
+    ],
+    "unresolved": [
+     0.0107,
+     0.002103
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.793068,
+     0.013745
+    ],
+    "rule_out": [
+     0.032707,
+     0.005222
+    ]
+   }
+  },
+  "fixed_schur_order": {
+   "matched": {
+    "accuracy": [
+     0.9663,
+     0.002789
+    ],
+    "dollars_mean": [
+     392.4875,
+     24.364442
+    ],
+    "extra_assays": [
+     3.2718,
+     0.452921
+    ],
+    "false_rule_in": [
+     0.041278,
+     0.004007
+    ],
+    "minutes_mean": [
+     102.8813,
+     6.696201
+    ],
+    "minutes_median": [
+     95.2,
+     8.252676
+    ],
+    "minutes_p90": [
+     155.5,
+     13.619635
+    ],
+    "miss_rate": [
+     0.0166,
+     0.002797
+    ],
+    "unresolved": [
+     0.0023,
+     0.000684
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9386,
+     0.006436
+    ],
+    "dollars_mean": [
+     380.4174,
+     29.790095
+    ],
+    "extra_assays": [
+     3.2504,
+     0.465361
+    ],
+    "false_rule_in": [
+     0.072859,
+     0.0091
+    ],
+    "minutes_mean": [
+     101.2712,
+     7.904423
+    ],
+    "minutes_median": [
+     95.2,
+     8.252676
+    ],
+    "minutes_p90": [
+     180.35,
+     23.780483
+    ],
+    "miss_rate": [
+     0.034975,
+     0.007226
+    ],
+    "unresolved": [
+     0.0044,
+     0.001833
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9822,
+     0.002641
+    ],
+    "dollars_mean": [
+     512.1183,
+     22.534545
+    ],
+    "extra_assays": [
+     4.5825,
+     0.453233
+    ],
+    "false_rule_in": [
+     0.009154,
+     0.001744
+    ],
+    "minutes_mean": [
+     139.3398,
+     7.778515
+    ],
+    "minutes_median": [
+     101.5,
+     7.649619
+    ],
+    "minutes_p90": [
+     286.6,
+     32.119637
+    ],
+    "miss_rate": [
+     0.003736,
+     0.001115
+    ],
+    "unresolved": [
+     0.0108,
+     0.002458
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.816641,
+     0.011341
+    ],
+    "rule_out": [
+     0.040175,
+     0.009232
+    ]
+   }
+  },
+  "known_parameters_bound": {
+   "matched": {
+    "accuracy": [
+     0.966,
+     0.003269
+    ],
+    "dollars_mean": [
+     312.3899,
+     12.540468
+    ],
+    "extra_assays": [
+     2.8995,
+     0.291401
+    ],
+    "false_rule_in": [
+     0.03912,
+     0.00511
+    ],
+    "minutes_mean": [
+     84.022,
+     3.807455
+    ],
+    "minutes_median": [
+     71.7,
+     3.723947
+    ],
+    "minutes_p90": [
+     139.41,
+     8.66598
+    ],
+    "miss_rate": [
+     0.019317,
+     0.002756
+    ],
+    "unresolved": [
+     0.0028,
+     0.000554
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9468,
+     0.004543
+    ],
+    "dollars_mean": [
+     300.592,
+     13.344649
+    ],
+    "extra_assays": [
+     2.8346,
+     0.29816
+    ],
+    "false_rule_in": [
+     0.057867,
+     0.006631
+    ],
+    "minutes_mean": [
+     81.6598,
+     4.296369
+    ],
+    "minutes_median": [
+     68.7,
+     3.39951
+    ],
+    "minutes_p90": [
+     139.05,
+     8.87958
+    ],
+    "miss_rate": [
+     0.035849,
+     0.005011
+    ],
+    "unresolved": [
+     0.0046,
+     0.001231
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.981,
+     0.00265
+    ],
+    "dollars_mean": [
+     420.1229,
+     18.867089
+    ],
+    "extra_assays": [
+     3.9546,
+     0.314001
+    ],
+    "false_rule_in": [
+     0.008664,
+     0.001365
+    ],
+    "minutes_mean": [
+     113.5844,
+     5.481232
+    ],
+    "minutes_median": [
+     94.0,
+     6.643292
+    ],
+    "minutes_p90": [
+     183.88,
+     10.372965
+    ],
+    "miss_rate": [
+     0.005166,
+     0.001541
+    ],
+    "unresolved": [
+     0.0117,
+     0.002022
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.822403,
+     0.010587
+    ],
+    "rule_out": [
+     0.037563,
+     0.005701
+    ]
+   }
+  },
+  "static_full_panel": {
+   "matched": {
+    "accuracy": [
+     0.9917,
+     0.000883
+    ],
+    "dollars_mean": [
+     1744.0,
+     0.0
+    ],
+    "extra_assays": [
+     26.0,
+     0.0
+    ],
+    "false_rule_in": [
+     0.002163,
+     0.000746
+    ],
+    "minutes_mean": [
+     90.0,
+     0.0
+    ],
+    "minutes_median": [
+     90.0,
+     0.0
+    ],
+    "minutes_p90": [
+     90.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.002456,
+     0.000817
+    ],
+    "unresolved": [
+     0.006,
+     0.000632
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.991,
+     0.001274
+    ],
+    "dollars_mean": [
+     1744.0,
+     0.0
+    ],
+    "extra_assays": [
+     26.0,
+     0.0
+    ],
+    "false_rule_in": [
+     0.001737,
+     0.00093
+    ],
+    "minutes_mean": [
+     90.0,
+     0.0
+    ],
+    "minutes_median": [
+     90.0,
+     0.0
+    ],
+    "minutes_p90": [
+     90.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.003374,
+     0.001015
+    ],
+    "unresolved": [
+     0.0066,
+     0.001157
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9716,
+     0.004395
+    ],
+    "dollars_mean": [
+     1744.0,
+     0.0
+    ],
+    "extra_assays": [
+     26.0,
+     0.0
+    ],
+    "false_rule_in": [
+     0.00017,
+     0.00017
+    ],
+    "minutes_mean": [
+     90.0,
+     0.0
+    ],
+    "minutes_median": [
+     90.0,
+     0.0
+    ],
+    "minutes_p90": [
+     90.0,
+     0.0
+    ],
+    "miss_rate": [
+     0.000981,
+     0.00054
+    ],
+    "unresolved": [
+     0.0279,
+     0.004391
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.750424,
+     0.018077
+    ],
+    "rule_out": [
+     0.146661,
+     0.019943
+    ]
+   }
+  },
+  "static_schur_bundle": {
+   "matched": {
+    "accuracy": [
+     0.9777,
+     0.002825
+    ],
+    "dollars_mean": [
+     1068.0365,
+     70.133028
+    ],
+    "extra_assays": [
+     11.0,
+     0.869227
+    ],
+    "false_rule_in": [
+     0.006169,
+     0.001235
+    ],
+    "minutes_mean": [
+     70.5,
+     3.201562
+    ],
+    "minutes_median": [
+     70.5,
+     3.201562
+    ],
+    "minutes_p90": [
+     70.5,
+     3.201562
+    ],
+    "miss_rate": [
+     0.006679,
+     0.002013
+    ],
+    "unresolved": [
+     0.0159,
+     0.002152
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9744,
+     0.002993
+    ],
+    "dollars_mean": [
+     1068.024,
+     70.11369
+    ],
+    "extra_assays": [
+     11.0,
+     0.869227
+    ],
+    "false_rule_in": [
+     0.00752,
+     0.001624
+    ],
+    "minutes_mean": [
+     70.5,
+     3.201562
+    ],
+    "minutes_median": [
+     70.5,
+     3.201562
+    ],
+    "minutes_p90": [
+     70.5,
+     3.201562
+    ],
+    "miss_rate": [
+     0.008233,
+     0.002383
+    ],
+    "unresolved": [
+     0.0178,
+     0.001988
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9243,
+     0.007884
+    ],
+    "dollars_mean": [
+     1068.0365,
+     70.133028
+    ],
+    "extra_assays": [
+     11.0,
+     0.869227
+    ],
+    "false_rule_in": [
+     0.001984,
+     0.000849
+    ],
+    "minutes_mean": [
+     70.5,
+     3.201562
+    ],
+    "minutes_median": [
+     70.5,
+     3.201562
+    ],
+    "minutes_p90": [
+     70.5,
+     3.201562
+    ],
+    "miss_rate": [
+     0.000982,
+     0.00054
+    ],
+    "unresolved": [
+     0.0741,
+     0.008024
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.721322,
+     0.014849
+    ],
+    "rule_out": [
+     0.183772,
+     0.008263
+    ]
+   }
+  },
+  "unwhitened_choice_only": {
+   "matched": {
+    "accuracy": [
+     0.9661,
+     0.002392
+    ],
+    "dollars_mean": [
+     388.6773,
+     18.315466
+    ],
+    "extra_assays": [
+     4.6627,
+     0.380212
+    ],
+    "false_rule_in": [
+     0.038327,
+     0.004167
+    ],
+    "minutes_mean": [
+     108.2294,
+     5.100539
+    ],
+    "minutes_median": [
+     91.7,
+     4.487142
+    ],
+    "minutes_p90": [
+     187.4,
+     10.968845
+    ],
+    "miss_rate": [
+     0.016752,
+     0.003063
+    ],
+    "unresolved": [
+     0.0043,
+     0.001106
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.9456,
+     0.00539
+    ],
+    "dollars_mean": [
+     382.446,
+     21.847995
+    ],
+    "extra_assays": [
+     4.5026,
+     0.391498
+    ],
+    "false_rule_in": [
+     0.06165,
+     0.008952
+    ],
+    "minutes_mean": [
+     107.1938,
+     6.307789
+    ],
+    "minutes_median": [
+     89.85,
+     5.719387
+    ],
+    "minutes_p90": [
+     188.77,
+     11.062259
+    ],
+    "miss_rate": [
+     0.027904,
+     0.004594
+    ],
+    "unresolved": [
+     0.0068,
+     0.001467
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.9805,
+     0.002432
+    ],
+    "dollars_mean": [
+     509.1723,
+     22.29996
+    ],
+    "extra_assays": [
+     5.7048,
+     0.411039
+    ],
+    "false_rule_in": [
+     0.008984,
+     0.001173
+    ],
+    "minutes_mean": [
+     140.7891,
+     6.141621
+    ],
+    "minutes_median": [
+     113.55,
+     5.597842
+    ],
+    "minutes_p90": [
+     237.27,
+     11.017673
+    ],
+    "miss_rate": [
+     0.004961,
+     0.001315
+    ],
+    "unresolved": [
+     0.0121,
+     0.002233
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.828338,
+     0.015614
+    ],
+    "rule_out": [
+     0.027927,
+     0.004522
+    ]
+   }
+  },
+  "unwhitened_greedy": {
+   "matched": {
+    "accuracy": [
+     0.816,
+     0.020727
+    ],
+    "dollars_mean": [
+     752.8266,
+     50.345652
+    ],
+    "extra_assays": [
+     8.9604,
+     0.751535
+    ],
+    "false_rule_in": [
+     0.016498,
+     0.005803
+    ],
+    "minutes_mean": [
+     238.6108,
+     18.28956
+    ],
+    "minutes_median": [
+     156.15,
+     10.34302
+    ],
+    "minutes_p90": [
+     622.7,
+     58.623857
+    ],
+    "miss_rate": [
+     0.039034,
+     0.006591
+    ],
+    "unresolved": [
+     0.1585,
+     0.021894
+    ]
+   },
+   "matched_shifted_site": {
+    "accuracy": [
+     0.7542,
+     0.020994
+    ],
+    "dollars_mean": [
+     729.4862,
+     51.188454
+    ],
+    "extra_assays": [
+     8.8588,
+     0.786254
+    ],
+    "false_rule_in": [
+     0.056604,
+     0.011196
+    ],
+    "minutes_mean": [
+     237.0402,
+     19.310359
+    ],
+    "minutes_median": [
+     149.25,
+     11.433686
+    ],
+    "minutes_p90": [
+     634.25,
+     53.482357
+    ],
+    "miss_rate": [
+     0.104354,
+     0.008527
+    ],
+    "unresolved": [
+     0.1694,
+     0.024089
+    ]
+   },
+   "same_threshold": {
+    "accuracy": [
+     0.8982,
+     0.010538
+    ],
+    "dollars_mean": [
+     471.5496,
+     18.452132
+    ],
+    "extra_assays": [
+     5.5558,
+     0.375197
+    ],
+    "false_rule_in": [
+     0.040788,
+     0.006604
+    ],
+    "minutes_mean": [
+     139.4137,
+     6.757311
+    ],
+    "minutes_median": [
+     96.2,
+     3.816776
+    ],
+    "minutes_p90": [
+     268.24,
+     14.630829
+    ],
+    "miss_rate": [
+     0.07453,
+     0.00937
+    ],
+    "unresolved": [
+     0.0473,
+     0.006491
+    ]
+   },
+   "thresholds": {
+    "rule_in": [
+     0.980025,
+     0.016276
+    ],
+    "rule_out": [
+     0.001265,
+     0.000584
+    ]
+   }
+  }
+ },
+ "replicates": 10,
+ "savings_matched": {
+  "cheap_first_one_by_one": {
+   "dollars_mean": {
+    "diff": 229.2554,
+    "hi": 267.219834,
+    "lo": 191.290966,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 325.8015,
+    "hi": 347.445243,
+    "lo": 304.157757,
+    "wins": 1.0
+   },
+   "minutes_median": {
+    "diff": 369.9,
+    "hi": 388.405486,
+    "lo": 351.394514,
+    "wins": 1.0
+   }
+  },
+  "cheap_first_tiers": {
+   "dollars_mean": {
+    "diff": 799.3916,
+    "hi": 873.63897,
+    "lo": 725.14423,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 83.2716,
+    "hi": 92.101848,
+    "lo": 74.441352,
+    "wins": 1.0
+   },
+   "minutes_median": {
+    "diff": 136.4,
+    "hi": 155.07025,
+    "lo": 117.72975,
+    "wins": 1.0
+   }
+  },
+  "clinischur_dollars_only": {
+   "dollars_mean": {
+    "diff": -15.6834,
+    "hi": 0.245699,
+    "lo": -31.612499,
+    "wins": 0.3
+   },
+   "minutes_mean": {
+    "diff": 59.9015,
+    "hi": 77.767511,
+    "lo": 42.035489,
+    "wins": 1.0
+   },
+   "minutes_median": {
+    "diff": 49.4,
+    "hi": 72.020717,
+    "lo": 26.779283,
+    "wins": 0.9
+   }
+  },
+  "clinischur_minutes_only": {
+   "dollars_mean": {
+    "diff": 42.4223,
+    "hi": 59.925944,
+    "lo": 24.918656,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": -10.5567,
+    "hi": -5.442555,
+    "lo": -15.670845,
+    "wins": 0.0
+   },
+   "minutes_median": {
+    "diff": -14.1,
+    "hi": -5.327555,
+    "lo": -22.872445,
+    "wins": 0.0
+   }
+  },
+  "fixed_schur_order": {
+   "dollars_mean": {
+    "diff": 75.5332,
+    "hi": 112.885867,
+    "lo": 38.180533,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 15.6469,
+    "hi": 25.387587,
+    "lo": 5.906213,
+    "wins": 0.9
+   },
+   "minutes_median": {
+    "diff": 19.1,
+    "hi": 34.567451,
+    "lo": 3.632549,
+    "wins": 0.5
+   }
+  },
+  "known_parameters_bound": {
+   "dollars_mean": {
+    "diff": -4.5644,
+    "hi": 9.675902,
+    "lo": -18.804702,
+    "wins": 0.5
+   },
+   "minutes_mean": {
+    "diff": -3.2124,
+    "hi": -0.045732,
+    "lo": -6.379068,
+    "wins": 0.2
+   },
+   "minutes_median": {
+    "diff": -4.4,
+    "hi": 1.582193,
+    "lo": -10.382193,
+    "wins": 0.2
+   }
+  },
+  "static_full_panel": {
+   "dollars_mean": {
+    "diff": 1427.0457,
+    "hi": 1455.20216,
+    "lo": 1398.88924,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 2.7656,
+    "hi": 11.014335,
+    "lo": -5.483135,
+    "wins": 0.4
+   },
+   "minutes_median": {
+    "diff": 13.9,
+    "hi": 22.950259,
+    "lo": 4.849741,
+    "wins": 0.9
+   }
+  },
+  "static_schur_bundle": {
+   "dollars_mean": {
+    "diff": 751.0822,
+    "hi": 886.285467,
+    "lo": 615.878933,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": -16.7344,
+    "hi": -6.373482,
+    "lo": -27.095318,
+    "wins": 0.2
+   },
+   "minutes_median": {
+    "diff": -5.6,
+    "hi": 5.682823,
+    "lo": -16.882823,
+    "wins": 0.4
+   }
+  },
+  "unwhitened_choice_only": {
+   "dollars_mean": {
+    "diff": 71.723,
+    "hi": 98.394148,
+    "lo": 45.051852,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 20.995,
+    "hi": 25.073765,
+    "lo": 16.916235,
+    "wins": 1.0
+   },
+   "minutes_median": {
+    "diff": 15.6,
+    "hi": 22.637828,
+    "lo": 8.562172,
+    "wins": 1.0
+   }
+  },
+  "unwhitened_greedy": {
+   "dollars_mean": {
+    "diff": 435.8723,
+    "hi": 528.506645,
+    "lo": 343.237955,
+    "wins": 1.0
+   },
+   "minutes_mean": {
+    "diff": 151.3764,
+    "hi": 182.829626,
+    "lo": 119.923174,
+    "wins": 1.0
+   },
+   "minutes_median": {
+    "diff": 80.05,
+    "hi": 99.363958,
+    "lo": 60.736042,
+    "wins": 1.0
+   }
+  }
+ }
+}
