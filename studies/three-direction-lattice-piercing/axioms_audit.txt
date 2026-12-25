@@ -1,0 +1,6 @@
+'mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
