@@ -1,0 +1,66 @@
+{
+ "runs": [
+  {
+   "checks": 2871,
+   "checks_by_section": {
+    "compact_wy": 129,
+    "crest": 211,
+    "grid": 1187,
+    "ket_bra": 301,
+    "negative_controls": 8,
+    "oscillator": 312,
+    "reflector": 402,
+    "selectivity": 321
+   },
+   "crossover_regimes": {
+    "associative": 50,
+    "pairwise": 46,
+    "tie": 4
+   },
+   "largest_bloch_error_times_1e12_floor": 46365556,
+   "seed": 1
+  },
+  {
+   "checks": 2871,
+   "checks_by_section": {
+    "compact_wy": 129,
+    "crest": 211,
+    "grid": 1187,
+    "ket_bra": 301,
+    "negative_controls": 8,
+    "oscillator": 312,
+    "reflector": 402,
+    "selectivity": 321
+   },
+   "crossover_regimes": {
+    "associative": 50,
+    "pairwise": 46,
+    "tie": 4
+   },
+   "largest_bloch_error_times_1e12_floor": 46357154,
+   "seed": 2
+  },
+  {
+   "checks": 2871,
+   "checks_by_section": {
+    "compact_wy": 129,
+    "crest": 211,
+    "grid": 1187,
+    "ket_bra": 301,
+    "negative_controls": 8,
+    "oscillator": 312,
+    "reflector": 402,
+    "selectivity": 321
+   },
+   "crossover_regimes": {
+    "associative": 50,
+    "pairwise": 46,
+    "tie": 4
+   },
+   "largest_bloch_error_times_1e12_floor": 46364529,
+   "seed": 3
+  }
+ ],
+ "schema": "householder-wy-resonant-escapement/1",
+ "status": "PASS"
+}
