@@ -50,9 +50,18 @@ See [a paper](https://arxiv.org/abs/1) and [the table](#a-table-with-f).
 HERO = '{figure: blow-up, alt: "A <ring>.", caption: "At $m^2$, see [this](https://c.example)."}'
 
 
+def figure(number=1, name="blow-up", settings="", alt="A <ring>.", caption="At $m^2$, see [this](https://c.example).", end=":::"):
+    head = f":::figure {number} {name} {settings}".rstrip()
+    return f"{head}\nalt: >-\n  {alt}\n\ncaption: >-\n  {caption}\n{end}\n"
+
+
+def told(*numbers) -> str:
+    return "See " + " and ".join(f"[Figure {n}](#figure-{n})" for n in numbers) + ".\n\n"
+
+
 def post_text(body=FIXTURE, **change) -> str:
     meta = {"title": '"Graphs: N^2/49 <x>"', "slug": "one", "date": "2026-12-22", "category": "systems-and-methodology",
-            "tags": "[a, b]", "summary": '"At most N^2/81."', "status": "draft", "hero": HERO}
+            "tags": "[a, b]", "summary": '"At most N^2/81."', "status": "draft"}
     meta.update(change)
     head = "".join(f"{k}: {v}\n" for k, v in meta.items() if v is not None)
     return f"---\n{head}---\n\n{body}"
@@ -114,7 +123,6 @@ class Frontmatter(Case):
             (post_text(summary='""'), "summary must be"),
             (post_text().replace("status: draft", "status: draft\nstatus: published"), "repeated key status"),
             ("no frontmatter", "no frontmatter"),
-            (post_text(hero=None), "missing key hero"),
             (post_text(hero="blow-up"), "hero must hold exactly"),
             (post_text(hero="{figure: blow-up, alt: x}"), "hero must hold exactly"),
             (post_text(hero="{figure: blow-up, alt: x, caption: ''}"), "hero caption must be"),
@@ -125,6 +133,14 @@ class Frontmatter(Case):
         for text, want in cases:
             with self.subTest(want=want):
                 self.assertIn(want, self.problems(text))
+
+    def test_a_hero_is_allowed_and_not_drawn(self):
+        self.write(text=post_text(hero=HERO))
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(B.main(["--src", str(self.src), "--out", str(self.out)]), 0)
+        self.assertIn("01-one.md: hero is not drawn any more", said.getvalue())
+        self.assertNotIn("<figure", self.page())
+        self.assertNotIn("heroes", self.page())
 
     def test_duplicate_slug(self):
         self.write("01-one.md")
@@ -226,6 +242,162 @@ class Markdown(Case):
         self.assertEqual(page.count('id="main"'), 1)
 
 
+class Figures(Case):
+    def test_figures_stand_in_the_text_where_they_are_written(self):
+        body = "First words. " + told(1, 2, 3) + figure(1, settings="n=9 m=3") + "\n## Next\n\nMiddle words.\n\n" + figure(2, "tesseract") + "\nLast words.\n\n" + figure(3, settings="n=5")
+        self.write(text=post_text(body))
+        self.build()
+        page = self.page()
+        article = page.split('<article class="prose">')[1].split("</article>")[0]
+        self.assertEqual(re.findall(r'<figure class="blog-inline-figure" id="figure-(\d)" data-visual="([\w-]+)"', article),
+                         [("1", "blow-up"), ("2", "tesseract"), ("3", "blow-up")])
+        self.assertEqual([json.loads(html.unescape(p)) for p in re.findall(r'data-params="([^"]*)"', article)],
+                         [{"n": "9", "m": "3"}, {}, {"n": "5"}])
+        places = [article.index(x) for x in ("First words", 'id="figure-1"', "Middle words", 'id="figure-2"', "Last words", 'id="figure-3"')]
+        self.assertEqual(places, sorted(places))
+        self.assertEqual(article.count('<canvas role="img" aria-label="A &lt;ring&gt;."></canvas>'), 3)
+        self.assertEqual((article.count('class="fig-read"'), article.count('class="fig-bar"')), (3, 3))
+        caption = article.split("<figcaption>")[1].split("</figcaption>")[0]
+        self.assertTrue(caption.startswith('<a class="fig-num" href="#figure-1">Figure 1.</a> At <span class="tex" data-tex="m^2">'), caption)
+        self.assertIn('<a href="https://c.example" rel="noopener">this</a>', caption)
+        self.assertIn('<a href="#figure-2">Figure 2</a>', article)
+        self.assertNotIn(":::", page)
+        self.assertEqual(re.findall(r"js/(heroes[\w/.-]*)", page), ["heroes.js", "heroes/blow-up.js", "heroes/tesseract.js"])
+
+    def test_nothing_is_drawn_above_the_title(self):
+        self.write(text=post_text(told(1) + figure()))
+        self.build()
+        page = self.page()
+        self.assertNotIn('class="opener', page)
+        self.assertLess(page.index("<h1>"), page.index("<figure"))
+        self.assertIn('<main id="main">\n<header class="post-head">', page)
+
+    def test_a_post_without_figures_loads_none_of_it(self):
+        self.write()
+        self.build()
+        self.assertNotIn("heroes", self.page())
+        self.assertNotIn("<figure", self.page())
+
+    def test_rejections(self):
+        cases = [
+            (figure(name="no-such"), "no figure 'no-such'"),
+            (figure(name="../blog"), "no figure '../blog'"),
+            (figure(2), "this is figure 1 of the post, not 2"),
+            (figure() + "\n" + figure(1), "this is figure 2 of the post, not 1"),
+            (figure("one"), "must read :::figure NUMBER NAME"),
+            (":::note\nx\n:::\n", "must read :::figure NUMBER NAME"),
+            (figure(end=""), "no closing ::: line"),
+            (figure(settings="n"), "bad or repeated setting 'n'"),
+            (figure(settings="n=9 n=7"), "bad or repeated setting 'n=7'"),
+            (figure(alt=""), "alt must be non-empty"),
+            (figure(caption=""), "caption must be non-empty"),
+            (figure(alt="The $m^2$ edges."), "alt is read aloud"),
+            (figure(caption="Costs $5."), "figure 1, caption: stray '$'"),
+            (figure(caption="[x](http://a.example)"), "figure 1, caption: link must be https"),
+            (figure(caption="[x](#nowhere)"), "no heading or figure for the in-page link #nowhere"),
+            (":::figure 1 blow-up\nalt: x\n:::\n", "must hold exactly alt, caption"),
+            (":::figure 1 blow-up\nalt: x\nalt: y\ncaption: z\n:::\n", "repeated key alt"),
+            (":::figure 1 blow-up\nalt: x\ncaption: z\nsize: big\n:::\n", "must hold exactly alt, caption"),
+            ("- a\n\n" + "".join("  " + ln + "\n" for ln in figure().splitlines()), "cannot stand inside a list"),
+        ]
+        for body, want in cases:
+            with self.subTest(want=want, body=body[:60]):
+                self.assertIn(want, self.problems(post_text(told(1) + body)))
+
+    def test_the_text_and_the_figures_agree(self):
+        self.assertIn("figure 1 is never referred to", self.problems(post_text(figure())))
+        self.assertIn("figure 2 is never referred to", self.problems(post_text(told(1) + figure() + "\n" + figure(2))))
+        self.assertIn("in-page link #figure-3", self.problems(post_text(told(1, 3) + figure())))
+        self.assertIn("the link 'Figure 2' goes to figure 1", self.problems(post_text(told(1) + "[Figure 2](#figure-1)\n\n" + figure())))
+
+    def test_a_script_that_draws_something_else_is_refused(self):
+        heroes, B.HEROES = B.HEROES, self.src
+        self.addCleanup(setattr, B, "HEROES", heroes)
+        (self.src / "mine.js").write_text('M0H.figure("other", {});', encoding="utf-8")
+        self.assertIn("does not call M0H.figure('mine', ...)", self.problems(post_text(told(1) + figure(name="mine"))))
+
+    def test_a_block_in_code_is_code(self):
+        self.write(text=post_text("```\n" + figure() + "```\n"))
+        self.build()
+        self.assertIn(":::figure 1 blow-up", self.page())
+        self.assertNotIn("<figure", self.page())
+
+    def test_a_heading_cannot_take_the_address_of_a_figure(self):
+        self.write(text=post_text("## Figure 1\n\n" + told(1) + figure()))
+        self.build()
+        self.assertEqual(self.page().count('id="figure-1"'), 1)
+        self.assertIn('<h2 id="figure-1-2">', self.page())
+
+    def test_figures_do_not_count_as_reading(self):
+        text = "word " * 220
+        self.assertEqual(B.reading_minutes(text + "\n\n" + figure()), 1)
+
+    def test_a_caption_can_link_to_another_post(self):
+        self.write("01-one.md", post_text(told(1) + figure(caption="As in [two](02-two.md).")))
+        self.write("02-two.md", post_text(slug="two"))
+        self.build()
+        self.assertIn('As in <a href="../two/">two</a>.', self.page("one"))
+
+
+@unittest.skipUnless(B.SRC.is_dir(), "no posts")
+class Posts(Case):
+    """The posts of this repository, as they are."""
+
+    FIGURES = {
+        "01": ["blow-up", "walk-triple", "colour-reach", "split-class"],
+        "02": ["fibre-weigh", "tesseract", "witness-limit", "join-energy", "deletion-cost"],
+        "03": ["port-weights", "orbit-sweep", "trap-block", "traps", "restart-cost"],
+        "04": ["sessions", "silent-fallback", "audit", "wrong-weights"],
+        "05": ["golden-clock", "braille-raster", "waiting-carry", "modular-doors", "null-sieve"],
+    }
+
+    def test_every_post_builds_with_its_figures_in_the_text(self):
+        posts = {p["file"][:2]: p for p in B.build(B.SRC, self.out)}
+        self.assertLessEqual(set(self.FIGURES), set(posts))
+        for number, post in posts.items():
+            with self.subTest(post=post["file"]):
+                page = self.page(post["slug"])
+                head, body = page.split('<article class="prose">')
+                self.assertNotIn("<figure", head)
+                self.assertNotIn('class="opener', page)
+                self.assertNotIn(":::", page)
+                self.assertNotIn("/home/", page)
+                shown = re.findall(r'data-visual="([\w-]+)"', body)
+                self.assertEqual(shown, post["visuals"])
+                if number in self.FIGURES:
+                    self.assertEqual(shown, self.FIGURES[number])
+                self.assertEqual(len(set(re.findall(r' id="([^"]+)"', page))), len(re.findall(r' id="([^"]+)"', page)))
+                for name in shown:
+                    self.assertEqual(page.count(f'<script src="../../js/heroes/{name}.js"></script>'), 1)
+
+    def test_the_posts_build_without_a_warning(self):
+        with contextlib.redirect_stdout(io.StringIO()) as said, contextlib.redirect_stderr(io.StringIO()) as complained:
+            self.assertEqual(B.main(["--src", str(B.SRC), "--out", str(self.out)]), 0)
+        self.assertEqual(complained.getvalue(), "")
+        self.assertEqual(len(said.getvalue().splitlines()), 1, said.getvalue())
+        self.assertRegex(said.getvalue(), r"^wrote \d+ posts with \d+ figures to ")
+
+    def test_post_5_starts_its_figures_where_the_text_does(self):
+        post = next(p for p in B.build(B.SRC, self.out) if p["file"].startswith("05-"))
+        body = self.page(post["slug"]).split('<article class="prose">')[1]
+        params = [json.loads(html.unescape(p)) for p in re.findall(r'data-params="([^"]*)"', body)]
+        self.assertEqual(params, [{"time": "19:30"}, {"show": "opening"}, {}, {"word": "dial", "k": "3"}, {"claim": "posts"}])
+        headings = ["the-golden-clock", "a-thousand-letters", "a-wait-and-a-backlog-are-the-same-number", "how-long-may-a-silence-last", "which-links-are-real"]
+        for n, heading in enumerate(headings, 1):   # each stands in the section that needs it, after the text that sends the reader there
+            section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
+            self.assertIn(f'id="figure-{n}"', section)
+            self.assertLess(section.index(f'<a href="#figure-{n}">Figure {n}</a>'), section.index(f'id="figure-{n}"'))
+
+    def test_the_index_lists_every_post(self):
+        posts = B.build(B.SRC, self.out)
+        index = (self.out / "index.html").read_text(encoding="utf-8")
+        for post in posts:
+            self.assertIn(f'<h2><a href="{post["slug"]}/">{post["title_html"]}</a></h2>', index)
+        self.assertEqual(index.count('<article class="wr'), len(posts) + 1)   # and the writeup made by hand
+        self.assertNotIn("<figure", index)
+        self.assertNotIn("$posts", index)
+
+
 class Site(Case):
     def test_draft_tag_and_display_text(self):
         self.write("01-one.md")
@@ -236,16 +408,6 @@ class Site(Case):
         self.assertIn("<h1>Graphs: N<sup>2</sup>/49 &lt;x&gt;</h1>", self.page("one"))
         self.assertIn("<title>Graphs: N^2/49 &lt;x&gt; · math0</title>", self.page("one"))
         self.assertIn("Systems and methodology", self.page("one"))
-
-    def test_a_post_opens_on_its_figure(self):
-        self.write()
-        self.build()
-        page = self.page()
-        self.assertIn('data-figure="blow-up"', page)
-        self.assertIn('aria-label="A &lt;ring&gt;."', page)
-        self.assertIn('<script src="../../js/heroes/blow-up.js"></script>', page)
-        self.assertIn('data-tex="m^2"', page.split("<figcaption>")[1].split("</figcaption>")[0])
-        self.assertLess(page.index("<figure"), page.index("<h1>"))
 
     def test_index_note_is_never_published(self):
         self.write()

@@ -17,18 +17,6 @@ summary: >-
   blame and keeping solved blocks. Pheromone trails that rewarded unverified
   progress made one family of traps harder to escape.
 status: draft
-hero:
-  figure: traps
-  alt: >-
-    Two landscapes of sixteen ridges, each with a wide trap on the left and a narrow correct
-    basin on the right. In the left landscape ridges turn gold and stay gold after each restart.
-    In the right one every restart wipes them out.
-  caption: >-
-    Sixteen hidden blocks of eight bits, the problem $G(16,8)$ below. Each ridge is one block,
-    and its height is that block's share of the defect: a wide trap on the left, the narrow
-    correct basin on the right. Both searches flip one bit at a time from the same start and
-    restart when stuck. They differ only in what a restart throws away. This is a simplified
-    model, not Verge itself.
 ---
 
 [Verge](https://github.com/Foundation-0/verge/tree/21971f5032815b8e3c62d5e86549f393f66d34e9) searches for mathematical certificates and checks them with exact fractions. A certificate is a finite object, such as a [sum of squares](https://en.wikipedia.org/wiki/Sum-of-squares_optimization), that a short program can verify. The search decides where to look and the checker decides what counts.
@@ -66,6 +54,20 @@ On S2 the same routing did harm. Removing it improved the median from 125.5 to 8
 
 In the five-dimensional S2 problems $k_p = 16$ and $w = 11$. Since $1/16 < 1/11$, the search preferred a candidate already proved wrong to one it had never tried. This happens whenever $k_p > w$, which is now [a Lean theorem](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/lean/VergeCore/MetaSearch.lean#L342) in the repository.
 
+[Figure 1](#figure-1) opens on those two numbers. Lower the port size to 11 and the two weights are equal, and at 10 every untested candidate is ahead of the refuted one. Raising $w$ has the same effect, since a refuted candidate is then weakened more.
+
+:::figure 1 port-weights k=16 w=11
+alt: >-
+  Dots flow from a search node through one port to sixteen untested candidates, and through
+  another port to a single refuted candidate. Two bars show that the refuted candidate gets
+  1/11 and each untested one 1/16.
+
+caption: >-
+  The weight that reaches each candidate, drawn as a current. The upper port splits its current
+  equally among $k_p$ untested candidates. The lower one holds a single refuted candidate,
+  weakened by the factor $w$. The bars compare one candidate of each kind.
+:::
+
 Verge therefore [keeps the routing off](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py#L110) unless the candidates are not already grouped by symmetry, each port holds one orbit, no port is larger than $w$, and the user has declared that crowded ports tend to fail. The final benchmark never switches it on, so only unit checks have exercised this guarded form.
 
 What fixed S2 was algebra. Each candidate direction $v$ gives a lower bound on the threshold (a [Rayleigh quotient](https://en.wikipedia.org/wiki/Rayleigh_quotient)), so [the candidate with the largest bound](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py#L92) is the one to test. That solves 80 of 80 layers with one evaluation each, or 4 per seed. With this step disabled, grouping candidates with equal bounds takes a median of 72.5 per seed. The ant colony takes 129.5.
@@ -77,6 +79,20 @@ If symmetry guarantees that all members of an orbit share the same verdict, one 
 We first read this as evidence that hard exclusion is fragile. The cause was a bug: with [every orbit excluded](https://en.wikipedia.org/wiki/Tabu_search), the loop cleared its memory and restarted in the same order, so it retried the same few representatives until the budget ran out.
 
 The repair tries one candidate per orbit, then [sweeps every candidate not yet visited](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py#L157), without repeats. If the labels are right, the first stage finishes the job. If they are wrong, the cost is still at most one evaluation per candidate. [A Lean theorem](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/lean/VergeCore/MetaSearch.lean#L260) states this for an arbitrary labelling.
+
+[Figure 2](#figure-2) runs both rules on 64 candidates in eight supposed orbits. With wrong labels the loop spends 64 evaluations on the same eight candidates, while the sweep goes on to new ones until it finds the answer. With right labels both are done within eight evaluations.
+
+:::figure 2 orbit-sweep labels=wrong
+alt: >-
+  Two grids of 64 candidates in eight rows. In the left grid the same eight squares are tried
+  again and again. In the right grid every square is tried at most once, until the one in gold
+  is reached.
+
+caption: >-
+  A model of the two rules, not a run of the benchmark. Each row is one supposed orbit. A gold
+  outline marks a candidate that passes the check, and a mark such as ×3 says how often a
+  candidate has been tried. The button New order draws another order and another answer.
+:::
 
 On S4a with new seeds the repaired version solved 80 of 80 with median 458.5. The ant colony solved 48 of 80 with median 647.5. The raw $p$-value is $41/262144$, or $287/131072 \approx 0.0022$ corrected.
 
@@ -103,6 +119,21 @@ For this post we isolated it by changing one rule in the hybrid: a component ear
 
 On the trap blocks the harm survives correction over all eight rows. On A, B and C every row points the same way and none is significant. Crediting unverified progress is dangerous where traps are built in, and showed no benefit on A to C.
 
+[Figure 3](#figure-3) takes one trap block and sends one scout at a time. Under the first rule a scout that stalls in the trap leaves trail on eight wrong bits, so the next scout gets each bit right with a chance below one half and is likelier to fall in again. Under the second rule nothing is laid down before the block is solved, and every scout starts from even odds.
+
+:::figure 3 trap-block credit=any
+alt: >-
+  A curve of the defect against the number of matching bits, low at the trap on the left and
+  zero at the answer on the right, with a dot for the scout. Eight squares show its bits, and
+  red bars under them show trail building up on the wrong values.
+
+caption: >-
+  One block of eight hidden bits. The curve is the defect the checker reports, which is zero
+  only when all eight bits match. The bars under the bits are the trail on the right value,
+  upwards, and on the wrong value, downwards. Tap a bit to flip it. This is a model of the
+  credit rule, much simpler than the hybrid.
+:::
+
 ### Keeping what is already proved
 
 Verge has [no positive trail](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py#L197) at all. It keeps a block only when the checker says it is exactly solved, and a restart resamples everything else. If the blocks are [proved independent](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/lean/VergeCore/MetaSearch.lean#L356), every site shares a solved one. Switching parts of this off in the [public benchmark](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/benchmarks/confirm.py) gives:
@@ -115,11 +146,41 @@ Verge has [no positive trail](https://github.com/Foundation-0/verge/blob/21971f5
 
 On $G(16,8)$ the hybrid solved 11 of 20 and plain Bees none.
 
+[Figure 4](#figure-4) shows what a restart throws away. Both searches begin from the same bits. On the left the gold ridges survive each restart, and all 16 blocks are solved in the end. On the right they are wiped out with the rest. Set $K$ to 2 and the second search finishes too, after 2,606 evaluations against 26.
+
+:::figure 4 traps K=16
+alt: >-
+  Two landscapes of sixteen ridges, each with a wide trap on the left and a narrow correct
+  basin on the right. In the left landscape ridges turn gold and stay gold after each restart.
+  In the right one every restart wipes them out.
+
+caption: >-
+  Sixteen hidden blocks of eight bits, the problem $G(16,8)$. Each ridge is one block,
+  and its height is that block's share of the defect: a wide trap on the left, the narrow
+  correct basin on the right. Both searches flip one bit at a time from the same start and
+  restart when stuck. They differ only in what a restart throws away. This is a simplified
+  model, not Verge itself.
+:::
+
 Suite B needed one more piece of algebra. Before searching, Verge [tests every possible short column relation](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/benchmarks/products.py#L283) and proves which groups of slots can interact. Without that decomposition the search solves 11 of 20. With it, 20 of 20, against 8 for plain Bees and 4 for the hybrid. Changing the credit rule alone never got the hybrid past 7.
 
 ### What the theory covers
 
 An exact argument on $G(K,8)$ explains the gap for simplified searches that change one bit at a time. If a stalled site is discarded whole, some scout must land near the correct basin in every block at once, so the cost grows exponentially in $K$. For $K = 32$ it is at least $5.9\times10^{13}$ evaluations. If solved blocks are kept, the blocks are paid for one after another, and the exact mean is 4,020.
+
+[Figure 5](#figure-5) draws both costs for every $K$ up to 32. The red line is a lower bound, and it overtakes the gold mean at $K=8$. To the left of that it does not say that discarding is cheaper, only that this argument proves nothing there.
+
+:::figure 5 restart-cost K=32
+alt: >-
+  Two lines on a scale of powers of ten, against the number of blocks from 1 to 32. The red
+  line climbs steadily to 5.9 times ten to the thirteenth. The gold line stays near a few
+  thousand.
+
+caption: >-
+  Evaluations needed on $G(K,8)$. Each line of the scale is a hundred times the one below. Red
+  is the lower bound when a stalled site is discarded whole, and gold is the exact mean when
+  solved blocks are kept. Tap the lines or move the slider to read both at one $K$.
+:::
 
 The proof uses only abandonment and the memory of solved blocks, with no trails. It does not cover the [shipped engine](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py), which uses several sites and larger moves.
 
