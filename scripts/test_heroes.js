@@ -762,4 +762,80 @@ const S53 = (k) => F.of(5n ** BigInt(k), 3n ** BigInt(k)), plus = (a, p, q, d) =
   }
   same(seen.join(), "11,11,8,7,10,10,7,6", "what gluing gives"); ok(/^Gluing layer 2 gives 8\. Every real route costs at least 8, and the cheapest costs 11/.test(x.read()), x.read()); x.f.change("how", "out"); x.page.run(1); ok(/layer 2 taken out the cheapest route still costs 11/.test(x.read()), x.read());
 }
+
+// llg-sphere-cap: every rounded orbit again in whole numbers, then the poles, the axis and the cap
+{
+  const x = one("llg-sphere-cap"), { turn, orbit, away, lost, cap, DELTA, STARTS, POLES } = x.data, ONE = 32768n, big = (l) => l.map(BigInt), P = [[[2, 2, 1], 3], [[-2, 3, 6], 7], [[4, -4, 7], 9]].map(([p, d]) => [big(p), BigInt(d)]);
+  const crossB = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], floor = (a, b) => a / b - (a % b < 0n ? 1n : 0n), clip = (v) => (v > ONE - 1n ? ONE - 1n : v < -ONE ? -ONE : v);
+  /** One step for s = S/D and n = p/e, as whole numbers over 2^15: cut off or to the nearest. */
+  const exact = (S, D, [p, e], keep) => { const O = crossB(S, p).map((c, i) => c + p[i] * D), E = 4n * D * e, den = E * E + O.reduce((q, o) => q + o * o, 0n), u = crossB(O, S), v = crossB(O, u); return S.map((c, i) => { const num = (c * den + 2n * (E * u[i] + v[i])) * ONE, all = D * den; return keep === "cut" ? num / all : clip(floor(2n * num + all, 2n * all)); }); };
+  const seen = {};
+  for (const field of ["steady", "switch"]) for (const keep of ["cut", "near"]) {
+    let S = big([48, -8, 21]), D = 53n, off = 0; const path = orbit("side", field, keep); for (let k = 1; k <= 4096; k++) { S = exact(S, D, P[field === "steady" ? 0 : k % 3], keep); D = ONE; off += path[k].some((v, i) => BigInt(v * 32768) !== S[i]); seen[[field, keep, k]] = Number(ONE * ONE - S.reduce((q, v) => q + v * v, 0n)) / 2 ** 30; }
+    same(off, 0, `${field}, ${keep}: the figure has every one of the 4096 states`); ok(Math.abs(lost(path[4096]) - seen[[field, keep, 4096]]) < 1e-12, "and the length");
+  }
+  same([64, 512, 4096].map((k) => seen[["switch", "cut", k]].toExponential(2)).join(), "2.71e-3,2.27e-2,1.73e-1", "cut off, the field changing"); ok(range(1, 4097).every((k) => Math.abs(seen[["switch", "near", k]]) < 1.1e-4), "to nearest, no drift to be seen"); same([64, 4096].map((k) => seen[["steady", "cut", k]].toExponential(2)).join(), "1.04e-3,1.04e-3", "in a steady field cutting off stalls");
+  const n = POLES[0], z = total(STARTS.side.map((v, i) => v * n[i])), q = cap(z), r = away(STARTS.side), tube = DELTA / (1 - q); ok(q < 0.6745 && q > 0.6744 && Math.abs(tube - 3.2476e-4) < 1e-8, `the bound: q = ${q}, ${tube}`);
+  const rho = (y) => 1 - (0.5 * (1 + y) * (1 - y / 4)) / (1 + 1 / 16 + (1 - y * y) / 16); let s = STARTS.side; for (let k = 0; k < 12; k++) { const y = total(s.map((v, i) => v * n[i])), to = turn(s, n); ok(Math.abs(away(to) ** 2 - rho(y) * away(s) ** 2) < 1e-14 && rho(y) <= q * q + 1e-15 && Math.abs(lost(to)) < 1e-14, "the exact factor, the cap and the length"); s = to; }
+  ok(rho(-1) === 1 && Math.abs(rho(1) - 5 / 17) < 1e-15, "no pull at the far pole, 5/17 at the near one"); ok(orbit("side", "steady", "renew").every((v, k) => away(v) <= q ** k * r + tube && Math.abs(lost(v)) < 1e-15), "inside the tube at every step"); ok(away(orbit("side", "steady", "renew")[4096]) < 2.3e-5, "and well inside it");
+  const far = (keep) => orbit("far", "steady", keep); ok(far("none").every((v) => away(v) === 2), "without rounding the far pole holds"); ok(away(far("cut")[20]) > 1.99 && away(far("cut")[40]) < 0.01 && Math.abs(away(far("cut")[4096]) - 1.34e-3) < 1e-5, "cutting off drives it away"); for (const keep of ["near", "renew"]) ok(far(keep).every((v) => away(v) > 1.9999), `${keep}: these errors hold it there`);
+  const e = 1e-6, perp = [1 / Math.SQRT2, -1 / Math.SQRT2, 0], b = STARTS.far.map((v, i) => v * Math.sqrt(1 - e * e) + e * perp[i]), gone = turn(b, n).map((v, i) => v + n[i]); ok(Math.abs(Math.hypot(...gone) / e - Math.sqrt(37 / 17)) < 1e-5, "near the far pole gaps grow by the root of 37/17");
+  for (const keep of ["none", "cut", "near"]) ok(Math.abs(lost(orbit("short", "steady", keep)[4096]) - 7 / 16) < 1e-3, `${keep}: a wrong length stays wrong`); ok(Math.abs(lost(orbit("short", "steady", "renew")[1])) < 1e-15, "resetting the length mends it at once");
+  x.f.seek(0); ok(/^Step 4096, cut off: 17\.3% of the squared length is gone/.test(x.read()), x.read()); x.f.change("field", "steady"); x.f.change("keep", "renew"); x.f.seek(0); ok(/^Step 4096, length reset: 2\.\d+·10⁻⁵ from n, and the floor of the bound is 3\.25·10⁻⁴/.test(x.read()), x.read()); x.f.change("start", "far"); x.f.change("keep", "none"); x.f.seek(0); ok(/fixed point too/.test(x.read()), x.read());
+}
+
+// banach-escape-gate: errors of every kind stay between the two curves, and the gate is where the text says
+{
+  const x = one("banach-escape-gate"), { gate, most, least, run, STEPS } = x.data, rand = x.page.H.rng(5);
+  for (let i = 50; i <= 150; i += 5) for (const D of [1, 6, 10]) for (const G of [0, 4, 18]) {
+    const q = i / 100, d = D / 100, g0 = G / 20, e = gate(q, d), sum = total(range(0, STEPS).map((k) => q ** k)); ok(Math.abs(most(q, d, g0, STEPS) - (q ** STEPS * g0 + d * sum)) < 1e-6 * (1 + q ** STEPS), "the upper curve in closed form");
+    for (let rep = 0; rep < 20; rep++) { let u = 0, v = g0; for (let k = 1; k <= STEPS; k++) { u = q * u + d * (rep ? 2 * rand() - 1 : -1); v = q * v; const gap = Math.abs(v - u); assert.ok(gap <= most(q, d, g0, k) * (1 + 1e-12) + 1e-9 && gap >= least(q, d, g0, k) - 1e-9 * (1 + gap)); } } checks++;
+    if (q < 1) ok(most(q, d, e, STEPS) <= e + 1e-12 && most(q, d, 0, 4000) > e - 1e-9 && most(q, d, 0, 4000) <= e + 1e-12, "a trap, and the constant is reached in the limit"); if (q > 1 && g0 > e + 1e-9) ok(Math.abs(least(q, d, g0, STEPS) - (q ** STEPS * (g0 - e) + e)) < 1e-6 * q ** STEPS && least(q, d, g0, STEPS) > g0, "past the gate there is no way back"); if (q > 1 && g0 < e - 1e-9) same(least(q, d, g0, 400), 0, "before it the errors can still close the gap");
+  }
+  same(run(1, 0.06, 0, "apart", rand).at(-1).toFixed(9), "2.400000000", "at q = 1 equal errors add up"); ok(/^q = 0\.80: every gap is drawn towards 0\.300/.test(x.read()), x.read()); x.f.change("q", 120); x.page.run(2); ok(/past the gate at 0\.300\. After 40 steps it is at least over|past the gate at 0\.300\. After 40 steps it is at least \d/.test(x.read()), x.read()); x.f.change("g", 5); x.page.run(1); ok(/isn't past the gate/.test(x.read()), x.read());
+}
+
+// causal-expsum-kernel: the errors with 256 binary places, and the running terms against the full sum
+{
+  const x = one("causal-expsum-kernel"), { RAW, FITS, worst, target, lag } = x.data, W = 256n, root = (v) => { let a = 1n << BigInt((v.toString(2).length + 1) >> 1); for (;;) { const b = (a + v / a) >> 1n; if (b >= a) return a; a = b; } }, said = {};
+  for (const [k, raw] of Object.entries(RAW)) {
+    const beta = k.replace(/\d+/, ""), [c, l] = raw.map((r) => r.split(" ").map(BigInt)); let v = c.map((q) => q << (W - 64n)), most = 0; ok(c.length === +k.match(/\d+/)[0] && c.every((q) => q > 0n) && l.every((q) => q > 0n && q < 1n << 64n), `${k}: positive weights, factors under 1`);
+    for (let j = 1n; j <= 4096n; j++) { const aim = beta === "one" ? (1n << W) / j : root((1n << (2n * W)) / j), e = v.reduce((a, b) => a + b, 0n) - aim; most = Math.max(most, Number(((e < 0n ? -e : e) << 64n) / aim) / 2 ** 64); v = v.map((q, i) => (q * l[i]) >> 64n); }
+    said[k] = most.toPrecision(3); ok(Math.abs(worst(beta, FITS[k])[0] - most) < 1e-9, `${k}: ${most}`);
+  }
+  same(Object.values(said).join(), "0.115,0.00219,0.0000265,0.0442,0.000585,0.00000574", "the largest relative errors"); same([lag(0), lag(140), lag(240)].join(), "1,128,4096", "lags");
+  const terms = FITS.one8, rand = x.page.H.rng(9), u = range(0, 300).map(() => 2 * rand() - 1), S = terms.map(() => 0); for (let t = 0; t <= 300; t++) { const now = total(terms.map((q, i) => q.c * S[i])); let full = 0; for (let j = 1; j <= t; j++) full += x.data.sum(terms, j) * u[t - j]; assert.ok(Math.abs(now - full) < 1e-12); terms.forEach((q, i) => { S[i] = q.l * S[i] + (u[t] || 0); }); } checks++;
+  ok(/^Lag 128: the target is 0\.007813 and 8 terms add up .* never above 0\.219%/.test(x.read()), x.read()); x.f.hero.key("ArrowDown"); x.f.hero.key("Enter"); x.page.run(1); ok(/7 terms add up .* 1 off: the worst error/.test(x.read()), x.read()); x.f.press("all"); x.page.run(1); ok(/8 terms/.test(x.read()), x.read());
+}
+
+// d4-isotypic-blocks: the group from its own maps, the count of free numbers, and both rules from their blocks
+{
+  const x = one("d4-isotypic-blocks"), { LABEL, BASIS, OPS, BLOCKS, rebuild, times, LETTER } = x.data, maps = range(0, 4).reduce((l) => [...l, ((g) => (k) => { const p = g(k); return 8 * (p & 7) + 7 - (p >> 3); })(l.at(-1))], [(k) => k]).slice(0, 4), G = [...maps, ...maps.map((g) => (k) => { const p = g(k); return 8 * (p >> 3) + 7 - (p & 7); })].map((g) => range(0, 64).map(g));
+  same(new Set(G.map(String)).size, 8, "eight symmetries"); same(G.map((g) => g.filter((v, k) => v === k).length).sort((a, b) => a - b).join(), "0,0,0,0,0,8,8,64", "fixed cells"); const orbits = new Set(range(0, 64).map((k) => Math.min(...G.map((g) => g[k])))); same(orbits.size, 10, "orbits");
+  ok(range(0, 64).every((k) => range(0, 64).every((j) => (LABEL[k] === LABEL[j]) === G.some((g) => g[k] === j))), "the numbers on the board"); same(new Set(range(0, 4096).map((v) => Math.min(...G.map((g) => 64 * g[v >> 6] + g[v & 63])))).size, 528, "free numbers in a rule that respects the board");
+  const all = Object.values(BASIS).flat(), inner = (u, v) => total(u.map((q, i) => q * v[i])); ok(all.length === 64 && all.every((u, i) => all.every((v, j) => Math.abs(inner(u, v) - (i === j)) < 1e-12)), "64 patterns at right angles"); same(Object.values(BASIS).map((b) => b.length).join(), "10,6,6,10,16,16", "blocks"); same(total(Object.values(BLOCKS.near).map((b) => b.length ** 2)), 528, "and their entries");
+  const char = { A1: [1, 1, 1], A2: [1, -1, -1], B1: [-1, 1, -1], B2: [-1, -1, 1] }, move = (g, v) => range(0, 64).map((k) => v[g[k]]), pickG = [G[1], G[4], G.find((g) => g[1] === 8 && g[8] === 1)]; for (const [k, chi] of Object.entries(char)) ok(BASIS[k].every((v) => pickG.every((g, i) => move(g, v).every((q, j) => Math.abs(q - chi[i] * v[j]) < 1e-12))), `${k}: signs under turn, mirror and diagonal`);
+  for (const rule of ["near", "blind"]) {
+    const M = OPS[rule], B = BLOCKS[rule]; ok(G.every((g) => M.every((r, i) => r.every((q, j) => Math.abs(q - M[g[i]][g[j]]) < 1e-12))), `${rule}: respects the board`); for (let k = 0; k < 64; k++) { const f = range(0, 64).map((j) => +(j === k)), want = times(M, f); assert.ok(rebuild(B, f).every((q, i) => Math.abs(q - want[i]) < 1e-12)); } checks++;
+    const across = Object.entries(BASIS).every(([a, U]) => Object.entries(BASIS).every(([b, V]) => a === b || U.every((u) => V.every((v) => Math.abs(inner(u, times(M, v))) < 1e-12)))); ok(across, `${rule}: nothing between blocks`);
+  }
+  ok(BLOCKS.blind.A1.flat().every((q) => Math.abs(q) < 1e-12) && OPS.blind.flat().some((q) => Math.abs(q) > 0.1), "the blind spot: a rule that isn't zero with a 10 × 10 block that is"); same(F.of(64 ** 3, 2 * 1000 + 2 * 216 + 2 * 4096).join("/") + " " + F.of(64 ** 3, 2 * 1000 + 2 * 216 + 4096).join("/"), "2048/83 2048/51", "cubes");
+  const f = range(0, 64).map((k) => +LETTER.includes(k)), want = times(OPS.near, f), mean = range(0, 64).map((k) => total(G.map((g) => want[g[k]])) / 8), miss = total(want.map((q, i) => (q - mean[i]) ** 2)) / total(want.map((q) => q * q)); ok(x.read().includes(`misses ${Math.round(100 * miss)}%`), `${x.read()} against ${miss}`);
+  x.f.change("keep", "all"); x.page.run(1); ok(/^528 numbers rebuild all 4,096/.test(x.read()), x.read()); x.f.change("rule", "blind"); x.f.change("keep", "ten"); x.page.run(1); ok(/isn't zero, but its 10 × 10 block is/.test(x.read()), x.read()); x.f.press("wipe"); x.f.change("rule", "near"); x.f.change("brush", "orbit"); x.f.hero.key("ArrowRight"); x.f.hero.key("Enter"); x.page.run(1); ok(/Every orbit is all painted or all empty/.test(x.read()), x.read());
+}
+
+// escapement-resonance: the rule run step by step, the ratios in exact fractions, and the crest of points on spheres
+{
+  const x = one("escapement-resonance"), { steady, state, lift, crest } = x.data;
+  for (const h of [2, 5, 6, 16]) for (const g of [0.01, 0.03, 0.2]) for (const a of [0, Math.PI / h]) for (const P of [1, 3, h, 2 * h, 37]) {
+    let z = [0, 0]; const e = Math.exp(-g), [p, q] = [e * Math.cos(a), e * Math.sin(a)]; let big = 0; for (let t = 0; t <= 5000; t++) { z = [p * z[0] - q * z[1] + (t % P ? 0 : 1), q * z[0] + p * z[1]]; if (t < 200) { const s = state(g, a, P, t), l = lift(s, g, P); assert.ok(Math.hypot(s[0] - z[0], s[1] - z[1]) < 1e-9 && Math.abs(Math.hypot(...l) - 1) < 1e-9 && crest(l) <= Math.sqrt(3) + 1e-12 && crest(l) >= 1 - 1e-12); } if (t > 5000 - P) big = Math.max(big, Math.hypot(...z)); }
+    ok(Math.abs(big - steady(g, a, P)) < 1e-9, `the settled size: h ${h}, γ ${g}, every ${P}`);
+  }
+  for (const [p, q] of [[1n, 2n], [4n, 5n], [99n, 100n]]) for (const h of [1, 3, 8]) { const r = F.of(p ** BigInt(h), q ** BigInt(h)), I = F.of(1), up = F.add(I, r), dn = F.sub(I, r), sq = F.sub(I, F.mul(r, r)), flat = F.div(F.div(I, sq), F.div(I, dn)), turned = F.div(F.div(I, sq), F.div(I, up)); same([flat, turned, F.div(turned, flat)].join(" "), [F.div(I, up), F.div(I, dn), F.div(up, dn)].join(" "), "the three ratios"); }
+  for (const g of [0.01, 0.05, 0.2]) for (const h of [2, 6, 16]) { ok(range(1, 40).every((P) => steady(g, 0, P + 1) < steady(g, 0, P)), "fading alone only ever falls"); ok(range(2 * h + 1, 400).every((P) => steady(g, Math.PI / h, P) < steady(g, Math.PI / h, 2 * h)), "the full turn beats every longer wait"); const r = Math.exp(-g * h); ok(Math.abs((1 + r) / (1 - r) - 1 / Math.tanh((g * h) / 2)) < 1e-9, "coth"); }
+  ok(steady(0.03, Math.PI / 6, 12) > steady(0.03, Math.PI / 6, 1) && steady(0.05, Math.PI / 12, 24) < steady(0.05, Math.PI / 12, 1), "but not every shorter one");
+  ok(3n * 10n ** 8n < 4651n * 64516n && 3n * 10n ** 7n > 465n * 64516n, "3/64516 lies between 4.65 and 4.651 of 10⁻⁵"); same([...new Set(pick(4, 1).flatMap(([a]) => pick(4, 1).flatMap(([b]) => pick(4, 1).map(([c]) => ((2 * a + 1) ** 2 + (2 * b + 1) ** 2 + (2 * c + 1) ** 2) % 8))))].join() + (254 ** 2 % 8), "34", "three odd squares are never 254²");
+  const rand = x.page.H.rng(12); for (const m of [1, 2, 7, 50]) { let most = 0, err = 0; for (let rep = 0; rep < 400; rep++) { const v = range(0, m).flatMap(() => { const z = 2 * rand() - 1, a = 7 * rand(), r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; }); most = Math.max(most, crest(v)); err = Math.max(err, total(v.map((q) => (q - Math.round(127 * q) / 127) ** 2)) / m); } ok(most <= Math.sqrt(3) + 1e-12 && err < 3 / 64516, `${m} spheres: crest ${most}, error ${err}`); same(crest([1, ...Array(3 * m - 1).fill(0)]).toFixed(9), Math.sqrt(3 * m).toFixed(9), "one large sphere allows more"); }
+  ok(/^Going from a push every 6 steps to one every 12 multiplies the size by 6\.07 when it turns\. .* = 11\.14/.test(x.read()), x.read()); x.f.change("kind", "flat"); x.page.run(0.1); ok(/by 0\.54 when it only fades/.test(x.read()), x.read()); x.f.press("twice"); x.page.run(0.1); same(x.f.ui.v.P, 6, "a push every half turn");
+}
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);

@@ -397,6 +397,15 @@ class Posts(Case):
             section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
             self.assertLess(section.index(f'<a href="#figure-{n}">Figure {n}</a>'), section.index(f'id="figure-{n}"'))
 
+    def test_post_7_puts_each_figure_in_the_section_that_sends_the_reader_to_it(self):
+        post = next(p for p in B.build(B.SRC, self.out) if p["file"].startswith("07-"))
+        body = self.page(post["slug"]).split('<article class="prose">')[1]
+        self.assertEqual(re.findall(r'data-visual="([^"]*)"', body), ["llg-sphere-cap", "banach-escape-gate", "causal-expsum-kernel", "d4-isotypic-blocks", "escapement-resonance"])
+        headings = ["the-direction-nothing-corrects", "one-gate-seen-from-both-sides", "a-long-memory-in-a-few-numbers", "folding-a-chessboard", "pushing-a-swing"]
+        for n, heading in enumerate(headings, 1):
+            section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
+            self.assertLess(section.index(f'<a href="#figure-{n}">Figure {n}</a>'), section.index(f'id="figure-{n}"'))
+
     def test_the_index_lists_every_post(self):
         posts = B.build(B.SRC, self.out)
         index = (self.out / "index.html").read_text(encoding="utf-8")
