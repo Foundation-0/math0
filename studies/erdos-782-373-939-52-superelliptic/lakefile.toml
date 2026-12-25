@@ -1,0 +1,37 @@
+name = "Erdos782373939_52Superelliptic"
+version = "0.1.0"
+defaultTargets = ["Erdos782Study"]
+# The files are written without Lean's module system, like abc-lean and Mathlib's own use here.
+allowNonModules = true
+
+[leanOptions]
+weak.linter.concreteInstances = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+# Upstream proof of explicit abc and the Lib / New / Theorems tree used by the imports
+# (Lib.Curve.PlaneModel.Genus, Lib.Pluricanonical.Curve, New.GeneralType.UniformBounds.Points,
+#  Theorems.Bridge.Radical, Theorems.Bridge.SmallRadical, Theorems.SumProduct).
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16" # 6b1a33c
+
+# Seven modules imported by bare name (IteratedShiftedProducts, PolynomialExpansion,
+# GenericManyTermAbc and their local dependencies). They are not in abc-lean: they are vendored
+# verbatim from open PR #202 (branch feat/generic-many-term-abc-and-expansion, commit
+# 89edf01ae1e777518403e4fde7a6a530e4ecec5e). Replace by a path dependency once #202 is merged.
+[[lean_lib]]
+name = "VendoredGenericManyTermAbc"
+srcDir = "vendored/generic-many-term-abc-and-expansion"
+roots = [
+  "AffineRefinement", "AffineExpansion", "ShiftedProducts", "IteratedShiftedProducts",
+  "PolynomialExpansion", "GenericHyperplaneJacobian", "GenericManyTermAbc",
+]
+
+[[lean_lib]]
+name = "Erdos782Study"
+roots = ["UniformHyperelliptic", "Erdos782", "Erdos373", "Erdos939", "Erdos52"]

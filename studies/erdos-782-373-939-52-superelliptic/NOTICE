@@ -1,0 +1,16 @@
+Uniform superelliptic finiteness and Lean formalisations related to Erdos Problems #782, #373, #939 and #52
+(Lean 4 modules, a Python oracle and headliner metadata).
+
+This study builds on lsernau/abc-lean (https://github.com/lsernau/abc-lean), revision
+6b1a33c1a32933e35fb9584b09ac00f74f4eea16, Copyright 2026 Anthropic, PBC, licensed under the Apache License,
+Version 2.0 (see LICENSE). It imports modules of that repository (Lib.*, New.*, Theorems.*) and is not part
+of it; they are fetched by the build tool at the pinned revision (lakefile.toml, lake-manifest.json). abc-lean
+is a rewriting of the public Lean proof in the release of Alpoge et al.
+(https://math.mit.edu/~drew/alpoge-anon-claude/).
+
+vendored/generic-many-term-abc-and-expansion/ contains seven Lean modules copied verbatim from the math0 pull
+request #202 (branch feat/generic-many-term-abc-and-expansion, commit
+89edf01ae1e777518403e4fde7a6a530e4ecec5e) with that study's LICENSE and NOTICE.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0.
