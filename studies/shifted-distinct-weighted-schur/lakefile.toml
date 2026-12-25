@@ -1,0 +1,6 @@
+name = "ShiftedDistinctWeightedSchur"
+version = "0.1.0"
+defaultTargets = ["ShiftedDistinctWeightedSchur"]
+
+[[lean_lib]]
+name = "ShiftedDistinctWeightedSchur"
