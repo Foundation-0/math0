@@ -648,4 +648,118 @@ const RASTER = range(0, 20).map((v) => REPORT.raster.flatMap((l, i) => { const b
   // what the figure keeps is what is unlikely, and it says so
   D.CLAIMS.forEach((q) => { ok(q.keep === q.p < 0.05, `${q.id}: kept or not`); x.f.change("claim", q.id); x.page.run(1); same(x.read(), q.read, q.id); });
 }
+// tusi-coupler: the two arms, the three points, and the turns of the sphere made with matrices
+{
+  const { roll, onSphere, third } = one("tusi-coupler").data, about = (a, b, what) => ok(Math.abs(a - b) < 1e-12, `${what}: ${a} against ${b}`), T = 2 * Math.PI;
+  for (let i = 0; i < 360; i += 7) {
+    const a = (i * T) / 360, v = third(a);
+    about(roll(2, a)[0], Math.cos(a), "twice the arm"); about(roll(2, a)[1], 0, "never off the diameter");
+    about(total(v), 0, "the three add to 0"); about(total(v.map((x) => x * x)), 1.5, "their squares"); about(v[0] * v[1] * v[2], Math.cos(3 * a) / 4, "their product");
+    for (const n of [2, 3]) { const [x, y] = roll(n, a), d = (n - 1) / n; about(Math.hypot(x - d * Math.cos(a), y - d * Math.sin(a)), 1 / n, "on the rim of the rolling circle"); }
+  }
+  for (const n of [2, 3]) for (let k = 0; k < n; k++) { const a = (k * T) / n, e = 1e-5, [p, q] = [roll(n, a - e), roll(n, a + e)]; about(Math.hypot(...roll(n, a)), 1, "touches the large circle"); ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9, "without slipping, so it stands still there"); }
+  const mul = (M, v) => M.map((r) => total(r.map((x, i) => x * v[i]))), Z = (c, s) => [[c, -s, 0], [s, c, 0], [0, 0, 1]], Y = (c, s) => [[c, 0, s], [0, 1, 0], [-s, 0, c]];
+  let most = 0;
+  for (let i = 0; i < 360; i++) {
+    const a = (i * T) / 360, p = mul(Z(Math.cos(a), Math.sin(a)), mul(Y(0.8, -0.6), mul(Z(Math.cos(2 * a), -Math.sin(2 * a)), mul(Y(0.8, 0.6), [0, 0, 1])))), q = onSphere(a);
+    about(q[0], -p[1], "along"); about(q[1], p[0], "off"); about(q[2], p[2], "up"); about(Math.hypot(...q), 1, "on the sphere"); about(q[1], 0.24 * Math.sin(a) ** 2 * Math.cos(a), "the formula in the post"); most = Math.max(most, Math.abs(q[1]));
+  }
+  ok(most > 0.09 && most < 0.0924, "how far off"); const q = onSphere(Math.atan2(4, 3)); [2616 / 3125, 288 / 3125, 337 / 625].forEach((x, i) => about(q[i], x, "the point in fractions"));
+}
+
+/** Exact fractions, written separately from the ones in the figure. */
+const F = { gcd: (a, b) => (b ? F.gcd(b, a % b) : a < 0n ? -a : a), of(n, d = 1n) { n = BigInt(n); d = BigInt(d); const g = F.gcd(n, d) * (d < 0n ? -1n : 1n); return [n / g, d / g]; }, sub: (a, b) => F.of(a[0] * b[1] - b[0] * a[1], a[1] * b[1]), mul: (a, b) => F.of(a[0] * b[0], a[1] * b[1]), div: (a, b) => F.of(a[0] * b[1], a[1] * b[0]), add: (a, b) => F.of(a[0] * b[1] + b[0] * a[1], a[1] * b[1]) };
+/** The square with a centre, every triangle given one more point joined to its corners, k times over: conductances. */
+const incentreSquare = (k) => {
+  let tri = [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], n = 5; const bars = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4], [2, 4], [3, 4]];
+  for (let r = 0; r < k; r++) tri = tri.flatMap(([a, b, c]) => { const v = n++; bars.push([a, v], [b, v], [c, v]); return [[a, b, v], [b, c, v], [c, a, v]]; });
+  return { n, bars };
+};
+/** Star to mesh: a point is taken out and each pair of its neighbours gets the product of their bars over the sum. */
+const mesh = ({ n, bars }, stay) => {
+  const g = range(0, n).map(() => new Map()), put = (a, b, x) => { const v = g[a].has(b) ? F.add(g[a].get(b), x) : x; g[a].set(b, v); g[b].set(a, v); }; bars.forEach(([a, b]) => put(a, b, F.of(1)));
+  for (let v = n - 1; v >= stay; v--) { const all = [...g[v]], sum = all.reduce((s, [, x]) => F.add(s, x), F.of(0)); all.forEach(([a]) => g[a].delete(v)); g[v].clear(); all.forEach(([a, x], i) => all.slice(i + 1).forEach(([b, y]) => put(a, b, F.div(F.mul(x, y), sum)))); }
+  return g;
+};
+const S53 = (k) => F.of(5n ** BigInt(k), 3n ** BigInt(k)), plus = (a, p, q, d) => F.of(BigInt(p) * a[0] + BigInt(q) * a[1], BigInt(d) * a[1]);   // (p a + q) / d
+
+// incentre-cone-defect: the shares from the network itself, and the envelope at every point the figure can show
+{
+  const x = one("incentre-cone-defect"), { square, measure } = x.data;
+  for (let k = 0; k <= 5; k++) {
+    const g = mesh(incentreSquare(k), 4), side = g[0].get(1), diag = g[0].get(2), S = S53(k); same(side.join(), plus(S, 3, 2, 4).join(), `round ${k}: the sides`); same(diag.join(), plus(S, 1, 0, 4).join(), `round ${k}: the diagonals`);
+    const two = F.of(2), inv = [F.add(side, diag), F.add(side, diag), F.add(side, side)].map((v) => F.div(F.of(1), F.mul(two, v))), sum = inv.reduce(F.add), s = inv.map((v) => F.div(v, sum)), m = square(k), n = total(m);
+    same(s.map(String).join(" "), m.map((v) => F.of(v, n)).map(String).join(" "), `round ${k}: the shares`);
+    const r = F.of(5 ** k + 3 ** k, 8 * 5 ** k + 5 * 3 ** k), D = s.map((v) => F.sub(F.mul(F.of(3), v), F.of(1))).reduce(F.mul); same(D.join(), F.mul(F.of(-2), F.mul(r, F.mul(r, r))).join(), `round ${k}: the lower end exactly`);
+  }
+  same([0, 1, 2].map((k) => { const m = square(k), n = total(m), u = m.map((v) => F.of(3 * v - n, n)); return u.reduce(F.mul).join("/"); }).join(), "-16/2197,-1024/166375,-78608/14706125", "D₃ in the first three rounds");
+  let ends = 0;
+  for (let i = 0; i <= 24; i++) for (let j = 0; i + j <= 24; j++) {
+    const m = [i, j, 24 - i - j], q = measure(m), [a, b, c] = q.s, E = a * b + b * c + c * a, Fd = a * b * c; assert.ok(Math.abs(q.r ** 2 - (1 - 3 * E)) < 1e-12 && Math.abs(q.D3 - (27 * Fd - 9 * E + 2)) < 1e-12 && Math.abs(q.D3) <= 2 * q.r ** 3 + 1e-12);
+    m.forEach((_, k) => assert.ok(Math.abs(q.u[k] - 2 * q.r * Math.cos(q.phase + (2 * Math.PI * k) / 3)) < 1e-9)); assert.strictEqual(q.slack < 1e-12, a === b || b === c || c === a, `${m}`); ends += q.slack < 1e-12; checks++;
+  }
+  same(ends, 3 * 13 - 2, "the points on a mirror"); const at = (m) => measure(m); same([at([1, 1, 2]).r, at([1, 1, 2]).D3].join(), "0.25,0.03125", "the cone"); const far = at(square(8)); ok(Math.abs(far.r - 1 / 8) < 2e-3 && Math.abs(far.D3 + 1 / 256) < 2e-4, "towards the limit");
+  ok(/Shares 1\/4, 1\/4, 1\/2: r = 0\.2500, D₃ = 0\.03125\. D₃ is at its upper end/.test(x.read()), x.read()); x.f.change("depth", "0"); x.page.run(1); ok(/^Shares 5\/13, 5\/13, 3\/13: .* lower end/.test(x.read()), x.read()); x.f.change("at", "star"); x.page.run(1); ok(/All three are equal/.test(x.read()), x.read());
+}
+
+// heptagon-join: the whole matrix, its cliques and its spectrum
+{
+  const x = one("heptagon-join"), { entry, shares, X, RHO } = x.data, v = range(0, 7).map((j) => [Math.cos((2 * Math.PI * j) / 7), Math.sin((2 * Math.PI * j) / 7), 1]);
+  ok(Math.abs(X ** 3 + X ** 2 - 2 * X - 1) < 1e-12 && X < 1.5 && RHO > 0.5 + 107 / 85050, "the constants");
+  const clique = (g, l) => { let best = 0; const go = (l, k) => { if (k > best) best = k; l.forEach((a, i) => { if (k + l.length - i > best) go(l.slice(i + 1).filter((b) => g[a].has(b)), k + 1); }); }; go(l, 0); return best; };
+  for (let w = 2; w <= 20; w++) {
+    const m = w >> 1, b = w % 2, n = 7 * (m + b), rows = range(0, n).map((i) => v[i % 7].map((c) => (i >= 7 * m ? c / Math.SQRT2 : c))), G = rows.map((p) => rows.map((q) => total(p.map((c, k) => c * q[k])))), kept = G.map((r, i) => r.map((_, j) => (Math.floor(i / 7) !== Math.floor(j / 7) || (i < 7 * m && [1, 6].includes((i - j + 7) % 7)) ? 1 : 0)));
+    assert.ok(G.every((r, i) => r.every((g, j) => { const e = entry(w, i, j); return g > 0 && Math.abs(e.g - g) < 1e-12 && +e.kept === kept[i][j]; }))); checks++;
+    const sum = (f) => total(G.map((r, i) => total(r.map((g, j) => f(g, kept[i][j]))))), q = shares(w), D = sum((g) => g * g), N = sum((g, k) => k * g * g);
+    ok(Math.abs(q.plain - sum((g, k) => k * g) / sum((g) => g)) < 1e-12 && Math.abs(q.squared - N / D) < 1e-12 && q.plain < 1 - 1 / w && N / D > 1 - 1 / w && q.spectral > q.squared, `ω = ${w}: under before squaring, over after`);
+    const T = [0, 1, 2].map((a) => [0, 1, 2].map((c) => total(rows.map((r) => r[a] * r[c])))), s = T[0][0] + T[1][1] + T[2][2]; ok(T.every((r, a) => r.every((y, c) => Math.abs(y / s - (a === c ? [0.25, 0.25, 0.5][a] : 0)) < 1e-12)), `ω = ${w}: the same shares`);
+    if (w <= 6) { const g = near(n, range(0, n).flatMap((i) => range(i + 1, n).filter((j) => kept[i][j]).map((j) => [i, j]))); same(clique(g, range(0, n)), w, `ω = ${w}: the clique number`); }
+    if (w <= 7 || w === 12) { const l = [...eig(G.map((r, i) => r.map((g, j) => g * kept[i][j]))).values].sort((a, b) => b - a); ok(Math.abs(total(l.slice(0, 3).map((y) => y * y)) / N - q.spectral) < 1e-9, `ω = ${w}: three eigenvalues`); }
+  }
+  ok(/ω = 3, 1 cycle layer and one loose layer: the kept squares are 66\.\d+% of the total, above 66\.667%/.test(x.read()), x.read()); x.f.change("weigh", "plain"); x.page.run(1); ok(/below 66\.667%/.test(x.read()), x.read());
+}
+
+// clebsch-cut: all 32,768 ways to choose the sides
+{
+  const x = one("clebsch-cut"), { EDGES, START, MATCHINGS, bad, same: beside, split, rule } = x.data, A = range(0, 16).map((i) => range(0, 16).map((j) => ([1, 2, 4, 8, 15].includes(i ^ j) ? 1 : 0)));
+  same(EDGES.length, 40, "edges"); ok(EDGES.every(([a, b]) => A[a][b]) && A.every((r, i) => A.every((q, j) => !A[i][j] || !r.some((v, k) => v && q[k]))), "no triangle");
+  same([...eig(A).values].map(Math.round).sort((a, b) => a - b).join(), [...Array(5).fill(-3), ...Array(10).fill(1), 5].join(), "eigenvalues 5, 1, -3");
+  let best = 0;
+  for (let m = 0; m < 32768; m++) { const z = range(0, 16).map((v) => ((m >> v) & 1 ? -1 : 1)); let n = 0, q = 0; for (let i = 0; i < 16; i++) { q += 3; for (let j = 0; j < 16; j++) if (A[i][j]) { q += z[i] * z[j]; if (i < j && z[i] === z[j]) n++; } } assert.ok(n === 8 + q / 4 && n >= 8); best += n === 8; }
+  checks++; same(best, 5, "five ways to reach 8");
+  for (let m = 0; m < 32768; m += 97) { const s = split(m); assert.ok(Math.abs(total(Object.values(s)) - 16) < 1e-9 && Math.abs(20 + (5 * s[5] + s[1] - 3 * s["-3"]) / 4 - bad(m).length) < 1e-9); } checks++;
+  same([START.stuck, START.all, START.best].map((m) => bad(m).length).join(), "12,40,8", "where it can start"); ok(range(0, 16).every((v) => beside(START.stuck, v) <= 2), "no single flip helps");
+  ok(MATCHINGS.length === 480 && MATCHINGS.every((r) => A[r[0]][r[3]] && A[r[1]][r[2]] && !A[r[0]][r[1]] && !A[r[0]][r[2]] && !A[r[1]][r[3]] && !A[r[2]][r[3]] && bad(rule(r)).length === 8), "the matching rule gives 8 every time");
+  x.f.press("better"); x.page.run(1); ok(/^No single flip helps\. 12 edges/.test(x.read()), x.read()); x.f.press("match"); x.page.run(1); ok(/8 edges inside a side, the fewest possible\..* 1\/32 of/.test(x.read()), x.read());
+}
+
+// woodbury-schur: orders shuffled, corners from star-mesh, products from a determinant worked out another way
+{
+  const x = one("woodbury-schur"), { NETS, reduce, show } = x.data, rand = x.page.H.rng(3), shuffle = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const det = (M) => { let A = M.map((r) => r.slice()), last = 1n; for (let k = 0; k < A.length - 1; k++) { for (let i = k + 1; i < A.length; i++) for (let j = k + 1; j < A.length; j++) A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) / last; last = A[k][k]; } return A.at(-1).at(-1); };   // whole numbers all the way
+  [[0, 1, 1, "4"], [1, 5, 60, ""], [2, 17, 25, ""]].forEach(([k, n, times]) => {
+    const { M, free } = NETS[`r${k}`], net = incentreSquare(k), g = mesh(net, 4), S = S53(k); same(free.length, n, `${n} points inside`);
+    const L = range(0, net.n).map(() => Array(net.n).fill(0n)); net.bars.forEach(([a, b]) => { L[a][b]--; L[b][a]--; L[a][a]++; L[b][b]++; }); ok(M.every((r, i) => r.every((v, j) => v[1] === 1n && (i !== j || v[0] === L[i][j]))), "the same degrees");
+    const D = det(L.slice(4).map((r) => r.slice(4)));
+    for (let i = 0; i < times; i++) { const { A, pivots } = reduce(M, i ? shuffle(free) : free); assert.ok(pivots.every((p) => p[0] > 0n) && pivots.reduce(F.mul).join() === `${D},1`); [[0, 1, 3, 2], [0, 2, 1, 0], [1, 2, 3, 2], [1, 3, 1, 0]].forEach(([a, b, p, q]) => assert.strictEqual(F.sub(F.of(0), A[a][b]).join(), plus(S, p, q, 4).join())); checks++; }
+    same(F.of(...g[0].get(1)).join(), plus(S, 3, 2, 4).join(), "star-mesh agrees"); x.f.change("net", `r${k}`); x.f.press("all"); x.page.run(1); ok(x.read().endsWith(`multiply to ${D}`), `${x.read()} against ${D}`); if (!k) same(D, 4n, "4 for the centre alone");
+  });
+  for (let i = 0; i < 40; i++) { const { pivots } = reduce(NETS.clebsch.M, shuffle(range(0, 16))); assert.ok(pivots.filter((p) => p[0] > 0n).length === 11 && pivots.filter((p) => p[0] === 0n).length === 5); } checks++;
+  x.f.change("net", "clebsch"); x.f.press("all"); x.page.run(1); ok(/^11 positive pivots and 5 zeros/.test(x.read()), x.read()); same(show([-7n, 12n]), "−7/12", "a fraction");
+}
+
+// quotient-lp-bridge: every route, every choice of layers
+{
+  const x = one("quotient-lp-bridge"), { ARROWS, LAYERS, shrink } = x.data, routes = [], walk = (v, l) => { if (v === 10) routes.push(l); ARROWS.filter(([u]) => u === v).forEach((e) => walk(e[1], [...l, e])); }; walk(0, []);
+  const cost = (l) => total(l.map((e) => e[2])), least = Math.min(...routes.map(cost)); same([routes.length, least, routes.filter((l) => cost(l) === least).length].join(), "17,11,1", "one cheapest route"); const seen = [];
+  for (let m = 0; m < 8; m++) for (const how of ["glue", "out"]) {
+    const on = { a: !!(m & 1), b: !!(m & 2), c: !!(m & 4) }, G = shrink(how, on), h = (v) => G.high[G.to[v]]; ok(G.arrows.every(([u, v, w]) => G.high[v] - G.high[u] <= w) && cost(G.route) === G.high[10], "no arrow climbs too far, and the route shows the height is reached");
+    if (how === "out") same(G.high[10], least, "taking states out loses nothing");
+    else {
+      ok(ARROWS.every(([u, v, w]) => h(v) - h(u) <= w), "the heights lift to every old arrow"); seen.push(G.high[10]);
+      const free = (u) => Object.entries(LAYERS).find(([k, l]) => on[k] && l.includes(u)), jump = (u) => (free(u) ? free(u)[1] : [u]), d = Array(11).fill(Infinity); d[0] = 0; for (let i = 0; i < 12; i++) ARROWS.forEach(([u, v, w]) => { const from = Math.min(...jump(u).map((s) => d[s])); d[v] = Math.min(d[v], from + w); }); same(G.high[10], d[10], "gluing is the same as free moves inside the layer");
+    }
+  }
+  same(seen.join(), "11,11,8,7,10,10,7,6", "what gluing gives"); ok(/^Gluing layer 2 gives 8\. Every real route costs at least 8, and the cheapest costs 11/.test(x.read()), x.read()); x.f.change("how", "out"); x.page.run(1); ok(/layer 2 taken out the cheapest route still costs 11/.test(x.read()), x.read());
+}
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);
