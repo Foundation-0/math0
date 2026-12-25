@@ -13,12 +13,13 @@ This page is for the people who edit the blog. It isn't published. `scripts/buil
 | 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 29 min | 5 | What a clock, a Braille picture, a fable and a vow left by a group of AI agents compute, which of them are the same mathematics, and which likenesses are chance. |
 | 6 | `06-tusi-couple-incentre-cones-clebsch-cut-schur-quotients.md` | `exposition` | 19 min | 6 | One idea in six places: replace a large object by a smaller one that still answers some question exactly. It runs from al-Ṭūsī's rolling circles through a square of incentres, weighted graphs, the Clebsch graph and Schur complements to shortest routes. |
 | 7 | `07-spherical-contraction-dihedral-blocks-resonant-selectivity.md` | `exposition` | 18 min | 5 | What repeated steps do to small errors: an arrow on a sphere whose length nothing corrects, the bounds $\delta/(1-q)$ and $\delta/(q-1)$, slow memories made of a few fading terms, the five blocks of a rule on a chessboard, and pushes that agree or fight. |
+| 8 | `08-pushforward-moments-chirality-blindness-and-block-reflections.md` | `exposition` | 15 min | 5 | What small summaries forget: a $d\times d$ table that holds every weighted sum of squared volumes, a chain of matrices that works where the inverse doesn't, determinants that can't see a mirror, a check for block reflections that fails at a zero vector, and why one real multiplier never prefers a wait of 3 or more. |
 
-All seven have `status: draft`, so their pages carry a draft label.
+All eight have `status: draft`, so their pages carry a draft label.
 
 ## Figures
 
-There are 34 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
+There are 39 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
 
 | Post | Figures, in order |
 |---|---|
@@ -29,14 +30,15 @@ There are 34 figures. Each one stands in the section that explains it, and the t
 | 5 | `golden-clock`, `braille-raster`, `waiting-carry`, `modular-doors`, `null-sieve` |
 | 6 | `tusi-coupler`, `incentre-cone-defect`, `heptagon-join`, `clebsch-cut`, `woodbury-schur`, `quotient-lp-bridge` |
 | 7 | `llg-sphere-cap`, `banach-escape-gate`, `causal-expsum-kernel`, `d4-isotypic-blocks`, `escapement-resonance` |
+| 8 | `cauchy-binet-pushforward`, `faddeev-leverrier-resolvent`, `chirality-reflection-blindness`, `householder-wy-block`, `real-multiplier-obstruction` |
 
 A figure is a `:::figure` block with a number, a name, any starting values, a text description and a caption. The [site notes](../../site/README.md) show the format. The build stops if a number is out of order, a name is unknown or the text never links the figure.
 
-The old `hero:` field is no longer drawn. The build prints a warning if a post still has it, and none of the seven does.
+The old `hero:` field is no longer drawn. The build prints a warning if a post still has it, and none of the eight does.
 
 ## What was checked
 
-The checks on posts 1 to 4 were run when those posts were written, and the counts below are from those runs. The checks on posts 5 to 7 were run on 24 and 25 December 2026.
+The checks on posts 1 to 4 were run when those posts were written, and the counts below are from those runs. The checks on posts 5 to 8 were run on 24 and 25 December 2026.
 
 **Post 1.** The verifier for $k = 5$ gave the same output in normal and optimised mode. A second verifier, written separately, matched 23 graphs, 6,248,249 tuples and 24,504 patterns. The verifier for $k = 3$ and $k = 4$ also passed.
 
@@ -54,6 +56,10 @@ The checks on posts 1 to 4 were run when those posts were written, and the count
 
 The pulse ratios, the crest bound and the relative errors of the fits in post 7 are worked out there, not in the studies, and `scripts/test_heroes.js` checks them.
 
+**Post 8.** Both studies it links were run again. The first made 837 exact checks, and the second made 2,871 for each of three seeds. Both Lean projects compiled with no `sorry`, and the kernel accepted all 15 modules a second time.
+
+Post 8 adds a few statements that aren't in the studies: the reversed order of the block form, the box whose corners look alike, the cross product as a partner, and the size 0.695. `scripts/test_heroes.js` checks them.
+
 ## Before removing the draft label
 
 - **Post 1** rests on three pull requests in this repository that are still open: [309](https://github.com/Foundation-0/math0/pull/309), [310](https://github.com/Foundation-0/math0/pull/310) and [311](https://github.com/Foundation-0/math0/pull/311). The post says so, and that text needs changing when they merge. Posts 2 and 4 link code from the last of the three.
@@ -61,6 +67,7 @@ The pulse ratios, the crest bound and the relative errors of the fits in post 7 
 - **Post 5** links the study on `main`, so those links only work once the study is merged. It also links [a pull request with the general versions](https://github.com/Foundation-0/math0/pull/325), which is still open.
 - **Post 6** rests on eight pull requests that are still open: [the weighted graphs and the Clebsch cut](https://github.com/Foundation-0/math0/pull/314), [the incentre square](https://github.com/Foundation-0/incentre-lattices/pull/138), [the lifted cones](https://github.com/Foundation-0/definition/pull/13), [the envelope](https://github.com/Foundation-0/continuum/pull/96), [the Schur determinants](https://github.com/Foundation-0/continuum/pull/95), [the measurements](https://github.com/Foundation-0/exact-obstructions/pull/1), [the two loops](https://github.com/Foundation-0/quotient-lp-bounds/pull/22) and [the cubic of Sharaf al-Dīn al-Ṭūsī](https://github.com/Foundation-0/bayt-al-hikma/pull/35). Read the claims again when they merge.
 - **Post 7** rests on two pull requests that are still open: [the arrow, the rounding and the fading terms](https://github.com/Foundation-0/math0/pull/329) and [the square](https://github.com/Foundation-0/math0/pull/328).
+- **Post 8** rests on two pull requests that are still open: [the sums, the chain and the mirror images](https://github.com/Foundation-0/math0/pull/330) and [the reflections and the pushes](https://github.com/Foundation-0/math0/pull/332).
 
 ## After editing a post
 
