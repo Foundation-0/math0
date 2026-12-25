@@ -1,0 +1,141 @@
+{
+  "study": "erdos-811-rainbow-cliques-conjecture",
+  "problem": "Erdos Problem #811 (Axenovich-Clemen Conjecture)",
+  "formal_conjectures_target": "FormalConjectures/ErdosProblems/811.lean :: erdos_811.variants.cliques_conjecture",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "headline_theorem": "Erdos811.erdos_811_variants_cliques_conjecture",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pure_init_cert_module": "Erdos811CertCore",
+  "pure_init_cert_axioms": [
+    "propext"
+  ],
+  "cert_node_counts": {
+    "K4": 30,
+    "K5": 254,
+    "K8": 970,
+    "K9": 3386
+  },
+  "totals": {
+    "lean_files": 8,
+    "lean_theorems": 84,
+    "lean_lemmas": 59,
+    "lean_theorems_and_lemmas": 143,
+    "lean_defs": 83
+  },
+  "python_verifier": {
+    "file": "verify_erdos811.py",
+    "exact_arithmetic_only": true,
+    "ast_asserts": 0,
+    "ast_floats": 0,
+    "stdout_sha256_3x": "9c340e983bfa13246f6c05f1cee0b8fdb3223edba7e5e13e2f23248bb1e36fe0"
+  },
+  "files": [
+    {
+      "file": ".gitignore",
+      "bytes": 40,
+      "lines": 5,
+      "sha256": "930cf13856adc2911a326ae3b722b8dba9e820c053a43e5fe3b1295aa5aabd22"
+    },
+    {
+      "file": "CheckAxioms.lean",
+      "bytes": 1176,
+      "lines": 26,
+      "sha256": "2ae4103a76824721f935ca9befa3af189040c8ba6bd51eae0e54bbe6d5cff764",
+      "theorems": 0,
+      "lemmas": 0,
+      "defs": 0
+    },
+    {
+      "file": "Erdos811Blowup.lean",
+      "bytes": 17564,
+      "lines": 361,
+      "sha256": "3e72c829df55a18c0456e769509791363290a23c7e8c3ac97540aa25fdc79261",
+      "theorems": 8,
+      "lemmas": 0,
+      "defs": 5
+    },
+    {
+      "file": "Erdos811CertCore.lean",
+      "bytes": 85210,
+      "lines": 380,
+      "sha256": "b3b265e29c294d7bc8771cd89954a4cc4036b229be6ee529c05416aa27182aac",
+      "theorems": 36,
+      "lemmas": 0,
+      "defs": 66
+    },
+    {
+      "file": "Erdos811CliquesConjecture.lean",
+      "bytes": 8522,
+      "lines": 167,
+      "sha256": "41711b3edd3a51ed8e8ba31b663a6ddd7b3258a71b067df668f0b4e807649e77",
+      "theorems": 2,
+      "lemmas": 0,
+      "defs": 0
+    },
+    {
+      "file": "Erdos811EvenTwoLayer.lean",
+      "bytes": 96524,
+      "lines": 1764,
+      "sha256": "6c7090cbc01d08932a973d2cb86b85836db6990fa781d4b4f149f1cb5c8d65ab",
+      "theorems": 8,
+      "lemmas": 27,
+      "defs": 4
+    },
+    {
+      "file": "Erdos811FiniteCases.lean",
+      "bytes": 69440,
+      "lines": 1341,
+      "sha256": "237b924db2ece5425f0ada08ccdd204d5bbcf595aa7b7cea6f9e8121ca33c6cc",
+      "theorems": 11,
+      "lemmas": 30,
+      "defs": 6
+    },
+    {
+      "file": "Erdos811OddSum.lean",
+      "bytes": 28251,
+      "lines": 562,
+      "sha256": "a6fce794c5e608cb6dd5f24e1a86cd5ebca879eca7fe5a262f25573a3a21bc37",
+      "theorems": 8,
+      "lemmas": 2,
+      "defs": 2
+    },
+    {
+      "file": "Erdos811TrigFree.lean",
+      "bytes": 11673,
+      "lines": 172,
+      "sha256": "37d233fd6130516370220f09b58de6e5377efe970556464cbfc071f9a40b649c",
+      "theorems": 11,
+      "lemmas": 0,
+      "defs": 0
+    },
+    {
+      "file": "README.md",
+      "bytes": 12122,
+      "lines": 90,
+      "sha256": "2fd9c9c3ef752c2864d623328f2995ec66cf050faa5c060b812d38bee1e39c7d"
+    },
+    {
+      "file": "lakefile.toml",
+      "bytes": 562,
+      "lines": 30,
+      "sha256": "96d57458db51530f735fe204a9e27fcbaa213f62ffaa7f3a8032290a4edcdabd"
+    },
+    {
+      "file": "lean-toolchain",
+      "bytes": 25,
+      "lines": 1,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "file": "verify_erdos811.py",
+      "bytes": 25631,
+      "lines": 599,
+      "sha256": "4b1eb9f935f09d9455e66dd484b79b13fa4d650821d94d320fafcaf0c2b8f5e5"
+    }
+  ]
+}
