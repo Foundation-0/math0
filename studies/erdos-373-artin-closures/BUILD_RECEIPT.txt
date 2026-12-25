@@ -1,0 +1,84 @@
+Build receipt for studies/erdos-373-artin-closures/lean
+Toolchain: leanprover/lean4:v4.36.0
+  Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib:                 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Arithmetic (abc-lean):   6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+Erdos373Abc:             7645045cff72e79a51639cb6081b43ac8bf2e939
+FormalConjecturesProofs: 4f4dc23aefc93e4b4aa5cd95af74f59c34de425b, with patches/hooley-lean-4.36.patch applied
+Machine: 4 cores, 15 GB, Linux x86_64. Local build on 2026-12-19; not rerun by anyone else.
+
+Files built (SHA-256):
+f2a2d449c38be790fe30d32cf64d13f5fdcc3997ac1145ff8f6fa516ce6cab95  ArtinClosure.lean
+6f1e004a67836566c0881616682101a24dab1c5cb3a2a6daefab6f79cc1e5b76  Erdos373Closure.lean
+89d435e38131cf87bb6fc5f5328f036c33da654907f2affc53df080b15f6f640  Erdos373Conditional.lean
+973da3dc61492397957a96e78f4c56701f56e0fc32e69fc7ca2269a15f2db74c  HooleyFromErh.lean
+ed745fc52a22fc80d461d96946049d0cd745697ed4ffa4c83d970f9588ad1be0  PillaiClosure.lean
+37a5500907b40948a7e2500b6a1b3d2622890053baedeea038c3f3d8eaee1036  lakefile.toml
+d7938e131718e6b0fc13a39bd826d205cee23bea5bada5d657ba0edce01500d1  lake-manifest.json
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+c7fce57e932e5bd8ba08d52f26d78bf025834f1b6496bb075048160a0980252c  patches/hooley-lean-4.36.patch
+
+== lake build Erdos373Conditional Erdos373Closure HooleyFromErh ArtinClosure PillaiClosure
+   (final run on the files above; the upstream closures of Theorems.Abc,
+   Theorems.Riemann and Theorems.PerfectPowers and the 20 modules of the Hooley proof were built earlier
+   in the same workspace, so this run replays them)
+info: Erdos373Conditional.lean:43:0: 'Erdos373.erdos_373.variants.of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos373Conditional.lean:44:0: 'PostAbc.erdos373S_eq' does not depend on any axioms
+info: Erdos373Conditional.lean:45:0: 'PostAbc.sixteen_mem' does not depend on any axioms
+info: Erdos373Closure.lean:55:0: 'PostAbc.fcAbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos373Closure.lean:56:0: 'Erdos373.erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos373Closure.lean:57:0: 'PostAbc.fc_erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HooleyFromErh.lean:56:0: 'PostAbc.FC.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HooleyFromErh.lean:57:0: 'PostAbc.FC.extendedRiemannHypothesis'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HooleyFromErh.lean:58:0: 'PostAbc.FC.hooleyHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:152:0: 'ArtinPrimitiveRootsConjecture.hooleyHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:153:0: 'ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:154:0: 'ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ArtinClosure.lean:155:0: 'ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ArtinClosure.lean:157:0: 'ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ArtinClosure.lean:159:0: 'PostAbc.FCText.artin_parts_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:160:0: 'PostAbc.FCText.artin_parts_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:161:0: 'PostAbc.FCText.artin_power_not_modeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ArtinClosure.lean:162:0: 'PostAbc.FCText.artin_power_modeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PillaiClosure.lean:35:0: 'PostAbc.fc_pillais_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19631 jobs).
+EXIT=0
+
+== ulimit -s unlimited; lake env leanchecker <module>, one module at a time
+Erdos373Conditional  exit 0
+Erdos373Closure      exit 0
+HooleyFromErh        exit 0
+ArtinClosure         exit 0
+PillaiClosure        exit 0
+   With the default 8 MB stack leanchecker exits with a segmentation fault on the
+   modules that import the upstream proofs (seen on Erdos373Closure, HooleyFromErh
+   and ArtinClosure run together); with an unlimited stack each exits 0. Each run replays the named module only, not its imports.
+
+== Added later, same workspace: lake build PillaiEffective
+   Source digests: PillaiEffective.lean 414641a4b37171e7e431810720d6b364a940250a02a83e086ae2ce2bddeb266d
+                   ../abc-improved/lean/Effective/HallPillai.lean 14d8c5ac00bc452ce09b9dcac3bc28ee6bd48f9f415c8bb6660b0c2dfb098420
+                   (the sibling study's file, read in place, at default-branch commit b56aa33)
+⚠ [19447/19451] Built Effective.HallPillai (51s)
+   (four linter warnings in the sibling file, lines 126 and 133, about `<;>`)
+info: ../../abc-improved/lean/Effective/HallPillai.lean:298:0: 'HallPillai.weighted_pillai_explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19449/19451] Built PillaiEffective (4.9s)
+info: PillaiEffective.lean:74:0: 'PostAbc.fc_pillai_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PillaiEffective.lean:75:0: 'PostAbc.fc_pillais_conjecture_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19451 jobs).
+EXIT=0
+== ulimit -s unlimited; lake env leanchecker <module>
+PillaiEffective      exit 0
+Effective.HallPillai exit 0
+
+What this does and does not show. The kernel accepted the statements
+listed in README.md, each with axioms [propext, Classical.choice, Quot.sound].
+They are exactly as strong as the two upstream proofs they compose, which this
+study did not audit. The comparison with Formal Conjectures is against
+definitions copied by hand into these files, not against a build of Formal
+Conjectures itself.

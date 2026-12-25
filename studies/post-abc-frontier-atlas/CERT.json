@@ -1,0 +1,129 @@
+{
+  "brocard": {
+    "budget_bit_length": 53,
+    "budget_bits_log2K_at_exponent_3_2": 8853759374399085,
+    "searched_through_n": 1000000000000000
+  },
+  "checks": [
+    {
+      "detail": "2^50508 < 3^31867",
+      "name": "log2_3_lower"
+    },
+    {
+      "detail": "2^24727 > 3^15601",
+      "name": "log2_3_upper"
+    },
+    {
+      "detail": "(27182818286/10^10)^3 < (256/243)^58",
+      "name": "exp3_lt_ratio58"
+    },
+    {
+      "detail": "(256/243)^218 > 82944",
+      "name": "ratio218_gt_2x41472"
+    },
+    {
+      "detail": "218 is the least exponent with (256/243)^e > 82944",
+      "name": "ratio217_not_enough"
+    },
+    {
+      "detail": "58 is the least exponent this route can use",
+      "name": "ratio57_not_enough"
+    },
+    {
+      "detail": "6^4 * 2^5 = 41472",
+      "name": "constant_41472"
+    },
+    {
+      "detail": "2^8, 3^5",
+      "name": "ratio_identity"
+    },
+    {
+      "detail": "6 * 2^8 >= 218",
+      "name": "threshold_simplify"
+    },
+    {
+      "detail": "condition holds for 1 <= k <= 4000",
+      "name": "waring_direct"
+    },
+    {
+      "detail": "proof identities at 1 <= k < 400",
+      "name": "waring_chain_instances"
+    },
+    {
+      "detail": "41472 < 65536",
+      "name": "41472_lt_2_16"
+    },
+    {
+      "detail": "8 - 5*(24727/15601) > 0",
+      "name": "waring_gap_positive"
+    },
+    {
+      "detail": "B = 11819467 bits closes Waring's ideal formula for every k",
+      "name": "waring_budget_sound"
+    },
+    {
+      "detail": "49 < log2(10^15) < 50",
+      "name": "log2_N_brocard"
+    },
+    {
+      "detail": "B = 8853759374399085 bits closes Brocard's problem",
+      "name": "brocard_budget_sound"
+    },
+    {
+      "detail": "log2(n + 2) >= 31 at n = 2^31",
+      "name": "fermat_budget"
+    },
+    {
+      "detail": "(n, l, r, B_exp, E) = (2, 13, 1191, 43, 86) meets the five side conditions",
+      "name": "sub75_witness_n2"
+    },
+    {
+      "detail": "86 is the least E the lemma gives at n = 2, for 6 <= l <= 200",
+      "name": "sub75_least_exponent_n2"
+    },
+    {
+      "detail": "the search returns that study's witnesses at n = 0, 1, 3, 5, 11",
+      "name": "sub75_table_reproduced"
+    }
+  ],
+  "fermat_calibration": {
+    "budget_bits_log2K_at_exponent_2": 66571992902,
+    "verified_through_n": 2147483648
+  },
+  "lean_constants": {
+    "sharpened": {
+      "log_K_nats": "2^(2^107)",
+      "n": 2,
+      "note": "constant exp(2^(2^(floor(23n/2)+84))) from the study abc-erdos-closures; not rechecked here",
+      "waring_threshold": "2^(2^107 + 6)"
+    },
+    "sub75": {
+      "log_K_nats": "2^(2^86)",
+      "n": 2,
+      "note": "lemma projective_abc_of_Bexp of pull request #268; side conditions checked here, lemma built locally (lean/BUILD_RECEIPT.txt)",
+      "waring_threshold": "2^(2^86 + 6)",
+      "witness_l_r_Bexp_E": [
+        13,
+        1191,
+        43,
+        86
+      ]
+    },
+    "upstream": {
+      "log_K_nats": "2^(2^113)",
+      "n": 2,
+      "waring_threshold": "2^(2^113 + 6)"
+    }
+  },
+  "log2_3_bounds": {
+    "lower": "50508/31867",
+    "upper": "24727/15601"
+  },
+  "schema": "post-abc-frontier-atlas.ladder.v1",
+  "waring": {
+    "budget_bit_length": 24,
+    "budget_bits_log2K_at_exponent_4_3": 11819467,
+    "route_cannot_reach_limit_if_bits_at_least": 11819471,
+    "verified_through_k": 471600000
+  }
+}

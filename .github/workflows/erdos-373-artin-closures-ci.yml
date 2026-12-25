@@ -1,0 +1,64 @@
+name: erdos-373-artin-closures-ci
+
+# Builds the one module of studies/erdos-373-artin-closures that needs only Mathlib and the
+# pinned Erdos373Abc package: the conditional theorem "abc implies Erdős 373" and the check
+# that its set is the Formal Conjectures set. The modules that need upstream abc-lean
+# (Theorems.Abc, Theorems.Riemann) and the Hooley proof are not built here;
+# BUILD_RECEIPT.txt records a local build of them.
+
+on:
+  pull_request:
+    paths:
+      - 'studies/erdos-373-artin-closures/**'
+      - '.github/workflows/erdos-373-artin-closures-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/erdos-373-artin-closures/**'
+      - '.github/workflows/erdos-373-artin-closures-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conditional-module:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Digests and no placeholders
+        working-directory: studies/erdos-373-artin-closures
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          if grep -nE "sorry|native_decide|^axiom " lean/*.lean; then exit 1; fi
+
+      - name: Install Lean and fetch Mathlib's prebuilt cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/erdos-373-artin-closures/lean
+          use-github-cache: false
+          build: false
+
+      - name: Build the conditional module
+        working-directory: studies/erdos-373-artin-closures/lean
+        run: lake build
+
+      - name: Replay the module with leanchecker
+        working-directory: studies/erdos-373-artin-closures/lean
+        run: lake env leanchecker Erdos373Conditional
+
+      - name: Axiom lines are the expected ones
+        working-directory: studies/erdos-373-artin-closures/lean
+        run: |
+          set -euo pipefail
+          lake env lean Erdos373Conditional.lean | tee "$RUNNER_TEMP/axioms.txt"
+          tr -d '\n' < "$RUNNER_TEMP/axioms.txt" > "$RUNNER_TEMP/flat.txt"
+          grep -q "'Erdos373.erdos_373.variants.of_abc' depends on axioms: \[propext, *Classical.choice, *Quot.sound\]" "$RUNNER_TEMP/flat.txt"
+          grep -q "'PostAbc.erdos373S_eq' does not depend on any axioms" "$RUNNER_TEMP/flat.txt"
+          grep -q "'PostAbc.sixteen_mem' does not depend on any axioms" "$RUNNER_TEMP/flat.txt"
+          if grep -q "sorryAx" "$RUNNER_TEMP/flat.txt"; then exit 1; fi
