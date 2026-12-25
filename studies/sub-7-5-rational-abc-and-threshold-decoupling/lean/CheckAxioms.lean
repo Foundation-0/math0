@@ -1,0 +1,153 @@
+import BelyiSyzygyAbcFusion
+import Sub75ExactCertificateInit
+
+/-! Full axiom audit across every public theorem in
+    `DiscreteGumbelProjective`, `Sub74ProjectiveAbc`, `BelyiSyzygyAbcFusion`,
+    and `Sub75ExactCertificateInit`. -/
+
+-- === DiscreteGumbelProjective.lean ===
+#print axioms DiscreteGumbelProjective.natCast_eq_tsum_ite
+#print axioms DiscreteGumbelProjective.tsum_exp_neg_succ
+#print axioms DiscreteGumbelProjective.tsum_geometricProb_mul_nat
+#print axioms DiscreteGumbelProjective.inv_exp_sub_one_le
+#print axioms DiscreteGumbelProjective.inv_sub_half_le_inv_exp_sub_one
+#print axioms DiscreteGumbelProjective.one_sub_pow_le_quad
+#print axioms DiscreteGumbelProjective.one_sub_pow_ge_cubic
+#print axioms DiscreteGumbelProjective.one_sub_div_pow_le_succ
+#print axioms DiscreteGumbelProjective.one_sub_div_pow_le_of_le
+#print axioms DiscreteGumbelProjective.poly_gumbel_step_lower
+#print axioms DiscreteGumbelProjective.poly_gumbel_step_upper
+#print axioms DiscreteGumbelProjective.tsum_ofReal_telescope
+#print axioms DiscreteGumbelProjective.gibbsMean_lt_ge_pow
+#print axioms DiscreteGumbelProjective.gibbsMean_lt_le_pow
+#print axioms DiscreteGumbelProjective.gibbsMean_lt_add_ge
+#print axioms DiscreteGumbelProjective.gibbsMean_tail_le_one_sub_pow
+#print axioms DiscreteGumbelProjective.gibbsMean_tail_ge_one_sub_pow
+#print axioms DiscreteGumbelProjective.meanDeficit_add_meanHigherWeight
+#print axioms DiscreteGumbelProjective.meanHigherWeight_eq_sum
+#print axioms DiscreteGumbelProjective.sum_pow_le_two_mul_pow
+#print axioms DiscreteGumbelProjective.meanHigherWeight_ge
+#print axioms DiscreteGumbelProjective.log_one_add_le_trapezoid
+#print axioms DiscreteGumbelProjective.harmonicReal_sub_log_sub_inv_mono
+#print axioms DiscreteGumbelProjective.harmonicReal_64_ge
+#print axioms DiscreteGumbelProjective.harmonicReal_sub_log_ge_64
+#print axioms DiscreteGumbelProjective.meanExcess_eq_tsum_tail
+#print axioms DiscreteGumbelProjective.meanExcess_le_cubic
+#print axioms DiscreteGumbelProjective.gibbsMean_tail_ge_quad
+#print axioms DiscreteGumbelProjective.meanExcess_ge_quad
+#print axioms DiscreteGumbelProjective.gibbsMean_lt_ge_pow2
+#print axioms DiscreteGumbelProjective.gibbsMean₂_mono
+#print axioms DiscreteGumbelProjective.gibbsMean₂_add
+#print axioms DiscreteGumbelProjective.gibbsMean₂_const
+#print axioms DiscreteGumbelProjective.gibbsMean₂_fst
+#print axioms DiscreteGumbelProjective.gibbsMean₂_snd
+#print axioms DiscreteGumbelProjective.gibbsMean₂_mul_sep
+#print axioms DiscreteGumbelProjective.gibbsMean₂_finset_sum
+#print axioms DiscreteGumbelProjective.expectedCard_proj_eq
+#print axioms DiscreteGumbelProjective.pointwise_trim_excess_ge
+#print axioms DiscreteGumbelProjective.pointwise_min_save_ge
+#print axioms DiscreteGumbelProjective.expectedCard_projTrimSet_ge
+#print axioms DiscreteGumbelProjective.expectedCard_projLowSet_add_le
+#print axioms DiscreteGumbelProjective.projTransform_mem_levelWeight
+#print axioms DiscreteGumbelProjective.projTransform_support_spec
+#print axioms DiscreteGumbelProjective.hasPoleOrderLE_proj_one
+#print axioms DiscreteGumbelProjective.costLE_higherWeight_le_proj
+#print axioms DiscreteGumbelProjective.costLE_hasPoleOrderLE_proj
+#print axioms DiscreteGumbelProjective.summable_logTail2
+#print axioms DiscreteGumbelProjective.logTail2_ge_sum
+#print axioms DiscreteGumbelProjective.logTail2_le_sum_add_tail
+#print axioms DiscreteGumbelProjective.logTail2_mono
+#print axioms DiscreteGumbelProjective.inv_le_inv_one_sub_exp_neg
+#print axioms DiscreteGumbelProjective.inv_one_sub_exp_neg_le
+#print axioms DiscreteGumbelProjective.pole_inner_sum_le_cubic
+#print axioms DiscreteGumbelProjective.pole_double_sum_le_cubic
+#print axioms DiscreteGumbelProjective.costLE_proj_one_puncture
+#print axioms DiscreteGumbelProjective.exp_neg_dyadic
+#print axioms DiscreteGumbelProjective.rpow_two_neg_le_of_pow
+#print axioms DiscreteGumbelProjective.le_rpow_two_neg_of_pow
+#print axioms DiscreteGumbelProjective.rpow_two_pos_le_of_pow
+#print axioms DiscreteGumbelProjective.le_rpow_two_pos_of_pow
+#print axioms DiscreteGumbelProjective.one_sub_inv_le_rpow_two
+#print axioms DiscreteGumbelProjective.sh1_lo_le_rpow
+#print axioms DiscreteGumbelProjective.quad_nonneg_of_Icc
+#print axioms DiscreteGumbelProjective.geom_sum_div_eq
+#print axioms DiscreteGumbelProjective.quad_mono_on_Icc
+#print axioms DiscreteGumbelProjective.logTail2_S1_le
+#print axioms DiscreteGumbelProjective.logTail2_S2_ge
+#print axioms DiscreteGumbelProjective.logTail2_S3_le
+#print axioms DiscreteGumbelProjective.trim_cross_geom_ge
+#print axioms DiscreteGumbelProjective.min_save_geom_ge
+#print axioms DiscreteGumbelProjective.exists_projective_auxiliary_sub_7_375
+
+-- === Sub74ProjectiveAbc.lean ===
+#print axioms Sub74ProjectiveAbc.teichmuller_smul_wittSizeLE
+#print axioms Sub74ProjectiveAbc.teichmuller_smul_hasOrderAt
+#print axioms Sub74ProjectiveAbc.exists_distinct_units_fin
+#print axioms Sub74ProjectiveAbc.vandermonde_homogeneous_component
+#print axioms Sub74ProjectiveAbc.dehomogenize_ne_zero
+#print axioms Sub74ProjectiveAbc.aeval_dehomogenize
+#print axioms Sub74ProjectiveAbc.ratio_le_one_of_homogeneous_eliminant
+#print axioms Sub74ProjectiveAbc.IsClearedPullback.mem_w_weightLE
+#print axioms Sub74ProjectiveAbc.IsClearedPullback.eval_mem_ball_weighted
+#print axioms Sub74ProjectiveAbc.projAtlas_width
+#print axioms Sub74ProjectiveAbc.projAtlas_sizeLE
+#print axioms Sub74ProjectiveAbc.projChartFamily_clearsPoles
+#print axioms Sub74ProjectiveAbc.projAtlas_ratio_le_one
+#print axioms Sub74ProjectiveAbc.projective_abc_of_params
+#print axioms Sub74ProjectiveAbc.projective_abc_of_Bexp
+#print axioms Sub74ProjectiveAbc.abc_log_le_exact_slope_11799_1600
+#print axioms Sub74ProjectiveAbc.abc_le_exp_exact_slope_11799_1600
+#print axioms Sub74ProjectiveAbc.abc_log_le_59_div_8
+#print axioms Sub74ProjectiveAbc.abc_log_le_37_div_5
+#print axioms Sub74ProjectiveAbc.abc_log_le_15_div_2
+#print axioms Sub74ProjectiveAbc.abc_le_exp_59_div_8
+#print axioms Sub74ProjectiveAbc.abc_le_exp_15_div_2
+#print axioms Sub74ProjectiveAbc.abc_log_le_n0
+#print axioms Sub74ProjectiveAbc.abc_log_le_n1
+#print axioms Sub74ProjectiveAbc.abc_log_le_n3
+#print axioms Sub74ProjectiveAbc.abc_log_le_n5
+#print axioms Sub74ProjectiveAbc.abc_log_le_n11
+#print axioms Sub74ProjectiveAbc.abc_log_le_n15
+#print axioms Sub74ProjectiveAbc.abc_log_le_n41
+#print axioms Sub74ProjectiveAbc.abc_log_le_n42
+#print axioms Sub74ProjectiveAbc.threshold_quadratic_m_wall
+#print axioms Sub74ProjectiveAbc.sub_7_5_slope_hierarchy
+
+-- === BelyiSyzygyAbcFusion.lean ===
+#print axioms BelyiSyzygyAbcFusion.radical_mul_le
+#print axioms BelyiSyzygyAbcFusion.radical_pow_le
+#print axioms BelyiSyzygyAbcFusion.radical_le_self
+#print axioms BelyiSyzygyAbcFusion.radical_fermat_catalan_le
+#print axioms BelyiSyzygyAbcFusion.reciprocal_sum_le_41_42
+#print axioms BelyiSyzygyAbcFusion.beal_reciprocal_sum_le_11_12
+#print axioms BelyiSyzygyAbcFusion.pillai_reciprocal_sum_le_5_6
+#print axioms BelyiSyzygyAbcFusion.BelyiSyzygyCert.Q_syz_gt_one_iff
+#print axioms BelyiSyzygyAbcFusion.BelyiSyzygyCert.canonicalN_admissible
+#print axioms BelyiSyzygyAbcFusion.master_belyi_syzygy_abc_cutoff
+#print axioms BelyiSyzygyAbcFusion.master_belyi_syzygy_L_le
+#print axioms BelyiSyzygyAbcFusion.master_belyi_syzygy_of_point_abc
+#print axioms BelyiSyzygyAbcFusion.fermat_catalan_log_cutoff
+#print axioms BelyiSyzygyAbcFusion.generalized_beal_log_cutoff
+#print axioms BelyiSyzygyAbcFusion.pure_beal_log_cutoff
+#print axioms BelyiSyzygyAbcFusion.pillai_tijdeman_log_cutoff
+#print axioms BelyiSyzygyAbcFusion.catalan_log_cutoff
+#print axioms BelyiSyzygyAbcFusion.effective_hall_cutoff
+#print axioms BelyiSyzygyAbcFusion.effective_hall_n11_cutoff
+#print axioms BelyiSyzygyAbcFusion.chebyshev_belyi_syzygy_cutoff
+#print axioms BelyiSyzygyAbcFusion.elliptic_duplication_cutoff
+#print axioms BelyiSyzygyAbcFusion.binomial_block_cutoff
+#print axioms BelyiSyzygyAbcFusion.belyi_syzygy_sharpness_at_boundary
+#print axioms BelyiSyzygyAbcFusion.boundary_witnesses_Q_eq_one
+
+-- === Sub75ExactCertificateInit.lean ===
+#print axioms Sub75ExactCertificateInit.exact_six_block_gumbel_margin
+#print axioms Sub75ExactCertificateInit.exact_slope_hierarchy
+#print axioms Sub75ExactCertificateInit.exact_point_cutoffs_beats_upstream_and_wall
+#print axioms Sub75ExactCertificateInit.exact_linear_envelopes_comparison
+#print axioms Sub75ExactCertificateInit.threshold_decoupling_separation
+#print axioms Sub75ExactCertificateInit.exact_reciprocal_gap_fermat_catalan
+#print axioms Sub75ExactCertificateInit.exact_reciprocal_gap_beal
+#print axioms Sub75ExactCertificateInit.exact_reciprocal_gap_pillai
+#print axioms Sub75ExactCertificateInit.belyi_syzygy_master_criterion_init
+#print axioms Sub75ExactCertificateInit.canonical_abc_index_admissible_init
+#print axioms Sub75ExactCertificateInit.belyi_syzygy_sharpness_wall_init
