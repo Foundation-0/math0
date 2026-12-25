@@ -1,0 +1,12 @@
+name = "Q2NonHilbertDuality"
+version = "0.1.0"
+defaultTargets = ["NonHilbertKreinDuality", "Q2BellmanCertificates", "Q2Sub63Sub57Record"]
+
+[[lean_lib]]
+name = "NonHilbertKreinDuality"
+
+[[lean_lib]]
+name = "Q2BellmanCertificates"
+
+[[lean_lib]]
+name = "Q2Sub63Sub57Record"
