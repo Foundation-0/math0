@@ -1,0 +1,8 @@
+{
+  "title": "Exact 2-adic Vandermonde valuations for arbitrarily nested nonlinear orbit differences",
+  "tex": "F_P(x)=x+4(1+x+x^2+2P(x)),\\quad D_{(L,R)}(x)=D_L(x+D_R(x))-D_L(x),\\quad v_2(M_T(a,b,c))=\\sum_{\\ell\\in L(T)}(2+v_2(n_\\ell))+v_2((b-a)(c-a)(c-b))",
+  "text": "Assign any finite ordered binary tree $T$ independent integral polynomials $P_\\ell \\in \\mathbb{Z}[x]$ and iteration counts $n_\\ell \\ge 1$ at its leaves, defining leaf displacements $D_{P,n}(x) = F_P^{\\circ n}(x) - x$ and internal differences $D_{(L,R)}(x) = D_L(x + D_R(x)) - D_L(x)$. Every tree satisfies the exact polynomial factorisation $D_T = 2^{W(T)}(1 + x + x^2 + 2Q_T)$ with $W(T) = \\sum_\\ell (2 + v_2(n_\\ell))$ independent of tree shape, forcing an odd normalised determinant quotient $v_2(M_T(a,b,c)) = W(T) + v_2((b-a)(c-a)(c-b))$ and orbit law $v_2(M_T(x_i,x_j,x_k)) = W(T) + 6 + v_2((j-i)(k-i)(k-j))$. Dropping the step factor from $4$ to $2$ fails at $n=2$.",
+  "evidence": "Standalone Init-only Lean 4.36.0 proof of the structural factorisation, exact determinant law, orbit specialisation and step-2 boundary witness replayed with leanchecker (-v and --fresh); axioms strictly within propext, Classical.choice, Quot.sound; exact-arithmetic Python oracle verified across three execution modes on 2,652 positive checks and 144 negative control checks.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/nested-nonlinear-2adic-determinants",
+  "problem": "Classify the integral polynomial residue classes and step sizes for which arbitrarily nested nonlinear orbit differences preserve exact normalised 2-adic Vandermonde determinant valuations."
+}
