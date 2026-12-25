@@ -1,0 +1,110 @@
+{
+ "action": {
+  "fixed_points": [
+   64,
+   0,
+   0,
+   0,
+   0,
+   8,
+   0,
+   8
+  ],
+  "orbit_sizes": [
+   4,
+   4,
+   4,
+   4,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ "blocks": {
+  "cubic_cost_ratio_E_once": "2048/51",
+  "cubic_cost_ratio_E_twice": "2048/83",
+  "max_block": 16
+ },
+ "characters": {
+  "multiplicities": {
+   "A1": 10,
+   "A2": 6,
+   "B1": 6,
+   "B2": 10,
+   "E": 16
+  }
+ },
+ "checks": 673,
+ "checks_by_section": {
+  "action": 70,
+  "block_diagonalization": 16,
+  "characters": 451,
+  "compression": 7,
+  "matrix": 3,
+  "negative_controls": 5,
+  "projectors": 38,
+  "quotient_lp": 65,
+  "schur_complement": 14,
+  "woodbury": 4
+ },
+ "lp": [
+  {
+   "computed_vertex_invariant": true,
+   "name": "random_symmetric",
+   "optimum": "306",
+   "rows": [
+    25,
+    4
+   ],
+   "variables": [
+    64,
+    10
+   ]
+  },
+  {
+   "computed_vertex_invariant": false,
+   "name": "orbit_budget",
+   "optimum": "377/2",
+   "rows": [
+    11,
+    11
+   ],
+   "variables": [
+    64,
+    10
+   ]
+  }
+ ],
+ "matrix_sha256": "617f477bfddacf10ab06662a422641368ce4ff6270e32b167b5a398b27744482",
+ "projectors": {
+  "ranks": [
+   10,
+   6,
+   6,
+   10,
+   32
+  ]
+ },
+ "schema": "d4-orbit-quotient-schur/1",
+ "schur": {
+  "pivot_multiplicities": [
+   4,
+   0,
+   0,
+   4,
+   4
+  ],
+  "schur_multiplicities": [
+   6,
+   6,
+   6,
+   6,
+   12
+  ]
+ },
+ "seed": 20261224,
+ "status": "PASS"
+}
