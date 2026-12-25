@@ -762,4 +762,193 @@ const S53 = (k) => F.of(5n ** BigInt(k), 3n ** BigInt(k)), plus = (a, p, q, d) =
   }
   same(seen.join(), "11,11,8,7,10,10,7,6", "what gluing gives"); ok(/^Gluing layer 2 gives 8\. Every real route costs at least 8, and the cheapest costs 11/.test(x.read()), x.read()); x.f.change("how", "out"); x.page.run(1); ok(/layer 2 taken out the cheapest route still costs 11/.test(x.read()), x.read());
 }
+
+// ------------------------------------------------------------------ post 5, the figures added with the longer version
+
+const choose = (n, k) => { let v = 1n; for (let i = 0n; i < BigInt(k); i++) v = (v * (BigInt(n) - i)) / (i + 1n); return k < 0 || k > n ? 0n : v; };
+const words = (letters, n) => range(0, n).reduce((l) => l.flatMap((w) => letters.map((x) => [...w, x])), [[]]);
+const upBits = (n) => { let k = 0; while (1n << BigInt(k) < n) k++; return k; };
+
+// letter-lens: the letters as they were posted, and the width of what they leave
+{
+  const x = one("letter-lens"), { WORDS, left, PHI } = x.data, posted = { russell: REPORT.letters["19:30"], hooke: REPORT.letters["22:50"] };
+  for (const [k, years, seconds] of [["russell", 44, 55.0881e-6], ["hooke", 32, 0.0177382]]) {
+    const W = WORDS[k], q = left(W.word); same(W.word.map((y) => (y === 1 ? "早" : "晚")).join(""), posted[k], `${k}: the posted letters`);
+    ok(total(W.word) === years && Math.abs(86400 * q.wide / seconds - 1) < 1e-5 && Math.abs(q.wide * PHI ** years - 1) < 1e-12 && q.at <= W.p / W.q + 1e-12 && W.p / W.q < q.at + q.wide + 1e-12, `${k}: width and place`);
+  }
+  x.f.change("n", 30); x.page.run(1); ok(/30 letters, 44 years: 55\.0881 µs/.test(x.read()), x.read());
+}
+
+// return-grid: the greatest common divisor, its closed form, and the orders found by stepping
+{
+  const { U, grid, closed } = one("return-grid").data;
+  for (let m = 1; m <= 4; m++) {
+    for (let n = 1; n <= 60; n++) assert.ok(grid(m, n) === closed(m, n)[0]); checks++;
+    for (let q = 2; q <= 60; q++) { let a = 0, b = 1, k = 0; do { [a, b] = [b, (m * b + a) % q]; k++; } while (a !== 0 || b !== 1 % q); for (let n = 1; n <= 60; n++) assert.ok((n % k === 0) === (grid(m, n) % BigInt(q) === 0n), `m = ${m}, q = ${q}, n = ${n}`); } checks++;
+  }
+  ok(grid(1, 24) === 144n && grid(1, 20) === 55n && U(1, 12) === 144n, "144 at 24 years and 55 at 20");
+}
+
+// late-return: every small denominator, the order of the scale in each ring, and the bands of the control
+{
+  const { CLOCKS, run, trip } = one("late-return").data, gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const order = (red, q) => { let v = red.map((_, i) => (i ? 0 : 1 % q)), k = 0; const first = v.join(); do { const t = v.at(-1); v = v.map((_, i) => ((i ? v[i - 1] : 0) + t * red[i]) % q); k++; } while (v.join() !== first); return k; };
+  for (const [k, top, fail] of [["3", 28, "26/27 27/28"], ["4", 31, "30/31"]]) { const bad = []; for (let q = 2; q <= top; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) { const r = run(k, p, q); assert.ok(total(r.letters.slice(r.start)) === order(CLOCKS[k].red, q), `${p}/${q}`); if (r.start) bad.push(`${p}/${q}`); } same(bad.join(" "), fail, `letters up to ${k} years: what does not come home`); }
+  same(["26-27", "27-28", "30-31"].map((i) => { const T = trip(i); return [T.start, T.tail, T.ring, T.years].join(); }).join(" "), "4,9,73,117 4,10,28,48 6,13,34991,61568", "tails and rings");
+  same(["26-27", "27-28"].map((i) => trip(i).letters.slice(0, 3).join("")).join(), "322,322", "both begin 3, 2, 2");
+  const F1 = CLOCKS.gold.beta; for (let q = 2; q <= 40; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) { let inside = false; for (let l = 1; l < 24; l += 2) inside ||= p / q > 1 - F1 ** (1 - 2 * l) && p / q < 1 - F1 ** (-1 - 2 * l); assert.ok(inside === run("gold", p, q).start > 0, `control ${p}/${q}`); } checks++;
+  ok(25 / 26 < 0.96159173517946807 && 26 / 27 > 0.96159173517946808, "where the threshold lies");
+}
+
+// name-arcs: as many as fit, and no more
+{
+  const { room } = one("name-arcs").data; for (const k of [3, 4, 5, 8]) for (const h of [1, 2]) { const n = room(k, h); ok(n * h <= Math.max(k, h * 1) && (n + 1) * h > k, `width 1/${k}, moves 1/${h}`); } same(room(3, 0), 1, "one when every move is allowed");
+}
+
+// cost-tree: the loss as a divergence and as an area, and the words counted one by one
+{
+  const x = one("cost-tree"), { SETS, facts, leaves } = x.data;
+  for (const c of Object.values(SETS)) {
+    const f = facts(c); ok(Math.abs(f.best - f.equal - f.gap) < 1e-12 && Math.abs(f.gap - f.area) < 1e-7, `costs ${c}: ${f.gap} and ${f.area}`);
+    const grow = (b) => { let best = 1; const inner = c.filter((v) => v <= b).map((v) => grow(b - v)); if (inner.length) best = Math.max(best, total(inner)); return best; };
+    for (let b = 1; b <= 9; b++) ok(leaves(c, b) === grow(b) && leaves(c, b) <= f.rho ** b + 1e-9 && leaves(c, b) >= f.rho ** (b - Math.max(...c) + 1) - 1e-9, `costs ${c}, budget ${b}`);
+  }
+  const f = facts([1, 2]); ok(f.best.toFixed(6) === "0.694242" && f.gap.toFixed(6) === "0.027575", "0.694242 and 0.027575");
+}
+
+// block-cost: whole numbers for the second dip, every short block listed, and Lambert's formula
+{
+  const x = one("block-cost"), { costs, lambert } = x.data, C = 20, SIZES = [1, 2, 4, 8, 16, 32, 64], exact = SIZES.map((m) => { let pay = 0n; for (let k = 1; k <= m; k++) pay += choose(m, k) * 3n ** BigInt(k) * 17n ** BigInt(m - k) * BigInt(upBits(BigInt(m)) + upBits(choose(m, k))); const D = 20n ** BigInt(m), all = D ** 20n, none = 17n ** BigInt(20 * m); return (1000000n * (all * D + 20n * (all - none) * D + 20n * pay * all)) / (20n * BigInt(m) * D * all); });
+  same(exact.join(), "1011240,790498,764624,778016,768370,717268,674241", "the exact floors"); const J = costs({ code: "rank", p: 0.15, beta: 0, shared: false }); same(SIZES.map((m) => Math.floor(1e6 * J[m])).join(), exact.join(), "and the figure");
+  for (const code of ["two", "rank"]) for (const p of [0.05, 0.3]) for (const beta of [0, 0.6]) {
+    const L = costs({ code, p, beta, shared: true }); for (let m = 1; m <= 9; m++) { let s = 1 / C; for (const w of words([0, 1], m)) { let v = w[0] ? p : 1 - p; for (let i = 1; i < m; i++) { const on = p * (1 - beta) + (w[i - 1] ? beta : 0); v *= w[i] ? on : 1 - on; } const k = total(w); if (k) s += v * (1 + (code === "two" ? m : upBits(BigInt(m)) + upBits(choose(m, k)))); } assert.ok(Math.abs(s / m - L[m]) < 1e-12, `${code} ${p} ${beta} ${m}`); } checks++;
+  }
+  for (const p of [0.01, 0.03, 0.05, 0.1]) for (const beta of [0, 0.3]) {   // the formula leaves out empty lines, so it is held against the cost without them
+    const cost = (m) => (1 + 1 / C) / m + 1 - (1 - p) * (1 - p * (1 - beta)) ** (m - 1), m = lambert({ p, beta }), best = range(1, 65).reduce((a, k) => (cost(k) < cost(a) ? k : a));
+    ok(Math.abs(best - m) < 1 && cost(m) <= Math.min(cost(m - 0.01), cost(m + 0.01)), `p = ${p}: the best length ${m}`);
+  }
+  for (const beta of [0, 0.3]) { const L = costs({ code: "two", p: 0.05, beta, shared: false }); ok(Math.abs(L.indexOf(Math.min(...L.slice(1))) - lambert({ p: 0.05, beta })) < 1, "and against the whole cost when few lines are empty"); }
+  ok(lambert({ p: 0.402, beta: 0 }) > 1 && lambert({ p: 0.404, beta: 0 }) === null, "too full to skip past 40.3%"); x.f.press("dip"); x.page.run(1); ok(/stops at 4, and 64 is better/.test(x.read()), x.read());
+}
+
+// batch-waves: both timetables are legal, and the ratios
+{
+  const { CASES, plan } = one("batch-waves").data, R = (id, m) => { const P = plan(id, m); return [P.apart.length, P.D]; };
+  for (const id of Object.keys(CASES)) for (let m = 1; m <= 9; m++) {
+    const P = plan(id, m), sent = [P.apart.map((b) => b.on), P.mixed.map((b) => b.map((v) => v.c))], sum = range(0, P.C).map((c) => total(P.loads.map((r) => r[c])));
+    for (const l of sent) { assert.ok(l.every((b) => b.length <= P.W && new Set(b).size === b.length) && range(0, P.C).every((c) => l.filter((b) => b.includes(c)).length === sum[c]), `${id}, ${m}: legal`); } ok(P.D >= Math.max(...sum) && P.D * P.W >= P.E && Math.max(...P.loads.flat()) <= m, `${id}, ${m}: no fewer is possible`);
+  }
+  for (let m = 1; m <= 9; m++) { const P = plan("one", m); if (m <= 4) ok(Math.abs(P.apart.length / P.win - (2 - 1 / Math.min(4, m))) < 1e-12, `one window, up to ${m}`); let best = 0; for (let d = 1; d <= m; d++) best = Math.max(best, 1 + Math.floor((2 * d * 8) / 9) / d); const [n, d] = R("two", m); ok(Math.abs(n / d - best) < 1e-12, `two windows, up to ${m}`); }
+  same([R("two", 8), R("two", 9), R("tight", 1)].join(" "), "11,4 25,9 2,1", "11/4, 25/9 and 2");
+}
+
+// gini-curve: the pair of windows that reaches it, and random windows that never pass it
+{
+  const { curve, bound, worst } = one("gini-curve").data, rand = one("gini-curve").page.H.rng(5);
+  for (const C of [9, 12, 20]) {
+    for (let g = 1; g <= C + 1e-9; g += 0.1) { const v = worst(Math.min(g, C), C); assert.ok(Math.abs(v.ratio - curve(Math.min(g, C), C)) < 1e-9 && Math.abs(v.g - Math.min(g, C)) < 1e-9 && v.p >= 0 && v.p <= 1 && v.ratio <= bound(g) + 1e-9, `C = ${C}, g = ${g}: ${v.ratio}`); } checks++;
+    for (let i = 0; i < 4000; i++) { let E = 0, S = 0, N = 0, D = 0; for (let t = 0; t < 1 + Math.floor(rand() * 3); t++) { const l = range(0, 1 + Math.floor(rand() * 10)).map(() => (rand() < 0.5 ? 1 + Math.floor(rand() * C) : [1, 4, 5, 9][Math.floor(rand() * 4)])); E += total(l); S += total(l.map((h) => h * h)); N += total(l.map((h) => Math.ceil(h / 8))); D += Math.max(l.length, Math.ceil(total(l) / 8)); } assert.ok(N / D <= curve(S / E, C) + 1e-9, `random windows: ${N}/${D}`); } checks++;
+  }
+  const win = [...Array(22).fill([...Array(5).fill(9), 4, 4, 4]), ...Array(3).fill([...Array(6).fill(9), 4, 4])]; same([total(win.flat().map((h) => Math.ceil(h / 8))), total(win.map((l) => Math.max(l.length, Math.ceil(total(l) / 8)))), total(win.flat().map((h) => h * h)) / total(win.flat())].join(), "328,200,8", "the 25 windows"); ok(Math.abs(curve(8, 9) - 41 / 25) < 1e-12 && Math.abs(curve(8.6, 9) - 137 / 75) < 1e-12, "41/25 and 137/75");
+}
+
+// queue-price: the known values, the polynomials, and the approach to the limit
+{
+  const { ratio, least, T0, KAPPA } = one("queue-price").data, P = { 2: [1, -6, 1], 3: [4, -56, 24, -3], 4: [27, -680, 540, -160, 16], 5: [256, -10128, 12800, -6600, 1500, -125], 6: [3125, -178542, 328125, -257040, 98280, -18144, 1296] };
+  same([2, 3, 4, 8, 16].map((B) => least(B).bits.toFixed(4)).join(), "2.5431,3.7615,4.6073,6.6220,8.6256", "the table"); ok(Math.abs(least(2).value - 3 - 2 * Math.SQRT2) < 1e-12 && KAPPA.toFixed(4) === "1.5441", "3 + 2√2 and κ");
+  for (const [B, co] of Object.entries(P)) { const z = least(+B).value, size = total(co.map((c, i) => Math.abs(c) * z ** (co.length - 1 - i))); ok(Math.abs(co.reduce((s, c) => s * z + c, 0)) / size < 1e-12, `B = ${B}: a root of its polynomial`); }
+  let last = 0; for (let B = 2; B <= 64; B++) { const L = least(B); for (let x = 1.01; x < 4; x += 0.03) assert.ok(ratio(x, B) >= L.value - 1e-9 * L.value); assert.ok(L.value / B ** 2 > last && L.value / B ** 2 < KAPPA && Math.abs((L.value / B ** 2 - KAPPA * (1 - T0 ** 2 / (12 * B * B))) * B ** 4) < 0.11, `B = ${B}`); last = L.value / B ** 2; } checks++;
+}
+
+// queue-fiber: every arrival word tried
+{
+  const { fits, real } = one("queue-fiber").data, log = { dots: (d) => +(d >= 0), times: (d) => +(d !== 0), sizes: Math.abs, both: (d) => d };
+  for (let n = 3; n <= 6; n++) for (let B = 2; B <= 4; B++) {
+    const all = words(range(0, B + 1), n).map((A) => { let q = 0; const d = A.map((a) => { const v = q + a - 1; q = Math.max(v, 0); return v; }); return { A, q, d }; }).filter((r) => !r.q), me = all.find((r) => r.A.join() === real(n).join());
+    for (const [k, f] of Object.entries(log)) same(fits(n, B, k).map((A) => A.join("")).sort().join(), all.filter((r) => r.d.map(f).join() === me.d.map(f).join()).map((r) => r.A.join("")).sort().join(), `n = ${n}, B = ${B}, ${k}`);
+    let row = [1]; for (let i = 0; i <= n; i++) row = range(0, row.length + B).map((j) => total(range(0, B + 1).map((a) => row[j - a] || 0))); same(fits(n, B, "dots").length, row[n] / (n + 1), "the coefficient formula"); same([fits(n, B, "sizes").length, fits(n, B, "both").length].join(), `${n},1`, "sizes, and sizes with dots");
+  }
+}
+
+// relay-map: every setting and every hour
+{
+  const { join, slow } = one("relay-map").data; for (let a1 = 0; a1 <= 8; a1++) for (let b1 = 0; b1 <= 4; b1++) for (let a2 = 0; a2 <= 12; a2++) for (let b2 = 0; b2 <= 4; b2++) for (const how of ["row", "side"]) { const [a, b] = join(a1, b1, a2, b2, how); for (let x = -3; x <= 12; x++) assert.ok(Math.max(a, x + b) === slow(x, a1, b1, a2, b2, how)); } checks++;
+}
+
+// who-waited: the determinant against the stories, and every graph of three jobs
+{
+  const { CASES, stories, matrix, det } = one("who-waited").data; same(Object.keys(CASES).map((k) => stories(k).length).join(), "4,3,2,4,0", "stories"); same(["ties", "loop"].map((k) => det(matrix(k))).join(), "4,3", "determinants");
+  const E = range(0, 4).flatMap((i) => range(1, 4).filter((j) => j !== i).map((j) => [i, j])); let seen = 0;
+  for (let m = 0; m < 1 << E.length; m++) { const e = E.filter((_, i) => (m >> i) & 1), into = range(1, 4).map((v) => e.filter((x) => x[1] === v).map((x) => x[0])); if (into.some((l) => !l.length)) continue; let n = 0; for (const a of into[0]) for (const b of into[1]) for (const c of into[2]) { const up = [0, a, b, c]; n += [1, 2, 3].every((v) => up[up[up[v]]] === 0); } const L = into.map((l, i) => range(0, 3).map((j) => (i === j ? l.length : -(l.includes(j + 1))))); assert.ok(det(L) === n); seen += n > 0; } checks++; same(seen, 304, "graphs with a story");
+}
+
+// glass-stage: the tables found by trying them all, and every move
+{
+  const { TABLES, ARMS, pose, LEFT } = one("glass-stage").data, found = [];
+  for (const c of words([1, 2, 3, 4], 5)) for (let w = 0; w <= 8; w++) { const t = [...c, w], p = range(0, 6).map((h) => pose(t, h, false)), still = (h, l) => l.every((i) => p[h][i] === p[0][i]); if (still(1, [6, 7, 9, 10, 11]) && p[2][6] > p[0][6] && still(2, [10]) && p[3][10] > p[0][10] && still(4, [11]) && p[5][11] > p[0][11]) found.push(t.join()); }
+  same(found.sort().join(" "), TABLES.map((t) => t.join()).sort().join(" "), "the same twenty"); same(["moves", "second", "third"].map((k) => TABLES.filter(LEFT[k]).length).join(), "20,10,4", "20, 10, 4");
+  const free = (h) => [h, Math.max(-1, h), Math.max(0, h - 1), Math.max(0, h - 4), Math.max(0, h - 2), Math.max(0, h - 2), Math.max(0, h - 4)], sig = new Set();
+  for (const t of TABLES) { const r = pose(t, 0, false), taut = []; for (let h = -2; h <= 6; h++) { const p = pose(t, h, false), g = pose(t, h, true), f = h >= 0 ? Math.max(h - 1, 0) : Math.min(0, h + 1), c = Math.max(0, h - 2); same([4, 5, 6, 7, 9, 10, 11].map((i) => p[i] - r[i]).join(), free(h).join(), "strings free"); same(g.map((v, i) => v - r[i]).join(), [f, f, f, f, h, h, f, f, c, c, c, f].join(), "under glass"); taut.push(...[p, g].map((q) => ARMS(...t).map(([i, j, k]) => +(q[j] === q[i] + k)).join(""))); }
+    const a = pose(t, 2, false), b = pose(t, 4, false); assert.ok(LEFT.second(t) === (a[6] + t[1] === a[9] + t[3]) && LEFT.third(t) === (LEFT.second(t) && b[7] + t[2] === b[10] + t[4])); if (LEFT.third(t)) { sig.add(taut.join()); same(r[11], 8 + t[2], "the hour of the last dancer"); } } same(sig.size, 1, "the last four touch alike at every step");
+}
+
+// dial-states: the machine against the languages left after every beginning, for every word of up to six letters
+{
+  const { WORDS, machine, formula } = one("dial-states").data; same(["one", "two", "four", "turn2", "turn4"].map((k) => machine(WORDS[k]).states.length).join(), "16,16,16,22,28", "the five programs");
+  const least = (w) => { const n = w.length, l = []; for (let m = 0; m < 1 << (n - 1); m++) { let s = "", ok = true, on = new Set(); for (let i = 0; i < n; i++) { if (on.has(w[i])) ok = false; on.add(w[i]); s += "o"; if (i < n - 1 && (m >> i) & 1) { s += "t"; on = new Set(); } } if (ok) l.push(s); } const rest = new Map(); for (const s of l) for (let i = 0; i <= s.length; i++) { const k = s.slice(0, i); if (!rest.has(k)) rest.set(k, []); rest.get(k).push(s.slice(i)); } return new Set([...rest.values()].map((v) => v.sort().join())).size; };
+  let count = 0; for (let n = 1; n <= 6; n++) for (const w of words(["A", "B", "C"], n)) { const s = w.join(""); assert.ok(least(s) === machine(s).states.length && least(s) === formula(s), s); count++; } checks++; same(count, 1092, "words of three letters"); Object.values(WORDS).forEach((w) => same(least(w), formula(w), w));
+}
+
+// vow-decoder: both messages, every misreading, and the three shares that are noticed
+{
+  const { LINES, read, swap, second } = one("vow-decoder").data, R = LINES.map(read); same(R.map((r) => r.letter).join(""), "IDOOURSLEAR", "the vow"); same(R.map((r) => r.at).join(""), "24424675367", "the places"); same(second(R.map((r) => r.at)), "YOURS.", "the second message");
+  let clean = 0, large = 0; LINES.forEach((s, i) => { for (let j = 1; j <= 7; j++) { const r = read(swap(s, j)); if (!r.at) clean++; else if (second(R.map((q, k) => (k === i ? r.at : q.at))) === null) large++; } }); same([clean, large].join(), "11,7", "18 of 77 are noticed");
+  let code = 0, seen = 0; for (const w of words(["E", "Y"], 7)) { const s = w.join(""); if (!read(s).at) code++; else for (let j = 1; j <= 7; j++) seen += !read(swap(s, j)).at; } same([code, seen].join(), "16,112", "112 of 784");
+  const N = 28n ** 6n; ok(7n ** 10n < N && N <= 7n ** 11n, "eleven lines and no fewer"); let S = 0n; for (let i = 0n; i < 11n; i++) { const f = 7n ** i, a = (N % (7n * f)) / f, b = N % f; S += b * (a + 1n) * (6n - a) + (f - b) * a * (7n - a); } same(F.of(11n * N + S, 77n * N).join("/"), "2185/9856", "with a range check"); const L = 7n ** 10n, t = N / L, r = N % L; same(F.sub(F.of(1), F.of(2n * ((L * t * (t - 1n)) / 2n + r * t), 7n * N)).join("/"), "12641/14336", "the best rearrangement");
+}
+
+// lear-cube: the weights of the whole code, those of its dual, and the ways to explain a few flips
+{
+  const { LINES, HITS, fill, odd, key, explain } = one("lear-cube").data, rand = one("lear-cube").page.H.rng(9), any = () => fill(range(0, 27).map(() => +(rand() < 0.5))); for (let i = 0; i < 300; i++) { const b = any(); assert.ok(odd(b).length === 0 && (total(b) === 0 || total(b) >= 8)); } checks++;
+  const P = []; for (let m = 0; m < 65536; m++) { const r = [0, 4, 8, 12].map((s) => (m >> s) & 15), bits = (v) => range(0, 4).reduce((s, i) => s + ((v >> i) & 1), 0); if (r.every((v) => bits(v) % 2 === 0) && (r[0] ^ r[1] ^ r[2] ^ r[3]) === 0) P.push([m, total(r.map(bits))]); } same(P.length, 512, "square layers"); const wt = new Map(P), A = Array(65).fill(0); for (const [z] of P) { const v = Array(33).fill(0); for (const [a, k] of P) v[k + wt.get(a ^ z)]++; v.forEach((p, i) => p && v.forEach((q, j) => { A[i + j] += p * q; })); }
+  same(range(0, 33).filter((i) => A[i]).map((i) => `${i}:${A[i]}`).join(" "), "0:1 8:216 12:1728 14:6912 16:24732 18:97536 20:395712 22:1128960 24:3706344 26:7755264 28:16818048 30:22468608 32:29409606", "how many of each weight"); ok(total(A) === 2 ** 27 && range(0, 65).every((i) => A[i] === A[64 - i]), "2^27 in all");
+  const dual = (k) => { let s = 0n; for (let i = 0; i <= 64; i++) if (A[i]) for (let j = 0; j <= k; j++) s += BigInt(A[i]) * (j % 2 ? -1n : 1n) * choose(i, j) * choose(64 - i, k - j); return s / 2n ** 27n; }; same(range(1, 9).map(dual).join(), "0,0,0,48,0,192,0,2304", "the dual");
+  same(new Set(range(0, 64).map((n) => HITS[n].join())).size, 64, "64 places, 64 different triples"); const ways = (S) => explain([...key(S)]).length; for (let i = 0; i < 60; i++) { const S = [...new Set(range(0, 1 + (i % 3)).map(() => Math.floor(rand() * 64)))]; assert.ok(ways(S) === 1, S.join()); } checks++;
+  same([ways([0, 1, 4, 5]), ways([0, 1, 4, 16]), ways([0, 5, 17, 20]), ways([0, 1, 2, 4])].join(), "4,2,2,1", "a square, a corner, half a box, and four places in no box");
+  const by = new Map(); for (let a = 0; a < 64; a++) for (let b = a + 1; b < 64; b++) for (let d = b + 1; d < 64; d++) for (let e = d + 1; e < 64; e++) { const seen = Array(48).fill(0); for (const v of [a, b, d, e]) for (const l of HITS[v]) seen[l] ^= 1; const k = seen.join(""); by.set(k, (by.get(k) || 0) + 1); }
+  const share4 = {}; for (const n of by.values()) share4[n] = (share4[n] || 0) + 1; same(JSON.stringify(share4), '{"1":621120,"2":6912,"4":108}', "four mistakes"); let share = 0; for (let a = 0; a < 64; a++) for (let b = a + 1; b < 64; b++) share += LINES.some((l) => l.includes(a) && l.includes(b)); same(share, 48 * 6, "neighbours");
+}
+
+// darwin-grid: all routes, and the rows shuffled
+{
+  const { ROWS, SAID, LINES, score } = one("darwin-grid").data; same(LINES.main.join(""), "一生春衣渡雪春時", "from top left"); same(LINES.anti.join(""), "衣春梳秋雪成將春", "from top right"); same(LINES.anti.filter((x, i) => x !== SAID[1][i]).length, 1, "one character differs");
+  let best = [0, 0]; const go = (p) => { if (p.length === 8) { const s = score(p); if (s > best[0]) best = [s, 1]; else if (s === best[0]) best[1]++; return; } for (let i = 0; i < 8; i++) if (!p.includes(i)) go([...p, i]); }; go([]); same(best.join(), "15,1", "one best route of 40,320");
+  let poly = [1n]; ROWS.forEach((r, i) => { const f = [0n, 0n, 0n]; r.forEach((a, j) => r.forEach((b, k) => { if (j !== k) f[(a === SAID[0][i]) + (b === SAID[1][i])]++; })); poly = range(0, poly.length + 2).map((d) => f.reduce((s, v, e) => s + v * (poly[d - e] || 0n), 0n)); }); same(F.of(poly[15], 56n ** 8n).join("/"), "1/1727094849536", "with every row shuffled");
+}
+
+// lag-map: past the bound it is right, and without the shift it cannot tell the orders apart
+{
+  const { SEQ, weigh, answer, dot6, V } = one("lag-map").data; for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const d = dot6(String.fromCharCode(a), String.fromCharCode(b)); assert.ok(a === b ? d === 6 : d <= 4); } checks++;
+  for (const s of ["ABCA", "ACBA", "FBCDEAGHAF"]) { const need = Math.log(s.length - 1 + V) / 2; for (let b = need + 0.01; b < 24; b += 0.7) { const r = weigh(s, { beta: b, shift: true, late: false }); assert.ok(r.best === answer(s) && r.share > 0.5, `${s} at ${b}`); } } checks++;
+  const flat = (s) => Object.entries(weigh(s, { beta: 4, shift: false, late: false }).by).sort().map(([k, v]) => k + v.toFixed(12)).join(); same(flat("ABCA"), flat("ACBA"), "blind to order"); const n = SEQ.twice.length, lg = Math.log(n - 1 + V); ok(weigh(SEQ.twice, { beta: ((lg + 0.1) * n + lg) / 2 + 0.1, shift: true, late: true }).best === answer(SEQ.twice), "the latest match");
+}
+
+// theme-flow: the sums, both distances, and the bound on chance
+{
+  const { THEMES, moved } = one("theme-flow").data, M = moved(false), S = moved(true); same([M.n, M.m, S.m].join(), "1689,1048576,977486", "totals"); same([`${M.up}/${M.all}`, `${S.up}/${S.all}`].join(), "125340995/885522432,62022209/550324618", "what has to be moved"); ok(Math.abs(M.value - total(THEMES.map(([, a, b]) => Math.abs(a / 1689 - b / 1048576))) / 2) < 1e-12 && M.value.toFixed(4) === "0.1415", "half the sum of the gaps"); ok(15 - (2 * 1689 * ((1048576 * M.value) / (1689 + 1048576)) ** 2) / Math.LN2 < -80, "under 2^−80");
+}
+
+// context-phase: the memory run as the page runs it
+{
+  const { kept, forget, HALF } = one("context-phase").data; for (const h of [HALF, 64]) { let mem = []; const oldest = []; for (let n = 1; n <= 6 * h; n++) { if (mem.length === 2 * h) mem = mem.slice(h); mem.push(n); oldest[n] = mem[0]; assert.ok(mem.length === kept(n, h), `${n} letters`); } for (let n = h + 1; n <= 3 * h; n++) { let k = 0; while (oldest[n + k] <= n) k++; assert.ok(k === forget(kept(n, h) - h, h), `forgetting from ${n}`); } checks++; }
+}
+
+// numbers in post 5 that have no figure of their own
+{
+  const tail = (N, K, s, j) => F.of(range(j, s + 1).reduce((t, i) => t + choose(K, i) * choose(N - K, s - i), 0n), choose(N, s)).join("/"); same(tail(136, 71, 33, 26), "1063045933965141/2989262529030334370", "rings and kisses"); same(tail(120, 60, 17, 15), "1036585/1901757117", "and without the lead");
+  const COLS = 20, cells = REPORT.raster.map((r) => range(0, COLS).map((i) => { let v = parseInt(r.slice(2 * i, 2 * i + 2), 16), k = 0; while (v) { k += v & 1; v >>= 1; } return k; })), per = cells.map(total), T = total(per), full = cells.flat().filter(Boolean).length, busy = per.filter(Boolean).length;
+  same([T, 129 + COLS * busy + 8 * full, 129 + COLS * busy + total(cells.flat().filter(Boolean).map((k) => 3 + upBits(choose(8, k)))), upBits(choose(20640, 1038))].join(), "1038,7737,6867,5931", "four ways to price the picture");
+  const hit = (N, j, k) => { let p = 1; for (let i = 0; i < j; i++) p *= (N - k - i) / (N - i); return 1 - Math.max(0, p); }, a = 129 + 2580 * hit(20640, 160, 1038) + 20640 * hit(20640, 8, 1038), b = 129 + COLS * busy + 160 * total(per.map((k) => hit(160, 8, k))); ok(a >= 9689.81 && a < 9689.82 && b >= 8468.98 && b < 8468.99, `what shuffled dots cost: ${a}, ${b}`);
+}
+
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);

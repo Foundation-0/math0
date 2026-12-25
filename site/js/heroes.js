@@ -74,6 +74,18 @@ window.M0H = (() => {
     text(c, s, x, y, size, color = "#f5f1e8", { align = "center", base = "middle", italic = false } = {}) {
       c.font = `${italic ? "italic " : ""}${size}px KaTeX_Main, "Times New Roman", serif`; c.textAlign = align; c.textBaseline = base; c.fillStyle = color; c.fillText(s, x, y);
     },
+    path(c, pts) { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); },
+    /** The axes of a small chart in the box x, y, w, h. A tick is [value, label]. Returns the maps from values to pixels. */
+    plot(c, { x, y, w, h, xs, ys, xt = [], yt = [], xl, yl, fs }) {
+      const X = (v) => x + ((v - xs[0]) / (xs[1] - xs[0])) * w, Y = (v) => y + h - ((v - ys[0]) / (ys[1] - ys[0])) * h, soft = "rgba(245,241,232,.68)";
+      c.lineWidth = 1; c.strokeStyle = "rgba(245,241,232,.11)";
+      for (const [v, s] of yt) { H.line(c, [x, Y(v)], [x + w, Y(v)]); H.text(c, s, x - 7, Y(v), fs * 0.82, soft, { align: "right" }); }
+      c.strokeStyle = "rgba(245,241,232,.45)"; H.line(c, [x, y + h], [x + w, y + h]);
+      for (const [v, s] of xt) { H.line(c, [X(v), y + h], [X(v), y + h + 4]); H.text(c, s, X(v), y + h + fs * 0.95, fs * 0.82, soft); }
+      if (xl) H.text(c, xl, x + w / 2, y + h + fs * 2.2, fs * 0.9, soft, { italic: true });
+      if (yl) H.text(c, yl, x, y - fs * 0.9, fs * 0.9, soft, { italic: true, align: "left" });
+      return [X, Y];
+    },
     /** A point of space on the canvas: turned by yaw, seen from above by pitch, in perspective. Returns [x, y, scale]. */
     view(w, h, size, yaw, pitch, far = 4.2) {
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
