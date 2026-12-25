@@ -1,0 +1,6 @@
+name = "BelyiSyzygyMaster"
+version = "0.1.0"
+defaultTargets = ["BelyiSyzygyMaster"]
+
+[[lean_lib]]
+name = "BelyiSyzygyMaster"
