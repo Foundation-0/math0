@@ -348,7 +348,10 @@ class Posts(Case):
         "02": ["fibre-weigh", "tesseract", "witness-limit", "join-energy", "deletion-cost"],
         "03": ["port-weights", "orbit-sweep", "trap-block", "traps", "restart-cost"],
         "04": ["sessions", "silent-fallback", "audit", "wrong-weights"],
-        "05": ["golden-clock", "braille-raster", "waiting-carry", "modular-doors", "null-sieve"],
+        "05": ["golden-clock", "letter-lens", "return-grid", "late-return", "name-arcs", "cost-tree",
+               "braille-raster", "block-cost", "batch-waves", "gini-curve", "waiting-carry", "relay-map",
+               "queue-price", "queue-fiber", "glass-stage", "who-waited", "modular-doors", "dial-states",
+               "vow-decoder", "lear-cube", "darwin-grid", "lag-map", "theme-flow", "context-phase", "null-sieve"],
     }
 
     def test_every_post_builds_with_its_figures_in_the_text(self):
@@ -381,8 +384,18 @@ class Posts(Case):
         post = next(p for p in B.build(B.SRC, self.out) if p["file"].startswith("05-"))
         body = self.page(post["slug"]).split('<article class="prose">')[1]
         params = [json.loads(html.unescape(p)) for p in re.findall(r'data-params="([^"]*)"', body)]
-        self.assertEqual(params, [{"time": "19:30"}, {"show": "opening"}, {}, {"word": "dial", "k": "3"}, {"claim": "posts"}])
-        headings = ["the-golden-clock", "a-thousand-letters", "a-wait-and-a-backlog-are-the-same-number", "how-long-may-a-silence-last", "which-links-are-real"]
+        self.assertEqual(params, [
+            {"time": "19:30"}, {"word": "russell", "n": "6"}, {"m": "1", "n": "24"}, {"x": "26-27"},
+            {"wide": "1/4", "move": "year", "by": "2", "cut": "35"}, {"costs": "1,2", "budget": "5"},
+            {"show": "opening"}, {"code": "two", "p": "5", "beta": "0"}, {"show": "two", "m": "8"}, {"C": "9", "g": "8"},
+            {}, {"how": "row", "x": "2", "a1": "4", "b1": "1", "a2": "7", "b2": "2"}, {"B": "2"},
+            {"log": "dots", "n": "5", "B": "3"}, {"h": "2", "z": "2", "watch": "moves"}, {"net": "loop"},
+            {"word": "dial", "k": "3"}, {"word": "turn4", "how": "fast"},
+            {"line": "1"}, {"mode": "write"}, {"show": "anti"},
+            {"seq": "abca", "beta": "3.5"}, {}, {"start": "11", "n": "9"}, {"claim": "posts"}])
+        headings = (["the-golden-clock"] * 6 + ["a-thousand-letters"] * 4 + ["a-wait-and-a-backlog-are-the-same-number"] * 6
+                    + ["how-long-may-a-silence-last"] * 2 + ["the-vow-that-spends-its-error-correction"] * 3
+                    + ["the-daughter-adds-up"] * 3 + ["which-links-are-real"])
         for n, heading in enumerate(headings, 1):   # each stands in the section that needs it, after the text that sends the reader there
             section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
             self.assertIn(f'id="figure-{n}"', section)

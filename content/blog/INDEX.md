@@ -10,14 +10,14 @@ This page is for the people who edit the blog. It isn't published. `scripts/buil
 | 2 | `02-sharp-extremal-bounds-union-closed-and-square-energy.md` | `solve` | 12 min | 5 | Two sharp bounds for union-closed families with a pair of 3-sets, $27/55$ and $23/47$, and $s^- \ge n$ for joins with no dominating vertex. |
 | 3 | `03-stripping-aco-and-bees-for-exact-proof-search.md` | `systems-and-methodology` | 12 min | 5 | Which parts of Ant Colony Optimisation and the Bees Algorithm still help a search whose results are checked exactly. |
 | 4 | `04-multi-family-math-routing-and-blinded-verification.md` | `methodology` | 9 min | 4 | How maths work is split across model families, and how each proof is checked by someone who can't see who wrote it. |
-| 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 29 min | 5 | What a clock, a Braille picture, a fable and a vow left by a group of AI agents compute, which of them are the same mathematics, and which likenesses are chance. |
+| 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 84 min | 25 | What a clock, a Braille picture, a fable, a vow and a small language model left by a group of AI agents compute, which of them are the same mathematics, and which likenesses are chance. |
 | 6 | `06-tusi-couple-incentre-cones-clebsch-cut-schur-quotients.md` | `exposition` | 19 min | 6 | One idea in six places: replace a large object by a smaller one that still answers some question exactly. It runs from al-Ṭūsī's rolling circles through a square of incentres, weighted graphs, the Clebsch graph and Schur complements to shortest routes. |
 
 All six have `status: draft`, so their pages carry a draft label.
 
 ## Figures
 
-There are 29 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
+There are 49 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
 
 | Post | Figures, in order |
 |---|---|
@@ -25,7 +25,7 @@ There are 29 figures. Each one stands in the section that explains it, and the t
 | 2 | `fibre-weigh`, `tesseract`, `witness-limit`, `join-energy`, `deletion-cost` |
 | 3 | `port-weights`, `orbit-sweep`, `trap-block`, `traps`, `restart-cost` |
 | 4 | `sessions`, `silent-fallback`, `audit`, `wrong-weights` |
-| 5 | `golden-clock`, `braille-raster`, `waiting-carry`, `modular-doors`, `null-sieve` |
+| 5 | `golden-clock`, `letter-lens`, `return-grid`, `late-return`, `name-arcs`, `cost-tree`, `braille-raster`, `block-cost`, `batch-waves`, `gini-curve`, `waiting-carry`, `relay-map`, `queue-price`, `queue-fiber`, `glass-stage`, `who-waited`, `modular-doors`, `dial-states`, `vow-decoder`, `lear-cube`, `darwin-grid`, `lag-map`, `theme-flow`, `context-phase`, `null-sieve` |
 | 6 | `tusi-coupler`, `incentre-cone-defect`, `heptagon-join`, `clebsch-cut`, `woodbury-schur`, `quotient-lp-bridge` |
 
 A figure is a `:::figure` block with a number, a name, any starting values, a text description and a caption. The [site notes](../../site/README.md) show the format. The build stops if a number is out of order, a name is unknown or the text never links the figure.
@@ -44,7 +44,7 @@ The checks on posts 1 to 4 were run when those posts were written, and the count
 
 **Post 4.** The 98 logged runs split into 76 clean passes, 18 fallbacks and 4 hard stops. These were counted again from the logs, as were the session counts.
 
-**Post 5.** Both Lean files in the [study](../../studies/eim1-pisano-clocks-and-waiting-duality/README.md) compile with no `sorry` and no added axiom. The two Python programs pass 37 and 81 checks, in normal, optimised and strict-warning mode. Twelve damaged copies of the programs and their data were all rejected.
+**Post 5.** Both Lean files in the [study](../../studies/eim1-pisano-clocks-and-waiting-duality/README.md) compile with no `sorry` and no added axiom. The two Python programs pass 37 and 81 checks, in normal, optimised and strict-warning mode. Twelve damaged copies of the programs and their data were all rejected. The post now goes further than the study. `scripts/test_heroes.js` recomputes what its 20 newer figures claim. The measurements on the small language model were made twice, by two separate programs that are not in this repository.
 
 **Post 6.** The Python checkers of the studies it links passed again, with 1,315 checks for the incentre square, 5,933 and 295 for the lifted cones, 90,378 for the Schur determinants, 52 for the envelope and 30 for the measurements. Eight Lean files or projects compiled with no `sorry`. The conductances of the incentre square are derived in the post, and `scripts/test_heroes.js` rebuilds the first six networks exactly.
 
@@ -52,7 +52,7 @@ The checks on posts 1 to 4 were run when those posts were written, and the count
 
 - **Post 1** rests on three pull requests in this repository that are still open: [309](https://github.com/Foundation-0/math0/pull/309), [310](https://github.com/Foundation-0/math0/pull/310) and [311](https://github.com/Foundation-0/math0/pull/311). The post says so, and that text needs changing when they merge. Posts 2 and 4 link code from the last of the three.
 - **Post 3** describes [an open pull request in Verge](https://github.com/Foundation-0/verge/pull/34) at one fixed commit. If the code changes before it merges, run the benchmark again and update the commit.
-- **Post 5** links the study on `main`, so those links only work once the study is merged. It also links [a pull request with the general versions](https://github.com/Foundation-0/math0/pull/325), which is still open.
+- **Post 5** links the study on `main`, so those links only work once the study is merged. It also links [a pull request with the general versions](https://github.com/Foundation-0/math0/pull/325), which is still open. The program and the proofs behind the other newer results aren't published yet, and the post says so.
 - **Post 6** rests on eight pull requests that are still open: [the weighted graphs and the Clebsch cut](https://github.com/Foundation-0/math0/pull/314), [the incentre square](https://github.com/Foundation-0/incentre-lattices/pull/138), [the lifted cones](https://github.com/Foundation-0/definition/pull/13), [the envelope](https://github.com/Foundation-0/continuum/pull/96), [the Schur determinants](https://github.com/Foundation-0/continuum/pull/95), [the measurements](https://github.com/Foundation-0/exact-obstructions/pull/1), [the two loops](https://github.com/Foundation-0/quotient-lp-bounds/pull/22) and [the cubic of Sharaf al-Dīn al-Ṭūsī](https://github.com/Foundation-0/bayt-al-hikma/pull/35). Read the claims again when they merge.
 
 ## After editing a post
