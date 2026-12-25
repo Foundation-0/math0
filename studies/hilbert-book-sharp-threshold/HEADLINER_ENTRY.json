@@ -1,0 +1,15 @@
+{
+  "title": "Exact Hilbert-Book threshold dichotomies at rank 37 and rank 42",
+  "tex": "n_{\\min}(r) = 2r + 3 \\iff r \\ge 37, \\qquad n_{\\min}^{\\mathrm{cone}}(r) = 2r + 3 \\iff r \\ge 42",
+  "text": "Coordinate coercivity and nonnegative row geometry force $n \\ge \\max(9, 2r+3)$ and $n(r-1) > 2r^2$ ($r \\ge 2$) with zero axiom dependencies, while pairing coordinate tests with the all-ones vector via a square-root-free polynomial row interpolation eliminates $n = 2r+3$ for all $1 \\le r \\le 36$ under matrix coercivity and all $1 \\le r \\le 41$ under star-cone coercivity. A rescaled three-moment integer realisation ($K = 10000$) meets both barriers at their exact opening ranks, proving both sharp iff thresholds and closing the $42 \\le r \\le 1368$ gap from Foundation-0/math0#212 inside Pure-Init Lean 4.36.0.",
+  "evidence": "Pure-Init Lean 4.36.0 module compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh): zero axioms for all six universal coordinate obstructions, [propext] only for the phase-transition barriers, and standard Lean axioms only for the three-moment constructions and master dichotomies; independently checked by an exact-integer Bareiss-Sylvester Python oracle (37 matrix accepts, 59 matrix rejections, 8,204 parameter/obstruction checks; 0 bare asserts, 0 floats) across 3x3 strict Python modes.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/hilbert-book-sharp-threshold",
+  "problem": "Exact minimum arm count and sharp rank thresholds for nonnegative integer Hilbert-Book matrices and star-cone signed-inertia realisations",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}
