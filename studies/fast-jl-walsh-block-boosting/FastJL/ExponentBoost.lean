@@ -210,6 +210,140 @@ theorem five_steps_below_quarter (A : Nat → Nat) (h0 : A 0 = 32) (hcap : ∀ n
   have h := five_steps_cap A 32 h0 hcap
   omega
 
+/-- Tight integer-grid bound: starting from `A 0 = 32` with the strict doubling
+cap `A (n+1) < 2 * A n` for `n < 5`, the exact maximum of `A 5` is `993`
+(the greedy worst case is `32, 63, 125, 249, 497, 993`). -/
+theorem five_step_grid_le_993 (A : Nat → Nat) (h0 : A 0 = 32) (hstep : ∀ n < 5, A (n + 1) < 2 * A n) :
+    A 5 ≤ 993 := by
+  have h1 : A 1 < 2 * A 0 := by simpa using hstep 0 (by omega)
+  have h2 : A 2 < 2 * A 1 := by simpa using hstep 1 (by omega)
+  have h3 : A 3 < 2 * A 2 := by simpa using hstep 2 (by omega)
+  have h4 : A 4 < 2 * A 3 := by simpa using hstep 3 (by omega)
+  have h5 : A 5 < 2 * A 4 := by simpa using hstep 4 (by omega)
+  rw [h0] at h1
+  omega
+
+/-- For rational exponents, five strict sub-doubling steps starting at or below
+`1/128` stay below `1/4`. For sequences
+`p : Nat → Int`, `q : Nat → Nat` with positive denominators `q n > 0` for
+`n ≤ 5`, starting exponent `a₀ = p₀/q₀ ≤ 1/128` (i.e. `128 * p 0 ≤ q 0`), and
+strict sub-doubling `a_{n+1} < 2 a_n` (i.e. `p (n+1) * q n < 2 * p n * q (n+1)`)
+for `n < 5`, the fifth exponent satisfies `a₅ < 1/4` (i.e. `4 * p 5 < q 5`). -/
+theorem five_step_rat_wall (p : Nat → Int) (q : Nat → Nat)
+    (hq : ∀ n ≤ 5, 0 < q n)
+    (h0 : 128 * p 0 ≤ (q 0 : Int))
+    (hstep : ∀ n < 5, p (n + 1) * (q n : Int) < 2 * p n * (q (n + 1) : Int)) :
+    4 * p 5 < (q 5 : Int) := by
+  have hqpos (n : Nat) (hn : n ≤ 5) : 0 < (q n : Int) := by exact_mod_cast hq n hn
+  have hq0 := hqpos 0 (by omega)
+  have hq1 := hqpos 1 (by omega)
+  have hq2 := hqpos 2 (by omega)
+  have hq3 := hqpos 3 (by omega)
+  have hq4 := hqpos 4 (by omega)
+  have hq5 := hqpos 5 (by omega)
+  -- cancellation: if c > 0 and a*c < b*c then a < b
+  have hcancel {a b c : Int} (hc : 0 < c) (h : a * c < b * c) : a < b := by
+    by_cases hle : a < b
+    · exact hle
+    · have hle' : b ≤ a := by omega
+      have hle'' : b * c ≤ a * c := OrderedRing.mul_le_mul_of_nonneg_right hle' (by omega)
+      omega
+  -- key invariant proved by explicit unrolling for k = 1..5
+  -- hk1: p 1 * q 0 < 2 * p 0 * q 1
+  have hk1 : p 1 * (q 0 : Int) < (2 : Int) * p 0 * (q 1 : Int) := by
+    have hs := hstep 0 (by omega)
+    simpa using hs
+  -- hk2: p 2 * q 0 < 4 * p 0 * q 2
+  have hk2 : p 2 * (q 0 : Int) < (4 : Int) * p 0 * (q 2 : Int) := by
+    have hs := hstep 1 (by omega)
+    have hpos2 : 0 < 2 * (q 2 : Int) := OrderedRing.mul_pos (by omega) hq2
+    have hA : p 2 * (q 1 : Int) * (q 0 : Int) < 2 * p 1 * (q 2 : Int) * (q 0 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hs hq0
+      grind
+    have hB : 2 * p 1 * (q 0 : Int) * (q 2 : Int) < (4 : Int) * p 0 * (q 1 : Int) * (q 2 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hk1 hpos2
+      grind
+    have hchain : p 2 * (q 1 : Int) * (q 0 : Int) < (4 : Int) * p 0 * (q 1 : Int) * (q 2 : Int) := by grind
+    have hrearr : (p 2 * (q 0 : Int)) * (q 1 : Int) < ((4 : Int) * p 0 * (q 2 : Int)) * (q 1 : Int) := by grind
+    exact hcancel hq1 hrearr
+  -- hk3: p 3 * q 0 < 8 * p 0 * q 3
+  have hk3 : p 3 * (q 0 : Int) < (8 : Int) * p 0 * (q 3 : Int) := by
+    have hs := hstep 2 (by omega)
+    have hpos2 : 0 < 2 * (q 3 : Int) := OrderedRing.mul_pos (by omega) hq3
+    have hA : p 3 * (q 2 : Int) * (q 0 : Int) < 2 * p 2 * (q 3 : Int) * (q 0 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hs hq0
+      grind
+    have hB : 2 * p 2 * (q 0 : Int) * (q 3 : Int) < (8 : Int) * p 0 * (q 2 : Int) * (q 3 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hk2 hpos2
+      grind
+    have hchain : p 3 * (q 2 : Int) * (q 0 : Int) < (8 : Int) * p 0 * (q 2 : Int) * (q 3 : Int) := by grind
+    have hrearr : (p 3 * (q 0 : Int)) * (q 2 : Int) < ((8 : Int) * p 0 * (q 3 : Int)) * (q 2 : Int) := by grind
+    exact hcancel hq2 hrearr
+  -- hk4: p 4 * q 0 < 16 * p 0 * q 4
+  have hk4 : p 4 * (q 0 : Int) < (16 : Int) * p 0 * (q 4 : Int) := by
+    have hs := hstep 3 (by omega)
+    have hpos2 : 0 < 2 * (q 4 : Int) := OrderedRing.mul_pos (by omega) hq4
+    have hA : p 4 * (q 3 : Int) * (q 0 : Int) < 2 * p 3 * (q 4 : Int) * (q 0 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hs hq0
+      grind
+    have hB : 2 * p 3 * (q 0 : Int) * (q 4 : Int) < (16 : Int) * p 0 * (q 3 : Int) * (q 4 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hk3 hpos2
+      grind
+    have hchain : p 4 * (q 3 : Int) * (q 0 : Int) < (16 : Int) * p 0 * (q 3 : Int) * (q 4 : Int) := by grind
+    have hrearr : (p 4 * (q 0 : Int)) * (q 3 : Int) < ((16 : Int) * p 0 * (q 4 : Int)) * (q 3 : Int) := by grind
+    exact hcancel hq3 hrearr
+  -- hk5: p 5 * q 0 < 32 * p 0 * q 5
+  have hk5 : p 5 * (q 0 : Int) < (32 : Int) * p 0 * (q 5 : Int) := by
+    have hs := hstep 4 (by omega)
+    have hpos2 : 0 < 2 * (q 5 : Int) := OrderedRing.mul_pos (by omega) hq5
+    have hA : p 5 * (q 4 : Int) * (q 0 : Int) < 2 * p 4 * (q 5 : Int) * (q 0 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hs hq0
+      grind
+    have hB : 2 * p 4 * (q 0 : Int) * (q 5 : Int) < (32 : Int) * p 0 * (q 4 : Int) * (q 5 : Int) := by
+      have := OrderedRing.mul_lt_mul_of_pos_right hk4 hpos2
+      grind
+    have hchain : p 5 * (q 4 : Int) * (q 0 : Int) < (32 : Int) * p 0 * (q 4 : Int) * (q 5 : Int) := by grind
+    have hrearr : (p 5 * (q 0 : Int)) * (q 4 : Int) < ((32 : Int) * p 0 * (q 5 : Int)) * (q 4 : Int) := by grind
+    exact hcancel hq4 hrearr
+  -- use hk5: p 5 * q 0 < 32 * p 0 * q 5
+  have h5 := hk5
+  -- Now combine with h0: 128 * p 0 ≤ q 0 to get 4 * p 5 < q 5
+  by_cases hp5 : p 5 ≤ 0
+  · -- p 5 ≤ 0, so 4*p 5 ≤ 0 < q 5
+    have : 4 * p 5 ≤ 0 := by omega
+    omega
+  · -- p 5 > 0
+    have hp5pos : 0 < p 5 := by omega
+    -- from h0: q 0 ≥ 128 * p 0, multiply by p 5 ≥ 0
+    have hmul : p 5 * (q 0 : Int) ≥ 128 * p 0 * p 5 := by
+      have := OrderedRing.mul_le_mul_of_nonneg_right h0 (by omega : 0 ≤ p 5)
+      grind
+    -- combine: 128*p0*p5 ≤ p5*q0 < 32*p0*q5
+    have hcomb : 128 * p 0 * p 5 < 32 * p 0 * (q 5 : Int) := by grind
+    by_cases hp0 : p 0 ≤ 0
+    · -- p 0 ≤ 0: then RHS ≤ 0, so p5*q0 < 0, contradicting p5 > 0, q0 > 0
+      have hnonpos : 32 * p 0 * (q 5 : Int) ≤ 0 := by
+        have hp0q5 : p 0 * (q 5 : Int) ≤ 0 := by
+          -- p0 ≤ 0, q5 ≥ 0 → p0*q5 ≤ 0
+          have := OrderedRing.mul_le_mul_of_nonneg_left hp0 (by omega : 0 ≤ (q 5 : Int))
+          grind
+        -- multiply by 32 ≥ 0
+        have := OrderedRing.mul_le_mul_of_nonneg_right hp0q5 (by omega : 0 ≤ (32 : Int))
+        grind
+      have hpos : 0 < p 5 * (q 0 : Int) := OrderedRing.mul_pos hp5pos hq0
+      have hneg : p 5 * (q 0 : Int) < 0 := by grind
+      omega
+    · -- p 0 > 0: cancel 32*p0 from 128*p0*p5 < 32*p0*q5
+      have hp0pos : 0 < p 0 := by omega
+      have hpos : 0 < 32 * p 0 :=
+        OrderedRing.mul_pos (by omega) hp0pos
+      have hrearr : (4 * p 5) * (32 * p 0) < (q 5 : Int) * (32 * p 0) := by
+        have hleft : (4 * p 5) * (32 * p 0) = 128 * p 0 * p 5 := by grind
+        have hright : (q 5 : Int) * (32 * p 0) = 32 * p 0 * (q 5 : Int) := by grind
+        rw [hleft, hright]
+        exact hcomb
+      exact hcancel hpos hrearr
+
 /-- Summary: the written `3/2`-recurrence first crosses `1/4` at index 9, the
 sharpened doubling-minus-`δ` recurrence at index 6, and five steps are
 provably impossible for any recurrence under the strict doubling cap. -/
