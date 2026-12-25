@@ -1,0 +1,6 @@
+name = "K4SpineHyperbookFrustration"
+version = "0.1.0"
+defaultTargets = ["K4SpineHyperbookFrustration"]
+
+[[lean_lib]]
+name = "K4SpineHyperbookFrustration"
