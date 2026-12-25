@@ -1,0 +1,24 @@
+{
+  "id": "higher-order-padic-odd-walls-and-kpoint-trees",
+  "title": "Which primes preserve the Vandermonde valuation of every displacement tree?",
+  "domain": "p-adic arithmetic",
+  "order": "d >= 3, with d + 1 distinct integer nodes",
+  "lean_version": "4.36.0",
+  "imports": ["Init"],
+  "lean_source": "lean/Rigidity.lean",
+  "lean_theorems": 166,
+  "main_theorems": [
+    "Rigidity.classification",
+    "Rigidity.universal_existence",
+    "Rigidity.tree_probes_iff",
+    "Rigidity.two_tree_obstruction",
+    "Rigidity.dyadic_jump",
+    "Rigidity.leaf_iff"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "kernel_replay": ["-v", "--fresh"],
+  "python_source": "scripts/check.py",
+  "python_checks": 180960,
+  "python_stdout_sha256": "90eb83d06bd5a0d3218cc8d907385cb956b0449dd53402d2be9c82676645edcc",
+  "verify": "bash scripts/verify.sh"
+}
