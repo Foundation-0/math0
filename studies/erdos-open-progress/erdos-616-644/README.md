@@ -11,7 +11,7 @@ counterexamples cannot exist (Lean proofs; see Verification for how they are rep
 Setting (as formalized, `HasLocal3r3`): $H$ is $r$-uniform, and any family of its edges
 with empty common intersection has union of size $\ge 3r-2$. $\tau(H)$ is the transversal number.
 
-Known bounds on the extremal $\tau$, both established in this study; what is open is the constant between them:
+This study gives the following bounds on the largest possible $\tau$.
 
 - **Lower side, $\tau \approx 3r/16$.** Hypergraphs of the EHT91 type (a core of size $9q-1$,
   edges taking $6q$ core vertices plus $r-6q$ private vertices, $r = 16q-2$) have the local property
@@ -21,9 +21,17 @@ Known bounds on the extremal $\tau$, both established in this study; what is ope
 - **Upper side, $\tau \le (r+4)/5$.** `erdos616_full_pairwise_closure` proves $5\tau \le r+4$ for every
   such $H$.
 
-So $3/16 \lesssim \tau/r \lesssim 1/5$ asymptotically, and the open question is the true constant in
-$[3/16, 1/5]$. The results below restrict where a construction beating $3/16$ could live. They do
-not prove or refute a conjecture about $3/16$ themselves.
+### Comparing the integer bounds
+
+For $r\ge3$, our theorem gives $5t\le r+4$ when $2\le t\le\tau$. Taking $t=\tau$ gives $\tau\le\lfloor(r+4)/5\rfloor$. The bound also holds when $\tau\le1$.
+
+The [linear error proof in solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/blob/28328e8583185b3f38cab3461e26904882330fcc/results/erdos-616-local-transversals/LINEAR-ERRORS.md) gives $\tau\le\lceil(r+2)/(5+10^{-8})\rceil$. The smaller leading coefficient puts the unknown optimal asymptotic constant in $[3/16,1/(5+10^{-8})]$.
+
+Rounding matters. Write $r=5m+j$ with $1\le j\le5$. Our bound is $m+1$. The other bound is smaller exactly when $m\ge(j+2)10^8$. The first such $r$ is $1{,}500{,}000{,}001$, at $j=1$. Before that, ours wins or ties. At $r=10$ the bounds are 2 and 3. At $r=1{,}500{,}000{,}000$ both give $300{,}000{,}000$.
+
+[Exact checks](../verify_bounds_and_identities.py) cover all five residue classes. The same script checks the characteristic polynomials of the cycles $C_5$ and $C_7$, the product of the FCC and scaled BCC Gram matrices, and the Hadamard identity $H_4P=2PF$. These finite identities are independent of the transversal bounds.
+
+### Further restrictions on constructions
 
 - **Universal $s$-intersecting lemma** (`s_intersecting_tau_bound`): a non-empty
   $r$-uniform $s$-intersecting hypergraph ($s \ge 2$) with $\tau(H) \ge t \ge 1$
