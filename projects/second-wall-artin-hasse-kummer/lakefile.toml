@@ -1,0 +1,5 @@
+name = "Paper3SecondWallM2"
+defaultTargets = ["Paper3SecondWallM2"]
+
+[[lean_lib]]
+name = "Paper3SecondWallM2"
