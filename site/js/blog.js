@@ -1,4 +1,5 @@
-/* math0 · blog.js: the blog pages. Maths, sigils, the background world, reading progress and the contents rail. */
+/* math0 · blog.js: the blog pages. Maths, sigils, the background world, reading progress and the contents rail.
+   The figures inside a post run on their own, from heroes.js. */
 (function () {
   "use strict";
   const G = window.M0G, bg = window.M0BG, body = document.body;
@@ -35,7 +36,7 @@
     if (window.katex) each(".tex[data-tex]", (el) => window.katex.render(el.dataset.tex, el, { displayMode: el.classList.contains("block"), throwOnError: false }));
     // an inline formula too long for a narrow column becomes a line of its own that scrolls
     each(".prose .tex:not(.block)", (el) => {
-      const room = el.closest("p, li, td, th, h2, h3, blockquote") || el.parentElement;
+      const room = el.closest("p, li, td, th, h2, h3, blockquote, figcaption") || el.parentElement;
       if ([...el.querySelectorAll(".base")].some((b) => b.offsetWidth > room.clientWidth) && !el.closest("table")) el.classList.add("block");
     });
     // maths wider than the column scrolls on its own, so the keyboard has to be able to reach it

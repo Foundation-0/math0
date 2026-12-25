@@ -16,16 +16,6 @@ summary: >-
   honestly instead of retrying, and why every machine proof is audited blind by
   a different model family with an exact verifier written from scratch.
 status: draft
-hero:
-  figure: audit
-  alt: >-
-    A gallery of rotating graphs. In each, a shortest odd cycle of length eleven or more is
-    traced in gold, then the vertices split into two colours and the few edges that must be
-    deleted turn red.
-  caption: >-
-    Six of the 23 test cases from the blind audit of the $k=5$ proof. The gold loop is a shortest
-    odd cycle. The red edges are a smallest set whose removal leaves no odd cycle, and the
-    theorem says there are never more than $N^2/121$ of them.
 ---
 
 We do frontier mathematics with several models from different labs, and the useful question stopped being "which model is best" a while ago.
@@ -58,6 +48,20 @@ The split by subject is sharper than the totals. Extremal and [odd-girth](https:
 
 Frontier number theory fell back 5 of 5. Polytope volume and shift-rank tasks were blocked 5 of 5, and finite-field and [tensor-rank](https://en.wikipedia.org/wiki/Tensor_rank_decomposition#Tensor_rank) tasks 2 of 2 each. One prompt with no stated subject still tripped the classifier. The 2 sessions that tested a masked prompt both tripped too.
 
+[Figure 1](#figure-1) has one mark for each of the 98 sessions. Sorted by subject, a row is nearly always all clean passes or none, and the one mixed row gathers ten other subjects. Sort by model and that pattern disappears.
+
+:::figure 1 sessions by=subject
+alt: >-
+  Ninety-eight marks in rows by subject. Five rows are all discs, for clean passes. Six rows
+  have only rings and crosses, for fallbacks and hard stops. One row of ten other subjects has
+  both.
+
+caption: >-
+  The logged sessions, one mark each: a disc for a clean pass, a ring for a fallback, a cross
+  for a hard stop. Tap a row to read its counts. The two groupings come from separate tables of
+  the log, so a mark in one view is not a particular mark in the other.
+:::
+
 Most of the subject cells hold six sessions or fewer. Those are anecdotes, not rates. We also wrote the routing rules after reading these sessions, so the table describes this sample and is not a held-out evaluation.
 
 ### Why a silent fallback is worse than a refusal
@@ -65,6 +69,20 @@ Most of the subject cells hold six sessions or fewer. Those are anecdotes, not r
 A fallback looks harmless because the session still finishes. For an experiment it is the worst outcome. If a run is meant to show what Opus 5.6 can prove, and turn 14 was quietly written by a different model, the log records a pass while the artifact has two authors and no record of which lines came from which. Any comparison built on that run is contaminated, and nothing in the output warns you.
 
 So every run on the restricted model uses [`--fail-on-fallback`](https://github.com/ahrazzle/ant-router/blob/81bed3e0ac7cfd4d5615051ec01099bcb41f2a86/docs/ROUTING_MANUAL.md). A refusal becomes a non-zero exit: the run stops, the route, task hash, refusal category and the models that actually served turns are logged, and nothing is retried.
+
+In [Figure 2](#figure-2) turn 14 is refused. Without the flag the lower row shows twenty ordinary turns and a pass, which is all the reader of that output has to go on. Switch the flag on and the run ends at turn 14 with its reason on record.
+
+:::figure 2 silent-fallback flag=false turn=14
+alt: >-
+  Two rows of twenty squares. In the upper row, which shows who wrote each turn, square 14 is
+  gold and marked B for the fallback model. In the lower row, which shows the session output,
+  all twenty squares look the same.
+
+caption: >-
+  An illustration of one run of twenty turns, not a logged session. The upper row is who wrote
+  each turn, with B for the fallback model. The lower row is what the output shows, or the log
+  when `--fail-on-fallback` is on. The slider moves the refused turn.
+:::
 
 Rewording the prompt, renaming the objects, or cutting a refused problem into innocent-looking pieces would defeat the safeguard. It would also make the experiment meaningless, because a result extracted that way tells you nothing about capability. A refusal is data, and we keep it.
 
@@ -107,16 +125,46 @@ A model checking its own proof shares its own blind spots. It reuses its own con
 4. **Zero shared code.** The auditor writes its own exact verifier from scratch, using only integers and [Python's `Fraction`](https://docs.python.org/3/library/fractions.html), before it reads the author's code.
 5. **Hunt the boundary cases.** Small N, disconnected graphs, isolated vertices, repeated sample points, ties between optimal cuts, multigraphs, and every step that silently assumes an optimum or a limit.
 
-The [k = 5 odd-girth proof](https://github.com/Foundation-0/math0/tree/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5) was the first to go through this. Astra 6.3 rebuilt the certificate's index conventions from the report and [the JSON](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/ERDOS23_K5_CERT.json) alone. One wrong guess failed 333 checks before the correct one passed, and only afterwards did it open the [supplied verifier](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/verify_erdos23_k5.py). The [two verifiers](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/independent_verify_k5.py) then agreed exactly on all 24,504 ordered patterns.
+The [k = 5 odd-girth proof](https://github.com/Foundation-0/math0/tree/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5) was the first to go through this. Astra 6.3 rebuilt the certificate's index conventions from the report and the JSON alone. One wrong guess failed 333 checks before the correct one passed, and only afterwards did it open the [supplied verifier](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/verify_erdos23_k5.py). The [two verifiers](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/erdos23-odd-girth-11-k5/independent_verify_k5.py) then agreed exactly on all 24,504 ordered patterns.
 
 It then ran 23 adversarial graphs covering 6,248,249 ordered vertex tuples: paths, C₁₁, C₁₃, C₁₅, C₁₁ + C₁₃, [generalised Petersen graphs](https://en.wikipedia.org/wiki/Generalized_Petersen_graph), a [Cayley graph](https://en.wikipedia.org/wiki/Cayley_graph) on Z₃₃, and [blow-ups of C₁₁](01-odd-girth-bipartite-deletion-k3-k4-k5.md) with equal and unequal class sizes. In every case the direct graph calculation matched the certificate.
+
+[Figure 3](#figure-3) goes through six of them. The blow-up of C₁₁ needs 4 deletions, and with 22 vertices the bound allows 4. The other five stay below their bound.
+
+:::figure 3 audit graph=tour
+alt: >-
+  A gallery of rotating graphs. In each, a shortest odd cycle of length eleven is
+  traced in gold, then the vertices split into two colours and the few edges that must be
+  deleted turn red.
+
+caption: >-
+  Six of the 23 test cases from the blind audit of the $k=5$ proof. The gold loop is a shortest
+  odd cycle. The red edges are a smallest set whose removal leaves no odd cycle, and the
+  theorem says there are never more than $N^2/121$ of them. The last button is not a test case:
+  it is C₁₁ with every edge doubled, which is not a simple graph.
+:::
 
 It went after the two places such a proof is most likely to hide a gap.
 
 - **Blow-ups that split a class.** The audit proved that blowing a graph up by a factor m multiplies the deletion count by exactly m², including cuts that put twin vertices on opposite sides. Splitting a class can tie the optimum and never beat it, so sharpness on C₁₁ blow-ups holds at every order.
 - **Stationarity at the wrong weights.** Stationarity is the balance condition that holds at an optimal weighting of the vertices. On C₁₁ plus one isolated vertex, under uniform weights, one certificate row comes out at exactly −5/15552 and no mixture of optimal cuts repairs it. So a stronger reading of the proof is false. The actual proof applies that row only at a weighting that maximises the objective, and there the isolated vertex gets zero weight. The counterexample marks the edge of the argument and leaves no gap in it.
 
-It also found that the stated bound fails for [multigraphs](https://en.wikipedia.org/wiki/Multigraph). Doubling every edge of C₁₁ keeps the shortest odd cycle at 11 and needs 2 deletions on 11 vertices, so the restriction to simple graphs is essential. Its only corrections to the author's work were to notation and to the opening comment of the supplied verifier, which dropped a factor of one half. The arithmetic the verifier actually runs was correct.
+[Figure 4](#figure-4) puts that isolated vertex on a slider. At weight 1/12, where all twelve vertices weigh the same, the row is −5/15552. Slide it down to 0 and F, the cost of a cheapest cut, rises to its maximum of 1/121, where the row is 0.
+
+:::figure 4 wrong-weights x=4
+alt: >-
+  A cycle of eleven vertices with an isolated vertex in the middle. Two bars compare the weight
+  of the neighbours on a vertex's own side with a dashed line at 2F. The bar of a cycle vertex
+  is above the line, and the bar of the isolated vertex is at zero.
+
+caption: >-
+  C₁₁ and an isolated vertex, with dots sized by weight. The gold edge is the one that a cheapest
+  cut leaves inside a side, and it takes each of the eleven places in turn. Balance asks that
+  every vertex of positive weight has neighbours of weight 2F on its own side, on average over
+  these cuts. The isolated vertex has no neighbours, so it has 0 at any weight.
+:::
+
+It also found that the stated bound fails for [multigraphs](https://en.wikipedia.org/wiki/Multigraph). Doubling every edge of C₁₁ keeps the shortest odd cycle at 11 and needs 2 deletions on 11 vertices, so the restriction to simple graphs is essential. The last button of [Figure 3](#figure-3) draws this graph. Its only corrections to the author's work were to notation and to the opening comment of the supplied verifier, which dropped a factor of one half. The arithmetic the verifier actually runs was correct.
 
 The verdict was a pass on soundness, conditional only on the reliability of exact computer arithmetic, with no Lean formalisation yet.
 

@@ -17,10 +17,23 @@ Headliners (the homepage), Catalogue, Blog and Repo.
   same frontmatter as the others. `status: draft` shows a "draft" tag, `status: published` removes
   it. `INDEX.md` is an editorial note and is not published. To link another post, write its file
   name: `[text](01-name.md#heading)`. The homepage lists the first four posts.
-- `js/heroes.js`, `js/heroes/`: every post opens on a moving figure of something it discusses, named
-  in its frontmatter under `hero` (`figure`, `alt` for screen readers, `caption`). A new figure is one
-  file, `js/heroes/NAME.js`. `node scripts/test_heroes.js` checks what the figures claim, such as
-  edge counts and smallest cuts; add a check there for a new one.
+- `js/heroes.js`, `js/heroes/`: the figures inside the posts. A post places one with a block on its own
+  lines, and links it at least once in the text as `[Figure 2](#figure-2)`:
+
+  ```
+  :::figure 2 split-class where=opposite s=3
+  alt: >-
+    What the drawing shows, in words, for a reader who cannot see it.
+  caption: >-
+    One line of Markdown, with $maths$ and links.
+  :::
+  ```
+
+  The number counts up from 1, the name is a file `js/heroes/NAME.js`, and each `key=value` starts one
+  of its controls at that value. The build stops on a wrong number, an unknown figure or a figure the
+  text never links. `node scripts/test_heroes.js` runs every figure and every control, checks the
+  settings the posts use, and recomputes what the figures claim, such as edge counts and smallest
+  cuts; add a check there for a new one.
 - `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
   `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
   the folders that **open pull requests** add, which are tagged "in review".

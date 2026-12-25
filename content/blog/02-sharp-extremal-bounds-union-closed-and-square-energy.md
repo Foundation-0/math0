@@ -17,18 +17,6 @@ summary: >-
   no dominating vertex has negative square energy at least n, with equality at
   the 4-cycle. Neither result settles the conjecture it sits under.
 status: draft
-hero:
-  figure: tesseract
-  alt: >-
-    A rotating four-dimensional cube whose sixteen corners are the subsets of 1, 2, 3, 4.
-    Corners light up as members of a family, and four bars show how often each point has
-    appeared, ending level at 27 out of 55.
-  caption: >-
-    The 16 subsets of $\{1,2,3,4\}$ are the corners of a four-dimensional cube, and each edge
-    adds one point. The lit corners are the members of one tight fibre. After the seven fibres
-    of a full period there are 55 members, and each point lies in exactly 27 of them, just short
-    of a half. The second button shows the other pair of 3-sets, whose five points give 32
-    subsets.
 ---
 
 If a finite union-closed family contains $\{1,2,3\}$ and $\{1,2,4\}$, then one of the points $1,2,3,4$ lies in more than $27/55$ of its members, and no larger constant works. If two graphs are joined completely and no vertex ends up adjacent to all the others, then the squares of the negative eigenvalues sum to at least the number of vertices, and the 4-cycle attains it.
@@ -63,6 +51,21 @@ $$31(f_1 + f_2) + 24(f_3 + f_4) \ge 54\,|G|.$$
 
 Sum over all fibres. The weights total $110$, so the largest of the four frequencies in $F$ is at least $54/110 = 27/55$ of $|F|$. The number of extra points never enters, which is why a finite check covers families of every size.
 
+[Figure 1](#figure-1) weighs one fibre at a time. Tap a set to add it, and every union it forces comes with it. From ∅ alone there are 4 members and the inequality reads 282 against 216. Each of the three tight presets brings the two sides level, and no other fibre on these four points does.
+
+:::figure 1 fibre-weigh pair=124 fibre=start
+alt: >-
+  The sixteen subsets of 1, 2, 3, 4 in rows by size, joined by a line where one point is added.
+  Four of them are members of a fibre. Two stacks beside them compare the weighted counts with
+  54 times the number of members.
+
+caption: >-
+  The subsets of the base points, in rows by size. White sets were chosen and grey ones are
+  forced by them. The coloured stack is the weighted count of each point, and the other is the
+  constant times the number of members. By the inequality the coloured stack always reaches the
+  dashed line. The second button gives Theorem 2, on five points.
+:::
+
 Theorem 2 runs the same way on five points. There are 808,154 possible fibres, and each satisfies
 
 $$41 f_1 + 25(f_2 + f_3 + f_4 + f_5) \ge 69\,|G|, \qquad \tfrac{69}{141} = \tfrac{23}{47}.$$
@@ -85,11 +88,40 @@ For Theorem 2 there are nine tight fibres, and the same nesting argument works. 
 
 The table of tight fibres is also the [recipe for sharpness](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py#L55). Take one copy of each 10-set fibre and five copies of the 7-set fibre: 55 members in total, with every base point in 27 of them.
 
+[Figure 2](#figure-2) goes through these seven fibres. Press Step to finish one fibre at a time: after six of them the counts are 24, 24, 23 and 23, and the seventh brings all four to 27.
+
+:::figure 2 tesseract pair=124
+alt: >-
+  A rotating four-dimensional cube whose sixteen corners are the subsets of 1, 2, 3, 4.
+  Corners light up as members of a family, and four bars show how often each point has
+  appeared, ending level at 27 out of 55.
+
+caption: >-
+  The 16 subsets of $\{1,2,3,4\}$ are the corners of a four-dimensional cube, and each edge
+  adds one point. The lit corners are the members of one tight fibre. After the seven fibres
+  of a full period there are 55 members, and each point lies in exactly 27 of them, just short
+  of a half. The second button shows the other pair of 3-sets, whose five points give 32
+  subsets.
+:::
+
 To build $F_m$, take $7m$ extra points $U$. Over each set $U \setminus \{j\}$ place one of the seven fibres, cycling through them. Over $U$ place all 16 subsets of $\{1,2,3,4\}$. Over the empty set place ∅, 123, 124 and 1234. Two different sets $U \setminus \{j\}$ have union $U$, where everything is allowed, so $F_m$ is union-closed. Its counts are
 
 $$|F_m| = 55m + 20, \qquad \text{frequencies } 27m+11,\ 27m+11,\ 27m+10,\ 27m+10.$$
 
 The largest ratio decreases to $27/55$. For Theorem 2 a period of five fibres has 47 members with every base point in 23, and gives $|F_m| = 47m + 36$ with maximum frequency $23m + 19$.
+
+[Figure 3](#figure-3) follows the largest ratio as $m$ grows. At $m=1$ the commonest base point is in 38 of 75 members, at $m=2$ it is in exactly half, and from $m=3$ on it is below a half and falling towards the gold line without reaching it.
+
+:::figure 3 witness-limit pair=124 m=1
+alt: >-
+  Forty dots falling from left to right towards a gold line at 27/55. The first dot is above a
+  dashed line at one half, the second is on it, and the rest are between the two lines.
+
+caption: >-
+  The share of the members of $F_m$ that contain its commonest base point, for $m$ from 1 to
+  40. The gold line is the constant of the theorem. Tap a dot or move the slider to read the
+  counts, and use the second button for Theorem 2.
+:::
 
 ### What the witnesses obstruct
 
@@ -114,19 +146,48 @@ The result below asks for one more than the conjecture does.
 
 The hypothesis cannot be dropped. $K_4$ [minus an edge](https://en.wikipedia.org/wiki/Diamond_graph) is a join with a dominating vertex, and its $s^-$ is about $3.44$.
 
+[Figure 4](#figure-4) starts at $C_4$, with $s^-$ on the line at $n=4$. Tap one of the two dashed pairs and the graph becomes $K_4$ minus an edge. Two vertices now see all the others, and $s^-$ drops below the line. Try other joins: the bar can only fall short of $n$ while some vertex is ringed.
+
+:::figure 4 join-energy graph=c4 a=2 b=2
+alt: >-
+  The 4-cycle drawn as a join of two pairs of vertices, with a dashed line inside each pair
+  where an edge could be added. A bar for the negative square energy ends exactly at the mark
+  for n = 4.
+
+caption: >-
+  A join of two small graphs. Every edge between the sides is there, and a tap on a dashed pair
+  adds an edge inside a side. The bar stacks the squares of the negative eigenvalues, which add
+  up to $s^-$, against the number of vertices $n$. A red ring marks a dominating vertex, and
+  then Theorem C does not apply.
+:::
+
 ### Deleting vertices for profit
 
 Write $A = P - N$, where $P$ and $N$ are [positive semidefinite](https://en.wikipedia.org/wiki/Definite_matrix) and $PN = 0$. Then $s^-(G)$ is the squared distance from $A$ to the positive semidefinite matrices. For a set $S$ of vertices, let $\mathrm{cost}(S)$ be the sum of $N_{ij}^2$ over all pairs with $i$ or $j$ in $S$. Restricting $P$ to the other vertices gives
 
 $$s^-(G) \ge s^-(G - S) + \mathrm{cost}(S).$$
 
-So induction works whenever we can delete $S$ at a cost of at least $|S|$ and stay in the same class of graphs. [Zhang's lemma](https://arxiv.org/abs/2409.15504) supplies single vertices: **if three vertices induce a path $P_3$, deleting one of them lowers $s^-$ by more than 1.** It does not say which one.
+So induction works whenever we can delete $S$ at a cost of at least $|S|$ and stay in the same class of graphs. Zhang's lemma supplies single vertices: **if three vertices induce a path $P_3$, deleting one of them lowers $s^-$ by more than 1.** It does not say which one.
 
 For cones this is enough, because the path can be taken away from the dominating vertex. For Theorem C it is not. The lemma may hand us a vertex $u$ that is the only non-neighbour of some $z$. Delete $u$, and $z$ dominates what is left, so the induction leaves the class.
 
+[Figure 5](#figure-5) has this problem on six vertices. Deleting $u$ costs 1.91, more than the 1 that the induction asks for, but $z$ is then adjacent to every vertex that remains.
+
+:::figure 5 deletion-cost graph=path set=u
+alt: >-
+  A join on six vertices with u deleted and z ringed in red, because z is now adjacent to all
+  that remain. Beside it is a six by six grid of squares, with the row and column of u in gold.
+
+caption: >-
+  A join with $w_1,w_2$ on one side and, on the other, a vertex $z$ whose only non-neighbour
+  is $u$. The grid holds the squares $N_{ij}^2$. The rows and columns of the deleted set $S$
+  are gold, and they add up to $\mathrm{cost}(S)$. Tap vertices to choose another $S$, or use
+  the buttons for the block $D$ of the next section and the pair $w_1,w_2$.
+:::
+
 ### The heavy-block lemma
 
-In the [complement](https://en.wikipedia.org/wiki/Complement_graph) of $G_2$, such a $z$ is a leaf attached to $u$. Collect $u$ with all of its leaves into a block $D$. Deleting the whole block never creates a dominating vertex. A [structure lemma](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/efgw-square-energy-cones-joins/README.md?plain=1#L51) then leaves three cases for each side:
+In the [complement](https://en.wikipedia.org/wiki/Complement_graph) of $G_2$, such a $z$ is a leaf attached to $u$. Collect $u$ with all of its leaves into a block $D$. Deleting the whole block never creates a dominating vertex. In [Figure 5](#figure-5) the block is $\{u,z\}$: it costs 3.35 for its two vertices and leaves $C_4$. A [structure lemma](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/efgw-square-energy-cones-joins/README.md?plain=1#L51) then leaves three cases for each side:
 
 1. it has an induced $P_3$ whose vertices are all safe to delete, and Zhang's lemma applies;
 2. it is a cograph;
@@ -146,13 +207,13 @@ That surplus pays for leaving the class. If $G_1$ is larger than $W$, then $G - 
 
 ### Gluing the pieces
 
-Both $s^+$ and $s^-$ are [superadditive](https://arxiv.org/abs/2409.15504): over a partition of the vertices, each is at least the sum of its values on the parts. For $s^+$, a join with sides of sizes $a$ and $b$ contains $K_{a,b}$, so $s^+ \ge ab$. That is at least $n-1$ always, and at least $n$ when both sides have two or more vertices.
+Both $s^+$ and $s^-$ are superadditive (Zhang's paper again): over a partition of the vertices, each is at least the sum of its values on the parts. For $s^+$, a join with sides of sizes $a$ and $b$ contains $K_{a,b}$, so $s^+ \ge ab$. That is at least $n-1$ always, and at least $n$ when both sides have two or more vertices.
 
 **Theorem D.** Suppose $V(G)$ can be partitioned into $k$ sets inducing cones (single vertices count) and any number of sets inducing joins with no dominating vertex. Then
 
 $$\min(s^+(G), s^-(G)) \ge n - k.$$
 
-The graph need not be connected. With cones only, and $k$ equal to the [domination number](https://en.wikipedia.org/wiki/Dominating_set), this is [Zhang's bound](https://arxiv.org/abs/2409.15504). Each non-dominating join in the partition covers its vertices without adding to $k$, and if $k = 0$ the bound is $n$.
+The graph need not be connected. With cones only, and $k$ equal to the [domination number](https://en.wikipedia.org/wiki/Dominating_set), this is Zhang's bound. Each non-dominating join in the partition covers its vertices without adding to $k$, and if $k = 0$ the bound is $n$.
 
 We did not find Theorems C and D in the sources we read, but this was not a full literature review.
 
@@ -169,7 +230,7 @@ The verifiers use integers and exact fractions only. A corrupted input is a deli
 
 [**Union-closed families.**](https://github.com/Foundation-0/math0/tree/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55) Lean proves the $27/55$ lower bound [for every number of extra points](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/FranklFrontierBounds.lean#L275), in the form "at least". It also proves that $F_m$ is union-closed with the stated counts for all $m$, and that $F_m$ [defeats every larger fraction](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/FranklFrontierBounds.lean#L428). The two halves encode the extra points differently, and the translation between them is not formalised.
 
-Strictness is the hand argument above plus the [Python enumeration](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py), and Theorem 2 is not in Lean. The 2,216 fibres of Theorem 1 are confirmed by [brute force](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py#L112) over all $2^{16}$ candidate families. The 808,154 of Theorem 2 come from a [single enumeration](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py#L12) in the verifier.
+Strictness is the hand argument above plus the Python enumeration, and Theorem 2 is not in Lean. The 2,216 fibres of Theorem 1 are confirmed by [brute force](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py#L112) over all $2^{16}$ candidate families. The 808,154 of Theorem 2 come from a [single enumeration](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/union-closed-frontier-27-55/verify_frankl_frontier.py#L12) in the verifier.
 
 [**Square energy.**](https://github.com/Foundation-0/math0/tree/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/efgw-square-energy-cones-joins) Lean covers the scalar core: the inequality behind the $P_3$ lemma, the [heavy-block inequality](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/efgw-square-energy-cones-joins/SquareEnergyConesJoins.lean#L86) and the induction arithmetic. Graphs, spectra and the structure lemma are not formalised. Theorem C is a [written proof](https://github.com/Foundation-0/math0/blob/456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec/studies/efgw-square-energy-cones-joins/README.md?plain=1#L73) with a machine-checked scalar core, and it relies on written proofs for the cograph cases. Some of the 35,576 checks are samples: they test the lemmas and do not prove them.
 

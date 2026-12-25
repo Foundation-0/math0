@@ -4,6 +4,20 @@
 Writes <out>/index.html, <out>/<slug>/index.html and <out>/posts.json. INDEX.md is an editorial
 note and is never read. Every problem found in the posts is listed and nothing is written.
 
+A figure is a block of its own in the body of a post, where the text needs it:
+
+    :::figure 2 split-class where=opposite s=3
+    alt: >-
+      What the drawing shows, in words, for a reader who cannot see it.
+
+    caption: >-
+      One line of Markdown, with $maths$ and links.
+    :::
+
+2 is its number: figures are numbered 1, 2, 3 in the order they stand. split-class is the script
+site/js/heroes/split-class.js, which draws it. The settings that follow are the first values of its
+controls, and may be left out. The text refers to it as [Figure 2](#figure-2), at least once.
+
 Usage (from the repository root):
 
     pip install -r scripts/requirements-site.txt
@@ -37,8 +51,13 @@ HEROES = ROOT / "site" / "js" / "heroes"   # one script per figure; site/js/hero
 BASE = "https://foundation-0.github.io/math0/"
 SOURCE_URL = "https://github.com/Foundation-0/math0/blob/main/content/blog/"
 
-KEYS = ("title", "slug", "date", "category", "tags", "summary", "status", "hero")
-HERO_KEYS = ("figure", "alt", "caption")   # every post opens on a moving figure of something it discusses
+KEYS = ("title", "slug", "date", "category", "tags", "summary", "status")
+OLD_KEYS = ("hero",)   # the figure a post used to open on: still checked, no longer drawn
+HERO_KEYS = ("figure", "alt", "caption")
+FIGURE_KEYS = ("alt", "caption")
+FIGURE_HEAD = re.compile(r":::figure[ \t]+(\d+)[ \t]+(\S+)((?:[ \t]+\S+)*)[ \t]*")
+FIGURE_SETTING = re.compile(r"([A-Za-z]\w*)=([^\s=]+)")
+FIGURE_BLOCK = re.compile(r"^:::figure\b.*?^:::[ \t]*$", re.M | re.S)
 STATUSES = ("draft", "published")
 RESERVED = frozenset(("index", "posts", "blog", "assets", "css", "js", "feed", "tags"))
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -100,19 +119,29 @@ def parse_date(value) -> dt.date | None:
     return None
 
 
+def check_module(name: str) -> list[str]:
+    """The script of a figure must be there and must draw a figure of that name."""
+    path = HEROES / f"{name}.js"
+    if not (SLUG_RE.fullmatch(name) and path.is_file()):
+        return [f"no figure {name!r}: add site/js/heroes/{name}.js"]
+    if f'M0H.figure("{name}"' not in path.read_text(encoding="utf-8"):
+        return [f"site/js/heroes/{name}.js does not call M0H.figure({name!r}, ...)"]
+    return []
+
+
 def check_hero(hero) -> list[str]:
     if not isinstance(hero, dict) or sorted(map(str, hero)) != sorted(HERO_KEYS):
         return [f"hero must hold exactly {', '.join(HERO_KEYS)}"]
     problems = [f"hero {k} must be non-empty text" for k in HERO_KEYS if not (isinstance(hero[k], str) and hero[k].strip())]
-    name = hero["figure"]
-    if not problems and not (SLUG_RE.fullmatch(name) and (HEROES / f"{name}.js").is_file()):
-        problems.append(f"no figure {name!r}: add site/js/heroes/{name}.js")
+    if not problems:
+        problems += check_module(hero["figure"])
+        problems += [f"hero caption: {p}" for p in check_line(hero["caption"])]
     return problems
 
 
 def check_meta(meta: dict, body: str) -> list[str]:
     problems = [f"missing key {k}" for k in KEYS if k not in meta]
-    problems += [f"unknown key {k}" for k in sorted(map(str, meta)) if k not in KEYS]
+    problems += [f"unknown key {k}" for k in sorted(map(str, meta)) if k not in KEYS + OLD_KEYS]
     for k in ("title", "summary"):
         if k in meta and not (isinstance(meta[k], str) and meta[k].strip()):
             problems.append(f"{k} must be non-empty text")
@@ -174,8 +203,27 @@ def tex_html(tex: str, tag: str, block: bool) -> str:
     return f'<{tag} class="tex{" block" if block else ""}" data-tex="{tex}">{tex}</{tag}>'
 
 
+def figure_rule(state, start: int, end: int, silent: bool) -> bool:
+    """A block from a line that begins with ::: to the next line that is only :::."""
+    def text(n: int) -> str:
+        return state.src[state.bMarks[n] + state.tShift[n]:state.eMarks[n]]
+
+    if state.is_code_block(start) or not text(start).startswith(":::"):
+        return False
+    if silent:
+        return True
+    last = next((n for n in range(start + 1, end) if text(n).rstrip() == ":::"), None)
+    tok = state.push("figure", "figure", 0)
+    tok.info, tok.map = text(start).rstrip(), [start, end if last is None else last + 1]
+    tok.content = state.getLines(start + 1, end if last is None else last, state.blkIndent, False)
+    tok.meta = {"closed": last is not None, "alone": state.level == 0}
+    state.line = tok.map[1]
+    return True
+
+
 def markdown() -> MarkdownIt:
     md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    md.block.ruler.before("fence", "figure", figure_rule, {"alt": ["paragraph", "reference", "blockquote", "list"]})
     md.use(dollarmath_plugin, allow_labels=False, allow_space=False, allow_digits=True, double_inline=True)
     md.core.ruler.disable("text_join")   # keeps \$ and friends apart from leaked markers
     md.add_render_rule("text_special", lambda self, toks, i, opts, env: esc(toks[i].content))
@@ -236,26 +284,93 @@ def check_inline(tok, anchors: list[str]) -> list[str]:
     return problems
 
 
-def render_line(text: str) -> tuple[str, list[str]]:
-    """One line of Markdown, for a figure caption: (HTML, problems)."""
-    md, env = markdown(), {}
-    tok = md.parseInline(" ".join(protect_pipes(text).split()), env)[0]
-    problems = check_inline(tok, [])
-    return restore(md.renderer.renderInline(tok.children, md.options, env)), problems
+def check_line(text: str) -> list[str]:
+    """The problems of a caption, which is one line of Markdown."""
+    return check_inline(markdown().parseInline(" ".join(protect_pipes(text).split()))[0], [])
 
 
-def render_body(body: str, title: str) -> tuple[str, list[tuple[str, str]], list[str]]:
-    """(article HTML, [(h2 id, h2 HTML)], problems)."""
+def read_figure(tok, number: int) -> tuple[dict | None, list[str]]:
+    """({number, visual, params, alt, caption}, problems) of a figure block; number is the one it must have."""
+    where = f"body line {tok.map[0] + 1}"
+    head = FIGURE_HEAD.fullmatch(tok.info)
+    if not head:
+        return None, [f"{where}: {tok.info!r} must read :::figure NUMBER NAME, then any settings as key=value"]
+    if not tok.meta["closed"]:
+        return None, [f"{where}: the figure has no closing ::: line"]
+    problems = [] if tok.meta["alone"] else [f"{where}: a figure cannot stand inside a list or a quotation"]
+    if int(head.group(1)) != number:
+        problems.append(f"{where}: this is figure {number} of the post, not {head.group(1)}")
+    name, params = head.group(2), {}
+    problems += [f"{where}: {p}" for p in check_module(name)]
+    for item in head.group(3).split():
+        m = FIGURE_SETTING.fullmatch(item)
+        if not m or m.group(1) in params:
+            problems.append(f"{where}: bad or repeated setting {item!r}: use key=value")
+        else:
+            params[m.group(1)] = m.group(2)
+    try:
+        text = yaml.load(tok.content, Loader=UniqueLoader)
+    except (yaml.YAMLError, ValueError) as e:
+        return None, problems + [f"{where}: alt and caption are not valid YAML: " + " ".join(str(e).split())]
+    if not isinstance(text, dict) or sorted(map(str, text)) != sorted(FIGURE_KEYS):
+        return None, problems + [f"{where}: a figure must hold exactly {', '.join(FIGURE_KEYS)}"]
+    problems += [f"{where}: {k} must be non-empty text" for k in FIGURE_KEYS if not (isinstance(text[k], str) and text[k].strip())]
+    if problems:
+        return None, problems
+    alt = " ".join(restore(text["alt"]).split())
+    if "$" in alt:
+        return None, [f"{where}: alt is read aloud as it stands, so it cannot hold $maths$"]
+    return {"number": number, "visual": name, "params": params, "alt": alt, "caption": " ".join(text["caption"].split())}, []
+
+
+def figure_html(fig: dict, caption: str) -> str:
+    """js/heroes.js fills the canvas, the line under it and the row of controls."""
+    n, params = fig["number"], json.dumps(fig["params"], ensure_ascii=False)
+    return f"""<figure class="blog-inline-figure" id="figure-{n}" data-visual="{esc(fig["visual"])}" data-params="{esc(params)}">
+<div class="fig-frame"><canvas role="img" aria-label="{esc(fig["alt"])}"></canvas></div>
+<p class="fig-read"></p>
+<div class="fig-bar" role="group" aria-label="Controls of figure {n}"></div>
+<figcaption><a class="fig-num" href="#figure-{n}">Figure {n}.</a> {caption}</figcaption>
+</figure>
+"""
+
+
+def figure_links(children: list) -> list[tuple[int, str]]:
+    """(number, link text) of every link to a figure among the parts of a line."""
+    found = []
+    for i, c in enumerate(children):
+        m = re.fullmatch(r"#figure-(\d+)", str(c.attrGet("href") or "")) if c.type == "link_open" else None
+        if m:
+            close = next(j for j in range(i, len(children)) if children[j].type == "link_close")
+            found.append((int(m.group(1)), "".join(x.content for x in children[i:close])))
+    return found
+
+
+def render_body(body: str, title: str) -> tuple[str, list[tuple[str, str]], list[str], list[str]]:
+    """(article HTML, [(h2 id, h2 HTML)], [script of each figure], problems)."""
     md = markdown()
     source = protect_pipes(body)
     env: dict = {}
     tokens = md.parse(source, env)
     lines = source.split("\n")
     problems, anchors, toc, used = [], [], [], {"main", "toc-h"}
+    blocks = [t for t in tokens if t.type == "figure"]
+    used |= {f"figure-{n}" for n in range(1, len(blocks) + 1)}   # before the headings, so that none can take one
+    visuals, links = [], []
+    for n, tok in enumerate(blocks, 1):
+        fig, found = read_figure(tok, n)
+        problems += found
+        tok.meta["html"] = ""
+        if fig:
+            line = md.parseInline(fig["caption"], env)[0]
+            problems += [f"figure {n}, caption: {p}" for p in check_inline(line, anchors)]
+            tok.meta["html"] = figure_html(fig, md.renderer.renderInline(line.children, md.options, env))
+            visuals.append(fig["visual"])
     heading = title
     for i, tok in enumerate(tokens):
         if tok.type == "inline":
             problems += check_inline(tok, anchors)
+            links += figure_links(tok.children or [])
         elif tok.type == "heading_open":
             inline = tokens[i + 1]
             heading = plain(inline)
@@ -288,17 +403,21 @@ def render_body(body: str, title: str) -> tuple[str, list[tuple[str, str]], list
         label = esc("Table: " + toks[i].meta["label"])
         return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}">\n<table>\n'
 
+    md.add_render_rule("figure", lambda self, toks, i, opts, env: toks[i].meta["html"])
     md.add_render_rule("heading_close", heading_close)
     md.add_render_rule("table_open", table_open)
     md.add_render_rule("table_close", lambda self, toks, i, opts, env: "</table>\n</div>\n")
-    problems += [f"no heading for the in-page link #{a}" for a in anchors if a not in used]
-    return restore(md.renderer.render(tokens, md.options, env)), toc, problems
+    problems += [f"no heading or figure for the in-page link #{a}" for a in anchors if a not in used]
+    problems += [f"the link {text!r} goes to figure {n}" for n, text in links if text != f"Figure {n}"]
+    told = {n for n, _ in links}
+    problems += [f"figure {n} is never referred to: write [Figure {n}](#figure-{n}) in the text" for n in range(1, len(blocks) + 1) if n not in told]
+    return restore(md.renderer.render(tokens, md.options, env)), toc, visuals, problems
 
 
 # --------------------------------------------------------------------------- posts
 
 def reading_minutes(body: str) -> int:
-    words = sum(1 for w in body.split() if any(c.isalnum() for c in w))
+    words = sum(1 for w in FIGURE_BLOCK.sub("", body).split() if any(c.isalnum() for c in w))
     return max(1, math.ceil(words / 220))
 
 
@@ -321,9 +440,7 @@ def load_post(path: Path) -> tuple[dict | None, list[str]]:
     if problems:
         return None, problems
     title, summary = meta["title"].strip(), meta["summary"].strip()
-    body_html, toc, problems = render_body(body, title)
-    caption, found = render_line(meta["hero"]["caption"])
-    problems += [f"hero caption: {p}" for p in found]
+    body_html, toc, visuals, problems = render_body(body, title)
     date = parse_date(meta["date"])
     label = meta["category"].replace("-", " ")
     post = {
@@ -332,7 +449,7 @@ def load_post(path: Path) -> tuple[dict | None, list[str]]:
         "category_label": label[0].upper() + label[1:], "tags": meta["tags"], "summary": summary,
         "summary_html": display(summary), "status": meta["status"], "minutes": reading_minutes(body),
         "url": f"blog/{meta['slug']}/", "file": path.name, "body_html": body_html, "toc": toc,
-        "figure": meta["hero"]["figure"], "alt": " ".join(meta["hero"]["alt"].split()), "caption_html": caption,
+        "visuals": visuals, "old_hero": "hero" in meta,
     }
     return post, problems
 
@@ -348,8 +465,7 @@ def link_posts(posts: list[dict]) -> list[str]:
                 problems.append(f"{post['file']}: no post or heading for the link {m.group(1)!r}")
                 return ""
             return f"../{other['slug']}/" + (f"#{at}" if at else "")
-        for key in ("body_html", "caption_html"):
-            post[key] = re.sub(f"{POST_MARK}(.*?){POST_MARK}", address, post[key])
+        post["body_html"] = re.sub(f"{POST_MARK}(.*?){POST_MARK}", address, post["body_html"])
     return problems
 
 
@@ -418,6 +534,12 @@ def pager(posts: list[dict], index: int) -> str:
     return '<nav class="pager" aria-label="More posts">\n' + "\n".join(links) + "\n</nav>" if links else ""
 
 
+def figure_scripts(visuals: list[str]) -> str:
+    """The frame, then each figure's own script once, however often the post uses it."""
+    files = ["heroes.js"] + [f"heroes/{name}.js" for name in dict.fromkeys(visuals)] if visuals else []
+    return "\n".join(f'<script src="../../js/{f}"></script>' for f in files)
+
+
 def post_page(posts: list[dict], index: int) -> str:
     post = posts[index]
     return template("post.html").substitute(
@@ -425,13 +547,13 @@ def post_page(posts: list[dict], index: int) -> str:
         summary_html=post["summary_html"], url=BASE + post["url"], base=BASE, date=post["date"],
         time=time_tag(post), category=esc(post["category_label"]), minutes=post["minutes"],
         draft=draft_tag(post), scene=SCENES[index % len(SCENES)],
-        family="c-" + FAMILIES[index % len(FAMILIES)], figure=post["figure"], alt=esc(post["alt"]), caption=post["caption_html"], toc=toc_nav(post["toc"]),
+        family="c-" + FAMILIES[index % len(FAMILIES)], toc=toc_nav(post["toc"]), scripts=figure_scripts(post["visuals"]),
         body=post["body_html"], tags="\n".join(f"<li>{esc(t)}</li>" for t in post["tags"]),
         source=esc(SOURCE_URL + post["file"]), pager=pager(posts, index))
 
 
 def public(post: dict) -> dict:
-    return {k: v for k, v in post.items() if k not in ("file", "body_html", "toc", "figure", "alt", "caption_html")}
+    return {k: v for k, v in post.items() if k not in ("file", "body_html", "toc", "visuals", "old_hero")}
 
 
 def pages(posts: list[dict]) -> dict[str, str]:
@@ -494,7 +616,10 @@ def main(argv: list[str] | None = None) -> int:
     except BuildError as e:
         print("build_blog: cannot build the blog:", *(f"  - {p}" for p in e.problems), sep="\n", file=sys.stderr)
         return 1
-    print(f"wrote {len(posts)} posts to {args.out}")
+    for post in posts:
+        if post["old_hero"]:
+            print(f"build_blog: {post['file']}: hero is not drawn any more; move it into the text as a :::figure block")
+    print(f"wrote {len(posts)} posts with {sum(len(p['visuals']) for p in posts)} figures to {args.out}")
     return 0
 
 
