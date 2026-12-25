@@ -1,0 +1,17 @@
+name = "UniversalCurvatureRigidity"
+defaultTargets = ["RigiditySemiring", "OrderedCurvatureRigidity", "UltrametricCurvatureRigidity", "MinimalObstructionQuartet", "CheckAxioms"]
+
+[[lean_lib]]
+name = "RigiditySemiring"
+
+[[lean_lib]]
+name = "OrderedCurvatureRigidity"
+
+[[lean_lib]]
+name = "UltrametricCurvatureRigidity"
+
+[[lean_lib]]
+name = "MinimalObstructionQuartet"
+
+[[lean_lib]]
+name = "CheckAxioms"

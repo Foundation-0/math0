@@ -1,0 +1,57 @@
+name: Universal Curvature Rigidity Master Bridge CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/universal-curvature-rigidity-master-bridge/**"
+      - ".github/workflows/universal-curvature-rigidity-master-bridge-ci.yml"
+  pull_request:
+    paths:
+      - "studies/universal-curvature-rigidity-master-bridge/**"
+      - ".github/workflows/universal-curvature-rigidity-master-bridge-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: universal-curvature-rigidity-master-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd studies/universal-curvature-rigidity-master-bridge
+          grep -Fx "leanprover/lean4:v4.36.0" lean-toolchain
+          elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Run verify.sh (hygiene, compile, leanchecker replay, axiom audit, Python parity)
+        working-directory: studies/universal-curvature-rigidity-master-bridge
+        run: |
+          set -euo pipefail
+          ./verify.sh 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          grep -q "ALL_CHECKS_PASS" "$RUNNER_TEMP/verify.log"
+          grep -q "AXIOMS_PASS public_theorems=361 allowed_only=True" "$RUNNER_TEMP/verify.log"
+          grep -q "ALL_VERIFIED .* status=PASS" "$RUNNER_TEMP/verify.log"
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-curvature-rigidity-master-bridge-verify-log
+          path: ${{ runner.temp }}/verify.log
