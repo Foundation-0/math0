@@ -388,6 +388,15 @@ class Posts(Case):
             self.assertIn(f'id="figure-{n}"', section)
             self.assertLess(section.index(f'<a href="#figure-{n}">Figure {n}</a>'), section.index(f'id="figure-{n}"'))
 
+    def test_post_6_puts_each_figure_in_the_section_that_sends_the_reader_to_it(self):
+        post = next(p for p in B.build(B.SRC, self.out) if p["file"].startswith("06-"))
+        body = self.page(post["slug"]).split('<article class="prose">')[1]
+        self.assertEqual(re.findall(r'data-visual="([^"]*)"', body), ["tusi-coupler", "incentre-cone-defect", "heptagon-join", "clebsch-cut", "woodbury-schur", "quotient-lp-bridge"])
+        headings = ["the-couple", "a-square-of-incentres", "every-clique-number-from-three", "the-clebsch-graph-and-1-32", "taking-points-out", "gluing-instead-of-taking-out"]
+        for n, heading in enumerate(headings, 1):
+            section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
+            self.assertLess(section.index(f'<a href="#figure-{n}">Figure {n}</a>'), section.index(f'id="figure-{n}"'))
+
     def test_the_index_lists_every_post(self):
         posts = B.build(B.SRC, self.out)
         index = (self.out / "index.html").read_text(encoding="utf-8")
