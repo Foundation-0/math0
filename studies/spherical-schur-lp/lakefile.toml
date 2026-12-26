@@ -1,6 +1,6 @@
 name = "SphericalSchurLP"
 version = "0.1.0"
-defaultTargets = ["SphericalSchurLPTheorem"]
+defaultTargets = ["SphericalSchurLPTheorem", "GeneralSphericalLPGap"]
 
 [[require]]
 name = "mathlib"
@@ -9,4 +9,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "SphericalSchurLPTheorem"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GeneralSphericalLPGap"
 moreLeanArgs = ["-DwarningAsError=true"]
