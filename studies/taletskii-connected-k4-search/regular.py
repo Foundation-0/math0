@@ -190,6 +190,7 @@ def main():
         for labels in boundaries(adj):
             views += 1
             rows.add(statistics(adj, labels))
+    require((graphs, views, len(rows)) == (33, 16643, 6480), "coverage mismatch")
     print(f"neighborhoods={graphs} views={views} distinct rows={len(rows)}")
     integral, bound = verify(rows, certificate)
     print(f"intervals={INTERVALS} coefficients={7*INTERVALS*len(rows)}")

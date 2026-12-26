@@ -46,6 +46,13 @@ Q(H,s)=\frac{2^{2h+b} D(H,s)^2}{2^m z^2}<1,
 \qquad z=2^b Z(H,s).
 $$
 
+In fact the first lower bound on $i(G)$ gives, without any edge budget and
+when both parts are nonempty,
+
+$$
+\Phi(G) \le (8/9)^e \prod_H Q(H,s).
+$$
+
 The test is sufficient. A value above one would only identify a candidate for further
 search, since the independent-set bound and the conditions on $s$ can lose information.
 
@@ -110,7 +117,7 @@ the direct method. Completeness of graph generation relies on `geng`.
 Columns give $h$, graphs, vectors up to four, retained vectors, retained vectors
 with $Q\ge1$, maximum $Q$, one maximizing graph6 string, the digits of $s$ in
 graph6 vertex order, $m$, $b$, $D$, and $z$. Both vector counts exclude $b=0$.
-The tie representative depends on input order.
+The tie representative depends on input order. The expected rows are also in [attachments.txt](attachments.txt).
 
 ```text
 1 1 1 1 0 256/289 @ 4 0 4 2 17

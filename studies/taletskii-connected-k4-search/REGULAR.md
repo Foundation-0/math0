@@ -18,8 +18,8 @@ integral <= 2769289/8000000 < 421/1215 < log(2)/2
 
 ## Interpolation
 
-A complement $A$ of a 4-dominating set induces maximum degree at most one,
-since every vertex has degree five. Call such an $A$ a dissociation set.
+A subset $A$ is the complement of a 4-dominating set exactly when every
+vertex in $A$ has at most one neighbor in $A$, since every degree is five. Call such an $A$ a dissociation set.
 Write $e(A)$ for its number of induced edges. Put
 
 $$
