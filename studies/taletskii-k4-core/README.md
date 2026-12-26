@@ -79,11 +79,47 @@ bound holds when every component induced on degree-five vertices is a
 clique of size at most five or a six-clique minus an edge. This allows
 arbitrary wiring among the degree-four vertices.
 
-**Open cases.** In particular (*) remains unproved for general connected
-graphs whose degree-five vertices without low neighbors contain triangles,
-and for arbitrary graphs of maximum degree four with leaves added to bring
-each vertex up to degree four. A counterexample to (*) need not be a
-counterexample to the original comparison.
+## The remaining question
+
+The [pinned reductions](REDUCTIONS.md#what-the-pinned-hypotheses-imply)
+contain conditional algebraic statements. I could not derive an
+exhaustive reduction to bridgeless cores with degrees four through six
+from those statements. In particular, the displayed minimum-degree
+argument needs a premise that fails on $K_9$. The proof here uses a
+separate sufficient reduction with an explicit open lemma.
+
+Take any nonempty connected simple graph $H$ with nonnegative integer
+leaf counts $l_v$ of positive sum and $c_v=d_H(v)+l_v-4\ge0$. Let
+$F_c(H)$ count sets $X$ with $d_X(v)\le c_v$ for every $v\in X$.
+It suffices to prove the following [strict inequality](REDUCTIONS.md#a-sufficient-remaining-inequality-including-deficient-vertices)
+outside the classes settled here.
+
+$$
+ F_c(H)< t^{\sum_v(c_v+l_v)}
+ \sum_{I\text{ independent in }H}2^{-\sum_{v\in I}l_v}. \tag{*}
+$$
+
+Any failure of (*) must have at least one allowance different from one.
+By [STARS.md](STARS.md) it must also have at least one of the following.
+
+* A triangle of vertices all with $(c_v,l_v)=(1,0)$.
+* A vertex $v$ with $c_v=0$, $l_v>0$ and some neighbor of allowance zero,
+  for which the radius-ten ball about $v$ fails to be a tree of
+  zero-allowance vertices.
+
+Here the ball is in $H$ before adding the leaves. The [cost test](CREDITS.md)
+and [cut criterion](LEAVES.md#cutting-out-a-group-of-degree-five-vertices)
+must fail as well. These necessary conditions do not settle the lemma.
+For example, the estimate for general subquartic graphs with
+$l_v=4-d_H(v)$ remains open here. In the original connected problem
+a graph of maximum degree at most four is easy on its own. Its admissible
+complements are the independent sets on the degree-four vertices,
+and any lower-degree singleton gives strictness. The extra estimate
+in (*) would allow such a component to be used alongside surplus
+components after splitting. A failure of (*) alone would not refute
+the original comparison.
+
+## Replay
 
 Run from this directory with Python 3.10 or later and the standard library.
 
@@ -100,6 +136,12 @@ python3 -I -B -W error verify_sites.py
 python3 -I -B -W error verify_stars.py
 python3 -I -B -W error validate_five_regular.py
 ```
+
+An optional [second replay of the leaf certificate](LEAF_AUDIT.md)
+uses a C++20 compiler. It checks 560,351 labeled boundaries without
+symmetry pruning, builds actual exterior partner vertices, and uses a
+separate polynomial calculation. The two implementations share only
+the certificate data.
 
 The argument and computations are supplied for review. There is no Lean
 formalization or claim of independent acceptance.

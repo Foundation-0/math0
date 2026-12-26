@@ -13,7 +13,8 @@ with $l_v>0$ meets at least one of the two conditions below.
 1. It has no zero neighbor in $H$.
 2. Its radius-ten ball is a tree of zero vertices.
 
-Then the connected comparison $D_4\le i$ holds at average degree at most
+Then (*) holds on every such decorated component with leaves. Consequently
+the connected comparison $D_4\le i$ holds at average degree at most
 four, with equality precisely in the 4-regular case. In particular, for
 a subquartic $H$ with $l_v=4-d_H(v)$ this proves (*) if the girth is at
 least 22 and some vertex has degree below four. The girth condition here
