@@ -29,6 +29,12 @@ separate reduction replaces low vertices by leaves and isolates. It gives a
 sufficient weighted inequality (*) for the original connected question.
 The note also gives two counterexamples to proposed intermediate bounds.
 
+**[Weighted lower bound and connected case](WEIGHTED.md).** The connected
+comparison, including equality, holds if no degree-four vertex has a
+neighbor below degree four and each degree-five vertex has at most one
+neighbor of degree at least five or at least two below four. The argument
+includes a direct proof of a multivariate independent-set lower bound.
+
 Run from this directory with Python 3.10 or later and the standard library.
 
 ```sh

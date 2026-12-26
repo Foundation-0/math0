@@ -65,6 +65,29 @@ def verify_examples():
     print(f"K9 premise fails, F1/i = 232/35, full bridgeless D4/i = {good}/{ind}")
 
 
+def verify_weighted():
+    ties = []
+    count = 0
+    for c, leaves in ((1, 1), (1, 2), (2, 1)):
+        maximum = 1 if c == leaves == 1 else c + 4 - leaves
+        for d in range(maximum + 1):
+            count += 1
+            marked = (c, d) in ((1, 3), (2, 5))
+            patterns = 2 ** (d + 1)
+            if marked:
+                patterns = 2**d + sum(comb(d, k) for k in range(c + 1))
+            # Multiply (2) by 28(d+1), exponentiate, then clear 2^(-leaves).
+            left = (2**7 * patterns) ** (4 * (d + 1)) * 2 ** (28 * leaves)
+            right = 2 ** ((7 * (c + leaves) + 4 * (d + 1)) * (d + 1))
+            right *= (2**leaves + d + 1) ** 28
+            require(left <= right, ("activity", c, leaves, d))
+            if left == right:
+                ties.append((c, leaves, d))
+    require(ties == [(1, 1, 1)], "unexpected weighted ties")
+    print(f"{count} weighted comparisons, tie types {ties}")
+
+
 if __name__ == "__main__":
     verify_entropy()
     verify_examples()
+    verify_weighted()
