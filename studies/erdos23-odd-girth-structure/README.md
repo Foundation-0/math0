@@ -27,6 +27,7 @@ blow-ups of $C_g$ with equal class sizes for nonempty graphs with unit weights.
 | Every $k\ge2$, all graphs of odd girth at least $g$ | [Sharp fractional cover and harmonic degree inequality](Harmonic.md), [equality](Packing.md) | Written marking argument, [Lean arithmetic](Harmonic.lean), [Lean implication from marks to cover](MarkCover.lean), [finite tests](check_harmonic.py) |
 | Every $k\ge2$, graphs mapping into any graph of odd girth at least $g$ without an odd $K_5$ signed minor, including planar targets | [Sharp weighted cut bound and equality](Packing.md) | Written proof using Guenin's theorem |
 | Every odd $g\ge5$, fractional optimum or integral optimum on the preceding target class | [Linear edit stability](FractionalStability.md), including an integral result from near equality in the fractional problem | Written proof |
+| Every odd $g\ge9$ with fractional optimum at least $(1-1/(4g))W^2/g^2$ or a $g$-cycle seen twice by all but $W/(2g)$ mass | [Sharp weighted cut and equality, linear edit stability](CycleCore.md) using [a linear harmonic gap on longer cycles](LongGap.md) | Written proof, [Lean radius lemma](CycleCore.lean) and [integer polynomial checks](check_harmonic.py) |
 | Every odd $g\ge5$, preimages of subdivisions with every core path of length at least six and odd girth at least $g$ | [Sharp weighted cut bound](Resistance.md) with no minor condition | Written proof by effective resistance |
 | Every $k\ge1$, all graphs of odd girth at least $g$ | $D_2\le 5N^2/(4k^2)$ | [Lean graph theorem](Bipartization.lean), including the layer estimate and the Boolean cut |
 | Every $k\ge6$, same graphs | [Stronger uniform bound](Uniform.md) with leading coefficient $\arccos(13/200)^2/2\approx1.134$ in units of $N^2/k^2$ | Written proof, [Lean](UniformCore.lean) for three integer inequalities only |
@@ -43,10 +44,14 @@ even that homomorphism. The packing argument covers those examples.
 
 ## Where the proof stops
 
-For $g\ge7$ the [fractional stability argument](FractionalStability.md)
-gives the desired integral bound whenever the fractional minimum is
-at least $(1-1/(4g^2))N^2/g^2$. A counterexample would have to lie
-below that threshold while its integral minimum exceeds $N^2/g^2$.
+For $g\ge9$, [a stronger degree inequality](LongGap.md) and a
+[family of cuts around a cycle](CycleCore.md) show that any counterexample
+to the integral bound must have fractional minimum strictly below
+$(1-1/(4g))N^2/g^2$. On every $g$-cycle more than $N/(2g)$ vertices
+would have fewer than two neighbors. These conclusions use only the odd
+girth condition. The earlier [stability argument](FractionalStability.md)
+also works at $g=7$ with the narrower threshold $1-1/(4g^2)$, and
+gives smaller edit constants in that range.
 At $g=5$ the [Kneser graph example](Rounding.md) rules out rounding the
 explicit harmonic charges to a distribution of cuts that respects every
 edge probability. That example uses a different cost vector for separation
@@ -143,6 +148,7 @@ python3 -I -B -W error check_cycle_nine.py
 python3 -I -B -W error check_harmonic.py
 lean Harmonic.lean
 lean MarkCover.lean
+lean CycleCore.lean
 lean Bipartization.lean
 lean Profile.lean
 lean UniformCore.lean
@@ -159,7 +165,7 @@ The cycle check tests seam and flip charges on the full allowed cell
 pairs at selected orders, then computes odd girth and possible endpoint
 assignments for both tetrahedron examples. The additional arithmetic checker
 verifies the constants, identities and possible positions of failed centers.
-The harmonic checker recomputes the two polynomial bounds and checks
+The harmonic checker recomputes both sets of polynomial bounds and checks
 the proposed cover on all 612 labelled triangle-free nonbipartite graphs
 on six vertices and 42 cycle and hub examples, each under two weightings.
 

@@ -45,6 +45,54 @@ def quadratics():
         print(t, j, c, r, d, *row)
 
 
+def long_gap():
+    """Verify the shifted polynomial coefficients in LongGap.md."""
+    # Each row gives J, c, r, D, leading coefficient, P, P', 13+c, Q, Q'.
+    expected = {
+        3: (1, -3, 3, 38, 628107, 167081450, 21023429, 10, 11669710, 6591061),
+        4: (1, 1, 2, 107, 152007, 23784734, 4252151, 14, 24812174, 3628339),
+        5: (2, -1, 7, 7, 842007, 158541242, 23609765, 12, 9483492, 7006225),
+        6: (2, 3, 6, 76, 365907, 5046326, 6721187, 16, 18992656, 4899103),
+        8: (3, 5, 10, 45, 579807, 69318, 8430723, 18, 16690338, 6073767),
+        10: (4, 7, 14, 14, 793707, 8853710, 9380759, 20, 12195020, 7152331),
+    }
+    b = 69
+    require(6*b*b - 169**2 == 5, "long gap square-root bound")
+    for t in range(3, 13):
+        j = (t-1)//2
+        if t not in expected:
+            require(22*j - 9*t >= 2, "long gap layer contribution")
+            continue
+        c = 2*j-5 + 4*(t-2*j-1)
+        r, d = 6*j-t, b*t-169*j
+        lead = 187*b*b-100*b*d
+        require(0 < d < 13*b and 0 < r <= 13+c and lead > 0, "long gap ranges")
+
+        def p(s):
+            return 50*(4*b*b*(s-r)**2 - d*s*(2*b*(s-c)-d)) - 13*b*b*s*(s-c)
+
+        def q(s):
+            return 50*(4*b*b*(s-r)**2 - d*s*(2*b*(s-c-t)+d)) - 13*b*b*s*(s-c)
+
+        def shifted(f, base):
+            value = f(base)
+            derivative = f(base+1)-value-lead
+            require(f(base-1) == value-derivative+lead, "long gap quadratic")
+            require(value > 0 and derivative > 0, "long gap signs")
+            return value, derivative
+
+        row = (j, c, r, d, lead, *shifted(p, 22), 13+c, *shifted(q, 13+c))
+        require(row == expected[t], ("long gap tables", t, row))
+        print("long gap", t, *row)
+
+    # Both expressions are cubics, so four distinct inputs verify the identity.
+    for x in range(4):
+        g = x+13
+        numerator = 50*(g-1)*(50*g*g+13*g) - (113*g-50)*(313*g-450)
+        require(numerator == 2500*x**3+60281*x**2+365656*x+36039,
+                "long gap incidence polynomial")
+
+
 def shortest_odd(graph, lengths):
     # A shortest path between the two copies in the bipartite double cover.
     best = None
@@ -107,4 +155,5 @@ def finite_examples():
 
 if __name__ == "__main__":
     quadratics()
+    long_gap()
     finite_examples()
