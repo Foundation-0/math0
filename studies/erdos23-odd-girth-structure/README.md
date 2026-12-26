@@ -52,7 +52,9 @@ $(1-1/(4g))N^2/g^2$. On every $g$-cycle more than $N/(2g)$ vertices
 would have fewer than two neighbors. These conclusions use only the odd
 girth condition. In addition, [the low-degree set](CycleCore.md#a-degree-test-without-finding-a-cycle)
 $\{v:\deg(v)<(2/g-1/(2g^2))N\}$ would have to contain more than
-$N/g$ vertices. The earlier [stability argument](FractionalStability.md)
+$N/g$ vertices. For [every optimal coloring](Packing.md#an-exact-routing-criterion-for-equality-of-the-two-optima)
+less than a $1-1/(4g)$ fraction of the monochromatic demands could
+be routed simultaneously on the crossing edges. The earlier [stability argument](FractionalStability.md)
 also works at $g=7$ with the narrower threshold $1-1/(4g^2)$, and
 gives smaller edit constants in that range.
 At $g=5$ the [Kneser graph example](Rounding.md) rules out rounding the
@@ -170,8 +172,9 @@ lean CycleWindow.lean
 Expect 127 and 777 orbits with degree constants 650 and 2942, followed
 by 1,359 labelled-cut orbits, 190 tight, and ten degree estimates. The
 split check recomputes the forced ranks for $3\le k\le10$. The
-structure check also exercises the circular cut construction on 272 weighted
-templates and the numerical inequalities on 995 layer profiles.
+structure check exercises the circular cut construction on 272 weighted
+templates, the numerical inequalities on 995 layer profiles and the
+routing example on 14 subdivisions.
 The cycle check tests seam and flip charges on the full allowed cell
 pairs at selected orders, then computes odd girth and possible endpoint
 assignments for both tetrahedron examples. The additional arithmetic checker

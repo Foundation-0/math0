@@ -6,7 +6,7 @@ theorems for all weights or all graphs.
 """
 
 from fractions import Fraction as Q
-from itertools import product
+from itertools import combinations, product
 
 
 def require(test, explanation):
@@ -85,8 +85,61 @@ def circle(k, ell, weights):
         require(best*(m+2)**2 == sum(w)**2, "cycle sharpness")
 
 
+def routing(length):
+    """Build the weighted K5 subdivision in Packing.md and route every demand."""
+    weights = [3, 1, 1, 1, 1]
+    color = [0, 1, 1, 1, 1]
+    paths = {}
+    for a, b in combinations(range(5), 2):
+        path = [a]
+        for i in range(1, length):
+            path.append(len(weights))
+            weights.append(1 if a else 3)
+            # Leave just the first edge of each noncentral path monochromatic.
+            color.append(i % 2)
+        paths[a, b] = list(zip(path, path[1:]+[b]))
+    supplied = {}
+    demands = []
+    for edges in paths.values():
+        for a, b in edges:
+            if color[a] == color[b]:
+                demands.append((a, b))
+            else:
+                supplied.setdefault(a, []).append(b)
+                supplied.setdefault(b, []).append(a)
+    require(len(demands) == 6 and len(supplied) == len(weights), "tree vertices")
+    require(sum(map(len, supplied.values())) == 2*(len(weights)-1), "tree edges")
+    loads = {}
+    for a, b in demands:
+        prev = {a: None}
+        queue = [a]
+        for v in queue:
+            for w in supplied[v]:
+                if w not in prev:
+                    prev[w] = v
+                    queue.append(w)
+        require(len(prev) == len(weights), "connected supply")
+        x = b
+        while x != a:
+            y = prev[x]
+            edge = tuple(sorted((x, y)))
+            loads[edge] = loads.get(edge, 0) + weights[a]*weights[b]
+            require(loads[edge] <= weights[x]*weights[y], "routing capacity")
+            x = y
+    for costs, target in ((weights, 6), ([1]*len(weights), 4)):
+        # An odd path with identically colored ends costs its cheapest edge.
+        cheapest = {pair: min(costs[x]*costs[y] for x, y in edges)
+                    for pair, edges in paths.items()}
+        optimum = min(sum(c for (a, b), c in cheapest.items() if chi[a] == chi[b])
+                      for chi in product((0, 1), repeat=5))
+        require(optimum == target, "subdivision optimum")
+
+
 def main():
     constants()
+    for length in range(3, 30, 2):
+        routing(length)
+    print("14 weighted K5 routings and both cut optima pass")
     for k in range(6, 1001):
         profile(k)
     print("995 scalar profiles pass")

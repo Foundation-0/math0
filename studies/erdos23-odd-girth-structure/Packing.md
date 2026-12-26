@@ -97,3 +97,68 @@ $\tau^*=10/3<4=D_2$. This rules out identifying the two optima even
 at arbitrarily large odd girth. Here $N=10a-5$ and $4<N^2/g^2$,
 so the example does not refute the conjecture or rule out a rounding
 argument that uses the available slack.
+
+## An exact routing criterion for equality of the two optima
+
+Work on positive support. Fix a coloring of minimum cost $D$,
+let $F$ be its monochromatic edges and $P$ its crossing edges.
+Use each $uv\in F$ as a demand of size $c_{uv}=w_u w_v$ between
+its endpoints, and give each edge of $P$ capacity $c_e$. Routes
+may split a demand among simple paths, with load summed over both
+directions. For each vertex subset $S$, reversing the colors on $S$
+would add the capacity crossing $S$ and subtract the demand crossing
+$S$. Thus the former is at least the latter. This is the cut condition,
+as in the unit-cost reduction in
+[Local Computation and Reducibility, Lemma 54](https://digicoll.lib.berkeley.edu/record/138331/files/EECS-2006-62.pdf#page=73).
+
+Let $\lambda\in[0,1]$ be the largest common fraction of every demand
+routable simultaneously. Then
+$$
+       \lambda D\le\tau^*\le D,\qquad
+       \tau^*=D\quad\Longleftrightarrow\quad\lambda=1 .
+$$
+Indeed, each path for a demand has even length in $P$. Closing it
+by its demand edge gives an odd cycle. Thus a routing gives a packing
+of value $\lambda D$. Conversely in a packing of value $D$ every
+positive cycle must use exactly one edge of $F$ and each edge of $F$
+must be saturated. Every cycle uses at least one such edge and the
+sum of their capacities is exactly $D$. Removing the demand edge from
+each positive cycle now gives the routing. This works for **every**
+minimum coloring, including the case of no demands.
+
+Consequently the sharp weighted bound, equality characterization and
+fractional edit estimates with the integral deficit hold if some minimum
+coloring has a planar crossing graph with all demand endpoints on one
+face. Indeed the cut condition then suffices for full fractional routing
+by the [Okamura–Seymour theorem](https://www.sciencedirect.com/science/article/pii/S0095895681800123)
+([fractional statement, Theorem 10](https://cedric.cnam.fr/~bentzc/Files/JDA_07.pdf#page=14)).
+Only the crossing graph must have this embedding. The entire graph may
+be nonplanar. More generally at $g\ge9$, if $D>W^2/g^2$ then
+**every** minimum coloring has $\lambda<1-1/(4g)$, by the
+[longer-cycle estimate](LongGap.md). Thus finding a minimum coloring
+with routing at this smaller fraction would already suffice.
+
+For an example, subdivide each edge of $K_5$ into $a\ge3$ edges,
+$a$ odd, as above, but assign different vertex weights. Fix one
+branch vertex as center and put weight three on it and on every
+internal vertex of the four paths to the other branch vertices.
+Use weight one elsewhere. Alternate colors on these four paths, so
+the other four branch vertices have the same color. On each of the
+six paths between those four, leave one edge monochromatic. This costs
+six. The crossing graph is a tree, consisting of the four central
+paths and the remaining segments of the six other paths. The unique
+demand routes load each central path three times and each other
+segment once, within capacity. Thus $\tau^*=D=6$, unlike the unit
+weights on exactly the same graph.
+
+This example cannot map to any graph of odd girth at least $3a$ with
+no odd $K_5$ signed minor. Any such map is injective on every subdivided
+triangle, whose image is an odd closed walk of minimum possible length.
+Hence the only possible collision is between interiors of paths on
+disjoint core edges. If two such positions coincide, choose one branch
+endpoint on each path so their distances to the collision sum to an
+even number. This is possible because $a$ is odd. The two partial paths
+and the length-$a$ path between the chosen endpoints then map to an odd
+closed walk of length less than $3a$. This contradiction proves injectivity.
+The image contains the odd subdivision of $K_5$, which gives the
+forbidden signed minor by shortening each odd path to one odd edge.
