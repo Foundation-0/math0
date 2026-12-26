@@ -37,8 +37,10 @@ includes a direct proof of a multivariate independent-set lower bound.
 
 **[Triangle-free induction](BRANCHING.md).** The same connected theorem
 also holds if no degree-four vertex has a neighbor below degree four and
-the graph induced by the degree-five and degree-six vertices is triangle-free.
-The proof allows arbitrary bridges and unbounded maximum degree.
+the degree-five vertices with no lower-than-four neighbors induce a
+triangle-free graph. Degrees at least six are unrestricted.
+The final section also gives a sufficient allocation condition permitting
+edges between low vertices and those of degree four.
 
 **[Clique components](MODULES.md).** For degrees four and five, the potential
 bound holds when every component induced on degree-five vertices is a
