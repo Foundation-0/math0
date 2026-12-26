@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.35.0
+prefix=$(lean --print-prefix)
+root=$PWD/.build
+bwrap --die-with-parent --unshare-all --clearenv --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 \
+    --symlink usr/bin /bin --dev /dev --proc /proc --tmpfs /tmp --ro-bind "$prefix" "$prefix" \
+    --ro-bind "$root/nanoda_bin" "$prefix/bin/nanoda_bin" --ro-bind "$root" /build \
+    --ro-bind "$PWD/live/check-export.sh" /official/check-export.sh --ro-bind "$PWD/live/nanoda.py" /official/nanoda.py \
+    --ro-bind "$PWD/live/nanoda-release.json" /official/nanoda-release.json --chdir /build \
+    --setenv HOME /tmp --setenv PATH "$prefix/bin:/usr/bin" --setenv LD_LIBRARY_PATH "$prefix/lib/lean:$prefix/lib" \
+    bash /official/check-export.sh reference.ndjson solution.ndjson runtime/checker/matchrunner compact
