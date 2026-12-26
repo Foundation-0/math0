@@ -22,11 +22,19 @@ boundary cases and works for every order. This addresses a surplus core
 in the potential method. The original average-degree condition excludes
 5-regular graphs themselves.
 
+**[High degrees and the remaining reduction](REDUCTIONS.md).** The potential
+strictly contracts for minimum degree four when there is a higher degree and
+every degree-five vertex has at most one higher-than-four neighbor. A
+separate reduction replaces low vertices by leaves and isolates. It gives a
+sufficient weighted inequality (*) for the original connected question.
+The note also gives two counterexamples to proposed intermediate bounds.
+
 Run from this directory with Python 3.10 or later and the standard library.
 
 ```sh
 sha256sum -c SHA256SUMS
 python3 -I -B -W error verify_five_regular.py
+python3 -I -B -W error verify_reductions.py
 ```
 
 The argument and computations are supplied for review. There is no Lean
