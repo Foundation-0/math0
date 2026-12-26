@@ -189,3 +189,36 @@ of the vertices. The old and new maximum relative degrees are at most
 $(2+4V)/g$ and $4/g$ respectively. Counting only pairs touching a moved
 vertex charges at most $(6+4V)\min(1,V)/g\le10V/g\le200\delta$.
 This proves the stated edit estimate.
+
+## A degree test without finding a cycle
+
+For $g\ge9$ the same sharp cut bound and equality classification hold
+if all but $W/g$ weight has degree at least
+$(2/g-1/(2g^2))W$. Normalize to $W=1$, write $d_0=2/g-1/(2g^2)$
+and let $X$ be the set of vertices of degree below $d_0$. Let $H$
+be the graph on the remaining vertices.
+
+If $H$ is bipartite, extend its proper coloring to $X$ independently
+and uniformly. The expected cost is at most half the sum of
+$w_v d_v$ on $X$, strictly below $d_0/(2g)=(1-1/(4g))/g^2$.
+Otherwise take a shortest odd cycle in $H$ of length $g+s$. Every
+vertex of $H$ has at most two neighbors there, by minimality in $H$.
+Every vertex of $X$ has at most $(s+4)/2$ by the
+[odd gap count](Harmonic.md#marking-one-cycle) in the whole graph.
+Counting incidences with that cycle gives
+$$
+    (g+s)d_0\le 2+\frac{s}{2g},
+    \qquad (3g-1)s\le g.
+$$
+Thus $s=0$. Its degree sum in the whole graph is at least
+$2-1/(2g)$, so the single-cycle criterion applies.
+
+In particular the degree test holds whenever
+$$
+     \sum_v w_v(2/g-d_v)_+^2\le \frac1{4g^5}.
+$$
+Indeed each vertex in $X$ contributes more than its weight times
+$1/(4g^4)$. In the unweighted case this gives a larger neighborhood
+than the [initial local lemma](Stability.md). Under the degree test,
+$\max(215,2g)\delta N^2$ edits suffice. In the bipartite case this
+uses $\delta>1/(4g)$ and the trivial bound of $N^2/2$ edits.

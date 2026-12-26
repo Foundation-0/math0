@@ -2,7 +2,8 @@
 
 Write $D_2(G)$ for the fewest edges whose removal leaves a bipartite graph.
 A cut pays exactly for the edges with both endpoints on the same side.
-Let $g=2k+1$. For a simple graph on $N$ vertices with odd girth at least $g$,
+Let $g=2k+1$ and write $W$ for total vertex weight in weighted statements.
+For a simple graph on $N$ vertices with odd girth at least $g$,
 [Füredi and Simonovits, Conjecture 14.12](https://arxiv.org/pdf/1306.5167#page=84)
 asks for $D_2\le N^2/g^2$ when $g\mid N$. Blowing each vertex up into
 $g$ copies makes this equivalent to the bound for all $N$. A cut lifts
@@ -49,7 +50,9 @@ For $g\ge9$, [a stronger degree inequality](LongGap.md) and a
 to the integral bound must have fractional minimum strictly below
 $(1-1/(4g))N^2/g^2$. On every $g$-cycle more than $N/(2g)$ vertices
 would have fewer than two neighbors. These conclusions use only the odd
-girth condition. The earlier [stability argument](FractionalStability.md)
+girth condition. In addition, [the low-degree set](CycleCore.md#a-degree-test-without-finding-a-cycle)
+$\{v:\deg(v)<(2/g-1/(2g^2))N\}$ would have to contain more than
+$N/g$ vertices. The earlier [stability argument](FractionalStability.md)
 also works at $g=7$ with the narrower threshold $1-1/(4g^2)$, and
 gives smaller edit constants in that range.
 At $g=5$ the [Kneser graph example](Rounding.md) rules out rounding the
@@ -87,9 +90,15 @@ touch. A cut then charges the irregular vertices only for their edges
 to other exceptional vertices. This gives a linear edit estimate regardless
 of how slowly degree deviations were proved to vanish.
 
-The short-walk rules extend verbatim to larger $k$. The actual positive
-semidefinite matrices, cut coefficients and signs on every orbit still
-need a proof at each new value. We have no induction for those objects.
+The short-walk rules extend verbatim to larger $k$.
+[Splitting a cycle class](Split.md) gives an exact formula for the
+kernel dimensions forced on the two-root squares in the #311 approach.
+All ten root blocks in #311 attain the resulting rank caps. At $k=6$
+there are 3,126 orbits of which 295 must be tight. An exploratory
+numerical search produced no exact certificate or infeasibility proof.
+At each new value one still needs positive semidefinite matrices,
+cut coefficients and a proof of the signs on every orbit. We have
+no induction for those objects.
 The two uniform estimates use distance balls and their complements instead.
 The stronger estimate retains the same degree of a vertex across different
 choices of the root, a constraint used in
@@ -142,6 +151,7 @@ Run from this directory with Python 3.9+ (standard library) and Lean 4.33.1
 ```sh
 python3 -I -B -W error check_five.py
 python3 -I -B -W error check_equality.py data/ERDOS23_K5_CERT.json
+python3 -I -B -W error check_split.py
 python3 -I -B -W error check_structure.py
 python3 -I -B -W error check_cycle.py
 python3 -I -B -W error check_cycle_nine.py
@@ -159,6 +169,7 @@ lean CycleWindow.lean
 
 Expect 127 and 777 orbits with degree constants 650 and 2942, followed
 by 1,359 labelled-cut orbits, 190 tight, and ten degree estimates. The
+split check recomputes the forced ranks for $3\le k\le10$. The
 structure check also exercises the circular cut construction on 272 weighted
 templates and the numerical inequalities on 995 layer profiles.
 The cycle check tests seam and flip charges on the full allowed cell
