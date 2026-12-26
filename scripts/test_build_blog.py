@@ -348,13 +348,13 @@ class Posts(Case):
         "02": ["fibre-weigh", "tesseract", "witness-limit", "join-energy", "deletion-cost"],
         "03": ["port-weights", "orbit-sweep", "trap-block", "traps", "restart-cost"],
         "04": ["sessions", "silent-fallback", "audit", "wrong-weights"],
-        "05": ["golden-clock", "letter-lens", "return-grid", "late-return", "name-arcs", "cost-tree",
+        "05": ["golden-clock", "letter-lens", "return-grid", "late-return", "return-threshold", "name-arcs", "cost-tree",
                "braille-raster", "block-cost", "batch-waves", "gini-curve", "waiting-carry", "relay-map",
-               "queue-price", "queue-fiber", "glass-stage", "who-waited", "modular-doors", "dial-states",
-               "vow-decoder", "lear-cube", "darwin-grid", "lag-map", "theme-flow", "context-phase", "null-sieve",
+               "queue-price", "queue-fiber", "burst-transfer", "glass-stage", "marionette-rank", "who-waited", "modular-doors", "dial-states",
+               "vow-decoder", "lear-cube", "tag-syndrome", "darwin-grid", "lag-map", "theme-flow", "context-phase", "null-sieve",
                "dial-linearizer", "buffer-knee", "half-duplex", "carry-avalanche", "twin-summaries", "bank-trap",
                "draw-order", "text-dial", "halo-squares", "seed-gap",
-               "pipeline-spectrogram", "golden-wheel", "induction-horizon", "dual-cone-galois",
+               "pipeline-spectrogram", "golden-wheel", "timing-dual", "induction-horizon", "dual-cone-galois",
                "wire-crosstalk", "rolling-slack", "wick-kernel", "hurwitz-quadrature"],
     }
 
@@ -390,25 +390,28 @@ class Posts(Case):
         params = [json.loads(html.unescape(p)) for p in re.findall(r'data-params="([^"]*)"', body)]
         self.assertEqual(params, [
             {"time": "19:30"}, {"word": "russell", "n": "6"}, {"m": "1", "n": "24"}, {"x": "26-27"},
+            {"fraction": "26/27", "year": "8"},
             {"wide": "1/4", "move": "year", "by": "2", "cut": "35"}, {"costs": "1,2", "budget": "5"},
             {"show": "opening"}, {"code": "two", "p": "5", "beta": "0"}, {"show": "two", "m": "8"}, {"C": "9", "g": "8"},
             {}, {"how": "row", "x": "2", "a1": "4", "b1": "1", "a2": "7", "b2": "2"}, {"B": "2"},
-            {"log": "dots", "n": "5", "B": "3"}, {"h": "2", "z": "2", "watch": "moves"}, {"net": "loop"},
+            {"log": "dots", "n": "5", "B": "3"}, {"B": "2", "log": "dots"},
+            {"h": "2", "z": "2", "watch": "moves"}, {"know": "moves"}, {"net": "loop"},
             {"word": "dial", "k": "3"}, {"word": "turn4", "how": "fast"},
-            {"line": "1"}, {"mode": "write"}, {"show": "anti"},
+            {"line": "1"}, {"mode": "write"}, {"view": "lear", "tag": "1", "flip": "2"}, {"show": "anti"},
             {"seq": "abca", "beta": "3.5"}, {}, {"start": "11", "n": "9"}, {"claim": "posts"},
             {"how": "retimed", "wait": "each", "B": "4", "a": "4"}, {"N": "16", "B": "4", "P": "1", "a": "4", "b": "1"},
             {"a": "8", "b": "1", "P": "1"}, {"stream": "burst", "B": "4", "P": "1", "L": "1", "lead": "0"},
             {"view": "box", "k": "2"}, {"map": "xor", "s": "33"},
             {"n": "8", "mark": "true"}, {"rhythm": "1133", "order": "last", "out": "100"}, {"n": "20", "how": "over"}, {"W": "256", "gap": "7576300"},
-            {"beat": "1", "show": "all", "stiff": "false"}, {"N": "16", "cut": "sturm"}, {"delta": "21", "gamma": "4", "slope": "1/5"},
+            {"beat": "1", "show": "all", "stiff": "false"}, {"N": "16", "cut": "sturm"},
+            {"tile": "0", "n": "13"}, {"delta": "21", "gamma": "4", "slope": "1/5"},
             {"view": "cone", "graph": "inter"}, {}, {}, {}, {}])
-        headings = (["the-golden-clock"] * 6 + ["a-thousand-letters"] * 4 + ["a-wait-and-a-backlog-are-the-same-number"] * 6
-                    + ["how-long-may-a-silence-last"] * 2 + ["the-vow-that-spends-its-error-correction"] * 3
+        headings = (["the-golden-clock"] * 7 + ["a-thousand-letters"] * 4 + ["a-wait-and-a-backlog-are-the-same-number"] * 8
+                    + ["how-long-may-a-silence-last"] * 2 + ["the-vow-that-spends-its-error-correction"] * 4
                     + ["the-daughter-adds-up"] * 3 + ["which-links-are-real"]
                     + ["the-dial-as-a-machine"] * 2 + ["one-door-for-both-ways"] * 2 + ["what-short-summaries-forget"] * 2
                     + ["the-rest-of-the-archive"] * 4
-                    + ["three-further-structures-in-the-remaining-files"] * 4
+                    + ["three-further-structures-in-the-remaining-files"] * 5
                     + ["what-carries-over-to-wires-and-clocks"] * 2 + ["a-sine-and-a-hyperbolic-sine"] * 2)
         for n, heading in enumerate(headings, 1):   # each stands in the section that needs it, after the text that sends the reader there
             section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
