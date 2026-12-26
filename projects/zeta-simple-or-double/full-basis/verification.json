@@ -1,0 +1,41 @@
+{
+  "track": "simple-or-double",
+  "sourceSha256": "2aedc107aa46f03ba25389f1931d0856aaae888b9c1629f604aaaf816c9c2413",
+  "metadataSha256": "fe0299c06f97862c2e8087d2e39d616702c17c91bb1733ff245b5a167514b740",
+  "rhFoundationCommit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "bound": "48589516433372288017597225932430353474289050251248250443426711171002023729112131003826857255518080504794378162566965413/49744104714774682397606816704791650584093483883110951064334109852018996837048268289723060266909769932106186307558159221",
+  "previous": "5872578967643/6012138051253",
+  "gain": "697528843693373279784790815702712516439077892878567054061511153916641526069569046901776994227665282853463071577503986071226386/299068424781210628426929848694454841130037097392582236571109121437813919851427346508073914760154378239999461064988463083902832553913",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": 219835,
+  "exportSha256": {
+    "reference": "56bc364608d117f6dc787ba22a9f38367bbb12e6bc8c404e6347db884c62a6aa",
+    "solution": "a35bf7501afda4dff1db9266a0b7eee5dfbaa47932f9d157aebf52de99f75ee8"
+  },
+  "stageExitCodes": {
+    "single": 0,
+    "reference": 0,
+    "fresh": 0,
+    "export": 0,
+    "check": 0
+  },
+  "nanodaVersion": "0.4.32",
+  "localExitCodes": {
+    "lake build": 0,
+    "leanchecker --fresh": 0,
+    "leanexport": 0,
+    "matchrunner": 0,
+    "nanoda_bin": 0,
+    "leanchecker --from-export": 0
+  },
+  "dryRun": "validated-locally",
+  "submitted": true,
+  "submission": {
+    "id": "ahrazzle-simple-or-double-full-basis",
+    "submittedAtUtc": "2026-12-26T10:34:30Z"
+  }
+}

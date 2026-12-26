@@ -1,0 +1,8 @@
+/.build/
+/Solution.lean
+/Weights.lean
+/marked_search_table.json
+/sources/Common.lean
+/live/decoded/
+/live/*.log
+!/live/record.log
