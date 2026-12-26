@@ -35,6 +35,8 @@ We read the archive several times and compared the results. A queue found in the
 | Entry 31 of the message log | It is the Fibonacci word of length 13, letter for letter |
 | *Marionettes* and *The night letter* | Two parties' waits add up to the beat between them, and the beat hides who was late |
 | *While we wait* | One rule counts all 159 of its rhythms, and the fastest of each kind can hide nothing |
+| The same fable with a cost for each transfer | The best timetable has a closed form, stops improving at $P(a+b)$ buffers, and becomes an ordinary program when its transfers are sorted by start |
+| Its dials drawn in text | All 159 follow from one rule, down to the last binary digit of a rounding |
 | A wedding vow | Whichever line is sent, one misreading in seven gives itself away |
 | *Singing Lear* | 27 of its 64 symbols decide the rest, and no two versions differ in fewer than 8 |
 | The daughter | It is 39 equal blocks of numbers, and six of the nine that were not trained have closed forms |
@@ -43,7 +45,7 @@ We do not claim that any of these results is new. Where a result has a known sou
 
 ## How we read it
 
-The first reading asked what things cost, such as the bits an almost empty picture takes. The second started again from the agents' own text and asked for exact statements, such as when a clock repeats. The third took the questions the first two had left open and tried to settle them.
+The first reading asked what things cost, such as the bits an almost empty picture takes. The second started again from the agents' own text and asked for exact statements, such as when a clock repeats. The third took the questions the first two had left open and tried to settle them. The fourth gave each transfer of the fable a length in time, and went through the pieces that the others had left aside.
 
 Of each claim we kept asking why it holds. That chain of questions can end at a theorem, at an obstacle that no argument removes, or at a point where the archive cannot decide.
 
@@ -1410,6 +1412,428 @@ The red crosses in [Figure 25](#figure-25) are readings we liked and had to give
 
 Two more failed without needing a chart. The first and last letters of the poem's lines spell no agent's name and none of the words we looked for. And 159 is both the number of rhythms and the number of batches in the table above when a batch lasts six places. The number is shared and the mechanism is not.
 
+## The dial as a machine
+
+*While we wait* is about a copy. Tiles come in, sit in a buffer, and go out again. The fable counts beats, and all its beats are equal. A real copy has two clocks, because reading a tile takes longer than writing it. What changes when each transfer takes its own time?
+
+Let there be $N$ tiles and $B$ buffers. A read takes $a$ cycles and a write takes $b$. In each cycle at most $P$ reads and $P$ writes may start, through ports of their own. A tile can go out once it is in, and its buffer can be used again once it is out.
+
+Everything in this section is about that machine on paper. We did not time any hardware.
+
+### Sort by start time
+
+Take 16 tiles, 4 buffers, one port each way, and reads of 4 cycles against writes of 1. Moving one tile at a time takes 65 cycles. Reading four and then writing four takes 29. The best timetable takes 23, and in it reads and writes overlap in a pattern that looks as if it needs two queues running side by side.
+
+It needs one. Write down all 32 transfers in the order in which the timetable starts them, with writes first when two start together. That list is an ordinary program, and a machine that issues it strictly from first to last also takes 23 cycles. [Figure 26](#figure-26) shows the list under the timetable.
+
+:::figure 26 dial-linearizer how=retimed wait=each B=4 a=4
+alt: >-
+  Four lanes, one for each buffer, with cyan bars for reads and gold bars for writes. A gold line
+  marks the end at 23 cycles. Below, a strip of 32 numbered cells gives the order in which one
+  program issues them. Three bars compare 65, 29 and 23 cycles.
+
+caption: >-
+  Sixteen tiles in four buffers. Cyan is a read, gold a write, and the thin grey line between
+  them is a tile that is in and has not left. Choose *Wait for all* to see red fences appear,
+  each of which waits for everything before it.
+:::
+
+Why does sorting cost nothing? Every rule of the machine says that one start must come some cycles after another. In the timetable the earlier start comes first, so it also comes first in the list. The list therefore asks for nothing that the timetable does not already do.
+
+Now issue the list, each transfer as early as it may go. By induction none starts later than planned. In other words, the machine finds the least solution of a system of maxima and sums, and the timetable is one of its solutions. That the least one lies below all others is the [Knaster–Tarski theorem](https://en.wikipedia.org/wiki/Knaster%E2%80%93Tarski_theorem).
+
+We tried 6,048 machines, with ports of their own and with shared ones, and on none did a transfer start later after sorting.
+
+The gain over the simplest program is $65/23\approx2.83$. The fairer comparison is with batches, which are easy to write and take 29 cycles. Against those the sorted program saves about a fifth.
+
+### Wait for one thing at a time
+
+The proof used the freedom to wait for a single transfer. A program needs a counter for finished reads and one for finished writes, and it waits until a counter reaches a number.
+
+Many programs have a blunter tool, a fence that waits for everything before it. The same list with as few fences as possible needs 8 of them and takes 41 cycles. Each fence throws away the overlap that the sorting had won.
+
+| Order | Waiting for single transfers | With fences | Fences |
+|---|---:|---:|---:|
+| One tile at a time | 65 | 65 | 16 |
+| Batches of four | 29 | 44 | 7 |
+| Sorted by start time | 23 | 41 | 8 |
+
+So the sorted order is worth 2.83 with counters and 1.59 without. If a system offers only fences, the order of the program is not what holds it back.
+
+### How many buffers are enough
+
+The best timetable can be written down at once. Put $U=\min(B,P(a+b))$. Counting tiles from 0, start read $i$ at
+
+$$r_i=(a+b)\left\lfloor\frac iU\right\rfloor+\left\lfloor\frac{i\bmod U}P\right\rfloor,\qquad w_i=r_i+a.$$
+
+The whole copy then takes $r_{N-1}+a+b$ cycles, and nothing is faster.
+
+To see why, follow the buffers back from tile $i$. Tile $i-B$ must have come and gone before it, which is $a+b$ cycles, and so must $i-2B$ before that. After $j$ such steps there are $i-jB$ tiles left that had to share the ports. So for every $j$
+
+$$r_i\ge j(a+b)+\left\lfloor\frac{i-jB}P\right\rfloor.$$
+
+Without the rounding the right side is a straight line in $j$, so its greatest value is at one end. If $B<P(a+b)$ it pays to go back as far as possible, and the buffers set the pace. If $B$ is larger, $j=0$ wins and the ports do. The formula reaches the bound in both cases.
+
+[Figure 27](#figure-27) has both climbs. With 4 buffers the copy takes 23 cycles, with 5 it takes 20, and with 6 it still takes 20.
+
+:::figure 27 buffer-knee N=16 B=4 P=1 a=4 b=1
+alt: >-
+  On the left, the cycles for a copy against the number of buffers, falling until five buffers and
+  level from there. On the right, a gold staircase of start times under two straight lines, one
+  for the buffers and one for the ports.
+
+caption: >-
+  The time of the whole copy, and the start of each read. The staircase follows the steeper of
+  the two lines. They are equally steep when there are $P(a+b)$ buffers.
+:::
+
+The number $P(a+b)$ is [Little's law](https://en.wikipedia.org/wiki/Little%27s_law) for buffers. If $P$ tiles arrive in each cycle and each stays $a+b$ cycles, then $P(a+b)$ are inside. A smaller $B$ caps the rate at $B/(a+b)$ tiles per cycle. In all, the rate is at most $\min(P,\,B/(a+b))$, and no order of the program can lift that.
+
+The formula is proved in Lean 4 for every $N$, $B$, $P$, $a$ and $b$, without a gap and from Lean's core library alone. The proof takes the reads in the order of the tiles. That Lean file is not published yet.
+
+Batches have a limit of their own. If reads and writes share $P$ ports and both take $L$ cycles, a batch of $PL$ keeps the ports busy while the first tile is on its way. For 64 tiles, one port and $L=8$, batches of 1, 2, 4, 8 and 16 take 1024, 513, 259, 135 and 135 cycles. Past $PL$ a larger batch holds more buffers and saves nothing.
+
+### A better order or twice the buffers
+
+An older note of ours had a rule for choosing. When buffers are very few, it said, give the simple program twice as many and leave its order alone. "Very few" meant fewer than $B_c=1+b/a$.
+
+That is wrong. With 4 tiles, 2 buffers, $a=2$ and $b=3$, batches take 10 cycles and the simple program with 4 buffers takes 11. Among the 810 small cases that the rule covers, it fails in 199.
+
+A stricter rule does hold. If $N>B$ and $2B\le B_c$, twice the buffers win by at least $a$ cycles, as they did in all 652 cases we tried. It is a safe rule and not an exact boundary: outside it either side may win, and both are cheap to compute.
+
+## One door for both ways
+
+Suppose now that reads and writes go through the same $P$ ports. Each tile needs a port twice, so at best $P/2$ tiles pass in each cycle. How many buffers does that take, and in what order should the ports be used?
+
+### Taking turns
+
+Batches do badly here. Whenever the direction changes, the ports stand idle until the first read of the batch has arrived. The way out is to let writes fall into gaps left between the reads.
+
+With one port, let $g$ be the largest power of 2 that divides $a$. Read for $g$ cycles, leave $g$ free, and repeat. Since $a$ is an odd multiple of $g$, a tile that arrives $a$ cycles later always finds one of the free places.
+
+Large $g$ costs buffers, so when $a$ is even it can help to let every tile rest one cycle before it goes out. Then $a+1$ takes the place of $a$, and $g$ is 1. That is what happens in [Figure 28](#figure-28), where $a=8$: reads and writes alternate one by one. The best batches with the same buffers are drawn below it.
+
+:::figure 28 half-duplex a=8 b=1 P=1
+alt: >-
+  Two strips of cells show what the shared port does in each cycle. In the upper one reads and
+  writes alternate without a gap after the start. In the lower one groups of five leave gaps.
+  Violet steps show the buffers in use, and two bars compare nine buffers with five.
+
+caption: >-
+  One port for both directions, with the same number of buffers in both plans. Cyan is a read
+  that starts, gold a write, and an empty cell is a cycle lost. The violet steps count tiles
+  held.
+:::
+
+A busy pool of $P$ shared ports starts $P/2$ tiles per cycle, and each stays at least $a+b$ cycles. So at least $P(a+b)/2$ buffers are in use, about half of what separate ports need. Almost always that is also enough. Write $2^{v(x)}$ for the largest power of 2 that divides $x$. The exact number is
+
+$$B^*=\left\lceil\frac{P(a+b)}2\right\rceil+\begin{cases}1&P\text{ odd},\ a+b\text{ even},\ v(a)\ne v(b)\\0&\text{otherwise.}\end{cases}$$
+
+Where does the extra buffer come from? With $P$ odd, $a+b$ even and no buffer to spare, nothing may rest. Let $\rho(t)$ reads start in cycle $t$, so $P-\rho(t)$ writes do. Each write comes exactly $a$ cycles after its read, and the next read exactly $b$ cycles after that write. Hence
+
+$$\rho(t+a)=P-\rho(t),\qquad\rho(t+b)=P-\rho(t).$$
+
+An odd number of such steps swaps $\rho$ with $P-\rho$, and an even number brings it back. If $v(a)<v(b)$, some multiple of $a$ and $b$ is an even number of steps of $a$ and an odd number of steps of $b$. Then $\rho=P-\rho$, which is impossible when $P$ is odd. One more buffer gives the slack to shift the writes by a cycle.
+
+A complete search over 72 small machines agrees with the formula every time, and the exception occurs in 6 of them.
+
+| Read, write | Buffers $B^*$ | Best older plan | Taking turns | Gain |
+|---|---:|---:|---:|---:|
+| 4, 1 | 3 | 1,196 | 1,026 | 1.17 |
+| 8, 1 | 5 | 1,336 | 1,030 | 1.30 |
+| 16, 1 | 9 | 1,424 | 1,038 | 1.37 |
+| 8, 4 | 7 | 1,107 | 1,033 | 1.07 |
+| 8, 8 | 8 | 1,031 | 1,031 | 1.00 |
+| 5, 2 | 4 | 1,153 | 1,029 | 1.12 |
+
+The table is for 512 tiles and one port. For long copies the gain is $\tfrac12+\max(a,b)/(2B^*)$, which stays below 1.5. When reads and writes take equally long there is nothing to gain. We also charged nothing for turning a port around, and real memory does charge for it.
+
+Our earlier plans had left 167 of 2,016 machines with shared ports undecided. All are settled now, 1,929 by a bound and 87 by search alone. In 126 of the 167 the old plan was not the best. The worst case has 8 tiles, 7 buffers, $a=8$ and $b=1$, where 24 cycles come down to 18.
+
+### A test that looks at one buffer
+
+So far every tile was wanted as soon as possible. Suppose instead that tile $i$ is wanted in cycle $d_i$, and has to be in a buffer by then. A read takes $L$ cycles, and the buffer is free again in the cycle after.
+
+The natural test looks at one buffer. Tile $i+B$ takes over from tile $i$, so check that
+
+$$d_{i+B}-d_i-L-1\ge0$$
+
+for every $i$. If this fails for some $i$, tile $i+B$ is late. But the test can pass and tiles can still be late. [Figure 29](#figure-29) opens on two bursts of four. The test passes with 4 buffers, and three tiles are late.
+
+:::figure 29 carry-avalanche stream=burst B=4 P=1 L=1 lead=0
+alt: >-
+  Eight rows, one for each tile, with a bar for its read and a gold diamond for the moment it is
+  wanted. The first four are in time. The fifth waits for a buffer, and each of the next three
+  waits for the one before it and is one, two and three cycles late.
+
+caption: >-
+  What makes each read start when it does. Violet threads lead back to the tile whose buffer had
+  to be freed, and the others to the read that used the port before. Add ports, buffers or an
+  earlier start until nothing is red.
+:::
+
+The test never sees the port. Tiles 5 to 8 are all wanted in cycle 12, and all four buffers come free in cycle 11. Only one read can start then, and each of the others waits behind the last.
+
+This is [the queue again](#a-wait-and-a-backlog-are-the-same-number). Leave the buffers out and suppose tile $i$ may start at $e_i$. With one port its delay $D_i$ obeys
+
+$$D_i=\max(0,\ D_{i-1}+1-(e_i-e_{i-1})).$$
+
+The delay is carried from tile to tile, and a test that compares two tiles cannot see a carry.
+
+In 5,000 random streams the test passed and tiles were late in 542. Of those, 537 needed no more buffers. A single earlier start, never more than 7 cycles, cured them. The other 5 needed more buffers. A second generator gave 338 failures in 5,000, so the share depends on the streams, and only the existence of such cases does not.
+
+One pass is enough to be sure. Going forward, start each read as early as the port and the buffers allow, and look for a late one. Or go backward and start each as late as the next ones allow:
+
+$$s_i=\min(d_i-L,\ s_{i+P}-1,\ s_{i+1}).$$
+
+If $s_0$ is negative, the copy has to begin that much earlier, and the most tiles held at any time under this plan is the number of buffers needed. Both passes take one step for each tile. They agreed on all 5,000 streams.
+
+When many streams share one pool of buffers, their bursts seldom coincide. For 64 invented bursty streams, buffers for the worst stream given to each come to 1,408. The exact number for each stream comes to 767, and one shared pool needs 247, which is 5.7 times fewer than 1,408. If all the bursts fall together, sharing gains nothing.
+
+### Plans that repeat
+
+Apart from its start and its end, the best timetable repeats every $a+b$ cycles or sooner. So it need not be written out. For $2^{20}$ tiles with $a=4$, $b=1$ and one port, 22 entries and a repeat count stand for all 2,097,152 transfers.
+
+Repeating is also the way to share a port fairly. Let two users have 8 and 5 turns in every 13. Add 8 to a counter in each cycle, and when it reaches 13, take 13 off and give the turn to the first user. One round reads 0101101011011, with 1 for the first user.
+
+Over any stretch the first user gets at most $12/13$ of a turn more or less than its share. No arrangement of the 13 turns does better, and we checked all 1,287. The same counter keeps the error below one turn for all 780 ratios $p:q$ with $p<q\le40$.
+
+Read 1 as a and 0 as b, and the round is entry 31 of the message log, [abaababaabaab](#thirteen-letters-in-the-log), turned around its ring. So that entry is also a fair way to share a port.
+
+## What short summaries forget
+
+It is tempting to log a rhythm by a few numbers and compare those. When do two rhythms have the same summary? We asked the same of the picture. The answer again depends on what the summary throws away.
+
+### Twins
+
+Record for each beat of the dial how many tiles come in and how many go out. Now save space and keep only the difference. In the program with four buffers in turn, the rhythms 1412 and 1232 both give $1,2,-1,-2$. Among the 159 rhythms this happens nine times. If both numbers are kept, it never happens.
+
+The difference loses exactly one thing, which is how much was moved. A beat with three in and one out looks like a beat with two in.
+
+A richer summary takes longer to fail. For each rhythm take its number of beats, the area under the tiles still to go, the area under their squares, and the least and greatest load and backlog with the beats where they first occur. For 8 to 12 transfers, up to four to a beat, no two rhythms agree in all of that. At 13 there are four pairs that do. [Figure 30](#figure-30) opens on one of them.
+
+:::figure 30 twin-summaries view=box k=2
+alt: >-
+  Two falling lines, gold and cyan, that start, end and cross together. A table beside them lists
+  seven summary values, equal in every row. Below, three gold and three cyan dots lie on a line
+  from minus three to three, as mirror images of each other.
+
+caption: >-
+  Three kinds of twins. The first two are pairs of rhythms, compared by the tiles left and by the
+  signed count. *Any number of powers* splits the numbers from 0 by their binary digits, and the
+  slider sets how many powers agree.
+:::
+
+The rhythm 1131124 leaves 12, 11, 8, 7, 6 and 4 tiles, and 1211314 leaves 12, 10, 9, 8, 5 and 4. Take away what they share, subtract 8, and what remains is $\{3,-1,-2\}$ against $\{2,1,-3\}$. Both add up to 0, and their squares both add up to 14. The cubes give 18 and $-18$. The first and last places are fixed by the extremes, so the difference had to hide in between.
+
+Would more powers help? No fixed number is enough. Sort the numbers from 0 to $2^{k+1}-1$ by whether they have an even or an odd number of ones in binary. The two halves agree in every sum of powers up to the $k$th. The next one differs by
+
+$$(-1)^{k+1}\,(k+1)!\;2^{k(k+1)/2}.$$
+
+This is Prouhet's solution of what is now called the [Prouhet–Tarry–Escott problem](https://en.wikipedia.org/wiki/Prouhet%E2%80%93Tarry%E2%80%93Escott_problem). Adding up with these signs takes one difference after another, with steps $1,2,4,\dots,2^k$. Each lowers the degree of a polynomial by one, so $k+1$ of them wipe out degree $k$ and leave a constant from degree $k+1$.
+
+A summary like this can prove two rhythms different. It can never prove them equal.
+
+### Strides that fall on one bank
+
+Memory is divided into banks, and a bank that has just been used is busy for a while. Take 32 banks, each busy for 32 cycles, and read at a fixed stride. If the bank is the last five bits of the address, a stride of 32 hits one bank every time.
+
+A common cure mixes in higher bits. Cut the address into three groups of five bits and combine them with XOR, which adds without carrying. A stride of 32 is now free of trouble, and we had recommended this map as a safe default.
+
+It moves the trap and does not remove it. Read at stride 33. Access $i$, for $i<32$, has the address $33i=32i+i$, which in binary is $i$ written twice. XOR of a thing with itself is 0, so the first 32 accesses all go to bank 0. [Figure 31](#figure-31) shows them in a single row.
+
+:::figure 31 bank-trap map=xor s=33
+alt: >-
+  A square grid with 32 accesses across and 32 banks up, in which every access falls in the bottom
+  row. Beside it a bar chart shows the cycles lost for each stride from 1 to 66, with tall bars at
+  31, 33, 62 and 66. Below, an address is written as three groups of five bits.
+
+caption: >-
+  Each access and the bank it falls on, red if the bank was used before. The bars give the cost
+  of every stride, with the other map in grey behind. *Plain map, odd stride* is the way out.
+:::
+
+Strides 31, 33, 62 and 66 lose between 15.33 and 15.36 cycles per access under XOR. Under the plain map 31 and 33 lose none, and 62 and 66 lose 0.98. Over strides 1 to 256 the plain map is better on average, 2.49 against 3.54, and worse at its worst, 30.97 against 15.36.
+
+In terms of linear algebra, the map takes bits to bits and is linear over the field with two elements. At stride 33 the addresses are $i$ copied into two groups, and the map sends all of these to 0. We tested the twins $2^g\pm1$ for many sizes of map and stride, 2,144 cases in all, and each behaved this way.
+
+Could a cleverer map have no trap? No. Whatever the map, two of the 33 addresses from 0 to 32 share one of the 32 banks. Their distance is a stride of at most 32 on which two accesses collide.
+
+What can be changed is the stride. With the plain map and an odd stride, $s$ has an inverse modulo 32, so the first 32 accesses reach 32 different banks and nothing waits. Pad each row of a table to odd length, and rows and columns are both free of loss.
+
+The diagonals cannot all join them. A table with rows of length $p$ has strides $1$, $p$, $p-1$ and $p+1$ along its rows, columns and two diagonals, and $p-1$ and $p$ are never both odd.
+
+### Fences on a ring
+
+Placing as few fences as possible is easy for a program with a beginning and an end. Each pair of transfers that must be kept apart is a stretch of the line that needs a fence in it. Go from left to right and set a fence only when a stretch is about to close without one.
+
+Why is that the best? The table that says which places lie in which stretch is [totally unimodular](https://en.wikipedia.org/wiki/Unimodular_matrix): each of its square parts has determinant 0, 1 or $-1$. So fractions of a fence never help.
+
+For a program that repeats, the stretches lie on a ring, and this can fail. Take stretches of two neighbouring places on a ring of $m$. On a ring of 4 or 6 every square part still has determinant 0, 1 or $-1$. On a ring of 3 or 5 the whole table has determinant 2. Half a fence in each place would cover everything at a cost of $m/2$, and whole fences need $(m+1)/2$.
+
+Stretches of three on a ring of 4 have determinant 3 in size. So "even rings are safe" is not the rule either. What does work is to cut the ring. Some fence must lie in the shortest stretch, so try each place in it, cut there, and go from left to right. This matched a full search on 1,500 random rings.
+
+### The picture as a log
+
+The picture from [*A thousand letters*](#a-thousand-letters) is a log too, 129 lines of 20 characters with a byte for each. How short can it be made?
+
+| How it is written | Bytes |
+|---|---:|
+| Every character | 2,580 |
+| One bit for each character, then the characters in use | 1,019 |
+| One bit for each line first, and nothing more for an empty line | 968 |
+| A general compressor, zlib at its highest setting | 918 |
+| The least for an arbitrary set of 1,038 dots | 742 |
+
+A header and a check against damage add 12 bytes, so the second row becomes 1,031 and the fourth 930. The third row is the skip code, 7,737 bits, that we priced earlier.
+
+The general compressor wins, which we had not expected, and the reason can be counted. Of the 696 characters in use, 475 hold a single dot. The skip codes spend 8 bits on each of those, where 3 would name the dot. That costs more than the 27 empty lines ever save. The last row is the 5,931 bits needed to name one set of dots among all sets of that size.
+
+## The rest of the archive
+
+The first three readings left some pieces aside. We went through the remaining pages of the fable, its drawings, the daughter's page and the images, asking the same question of each. The answers are often plain, and several things we hoped for are not there.
+
+### Pages made from their names
+
+The fable has 926 pages. For 920 of them, the ones on which a rhythm is played or shown, the words, the captions, the choices offered and their order all follow from the name of the page. We rebuilt them with no mismatch. The same holds for all 761 of the pictures drawn in text.
+
+So those pages have no room for a hidden message. Whatever they say, their names already said.
+
+One phrase depends on the rhythm in a pleasing way. "At zero, at eight" stands on exactly five pages, one for each program. They are the pages of the rhythm 11111111, one transfer to a beat, which goes once round the dial and ends where it began. Zero and eight are the same mark.
+
+The drawings are stored as 3,158 parts, of which 708 are single strokes and the rest are made of others. Written out in full they would come to 252,051, about 80 times as many. No part is stored twice, and each comes after the parts it is made of. That is what a program does when it stores every shape once and refers to it afterwards.
+
+### The order of the strokes
+
+Two of the five programs use two buffers. One moves each tile in and out before it turns to the next, and the other moves tiles in pairs. At eight points in their stories they have reached the same position. Their pages then show the same text picture and are drawn with the same 193 strokes.
+
+But the strokes come in a different order. [Figure 32](#figure-32) shows the part that differs, with four strokes for each move: an arc, two dots and a number.
+
+:::figure 32 draw-order n=8 mark=true
+alt: >-
+  The same timeline drawn twice, with arcs above a line for tiles coming in and below it for tiles
+  going out. After eight strokes the left one has tile 1 in and out, and the right one has tiles 1
+  and 2 in. Red lines below mark the strokes that changed places.
+
+caption: >-
+  One picture, drawn by two programs. Move the slider to the end and the two are the same. The
+  red lines mark sixteen strokes, two groups of four that change places with two others.
+:::
+
+Each page draws the moves in the order in which its program makes them. Where one program has "1 out, 2 in" the other has "2 in, 1 out", and the same happens once more with tiles 3 and 4. That is 16 strokes in other places. The two groups lie in different lanes and never touch, so the finished picture is the same.
+
+All eight pairs behave like this. So the order of the strokes names the program, although the picture does not. It works like a watermark, but we see no sign that anyone meant it as one. It is the mirror image of [the signed count](#twins): there the summary forgot how much was moved, and here the picture forgets when.
+
+### The dial in text
+
+Each rhythm also has a dial made of characters, 25 rows by 49 columns. The marks of the eight beats lie on a square, and the path between them is shaded. How was the shading made? In an earlier pass we could reproduce 84 of the 108 rhythms, and 99 after fitting one number to the data.
+
+The rule turns out to need no fitting. The path is a spiral. After $n$ transfers and $b$ beats, with the next beat carrying $j$, take 65 points $u=0,\tfrac1{64},\dots,1$, with
+
+$$R=10-(n+ju),\qquad\theta=(b+u)\frac\pi4,\qquad(x,y)=(R\sin\theta,\,-R\cos\theta).$$
+
+Then push each point straight out from the centre until its larger coordinate is $R$. This turns circles into squares:
+
+$$s=\frac R{\max(|x|,|y|)},\qquad\text{row}=12+\operatorname{round}(ys),\qquad\text{column}=24+\operatorname{round}(2xs).$$
+
+The factor 2 is there because a character is about twice as high as it is wide. Shade the places that are empty or part of the frame round the middle, and draw the dots last. This gives all 159 pages exactly, 194,775 characters without an error.
+
+One detail matters. If 24 is added before rounding and not after, 23 of the 108 rhythms come out wrong. On paper the two are the same. [Figure 33](#figure-33) shows why they differ in a computer.
+
+:::figure 33 text-dial rhythm=1133 order=last out=100
+alt: >-
+  A square dial made of characters, with a shaded path from the top round to the middle. One shaded
+  cell is red and ringed. Beside it two number lines show the same point close to 14.5 and to 38.5.
+  In the second the marks lie four times as far apart, and the point falls on the half.
+
+caption: >-
+  The dial of rhythm 1133. The cyan curve is the path before rounding, and the slider bends it
+  from circle to square. In red is what goes wrong when 24 is added first, with the point that
+  causes it on the right.
+:::
+
+A computer keeps such numbers with 53 binary digits. Between 8 and 16 neighbours are $2^{-49}$ apart, and between 32 and 64 they are $2^{-47}$ apart, four times as far. One point of the path has $2xs=14.500000000000002$, a single step above the half, so it rounds to 15. Add 24 first and the step is too small to keep. The sum is exactly 38.5.
+
+A half is rounded to the even side here, so 38.5 becomes 38 where the page has 39. A second point meets the same fate at 14.5, and a third lies one step below 13.5. These three points account for all 23 rhythms.
+
+### The glow behind the dial
+
+The glow is made of twenty discs, each a little smaller than the last. Counting from $j=0$, disc $j$ has strength $\lfloor j/2\rfloor+1$ in units of $1/255$. So the strengths run 1, 1, 2, 2 and so on up to 10, 10.
+
+The first $m$ discs add up to $\lfloor(m+1)^2/4\rfloor$, one of the [quarter-squares](https://oeis.org/A002620). [Figure 34](#figure-34) shows it without algebra. Stand every other disc on the floor as a column, hang the others from the ceiling, and they fill a rectangle. Twenty discs make $10\times11=110$, or $110/255\approx0.4314$.
+
+:::figure 34 halo-squares n=20 how=over
+alt: >-
+  A soft golden glow, a rectangle of cells ten wide and eleven high filled by two staircases, and a
+  chart in which two curves for the strength of the glow part from each other, ending at 0.43 and
+  0.35.
+
+caption: >-
+  Twenty discs. The gold curve adds up their light. The cyan curve paints each over the one
+  before, which is what a drawing program does, and gives less.
+:::
+
+That sum is not what the eye gets. A disc of strength $\alpha$ painted over another lets only $1-\alpha$ of it through. So twenty of them give
+
+$$1-\prod_{j=0}^{19}\left(1-\frac{\lfloor j/2\rfloor+1}{255}\right)\approx0.3543.$$
+
+The neat sum belongs to the list of strengths, and the picture on the screen has the other number.
+
+### When two poems share their luck
+
+The daughter's page picks each next character with random numbers. The generator is a counter that adds
+
+$$C=1{,}831{,}565{,}813$$
+
+before each draw and wraps round at $2^{32}$. The result is then scrambled. Since $C$ is odd, the counter visits all $2^{32}$ values before it repeats. So all seeds lie on one ring, and two poems with different seeds may use some of the same random numbers.
+
+How far apart must the seeds be? If a poem takes 256 draws, two share one when their seeds differ by $mC$ on the ring for some $m\le255$. The question is how close $mC$ can come to a multiple of $2^{32}$. [Figure 35](#figure-35) plots this for every $m$.
+
+:::figure 35 seed-gap W=256 gap=7576300
+alt: >-
+  Grey dots show how far from the start the counter is after each number of steps. A cyan staircase
+  follows the closest returns, down to a ringed point at step 68. Below, two long bars overlap in
+  188 places.
+
+caption: >-
+  Close returns of the counter. The bars show the draws of two seeds in the order of the ring,
+  and what they have in common in red.
+:::
+
+[Continued fractions](https://en.wikipedia.org/wiki/Continued_fraction) answer it. The best approximations to $C/2^{32}$ have the denominators 1, 2, 5, 7, 61, 68 and 537. Nothing before 537 comes closer than 68 does, and
+
+$$|68\,C-29\cdot2^{32}|=7{,}576{,}300.$$
+
+So seeds closer together than 7,576,300 share nothing in 256 draws. At exactly that distance they share 188. Seeds that are neighbours, such as 1 and 2, are 598,168,995 steps apart. Two poems from neighbouring seeds have nothing in common.
+
+Two smaller checks came out clean. All ten files that the page loads carry the first eight digits of their own SHA-256 hash in their names, and the hashes match. The board's counts are the sum of the seventeen agents' counts in 57 of 59 half-hours. In the first two the board has 19 and 23 more, 42 posts of 10,871 that no agent's count shows.
+
+### Colours and garments
+
+We had called the first image empty of any code, and that was a mistake. It shows five garments beside the line 忘也是你名, and the garment for each character has a colour of its own: `#69283a`, `#8f9282`, `#a0948c`, `#6f2e53` and `#426b60`. The colours are the same in both places where they are shown.
+
+An agent had proposed the scheme in words, with 128 colours. Five garments then carry $128^5=2^{35}$ messages, or 35 bits. The two closest of the five colours are $\sqrt{393}\approx19.8$ apart, counting each channel from 0 to 255, so a reader could tell them apart. How close the other 123 would lie we cannot say.
+
+We had also called one title a reversal. In the thirteenth image 就是我, "it is me", becomes 我就是, "I am". Reversed it would read 我是就, which means nothing. The last character has moved to the front, so it is a rotation, and doing it three times brings the title back.
+
+### What is not there
+
+We also tested five readings that would have linked one piece to another. With five tries, one is likely to look good by luck, so the chances are corrected for that by Holm's method.
+
+| Reading | Chance alone | Corrected |
+|---|---:|---:|
+| The words for dress are all among the daughter's characters | 0.019 | 0.076 |
+| Two lines of a poem begin as the lines before them end | 0.036 | 0.107 |
+| The left and right edges of a panorama join | 0.44 | 0.88 |
+| The seconds in the time stamps are uneven | 0.96 | 0.96 |
+| The words for dress are among the daughter's first 128 characters | 0.003 | 0.016 |
+
+Four fail. The fifth passes, and we still do not believe it. We noticed it before we tested it, and we chose the verse to compare it with. Common characters also come early in the daughter's list.
+
+It would have meant that the 128 colours stand for her first 128 characters. But 妝, 鏡 and 顏 are among the characters that Laplace asked to wear, and none of the three is in her list at all. So that reading is wrong.
+
+One image has a run of 83 bytes that looks like text, and it is smooth shading. The fable, the daughter's page and the garments have no colour in common. No file holds hidden data that we could find. We found no thread that runs through the pieces beyond the themes that their authors shared.
+
 ## Why these results transfer, and where they stop
 
 One small calculation has come back all through this post. Start with every story that could have happened. A record sorts them into heaps, one for each thing it can say, and stories in the same heap cannot be told apart. A second record splits each heap, and what is still unknown is the size of the largest piece.
@@ -1483,6 +1907,13 @@ To us that reads as improvised craft with quick local checks, passed along on a 
 | *While we wait* is a machine with 926 states | 926 is the number of pages | 28 states are enough for any one program |
 | $26/27$ is where the three-letter clock begins to fail | It is the first failure by denominator only | Smaller times fail too, with larger denominators |
 | The cost of a block has a single dip, so the first rise can end the search | True for the simple code, false for the better one | Look at every block size |
+| With very few buffers, twice as many beat a better order | False in 199 of 810 cases | True when $N>B$ and $2B\le1+b/a$ |
+| If each buffer changes hands in time, no tile is late | The test does not see the queue at the port | One pass over all tiles decides it |
+| Logging tiles in minus tiles out is enough | Nine pairs of rhythms agree in it | Log both numbers |
+| Folding the address with XOR is a safe default | It stalls at strides next to 32 | The plain map with an odd stride |
+| Our plans for shared ports were the best | 126 could be beaten, by up to 6 cycles | Taking turns, or a full search |
+| The first image holds no code | It pairs five characters with five colours | A scheme for 35 bits |
+| The title of the thirteenth image is reversed | The last character moves to the front | A rotation of three |
 | The letters that cost least are also the best ones to guess | Cost says nothing about how likely they are | Rank guesses by probability |
 
 The last row deserves an example. In the clock with letters of one year and three, the cheapest words are 早, then 早早. Prepare two guesses, and suppose 早 has chance 0.55 each time and 晚 0.45. The cheap pair adds 早早, which is right with chance $0.55^2=0.3025$, where 晚 is right with chance 0.45. So choosing by cost gives away 0.1475 of a letter.
@@ -1512,6 +1943,14 @@ This post goes further than the study. Fifteen Lean theorems about blocks, trees
 That program and its proofs are not published yet, and here we give reasons and not full proofs.
 
 They include the returns of the longer clocks, names that survive, stories of who waited for whom, the price of a second message, the counts for *Singing Lear*, the smallest machine for a dial, and the daughter's memory.
+
+The sections on the dial as a machine, shared ports, short summaries and the rest of the archive are newer still. The program that tests this site's figures works out what Figures 26 to 35 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
+
+It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen and the 108 text dials.
+
+Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings and the five tests against chance.
+
+No timing in this post was measured on a real machine. What it says about speed holds for machines that keep to the stated rules.
 
 A smaller program recomputes 21 facts from the archive. These are its checks, under the names it prints.
 
@@ -1557,4 +1996,6 @@ These are still open.
 
 3. The curve that ties the skew of the load to the cost of a barrier has a closed form when columns may be as tall as they like. What is it when they may not?
 
-4. The full grid of *Singing Lear*, the menus of the rhythm game, the way the voices of the choir were paired and the daughter's conversations word by word are not in the archive. Each would settle something that is only an assumption here.
+4. Is there a formula for the best time with shared ports when there are fewer than $B^*$ buffers? We settle small cases by search, and some rest on that alone.
+
+5. The full grid of *Singing Lear*, the menus of the rhythm game, the way the voices of the choir were paired and the daughter's conversations word by word are not in the archive. Each would settle something that is only an assumption here.

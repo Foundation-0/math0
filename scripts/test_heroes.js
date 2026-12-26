@@ -951,4 +951,192 @@ const upBits = (n) => { let k = 0; while (1n << BigInt(k) < n) k++; return k; };
   const hit = (N, j, k) => { let p = 1; for (let i = 0; i < j; i++) p *= (N - k - i) / (N - i); return 1 - Math.max(0, p); }, a = 129 + 2580 * hit(20640, 160, 1038) + 20640 * hit(20640, 8, 1038), b = 129 + COLS * busy + 160 * total(per.map((k) => hit(160, 8, k))); ok(a >= 9689.81 && a < 9689.82 && b >= 8468.98 && b < 8468.99, `what shuffled dots cost: ${a}, ${b}`);
 }
 
+// ------------------------------------------------------------------ the dial as a machine, and the rest of the archive
+
+/** Every way to cut n transfers into steps of at most cap. */
+const cuts = (n, cap) => (n ? range(1, Math.min(n, cap) + 1).flatMap((v) => cuts(n - v, cap).map((l) => [v, ...l])) : [[]]);
+/** The random numbers of the archive's own checks: a 64-bit congruential generator, upper bits. */
+const wide = (s) => { s = BigInt(s); return (n) => { s = (s * 6364136223846793005n + 1442695040888963407n) & ((1n << 64n) - 1n); return Number((s >> 33n) % BigInt(n)); }; };
+/** What is wrong with a timetable of n copies: r and w are the starts, R and W the ports for each, S the ports in all. */
+const broken = ({ r, w }, B, a, b, R, W, S = Infinity) => {
+  const n = r.length, use = new Map(); if (w.length !== n) return "length";
+  for (let i = 0; i < n; i++) if (!(r[i] >= 0) || w[i] < r[i] + a || (i + B < n && r[i + B] < w[i] + b)) return `tile ${i}`;
+  [r, w].forEach((l, d) => l.forEach((t) => { const u = use.get(t) || use.set(t, [0, 0]).get(t); u[d]++; })); return [...use.values()].some(([x, y]) => x > R || y > W || x + y > S) ? "ports" : "";
+};
+/** The least time in which n copies can finish with separate ports, from the constraints alone: raise every start until nothing is violated. */
+const least = (n, B, a, b, P) => { const r = Array(n).fill(0), w = Array(n).fill(a); for (let moved = true; moved;) { moved = false; const up = (l, i, v) => { if (v > l[i]) { l[i] = v; moved = true; } }; for (let i = 0; i < n; i++) { if (i >= P) { up(r, i, r[i - P] + 1); up(w, i, w[i - P] + 1); } if (i >= B) up(r, i, w[i - B] + b); up(w, i, r[i] + a); } } return Math.max(...w) + b; };
+
+// dial-linearizer: every order is legal, the sorted one is as fast as anything can be, and the fences are as few as can be
+{
+  const x = one("dial-linearizer"), { groups, order, run, fences, free } = x.data, T = (how, B, a, f) => run(order(how, 16, B, a, 1), B, a, 1, f).T;
+  same(["simple", "batched", "retimed"].map((k) => [T(k, 4, 4), T(k, 4, 4, true), fences(order(k, 16, 4, 4, 1), 4).size].join()).join(" "), "65,65,16 29,44,7 23,41,8", "65, 29 and 23 cycles; 65, 44 and 41 with fences");
+  same([4, 5, 6].map((B) => T("retimed", B, 4)).join(), "23,20,20", "a fifth buffer helps and a sixth does not"); ok(Math.abs(65 / 23 - 2.83) < 0.005 && Math.abs(65 / 41 - 1.59) < 0.006 && Math.abs(1 - 23 / 29 - 0.207) < 5e-4, "2.83, 1.59 and 21%");
+  let many = 0;
+  for (const n of [1, 2, 3, 5, 8, 12, 16]) for (const B of range(1, 9)) for (const a of range(1, 9)) for (const b of [1, 2, 4]) {
+    for (const how of ["simple", "batched", "retimed"]) { const p = order(how, n, B, a, b), s = run(p, B, a, b, false); if (broken(s, B, a, b, 1, 1) || s.T !== Math.max(...s.w) + b) assert.fail(`${how} ${n},${B},${a},${b}: ${broken(s, B, a, b, 1, 1)}`); if (how === "retimed") { assert.strictEqual(s.T, least(n, B, a, b, 1)); range(0, n).forEach((i) => assert.ok(s.r[i] <= free(i, B, a + b))); } }
+    many++;
+  }
+  ok(many === 1344, "the program sorted by start time loses nothing, on 1,344 machines with one port each way");
+  // fences: the greedy choice against every subset, for short programs, and nothing passes one
+  for (const how of ["simple", "batched", "retimed"]) for (const B of [1, 2, 3]) {
+    const p = order(how, 4, B, 2, 1), at = (i, d) => p.findIndex((e) => e[0] === i && e[1] === d), need = range(0, 4).map((i) => [at(i, 0), at(i, 1)]).concat(range(0, 4 - B).map((i) => [at(i, 1), at(i + B, 0)])), fit = (S) => need.every(([u, v]) => range(u, v).some((k) => S >> k & 1));
+    same(fences(p, B).size, Math.min(...range(0, 256).filter(fit).map((S) => upBits(1n << BigInt(S)) && S.toString(2).replace(/0/g, "").length || 0)), `${how}, ${B} buffers: the fewest fences`);
+    const s = run(p, B, 2, 1, true); same(broken(s, B, 2, 1, 1, 1), "", "a fenced program is legal"); for (const [k, end] of s.stops) p.forEach(([i, d], j) => { const t = (d ? s.w : s.r)[i]; ok(j <= k ? t + (d ? 1 : 2) <= end : t >= end, "a fence waits for all"); });
+  }
+  same(groups(4, 2).map((e) => e.join("")).join(), "00,10,01,11,20,30,21,31", "two in, two out");
+  ok(/^23 cycles, waiting for single transfers\. .* takes 65, .* 2\.83 times/.test(x.read()), "what it says at first"); x.f.change("wait", "fence"); x.page.run(0.05); ok(/^41 cycles with 8 fences.* 1\.59 times/.test(x.read()), "with fences"); x.f.change("how", "simple"); x.page.run(0.05); ok(/^65 cycles with 16 fences.* 1\.00/.test(x.read()), "one at a time");
+  // the sorting works for any number of ports, separate or shared: a split queue against the program made from it
+  let lin = 0; const issue = (p, B, a, b, [R, W, S]) => { const r = [], w = [], use = new Map(), cap = [R, W]; let t = 0; for (const [i, d] of p) { t = Math.max(t, d ? r[i] + a : i >= B ? w[i - B] + b : 0); for (;; t++) { const u = use.get(t) || use.set(t, [0, 0]).get(t); if (u[d] < cap[d] && u[0] + u[1] < S) { u[d]++; break; } } (d ? w : r)[i] = t; } return { r, w }; };
+  const I = Infinity; for (const [R, W, S] of [[1, 1, I], [2, 2, I], [4, 4, I], [2, 1, I], [1, 2, I], [I, I, I], [I, I, 1], [I, I, 2], [I, I, 4]]) for (const n of [1, 2, 3, 5, 8, 12, 16]) for (const B of range(1, 9)) for (const a of [1, 2, 4, 8]) for (const b of [1, 2, 4]) {
+    const r = [], w = []; for (let t = 0; w.length < n; t++) { let i = 0, o = 0; while (w.length < r.length && o < W && i + o < S && r[w.length] + a <= t) { w.push(t); o++; } while (r.length < n && i < R && i + o < S && (r.length < B || (w.length > r.length - B && w[r.length - B] + b <= t))) { r.push(t); i++; } }
+    const p = range(0, n).flatMap((i) => [[w[i], 0, i, 1], [r[i], 1, i, 0]]).sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]).map((e) => [e[2], e[3]]), s = issue(p, B, a, b, [R, W, S]);
+    if (broken({ r, w }, B, a, b, R, W, S) || broken(s, B, a, b, R, W, S) || s.r.some((v, i) => v > r[i]) || s.w.some((v, i) => v > w[i])) assert.fail(`sorting loses at ${[R, W, S, n, B, a, b]}`); lin++;
+  }
+  same(lin, 6048, "on all 6,048 machines no transfer starts later after sorting");
+}
+
+// buffer-knee: the formula is the least time, and it bends where the buffers cover the stay
+{
+  const { start, finish } = one("buffer-knee").data; let many = 0;
+  for (const N of [1, 2, 3, 5, 8, 13, 16, 31, 48]) for (const B of range(1, 17)) for (const P of [1, 2, 3]) for (const [a, b] of [[1, 1], [4, 1], [2, 3], [8, 4], [5, 2]]) { const r = range(0, N).map((i) => start(i, B, P, a + b)); if (finish(N, B, P, a, b) !== least(N, B, a, b, P) || broken({ r, w: r.map((v) => v + a) }, B, a, b, P, P)) assert.fail(`the formula at ${[N, B, P, a, b]}`); many++; }
+  same(many, 2160, "the formula is legal and best on 2,160 machines");
+  for (const P of [1, 2, 3]) for (const h of [2, 5, 9]) { const K = P * h; ok(finish(4000, K - 1, P, h - 1, 1) > finish(4000, K, P, h - 1, 1) && finish(4000, K, P, h - 1, 1) === finish(4000, K + 9, P, h - 1, 1), `${K} buffers are enough and ${K - 1} are not`); }
+  for (const i of range(0, 90)) for (const B of range(1, 14)) for (const P of [1, 3, 7]) same(start(i, B, P, 5), Math.max(...range(0, Math.floor(i / B) + 1).map((j) => 5 * j + Math.floor((i - j * B) / P))), "the greater of all the climbs");
+  // one step deeper in batches is worth less than a second queue only up to 2B <= 1 + b/a
+  const batch = (n, B, a, b) => Math.ceil(n / B) * (a + b), simple = (n, B, a, b) => { const r = [], w = []; let t = 0; range(0, n).forEach((i) => { t = r[i] = Math.max(t, i >= B ? w[i - B] + b : 0); t = w[i] = r[i] + a; }); return t + b; };
+  const G = range(2, 17).flatMap((n) => range(2, 9).flatMap((B) => range(1, 6).flatMap((a) => range(1, 9).map((b) => [n, B, a, b])))), below = G.filter(([, B, a, b]) => B * a < a + b), lose = below.filter(([n, B, a, b]) => batch(n, B, a, b) < simple(n, 2 * B, a, b));
+  same(`${lose.length}/${below.length}`, "199/810", "batches beat twice the buffers in 199 cases of 810"); same(`${batch(4, 2, 2, 3)},${simple(4, 4, 2, 3)}`, "10,11", "the smallest, four tiles");
+  const safe = range(1, 17).flatMap((n) => range(1, 9).flatMap((B) => range(1, 6).flatMap((a) => range(1, 9).map((b) => [n, B, a, b])))).filter(([n, B, a, b]) => n > B && 2 * B * a <= a + b); same(safe.length, 652, "the safe rule covers 652 cases"); ok(safe.every(([n, B, a, b]) => simple(n, 2 * B, a, b) + a <= batch(n, B, a, b)), "and doubling always wins there, by the read time or more");
+}
+
+// half-duplex: taking turns is legal, keeps every port busy with the buffers of the law, and no smaller number can
+{
+  const x = one("half-duplex"), { enough, turns, batches, greedy, rival, ends } = x.data, two = (v) => { let k = 0; while (v % 2 === 0) { v /= 2; k++; } return k; };
+  let many = 0; for (const a of range(1, 13)) for (const b of range(1, 9)) for (const P of [1, 2, 3, 4]) { const n = 200, s = turns(n, a, b, P), B = enough(a, b, P); if (broken(s, B, a, b, Infinity, Infinity, P) || ends(s, b) > Math.ceil((2 * n) / P) + a + b + 2 * s.g) assert.fail(`turns at ${[a, b, P]}`); same(B, Math.ceil((P * (a + b)) / 2) + (P % 2 && (a + b) % 2 === 0 && two(a) !== two(b) ? 1 : 0), "the law"); many++; } same(many, 384, "384 machines");
+  /** Can P shared ports stay busy for ever with B buffers? A state is the ages of the tiles in the buffers; look for a loop. */
+  const forever = (a, b, P, B) => {
+    const seen = new Map(), next = (s) => { const [rd, ready, wr] = s, land = rd.filter((v) => v === 1).length, R = rd.filter((v) => v > 1).map((v) => v - 1), W = wr.filter((v) => v > 1).map((v) => v - 1), have = ready + land; return range(0, P + 1).filter((o) => o <= have && R.length + W.length + have + (P - o) <= B).map((o) => [[...R, ...Array(P - o).fill(a)], have - o, [...W, ...Array(o).fill(b)]]); };
+    const go = (s, d) => { const k = JSON.stringify(s); if (seen.has(k)) return seen.get(k); seen.set(k, true); const good = next(s).some((v) => go(v, d + 1)); seen.set(k, good); return good; };   // a state met again while it is open closes a loop
+    return range(0, B + 1).flatMap((m) => [m]).some((m) => go([[], m, []], 0));
+  };
+  let exact = 0, odd = 0; for (const P of [1, 2, 3]) for (const a of range(1, 7)) for (const b of range(1, 5)) { const B = enough(a, b, P); if (!forever(a, b, P, B) || forever(a, b, P, B - 1)) assert.fail(`the least number of buffers at ${[a, b, P]}`); exact++; odd += B - Math.ceil((P * (a + b)) / 2); } same(odd, 6, "six exceptions"); same(exact, 72, "no smaller number keeps the ports busy, on 72 machines searched in full");
+  const rows = [[4, 1, 3, 1196, 1026, "1.17"], [8, 1, 5, 1336, 1030, "1.30"], [16, 1, 9, 1424, 1038, "1.37"], [8, 4, 7, 1107, 1033, "1.07"], [8, 8, 8, 1031, 1031, "1.00"], [5, 2, 4, 1153, 1029, "1.12"]];
+  for (const [a, b, B, old, now, gain] of rows) { const o = rival(512, B, a, b, 1), s = turns(512, a, b, 1); same([enough(a, b, 1), ends(o, b), ends(s, b), (ends(o, b) / ends(s, b)).toFixed(2)].join(), [B, old, now, gain].join(), `read ${a}, write ${b}`); same(broken(o, B, a, b, Infinity, Infinity, 1), "", "the older plan is legal"); }
+  same([1, 2, 4, 8, 16].map((U) => ends(batches(64, U, U, 8, 8, 1), 8)).join(), "1024,513,259,135,135", "both ways 8 cycles: nothing is saved past batches of eight");
+  for (const U of [1, 3, 5]) same(broken(batches(60, U, 5, 8, 1, 1), 5, 8, 1, Infinity, Infinity, 1) + broken(greedy(60, 5, 8, 1, 2), 5, 8, 1, Infinity, Infinity, 2), "", "legal");
+  // the case where the older plans lose most, by a search of everything a machine can do cycle by cycle
+  const best = (n, B, a, b) => { let now = new Map([["0,0,,", [0, 0, [], []]]]); for (let t = 0; t < 60; t++) { const next = new Map(); for (const [r, w, rd, wr] of now.values()) { if (w === n && !wr.length) return t; const R = rd.map((v) => Math.max(0, v - 1)), W = wr.map((v) => v - 1).filter(Boolean), add = (...s) => next.set(s.join("|"), s); add(r, w, R, W); if (r < n && rd.length + wr.length < B) add(r + 1, w, [...R, a - 1], W); if (rd[0] === 0) add(r, w + 1, R.slice(1), b > 1 ? [...W, b - 1] : W); } now = next; } return -1; };
+  same([ends(rival(8, 7, 8, 1, 1), 1), best(8, 7, 8, 1)].join(), "24,18", "eight tiles, seven buffers: 24 cycles before, 18 at best");
+  same(x.read(), "Shared ports stay busy with 5 buffers, where separate ports need 9. Taking turns is 1.30 times as fast as the best older plan", "what it says at first");
+}
+
+// carry-avalanche: the pass is what the machine does, backwards agrees with it, and the local test misses 542 streams of 5,000
+{
+  const x = one("carry-avalanche"), { STREAMS, forward, latest, margin, cure } = x.data, INF = 2 ** 30;
+  /** The machine cycle by cycle: a read starts when a port and a buffer are free, a buffer is free the cycle after its tile was wanted. */
+  const machine = (need, B, L, P, from = 0) => { const t = [], used = new Map(); need.forEach((_, i) => { let v = i ? t[i - 1] : -from; while ((used.get(v) || 0) >= P || (i >= B && need[i - B] >= v)) v++; used.set(v, (used.get(v) || 0) + 1); t.push(v); }); return t; };
+  const g = wide(3); let miss = 0, lead = 0, more = 0, agree = 0, longest = 0;
+  for (let k = 0; k < 5000; k++) {
+    const n = 2 + g(12), need = []; let t = g(8); for (let i = 0; i < n; i++) { t += g(5); need.push(t); } const B = 1 + g(5), L = 1 + g(6), P = [1, 2, INF][g(3)], f = forward(need, B, L, P), late = f.late.some(Boolean), fix = cure(need, L, P), s = latest(need, L, P);
+    if (k % 10 === 0) assert.strictEqual(machine(need, B, L, P).join(), f.t.join()); assert.ok(s.every((v, i) => v + L <= need[i] && (i < P || v > s[i - P]) && (i === 0 || v >= s[i - 1])));
+    if (late === (fix.lead > 0 || fix.B > B)) agree++; if (!late && margin(need, B, L) < 0) assert.fail("the local test is never too strict"); if (late && margin(need, B, L) >= 0) { miss++; if (fix.B > B) more++; else { lead++; longest = Math.max(longest, fix.lead); assert.ok(!forward(need, B, L, P, fix.lead).late.some(Boolean) && (fix.lead === 0 || forward(need, B, L, P, fix.lead - 1).late.some(Boolean))); } }
+  }
+  same([miss, lead, more, longest, agree].join(), "542,537,5,7,5000", "542 pass the local test and are late; 537 need only an earlier start, of 7 cycles at most");
+  const burst = STREAMS.burst; same([1, 2, 8, INF].map((P) => cure(burst, 1, P).B).join(), "7,6,4,4", "the two bursts need 7, 6 or 4 buffers"); same(margin(burst, 4, 1), 0, "though the margin is 0 with four"); same(margin(burst, 3, 1), -2, "and fails with three");
+  same(x.read(), `The local test passes and ${forward(burst, 4, 1, 1).late.filter(Boolean).length} of 8 tiles are late. This stream needs 7 buffers`, "what it says at first");
+  x.f.change("stream", "early"); ok(/needs \d buffers? and a start \d cycles? earlier/.test(x.read()), "a busy start needs a lead"); const c = cure(STREAMS.early, 1, 1); x.f.change("B", c.B); x.f.change("lead", c.lead); ok(/every tile is in time/.test(x.read()), "and with it nothing is late");
+}
+
+// bank-trap: the cost of every stride, the cancelling bits, and the odd strides of the plain map
+{
+  const x = one("bank-trap"), { MAPS, stalls, reach } = x.data, fold = (v) => { let r = 0; for (let k = 0; k < 5; k++) if ([0, 5, 10].filter((s) => Math.floor(v / 2 ** (k + s)) % 2).length % 2) r += 2 ** k; return r; };
+  for (let v = 0; v < 32768; v += 7) assert.ok(MAPS.xor(v) === fold(v) && MAPS.low(v) === v % 32); checks++;
+  const lost = (f, s) => { let t = -1; const next = new Map(); for (let i = 0; i < 1024; i++) { t = Math.max(t + 1, next.get(f(i * s)) || 0); next.set(f(i * s), t + 32); } return (t + 1 - 1024) / 1024; };
+  for (const [m, f] of [["low", (v) => v % 32], ["xor", fold]]) for (const s of range(1, 67)) { assert.strictEqual(stalls(m, s), lost(f, s)); assert.strictEqual(reach(m, s), new Set(range(0, 32).map((i) => f(i * s))).size); } checks++;
+  same([31, 33, 62, 66].map((s) => stalls("xor", s).toFixed(2)).join(), "15.33,15.36,15.33,15.36", "the four traps of the XOR"); same([31, 33, 62, 66].map((s) => stalls("low", s).toFixed(2)).join(), "0.00,0.00,0.98,0.98", "the plain map at the same strides");
+  const mean = (m) => total(range(1, 257).map((s) => stalls(m, s))) / 256; same(["xor", "low"].map((m) => `${mean(m).toFixed(2)}/${Math.max(...range(1, 257).map((s) => stalls(m, s))).toFixed(2)}`).join(), "3.54/15.36,2.49/30.97", "mean and worst over 256 strides");
+  ok(range(0, 32).every((i) => fold(33 * i) === 0) && range(0, 33).every((s) => s % 2 === 0 || stalls("low", s) === 0) && range(32, 1025).filter((s) => s % 32 === 0).every((s) => lost((v) => v % 32, s) > 30), "33 i is i written twice; odd strides never wait; multiples of 32 always do");
+  // no map of addresses to 32 banks is free of traps: among 0 to 32 two addresses share a bank, and their distance is a stride of at most 32
+  for (const f of [fold, (v) => v % 32, (v) => (v * 7 + (v >> 3)) % 32]) ok(range(0, 33).some((i) => range(0, i).some((j) => f(i) === f(j) && i - j <= 32)), "two of 33 addresses share a bank");
+  for (const p of range(1, 300)) ok(![p - 1, p, p + 1].every((v) => v % 2), "rows, columns and both diagonals cannot all have odd strides");
+  same(x.read(), "Stride 33: the first 32 accesses reach 1 bank and 15.36 cycles are lost per access", "what it says at first"); x.f.press("pad"); same(x.read(), "Stride 33: the first 32 accesses reach 32 banks and nothing waits", "the way out"); x.f.change("s", 64); x.f.press("pad"); ok(/^Stride 65: .* nothing waits/.test(x.read()), "and from an even stride one more");
+}
+
+// twin-summaries: the pair of 13 is the first, the pair of the dial is one of nine, and the binary halves agree up to k
+{
+  const x = one("twin-summaries"), { PAIR, SIGN, DIRS, backlog, summary, counts, halves, power } = x.data, plain = (v) => JSON.parse(JSON.stringify(v));
+  const note = (l) => { const n = total(l), q = range(0, l.length + 1).map((i) => n - total(l.slice(0, i))), b = q.slice(1, -1), e = (v) => [Math.min(...v), v.indexOf(Math.min(...v)), Math.max(...v), v.indexOf(Math.max(...v))], cost = (k) => total(l.map((v, i) => Array.from({ length: k + 1 }, (_, j) => q[i] ** j * q[i + 1] ** (k - j)).reduce((s, y) => s + y, 0))); return [l.length, cost(1), cost(2), ...e(l), ...(b.length ? e(b) : [])].join(); };
+  const twins = (n, f) => { const m = new Map(); for (const l of cuts(n, 4)) { const k = f(l); m.set(k, [...(m.get(k) || []), l.join("")]); } return [...m.values()].filter((v) => v.length > 1); }, loads = (l) => note(l).split(",").slice(0, 7).join();
+  same(range(8, 14).map((n) => twins(n, loads).length).join(), "0,0,0,0,3,17", "extremes of the load alone"); same(range(8, 14).map((n) => twins(n, note).length).join(), "0,0,0,0,0,4", "of load and backlog"); ok(twins(13, note).some((v) => v.join() === "1131124,1211314"), "the pair of the figure is one of the four");
+  for (const l of PAIR) same(plain(summary(l)).join(), note(l), "the summary shown"); same(PAIR.map((l) => backlog(l).join(" ")).join(), "12 11 8 7 6 4,12 10 9 8 5 4", "the backlogs");
+  const rest = [[11, 7, 6], [10, 9, 5]].map((l) => l.map((v) => v - 8)); same([1, 2, 3].map((e) => rest.map((l) => total(l.map((v) => v ** e))).join("/")).join(), "0/0,14/14,18/-18", "sums, squares and cubes");
+  // the 159 rhythms again: letters show which tool a transfer belongs to, and no step may take a tool twice
+  const P = [["AAAAAAAA", "IOIOIOIO"], ["AABBAABB", "IOIOIOIO"], ["AABBCCDD", "IOIOIOIO"], ["ABABABAB", "IIOOIIOO"], ["ABCDABCD", "IIIIOOOO"]]; let all = 0, signed = 0, pairs = 0;
+  for (const [w, d] of P) { const l = cuts(8, 4).filter((c) => { let p = 0; return c.every((v) => { const s = w.slice(p, (p += v)); return new Set(s).size === s.length; }); }), same2 = (f) => { const m = {}; l.forEach((c) => { const k = f(c); m[k] = (m[k] || 0) + 1; }); return Object.values(m).filter((v) => v > 1).length; }; all += l.length; const c = (v) => { let p = 0; return v.map((k) => { const s = d.slice(p, (p += k)); return [s.split("I").length - 1, s.split("O").length - 1]; }); }; signed += same2((v) => c(v).map(([i, o]) => i - o).join()); pairs += same2((v) => JSON.stringify(c(v))); if (d === DIRS) SIGN.forEach((v) => { ok(l.some((y) => y.join() === v.join()), "a rhythm of the dial"); same(JSON.stringify(counts(v, DIRS)), JSON.stringify(c(v)), "its counts"); }); }
+  same([all, signed, pairs].join(), "159,9,0", "159 rhythms, nine clashes of the signed count, none of the pair"); same(new Set(SIGN.map((l) => counts(l, DIRS).map(([i, o]) => i - o).join())).size, 1, "the pair shown is one of the nine");
+  const fact = (n) => (n ? n * fact(n - 1) : 1); for (const k of range(1, 7)) { const [A, B] = halves(k); same([...A, ...B].sort((a, b) => a - b).join(), range(0, 2 ** (k + 1)).join(), "two halves"); const p = (l, e) => l.reduce((s, v) => s + BigInt(v) ** BigInt(e), 0n); for (const e of range(0, k + 1)) same(p(A, e), p(B, e), `power ${e}`); same(p(A, k + 1) - p(B, k + 1), BigInt((-1) ** (k + 1) * fact(k + 1) * 2 ** ((k * (k + 1)) / 2)), "and the next differs by the formula"); if (k < 5) for (const e of range(0, k + 2)) same(BigInt(power(A, e)), p(A, e), "small enough to be exact"); }
+  x.f.change("view", "morse"); same(x.read(), "The two halves of 0 to 7 agree up to power 2. At power 3 they differ by −48", "k = 2"); x.f.change("view", "sign"); same(x.read(), `In minus out is ${counts(SIGN[0], DIRS).map(([i, o]) => i - o).join(", ").replace(/-/g, "−")} in both rhythms. The pair (in, out) tells them apart in steps 2 and 3`, "the signs it names");
+}
+
+// text-dial: the picture of every rhythm is the archive's, letter for letter, and the other order spoils 23
+{
+  const x = one("text-dial"), { BLANK, draw, ties, spacing, even } = x.data, page = (g) => g.map((r) => r.join("")).join("\n"), sha = (s) => require("crypto").createHash("sha256").update(s).digest("hex"), all = cuts(8, 4).sort((a, b) => (a.join() < b.join() ? -1 : 1));
+  same(sha(page(BLANK)), "7e413ec37fa39c73d8cbe3af7b870fd7abe223b685bd8e63cb7cbb56687c86e6", "the empty dial of the archive"); same(all.length, 108, "108 rhythms");
+  same(sha(all.map((l) => `${l.join("")}\n${page(draw(l))}\n`).join("")), "422d7d7ab7bb7003a3b5b8bfc00bfd6c565544d7d0d7fec5af7cd6aebc29f8f3", "and its 108 pictures");
+  const off = all.filter((l) => page(draw(l)) !== page(draw(l, false))); same(off.length, 23, "23 change when 24 is added first"); ok(all.every((l) => (ties(l).length > 0) === off.includes(l)), "exactly those with a tie that shows");
+  const spots = new Set(off.flatMap((l) => ties(l).map((p) => [p.b, p.n, p.j, p.i, p.col].join()))); same([...spots].sort().join(" "), "1,1,4,36,13.499999999999998 1,2,1,48,14.500000000000002 2,2,3,16,14.500000000000002", "three points do it");
+  for (const s of spots) { const v = +s.split(",")[4], half = Math.round(2 * v) / 2; ok(24 + v === 24 + half && v !== half && Math.abs(v - half) === spacing(v) && spacing(24 + v) === 4 * spacing(v), "one step from the half, and gone after adding"); }
+  // halves to even, and the square: the distance along the larger axis is kept
+  same([0.5, 1.5, 2.5, -0.5, -1.5, 38.5, 37.5].map((v) => even(v) + 0).join(), "0,2,2,0,-2,38,38", "halves go to the even side"); same(`${BLANK.length},${BLANK[0].length}`, "25,49", "25 rows of 49");
+  ok(/^1133: \d+ characters? of 1,225/.test(x.read()), "what it says at first"); x.f.change("order", "first"); same(x.read(), "1133: all 1,225 characters as on the page", "in the right order"); x.f.change("rhythm", "2222"); x.f.change("order", "last"); same(x.read(), "2222: the order makes no difference here", "and most rhythms do not care");
+}
+
+// draw-order: each list is its program, the pictures agree at the end, and two groups of four change places twice
+{
+  const x = one("draw-order"), { ORDER, BEAT, FIRST, strokes } = x.data, A = [...strokes("AB")], B = [...strokes("story")], prog = { AB: ["AABBAABB", "IOIOIOIO"], story: ["ABABABAB", "IIOOIIOO"] };
+  for (const [k, [, dirs]] of Object.entries(prog)) { const seen = { I: 0, O: 0 }; same(ORDER[k].join(), [...dirs].map((d) => `${++seen[d]}${d}`).slice(0, 7).join(), `${k}: the strokes follow the program`); ok(ORDER[k].every((m, i) => ORDER[k].slice(i + 1).every((y) => BEAT[m] <= BEAT[y])) , "in the order of the beats"); }
+  same([...A].sort().join(), [...B].sort().join(), "the same strokes"); const moved = A.flatMap((s, i) => (s === B[i] ? [] : [i + FIRST])); same(moved.join(), [...range(97, 105), ...range(113, 121)].join(), "16 at other places, 97 to 104 and 113 to 120");
+  for (const p of [97, 113]) { const i = p - FIRST; same(A.slice(i, i + 8).join(), [...B.slice(i + 4, i + 8), ...B.slice(i, i + 4)].join(), "four and four change places"); }
+  same(x.read(), "After 8 of these strokes the pictures differ: 1 out against 2 in", "what it says at first"); x.f.press("next"); same(x.read(), "After 12 of these strokes the two pictures are the same", "one move later"); x.f.change("n", 28); ok(/finished pictures are the same\. 16 strokes/.test(x.read()), "at the end");
+}
+
+// halo-squares: the sum of the strengths, the rectangle, and what painting over does instead
+{
+  const x = one("halo-squares"), { level, sum, over } = x.data; for (const n of range(0, 60)) ok(sum(n) === Math.floor(((n + 1) ** 2) / 4) && sum(n) === Math.ceil(n / 2) * (Math.floor(n / 2) + 1) && total(range(0, n).map(level)) === sum(n), `${n} discs`);
+  same(range(0, 20).map(level).join(), "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10", "the strengths"); let p = [1n, 1n]; for (const v of range(0, 20).map(level)) p = F.of(p[0] * BigInt(255 - v), p[1] * 255n); const exact = 1 - Number((p[0] * 10n ** 15n) / p[1]) / 1e15; ok(Math.abs(over(20) - exact) < 1e-12 && exact.toFixed(4) === "0.3543" && (110 / 255).toFixed(4) === "0.4314", "110/255 = 0.4314 against 0.3543");
+  same(x.read(), "20 discs: 110/255 = 0.4314 if the light is added, 0.3543 if each is painted over the last", "what it says at first");
+}
+
+// seed-gap: the nearest return within 255 steps, and what two runs of draws have in common
+{
+  const x = one("seed-gap"), { C, UNDO, near, steps, shared, records } = x.data, R = 1n << 32n, c = BigInt(C), dist = (m) => { const r = (BigInt(m) * c) % R; return r < R - r ? r : R - r; }; same(C, 0x6d2b79f5, "the odd number"); same((c * BigInt(UNDO)) % R, 1n, "and its inverse");
+  for (const m of range(1, 1100)) assert.ok(BigInt(near(m)) === dist(m)); checks++; const low = range(1, 256).reduce((a, b) => (dist(b) < dist(a) ? b : a)); same(`${low},${dist(low)}`, "68,7576300", "the nearest return within 255 steps"); same(68n * c - 29n * R < 0n ? 29n * R - 68n * c : 68n * c - 29n * R, 7576300n, "after 29 rounds");
+  // continued fraction of C / 2^32
+  const terms = [], below = []; for (let [a, b, u, v] = [c, R, 1n, 0n]; b && terms.length < 9;) { const t = a / b; terms.push(Number(t)); [a, b, u, v] = [b, a % b, v, t * v + u]; below.push(Number(v)); }
+  same(terms.slice(0, 6).join(), "0,2,2,1,8,1", "the continued fraction begins"); same(below.slice(5, 7).join(), "68,537", "68 is followed by 537, so no step count between them comes nearer");
+  same(steps(1), 598168995, "neighbouring seeds"); for (const [W, g] of [[256, 1], [256, 7576300], [1024, 7576300], [64, 7576300], [256, 1831565813]]) { const run = (s) => new Set(range(1, W + 1).map((i) => (s + i * C) % 2 ** 32)), s = 20251217, [p, r] = [run(s), run((s + g) % 2 ** 32)]; same([...p].filter((v) => r.has(v)).length, shared(W, g), `${W} draws, seeds ${g} apart`); }
+  same(shared(256, 7576300), 188, "188 of 256"); for (const W of [64, 256, 1024]) { const rec = records(W); ok(rec.every(([m, v], i) => near(m) === v && (!i || v < rec[i - 1][1])) && rec.at(-1)[1] === Math.min(...range(1, W).map(near)), "the records"); }
+  ok(/share 188 of 256 draws.* 7,576,300 can/.test(x.read()), "what it says at first"); x.f.change("gap", "1"); ok(/^Seeds 1 apart are 598,168,995 steps apart/.test(x.read()), "neighbours");
+}
+
+// numbers of the later sections that have no figure of their own
+{
+  // garments: the nearest two of the five colours, and the code that seven bits a channel would hold
+  const wear = ["69283a", "8f9282", "a0948c", "6f2e53", "426b60"].map((s) => s.match(/../g).map((v) => parseInt(v, 16))), d = wear.flatMap((p, i) => wear.slice(i + 1).map((q) => total(p.map((v, k) => (v - q[k]) ** 2)))); same(Math.min(...d), 393, "the nearest two"); ok(Math.sqrt(393).toFixed(2) === "19.82" && 128n ** 5n === 1n << 35n, "35 bits");
+  const extra = PAGE.board_posts.map((v, i) => v - total(Object.values(PAGE.agent_posts).map((l) => l[i]))); same([Object.keys(PAGE.agent_posts).length, extra.filter((v) => !v).length, extra.slice(0, 2), total(extra), total(PAGE.board_posts)].join(), "17,57,19,23,42,10871", "the board's counts and the agents'");
+  same([.003112, .0189, .0357, .4395, .9599].reduce((l, v, i) => [...l, Math.max(l.at(-1) || 0, Math.min(1, v * (5 - i)))], []).map((v) => v.toFixed(3)).join(), "0.016,0.076,0.107,0.879,0.960", "Holm's correction of five chances");
+  // rings: determinant of the cycle, and three of four around a ring
+  const det = (M) => { M = M.map((r) => r.map((v) => F.of(v))); let s = F.of(1); for (let i = 0; i < M.length; i++) { const p = M.findIndex((r, k) => k >= i && r[i][0] !== 0n); if (p < 0) return 0; if (p !== i) { [M[p], M[i]] = [M[i], M[p]]; s = F.of(-s[0], s[1]); } s = F.of(s[0] * M[i][i][0], s[1] * M[i][i][1]); for (let k = i + 1; k < M.length; k++) { const f = F.of(M[k][i][0] * M[i][i][1], M[k][i][1] * M[i][i][0]); M[k] = M[k].map((v, j) => F.sub(v, F.of(f[0] * M[i][j][0], f[1] * M[i][j][1]))); } } return Number(s[0]) / Number(s[1]); };
+  const arcs = (n, l) => range(0, n).map((i) => range(0, n).map((j) => +((j - i + n) % n < l))); same([3, 4, 5, 6].map((m) => Math.abs(det(arcs(m, 2)))).join(), "2,0,2,0", "arcs of two on rings of 3 to 6"); same(Math.abs(det(arcs(4, 3))), 3, "arcs of three on a ring of 4");
+  const minors = (M) => { const n = M.length; let worst = 0; for (const r of range(1, 2 ** n)) for (const k of range(1, 2 ** n)) { const R = range(0, n).filter((i) => r >> i & 1), K = range(0, n).filter((i) => k >> i & 1); if (R.length === K.length) worst = Math.max(worst, Math.abs(det(R.map((i) => K.map((j) => M[i][j]))))); } return worst; }; same([3, 4, 5, 6].map((m) => minors(arcs(m, 2))).join(), "2,1,2,1", "so every square part has determinant 0, 1 or -1 on the even rings only");
+  // the arbiter: a rotation of the golden word of 13, and the most even of all 1,287 frames
+  /** The most by which any stretch of a repeated frame gives one side too much or too little, in units of 1/length. */
+  const uneven = (f) => { const p = total(f); let s = 0, hi = 0, lo = 0; for (const v of f) { s += f.length * v - p; hi = Math.max(hi, s); lo = Math.min(lo, s); } return hi - lo; }, frame = [..."0101101011011"].map(Number), frames = range(0, 2 ** 13).map((v) => range(0, 13).map((i) => v >> i & 1)).filter((f) => total(f) === 8);
+  same([frames.length, uneven(frame), Math.min(...frames.map(uneven))].join(), "1287,12,12", "12/13 of a turn, the least of 1,287 frames"); ok([..."abaababaabaab"].map((v) => +(v === "a")).join("").repeat(2).includes(frame.join("")), "and a rotation of the golden word of 13 letters");
+  let pairs = 0; for (const q of range(2, 41)) for (const p of range(1, q)) { let s = 0; const f = range(0, p + q).map(() => { s += p; if (s >= p + q) { s -= p + q; return 1; } return 0; }); assert.ok(total(f) === p && uneven(f) < p + q); pairs++; } same(pairs, 780, "below one turn for 780 ratios");
+  // the register: bytes of each way to write it
+  const cells = REPORT.raster.map((l) => l.match(/../g).map((c) => parseInt(c, 16))), used = cells.flat().filter(Boolean), silent = cells.filter((l) => l.every((v) => !v)).length, rows = 129 - silent; same([129 * 20, used.length, silent].join(), "2580,696,27", "2,580 bytes, 696 used, 27 lines empty"); same([Math.ceil((129 * 20 + 8 * used.length) / 8), Math.ceil((129 + 20 * rows + 8 * used.length) / 8), Math.ceil(5931 / 8)].join(), "1019,968,742", "1,019, 968 and 742 bytes"); same(used.filter((v) => v.toString(2).replace(/0/g, "").length === 1).length, 475, "475 hold one dot");
+  const z = require("zlib").deflateRawSync(Buffer.from(cells.flat()), { level: 9 }).length; ok(z > 850 && z < 990, `a general compressor gets ${z}`);
+}
+
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);
