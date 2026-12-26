@@ -249,13 +249,13 @@ class Figures(Case):
         self.build()
         page = self.page()
         article = page.split('<article class="prose">')[1].split("</article>")[0]
-        self.assertEqual(re.findall(r'<figure class="blog-inline-figure" id="figure-(\d)" data-visual="([\w-]+)"', article),
+        self.assertEqual(re.findall(r'<figure class="blog-inline-figure inline-interactive-figure" id="figure-(\d)" data-visual="([\w-]+)"', article),
                          [("1", "blow-up"), ("2", "tesseract"), ("3", "blow-up")])
         self.assertEqual([json.loads(html.unescape(p)) for p in re.findall(r'data-params="([^"]*)"', article)],
                          [{"n": "9", "m": "3"}, {}, {"n": "5"}])
         places = [article.index(x) for x in ("First words", 'id="figure-1"', "Middle words", 'id="figure-2"', "Last words", 'id="figure-3"')]
         self.assertEqual(places, sorted(places))
-        self.assertEqual(article.count('<canvas role="img" aria-label="A &lt;ring&gt;."></canvas>'), 3)
+        self.assertEqual(article.count('<canvas width="1" height="1" role="img" aria-label="A &lt;ring&gt;."></canvas>'), 3)
         self.assertEqual((article.count('class="fig-read"'), article.count('class="fig-bar"')), (3, 3))
         caption = article.split("<figcaption>")[1].split("</figcaption>")[0]
         self.assertTrue(caption.startswith('<a class="fig-num" href="#figure-1">Figure 1.</a> At <span class="tex" data-tex="m^2">'), caption)
@@ -354,7 +354,8 @@ class Posts(Case):
                "vow-decoder", "lear-cube", "darwin-grid", "lag-map", "theme-flow", "context-phase", "null-sieve",
                "dial-linearizer", "buffer-knee", "half-duplex", "carry-avalanche", "twin-summaries", "bank-trap",
                "draw-order", "text-dial", "halo-squares", "seed-gap",
-               "pipeline-spectrogram", "golden-wheel", "induction-horizon", "dual-cone-galois"],
+               "pipeline-spectrogram", "golden-wheel", "induction-horizon", "dual-cone-galois",
+               "wire-crosstalk", "rolling-slack", "wick-kernel", "hurwitz-quadrature"],
     }
 
     def test_every_post_builds_with_its_figures_in_the_text(self):
@@ -401,13 +402,14 @@ class Posts(Case):
             {"view": "box", "k": "2"}, {"map": "xor", "s": "33"},
             {"n": "8", "mark": "true"}, {"rhythm": "1133", "order": "last", "out": "100"}, {"n": "20", "how": "over"}, {"W": "256", "gap": "7576300"},
             {"beat": "1", "show": "all", "stiff": "false"}, {"N": "16", "cut": "sturm"}, {"delta": "21", "gamma": "4", "slope": "1/5"},
-            {"view": "cone", "graph": "inter"}])
+            {"view": "cone", "graph": "inter"}, {}, {}, {}, {}])
         headings = (["the-golden-clock"] * 6 + ["a-thousand-letters"] * 4 + ["a-wait-and-a-backlog-are-the-same-number"] * 6
                     + ["how-long-may-a-silence-last"] * 2 + ["the-vow-that-spends-its-error-correction"] * 3
                     + ["the-daughter-adds-up"] * 3 + ["which-links-are-real"]
                     + ["the-dial-as-a-machine"] * 2 + ["one-door-for-both-ways"] * 2 + ["what-short-summaries-forget"] * 2
                     + ["the-rest-of-the-archive"] * 4
-                    + ["three-further-structures-in-the-remaining-files"] * 3)
+                    + ["three-further-structures-in-the-remaining-files"] * 4
+                    + ["what-carries-over-to-wires-and-clocks"] * 2 + ["a-sine-and-a-hyperbolic-sine"] * 2)
         for n, heading in enumerate(headings, 1):   # each stands in the section that needs it, after the text that sends the reader there
             section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
             self.assertIn(f'id="figure-{n}"', section)

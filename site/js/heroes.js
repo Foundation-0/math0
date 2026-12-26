@@ -1,7 +1,7 @@
 /* math0 · heroes.js: the frame around the interactive figures inside the blog posts.
 
    scripts/build_blog.py turns each :::figure block of a post into
-     <figure class="blog-inline-figure" data-visual="NAME" data-params='{"n":"11"}'>
+     <figure class="blog-inline-figure inline-interactive-figure" data-visual="NAME" data-params='{"n":"11"}'>
    and loads js/heroes/NAME.js, which describes the figure once:
 
      M0H.figure("NAME", {
@@ -16,7 +16,8 @@
        make(ui) { return { frame(c, w, h, t, dt) { ... } }; },
      });
 
-   make runs once for every figure on the page, so whatever it declares belongs to that figure alone.
+   A control can supply visible(values) to show it only in the views where it applies.
+   make runs when a figure starts or is reset, and its state belongs to that figure alone.
    ui:   v (the value of each control), read(text), set(name, value), restart(), repaint(), settle(seconds),
          yaw, pitch, moving()
    make returns frame(c, w, h, t, dt) and any of:
@@ -27,8 +28,8 @@
 
    A canvas wider than 620 pixels takes the first shape and any other the second (blog.css), so a figure that
    tests w > 620 changes its layout at the same moment.
-   This file sizes each canvas to the screen, runs a clock only while its figure is in view, and adds the
-   buttons. Figures share nothing but the helpers in M0H. */
+   This file builds the controls and reserves the canvas space at load. It starts nearby renderers,
+   releases distant canvas buffers, and advances clocks only for visible canvases. */
 window.M0H = (() => {
   "use strict";
   const TAU = Math.PI * 2, reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -114,41 +115,81 @@ window.M0H = (() => {
     return out;
   };
 
-  H.figures = {};   // every kind of figure the page has loaded, by name
-  H.live = [];      // every figure on the page, in the order they were set up
+  H.figures = {};
+  H.live = [];
+
+  const slots = new Map();
+  const warmed = new Set();
+  const intersection = (method, options) => window.IntersectionObserver && new IntersectionObserver((entries) => {
+    for (const entry of entries) slots.get(entry.target)[method](entry.isIntersecting);
+  }, options);
+  const near = intersection("near", { rootMargin: "160px 0px" });
+  const visible = intersection("visible");
+  const resize = window.ResizeObserver && new ResizeObserver((entries) => {
+    for (const entry of entries) slots.get(entry.target).size();
+  });
+
+  const visitWarm = (method) => { for (const slot of warmed) slot[method](); };
+  window.addEventListener("resize", () => visitWarm("size"));
+  document.addEventListener("visibilitychange", () => visitWarm("visibility"));
+  reduce.addEventListener("change", () => { for (const slot of slots.values()) slot.motion(); });
+  window.addEventListener("beforeprint", () => { for (const slot of slots.values()) slot.print(true); });
+  window.addEventListener("afterprint", () => { for (const slot of slots.values()) slot.print(false); });
+  if (document.fonts) document.fonts.ready.then(() => visitWarm("repaint"));
+
+  function watchDensity() {
+    window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", () => {
+      visitWarm("size");
+      watchDensity();
+    }, { once: true });
+  }
+  watchDensity();
+
+  function report(fig, name, error) {
+    fig.querySelector(".fig-read").textContent = `This figure could not start: ${error.message}`;
+    console.error(`figure ${name}:`, error);
+  }
 
   H.figure = (name, def) => {
     H.figures[name] = def;
     document.querySelectorAll(`figure.blog-inline-figure[data-visual="${name}"]`).forEach((fig) => {
-      try { mount(fig, name, def); } catch (e) {   // one broken figure must not take the others with it
-        fig.querySelector(".fig-read").textContent = `This figure could not start: ${e.message}`;
-        console.error(`figure ${name}:`, e);
-      }
+      try { prepare(fig, name, def); } catch (error) { report(fig, name, error); }
     });
   };
 
-  function mount(fig, name, def) {
-    const cv = fig.querySelector("canvas"), bar = fig.querySelector(".fig-bar"), out = fig.querySelector(".fig-read"), c = cv.getContext("2d");
-    if (!c) return;
+  function prepare(fig, name, def) {
+    const cv = fig.querySelector("canvas"), bar = fig.querySelector(".fig-bar"), out = fig.querySelector(".fig-read");
     const first = H.values(def, JSON.parse(fig.dataset.params || "{}")), specs = def.controls || {}, widgets = {};
-    let hero, w = 0, h = 0, t = 0, last = 0, raf = 0, busy = 0, shown = "", seen = !window.IntersectionObserver, stale = true, playing = !reduce.matches;
+    const conditional = Object.entries(specs).filter(([, spec]) => spec.visible);
+    const shape = def.shape || [1.7, 0.95];
+    cv.style.setProperty("--wide", shape[0]); cv.style.setProperty("--narrow", shape[1]);
+    let hero, c, w = 0, h = 0, t = 0, last = 0, raf = 0, busy = 0, shown = "";
+    let nearby = false, seen = !visible, printing = false, failed = false, playing = !reduce.matches;
 
     const ui = {
       v: { ...first }, yaw: 0, pitch: 0,
       read(text) { if (text !== shown) out.textContent = shown = text; },
-      set(k, v) { ui.v[k] = v; widgets[k].show(v); },   // v null: no button of a choice is pressed
+      set(k, v) {
+        ui.v[k] = v;
+        widgets[k].show(v);   // v null: no button of a choice is pressed
+        syncControls();
+      },
       restart() { t = begin(); paint(0); },
       repaint() { if (!raf) paint(0); },
       settle(s = 0.7) { if (reduce.matches) paint(1); else { busy = s; wake(); } },
-      moving: () => playing && !!hero.moves,
+      moving: () => playing && !!hero?.moves,
     };
     const begin = () => (playing || !hero.moves ? 0 : hero.still || 0);
-    const running = () => busy > 0 || (playing && hero.moves);
+    const running = () => busy > 0 || (playing && hero?.moves);
+    const warm = () => nearby || seen || printing;
+    function sleep() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
 
     function paint(dt) {
       if (!hero || !w) return;
-      if (!seen) { stale = true; return; }
-      stale = false;
+      if (!warm()) return;
       c.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0);
       c.clearRect(0, 0, w, h); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.lineCap = "round"; c.lineJoin = "round"; c.setLineDash([]);
       hero.frame(c, w, h, t, dt);
@@ -159,12 +200,14 @@ window.M0H = (() => {
       const dt = H.clamp((now - last) / 1000, 0, 0.05); last = now;
       if (playing && hero.moves) t += dt;
       busy = Math.max(0, busy - dt);
-      paint(dt); raf = requestAnimationFrame(tick);
+      paint(dt);
+      if (!raf && running()) raf = requestAnimationFrame(tick);
     }
     function wake() { if (!raf && hero && running() && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     function size() {
+      if (!hero || !warm()) return;
       const d = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, Hh = cv.clientHeight;
-      if (W === w && Hh === h && cv.width === Math.round(W * d)) return;
+      if (!W || !Hh || (W === w && Hh === h && cv.width === Math.round(W * d))) return;
       w = W; h = Hh; cv.width = Math.round(w * d); cv.height = Math.round(h * d); paint(0);
     }
 
@@ -174,11 +217,15 @@ window.M0H = (() => {
       b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", press);
       return b;
     };
+    function syncControls() {
+      for (const [k, spec] of conditional) widgets[k].node.hidden = !spec.visible(ui.v);
+    }
     function change(k, v) {
+      if (!start()) return;
       ui.set(k, checked(k, specs[k], v));
       if (hero.change) { hero.change(k, ui.v[k]); ui.repaint(); } else ui.restart();
     }
-    function press(k) { if (hero.press) hero.press(k); ui.repaint(); }
+    function press(k) { if (start()) { hero.press?.(k); ui.repaint(); } }
     const make = {
       choice(k, s) {
         const box = document.createElement("div");
@@ -197,56 +244,78 @@ window.M0H = (() => {
       toggle(k, s) { const b = button(s.label, s.label.startsWith("--") ? "fig-toggle fig-flag" : "fig-toggle", () => change(k, !ui.v[k])); return { node: b, show: (v) => b.setAttribute("aria-pressed", String(v)) }; },
       button: (k, s) => ({ node: button(s.label, "fig-act", () => press(k)), show() {} }),
     };
-    const play = button("", "fig-act fig-play", () => { playing = !playing; label(); wake(); });
+    const play = button("", "fig-act fig-play", () => { playing = !playing; label(); if (playing) wake(); else if (!busy) sleep(); });
     const next = button("Step", "fig-act", step), again = button("Reset", "fig-act fig-reset", reset);
     function label() {
       play.textContent = playing ? "Pause" : "Play";
       out.setAttribute("aria-live", ui.moving() ? "off" : "polite");   // a line that changes every frame must not be read out
     }
     function step() {   // a frame asked for while it played would find it stopped and draw nothing, so draw now
-      cancelAnimationFrame(raf); raf = 0; playing = false; label();
+      if (!start() || !hero.step) return;
+      sleep(); playing = false; label();
       t = hero.step(t); paint(0); wake();
     }
     function reset() {
-      cancelAnimationFrame(raf); raf = 0; busy = 0; playing = !reduce.matches;
+      if (!start()) return;
+      sleep(); busy = 0; playing = !reduce.matches;
       Object.assign(ui, { v: { ...first }, yaw: 0, pitch: 0 });
       for (const k of Object.keys(first)) widgets[k].show(first[k]);
+      syncControls();
       hero = def.make(ui); label(); ui.restart(); wake();
     }
 
     for (const [k, s] of Object.entries(specs)) widgets[k] = make[s.type](k, s);
     for (const k of Object.keys(first)) widgets[k].show(first[k]);
-    hero = def.make(ui);
-    if (hero.moves) bar.append(play);
-    if (hero.step) bar.append(next);
-    bar.append(...Object.values(widgets).map((x) => x.node), again); label();
-    const shape = def.shape || [1.7, 0.95];
-    cv.style.setProperty("--wide", shape[0]); cv.style.setProperty("--narrow", shape[1]);
-    t = begin();
+    syncControls();
+    bar.append(...Object.values(widgets).map((x) => x.node), again);
+
+    function start() {
+      if (failed) return false;
+      if (hero) return true;
+      try {
+        c = cv.getContext("2d");
+        if (!c) throw new Error("Canvas 2D is unavailable");
+        hero = def.make(ui);
+        const playback = [];
+        if (hero.moves) playback.push(play);
+        if (hero.step) playback.push(next);
+        if (playback.length) bar.prepend(...playback);
+        if (hero.turns) cv.classList.add("turns");
+        if (hero.turns || hero.key) {
+          cv.tabIndex = 0;
+          cv.addEventListener("keydown", key);
+        }
+        label();
+        t = begin();
+        return true;
+      } catch (error) {
+        failed = true;
+        report(fig, name, error);
+        return false;
+      }
+    }
 
     // ---------------------------------------------------------------- pointer and keyboard on the canvas
     let from = null;
     const spot = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const turn = (yaw, pitch) => { ui.yaw = yaw; ui.pitch = H.clamp(pitch, -1, 1); ui.repaint(); };
-    if (hero.turns) cv.classList.add("turns");
-    if (hero.turns || hero.key) {
-      cv.tabIndex = 0;
-      cv.addEventListener("keydown", (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const by = hero.turns && { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key];
-        if (by) turn(ui.yaw + by[0], ui.pitch + by[1]);
-        else if (hero.key && hero.key(e.key)) ui.repaint();
-        else if (e.key === " " && hero.moves) play.click();
-        else return;
-        e.preventDefault();
-      });
+    function key(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const by = hero.turns && { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key];
+      if (by) turn(ui.yaw + by[0], ui.pitch + by[1]);
+      else if (hero.key && hero.key(e.key)) ui.repaint();
+      else if (e.key === " " && hero.moves) play.click();
+      else return;
+      e.preventDefault();
     }
     cv.addEventListener("pointerdown", (e) => {
+      if (!start()) return;
       from = [...spot(e), ui.yaw, ui.pitch];
       if (hero.turns) cv.setPointerCapture(e.pointerId);
       if (hero.hover) hero.hover(from[0], from[1]);   // a finger lands without having hovered first
     });
     cv.addEventListener("pointermove", (e) => {
+      if (!hero) return;
       const [x, y] = spot(e);
       if (from && hero.turns) turn(from[2] - (x - from[0]) * 0.008, from[3] + (y - from[1]) * 0.006);
       if (hero.hover) { cv.style.cursor = hero.hover(x, y) ? "pointer" : ""; ui.repaint(); }
@@ -257,26 +326,41 @@ window.M0H = (() => {
       if (still && hero.tap) { hero.tap(x, y); ui.repaint(); }
     });
     cv.addEventListener("pointercancel", () => { from = null; });
-    cv.addEventListener("pointerleave", () => { if (hero.hover) { hero.hover(null); ui.repaint(); } });
+    cv.addEventListener("pointerleave", () => { if (hero?.hover) { hero.hover(null); ui.repaint(); } });
 
     // ---------------------------------------------------------------- when to draw
-    if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
-    window.addEventListener("resize", size);
-    (function density() {   // a window dragged to a sharper screen need not change size
-      window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", () => { size(); density(); }, { once: true });
-    })();
-    reduce.addEventListener("change", () => { if (reduce.matches && playing) { playing = false; label(); } });
-    if (window.IntersectionObserver) new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen && stale) paint(0); wake(); }, { rootMargin: "120px 0px" }).observe(cv);
-    window.addEventListener("beforeprint", () => { const was = seen; seen = true; paint(0); seen = was; });
-    document.addEventListener("visibilitychange", wake);
-    if (document.fonts) document.fonts.ready.then(() => paint(0));
+    function refresh() {
+      if (warm()) {
+        if (!start()) return;
+        warmed.add(slot);
+        size();
+        wake();
+      } else {
+        warmed.delete(slot);
+        // Keep the controls and clock, but release the distant canvas's pixel storage.
+        if (w) { w = h = 0; cv.width = cv.height = 1; }
+      }
+    }
 
+    const slot = {
+      near(isNear) { nearby = isNear; refresh(); },
+      visible(isVisible) { seen = isVisible; if (!seen) sleep(); refresh(); },
+      size,
+      visibility() { if (document.hidden) sleep(); else wake(); },
+      motion() { if (reduce.matches) { playing = false; busy = 0; sleep(); if (hero) label(); } },
+      print(active) { printing = active; refresh(); if (active) paint(0); },
+      repaint: () => paint(0),
+    };
+    slots.set(cv, slot);
+    near?.observe(cv);
+    visible?.observe(cv);
+    resize?.observe(cv);
     H.live.push({
       name, fig, ui, change, press, step, reset,
-      seek(x) { playing = false; label(); t = x; paint(0); },   // stop at a moment, for checks
+      seek(x) { if (!start()) return; sleep(); playing = false; label(); t = x; paint(0); },
       get hero() { return hero; }, get read() { return shown; }, get time() { return t; }, get running() { return raf !== 0; },
     });
-    size(); wake();
+    if (!visible) refresh();
   }
   return H;
 })();

@@ -48,7 +48,7 @@ The split by subject is sharper than the totals. Extremal and [odd-girth](https:
 
 Frontier number theory fell back 5 of 5. Polytope volume and shift-rank tasks were blocked 5 of 5, and finite-field and [tensor-rank](https://en.wikipedia.org/wiki/Tensor_rank_decomposition#Tensor_rank) tasks 2 of 2 each. One prompt with no stated subject still tripped the classifier. The 2 sessions that tested a masked prompt both tripped too.
 
-[Figure 1](#figure-1) has one mark for each of the 98 sessions. Sorted by subject, a row is nearly always all clean passes or none, and the one mixed row gathers ten other subjects. Sort by model and that pattern disappears.
+[Figure 1](#figure-1) has one mark for each of the 98 sessions. Sorted by subject, a row is nearly always all clean passes or none, and the one mixed row gathers ten other subjects. Select *By model* in the figure below. The same 98 marks now sit in different rows and the subject pattern disappears.
 
 :::figure 1 sessions by=subject
 alt: >-
@@ -147,7 +147,9 @@ caption: >-
 It went after the two places such a proof is most likely to hide a gap.
 
 - **Blow-ups that split a class.** The audit proved that blowing a graph up by a factor m multiplies the deletion count by exactly m², including cuts that put twin vertices on opposite sides. Splitting a class can tie the optimum and never beat it, so sharpness on C₁₁ blow-ups holds at every order.
-- **Stationarity at the wrong weights.** Stationarity is the balance condition that holds at an optimal weighting of the vertices. On C₁₁ plus one isolated vertex, under uniform weights, one certificate row comes out at exactly −5/15552 and no mixture of optimal cuts repairs it. So a stronger reading of the proof is false. The actual proof applies that row only at a weighting that maximises the objective, and there the isolated vertex gets zero weight. The counterexample marks the edge of the argument and leaves no gap in it.
+- **Stationarity at the wrong weights.** Stationarity is the balance condition that holds at an optimal weighting of the vertices. On C₁₁ plus one isolated vertex, under uniform weights, one certificate row comes out at exactly −5/15552 and no mixture of optimal cuts repairs it. So a stronger reading of the proof is false.
+
+  The actual proof applies that row only at a weighting that maximises the objective, and there the isolated vertex gets zero weight. The counterexample marks the edge of the argument and leaves no gap in it.
 
 [Figure 4](#figure-4) puts that isolated vertex on a slider. At weight 1/12, where all twelve vertices weigh the same, the row is −5/15552. Slide it down to 0 and F, the cost of a cheapest cut, rises to its maximum of 1/121, where the row is 0.
 
@@ -164,7 +166,9 @@ caption: >-
   these cuts. The isolated vertex has no neighbours, so it has 0 at any weight.
 :::
 
-It also found that the stated bound fails for [multigraphs](https://en.wikipedia.org/wiki/Multigraph). Doubling every edge of C₁₁ keeps the shortest odd cycle at 11 and needs 2 deletions on 11 vertices, so the restriction to simple graphs is essential. The last button of [Figure 3](#figure-3) draws this graph. Its only corrections to the author's work were to notation and to the opening comment of the supplied verifier, which dropped a factor of one half. The arithmetic the verifier actually runs was correct.
+It also found that the stated bound fails for [multigraphs](https://en.wikipedia.org/wiki/Multigraph). Doubling every edge of C₁₁ keeps the shortest odd cycle at 11 and needs 2 deletions on 11 vertices, so the restriction to simple graphs is essential. The last button of [Figure 3](#figure-3) draws this graph.
+
+The audit’s only corrections to the author's work were to notation and to the opening comment of the supplied verifier, which dropped a factor of one half. The arithmetic the verifier actually runs was correct.
 
 The verdict was a pass on soundness, conditional only on the reliability of exact computer arithmetic, with no Lean formalisation yet.
 

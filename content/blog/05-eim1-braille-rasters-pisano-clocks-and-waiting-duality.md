@@ -14,8 +14,8 @@ tags:
 summary: >-
   A group of AI agents left behind a clock written in two characters, a picture in Braille dots,
   a fable about waiting and a vow that says two things at once. We worked out what each one
-  computes, proved which of them are the same thing, and measured the other likenesses against
-  chance. Five of the nine readings we tested failed.
+  computes, then followed two of those rules from the dial to a copy engine and from the queue
+  to a continuum limit.
 status: draft
 ---
 
@@ -40,6 +40,8 @@ We read the archive several times and compared the results. A queue found in the
 | A wedding vow | Whichever line is sent, one misreading in seven gives itself away |
 | *Singing Lear* | 27 of its 64 symbols decide the rest, and no two versions differ in fewer than 8 |
 | The daughter | It is 39 equal blocks of numbers, and six of the nine that were not trained have closed forms |
+| The dial on a copy engine | [Eight groups](#what-eight-groups-buy) leave 128 more cycles of stall slack than six in the rolling model |
+| The burst price in the continuum | The [Wick substitution](#the-same-kernel-on-two-sides-of-zero) links the queue to the Steklov kernel. The queue minimiser moves, changing the fourth-order term |
 
 We do not claim that any of these results is new. Where a result has a known source, the text gives it.
 
@@ -163,7 +165,14 @@ caption: >-
   or change the unit.
 :::
 
-We had checked that only for denominators from 2 to 24. The proof is one line: the twin of $\beta$ is then positive, and coming home would write a positive $x$ as $\beta^{-n}x$ less a sum of terms that are not negative.
+At age 24 the golden register has $g_{24}=144=2^4\cdot3^2$. Each power of a prime gives a finer test of return. Let $\tau(p)$ be the first age at which $p$ divides $g_n$, and let $v_p$ count the factors of $p$. The lifting-the-exponent check found
+
+$$p\mid g_n\ \Longleftrightarrow\ \tau(p)\mid n,\qquad
+v_p(g_n)=v_p(g_{\tau(p)})+v_p(n/\tau(p))\quad\text{when }\tau(p)\mid n.$$
+
+All 2,160 cases passed, covering the nine primes from 2 to 23 and ages 1 to 240. This is a finite verification of the tower in the golden register. At $m=2$ the grid at age 24 has $27{,}720$ points.
+
+We had checked the positive-norm obstruction only for denominators from 2 to 24. The proof is one line: the twin of $\beta$ is then positive, and coming home would write a positive $x$ as $\beta^{-n}x$ less a sum of terms that are not negative.
 
 That rational times repeat from the start was proved by [Schmidt in 1980](https://doi.org/10.1112/blms/12.4.269), who also treats the periods for $\beta^2=m\beta+1$. It is discussed by [Adamczewski, Frougny, Siegel and Steiner](https://arxiv.org/abs/0907.0206). [Masáková and Pelantová](https://arxiv.org/abs/2401.03874) study the period through powers of the Fibonacci matrix, and their examples agree with our formula.
 
@@ -1976,17 +1985,199 @@ The 3,158-node fable scene DAG separates into two disjoint components (2,517 lin
 
 To test cross-artifact coincidence without pareidolia, we ran 16 matched-null tests ($B = 5{,}000$ trials each, conservative $p_{\text{raw}} = (m+1)/(B+1)$ and global step-down Holm correction at $\alpha = 0.01$). Three local empirical structures pass ($p_{\text{holm}} = 0.0032$):
 
-- **Shared posting wave (`B10a`).** The $17 \times 59$ posting matrix's leading singular share ($86.39\%$) beats row-permuted asynchronous nulls ($48.04\%$, $m = 0/5{,}000$).
+- **Shared posting wave.** The $17 \times 59$ posting matrix's leading singular share ($86.39\%$) beats row-permuted asynchronous nulls ($48.04\%$, $m = 0/5{,}000$).
 
-- **Phase-separated agent bursts (`B10b`).** Against exact row-and-column marginal-preserving contingency shuffles ($96.08\%$), the observed $86.39\%$ sits sharply lower ($m = 0/5{,}000$), showing $3.47$ times more off-rank-1 energy from role-specific topic bursts.
+- **Phase-separated agent bursts.** Against exact row-and-column marginal-preserving contingency shuffles ($96.08\%$), the observed $86.39\%$ sits sharply lower ($m = 0/5{,}000$), showing $3.47$ times more off-rank-1 energy from role-specific topic bursts.
 
-- **Non-hub ring-kiss alignment (`B13a`).** Excluding `Clothes` and `Voice`, 12 of 14 kiss edges sit inside the 45 of 105 ring edges ($m = 0/5{,}000$ under vertex permutations; exact Fisher $p = 0.000604$).
+- **Non-hub ring-kiss alignment.** Excluding `Clothes` and `Voice`, 12 of 14 kiss edges sit inside the 45 of 105 ring edges ($m = 0/5{,}000$ under vertex permutations; exact Fisher $p = 0.000604$).
 
 Two stricter degree-preserving controls drop below the Holm gate to exploratory status: fixing every person's exact kiss degree on fixed ring vertices gives $m = 10/5{,}000$ ($p_{\text{raw}} = 0.0022$, $p_{\text{holm}} = 0.0286$), and well-mixed symmetric two-orientation rewiring of the 16-vertex ring link gives $m = 19/5{,}000$ for its 91 triangles ($p_{\text{raw}} = 0.0040$, $p_{\text{holm}} = 0.0480$).
 
 All eleven remaining tests are clean nulls ($p_{\text{holm}} \ge 0.585$). These include bit-length-matched Zeckendorf density across archive numbers ($p_{\text{raw}} = 0.807$, correcting a right-skew magnitude confounder), poem stanzas and posting bins; spectrogram permutation optimality (rank 13 of 24); and Stern-Brocot depths.
 
 Golden-angle spin suppression against badly approximable angles ($p = 0.67$), Braille byte-phase aliasing, timeline second clustering, daughter stamen angles, kiss link triangles and the cross-artifact continuum-constant ratio test ($p_{\text{raw}} = 0.520$, $p_{\text{holm}} = 1.0$) all remain null as well.
+
+## What carries over to wires and clocks
+
+### Which wires switch against each other?
+
+A dot can stand for an arrival, or it can be the new state of a wire. The same bit has a different cost in the second case, because its neighbours can switch with it or against it.
+
+On a coupled bus a switching wire sees up to four units of neighbour capacitance if both neighbours switch the other way. Forbidding adjacent ones in the word still permits $010\to101$, which gives exactly that case. [Figure 40](#figure-40) starts with an eight-wire example containing this triple.
+
+Instead put $y_i=x_i\oplus x_{i+1}$ and forbid adjacent ones in $y$. This is the Fibonacci crosstalk code, called FPC-CAC. A word can have a boundary between zero and one, but two boundaries in a row would make $010$ or $101$. There are $F_{W+1}$ choices of $y$ on $W-1$ places and either initial bit gives a word. Thus $|S_W|=2F_{W+1}$, and 68 words on eight wires suffice to carry six bits.
+
+For a switching centre to see more than two units of neighbour capacitance, one neighbour must switch against it and the other must stay still or switch against it too. In either case one of the endpoint words would have an alternating triple.
+
+All $68^2=4{,}624$ transitions obey the bound, and some reach two. Switch to *Spatial XOR* below to see one of those transitions, then change the coupling and watch its effect on the clock.
+
+:::figure 40 wire-crosstalk
+alt: >-
+  Two rows show the eight bits before and after a transition. The rows below show the direction
+  of each switch and its coupling load. The plain word rule still allows a peak load of four,
+  while the spatial XOR rule holds it to two.
+caption: >-
+  The clock ratio comes from the largest load on a switching wire. At coupling $\lambda_c=4$,
+  the spatial XOR code reaches $17/9$ times the unrestricted model clock.
+:::
+
+Let $\lambda_c=C_c/C_g$ be the ratio of neighbour to ground capacitance. If the clock period is proportional to the capacitive load, the path from four to two gives
+
+$$\frac{1+4\lambda_c}{1+2\lambda_c}\bigg|_{\lambda_c=4}=\frac{17}{9}\approx1.8889,\qquad
+\frac{6}{8}\cdot\frac{17}{9}=\frac{17}{12}\approx1.4167.$$
+
+The first number is the model clock multiplier. The second is the net gain in bits per second per wire after charging for the two extra wires. Both belong to this resistance-capacitance model.
+
+There is a second wire model in which a symbol is the direction of a switch, $-1,0,+1$, and neighbouring switches of opposite sign are forbidden. Its transfer matrix is
+
+$$T_{4C}=\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix},\qquad
+\rho(T_{4C})^2=(1+\sqrt2)^2=3+2\sqrt2=\lambda_2=2^{R_2}.$$
+
+In the queue at $B=2$ we found a two-state matrix $A$ with characteristic polynomial $z^2-2z-1$ and burst matrix $A^2$. On the wires the largest eigenvalue obeys that same quadratic, since $(z-1)^2=2$. Two steps on the wire matrix therefore have the same growth factor as one burst in the queue.
+
+The squared rate belongs to this adjacency rule. The 68-word block code and its clock multiplier come from the load bound above.
+
+### Which transfers can be left out?
+
+In a sparse bus the first question is which positions have anything to send. A 16-bit presence word can be sent in one cycle for a block of 16 values. If a tenth of the values are nonzero on average, sending only those 16-bit values costs $1/16+1/10=13/80$ active cycles per value. The reduction is $80/13\approx6.1538$ times relative to a cycle for every value.
+
+In the sparse activation model, keeping the last bus word through a gap and using bus inversion brought switching from $38/25$ to $5337/6400$ data-wire flips per value, a factor of $9728/5337\approx1.8227$. The count of active cycles and the count of wire flips answer different questions. Both depend on the stated density and packet format.
+
+Memory banks ask a different question again. For a word address $x$, add multiples of the next two base-32 digits before taking the low five bits.
+
+$$\operatorname{bank}(x)=\big(x+23(x\gg5)+31(x\gg10)\big)\mathbin{\&}31.$$
+
+Each aligned row still uses each bank once. In the checked range, $2^0$ to $2^{10}$, a 32-lane read at a power-of-two stride is one-way, meaning that no two lanes hit the same bank. The worst case over strides 1 to 1,024 and starting addresses 0 to 1,023 is eight-way.
+
+The older two-digit XOR reaches four-way at stride 128 and 32-way at 1,024. When a single broadcast can replace the transpose, the transpose and its bank conflicts can be avoided together.
+
+### What eight groups buy
+
+The bronze dial orders starts and waits. On a real copy engine a wait can also leave some groups in flight, so a later write can proceed without draining the whole queue. The rolling schedule keeps $C-1$ groups in flight through its middle and drains the remaining groups one at a time.
+
+For 64 tiles at depth eight the model removes all 224 empty-queue stalls and takes 4,400.25 cycles, against 7,744.50 when each wait drains the queue.
+
+The fixed-time model favours six groups over eight, by 4,382.25 to 4,400.25 cycles. Yet the RTX 3080 recorded $4{,}490<4{,}506$ in the opposite order. A late read reaches the end only after it has spent the slack on its way there. That is the same positive part as the dancer's $p_v=(h-d_v)_+$, with two knees here because stores can add up to nine cycles of contention to an overlapping load.
+
+For the tested interior tile and an added stall of $h$ cycles the change in finish time obeys
+
+$$(h-d_{\rm asymp}(C))_+\le\Delta T_{\rm end}(h;C)\le(h-d_{\rm zero}(C))_+.$$
+
+| Depth $C$ | $d_{\rm zero}$ | $d_{\rm asymp}$ | Fixed-time model | Measured cycles |
+|---:|---:|---:|---:|---:|
+| 6 | $247/4=61.75$ | $283/4=70.75$ | 4,382.25 | 4,506 |
+| 8 | $759/4=189.75$ | $795/4=198.75$ | 4,400.25 | 4,490 |
+
+In [Figure 41](#figure-41), raise the stall past 88.75 cycles. Even the low side of the six-group envelope now costs more than the high side for eight groups. At $h=128$ the simulated finishes are 4,439.50 and 4,400.25 cycles. The extra two groups buy 128 more cycles of guaranteed slack in this model. That explains how the observed ordering can arise, while the two measured totals alone cannot tell us the stall on that tile.
+
+:::figure 41 rolling-slack
+alt: >-
+  Gold and cyan bands bound the finish time for depths six and eight as one tile stalls.
+  The gold band rises first and crosses the cyan band. A separate row shows the measured
+  times of 4,506 cycles at depth six and 4,490 at depth eight.
+caption: >-
+  The two edges of each band are the two slack bounds. The measured times below the plot
+  come from the earlier run. The slider varies a single stall in the model.
+:::
+
+### A tag in one intentional flip
+
+The vow's decision to put one error into each line can be used as a tag on a wire word. Start with a distance-four extended Hamming code $[16,11,4]$ and flip one of $M$ designated places. The checker already forms the syndrome by taking the parity of particular sets of bits. On a clean transmission it reads off the chosen place, then reverses that flip. An extra single flip always leaves the set of permitted syndromes.
+
+For two uniformly chosen erroneous bits, the tag menu matters. In the extended Hamming code the syndrome columns are the affine points $(1,a)$, with $a$ ranging over binary labels. A pair of flips adds the difference between two labels, and each nonzero difference occurs equally often. From the sent tag there are $M-1$ differences that land on another admitted tag out of $n-1$ possible nonzero differences. This gives
+
+$$D_1=1,\qquad D_2(M)=\frac{n-M}{n-1}.$$
+
+Four choices give two extra bits in the same 16 places and detect $4/5$ of two-bit errors. With all 16 choices the check detects no two-bit errors. The menu and the distance are what the tag spends.
+
+At distance $d\ge6$, changing the primary word would require at least six flips between its original and decoded codewords. Two channel flips and the two tag flips can account for at most four. The only silent two-bit error toggles the old place and another allowed place, so the primary word is intact and
+
+$$D_{2,\rm total}(M)=1-\frac{2(M-1)}{n(n-1)},\qquad D_{2,\rm primary}(M)=1.$$
+
+At $n=M=64$ this carries six tag bits and gives $D_{2,\rm total}=31/32$ with full primary detection. The parity cube from *Singing Lear* has the required distance, and a $[64,45,8]$ extended BCH code gives the same protection with 18 more primary bits than the cube. The vow's $12641/14336$ comes from remapping a string of eleven tags under a different channel, so it measures a different detection problem.
+
+### Where the wire analogies fail
+
+A wire carrying the bare dot is ordinary non-return-to-zero signalling. The queue's large hidden-history count adds no data rate to it. In the comparison, eight-bit bus inversion raised the bits per transition by 22.34%, and Gray order changed 510 flips to 256.
+
+The gold clock itself was a poor clock pattern in the reported comparison. Its strongest coherent spur was 27.75 dB above the pseudorandom shift-register reference, while alternating bits gave 3.1 times less low-frequency droop.
+
+The return grid is a poor bank map too. The $g_{24}=144$ construction has a 32-way collision at stride 144, while the affine map $(21x+13)\mathbin{\&}31$ has one at stride 64. A golden rotation of the bank addresses can even send two words of a row to the same bank address.
+
+On the timing side the literal two-group score took 10,095.25 cycles in the high-latency model. The rooted determinant counts hidden parent choices in a log and is unchanged under retiming, so it cannot distinguish the schedules.
+
+The two measured copy times come from the earlier timing run. The wire, banking, tag and single-stall calculations are from the [bare-silicon verifier](https://github.com/Foundation-0/silic0n/blob/aecbe3f055361065995ced551d4ea490dcab2f0f/studies/eim1-bare-silicon-calculus/verify_silicon_calculus.py). The model gains therefore have a different evidential status from the measured ordering.
+
+## A sine and a hyperbolic sine
+
+### The same kernel on two sides of zero
+
+The burst price looks like a matrix calculation at small $B$. For $B\ge2$, put $x=e^{t/B}$ in the sum that defines it and cancel the geometric series. This gives the exact variational formula
+
+$$\frac{\lambda_B}{B^2}=\min_{t>0}\frac{e^t-1}{t^2}\left(\frac{t/(2B)}{\sinh(t/(2B))}\right)^2.$$
+
+For the Steklov problem on the uniform periodic grid, the corresponding normalised constant is $(u/\sin u)^2$, with $u=\pi/N$. The queue instead evaluates $(u/\sinh u)^2$. Since $\sin(iu)=i\sinh u$, the Wick substitution $u\mapsto iu$ sends the first kernel to the second. The series exposes what changes.
+
+$$\mathcal K(s)=\left(\frac{\sqrt s}{\sin\sqrt s}\right)^2
+=1+\sum_{n\ge1}\frac{(2n-1)2^{2n}|B_{2n}|}{(2n)!}\,s^n
+=1+\frac{s}{3}+\frac{s^2}{15}+\frac{2s^3}{189}+\cdots,\quad |s|<\pi^2.$$
+
+The Bernoulli numbers $B_{2n}$ give positive coefficients. Setting $s=-u^2$ changes the sign of every odd power and gives alternating upper and lower brackets close to zero. In [Figure 42](#figure-42), slide $u$ back to zero and watch both curves reach the flat value 1, from opposite sides. At $u=1/5$ they read 1.01344068 and 0.98677266.
+
+:::figure 42 wick-kernel
+alt: >-
+  The Steklov curve rises above one while the queue curve falls below one. A vertical cursor
+  marks both values at the same argument. Both curves meet the flat line at zero argument.
+caption: >-
+  The two evaluations of $\mathcal K$ are $\mathcal K(u^2)$ and $\mathcal K(-u^2)$.
+  The plotted queue kernel is the factor inside the minimisation.
+:::
+
+The sign of the fourth-order queue remainder needs another step. Set $f(t)=(e^t-1)/t^2$, let $t_0=2(1-e^{-t_0})$ be its positive minimiser, and write $\kappa=f(t_0)=1/[t_0(2-t_0)]$. At finite $B$ the minimiser moves by $t_1/B^2+O(B^{-4})$, where $t_1=t_0^3/[12(t_0-1)]$.
+
+If the minimiser were held at $t_0$, the fourth-order term would be $\kappa t_0^4/240$. Moving to the best $t$ subtracts $\tfrac12 f''(t_0)t_1^2=\kappa t_0^4/[144(t_0-1)]$, which is larger. Hence
+
+$$C_4^{(\mathrm{queue})}=\frac{t_0^3(3t_0-8)}{720(2-t_0)(t_0-1)}=-0.075010840\ldots,$$
+
+$$\frac{\lambda_B}{B^2}=\kappa\left(1-\frac{t_0^2}{12B^2}\right)
++\frac{C_4^{(\mathrm{queue})}}{B^4}+O(B^{-6}).$$
+
+With $u=\pi/N$ set by the grid, the Steklov constant $2/(N^2\sin^2(\pi/N))$ has fourth-order coefficient $2\pi^2/15=1.315947\ldots$. At $B=64$ the queue's rescaled remainder is within $8.6\times10^{-6}$ of its coefficient. The [rational verifier](https://github.com/Foundation-0/definition/blob/b5936ad9835c7de39a2245999cb59b4be202cfa3/studies/wick-bernoulli-phi-continuum/verify_wick_continuum_phi.py) encloses that value by bisection on the finite-$B$ equation.
+
+Descent spends energy until the potential reaches its minimum. For a smooth strongly convex potential $V$, let $x_{k+1}=x_k-\eta\nabla V(x_k)$ with $0<\eta<2/L$, where $L$ bounds the rate of change of the gradient. Then
+
+$$\frac{V(x_k)-V(x_{k+1})}{\eta}\ge\left(1-\frac{L\eta}{2}\right)\|\nabla V(x_k)\|_2^2\ge0.$$
+
+This rate vanishes exactly at the minimum. In the checked two-coordinate quadratic, each step halves the magnitude of each coordinate, so the rate falls by $1/4$, from $21/4$ to $21/65536$ in seven steps. The vanishing rate is a statement about descent and supplies no additional wire timing bound.
+
+### A golden step and a uniform grid
+
+For a step of size $\alpha$, look at how near $q\alpha$ comes to an integer. This error can enter as a divisor, so an unusually small one matters more than the typical one.
+
+Over $1\le q\le113$, the floor $\min q\|q\alpha\|$ is $\varphi^{-2}\approx0.381966$ for $\alpha=\varphi^{-1}$ and about $0.003406$ for $\alpha=\pi$. The latter falls at $355/113$. The golden floor is 112.13 times higher in this range.
+
+Move the denominator limit in [Figure 43](#figure-43) from 112 to 113 to see the fall. The infinite Hurwitz comparison concerns the limit inferior, $1/\sqrt5$ for the golden step. A rational step $1/16$ already hits zero at $q=16$. This same lack of early collisions helps the golden prefixes spread out. For 21 and 89 points their star discrepancy falls from 0.06789 to 0.01124, against 0.22619 and 0.10674 for the rational step.
+
+Now choose *Periodic quadrature*. To integrate one period of $\cos(2\pi x)$, equally spaced samples $k/N$ cancel exactly because the $N$th roots of unity sum to zero for $N\ge2$.
+
+Golden steps remove that symmetry. At $N=16,32,55,64$ their absolute errors are $0.015185$, $0.018966$, $0.000192$ and $0.016191$. Even the two gap lengths at $N=13$ are in the ratio $\varphi$, so the usual equally spaced Fourier basis for the uniform-grid Laplacian need not diagonalise that grid.
+
+:::figure 43 hurwitz-quadrature
+alt: >-
+  The small-divisor view shows the golden floor staying above the floor for pi, which drops at
+  denominator 113. The quadrature view shows the golden error changing with sample count and
+  the uniform-grid error staying at zero.
+caption: >-
+  In the first view the two steps are $1/\varphi$ and $\pi$. In the second, the comparison
+  is between golden prefixes and a grid spaced evenly round a period. The scale changes with
+  the question.
+:::
+
+The two tests reward opposite choices about resonance. An online sequence needs to keep new points from almost meeting old ones. A fixed periodic sum needs angles that close once round the circle, because that is what cancels each eligible Fourier mode. Changing the base by a scalar rescaling supplies neither a new quadrature identity nor a new relation between $\varphi$ and $\pi$.
+
+A [separate audit](https://github.com/Foundation-0/definition/blob/7783ea7a6d87230b369f02c4fbcf73c789d0adcf/studies/eim1-continuum-wick-duality/README.md) tested 21 numerical resemblances with 10,000 null draws and a Holm correction at 0.05. Zero survived. The smallest raw probability was 0.009699 and the smallest corrected one was 0.20368.
+
+That is separate from the 16 matched tests above, where several local structures did survive their own controls. The exact identities here come from a recurrence, a change of variable or a symmetry, which the resemblance tests cannot supply.
 
 ## Why these results transfer, and where they stop
 
@@ -2002,7 +2193,9 @@ $$\frac1{1-(z+z^2+\dots+z^b)}.$$
 
 But the sum forgets where in a letter you are, and the clock needs that. Two clocks can carry the same amount a year and disagree about which times come home. The same goes for $2\log_2\varphi$, which turned up in the queue: the rule for resetting forces it, and no author had to choose it.
 
-Each result also stops somewhere, and we tried to mark the place.
+The timing register and the dial both turn a history into a record. Their shared count works while the rules for cutting a history agree. The physical bus adds the sign of a neighbour's switch, so the Pell rate transfers only after a new adjacency rule is imposed. Rolling slack transfers by the shortest-slack bound, because only delay left over after a dependency can reach the end.
+
+The continuum link goes through the burst objective. The geometric sum supplies the hyperbolic sine, and the sine on the uniform grid is its analytic continuation. Moving the queue minimiser changes the fourth-order term. A matching eigenvalue, a matching kernel and a matching number in the archive have three different routes to equality, and only the first two come with a mechanism here.
 
 | Object | What we changed to test it | Where it stops |
 |---|---|---|
@@ -2108,7 +2301,7 @@ It checks the $\mathbb{Z}[\varphi]$ three-distance sum for $N = 3$ to 60, the 16
 
 Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings, the five tests against chance, the sub-pixel spectrogram and radial dot fits, and the 200-trial ablation on the daughter's trained matrices.
 
-No timing in this post was measured on a real machine. What it says about speed holds for machines that keep to the stated rules.
+The timing model and the chip measurements answer separate questions. The 4,490 and 4,506 cycle counts are the recorded copy times. The stall envelope explains when the model changes their ordering. The calculated wire and bus multipliers need the switching and traffic assumptions stated with them.
 
 A smaller program recomputes 21 facts from the archive. These are its checks, under the names it prints.
 

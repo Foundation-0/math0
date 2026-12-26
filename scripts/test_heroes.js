@@ -17,6 +17,7 @@ const same = (a, b, what) => { assert.strictEqual(a, b, what); checks++; };
 class Element {
   constructor(tag) { Object.assign(this, { tag, className: "", textContent: "", children: [], attrs: {}, dataset: {}, listeners: {}, props: {} }); this.style = { setProperty: (k, v) => { this.props[k] = v; } }; this.classList = { add: (c) => { this.className += ` ${c}`; } }; }
   append(...nodes) { this.children.push(...nodes); }
+  prepend(...nodes) { this.children.unshift(...nodes); }
   setAttribute(k, v) { this.attrs[k] = v; }
   addEventListener(type, f) { (this.listeners[type] ||= []).push(f); }
   fire(type, e = {}) { for (const f of this.listeners[type] || []) f({ preventDefault() {}, pointerId: 1, ...e }); }
@@ -46,10 +47,11 @@ function context(log) {
 }
 
 /** A page with these figures, given as [name, settings]. Time moves only when run() is called. */
-function open(figures, { reduced = false, width = 820, observers = true } = {}) {
-  const frames = [], page = { now: 0, errors: [], media: [], views: [], sizes: [] };
+function open(figures, { reduced = false, width = 820, observers = true, lazy = false } = {}) {
+  const frames = new Map(), page = { now: 0, errors: [], media: [], views: [], sizes: [] };
+  let frameId = 0;
   const media = (q) => { const m = new Element("media"); m.query = q; m.matches = q.includes("reduced-motion") ? reduced : true; page.media.push(m); return m; };
-  const observer = (list) => class { constructor(f) { this.f = f; } observe(el) { list.push({ el, tell: (e) => this.f([e]) }); } };
+  const observer = (list) => class { constructor(f, options) { this.f = f; this.options = options; } observe(el) { list.push({ el, options: this.options, tell: (e) => this.f([{ target: el, ...e }]) }); } };
   page.figs = figures.map(([name, params = {}]) => {
     const fig = new Element("figure"), cv = new Element("canvas"), out = new Element("p"), bar = new Element("div"), log = { name, calls: 0, frames: 0, text: [] }, c = context(log);
     out.className = "fig-read"; bar.className = "fig-bar"; fig.dataset = { visual: name, params: JSON.stringify(params) }; fig.append(cv, out, bar);
@@ -60,20 +62,28 @@ function open(figures, { reduced = false, width = 820, observers = true } = {}) 
   const document = new Element("document");
   Object.assign(document, { hidden: false, createElement: (t) => new Element(t), querySelectorAll: (sel) => page.figs.filter((f) => sel === `figure.blog-inline-figure[data-visual="${f.dataset.visual}"]`) });
   const box = Object.assign(new Element("window"), { document, console: { error: (...a) => page.errors.push(a.join(" ")) }, matchMedia: media, devicePixelRatio: 2, performance: { now: () => page.now },
-    requestAnimationFrame: (f) => frames.push(f), cancelAnimationFrame: () => { frames.length = 0; } });
+    requestAnimationFrame(f) { frames.set(++frameId, f); return frameId; }, cancelAnimationFrame: (id) => frames.delete(id) });
   if (observers) Object.assign(box, { IntersectionObserver: observer(page.views), ResizeObserver: observer(page.sizes) });
   box.window = box; vm.createContext(box);
   const run = (f) => vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), box, { filename: f });
   run("heroes.js"); [...new Set(figures.map(([n]) => n))].forEach((n) => run(`heroes/${n}.js`));
   Object.assign(page, {
     window: box, document, H: box.M0H, live: box.M0H.live,
-    see: (i, isIntersecting = true) => page.views.filter((v) => v.el === page.figs[i].cv).forEach((v) => v.tell({ isIntersecting })),
+    see: (i, isIntersecting = true) => page.views.filter((v) => v.el === page.figs[i].cv && !v.options).forEach((v) => v.tell({ isIntersecting })),
+    warm: (i, isIntersecting = true) => page.views.filter((v) => v.el === page.figs[i].cv && v.options).forEach((v) => v.tell({ isIntersecting })),
     resize(i, wide, high) { const cv = page.figs[i].cv; cv.clientWidth = wide; cv.high = high; page.sizes.filter((v) => v.el === cv).forEach((v) => v.tell({})); },
-    run(seconds) { for (const end = page.now + seconds * 1000; page.now < end;) { page.now += 20; frames.splice(0).forEach((f) => f(page.now)); } },
-    get waiting() { return frames.length; },
+    run(seconds) {
+      for (const end = page.now + seconds * 1000; page.now < end;) {
+        page.now += 20;
+        const batch = [...frames.values()];
+        frames.clear();
+        batch.forEach((f) => f(page.now));
+      }
+    },
+    get waiting() { return frames.size; },
   });
   if (page.live.length !== figures.length && !page.errors.length) throw new Error(`${figures.map((f) => f[0])}: not every figure started`);
-  if (observers) page.figs.forEach((_, i) => page.see(i));
+  if (observers && !lazy) page.figs.forEach((_, i) => page.see(i));
   return page;
 }
 /** One figure and what it carries. */
@@ -119,6 +129,23 @@ const press = (page, i, name) => page.figs[i].bar.all().find((b) => b.tag === "b
   press(page, 0, "Step"); ok(a.time > stop && !a.running, "Step moves it on once");
   press(page, 0, "Play"); page.run(0.1); ok(a.running, "Play starts it again");
 }
+{   // warming a canvas draws once, releases its buffer at a distance, and keeps the controls and clock
+  const page = open([["golden-clock"], ["blow-up"]], { lazy: true }), [a, b] = page.live;
+  const [first, second] = page.figs;
+  ok(!a.hero && !b.hero && !first.log.calls && !second.log.calls, "distant renderers are created on demand");
+  page.warm(0);
+  ok(a.hero && !a.running && first.log.frames === 1 && !b.hero, "a nearby canvas draws one still");
+  page.see(0); page.run(0.2);
+  const time = a.time, hero = a.hero;
+  page.see(0, false); page.warm(0, false); page.run(0.2);
+  ok(first.cv.width === 1 && first.cv.height === 1 && a.time === time && !a.running, "a distant canvas frees its backing buffer");
+  page.warm(0);
+  ok(a.time === time && a.hero === hero && first.cv.width > 1, "returning keeps the figure's state");
+  page.window.fire("beforeprint");
+  ok(b.hero && second.log.frames > 0 && !b.running, "print draws every figure without running its clock");
+  page.window.fire("afterprint");
+  same(second.cv.width, 1, "print releases a distant canvas");
+}
 {   // the canvas follows its box and the screen
   const page = open([["split-class"], ["split-class"]]), cv = page.figs[0].cv, log = page.figs[0].log;
   ok(cv.width === 1640 && cv.height === Math.round((820 / 1.85) * 2), "two pixels a point on a sharp screen, in the wide shape");
@@ -145,6 +172,37 @@ const press = (page, i, name) => page.figs[i].bar.all().find((b) => b.tag === "b
   ok(/could not start: s=9/.test(page.figs[0].out.textContent) && /no setting colour/.test(page.figs[2].out.textContent) && page.errors.length === 2, "the mistake is named");
   ok(page.live.length === 1 && /^7 of 7/.test(page.live[0].read), "the figure beside it runs");
   same(open([["blow-up"]], { observers: false }).live[0].running, true, "an old browser without observers still gets its figure");
+}
+
+{   // check the quantities used by the four new EIM-1 figures
+  const { alphabet, transition, modes } = one("wire-crosstalk").data;
+  same(alphabet.bits.length, 55, "55 words with no adjacent ones");
+  same(alphabet.xor.length, 68, "68 words with no pair of adjacent switches");
+  same(modes.bits.worst, 4, "the plain word rule still allows 4C");
+  let worst = 0;
+  for (const a of alphabet.xor) for (const b of alphabet.xor) worst = Math.max(worst, ...transition(a, b).loads);
+  same(worst, 2, "full eight-wire codebook has peak coupling 2C");
+  same(modes.xor.worst, worst, "the figure exhibits a peak transition");
+
+  const { depths, bound } = one("rolling-slack").data;
+  const [six, eight] = depths;
+  same(bound(six, 88.75)[0], bound(eight, 88.75)[1], "the conservative envelopes cross at 88.75 cycles");
+  ok(bound(six, 89)[0] > bound(eight, 89)[1], "the deeper schedule wins after the crossover");
+  same(bound(eight, 189.75)[1], eight.base, "eight groups absorb precisely this much jitter without a bubble");
+  ok(eight.measured < six.measured && eight.base > six.base, "the model baseline and hardware runs reverse order");
+
+  const { steklov, queue } = one("wick-kernel").data;
+  same(steklov(0), queue(0), "the two kernels agree at the origin");
+  same(steklov(0.2).toFixed(8), "1.01344068", "Steklov kernel at one fifth");
+  same(queue(0.2).toFixed(8), "0.98677266", "queue kernel at one fifth");
+
+  const { phi, pi, quadrature } = one("hurwitz-quadrature").data;
+  same(phi.at(-1).at, 1, "golden floor is set by q=1");
+  same(pi.at(-1).at, 113, "pi floor is set by q=113");
+  same((phi.at(-1).value / pi.at(-1).value).toFixed(2), "112.13", "finite Hurwitz floor ratio");
+  for (const [n, err] of [[16, "0.015185"], [32, "0.018966"], [55, "0.000192"], [64, "0.016191"]]) {
+    same(quadrature[n - 1].toFixed(6), err, "golden quadrature at N=" + n);
+  }
 }
 
 // ------------------------------------------------------------------ every figure, at two widths, with every control
