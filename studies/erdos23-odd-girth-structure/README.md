@@ -18,10 +18,17 @@ $C_g$ with equal class sizes, for nonempty graphs in the stated classes.
 |---|---|---|
 | Every $k\ge1$, all graphs of odd girth at least $g$ | $D_2\le 5N^2/(4k^2)$ | [Lean graph theorem](Bipartization.lean), including the layer estimate and the Boolean cut |
 | Every $k\ge6$, same graphs | [Stronger uniform bound](Uniform.md) with leading coefficient $\arccos(13/200)^2/2\approx1.134$ in units of $N^2/k^2$ | Written proof, [Lean](UniformCore.lean) for three integer inequalities only |
-| Every $k\ge6$, graphs mapping to any generalized Andrásfai graph $F_{\ell,k}$ | [Sharp weighted bound and equality](Circular.md) | Written proof, including an explicit obstruction to dropping the hypothesis |
+| Every $k\ge6$, graphs mapping to any generalized Andrásfai graph $F_{\ell,k}$ | [Sharp weighted bound and equality](Circular.md) | [Lean threshold and cut](Circular.lean), written reduction and equality |
+| Every $k\ge95$, graphs of odd girth at least $g$ mapping to $C_{g-2}$ | [Sharp weighted bound and equality](CycleTarget.md), also linear stability for both circular classes | Written proof, [Lean](CycleWindow.lean) for four arithmetic steps |
+| Every $k\ge2$, homomorphic preimages of subdivisions of planar graphs with odd girth at least $g$ and every edge subdivided at least once | [Sharp weighted bound and equality](Packing.md), also a fractional packing result without planarity | Written proof using Guenin's theorem for the cut conclusion |
 | Every $k\ge2$, graphs mapping to the Möbius ladder $M_{4k}$ | [Sharp bound and equality](Ladder.md) | [Lean](Ladder.lean) gives a Boolean cut on every integral weighted ladder. Lifting and equality are written |
 | $k=3,4,5$, all graphs of odd girth at least $g$ | [Linear edit stability](Stability.md) and equality, including $g=11$ | Written proof with independent integer checks of [five-point](Five.md) and [four-point](K5.md) certificates |
 | Every odd $g\ge7$ | [Local sharp bound](Stability.md) under a degree concentration hypothesis | Written proof |
+
+The two circular hypotheses have different scopes. [Subdividing a tetrahedron](CycleTarget.md)
+can separate the strict circular threshold from a homomorphism to $C_{g-2}$.
+[Longer subdivisions](Packing.md#beyond-the-two-circular-hypotheses) exclude
+even that homomorphism. The packing argument covers those examples.
 
 ## Where the proof stops
 
@@ -37,10 +44,12 @@ are specific to the stated inequalities.
 ## What changes with k
 
 [#309](https://github.com/Foundation-0/math0/pull/309) uses five samples,
-three colours and a finite sum of cut costs and squares. Shortest positive
+three colours, seven cut rows and six positive semidefinite blocks in its
+[Lean proof](https://github.com/Foundation-0/math0/blob/8cee03834ed45f8728ea92480e0ea1c59e6d2eff/studies/erdos23-odd-girth-7-sharp/Erdos23EndToEnd.lean). Shortest positive
 walk length, truncated at $k-1$, turns short odd cycles into forbidden
 triangles of colours. [#310](https://github.com/Foundation-0/math0/pull/310)
-retains five samples and adds a fourth colour. Its one-root square controls
+retains five samples and adds a fourth colour for $k=4$. Our checks use
+its version of both five-point certificates. Its one-root square controls
 degree fluctuations. [#311](https://github.com/Foundation-0/math0/pull/311)
 uses four samples, five colours and the labels of a minimizing cut. An
 optimal mixture makes the same-side degree stationary. We show that its
@@ -58,7 +67,18 @@ semidefinite matrices, cut coefficients and signs on every orbit still
 need a proof at each new value. We have no induction for those objects.
 The two uniform estimates use distance balls and their complements instead.
 The stronger estimate retains the same degree of a vertex across different
-choices of the root, a constraint used in [#314](https://github.com/Foundation-0/math0/pull/314).
+choices of the root, a constraint used in
+[#314, Section A](https://github.com/Foundation-0/math0/blob/cb552937d910743cadfef218e9b02415925641ad/studies/odd-girth-uniform-bound-and-cut-redundancy/REPORT.md).
+That study gives coefficient $1152/577$ in units of $N^2/k^2$.
+[Komlós, Covering odd cycles](https://doi.org/10.1007/BF01215920)
+already established the order $O(N^2/k^2)$.
+
+At $k=2$ the [original Lean proof](https://github.com/Foundation-0/math0/pull/309)
+has a separate result under an upper bound of $N^5/60000$ five-cycles.
+The local stability argument here uses the exclusion of five-cycles,
+and the proof for long circular runs needs $2k-1\ge11$. Neither applies
+to general triangle-free graphs. The ladder and packing results above
+do have $k=2$ specializations.
 
 ## Reading the Lean statements
 
@@ -82,6 +102,13 @@ at most its product to the original graph. This proves the sharp bound
 for these preimages, including $k=2$. Rational weights follow by scaling,
 real weights by continuity of a minimum over finitely many cuts.
 
+`OddGirth.Prism.thresholdCut` takes a list of positive integral weights
+and sectors in order of increasing within-sector coordinate, with all
+$m$ sectors represented, $m$ odd and $m\ge11$. It finds a prefix split
+and a periodic Boolean cut paying at most $W^2/(m+2)^2$ for the full
+weighted prism. The passage from the strict circular hypothesis to this
+input and the equality analysis are in [Circular.md](Circular.md).
+
 ## Replay
 
 Run from this directory with Python 3 (standard library) and Lean 4.33.1
@@ -91,19 +118,34 @@ Run from this directory with Python 3 (standard library) and Lean 4.33.1
 python3 -I -B -W error check_five.py
 python3 -I -B -W error check_equality.py data/ERDOS23_K5_CERT.json
 python3 -I -B -W error check_structure.py
+python3 -I -B -W error check_cycle.py
 lean Bipartization.lean
 lean Profile.lean
 lean UniformCore.lean
 lean Ladder.lean
+lean Circular.lean
+lean CycleWindow.lean
 ```
 
 Expect 127 and 777 orbits with degree constants 650 and 2942, followed
 by 1,359 labelled-cut orbits, 190 tight, and ten degree estimates. The
 structure check also exercises the circular cut construction on 272 weighted
-templates and the numerical inequalities on 995 layer profiles. The
+templates and the numerical inequalities on 995 layer profiles.
+The cycle check tests seam and flip charges on the full allowed cell
+pairs at selected orders, then computes odd girth and possible endpoint
+assignments for both tetrahedron examples. The
 bundled certificates are from #310 and #311, with provenance and hashes
 in the corresponding notes and scripts. No checkout of those branches
 is necessary.
+
+For an optional clean kernel replay, repeat with each Lean module name.
+
+```sh
+out=$(mktemp -d)
+name=Circular
+lean -DwarningAsError=true -o "$out/$name.olean" "$name.lean"
+(cd "$out" && LEAN_PATH=. leanchecker --fresh -v "$name")
+```
 
 OpenAI Codex developed these extensions and the independent checking code.
 The author sessions replayed the source verifiers and checked the new
