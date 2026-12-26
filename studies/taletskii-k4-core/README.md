@@ -1,0 +1,33 @@
+# The connected four-domination problem
+
+This study addresses the potential in [math0 PR 354, pinned at 9f578e68](https://github.com/Foundation-0/math0/tree/9f578e68c4e0a492eeeb9e21f6b722c867882bd0/studies/taletskii-general-k-fugacity/connected_k4_lean).
+It leaves the full connected problem open.
+
+For a finite simple graph with $n$ vertices and $m$ edges, let $i$ count independent sets,
+including the empty set. Let $D_4$ count vertex sets whose complement $X$ satisfies
+$d_X(v)\le d(v)-4$ at each $v\in X$. Put $t=2^{1/4}$ and
+
+$$\Phi=2^{2n-m}(D_4/i)^2.$$
+
+Thus $\Phi\le1$ means $D_4\le t^{2m-4n}i$. At $m\le 2n$ this would imply
+$D_4\le i$, strictly if $m<2n$. The original equality question at $m=2n$
+needs a strict bound on irregular graphs. All 4-regular graphs have equality
+by complementation.
+
+**[The 5-regular case](FIVE_REGULAR.md).** Every nonempty connected 5-regular
+graph other than $K_6$ satisfies $\Phi<1$, even with bridges. The proof
+integrates a local bound on the number of selected edges. Antisymmetric
+corrections cancel on every edge. The exact certificate checks 16,656
+boundary cases and works for every order. This addresses a surplus core
+in the potential method. The original average-degree condition excludes
+5-regular graphs themselves.
+
+Run from this directory with Python 3.10 or later and the standard library.
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -I -B -W error verify_five_regular.py
+```
+
+The argument and computations are supplied for review. There is no Lean
+formalization or claim of independent acceptance.
