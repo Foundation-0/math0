@@ -10,14 +10,14 @@ This page is for the people who edit the blog. It isn't published. `scripts/buil
 | 2 | `02-sharp-extremal-bounds-union-closed-and-square-energy.md` | `solve` | 12 min | 5 | Two sharp bounds for union-closed families with a pair of 3-sets, $27/55$ and $23/47$, and $s^- \ge n$ for joins with no dominating vertex. |
 | 3 | `03-stripping-aco-and-bees-for-exact-proof-search.md` | `systems-and-methodology` | 12 min | 5 | Which parts of Ant Colony Optimisation and the Bees Algorithm still help a search whose results are checked exactly. |
 | 4 | `04-multi-family-math-routing-and-blinded-verification.md` | `methodology` | 9 min | 4 | How maths work is split across model families, and how each proof is checked by someone who can't see who wrote it. |
-| 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 108 min | 35 | What the clock, the Braille picture, the fable, the vow and the other pieces of the EIM-1 archive compute, which of them are the same mathematics, and which likenesses are chance. The later sections give the fable's copies a length in time and read the rest of the archive. |
+| 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 113 min | 38 | What the clock, the Braille picture, the fable, the vow and the other pieces of the EIM-1 archive compute, which of them are the same mathematics, and which likenesses are chance. The later sections give the fable's copies a length in time, read the rest of the archive, and add the pipeline spectrogram, golden wheel and copy-circuit horizon. |
 | 6 | `06-tusi-couple-incentre-cones-clebsch-cut-schur-quotients.md` | `exposition` | 19 min | 6 | One idea in six places: replace a large object by a smaller one that still answers some question exactly. It runs from al-Ṭūsī's rolling circles through a square of incentres, weighted graphs, the Clebsch graph and Schur complements to shortest routes. |
 
 All six have `status: draft`, so their pages carry a draft label.
 
 ## Figures
 
-There are 59 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
+There are 62 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
 
 | Post | Figures, in order |
 |---|---|
@@ -25,7 +25,7 @@ There are 59 figures. Each one stands in the section that explains it, and the t
 | 2 | `fibre-weigh`, `tesseract`, `witness-limit`, `join-energy`, `deletion-cost` |
 | 3 | `port-weights`, `orbit-sweep`, `trap-block`, `traps`, `restart-cost` |
 | 4 | `sessions`, `silent-fallback`, `audit`, `wrong-weights` |
-| 5 | `golden-clock`, `letter-lens`, `return-grid`, `late-return`, `name-arcs`, `cost-tree`, `braille-raster`, `block-cost`, `batch-waves`, `gini-curve`, `waiting-carry`, `relay-map`, `queue-price`, `queue-fiber`, `glass-stage`, `who-waited`, `modular-doors`, `dial-states`, `vow-decoder`, `lear-cube`, `darwin-grid`, `lag-map`, `theme-flow`, `context-phase`, `null-sieve`, `dial-linearizer`, `buffer-knee`, `half-duplex`, `carry-avalanche`, `twin-summaries`, `bank-trap`, `draw-order`, `text-dial`, `halo-squares`, `seed-gap` |
+| 5 | `golden-clock`, `letter-lens`, `return-grid`, `late-return`, `name-arcs`, `cost-tree`, `braille-raster`, `block-cost`, `batch-waves`, `gini-curve`, `waiting-carry`, `relay-map`, `queue-price`, `queue-fiber`, `glass-stage`, `who-waited`, `modular-doors`, `dial-states`, `vow-decoder`, `lear-cube`, `darwin-grid`, `lag-map`, `theme-flow`, `context-phase`, `null-sieve`, `dial-linearizer`, `buffer-knee`, `half-duplex`, `carry-avalanche`, `twin-summaries`, `bank-trap`, `draw-order`, `text-dial`, `halo-squares`, `seed-gap`, `pipeline-spectrogram`, `golden-wheel`, `induction-horizon` |
 | 6 | `tusi-coupler`, `incentre-cone-defect`, `heptagon-join`, `clebsch-cut`, `woodbury-schur`, `quotient-lp-bridge` |
 
 A figure is a `:::figure` block with a number, a name, any starting values, a text description and a caption. The [site notes](../../site/README.md) show the format. The build stops if a number is out of order, a name is unknown or the text never links the figure.
@@ -44,9 +44,9 @@ The checks on posts 1 to 4 were run when those posts were written, and the count
 
 **Post 4.** The 98 logged runs split into 76 clean passes, 18 fallbacks and 4 hard stops. These were counted again from the logs, as were the session counts.
 
-**Post 5.** Both Lean files in the [study](../../studies/eim1-pisano-clocks-and-waiting-duality/README.md) compile with no `sorry` and no added axiom. The two Python programs pass 37 and 81 checks, in normal, optimised and strict-warning mode. Twelve damaged copies of the programs and their data were all rejected. The post now goes further than the study. `scripts/test_heroes.js` recomputes what its 20 newer figures claim. The measurements on the small language model were made twice, by two separate programs that are not in this repository.
+**Post 5.** All three Lean files in the [study](../../studies/eim1-pisano-clocks-and-waiting-duality/README.md) compile with no `sorry` and no added axiom. The two Python programs pass 37 and 81 checks, in normal, optimised and strict-warning mode. Twelve damaged copies of the programs and their data were all rejected. The post now goes further than the study. `scripts/test_heroes.js` recomputes what its 23 newer figures claim. The measurements on the small language model were made twice, by two separate programs that are not in this repository.
 
-Figures 26 to 35 of post 5 were added on 26 December, and the same script recomputes what they claim. No speed in those sections was measured on hardware.
+Figures 26 to 38 of post 5 were added on 26 December, and the same script recomputes what they claim (with `Eim1BlitzTheorems.lean` verifying the 34 algebraic theorems behind Figures 36 to 38 in Lean 4.37.1). No speed in those sections was measured on hardware.
 
 **Post 6.** The Python checkers of the studies it links passed again, with 1,315 checks for the incentre square, 5,933 and 295 for the lifted cones, 90,378 for the Schur determinants, 52 for the envelope and 30 for the measurements. Eight Lean files or projects compiled with no `sorry`. The conductances of the incentre square are derived in the post, and `scripts/test_heroes.js` rebuilds the first six networks exactly.
 

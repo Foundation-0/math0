@@ -353,7 +353,8 @@ class Posts(Case):
                "queue-price", "queue-fiber", "glass-stage", "who-waited", "modular-doors", "dial-states",
                "vow-decoder", "lear-cube", "darwin-grid", "lag-map", "theme-flow", "context-phase", "null-sieve",
                "dial-linearizer", "buffer-knee", "half-duplex", "carry-avalanche", "twin-summaries", "bank-trap",
-               "draw-order", "text-dial", "halo-squares", "seed-gap"],
+               "draw-order", "text-dial", "halo-squares", "seed-gap",
+               "pipeline-spectrogram", "golden-wheel", "induction-horizon"],
     }
 
     def test_every_post_builds_with_its_figures_in_the_text(self):
@@ -398,12 +399,14 @@ class Posts(Case):
             {"how": "retimed", "wait": "each", "B": "4", "a": "4"}, {"N": "16", "B": "4", "P": "1", "a": "4", "b": "1"},
             {"a": "8", "b": "1", "P": "1"}, {"stream": "burst", "B": "4", "P": "1", "L": "1", "lead": "0"},
             {"view": "box", "k": "2"}, {"map": "xor", "s": "33"},
-            {"n": "8", "mark": "true"}, {"rhythm": "1133", "order": "last", "out": "100"}, {"n": "20", "how": "over"}, {"W": "256", "gap": "7576300"}])
+            {"n": "8", "mark": "true"}, {"rhythm": "1133", "order": "last", "out": "100"}, {"n": "20", "how": "over"}, {"W": "256", "gap": "7576300"},
+            {"beat": "1", "show": "all", "stiff": "false"}, {"N": "16", "cut": "sturm"}, {"delta": "21", "gamma": "4", "slope": "1/5"}])
         headings = (["the-golden-clock"] * 6 + ["a-thousand-letters"] * 4 + ["a-wait-and-a-backlog-are-the-same-number"] * 6
                     + ["how-long-may-a-silence-last"] * 2 + ["the-vow-that-spends-its-error-correction"] * 3
                     + ["the-daughter-adds-up"] * 3 + ["which-links-are-real"]
                     + ["the-dial-as-a-machine"] * 2 + ["one-door-for-both-ways"] * 2 + ["what-short-summaries-forget"] * 2
-                    + ["the-rest-of-the-archive"] * 4)
+                    + ["the-rest-of-the-archive"] * 4
+                    + ["three-further-structures-in-the-remaining-files"] * 3)
         for n, heading in enumerate(headings, 1):   # each stands in the section that needs it, after the text that sends the reader there
             section = body.split(f'<h2 id="{heading}">')[1].split("<h2 ")[0]
             self.assertIn(f'id="figure-{n}"', section)

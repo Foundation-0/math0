@@ -1139,4 +1139,102 @@ const least = (n, B, a, b, P) => { const r = Array(n).fill(0), w = Array(n).fill
   const z = require("zlib").deflateRawSync(Buffer.from(cells.flat()), { level: 9 }).length; ok(z > 850 && z < 990, `a general compressor gets ${z}`);
 }
 
+// pipeline-spectrogram: 32 rational partials, 1,2,2,2,1 load, zero collisions, 935/906 minimum separation, stiff-string lower bound
+{
+  const x = one("pipeline-spectrogram"), { H, STAGES, beatPartials5, minGap, beatRatio, STIFF_P2 } = x.data;
+  same(H.join(), "11,9,12,8", "tile harmonics");
+  same(STAGES.map((s) => s.length).join(), "1,2,2,2,1", "five-beat double-buffered load");
+  const allCounts = range(0, 5).map((b) => beatPartials5(b).length);
+  same(total(allCounts), 32, "32 vertical spectral lines across five beats");
+  same([1, 2, 3].map((b) => beatRatio(b).join("/")).join(), "18/11,8/3,4/3", "concurrent just intervals on overlapping beats");
+  // independent check of all concurrent pairs across all five beats in BigInt
+  const raw = (b) => {
+    const out = [];
+    for (const { tile, stage } of STAGES[b]) {
+      const h = BigInt(H[tile]), k = stage === "fetch" ? 2n : 1n;
+      for (const m of [100n, 200n, 302n, 510n]) out.push(k * m * h);
+    }
+    return out.sort((a, c) => (a < c ? -1 : a > c ? 1 : 0));
+  };
+  let tight = null;
+  for (const b of range(0, 5)) {
+    const xs = raw(b), got = beatPartials5(b).map((v) => BigInt(v.f5));
+    same(got.join(), xs.join(), `beat ${b} sorted 1/5 Hz partials`);
+    for (let i = 0; i + 1 < xs.length; i++) {
+      assert.ok(xs[i] < xs[i + 1], `beat ${b} zero collisions`);
+      assert.ok(906n * xs[i + 1] >= 935n * xs[i], `beat ${b} ratio >= 935/906`);
+      if (!tight || xs[i + 1] * tight[0] < tight[1] * xs[i]) tight = [xs[i], xs[i + 1], b];
+    }
+    checks++;
+  }
+  same(tight.join(), "5436,5610,1", "tightest pair occurs on beat 1 at 1087.2 Hz and 1122.0 Hz");
+  const g1 = minGap(1);
+  same(`${g1.num}/${g1.den}`, "935/906", "reduced minimum separation 935/906");
+  same(g1.cents.toFixed(2), "54.55", "54.55 cents");
+  // stiff-string dispersion lower bound: p2^2 = 814816 / 202500 > (20059 / 10000)^2
+  ok(814816n * 10000n ** 2n > 20059n ** 2n * 202500n && STIFF_P2 > 2.0059 && STIFF_P2 < 2.006, "stiff-string predicts p2 > 2.0059");
+  ok(/ratio 18\/11.*935\/906 \(54\.55 cents\), zero collisions/.test(x.read()), "what it says at first");
+  x.f.change("stiff", true);
+  ok(/Stiff-string n = 2 predicts 2\.0059/.test(x.read()), "stiff-string overlay readout");
+}
+
+// golden-wheel: exact Z[phi] three-distance recurrence and empirical circle gaps for every N = 3..60
+{
+  const x = one("golden-wheel"), { PHI, STEP, FIB, phiNeg, decompose, orbit } = x.data;
+  const mul = ([a, b], [c, d]) => [a * c + b * d, a * d + b * c + b * d];
+  const neg = (k) => { let v = [1n, 0n]; for (let i = 0; i < k; i++) v = mul(v, [-1n, 1n]); return v; };
+  for (const k of range(0, 20)) {
+    const p0 = neg(k), p1 = neg(k + 1), p2 = neg(k + 2);
+    assert.ok(p1[0] + p2[0] === p0[0] && p1[1] + p2[1] === p0[1], `phi^-${k} split`);
+    same(phiNeg(k).join(), `${p0[0]},${p0[1]}`, `phiNeg(${k})`);
+  }
+  const fibSet = new Set(FIB.slice(4));
+  for (const N of range(3, 61)) {
+    const d = decompose(N), { arcs } = orbit(N);
+    const totalSum = d.counts.reduce(([a, b], c, i) => {
+      const p = neg(d.powers[i]); return [a + BigInt(c) * p[0], b + BigInt(c) * p[1]];
+    }, [0n, 0n]);
+    assert.ok(totalSum[0] === 1n && totalSum[1] === 0n && d.sum[0] === 1 && d.sum[1] === 0, `N=${N} exact sum 1 in Z[phi]`);
+    assert.strictEqual(total(d.counts), N, `N=${N} total arc count`);
+    const emp = [0, 0, 0];
+    for (const a of arcs) { emp[a.kind]++; assert.ok(Math.abs(a.gap - PHI ** (-d.powers[a.kind])) < 1e-11, `N=${N} arc match`); }
+    assert.strictEqual(emp.join(), d.counts.join(), `N=${N} empirical orbit matches recurrence`);
+    assert.strictEqual(d.r === 0, fibSet.has(N), `N=${N} two-distance iff Fibonacci`);
+  }
+  checks += 58;
+  const d16 = decompose(16);
+  same(`${d16.counts.join(",")}|${d16.powers.join(",")}`, "5,8,3|5,6,7", "N = 16 gives 5 phi^-5 + 8 phi^-6 + 3 phi^-7 = 1");
+  same((360 * STEP).toFixed(4), "137.5078", "golden angle in degrees");
+  ok(/^16 points: three arc lengths, 5 of φ⁻⁵, 8 of φ⁻⁶ and 3 of φ⁻⁷/.test(x.read()), "what it says at first");
+  x.f.change("N", 13);
+  ok(/^13 points \(a Fibonacci count\): two arc lengths, 8 of φ⁻⁵ and 5 of φ⁻⁶/.test(x.read()), "Fibonacci count collapses to two lengths");
+}
+
+// induction-horizon: 16-symbol Walsh-Hadamard orthogonality, exact linear cliff, and unbounded zero-slope horizon
+{
+  const x = one("induction-horizon"), { SLOPES, critLag, advantage, walsh16, dot16, walshPass } = x.data;
+  for (const a of range(0, 16)) for (const b of range(0, 16)) {
+    let s = 0; for (let j = 0; j < 16; j++) s += walsh16(a, j) * walsh16(b, j);
+    assert.strictEqual(s, a === b ? 16 : 0);
+    assert.strictEqual(dot16(a, b), s);
+  }
+  checks += 256;
+  for (const gamma of range(2, 9)) for (const [k, [num, den]] of Object.entries(SLOPES)) {
+    const c = critLag(gamma, k);
+    assert.strictEqual(c, 1 + Math.floor((gamma * den + num - 1) / num));
+    for (const d of range(2, 41)) {
+      const a = advantage(d, gamma, k), expected = num * (d - 1) < gamma * den;
+      assert.strictEqual(a.pass, expected);
+      assert.strictEqual(d < c, expected);
+    }
+  }
+  checks += 28;
+  same(critLag(4, "1/5"), 21, "gamma = 4, slope = 1/5 has cliff at lag 21");
+  ok(range(2, 21).every((d) => walshPass(d, "1/5")) && range(21, 41).every((d) => !walshPass(d, "1/5")), "Walsh-Hadamard passes lags 2..20 and fails from 21 onward");
+  same(critLag(4, "log"), 7251, "logarithmic cap exp(4 / 0.45) = 7,251");
+  ok(/^Lag 21 with margin 4 and linear slope 1\/5: advantage drops to 0\.00 and copying fails \(cliff at lag 21\)/.test(x.read()), "what it says at first");
+  x.f.change("delta", 20);
+  ok(/^Lag 20 with margin 4 and linear slope 1\/5: advantage is \+0\.20 and copying succeeds/.test(x.read()), "one lag earlier succeeds");
+}
+
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);

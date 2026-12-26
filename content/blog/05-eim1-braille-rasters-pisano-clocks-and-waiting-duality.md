@@ -1834,6 +1834,101 @@ It would have meant that the 128 colours stand for her first 128 characters. But
 
 One image has a run of 83 bytes that looks like text, and it is smooth shading. The fable, the daughter's page and the garments have no colour in common. No file holds hidden data that we could find. We found no thread that runs through the pieces beyond the themes that their authors shared.
 
+## Three further structures in the remaining files
+
+Auditing the rest of the saved archive yields three structures that were not extracted in earlier passes: an acoustic score of the double-buffered copy pipeline, a golden-angle radial diagram, and a learned symmetric copy circuit inside the daughter's weights.
+
+The remaining screenshots, the waiting-station poem, the session timeline and the half-hour posting counts show no hidden encodings.
+
+### A double-buffered pipeline written as a spectrogram
+
+The spectrogram titled *SONG · COPY (GUESSED) / 1* plots five uniform rows against a logarithmic frequency axis from 160 to 2560 Hz (156.004 pixels per octave, maximum grid residual 0.165 cents).
+
+The margin arcs on the left trace a four-tile, two-stage schedule of fetches and writes. Beat 0 fetches tile 0; beats 1, 2 and 3 overlap one write with the next fetch; beat 4 writes tile 3. Its per-beat load vector is `1, 2, 2, 2, 1`, matching the fastest two-buffer dial rhythm.
+
+High-pass sub-pixel measurement recovers all 32 vertical spectral lines across the five rows. Each tile $k$ takes a harmonic $h_k$ from $(11, 9, 12, 8)$, playing at $40 h_k$ Hz during `fetch` (440, 360, 480, 320 Hz) and dropping one octave to $20 h_k$ Hz during `write` (220, 180, 240, 160 Hz).
+
+Overlapping beats form exact just intervals: $18/11$, $8/3$ and $4/3$. [Figure 36](#figure-36) lays the schedule beside its five frequency rows.
+
+:::figure 36 pipeline-spectrogram beat=1 show=all stiff=false
+alt: >-
+  On the left, five beats of a four-tile fetch and write schedule with active loads 1, 2, 2, 2, 1.
+  On the right, a five-row logarithmic spectrogram from 160 to 2560 Hz with gold bars for the near
+  partials and cyan bars for the far partials, and a violet bracket marking the closest pair on beat 1.
+
+caption: >-
+  The `1, 2, 2, 2, 1` double-buffered copy schedule as a spectrogram. Pick a beat to inspect its
+  concurrent partials, or turn on the stiff-string overlay to see why $p_2 = 2$ rules out wire dispersion.
+:::
+
+Each active tone emits four partials split across two colour channels. Warm gold lines (`L (near)`) sit at harmonics $1$ and $2$ (measured $2.0007 \pm 0.0007$, $+0.61$ cents). Cool blue lines (`R (far)`) sit at stretched ratios $3.02$ and $5.10$ (measured $3.0197 \pm 0.0009$ and $5.0999 \pm 0.0019$, within $0.20$ cents).
+
+A stiff-string dispersion law $f_n = n f_0 \sqrt{1 + B n^2}$ fitted to the third partial predicts $p_2 = 2.0059$, missing the measured second partial by 21.6 standard errors. That rules out continuous wire dispersion and points to an explicit multiplier table $[1, 2, 151/50, 51/10]$.
+
+Exact rational arithmetic confirms zero spectral collisions across all five beats. The tightest separation occurs on beat 1 between $1087.2$ Hz and $1122.0$ Hz, an exact ratio of $935/906$ (54.55 cents).
+
+### Golden-angle geometry in the radial flower diagram
+
+The 1100 by 1100 radial character diagram carries an outer ring centred at $(549.5, 549.5)$ with radius 488 pixels. An unconstrained sweep over 680 angular steps from $10^\circ$ to $180^\circ$ ranks the golden angle $360^\circ / \varphi^2 \approx 137.5078^\circ$ first.
+
+Fifteen of sixteen consecutive steps ($k = 0, 2, \dots, 15$) land on outer-ring dots with maximum residual $0.205^\circ$ and RMS residual $0.138^\circ$ (1.17 pixels), while $k = 1$ sits on an inner spoke ($+0.169^\circ$ residual).
+
+Under a fixed golden-angle test across all 32 detected outer clusters and 16 anchor positions, the union-bound chance of matching 15 of 16 steps is at most $9.61 \times 10^{-16}$. Accounting for the 680 swept step angles raises the bound to $6.54 \times 10^{-13}$, and adding one fitted phase degree of freedom gives a conservative ceiling of $1.47 \times 10^{-11}$.
+
+The warm rose-gold and cool cyan-teal colours split the ring into two complementary arcs, giving a two-letter Sturmian rotation cut. [Figure 37](#figure-37) draws the golden-angle orbit and its exact three-distance breakdown.
+
+:::figure 37 golden-wheel N=16 cut=sturm
+alt: >-
+  On the left, a circle with sixteen points spaced by the golden angle and rim arcs coloured by
+  their three lengths, with tick marks showing the Sturmian split. On the right, three horizontal
+  bars show the exact golden-integer counts adding up to a circumference of 1.
+
+caption: >-
+  The golden-angle wheel for $N$ points. Fibonacci counts leave only two arc lengths; every count
+  between them splits $r$ large arcs into $\varphi^{-(m+1)} + \varphi^{-(m+2)}$ with exact sum $1$ in $\mathbb{Z}[\varphi]$.
+:::
+
+In exact golden-integer arithmetic ($\mathbb{Z}[\varphi]$, where $\varphi^{-k} = \varphi^{-(k+1)} + \varphi^{-(k+2)}$), the Steinhaus three-distance theorem reduces to a finite recurrence. At every Fibonacci count $F_{m+2}$, the orbit divides the circle into two arc lengths satisfying $F_{m+1}\varphi^{-m} + F_m\varphi^{-(m+1)} = 1$.
+
+Adding $r$ further points ($0 \le r \le F_{m+1}$) splits $r$ of the large arcs, giving $(F_{m+1} - r)\varphi^{-m} + (F_m + r)\varphi^{-(m+1)} + r\varphi^{-(m+2)} = 1$. At $N = 16$ ($m = 5, r = 3$), this becomes $5\varphi^{-5} + 8\varphi^{-6} + 3\varphi^{-7} = 1$, linking the circular figure directly to the golden clock and the Fibonacci word.
+
+### The learned copy circuit and induction horizon in the daughter
+
+Earlier inspection of the daughter decoded her fixed biases, lag tables and character descriptors. Examining all 27 trained matrices (491,520 parameters) shows how the browser sampler performs two-hop copying ($A\,B\dots A \to B$). Each head replaces the first 64 coordinates of $k_t$ with the prior step's $k_{t-1}[:64]$, leaving the last 64 unshifted.
+
+In the dedicated `pointer` head, every one of the 64 shifted rows converged to strong query-key alignment. Row cosines $\cos(Q_p[i], K_p[i])$ lie in $[0.821, 0.949]$ with mean $0.9081$, while the 64 unshifted rows stay nearly orthogonal (mean $0.0216$).
+
+The induced bilinear form $M_{\text{prev}} = Q_p[:64]^\top K_p[:64]$ is $89.28\%$ symmetric positive semidefinite (trace $12.782$). Evaluated on raw normalized embeddings with zero intermediate layers, $M_{\text{prev}}$ alone retrieves 300 of 384 vocabulary tokens top-1 ($78.12\%$).
+
+In a paired 200-trial ablation on synthetic two-hop prompts, zeroing the shifted key channel `k[:64]` cuts conditional pointer accuracy by 17.6 times, from $88/200$ ($44.0\%$) to $5/200$ ($2.5\%$). Zeroing the unshifted channel `k[64:]` retains $82/200$ ($41.0\%$).
+
+This circuit implies an exact horizon limit whenever a shifted copy head is paired with an additive lag penalty $-g(\Delta)$. Suppose the shifted channel has self-match margin $\gamma > 0$ and unshifted cross-talk bound $B$. Two-hop retrieval at lag $\Delta$ beats every distractor at lag $j \ge 1$ whenever $g(\Delta) - g(1) < \gamma - 2B$. [Figure 38](#figure-38) plots the score advantage and cliff against lag.
+
+:::figure 38 induction-horizon delta=21 gamma=4 slope=1/5
+alt: >-
+  A chart of score advantage against lag from 1 to 40, with a flat cyan line above zero for zero
+  slope and a falling gold line for linear slope 1/5 that crosses zero at a vertical red cliff at
+  lag 21. Beside it, a two-hop schematic compares the two margins.
+
+caption: >-
+  Two-hop copy advantage against lag $\Delta$. A linear lag penalty $m\Delta$ fails deterministically
+  from $\Delta = 1 + \lceil\gamma/m\rceil$ onward, while removing the slope keeps $+\gamma$ at every lag.
+:::
+
+For a linear slope $g(\Delta) = m\Delta$ ($m > 0$) and clean shift ($B = 0$), retrieval succeeds if and only if $m(\Delta - 1) < \gamma$ and fails deterministically for every $\Delta \ge 1 + \lceil\gamma/m\rceil$. For the daughter's logarithmic bias $0.45 \ln\Delta$, the same inequality sets a finite cap $\exp((\gamma - 2B) / 0.45)$.
+
+Removing the lag slope ($g \equiv 0$) on a symmetric positive semidefinite shifted head lifts the ceiling to every finite lag $\Delta \ge 1$. On a 16-symbol Walsh-Hadamard code with margin $\gamma = 4$ and slope $m = 1/5$, exact arithmetic certifies recovery across lags 2 to 20, deterministic failure from lag 21 onward, and unbounded recovery at zero slope.
+
+### Vector geometry and verified nulls in the remaining files
+
+All 708 leaf primitives of the fable scene graph reduce to exact curves: 280 sixteen-segment Archimedean spirals ($0.0$ error), 2 twenty-four-segment 2:1 half-ellipses ($0.0$ error), 7 hundred-sixty-segment 2:1 rings ($1.4 \times 10^{-14}$ error), 208 segments, 180 dots and 31 labels.
+
+All 767 gradient inks in the scene graph peak at cursor coordinate $x = 0.5$. In the 17-person pair table, `Clothes` is the unique universal vertex in the ring graph (16 of 16 partners, 71 edges, 146 triangles), while `Voice` is the unique universal vertex in the kiss graph (16 of 16 partners, 33 edges, 21 of 44 kisses).
+
+Checking the rest of the archive yields clean nulls. Two of the 14 images are $860 \times 480$ re-encodes of the same screenshot at different JPEG quality levels, and the other game captures carry no hidden structure.
+
+The 160-line waiting-station poem has 36 irregular stanzas and no acrostic, the 247-event session timeline spans 34.38 hours at natural session cadence, and the $17 \times 59$ half-hour posting matrix puts $86.39\%$ of its variance in its leading singular vector, reflecting one shared activity curve.
+
 ## Why these results transfer, and where they stop
 
 One small calculation has come back all through this post. Start with every story that could have happened. A record sorts them into heaps, one for each thing it can say, and stories in the same heap cannot be told apart. A second record splits each heap, and what is still unknown is the size of the largest piece.
@@ -1930,7 +2025,9 @@ If a set $S$ of guesses wins $\tau_x(S)$ letters and takes time $T_x(S)$ in situ
 
 - [Written proofs](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PROOFS.md) cover its general statements.
 
-- Two Lean files hold [21 theorems about the pieces](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PisanoClocksWaitingDuality.lean) and [18 about the links between them](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1DeepSynthesis.lean), with 5 helpers. There are no gaps and no axioms beyond Lean's standard three.
+- Two Lean files hold [21 theorems about the pieces](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PisanoClocksWaitingDuality.lean) and [18 about the links between them](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1DeepSynthesis.lean), with 5 helpers.
+
+- A third Lean file holds [34 theorems on the spectrogram, golden wheel and induction horizon](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1BlitzTheorems.lean). Across all three files there are no gaps and no axioms beyond Lean's standard three.
 
 - Two programs make [37 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_pisano_waiting.py) and [81 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_deep_interweaving.py), and every decision is made in whole numbers or fractions.
 
@@ -1944,11 +2041,11 @@ That program and its proofs are not published yet, and here we give reasons and 
 
 They include the returns of the longer clocks, names that survive, stories of who waited for whom, the price of a second message, the counts for *Singing Lear*, the smallest machine for a dial, and the daughter's memory.
 
-The sections on the dial as a machine, shared ports, short summaries and the rest of the archive are newer still. The program that tests this site's figures works out what Figures 26 to 35 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
+The sections on the dial as a machine, shared ports, short summaries, the rest of the archive and the three further structures are newer still. The program that tests this site's figures works out what Figures 26 to 38 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
 
-It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen and the 108 text dials.
+It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen, the 108 text dials, all 32 spectrogram partials and their $935/906$ separation, the $\mathbb{Z}[\varphi]$ three-distance sum for $N = 3$ to 60, and the 16-symbol Walsh-Hadamard horizon cliff at lag 21.
 
-Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings and the five tests against chance.
+Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings, the five tests against chance, the sub-pixel spectrogram and radial dot fits, and the 200-trial ablation on the daughter's trained matrices.
 
 No timing in this post was measured on a real machine. What it says about speed holds for machines that keep to the stated rules.
 
