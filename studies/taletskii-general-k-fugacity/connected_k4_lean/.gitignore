@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+__pycache__/
+*.pyc
+!connected_k4_axioms.out

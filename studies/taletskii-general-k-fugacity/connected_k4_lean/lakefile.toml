@@ -1,0 +1,12 @@
+name = "connected_k4_lean"
+version = "0.1.0"
+defaultTargets = ["ConnectedK4Obstructions"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "ConnectedK4Obstructions"
+moreLeanArgs = ["-DwarningAsError=true"]
