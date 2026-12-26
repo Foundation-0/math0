@@ -27,19 +27,21 @@ $$
 | 4 | 4/15 | 16/5 | 4 |
 | 6 | 6/35 | 36/7 | 9 |
 
-Dividing the complete graph bound by the wire maximum gives
+Dividing the unit-radius squared-chord bound $\mathrm{GW}(K_k)=k^2/4$ (at unit budget $D=1$) by the wire maximum gives
 
 $$
 \frac{\mathrm{GW}(K_k)}{W_k^*} = \frac{k+1}{4},
 $$
 
-so the two formulas agree only when $k+1=4$. Even then the geometries differ. For sides of length $3/4$, the squared distance from one tip to the opposite midpoint is $9/64$ through the hub and $27/64$ in the plane by Apollonius' identity. The difference is $-9/32$. Dividing the perimeter by the flat denominator $9/8$ gives $2<9/4$.
+so those two scalings agree only when $k+1=4$. Under the half-chord Max-Cut scaling $k^2/8$, the ratio is $(k+1)/8$ and equals $1$ at $k=7$.
+
+Even at $k=3$, the geometries differ. For sides of length $3/4$, the squared distance from one tip to the opposite midpoint is $9/64$ through the hub and $27/64$ in the plane by Apollonius' identity. The difference is $-9/32$, and dividing the perimeter by the flat denominator $9/8$ gives $2<9/4$.
 
 ## What a reflection preserves
 
 A reflection can leave every vector whose entries sum to zero unchanged. It reverses the all-ones direction. With $J$ the matrix of ones, the integer matrix $5H=5I-2J$ squares to $25I$, has determinant $-3125$ and commutes with every permutation matrix of size five.
 
-An odd permutation has determinant $-1$. Positive determinants cannot give this sign. The matrix can still encode parity. In five dimensions $P\mapsto\det(P)P$ preserves products, has determinant $+1$ and distinguishes all permutations. This is the Schoenberg matrix. Every row sums to the original sign.
+An odd permutation has determinant $-1$. Positive determinants cannot give this sign. The matrix can still encode parity. In five dimensions $P\mapsto\det(P)P$ preserves products, has determinant $+1$ and distinguishes all permutations. Every row sums to the original sign.
 
 For a unit vector $u$, $I-2uu^\top$ preserves lengths and has determinant $-1$. Replacing the coefficient by $1$ erases $u$. In particular, $(I-vv^\top)A(I-kk^\top)$ sends both $k$ and zero to zero for any unit $k$. Its determinant vanishes.
 
@@ -83,7 +85,7 @@ The ridge matrix $\operatorname{diag}(1/3,1/3,1)$ shrinks the first two coordina
 
 ### Why three arms stand out
 
-A star has $k$ lengths to choose and $k(k-1)/2$ distances between tips. For positive $k$ these counts agree only at three. From four arms on, the excess is $k(k-3)/2$. For example, four tips give six distances from four lengths. Each of the three ways to pair the tips gives the same sum of distances, so two equations must hold. This is the star case of Buneman’s four-point condition.
+A star has $k$ lengths to choose and $k(k-1)/2$ distances between tips. For positive $k$ these counts agree only at three. From four arms on, the excess is $k(k-3)/2$, the codimension of star metrics inside all metrics (general tree metrics have dimension $2k-3$ and Buneman codimension $(k-2)(k-3)/2$). For four tips, six distances come from four lengths, so all three opposite-pair sums must match.
 
 For equal arms of length $r$, put the origin at the hub. The matrix $B$ of inner products that a Euclidean embedding would require has $r^2$ on its diagonal and $-r^2$ elsewhere. This is the Schoenberg matrix. Every row sums to $(2-k)r^2$. This is the eigenvalue along the vector of ones. On vectors whose entries sum to zero the matrix of ones vanishes, giving the other eigenvalue.
 
@@ -135,4 +137,6 @@ The Riesz energy at $s=2$ adds $1/\|p-q\|^2$ once for every unordered pair. A di
 | $2T$ | 24 | 8, 6, 8, 1 | $167/12$ | $167$ |
 | $2I$ | 120 | 12, 20, 12, 30, 12, 20, 12, 1 | $1079/12$ | $5395$ |
 
-For $2I$ the squared distances are $1,2,3,4$ and $(3\pm\sqrt5)/2,(5\pm\sqrt5)/2$. Each conjugate pair has 12 neighbours at each distance. Their reciprocal sums are $3$ and $1$, so the coefficient of $\sqrt5$ vanishes in each row.
+For $2I$ the squared distances are $1,2,3,4$ and $(3\pm\sqrt5)/2,(5\pm\sqrt5)/2$. Each conjugate pair has 12 neighbours at each distance, paired by the Galois map $\varphi\mapsto -1/\varphi$. Their reciprocal sums are $3$ and $1$, so the coefficient of $\sqrt5$ vanishes in each row.
+
+Because $2I$ partitions into five disjoint cosets of $2T$, the total energy splits cleanly as $5395 = 5 \cdot 167 + 4560$ across intra-coset and cross-coset pairs.
