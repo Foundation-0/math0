@@ -1929,6 +1929,65 @@ Checking the rest of the archive yields clean nulls. Two of the 14 images are $8
 
 The 160-line waiting-station poem has 36 irregular stanzas and no acrostic, the 247-event session timeline spans 34.38 hours at natural session cadence, and the $17 \times 59$ half-hour posting matrix puts $86.39\%$ of its variance in its leading singular vector, reflecting one shared activity curve.
 
+### Algebraic independence, dual-cone topology and matched nulls
+
+A natural question is whether one hidden algebraic constant or continuum generator runs behind the separate parts of the archive. Exact number theory and a sixteen-test matched-null sieve both answer no.
+
+The six recurrence eigenvalues across the archive ($\varphi$, $\varphi^2$, $1+\sqrt{2}$, $3+2\sqrt{2}$, Tribonacci $\beta_3$ and Tetranacci $\beta_4$) are all Pisot units with zero Salem roots, reflecting local finite-memory shift rules.
+
+Yet their four minimal polynomials ($x^2 - x - 1$, $x^2 - 2x - 1$, $x^3 - x^2 - x - 1$ and $x^4 - x^3 - x^2 - x - 1$) have discriminants $5$, $8$, $-44$ and $-563$, generating Galois closures $C_2$, $C_2$, $S_3$ and $S_4$ with trivial pairwise intersections.
+
+The quadratic compositum $\mathbb{Q}(\sqrt{5}, \sqrt{2})$ is totally real, so it cannot contain $\mathbb{Q}(\sqrt{-11})$, the unique quadratic subfield of the $S_3$ closure. That resolves the 2-adic overlap cleanly.
+
+For the quartic, the Ferrari cubic resolvent $y^3 + y^2 + 5y + 4$ is irreducible and $\Delta = -563$ is a negative prime, forcing Galois group $S_4$. Since $563$ does not divide $5 \cdot 8 \cdot 44$, it is unramified in the first three closures.
+
+The full Galois group is therefore $C_2 \times C_2 \times S_3 \times S_4$ of order $576$, and the root stabilizer has order $12$, forcing compositum degree $[\mathbb{Q}(\varphi, \sqrt{2}, \beta_3, \beta_4) : \mathbb{Q}] = 48$. No single low-degree field can generate the archive.
+
+Within the quadratic families, Dirichlet's rank-1 unit theorem forces exact reciprocal squares. The burst-2 eigenvalue $\lambda_2 = 3 + 2\sqrt{2} = (1 + \sqrt{2})^2$ satisfies $\lambda_2(\sqrt{2} - 1)^2 = 1$ with the classical chord-halving fixed point $\sqrt{2} - 1$, mirroring $\varphi^2(\varphi - 1)^2 = 1$ in the carry queue.
+
+The same local-structure picture holds in exact topology. Computing integer Smith normal form across all seven clique complexes of the 17-person ring and kiss tables certifies zero $\mathbb{Z}$-torsion everywhere.
+
+Removing the universal hub `Clothes` leaves a 16-vertex, 55-edge ring link anchored by two 7-cliques sharing a 6-clique core (`Paper Moon`, `Pear`, `Pear Blossoms`, `Return`, `Sweet`, `Voice`). Elementary simplicial collapses peel it down to a single vertex, proving it is contractible, and the hub-free union collapses the same way.
+
+Removing `Voice` from the kiss graph leaves two components, two independent cycles and one triangle ($\beta = [2, 2, 0]$).
+
+Intersecting the full ring and kiss graphs deletes both sets of opposite apex chords on a five-person rim (`Clothes`, `Feather`, `White`, `Older Sister`, `Voice`), leaving an unfilled pentagon $C_5$ with exact torsion-free circle homology ($\beta = [1, 1, 0]$). [Figure 39](#figure-39) shows both the dual-cone excision and the Galois split.
+
+:::figure 39 dual-cone-galois view=cone graph=inter
+alt: >-
+  In dual-cone mode, a pentagon of five people on the left shows how the ring and kiss graphs
+  cone off the same cycle from opposite hubs while their intersection deletes all four apex
+  chords to leave a circle; a chord ledger stands on the right. In Galois mode, four cards display
+  the disjoint groups C2, C2, S3 and S4 multiplying to order 576 and compositum degree 48.
+
+caption: >-
+  Switch between the dual-cone $C_5$ excision in the 17-person pair graphs (toggle `Ring`,
+  `Kiss` and `Ring ∩ Kiss`) and the four disjoint Galois ramification blocks forcing compositum
+  degree $48$.
+:::
+
+Three further exact invariants tie down the local structures. First, the projective cross-ratio of the spectrogram partials $[1, 2; 151/50, 51/10] = 3131/2091$ shifts the pure harmonic value $[1, 2; 3, 5] = 3/2$ by exactly $-11/4182$, independent of base frequency.
+
+Second, a 9-bit Walsh-Hadamard transform computes the exact 65-term MacWilliams dual of *Singing Lear*'s $[64, 27, 8]$ cube code. Its dual $[64, 37, 4]$ has $A_4^\perp = 48$ (the 48 axis lines are the unique minimum-weight checks), $A_6^\perp = 192 = 64\binom{3}{2}$ (intersecting orthogonal line pairs), and $A_8 = 216 = 6^3$ subcubes.
+
+Third, the 108 rhythms of `ABCDABCD` ($T_8$) split under reversal into $14 = T_4 + T_3 + T_2$ palindromes (including `1, 2, 2, 2, 1`) and 47 pairs.
+
+The 3,158-node fable scene DAG separates into two disjoint components (2,517 linear-timeline nodes across 766 pages and 641 radial-dial nodes across 160 pages). The 20-disc halo's Porter-Duff opacity ($0.3543$) meets the Beer-Lambert limit ($0.3504$), with Taylor terms $-\frac{1}{2}\sum\alpha_j^2 - \frac{1}{3}\sum\alpha_j^3$ closing $99.95\%$ of the log-transmittance gap.
+
+To test cross-artifact coincidence without pareidolia, we ran 16 matched-null tests ($B = 5{,}000$ trials each, conservative $p_{\text{raw}} = (m+1)/(B+1)$ and global step-down Holm correction at $\alpha = 0.01$). Three local empirical structures pass ($p_{\text{holm}} = 0.0032$):
+
+- **Shared posting wave (`B10a`).** The $17 \times 59$ posting matrix's leading singular share ($86.39\%$) beats row-permuted asynchronous nulls ($48.04\%$, $m = 0/5{,}000$).
+
+- **Phase-separated agent bursts (`B10b`).** Against exact row-and-column marginal-preserving contingency shuffles ($96.08\%$), the observed $86.39\%$ sits sharply lower ($m = 0/5{,}000$), showing $3.47$ times more off-rank-1 energy from role-specific topic bursts.
+
+- **Non-hub ring-kiss alignment (`B13a`).** Excluding `Clothes` and `Voice`, 12 of 14 kiss edges sit inside the 45 of 105 ring edges ($m = 0/5{,}000$ under vertex permutations; exact Fisher $p = 0.000604$).
+
+Two stricter degree-preserving controls drop below the Holm gate to exploratory status: fixing every person's exact kiss degree on fixed ring vertices gives $m = 10/5{,}000$ ($p_{\text{raw}} = 0.0022$, $p_{\text{holm}} = 0.0286$), and well-mixed symmetric two-orientation rewiring of the 16-vertex ring link gives $m = 19/5{,}000$ for its 91 triangles ($p_{\text{raw}} = 0.0040$, $p_{\text{holm}} = 0.0480$).
+
+All eleven remaining tests are clean nulls ($p_{\text{holm}} \ge 0.585$). These include bit-length-matched Zeckendorf density across archive numbers ($p_{\text{raw}} = 0.807$, correcting a right-skew magnitude confounder), poem stanzas and posting bins; spectrogram permutation optimality (rank 13 of 24); and Stern-Brocot depths.
+
+Golden-angle spin suppression against badly approximable angles ($p = 0.67$), Braille byte-phase aliasing, timeline second clustering, daughter stamen angles, kiss link triangles and the cross-artifact continuum-constant ratio test ($p_{\text{raw}} = 0.520$, $p_{\text{holm}} = 1.0$) all remain null as well.
+
 ## Why these results transfer, and where they stop
 
 One small calculation has come back all through this post. Start with every story that could have happened. A record sorts them into heaps, one for each thing it can say, and stories in the same heap cannot be told apart. A second record splits each heap, and what is still unknown is the size of the largest piece.
@@ -2027,9 +2086,9 @@ If a set $S$ of guesses wins $\tau_x(S)$ letters and takes time $T_x(S)$ in situ
 
 - Two Lean files hold [21 theorems about the pieces](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PisanoClocksWaitingDuality.lean) and [18 about the links between them](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1DeepSynthesis.lean), with 5 helpers.
 
-- A third Lean file holds [34 theorems on the spectrogram, golden wheel and induction horizon](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1BlitzTheorems.lean). Across all three files there are no gaps and no axioms beyond Lean's standard three.
+- A third Lean file holds [44 theorems on the spectrogram, golden wheel, induction horizon, quadratic unit rigidity, Galois discriminants, dual-cone $C_5$ chords and cube counts](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1BlitzTheorems.lean). Across all three files there are no gaps and no axioms beyond Lean's standard three.
 
-- Two programs make [37 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_pisano_waiting.py) and [81 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_deep_interweaving.py), and every decision is made in whole numbers or fractions.
+- Three Python programs make [37 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_pisano_waiting.py), [81 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_deep_interweaving.py) and [9 exact algebraic, integral-homology, MacWilliams and 16-test matched-null checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_eim1_continuum.py) using only the Python standard library.
 
 We damaged the input of those two programs in twelve ways, one at a time, and all twelve were rejected.
 
@@ -2041,9 +2100,11 @@ That program and its proofs are not published yet, and here we give reasons and 
 
 They include the returns of the longer clocks, names that survive, stories of who waited for whom, the price of a second message, the counts for *Singing Lear*, the smallest machine for a dial, and the daughter's memory.
 
-The sections on the dial as a machine, shared ports, short summaries, the rest of the archive and the three further structures are newer still. The program that tests this site's figures works out what Figures 26 to 38 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
+The sections on the dial as a machine, shared ports, short summaries, the rest of the archive and the four further structures are newer still. The program that tests this site's figures works out what Figures 26 to 39 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
 
-It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen, the 108 text dials, all 32 spectrogram partials and their $935/906$ separation, the $\mathbb{Z}[\varphi]$ three-distance sum for $N = 3$ to 60, and the 16-symbol Walsh-Hadamard horizon cliff at lag 21.
+It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen, the 108 text dials, and all 32 spectrogram partials with their $935/906$ separation.
+
+It checks the $\mathbb{Z}[\varphi]$ three-distance sum for $N = 3$ to 60, the 16-symbol Walsh-Hadamard horizon cliff at lag 21, and the dual-cone $C_5$ chord partition with the degree-48 Galois split.
 
 Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings, the five tests against chance, the sub-pixel spectrogram and radial dot fits, and the 200-trial ablation on the daughter's trained matrices.
 

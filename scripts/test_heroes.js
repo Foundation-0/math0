@@ -1237,4 +1237,41 @@ const least = (n, B, a, b, P) => { const r = Array(n).fill(0), w = Array(n).fill
   ok(/^Lag 20 with margin 4 and linear slope 1\/5: advantage is \+0\.20 and copying succeeds/.test(x.read()), "one lag earlier succeeds");
 }
 
+// dual-cone-galois: C_5 dual-cone chord partition, Betti numbers, Z[sqrt(2)] unit rigidity and degree-48 Galois compositum
+{
+  const x = one("dual-cone-galois");
+  const { C5_VERTS, C5_EDGES, RING_CHORDS, KISS_CHORDS, ABSENT_CHORDS, GALOIS_BLOCKS, bettiOf, galoisOrder, stabilizerOrder, compositumDegree, zSqrt2Mul } = x.data;
+  same(C5_VERTS.join(","), "Clothes,Feather,White,Older Sister,Voice", "five-vertex C5 rim");
+  const normEdge = ([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const rimSet = new Set(C5_EDGES.map(normEdge));
+  const ringOnlySet = new Set(RING_CHORDS.map(normEdge));
+  const kissOnlySet = new Set(KISS_CHORDS.map(normEdge));
+  const absentSet = new Set(ABSENT_CHORDS.map(normEdge));
+  const allPairs = new Set([...rimSet, ...ringOnlySet, ...kissOnlySet, ...absentSet]);
+  same([rimSet.size, ringOnlySet.size, kissOnlySet.size, absentSet.size, allPairs.size].join(), "5,2,2,1,10", "5 + 2 + 2 + 1 = 10 pairs on C5");
+  // independent check that Ring ∩ Kiss on these 5 vertices equals exactly the 5 rim edges
+  const ringFull = new Set([...rimSet, ...ringOnlySet]), kissFull = new Set([...rimSet, ...kissOnlySet]);
+  const inter = [...ringFull].filter((e) => kissFull.has(e)).sort();
+  same(inter.join(","), [...rimSet].sort().join(","), "Ring ∩ Kiss deletes all 4 apex chords");
+  // check Betti and Euler invariants across all 3 graph modes
+  for (const [m, exp] of [["ring", "5,7,3,1,0,1"], ["kiss", "5,7,3,1,0,1"], ["inter", "5,5,0,1,1,0"]]) {
+    const b = bettiOf(m);
+    same([b.v, b.e, b.t, b.b0, b.b1, b.chi].join(), exp, `bettiOf(${m})`);
+    same(b.v - b.e + b.t, b.b0 - b.b1, `Euler characteristic for ${m}`);
+  }
+  // check Z[sqrt(2)] unit identities: (1+sqrt2)(sqrt2-1) = 1, (1+sqrt2)^2 = 3+2sqrt2, (3+2sqrt2)(sqrt2-1)^2 = 1
+  const deltaS = [1, 1], kashi = [-1, 1], lam2 = [3, 2];
+  same(zSqrt2Mul(deltaS, kashi).join(), "1,0", "(1+sqrt2)(sqrt2-1) = 1");
+  same(zSqrt2Mul(deltaS, deltaS).join(), "3,2", "(1+sqrt2)^2 = 3+2sqrt2");
+  same(zSqrt2Mul(lam2, zSqrt2Mul(kashi, kashi)).join(), "1,0", "lambda2 * H(1)^2 = 1");
+  // check Galois block orders, discriminants and compositum degree 48
+  same(GALOIS_BLOCKS.map((b) => b.disc).join(), "5,8,-44,-563", "four polynomial discriminants");
+  same([galoisOrder(), stabilizerOrder(), compositumDegree()].join(), "576,12,48", "order 576 / stabilizer 12 = degree 48");
+  ok(/Ring ∩ Kiss deletes all 4 apex chords.*beta = \[1, 1, 0\]/.test(x.read()), "default readout shows C5 excision");
+  x.f.change("graph", "ring");
+  ok(/Ring \(Clothes cone\) fills the 5-cycle with 2 apex chords/.test(x.read()), "Ring cone mode readout");
+  x.f.change("view", "galois");
+  ok(/order 576 and stabilizer 12, giving compositum degree 48/.test(x.read()), "Galois mode readout");
+}
+
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);

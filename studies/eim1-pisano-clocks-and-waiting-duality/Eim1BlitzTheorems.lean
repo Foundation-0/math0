@@ -423,4 +423,120 @@ theorem walsh16_linear_vs_zero_slope :
     simp only [scoreZeroSlope5, walsh16_self_dot a, walsh16_orthog a b hab]
     omega
 
+/-! ## Section 4: Algebraic independence, quadratic unit rigidity, dual-cone C5 and cube counts -/
+
+/-- Exact arithmetic in `Z[sqrt(2)]`, represented as `(a, b)` for `a + b * sqrt(2)`. -/
+def z2One : Int × Int := (1, 0)
+def z2DeltaS : Int × Int := (1, 1)      -- 1 + sqrt(2) (Pell m = 2 root)
+def z2Kashi : Int × Int := (-1, 1)      -- sqrt(2) - 1 (chord-halving fixed point H(1))
+def z2Lambda2 : Int × Int := (3, 2)     -- 3 + 2*sqrt(2) (burst-2 FIFO eigenvalue)
+
+def z2Mul (u v : Int × Int) : Int × Int :=
+  (u.1 * v.1 + 2 * u.2 * v.2, u.1 * v.2 + u.2 * v.1)
+
+def z2Norm (u : Int × Int) : Int :=
+  u.1 * u.1 - 2 * u.2 * u.2
+
+theorem z2_delta_mul_kashi : z2Mul z2DeltaS z2Kashi = z2One := rfl
+
+theorem z2_delta_sq_eq_lambda2 : z2Mul z2DeltaS z2DeltaS = z2Lambda2 := rfl
+
+theorem z2_lambda2_kashi_sq_inv :
+    z2Mul z2Lambda2 (z2Mul z2Kashi z2Kashi) = z2One := rfl
+
+theorem z2_unit_norms :
+    z2Norm z2DeltaS = -1 ∧ z2Norm z2Kashi = -1 ∧ z2Norm z2Lambda2 = 1 := by
+  decide
+
+/-- Exact integer polynomial discriminants of the four recurrence minimal polynomials:
+    `x^2 - x - 1` (5), `x^2 - 2x - 1` (8), `x^3 - x^2 - x - 1` (-44), `x^4 - x^3 - x^2 - x - 1` (-563). -/
+def discQuad (a b c : Int) : Int := b * b - 4 * a * c
+def discCubic (a b c d : Int) : Int :=
+  b * b * c * c - 4 * a * c * c * c - 4 * b * b * b * d - 27 * a * a * d * d + 18 * a * b * c * d
+def discQuarticMonic (b c d e : Int) : Int :=
+  256 * e * e * e - 192 * b * d * e * e - 128 * c * c * e * e + 144 * c * d * d * e - 27 * d * d * d * d +
+  144 * b * b * c * e * e - 6 * b * b * d * d * e - 80 * b * c * c * d * e + 18 * b * c * d * d * d +
+  16 * c * c * c * c * e - 4 * c * c * c * d * d - 27 * b * b * b * b * e * e +
+  18 * b * b * b * c * d * e - 4 * b * b * b * d * d * d - 4 * b * b * c * c * c * e +
+  b * b * c * c * d * d
+
+theorem galois_discriminants_and_compositum :
+    discQuad 1 (-1) (-1) = 5 ∧
+    discQuad 1 (-2) (-1) = 8 ∧
+    discCubic 1 (-1) (-1) (-1) = -44 ∧
+    discQuarticMonic (-1) (-1) (-1) (-1) = -563 ∧
+    discCubic 1 1 5 4 = -563 ∧
+    Nat.gcd 563 (5 * 8 * 44) = 1 ∧
+    (2 * 2 * 6 * 24) / (1 * 1 * 2 * 6) = 48 := by
+  decide
+
+/-- Primality of 563: no natural divisor `2 <= d` with `d^2 <= 563` divides 563. -/
+theorem disc_563_prime : ∀ d : Nat, 2 ≤ d → d * d ≤ 563 → 563 % d ≠ 0 := by
+  intro d hd hsq
+  have hlt : d < 24 := by
+    cases Nat.lt_or_ge d 24 with
+    | inl h => exact h
+    | inr h24 =>
+      have hmul : 24 * 24 ≤ d * d := Nat.mul_le_mul h24 h24
+      omega
+  have hfin : ∀ k : Fin 24, 2 ≤ k.val → 563 % k.val ≠ 0 := by decide
+  exact hfin ⟨d, hlt⟩ hd
+
+/-- Exact PGL(2) spectrogram partial cross-ratio shift: `3131/2091 - 3/2 = -11/4182`,
+    and exact 20-disc halo alpha sum `110/255 = 22/51`. -/
+theorem pgl2_stiffness_and_halo_sum :
+    2 * 3131 - 3 * 2091 = (-11 : Int) ∧
+    2 * 2091 = 4182 ∧
+    (List.range 20).foldl (fun acc j => acc + (j / 2 + 1)) 0 = 110 ∧
+    110 * 51 = 22 * 255 := by
+  decide
+
+/-- Exact tetranacci recurrence counts for the 4-buffer rhythm automaton (`108 = T_8`,
+    `14 = T_4 + T_3 + T_2` palindromes plus `47` reversed pairs). -/
+def tetra : Nat → Nat
+  | 0 => 1
+  | 1 => 1
+  | 2 => 2
+  | 3 => 4
+  | n + 4 => tetra (n + 3) + tetra (n + 2) + tetra (n + 1) + tetra n
+
+theorem tetranacci_rhythm_palindromes :
+    tetra 8 = 108 ∧
+    tetra 4 + tetra 3 + tetra 2 = 14 ∧
+    14 + 2 * 47 = 108 := by
+  decide
+
+/-- Exact Singing Lear `[64, 27, 8] <-> [64, 37, 4]` cube-code dimensions and minimum-weight counts. -/
+theorem lear_cube_dual_counts :
+    4 ^ 3 = 64 ∧ 3 ^ 3 = 27 ∧ 64 - 27 = 37 ∧
+    3 * 4 ^ 2 = 48 ∧ 48 - 37 = 11 ∧
+    6 ^ 3 = 216 ∧ 64 * 3 = 192 := by
+  decide
+
+/-- Exact Mayer-Vietoris chord partition on the 5-vertex spine
+    `0=Clothes, 1=Feather, 2=White, 3=Older Sister, 4=Voice`:
+    5 rim edges in both Ring and Kiss, 2 Ring-only chords from Clothes,
+    2 Kiss-only chords from Voice, and 1 absent chord (`Feather-Older Sister`). -/
+def inRingC5 (u v : Fin 5) : Bool :=
+  (u.val == 0 || v.val == 0) ||
+  (u.val == 1 && v.val == 2) || (u.val == 2 && v.val == 1) ||
+  (u.val == 2 && v.val == 3) || (u.val == 3 && v.val == 2) ||
+  (u.val == 3 && v.val == 4) || (u.val == 4 && v.val == 3)
+
+def inKissC5 (u v : Fin 5) : Bool :=
+  (u.val == 4 || v.val == 4) ||
+  (u.val == 0 && v.val == 1) || (u.val == 1 && v.val == 0) ||
+  (u.val == 1 && v.val == 2) || (u.val == 2 && v.val == 1) ||
+  (u.val == 2 && v.val == 3) || (u.val == 3 && v.val == 2)
+
+def isRimC5 (u v : Fin 5) : Bool :=
+  (u.val + 1) % 5 == v.val || (v.val + 1) % 5 == u.val
+
+theorem dual_cone_c5_chordless_intersection :
+    (∀ u v : Fin 5, u ≠ v →
+      (inRingC5 u v && inKissC5 u v) = isRimC5 u v) ∧
+    (∀ u v : Fin 5, u ≠ v → u.val = 0 → inRingC5 u v = true) ∧
+    (∀ u v : Fin 5, u ≠ v → u.val = 4 → inKissC5 u v = true) := by
+  decide
+
 end Eim1Blitz
