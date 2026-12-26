@@ -4,6 +4,10 @@ This study tests the unweighted connected problem in [#354](https://github.com/F
 
 For a nonempty connected simple graph with n vertices and m edges, D counts subsets S such that every vertex outside S has at least four neighbors in S. Write i for the number of independent sets. We seek **m ≤ 2n and D > i**.
 
+## A bound for every connected 5-regular graph except K₆
+
+[The local certificate](REGULAR.md) gives Φ < 1 on this entire core class, including graphs with bridges. It interpolates between independent and dissociation sets and uses edge reversal to bound the logarithmic derivative. Run `python3 -I -B -W error regular.py` to verify every coefficient with standard-library integers. This computer-assisted argument is independent of the direct census. Mixed-degree cores remain open.
+
 ## Direct census
 
 No such example occurred among **91,627,205** eligible graphs up to isomorphism through n = 11. All 350 ties were 4-regular. At n = 11 alone, 88,311,907 graphs qualified, with 265 ties. The best non-4-regular ratio there was 67/80. This is a finite computational result, conditional on the generator and implementation. The unrestricted question remains open here.
