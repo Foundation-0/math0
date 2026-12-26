@@ -20,7 +20,9 @@ in $\{0,1,2,3,5\}$. The weighted inequality (*) holds whenever every
 allowance is one. This includes arbitrary triangles, bridges and leaf
 counts compatible with degree five. The joint interpolation uses a
 binary trial for each leaf. It also improves the per-vertex 5-regular
-bound below to $4145297/24000000$.
+bound below to $4145297/24000000$. The last section extends the argument
+to mixed cores by bounding the number of edges leaving a group of
+degree-five vertices.
 
 **[The 5-regular case](FIVE_REGULAR.md).** Every nonempty connected 5-regular
 graph other than $K_6$ satisfies $\Phi<1$, even with bridges. The proof

@@ -169,3 +169,67 @@ The coefficients were found by linear programming. Only integer and
 rational arithmetic is needed to replay them. Run
 `python3 -I -B -W error verify_leaves.py` for 56 patches, 8,943 boundary
 cases and 102,462 completions.
+
+## Cutting out a group of degree-five vertices
+
+The two constants in (1) leave some room for edges to other degree
+classes. Here is one consequence for the mixed cores, including bridges.
+
+**Cut criterion.** Let $G$ be connected, other than $K_6$. Choose a
+nonempty set $S$ of degree-five vertices. Let $b$ count edges from
+$S$ to non-low vertices outside $S$, $L_S$ edges from $S$ to low vertices,
+and $M$ edges with both endpoints low. Suppose
+
+$$
+ b\le |S|/300 + L_S/11 + M/3. \tag{4}
+$$
+
+Use the [numerical criterion](CREDITS.md) on the remaining non-low vertices
+with their original $c,l$ labels, computing the triangles and components
+after removing $S$. If their credits cover their costs, then $\Phi(G)<1$.
+
+For example, on a graph of degrees in $\{4,5,6\}$ this allows any
+nonempty group of degree-five vertices with at most one outgoing edge
+per 300 vertices, when the remaining degree-five graph is triangle-free.
+The group itself can have any triangles or four-cliques.
+
+**Proof.** Form the decorated graph of [REDUCTIONS.md](REDUCTIONS.md).
+Let $H$ be its non-low part and $J=H-S$. Keep all original labels.
+If $k_v$ counts neighbors of $v\in S$ in $J$, then
+$5-d_{H[S]}(v)=l_v+k_v$. The graph $H[S]$ cannot contain a $K_6$
+component by connectivity and the degree condition. We have
+
+$$
+ F_c(H)\le F_1(H[S])F_c(J),\qquad
+ Z_H(2^{-l})\ge Z_{H[S]}(2^{-l-k}) Z_J(2^{-l}).
+$$
+
+The first inequality drops the cut constraints. For the second, fix
+an independent choice $A$ in $S$. Forbidding its neighbors in $J$ loses
+a factor at most two per forbidden vertex, since all activities are
+at most one. The number forbidden is at most $\sum_{v\in A} k_v$.
+Summing gives the lower bound.
+
+The weighted induction and the zero-vertex summation in
+[CREDITS.md](CREDITS.md) give $F_c(J)\le t^{\sum_{v\in J}(c_v+l_v)}Z_J(2^{-l})$.
+These arguments only use upper bounds on current degrees and the
+retained labels. They do not need connectivity or equality of those
+degree bounds. Write $a_0,a_1$ for the two coefficients in (1).
+The original log square root of the potential is therefore at most
+
+$$
+ (a_0-\log t)|S|+(a_1-\log t)L_S+a_1 b-\tfrac12 M\log(9/8).
+$$
+
+The last term retains the gain from deleting low-low edges. Direct rational
+comparison gives $a_0+a_1/300<421/2430$ and
+$a_1+a_1/11<421/2430$, while $a_1/3<1/18\le\tfrac12\log(9/8)$ by
+integrating $1/x$ from one to $9/8$. Hence (4) gives strict negativity.
+
+**Connected corollary.** Suppose $m\le2n$, the maximum degree is five,
+and no degree-four vertex has a low neighbor. If at most $n_5/30$ edges
+join degrees four and five, where $n_5>0$ counts degree-five vertices,
+then $D_4<i$. Indeed take $S$ to be all degree-five vertices. The remaining
+vertices of $H$ have zero cost. Each low vertex has degree $d\ge1$, so
+$4-d\le3d$. The edge budget gives $n_5\le 3L_S+6M$. Thus
+$|S|/300+L_S/11+M/3\ge n_5(1/300+1/33)>n_5/30$, as needed.
