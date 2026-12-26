@@ -229,3 +229,37 @@ recompute all entries.
 | 10 | 4 | 7 | 14 | 2 | 2384 | 2704 | 4464 | 1904 |
 
 This completes the proof of (1) and the harmonic degree inequality.
+
+## Scope of the formal checks
+
+[Harmonic.lean](Harmonic.lean) verifies the integer inequalities used in
+the case split, including the two quadratics on their entire ranges.
+`MixWitness` encodes the admissibility and strict gain at a choice of
+$z=Z/\sqrt K$ after clearing denominators. The component counting,
+selection of marks and the interpretation of these witnesses over
+the reals are written arguments.
+
+[MarkCover.lean](MarkCover.lean) verifies the other end of the argument.
+`OddGirth.MarkCover.fractionalCover` takes a list $V$ of the graph's
+vertices, symmetric Boolean adjacency, integer vertex weights, and
+scaled reciprocal degrees $r(v)$ satisfying $r(v)d_v=D$. Use the
+positive support without isolated vertices and a positive common
+multiple $D$ of its degrees. Isolated vertices cost nothing, and reducing
+the total mass by removing them strengthens the bound. An empty graph
+needs no cover.
+
+For any listed nonempty cycle the remaining hypothesis is `Marked`.
+This is the integer form of (1), using $p_v=a(v)^2/K$ for nonnegative
+integers $a(v)$ and $K>0$. When $L=g$, set $a(v)=K=1$ on the cycle.
+For longer cycles the strict gain proved above allows rounding all
+$\sqrt{p_v}$ down to rationals on one sufficiently fine grid. This
+preserves the neighborhood bounds. Clear the common denominator and
+take its square as $K$.
+
+Lean proves the weighted incidence count, the reciprocal-degree
+Cauchy–Schwarz inequality and the charge sum around each such cycle.
+The same charge function works for all marked cycles. Its numerator
+on $uv$ is $W(r(u)+r(v))$ over the common denominator $g^2D$.
+`orderedCost` counts both orientations, so its bound $2W^2 D$ proves
+the required total cost after division by $2g^2D$. This uses the
+untruncated lengths. The rational-weight version follows by scaling.
