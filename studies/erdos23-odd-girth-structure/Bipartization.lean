@@ -481,3 +481,101 @@ theorem bipartize_odd_girth
 #print axioms bipartize_odd_girth
 
 end OddGirth
+namespace OddGirth
+
+variable {α : Type u}
+
+/-- A simple cycle is recorded by a sequence on positions 0 through n.
+Positions below n are distinct and the final position repeats the first. -/
+def SimpleCycle (adj : α → α → Bool) (n : Nat) (f : Nat → α) : Prop :=
+  3 ≤ n ∧ f 0 = f n ∧
+  (∀ j, j < n → adj (f j) (f (j+1)) = true) ∧
+  (∀ a b, a < b → b < n → f a ≠ f b)
+
+def NoShortOddCycle (adj : α → α → Bool) (k : Nat) : Prop :=
+  ∀ i, i < k → ∀ f, ¬ SimpleCycle adj (i+i+1) f
+
+namespace Balls
+
+variable {adj : α → α → Bool} {a b : α} {n k : Nat}
+
+private theorem trace (w : Walk adj a b n) :
+    ∃ f : Nat → α, f 0 = a ∧ f n = b ∧
+      ∀ i, i < n → adj (f i) (f (i+1)) = true := by
+  induction w with
+  | nil => exact ⟨fun _ => a, rfl, rfl, by omega⟩
+  | @step x y j _ e ih =>
+    obtain ⟨f, first, last, edge⟩ := ih
+    let g := fun i => if i = j+1 then y else f i
+    have agree (i : Nat) (hi : i ≤ j) : g i = f i := if_neg (by omega)
+    refine ⟨g, (agree 0 (by omega)).trans first, if_pos rfl, ?_⟩
+    intro i hi
+    by_cases h : i = j
+    · subst i
+      rw [agree j (by omega), last, show g (j+1) = y from if_pos rfl]
+      exact e
+    · rw [agree i (by omega), agree (i+1) (by omega)]
+      exact edge i (by omega)
+
+private theorem segment {f : Nat → α}
+    (edge : ∀ i, i < n → adj (f i) (f (i+1)) = true)
+    (r s : Nat) (hr : r ≤ s) (hs : s ≤ n) : Walk adj (f r) (f s) (s-r) := by
+  induction s with
+  | zero =>
+    have h : r = 0 := by omega
+    subst r
+    exact .nil
+  | succ s ih =>
+    by_cases h : r = s+1
+    · subst r
+      rw [Nat.sub_self]
+      exact .nil
+    · rw [show s+1-r = (s-r)+1 by omega]
+      exact .step (ih (by omega) (by omega)) (edge s (by omega))
+
+/-- A shortest forbidden odd closed walk would be a simple cycle. -/
+theorem noShortWalk (loopless : ∀ v, adj v v = false) (girth : NoShortOddCycle adj k) :
+    NoShortOdd adj k := by
+  intro v i
+  induction i using Nat.strongRecOn generalizing v with
+  | ind i ih =>
+    intro hi walk
+    obtain ⟨f,first,last,edge⟩ := trace walk
+    by_cases h : i = 0
+    · subst i
+      have e := edge 0 (by decide)
+      rw [first, last, loopless] at e
+      contradiction
+    apply girth i hi f
+    refine ⟨by omega, first.trans last.symm, edge, ?_⟩
+    intro a b hab hb eq
+    by_cases odd : (b-a) % 2 = 1
+    · have w := segment edge a b (by omega) (by omega)
+      rw [eq] at w
+      let j := (b-a)/2
+      have len : b-a = j+j+1 := by unfold j; omega
+      rw [len] at w
+      exact ih j (by omega) (f b) (by omega) w
+    · have p := segment edge 0 a (by omega) (by omega)
+      have q := segment edge b (i+i+1) (by omega) (by omega)
+      rw [eq, first] at p
+      rw [last] at q
+      have w := joinWalk p q
+      let j := (a+(i+i+1-b))/2
+      have len : a-0+(i+i+1-b) = j+j+1 := by unfold j; omega
+      rw [len] at w
+      exact ih j (by omega) v (by omega) w
+
+end Balls
+
+/-- The same bound with the hypothesis stated in terms of simple cycles. -/
+theorem odd_girth_bipartization
+    (k : Nat) (hk : 0 < k) (adj : α → α → Bool)
+    (sym : ∀ a b, adj a b = adj b a) (loopless : ∀ a, adj a a = false)
+    (girth : NoShortOddCycle adj k) (l : List α) :
+    ∃ χ, 2*k^2 * orderedCost adj χ l ≤ 5 * l.length^2 :=
+  bipartize_odd_girth k hk adj sym (Balls.noShortWalk loopless girth) l
+
+#print axioms odd_girth_bipartization
+
+end OddGirth

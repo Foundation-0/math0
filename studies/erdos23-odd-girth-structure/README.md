@@ -19,9 +19,20 @@ $C_g$ with equal class sizes, for nonempty graphs in the stated classes.
 | Every $k\ge1$, all graphs of odd girth at least $g$ | $D_2\le 5N^2/(4k^2)$ | [Lean graph theorem](Bipartization.lean), including the layer estimate and the Boolean cut |
 | Every $k\ge6$, same graphs | [Stronger uniform bound](Uniform.md) with leading coefficient $\arccos(13/200)^2/2\approx1.134$ in units of $N^2/k^2$ | Written proof, [Lean](UniformCore.lean) for three integer inequalities only |
 | Every $k\ge6$, graphs mapping to any generalized Andrásfai graph $F_{\ell,k}$ | [Sharp weighted bound and equality](Circular.md) | Written proof, including an explicit obstruction to dropping the hypothesis |
-| Every $k\ge2$, graphs mapping to the Möbius ladder $M_{4k}$ | Sharp bound | [Lean](Ladder.lean) gives a Boolean cut on every integral weighted ladder. The lifting argument below is written |
+| Every $k\ge2$, graphs mapping to the Möbius ladder $M_{4k}$ | [Sharp bound and equality](Ladder.md) | [Lean](Ladder.lean) gives a Boolean cut on every integral weighted ladder. Lifting and equality are written |
 | $k=3,4,5$, all graphs of odd girth at least $g$ | [Linear edit stability](Stability.md) and equality, including $g=11$ | Written proof with independent integer checks of [five-point](Five.md) and [four-point](K5.md) certificates |
 | Every odd $g\ge7$ | [Local sharp bound](Stability.md) under a degree concentration hypothesis | Written proof |
+
+## Where the proof stops
+
+The [single-root layer calculation](LayerLimit.md) has an exact asymptotic
+limit of $\pi^2/8$ in units of $N^2/k^2$. The obstruction is already
+visible on an odd cycle. Deleting a ball leaves a path, but the induction
+reserves a positive budget for that path even though its true cost is zero.
+[Integer profiles](Obstruction.md) checked in [Lean](Profile.lean) show
+that adding aggregate degrees, edge counts and a terminal triangle-free
+constraint still does not force the desired inequality. These obstructions
+are specific to the stated inequalities.
 
 ## What changes with k
 
@@ -55,6 +66,8 @@ choices of the root, a constraint used in [#314](https://github.com/Foundation-0
 excludes odd closed walks of lengths $1,3,\ldots,2k-1$. This is exactly
 the required condition on simple graphs, since splitting a repeated
 vertex of an odd closed walk yields a shorter odd closed walk in one piece.
+The wrapper `OddGirth.odd_girth_bipartization` proves the same result
+directly from looplessness, symmetry and the exclusion of simple odd cycles.
 Use a list of all vertices once. The theorem counts **ordered** monochromatic
 pairs, so $2k^2$ times its cost at most $5N^2$ gives the displayed bound.
 The proof of `cheap_layer` compares cumulative ball sizes with
@@ -77,13 +90,17 @@ Run from this directory with Python 3 (standard library) and Lean 4.33.1
 ```sh
 python3 -I -B -W error check_five.py
 python3 -I -B -W error check_equality.py data/ERDOS23_K5_CERT.json
+python3 -I -B -W error check_structure.py
 lean Bipartization.lean
+lean Profile.lean
 lean UniformCore.lean
 lean Ladder.lean
 ```
 
 Expect 127 and 777 orbits with degree constants 650 and 2942, followed
 by 1,359 labelled-cut orbits, 190 tight, and ten degree estimates. The
+structure check also exercises the circular cut construction on 272 weighted
+templates and the numerical inequalities on 995 layer profiles. The
 bundled certificates are from #310 and #311, with provenance and hashes
 in the corresponding notes and scripts. No checkout of those branches
 is necessary.
