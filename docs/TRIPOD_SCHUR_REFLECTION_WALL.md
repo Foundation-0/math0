@@ -27,13 +27,13 @@ $$
 | 4 | 4/15 | 16/5 | 4 |
 | 6 | 6/35 | 36/7 | 9 |
 
-Dividing the unit-radius squared-chord bound $\mathrm{GW}(K_k)=k^2/4$ (at unit budget $D=1$) by the wire maximum gives
+Dividing the standard Goemans–Williamson Max-Cut bound $\mathrm{GW}(K_k)=\frac{1}{2}\sum_{i<j}(1-u_i\cdot u_j)=k^2/4$ by the unit-budget ($D=1$) wire maximum gives
 
 $$
 \frac{\mathrm{GW}(K_k)}{W_k^*} = \frac{k+1}{4},
 $$
 
-so those two scalings agree only when $k+1=4$. Under the half-chord Max-Cut scaling $k^2/8$, the ratio is $(k+1)/8$ and equals $1$ at $k=7$.
+which equals $1$ at $k=3$ under the $D=1$ normalisation (rescaling the budget $D$ shifts the ratio by $1/D$, whereas the edge-to-arm equality $\binom{k}{2}=k \iff k=3$ is scale-free).
 
 Even at $k=3$, the geometries differ. For sides of length $3/4$, the squared distance from one tip to the opposite midpoint is $9/64$ through the hub and $27/64$ in the plane by Apollonius' identity. The difference is $-9/32$, and dividing the perimeter by the flat denominator $9/8$ gives $2<9/4$.
 
