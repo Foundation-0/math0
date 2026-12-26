@@ -137,7 +137,7 @@ bound $s+(s/t-p)_++(s/t-p/2)_+$ suffices by the companion check.
 
 In the remaining cases at least two vertices of this triangle have no
 outside neighbors. Call those two $y,z$, and the third $z_0$. When $v$
-is B, necessarily $z_0=v$. Put $Q=J-\{x,u,v\}$, $Q'=Q-N(z_0)$,
+is B, choose $z_0=v$. Put $Q=J-\{x,u,v\}$, $Q'=Q-N(z_0)$,
 $q=Z_{Q'}/Z_Q$, and $T=t^{w(Q)} Z_Q$, using the weight sum defined
 above. The triangle has total weight four. By independence, $Z_J/Z_Q=1+\lambda_y+\lambda_z+\lambda_{z_0} q$.
 
@@ -173,7 +173,8 @@ of size two through five on L, B, C for an L pivot. It uses the lower
 bounds on $c+l$ to upper bound $s$, and brackets $t$ by $1.1892$ and
 $1.1893$ using integer powers. All positive occurrences of $s$ use
 its upper bound. The smallest certified margin exceeds $104/10000$.
-This proves (5) and finishes the induction.
+This proves (5) for the ordinary rows. Together with the separately
+handled triangles and edge component this finishes the induction.
 
 ## Returning to the connected graph
 

@@ -79,8 +79,10 @@ Indeed the new edge relaxes one endpoint precisely when that endpoint alone
 is selected in the complement. If both are selected its internal contribution
 cancels the allowance increase. The two smaller potential bounds alone
 supply no estimate here for the extra terms. The pinned pendant-clique
-elimination additionally assumes the bound after attaching a leaf and an
-endpoint degree at most three on the host side.
+elimination additionally assumes the bound after attaching a leaf and
+$i(H)\le9W$ on the host side. Degree at most three at the endpoint is
+sufficient for the latter condition, though a rooted $K_5$ also has
+$i=6\le9W$ with $W=1$.
 
 ## A sufficient remaining inequality, including deficient vertices
 

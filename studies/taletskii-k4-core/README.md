@@ -42,10 +42,26 @@ triangle-free graph. Degrees at least six are unrestricted.
 The final section also gives a sufficient allocation condition permitting
 edges between low vertices and those of degree four.
 
+**[Degree-four vertices with low neighbors](SITES.md)** and
+**[filling leaves](STARS.md).** Keep the triangle condition from the
+preceding result. In the graph induced by vertices of original degree
+at least four, consider each degree-four vertex with a low neighbor.
+It suffices that it has no degree-four neighbor or that its radius-ten
+ball is a tree of vertices of original degree four. The first alternative
+uses positive association and successive applications of Hölder's
+inequality. The second uses a finite graph cover to replace leaves by
+degree-four centers.
+
 **[Clique components](MODULES.md).** For degrees four and five, the potential
 bound holds when every component induced on degree-five vertices is a
 clique of size at most five or a six-clique minus an edge. This allows
 arbitrary wiring among the degree-four vertices.
+
+**Open cases.** In particular (*) remains unproved for general connected
+graphs whose degree-five vertices without low neighbors contain triangles,
+and for arbitrary graphs of maximum degree four with leaves added to bring
+each vertex up to degree four. A counterexample to (*) need not be a
+counterexample to the original comparison.
 
 Run from this directory with Python 3.10 or later and the standard library.
 
@@ -55,6 +71,8 @@ python3 -I -B -W error verify_five_regular.py
 python3 -I -B -W error verify_reductions.py
 python3 -I -B -W error verify_branching.py
 python3 -I -B -W error verify_modules.py
+python3 -I -B -W error verify_sites.py
+python3 -I -B -W error verify_stars.py
 python3 -I -B -W error validate_five_regular.py
 ```
 
