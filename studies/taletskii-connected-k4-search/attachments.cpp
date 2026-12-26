@@ -1,5 +1,5 @@
 // Connected components of vertices with degree at least four.
-// Read headerless graph6 from "geng -cq h" at one order h = 1,...,9.
+// Read headerless graph6 from "geng -cq h" at one order h = 1,...,10.
 // See ATTACHMENTS.md for the extension from these finite grids to arbitrary attachments.
 #include <algorithm>
 #include <array>
@@ -10,9 +10,9 @@
 
 namespace {
 using Wide = __uint128_t;
-constexpr int limit = 9;
+constexpr int limit = 10;
 using Vector = std::array<int, limit>;
-constexpr Vector upper{4, 3, 3, 2, 2, 2, 1, 1, 1}; // indexed by internal degree
+constexpr Vector upper{4, 3, 3, 2, 2, 2, 1, 1, 1, 1}; // indexed by internal degree
 
 void check(bool ok, const char* message) {
     if (!ok) throw std::runtime_error(message);
@@ -76,17 +76,17 @@ struct Graph {
 };
 
 struct Cell {
-    std::uint32_t z; // 2^b Z <= 9^9 (or 17 at order one)
+    std::uint32_t z; // 2^b Z <= 9^10 (or 17 at order one)
     std::uint16_t D;
     std::uint16_t b;
 };
-constexpr int max_grid = 19683; // 3^9
+constexpr int max_grid = 59049; // 3^10
 std::array<Cell, max_grid> grid;
 
 // Scores omit the factor 2^(2n), constant within a run. For n > 1,
 // D^2 2^b <= 2^(5n). Also z <= product_v (2^s_v + 1), and
-// (2^s_v+1)^2 2^(d_v/2) <= 162 for each allowed (s_v,d_v).
-// So z^2 2^m <= 2^(8n), and cross-products fit in 117 bits of exponent.
+// (2^s_v+1)^2 2^(d_v/2) <= 204 for each allowed (s_v,d_v).
+// So z^2 2^m <= 204^n and cross-products are bounded by (32 * 204)^10 < 2^128.
 // The unpruned audit at n <= 6 has exponents <= 36 and <= 75.
 struct Score {
     Wide p, q;

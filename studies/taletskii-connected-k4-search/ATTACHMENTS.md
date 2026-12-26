@@ -5,8 +5,13 @@ Call vertices of degree at least four **active** and let $L$ be the other vertic
 The degree here is the degree in $G$, measured once.
 The finite search in `attachments.cpp` rules out a counterexample whenever
 **each connected component of the subgraph induced by the active vertices has
-at most nine vertices**. There is no bound on $|L|$ or the number of components.
+at most ten vertices**. There is no bound on $|L|$ or the number of components.
 This conclusion uses a numerical census of finite cases. It leaves larger components open.
+
+The census covers 11,989,764 connected graphs $H$ up to isomorphism.
+The analytic limits below reduce 57,476,339,287,033 vectors with all entries
+at most four to 99,359,376,525 tests. The largest $Q$ was $9800/10201$ at
+order nine. The order-ten maximum was $24200/25281$.
 
 ## Removing the low-degree vertices
 
@@ -82,15 +87,40 @@ $$
 1+\frac{\binom{d}{j}}{\binom{d}{j}+2\sum_{k<j}\binom{d}{k}}.
 $$
 
-For each degree through eight, `verify_caps()` checks by squaring and integer
+For each degree through nine, `verify_caps()` checks by squaring and integer
 cross-multiplication that this is strictly less than
 $\sqrt2(1-1/(2(1+2^a)))$ at every step from the stated upper limit to four.
 Hence reducing any coordinate above the limit increases $Q$ and preserves $b>0$.
 
-| $d$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|---|
-| Lower limit | 4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Upper limit | 4 | 3 | 3 | 2 | 2 | 2 | 1 | 1 | 1 |
+| $d$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | ≥9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Lower limit | 4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Upper limit | 4 | 3 | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 1 |
+
+### A pruning rule independent of the component size
+
+The upper limit one applies to **every** $d\ge6$. For a fixed step
+$a\in\{0,1,2,3\}$ let $r=3-a$. In the growth factor above,
+
+$$
+\sum_{k<j}\binom{d}{k}/\binom{d}{j}
+=\sum_{u=r+1}^d \binom{d}{u}/\binom{d}{r}.
+$$
+
+For fixed $u>r$, the summand increases with $d$ by its product formula.
+Thus the bound on the growth factor decreases with $d$. The three
+comparisons at degree six for $a=1,2,3$ cover all higher degrees.
+For $a=0$ and $d=11$ the bound is $3962/3797$, whose square is less than
+$9/8$, the square of the lower bound on the denominator multiplier.
+So at $d\ge11$ even the first attachment decreases $Q$.
+Keep one attachment if removing it would leave $b=0$.
+
+Consequently, if the local inequality ever fails, it fails on a vector
+with at most three choices per vertex by the table, and no attachments on
+vertices of internal degree at least 11 except possibly a single attachment
+when these are the only sites used. This reduces the weighted test at any
+order. It does not automatically turn a failed local test into an actual
+counterexample at the edge budget.
 
 ## Reproduction
 
@@ -101,7 +131,7 @@ run from this directory in Bash.
 set -euo pipefail
 g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic attachments.cpp -o attachments
 for h in {1..6}; do geng -cq "$h" | ./attachments --audit; done
-for h in {7..9}; do geng -cq "$h" | ./attachments; done
+for h in {7..10}; do geng -cq "$h" | ./attachments; done
 ```
 
 Each graph6 input represents one connected $H$ up to isomorphism.
@@ -117,16 +147,29 @@ the direct method. Completeness of graph generation relies on `geng`.
 Columns give $h$, graphs, vectors up to four, retained vectors, retained vectors
 with $Q\ge1$, maximum $Q$, one maximizing graph6 string, the digits of $s$ in
 graph6 vertex order, $m$, $b$, $D$, and $z$. Both vector counts exclude $b=0$.
-The tie representative depends on input order. The expected rows are also in [attachments.txt](attachments.txt).
+The tie representative depends on input order. The expected rows are
+in [attachments.txt](attachments.txt).
 
-```text
-1 1 1 1 0 256/289 @ 4 0 4 2 17
-2 1 4 1 0 18/25 A_ 33 1 6 3 80
-3 2 39 10 0 6400/9409 BW 332 2 8 5 388
-4 6 621 62 0 25/36 C~ 1111 6 4 5 48
-5 21 13751 897 0 8/9 D^{ 11000 9 2 7 21
-6 112 399163 14790 0 121/128 E]zg 000200 11 2 11 32
-7 853 17460735 333052 0 162/169 FFzeo 0010010 13 2 18 52
-8 11117 1379121560 13063379 0 841/882 GCxvf_ 00001100 15 2 29 84
-9 261080 203767301115 869353870 0 9800/10201 HCZLazQ 002000000 17 2 35 101
+### Parallel replay at order ten
+
+For the author run, GNU `split` assigned successive graph6 lines to four
+files in round-robin order. The following replaces the order-ten iteration
+above. It needs four worker processes and about 120 MB of temporary disk.
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+geng -cq 10 | split -n r/4 -d - "$work/graphs-"
+workers=()
+for part in 00 01 02 03; do
+    ./attachments < "$work/graphs-$part" > "$work/row-$part" &
+    workers+=("$!")
+done
+for pid in "${workers[@]}"; do wait "$pid"; done
+cat "$work"/row-* | diff -u ten-partials.txt -
 ```
+
+For each of the four [partial rows](ten-partials.txt), add the four count
+columns and take the largest rational score with its data. The largest
+score occurs in only one file. Command `python3 -I -B check_counts.py`
+checks this aggregation and independently recounts each listed maximizer.

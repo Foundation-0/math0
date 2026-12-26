@@ -8,7 +8,11 @@ For a nonempty connected simple graph with n vertices and m edges, D counts subs
 subject to the finite checks here. Through order 11 we counted all eligible
 graphs up to isomorphism. For orders 12 and 13 a [component reduction](BOUNDARY.md)
 and 418,873,391 additional attachment vectors suffice. Throughout this range
-equality occurs exactly on 4-regular graphs. These are author replays with
+equality occurs exactly on 4-regular graphs. At any order a counterexample
+must have a [connected component of size at least eleven](ATTACHMENTS.md)
+in the subgraph induced by vertices of degree at least four.
+
+These are author replays with
 separate checks of the reported extremizers. There is no formal verification
 or claim of independent acceptance.
 
@@ -30,7 +34,7 @@ At n = 14 we checked all 3,459,383 connected 5-regular graphs, including one wit
 
 ## Reproduction
 
-Use Python 3.10+, GCC with unsigned 128-bit integers and Bash. From this directory, `bash replay.sh quick` runs both 5-regular checkers, the bridge invariant, direct recounts of the census and boundary representatives and the exceptional transfer tests. It does not regenerate the graph streams.
+Use Python 3.10+, GCC with unsigned 128-bit integers and Bash. From this directory, check the study files with `sha256sum -c SHA256SUMS`. Then `bash replay.sh quick` runs both 5-regular checkers, the bridge invariant, direct recounts of the census and boundary representatives and the exceptional transfer tests. It does not regenerate the graph streams.
 
 For exhaustive reproduction use nauty 2.8.9. Set GENG to an existing executable or build it separately as follows.
 
@@ -51,12 +55,12 @@ bash replay.sh
 | --- | --- |
 | `bash replay.sh census` (default) | Direct census and degree-restricted core streams |
 | `bash replay.sh boundary` | Active components through nine plus the order 12–13 search |
-| `bash replay.sh components` | Active components with arbitrary low-degree attachments |
+| `bash replay.sh components` | Active components through ten with arbitrary low-degree attachments |
 | `bash replay.sh bridges` | Rooted terminal graphs, direct frontier recounts and polytope |
 | `bash replay.sh rings` | All finite source streams for mixed rings |
 | `bash replay.sh all` | Quick checks and all streams |
 
-The larger runs are CPU-intensive. The census command compares all output rows to [census.tsv](census.tsv). It streams connected simple graphs up to isomorphism from `geng -c`. Orders 1–10 are unrestricted, order 11 uses m ≤ 22, then come separate degree-restricted streams as listed in [replay.sh](replay.sh). These streams overlap. The representative graph6 string can depend on the generator version.
+The larger runs are CPU-intensive. [Parallel instructions for order ten](ATTACHMENTS.md#parallel-replay-at-order-ten) split the largest component run four ways. The census command compares all output rows to [census.tsv](census.tsv). It streams connected simple graphs up to isomorphism from `geng -c`. Orders 1–10 are unrestricted, order 11 uses m ≤ 22, then come separate degree-restricted streams as listed in [replay.sh](replay.sh). These streams overlap. The representative graph6 string can depend on the generator version.
 
 Columns are n, input count, eligible count, eligible wins, 4-regular count, other eligible ties, core count, core Φ violations, all Φ violations, then the best eligible D/i, best Φ overall and best Φ on a core. For maxima we omit 4-regular graphs, and for Φ and cores also omit K₆. Core means bridgeless with degrees in {4,5,6}, after those exclusions. Each maximum is `graph6,m,D,i,multiplicity`, or a dash for an empty category.
 
@@ -67,7 +71,7 @@ The [shared enumerator](graph.hpp) used by [census.cpp](census.cpp) branches on 
 | Family | Scope | Replay instructions |
 | --- | --- | --- |
 | All connected 5-regular graphs except K₆ | Second implementation with explicit exterior vertices and a Bernstein basis | [Separate replay](REGULAR.md#separate-replay) |
-| Arbitrary low-degree attachments | Each component induced by degree-at-least-four vertices has order at most nine. Maximum local Q was 9800/10201. | [Component counts](ATTACHMENTS.md) |
+| Arbitrary low-degree attachments | Each component induced by degree-at-least-four vertices has order at most ten. Maximum local Q was 9800/10201. | [Component counts](ATTACHMENTS.md) |
 | Arbitrary trees with small end graphs | Each added terminal graph has at most ten vertices and one attachment edge. | [Bridge invariant](BRIDGES.md) |
 | Cyclic assemblies of cut edges | Mixed rings of any length using the stated finite source classes, arbitrary 4-regular sources and cycles of length at least six. | [Transfer matrices](TRANSFER.md) |
 

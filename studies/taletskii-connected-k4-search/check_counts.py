@@ -91,9 +91,16 @@ def census():
 
 def components():
     rows = Path(__file__).with_name("attachments.txt").read_text(encoding="ascii").splitlines()
-    require(len(rows) >= 9, "incomplete component results")
+    require(len(rows) == 10, "incomplete component results")
+    parts = Path(__file__).with_name("ten-partials.txt").read_text(encoding="ascii").splitlines()
+    require(len(parts) == 4, "missing order-ten part")
+    split = [line.split() for line in parts]
+    sums = [str(sum(int(row[j]) for row in split)) for j in range(1, 5)]
+    top = max(split, key=lambda row: Fraction(row[5]))
+    require(["10"] + sums + top[5:] == rows[-1].split(), "order-ten aggregation")
     graphs = tested = 0
-    for h, line in enumerate(rows, start=1):
+    for j, line in enumerate(rows + parts, start=1):
+        h = min(j, 10)
         order, total, full, scanned, hits, score, code, digits, *fields = line.split()
         m, b, d, z = map(int, fields)
         require(int(order) == h and int(full) >= int(scanned) > 0 and hits == "0", line)
@@ -104,8 +111,9 @@ def components():
         require(all(s[v]+adj[v].bit_count() >= 4 for v in range(h)), line)
         require(counts(adj, s) == (d, z), line)
         require(Fraction(d*d << (2*h+b), z*z << m) == Fraction(score) < 1, line)
-        graphs += int(total)
-        tested += int(scanned)
+        if j <= 10:
+            graphs += int(total)
+            tested += int(scanned)
     print(f"component representatives={len(rows)} graphs={graphs} vectors={tested}")
 
 

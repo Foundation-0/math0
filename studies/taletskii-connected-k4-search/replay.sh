@@ -71,9 +71,9 @@ case "${1:-census}" in
     quick) quick ;;
     census) census ;;
     boundary) components 9; boundary ;;
-    components) components 9 ;;
+    components) components 10 ;;
     bridges) bridges ;;
     rings) rings ;;
-    all) quick; census; components 9; boundary; bridges; rings ;;
+    all) quick; census; components 10; boundary; bridges; rings ;;
     *) echo 'usage: bash replay.sh [quick|census|boundary|components|bridges|rings|all]' >&2; exit 2 ;;
 esac
