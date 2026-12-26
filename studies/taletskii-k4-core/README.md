@@ -52,6 +52,12 @@ uses positive association and successive applications of Hölder's
 inequality. The second uses a finite graph cover to replace leaves by
 degree-four centers.
 
+**[Allowing triangles](K4_FREE.md).** In the 4/5 band it is enough that
+the degree-five vertices induce a graph with no four-clique. The proof
+bounds the number of sets inducing maximum degree at most one on any
+four-clique-free graph of maximum degree five without a triangle component.
+It also shows how to combine this with the mixed-degree connected theorem.
+
 **[Clique components](MODULES.md).** For degrees four and five, the potential
 bound holds when every component induced on degree-five vertices is a
 clique of size at most five or a six-clique minus an edge. This allows
@@ -71,6 +77,7 @@ python3 -I -B -W error verify_five_regular.py
 python3 -I -B -W error verify_reductions.py
 python3 -I -B -W error verify_branching.py
 python3 -I -B -W error verify_modules.py
+python3 -I -B -W error verify_k4_free.py
 python3 -I -B -W error verify_sites.py
 python3 -I -B -W error verify_stars.py
 python3 -I -B -W error validate_five_regular.py
