@@ -40,6 +40,11 @@ also holds if no degree-four vertex has a neighbor below degree four and
 the graph induced by the degree-five and degree-six vertices is triangle-free.
 The proof allows arbitrary bridges and unbounded maximum degree.
 
+**[Clique components](MODULES.md).** For degrees four and five, the potential
+bound holds when every component induced on degree-five vertices is a
+clique of size at most five or a six-clique minus an edge. This allows
+arbitrary wiring among the degree-four vertices.
+
 Run from this directory with Python 3.10 or later and the standard library.
 
 ```sh
@@ -47,6 +52,7 @@ sha256sum -c SHA256SUMS
 python3 -I -B -W error verify_five_regular.py
 python3 -I -B -W error verify_reductions.py
 python3 -I -B -W error verify_branching.py
+python3 -I -B -W error verify_modules.py
 python3 -I -B -W error validate_five_regular.py
 ```
 
