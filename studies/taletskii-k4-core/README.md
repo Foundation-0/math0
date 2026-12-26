@@ -14,6 +14,14 @@ $D_4\le i$, strictly if $m<2n$. The original equality question at $m=2n$
 needs a strict bound on irregular graphs. All 4-regular graphs have equality
 by complementation.
 
+**[Degree five with arbitrary low neighbors](LEAVES.md).** The original
+comparison is strict for all connected graphs with $m\le2n$ and degrees
+in $\{0,1,2,3,5\}$. The weighted inequality (*) holds whenever every
+allowance is one. This includes arbitrary triangles, bridges and leaf
+counts compatible with degree five. The joint interpolation uses a
+binary trial for each leaf. It also improves the per-vertex 5-regular
+bound below to $4145297/24000000$.
+
 **[The 5-regular case](FIVE_REGULAR.md).** Every nonempty connected 5-regular
 graph other than $K_6$ satisfies $\Phi<1$, even with bridges. The proof
 integrates a local bound on the number of selected edges. Antisymmetric
@@ -80,6 +88,7 @@ Run from this directory with Python 3.10 or later and the standard library.
 ```sh
 sha256sum -c SHA256SUMS
 python3 -I -B -W error verify_five_regular.py
+python3 -I -B -W error verify_leaves.py
 python3 -I -B -W error verify_reductions.py
 python3 -I -B -W error verify_branching.py
 python3 -I -B -W error verify_credits.py
