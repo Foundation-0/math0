@@ -157,6 +157,11 @@ import Math0.GreensOpenProblems.Green44_green_44
 import Math0.OEIS.OeisA51903_conjecture2
 import Math0.OEIS.OeisA51903_conjecture3
 
+import Math0.ScaleReversalDuality
+import Math0.EquilibriumEquidistance
+import Math0.PureGradientFlow
+import Math0.TimeQuotientMetriplectic
+
 /-!
 # math0
 
