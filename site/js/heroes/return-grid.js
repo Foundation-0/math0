@@ -31,9 +31,9 @@
         tap(x, y) { const n = find(x, y); if (n) ui.set("n", n); },
         key(name) { const by = { ArrowLeft: -1, ArrowRight: 1 }[name]; if (!by) return false; ui.set("n", clamp(ui.v.n + by, 1, TOP)); return true; },
         frame(c, w, h) {
-          const m = +ui.v.m, n = ui.v.n, g = Number(grid(m, n)), kind = closed(m, n)[1], fs = clamp(w / 48, 12.5, 16), L = w * 0.08, S = w * 0.88, y = h * 0.13, t = h * 0.09;
+          const m = +ui.v.m, n = ui.v.n, [exact, kind] = closed(m, n), g = Number(exact), fs = clamp(w / 48, 12.5, 16), L = w * 0.08, S = w * 0.88, y = h * 0.13, t = h * 0.09;
           // the day, with a mark at every fraction that is home at this age
-          text(c, "one day, with every fraction that is home at this age", w / 2, h * 0.055, fs, rgba(INK, 0.8), { italic: true });
+          text(c, "Return points in one day", w / 2, h * 0.055, fs, rgba(INK, 0.8), { italic: true });
           c.fillStyle = rgba(INK, 0.07); c.fillRect(L, y, S, t);
           if (S / g < 2.2) { c.fillStyle = rgba(HUE[kind], 0.7); c.fillRect(L, y, S, t); } else { c.lineWidth = Math.min(2, S / g / 2); c.strokeStyle = HUE[kind]; for (let i = 0; i <= g; i++) line(c, [L + (i / g) * S, y], [L + (i / g) * S, y + t]); }
           for (const [v, s] of [[0, "00:00"], [0.25, "06:00"], [0.5, "12:00"], [0.75, "18:00"], [1, "24:00"]]) text(c, s, L + v * S, y + t + fs * 0.95, fs * 0.82, rgba(INK, 0.65));
@@ -47,8 +47,11 @@
             if (v) c.fillRect(X(i) - bw / 2, Y(v), bw, Y(0) - Y(v)); else dot(c, X(i), Y(0) - 3, 2.2);
           }
           c.fillStyle = INK; dot(c, X(n), Y(Math.log10(g)) - 8, 3.5);
-          const why = kind === "odd" ? "an odd age" : kind === "V" ? `${num(g)} = U(${n / 2 - 1}) + U(${n / 2 + 1})` : `${num(g)} = ${m % 2 ? "" : "2 × "}U(${n / 2})`;
-          ui.read(g === 1 ? `m = ${m}, ${n} year${n === 1 ? "" : "s"}: only midnight is home, ${why}` : `m = ${m}, ${n} years: a mark every ${step(86400 / g)}. ${why === "an odd age" ? "Midnight and noon only, at an odd age" : why}`);
+          const why = kind === "odd" ? (g === 2 ? "Midnight and noon return" : "Only midnight returns")
+            : kind === "V" ? `V(${n / 2}) = U(${n / 2 - 1}) + U(${n / 2 + 1})`
+              : `${m % 2 ? "" : "2 × "}U(${n / 2})`;
+          const spacing = g === 1 ? "the full day" : `1/${exact} of a day (${step(86400 / g)})`;
+          ui.read(`m = ${m}, n = ${n}. gₙ = ${num(exact)}. Grid spacing ${spacing}. ${why}.`);
         },
       };
     },

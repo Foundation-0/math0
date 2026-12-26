@@ -1332,4 +1332,74 @@ const least = (n, B, a, b, P) => { const r = Array(n).fill(0), w = Array(n).fill
   ok(/order 576 and stabilizer 12, giving compositum degree 48/.test(x.read()), "Galois mode readout");
 }
 
+// The cubic bounds and the merger at a digit boundary versus a complete letter.
+{
+  const { SCALE, LOW, HIGH, WORDS, CASES } = one("return-threshold").data;
+  ok(HIGH - LOW === 1n && 25n * SCALE < 26n * LOW && 27n * HIGH < 26n * SCALE, "strict rational comparisons");
+  // Evaluating each digit prefix symbolically gives T^8(x + Δ) - T^8(x).
+  const advance = ([a, b, c]) => [c, a + c, b + c];
+  let diff = [-2, -1, 1];
+  for (let i = 0; i < 8; i++) {
+    diff = advance(diff);
+    diff[0] += Number(WORDS[0][i]) - Number(WORDS[1][i]);
+    if (i < 7) ok(diff.some(Boolean), "the digit orbits have yet to merge");
+  }
+  same(diff.join(), "0,0,0", "exact cubic merger");
+  for (const [fraction, { boundary, period }] of Object.entries(CASES)) {
+    const trip = one("late-return").data.trip(fraction.replace("/", "-"));
+    same(`${boundary}/${period}`, `${trip.tail}/${trip.years}`, "the letter orbit confirms the first shared ending");
+  }
+}
+
+// The burst matrix uses whole entries and an exact scale. Compare its radius with the minimum.
+{
+  const { transfer, spectralRadius, MAGNITUDE_RATE } = one("burst-transfer").data;
+  const { least } = one("queue-price").data;
+  same(transfer(2).matrix.flat().join(), "1,2,2,5", "the Pell matrix");
+  for (let B = 2; B <= 6; B++) {
+    const { matrix, denominator } = transfer(B);
+    ok(matrix.flat().every(Number.isSafeInteger), "matrix numerators stay exact");
+    ok(Math.abs(spectralRadius(matrix) / denominator - least(B).value) < 1e-10, "spectral and variational estimates agree");
+  }
+  ok(Math.abs(MAGNITUDE_RATE - 2 * Math.log2((1 + Math.sqrt(5)) / 2)) < 1e-12, "magnitude rate");
+  const J = one("block-cost").data.costs({ code: "rank", p: 0.24, beta: 0, shared: true });
+  same([4, 8, 16, 32].map((m) => Math.floor(1e6 * J[m])).join(), "893718,982012,958426,891707", "shared-voice floors");
+}
+
+// Which additional observation resolves the tables, and what the dual checks catch.
+{
+  const { tables } = one("marionette-rank").data;
+  same([0, 1, 2].map((stage) => tables(stage).length).join(), "20,10,4", "the nested table counts");
+  same(tables(2).map(({ start }) => start).join(), "9,10,11,12", "absolute starts distinguish all four");
+  const { checks: column, syndrome, vowRates } = one("tag-syndrome").data;
+  same(new Set(range(0, 64).map((site) => column(site).join())).size, 64, "distinct single-flip columns");
+  for (let tag = 0; tag < 64; tag++) for (let error = 0; error < 64; error++) {
+    const different = [16, 4, 1].filter((s) => Math.floor(tag / s) % 4 !== Math.floor(error / s) % 4).length;
+    const odd = syndrome(tag, error);
+    assert.ok(odd.length === (different === 0 ? 0 : different === 1 ? 4 : 6) && odd.length === new Set(odd).size);
+  }
+  checks++;
+  const [local, cutoff, balanced] = vowRates();
+  ok(local[0] * 7 === local[1] && cutoff[0] * 9856 === cutoff[1] * 2185
+    && balanced[0] * 14336 === balanced[1] * 12641, "three exact vow detection fractions");
+}
+
+// The new wheel highlights the two daughter gaps and the octave rail spans adjacent beats.
+{
+  const { rail, wheel } = one("timing-dual").data;
+  const { PHI } = one("golden-wheel").data;
+  for (let tile = 0; tile < 4; tile++) {
+    const { fetch, write } = rail(tile);
+    same(fetch[0], [440, 360, 480, 320][tile], "four observed carrier frequencies");
+    same(fetch[0], write[1], "unbroken carrier rail");
+    same(fetch.map((hz) => hz / 2).join(), write.join(), "octave fold");
+  }
+  for (let n = 13; n <= 20; n++) {
+    const arcs = wheel(n).filter((arc) => arc.split);
+    const gaps = arcs.map(({ turn, end }) => end - turn).sort((a, b) => b - a);
+    ok(gaps.length === 2 && Math.abs(gaps[0] - PHI ** -6) < 1e-12
+      && Math.abs(gaps[1] - PHI ** -7) < 1e-12, `golden split at ${n + 1} points`);
+  }
+}
+
 console.log(`test_heroes: ${NAMES.length} figures, ${checks} checks passed`);
