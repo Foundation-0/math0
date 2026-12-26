@@ -310,10 +310,8 @@ The calculation enumerates both orientations for run lengths one to
 four. Translating the run to start at zero loses no positions because
 all the indices in any one test have span below 17.
 
-The local four-pair sum is checked over nonnegative integers in
-`OddGirth.CycleWindow.turn` in [CycleWindow.lean](CycleWindow.lean).
-The other three lemmas there give sufficient conditions when eleven
-successive joins have $s_i\le9/40$, a stronger local hypothesis used
-in a preliminary argument. The proof above does not assume that stretch.
-Its starting-class estimate, count of failures, graph arguments, equality
-and stability are written proofs.
+[CycleWindow.lean](CycleWindow.lean) verifies the light-center arithmetic
+and equality restriction, the five-pair and four-pair bounds, and rational
+lower bounds for the charges at changes and nearby joins. It uses integer
+masses after scaling. The assignment to runs, graph construction, equality
+classification and compactness argument remain written proofs.
