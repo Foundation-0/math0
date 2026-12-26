@@ -14,6 +14,8 @@ No such example occurred among **91,627,205** eligible graphs up to isomorphism 
 
 For the denser cores, we tested the stronger diagnostic Φ = 2^(2n−m) (D/i)². A violation on an over-budget graph would only be a lead. Excluding K₆ (which has Φ > 1) and 4-regular ties, no Φ > 1 occurred in these streams. In particular the n = 11 degree-4-through-6 stream contained 9,036,163 bridgeless graphs after those exclusions. Its maximum was 131²/(8·49²). The n = 12 degree bands {4,5} and {5,6} overlap at the 7,848 connected 5-regular graphs. The direct census **does not** cover the full mixed band at n = 12.
 
+At n = 14 we checked all 3,459,383 connected 5-regular graphs, including one with a bridge. The maximum Φ was 981²/(128·127²), attained once. The last stream in `replay.sh` can instead be generated in two parts with `geng -cqd5D5 14 0/2` and `geng -cqd5D5 14 1/2`. Concatenate both graph6 streams before running `census`.
+
 ## Reproduction
 
 Use GCC with unsigned 128-bit integers, Bash and nauty 2.8.9. From this directory run the following in a clean build location or set GENG to an existing executable.
@@ -36,3 +38,17 @@ The script compares all output rows to [census.tsv](census.tsv). It streams conn
 Columns are n, input count, eligible count, eligible wins, 4-regular count, other eligible ties, core count, core Φ violations, all Φ violations, then the best eligible D/i, best Φ overall and best Φ on a core. For maxima we omit 4-regular graphs, and for Φ and cores also omit K₆. Core means bridgeless with degrees in {4,5,6}, after those exclusions. Each maximum is `graph6,m,D,i,multiplicity`, or a dash for an empty category.
 
 [census.cpp](census.cpp) branches on including or excluding one vertex for independent sets. For D it enumerates the complement T of S. Each chosen v must have at most deg(v)−4 neighbors in T. The recursion starts with all vertices of degree at least four available. Adding v removes the remaining neighbors of each vertex that just reached its allowance, including v itself when saturated. This never removes a feasible extension because the counts only increase. Each feasible T is visited in increasing vertex order exactly once. Comparing scores uses integer cross-products throughout.
+
+## Other checks
+
+| Family | Scope | Replay instructions |
+| --- | --- | --- |
+| All connected 5-regular graphs except K₆ | Second implementation with explicit exterior vertices and a Bernstein basis | [Separate replay](REGULAR.md#separate-replay) |
+| Arbitrary low-degree attachments | Each component induced by degree-at-least-four vertices has order at most nine. Maximum local Q was 9800/10201. | [Component counts](ATTACHMENTS.md) |
+| Arbitrary trees with small end graphs | Each added terminal graph has at most ten vertices and one attachment edge. | [Bridge invariant](BRIDGES.md) |
+| Cyclic assemblies of cut edges | Mixed rings of any length using the stated finite source classes, arbitrary 4-regular sources and cycles of length at least six. | [Transfer matrices](TRANSFER.md) |
+
+These restrictions are separate sufficient conditions. The reductions to
+finite computations are given in the linked notes. Their census portions
+assume complete graph generation by nauty. Use `export PATH="$(dirname "$GENG"):$PATH"`
+after the build above for the commands that invoke `geng` by name.

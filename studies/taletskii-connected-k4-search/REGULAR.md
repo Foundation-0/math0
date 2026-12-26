@@ -145,3 +145,15 @@ to the coefficient inequalities above. They were rounded to millionths
 and the bound at each endpoint increased by ten millionths. Only the
 integer verification enters the argument. This is a computer-assisted
 result with author replay. It has no Lean formalization or external acceptance.
+
+## Separate replay
+
+Run `python3 -I -B independent_regular.py` for a second implementation
+within this team. It generates neighborhoods by adding vertices,
+constructs explicit occupied exterior contacts, and tests all 64 choices on
+the closed neighborhood. It expands in powers of $u$ on $x=(a+u)/16$ and
+converts to Bernstein coefficients using
+$u^j=\sum_{i=j}^6\binom{i}{j}\binom{6}{j}^{-1}\binom{6}{i}u^i(1-u)^{6-i}$.
+The minimum of the 725,760 coefficients is $17/10^6$. The two checks share
+the mathematical argument and the table. Independent acceptance remains
+outstanding.

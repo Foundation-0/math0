@@ -13,5 +13,6 @@ geng=${GENG:-geng}
     "$geng" -cqd4D5 12 | "$bin/census"
     "$geng" -cqd5D5 12 | "$bin/census"
     "$geng" -cqd5D6 12 | "$bin/census"
+    "$geng" -cqd5D5 14 | "$bin/census"
 } | tee "$bin/rows"
 diff -u census.tsv "$bin/rows"
