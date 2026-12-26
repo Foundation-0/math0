@@ -52,6 +52,12 @@ uses positive association and successive applications of Hölder's
 inequality. The second uses a finite graph cover to replace leaves by
 degree-four centers.
 
+**[A numerical criterion](CREDITS.md).** For example, with degrees in
+$\{4,5,6\}$, the potential bound holds if a set of at most $n_6/11$
+degree-five vertices meets every triangle among degree-five vertices.
+Here $n_6$ is the number of degree-six vertices. The general criterion
+also permits low vertices in unrestricted positions.
+
 **[Allowing triangles](K4_FREE.md).** In the 4/5 band it is enough that
 the degree-five vertices induce a graph with no four-clique. The proof
 bounds the number of sets inducing maximum degree at most one on any
@@ -76,6 +82,7 @@ sha256sum -c SHA256SUMS
 python3 -I -B -W error verify_five_regular.py
 python3 -I -B -W error verify_reductions.py
 python3 -I -B -W error verify_branching.py
+python3 -I -B -W error verify_credits.py
 python3 -I -B -W error verify_modules.py
 python3 -I -B -W error verify_k4_free.py
 python3 -I -B -W error verify_sites.py

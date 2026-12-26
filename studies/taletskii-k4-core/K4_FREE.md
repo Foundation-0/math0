@@ -120,15 +120,16 @@ Multiplication proves the theorem.
 
 Let $G$ be finite, simple, nonempty and connected. As elsewhere, call
 degree below four low. Write $P$ for the vertices of degree at least five
-and $O$ for the degree-five vertices without low neighbors.
+and $O$ for the degree-five vertices without low neighbors. Measure
+all degrees and low-neighbor counts in the original $G$.
 
 * For each component of $G[P]$ containing a triangle entirely in $O$,
   require that the whole component is in $O$ and is either four-clique-free,
   $K_4$ itself, or $K_6$ minus one edge. Call these components exceptional.
-* In the graph induced by the original non-low vertices, each degree-four
-  vertex with a low neighbor must either have a radius-ten ball consisting
-  of a tree of original degree-four vertices, or have no neighbor of
-  degree four and no neighbor in any exceptional component.
+* Each degree-four vertex with a low neighbor must either have a
+  radius-ten ball consisting of a tree of original degree-four vertices,
+  or have no neighbor of degree four and no neighbor in any exceptional
+  component. Take the ball in the graph induced by the non-low vertices.
 
 Then $\Phi(G)\le1$ with equality only for a singleton or a 4-regular graph,
 and equality holds in both cases. Hence for $m\le2n$ the connected
