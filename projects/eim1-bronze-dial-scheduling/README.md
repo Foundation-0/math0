@@ -18,13 +18,17 @@ For read starts $x_i$ with $x_0=0$, first order has edges $x_i\ge x_{i-1}+a$ and
 
 Each buffer can finish at most $\lfloor T/(a+b)\rfloor$ tiles. Reading a batch of $B$ together and writing it together attains the resulting bound. At $a=b=1$, the exact optimum is $2\lceil N/B\rceil$. It is 4 for $N=6,B=4$, where dividing the 12 transfers by 4 would give 3.
 
-At $(N,B,a,b)=(16,2,1,8)$, batching takes 72 beats, doubling in first order takes 39, and combining both takes 36.
+At $(N,B,a,b)=(16,2,1,8)$, batching takes 72 beats, doubling in first order takes 39, and combining both takes 36. In this unlimited-port model, doubling the buffers in first order strictly beats batching at the original capacity if $N>B$ and $2B\le B_c$. For $(N,B,a,b)=(4,2,2,3)$, $B<B_c$ still holds and batching wins 10 to 11.
 
 For a fixed nonempty buffer word $w$ and beat capacity $k$, a beat may use each buffer at most once. Each minimal forbidden block gives an interval of cut positions that must contain a cut. Choose the right endpoint of the interval that ends first, then repeat on the intervals it misses. The chosen intervals are disjoint, so the cuts attain the lower bound from interval packing.
 
 If $\nu$ is the maximum number of disjoint conflict intervals, this proves $T_{\min}(w,k)=1+\nu$. Each row of the cut incidence matrix has consecutive ones, so the matrix is totally unimodular and the linear relaxation has an integral optimum.
 
 The vertex cover matrix of a five-cycle $C_5$ has determinant of magnitude 2. Half on every vertex and half on every dual edge certify an LP optimum of $5/2$. An integer cover needs 3 vertices.
+
+The vertex cover incidence matrix of an even cycle such as $C_4$ is totally unimodular because the cycle is bipartite. The corresponding matrix of an odd cycle has determinant of magnitude 2.
+
+For cyclic conflict intervals, try each cut in a shortest interval and solve the remaining intervals with the line greedy algorithm. Taking the smallest count gives the exact answer.
 
 ## 2. Exact retiming with separate read and write ports
 
@@ -49,6 +53,22 @@ First order at doubled capacity takes $NL+1$. Retiming beats it exactly when $X_
 For one read and one write port with $L=1$ and $B\ge2$, first order at $B$ already attains the lower bound $N+1$. A batch of $s\ge2$ tiles spans $2s-1$ beats. At a boundary the next batch can start its first read on the previous batch's last write beat. A final singleton needs two beats. Summing gives $2N-2\lceil N/B\rceil+1+[N\bmod B=1]$.
 
 With $P$ shared ports, unit latency and full batches with $P\mid B\mid N$, each batch takes $B/P$ read beats and the same number of write beats. That fills the ports for the lower bound $2N/P$ beats. Each tile spends $B/P-1$ extra beats in its buffer, so increasing a full batch beyond $P$ at these aligned sizes costs $H=N(B/P-1)$ without speeding up the schedule.
+
+With equal read and write latency $L>1$ on $P$ shared ports, the useful batch cap is $PL$ for aligned full batches. At $PL\mid B\mid N$, batches of size $PL$ already reach the bound $2N/P+L-1$, so larger aligned batches cannot improve it. With $P$ ports in each direction and latencies $a,b$, $B=P(a+b)$ reaches the port limit.
+
+### Certifying in-order schedule linearizer
+
+[`dial_scheduler_ref.py`](dial_scheduler_ref.py) sorts a legal retimed schedule by issue time to produce an ordinary in-order program. Each transfer can issue by its original time because its predecessors have already issued by theirs and the original schedule had enough port capacity at that time. The replay checks matched the retimed finish time on all 6,048 machines.
+
+At $N=16$, $B=4$ and read and write latencies $a=4,b=1$ with one port in each direction, the in-order program runs in 23 beats, down from 65 in first order ($2.83\times$).
+
+Three buffer reuses and three read port steps give $X_{15}\ge 3(4+1)+3=18$. The final read and write take five more beats, proving 23 optimal among legal tile-order schedules.
+
+The planner reaches its lower bound on 4,032 of 4,032 machines with separate ports and 1,849 of 2,016 with shared ports. Optimality for the remaining 167 shared-port cases is open in this check.
+
+At $B=P(a+b)$ the separate ports can run at full rate. In the example a fifth buffer brings the finish time to 20 beats, and a sixth leaves it at 20. For a fixed dial program, the per-beat counter pair `(#I, #O)` records read and write issues and recovers the rhythm. The pair is lossless across the 159 dial schedules. The signed difference alone gives nine collisions.
+
+Run the reference script with the same interpreter flags as the verifier below. It generates the dial schedules locally and skips four codec checks when the optional register is absent.
 
 ## 3. The Pareto frontier and the area of unfinished work
 
@@ -80,6 +100,8 @@ Ask issues the next transfer. Wait closes the beat. Count each decision prefix s
 
 If the machine exposes $J$ empty beats where Wait must advance time, those add $J$ blocked Asks. Thus `#blocked Ask - #blocked Wait = J`. The dial has 224 of each and $J=0$. A single read with latency 3 and its write has counts 4 and 2.
 
+In one run, with `blkAsk` and `blkWait` counting blocked moves along that run, `early_waits = blkWait - blkAsk + bubbles`. An early wait closes a nonempty beat while Ask is legal. A bubble is an empty beat that must advance time.
+
 The program `story.ABCD` shows three limits of the identity.
 
 | Rule change | Count or effect |
@@ -103,6 +125,8 @@ Removing the release and issue-order edges gives the Marionettes serial-station 
 
 Issue one frame every $R$ fast beats into $B$ cyclic slots. A frame holds its slot for $L$ beats and releases one beat after consumption. The first reuse is $BR$ beats after its prior issue, so every reuse stays on time exactly when $BR\ge L+1$. At $R=4$ and $L=4,8,12$, the minimum capacities are 2, 3 and 4.
 
+For irregular consumption times, the gap between uses of a buffer must still be at least $L+1$. Startup and port limits can cause stalls even when every gap passes. The $O(N)$ forward plan in `prefetch` checks all three constraints. Feasibility is monotone in $B$, so `size_prefetch` uses binary search to find the smallest feasible capacity.
+
 A balanced carry word schedules a fractional event rate $p/q$. Emit $e_t=\lfloor(t+1)p/q\rfloor-\lfloor tp/q\rfloor$. The error on any window is the difference of two endpoint floor errors. It has magnitude at most $(q-1)/q$ for coprime $p,q$.
 
 Any periodic binary word with $p$ ones has all $q$ distinct residues among its scaled prefix errors modulo $q$, so its error spread is at least $q-1$ in scaled units. The 8:5 colour word reaches the optimal window error bound of $12/13<1$ event. Exactly 13 of the 1,287 placements of eight events in 13 slots attain that spread. Grouping the eight events first raises the spread to $40/13$.
@@ -111,6 +135,8 @@ Any periodic binary word with $p$ ones has all $q$ distinct residues among its s
 
 
 - **Spiral area and buffer energy.** $A/\pi$ charges unfinished work. Buffer residency is $H+2N$. The same `2222` rhythm permits $H=0$ with `RR WW RR WW` and $H=4$ with `RR RR WW WW`. Of 106 areas, 34 admit different $H$. At nine transfers, `113112` and `121131` have the same area $5657/486$ and are distinct even up to reversal.
+
+  Adding minima, maxima and their first positions to $(T,W_1,W_2)$ still gives matching summaries for `1131124` and `1211314` at 13 transfers, the first collision with at most four transfers per beat. A summary mismatch certifies `DIFFERENT`. A match gives `UNKNOWN`.
 
 - **Image 08 writeback.** The trace is `R RW RW RW W`, with four reads and four writes and one full beat per write. The octave between read and write marks identifies the roles. It leaves the issue rate unchanged.
 
