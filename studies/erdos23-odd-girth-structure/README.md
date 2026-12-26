@@ -19,7 +19,7 @@ $C_g$ with equal class sizes, for nonempty graphs in the stated classes.
 | Every $k\ge1$, all graphs of odd girth at least $g$ | $D_2\le 5N^2/(4k^2)$ | [Lean graph theorem](Bipartization.lean), including the layer estimate and the Boolean cut |
 | Every $k\ge6$, same graphs | [Stronger uniform bound](Uniform.md) with leading coefficient $\arccos(13/200)^2/2\approx1.134$ in units of $N^2/k^2$ | Written proof, [Lean](UniformCore.lean) for three integer inequalities only |
 | Every $k\ge6$, graphs mapping to any generalized Andrásfai graph $F_{\ell,k}$ | [Sharp weighted bound and equality](Circular.md) | [Lean threshold and cut](Circular.lean), written reduction and equality |
-| Every $k\ge95$, graphs of odd girth at least $g$ mapping to $C_{g-2}$ | [Sharp weighted bound and equality](CycleTarget.md), also linear stability for both circular classes | Written proof, [Lean](CycleWindow.lean) for four arithmetic steps |
+| Every $k\ge9$, graphs of odd girth at least $g$ mapping to $C_{g-2}$ | [Sharp weighted bound and equality](CycleTarget.md), also linear stability for both circular classes | Written proof, [Lean](CycleWindow.lean) for the four-pair sum |
 | Every $k\ge2$, homomorphic preimages of subdivisions of planar graphs with odd girth at least $g$ and every edge subdivided at least once | [Sharp weighted bound and equality](Packing.md), also a fractional packing result without planarity | Written proof using Guenin's theorem for the cut conclusion |
 | Every $k\ge2$, graphs mapping to the Möbius ladder $M_{4k}$ | [Sharp bound and equality](Ladder.md) | [Lean](Ladder.lean) gives a Boolean cut on every integral weighted ladder. Lifting and equality are written |
 | $k=3,4,5$, all graphs of odd girth at least $g$ | [Linear edit stability](Stability.md) and equality, including $g=11$ | Written proof with independent integer checks of [five-point](Five.md) and [four-point](K5.md) certificates |
@@ -119,6 +119,7 @@ python3 -I -B -W error check_five.py
 python3 -I -B -W error check_equality.py data/ERDOS23_K5_CERT.json
 python3 -I -B -W error check_structure.py
 python3 -I -B -W error check_cycle.py
+python3 -I -B -W error check_cycle_nine.py
 lean Bipartization.lean
 lean Profile.lean
 lean UniformCore.lean
@@ -133,7 +134,8 @@ structure check also exercises the circular cut construction on 272 weighted
 templates and the numerical inequalities on 995 layer profiles.
 The cycle check tests seam and flip charges on the full allowed cell
 pairs at selected orders, then computes odd girth and possible endpoint
-assignments for both tetrahedron examples. The
+assignments for both tetrahedron examples. The additional arithmetic checker
+verifies the constants, identities and possible positions of failed centers. The
 bundled certificates are from #310 and #311, with provenance and hashes
 in the corresponding notes and scripts. No checkout of those branches
 is necessary.

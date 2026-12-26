@@ -96,7 +96,7 @@ def check_tetrahedron(m, short):
 
 
 if __name__ == "__main__":
-    for size in (11, 13, 189):
+    for size in (11, 13, 17, 189):
         check_charges(size)
         check_tetrahedron(size, 2)
         check_tetrahedron(size, 3)
