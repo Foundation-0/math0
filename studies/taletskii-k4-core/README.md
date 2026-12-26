@@ -35,13 +35,30 @@ neighbor below degree four and each degree-five vertex has at most one
 neighbor of degree at least five or at least two below four. The argument
 includes a direct proof of a multivariate independent-set lower bound.
 
+**[Triangle-free induction](BRANCHING.md).** The same connected theorem
+also holds if no degree-four vertex has a neighbor below degree four and
+the graph induced by the degree-five and degree-six vertices is triangle-free.
+The proof allows arbitrary bridges and unbounded maximum degree.
+
 Run from this directory with Python 3.10 or later and the standard library.
 
 ```sh
 sha256sum -c SHA256SUMS
 python3 -I -B -W error verify_five_regular.py
 python3 -I -B -W error verify_reductions.py
+python3 -I -B -W error verify_branching.py
+python3 -I -B -W error validate_five_regular.py
 ```
 
 The argument and computations are supplied for review. There is no Lean
 formalization or claim of independent acceptance.
+
+[validate_five_regular.py](validate_five_regular.py) builds explicit exterior
+graphs for the boundary data and uses integer interpolation as a second
+coefficient check. It shares the primary tables. The parallel study
+[#355 at 7dca285](https://github.com/Foundation-0/math0/blob/7dca2855bb5286bc3603887ab983a82065477e43/studies/taletskii-connected-k4-search/REGULAR.md)
+also obtained the 5-regular conclusion by a different local certificate.
+It uses 34 edge statistics on ordinary neighborhoods. Here 28 corrections
+suffice by enlarging the neighborhoods that induce a five-clique minus an edge.
+The two exact upper bounds on $\log(D_4/i)/n$ are respectively
+$2769289/16000000$ and $414689/2400000$.
