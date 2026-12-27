@@ -1,0 +1,6 @@
+name = "pulse"
+version = "1.0.0"
+defaultTargets = ["Pulse"]
+
+[[lean_lib]]
+name = "Pulse"
