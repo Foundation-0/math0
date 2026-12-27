@@ -1,0 +1,6 @@
+A4_integer sites=1330 orbits 4x10 6x5 12x105 unions=565973 min_odd_losses_at_least12=3
+S4_rotations sites=1330 orbits 6x5 8x5 12x5 24x50 unions=1651 min_odd_losses_at_least12=3
+S4_tetrahedral sites=1330 orbits 4x10 6x5 12x45 24x30 unions=169853 min_odd_losses_at_least12=3
+A4_phi sites=728 orbits 4x8 6x4 12x56 unions=111858 min_odd_losses_at_least12=3
+S4_phi sites=728 orbits 6x4 8x4 12x4 24x26 unions=714 min_odd_losses_at_least12=3
+A5_phi sites=744 orbits 12x12 20x12 30x12 unions=246 min_odd_losses_at_least12=6
