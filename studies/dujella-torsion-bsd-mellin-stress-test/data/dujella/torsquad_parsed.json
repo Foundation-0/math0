@@ -1,0 +1,356 @@
+{
+ "source": "https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html",
+ "title": "High rank elliptic curves with prescribed torsion over quadratic fields",
+ "maintainer": "Andrej Dujella, University of Zagreb",
+ "n_torsion_structures": 26,
+ "records": [
+  {
+   "torsion": "0",
+   "rank_lower_bound": 36,
+   "rank_conditional_parity": null,
+   "disc_d": "-3",
+   "references": [],
+   "disc_d_resolved": [
+    "-3"
+   ]
+  },
+  {
+   "torsion": "Z/2Z",
+   "rank_lower_bound": 28,
+   "rank_conditional_parity": null,
+   "disc_d": "-1",
+   "references": [],
+   "disc_d_resolved": [
+    "-1"
+   ]
+  },
+  {
+   "torsion": "Z/3Z",
+   "rank_lower_bound": 22,
+   "rank_conditional_parity": null,
+   "disc_d": "-3",
+   "references": [],
+   "disc_d_resolved": [
+    "-3"
+   ]
+  },
+  {
+   "torsion": "Z/4Z",
+   "rank_lower_bound": 16,
+   "rank_conditional_parity": null,
+   "disc_d": "605113",
+   "references": [
+    "Vo"
+   ],
+   "disc_d_resolved": [
+    "605113"
+   ]
+  },
+  {
+   "torsion": "Z/5Z",
+   "rank_lower_bound": 13,
+   "rank_conditional_parity": null,
+   "disc_d": "367327",
+   "references": [],
+   "disc_d_resolved": [
+    "367327"
+   ]
+  },
+  {
+   "torsion": "Z/6Z",
+   "rank_lower_bound": 15,
+   "rank_conditional_parity": null,
+   "disc_d": "330374",
+   "references": [],
+   "disc_d_resolved": [
+    "330374"
+   ]
+  },
+  {
+   "torsion": "Z/7Z",
+   "rank_lower_bound": 10,
+   "rank_conditional_parity": null,
+   "disc_d": "30781",
+   "references": [],
+   "disc_d_resolved": [
+    "30781"
+   ]
+  },
+  {
+   "torsion": "Z/8Z",
+   "rank_lower_bound": 10,
+   "rank_conditional_parity": 11,
+   "disc_d": "1680281",
+   "references": [],
+   "disc_d_resolved": [
+    "1680281"
+   ]
+  },
+  {
+   "torsion": "Z/9Z",
+   "rank_lower_bound": 8,
+   "rank_conditional_parity": null,
+   "disc_d": "408729",
+   "references": [],
+   "disc_d_resolved": [
+    "408729"
+   ]
+  },
+  {
+   "torsion": "Z/10Z",
+   "rank_lower_bound": 8,
+   "rank_conditional_parity": null,
+   "disc_d": "234649",
+   "references": [],
+   "disc_d_resolved": [
+    "234649"
+   ]
+  },
+  {
+   "torsion": "Z/11Z",
+   "rank_lower_bound": 3,
+   "rank_conditional_parity": null,
+   "disc_d": "12601",
+   "references": [
+    "Vo"
+   ],
+   "disc_d_resolved": [
+    "12601"
+   ]
+  },
+  {
+   "torsion": "Z/12Z",
+   "rank_lower_bound": 8,
+   "rank_conditional_parity": 9,
+   "disc_d": "d250",
+   "references": [
+    "Ad"
+   ],
+   "disc_d_resolved": [
+    "250"
+   ]
+  },
+  {
+   "torsion": "Z/13Z",
+   "rank_lower_bound": 2,
+   "rank_conditional_parity": null,
+   "disc_d": "193",
+   "references": [
+    "Ra1"
+   ],
+   "disc_d_resolved": [
+    "193"
+   ]
+  },
+  {
+   "torsion": "Z/14Z",
+   "rank_lower_bound": 3,
+   "rank_conditional_parity": null,
+   "disc_d": "430",
+   "references": [
+    "HH"
+   ],
+   "disc_d_resolved": [
+    "430"
+   ]
+  },
+  {
+   "torsion": "Z/15Z",
+   "rank_lower_bound": 2,
+   "rank_conditional_parity": null,
+   "disc_d": "190",
+   "references": [
+    "Vo"
+   ],
+   "disc_d_resolved": [
+    "190"
+   ]
+  },
+  {
+   "torsion": "Z/16Z",
+   "rank_lower_bound": 4,
+   "rank_conditional_parity": null,
+   "disc_d": "-183443183",
+   "references": [
+    "Vo"
+   ],
+   "disc_d_resolved": [
+    "-183443183"
+   ]
+  },
+  {
+   "torsion": "Z/18Z",
+   "rank_lower_bound": 2,
+   "rank_conditional_parity": null,
+   "disc_d": "9049",
+   "references": [
+    "BBDN",
+    "Vo"
+   ],
+   "disc_d_resolved": [
+    "9049"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/2Z",
+   "rank_lower_bound": 22,
+   "rank_conditional_parity": 23,
+   "disc_d": "d173",
+   "references": [
+    "Li1"
+   ],
+   "disc_d_resolved": [
+    "173"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/4Z",
+   "rank_lower_bound": 15,
+   "rank_conditional_parity": null,
+   "disc_d": "9739",
+   "references": [],
+   "disc_d_resolved": [
+    "9739"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/6Z",
+   "rank_lower_bound": 10,
+   "rank_conditional_parity": 11,
+   "disc_d": "624341",
+   "references": [
+    "ADJBP",
+    "Ad"
+   ],
+   "disc_d_resolved": [
+    "624341"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/8Z",
+   "rank_lower_bound": 8,
+   "rank_conditional_parity": null,
+   "disc_d": "31230597",
+   "references": [
+    "ADJBP"
+   ],
+   "disc_d_resolved": [
+    "31230597"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/10Z",
+   "rank_lower_bound": 5,
+   "rank_conditional_parity": null,
+   "disc_d": "2740223761",
+   "references": [],
+   "disc_d_resolved": [
+    "2740223761"
+   ]
+  },
+  {
+   "torsion": "Z/2Z x Z/12Z",
+   "rank_lower_bound": 5,
+   "rank_conditional_parity": null,
+   "disc_d": "-295935",
+   "references": [],
+   "disc_d_resolved": [
+    "-295935"
+   ]
+  },
+  {
+   "torsion": "Z/3Z x Z/3Z",
+   "rank_lower_bound": 10,
+   "rank_conditional_parity": null,
+   "disc_d": "-3",
+   "references": [
+    "Be"
+   ],
+   "disc_d_resolved": [
+    "-3"
+   ]
+  },
+  {
+   "torsion": "Z/3Z x Z/6Z",
+   "rank_lower_bound": 6,
+   "rank_conditional_parity": null,
+   "disc_d": "-3",
+   "references": [
+    "JB"
+   ],
+   "disc_d_resolved": [
+    "-3"
+   ]
+  },
+  {
+   "torsion": "Z/4Z x Z/4Z",
+   "rank_lower_bound": 8,
+   "rank_conditional_parity": null,
+   "disc_d": "-1",
+   "references": [
+    "Pe"
+   ],
+   "disc_d_resolved": [
+    "-1"
+   ]
+  }
+ ],
+ "d_subscripts": {
+  "20": "23527693330602837355",
+  "38": "-13080202451791728142732419552620039421"
+ },
+ "references": {
+  "Ad": "N. Adzaga, An elliptic curve of rank at least eight with torsion Z /12 Z over a quadratic field , preprint, 2026.",
+  "ACP": "J. Aguirre, F. Castaneda, J. C. Peral, High rank elliptic curves with torsion group Z /(2 Z ) , Math. Comp. 73 (2004), 323-331.",
+  "ADJBP": "J. Aguirre, A. Dujella, M. Jukic Bokun, J. C. Peral, High rank elliptic curves with prescribed torsion group over quadratic fields , Period. Math. Hungar. 68 (2014), 222-230.",
+  "At": "Y. AttarBashi, Personal communication, 2021, 2022.",
+  "CLR": "D. T. Costa and A. Lozano-Robledo, An elliptic curve of rank ≥ 34 and root number -1 over a quadratic field , preprint, 2026.",
+  "Be": "O. Benamara, Elliptic curves with torsion Z /3 Z × Z /3 Z and rank at least ten over Q (√−3) , preprint, 2026.",
+  "BBDN": "J. Bosman, P. Bruin, A. Dujella and F. Najman, Ranks of elliptic curves with prescribed torsion over number fields , Int. Math. Res. Not. IMRN 2014 (11) (2014), 2885-2923.",
+  "Du": "A. Dujella, Personal communication, 2001, 2006, 2022.",
+  "DJB": "A. Dujella and M. Jukic Bokun, On the rank of elliptic curves over Q (i) with torsion group Z /4 Z × Z /4 Z , Proc. Japan Acad. Ser. A Math. Sci. 86 (2010), 93-96.",
+  "DJBS": "A. Dujella, M. Jukic Bokun and I. Soldo, On the torsion group of elliptic curves induced by Diophantine triples over quadratic fields , Rev. R. Acad. Cienc. Exactas Fis. Nat. Ser. A Math. RACSAM 111 (2017), 1177-1185.",
+  "DK": "A. Dujella and L. Kulesz, Torsion group Z/7Z, rank = 5 , (2001)",
+  "DL": "A. Dujella and O. Lecacheux, Torsion group Z/7Z, rank = 5 , (2009)",
+  "DN": "A. Dujella and F. Najman, Elliptic curves with large torsion and positive rank over number fields of small degree and ECM factorization , Period. Math. Hungar. 65 (2012), 193-203.",
+  "DP1": "A. Dujella and J. C. Peral, Torsion group Z/8Z, rank = 5 , (2012)",
+  "DP2": "A. Dujella and J. C. Peral, Construction of high rank elliptic curves , J. Geom. Anal. 31 (2021), 6698-6724.",
+  "DP3": "A. Dujella and J. C. Peral, Torsion group Z/2Z × Z/4Z, rank = 8 , (2016)",
+  "El1": "N. D. Elkies, Z 28 in E( Q ), etc. , Number Theory Listserver, May 2006.",
+  "El2": "N. D. Elkies, Personal communication, 2006, 2009.",
+  "El3": "N. D. Elkies, Three lectures on elliptic surfaces and curves of high rank , Lecture notes, Oberwolfach, 2007, arXiv:0709.2908.",
+  "El4": "N. D. Elkies, j = 0; rank 15; also 3-rank 6 and 7 in real and imaginary quadratic fields , Number Theory Listserver, Dec 2009.",
+  "El5": "N. D. Elkies, Rank of an elliptic curve and 3-rank of a quadratic field via the Burgess bounds , Proceedings of ANTS-16, (2024).",
+  "EK1": "N. D. Elkies and Z. Klagsbrun, New rank records for elliptic curves having rational torsion , Proceedings of the Fourteenth Algorithmic Number Theory Symposium, Mathematical Sciences Publishers, Berkeley, 2020, pp. 233-250.",
+  "EK2": "N. D. Elkies and Z. Klagsbrun, Z 29 in E( Q ) , Number Theory Listserver, Aug 2024.",
+  "EKL": "N. Elkies, Z. Klagsbrun and S. Li, , ICARM Research Announcement, Oct 2026.",
+  "ER": "N. D. Elkies and N. F. Rogers, Elliptic curves x 3 + y 3 = k of high rank , Proceedings of ANTS-6 (D. Buell, ed.), Lecture Notes in Comput. Sci. 3076 (2004), 184-193.",
+  "Er": "Y. G. Eroshkin, Personal communication, 2008, 2009, 2011.",
+  "Fi": "T. A. Fisher, Personal communication, 2009.",
+  "HH": "L. Halbeisen and N. Hungerbühler, Personal communication, 2020.",
+  "HHVZ": "L. Halbeisen, N. Hungerbühler, A. Shamsi Zargar, M. Voznyy, A geometric approach to elliptic curves with torsion groups Z /10 Z , Z /12 Z , Z /14 Z , and Z /16 Z , Rad Hrvat. Akad. Znan. Umjet. Mat. Znan. 27 (2023), 87-109.",
+  "He": "L. Helm, Personal communication, 2026.",
+  "JB": "M. Jukic Bokun, On the rank of elliptic curves over Q (√-3) with torsion groups Z /3 Z × Z /3 Z and Z /3 Z × Z /6 Z , Proc. Japan Acad. Ser. A Math. Sci. 87 (2011), 61-64.",
+  "JB2": "M. Jukic Bokun, Elliptic curves over quadratic fields with fixed torsion subgroup and positive rank , Glas. Mat. Ser. III 47 (2012), 277-284.",
+  "Ka": "S. Kamienny, Torsion points on elliptic curves and q -coefficients of modular forms , Invent. Math. 109 (1992), 221-229.",
+  "KM": "M. A. Kenku and F. Momose, Torsion points on elliptic curves defined over quadratic fields , Nagoya Math. J. 109 (1988), 125-149.",
+  "Kl": "Z. Klagsbrun, Personal communication, 2020.",
+  "Ku": "L. Kulesz, Arithmetique des courbes algebriques de genre au moins deux , These de doctorat, Universite Paris 7, 1998.",
+  "Le1": "O. Lecacheux, Rang de courbes elliptiques sur Q avec un groupe de torsion isomorphe a Z /5 Z , C. R. Acad. Sci. Paris Ser. I Math. 332 (2001), 1-6.",
+  "Le2": "O. Lecacheux, Rang de courbes elliptiques dont le groupe de torsion est non trivial , Ann. Sci. Math. Quebec 28 (2004), 145-151.",
+  "Li1": "S. Li, Elliptic curve rank leaderboard: curve 4119 , ICARM Research Announcement, Oct 2026.",
+  "Li2": "S. Li, Elliptic curve rank leaderboard: curve 5641 , ICARM Research Announcement, Oct 2026.",
+  "Me": "J.-F. Mestre, Rang des courbes elliptiques d'invariant donné , C. R. Acad. Sci. Paris 314 (1992), 919-922.",
+  "Na": "F. Najman, Some rank records for elliptic curves with prescribed torsion over quadratic fields , An. Stiint. Univ. \"Ovidius\" Constanta Ser. Mat. 22 (2014), 215-220.",
+  "Na2": "F. Najman, Personal communication, 2026.",
+  "Pe": "V. Petricevic, Personal communication, 2022.",
+  "Ra1": "F. P. Rabarison, Structure de torsion des courbes elliptiques sur les corps quadratiques , Acta Arith. 144 (2010), 17-52.",
+  "Ra2": "R. Rathbun, Torsion group Z/10Z, rank = 3 , (2003)",
+  "SZ": "U. Schneiders and H.G. Zimmer, The rank of elliptic curves upon quadratic extensions , in: Computational Number Theory (A. Petho, H.C. Williams, H.G. Zimmer, eds.), de Gruyter, Berlin, 1991, pp. 239-260.",
+  "Si1": "S. Singh, Elliptic curve rank leaderboard: curve 6647 , ICARM Research Announcement, Nov 2026.",
+  "Si2": "S. Singh, Elliptic curve rank leaderboard: curve 6675 , ICARM Research Announcement, Nov 2026.",
+  "vB": "M. van Beek, Computing the Cassels-Tate pairing , PhD thesis, University of Cambridge, 2015.",
+  "Vo": "M. Voznyy, Personal communication, 2021, 2022, 2023, 2024, 2025, 2026.",
+  "Wa": "M. Watkins, Personal communication, 2005."
+ }
+}
