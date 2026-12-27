@@ -1,0 +1,6 @@
+name = "cyclic_checks"
+version = "1.0.0"
+defaultTargets = ["CyclicChecks"]
+
+[[lean_lib]]
+name = "CyclicChecks"
