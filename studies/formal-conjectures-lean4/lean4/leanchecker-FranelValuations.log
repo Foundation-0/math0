@@ -1,0 +1,2 @@
+lake env "$HOME/.local/bin/leanchecker" --fresh FranelValuations
+exit status 0

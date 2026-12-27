@@ -1,0 +1,20 @@
+polygonal 5 prefix 923 checked_pairs 7348 survivors 67 optimum 40 disjoint_gaps 61
+polygonal 7 prefix 1722 checked_pairs 13740 survivors 52 optimum 25 disjoint_gaps 72
+{"h": 13, "half_row": 16, "leading_mod8": 1, "q": 5, "second_mod16": 12, "through": 9, "tie": 19}
+{"h": 16, "half_row": 32, "leading_mod8": 1, "q": 6, "second_mod16": 12, "through": 10, "tie": 48}
+{"h": 19, "half_row": 64, "leading_mod8": 1, "q": 7, "second_mod16": 12, "through": 11, "tie": 109}
+{"h": 22, "half_row": 128, "leading_mod8": 1, "q": 8, "second_mod16": 12, "through": 12, "tie": 234}
+{"h": 25, "half_row": 256, "leading_mod8": 1, "q": 9, "second_mod16": 12, "through": 13, "tie": 487}
+{"h": 28, "half_row": 512, "leading_mod8": 1, "q": 10, "second_mod16": 12, "through": 14, "tie": 996}
+{"h": 31, "half_row": 1024, "leading_mod8": 1, "q": 11, "second_mod16": 12, "through": 15, "tie": 2017}
+{"h": 34, "half_row": 2048, "leading_mod8": 1, "q": 12, "second_mod16": 12, "through": 16, "tie": 4062}
+{"h": 37, "half_row": 4096, "leading_mod8": 1, "q": 13, "second_mod16": 12, "through": 17, "tie": 8155}
+{"h": 40, "half_row": 8192, "leading_mod8": 1, "q": 14, "second_mod16": 12, "through": 18, "tie": 16344}
+{"h": 43, "half_row": 16384, "leading_mod8": 1, "q": 15, "second_mod16": 12, "through": 19, "tie": 32725}
+{"h": 46, "half_row": 32768, "leading_mod8": 1, "q": 16, "second_mod16": 12, "through": 20, "tie": 65490}
+{"h": 49, "half_row": 65536, "leading_mod8": 1, "q": 17, "second_mod16": 12, "through": 21, "tie": 131023}
+{"h": 52, "half_row": 131072, "leading_mod8": 1, "q": 18, "second_mod16": 12, "through": 22, "tie": 262092}
+{"h": 55, "half_row": 262144, "leading_mod8": 1, "q": 19, "second_mod16": 12, "through": 23, "tie": 524233}
+{"h": 58, "half_row": 524288, "leading_mod8": 1, "q": 20, "second_mod16": 12, "through": 24, "tie": 1048518}
+odd_prime_cases 477
+{"rotations": 195762, "short_even": 13908, "short_full": 14092, "slope_modulus": 131328, "terms": 65582404}

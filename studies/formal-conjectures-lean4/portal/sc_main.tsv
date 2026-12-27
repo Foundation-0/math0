@@ -1,0 +1,91 @@
+71c3345fe29f46745f264ee48e197e57b29719df	2026-12-26T21:09:23-06:00	Formalize the Komornik square-Pisot theorem in Lean (#2972)
+c82d4f3022d4f9ae12a88e5c055b3d20c4dd806e	2026-12-26T20:58:13-06:00	Formalize the signed Cesàro sum results in Lean (#3052)
+64537da6f4f1775cf15103f796d43510b8627a85	2026-12-26T20:45:21-06:00	Formalize the necessity half of the Erdős 177 entropy threshold in Lean (#2973)
+dcc0826e04c81a9a5d3766dc859297a4b6e89b0f	2026-12-26T20:34:47-06:00	Formalize the aggregate maximal power-sum bound in Lean (#2974)
+a2faa8426c650cacaa9877137dd506b7d77a6205	2026-12-26T20:25:07-06:00	Formalize the sharp radius for prescribed critical points in Lean (#2976)
+60af5934bfc793d46d4d9730107a3fe06a1233aa	2026-12-26T20:15:22-06:00	Formalize the edge-deletion theorem at fixed dichromatic number in Lean (#2980)
+1981170202c8ead9af50cbb9f40e66f754d5af2e	2026-12-26T20:05:46-06:00	Formalize the squarefree partition theorems in Lean (#3047)
+3a10c0ee504a7f7b9a84c5484294dbfbedfaabfe	2026-12-26T19:57:18-06:00	Formalize the primorial chain-sum power bound in Lean (#2982)
+66d0539b98454188f032c1480e460cd4b56117ba	2026-12-26T19:39:45-06:00	Formalize the equal matchings threshold in Lean (#3046)
+e4f91b523e5b0e657aad5a5f268029de1c5f73af	2026-12-26T19:27:33-06:00	Formalize the sharp triangle degree bounds in Lean (#2989)
+2f4444875ebdec3db781ed63faa0738ea8312688	2026-12-26T19:16:16-06:00	Formalize the sharp threshold subgraph bound in Lean (#2991)
+52ec6cd851d616d1ccb51a40e1e5a36f7c53412c	2026-12-26T19:05:42-06:00	Formalize the laced cups conjecture in Lean (#3044)
+1b5dbcf4be47be33f987f081dc07a6abd12762dd	2026-12-26T18:58:52-06:00	Formalize the polynomial sampling results in Lean (#3034)
+f9a1de07d4c9baf78a1464aee013170b99aa4ef1	2026-12-26T18:35:52-06:00	Formalize the induced path irregular host theorems in Lean (#2994)
+c6e77a862d681ae09c8dba540270233d549322a2	2026-12-26T18:27:54-06:00	Formalize the weak delta-system lower bound in Lean (#2997)
+8723300e77eb0ccd7c8978a6717c3e67579d9035	2026-12-26T18:11:04-06:00	Correct the status of Alexandersson’s long-cycle questions (#3033)
+3c081c6913976a8634b1b0d946fbb28f49965b28	2026-12-26T18:06:40-06:00	Formalize the flexible frameworks in Lean (#3031)
+429d754d420ee00261962b134c092422ac3306b2	2026-12-26T17:59:03-06:00	Formalize the unique additive partition criterion in Lean (#3000)
+aa5cc81de98ade4700b767ef47cdbfd1b34122ae	2026-12-26T17:50:08-06:00	Formalize the Burr-Erdős perturbation theorems in Lean (#3003)
+07bd929bd842dace45d3702c9124455a1945f079	2026-12-26T17:39:52-06:00	Formalize the line bound for finite linear spaces in Lean (#3028)
+e2f14fa8f193f633a5ac475ad6f8c73245beee85	2026-12-26T17:27:06-06:00	Formalize the connected residual graph theorem in Lean (#3019)
+93af648f90dc7799b56c56e0edadf9a5cd8d7579	2026-12-26T17:21:55-06:00	Keep the Lean status table within GitHub’s preview limit (#3029)
+1746e9a84cbafdf6c4e13ed7b2965f11ed301bef	2026-12-26T17:08:37-06:00	Formalize the induced tree result at fixed excess in Lean (#3026)
+758e16b9fe2e4c742694e87ad7add6646ece95b4	2026-12-26T16:53:15-06:00	Credit the ordered-crown proof and both supporting lemmas for Erdős 23 (#3027)
+22551b8b3281d2fd397cee6c6319dcefeca1a910	2026-12-26T16:45:41-06:00	Formalize the symmetric root count results in Lean (#3022)
+d7efa1f0bbcc1937220b4413ca1426d647071a8b	2026-12-26T16:20:35-06:00	Formalize the planar angle distribution results in Lean (#3023)
+262b281e90bca3ff2121222cf42f30bec092522f	2026-12-26T16:13:29-06:00	Formalize the singular radii results in Lean (#3024)
+74feca2446e33d858add34fd335b9b27b3701865	2026-12-26T16:03:14-06:00	Move site design, contributor notes, the xkcd aside and evaluations out of the root (#3025)
+7d05420713336c6eaf610e487b5259ecd2b80030	2026-12-26T15:57:02-06:00	Formalize the rearranged dot product results in Lean (#3021)
+22e8e8ad5f4983c021c93b12064fa26b7173b377	2026-12-26T10:53:33-06:00	Prove three graph bounds and count contacts in translative tilings (#3020)
+24d38f4ecf32508eaaa956d5b67a7b2c071c1b23	2026-12-26T10:28:10-06:00	Archive three accepted Lean proofs and verify every higher-degree pattern counterexample (#3018)
+007f83709e39c40ac83449d272ee71031be048bd	2026-12-26T10:15:29-06:00	Resolve the finite coloring bound, longest-run thresholds and a reciprocal approximation question (#3013)
+92ccb2a6f27ba239f9d95aeac5aba149fc9f8405	2026-12-26T09:43:56-06:00	Determine thresholds for excursions, colorings and lemniscates and bound similar triangles (#3002)
+a4578a34409ba354774e96a5c3514ac0d564b3f7	2026-12-26T09:23:02-06:00	Resolve three companion conjectures and publish two quantitative partial results (#3001)
+c21cf7ce7cc06a0e9d10d7583acd69936327ef9c	2026-12-26T09:01:07-06:00	Disprove the star-number bound and determine three sharp extremal estimates (#2998)
+6e88f55c8ca46c3114b91fbb0cbe3fc0986097e5	2026-12-26T08:42:59-06:00	Answer five questions on polynomial sampling, series, bases, intervals and countable cliques (#2996)
+72c892f97425dbcf7a530ef2821029882df6e763	2026-12-26T08:26:33-06:00	Add six results on random walks, orthogonal zeros, triangles and graph packings (#2993)
+0545c386e6554656a1ecdc18cc796193c2c65664	2026-12-26T07:49:21-06:00	Archive N3thunt3r69’s accepted Lean proof of ternary realization (#2990)
+14aa08955ccfc51bef6445f6689168e572de4a9a	2026-12-26T07:39:53-06:00	Add six results on extremal geometry, permutations, sums and residual graphs (#2988)
+908bd177e8197ddb1bd4b648e1edae4bc946c231	2026-12-26T07:07:07-06:00	Add four random walk results and two results on random and trigonometric series (#2981)
+434a371c2a31a2a928b2773c3b594aa39c1bd8c4	2026-12-26T06:44:36-06:00	Add six Erdős results on polynomials, gaps, perturbations and angles (#2979)
+e9ccb45f8ab81dddb134ab20d68eecebd6c98533	2026-12-26T06:19:31-06:00	Resolve five Erdős questions on set systems, permutations and signed sums (#2975)
+addcbdd4017deebb156054e853da7d482a78dd1d	2026-12-26T05:13:03-06:00	Prove the finite line bound and four graph theorems of Erdős and collaborators (#2971)
+97bf8971ba51617f85771b226b43fa5952037cf4	2026-12-26T04:50:55-06:00	Determine the growth of the number of distinct favourite sites (#2970)
+472d0713ad04bb6f6c10fd71ba83c5ff7b4afd41	2026-12-26T04:30:29-06:00	Resolve three questions from Erdős’s 1983 paper on polynomials and interpolation (#2967)
+a3bacd4e51b1fb969881c40632a42683a8151efa	2026-12-26T03:43:32-06:00	Prove the Erdős–Purdy–Straus triangle area bound and classify equality (#2963)
+6cc0b59259dce92861cab11dcd40d11c3392d8c1	2026-12-26T03:24:19-06:00	Count distinct sums of divisor chains of a primorial and answer the Erdős–Loxton question (#2962)
+be9726f06a6629da53fe84a3d2decf39afc123fd	2026-12-26T03:05:42-06:00	Determine the sharp simultaneous degree bounds for one triangle (#2960)
+ab4fae13962a57307d8ceae29a382bbc8fd1e31e	2026-12-26T02:45:47-06:00	Answer the 1988 Erdős girth-six question under both subgraph conventions (#2959)
+8a44b201982ed325968154ea3db7195a452cb831	2026-12-26T01:30:27-06:00	Prove exact edge independence in colorable graphs and sharp dichromatic deletion bounds (#2956)
+8b2ac9bdf118301f7333589a08e5e231b0a7e462	2026-12-26T01:03:18-06:00	Correct prior results and smooth-block credits and withdraw a preempted comb supplement (#2954)
+22f3f8f274e7adbb7ebcb5508b4ce86a009aabce	2026-12-26T00:29:25-06:00	Determine the isosceles maxima for 26, 34 and 42 points (#2952)
+28d7851d71ff25b51720b281d3975f4f1babcff1	2026-12-25T21:43:45-06:00	Add Nickrobbins95’s accepted proof of Hegyvári for all admissible ratios
+619fe92c9292439c8f5a80aecc7fadc0f20eaa5c	2026-12-25T21:39:04-06:00	Add Nickrobbins95’s accepted proof of Hegyvári for all admissible ratios
+726bcfad0104553967785d6a2e00e82d5f71f95e	2026-12-25T21:15:14-06:00	Complete the Lean proof of Sobolewski–Ulas nonregularity in every base (#2943)
+3a0a2167954062f4b6532047b7a863c30bc3de33	2026-12-25T21:03:22-06:00	Complete the Lean proof of Sobolewski–Ulas nonregularity in every base
+f9670cfdd2b83b1992b9f194504cbc1a96e33920	2026-12-25T20:38:12-06:00	Count 11 complete and five partial Lean proofs from GitHub in the ranked table (#2938)
+a107a585050142219b5efe7edaa346e0ef080093	2026-12-25T20:25:58-06:00	Count checked GitHub proofs against the catalogue statements and credit each submission
+5255a654c321d168a8061262a6f13abf58984371	2026-12-25T20:25:43-06:00	Verify Cilleruelo’s infinite quasi-sum-Sidon theorem in Lean (#2931)
+7977f0ab7c759bf1746e7f319c2c1c2302f7f7be	2026-12-25T19:51:19-06:00	Reconcile the Cilleruelo proof with the published mission credits and ranked totals
+61e3ffda6892f690b8901bdc656d91c6cd5a6182	2026-12-25T19:47:59-06:00	Credit contributors and integrate 19 checked external Lean proofs (#2935)
+e5426579d534638ae26c74f23809d2de530bae4e	2026-12-25T19:44:16-06:00	Credit GitHub contributors, Prove2Me solvers, proof authors, reviewers and earlier sources
+224c18d7df2fba792cb3c81131fbdd8daeefbb7d	2026-12-25T19:42:04-06:00	Document credit and scope for the nineteen external proofs
+a115d5012a9e6d3f6511b397d6e632af495f18a9	2026-12-25T19:41:54-06:00	Include seven licensed Open Math Agents proofs and record replay of the twelve mission proofs
+7bfcf3d7e9bb394d68c9d4f2e630ac63fde31510	2026-12-25T19:41:22-06:00	Integrate Jaaaayden’s twelve proofs from #2915 and #2916 with the refreshed mission archive
+1f2d86e254aafc63e1ce37050d6fab4209e8842d	2026-12-25T19:40:08-06:00	Count statement-matched Prove2Me proofs in the ranked results (#2933)
+38b0d9c4720fc5403fa0e2dbbbe18795e72bbd3f	2026-12-25T19:35:04-06:00	Count statement-matched Prove2Me proofs in the ranked Lean totals
+5df33224a42ba36afbacc19a17b1684a3cf36f17	2026-12-25T19:23:41-06:00	Include the published Prove2Me archive without duplicating its files
+f1476112266b8190a7f01a596ff6c089d9256ab2	2026-12-25T19:23:16-06:00	Publish the 194 completed Prove2Me missions and their proof credits (#2930)
+2933855aebd645b28c0a5a0c13eb8ccc77ec5659	2026-12-25T19:16:32-06:00	Record the scope and contributors of the nineteen checked external proofs
+892af533c656a2458c0b3eb77ab97993fb5aa74f	2026-12-25T19:15:51-06:00	Keep the independent Prove2Me archive in the combined proof update
+19e66e2272dc9c4011c34c3ef5fa094e36180377	2026-12-25T19:13:46-06:00	Link the Prove2Me archive and distinguish mission coverage from ranked verification
+0cac1e31b8e885bdb63e13cf71c261adcd918ada	2026-12-25T19:10:31-06:00	Use UTC acceptance dates consistently and document Formalpedia headers
+cfd7af0b8ad8459947c5f7e11111a1a17650b005	2026-12-25T19:10:31-06:00	Archive 121 accepted Prove2Me submissions and credit the contributors to all 194 goals
+6937832a2961d7a4f5e4fe57cc27770e1fba2415	2026-12-25T19:03:26-06:00	Integrate seven Open Math Agents proofs and record the twelve mission replays
+669b8ca311079fa683276e947fc11f4aaeee365c	2026-12-25T18:54:43-06:00	Use UTC acceptance dates consistently and document Formalpedia headers
+8e012227b7de7a012930f0fcaa3d703b8e190c3f	2026-12-25T18:30:28-06:00	Archive 121 accepted Prove2Me submissions and credit the contributors to all 194 goals
+53241545d8e4c89368b6d618fb8a541576540eca	2026-12-25T18:28:12-06:00	Describe the completed Cilleruelo construction and give a runnable axiom check
+5afa2031806e5d232ff2ca8c7eee65340268c63b	2026-12-25T18:27:40-06:00	Include the Cilleruelo formalization from #2924 alongside the earlier proof submissions
+89bb97d473c617188250fbc77cddb47da3fbcb08	2026-12-25T18:25:02-06:00	Keep the Property B update in the proof and contributor review
+e27443ab956ecdcfd5eef8e22b917834d36c2bf2	2026-12-25T18:18:48-06:00	Remove the iterated logarithm from the Property B lower bound (#2926)
+a4b564db5601307ce204ba821bceb089af0e6490	2026-12-25T18:05:21-06:00	Let missions with the same theorem suffix use distinct proof modules
+e8097769936d70e3af3c95ea4b1f8b1012f6f997	2026-12-26T00:04:41Z	Prove Cilleruelo's infinite quasi-sum-Sidon question in Lean
+565191edc3253a8f7bcd66b221ae5533dc4afe98	2026-12-25T17:56:44-06:00	Include Jaaaayden’s power bound for separable derangements from #2916
+6592c95cbc553f4a543cbf54977b8538e840dc62	2026-12-25T17:56:44-06:00	Include Jaaaayden’s eleven Lean proofs of supporting statements from #2915
+2023b8e7589e8cbf02027e34b1bf07d3b6f63f71	2026-12-25T17:56:24-06:00	Merge branch 'main' into review/mission-proofs-batch-9
+16201c522c7ca8b526b375d8833b1e59ad6391b1	2026-12-25T17:51:44-06:00	Merge branch 'main' into review/mission-proofs-batch-8
+6f5ae5fb397671c403df1d5ee812fba57989d995	2026-12-25T17:49:01-06:00	Distinguish Féray’s original Lean proof from its Prove2Me port (#2922)
+eb304cc6f5bc4e4bf40ccaa4a7d4f60fd1f08fc4	2026-12-25T17:37:51-06:00	Merge branch 'main' into review/mission-proofs-batch-8
+c40822b1134be8e313ade56706dcd0f8a0a379cd	2026-12-25T08:53:35-08:00	Add a Lean proof of a mission statement on the mission definitions
+096db225844bf2959c018cc36616ed6cec8fed30	2026-12-25T01:37:19-08:00	Add eleven Lean proofs of mission statements on the mission definitions

@@ -1,0 +1,6 @@
+continuants {"defect_cases": 2112, "reflection_steps": 539618, "slope_modulus": 7652}
+franel_odd {"cases": 249}
+franel_two {"cert": {"5": {"S1_mod8": 1, "S2_mod16": 12}, "6": {"S1_mod8": 1, "S2_mod16": 12}, "7": {"S1_mod8": 1, "S2_mod16": 12}, "8": {"S1_mod8": 1, "S2_mod16": 12}, "9": {"S1_mod8": 1, "S2_mod16": 12}, "10": {"S1_mod8": 1, "S2_mod16": 12}, "11": {"S1_mod8": 1, "S2_mod16": 12}, "12": {"S1_mod8": 1, "S2_mod16": 12}}, "diff_cases": 1680, "jump_cases": 36}
+franel_boundary {"2": {"F3": 56, "S1_over_2h_mod8": 3, "h": 4, "n": 3, "nu2_F3": 3, "nu2_S1": 4, "nu2_S2": 7}, "3": {"F3": 104960, "S1_over_2h_mod8": 3, "h": 7, "n": 7, "nu2_F3": 9, "nu2_S1": 7, "nu2_S2": 9}, "4": {"F3": 843126957056, "S1_over_2h_mod8": 1, "h": 10, "n": 15, "nu2_F3": 10, "nu2_S1": 10, "nu2_S2": 12}}
+polygonal {"5": {"disjoint_gap_union": 61, "optimum": 40, "pairs": 7348, "prefix": 923, "survivors": 67}, "7": {"disjoint_gap_union": 72, "optimum": 25, "pairs": 13740, "prefix": 1722, "survivors": 52}}
+ROUND2_ORACLE_OK

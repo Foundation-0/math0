@@ -1,0 +1,2 @@
+{"cover_big": 225, "tables": [{"LD": 8, "cover_partitions": 3, "interval_cases": 1, "maximal": 2, "width": 1}, {"LD": 64, "cover_partitions": 6, "interval_cases": 3, "maximal": 4, "width": 2}, {"LD": 512, "cover_partitions": 10, "interval_cases": 6, "maximal": 8, "width": 3}, {"LD": 4096, "cover_partitions": 15, "interval_cases": 10, "maximal": 14, "width": 4}, {"LD": 32768, "cover_partitions": 21, "interval_cases": 15, "maximal": 24, "width": 5}, {"LD": 262144, "cover_partitions": 28, "interval_cases": 21, "maximal": 38, "width": 6}]}
+ROUND2_LAVER_OK

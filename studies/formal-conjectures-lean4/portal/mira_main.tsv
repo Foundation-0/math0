@@ -1,0 +1,568 @@
+85b63806bb4c38a7615f8bb7b33cc95835236d92	2026-12-17T06:29:33-08:00	Merge pull request #74 from Mira-Cult/release/guarded-cut-free-20261217
+09178407da81d541dba2ff08d6661b8343f237ae	2026-12-17T06:28:58-08:00	Publish executable guarded cut elimination through Zω
+01aaba453ab7326665812495eb5948f70e0f182d	2026-12-16T22:42:39-08:00	Merge pull request #73 from Mira-Cult/editorial/0211-workspace
+2d7a8754865ca6e1f81a0c030856758a6d8b462c	2026-12-16T22:41:43-08:00	Publish the uniform even-denominator paper and connect the earlier fixed-half edition
+630d5cb221bc2ea3228d76e41a25a48072d72c24	2026-12-16T22:40:51-08:00	Give the zero-free permanent construction a dedicated code workspace
+43173605f5c0d72ce6bbe7a78e6882e18202d95b	2026-12-16T20:33:40-08:00	Graph Clocks: native PRA descent and selected Gentzen proof budgets (#72)
+64705d15b8dafcb274cbc55c9d05124fac29c78a	2026-12-16T20:32:59-08:00	Graph clocks: publish standalone Lean for PRA descent and relative Gentzen elimination (#68)
+44be71fb362c08654b3280fdbece605ba0db4583	2026-12-16T03:04:03-08:00	Merge pull request #66 from Mira-Cult/publication/2026-12-rainbow-schur-roundup
+c5044296787e9e39832f1560bfc87ca37ea7165f	2026-12-16T03:01:33-08:00	Merge pull request #71 from Mira-Cult/editorial/dec16-neon
+80fec087de38fac7c8dd73d56deed28b2f1a3f02	2026-12-16T02:58:59-08:00	Revise mathematical exposition and public references, and rebuild the papers
+891005d731337f6bab5a11894dbbfa93e1c026b5	2026-12-16T02:58:59-08:00	Revise mathematical exposition and public references, and rebuild the papers
+e2caaf6526f91908b5004162b4100c88d655324d	2026-12-16T02:12:57-08:00	Publish exact affine sandwich actions for odd Bol loops
+4f1a8e6188d3ff17de0afd08d5b809a10f4ede0a	2026-12-16T02:12:27-08:00	Index Bol affine-trace theorem in claim-manuscript-map.json
+66bdf174e01dc0dcc080529cf3c79c1877b12c45	2026-12-16T02:12:25-08:00	Index Bol affine-trace theorem in OPEN_PROBLEMS.md
+69b0764c3dfdc92a08183895f82ebf259d1ad647	2026-12-16T02:12:23-08:00	Index Bol affine-trace theorem in CLASSIFICATION.md
+081cc7a7a44e59a74bace8554804c1fe473860a1	2026-12-16T02:12:22-08:00	Index Bol affine-trace theorem in RESULTS.md
+fc8dcd2ea342488afa50f7431d725fb0c8d74159	2026-12-16T02:12:20-08:00	Index Bol affine-trace theorem in CLAIMS.md
+4c8ca1f1a96e4ab2e8694aacdc4a13193dce4087	2026-12-16T02:12:19-08:00	Add Bol affine-trace finite control
+eefa9e8f85734f0ffe6e0c31fd7f1522febf08b6	2026-12-16T02:12:17-08:00	Add Bol affine-trace claim
+3f287b84622673047b6c66c5595591034bcc2ad8	2026-12-16T02:12:16-08:00	Add Bol affine-trace proof
+8e38b0fd94c6dbbc7c54a19953e12690f7e69f9a	2026-12-16T01:46:46-08:00	Merge pull request #69 from Mira-Cult/editorial/dec16-paper-mirror
+330796c59f5bcf4be1e7d78855b57dd1257b87ea	2026-12-16T01:44:52-08:00	Mirror the current Latin-square, rainbow Schur and eighteen-square papers with their supporting files
+0235cd96da3f0eca0248550a4a4299af1f819189	2026-12-14T21:15:28-08:00	Merge pull request #62 from Mira-Cult/editorial/astra-dec13
+8344a32fd724e818e7b1b1187597d64351be738e	2026-12-14T21:14:33-08:00	Reconcile paper edits with the current Latin-square landing page
+e1b6d446e3a4870c5054a7b63f5e29fc15246fff	2026-12-14T21:12:02-08:00	Merge pull request #4 from Mira-Cult/research/fei-beyond-forests
+c212c615eea81353b2178fe116671aeb05bcc9f6	2026-12-14T21:11:54-08:00	Merge current main and reconcile the public research index
+837e92b7a309987f834362780c360e7254c8d7a1	2026-12-14T21:11:41-08:00	Merge pull request #6 from Mira-Cult/research/prescribed-prime-gaps-20261116-fea57fc6
+b8b1037ca318dbab504140719377a26c891330b5	2026-12-14T21:11:29-08:00	Merge current main and reconcile the public research index
+5720353ebbdd7d7e71cbc4885f30765d34d249bb	2026-12-14T21:10:36-08:00	Restore the public index around the new Latin-square entry
+065fb0790e75d11dda2f5cfbde6910a29b54a77c	2026-12-14T21:09:46-08:00	Merge pull request #65 from ahrazzle/fix/u18-proof-case92-and-check-stabs-opt-guard
+a3b83110c47615ecfbfb00b85bfaa5cbc1136f4b	2026-12-14T21:09:35-08:00	Merge pull request #67 from Mira-Cult/docs/public-writeup-announcement
+f07bc756be6b29fcf7aeaeeb779f5cd1e8735c07	2026-12-14T20:38:08-08:00	Point the Latin square announcement to the current GitHub workspace
+bce2f0a3fa703822938a021374e44bb1b9d36d34	2026-12-14T20:37:58-08:00	Update the Latin square workspace to the Õ(n⁵) exact sampler
+49428698c2cf6dbbf21fd72091796654db2b4ed8	2026-12-14T20:24:54-08:00	Lead with the strongest completed results in announcements
+c655d9322b30e88b6dea2153eb3ec098ea484467	2026-12-14T20:24:53-08:00	Lead the roundup with the most important completed results
+4fc3d6d8546f7679a685dff8f85aed7f576abcf8	2026-12-14T20:20:10-08:00	Name the two highlights and count the other roundup results
+d42a8fb573930ac275af957457dbc56d82d3baf1	2026-12-14T20:20:02-08:00	Teach the public writeup skill how to announce releases
+b5c0ec7b8eb9e71ef2927ecb8450ef2716e03347	2026-12-14T20:17:53-08:00	Integrate linked results into the main announcement sections
+76e1085f478486147a5ac42a262b0810825e268e	2026-12-14T20:09:05-08:00	Cite the improved exact Latin square sampler in the roundup
+6be88d3b680e0bc57b8724f8ddc722c864e4130e	2026-12-14T19:38:36-08:00	Link to the ten new public writeups from the announcement
+9382ab8b79b0f4f63c0d3ca4ec525e7610f78421	2026-12-14T19:38:27-08:00	Add ten scoped standalone research writeups with proofs
+1a1710da313ad1dbf6cbd5cab2ebc4231cc7d9f7	2026-12-14T19:35:49-08:00	Make Rainbow Schur the first result in the roundup
+d6394237c470ff6f5c45f8a23f71f376f91782ed	2026-12-14T19:13:59-08:00	Use the catalogue page and preserve theorem scope and credit
+332cd7df1fb55cc27d050f8a8710a7f899b28161	2026-12-14T19:11:09-08:00	Pair each announcement paper with its GitHub page
+a31421cce5bc330b29a6f1a123eb58b5f85538eb	2026-12-14T18:58:16-08:00	Clarify six-interval tiling and give an exact Schur example
+d47d8d85a319afc25118d8eb2f91bb4074cf3310	2026-12-14T18:50:20-08:00	Link announcement results to public papers and verification
+5b4784b6a07374e40a8e2fdee9666e3360dc32dd	2026-12-14T18:42:05-08:00	Keep the roundup announcement focused on math results
+a6d95e29c3efdc2fc85682a18f65fac1e3b61746	2026-12-14T18:34:37-08:00	Add the rainbow Schur roundup and fifteen companion papers
+6c1f1598f9bbe9fb2b8dd7aeb8653724b8f0cb16	2026-12-14T15:33:16-08:00	Group the Stair unary halter with PA-independent machines
+34804d25d28d8f243c5a3f10931792d6db6c2032	2026-12-14T14:08:30-06:00	Document case 92 reflection in unit-square-packing-18 and guard check_stabs under -O
+9df191a96a9261c83a5e0744c937f5730636dde4	2026-12-14T05:34:55-08:00	Merge pull request #64 from Mira-Cult/release/exact-rainbow-schur-triples
+0af6fc4aea92d32934d2a50a63b3debb646d218e	2026-12-14T05:34:12-08:00	Publish the exact maximum number of rainbow Schur triples
+bfe21deebedc685f668a3043bbdc2c05106e60f8	2026-12-14T02:11:37-08:00	Publish Bol claim 0147 on the nonproduct Sp6(2) square construction
+031cab21070598df0d1261734f46df2370396b76	2026-12-14T00:23:14-08:00	Publish Turing-machine catalogue v1 (#63)
+246740284cffd133002d2400f0591846683b04fa	2026-12-13T21:25:46-08:00	Revise exposition and repair proof details across 19 papers
+7f4b795ce07c9d5318fa052b767281559d46b321	2026-12-13T04:41:03-08:00	Publish the 99-state binary Z₂ clock chart (#61)
+d2e0b716df07d03f6a2fc1ad0c80c3c1ceb8e210	2026-12-13T03:33:35-08:00	Replace the 100-state binary graph clock with its 198-arm refinement (#60)
+932d42a134317da157b53a4272665655f678d78e	2026-12-13T03:06:41-08:00	Merge pull request #59 from Mira-Cult/quine/z2-binary-triple-100-101
+83e8cd46e8e85a5b8e7e3ece791ec567eaaae5b0	2026-12-13T03:06:23-08:00	Add 100- and 101-state binary graph clocks via direct three-bit lowering
+91cbf8715ce06e94fdcbf1905425aea4d7fd3965	2026-12-13T02:38:07-08:00	Merge pull request #58 from Mira-Cult/quine/z2-binary-120x2-238
+b3bd1c7372d9b4007f9c6b545ea1a76ff1f961bf	2026-12-13T02:37:36-08:00	Add 120-state binary graph clock with verified retiming
+d0cf8582d3997bf41930a1948e60c42d45ea4d8e	2026-12-13T02:20:44-08:00	Merge pull request #57 from Mira-Cult/quine/z2-binary-126x2-250
+c22a39947812d0c38954f41cc4e307ddadb9ab2d	2026-12-13T02:20:17-08:00	Add 126-state binary graph clock with direct four-cell lowering
+c0624b27d34d21224241a7257bd0b42902e2da50	2026-12-13T02:12:26-08:00	Bol claim 0146: classify prime-field PSL2 square canonical socles
+e125a5cd92fcba368fae5c8354e68905a4ed5d0a	2026-12-13T01:58:46-08:00	Merge pull request #56 from Mira-Cult/quine/z2-binary-129x2-257
+fb087cd21950de34d1162387a4ba1b450f2b42c5	2026-12-13T01:58:27-08:00	Add 129-state binary graph-clock beeper
+a788cffc7b490b0969206198238f98e56ea05f11	2026-12-13T01:53:21-08:00	Merge pull request #55 from Mira-Cult/quine/z2-three-four-lower-148-149
+b9bf0607cd31fa9c1dacb6d87e60aae81aaa5a2b	2026-12-13T01:50:11-08:00	Add smaller 50-by-3 and 38-by-4 graph-clock beepers
+a3f18aa79efe57cc5241b18778548192317d8901	2026-12-13T01:29:54-08:00	Add verified two-, three-, and four-symbol graph-clock variants (#54)
+2505048fd873c42643d79835a86938ae2ceeff18	2026-12-13T01:02:55-08:00	Replace the five-symbol chart with the verified 161-arm table (#53)
+b0df2ecd7a34a7ba7af20d520299a194b451bd3d	2026-12-13T00:41:29-08:00	Add five-symbol graph-clock beeper with exact Lean recurrence proof (#52)
+67a4dee01bd849235e1e84df4009e1781b5cefc6	2026-12-13T00:04:47-08:00	Replace the 19x6 graph-clock table with the 107-arm chart (#51)
+68539a27486519a15bfadf823e8ad1547f76bb6f	2026-12-12T23:37:35-08:00	Add the 108-arm ordinary 19×6 graph-clock beeper
+91eb15671e575e61446359037a181e3bd7778a1d	2026-12-12T23:29:53-08:00	Add the 116-arm ordinary 20×6 graph-clock beeper
+22bdf0b44966c78633b0e9eba1abb84df9b50828	2026-12-12T23:03:13-08:00	Add the 95-arm 14×7 graph-clock beeper
+47c8e84c1be11b64c9c00a3dc0bed558c6bc9970	2026-12-12T22:32:17-08:00	Add the 100-arm 15×7 graph-clock beeper
+979776e75ce4545cbea29397dd1c89c46cb99953	2026-12-12T22:26:27-08:00	Add the 92-arm 12×8 graph-clock beeper
+0fa3897d28b89f949cf7914ae624bf506aeeeca6	2026-12-12T21:27:46-08:00	Add the 83-arm 10×9 graph-clock beeper
+f0603bdc283187c0018eac9db04647dc29bb7a8f	2026-12-12T20:53:33-08:00	Publish the 81-arm 10×10 graph-clock beeper
+ce885ad7839151c185cc9b8bd53b6cf32297d8c4	2026-12-12T20:11:58-08:00	Replace the public 9×10 graph-clock chart with 82 arms
+86aa6768474f598b3bec59ac62e0b16e561b1a1d	2026-12-12T20:00:00-08:00	Publish the 83-arm 9-state graph-clock beeper
+3f9a6e1f16c3b0572b8fba50a822c473fe9bff05	2026-12-12T19:04:47-08:00	Publish the 97-arm 10×10 graph-clock beeper
+e2fba9cc7027dd626d7afa2b5501736a5fbe2197	2026-12-12T16:25:10-08:00	Merge pull request #40 from Mira-Cult/quine/z2-ordinary-114-release
+d15536643717066c4ea93480d4cbf45f1d9d26ca	2026-12-12T16:24:45-08:00	Publish the 114-arm ordinary Z2 beeper and written proof
+5c927fae32d1bd89867b3d112c25096babd23f82	2026-12-12T15:52:19-08:00	Merge pull request #39 from Mira-Cult/quine/z2-wrapped-six-symbol-release
+7c7dbc8779d119b7d2136f408ace71270586f3cc	2026-12-12T15:51:57-08:00	Publish six-symbol Z2 beeper on a wrapped two-lane tape
+f2954b0fe94cafe25e3cf38589cd565d60e69d44	2026-12-12T06:35:14-08:00	License original Lean code under MIT and original writing and figures under CC BY 4.0
+614c506666e7f7f3e68bcefc572e51ae691c0b25	2026-12-12T06:22:45-08:00	Number sparse transition-atlas rows and columns consecutively (#38)
+8bc23435450aedaf8129b23060f337bc13eb6cc9	2026-12-12T05:47:35-08:00	Merge pull request #37 from Mira-Cult/publish/2026-12-research-results
+ac0e2d269621ae530d60d4ef2b15163267785dba	2026-12-12T05:20:31-08:00	Pin the Krzyż paper to the current Lean source revision
+acbabeb7bda3aaea99499775173ad1677e568482	2026-12-12T05:05:04-08:00	Formalize the exact PA(P) order-type spectrum
+e212143267c78fd9dfb912218c6bd43fa490580a	2026-12-12T04:57:03-08:00	Publish two compact Z2 graph-clock beepers with written proofs and standard atlases
+82b229e2fcdd42bcae3c71b4cfd33d35a4bcce9c	2026-12-12T04:53:27-08:00	Explain calibration beyond System F normalization
+d14306f91d4792baed7ae760dddd3e81d2c50926	2026-12-12T04:43:50-08:00	Answer skeptical questions about the graph-clock calibration
+675145003899c6e391b450e443937d5c3c6ea2bb	2026-12-12T04:40:38-08:00	Address proof and editorial review across the December release
+4e876b78190cedcc96378c66e21922b43d72aff0	2026-12-12T04:25:41-08:00	Describe graph clocks through their execution histories
+8d3b2795dc0e51496110c276613fba42e9cfb1ff	2026-12-12T04:09:41-08:00	Introduce the descending-sequence problem before the machine
+efbdd2c722c55dc8c4da888967006f45db4f5c98	2026-12-12T04:07:11-08:00	Illustrate and specify the graph clock rules
+4461aeb8000a126964869a428ab686ea789529cf	2026-12-12T04:01:20-08:00	Use Mira as the author byline on research landing pages
+d726bfcf28518b6337798bb94ed8fe5526828fc6	2026-12-12T03:59:39-08:00	Publish the sharp three-block Turing-degree theorem
+fcd6ac25e3c5c293503e35ba9012a1c76c128ce6	2026-12-12T03:54:34-08:00	Credit Mira as author of Graph Clocks
+fdd8c6952442675c336985a11f37f5d2df857530	2026-12-12T03:50:30-08:00	Add Graph Clocks for Finite-Order Arithmetic
+b1e49c14b1526bcc9eba74608171dfa2b0dabcd0	2026-12-12T03:45:51-08:00	Clarify the Krzyż proof roadmap and draw the Abel contour
+eb0c916625d8d4abaffed190ebef7f2f481c9dd4	2026-12-12T03:29:41-08:00	Add exact arithmetic clock calibration and reproducible Lean sources
+482aaa107ea92e7fdbc643e01a36b3f5e48be7a6	2026-12-12T03:26:18-08:00	Clarify the fifteen research index entries
+56701b7d8ad48ac6043b0963f54445fdd8f7db69	2026-12-12T02:53:11-08:00	Use supported spacing for GitHub’s two-variable logic displays
+ea28013bc7ee4da8fdaa9318aefcbfe46fc46450	2026-12-12T02:27:13-08:00	Render equation numbers and list displays consistently on GitHub
+09203c5e49c6ae58659fb7fd2b941f3361d35ecb	2026-12-12T02:19:43-08:00	Fix GitHub math rendering in the index, reader guides and proof notes
+f4a4150a2440c695573befb004601a8e47582c96	2026-12-12T02:13:46-08:00	Bol classification: publish the complete A5 square socle census
+e0f9cb2e03045303d44c3dd2002ed0d7418c5465	2026-12-12T02:13:22-08:00	Publish fifteen papers and research notes with four Lean developments and reader guides
+e57dfe291a3b25f8f271feca73e210bb12ae1284	2026-12-12T00:17:52-08:00	Document coordinated publication PRs, statement comparisons and Lean guides
+6e6f6375e623ff90429427049045f2de43d2181e	2026-12-11T02:12:19-08:00	Publish the PSL2(8)-square Bol loop classification (0144)
+e4b885d57577f38bb6429751fed4e85bcf03abc0	2026-12-09T03:25:49-08:00	Publish verified Stair unary halter and PA consistency proof
+daeba4068e62dcbec4d61d4848c9da515cd9f172	2026-12-09T03:25:28-08:00	Publish the original Stair unary halter and PA consistency proof
+e62952da432067f8bfd54e7a86a7d42de1636110	2026-12-09T02:57:01-08:00	Reconcile the Bol claim catalogue with published claim 0143
+0706e402fb44acbe2a22707862b6462e696f92ac	2026-12-08T02:39:54-08:00	Publish reviewed normal-subgroup prime overlap for simple Bol loops
+9a2125df99b25676b1d82b4c2c47174a8c7c995c	2026-12-07T11:08:57-08:00	Prevent GitHub from treating math inequalities as HTML
+924740f2b264befbc033a4586632c64cb83f66ea	2026-12-07T11:08:08-08:00	Replace unsupported GitHub math macros in Turing-degree proof
+0ce49a2ce9207d9b7413b8f847c68aeab729fb6a	2026-12-07T11:05:54-08:00	Fix GitHub math rendering in four-block Turing degree writeup
+67e4d741503d11e6968c076f398dd5fee39ecd55	2026-12-07T10:44:53-08:00	Publish four-block definitions in the Turing degrees
+6da39d4b11b805d1d3ec8cede385f62b6256c6dd	2026-12-07T02:23:18-08:00	Publish equivariant odd Bol embeddings and exact isotope counts (0141–0142)
+9859bcb9ffe82ca7e50e8a904fead81ec017e38e	2026-12-06T18:35:01-08:00	Publish the Lean-certified ternary Stair-36 beeper
+2d64f5103a42030dabb688f040aab5f44bd8fd29	2026-12-06T02:51:28-08:00	Link strong wreath amalgams from the Bol results
+e85b2114cb4f6e36cc9a7a2feed440036748c353	2026-12-06T02:51:26-08:00	Index claim 0140 in the Bol claims catalogue
+376e8691c59d31d91d0e55a039a4461fe964308e	2026-12-06T02:51:25-08:00	Map claim 0140 to both strong amalgamation proofs
+dfe4c86459d9da49fa59eaa74e1bbd9aaec0126d	2026-12-06T02:51:18-08:00	Record claim 0140 on strong wreath amalgams
+f72629bc5965ae063333b842ec04a158be40a2cc	2026-12-06T02:50:50-08:00	Publish sharp compatible strong wreath amalgam orders
+ffcda58de1aca31af29661f583d9d2c94be47da7	2026-12-06T02:50:48-08:00	Publish strong alternating amalgams for the wreath family
+d24b1bc108145b21a22ab77a16323c2e348cb170	2026-12-05T21:12:33-08:00	State Stair-28 recurrence and PA independence directly
+dd7c0807e840114b412577d4606ace8d159c3b9c	2026-12-05T21:00:42-08:00	Publish Stair-28 with its checked PA-independence proof
+6ecb5138dffc15c9eef187767c15e74f7b07d0f0	2026-12-05T18:53:37-08:00	Publish Stair-36 and Stair-34 with embedded atlases (#32)
+52787d6a332ed0b3c6b47e6b243113287f19cd19	2026-12-05T18:37:07-08:00	Render all four published beeper extensions (#31)
+e24839b60f47bc477791bd19253eeda98e2685b8	2026-12-05T18:31:23-08:00	Publish the multicolor Buchholz and Stair beeper extensions (#30)
+d01b0878feac66432cc7cf9af4f7beab6e429edf	2026-12-05T02:41:24-08:00	Keep display math delimiters on their own lines
+5c33c0b0f96d9d1118adeba81f3c6dc208437b0f	2026-12-05T02:41:16-08:00	Use GitHub-supported math delimiters in amalgamation proof
+03bb5710f393faebe076fa8db84da2018b1eadfb	2026-12-05T02:41:04-08:00	Link the odd amalgamation proof from the Bol results
+3550115294e8bd81d7458277794617dcdd3353e9	2026-12-05T02:41:02-08:00	Catalogue the odd Bol amalgamation obstruction
+34c37dbf228e49c30e69ba93ca050d157e6a9127	2026-12-05T02:41:00-08:00	Register claim 0139 and advance the allocation
+471e0952b1fcaeaf72590a37c02c6334f3d4d6ce	2026-12-05T02:40:48-08:00	Add odd Bol amalgamation obstruction to the claims catalogue
+b798524c564548c0df892d4a5543781fb801fcb4	2026-12-05T02:40:37-08:00	Publish the explicit order-81 obstruction to odd Bol amalgamation
+5a4151a1dc156833918d7bcb7956e44bf146d586	2026-12-04T02:23:35-08:00	Publish the universal embedding theorem for finite odd Bol loops
+8707db33484dfd2c90483cc5771b4deff3e9f93f	2026-12-02T09:51:40-08:00	Publish Stair26's Lean-verified 27-state companion
+e1fb9aaee9eebaacd3f8c1e2911ad80c2714d48e	2026-12-01T07:31:09-08:00	List PA238 and ZFC254 with their Coq proofs
+32fa0c731a15dc5f482fc2e024f6c8901f72264e	2026-12-01T02:43:47-08:00	Publish the affine-square Bol loop classifications (#28)
+b71818679912cd67197b5a72cf1209bb14c65f50	2026-11-30T12:32:14-08:00	Build the public PA beepers with the shared in-repo tmlib (#27)
+4ae22f0da3c9dc237b99793451867986095279a3	2026-11-30T12:22:21-08:00	Use numeric state labels in the Buchholz Hydra atlases (#26)
+ab2bd2d411e483c37025b61b0b0ee98f692d9809	2026-11-30T11:59:31-08:00	Release the 59-state Buchholz Hydra beeper and shared Lean libraries
+93a3b0fec941645521ac1a58a75d87367aa1efb2	2026-11-30T11:58:41-08:00	Publish the Lean-verified Buchholz Hydra beeper
+6fddf84c6226bd97000bea7c78d4a815349c88b9	2026-11-29T11:16:41-08:00	Draw tape symbols as black and white squares
+835dafbf37fae9a37bd4e9c8e71406b6391ec5fc	2026-11-29T09:19:20-08:00	Publish the Lean-checked Stair26 results
+fd86bd2d4431268e9b13d44ab894a3802e9f40a3	2026-11-29T08:28:07-08:00	Standardize the PA-style transition atlas layout
+9277493fa67a1a18f2353f098611009aa3bcd55f	2026-11-29T08:03:37-08:00	Publish the 26-state staircase beeper
+eb39be48113f0e3f9b83e5b1ce40fce3d28c7d3b	2026-11-29T02:21:01-08:00	Merge pull request #20 from Mira-Cult/docs/bol-crossed-stabilizer-0137
+e35724e424c1ae13e3267ac4abc9184031537b60	2026-11-29T02:19:13-08:00	Document actual stabilizer restrictions for crossed Bol cores
+023680fd2fb627136f60a64cdc9d91a4585e1c25	2026-11-28T18:42:14-08:00	Merge pull request #19 from Mira-Cult/publish/clear-machine-front-pages
+8f62b15deefa2694b1faf40d1be175dc1830e75e	2026-11-28T18:41:49-08:00	Lead machine pages with their results and link proof companions
+b54bd6a1095032aada07f67d1f3b8979cfc34094	2026-11-28T18:28:18-08:00	Merge pull request #18 from Mira-Cult/publish/m28-designated-state-atlas
+bc89831a9ee7ffd285816ff2639c3e27c03e4d3a	2026-11-28T18:28:00-08:00	Report the M28 atlas badge as a state highlight
+e0dfe677935cb30878ebc420c779ef7f8b26d862	2026-11-28T18:27:40-08:00	Highlight the designated beep state in the M28 atlas
+b53e96f5693ab3ac428b8c1e4e4bbe61492a2eea	2026-11-28T18:14:22-08:00	Merge pull request #17 from Mira-Cult/publish/beepers-direct-lean-proof
+ec0745227ca63df0b2c3320ad14ab7de39bd3d4b	2026-11-28T18:13:51-08:00	Expose direct Lean theorems for infinite beeping
+2d44a68b6c1823c826aa4e4e4a8681870848c6a0	2026-11-28T17:59:14-08:00	Merge pull request #16 from Mira-Cult/docs/inline-turing-machine-atlas-pages-20261129
+670d754be2c6af5af3a9da951ba4debc2f31df08	2026-11-28T17:58:07-08:00	Embed clickable atlases on the individual Turing machine pages
+8574a14d37b490391339e5ad3c63a424f2e37682	2026-11-28T17:54:29-08:00	Merge pull request #15 from Mira-Cult/docs/turing-machine-transition-atlases-20261129
+2809d8aedd028adf188f8fcb5693be55ab4cf087	2026-11-28T17:53:22-08:00	Render all seven vendored literal machine-table intermediates
+dda9597d2ffb751781a3a4c5f00a4f7826e3bb86	2026-11-28T17:52:11-08:00	Add exact transition atlases for published Turing machines
+be8658402956d2d7ef68df63ea4e16939df6a720	2026-11-28T17:40:29-08:00	Merge pull request #14 from Mira-Cult/publish/pa-independent-beepers
+56fecb6daf3d2604adc98af9a55c4609de010a43	2026-11-28T17:39:53-08:00	Publish 27- and 28-state PA-independent beepers
+3832fda0a92c2595e710b4445cd771074c14a60d	2026-11-28T02:15:20-08:00	Publish exchanged normal-layer restrictions for simple Bol loops
+fd344161dc1a194eea64953ba3867dce833fafcc	2026-11-26T04:19:42-08:00	Credit Mira’s Astra research dots in the eight new writeups
+dc2f878c5a796ad02d036b12b4f1d18024c63b86	2026-11-26T04:14:58-08:00	Prevent Markdown emphasis from breaking neighbor notation
+2586aa79ad05ffda3111dc4cbe781eb6e58ab1a8	2026-11-26T04:14:24-08:00	Render letter literals as code instead of inline math
+1d66da98c4b8cc1c5a3bc159124b9029c3d3255b	2026-11-26T04:02:09-08:00	State the dynamic no-aa problem and display the complete update formulas
+1b69a65b212539d8e55923ab12ef88d23ac5b1ea	2026-11-26T02:47:39-08:00	Merge pull request #12 from Mira-Cult/writeups/new-research-index-results-2026-11-26
+23cd638b0f39763e55b371b3dfa16bab79c75ef7	2026-11-26T02:46:42-08:00	Publish eight Research Index writeups with new results
+cf9e57fc955f5db8c65c16b3e04c103564cbee1b	2026-11-25T03:06:36-08:00	Keep link text readable in Bol census
+c41ba46ae2ef2de9d15ee386cde6725d816a85e1	2026-11-25T03:04:52-08:00	Mirror provisional higher-rotation Bol proofs
+357d26a23fbbee5c900098938744ab732b84d03a	2026-11-24T12:54:37-08:00	Use GitHub-supported math syntax in Stoneham writeup
+c7eca256dc512fab4237e3dfb6296de4dedd12f6	2026-11-24T12:52:31-08:00	Index the Stoneham normality writeup
+c5c1a9688b2c6fbe5b0fec8b91c678c78d988d8c	2026-11-24T12:52:21-08:00	Write up joint normality for Stoneham series
+407b889852afd47d4ad08f9058e5d6d0f4734091	2026-11-24T02:28:55-08:00	Publish sharp higher-rotation abelian Bol loop minima
+149831943806a656c9efaa14cacbd9c915b2a2ba	2026-11-23T06:37:58-08:00	Make the Erdős–Borwein theorem the research folder README
+6d7316308c226d4db3c233b1bd7bdaa818c7414c	2026-11-23T06:28:21-08:00	Simplify the Erdős–Borwein theorem page and separate the proof
+d7f2d5e9dcff3dfedcb94194f59957a56f475022	2026-11-23T06:18:26-08:00	Compare positive word density with Captain Sude’s disjunctivity theorem
+01ba858d3fd2779684a0d9038c21ab0aab00f5be	2026-11-23T06:02:45-08:00	Use portable math macros in Erdős–Borwein statement
+a74afd540a6401026e7789a3734ce1492f823065	2026-11-23T06:00:59-08:00	Publish Erdős–Borwein positive word-density theorem
+00f2c0c0ac8b217dea40094d4695c271685bc6dd	2026-11-23T02:33:51-08:00	Classify finite simple proper Bol loops at prime-top family orders
+a2ef8224ae9ebae0f6e1b855ef19c36b086de9f4	2026-11-22T06:20:35-08:00	Restore the earlier Collatz corollary’s TeX delimiters
+61fd8bb7ede962bb06f5cfaa40d3211ba3ff569e	2026-11-22T06:20:01-08:00	Fix duplicate Markdown text in weighted Collatz section
+b181c97063c74b27fe3c878cda30938ca9630485	2026-11-22T06:19:16-08:00	Prove exponential periodic sparsity and logarithmic steps for modified Collatz
+0cb6fb1d989c3dff311c88a3b4455dd5d9a21f65	2026-11-22T05:53:28-08:00	Give an explicit density bound at the final Collatz period
+9cb91aa6727268ca9a2a659d93437a8fe6ed09cd	2026-11-22T05:37:44-08:00	Prove globally convergent periodic Collatz changes of arbitrarily small density
+00d4a123ba3f19fc51decf09948c4460e97ef3a4	2026-11-22T05:00:17-08:00	Merge pull request #11 from ElectLive/fix/packing18-upper-bound-digits
+139a3fb853796962a9abffd56cf3813103affcd5	2026-11-22T04:49:26-08:00	Publish density-zero Collatz modifications and sharp periodic bounds
+6f83a940b6846062cb73986dfa5ceade88f62f41	2026-11-22T04:30:42-08:00	Use GitHub-compatible notation for the LCM bound
+6bd5dc6feebbe7a683e797808553458b85afb129	2026-11-22T04:29:41-08:00	Publish power-of-two counting and uniform TC0 proof
+39600983d68408b4fc27fad515353ddba9cf6baa	2026-11-22T02:59:59-08:00	Render two odd-prime-pair formulas inline on GitHub
+fa0583f0371a6644130ac5373c6d53c5d5768f08	2026-11-22T02:57:45-08:00	Document fixed-Frattini obstructions for odd two-prime Bol loops
+9d5c99ff896949410832ebc16bf4aa6358bce99e	2026-11-22T02:18:29+08:00	docs: correct the decimal expansion of (7+sqrt(7))/2
+1ffa6215bdfc8b491134733802acd1ac0c12f9ff	2026-11-21T02:38:57-08:00	Make the minimum-degree orbit sum render on GitHub
+546916e8f884b116e9bb966028a115c40214e6a0	2026-11-21T02:36:15-08:00	Use supported GitHub math notation in odd prime-pair proofs
+1426ce5a9499e0c9df2b43063b2debec73a566b0	2026-11-21T02:34:04-08:00	Document the first exponents and larger rotations of odd two-prime Bol loops
+78bec6aacebf304d942a9225e16c2f18165778ff	2026-11-20T08:11:46-08:00	Consolidate Normal Dovetails into the normal-numbers workspace
+0a61d1f23113fbffa335d50ef34ea784948f2ecf	2026-11-20T08:03:00-08:00	Keep inequality signs visible in GitHub math blocks
+0f77f69431af62c69f82c6c8bf651396691fcf98	2026-11-20T08:01:26-08:00	Publish the normal-numbers workspace and joint digit-switch bound
+c474e79a0b16734e28a3af68c568d099c2b0fb73	2026-11-19T19:34:58-08:00	Merge pull request #9 from Mira-Cult/research/cantor-superlogarithmic-lower
+e841fe2d640b206ee22016441d985c65d22e36df	2026-11-19T19:26:59-08:00	Strengthen the Cantor lower bound and localize it to cylinders
+24c975d6da074fcc5bc136fad4c4ad552dba6423	2026-11-19T19:02:53-08:00	Prove a superlogarithmic lower bound for Cantor rational points
+9c789d6b554f2b7b43e919b4c0e5ef26b6371eca	2026-11-19T18:59:31-08:00	Publish the exact 18-unit-square packing theorem and replay certificate
+e458b597c2771497de315147740bf1474b0b9bdc	2026-11-19T18:58:35-08:00	Merge pull request #8 from Mira-Cult/research/cantor-rational-points
+80a675dabfdeb940eee6b1366e016e4a51839ad9	2026-11-19T18:55:15-08:00	Fix Cantor entry in the public results index
+80006c362910b325d4293d24410e6416ba15d9eb	2026-11-19T11:31:51-08:00	Keep the logarithmic recurrence inequality intact in GitHub rendering
+8473b6bc32a005c559199d3b4e9ffdd7808f90b3	2026-11-19T11:29:40-08:00	Add the reduced-height Cantor counting manuscript and research writeup
+30ddaaad27b48df2002225c3e3f40cffd02c5253	2026-11-19T03:38:01-08:00	Merge pull request #7 from Mira-Cult/research/exact-latin-square-sampling
+a7a0763d318a6e4b206e11eec47152be0e89c30b	2026-11-19T03:36:55-08:00	Fix GitHub math rendering in Latin square sampling writeup
+a79a1e4232cf52ea13687a5c616e60ff640acae2	2026-11-19T03:31:06-08:00	Credit GPT-6.2 Astra for the mathematical discovery and manuscript
+c1d7634870a36e250189771fd3d4a7de4a802a19	2026-11-19T03:07:22-08:00	Add research draft on exact uniform sampling of labeled Latin squares
+b716abf27c3c90353b3d5e3790dc9c5d0c471e7d	2026-11-19T02:44:00-08:00	Document provisional Bol radical universality and order-three associators
+e9a49cea2404ebc14b319b50ff4bccea3c23e723	2026-11-19T01:11:34-08:00	Publish the reviewed commuting-lift theorem and a clearly separated provisional Bol research section
+a9165e5103ec0006763f30743aec52075eb34818	2026-11-19T01:08:56-08:00	Repair hosted Bol math rendering and protect incidence table columns
+66a5ec427cb29e52e3702122d8891bfc74f398ab	2026-11-19T01:05:28-08:00	Repair literal math insertions in the public Bol index and catalogue
+d86a92de407b62fc4fe142ed704a0daac7a0a292	2026-11-19T01:03:24-08:00	Publish fixed-order Bol multiplicity and optimal universal finite radical hosts
+b76b8d53aa434ca73eaf70f4ef95cb269bffebad	2026-11-19T01:01:27-08:00	Consolidate Bol-loop writeups under one public workspace
+3fca29b8972d8efb5599f279def81116fbc285cc	2026-11-19T00:55:21-08:00	Classify full native right nuclei and their central intersections in simple odd Bol loops
+515addc5ec05a2af5e2e2372450b2b8bd3f0de44	2026-11-19T00:50:35-08:00	Publish separately reviewed extraspecial-core constructions and same-order multiplicity
+a9e147503bcf047f2bd3e9e3aa6880c496989605	2026-11-19T00:48:25-08:00	Publish odd-order Bol obstructions, sharp minimum and prime-cube classifications
+8463c6142368d00472ebc1868896c23e916024d9	2026-11-19T00:41:05-08:00	Publish the finite-field counting and 37-point coverage application beside its collective-norm input
+964224a42d93b5aba0db6ae438de792ecc750970	2026-11-19T00:38:20-08:00	Publish native Hall and Sylow counterexamples at order 63 and every odd prime
+87c8146079ed8dbad8424e1e94996809f8ef1fd6	2026-11-19T00:32:34-08:00	Publish the two Bol Burnside theorems with complete proofs and separate reproducibility records
+790da00be840166ba7acdd64ecdaac7dd82419ca	2026-11-18T14:07:38-08:00	Publish a nested infinite chain of finite simple exponent-six left Bol loops
+36c26886ec476dc308f28a324d6bf7d98b1d6ece	2026-11-18T13:32:11-08:00	Construct a simple left Bol loop of exponent six with an elementary radical over PSL2(19)
+4f723847accb2fd5b53885bbb56e7e8d404c8c10	2026-11-18T10:34:33-08:00	Complete the nilpotent transitive projective-line whole-socle exclusion in odd fields
+130da41debbfb7fa9d7781a5b50abe76fe089d25	2026-11-18T09:55:23-08:00	Exclude nilpotent transitive factor actions on all whole alternating socle powers
+0c222585c0671ea5ef8be5732a75643f3c94074f	2026-11-18T08:57:02-08:00	Prove that nilpotent transitive actions on whole simple socle powers are 2-groups
+d536d39d4d707eeff55b517b27a5219822132429	2026-11-18T07:40:20-08:00	Explain the ordinary tensor obstruction via effective code idealizers and quadratic profiles
+08e9d40ab17dd8c207a47c11574f5e422b41c61f	2026-11-18T06:40:14-08:00	Explain why an odd outer group forbids nilpotent transitive Bol socle actions
+7c7b6338320dd9f44cbfa3eefb3f4212058f029a	2026-11-18T06:07:59-08:00	Exclude nilpotent transitive factor actions on all even-field PSL2 socles
+bb0a1460e77162762ccb993360445ec22622e525	2026-11-18T05:41:37-08:00	Describe proper stabilizer projections for nilpotent transitive socle actions
+d65c76f6659ba4de63317111f5cc84eb1ce29b29	2026-11-18T04:58:57-08:00	Give radical-free Bol recognition and the twisted stabilizer orbit divisor
+8bc289daca838da30a1d5b6aed12ddce211dd8f4	2026-11-18T03:37:48-08:00	Give canonical radical-positive Bol descent with the corrected invariant generation test
+778551394750f5b8848f73e8d4096e37da940d68	2026-11-18T02:40:03-08:00	Publish matched natural tensor exclusions and odd block-kernel theorem
+4f9dffb4c98f02ed6dde340bf2d619cb83d28886	2026-11-18T00:07:26-08:00	Acknowledge the model contribution under Mira’s guidance
+250a0ba7a485610ef80fbf324dae46f7a78f1e57	2026-11-17T23:51:18-08:00	Use supported operator typography in GitHub mathematics
+5ee2380046cee681e9c3d6c513845a8b47ddedd1	2026-11-17T23:48:42-08:00	Protect graph equations for GitHub rendering and document model credits
+cf827fb1d278a6fe53d067da2665e52a10f90f87	2026-11-17T23:37:50-08:00	Publish counting and edit-stability bounds for graph reconstruction
+44e448f1533e82336828670a65d919fb2bd29890	2026-11-17T15:08:49-08:00	Make Bol overview a durable mathematical landing page
+29b52dd0106d0c7dcec913d1299cb37d8ba83bc8	2026-11-17T15:04:38-08:00	Record latest odd-field affine exhaustion reviews
+f5f74b09abacef8e38a9126674f04208989c5aba	2026-11-17T15:02:47-08:00	Sync latest Bol classification proofs and scoped operation results
+bffdb8133e26ddbfe7a07a6b68d33545531ff268	2026-11-17T03:04:47-08:00	Record batched successor publication read-back and landing checks
+db7950244787fdbf2d51043d156cca0b260b4446	2026-11-17T03:03:11-08:00	Publish completed marked charged analytic transport checkpoint
+ae01547ec45eeed30114f82bb043bb42ea661356	2026-11-17T03:01:25-08:00	Publish reviewed central Bruck decomposition and intrinsic decks
+92a9e5598757d53b792f17d4e69c52f164273c5f	2026-11-17T02:58:06-08:00	Publish completed graph-native Bruck and Moufang checkpoint
+4694bf448369c3d97cf250c0dfc948c5a3c46234	2026-11-17T02:52:22-08:00	Publish reviewed Bol full-socle checkpoint and scoped claims 0087–0091
+d76f187166a4e5be745ce20093c9285e1d620261	2026-11-17T01:08:38-08:00	Move public-writeup skill into publication repository
+d99cfe609d80e5c41be6bc5a063f5d09e47b494f	2026-11-16T19:04:36-08:00	Use GitHub-supported math macros in classification readouts
+ff03cd13854ce7bf4f9b9f69661e1a862f6ceecd	2026-11-16T19:03:50-08:00	Typeset mathematical notation in new classification readouts
+dd24385dadcc799ba68b1ce3a0c354bd4f0aecc8	2026-11-16T19:00:18-08:00	Synchronize complete Bol classification sources and scoped results 0082–0086
+023dc6b296f22f4de465f0747b25c17d09fa96ee	2026-11-16T17:05:36-08:00	Record exact public proof readback and rendered verification scope
+d438f8d05aad3ed920944fde718e7779af1a6234	2026-11-16T17:02:34-08:00	Publish reviewed uniform FEI class theorems and sharp marked-set recursion
+253072aca73a547946b4370e6cd8477937ad98be	2026-11-16T16:54:40-08:00	Record exact public reviews, proof hashes and rendering checks
+c12edbbbe5b16ce461ebe08234ec991dc13fde37	2026-11-16T16:50:15-08:00	Make operator transfer assumptions and parameter order explicit
+65cf686c7a1a1fae54d0a6bc7e3c48d90e8213c0	2026-11-16T16:42:11-08:00	Add signed endpoint research and cofactor transfer proofs
+4d58315d875bb89944f516a493e6b1e060a8ea3e	2026-11-16T09:25:33-08:00	Record exact review ratifications and rendered publication checks
+e527e73842c1c3be4fc7b7812bf03a820df23c36	2026-11-16T09:19:00-08:00	Preserve mathematical symbols in GitHub's rendered pages
+0892b51e16c6cfec653130e59aa7081712407673	2026-11-16T09:16:38-08:00	Publish prescribed endpoint coverings and exact finite prime-gap certificates
+3eea2807b91b3d5e4b128db0700b0d2c2dceb441	2026-11-16T08:43:36-08:00	Bind review of the general-case obstruction and entropy split
+b628cbbef3ef2ec60944f14dd426b386c0a0c1d2	2026-11-16T08:42:38-08:00	Record the Boolean near-constant obstruction and the paid binary entropy split
+94bdedff628c2dc6b36bb406fe9a4c7fd38e8879	2026-11-16T08:31:05-08:00	Record rendered proof verification and inclusive result-index bound
+2f0f58f02bb5f0625559a9aedcbac017ec7f73b5	2026-11-16T08:27:50-08:00	Preserve strict inequalities in rendered display math
+19bdedf914f470899d6efcbe690cf39d9828d765	2026-11-16T08:26:59-08:00	Keep equation labels outside math for reliable GitHub rendering
+d9be0b46a2e1e5aa3858dabd85e76d57292c5d9d	2026-11-16T08:21:13-08:00	Prove FEI for positive bounded-treewidth spectra and document zero-edge limits
+76b9c707cc20847c8c46ffa2b52644b2f7fedb0f	2026-11-16T07:59:06-08:00	Publish reviewed Bol randomization obstructions and sparse repairs
+b75bd73637754ae8076dc92d7cb855d4a66e0db4	2026-11-16T07:58:36-08:00	Record exact public replays and hosted rendering verification
+cd7ae4193ffa44b3f09b12bda6337a61b1620d70	2026-11-16T07:54:36-08:00	Remove trailing blank line from public result index
+bb57ce319ad3ef2075c8cd5f6484d855cfd13a48	2026-11-16T07:53:17-08:00	Preserve equation labels and table kets in GitHub math rendering
+54329935d65e46766ce88ec0eb97e54ac1730516	2026-11-16T07:50:42-08:00	Fix hosted math display without changing reviewed mathematical content
+77806ce03a0f2b2d11fbb56d2e623a683014c4db	2026-11-16T07:41:19-08:00	Record completed public rendering checks and publication scope
+922ec370f033dd02f1f90d1d0cf6a6040253df72	2026-11-16T07:41:07-08:00	Publish reviewed Bol quantum randomization obstructions and sparse repairs
+dfd60f6d700ab1082d6323d6f7f920c760fbb824	2026-11-16T07:39:01-08:00	Use GitHub-supported upright math macros in the public FEI writeup
+705b4ec9e281738b2bfc919b5ad904bb20dcbf9e	2026-11-16T07:37:08-08:00	Publish FEI beyond forest spectra: positive cacti, integer sections, and paid interpolation
+a8c0fbcc23f3eebdc835cb6294aef5259cfd74a3	2026-11-16T07:15:55-08:00	Publish intrinsic Bol nonisomorphism writeup, analytic proof sources and scoped audit
+977e3eb61459b01e3378af86b1c1105bc6bc6a91	2026-11-16T03:53:15-08:00	Mirror further odd-top Bol results and preserve classification boundaries
+24c4c2794a9d5d87a83d3a7be1d403d1cbcf9599	2026-11-16T02:55:40-08:00	Publish complete Bol classification proof atlas and current structural frontier
+926fff2242f4f8cb50dd262cfb21c4fde7af2b6f	2026-11-16T02:40:33-08:00	Update Bol open-problem scopes and investigation status
+5e39812fc1a0796a29885f754bfd4ddc2f3dfbd5	2026-11-16T02:24:45-08:00	Publish scoped Bol permutation-top classifications and proof closure
+5aae281053b9ae390362b2feb743b81c2c580907	2026-11-16T00:23:50-08:00	Correct literal math delimiter replacement in affine exposition
+4d26e726e6221c2ccc7c9cd67d6ca1d31b9aa5d0	2026-11-16T00:23:29-08:00	Typeset affine base-element subscript
+f54b5376cb098e52d56ba0e599598d92ff6978a3	2026-11-16T00:22:10-08:00	Present cyclic-affine obstruction and extraspecial-top consequence
+5b845a3cf7201ba95487dbaa9e15fb1f3bff8696	2026-11-15T23:28:13-08:00	Map claim 0020 to consolidated isotope-orbit manuscript
+7f0ee4443f2158fbe0c675860298f428f06c3b59	2026-11-15T23:28:10-08:00	Typeset main displayed formulas in claim0031
+6d91146272fea70af2398a6248912a4c2e4ca8de	2026-11-15T23:27:38-08:00	Index consolidated isotope-orbit proof under claim 0020
+4257ab0eb70add5dccf94071f129deb5e55c2e98	2026-11-15T23:27:31-08:00	Index consolidated claim0031 manuscript
+c208829e1a4db46ec76127be37da9e2f0669ab45	2026-11-15T23:27:19-08:00	Link consolidated claim0031 construction from RESULTS.md
+54652e0212a9fb4430063457cae2733006d36191	2026-11-15T23:27:18-08:00	Write negative-center isotope theorem and exact three-class census
+ea20314aeeacb198a3a8b6061cd523a3bab6a915	2026-11-15T23:26:56-08:00	Link consolidated claim0031 construction from CLAIMS.md
+121b48c617f8462fa88e45064ce72d2638cb2955	2026-11-15T23:26:33-08:00	Present claim0031 factor-permuting construction with complete proof
+f5f9f83a2dfdb03246ec55f8b79f5acc92203d0f	2026-11-15T22:53:35-08:00	Render field-conjugation operator without unsupported phantom macro
+7519c4194afb5ab249b7ed90d9d3f50e0a1861bb	2026-11-15T22:52:47-08:00	Use sanitizer-safe inequality symbols and plain TeX equation tags
+90aed965b91038020268e0dc0a9c2d5308e8e8a7	2026-11-15T22:52:41-08:00	Use sanitizer-safe inequality symbols and plain TeX equation tags
+48a1a0ed5c0ee390fabfff96bcb278f2dba3739d	2026-11-15T22:52:22-08:00	Use sanitizer-safe inequality symbols and plain TeX equation tags
+f2c31574c977394501482368bfc3d40e0fb668f6	2026-11-15T22:52:15-08:00	Use sanitizer-safe inequality symbols and plain TeX equation tags
+9403a8003f1ae53da9734481b8061e4421f97173	2026-11-15T22:49:38-08:00	Fix accidental code-block prose and math tag rendering
+1b0d36ee6e0d064575630ab19d65309aa8452ca3	2026-11-15T22:49:20-08:00	Fix accidental code-block prose and math tag rendering
+50e8a733b61f2f33d2ae3e7b53cbe9b23bf43731	2026-11-15T22:49:14-08:00	Fix accidental code-block prose and math tag rendering
+549413c907ec77ce3ea5cea2d2cfdac205408ace	2026-11-15T22:48:55-08:00	Fix accidental code-block prose and math tag rendering
+a657d8f3abb717b062c51e9b188e0c2728fd905e	2026-11-15T22:48:38-08:00	Fix accidental code-block prose and math tag rendering
+f46b07cb7fcd06403b1aa15f5223f73a96a306ce	2026-11-15T22:48:06-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+05e87a22d21c3b214b3827d4be3ee0d411291e25	2026-11-15T22:48:00-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+aa0cc3c74a7e8c73c6cacbafe1531e8c5f924b91	2026-11-15T22:47:41-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+6c4939910c16a92ea185edee3d70d5572c1ff417	2026-11-15T22:47:36-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+f987c4c4b235e384b38151cf8a526a35461f52c9	2026-11-15T22:47:29-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+4e34007e206dd2bffc05b037f3bc4e7c655a47bb	2026-11-15T22:47:06-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+e77feb830dd67d20a4bc4a8f771112e227593743	2026-11-15T22:47:00-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+fafa11b56cafb8fc7bac2ac6215ba5ad7c1d10f9	2026-11-15T22:46:37-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+64fe8b7b9f07697fdd7f19aceb8178972d50ee8a	2026-11-15T22:46:29-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+e8fe833ee0ca9615e5a94705f6de4c83ff2fdabb	2026-11-15T22:46:04-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+c92cf18bd3139b7f17f6524ecb7d0f7cbe4e9e9b	2026-11-15T22:45:59-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+d0a79bd60d9511e984b8c9d640ad71cc28e42ae6	2026-11-15T22:45:54-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+d6f3fe26041776d8e367127b7db69925a68546dd	2026-11-15T22:45:32-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+ec3b33c2cd64270f67e418a9293618aaede1713c	2026-11-15T22:45:26-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+91f378db54ded580a677d4bd90739b3eea7f7c72	2026-11-15T22:45:04-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+c47c282e56d6c1740199ba086c0f10fd730d1305	2026-11-15T22:44:58-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+eec6a43d86a501f487f8e07cd82ff48cda39361e	2026-11-15T22:44:39-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+8d459e1240a7a3d87b9458d64af906b205fc1c00	2026-11-15T22:44:33-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+f37a693827586504a65d8573a9892e5453a92afd	2026-11-15T22:44:24-08:00	Link numbered alternating-form construction0025 in research catalogue
+4b5514ea602b84df15d5582ff67c07c6d1dd1877	2026-11-15T22:44:19-08:00	Link numbered alternating-form construction0025 in research catalogue
+bcbc6142dd557e375c58df7c414eef882ae22aba	2026-11-15T22:44:09-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+fdb9880f9da199dfe02756c1258a1849cc23ae7b	2026-11-15T22:44:03-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+6ec19f09e12a8d2d0c92c22d7f8a4f7e67d6272a	2026-11-15T22:43:59-08:00	Link numbered alternating-form construction0025 in research catalogue
+406ef34038996f0f9baf0544d5ba8ec51f2c632a	2026-11-15T22:43:45-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+a28db987bb829b56a49b4379656567073080db25	2026-11-15T22:43:43-08:00	Present claim0025 alternating-form construction with explicit proof interfaces
+be992cd652e3f8a29e3fef18767d6bf75172060e	2026-11-15T22:43:39-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+ec7da286df1366bc3b8babc8902eebd1a67b6f00	2026-11-15T22:43:18-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+20d2db8e5112d95c452500479f9c29be1c9cca9b	2026-11-15T22:43:12-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+97b3699a0580fb0825ea9b237113e5c2e68a8021	2026-11-15T22:42:53-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+ac0fac93c8b2cc6a79c7b03d61e10e6ed9ded794	2026-11-15T22:42:47-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+4745e9f4cbfc254d36152b4c878b83059e746d7c	2026-11-15T22:42:23-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+903bbbafcd82eb54fd83782b66dafcc2989f3a46	2026-11-15T22:42:18-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+90eeb4303b5b6e1c8d7fa05c1ed934822ce6dbe2	2026-11-15T22:41:55-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+afb9282c600e15576c389056a9307a70b64e72c4	2026-11-15T22:41:49-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+841399ac73b46a24d0bb10fa28d9382885dfae1e	2026-11-15T22:41:31-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+0e87fc0a3dbdda82670b34f6af6796cb1851ab60	2026-11-15T22:41:24-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+6e4eba5eaf3bceedc7134ab66eecaf9330c80483	2026-11-15T22:40:41-08:00	Render conclusion paragraphs as prose instead of accidental code blocks
+8b0eba1b994f93eac0b442ce41c0e17390b244e2	2026-11-15T22:40:36-08:00	Render conclusion paragraphs as prose instead of accidental code blocks
+d1e3a99b2b560223b6271aef0521a17ab77b1ffe	2026-11-15T22:39:04-08:00	Register the consolidated claim 0024 exposition in the manuscript crosswalk
+4ac383747e1642ff5b218ad19ac33e52ae94b399	2026-11-15T22:38:37-08:00	Link claim 0024's consolidated proof and preserve its conditional scope
+59db7407be7d2945fbed646a6ca94e42c0bb6015	2026-11-15T22:38:10-08:00	Link claim 0024's consolidated proof and preserve its conditional scope
+6295144d1cd5da80f141c9f39bd94433d2c39945	2026-11-15T22:37:52-08:00	Write claim 0024 as an explicit matrix-pair orbit embedding
+bfe56f902dcee1533d2b2891c5c32ff249375c1f	2026-11-15T22:17:24-08:00	Remove redundant Bol writeup redirect; retain canonical mathematical page
+0d7e1c5a2e09f2d503097c8f3487b6ec4020eb6e	2026-11-15T22:17:17-08:00	Remove redundant Bol writeup redirect; retain canonical mathematical page
+2091a16b93040484bae79de2eee1463410fea7e8	2026-11-15T22:17:10-08:00	Remove redundant Bol writeup redirect; retain canonical mathematical page
+f1e1fddb3b0c28b407024f968b4e0789cb57cdbc	2026-11-15T22:16:48-08:00	Remove redundant Bol writeup redirect; retain canonical mathematical page
+ba38dc0c8a729fc4fdd6bc3d84eacb7d4adb6f0e	2026-11-15T22:16:36-08:00	Link Bol research directly to the canonical results catalogue
+07498644fec917c492c82ce4c07fd0a63d12f33d	2026-11-15T22:16:31-08:00	Link Bol research directly to the canonical results catalogue
+c0eed4f555f78573a63868feb2caa38c887ebbd2	2026-11-15T22:16:09-08:00	Link Bol research directly to the canonical results catalogue
+fc7af6dace7f7fd33b65402ddeabaf5cb97f4b20	2026-11-15T22:16:03-08:00	Link Bol research directly to the canonical results catalogue
+481c3e320345058a8ee57773d880e14791c55a6d	2026-11-15T22:15:55-08:00	Link Bol research directly to the canonical results catalogue
+c7232383e83a8873631cd287b3a5c6e7b05229c1	2026-11-15T22:15:35-08:00	Link Bol research directly to the canonical results catalogue
+67ae643c83d3649a748c3028d38598f99b872aeb	2026-11-15T22:15:25-08:00	Link Bol research directly to the canonical results catalogue
+7b799593e836ffe756136ad7d9915841a2ce07d8	2026-11-15T22:12:20-08:00	Present path classification dependencies without internal review history
+3c57302b76c28340779c60cbeb8f8d3549ad58e6	2026-11-15T22:12:08-08:00	Link mixed paired writeup
+991677442d3f6dde3cf5569bb0910128109916e4	2026-11-15T22:11:50-08:00	Link mixed paired classification writeup
+6301ddb7b2e752c0a00aab9aae0bfe710c13facd	2026-11-15T22:11:44-08:00	Present path classification dependencies without internal review history
+4f799bc972f0d9095e2dc9dc21ca27f212bec92b	2026-11-15T22:11:40-08:00	Present path classification dependencies without internal review history
+7f98ee6c0a4b31f71668d320472a471429bc87f2	2026-11-15T22:11:37-08:00	Link S5 inversion exposition
+8d3e94a413e43d5d778879f2c5b472bed1a9cc69	2026-11-15T22:11:25-08:00	Consolidate mixed paired Bol classification and witness proofs (0028–0030)
+67bd12e3c13a9ee672f8ac95bc1de3d34fd9bce6	2026-11-15T22:11:19-08:00	Link elementary S5 exposition
+965f86ae6fdb1f5fcce8a2cce0a996e5381ca907	2026-11-15T22:11:07-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+b0682c1b241b5fd8ce2d98c8fb3c90dde87a11a1	2026-11-15T22:11:00-08:00	Present path classification dependencies without internal review history
+4e95709466813b41e275c040083f5b308a748a64	2026-11-15T22:10:58-08:00	Align open-top status with scoped results and proof availability
+93e8edcbb1f12239668666a35062c7cbe0a07cb0	2026-11-15T22:10:46-08:00	Write claim 0038 inversion and affine-section reduction as a mathematical exposition
+25b4b666ec3dbc34d5431edd46d6d6f1654fc075	2026-11-15T22:10:30-08:00	Present path classification dependencies without internal review history
+a6e9062e7245b54c02d6c96c231d45154a442538	2026-11-15T22:10:26-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+305c61678de0151ff0e3ab9ae5effce50f655e08	2026-11-15T22:10:23-08:00	Present path classification dependencies without internal review history
+867b178c18f4c26e27ed2abd5bd9ee282f29eda6	2026-11-15T22:10:22-08:00	Reconcile reported extraspecial orbit counts with public proof coverage
+6fcf0140d593e3a8b151786dba2002a4c35d5bad	2026-11-15T22:10:19-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+181ea0cfd015e6a32957bfec0c7ac75e306c2d27	2026-11-15T22:10:00-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+0fa795e2383b157e1e64be2eae537c293085725b	2026-11-15T22:09:55-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+8b62ee351c55eecc2410e2b4db66f6abb18ca979	2026-11-15T22:09:35-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+b6ce1c56f4bab1850b6d4d4e5258c9ab6571ee20	2026-11-15T22:09:31-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+ffdbda02fa5ae22175a12be48c726ee72555a1e5	2026-11-15T22:09:10-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+db5bbd8cef9b53eb6cf94673142f25d9bf6c7cdc	2026-11-15T22:09:06-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+eac574612c8fd2a76d21270663bc1056b5982b1d	2026-11-15T22:09:01-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+4872ee2e05ebb95db5a8ea3290081957f1befced	2026-11-15T22:08:43-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+e57e72aa757352d30cc822c9881b731fd2d3ac08	2026-11-15T22:08:38-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+b8fbcdea3901cbbab6d5c4e5d236ef6ae138617e	2026-11-15T22:08:19-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+46650af3bb953a4a0830118e576285657a8dd420	2026-11-15T22:08:13-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+5c481fdda90f21a1fe8e106964c10d522acdc773	2026-11-15T22:07:56-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+79b28e44c6879f4afb792ed7b34a2e87db82de3d	2026-11-15T22:07:51-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+2288e91286de7d4bbd8adf5e7ce8594853565e6e	2026-11-15T22:07:45-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+5840fd88abe667b03d23038fa11667b93141c52a	2026-11-15T22:07:28-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+c813f2024808ca46146723989b86fd2f0fcdbe46	2026-11-15T22:07:23-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+b8846fb2c5274307cf2612e5476d99046b68b368	2026-11-15T22:07:21-08:00	Replace internal review history with mathematical dependencies and scope
+11f5cdbdd6008b94d538d49a77cbf2df88a82390	2026-11-15T22:07:16-08:00	Replace internal review history with mathematical dependencies and scope
+63d4c5783bf3e4804fa7542b0df9d01b94dafb55	2026-11-15T22:07:00-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+4ff70a8776c992b7f5bbedf8b04c7434b5ce8ed0	2026-11-15T22:06:53-08:00	Replace internal review history with mathematical dependencies and scope
+ac05c81d1ceb6fe1a072a16e65cbf3a15d1bb231	2026-11-15T22:06:47-08:00	Replace internal review history with mathematical dependencies and scope
+e3d16fcd741bbf8d74d5ff6b8ace53fa2ee3802c	2026-11-15T22:06:28-08:00	Repair GitHub math delimiters and avoid emphasis parsing collisions
+e3f630dbdd02241af148238b41cf90534257dd5d	2026-11-15T22:06:21-08:00	Replace internal review history with mathematical dependencies and scope
+280e640752dbb2baf096e5fc4c863ac4bbc894e3	2026-11-15T22:06:15-08:00	Replace internal review history with mathematical dependencies and scope
+0bbb20413bdfbe9bfe0c39b6550839ab073969b3	2026-11-15T22:05:48-08:00	Replace internal review history with mathematical dependencies and scope
+bebc231feac42295b8e6622fd67d240de8ed1112	2026-11-15T22:05:43-08:00	Replace internal review history with mathematical dependencies and scope
+12be2dc4293135d739a369eeec9b9abf8152867a	2026-11-15T22:05:13-08:00	Replace internal review history with mathematical dependencies and scope
+373dad22adfa8f28db79c67e16e72246c1bb917b	2026-11-15T22:00:58-08:00	Link all three odd-complexity theorems to their consolidated exposition
+1762f4afa2609469d0f9e21c73ef87458480d558	2026-11-15T22:00:53-08:00	Link all three odd-complexity theorems to their consolidated exposition
+df2a3219705889fdeca30241613e2d2e1274ffc3	2026-11-15T22:00:20-08:00	Make the consolidated PSL2 classification paper the primary result reference
+ab2e0ed778e1cb0a9e145bb3c8e2a98987bdc99a	2026-11-15T22:00:13-08:00	Make the consolidated PSL2 classification paper the primary result reference
+f5247f262dd249db05770c209ab4fc48ceb2b9dd	2026-11-15T21:59:55-08:00	Present three unbounded-complexity Bol constructions in one article
+082d50868582e4770d8fe4d936cca737b6484b6a	2026-11-15T21:59:35-08:00	Link the front page to results and indexed mathematical claims
+c9d22bf55a2e81491b82e1591f46acab1637a9b6	2026-11-15T21:59:30-08:00	Catalogue Bol research with stable mathematical claim IDs
+d38e7163bb653c17aab842217a49547a897f8e13	2026-11-15T21:59:04-08:00	Catalogue Bol research with stable mathematical claim IDs
+9d987a56b79f5480fe127dbcaf2f807bca76375b	2026-11-15T21:59:00-08:00	Present PSL2-power classification as a theorem-and-proof manuscript
+ed06423cfcbb434c0a3bf082c62c66f23efeeeaa	2026-11-15T21:58:57-08:00	Point claim index to the single results catalogue
+9c62f1d6fe98cccb49e8be762cf1c96f441e9b26	2026-11-15T21:58:41-08:00	Keep the former results URL as a forwarding link
+9d001073ac6ce5e4a94475a6f454a826f894990a	2026-11-15T21:58:35-08:00	Catalogue Bol research with stable mathematical claim IDs
+5f16bb9158f9ed898cd04be226df3e3c528d3276	2026-11-15T21:58:08-08:00	Catalogue Bol research with stable mathematical claim IDs
+76b7347ac59c3d32061b36ceb5c1518ae8cf97c5	2026-11-15T21:58:04-08:00	Use one canonical results catalogue for the Bol programme
+10051d49ff1d58c3ae878bdb98ed46493c624c9d	2026-11-15T21:58:01-08:00	Catalogue Bol research with stable mathematical claim IDs
+9a0e30bbd9296ddd66e1a00db04e39a8e20f983f	2026-11-15T21:57:57-08:00	Catalogue Bol research with stable mathematical claim IDs
+b1b385b607f359bb63ba654882208640a5fb6755	2026-11-15T21:57:26-08:00	Name the Nagy construction discussion by its mathematical result
+def7cc5bddcf520d25f390885b86665fd40add73	2026-11-15T21:57:25-08:00	Catalogue Bol research with stable mathematical claim IDs
+810801c38d1f7e456b7acb8acb02b5ab8c42345d	2026-11-15T21:57:20-08:00	Catalogue Bol research with stable mathematical claim IDs
+d4dc69dd00bdf7f99d74416a51aff65db4205726	2026-11-15T21:56:55-08:00	Catalogue Bol research with stable mathematical claim IDs
+a6a44a8cfddf791881bd9954d909d27872ee3931	2026-11-15T21:56:51-08:00	Catalogue Bol research with stable mathematical claim IDs
+892442e45b5c770a37eb50aa79d49fcb8a5f21b1	2026-11-15T21:56:26-08:00	Catalogue Bol research with stable mathematical claim IDs
+a9e263f9a4a5b3b4d7db82875a0596f57a5fafcf	2026-11-15T21:56:19-08:00	Catalogue Bol research with stable mathematical claim IDs
+b7a0f0c3dec9a31341be33e0b36653b4c7e68bc4	2026-11-15T21:56:06-08:00	Catalogue Bol research with stable mathematical claim IDs
+9111d12e774dfb92777651190b0f778669227fac	2026-11-15T21:55:57-08:00	Catalogue Bol research with stable mathematical claim IDs
+de84cad85fa37f5d2a07ebb133af814017ab2c0c	2026-11-15T21:55:52-08:00	Catalogue Bol research with stable mathematical claim IDs
+bb4c8652acc6ea8ecf7c48c1eadf3aa5912053ed	2026-11-15T21:55:21-08:00	Catalogue Bol research with stable mathematical claim IDs
+40390ea7754af667e5d5da6429f8809fdba17adb	2026-11-15T21:55:15-08:00	Catalogue Bol research with stable mathematical claim IDs
+40cac8ed6b9ffba7344f63e6674af0cc05248925	2026-11-15T21:54:51-08:00	Catalogue Bol research with stable mathematical claim IDs
+48dc5fa8257b8d32eb44b9772f897ea9ae9599c6	2026-11-15T21:54:46-08:00	Catalogue Bol research with stable mathematical claim IDs
+b876d5658a9b61f038d66a76f63a19709df77de3	2026-11-15T21:53:52-08:00	Present Bol project as mathematical research
+43c867bea43b51450e21dc82f100826b75e9e2b4	2026-11-15T21:51:07-08:00	Preserve previous link to canonical claim0018 proof
+9c76220fd9616ac1779ebcb97a5cb15bd80cfc93	2026-11-15T21:50:35-08:00	Preserve previous link to canonical claim0018 proof
+dd32cc596ce771375bcf5653b9e8331907913c52	2026-11-15T21:50:20-08:00	Preserve old proof link after verified identical-content move to claim0018
+e7da0381a51a8e0e37ac1557c2935153ecad7d16	2026-11-15T21:49:58-08:00	Link public claim0018 proof
+ce18401d69835451a67153bc08460ffa43416ee0	2026-11-15T21:49:54-08:00	Link public claim0018 proof
+52841f9959746986bd50bd21ba2383c5f38508c4	2026-11-15T21:49:50-08:00	Link public claim0018 proof
+c1033079705151b3c9e465a5b127fcf16a074ded	2026-11-15T21:49:25-08:00	Link public claim0018 proof
+92cb2e3b0de12a4b2f3a7631ba007ae8896144ec	2026-11-15T21:49:00-08:00	Assign public claim0018 to the non-G-loop existence result
+06711d316fdb031bb1406dd5fc79b1d638dcb0c1	2026-11-15T21:48:23-08:00	Use descriptive proof name without assigning a claim ID
+da4aeea4179df36bd2298d896ffe949a2f43db30	2026-11-15T21:48:18-08:00	Use descriptive proof name without assigning a claim ID
+f5609bad7d3394c30b76e442d1a5ac3730f81a49	2026-11-15T21:48:14-08:00	Use descriptive proof name without assigning a claim ID
+fd6178cc2c24dbfdf259c1fe2a99e05a61b0c9b3	2026-11-15T21:48:09-08:00	Fix GitHub mathematical rendering without changing statements
+fcc58c359209ccf5b123233c40d653c3f59a23f3	2026-11-15T21:48:04-08:00	Fix GitHub mathematical rendering without changing statements
+94057ca7f4f48a14b5d816c835c5f67ad01ce28c	2026-11-15T21:47:43-08:00	Fix GitHub mathematical rendering without changing statements
+1e0bd9e910adc1d09553188c8ea7dd9b6b30210d	2026-11-15T21:47:36-08:00	Fix GitHub mathematical rendering without changing statements
+5f8cfbd742216e29450c1af7d03d2074f16cc028	2026-11-15T21:47:13-08:00	Fix GitHub mathematical rendering without changing statements
+fd47571345648fee9e4ab11918f022e737792f58	2026-11-15T21:47:10-08:00	Preserve existing links to renamed Bol proof
+411618513b602151aa82572fc572b57f201f2453	2026-11-15T21:47:08-08:00	Fix GitHub mathematical rendering without changing statements
+fbb832fbd232770e1255a2889f73bf2d4a6c5e77	2026-11-15T21:46:48-08:00	Fix GitHub mathematical rendering without changing statements
+796cbb16ec9242c1dc9ae78ed9040d9387e15ac0	2026-11-15T21:46:43-08:00	Use claim-prefixed proof reference
+87cbd82dfd2601d207d6a438d7dcc513bda0d9b2	2026-11-15T21:46:42-08:00	Fix GitHub mathematical rendering without changing statements
+85399ec12785c433fcb70204ece4eb35893ef1f6	2026-11-15T21:46:37-08:00	Use claim-prefixed proof reference
+61e335f650156a7dc3913f6107c917f6fef1e05d	2026-11-15T21:46:25-08:00	Fix GitHub mathematical rendering without changing statements
+639b2f085c266d6fcfa6b55912b50ae2e0e0dfc5	2026-11-15T21:46:20-08:00	Fix GitHub mathematical rendering without changing statements
+9f78b81784a4a2c94e8b6f0bc2f264cd2f25e440	2026-11-15T21:45:59-08:00	Fix GitHub mathematical rendering without changing statements
+eb0fd53152c3eb4ff09e18f00d51f9f1f39cd75b	2026-11-15T21:45:53-08:00	Fix GitHub mathematical rendering without changing statements
+ccb57ed26a8ac41b8510ba2b9744cad66df090aa	2026-11-15T21:45:51-08:00	Group the non-G-loop existence proof under claim0010
+e84b8fd858d3114e04b04b05eda9c54fcb5e78d8	2026-11-15T21:45:33-08:00	Fix GitHub mathematical rendering without changing statements
+632c259c02b8abfcb0aea1bc4aadd1dc589405dc	2026-11-15T21:45:14-08:00	Link the specifically named Bol existence result
+87e987cd0f5c0aff07d94c33136fb1f0359e14b6	2026-11-15T21:45:08-08:00	Link the specifically named Bol existence result
+6e42db7813c910ddbdae080a79c3558f7181d9cf	2026-11-15T21:44:55-08:00	Fix GitHub mathematical rendering without changing statements
+42cdf098cb2f60d32f233211c348fa445ea89f03	2026-11-15T21:44:37-08:00	Replace vague Bol task board with four precisely scoped mathematical problems
+e9be6bd92224ca314ea5c48622973bd07cb74c81	2026-11-15T21:44:35-08:00	Fix GitHub mathematical rendering without changing statements
+1538a42f90e6339a6e6ced8259b6b3547ce200bf	2026-11-15T21:44:29-08:00	Fix GitHub mathematical rendering without changing statements
+631203e752df1f41a6166fd2670dc653121f9f24	2026-11-15T21:44:28-08:00	Link the specifically named Bol existence result
+67103a279604303f7c2572d5c904edf7b1ccc1d4	2026-11-15T21:44:17-08:00	Fix GitHub mathematical rendering without changing statements
+5d47fce35cb2639eba16c0e9cca626eefaafada8	2026-11-15T21:44:07-08:00	Name the Bol existence proof by its mathematical result
+8dc91939509e6d426e3cfd74824e19b55708b92c	2026-11-15T21:43:47-08:00	Fix GitHub mathematical rendering without changing statements
+a5b11d8940312fe8ccd2df7be2d727f5155bd45a	2026-11-15T21:43:41-08:00	Fix GitHub mathematical rendering without changing statements
+6e9abb48498287a33da4d038b92a88dd4c7df345	2026-11-15T21:43:18-08:00	Update regular-top classification frontier
+083f1c8d3cea77ecc1626c20fd415801f3556daa	2026-11-15T21:43:08-08:00	Fix GitHub mathematical rendering without changing statements
+2c650e88e49cab3eefeda0e53a0d3272b93e1774	2026-11-15T21:43:03-08:00	Curate Bol results by mathematical contribution
+a189d350a4bd4567c103941d50f985e92509bfb7	2026-11-15T21:43:01-08:00	Fix GitHub mathematical rendering without changing statements
+24d035446a21cd69f8c47cd813979cd01535e532	2026-11-15T21:42:58-08:00	Curate Bol results by mathematical contribution
+227f7b306b044c8666275f0e0d8149f0ff834f53	2026-11-15T21:40:45-08:00	Repair GitHub mathematical notation rendering
+c637261210d1f119a4a3d0b20cb903283f8d3305	2026-11-15T21:40:38-08:00	Repair GitHub mathematical notation rendering
+e57abf926bfe4cd3a24f9dd2af1e3bea3ed60194	2026-11-15T21:40:06-08:00	Repair GitHub mathematical notation rendering
+faa1d2c65e5de51fff0963389f2ce09077c71af0	2026-11-15T21:31:47-08:00	Publish current Bol classification source and review scope (#3)
+b8b5634d0881ee76aa2a3b97c11da148951e31bf	2026-11-15T21:31:29-08:00	Remove redundant snapshot framing
+fdb5ccf1c9d8b384648b6df65acfdd9bf8d4ab30	2026-11-15T21:31:15-08:00	Clarify construction details page
+ca87dae9bbb6fcc96ccd924ae76f33719bed8975	2026-11-15T21:30:11-08:00	Link Bol research onboarding and task packets
+c60cb0a77d354cc0ee68ee67472d8eb51d4f5dde	2026-11-15T21:29:58-08:00	Focus Bol project front page on achievements and open problems
+35efb1f4903a1d7c51ca1f6577caca131988bd11	2026-11-15T21:29:33-08:00	Integrate latest Bol classifications into unified research catalogue
+71225b341815b34b46f060b7ca7905d5b81120a0	2026-11-15T21:28:35-08:00	Keep coherent public account with supporting provenance
+39acdac42a02bf52c3bf6e71186d27fd4c7598e6	2026-11-15T21:28:07-08:00	Use unified Bol research catalogue
+60a95e1e53c96e2cae3c40dc583474c21ccd8091	2026-11-15T21:28:03-08:00	Use unified Bol research catalogue
+63ced9d561410cb59441178f9181170195d305e1	2026-11-15T21:27:17-08:00	Link concrete researcher task packets
+c129acd7743dde82f443520064e4943a1a65162f	2026-11-15T21:27:13-08:00	Add bounded public Bol starter tasks and reproducibility obligations
+c5d28209b6e98f00edb11d4db3be389670c55d15	2026-11-15T21:26:24-08:00	Reconcile Bol task board with reviewed restricted classifications
+747bfbce81a7f40d82a79044209e23fd91d28934	2026-11-15T21:26:07-08:00	Use supported roman math names in GitHub proof rendering
+1f71cffa0e0e4b3c0ae27470a534e65f69eb28e3	2026-11-15T21:26:03-08:00	Mark earlier Bol catalogue as snapshot and route readers to current advances
+5a92abd912af4b51812c03d9275fadb00d487339	2026-11-15T21:25:57-08:00	Distinguish public proof packages from reported milestones with closure gaps
+988066714240b7b65d6c5129939b668b81b8587c	2026-11-15T21:25:34-08:00	Make reference suggestions a lightweight contribution route
+ffc518b8430fe153de2de147dcd3d7315a8369e5	2026-11-15T21:25:31-08:00	Document public Bol coverage and mirror readiness
+cc93d205c2c7c385c25c61f897b84eff25ef31b8	2026-11-15T21:25:01-08:00	Welcome shared references as lightweight research contributions
+6fb8dd3c0330deaf19e29da92ea519380a42268a	2026-11-15T21:24:56-08:00	Welcome shared references as lightweight research contributions
+d365d9696564a94d8903fea8a98ead902abcdb9c	2026-11-15T21:24:42-08:00	Fix GitHub math delimiters in standalone Bol existence proof
+112f4f29664776e6f915c7b3df619178fd66ad81	2026-11-15T21:24:39-08:00	Welcome shared references as lightweight research contributions
+83bfd677993ee4415cfd96d38199aab1838738e9	2026-11-15T21:24:32-08:00	Add reusable public Bol research workflow
+2a8ea232ba09173856261d37e1e24a6395241fad	2026-11-15T21:23:54-08:00	Add researcher onboarding and precise Bol classification target
+ad93c0841d31906dd4cfd67e88e40da47853a257	2026-11-15T21:23:18-08:00	Add shared Bol-loop literature and resource guide
+e8b189c8b2c60581e17fae59f0769e604f6c3d7a	2026-11-15T21:18:29-08:00	Frame Bol workspace around classification programme and state existence question
+f4990aa40e216c088ff5b1b747d3465908cb79ae	2026-11-15T18:11:06-08:00	Qualify SD summary with its precise conditional and public-closure limits
+82bd3f3547b9cae71d7b836fe8fe62748235e91e	2026-11-15T18:10:49-08:00	Document conditional SD exclusion and missing public proof dependencies
+3226bd2ab93c06e8c99022de1538ea7806fc7d01	2026-11-15T17:51:14-08:00	Document inner-inversion structural reduction in public Bol guide
+83c167c0a6d55042ff824718f7682b2dbb1dc2db	2026-11-15T17:49:23-08:00	Expose broader Bol classification results and current research frontier (#2)
+6a4074523e30cdcee1ab19a1369c9ed46b8d3986	2026-11-15T17:30:24-08:00	Publish finite simple Bol loop constructions and collaboration workspace (#1)
+cbfff2cd7573018fb7663679072110536120cf94	2026-11-13T14:02:17-08:00	Publish conditional integer-polynomial golf and paste-friendly generator
+03ab503baaeb66e9ee1c970565489963d906bac0	2026-11-11T20:38:57-08:00	Publish Sude paper and fix research writeup rendering
+d16fd1ee2dd6f8440c6c47b1b7575d0fca8b4241	2026-11-11T14:51:51-08:00	Publish Sude research writeup and exact Lean source package
+a4a6bc01786010cdd592227524425f2ec03bc055	2026-11-11T06:07:56-08:00	Publish normal dovetail manuscript, proof sources and scoped review
+36faebbb54f771bcce6e71149f535994bb0990ff	2026-11-10T15:13:02-08:00	Record clean-checkout Lean build and kernel replay for M236 PA soundness
+a54b6ec0d151fa2e85cd20307b212e686d840e2f	2026-11-10T11:46:52-08:00	Record live GitHub rendering checks without replacing review provenance
+c2d75e5215f014e2083d66911a2dbb70e18d2f3c	2026-11-10T11:44:27-08:00	Preserve TeX escapes and use GitHub-compatible math typography
+b34b9feaf45f1d6bb9c624094234f96bafad5ce8	2026-11-10T11:42:36-08:00	Fix GitHub display math in PA soundness documentation
+33c755adb8081b1eda611ca92cd8d1322747f1f2	2026-11-10T11:24:08-08:00	Publish 236-state PA soundness machine and Lean source packet
+e58687b7a4ef73f112bf3ffca0b5dc1956788d09	2026-11-07T21:17:02-08:00	Record complete GitHub formula rendering verification
+3802e1de100e9f727b34122775796154ddedffdc	2026-11-07T21:15:30-08:00	Protect inequality signs in GitHub display math
+8c435024a91248c1e8185dff90895bb0b70639eb	2026-11-07T21:13:38-08:00	Add direct AP circulant permanent recurrence and proof
+669ab550e51bcd61add0d114d2317e7c71f9a972	2026-11-07T20:39:33-08:00	Fix GitHub math rendering in Latin permanent note
+be1e9ed07a6a904e12f002ddfdf022443f3b2542	2026-11-07T20:31:15-08:00	Publish exact permanent representation for Latin completions
+3a48fcc770a5e68b1241f4eecbdf690b6c0210e6	2026-11-06T01:49:09-08:00	Group NP versus coNP machines and consolidate Collatz layout
+b5e76264e419939d1c9ca48ac9dfe8ebf862cffb	2026-11-06T01:37:39-08:00	Publish NP versus coNP beeper packages
+24a7a74a66885c95d29da1deea9dbe2968595d35	2026-11-04T07:39:58-08:00	Refresh P versus NP beeper release with reviewed 285/286 endpoints
+572ea55a51714ab08d335f37f2b08444c940bddc	2026-11-03T15:21:58-08:00	Index qualified 285-state P versus NP Lean-source release
+dd747117856f3efe7207e4d840144344dca6909d	2026-11-03T15:21:10-08:00	Publish 285-state P versus NP beeper source and interface audit
+d1d7b38992ada6ca8198b8aa00409a775ace8017	2026-11-03T15:05:10-08:00	Record independent runtime validation of Collatz package layout
+4b8dbed744e3a84d4e5f76ded18bf086620f35b3	2026-11-03T15:03:57-08:00	Point global index to complete Collatz machine bundles
+a99d7fd47768a2566340faf54ca38aa0f24d2c3c	2026-11-03T15:03:14-08:00	Organize Collatz machines as complete family packages
+4f2fdafe51bd6359c1a81f7ce95320ae92243c78	2026-11-03T14:56:09-08:00	Elevate Sude's theorem and trimmed GapCVP in global research index
+334212df64a1d7c3d0f4b1227b882d15e9c85166	2026-11-03T02:19:02-08:00	Record anonymous cyclotomic package verification and rendering limits
+9dab1ce77eb2984a28749bb8dc440e02e562aa7d	2026-11-03T02:17:36-08:00	Publish fixed-cyclotomic prime square and cube theorem with proofs and controls
+09ca31530b6f2d876fc7160c1aa79363ec89967c	2026-11-03T01:25:32-08:00	Publish fixed-dimension integer prime hypercube theorem and complete proof package
+6d8f83e1e3b2f280f5e2101737a3555acbaf490d	2026-11-03T01:08:21-08:00	Publish all-dimensional quadratic-polynomial array theorem and complete proof replay
+33cdc91e20f4e0239d1fc22848eb9af366aa4c3e	2026-11-03T01:04:36-08:00	Remove obsolete quadratic prime arrays redirect
+184202d1e824d8b8365f6afdc6576e6fd02b0dd0	2026-11-03T00:17:06-08:00	Update reviewed cube research bound to 2^192
+08757889398cd4f7b01f3bb58a88253353160191	2026-11-02T23:55:23-08:00	Fix GitHub math rendering in public Sude proof presentation copies
+645a0aff1dab4bdf30c9cd4cbc55fdea00c585e9	2026-11-02T23:43:57-08:00	Correct packet upload transport truncation with verified complete binary parts
+29ac53dcb36f1f259e00c1374335494e97e93389	2026-11-02T23:42:17-08:00	Publish complete standalone Sude proof packet and remove private source dependencies
+0e085ca5802290498dfd21856bddfabbe4a52ac5	2026-11-02T23:38:03-08:00	Correct resolution verification section anchor
+4ef2d32430a83506fe4fbab76d584eb6e5c1ba39	2026-11-02T23:36:22-08:00	Publish all-odd Sude resolution, exact certificates, and family bounds index
+d86405ccea875963fd66e5cb8ed5b64b016c88d8	2026-11-02T12:49:47-08:00	Fix hypercube table delimiters and indexed-variable rendering
+ff568abadd5a36d865032acdbaf040e9a89a4ca6	2026-11-02T12:46:56-08:00	Publish four-dimensional prime hypercubes and unify the Sude results index
+0ccdf80011eb57ae85b753234c82fe03f5c18e3a	2026-11-02T12:39:22-08:00	Add explicit prime cube bound and consolidate Sude generalizations
+92cf5a89e250564f97a434a59706249d45308985	2026-11-02T12:29:36-08:00	Polish quadratic-prime math spacing and wrap vector lattice display
+115649c94ae6adf5c46b17c269a1b18dcd9eb761	2026-11-02T12:26:53-08:00	Publish Gaussian and Eisenstein prime arrays with complete proofs and finite certificates
+c212563021093355c6cb33bf6e6731b43b32edac	2026-11-02T11:24:50-08:00	Render cube rank and median formulas with GitHub-supported macros
+e745a507d0f451620bfa2759a9cd2efc6ff92fb1	2026-11-02T11:21:38-08:00	Publish full signed-line prime cube alongside three square manuscripts
+92f4d2ac767d4d8e7e3c6705b24658534054b1b7	2026-11-02T11:05:36-08:00	Avoid GitHub truncation of comparison signs in optimized proof math
+095da6229aacc3c81bfa9d6894dc934b99c13397	2026-11-02T11:01:56-08:00	Publish reviewed 2^4320 Sude cutoff and three-manuscript index
+43e6852528d445b72be2f347b404443e4e5092d5	2026-11-02T09:51:04-08:00	Repair remaining GitHub math errors in lcm and primitive remainder chain
+f9dd0cc69998a55ec473afaaaed6d72e30e9da15	2026-11-02T09:48:04-08:00	Fix GitHub math rendering with protected blocks and portable equation labels
+17c320c9e6295cc53ca0ad01232eb680d6f956b0	2026-11-02T09:24:18-08:00	Add explicit 2^(2^40) threshold and full classical prime-square proof
+4aaac8b416546d7e2fbc975faa960fe84d8e6f32	2026-11-02T08:17:06-08:00	Publish Sude's First Conjecture and eventual-existence proof
+c392b7fb658b976659ac6a4f4b55b26ad1cef23f	2026-11-01T10:46:22-08:00	Prove equivalent ROOT and infinitely many completion polygons formulation
+622e051309bbbee02fed5934e4ea86de32945ea6	2026-11-01T10:43:59-08:00	Publish full Collatz equivalence for 30 recurrent polygons with proofs and checks
+c465130c54f992c5cf0e5c93c752a79c2e0a7398	2026-10-26T10:13:20-07:00	Fix GitHub math rendering in the GapCVP research note
+af307a30f65c4edfd162f1964612beb62fc0fff4	2026-10-26T10:08:13-07:00	Publish trimmed coded GapCVP note, proof packet, and finite checks
+fb2ccef5a13c16465b376e4f6bd67b9b284521ae	2026-10-23T22:58:53-07:00	Fix GitHub math rendering in the 488-tile construction
+3ae7bb5f87148a80df54206c6eb1e5ed0e72a574	2026-10-23T22:53:15-07:00	Publish 488-tile seeded half-plane proof and exact tile atlas
+004e2d075a5db17b75fc519ff0273d408164578a	2026-10-23T21:20:27-07:00	Publish 17-state full-Collatz beeping machine and proof
+5d8b39ea8800fb274b2c26ff805a7a8ac12acfce	2026-10-23T02:25:33-07:00	Fix GitHub math rendering and wrap the Theories K catalogue
+581200d901752e0db49ee4c53c8a8f893de58b6a	2026-10-23T02:17:44-07:00	Publish Theories K definitions draft as a research note
+6e7703aaf0c66de995f7e378aefafa67259549c6	2026-10-19T23:06:36-07:00	Publish verified Collatz evaluator and cycle detector with Lean proofs

@@ -1,0 +1,1062 @@
+12444	2026-12-27T00:02:20Z	Formalize the Kovács–Nagy density conjecture for binary affine flats
+12425	2026-12-26T21:28:05Z	Formalize Etzion’s q-analog of the middle levels conjecture
+12316	2026-12-26T19:31:24Z	Status update for firsching_four.variants.upper — a nonrational example with 13 vertices
+12315	2026-12-26T19:31:18Z	Status update for polygon_extension_complexity_sqrt — worst-case square-root bound
+12308	2026-12-26T19:30:06Z	Green 56: the version with an exponent depending only on s is false (Lean proof, Palomar entry pending)
+12191	2026-12-26T17:05:46Z	Solved infinite subfamilies, bounded orders <= 40, and half-degree Eulerian irreducibility reduction for MixedLogitVanishingDerivatives
+12179	2026-12-26T16:56:33Z	Formalise Terai's conjecture on primitive Pythagorean triples (x^2 + b^y = c^z) and solved c ≡ 5 (mod 8) variants
+12042	2026-12-26T21:00:34Z	Lean 4 proofs of the Lužar–Soták conjectures: Homogeneous coloring of cubic graphs (Problems 5.1 and 5.2, arXiv:2511.02892)
+12029	2026-12-26T13:55:54Z	OEIS A160324: Solved unconditional variants for Conjectures 1, 2, and 4 (pending Palomar entry)
+12008	2026-12-26T12:43:32Z	ErdosProblems/338(iii): pending Palomar entry for a four-clique criterion for eq_order
+11992	2026-12-26T04:41:46Z	Erdős Problem 956: status mismatch (repo=formally solved, erdosproblems.com=open)
+11991	2026-12-26T03:34:47Z	Proposal: open Yang–Mills spectral estimates from merged reductions
+11953	2026-12-26T00:25:19Z	OpenQuantumProblems/34: the two open scenarios are answered (no), Lean proof, Palomar entry pending
+11905	2026-12-25T23:10:09Z	Erdős Problem 1085: two registered finite variants
+11891	2026-12-25T16:41:52Z	Erdős Problem 903: status mismatch (repo=solved, erdosproblems.com=formally solved)
+11890	2026-12-25T16:41:41Z	Erdős Problem 603: status mismatch (repo=solved, erdosproblems.com=formally solved)
+11889	2026-12-25T15:41:39Z	Erdős Problem 623: status mismatch (repo=open, erdosproblems.com=solved)
+11885	2026-12-25T14:36:26Z	ErdosProblems/195 & 757: Upper bounds on `sSup` over `ℕ`/`ℝ` omit `BddAbove` (trivially satisfied by junk value `0` if unbounded)
+11884	2026-12-25T13:12:01Z	Erdős #931: cite Palomar-registered conditional finiteness result?
+11883	2026-12-25T13:03:18Z	Formalise Smilansky’s question on Minkowski decomposability of cubical polytopes
+11881	2026-12-25T12:53:28Z	Formalise Bøgvad's conjecture on smooth lattice polytopes
+11878	2026-12-25T12:37:09Z	Minimum dimension and number of vertices of a nonpolytopal Bier sphere
+11875	2026-12-25T19:42:14Z	Document the relative independence result for Erdős problem 1176
+11871	2026-12-25T07:15:59Z	New conjecture: the 15:14:13 conjecture on prime last digits (Hexagon:2612.07640)
+11818	2026-12-25T03:43:03Z	MathOverflow 313888: uniform bi-Lipschitz Euclidean embedding under nonnegative Ricci curvature
+11800	2026-12-25T00:16:20Z	Kourovka 21.88
+11795	2026-12-24T22:17:00Z	Counterexample to Written on the Wall II Conjecture 287 (γt ≤ k + μ(Ḡ)), with Lean certificate
+11789	2026-12-24T19:58:36Z	Erdős 145: add a second registered proof for all nonnegative moments
+11788	2026-12-24T19:23:04Z	Kourovka 18.1
+11785	2026-12-24T18:53:29Z	Formalize Howroyd’s conjecture on rook escape (A335445)
+11784	2026-12-24T18:39:01Z	Kourovka 17.76
+11771	2026-12-24T16:54:09Z	Kourovka 19.17 has an answer: (a) no, (b) yes
+11762	2026-12-24T15:23:42Z	Independent spanning trees conjecture (Zehavi–Itai)
+11720	2026-12-24T04:20:41Z	Erdős Problem 616: [EHT91] bounds, monotonicity, and local transversal API
+11711	2026-12-24T15:38:27Z	Erdős 21: claimed improvements of the Erdős–Lovász lower bound ([Si26], arXiv:2606.24878)
+11705	2026-12-24T01:41:51Z	Erdős Problem 606: status mismatch (repo=formally solved, erdosproblems.com=solved)
+11619	2026-12-23T19:01:17Z	Erdős 509: add Sepehr Karimi’s December 15 Lean proof alongside the existing citation
+11618	2026-12-23T18:34:31Z	Sun's conjecture s_2(n) = 4n + 1 is false for n >= 4: do you want a formal entry?
+11610	2026-12-23T17:09:14Z	Irrationality of the Kepler–Bouwkamp constant
+11609	2026-12-23T17:09:13Z	Hamiltonicity of zero-symmetric graphs
+11608	2026-12-23T17:09:12Z	Swanepoel's conjecture on triangle-free penny graphs
+11607	2026-12-23T17:09:11Z	Unbounded first-row periods of Laver tables
+11606	2026-12-23T17:09:09Z	The separating words problem
+11596	2026-12-23T15:42:30Z	Add two conjectures of van de Lune and te Riele on power sums
+11582	2026-12-23T13:53:07Z	Would a Lean-verified fixed-cut variant of Erdős Problem 19 fit Formal Conjectures?
+11483	2026-12-23T06:15:55Z	ErdosProblems/366: proposed status update for powerful integers with a cube-full successor
+11478	2026-12-23T06:01:38Z	Erdős 939 — classify existence for each exponent
+11477	2026-12-23T06:00:34Z	Erdős 1155: record both edge-count bounds for random triangle removal
+11475	2026-12-23T05:52:02Z	Strong cosmic censorship for spatially compact vacuum initial data (C²)
+11470	2026-12-23T05:52:27Z	Planckian bound on quantum dynamical entropy under binary monitoring
+11468	2026-12-23T05:52:26Z	Three-dimensional entanglement area law from a global spectral gap
+11463	2026-12-23T03:51:23Z	Add Physlib to Frontier and formalize the four-party quantum entropy cone
+11428	2026-12-23T02:34:14Z	Merca's Conjectures 2 to 5 on the number of divisors modulo 4 (Axioms 2022)
+11402	2026-12-23T00:49:52Z	Erdős Problem 1127: status mismatch (repo=formally solved, erdosproblems.com=solved)
+11368	2026-12-22T23:37:52Z	Kourovka 11.8(b): proof of the textbook lemma irr_equiv_blocks
+11351	2026-12-24T16:45:34Z	An additional quantitative variant of Erdős Problem 857
+11232	2026-12-22T11:57:58Z	Erdős 128: formally verified sparse-range variant (2·|E| ≤ 0.1956·n²)
+11224	2026-12-22T11:14:36Z	Prove the textbook statement `Erdos1055.exists_p` (every Erdős–Selfridge class contains a prime)
+11186	2026-12-22T09:14:50Z	Erdős 1044 · reference for Tang’s fixed-degree variant (all positive degrees)
+11185	2026-12-22T09:13:40Z	Erdős 521 — an additional Lean proof for distinct real roots
+11184	2026-12-22T09:13:36Z	Erdős 672 — no perfect power for a primitive progression of length at least four
+11183	2026-12-22T09:13:33Z	Erdős 364 — a Lean proof for the consecutive case
+11182	2026-12-22T09:13:29Z	Erdős 137 — no powerful product of three or more consecutive positive integers
+11179	2026-12-22T09:03:26Z	Update Chung’s Conjecture 5.2 after the odd-row counterexample
+11178	2026-12-22T09:03:03Z	Update the KNRS conjecture after Li and Xu’s counterexample
+11108	2026-12-22T04:58:05Z	Status update: WeierstrassCurve.Affine.Rat.weakBSD (weak BSD over Q) proven in openai/math@25d68c07 — independent audit attached
+11092	2026-12-22T01:55:01Z	Erdős 700: add solved variants for n = dq with q > d prime (d = 4, 8, 9)
+11090	2026-12-25T12:34:55Z	ErdosProblems/338: pending Palomar submission for erdos_338, basis_after_finite_removal, same_order_after_finite_removal, and Part 3 eq_order results
+11089	2026-12-21T22:41:52Z	Erdős Problem 872: status mismatch (repo=formally solved, erdosproblems.com=open)
+11088	2026-12-21T22:41:34Z	Erdős Problem 223: status mismatch (repo=formally solved, erdosproblems.com=solved)
+11078	2026-12-21T19:35:31Z	Erdős Problem 301: Lean 4.36.0 formalization of lower/upper density bounds and sharpened 17/20 variant
+11068	2026-12-21T15:40:40Z	Erdős Problem 833: unconditional Lean 4.36.0 formalization of Erdős–Lovász 3-chromatic hypergraph degree bound (erdos_833)
+11063	2026-12-21T15:18:16Z	Add conjecture: classification of minimally non-cyclic Carmichael numbers (aiXiv:2612.07860v3)
+11056	2026-12-21T13:02:53Z	Erdős 701 — additional Lean proof of Chvátal’s conjecture (Palomar review pending)
+11055	2026-12-21T13:02:44Z	Erdős 1075 — external Lean counterexample at r = 5 (Palomar review pending)
+11043	2026-12-21T07:42:09Z	WOWII Conjecture 189: mark as solved and cite verified Lean 4 proof
+11041	2026-12-21T07:21:04Z	Erdős 267 — add an alternative Lean proof of the main theorem (Palomar review pending)
+11040	2026-12-21T07:20:04Z	Erdős 654(ii) — a pinned distance bound above one third (Palomar review pending)
+11039	2026-12-21T07:19:55Z	Erdős 757 — exact Sidon proportion 5/9 (Palomar review pending)
+10995	2026-12-21T01:42:03Z	non existence of monostable homogenous simplices in D9
+10993	2026-12-21T00:08:45Z	Erdős 373, pending Palomar proof for Hickerson’s maximal solution
+10982	2026-12-20T21:06:58Z	Formalize Zauner's conjecture and the Belnap multilattice embedding
+10979	2026-12-20T19:34:26Z	Formalize Hilbert's twelfth problem and the Stark conjectures
+10958	2026-12-20T12:32:09Z	Erdős 276: which definition of Lucas sequence should go into ForMathlib?
+10949	2026-12-20T12:19:26Z	Erdős 967: Mark the two finite variants as solved
+10927	2026-12-21T07:48:59Z	WrittenOnTheWallII: mark Conjecture 384b as solved and cite solution
+10903	2026-12-20T05:14:42Z	Erdős 699, i = 3: Lean proof that counterexamples need a large power of 2 at n, n−1 or n−2; search to 10^24
+10898	2026-12-20T01:43:30Z	Update FormalConjectures/ErdosProblems/921.lean formal_proof to exact-signature Palomar v0.4 Lean 4.36.0 proof (Erdős Problem #921)
+10892	2026-12-19T23:40:01Z	Add FormalConjectures/ErdosProblems/1012.lean and unconditional Lean 4.36.0 formal_proof link (Erdős Problem #1012: Woodall 1972)
+10890	2026-12-19T23:03:55Z	Erdős Problem 908: unconditional Lean 4.36.0 proof of 908.lean (erdos_908 & erdos_908.variants.continuous, Laczkovich 1980)
+10889	2026-12-19T22:41:48Z	Erdős Problem 1015: status mismatch (repo=formally solved, erdosproblems.com=solved)
+10888	2026-12-19T22:16:53Z	Erdős Problem 1015: unconditional Lean 4.36.0 formalization of Burr–Erdős–Spencer clique packing (erdos_1015)
+10886	2026-12-19T22:16:51Z	Erdős Problem 784: unconditional Lean 4.36.0 formalization of reciprocal-sum sifting (erdos_784_pos & erdos_784_neg)
+10885	2026-12-19T22:16:50Z	Erdős Problem 606: unconditional Lean 4.36.0 formalization of Erdős–Salamon line counts (erdos_606)
+10883	2026-12-19T22:16:48Z	Erdős Problem 227: unconditional Lean 4.36.0 formalization of Clunie–Hayman disproof (erdos_227)
+10881	2026-12-19T22:09:32Z	Add Order-6 Gaussian-Pythagorean linear recurrence Ultimate Positivity problem (Order6SkolemPositivity)
+10880	2026-12-19T21:27:57Z	Kourovka 20.52 — record realization of every positive level below 16384
+10876	2026-12-21T07:54:47Z	Erdős 939 main question — independent Lean replay of the negative answer at r = 4
+10850	2026-12-19T18:19:10Z	Lean 4 formalization of disproof for Erdős Problem #574
+10849	2026-12-19T18:00:16Z	Mark Green’s Open Problem 26 over all prime fields as solved
+10848	2026-12-19T17:11:19Z	Infinite Gomoku — Beck’s Open Problem 4.1 as the empty-board case of MathOverflow 471302
+10847	2026-12-19T17:11:10Z	Erdős 364 — additional reference for erdos_364.variants.strong
+10846	2026-12-24T04:43:59Z	Erdős Problem 1126: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10841	2026-12-19T22:08:18Z	Erdős Problem 223: full Lean 4.36.0 resolution (planar, 3D Vázsonyi, d>=4 asymptotic, even-d Swanepoel exactness, and d=7 disproof)
+10837	2026-12-19T15:09:36Z	Formal disproof in Lean 4.36.0: Two-Dimensional Dixmier Conjecture (Arxiv.math.0608009.dixmier_conjecture.variants.dimension_two)
+10819	2026-12-19T07:02:23Z	Lean proof of the total-domination bound in WOWII #232
+10814	2026-12-19T04:48:39Z	Mark FormalConjectures/Wikipedia/PebblingNumberConjecture.lean (pebbling_number_conjecture) as solved (disproved) with Lean 4 formal proof
+10812	2026-12-19T04:41:32Z	Erdős Problem 212: status mismatch (repo=open, erdosproblems.com=solved)
+10809	2026-12-19T03:22:28Z	Proof of arXiv 2603.04909 Problem 7.4 (proper hat guessing, K_n minus an edge): answer 2n-2
+10805	2026-12-19T02:35:27Z	OptimizationConstants/6a: prove `c6a_upper_bound` inline
+10804	2026-12-19T19:29:25Z	OEIS A268642
+10788	2026-12-18T20:18:40Z	InvariantSubspaceProblem: Lean 4.36.0 universe-polymorphic refutation bridge across Type u and l2 counterexample variant
+10781	2026-12-18T19:41:48Z	Erdős Problem 1193: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10778	2026-12-18T19:15:12Z	arXiv:2010.13249 Conjecture 5.1: HG(K_{n,n}) ≤ n
+10773	2026-12-20T04:04:50Z	Written on the Wall II entry 66: which tie rule does the Graffiti.pc page state?
+10743	2026-12-25T15:42:36Z	OEIS A003415
+10741	2026-12-18T01:09:14Z	Add Lean 4 formal_proof link for FormalConjectures/ErdosProblems/97.lean (erdos_97.variants.three_unit_distance)
+10740	2026-12-18T01:09:14Z	Add Lean 4 formal_proof link for FormalConjectures/ErdosProblems/90.lean (sawin_lattice_reduction)
+10739	2026-12-17T22:44:36Z	[Erdős Problem 381] Stock-Mathlib formal statement & unconditional Lean 4 formalization (Erdős 1944, Nicolas 1971)
+10733	2026-12-17T19:41:35Z	Erdős Problem 256: status mismatch (repo=solved, erdosproblems.com=open)
+10732	2026-12-17T19:41:32Z	Erdős Problem 176: status mismatch (repo=solved, erdosproblems.com=open)
+10731	2026-12-17T18:42:35Z	Erdős Problem 343: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10728	2026-12-17T17:41:53Z	Erdős Problem 144: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10723	2026-12-17T15:40:58Z	Erdős 263: add harmonic/log perturbation variants (Palomar-registered)
+10721	2026-12-17T15:40:34Z	Erdős 257: add divergent-reciprocal variants (Palomar-registered)
+10694	2026-12-17T07:39:55Z	Gyárfás–Sumner conjecture — Lean certificate on Palomar
+10691	2026-12-17T02:50:10Z	Lean proofs in openai/math for 15 statements still marked `research open` (Beal, abc, ERH, odd zeta values, four exponentials, …)
+10684	2026-12-17T00:35:51Z	Add FormalConjectures/ErdosProblems/76.lean and formal_proof link (Erdős Problem #76)
+10672	2026-12-16T13:45:59Z	Erdős 1088: mark solved and add √d upper-bound variant
+10666	2026-12-16T05:54:19Z	Rochet–Choné square screening: blunt-bunching threshold and boundary regularity
+10634	2026-12-15T22:17:16Z	Mark FormalConjectures/OEIS/251758.lean (OeisA251758.conjecture) as solved with Lean 4 formal proof
+10632	2026-12-15T21:45:11Z	fix(scripts): handle guillemet-escaped module names in lake-build-wrapper.py
+10626	2026-12-15T21:10:22Z	fix(Util/StubLinter): require `.answer` sorry-definitions to correspond to a `@[question value]` theorem
+10622	2026-12-15T20:30:46Z	chore(Test): move CategoryDocstringLinter and LatexDocstringLinter tests to FormalConjecturesTest
+10620	2026-12-22T20:54:52Z	scripts/check_erdos_status.py skips 347 Erdős files with multiline attributes, comments, or lemma
+10618	2026-12-26T21:08:16Z	Would a two-element example help explain why Equation 255 does not imply 677?
+10603	2026-12-15T12:48:40Z	Erdős Problem 117: status mismatch (repo=solved, erdosproblems.com=open)
+10602	2026-12-15T12:47:12Z	Erdős Problem 644: uniformity monotonicity and solved variants from [EFKT92] and [FKW99]
+10577	2026-12-15T09:11:49Z	Erdős #143 `parts.ii`: formalised disproof linked on the problem page while the Lean entry remains `research open`
+10562	2026-12-15T05:56:11Z	OEIS: open value conjectures return 0 or a 0 via sInf ∅ instead of Option ℕ
+10551	2026-12-15T02:48:38Z	Erdős Problem 931 — record a Lean proof of the main finiteness statement
+10547	2026-12-14T23:49:37Z	ErdosProblems/653: `erdos_653` has a Lean proof of the exact statement
+10546	2026-12-20T18:47:21Z	ErdosProblems/1088: `erdos_1088` has a Lean proof of the exact statement
+10544	2026-12-25T16:24:48Z	The Capacity-Error Function of Non-Binary Error-Correcting Codes with Noiseless Feedback
+10542	2026-12-14T20:56:53Z	Green's Open Problems #21: Green_21 is false.
+10538	2026-12-20T23:42:05Z	Record a Lean proof of the spacing variant of Erdős 364
+10530	2026-12-14T16:48:42Z	Infinitely many generalized (base-b) repunit primes
+10516	2026-12-14T12:49:28Z	Erdős Problem 37: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10511	2026-12-14T11:42:39Z	Erdős Problem 8: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10505	2026-12-14T06:52:35Z	Add the Hall–Jackson–Sudbery–Wild lower bound to Green #72
+10504	2026-12-14T06:41:47Z	Lean-verified counterexample to Written on the Wall II Conjecture 180
+10497	2026-12-14T04:50:16Z	`exists_rank_ge_thirtytwo` is still `research open` although the leaderboard has had rank ≥ 32 since 2026-10-15
+10483	2026-12-14T23:38:05Z	Add the Unlimiting Unleashing Hypothesis Conjecture (UUHC)
+10472	2026-12-13T19:06:51Z	GracefulLabeling: add Rosa's caterpillars as a solved variant
+10469	2026-12-13T18:43:33Z	Erdős Problem 646: status mismatch (repo=solved, erdosproblems.com=formally solved)
+10465	2026-12-16T10:47:52Z	Scope question about explicit height and radical bounds as solved variants
+10463	2026-12-13T17:00:14Z	Green #15: add a note on the minimum number of distinct increments
+10460	2026-12-13T16:41:31Z	Erdős Problem 294: status mismatch (repo=formally solved, erdosproblems.com=solved)
+10459	2026-12-13T16:41:26Z	Erdős Problem 131: status mismatch (repo=formally solved, erdosproblems.com=solved)
+10440	2026-12-13T09:24:03Z	Monotonicity of the graph coloring game
+10412	2026-12-14T23:36:43Z	Add the Hypothesis Conjecture (HC)
+10407	2026-12-12T21:53:37Z	Non-integrality of the fourth π tower assuming Schanuel’s conjecture
+10406	2026-12-14T11:22:33Z	Erdős 393 — Lean proof of factorial width divergence and finiteness of width-one cases
+10401	2026-12-14T11:22:32Z	Erdős 137 — Lean proof of the multiple_powerful_factors variant via abc
+10391	2026-12-14T11:22:31Z	Track abc consequences for weak Hall, Erdős 935 (iii) and all four Erdős 936 variants
+10387	2026-12-12T20:06:39Z	Erdős 1086 · Equal-area triangles in six dimensions and equal-volume tetrahedra in eight
+10341	2026-12-12T18:47:03Z	Erdős 755 – characterize attained values of the any-size triangle maximum
+10290	2026-12-12T17:38:46Z	Record a Lean proof of Knuth’s minimum proposal conjecture
+10281	2026-12-12T15:10:56Z	Elliptic curves of prime order over a different prime field
+10277	2026-12-12T13:38:32Z	Proposal: solved variant of weak BSD for the curves y² = x³ − p²x, p ≡ 3 (mod 8)
+10274	2026-12-12T12:51:15Z	Formalize the list edge-coloring conjecture (list coloring conjecture)
+10273	2026-12-12T12:26:00Z	Erdős 66: record the affirmative answer and the prescribed-limit variant
+10268	2026-12-12T10:26:54Z	Audit: formal_proof link validity & stability — 5 dead repos, 1 sorried citation target, 127 branch-pinned links vs PROOFS.md
+10219	2026-12-11T17:11:48Z	Bugeaud Problem 10.13: Powers of 3/2 and the Dickson-Pillai inequality in Waring's problem
+10211	2026-12-11T14:55:13Z	Randomstrasse 101, Problem 2: Group Spencer conjecture
+10210	2026-12-11T14:55:11Z	Randomstrasse 101, Problem 1: Matrix Spencer conjecture
+10209	2026-12-21T12:54:12Z	WOWII Conjecture 402 is false (counterexample on 11 vertices)
+10208	2026-12-14T00:00:26Z	Mark WOWII Conjecture 399c as solved (Lean 4 disproof via 11-vertex witness)
+10191	2026-12-11T12:20:39Z	Randomstrasse 101, Problem 34: wild directionally convex hulls
+10190	2026-12-11T12:19:54Z	Randomstrasse 101, Problem 29: restricted conditioning of the Paley ETF
+10189	2026-12-11T12:19:17Z	Randomstrasse 101, Problem 11: maximum sign matrix discrepancy
+10188	2026-12-11T12:13:19Z	WOWII 389a (variants.floor) is false: 11-vertex counterexample
+10157	2026-12-10T21:48:41Z	Formalize Tutte's nowhere-zero flow conjectures (5-flow, 4-flow, and 3-flow)
+10122	2026-12-10T11:34:11Z	Randomstrasse 101, Problem 27: Lovász theta of the 2-localization of the Paley graph
+10120	2026-12-10T11:32:36Z	Randomstrasse 101, Problem 26: Lovász theta of the 1-localization of the Paley graph
+10118	2026-12-10T11:31:56Z	Randomstrasse 101, Problem 25: clique number of the Paley graph
+10116	2026-12-10T11:30:55Z	Randomstrasse 101, Problem 20: stability of phase retrieval at 2M − 1 measurements
+10106	2026-12-10T06:20:08Z	Add Szemerédi-Petruska conjecture on 3-uniform hypergraphs (arXiv 2010.01228)
+10095	2026-12-10T05:54:22Z	Add arXiv 2106.14953: n and the sum of its proper divisors are both k-free almost always, for k = 2, 3
+10093	2026-12-10T05:51:56Z	Add arXiv 2106.12322: unit-disk graphs have average degree at most 4 times the clique number
+10091	2026-12-10T05:46:12Z	Add arXiv 2107.00442: Hankel transform mod 2 of a Rueppel-type sequence
+10087	2026-12-10T05:39:46Z	Add arXiv 2108.09573: metric dimensions vs cyclomatic number of leafless graphs
+10078	2026-12-10T05:16:48Z	Add arXiv 2202.08116: density of the gcd(m, sigma(m^2)) = gcd(m^2, sigma(m^2)) set
+10067	2026-12-10T04:46:59Z	Add Arxiv/2210.17489: clique factors in powers of 2-connected graphs
+10062	2026-12-10T04:39:11Z	Vojta's conjecture for projective space (with Roth and Schmidt as solved variants)
+10055	2026-12-10T13:26:59Z	Add Arxiv/2303.02832: iterated harmonic numbers are non-integers
+10050	2026-12-10T02:02:49Z	Add arXiv 2310.04164: Cilleruelo's conjecture on the lcm of polynomial values
+10048	2026-12-10T02:00:32Z	Add arXiv 2310.17337: C_k-isolation number conjecture
+10034	2026-12-10T00:59:52Z	Erdős Problem 416: status mismatch (repo=formally solved, erdosproblems.com=open)
+10027	2026-12-10T00:10:16Z	Add the dominating Hadwiger question for K_t-models (arXiv 2405.14299)
+10023	2026-12-10T00:01:36Z	Add the Boros-Moll infinite log-concavity conjecture (arXiv 2406.13790)
+10007	2026-12-09T23:29:55Z	Add the two-distinct-eigenvalues conjecture for graphs with few complement edges (arXiv 2411.12917)
+10001	2026-12-09T23:13:46Z	Add the Chao-Xu-Yip-Zhang conjecture on uniform set systems with small VC-dimension (arXiv 2501.13850)
+9997	2026-12-09T23:01:07Z	Add the q-binomial quotient positivity conjecture (arXiv 2502.06032)
+9991	2026-12-14T09:49:09Z	Add Kalinin's Gaussian Wolstenholme conjecture (arXiv 2504.07978)
+9989	2026-12-09T22:49:12Z	Add the Dong-Zhang question on trees with prescribed maximum degree and spectral radius (arXiv 2504.06617)
+9984	2026-12-09T22:43:43Z	Add the proper h-conflict-free colouring conjecture (arXiv 2505.04543)
+9974	2026-12-09T22:11:15Z	Add the subforest and degree-tuple conjectures (arXiv 2510.26936)
+9969	2026-12-09T22:01:58Z	Add the link-irregular tournaments conjecture (arXiv 2512.20494)
+9959	2026-12-09T20:00:15Z	ErdosProblems/429: erdos_429 allows 0 ∈ A while sparsity only counts A ∩ [1, N], making shifts n ≤ 1 fail trivially
+9954	2026-12-09T17:41:44Z	Erdős Problem 4: status mismatch (repo=formally solved, erdosproblems.com=solved)
+9933	2026-12-09T15:05:55Z	Formalize Rohrbach's conjecture for finite groups (arXiv 2611.16938)
+9919	2026-12-09T09:58:28Z	abc conjecture: Baker's explicit form, the Stewart–Yu bound, and some proved consequences of abc
+9909	2026-12-09T07:18:05Z	Sharp vertex connectivity of finite bipartite offset graphs
+9905	2026-12-09T06:15:13Z	Formalize Stieltjes's conjecture on Legendre polynomial roots (arXiv 2611.09312)
+9901	2026-12-09T06:01:52Z	Perfect matchings of cospectral cubic graphs (arXiv 2601.03778)
+9897	2026-12-09T05:50:05Z	Booksize of Nosal graphs, optimal constant (arXiv 2601.10163)
+9893	2026-12-09T05:42:24Z	Excedance signs of 123-avoiding derangements (arXiv 2602.16355, Conjecture 5.11)
+9891	2026-12-09T05:39:29Z	Add permutation pattern unimodality problems (arXiv 2602.16355)
+9889	2026-12-09T05:36:07Z	Add Sun harmonic number series (arXiv 2603.29973, Section 3)
+9874	2026-12-09T05:27:18Z	Add Max-Cut geometric weights conjecture (arXiv 2603.08876)
+9856	2026-12-09T04:24:18Z	Add bias conjectures for missing integers in partitions (arXiv 2604.12557)
+9843	2026-12-09T03:53:57Z	Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)
+9841	2026-12-09T03:46:15Z	Erdős Problem 919: status mismatch (repo=formally solved, erdosproblems.com=open)
+9838	2026-12-09T03:41:54Z	Add recolorability of (2K2, K4)-free graphs question from arXiv 2607.07860
+9829	2026-12-09T03:19:34Z	Formalise the growth conjecture for the number of distinct k-decks (arXiv:2609.23106)
+9821	2026-12-09T02:44:53Z	Erdős Problem 1130: status mismatch (repo=formally solved, erdosproblems.com=solved)
+9805	2026-12-09T00:50:22Z	Formalise Daykin's minimum degree conjecture for r-wise union families (arXiv:2612.09658)
+9782	2026-12-08T23:05:28Z	WrittenOnTheWallII: add 2-independence conjectures (444, 446, 448a, 449, 450)
+9777	2026-12-08T19:45:38Z	A large odd character degree and the Sylow $2$-subgroup (MathOverflow 304012)
+9776	2026-12-08T19:42:03Z	Erdős Problem 297: status mismatch (repo=formally solved, erdosproblems.com=solved)
+9772	2026-12-08T18:41:33Z	Erdős Problem 186: status mismatch (repo=formally solved, erdosproblems.com=solved)
+9769	2026-12-08T18:03:37Z	The n-conjecture of Browkin and Brzeziński
+9763	2026-12-08T18:02:02Z	Even numbers $n$ such that $n$ divides $\binom{n}{\lfloor n/2 \rfloor}$ (OEIS 67348)
+9761	2026-12-08T18:01:32Z	Lexicographically earliest prime pyramid (OEIS 51237)
+9759	2026-12-08T18:01:01Z	Number of $n$-step excursions on the 11-dimensional f.c.c. lattice (OEIS 271674)
+9757	2026-12-08T18:00:31Z	Number of $n$-step excursions on the 9-dimensional f.c.c. lattice (OEIS 271672)
+9755	2026-12-08T18:00:01Z	Smallest number whose symmetric representation of $\sigma$ has a part of width $n$ (OEIS 250070)
+9753	2026-12-08T17:59:31Z	$n$ written with the minimum number of terms in the base of noncomposites (OEIS 185101)
+9751	2026-12-08T17:59:01Z	Collatz orbits with a new minimum of a product over terms $\equiv 4 \pmod 6$ (OEIS 391017)
+9749	2026-12-08T17:58:30Z	$k$-gons formed by compass circles on the vertices of a regular $n$-gon (OEIS 359061)
+9747	2026-12-08T17:58:00Z	KRvK positions with a given distance to mate on an $n \times n$ board (OEIS 358339)
+9743	2026-12-08T17:56:15Z	Are $0$-additive sequences always regular? (MathOverflow 470827)
+9733	2026-12-08T17:53:45Z	The Snake and the Hunter (MathOverflow 244949)
+9729	2026-12-08T17:52:45Z	The actual size of the least quadratic non-residue (MathOverflow 419177)
+9723	2026-12-08T17:57:40Z	Integrals of power towers (MathOverflow 324203)
+9721	2026-12-08T17:57:37Z	Robust partitioning of matroid unions (MathOverflow 292217)
+9715	2026-12-08T17:47:01Z	RH equivalents: add Littlewood's criterion and the disproof of the Mertens conjecture
+9713	2026-12-08T17:46:54Z	BSD: add the original 1965 partial-Euler-product asymptotic and Goldfeld's theorem
+9709	2026-12-08T17:40:45Z	Hypersurfaces whose local planar sections are circles (MathOverflow 315804)
+9707	2026-12-08T17:40:36Z	Dicks–Dunwoody almost stability theorem with compact stabilisers (MathOverflow 231710)
+9702	2026-12-08T14:59:48Z	Erdős #242: formalize the reduction to odd primes
+9697	2026-12-08T13:17:36Z	Erdős #517: Add the known finite-lower-order case
+9688	2026-12-08T10:11:55Z	Imbalance conjecture
+9678	2026-12-20T09:41:07Z	OEIS A255916: conjecture_2 and conjecture_3 are faithful but very likely false (unlisted universal pairs)
+9648	2026-12-07T14:30:09Z	Formalise the cyclic Legendre pairs conjecture (Balonin–Đoković, arXiv:2010.02829)
+9629	2026-12-07T10:35:48Z	Formalise Terai's conjecture on ternary purely exponential Diophantine equations
+9628	2026-12-07T09:38:56Z	GRH: add the critical-strip statement for all Dirichlet characters, and a test that primitivity is needed
+9622	2026-12-07T08:05:55Z	Navier–Stokes: test that the energy and pressure-periodicity clauses are load-bearing
+9565	2026-12-07T07:17:05Z	Formalize the cubical generalized lower bound conjecture
+9372	2026-12-06T12:52:13Z	Gilbert–Pollak conjecture on the Steiner ratio
+9368	2026-12-06T12:02:04Z	Unfriendly partition conjecture
+9366	2026-12-06T11:33:03Z	Graph colouring game: monotonicity in the number of colours, and hypercubes
+9363	2026-12-06T11:16:58Z	Negami's planar cover conjecture
+9359	2026-12-06T10:29:04Z	Erdős Problem 759
+9356	2026-12-06T08:45:03Z	OEIS/A145996: Rational roots of a quintic polynomial
+9288	2026-12-05T03:41:35Z	Erdős Problem 1042: status mismatch (repo=formally solved, erdosproblems.com=solved)
+9275	2026-12-04T20:30:39Z	OEIS A002072: Hasler's bound a(n) < 10^n/n for the largest consecutive smooth pair
+9257	2026-12-04T15:49:12Z	Erdős 60: two_copies is tagged research solved but is open
+9246	2026-12-04T12:34:25Z	ErdosProblems 91, 859, 1052: prove two test/textbook lemmas and add Subbarao–Warren (1966) solved variant
+9228	2026-12-04T02:22:19Z	Erdős 470: add variant for primitive weird numbers 2^k p q
+9226	2026-12-04T01:40:19Z	Erdős 242: formalize the even case (solved variant)
+9191	2026-12-19T03:08:55Z	[ErdosProblems/950] Erdos950.erdos_950.variants.debruijn_erdos_turan cites a gapped elementary proof (MO 508499); formal proof it requires all-scale short-interval PNT (RH / [Al26])
+9167	2026-12-03T01:13:33Z	feat(NumberTheory): window bound for the first moment of log p / p
+9159	2026-12-02T21:50:07Z	Satisfiability Hypothesis / Weak ETH, and the E^NP Ω(n log n) circuit question
+9130	2026-12-02T16:22:21Z	Formalize Sun’s prime-plus-triangular-number conjecture (arXiv:0803.3737, Conjecture 1.1)
+9123	2026-12-02T15:19:29Z	OptimizationConstants/30a: Stanley-Wilf limit for the pattern 1324
+9120	2026-12-02T15:15:26Z	OptimizationConstants/26a: Boolean-cube Bohnenblust-Hille constant
+9116	2026-12-02T15:10:49Z	OptimizationConstants/71a: Fourier entropy-influence constant
+9114	2026-12-02T15:04:36Z	OptimizationConstants/91a: average edit distance between random binary strings
+9111	2026-12-02T14:58:51Z	OptimizationConstants/5b: Sidon set density inside (4,5)-sets
+9109	2026-12-02T14:50:55Z	OptimizationConstants: Chvatal-Sankoff constants 31a/31b
+9105	2026-12-02T14:43:59Z	OptimizationConstants/88b: exponent for bounded gaps between many primes
+9103	2026-12-02T14:38:58Z	OptimizationConstants: Ramsey multiplicity constants 89b/89c/89d
+9101	2026-12-02T14:35:08Z	OptimizationConstants/11b: Hamming cube critical exponent
+9099	2026-12-02T14:30:40Z	OptimizationConstants/37a: degree-sensitivity exponent
+9097	2026-12-02T14:23:06Z	OptimizationConstants/95a: Schrijver-Seymour-Winkler ring loading constant
+9095	2026-12-02T14:18:47Z	OptimizationConstants/90a: maximum minimum modulus of a distinct covering system
+9093	2026-12-02T14:12:42Z	OptimizationConstants/10c: Spencer discrepancy constant
+9090	2026-12-02T14:01:43Z	OptimizationConstants/4c: Behrend constant for three-term progression-free sets
+9086	2026-12-02T13:55:24Z	OptimizationConstants/3b and 3c: Kakeya-type sum-difference constants
+9084	2026-12-02T13:50:33Z	OptimizationConstants/44a: relevant variables in bounded degree Boolean functions
+9081	2026-12-02T13:45:52Z	OptimizationConstants/89a: Ramsey multiplicity constant of K4
+9079	2026-12-02T13:39:21Z	OptimizationConstants/3d: single-set sum-difference exponent
+9076	2026-12-02T14:05:21Z	Wikipedia/DirichletDivisorProblem: add optimization constant 63a and its bounds
+9074	2026-12-02T13:27:37Z	OptimizationConstants/53a: normalized Davenport constant of C_n^3
+9072	2026-12-02T13:21:24Z	OptimizationConstants/8a: classical zero-free region constant
+9070	2026-12-02T13:12:44Z	OptimizationConstants/49a: Erdős–Szemerédi 3-sunflower-free capacity
+9068	2026-12-02T12:54:41Z	ErdosProblems/90: add optimization constant 84a (unit distance exponent) and its bounds
+9063	2026-12-02T12:30:04Z	Wikipedia/KomlosConjecture: add optimization constant 24a and its bounds
+9061	2026-12-02T12:26:49Z	ErdosProblems/30: add optimization constant 5a (Sidon set constant) and its bounds
+9059	2026-12-02T12:24:57Z	Wikipedia/BorsukConjecture: add optimization constant 28a and its bounds
+9057	2026-12-02T12:22:44Z	Wikipedia/Sendov: add optimization constant 69a and its bounds
+9052	2026-12-02T13:33:12Z	Wikipedia/GaussCircleProblem: add optimization constant 64a and its bounds
+9049	2026-12-02T13:00:54Z	ErdosProblems/52: record current bounds for the real sum-product exponent (84b)
+9046	2026-12-02T12:05:57Z	Wikipedia/MoserWorm: update convex worm cover bounds (Keller 2026)
+9044	2026-12-02T13:16:05Z	OptimizationConstants/42a: Turán's pure power sum constant
+9042	2026-12-02T11:53:24Z	OptimizationConstants/81a: Brun's constant
+9037	2026-12-02T11:17:12Z	Wikipedia/Kaplansky: `idempotent_conjecture` is false in every positive characteristic
+9032	2026-12-02T10:41:52Z	ErdosProblems/513: update the best known lower bound
+9028	2026-12-02T09:07:45Z	Stable Bernstein problem
+9008	2026-12-02T05:45:58Z	Books/UniformDistributionOfSequences/Equidistribution: isAccumulationPoint_three_halves_pow solved in 1 line via Classical.choose
+8993	2026-12-24T12:39:46Z	Add Hales–Jewett numbers and Conlon–Farnsworth–Robertson (arXiv:2607.18111) conjectures
+8951	2026-12-01T19:54:18Z	Local Fourier uniformity conjecture for the Liouville function (arXiv:1812.01224)
+8932	2026-12-01T13:45:42Z	Erdős Problem 1166: status mismatch (repo=formally solved, erdosproblems.com=solved)
+8908	2026-12-01T06:48:03Z	formal_proof links for 11 Erdős problem statements
+8859	2026-12-01T01:55:47Z	GreensOpenProblems/25: improved lower bound via the Roth number
+8848	2026-12-01T01:52:46Z	GreensOpenProblems/21 (Rado boundedness for k = 3): Lean 4 proof of minColours a ≤ 16 (sharpening Fox–Kleitman's 24)
+8847	2026-12-01T00:12:50Z	Erdős 597: `erdos_597.variants.baumgartner` is not provable in ZFC (likely needs CH)
+8806	2026-11-30T18:32:14Z	State P ⊆ P/poly as a textbook inclusion
+8787	2026-11-30T17:36:35Z	Formalize 20 Written on the Wall II total-domination conjectures
+8766	2026-12-02T06:30:06Z	OEIS/224 (Ordowski's conjecture): proved cases and a search for squarefree n
+8763	2026-11-30T12:48:02Z	Erdős 385: record the fixed-threshold density-zero variant
+8744	2026-12-03T22:42:58Z	WOWII 189 and 199: no counterexample on at most 11 vertices
+8742	2026-12-05T01:27:47Z	Erdős 504: variants.sendov is tagged research solved, but Sendov (1995) leaves the general lower bound unproved
+8740	2026-12-26T17:44:19Z	Erdős 142: add the [Er80] ratio variant; rename variants.lower; status of variants.lower
+8736	2026-11-30T05:41:59Z	ErdosProblems/827: gap in cited proof of n_five_le (n 5 <= 37) in [MaRo15, Theorem 1.2]
+8728	2026-11-30T05:24:52Z	Dèbes–Deschamps conjecture and Shafarevich's conjecture on Q^ab
+8704	2026-11-29T23:24:01Z	Erdős 189: mark `erdos_189.variants.parallelogram` as solved (the answer is yes) and link the Palomar proof
+8701	2026-11-29T22:50:36Z	WrittenOnTheWallII/GraphConjecture133: Lean proofs of some special cases (still open)
+8688	2026-11-29T17:41:39Z	Erdős Problem 906: status mismatch (repo=solved, erdosproblems.com=open)
+8684	2026-11-29T15:12:37Z	Curation request for Bala’s full A357508 supercongruence
+8679	2026-11-29T13:14:05Z	WrittenOnTheWallII: add Conjectures 421b and 421c (proved)
+8666	2026-11-29T17:04:36Z	Erdős 302: the limit of f(N)/N exists (solved variant with a Lean proof)
+8648	2026-11-29T04:37:24Z	Erdős 1148: would a reference to a second unconditional Lean proof be useful?
+8623	2026-11-29T01:47:16Z	ModuleDocstringLinter output is nondeterministic under async elaboration (wrong position, duplicate warnings)
+8619	2026-11-28T23:41:31Z	Erdős Problem 1110: status mismatch (repo=solved, erdosproblems.com=open)
+8615	2026-11-28T21:47:53Z	Add monotonicity, ceil-half upper bound, and N <= 6 thresholds to Combinatorics/Roommates
+8609	2026-11-29T08:59:01Z	Erdős 243: solved variants with the one-sided rates `1 + 1/n + 1/(n log n)` and iterated logarithms
+8608	2026-11-28T18:32:08Z	Curation request for a Lean-verified fixed-order greedy B_h coefficient bound
+8595	2026-11-28T16:17:15Z	Erdős Problem 340: request to register a solved cubic coefficient variant
+8589	2026-11-28T15:15:10Z	Erdős 786: mark part (ii) as solved (negative answer), with a Lean proof
+8586	2026-11-28T15:02:29Z	WOWII 64: external Lean certificate that the minimum counterexample order is 12 (follow-up to #7221)
+8580	2026-11-28T13:03:16Z	Is A277220 (Kowitz–Zhao Conjecture 26) in scope?
+8549	2026-11-29T21:11:47Z	Statements whose type depends on sorryAx through a definition (audit of main)
+8513	2026-11-28T03:20:49Z	Link Palomar proofs for Erdős 1166, 70, 1130 and 1129 variants
+8510	2026-12-01T23:33:45Z	Naslund's crossing problem: R-rank of the swap tensor for the partitions 12|34 and 13|24
+8507	2026-11-28T02:30:09Z	Formalize the higher-dimensional Sylvester simplex conjecture
+8502	2026-11-28T00:52:06Z	Disproof of Written on the Wall II Conjecture 138
+8487	2026-11-27T23:04:35Z	Erdos problems not yet formalised: 84 statements (Frontier Formalizer), proposing batches
+8483	2026-11-27T22:53:25Z	ErdosProblems/441: the statement is decided at N=1
+8461	2026-11-30T10:22:25Z	ErdosProblems/813: `variants.erdos_hajnal` upper bound `h(n) = O(n^{1/2})` has no accessible proof; the provable bound is `O(sqrt(n log n))`
+8440	2026-11-27T15:42:16Z	Erdős Problem 677: add the remaining statements from the reference
+8415	2026-11-27T11:29:14Z	Arxiv/2607.08366: solved variants of the minimum-modulus conjecture (n = 3, n = 4, lower bound)
+8404	2026-11-27T08:05:24Z	Formalize Written on the Wall II conjecture 318 on total domination
+8403	2026-11-27T07:32:14Z	OEIS/92243: Lean 4 proof of the open statement `OeisA92243.conjecture1` (a(261150) = 1)
+8396	2026-11-27T05:21:26Z	MonochromaticQuantumGraph: AME(4,3) case of Question 5 of [Krenn2019] (solved, Lean proof available)
+8390	2026-11-27T04:10:24Z	OEIS A363418 and A363419 — row supercongruences and a written solution
+8387	2026-11-27T02:54:19Z	Add OEIS A363412 on valuations of a quadratic-product coefficient
+8382	2026-11-27T02:06:53Z	Record solved variants of the OEIS A245211 and A245212 divisor-sum conjectures
+8371	2026-11-27T01:18:00Z	Add OEIS A363410 and A363415 quadratic-product conjectures and verified solutions
+8369	2026-11-27T01:08:22Z	Erdős 406: add the strong (exact classification) form
+8358	2026-11-27T01:06:04Z	OEIS/234360: conjecture_1, conjecture_3 and conjecture_4 are false (least counterexamples n = 4722, 7588, 3998)
+8355	2026-11-26T23:15:09Z	Erdős 1171: formal_proof link for mono_k
+8352	2026-11-26T22:40:48Z	Erdős Problem 302: references for two upper bounds
+8334	2026-11-26T20:48:36Z	Erdős 389: add the minimal-k variants for n = 1, 2, 3, 5, 6, 7
+8314	2026-11-26T12:10:23Z	WrittenOnTheWallII: add Conjecture 431a (disproved)
+8313	2026-11-26T14:37:43Z	Add exact book Ramsey number R(B₅,B₉) = 29 — Lean 4 verified
+8296	2026-11-25T16:54:26Z	Erdős #770(iii): Dirichlet-GRH argument for review
+8290	2026-11-25T06:48:26Z	`edgeDominationNumber` does not require the dominating set to consist of edges of `G`
+8288	2026-11-25T05:37:46Z	A053000: source attribution mismatch (Ordowski 2014 vs OEIS: Jianglin Luo 2023)
+8287	2026-11-25T04:20:37Z	Add Li–Zhang density refinements and a mean-sensitive inequality for Erdős Problem 28
+8274	2026-12-01T20:00:09Z	Conjecture on triplets of Pytagorean triangles
+8272	2026-11-29T04:15:41Z	ErdosProblems/150: `erdos_150.variants.erdos_nesetril` is settled by the 5-cycle at m = 1, not by the Gaspers–Mackenzie bound
+8271	2026-12-23T16:23:53Z	Erdős 1033: a Lean proof of variants.three_halves with a 23-vertex graph
+8270	2026-11-29T04:15:45Z	Erdős 124: k = 1 proved for every 3- and 4-element base set with Σ 1/(d−1) > 1
+8237	2026-11-24T02:58:24Z	Erdős 1204: prove `erdos_1204.variants.A_upper` and `B_upper`
+8233	2026-11-24T02:34:04Z	Erdős 394: prove `erdos_394.variants.lower_bound`
+8231	2026-11-24T01:22:47Z	Erdős 413: proof that the largest Ω-barrier below 10^5 is 99840
+8211	2026-11-23T21:35:56Z	OEIS A248123: `conjecture` is solved
+8209	2026-11-23T21:30:08Z	OEIS A120424: conjectures (1) and (2) are incompatible
+8207	2026-11-23T21:16:50Z	OEIS A117531: `conjecture` is solved
+8201	2026-11-23T15:06:55Z	Erdős 766: parts.ii (f₁ strict monotonicity) has a short proof as formalized
+8199	2026-11-30T16:57:27Z	A262403 (OEIS Open): accepted disproof uses n = 0, but the conjecture is stated for n >= 1
+8198	2026-11-23T09:36:23Z	OEIS A117027: numerical check suggests the ratio does not converge to a value in (0.8, 0.9)
+8196	2026-11-23T09:27:25Z	OEIS A071532: numerical check suggests conjectures 2, 3 and 3_value are unlikely to hold
+8194	2026-12-12T12:01:26Z	Add Conjecture 1.4 of arXiv:2111.04468 (factorial reduction of polynomial continued fractions)
+8183	2026-11-22T07:41:33Z	Erdős Problem 143: status mismatch (repo=open, erdosproblems.com=solved)
+8180	2026-11-22T07:41:27Z	Erdős Problem 96: status mismatch (repo=open, erdosproblems.com=solved)
+8179	2026-11-22T07:41:25Z	Erdős Problem 81: status mismatch (repo=open, erdosproblems.com=solved)
+8176	2026-11-22T03:12:36Z	Seven Unprovable or Vacuous Lean 4 Statements in Erdős #142, #160, #312, #319, #321, #695, #1180/#1203: Answer-Arity Omissions, Quantifier-Scope Vacuity, and Mathlib Junk-Value Loopholes
+8129	2026-11-21T20:56:31Z	Erdős 834 parts.ii: proof from Li's explicit example
+8127	2026-11-21T19:54:29Z	Magic square of squares: add known necessary conditions and correct the docstring
+8118	2026-11-21T12:01:53Z	Add the big APN problem and the MDS conjecture
+8116	2026-11-21T07:12:13Z	Link the registered proof of the Gerstenhaber bound for three commuting matrices
+8114	2026-11-21T00:46:04Z	Kaprekar map: even bases with exactly one four-digit cycle (Chen–Ono–Schwartz–Thakur, Remark 28)
+8100	2026-11-25T13:26:23Z	Report: statement drift on Erdős problem 1085 — lower_d2 exponent form, and the [90] citation slot
+8095	2026-11-30T05:57:01Z	Open PRs that add the same new file (32 sets)
+8087	2026-11-18T22:26:20Z	OEIS A400000
+8078	2026-12-08T17:27:36Z	Question 6.1 of Arxiv 2009.09522
+8077	2026-11-18T14:28:35Z	Kourovka 8.79
+8076	2026-11-18T10:21:44Z	Erdős Problem 782(i) — Lean proof
+8062	2026-11-17T21:25:39Z	Real projection constants in dimensions six and eight (arXiv:2608.08695, Conjecture 2.1)
+8047	2026-11-17T08:59:50Z	Kurovka 20.21
+8029	2026-11-16T21:01:25Z	Chollet's permanent conjecture (per(A∘B) ≤ per(A)·per(B) for PSD A, B)
+8028	2026-11-16T20:28:01Z	Kourovka 5.59
+8026	2026-11-16T18:02:03Z	OEIS A076980: Conjecture from Zhi-Wei Sun
+8025	2026-12-01T19:07:19Z	OEIS A210642
+8023	2026-11-16T16:54:15Z	Kourovka 9.65
+8013	2026-11-23T09:10:44Z	Ongoing AI Audit Tracker
+8011	2026-12-18T20:51:53Z	Ulyanov's rearrangement question
+8006	2026-11-15T09:43:50Z	Kourovka 4.74b and 6.48
+7972	2026-11-13T14:25:13Z	$n$-Conjecture
+7961	2026-11-13T06:27:25Z	Minmax-acceptable play with uniform control of finite-prefix deviations
+7960	2026-11-13T06:27:24Z	Subgame-perfect refinements of finite stochastic-game equilibrium existence
+7959	2026-11-13T06:27:23Z	Finite-memory equilibrium existence with a clock and randomized updates
+7958	2026-11-13T06:27:21Z	Long-run equilibrium existence under three distinct stochastic-game evaluations
+7957	2026-11-13T06:27:20Z	Uniform equilibrium payoffs in finite multiplayer stochastic games
+7945	2026-11-13T02:55:31Z	Design: quantify Chiappori–Nguyen–Salanié’s separability-bias conjecture
+7944	2026-11-13T04:54:43Z	Kandiros–Harshaw–Sävje Conjecture 2: hardness of approximating network minimax risk
+7943	2026-12-14T08:11:15Z	Skeels–Windmeijer: single-peaked Stock–Yogo critical values (Table 1 version)
+7942	2026-12-19T14:27:18Z	Mlikota Conjecture 2: identification from temporally aggregated Gaussian autoregressions
+7941	2026-12-19T14:27:12Z	Mlikota Conjecture 1: identification of discretely sampled Gaussian autoregressions
+7940	2026-11-13T04:54:40Z	Armstrong–Weidner–Zeleneev: a weak-factor-only bias allowance for panel inference
+7938	2026-11-13T04:54:39Z	Galichon–Salanié: impossibility of strong IIA in separable TU matching
+7937	2026-11-14T11:50:47Z	Reduce shared-import dependencies to improve incremental CI builds
+7928	2026-11-12T16:07:47Z	Tao's optimization constant 55a: coefficient of the acyclic chromatic index
+7911	2026-11-11T17:22:17Z	Add Pilz's Extended 1-2-3 Conjecture (solved, Lean 4 proof) and the 4/3 density bound (arXiv:2607.00934)
+7910	2026-12-18T20:48:48Z	OEIS A249241
+7891	2026-11-30T05:29:37Z	General tracking issue for complexity theory containments
+7884	2026-11-10T12:14:01Z	Formalizing Oda's conjecture (Smooth polytope)
+7882	2026-11-10T09:45:24Z	OEIS A327972: solved leading-bit formula for Rule 30 XOR Rule 150
+7877	2026-11-14T12:00:05Z	Lindelöf hypothesis / Optimization constant C62a
+7856	2026-11-08T11:15:33Z	Add solved problem: The Minimum Number of Coprime Adjacencies in a Permutation
+7849	2026-11-08T07:04:09Z	Design: Mertens’s exponential stable-matching probability conjecture on the range-two ring
+7847	2026-11-08T07:04:04Z	Design: Ortega–Klein’s logarithmic average-rank conjecture for deterministic strategy-proof assignment
+7846	2026-11-08T07:03:57Z	Design: Mauras’s bound on each agent’s expected number of stable partners
+7845	2026-11-08T07:04:32Z	Design: Mauras’s stable-pair bound after shuffling both sides’ preference lists
+7838	2026-11-08T05:59:50Z	Formalize Pritchard–Wilson’s conjecture on the worst assigned rank under naive Boston
+7837	2026-11-08T05:59:47Z	Formalize Mauras’s matrix-scaling conjecture for pair match probabilities
+7836	2026-11-08T05:59:43Z	Formalize concentration of match types in tiered random matching markets
+7827	2026-11-06T04:18:47Z	Formalize the supercritical log-rank law for stable matchings (Pittel–Rudov)
+7826	2026-11-06T04:14:59Z	OEIS A331631: elementary proof of the permutation conjecture (manuscript)
+7825	2026-11-06T03:15:54Z	Solution report: OEIS A046969 Conjecture I via an exact denominator identity
+7823	2026-11-06T03:06:28Z	Formalize connectivity by short rotations under switching costs (Pittel–Rudov)
+7821	2026-11-06T02:47:21Z	Formalize approximate lattice closure for ε-stable matchings (Pittel–Rudov)
+7819	2026-11-06T02:32:30Z	Formalize expected partner rank under switching costs (Pittel–Rudov)
+7815	2026-11-06T00:29:28Z	Formalize the always-matched worker question under switching costs (Pittel–Rudov)
+7813	2026-11-05T23:49:05Z	Formalize the switching-cost hyperbola question (Pittel–Rudov)
+7808	2026-11-04T12:19:45Z	BHS Bound 46: computer-assisted proof of the universal signless and Laplacian inequalities
+7795	2026-11-03T18:04:00Z	Erdős Problem 910: status mismatch (repo=open, erdosproblems.com=solved)
+7793	2026-11-03T14:48:05Z	Hirzebruch conjecture on line arrangements
+7785	2026-11-03T13:19:00Z	WOWII Conjecture 161: spanning-tree leaves and complement local independence
+7770	2026-11-02T23:14:27Z	Add six-variable Dumont–Foata conjectures: Hankel total positivity and the threshold cubepositivity and the threshold cube
+7724	2026-12-20T13:32:10Z	OEIS A111291: claimed proof of `colton_conjecture`
+7722	2026-11-02T00:16:07Z	Lehmer `variants.odd` in the conjectures.io pin is refutable as stated (missing `f.reverse ≠ -f`); upstream fixed in #6499
+7721	2026-11-02T00:14:57Z	Erdős 329 `converse_implication` reversed into a vacuous statement in the conjectures.io pin (upstream main is correct)
+7713	2026-10-31T20:24:23Z	check_erdos_status: nine problems have two identical open sync issues, and open issues keep stale titles
+7680	2026-10-30T00:12:43Z	W_3_21_eq (Green's Problem 14): w(2;3,21) = 416 is settled; Lean 4 proof deposited
+7663	2026-11-03T07:45:17Z	WOWII 84: induced-tree bound for graphs with a cut vertex (written proof for review)
+7628	2026-10-26T05:59:22Z	CI: "Set up Python" fails on Ubuntu 26.04 runners
+7626	2026-10-26T05:50:17Z	Jeśmanowicz' conjecture on primitive Pythagorean triples and a^x + b^y = c^z
+7613	2026-10-25T10:40:37Z	Open question: are all extreme points of the 2×2 marginal body of shift-invariant measures on {0,1}^(ℤ²) periodic?
+7597	2026-10-25T04:02:55Z	Proposed contribution: graph bootstrap percolation conjectures and supporting API
+7589	2026-10-24T12:31:11Z	arXiv:2501.03234 (ArithmeticSumS): verified reduction of all four open conjectures to bounds on a single quantity rest(k), plus exact row identities
+7573	2026-10-24T00:13:46Z	Record a formal proof for R(3,3) = 6 (ramsey_number_three_three)
+7569	2026-10-23T08:50:58Z	Erdős Problem 1177: status mismatch (repo=solved, erdosproblems.com=open)
+7547	2026-10-22T16:51:20Z	Erdős Problem 978: status mismatch (repo=formally solved, erdosproblems.com=open)
+7546	2026-10-22T16:51:07Z	Erdős Problem 659: status mismatch (repo=solved, erdosproblems.com=formally solved)
+7545	2026-10-22T16:51:00Z	Erdős Problem 405: status mismatch (repo=solved, erdosproblems.com=formally solved)
+7543	2026-10-22T15:52:22Z	Erdős Problem 1119: status mismatch (repo=formally solved, erdosproblems.com=solved)
+7542	2026-10-22T15:52:12Z	Erdős Problem 732: status mismatch (repo=open, erdosproblems.com=solved)
+7541	2026-10-22T15:52:04Z	Erdős Problem 504: status mismatch (repo=formally solved, erdosproblems.com=solved)
+7540	2026-10-22T15:51:58Z	Erdős Problem 348: status mismatch (repo=solved, erdosproblems.com=open)
+7524	2026-12-20T18:20:44Z	General tracking issue for optimization constants
+7523	2026-10-22T04:37:50Z	Erdős 968: a Lean bridge from OpenAI's large-prime-gaps theorem to erdos_968 as stated (0-based u, liminf lowerDensity)
+7522	2026-10-22T04:37:29Z	Erdős 304 / 148 / 293: a Lean bridge from OpenAI's Egyptian-fraction theorems to Erdos304.upper_bound and erdos_148.variants.lower_bound as stated, a proposed 293 statement, and a transcription slip in PR #6842
+7521	2026-10-22T04:37:08Z	Borsuk not_nine (Erdős 505): the formal_proof link proves a differently-worded statement — a kernel-checked bridge
+7520	2026-10-22T04:37:15Z	Erdős 802: OpenAI's Lean proof of the AEKS bound + a bridge to erdos_802 (every r, every average degree)
+7519	2026-10-22T04:36:49Z	Erdős 184: the formal_proof link proves OpenAI's MainStatement, not erdos_184 — a kernel-checked bridge, and a direct proof of erdos_184
+7518	2026-10-22T04:38:03Z	Erdős 416: a Lean bridge from OpenAI's totient theorem to parts.i and variants.regularly_varying as stated, and an earlier proof of parts.i (conjectures.io, 14 Sep 2026)
+7517	2026-10-22T04:36:28Z	Erdős 174: erdos_174.variants.graham is false (Lean refutation from OpenAI's twelve-point theorem), and a proof of variants.spherical
+7515	2026-10-21T22:33:51Z	Kourovka 20.84: fifth dimension subgroup of nilpotent groups of class 3
+7510	2026-10-21T16:02:45Z	WOWII 348: original tree inequality and a proposed stronger written proof
+7509	2026-10-21T16:03:36Z	WOWII 367: separate the modal readings and record the written proof
+7508	2026-10-21T16:02:11Z	OEIS A381054: counterexample to the general-family conjecture
+7504	2026-10-21T08:51:30Z	Erdős Problem 504: status mismatch (repo=formally solved, erdosproblems.com=solved)
+7491	2026-10-20T17:44:53Z	WOWII 340: total domination of trees and a double-broom counterexample
+7473	2026-10-20T08:51:22Z	Erdős 36: `erdos_36.variants.upper` asks for a bound that is already known
+7456	2026-10-19T21:23:06Z	Add two solved variants of Erdős #539
+7434	2026-12-07T03:04:18Z	Formalization bug in ErdosProblems/409: parts.i states a false theorem (constant answer, should be a function)
+7419	2026-10-17T13:52:16Z	Erdos Problem 99: a Partial Solution with Lean 4 Verification
+7360	2026-11-27T14:27:19Z	WOWII 363: isolated supports and periphery — a 27-vertex counterexample and all orders n ≥ 27
+7354	2026-10-15T13:54:56Z	Cheapest F-type Boolean function: minimum AIG size n + 2
+7336	2026-10-14T19:12:32Z	Kazemi Conjecture 6.1: total dominator coloring of Q_(2^n+1)
+7335	2026-10-14T19:12:28Z	Chen Conjecture 4: total domination and the delta-complement
+7334	2026-10-15T17:40:40Z	WOWII 381: support-neighborhood total-domination lower bound
+7333	2026-10-14T19:11:41Z	WOWII 379: maximum-degree components and degree diversity in trees
+7332	2026-10-14T19:27:07Z	Ibarra et al. Open Problem 4.2: anti-unimodal delays do not ensure unimodality
+7331	2026-10-14T19:25:03Z	WOWII 397c: constructive square-domination bound
+7330	2026-11-04T09:58:57Z	WOWII 395b: fifteen-vertex 2-domination counterexample
+7329	2026-10-14T18:51:59Z	Erdős 510: recorded lower-bound exponent is outdated (now 1/5)
+7313	2026-10-14T08:24:26Z	Add a conjecture: next-order Riesz and logarithmic energy on S^8
+7311	2026-10-30T13:03:56Z	Add a conjecture: quantitative stationary crystallization for the E8 and Leech lattices
+7309	2026-10-14T12:19:53Z	Ibarra–Landry–Montoya-Vega–Przytycki Conjecture 4.1: delayed-star plucking unimodality
+7308	2026-11-04T09:54:49Z	WOWII 396: a connected 39-vertex 2-domination counterexample with unbounded extension
+7307	2026-10-14T07:02:22Z	WOWII 376: maximum-degree isolates plus transmission-minimizers bound total domination
+7306	2026-11-04T09:48:14Z	WOWII 373: peripheral-distance total-domination counterexamples of every order at least 150
+7305	2026-11-04T09:43:50Z	WOWII 360: a 41-vertex counterexample to the half-average center-distance bound
+7304	2026-11-04T09:37:12Z	WOWII 353: an explicit 25-vertex total-domination counterexample
+7284	2026-10-13T14:29:45Z	Add a conjecture: infinite finitely presented residually finite p-groups for every prime
+7282	2026-11-04T12:47:44Z	BHS Bound 44: complete computer-assisted proof of the universal signless and Laplacian bounds
+7281	2026-10-13T12:10:05Z	Erdős64: cubic bipartite vertex-transitive girth-six variant and a hexagon-factor theorem
+7280	2026-10-13T09:50:06Z	Regular miss-codes: exact extremal family orders for degrees two and three
+7279	2026-10-14T21:23:38Z	Erdős617: add the fixed six-colour variant with a proposed hand proof and explicit prior-work record
+7277	2026-10-19T10:42:31Z	RiemannZetaZeros: cumulative 0.6734775223 variant and a 25-mode certificate-class obstruction
+7276	2026-12-19T07:02:14Z	Formalize WOWII 354 closed variant; a sharp constructive open-packing theorem for trees
+7275	2026-10-15T19:46:31Z	Formalize WOWII 364 as printed; unbounded failure and the separate bracketed repair
+7274	2026-10-15T20:28:19Z	Formalize WOWII 433-M; an unbounded independent-domination counterfamily
+7273	2026-10-15T20:52:44Z	Formalize the upper readings of WOWII 430c; projective-plane counterexamples for both M and center
+7272	2026-10-13T18:17:06Z	Formalize WOWII 423; a sharp additive independent-domination cut bound
+7271	2026-10-15T17:48:46Z	Formalize WOWII 422d-U; true twins refute the nonproper-containment upper reading
+7270	2026-10-14T13:02:49Z	Formalize WOWII 416; universal-vertex reduction and an exact pendant decomposition
+7269	2026-10-13T07:56:52Z	Formalize WOWII 412e; a sharp second-pendant-neighborhood bound for the corona
+7268	2026-10-14T13:01:49Z	Formalize WOWII 410a and 410b; a regular-graph dichotomy for maximum critical independent sets
+7267	2026-10-13T07:48:05Z	Formalize WOWII 404–407; the maximum-critical union has no private external neighbors in KE graphs
+7266	2026-10-13T07:46:18Z	Formalize WOWII 393a–c; pendant-neighborhood 2-domination bounds and simultaneous sharpness
+7265	2026-10-13T07:38:21Z	Formalize WOWII 361; isolated supports plus the center bound for trees
+7264	2026-10-15T17:49:30Z	Formalize WOWII 352; the tree counterexample and an explicit infinite family
+7263	2026-10-15T20:02:12Z	Formalize WOWII 253; an exact girth-five total-domination counterexample
+7262	2026-10-15T20:01:54Z	Formalize WOWII 252; a C4-free total-domination/modal-degree counterexample
+7261	2026-10-13T07:30:11Z	Formalize WOWII 91; an unbounded claw-free line-graph counterfamily
+7257	2026-10-13T06:15:47Z	Formalize Jia–Song Conjecture 3.8 and the corrected remoteness–distance-eigenvalue extremum
+7256	2026-10-13T06:14:09Z	Formalize Knill Question B; odd cycles refute simple maximal algebraic Green eigenvalue
+7255	2026-10-16T10:13:41Z	Formalize Cox–Duffy Conjecture 12 / arXiv 2.8; minimal pure-oriented counterexample
+7254	2026-10-13T06:11:41Z	Formalize Byzov–Pushkarev Conjecture 8; automorphism group of the explicit DSRG family
+7253	2026-10-13T06:08:31Z	Formalize AHZ Conjecture 4 (Randić/algebraic-connectivity quotient); tadpole counterexamples
+7245	2026-10-12T21:50:29Z	Add a conjecture: VNS17 4.3 — maximum adjacency spectral radius × diameter
+7244	2026-10-12T21:49:24Z	Add a conjecture: Clark 2 — the star uniquely maximizes degree dispersion
+7243	2026-10-12T21:48:00Z	Add a conjecture: Grosdos et al. 3.4 — reduced score-determinant numerator
+7242	2026-10-12T21:47:03Z	Add a conjecture: total domination–annihilation inequality (global written proof)
+7239	2026-10-12T21:26:18Z	Yaqubi-Mirzavaziri Conjecture 6.2: a chordal cycle-polynomial counterexample
+7238	2026-10-12T21:25:34Z	WOWII 365: isolated supports and a stronger degree-two edge bound
+7237	2026-10-12T21:24:38Z	WOWII 362: a sharp support-component diameter bound
+7236	2026-10-12T21:23:31Z	WOWII 351: an unbounded closed-neighborhood component deficit on trees
+7235	2026-10-14T06:38:54Z	WOWII 271: total domination and maximum-degree vertex distance
+7234	2026-10-14T13:03:06Z	WOWII 420b and 420c: a common independent-domination counterfamily
+7233	2026-10-12T21:08:02Z	WOWII 412a and 412b: paired pendant-support corona bounds
+7232	2026-10-12T21:07:14Z	VNS Table 1: exact maximum of spectral radius minus chromatic number
+7231	2026-10-12T21:06:56Z	AutoGraphiX Conjecture 4.4: bag-parity counterexamples and corrected extremum
+7230	2026-10-12T21:05:41Z	Graphical Bell conjecture: quasi-complete minimizer and coefficientwise variant
+7228	2026-10-12T20:39:06Z	Das–Ghosh–Prabhu–Sen Question 25: four-vertex polynomial counterexample
+7227	2026-10-12T20:38:33Z	Burghart Conjecture 20: an explicit order-28 M-polynomial collision
+7226	2026-10-15T19:48:52Z	WOWII 412d: total domination bounded by the maximum-critical union
+7224	2026-10-12T20:01:41Z	WrittenOnTheWallII: add Conjecture 317 with its written proof reference
+7222	2026-10-15T10:22:11Z	Radenković–Gutman: path-minimum problem and reported computer-assisted resolution
+7199	2026-10-28T06:47:57Z	Add a conjecture: small-energy Calabi-flow singularities with a uniform Sobolev bound
+7198	2026-10-12T03:41:14Z	Add a conjecture: interior regularity for the infinity Laplacian with bounded forcing
+7197	2026-10-30T01:15:41Z	Add a conjecture: sharp moment stability of Brenier maps
+7196	2026-10-12T03:07:59Z	Add a conjecture: sharp entropic Rogers–Shephard inequality
+7169	2026-10-14T05:26:30Z	Gao–Marx-Kuo–McDonald–Yuen, Conjectures 4.14 and 5.4 (sandpile group of the hypercube) — solved, with a Lean 4 proof
+7158	2026-10-11T18:34:42Z	Hadwiger–Nelson: add the chromatic number of 3-space
+7148	2026-10-11T16:15:50Z	Add the cotype–cotype characterization under the approximation property
+7147	2026-10-11T16:15:49Z	Add the counterexample to universal metric-entropy duality
+7146	2026-10-11T16:15:34Z	Add the exact product counterexample to Brannen's simplex maximum
+7145	2026-10-11T16:15:33Z	Add Petty's unpolarized projection-volume inequality
+7144	2026-10-11T16:15:32Z	Add Barnette's Hamiltonian-cycle conjecture and manuscript result
+7141	2026-10-11T12:27:35Z	Add a conjecture: Kalai's 3^d bound for centrally symmetric polytopes
+7135	2026-10-11T08:50:28Z	Erdős Problem 978: status mismatch (repo=formally solved, erdosproblems.com=open)
+7125	2026-10-11T07:58:54Z	Add a conjecture: strong Holevo additivity for arbitrary qubit channels
+7111	2026-10-11T01:17:08Z	Erdős 188: add current bounds 7 ≤ k ≤ 60
+7091	2026-12-19T12:00:45Z	Add three variants of Erdős Problem 952
+7085	2026-10-10T14:10:01Z	Add OEIS A280246 parity statement and Lean proof reference
+7080	2026-10-10T07:35:26Z	New problems
+7048	2026-10-09T13:56:12Z	Add a conjecture: smooth isometric embeddings of closed orientable surfaces in four-space
+7041	2026-10-09T10:09:16Z	Add a conjecture: infinitely many closed geodesic images on reversible Finsler spheres
+7040	2026-10-09T09:56:22Z	Agoh–Giuga: add the pointwise form of the equivalence
+7020	2026-10-09T05:36:38Z	Add a conjecture: Tachikawa's second conjecture in characteristic zero
+7012	2026-10-31T05:16:58Z	Add a conjecture: mixed Fujita freeness and linear effective base-point freeness
+7011	2026-10-16T13:53:27Z	Add a conjecture: positive lower density of simultaneous primitive roots
+6997	2026-10-08T21:25:32Z	Add the Gaussian propeller partition bound
+6996	2026-10-08T21:25:31Z	Add the separable quotient counterexample under CH
+6995	2026-10-08T21:25:30Z	Add a quasinilpotent operator without a hyperinvariant subspace
+6994	2026-10-08T21:25:12Z	Add bi-Lipschitz equivalent nonisomorphic separable Banach spaces
+6993	2026-10-08T21:25:10Z	Add the doubling Hilbert dimension-reduction counterexample
+6987	2026-10-08T21:03:58Z	Erdős 551: record the full cycle–clique Ramsey formula
+6986	2026-10-08T21:03:47Z	Add asymptotically minimal maxima of real Littlewood polynomials
+6985	2026-10-08T21:03:38Z	Add the Euclidean Steinitz–Bergström prefix bounds
+6984	2026-10-08T21:03:25Z	Add nonexpansive fixed points in reflexive Banach spaces
+6983	2026-10-08T21:02:20Z	Add Tingley's sphere-isometry extension theorem
+6982	2026-10-08T20:48:51Z	Erdős Problem 348: status mismatch (repo=solved, erdosproblems.com=open)
+6976	2026-10-08T20:41:35Z	Add the linear list-Hadwiger bound
+6974	2026-10-08T20:41:10Z	Add the power-saving upper bound for planar halving lines
+6973	2026-10-08T20:41:00Z	Add the origin-symmetric logarithmic Brunn–Minkowski inequality
+6972	2026-10-08T20:40:47Z	Add the symmetric Mahler volume-product inequality
+6965	2026-11-22T14:23:30Z	Atiyah–Sutcliffe Conjecture 1 (Arxiv/1102.4662) is false: formal counterexample
+6941	2026-10-08T10:45:56Z	Add the exponent-two statement for log(3 + 2 sqrt(2))/sqrt(2)
+6938	2026-10-08T07:49:56Z	Add a conjecture: endpoint gradient bound for the centered ball maximal operator in every dimension
+6937	2026-10-08T07:13:55Z	Add a conjecture: pointwise convergence for two arbitrary commuting transformations
+6929	2026-10-08T03:06:44Z	Add the exponent-two statement for arctan(sqrt(2))/sqrt(2)
+6927	2026-10-08T02:50:10Z	Add the exponent-two statement for nonzero rational arctangents
+6924	2026-10-08T02:07:38Z	Add the exponent-two statement for positive rational logarithms
+6920	2026-10-07T22:46:03Z	Erdős Problem 1207: status mismatch (repo=solved, erdosproblems.com=open)
+6918	2026-12-25T16:20:16Z	OpenQuantumProblems/13: `mutuallyUnbiasedBases_dim6` has answer 3
+6917	2026-10-07T21:01:13Z	Arxiv/2104.00502/BarkerSequence: `barker_conjecture` is true
+6916	2026-10-08T21:54:36Z	Wikipedia/EllipticCurveRank: `goldfeld_conjecture.variants.squarefree` is true
+6915	2026-10-07T21:01:09Z	Paper/DeGiorgi: De Giorgi's conjecture holds in dimension at most 8
+6914	2026-12-12T08:02:45Z	HilbertProblems/5: the Hilbert–Smith conjecture is true
+6913	2026-10-07T21:01:05Z	Paper/EisenbudGreenHarris: the conjecture holds in characteristic zero for degrees at least two
+6912	2026-10-07T21:01:03Z	Wikipedia/SmallCohenMacaulayModules: `exists_isSmallCohenMacaulay` is false
+6911	2026-10-07T21:01:01Z	Wikipedia/SerreMultiplicityConjectures: the positivity conjecture is true
+6910	2026-10-07T21:00:59Z	Wikipedia/Kakeya: the Kakeya set conjecture holds in dimension 4
+6909	2026-12-06T14:58:55Z	Wikipedia/FlintCooksonHills: `flint_hills_series_converges` is true
+6905	2026-10-07T21:00:48Z	ErdosProblems/1083: `erdos_1083` is true
+6903	2026-10-07T19:46:04Z	Graffiti conjecture 295 (Written on the Wall) is solved, with a Lean proof
+6902	2026-10-07T19:20:39Z	Graffiti conjecture 290 (Written on the Wall) is solved, with a Lean proof
+6900	2026-10-07T18:20:30Z	Graffiti conjecture 292 (Written on the Wall) is solved, with a Lean proof
+6899	2026-10-07T13:43:34Z	Add a conjecture: the irrationality exponent of log 2 is 2
+6896	2026-10-11T08:20:18Z	Circulant Hadamard: link the OpenAI Lean proof and update the status
+6895	2026-10-07T09:49:47Z	Erdős Problem 732: status mismatch (repo=open, erdosproblems.com=solved)
+6894	2026-10-07T09:49:45Z	Erdős Problem 716: status mismatch (repo=solved, erdosproblems.com=formally solved)
+6858	2026-12-25T12:37:19Z	Suggestion: add Open Problems in Numerical Linear Algebra (OpenProblemsInNLA) as a problem list
+6737	2026-11-21T17:01:55Z	Arxiv/2507.17780/3: TxGraffiti Conjecture 3 is false
+6734	2026-11-21T16:59:27Z	ErdosProblems/1101: mark `erdos_1101.parts.ii` as solved
+6732	2026-09-30T09:22:09Z	ErdosProblems/123: `erdos_123.variants.powers_2_3_5_snug` is true
+6708	2026-11-22T08:15:48Z	ErdosProblems/289: mark `erdos_289` as solved
+6706	2026-09-30T09:20:08Z	ErdosProblems/269: `erdos_269.variants.rational` is false
+6702	2026-11-21T17:05:51Z	GreensOpenProblems/44: `green_44` is false
+6694	2026-09-30T09:19:11Z	ErdosProblems/160: mark `erdos_160.better_upper` and `erdos_160.better_lower` as solved
+6690	2026-10-16T14:57:13Z	remove `answer(sorry)` and add `@[question]` attribute
+6680	2026-09-29T18:50:25Z	Arxiv/1802.03092: FKS Problem 1, spherical dimension of graphs of maximum degree d
+6676	2026-09-29T07:38:05Z	Erdős Problem 796: status mismatch (repo=formally solved, erdosproblems.com=open)
+6662	2026-10-14T05:25:34Z	Degtyarev–Shimada, Conjecture 1.2 (the standard linear subspaces of a Fermat variety span a primitive sublattice) — solved for every degree, with a Lean 4 proof of its algebraic form
+6622	2026-09-26T18:46:12Z	Erdős Problem 994: status mismatch (repo=solved, erdosproblems.com=formally solved)
+6591	2026-09-30T11:44:59Z	Open statements with known solutions 3
+6584	2026-09-25T09:28:20Z	Record a formal proof of `ComplexityTheory.P_subset_NP`
+6559	2026-11-12T16:01:25Z	GreensOpenProblems/47: `green_47` requires every element of A to lie in P(ℤ), so one exceptional element settles it as False
+6550	2026-09-24T15:42:36Z	ErdosProblems/70: Unsourced `erdos_70.variants.omega_one` is tagged `research open` but is refutable in ZFC
+6542	2026-09-24T15:41:51Z	ErdosProblems/354: `erdos_354.parts.ii` quantifies γ existentially, so it is provable with γ = φ rather than asking the variable-base question
+6541	2026-10-12T22:16:45Z	ErdosProblems/349: `IsGoodPair` takes subset sums of the set of values of ⌊tαⁿ⌋, so repeated terms count once and `erdos_349` asks for a different set
+6540	2026-10-30T21:33:44Z	ErdosProblems/328: `erdos_328` with `answer(False)` only asserts that some `C` admits no `t(C)`, which `C = 1`, `A = {0}` gives trivially
+6539	2026-09-24T15:41:33Z	ErdosProblems/269: `erdos_269.variants.rational` asks whether every such sum is rational, which is neither Erdős's question nor its negation
+6536	2026-09-24T15:41:16Z	ErdosProblems/1134: `erdos_1134.variants.klarner` starts the set from 0, but Klarner's problem (Kl82, Guy, Lagarias, OEIS A005658) starts from 1
+6534	2026-09-24T15:40:51Z	ErdosProblems/1030: `erdos_1030` requires R(k+1,k)/R(k,k) to converge, adding an open convergence claim to the posed lower bound
+6448	2026-12-24T05:24:38Z	Open statements with known solutions 2
+6427	2026-09-19T11:41:33Z	Erdős Problem 1005: status mismatch (repo=formally solved, erdosproblems.com=solved)
+6421	2026-09-19T07:07:14Z	Erdős Problem 746
+6419	2026-09-19T07:03:34Z	Erdős Problem 553
+6417	2026-09-19T06:57:59Z	Erdős Problem 565
+6410	2026-09-19T06:39:22Z	Math.SE 155777: Can finitely many rooks force checkmate on a 4-dimensional board?
+6406	2026-09-19T06:22:31Z	Erdős Problem 874
+6404	2026-09-19T06:14:53Z	Erdős Problem 984
+6402	2026-09-19T06:08:47Z	Erdős Problem 807
+6400	2026-09-19T06:03:33Z	Erdős Problem 925
+6394	2026-09-19T05:50:23Z	Erdős Problem 718
+6388	2026-09-19T05:36:50Z	Erdős Problem 637
+6386	2026-09-19T05:31:32Z	Conjecture 25 of Arxiv 1907.09120
+6378	2026-09-19T05:20:39Z	Erdős Problem 752
+6372	2026-09-19T05:05:41Z	Erdős Problem 843
+6370	2026-09-19T04:58:01Z	Erdős Problem 799
+6368	2026-09-19T04:52:32Z	Erdős Problem 991
+6359	2026-09-19T04:14:54Z	Erdős Problem 632
+6355	2026-09-19T04:00:56Z	Erdős Problem 715
+6353	2026-09-19T03:55:47Z	Erdős Problem 754
+6351	2026-09-19T03:51:02Z	Erdős Problem 924
+6345	2026-09-19T03:37:49Z	Erdős Problem 607
+6341	2026-09-19T03:26:20Z	Erdős Problem 988
+6339	2026-09-19T03:20:44Z	Erdős Problem 797
+6337	2026-09-19T03:12:22Z	Erdős Problem 795
+6327	2026-09-19T02:43:29Z	Erdős Problem 518
+6322	2026-09-19T02:25:59Z	Erdős Problem 526
+6320	2026-09-19T02:19:03Z	Erdős Problem 511
+6305	2026-09-19T01:42:12Z	Erdős Problem 465
+6303	2026-09-19T01:29:26Z	Erdős Problem 76
+6299	2026-09-19T01:23:17Z	Erdős Problem 179
+6295	2026-09-19T01:14:27Z	Erdős Problem 182
+6293	2026-09-19T01:02:26Z	Erdős Problem 54
+6283	2026-09-19T00:33:21Z	Erdős Problem 1024
+6279	2026-09-19T00:25:22Z	Erdős Problem 1006
+6271	2026-09-19T00:00:54Z	Erdős Problem 1124
+6269	2026-09-18T23:56:08Z	Erdős Problem 1215
+6267	2026-09-18T23:52:14Z	Erdős Problem 1216
+6259	2026-09-18T23:26:01Z	Erdős Problem 880
+6252	2026-09-18T23:10:12Z	Erdős Problem 815
+6248	2026-09-18T22:58:15Z	Erdős Problem 832
+6246	2026-09-18T22:55:01Z	Erdős Problem 833
+6236	2026-09-18T22:37:18Z	Erdős Problem 744
+6234	2026-09-18T22:34:27Z	Erdős Problem 605
+6232	2026-09-18T22:29:30Z	Erdős Problem 1031
+6230	2026-09-18T22:23:33Z	Erdős Problem 1078
+6215	2026-09-18T21:33:44Z	Erdős Problem 998
+6187	2026-09-28T10:58:31Z	Erdős Problem 190
+6173	2026-09-18T20:18:42Z	Erdős Problem 356
+6163	2026-09-28T11:13:54Z	Erdős Problem 608
+6152	2026-09-18T19:39:19Z	Erdős Problem 262
+6148	2026-09-18T19:32:07Z	Erdős Problem 255
+6144	2026-09-18T19:25:27Z	Erdős Problem 716
+6136	2026-09-18T18:45:50Z	Erdős Problem 1119: status mismatch (repo=formally solved, erdosproblems.com=solved)
+6043	2026-09-18T08:46:58Z	Erdős Problem 405: status mismatch (repo=solved, erdosproblems.com=formally solved)
+5988	2026-09-14T08:36:06Z	Seven `formal_proof` links return 404
+5907	2026-09-14T16:52:31Z	Likely misformalization in `Wikipedia/HardyLittlewood.lean`: unconditional `∏'` for conditionally convergent constant
+5606	2026-09-11T14:00:39Z	Five `research solved` declarations depend on `native_decide` axioms
+5602	2026-09-11T14:08:20Z	Claimed resolutions with unsettled evidence: Büchi, Dean (k=5), Pierce–Birkhoff
+5562	2026-09-11T11:17:23Z	Clausen's Hochschild companion conjecture: HH of the rapid-decay operator ideal over ℚ
+5549	2026-09-11T11:24:04Z	Gorenstein Symmetry Conjecture for Artin algebras
+5498	2026-09-10T16:45:41Z	Is every o-minimal expansion of the real field exponentially bounded?
+5475	2026-09-10T13:25:22Z	Is a smooth affine group scheme over the dual numbers linear? (MathOverflow 22078)
+5470	2026-09-10T12:51:00Z	Independent check of Millenium/NavierStokes.lean against the Clay problem statement
+5458	2026-09-10T10:26:48Z	Resolution of singularities by smooth and Hironaka-permissible blowups
+5412	2026-09-10T23:22:59Z	Concrete complexity problems related to P versus NP
+5409	2026-09-09T20:03:35Z	Computability infrastructure for finite candidate tests and SAT reference semantics
+5390	2026-09-09T14:39:53Z	Hilbert's 10th problem over ℚ
+5377	2026-09-11T14:04:41Z	Display contribution evidence and queue context on FC pages
+5376	2026-09-17T03:18:20Z	Deliver the unified FC contribution toolkit
+5348	2026-09-08T15:41:07Z	Erdős 23: weighted cycle background special case with an external Lean proof
+5334	2026-09-08T03:32:37Z	Proof for Erdos 252
+5315	2026-09-07T11:30:19Z	Formalize the matrix multiplication exponent conjecture (ω = 2)
+5303	2026-09-06T20:21:32Z	Maximum-area small polygons (largest small polygon problem)
+5275	2026-09-04T23:21:45Z	Add the Neumann-Lara and Tait conjectures on planar graphs and digraphs (directed graphs)
+5274	2026-09-04T23:15:50Z	Add three oriented-matroid conjectures (Roudneff, Las Vergnas simplex, two-colored triangle)
+5273	2026-09-04T23:10:25Z	Add the Shearer–Kleitman conjecture on orthogonal symmetric chain decompositions
+5272	2026-12-26T17:33:26Z	Discrete geometry: Erdős–Szekeres-type conjectures on unavoidable structures in point sets (k-holes and big- line-big-clique)
+5253	2026-09-02T19:41:46Z	Erdős Problem 433: status mismatch (repo=solved, erdosproblems.com=formally solved)
+5252	2026-09-02T19:47:25Z	Auslander Conjecture in Homological Algebra
+5179	2026-10-31T15:43:28Z	The number of optimal least-squares matchings between two sets of n points in the plane under rotation
+5158	2026-09-11T13:12:09Z	RFC: exact problem identity and contribution evidence
+5157	2026-08-25T13:22:42Z	Zhi Wei Sun 2-4-6-8 conjecture counterexample
+5154	2026-08-25T03:49:36Z	Formalize the perfect-play value of chess
+5152	2026-09-11T13:12:07Z	Share Lean-derived problem metadata across consumers
+5125	2026-08-24T15:53:30Z	Erdős Problem 239: status mismatch (repo=solved, erdosproblems.com=formally solved)
+5115	2026-11-22T11:29:55Z	Prove Shelah-Spencer sparse zero-one law for irrational α
+5113	2026-09-07T14:32:42Z	investigate caching
+5110	2026-08-24T09:15:40Z	Formalize the Hopf problem: does the 6-sphere admit a complex structure?
+5092	2026-08-22T04:33:23Z	Add a conjecture from Open Problem Garden: Melnikov's valency-variety problem
+5089	2026-08-21T17:08:57Z	ErdosProblems/945: formal_proof link available for erdos_945.variants.equivalence
+5021	2026-08-17T21:12:20Z	Erdos 647: kernel-checked bounded exclusion against the repository statement
+5012	2026-09-28T14:01:01Z	Erdős Problem 993 (unimodality of the independence sequence of a forest) is missing — candidate statement enclosed
+4930	2026-09-11T13:12:05Z	LeanEval integration: intake, catalog and package-policy questions
+4923	2026-12-24T05:44:48Z	Possible misformalizations II
+4920	2026-08-13T07:24:51Z	WOWII Conjecture 100 has been resolved
+4896	2026-12-24T05:44:50Z	Tracking: possible misformalizations found in statement audits
+4889	2026-08-12T05:47:23Z	lint against `formal_proof` when proof is present
+4881	2026-09-11T13:12:03Z	Proof assumptions: status interpretation and exact-target evidence
+4876	2026-09-11T13:12:00Z	Agent guidance: landed contributor docs, review skill and CLI handoff
+4864	2026-08-12T13:41:40Z	extract_names script should handle multiple `formal_proof`
+4860	2026-08-11T10:48:24Z	Rational periodic points of quadratic rational maps with S3 automorphism group
+4846	2026-08-13T06:42:03Z	Calderón sum formula for higher-dimensional Parseval wavelet frames
+4843	2026-08-12T10:50:33Z	Existence of a C*-selfless but non-C*-exact finitely generated group
+4842	2026-08-12T10:49:58Z	Sharp light sources characterization of ellipsoids by flat shadow boundaries
+4839	2026-08-12T04:33:38Z	Erdős Problem 692: status mismatch (repo=open, erdosproblems.com=formally solved)
+4838	2026-08-10T18:42:11Z	Boundary vertex conjecture for minimal lattice covering bodies
+4834	2026-08-07T21:42:24Z	Proposal: normalized post-opening API for Catch-Up
+4825	2026-09-11T13:11:57Z	Queue triage: current inventory and remaining maintenance
+4821	2026-08-09T18:57:58Z	Singularity of mixed identities in oligomorphic permutation groups
+4819	2026-09-11T13:11:55Z	Categorized anonymous examples: decide naming and lint policy
+4818	2026-08-12T10:49:53Z	Poisson n-Lie algebra construction from scalar matrices and commuting derivations
+4814	2026-08-13T12:39:48Z	Shalev's conjecture on commutators in special linear groups over p-adic integers
+4808	2026-08-07T11:54:25Z	Erdős Problem 1188: status mismatch (repo=formally solved, erdosproblems.com=open)
+4807	2026-08-07T11:54:22Z	Erdős Problem 796: status mismatch (repo=formally solved, erdosproblems.com=open)
+4806	2026-08-07T11:54:20Z	Erdős Problem 769: status mismatch (repo=formally solved, erdosproblems.com=open)
+4804	2026-12-21T13:02:39Z	Erdős Problem 489: status mismatch (repo=formally solved, erdosproblems.com=open)
+4803	2026-08-07T11:54:13Z	Erdős Problem 394: status mismatch (repo=formally solved, erdosproblems.com=open)
+4802	2026-08-07T11:54:11Z	Erdős Problem 267: status mismatch (repo=formally solved, erdosproblems.com=open)
+4801	2026-08-07T11:54:09Z	Erdős Problem 254: status mismatch (repo=formally solved, erdosproblems.com=open)
+4800	2026-08-07T11:54:07Z	Erdős Problem 130: status mismatch (repo=formally solved, erdosproblems.com=open)
+4747	2026-09-11T13:11:53Z	Remaining test/API proofs: mathematical work and warning visibility
+4716	2026-09-11T13:11:51Z	ten-proofs: assess additional contribution candidates
+4702	2026-12-09T22:25:53Z	GraphConjecture40 (WOWII #40): status note — equivalent deficiency form, bipartite case reduced to two finite lemmas, exhaustive verification to n = 11
+4689	2026-08-02T19:16:37Z	ErdosProblems/486: erdos_486 is degenerate — missing activation threshold, and n = 0 admitted
+4685	2026-09-22T15:37:59Z	WIP: Clay Millennium Prize Problems (missing statements)
+4681	2026-11-12T05:41:41Z	Quantum parallel repetition for finite two-player games
+4680	2026-11-12T04:50:04Z	Ehrhart's volume conjecture
+4677	2026-08-01T08:08:59Z	ErdosProblems/263.lean: definition omits "increasing" (misformalisation vs. the corrected problem statement)
+4673	2026-07-31T10:21:22Z	WIP: Initial formalizations for Polignac, Tijdeman, and Green-Tao conjectures
+4647	2026-07-27T12:35:42Z	[New Conjecture]: Generalized Smale Conjecture (Diff(S³) ≃ O(4))
+4600	2026-07-24T04:05:32Z	Erdos 364: kernel-certified verification up to 10^14
+4579	2026-07-23T13:52:12Z	GMC(2) - Gaussian Moments Conjecture specialized to dimension 2
+4569	2026-07-23T18:57:41Z	Proposed proof of source-corrected WOWII Conjecture 160
+4568	2026-08-15T22:18:27Z	Wikipedia/RudinsConjecture: counterexample to rudins_conjecture_unique at N = 6
+4556	2026-07-22T22:37:06Z	Formalise WOW-284, disproved by the Hoffman–Singleton graph
+4489	2026-07-21T07:12:16Z	Formalise the Poisson conjecture and the JC ⟹ PC ⟹ DC chain (United Conjectures, math/0608009 Thm 7)
+4444	2026-12-22T20:54:42Z	Erdős Problem 321: status mismatch (repo=open, erdosproblems.com=solved)
+4404	2026-07-06T19:58:59Z	Bounds on clique-detecting circuits, in *tiny* graphs
+4394	2026-09-17T03:18:21Z	Formal Conjectures: Review, Verification, and Preservation Loop
+4298	2026-07-14T05:54:43Z	Erdős Problem 655: status mismatch (repo=formally solved, erdosproblems.com=open)
+4261	2026-06-14T04:05:03Z	Synthetic formulations
+4259	2026-06-23T12:44:17Z	Add a machine-checked barrier (lower bound) for Erdős Problem 307
+4184	2026-06-28T03:03:47Z	`Jayyhk` formalisations: sync status/update formal_proof tags + add new formalisations
+4177	2026-07-03T09:48:29Z	A Bounded Capacity Generalization of the Classic n-Queens Problem
+4094	2026-05-27T21:52:18Z	Formalise Problem 4 from problemsilike.com
+4053	2026-09-30T19:58:51Z	Erdős Problem 848: status mismatch (repo=formally solved, erdosproblems.com=solved)
+4052	2026-05-26T13:39:05Z	Erdős Problem 694: status mismatch (repo=solved, erdosproblems.com=formally solved)
+4050	2026-05-26T13:39:01Z	Erdős Problem 659: status mismatch (repo=solved, erdosproblems.com=formally solved)
+4000	2026-05-13T21:33:13Z	clean up old stats page
+3998	2026-12-24T09:35:32Z	`plby` formalisations: sync status/update `formal_proof` tags + add new formalisations
+3989	2026-05-11T10:01:23Z	Formal proofs for Erdos problems 45, 46 and 298
+3973	2026-05-12T03:38:42Z	Add metadata integrity checks to CI
+3970	2026-05-10T07:34:20Z	Add a /stats/ page
+3969	2026-05-10T00:51:40Z	Improve contributor onboarding and consolidate contribution documentation
+3907	2026-09-13T23:20:32Z	Nivat conjecture
+3819	2026-05-01T19:06:21Z	Erdős Problem 1200
+3808	2026-04-20T17:43:07Z	WOWII/GraphConjecture34: statement uses maxEccentricityVertices (B) instead of max-degree vertices (M)
+3757	2026-04-16T01:47:00Z	lake build fails with 'no such file or directory (error code: 2)' on Apple Silicon
+3735	2026-11-05T15:00:13Z	Formalize problems from the Scottish Book
+3734	2026-12-16T03:36:09Z	Formalize problems from the Open Problem Garden
+3700	2026-04-06T20:33:53Z	Steiner system S(6,7,23): four automorphism groups eliminated via Kramer-Mesner
+3697	2026-04-05T19:05:01Z	Periodicity of finite octal games
+3596	2026-07-27T17:00:44Z	Missing docstrings
+3571	2026-03-16T18:00:02Z	McKay conjecture on character degrees
+3570	2026-03-14T11:11:40Z	Demazure character formula for reductive algebraic groups
+3569	2026-03-14T11:11:00Z	Kazhdan-Lusztig conjecture
+3568	2026-04-25T20:06:46Z	Formalize Dade's conjecture (character counts in p-blocks)
+3567	2026-03-14T11:06:51Z	Formalize Arthur's conjectures on automorphic representations
+3522	2026-03-12T00:36:39Z	Spectral Sets, Rationality of the Spectrum
+3485	2026-03-08T14:04:39Z	Regularity of solutions of Vlasov-Maxwell equations
+3483	2026-03-08T13:59:25Z	Global regularity of smooth solutions to the 3D incompressible Euler equations
+3481	2026-12-08T10:23:52Z	Vitushkin's Conjecture
+3478	2026-03-08T12:37:26Z	Kung–Traub conjecture on optimal order of multipoint iteration without memory
+3466	2026-03-09T07:42:50Z	Formalize Open Quantum Problem #49: Single-prover interactive proofs for quantum computations
+3465	2026-03-09T07:42:50Z	Formalize Open Quantum Problem #48: The entanglement cost of f-routing
+3464	2026-03-09T07:42:49Z	Formalize Open Quantum Problem #47: Is there bound information?
+3463	2026-03-09T07:42:49Z	Formalize Open Quantum Problem #46: Thermodynamic implementation of Gibbs-Preserving Maps
+3462	2026-03-09T07:42:48Z	Formalize Open Quantum Problem #45. Catalytic entropy conjecture
+3461	2026-03-09T07:42:48Z	Formalize Open Quantum Problem #44: Complexity of the separability problem
+3460	2026-03-09T07:42:47Z	Formalize Open Quantum Problem #43: Are all extensibly causal processes purifiable?
+3459	2026-12-13T02:33:46Z	Formalize Open Quantum Problem #42: Reversible dynamics on composite systems
+3458	2026-03-09T07:42:47Z	Formalize Open Quantum Problem #41: 	All rank inequalities for reduced states of quadripartite quantum states
+3456	2026-12-08T10:24:15Z	Formalize Open Quantum Problem #39: Steering bound for qubits and POVMs
+3454	2026-03-09T07:42:45Z	Formalize Open Quantum Problem #37: Stronger submultiplicativity for the diamond norm
+3450	2026-03-09T07:42:43Z	Formalize Open Quantum Problem #33: Bell inequalities and operator algebras
+3449	2026-12-13T13:36:53Z	Formalize Open Quantum Problem #32: Bell inequalities: many questions, a few answers
+3448	2026-03-15T09:37:42Z	Formalize Open Quantum Problem #31: Individual measurement strategies on geometrically uniform states
+3447	2026-03-09T07:42:41Z	Formalize Open Quantum Problem #30: Asymptotic Version of Birkhoff's Theorem
+3446	2026-03-09T07:42:41Z	Formalize Open Quantum Problem #29: Entanglement of formation for Gaussian states
+3445	2026-03-09T07:42:41Z	Formalize Open Quantum Problem #28: Local equivalence of graph states
+3444	2026-10-10T17:01:26Z	Formalize Open Quantum Problem #27: The power of CGLMP inequalities
+3442	2026-12-08T10:24:48Z	Formalize Open Quantum Problem #26: Bell inequalities holding for all quantum states
+3441	2026-03-09T07:42:39Z	Formalize Open Quantum Problem #25: Lockable entanglement measures
+3440	2026-12-08T10:25:12Z	Formalize Open Quantum Problem #24: Secret key from all entangled states
+3439	2026-03-26T22:59:53Z	Formalize Open Quantum Problem #23: SIC POVMs and Zauner's Conjecture
+3437	2026-03-09T07:43:21Z	Formalize Open Quantum Problem #22: Asymptotic cloning is state estimation
+3436	2026-03-09T07:43:21Z	Formalize Open Quantum Problem #21: Bell violation by tensoring
+3435	2026-03-09T07:43:21Z	Formalize Open Quantum Problem #20: Reversible entanglement manipulation
+3434	2026-11-21T00:51:55Z	Formalize Open Quantum Problem #19: Stronger Bell Inequalities for Werner states?
+3432	2026-03-09T07:43:19Z	Formalize Open Quantum Problem #17: Reversibility of entanglement assisted coding
+3430	2026-03-09T07:43:19Z	Formalize Open Quantum Problem #16: Complexity of product preparations
+3418	2026-03-09T07:43:17Z	Formalize Open Quantum Problem #12: Bell Inequalities for long range vacuum correlations
+3417	2026-03-09T07:43:16Z	Formalize Open Quantum Problem #11: Continuity of the Quantum channel capacity
+3416	2026-03-09T07:43:16Z	Formalize Open Quantum Problem #10: Additivity of classical capacity and related problems
+3415	2026-03-09T07:43:15Z	Formalize Open Quantum Problem #9: Reduction criterion implies majorization?
+3414	2026-03-09T07:43:15Z	Formalize Open Quantum Problem #8: Qubit formula for Relative Entropy of Entanglement
+3413	2026-03-09T07:43:14Z	Formalize Open Quantum Problem #7: Additivity of Entanglement of Formation
+3412	2026-03-09T07:43:14Z	Formalize Open Quantum Problem #6: Nice error bases
+3405	2026-03-09T07:43:14Z	Formalize Open Quantum Problem #5: Maximally entangled mixed states
+3403	2026-03-09T07:43:13Z	Formalize Open Quantum Problem #3: Polynomial entanglement invariants
+3402	2026-03-09T07:43:12Z	Formalize Open Quantum Problem #2: Undistillability implies PPT?
+3401	2026-03-09T07:43:12Z	Formalize Open Quantum Problem #1: All the Bell inequalities
+2388	2026-02-24T16:58:11Z	also list `formally solved` on stats page
+2377	2026-02-21T17:34:11Z	Generalized Riemann Hypothesis for Selberg class
+2365	2026-02-19T22:15:16Z	Yang-Mills Existence and Mass Gap
+2364	2026-09-14T18:47:35Z	Ramsey Number R(5,5) and other Ramsey Number Values
+2289	2026-02-15T17:49:52Z	Kronecker Coefficient Combinatorial Interpretation Conjecture
+2286	2026-02-15T23:21:37Z	Van der Waerden numbers: exact values and bounds
+2280	2026-10-04T18:54:08Z	Map Folding Growth Rate Conjecture
+2279	2026-02-13T00:11:53Z	Map Folding Realizability Problem (Edmonds, 1997)
+2272	2026-12-19T00:15:14Z	MOLS Existence Problem: Completeness of mutually orthogonal Latin square sets
+2212	2026-02-09T22:34:13Z	Catalan-Dickson Conjecture: Aliquot Sequence Boundedness
+2195	2026-02-07T14:19:33Z	Mazur's Conjecture 3: Finite connected components of rational points
+2194	2026-02-06T20:23:33Z	Mazur's Conjecture 2: Topology of rational points on varieties
+2193	2026-02-06T20:28:26Z	Mazur's Conjecture 1: Zariski-density and topological closure of rational points
+2192	2026-02-06T19:59:54Z	Telescope Conjecture (Ravenel)
+2191	2026-02-06T19:45:24Z	Quadrisecants of Wild Knots Conjecture
+2190	2026-02-06T19:45:52Z	Volume Conjecture
+2189	2026-02-06T19:24:34Z	Whitehead asphericity conjecture
+2187	2026-02-06T19:22:06Z	Halperin Conjecture
+2186	2026-02-06T19:12:52Z	Borel conjecture: Homotopy equivalence implies homeomorphism for closed manifolds
+2174	2026-02-05T18:19:43Z	Nearby Lagrangian Conjecture
+2168	2026-02-04T22:45:27Z	Zeeman's Conjecture: Collapsibility of Contractible 2-Polyhedron Products
+2167	2026-02-04T22:27:53Z	Berge Conjecture (Dehn Surgery and Lens Spaces)
+2166	2026-02-05T18:48:05Z	Unknotting Problem
+2165	2026-02-04T22:23:17Z	Baum–Connes conjecture
+2153	2026-02-04T13:56:21Z	Sofic Group Conjecture: Is every discrete, countable group sofic?
+2150	2026-02-07T14:08:17Z	Finiteness of Finitely Presented Periodic Groups
+2149	2026-02-04T13:57:52Z	Norton's Generalized Moonshine
+2147	2026-02-05T00:38:18Z	Isomorphism Problem of Coxeter Groups
+2145	2026-02-03T20:01:16Z	Guralnick-Thompson conjecture on monodromy groups
+2127	2026-09-29T03:16:55Z	Erdős Problem 19: Chromatic number of edge-disjoint complete graphs; Erdős-Faber-Lovász Conjecture
+2122	2026-02-02T22:24:06Z	Erdős Problem 625: Chromatic-Cochromatic Gap for Random Graphs
+2020	2026-02-04T13:58:52Z	Erdös Problem 1163
+2018	2026-05-22T07:34:26Z	Kourovka 2.28
+2017	2026-05-22T07:34:54Z	Kourovka 2.24
+2015	2026-02-03T00:19:30Z	Kourovka 2.9
+2014	2026-02-03T00:03:23Z	Kourovka 2.6
+1994	2026-02-01T17:35:31Z	Erdős Problem 1170: Partition Arrow Relation at ω₂
+1990	2026-02-01T17:00:57Z	Erdős Problem 1162: Asymptotic Formula for Number of Subgroups of $S_n$
+1987	2026-09-12T19:32:04Z	Erdős Problem 1160: Group Order Conjecture
+1981	2026-12-26T13:26:30Z	Erdős Problem 1151: Chebyshev Nodes and Lagrange Interpolation Divergence
+1976	2026-09-14T19:40:09Z	Erdős Problem 1143
+1971	2026-02-01T16:31:22Z	Erdős Problem 1132 Lagrange Basis Polynomial
+1968	2026-02-01T16:24:05Z	Erdős Problem 1120: Shortest path in polynomial sublevel sets
+1965	2026-08-03T08:45:45Z	Erdős Problem 1112: Lacunary Sequences and k-fold Sumsets Disjointness
+1964	2026-02-01T16:18:51Z	Erdős Problem 1111: Anticomplete Sets and Chromatic Number
+1941	2026-01-31T00:05:16Z	Proposal: Classification and Tagging for Original Conjectures, Milestones, and SOTA Bounds
+1940	2026-02-02T11:52:23Z	Kourovka 2.5
+1930	2026-05-22T07:34:08Z	Kourovka 1.74 - Abelian Examples
+1929	2026-05-22T07:33:43Z	Kourovka 1.74 - Existence of Non-Abelian Examples
+1928	2026-01-30T09:52:58Z	Kourovka 1.67
+1925	2026-01-30T09:52:57Z	Kourovka 1.54 - Topology of the Space of Orderings
+1919	2026-05-22T07:33:16Z	Kourovka 1.87
+1918	2026-05-22T07:32:27Z	Kourovka 1.86
+1917	2026-05-22T07:32:36Z	Kourovka 1.65
+1913	2026-05-22T07:31:35Z	Kourovka 1.31
+1912	2026-01-30T09:52:54Z	Kourovka 1.28 - Axiomatization
+1911	2026-01-30T09:52:54Z	Kourovka 1.27 - Axiomatization
+1909	2026-01-30T09:52:53Z	Kourovka 1.12 - Triviality Problem for Balanced Presentations
+1908	2026-05-22T07:31:03Z	Kourovka 1.6
+1905	2026-11-19T11:26:50Z	Kourovka 1.5
+1856	2026-12-08T22:01:47Z	Talagrands Convolution Conjecture
+1855	2026-01-23T08:06:36Z	Talagrands Matching Conjecture
+1854	2026-01-26T18:25:48Z	Talagrands Combinatorics Conjecture
+1853	2026-12-19T00:15:15Z	Talagrands Convexity Conjecture
+1849	2026-07-25T00:22:00Z	Some conjectures in general topology
+1838	2026-11-13T19:11:33Z	Newmans Conjecture
+1835	2026-01-23T08:06:34Z	Fatou's Conjecture
+1833	2026-01-23T08:06:33Z	Cancellation Conjecture
+1826	2026-01-23T08:05:53Z	Grothendieck-Teichmüller Conjecture
+1824	2026-01-24T11:12:12Z	Zilber-Pink Conjecture
+1823	2026-01-23T13:13:18Z	Zauners Conjecture
+1822	2026-01-23T13:13:18Z	Zariski-Lipman Conjecture
+1821	2026-01-23T13:13:17Z	Bost Conjecture
+1820	2026-09-10T16:22:55Z	Uniform Boundedness Conjecture for rational points
+1818	2026-01-23T13:13:16Z	Serre's Conjecture II
+1816	2026-12-24T14:16:46Z	Wikipedia: Cullen Primes
+1807	2026-01-23T13:10:42Z	Monomial Conjecture
+1806	2026-11-30T12:55:01Z	Williamson Conjecture
+1805	2026-01-23T13:10:41Z	Hilberts 16th Problem
+1804	2026-01-23T13:10:40Z	Hilberts 15th Problem
+1802	2026-01-23T13:10:40Z	Grothendieck–Katz p-curvature conjecture
+1798	2026-01-23T13:10:39Z	Goncharov Conjecture
+1795	2026-01-23T13:10:38Z	Finite-Lattice-Representation Problem
+1794	2026-01-23T13:10:38Z	Eilenberg-Ganea Conjecture
+1792	2026-01-23T13:10:37Z	Farrel Jones Conjecture
+1765	2026-01-28T11:41:35Z	Bombieri–Lang conjecture
+1764	2026-01-23T13:10:36Z	Birch-Tate Conjecture
+1763	2026-01-23T13:10:36Z	Connes Embedding Problem
+1762	2026-01-23T13:10:35Z	Crouzeix's conjecture
+1755	2026-01-18T09:48:40Z	Green's Open Problems #99
+1738	2026-12-03T03:59:38Z	Green's Open Problems #83
+1734	2026-12-03T03:58:42Z	Green's Open Problems #79
+1685	2026-12-26T16:42:59Z	Green's Open Problems #65
+1608	2026-01-13T08:26:18Z	Feature: Difficulty rating system and ATP benchmarking attributes (@[difficulty])
+1604	2026-01-18T09:49:28Z	Green's Open Problems #48
+1590	2026-03-11T23:39:21Z	Green's Open Problems #34
+1565	2026-03-19T14:31:14Z	Green's Open Problems #30
+1555	2026-12-03T02:36:28Z	Green's Open Problems #20
+1546	2026-03-29T23:00:32Z	Green's Open Problems #7
+1474	2026-12-02T15:17:37Z	math.CO/0409509 number 86
+1473	2026-12-02T09:01:11Z	math.CO/0409509 number 85
+1471	2026-12-02T16:10:33Z	math.CO/0409509 number 69
+1469	2026-01-04T10:23:00Z	math.CO/0409509 number 66
+1468	2026-12-01T20:13:41Z	math.CO/0409509 number 65
+1414	2026-02-10T19:21:15Z	Birch and Swinnerton-Dyer Conjecture
+1412	2026-04-15T22:53:33Z	Earth-Moon Problem
+1407	2025-12-23T10:27:00Z	Lint against `answer(sorry)` related errors.
+1394	2026-01-01T08:41:27Z	Ω-Closure Equivalence Conjecture
+1359	2025-12-08T17:30:39Z	Novikov Conjecture:invariance of higher signatures
+1300	2026-01-18T23:11:58Z	Erdős Problem 1103
+1290	2026-01-16T09:40:45Z	Erdős Problem 1091
+1276	2025-11-30T00:00:30Z	Conjecture: The Omega-Closure Principle (Hodge Conjecture via Spectral Gap)
+1092	2026-09-12T17:49:50Z	Erdős Problem 1045
+1089	2026-09-12T18:42:42Z	Erdős Problem 1040
+1088	2026-09-12T17:01:15Z	Erdős Problem 1039
+1075	2026-09-12T16:06:24Z	Erdős Problem 1018
+1073	2026-09-12T16:06:53Z	Erdős Problem 1016
+1070	2026-09-12T16:14:51Z	Erdős Problem 1012
+1069	2026-09-19T11:36:52Z	Erdős Problem 1011
+1058	2026-12-13T21:43:02Z	Erdős Problem 993
+1057	2026-09-12T17:00:14Z	Erdős Problem 992
+1037	2026-09-12T17:00:10Z	Erdős Problem 960
+1032	2026-01-16T09:48:06Z	Erdős Problem 953
+1022	2026-01-16T09:39:56Z	Erdős Problem 928
+1010	2026-09-12T16:03:18Z	Erdős Problem 896
+1009	2026-09-12T18:42:44Z	Erdős Problem 892
+1000	2026-09-10T10:27:27Z	Erdős Problem 883
+998	2026-01-16T09:58:50Z	Erdős Problem 879
+992	2026-01-16T09:52:18Z	Erdős Problem 870
+990	2026-01-16T09:51:02Z	Erdős Problem 866
+987	2026-01-16T10:01:40Z	Erdős Problem 863
+956	2026-09-15T04:14:48Z	Erdős Problem 811
+948	2026-11-03T17:28:10Z	Erdős Problem 791
+947	2026-10-06T16:35:28Z	Erdős Problem 790
+945	2026-11-02T05:21:56Z	Erdős Problem 788
+943	2026-12-26T16:42:57Z	Erdős Problem 784
+942	2026-01-16T09:59:58Z	Erdős Problem 783
+939	2026-10-27T16:22:31Z	Erdős Problem 776
+922	2026-09-27T23:58:20Z	Erdős Problem 738
+908	2026-12-16T04:39:25Z	Erdős Problem 708
+897	2026-01-18T09:49:57Z	Green's Open Problems #10
+894	2026-09-07T16:39:04Z	Green's Open Problems #6
+873	2026-10-24T02:38:02Z	Erdős Problem 679
+869	2026-11-11T09:24:38Z	Erdős Problem 671
+862	2026-01-16T10:01:56Z	Erdős Problem 662
+846	2026-09-27T23:58:22Z	Erdős Problem 640
+845	2026-01-16T09:55:59Z	Erdős Problem 638
+844	2026-01-16T09:50:13Z	Erdős Problem 635
+843	2026-01-16T09:41:46Z	Erdős Problem 634
+835	2025-10-14T08:35:31Z	Erdős 621
+828	2026-09-07T05:32:42Z	Erdős Problem 612
+826	2026-01-16T09:51:28Z	Erdős Problem 610
+824	2026-08-11T04:10:55Z	Erdős Probelm 608
+809	2026-01-16T09:59:35Z	Erdős Problem 584
+803	2026-01-16T09:42:45Z	Erdős Problem 574
+801	2026-09-10T10:14:29Z	Erdős Problem 572
+785	2026-09-10T10:06:55Z	Erdős Problem 552
+780	2026-02-02T22:32:28Z	Erdős Problem 543
+771	2026-01-16T09:48:37Z	Erdős Problem 528
+765	2026-01-18T09:44:36Z	Erdős Problem 515
+764	2026-01-21T20:18:19Z	Erdős Problems 514
+741	2026-12-14T07:39:20Z	Erdős Probelm 460
+726	2026-09-27T23:58:24Z	Erdős Problem 439
+718	2026-01-16T09:59:40Z	Erdős Problem 415
+700	2026-01-16T09:55:22Z	Erdős Problem 380
+693	2025-10-03T05:22:05Z	Dashboard for (negative) results?
+677	2026-11-30T05:40:04Z	Tracking targets in theoretical computer science
+644	2026-01-21T09:57:17Z	tracking problem list: Unsolved problems in number theory
+541	2025-08-07T09:09:19Z	Improve handling of references
+498	2025-10-14T11:25:36Z	Erdős Problem 339
+494	2026-01-16T09:57:36Z	Erdős Problem 334
+490	2026-12-14T07:51:44Z	Erdős Problem 327
+463	2026-12-20T11:10:48Z	Erdős Problem 271
+461	2026-07-30T07:22:53Z	Erdős Problem 265
+429	2026-02-02T22:30:26Z	Erdős Problem 223
+428	2026-01-16T09:59:46Z	Erdős Problem 222
+406	2026-01-16T10:02:01Z	Erdős Problem 177
+405	2026-08-02T20:32:05Z	Erdős Problem 176
+400	2026-12-14T09:39:31Z	Erdős Problem 169
+398	2026-10-23T03:57:34Z	Erdős Problem 165: asymptotics of R(3,k)
+368	2026-01-16T10:02:08Z	Erdős Problem 129
+362	2026-12-20T15:53:07Z	Erdős Problem 122
+337	2026-02-01T14:56:41Z	Erdős Problem 106: pack squares inside square
+318	2026-02-01T14:54:57Z	Erdős Problem 84: asymptotics of number of cycle sets in graphs
+275	2026-12-14T07:47:16Z	Erdős Problem 62: uncountably infinite chromatic number yet no common infinite subgraphs?
+267	2026-01-07T10:26:07Z	Search functionality in documentation
+247	2025-06-18T19:25:19Z	Leopoldt's conjecture.
+231	2025-06-14T07:42:36Z	Spherical codes
+209	2026-01-28T14:59:48Z	tracking problem list: Group Theory, The Kourovka Notebook
+191	2025-06-11T07:38:27Z	Standard conjectures on algebraic cycles
+182	2025-06-10T14:16:09Z	Conjecture sources
+171	2026-05-25T13:56:19Z	The Gap Conjecture
+167	2025-06-05T20:13:12Z	Modularity conjecture over the rationals
+159	2026-01-23T08:09:52Z	Reed's Conjecture for triangle-free graphs with maximum degree 6
+151	2026-12-24T05:40:47Z	[Mini-Roadmap] Irrationality
+131	2026-01-02T22:59:35Z	Kakeya set conjecture
+104	2026-12-24T05:40:48Z	Easy formalization targets
+94	2025-05-29T12:09:29Z	automatic check for copyright header
+66	2026-01-07T10:26:08Z	Negating disproved conjectures
+33	2025-05-27T18:37:27Z	`answer(sorry)` and asymptotic problems
+24	2025-05-27T09:04:34Z	More style linters
+23	2025-05-27T09:03:38Z	Get problem stats for subdirectories
+22	2026-01-07T10:26:09Z	Make all test statements visible
+5	2025-05-13T11:31:26Z	expose `category` attribute in doc-gen4
+3	2026-01-07T10:26:09Z	Sorting of files in docgen4

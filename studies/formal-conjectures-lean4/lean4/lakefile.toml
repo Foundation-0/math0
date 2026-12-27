@@ -1,0 +1,21 @@
+name = "Screening"
+version = "1.0.0"
+defaultTargets = ["Continuants", "FranelValuations", "PolygonalScreening", "BinaryCertificate"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Continuants"
+
+[[lean_lib]]
+name = "FranelValuations"
+
+[[lean_lib]]
+name = "PolygonalScreening"
+
+[[lean_lib]]
+name = "BinaryCertificate"
+moreLeanArgs = ["-DElab.async=false"]

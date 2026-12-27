@@ -1,0 +1,1 @@
+{"depth_cases": 505, "false_maxima_without_number_guard": 25, "first_missing": [4, 13, 5], "incoherent_rejected": 697004, "missing_submasks": 60592, "table_entries": 1398100, "top_memberships_lost": 1023, "use_p_instead_of_p_minus_one": 578}

@@ -1,0 +1,3 @@
+{"h": 61, "half_row": 1048576, "leading_mod8": 1, "q": 21, "second_mod16": 12, "through": 25, "tie": 2097091}
+{"h": 64, "half_row": 2097152, "leading_mod8": 1, "q": 22, "second_mod16": 12, "through": 26, "tie": 4194240}
+{"h": 67, "half_row": 4194304, "leading_mod8": 1, "q": 23, "second_mod16": 12, "through": 27, "tie": 8388541}

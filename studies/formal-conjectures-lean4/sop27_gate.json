@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "gates": {
+    "G1_arch_coverage": {
+      "pass": true,
+      "covered": "1/1",
+      "missing": []
+    },
+    "G2_derived_self_peel": {
+      "pass": true,
+      "covered": "1/1",
+      "missing": []
+    },
+    "G3_generative_axes": {
+      "pass": true,
+      "missing": []
+    },
+    "G4_law3_grounding": {
+      "pass": true,
+      "unique_citations": 14,
+      "unique_lean_citations": 2,
+      "trust_markers": [
+        "hand-rolled",
+        "trust boundary"
+      ]
+    },
+    "G5_concrete_targets_and_killgates": {
+      "pass": true,
+      "theorem_mentions": 14,
+      "kill_gate_mentions": 6
+    },
+    "G6_multi_lens_count": {
+      "pass": true,
+      "non_empty_reports": 3,
+      "required": 2
+    },
+    "G7_per_wall_T1_T4_sieve": {
+      "pass": true,
+      "hits": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "missing": []
+    },
+    "G8_gestalt_Q1_Q3_and_self_peel": {
+      "pass": true,
+      "gestalt_hits": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true
+      },
+      "gestalt_missing": [],
+      "self_peel_markers": [
+        "inverse",
+        "cancellation",
+        "self-peel"
+      ]
+    }
+  }
+}

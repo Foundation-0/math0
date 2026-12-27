@@ -1,0 +1,330 @@
+32228ac0c148f8bfa671eb7d13369f44e5ad0742	2026-12-26T20:56:40-06:00	Bound orbit entropy on expanders and distinguish nonabelian actions (#2446)
+dcf4d588b0634929b4e9d86b719c8e6da32b4027	2026-12-26T20:56:05-06:00	Prove sharp extension bounds for line products and improve the bound for products of nets (#3040)
+9ddfa04af6ecedaa3e7ef80b092a843feda9a2aa	2026-12-26T20:55:38-06:00	Construct three-flows on connected bicyclic bisections with intersecting cycles (#375)
+661c85990c65a8ed1a322d20094488560b1b6cbd	2026-12-26T20:53:16-06:00	Bound EFX charity near two types and exhibit a common-ranking obstruction to completion (#2451)
+d26bf5375c47606d39a4162ede35cab485cb02f5	2026-12-26T20:52:33-06:00	Prove complete EFX for four agents and at most three types of goods (#2451)
+06942ee800033c248bd1069107471c34019f2be7	2026-12-26T20:51:09-06:00	Construct projective lifts in the vector central character of type D4 (#3038)
+63e13e981b10f14ca17583876ac2952533c88dec	2026-12-26T20:50:46-06:00	Recover twig bags and order subcubic path trunks (#315)
+2fb346cda2fbb6254471260febd411d3ef61e921	2026-12-26T20:50:27-06:00	Prove a quadratic clique bound and Tihany splits at independence number three in the resulting range
+e487594afb73753ae7de6fe2a68ae3f0d39a63b4	2026-12-26T20:49:37-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+432c059275a6e1786cb7665270a39959a64e2026	2026-12-26T20:49:35-06:00	Bound the planar density threshold by 0.691 with variable packing radii (#3041)
+659344433aa1bc32023997569ba7ef9dad20daf6	2026-12-26T20:48:21-06:00	Bound cuboid obstructions and classify incidence rank equality (#2448)
+38e5189f69a34dff81e348a6593ee4949f79b807	2026-12-26T20:47:59-06:00	Merge current research for the sharp connectivity argument
+bdeacdf0c396c666cc2b8604963d783145200a76	2026-12-26T20:47:34-06:00	Extend compact Borsuk covers through vertices with at most two neighbours (#2498)
+2953611f1f5e920543de27792e4577a818432f36	2026-12-26T20:46:28-06:00	Prove the orientation spectrum interval for every traceable graph with a degree-two vertex (#878) (#3051)
+4eaa9817fbfe9421e925a08960a81e9b2c6a3c68	2026-12-26T20:44:55-06:00	Reduce the double-logarithmic coefficient for exceptional Grekos deletions in Lean (#1620) (#3053)
+f912b310d9e85e9c307a87525fb845f99e7bfa98	2026-12-26T20:43:25-06:00	Restrict recurrent three-color patterns in the Pythagorean problem (#3049)
+b133b42465297d3a9544740e267b9b885bfef02f	2026-12-26T20:42:08-06:00	Format frequency relation formulas for GitHub
+aac0fe958ad4f2853630ae6358be150a0d8d394d	2026-12-26T20:42:06-06:00	Classify four-contact relations in the constant-width limit (#3036)
+7ffc999979cd40e4084b5a3d09f9422509d2dd05	2026-12-26T20:34:36-06:00	Obtain a sixth-root extension estimate for products of Euclidean nets (#3040)
+8da171cbb7c53d9165ba609c6e4ef4bce1f7d19e	2026-12-26T20:32:53-06:00	Prove size and periodicity bounds and test sharp thresholds for Kreisel’s rule with restricted successor joins (#2492)
+771010a556f4ed0d8cbf3a6bdb1d6c61cef0db37	2026-12-26T20:29:53-06:00	Reduce F4 lifting in characteristic two to one short-root cover and construct two quotients (#3038)
+8fa18c23dccceff56d5c55d78083aefeb4d73c61	2026-12-26T20:29:12-06:00	Prove prescribed splits at bounded independent triple incidence without an s-clique
+16650a8f9750703550e4b09beba59f628b1af06c	2026-12-26T20:26:21-06:00	Reconstruct a tree from both endpoints at the second split threshold (#315)
+d7b1bd37fb438cf12c12e07f04645324f65c3bbc	2026-12-26T20:26:08-06:00	Prove sharp transposition and weighted Gram bounds for block permutations (#351)
+281d1a3bb45aff950170613c4b1567070aac5cfd	2026-12-26T20:12:22-06:00	Record the independent readings of the boundary proof (#302)
+52d52beae0b72a7105bc6053b8d31f2c21dc2280	2026-12-26T20:09:33-06:00	Iterate minimum boundaries to remove both regularity and saturation (#302)
+e0cc701430675253c57b34c671426eaedad4d4b6	2026-12-26T20:07:28-06:00	Express Crowell winding-level counts by mixed volumes and prove conditional log-concavity (#3039)
+cfdd230d035b98d2ad45a93bf8bf682e63a8a99e	2026-12-26T20:03:42-06:00	Format contact limit formulas for GitHub
+5f709d3f4c8b91a57a4c2496617a951994d81a0e	2026-12-26T20:03:40-06:00	Exclude dependence among triples of constant-width contact limits (#3036)
+a8daddd7b451c8f1b4918759c938a75a5accde84	2026-12-26T20:01:37-06:00	Prove sharp connectivity at the regular triangle threshold and record the sphere reviews (#302)
+8332ee6f541b55334bfac18212f03f011cedc19d	2026-12-26T19:52:21-06:00	Compare the orbit bound with current cutoff results (#2446)
+0d70bd5a3a2ed6841a41926a55ed9f18e587723f	2026-12-26T19:46:56-06:00	Prove fourth-root Lipschitz extension bounds for convex holes and Cartesian products (#3040)
+4d930c17da46ecb191c55455f52171cbdbc1a527	2026-12-26T19:46:29-06:00	Allow adversarial representatives in the sample compression vote bound
+ef2d1d94638610b31d3806dec6f7054c349d32ef	2026-12-26T19:39:45-06:00	Force large poles in both final directions of a shortest failure (#3042)
+1e89bc4ffebe49a4a5a67221ca4dc3f8178d2f44	2026-12-26T19:36:55-06:00	Merge research for the transitive sphere argument
+81a4e5a3fdda85471a7d2c54b7c2b48b4b043778	2026-12-26T19:34:59-06:00	State the tail comparison in words to avoid a hidden formula
+12e36b19ada76b6d69bb83cb345a170c524b9781	2026-12-26T19:34:58-06:00	Separate the negative-part exponent from subtraction in the tail bound
+b2b3879e4138b0e497f991b9c1aa72329d13f685	2026-12-26T19:34:58-06:00	Format angular and spectral inequalities for GitHub
+7d3d2cca60fa660291f526dead6a113bf29c50ee	2026-12-26T19:34:58-06:00	Localize the odd radial error required of a Ulam counterexample (#3036)
+ddf4ea3d65b55e08b02e2f84935880605ac758be	2026-12-26T19:31:41-06:00	Prove simultaneous pointed substitutions on all hosts of rank at most three
+9e28ce98e546b29e4a99cf5d4886c4f99ac89fca	2026-12-26T19:29:18-06:00	Force large matchings of opposing row demands in Property B obstructions (#1607)
+c3e9c8070b9be793579330710839ef1eb1880465	2026-12-26T19:27:36-06:00	Give parity and binary cut-rank criteria for Tutte three-flows and delimit their scope (#375)
+727ae84b3c615df501313b80a3ac633a08b46a2f	2026-12-26T19:27:18-06:00	Absorb every outside pair into one minimum chromatic set
+b290b9997194980b7cf47b98ab88b66ce3760aa5	2026-12-26T19:25:39-06:00	Apply the Moser-set bound with triangles and state the full Seymour condition
+70acf8291571013a6e6e28c5628f9d2e28bb2ea4	2026-12-26T19:25:15-06:00	Prove the half-rank test for MFMC in ideal clutters (#2448)
+7651ea7d8047af5b107c3d2016ea0afbf51044df	2026-12-26T19:22:51-06:00	Classify vertex-transitive orientations with equal first and second spheres
+600c2b7dd198df4e45a71c64f00e1e116013e341	2026-12-26T19:21:55-06:00	Show that a prescribed finite exhaustion can obstruct simultaneous extension (#3043)
+9d60bb9a5a470186a5db66ca2b4cea21019da77e	2026-12-26T19:21:42-06:00	Restrict similarity parameters on every rectifiable curve (#532)
+7853d8a67ac2a56fa725dfee15770c9596d6aac8	2026-12-26T19:21:30-06:00	Merge current research for the directed girth equality proof
+246e97038ce8b9c02fae4c4963de9432aee99883	2026-12-26T19:19:50-06:00	Reduce four-terminal failures to a vertex missed by no dominating cycle (#502)
+dceb0d4e767357c61c050a6f2c331f1d2c8dd97a	2026-12-26T19:19:11-06:00	Test improving unit chords in the intersection of diameter balls (#2498)
+c35d3e94e887c4e04a186c231a25c755a44497dc	2026-12-26T19:18:48-06:00	Bound the number of low-movement vertices in a minimal cubic failure (#351)
+deb3d748e8672dfc1d3d3a0b6228ea8c65528565	2026-12-26T19:18:31-06:00	Use reduced companion fractions to bound a repeated Markoff maximum (#400)
+bf1de4898a954c1ea0f22f712ab341d4f130fa8d	2026-12-26T19:18:19-06:00	Escape less-than before n in the block intersection bound
+821009333488f30d6d214a1e948ed5f1cbf6d62c	2026-12-26T19:18:07-06:00	Prove cutoff under an orbit entropy and conjugacy class bound (#2446)
+60519d5105ed3993587f14f951d13039ea7da370	2026-12-26T19:17:53-06:00	Merge current research for the directed girth equality proof
+51d69b8d81f6d4ff5a455542be154760ff571c0a	2026-12-26T19:17:42-06:00	Give an all-orders degree threshold for degenerate graph packing (#156)
+138a0a3af6dfca7154b6d18ac87d8c87b03af569	2026-12-26T19:16:53-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+c150c13b006370300727a725c5bedf7dcd3a6eff	2026-12-26T19:16:00-06:00	Prove positivity one mutation beyond a return (#3042)
+8452d9ec1e16ef6cd48d2d55dc7edc84a8bf57f2	2026-12-26T19:15:59-06:00	Transport quantum Laurent coefficients across repeated mutations (#3042)
+7f654fad3b921dba1a30093f65e6bb4cd38d8c27	2026-12-26T19:15:38-06:00	Prove the arbitrary series expansion case of Stanley for rank-three cores
+cae7a90b710d5bb7b40d397ad608c3c21ddc8ecd	2026-12-26T19:15:27-06:00	Bound the winding of a thin-or-blunt arc near its endpoints (#3045)
+0b7a36e07198f2e48db77647116c6db1ba7f6a4d	2026-12-26T19:14:16-06:00	Give a rank-two EFX obstruction to every two-recipient repair (#2451)
+6d88f3b6fddafd7dfc699910b2f952ca1bde333a	2026-12-26T19:12:05-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+7cf2b888134696b0cf34d5a36e06a3bbd290edf4	2026-12-26T19:11:54-06:00	Bound the prime powers of a repeated Markoff maximum by quotient descent (#400)
+cba683ac666265fd3334ad649f4018e5a7ada5e9	2026-12-26T19:11:46-06:00	Use GitHub math delimiters in the rank-three proof
+6babe16c171d1af3b175746765072c85ebcb524d	2026-12-26T19:11:46-06:00	Record independent review of the rank-three argument (#3038)
+7056697870912665880ab1e1be632c368bdb6297	2026-12-26T19:11:46-06:00	Lift first-kernel projectives for Spin7 and Sp6 in characteristic two (research #3038)
+c67de9cc5cad86d90536b48c68ec4cb721673192	2026-12-26T19:11:39-06:00	Lift near-transversals in 2-plexes through arbitrary ternary blocks (#2443)
+00e2bf4777777796492498f9ee2668a9c2e6e4cf	2026-12-26T19:11:37-06:00	Classify equality in the connected and vertex-transitive directed girth bounds
+e04a62289ab79159ea4cfa1654f1d09f6260bd30	2026-12-26T19:10:05-06:00	Exclude Lin's extremal configuration with a fifth ball beyond the unit gap (#3041)
+02436bc502319f3c2a6e574238104363d76dd9f6	2026-12-26T19:08:08-06:00	Show a square-root obstruction to radial nearest-point averaging (#3040)
+0d9bf3bc080eb3127dc86ac0658e64dcd68bbb0c	2026-12-26T19:07:52-06:00	Remove line-final TeX spacing commands from the endpoint estimates
+c45eba8a2357a1092b52c0fd1c619a0fae404b78	2026-12-26T19:07:50-06:00	Bound low-degree Fourier entropy by a truncated moment and an influence ratio
+6fb06d5e1206efe6f3e80215f41226e25cca8818	2026-12-26T19:07:36-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+123986467d5a52b954063ab65606d0bc00b9dc55	2026-12-26T19:06:32-06:00	Format radial-contact inequalities for GitHub
+095731705bb112d65884ff0b3fdfa6355bd75192	2026-12-26T19:06:31-06:00	Control the radial contact cost of asymmetry near the ball (#3036)
+0babaa0d27c93d90374780451a51c7bb4030d44c	2026-12-26T19:06:15-06:00	Bound the size needed in fixed-line proofs of numeral squaring and give a restricted Kreisel theorem (#2492)
+d4596371160131e87eea7fc9a91646c405b05f04	2026-12-26T19:06:14-06:00	Record independent review of the two comass examples
+d2573f5dd0bc59a0ffe8adfb244d9d7a70d9d418	2026-12-26T19:06:09-06:00	Merge current research for the directed triangle note
+679012bcc6cc43b16d35ba597c57e8d06a5946b7	2026-12-26T19:05:59-06:00	Determine both sharp logarithmic orders in the Züst comass estimate (#3035)
+feb62b59fe151a149199370a8e95179cd089e08b	2026-12-26T19:03:00-06:00	Bound disjoint independent triples in Tihany counterexamples
+48268e0be13a364786a8884e98676a6beb6f7b2e	2026-12-26T19:02:42-06:00	Record the written endpoint review and the measurable extension convention
+03d25fd270b9937298bdaaeede58372c0b10f162	2026-12-26T19:02:39-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+7344f7939b387e19b665462042db417bb561f30a	2026-12-26T19:02:31-06:00	Extend the hemisphere projection globally and obtain quadratic fixed-collar stability (#3035)
+b817d8bd25bfa5eee007d734e51c349510fd9cd4	2026-12-26T19:01:42-06:00	Recover restricted VC samples using polynomial interpolation and Hall matching
+c5850ea1cb9954811de51f4a7123d009065c7531	2026-12-26T19:00:20-06:00	Prove positivity for three-terminal cycle gluings toward Fox (#3039)
+7e78dc75144827d52dd14df1598a99423fa7f85f	2026-12-26T18:57:38-06:00	Exchange cores along a shortest EFX source cycle in rank two (#2451)
+6baae24b9f7eb221a2fe5383585d017378ec4bfb	2026-12-26T18:57:16-06:00	Find a prime obstruction among tight vertices in the directed triangle problem (#302)
+11c62a88890b29420693c43285a0cb6d5d9080ef	2026-12-26T18:57:01-06:00	Show a sharp single-move obstruction in Berge–Fulkerson descent (#297)
+5fe942d90d2c87c21dbc4d50a38ccb13a020de89	2026-12-26T18:55:49-06:00	Give an iterative mixed-prime count test for cyclic spectral pairs (#3037)
+57a2ce707a25d7bc67db4cb07c7d6b701d32a5a7	2026-12-26T18:53:53-06:00	Give a Borel non-domination criterion for hyperfinite unions (#3043)
+e705530b37925fe0e6342913ef457eaec9283542	2026-12-26T18:53:01-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+5086fb850cc7c7e0543de8eea93c59a9de2aaae1	2026-12-26T18:52:34-06:00	Merge remote-tracking branch 'origin/research' into HEAD
+360ccc16e9fc00ea342478dbbdc22f4a3a8da4d7	2026-12-26T18:52:23-06:00	Reduce Stanley purity at bounded type to a finite test (#336)
+f486de1701d5b44fd773a3a9372e1d27d7ad088a	2026-12-26T18:52:18-06:00	Record the independent cap review and clarify the signed projection argument
+b6dc31590a17b768130c38a576412df5da54568f	2026-12-26T18:51:33-06:00	Use GitHub math delimiters for the packing estimates
+6865d349148b731db1bb0f429e6630ff7c9516d4	2026-12-26T18:51:32-06:00	Give a uniform outer parallel body bound toward Ulam packing (#3036)
+3aa3df2bffc33d23ead7c4c16305cf62ecc0b3c8	2026-12-26T18:51:10-06:00	Keep aligned equation separators at the start of continuation rows
+2b5785383da7588da39ff51871e39eab78bb7e64	2026-12-26T18:49:34-06:00	Propose a sharp local filling inequality for spherical caps in arbitrary genus (#3035)
+e25188387aac103f3e3849fb528ff7205e7b08a0	2026-12-26T18:08:43-06:00	Record the external long-cycle and zero forcing resolutions (#3032)
+fd7ee4a702fdcc64f3d6067625717c5c0e129eef	2026-12-26T18:03:53-06:00	Extend the reciprocal-degree odd-cycle cover to every odd girth (#3030)
+dffe0cbc5446a34e36ed1860b3cfc5cdfb0e5e30	2026-12-26T18:00:01-06:00	Give cubic and large-cutoff root bounds for ordinary set partitions (#3016)
+307af29fe60dc364aaf43928a13ef77b9feb39b9	2026-12-26T17:51:26-06:00	Exhibit failure of consecutive-width interlacing for skew Schur Ehrhart numerators (#3015)
+b0fbf851031c09a365157bd3ebd4c76478c94c48	2026-12-26T17:42:17-06:00	Submit the parking half-density threshold and reciprocal Airy zero limits for review (#3014)
+ed4131d324a51a9556c657507e4f2d7661a17b65	2026-12-26T17:37:44-06:00	Add exact principal composition ideal rank searches (#3012)
+4e8b33e1f082c6b16a60af1df3abead36ad71662	2026-12-26T17:33:23-06:00	Exclude equal LCMs for 3.2 million earlier intervals in Erdős #677 (#3011)
+2d30a16e89eba9ec3c9049ee858edaca18551507	2026-12-26T17:26:01-06:00	Determine the first periodic index of Morse-link counts modulo every power of three (#3010)
+1e9098501f3a7d7b9f72d8691049077bd8b3df9d	2026-12-26T17:25:17-06:00	Rule out the repaired Gao–Gu valuation formula from index seven (#3009)
+5a50c443424d61a811acd6926c375a9873a9c044	2026-12-26T17:24:32-06:00	Submit Shentu’s subset growth proof and explicit log-squared bound (#3008)
+43087d5a6b38c07995e6f3e3cbc0922766649bb3	2026-12-26T17:22:28-06:00	Study Bala’s A397436 supercongruence and the two-factor threshold (#3007)
+7f318b6849c2aa188209a8829cf36007ce4c179c	2026-12-26T17:20:56-06:00	Bound disjoint endpoint growth for Fibonacci block repetition in Erdős #1100 (#3006)
+9892d42bc62ae0d68e0f5534dfa279f66e709917	2026-12-26T17:18:45-06:00	Extend both Searles counterexamples to every even dimension from eight onward (#3005)
+aec83226731e82324371b73b6a118bb4844ff490	2026-12-26T17:14:57-06:00	Derive the frequency law and least oscillation period for OEIS A401154 (#3004)
+6a2f4896d1311f454d34e73726f3f2ce59b630f2	2026-12-26T17:07:17-06:00	Review seven cases of Blanco Gómez’s p-adic interpolation conjecture and the obstruction at five (#2947)
+ee0727cec3df97c96fb19fde91f4408f8cb14505	2026-12-26T16:57:21-06:00	Strong edge coloring on 61 selected edges in degree five and bounds for degrees 7–15 (#2958)
+6fbc92453839cb80617c6dfcb35b617e3dde00a7	2026-12-26T16:46:19-06:00	Prove prescribed deletion with four mixed colours and eight winning deletions in general (#155) (#2961)
+b259406a2816669ed0c2fafbe63efbf05ab9fb87	2026-12-26T16:35:06-06:00	Bound the double logarithm of the Grekos exception count by h + O(log log log h) in Lean (#1620) (#2992)
+a84f6cd9dbb3e34e8a7147057588204177cbd6d8	2026-12-26T16:28:10-06:00	Prove orientation intervals for Hamiltonian graphs with a separating pair and further classes (#878) (#2999)
+b5eca00611d3cbab6ca629d3de895bbd01ca8f41	2026-12-26T16:16:17-06:00	Determine the order for all six-uniform generalized stars and further families in every uniformity (#2986)
+d825eca65bffcf4a2584d44b7a1743f1e0d5d7c1	2026-12-26T16:11:15-06:00	Determine exact twin counts near powers in rank four and two-part counts in higher ranks (#1659) (#2984)
+5daab5582bf68b34f1b6c1076c6cf7d73ffc59a8	2026-12-26T16:04:04-06:00	Prove singleton major-index unimodality for two structural classes and lower the general threshold (#2985)
+2a4fd9726c1ab019e47551befb5fefd887e0d4c2	2026-12-26T16:02:20-06:00	Prove coefficient support and count nonreal zeros for Zhang’s two-layer gamma polynomials (#190) (#2977)
+6175a2b8d68aa86d02514ee213a8fa7144333e49	2026-12-26T16:01:25-06:00	Verify the triangle-free four-thirds bound through degree 28, average degree 27.1 or order 309 (#1919) (#2978)
+ade8ac21c9240e88d6bb0857377fc3276295e980	2026-12-26T16:00:37-06:00	Sharpen six shifted runner bounds and verify the exact phase radii in Lean (#110) (#2987)
+4c03bd577e2443926f0a7c9c4fceb6a703e9dae7	2026-12-26T15:59:44-06:00	Rule out a gap one above the minimum in Letac’s one-light-label case, with Lean proof (#2995)
+afa306902d2248470c049c885355fc36135e1000	2026-12-26T15:58:05-06:00	Lower tied peaks by distance exchanges for matching and opposite ends in Erdős #36 (#2951)
+b470ba2b694edcd484b356eee2d20dea5f9e40a5	2026-12-26T10:36:09-06:00	Count contacts at each tile in a translative tiling through dimension five
+3c00ac4e6e55e3ed58f1c4f3bf55ef0b2104bb3c	2026-12-26T10:21:40-06:00	Bound line crossings by three cuts, six cuts and the sparse regime
+e3868fb3cf4c7e92eb336c1a78682edb8b1dd778	2026-12-26T10:08:59-06:00	Prove all prescribed Tihany splits and clique orders for claw-free graphs
+64c3cbdd5125cd2299784eb0e55915ba1b6279e3	2026-12-26T10:01:12-06:00	Force a relative counterexample to the ordinal pentagon relation
+6aad62b6c2f85658aa5a250e619026eaa2148067	2026-12-26T09:44:15-06:00	Construct a minimal Sidon four-basis with few missing triple sums
+3f5b6d1c8c862991071a28cd516cc84298d0b025	2026-12-26T09:41:58-06:00	Count maximal unions of two intersecting families
+8b44a99d25f0e2f55cff1576ef761efdbdef1f91	2026-12-26T09:40:53-06:00	Construct arbitrarily slow rational approximation with fixed entire growth
+8f4ec10670406e8cc7cee87a9533bb926c55f238	2026-12-26T09:37:47-06:00	Characterize arbitrary thresholds for ties among the longest head runs
+2989899bf13ffa19ecbda35dc3c67c9b5a81605a	2026-12-26T09:33:29-06:00	Determine the sharp finite coloring number at the successor of aleph omega
+b14a164b5284f7e2293e9921b16238e7f95f4e57	2026-12-26T09:27:55-06:00	Determine the least order for missing split sizes in tree complements
+0671d380bc550a06a8430c0bd7c7e9d5c76a2d58	2026-12-26T09:11:09-06:00	Determine the loss of lemniscate components in each degree on analytic curves
+3158a50c837ef95b5c4483284a3f3882637d8454	2026-12-26T08:59:21-06:00	Clarify equal matching sizes under the star edge coloring condition
+995f8276178759c99f69f8b4159e2d9f748a5aab	2026-12-26T08:54:38-06:00	Determine eventual coverage by ranked random walk excursions
+261ed102a14a9923f6e1e691bb04ddd1ed2f34f4	2026-12-26T08:53:22-06:00	Disprove uniform common neighbor estimates for every fixed irrational
+b4de3fc0039f776997c4188211296c51a4e2f50d	2026-12-26T08:52:24-06:00	Determine the sharp singular ordinal threshold for almost disjoint families
+945de8abb26e69a569b2fad8361c7657ef2333f2	2026-12-26T08:41:10-06:00	Document the November uniform bound for translated divisor windows
+d21540a25298e4181ae62fc9414b29fb471234ca	2026-12-26T08:34:23-06:00	Disprove the Erdős–Rogers star-number bound in dimension six and above
+606c3ff8be7e28685f47232c821fdea23c879220	2026-12-26T08:19:15-06:00	Determine the sharp cap discrepancy for near-minimal spherical distance products
+717dcaf47adc22e88b437a7002c1796193cfa727	2026-12-26T08:18:36-06:00	Determine the eventual common decomposition numbers of pairs and families of graphs
+9a751af90e1ac39717b11c9b490ec963a95e2828	2026-12-26T08:17:22-06:00	Determine the sharp area order for roots in a continuum of capacity below one
+8d5d69b6e222fedb2d752548f876c64f8ddace9a	2026-12-26T07:46:06-06:00	Prove independence of the countable formulation of Erdős–Hajnal Problem IV
+d67fdbea548d6ab237da549b0e90841d5b187412	2026-12-26T07:45:02-06:00	Characterize crossings in the one-sided Erdős–Ney interval model
+8a50531dd7fe15141e060cb5466266a373028f6f	2026-12-26T07:43:31-06:00	Determine the optimal samples for monic polynomials with unit roots
+437792081cfbf7fb6f5c03ebab2cdc53ecb17edf	2026-12-26T07:38:05-06:00	Bound similar triangles of one shape on any round two-sphere
+4b629b881c4c9e2c666c0bb949c42fa4e7150365	2026-12-26T07:26:28-06:00	Prove a weighted gap restriction for univalent Taylor series
+1a5baaeeba063b0e076d2ea76130427fa20bcd84	2026-12-26T07:25:00-06:00	Bound simultaneous digit approximations and path exchanges for Erdős 28
+b0153fd31f4220f251c7e4a2810ce648d6a1ba01	2026-12-26T07:18:33-06:00	Partition the squarefree integers into an oscillating basis and nonbasis
+030cb0a505a98e5eebdeb2ef70fa3c87491f86e5	2026-12-26T07:01:39-06:00	Determine the sharp guarantee for bilevel subgraphs of prescribed size
+8af2ca61db3bf5e69cd87dbec0976439c079849d	2026-12-26T06:43:43-06:00	Determine matching size Ramsey numbers of stars with one subdivided edge
+3aefdf4a449bcfc4e3413ad013384acaa1ed2841	2026-12-26T06:42:12-06:00	Determine the leading exponent of minimum convex polygon densities
+6a7fe83ed7f3158c668c70be33e082725c5c4769	2026-12-26T06:37:16-06:00	Describe joint visit profiles and the largest partially covered cubes
+a97aeb8be3183ad48b75225f0ebb6efca10a5a16	2026-12-26T06:31:34-06:00	Determine the maximum number of triangles of a given shape in even dimensions
+4e2fe92935bd6f520e55bc81abbbe729012ba59e	2026-12-26T06:30:43-06:00	Disprove the contracted zero conjecture and characterize monotone tails
+d4f6069d7751e0cfc81fbf44ae1e8260a159a473	2026-12-26T06:18:17-06:00	Classify unscaled visit multiplicities and establish the sharp boundary test
+81b95c1c1c50aaac18569ded640f9f4f137e5a6b	2026-12-26T06:17:29-06:00	Determine the first missing prime power for a random conjugacy class
+f7919a682cac4dbf73a0066c1e7c8ee01d5f5f6c	2026-12-26T06:16:40-06:00	Prove logarithmic sharpness for random power series and full-dimensional convergence sets
+33aa517516a1a23c8e8ace52e7b13b76a5a3b18e	2026-12-26T06:14:58-06:00	Prove product rigidity of residual graphs with an explicit quadratic cutoff
+9b43102248c15110742b9040e33439765bf3d091	2026-12-26T06:14:28-06:00	Count discoveries in short windows of a planar random walk
+4fc53b7e508dcf2e3d76f02d058be4b37c77e2a4	2026-12-26T06:13:57-06:00	Characterize uniqueness of additive partitions for saturated sets
+cdf75eb5331ea2b5cfe8fb87ae20a02b56726e9c	2026-12-26T06:13:03-06:00	Establish the Gaussian limit for every stretched exponential power
+7f874aafcb29fbf3b654d1ceb7bc05c207cf4768	2026-12-26T06:11:03-06:00	Determine the maximum number of isosceles triangles in space and higher dimensions
+ddb6f8bf2a13f4397525235775ec2ee65ae3f77a	2026-12-26T06:10:08-06:00	Determine the threshold for dihedral displacement and count the exceptional lengths
+64fbc85a04d2b6d9e229cd5433340d9fbaa72426	2026-12-26T06:09:24-06:00	Determine the lower limit of the largest local time class
+3391f8a89e25193269bdc971196d8d6a2101713b	2026-12-26T05:59:29-06:00	Determine the eventual minimum number of distinct circumradii and all extremizers
+f6d18a80a816bab4cbe2b99b38c432ffdf0fdf90	2026-12-26T05:10:48-06:00	Determine the two limiting orders for small and nearly straight planar angles
+2f0f9970da2b157cef4a0b3a9fc6a263e9a8c18e	2026-12-26T05:10:19-06:00	Determine when perturbations of sequences force an arithmetic progression
+d9388d66bde649911133f22a640479c8727a45a0	2026-12-26T05:09:11-06:00	Construct a gap series with just one singular radius at every exponential base
+c2cdc557018f557ecb51ed2f38186fe107adeff7	2026-12-26T05:00:14-06:00	Determine the longest wait for a new site in transient dimensions
+0851c6e3173a9547fed814b52871998cb36aed0c	2026-12-26T04:54:42-06:00	Determine the peak bound under symmetric root counts at every scale
+122904aee320b443177bf2413f0c91b1a9ad70b4	2026-12-26T04:44:38-06:00	Determine the largest guaranteed induced tree in the transition range
+b2825c1d7363270a2db38f96f2d39856debea0dd	2026-12-26T04:43:40-06:00	Determine the centres of the largest covered cubes and the cost of finite deadlines
+8582e40aab0f03a3da99c42d154551d35d550d0c	2026-12-26T04:41:13-06:00	Construct uniform families without weak delta systems of three sets
+b01b2f09ac1e4bb559c3da5d7ed2cae0396c6ecd	2026-12-26T04:30:06-06:00	Determine the weighted lemniscate maximum and all extremizers
+4dd7b0fa002ebaadadd51a2ee2ca3b853430e733	2026-12-26T04:24:34-06:00	Disprove the fixed-pair converse for rearrangements of dot products
+6cdc25709b141b6d6a22098ce38f4162a66019be	2026-12-26T04:23:05-06:00	Determine the sharp threshold subgraph constant above the Mantel bound
+7a7bdab8d171837efe6a0612fbad444f355adcf4	2026-12-26T04:15:27-06:00	Determine the exact root limit in the Erdős–Reddy reciprocal approximation problem
+8f1184a374e681823547cb01e4aeb3cf825340f2	2026-12-26T04:14:44-06:00	Disprove the adjacent gcd prediction with exact liminfs and prove attainment
+319004a2b3c9b24f5b8c09a32a7a782e9db91d5d	2026-12-26T04:14:05-06:00	Determine the eventual three-colour clique cover maximum and all extremisers
+d329e9680903f8b507fd59a67d0b14b86ccc8006	2026-12-26T04:10:35-06:00	Resolve the signing alternatives of Erdős and Hanani under strict growth bounds
+68cc26c74a57448112c1c84acde9ceba54b70076	2026-12-26T04:05:39-06:00	Count distinct favourite sites on the line almost surely and in expectation
+b2657683d796491395c2661fc4c5d1e44eba4840	2026-12-26T03:39:06-06:00	Derive a global coloring under the transversal hypothesis and relative independence
+77a22c0c438ed05fea5078ca66107d3f8351af06	2026-12-26T03:35:48-06:00	Construct path irregular induced hosts for every even length
+b0bfa8b9474ad26560999d3d1870610f256a3825	2026-12-26T03:35:00-06:00	Prove the sharp inverse critical point radius in the unit disk
+a9a2a2b967ad4c4ec8be754de42952b85e2a3def	2026-12-26T03:23:40-06:00	Prove the sharp lower bound in Problem 1 of Erdős, Fowler, Sós and Wilson
+8b79cc73cc9b005891ffa1f10e20cf31c366657e	2026-12-26T03:22:14-06:00	Prove the aggregate power sum bound and the sharp weighted minimum for limsups
+6848524e6652fd9e69dd584fa6d88c69e1bd2ec4	2026-12-26T03:19:38-06:00	Classify the configurations attaining the sharp triangle area ratio
+d9d3c7f083df716248450d807279cc8b880a0fb3	2026-12-26T03:12:16-06:00	Determine the exact induced girth-six maximum and the least threshold of 24
+cbec922bd41274d4d47adab85589f4c37d61bd70	2026-12-26T03:04:04-06:00	Determine the sharp superlevel lengths for Lagrange interpolation and test Chebyshev extremality
+4acd920ad960fec82af3616f354552f6758397dd	2026-12-26T02:57:58-06:00	Prove the sharp positive triangle area ratio for every order from six
+59d55d01cd8dad11f527fa1e1f10e3793e05fdad	2026-12-26T02:45:20-06:00	Count distinct sums of divisor chains and answer the Erdős–Loxton primorial question
+c7015876efb167b75d7bd0f3064262703b4f79a6	2026-12-26T02:34:08-06:00	Sharpen the second-order bounds for block-size profiles of linear spaces
+6b4599ac093c4eae09fdb28000d04e08cd539d80	2026-12-26T02:27:54-06:00	Lower the upper exponential base for Erdős 1100(iii) below 1.8584
+0beadc27fba371322eb8d71efe4ce457e5088d47	2026-12-26T02:15:18-06:00	Characterize the degree triples on one triangle above the Mantel threshold
+e70420af041dca208b001b0a60f1c6cf6231ee58	2026-12-26T01:55:57-06:00	Answer the 1988 Erdős–Faudree–Gyárfás–Schelp girth-six question under both conventions
+22b6ec740f0937affc1b95a3a1619450488a6a99	2026-12-26T01:48:37-06:00	Prove integer round-up and prescribed Tihany cliques for ordinary Schläfli blowups
+93e47a7349180eabe951c1e112723606b2756272	2026-12-26T01:40:54-06:00	Count block-size profiles for every fixed minimum and credit the unrestricted theorem
+3e9ca4fe96f7a849c4ce46814e971fbeba3138f0	2026-12-26T01:29:09-06:00	Establish convergence and a joint spectrum for the coprime divisor maximum
+d49413e01226c23a38475b53d59e24fe8875904d	2026-12-26T01:08:21-06:00	Bound reuse of smaller prefixes in additive bases and match the entropy estimate
+aa261f717f12153da18a134837293926dfd1f690	2026-12-26T00:50:49-06:00	Compute Hesse’s analytic infimum to arbitrary accuracy and certify an upper bound below 1.144
+aa50dbd8aec99840a7b61edb4e5509dba8aa8e14	2026-12-26T00:34:30-06:00	Give joint rotation approximations and distinguish runs from returns
+03c2eb29b03f30c2420a40a7eaec3a6069a68351	2026-12-26T00:23:32-06:00	Bound both equal-volume simplex fractions exponentially in every order
+3013410a4c1ed354119211fe93fac9722373e95f	2026-12-26T00:21:32-06:00	Determine sharp unit-distance orders with varying denominator primes
+2127aa4170c129ac28074568654dd8f446c18158	2026-12-26T00:12:08-06:00	Bound the size of eight-cycle-free matrix orbit constructions
+46158fcd40df95bb761a888e4cfbba261c17d002	2026-12-26T00:09:38-06:00	Enlarge the projection modulus for distinct multiples in intervals
+c807a67a94f3b0527ec3318662dbceffe557429a	2026-12-26T00:06:29-06:00	Retain small similar copies after conditional binary deletions
+e7c7ccb0652cd18c0e3cf48d062366a77ff70f37	2026-12-26T00:02:41-06:00	Prove the sharp two-sided cut threshold for logarithmic homogeneous sets
+ba8a209561a62e76681ce7ea74a8529bec3fdc9a	2026-12-25T23:55:07-06:00	Prove positive frequency for prescribed isolated gaps assuming ordinary Elliott–Halberstam
+9504c2d961a879577fb744a6f3d7c301635aed03	2026-12-25T23:53:29-06:00	Reduce the external inputs for the Erdős 36 ordered-halves correction
+c2748c2b05d671f368a9dfea34204dbb5c8694d6	2026-12-25T23:51:39-06:00	Distinguish both external solutions of Erdős 1101 from the earlier sieve drafts
+a3bf68c284a544199cb9458d87efab2596c87518	2026-12-25T23:46:10-06:00	Record the external resolution of Erdős 727 and the progression theorem
+1a349d78509e718f489bbfd5d9dc14dce21d0d3e	2026-12-25T23:43:22-06:00	Propagate ordinary distance exchanges through long maximizing runs in Erdos 36 (#2949)
+fe8c011089d9c7199076fa11506a5ee9befc7d1b	2026-12-25T23:41:33-06:00	Record the separate boundary review and verify every endpoint on the second regression
+545b26f1587b4e479379972ee6aa028b86db585a	2026-12-25T23:40:10-06:00	Bring current research into the Erdos 36 exchange review
+e9e1788855e06eb399fb9d25352a7fe160aabe04	2026-12-25T23:39:52-06:00	Fix the left boundary term at negative ties and test the full polynomial on two regressions
+1bb8b6b36ef9516b067cf6485477f53e9040298b	2026-12-25T23:36:58-06:00	Bound four-uniform density using both triples of a rooted edge pair (#156)
+13ea11dbe08b9fd80cc9267bc2d3cf54426eb685	2026-12-25T23:35:05-06:00	Give a conditional recoloring test and force simultaneous singleton contacts (#1607)
+d9ea5a9a2ddee880776cb836feed607704604a13	2026-12-25T23:30:29-06:00	Merge branch 'research' into review/erdos-36-forward-exchanges
+8d22836132a8dc64f317014b227e6501fc295b96	2026-12-25T23:29:48-06:00	Check the finite certificates in the Erdős 596 triangle paper
+4fe772f38e71dfcbf1f938ae3d9f73282538def7	2026-12-25T23:27:35-06:00	Link the separate Erdos 36 audit to the two covered proofs
+88144eaa1293eb01f297de08e9fdbe5071ea55bb	2026-12-25T23:26:11-06:00	Bring current research into the Erdos 36 exchange review
+fe2eec2d948168f4f4da759ff9e6f60f77d32c56	2026-12-25T23:24:58-06:00	Propagate ordinary distance exchanges through long maximizing runs for Erdos 36
+fc8f57d5f893407d6981077141ba7301ad2dc907	2026-12-25T23:19:28-06:00	Exclude finite lists of odd wheels in infinite-palette triangle Ramsey graphs (#1085)
+e8e62e162f94a0f5ae1ccbccfa5cab4bbf647534	2026-12-25T23:14:44-06:00	Consolidate the two-sign proof from #2950 into the open Erdos 36 review
+7371c197314dae7e7b750fa550879329205b1590	2026-12-25T23:14:29-06:00	Merge branch 'research' into review/erdos-36-forward-exchanges
+6cb8918aee411723b5e8357dd0ef46919aa0e7f1	2026-12-25T23:09:15-06:00	Keep the signed slope array intact in GitHub rendering
+5bc3ceac1cb3e69fcd52bfbe021315c060b10d0b	2026-12-25T23:08:41-06:00	Require consecutive maximizing shifts on each sign for finite attainment in Erdos 36
+3b33c94bf02d91c68d141eda0f926b21cb8b3cb0	2026-12-25T23:06:52-06:00	Give first-moment and exceptional-target obstructions to small additive basis counts (#379)
+01b1a3cfd6876b865aa407c6fea36aa64a9347e7	2026-12-25T23:05:14-06:00	Prove degree-five strong coloring reductions across six-edge cuts (#339)
+55df3df94febd2d87033fa58383f1dad7adbe25f	2026-12-25T23:03:52-06:00	Combine short-interval coverage and linear representation energy for every order at least three (#802)
+8f32772d0c25884c5a6786b4096aac1bb9ab4385	2026-12-25T23:01:24-06:00	Extend the Erdős–Purdy unpinned simplex asymptotic to dimension eight (#1373)
+4ded0f2498df1e09e229c44af68b18c4030ad5be	2026-12-25T22:56:18-06:00	Count frequent consecutive prime gaps near prescribed multiples
+4d75fdcac354826500bf3f47a6a3242564700beb	2026-12-25T22:52:05-06:00	Prove cut bounds for growing Ramsey samples and the sharp clique median constant
+af3bc841457ffbdb07cf9c0cca2fafdaff25f647	2026-12-25T22:48:54-06:00	Bound Brown–Erdős–Sós densities by weighted shadows and projected components
+6ddabbcae77f36518b993628b98271521781fd01	2026-12-25T22:40:54-06:00	Use forward differences to remove the spectral exception in Erdős 36 and allow fixed cells
+4be7f131d18e05ff8735cf4bfd3c592e3d2a98e4	2026-12-25T22:34:19-06:00	Bound exceptional prime-rich intervals down to every logarithmic exponent above one
+2db6e641009836ec17ee6081b297e2ebd0c47d2e	2026-12-25T22:25:07-06:00	Determine the logarithmic Ramsey limit for samples of every fixed graphon
+5a7702670ac60176a3caac7db6cb1a406c785087	2026-12-25T22:23:28-06:00	Compare short exchange widths and test full-range descent in Erdős 36 (#2948)
+25339beda4d4ec9f4e36f656ed792827d61e03fc	2026-12-25T22:22:01-06:00	Record internal review and independent replay of the four-distance example
+99bf1fa33a1a354fb06308f72d18daac9f5d5632	2026-12-25T22:15:58-06:00	Absorb terminal changes without a monotonicity assumption on maximizing runs
+9a4d0690bf9580f156c8105be0923ddcc2a96d96	2026-12-25T22:13:56-06:00	Extend the necessary test to every word at full range and combine the two terminal strips
+7083af6f3ab1257de9663f277938bcefea6c6829	2026-12-25T22:09:28-06:00	Compare arbitrary short exchange widths and prove sharp range thresholds for Erdos 36
+8719546c2329d682717d0e9bc0e274c0bda7f4ee	2026-12-25T21:49:30-06:00	Recover the complement rate with fixed weights and affine distances in Erdős 36 (#2946)
+89e68179b3b09d9525c899453e9374d762a5c142	2026-12-25T21:47:25-06:00	Test the prescribed cut map independently and specify the support and null weight
+2d17442e3bd42893fde806fd280092110500e595	2026-12-25T21:46:07-06:00	Record the second proof review and clarify the scope of the strict endpoint
+672760de844aaefd76bdc79e0ed1975ffe483ac9	2026-12-25T21:42:43-06:00	Reduce complement descent to fixed weights and affine distances in Erdős 36
+8da69beb01cf2ab1b83c1eb71a0f91fdbc365908	2026-12-25T21:37:29-06:00	Determine the saving exponent in Erdős’s balanced dichromatic example
+f5911727d03c011fafbdb97c675d424e79a4c44b	2026-12-25T21:31:31-06:00	Characterize the local rate of descent for Erdős 36 (#2944)
+b1962c4284a5984b9bb65770d632b880d5aac938	2026-12-25T21:29:59-06:00	Specify the in-range null integers in the concentration estimate
+a5e4dd5ce55d27b0eccd5a1a8f8e1e7f5c44bedc	2026-12-25T21:29:31-06:00	Merge branch 'research' into review/erdos-36-shrinking-strips
+873e37c32c351e736178b204ba22e6c0357746ce	2026-12-25T21:28:48-06:00	Extend the fan argument to five incident shared edges and reduce the obstruction to 46 colors
+71cc7c30cb6f6a06749661366fcf71d7b50be99f	2026-12-25T21:28:19-06:00	Clip wide strips to obtain quadratic grids and control at prescribed integral size
+be8f61a33e1987830b232c00119c44caf40cf6a9	2026-12-25T21:24:58-06:00	Keep the exchange slope matrix intact in GitHub math
+6395eabf006d10573642d4ed371fb0eec9eb3967	2026-12-25T21:24:22-06:00	Characterize the limiting exchange rate and separate two small-move tests for Erdős 36
+7828f5eb23fd34cdb9b1bb644e2c4e0033dd69ea	2026-12-25T21:12:08-06:00	Determine the exact local exchange radius for the Erdős 36 example (#2942)
+a2bea1ec591a630f9a6b05752180a44148c4cb1a	2026-12-25T21:08:27-06:00	Credit Puleo for the general transversal inequality and isolate the fixed-base gain question
+580b406ea6d734169215e08c78a48ffa5b474604	2026-12-25T21:07:13-06:00	Determine the exact range for vanishing total change on the Erdős 36 cutoff word
+378c93c3008744d3bddb03d0db17b6fff8650397	2026-12-25T21:01:45-06:00	Prove the six-list triangle cover bound and give a 48-list obstruction to the gain method
+653e39025b1eb35e9412eae9b796b272be64e9ff	2026-12-25T21:01:27-06:00	Prove Sobolewski–Ulas nonregularity in all bases in Lean (#2941)
+10b7f85aa3ab1f7a7be1079cb2d84cd37e0ec17f	2026-12-25T20:55:00-06:00	Prove nonregularity of the binary partition exceptions in every base in Lean
+5fa34877779a571b2d44b285c0f5533994de6630	2026-12-25T20:51:33-06:00	Merge the reviewed interpolation test for Erdős 36 (#2940)
+aafc63912cbc32009e37a724dfe76c2ac0c54e50	2026-12-25T20:50:11-06:00	Distinguish the eight tied intervals from the zero shift in the interpolation example
+d6bc47783e1046ce0cf05b7116b86611ebd2ecb2	2026-12-25T20:46:30-06:00	Keep the two interpolation inequalities outside indented Markdown lists
+32d4b212d8dac8862366ad2c3a97ef4dfe394c50	2026-12-25T20:45:30-06:00	Merge branch 'research' into review/erdos-36-reflected-polynomial
+2be7fed30718de19433a91958bbcf9dd4ce6e610	2026-12-25T20:44:23-06:00	Match fair edge patterns exactly on colorable graphs through squared logarithmic degree
+ff3b9667cb1f6e46da0e8aab61a6d481c9f87756	2026-12-25T20:44:11-06:00	Place the line breaks in the interpolation formulas where GitHub expects them
+0c817d2715ffdab7a9932fe8df1a56c82b60bf91	2026-12-25T20:43:08-06:00	Interpolate both signs of tied shifts by the reflected color polynomial in Erdős 36
+4261e385d9ad5cbbe08b8995b8a2f3739308e9df	2026-12-25T20:40:30-06:00	Count reviewed Prove2Me passes in the catalogue badges (#2939)
+2b99cebab48b379579b7384d0c5db8d8e0c85b96	2026-12-25T20:39:41-06:00	Prove the five-list case of Tuza’s conjecture by averaging over star recolourings
+9ba7ccdee5228039f8caa3345d6e860a285525f3	2026-12-25T20:36:41-06:00	Align research guidance with the reviewed Prove2Me and GitHub badge policy
+62e0645446532e93daf5544861ea41cf2c169f5a	2026-12-25T20:35:00-06:00	Reduce the record counts for indexed Property B constructions and half-set covers
+e1f5f87f597a8213189c2958919c20ed5e3f9ca0	2026-12-25T20:33:04-06:00	Prove Baek’s conjecture on mutually interweaved laced cups
+4e47799f2ab1094010f5ae1989a56e0ac5d11f75	2026-12-25T20:31:26-06:00	Answer Nguyen’s four-vertex splitting question and classify the rooted patterns
+34cb1365f6f4c47a5f3420f1fc0545f1431ccedf	2026-12-25T20:21:49-06:00	Merge the reviewed result for ordered reflected halves in Erdős 36 (#2937)
+91fc75ce7d0e30a5e4511848afe2c38011dfa2b0	2026-12-25T20:18:20-06:00	Merge branch 'research' into review/erdos-36-ordered-halves
+13f2a7a4d889abb51932f7de410f3d7a4815d335	2026-12-25T20:15:35-06:00	Give a counterexample to Jandhyala’s unrestricted fan-gain proposal
+c2dd71d41449782d3560dacf7f77d7b52ab91edc	2026-12-25T20:09:38-06:00	Allow arbitrary gaps for ordered reflected halves in Erdős 36
+efb473c888bf6671185a02f8f0db229e103062a0	2026-12-25T20:06:56-06:00	Disprove the neighborhood version of the Pach–Raz–Solymosi rigidity conjecture
+9d79f7cb8e53013b2950670204f6f547b5f5a537	2026-12-25T20:05:08-06:00	Answer the fixed dichromatic number question on removable edges
+6f481366eedee86d44973c90a5932e68d5451a0f	2026-12-25T20:02:49-06:00	Determine the largest equal matchings in a star edge coloring
+9357188aa32f6459e7a7ba50fe803b3bb9a60930	2026-12-25T20:02:32-06:00	Merge the reviewed conditional block exclusion for Erdős 36 (#2936)
+6cdc02b3a601069b554b10ffbdc53f9cbb9fcfa7	2026-12-25T19:57:32-06:00	Lower the tied intervals for one block of mirror disagreements in Erdős 36
+1c8b21e57f8b94f635542f73ca1b5de0659efe18	2026-12-25T19:53:39-06:00	Merge the reviewed mirror condition for Erdős 36 (#2934)
+599047072518c174c975d93211aee9b7a03ab8a7	2026-12-25T19:52:46-06:00	Cover lag zero in the mirror autocorrelation helper
+a842e00bd6e997aa48fa271e4c92fa1dbb4ccc58	2026-12-25T19:51:09-06:00	Record the mirror review and qualify the interval mass rows
+5928a1a25343e9c05babdda0b51fd5d9ace825ec	2026-12-25T19:43:17-06:00	Merge branch 'research' into review/erdos-36-mirror-paths
+96ec6dd1486f7b5b3ef4e86923d1c6dc075b1b4f	2026-12-25T19:42:39-06:00	Give absolute density bounds for the Brown–Erdős–Sós triple-system problem
+9845ead1946bf1400de3a9ec0be72e25d82c0cc0	2026-12-25T19:39:24-06:00	Force a directed path among mirror disagreements at flat overlap intervals
+1c26bf3554896df47e0e35756a9dc1d0861e709a	2026-12-25T19:25:55-06:00	Prove the sharp rainbow matching inequality on colored cycles
+c46b8b1e741684763ba52c369808de767c2ccf0c	2026-12-25T19:23:41-06:00	Construct a thin basis with square-root residue counts along a divisibility chain
+58db8cfb034367032ec192fe853545a8f6de212e	2026-12-25T19:20:28-06:00	Merge the reviewed local exchange criteria for Erdős 36 (#2929)
+75999e2d7d7b233f1b20aaa2cb6f38cb9db2ad0d	2026-12-25T19:19:15-06:00	Merge branch 'research' into review/erdos-36-successive-moves
+cd857a3a112967ea25de3261506a4d43498b3f67	2026-12-25T19:18:44-06:00	State descent of the integer maximum precisely and record independent review
+31b459888be3fce86dddfbd34efb62c9bf878a04	2026-12-25T19:17:21-06:00	Bound the sum of the longest failures of strict prime-counting subadditivity
+27a7dc209da834840470719a9ce4fea9368c7162	2026-12-25T19:16:36-06:00	Bound the number of composite abelian planar orders by a logarithmic sieve
+917ffb248c7956cf5a54af0c9760f4b4f3d6630e	2026-12-25T19:16:19-06:00	Merge branch 'research' into review/erdos-36-successive-moves
+6e7b63199cd1fe516a01301d4e4ecab77618fea8	2026-12-25T19:15:13-06:00	Prove all prescribed Tihany splits for ordinary antiprismatic graphs
+9ae0ff0ff802239a80d0102a3fc4d3c7a21ac9f4	2026-12-25T19:14:22-06:00	Count consecutive prime chains and frequent integer gaps in every large dyadic interval
+9297f26bedafa02705ce2138b740a813d7be3bfe	2026-12-25T19:12:11-06:00	Determine the second strong chromatic index at sufficiently large degree
+96964779233da8d4304de5b910a1bb21a2cd504f	2026-12-25T19:11:41-06:00	Decide small integer improvements at arbitrary ranks and transfer a strict interval margin
+2b9443398c73372c3c596ae01190a90ef9a7cd62	2026-12-25T19:08:52-06:00	Merge branch 'research' into review/erdos-36-successive-moves
+2c0ddfaede2c60a3295001d3f623291508cbba92	2026-12-25T19:07:21-06:00	Integrate the current research history before the isosceles correction
+e8ecdbb3e20e659e76f070d9811b2305cfe308f6	2026-12-25T19:04:37-06:00	Decide local descent by successive contact tests under a distance span condition
+60b7c7ed22dc44fbeb63a58683b71e2a6b40674f	2026-12-25T19:01:06-06:00	Merge the tied-interval exchange criteria for Erdős 36 (#2928)
+882f25a75f7b880fe77b6c4793b083927c270cd3	2026-12-25T18:49:00-06:00	Transfer cyclic exchange slopes to tied intervals and bound short contact concentration
+e015c1fcf5511ec52132272f4d57679654e407e4	2026-12-25T18:43:54-06:00	Credit the earlier odd-dimensional result and extend the even-dimensional bound for Erdős 503
+21078bfce524d76e74900b5a47e380acbdf938b4	2026-12-25T18:41:10-06:00	Give a post-pass repair criterion and derive simultaneous obstructions for every flip choice (#1607)
+a59262ba87fd2856360a11f15ef1be6e8a16d799	2026-12-25T18:40:12-06:00	Merge the first-harmonic exchange result for Erdős 36 (#2927)
+44e1908ecf1a510548cfc54bf2eed6debc64d649	2026-12-25T18:34:46-06:00	Merge branch 'research' into review/erdos-36-harmonic-correction
+28040e48c4ba360593ed1ccf4dfa4c8a97df5254	2026-12-25T18:30:44-06:00	Weight arbitrary tests and bound residual defects after greedy coloring (#1607)
+cb86310ccb3e9f0a534bbbecf19cd5b0204d443e	2026-12-25T18:28:45-06:00	Upgrade weak inward moves to strict exchanges using the first Fourier harmonic
+13fb5199436e235c6daaf547585bae58b9047201	2026-12-25T18:26:51-06:00	Test the first-order exchange cutoff for Erdős 36 (#2925)
+9cc08bb91027793c9e7a3abe23d7b78668844ec2	2026-12-25T18:21:11-06:00	Merge branch 'research' into review/erdos-36-exchange-range
+2ca62924e30bd8973bd9f14ae62e070bb4f8ebaa	2026-12-25T18:10:50-06:00	Review the Erdős 901 square-root argument and test conditioning at block restarts (#1607)
+d3bad4b9269e833a79aa7c048d69d4eaebf5c43d	2026-12-25T18:05:58-06:00	Test real exchange ranges and separate finite descent from all contact mixtures in Erdos 36
+0226f6de57404d7cb2677daa1b23b93947e29e2e	2026-12-25T17:52:49-06:00	Merge the contact-averaging criterion and its obstruction into research (#2923)
+d53ff0b356173f2a0cb922004558435a347ac358	2026-12-25T17:51:18-06:00	Merge branch 'research' into review/erdos-36-contact-averaging
+276219713da4b582bd297b06a50dc8a5321c175e	2026-12-25T17:50:04-06:00	Point the Féray research checkpoint to the full Lean theorem on main (#2433)
+fee7965f192af6dad2a11a2a57fc3832684917c2	2026-12-25T17:49:33-06:00	Test simultaneous descent by cell weights and isolate a finite barrier to contact averaging
+c836b2ad2209323ae57974a792d1e32845163b6c	2026-12-25T17:48:50-06:00	Merge the 49-triangle prism bound for Conway 99 into research (#2918)
+538d08f648c5a285e61d710c1c55bae5ca236987	2026-12-25T17:47:37-06:00	Merge branch 'research' into review/conway-99-prism-core
+c5572cffbdf1e1da80146ff00c81feabede5842d	2026-12-25T17:47:26-06:00	Merge the two-band exchange bound for Erdős 36 into research (#2921)
+b4df714a6f51412a57f9cc34993c29b17e00d99f	2026-12-25T17:25:54-06:00	Lower the Erdős 36 peak with two short bands and arbitrary longer contacts
+25afb82030cd7096141129f469ad0775fa602a66	2026-12-25T21:12:02+01:00	Conway 99 — Nine internal prism partners require at least 49 triangles
