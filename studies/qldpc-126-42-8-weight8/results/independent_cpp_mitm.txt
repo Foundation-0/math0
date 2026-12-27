@@ -1,0 +1,25 @@
+independent C++ MITM certifier: [[126, 42, 8]] from 16 exponents in C_21
+PASS  n = 126
+PASS  42 checks per side
+PASS  H_X H_Z^T = 0 (mod 2): no odd check-pair overlap
+PASS  integer overlap histogram {0: 1302, 2: 462}
+PASS  rank_F2(H_X) = 42
+PASS  rank_F2(H_Z) = 42
+PASS  k = 126 - 42 - 42 = 42
+PASS  every check row has weight exactly 8 (w_X = w_Z = 8)
+PASS  max column weight q = 3
+PASS  column weights {3: 84, 2: 42}
+PASS  max column weight q = 3
+PASS  column weights {3: 84, 2: 42}
+PASS  H_Z (certifies d_X): 333502 subsets of size <= 3, all syndromes distinct
+PASS  H_Z (certifies d_X): 10009125 four-subsets tested, zero matches (d >= 8)
+PASS  H_X (certifies d_Z): 333502 subsets of size <= 3, all syndromes distinct
+PASS  H_X (certifies d_Z): 10009125 four-subsets tested, zero matches (d >= 8)
+PASS  L_X and L_Z have exact weight 8
+PASS  H_Z L_X^T = 0
+PASS  H_X L_Z^T = 0
+PASS  rank([H_X; L_X]) = 43 (nontrivial)
+PASS  rank([H_Z; L_Z]) = 43 (nontrivial)
+PASS  L_X . L_Z = 1 (anticommute)
+PASS  d_X = 8 and d_Z = 8 exactly
+ORACLE VERDICT: EXACT_CERTIFIED [[126, 42, 8]] (d_X = d_Z = 8, w = 8, q = 3, k = 42)
