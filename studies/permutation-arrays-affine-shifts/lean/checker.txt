@@ -1,0 +1,2 @@
+replaying Records with --fresh
+Elapsed 53.50 s, peak RSS 678944 KiB, exit 0

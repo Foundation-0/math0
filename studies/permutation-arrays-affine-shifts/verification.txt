@@ -1,0 +1,14 @@
+Verification on 27 December 2026
+21 arrays, 171098 rows, 831036714 pairs
+C++17 generation, second generation and file validation passed
+All 126 sampled clique searches reproduced
+Python standard library checks matching counts.txt
+oracle_a.py -I -B passed
+oracle_a.py -I -O -B passed
+oracle_a.py -I -B -W error passed
+oracle_b.py -I -B passed
+oracle_b.py -I -O -B passed
+oracle_b.py -I -B -W error passed
+126 damaged files, 126 C++ rejections and 756 Python rejections
+Lean 4.37.1 clean build and fresh replay passed
+55 declarations with no axiom dependencies, including 21 bounds
