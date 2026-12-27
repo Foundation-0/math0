@@ -1,0 +1,100 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build --wfail
+✔ [3/17] Built Records.Base (434ms)
+✔ [5/17] Built Records.Hamming (384ms)
+✔ [7/17] Built Records.Johnson (675ms)
+✔ [9/17] Built Records.Parity (336ms)
+✔ [11/17] Built Records.Dual (924ms)
+✔ [13/17] Built Records.Linked (583ms)
+ℹ [15/17] Built Records (11s)
+info: Records.lean:11:0: 'Bounds.Q2_18_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:15:0: 'Bounds.Q2_19_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:20:0: 'Bounds.A_20_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:25:0: 'Bounds.A_20_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:30:0: 'Bounds.A_21_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:35:0: 'Bounds.A_22_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:40:0: 'Bounds.A_24_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:45:0: 'Bounds.A_24_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:50:0: 'Bounds.A_24_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:55:0: 'Bounds.A_25_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:60:0: 'Bounds.A_25_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:65:0: 'Bounds.A_25_10_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:70:0: 'Bounds.A_25_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:75:0: 'Bounds.A_26_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:80:0: 'Bounds.A_26_6_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:85:0: 'Bounds.A_27_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:90:0: 'Bounds.A_28_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:95:0: 'Bounds.A_28_10_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:100:0: 'Bounds.A_29_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:105:0: 'Bounds.A_29_12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:110:0: 'Bounds.A_29_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:115:0: 'Bounds.A_30_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:120:0: 'Bounds.A_30_12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:124:0: 'Bounds.A_30_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:129:0: 'Bounds.A_31_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:134:0: 'Bounds.A_31_12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:139:0: 'Bounds.A_31_14_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:144:0: 'Bounds.A_31_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:149:0: 'Bounds.A_32_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:153:0: 'Bounds.A_32_12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:158:0: 'Bounds.A_32_12_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:163:0: 'Bounds.A_32_12_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:168:0: 'Bounds.A_32_12_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:173:0: 'Bounds.A_32_14_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:178:0: 'Bounds.Q3_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:182:0: 'Bounds.Q3_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:187:0: 'Bounds.Q3_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:192:0: 'Bounds.Q3_12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:197:0: 'Bounds.Q3_14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:202:0: 'Bounds.Q3_14_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:207:0: 'Bounds.Q3_15_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:212:0: 'Bounds.Q3_16_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:217:0: 'Bounds.Q3_16_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:222:0: 'Bounds.Q4_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:227:0: 'Bounds.Q4_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:232:0: 'Bounds.Q4_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:237:0: 'Bounds.Q4_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:241:0: 'Bounds.Q4_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:246:0: 'Bounds.Q4_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:251:0: 'Bounds.Q4_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:256:0: 'Bounds.Q4_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:261:0: 'Bounds.Q4_11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:266:0: 'Bounds.Q4_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:271:0: 'Bounds.Q4_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:276:0: 'Bounds.Q4_12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:281:0: 'Bounds.Q4_12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:286:0: 'Bounds.Q4_12_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:291:0: 'Bounds.Q5_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:296:0: 'Bounds.Q5_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:301:0: 'Bounds.Q5_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:306:0: 'Bounds.Q5_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:311:0: 'Bounds.Q5_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:316:0: 'Bounds.Q5_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:321:0: 'Bounds.Q5_10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:325:0: 'Bounds.Q5_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:330:0: 'Bounds.Q5_11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Records.lean:335:0: 'Bounds.Q5_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (17 jobs).
+RC=0 elapsed=15.09s sampled_group_RSS_KiB=729196 max_child_RSS_KiB=605332
+fresh replay Records.Linked
+replaying Records.Linked with --fresh
+RC=0 elapsed=43.82s sampled_group_RSS_KiB=750412 max_child_RSS_KiB=633808
+fresh replay Records
+replaying Records with --fresh
+RC=0 elapsed=51.53s sampled_group_RSS_KiB=933896 max_child_RSS_KiB=817192
+Earlier fresh checks of the five unchanged supporting modules
+fresh replay Records.Base
+replaying Records.Base with --fresh
+RC=0 elapsed=86.24s sampled_group_RSS_KiB=734340 max_child_RSS_KiB=623568
+fresh replay Records.Hamming
+replaying Records.Hamming with --fresh
+RC=0 elapsed=62.94s sampled_group_RSS_KiB=732932 max_child_RSS_KiB=622424
+fresh replay Records.Johnson
+replaying Records.Johnson with --fresh
+RC=0 elapsed=57.93s sampled_group_RSS_KiB=743496 max_child_RSS_KiB=626944
+fresh replay Records.Parity
+replaying Records.Parity with --fresh
+RC=0 elapsed=68.59s sampled_group_RSS_KiB=738208 max_child_RSS_KiB=623540
+fresh replay Records.Dual
+replaying Records.Dual with --fresh
+RC=0 elapsed=55.63s sampled_group_RSS_KiB=745428 max_child_RSS_KiB=628900
