@@ -1,0 +1,82 @@
+name: cyclic-css-qldpc-frontier-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/cyclic-css-qldpc-frontier/**"
+      - ".github/workflows/cyclic-css-qldpc-frontier-ci.yml"
+  pull_request:
+    paths:
+      - "studies/cyclic-css-qldpc-frontier/**"
+      - ".github/workflows/cyclic-css-qldpc-frontier-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  certificate-replay-and-sha256:
+    name: 3-Mode Python Certificate Replay & SHA256SUMS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Replay all certificates under -I -B, -I -O -B and -I -B -W error
+        working-directory: studies/cyclic-css-qldpc-frontier
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B verify_certificates.py
+          python3 -I -O -B verify_certificates.py
+          python3 -I -B -W error verify_certificates.py
+
+      - name: Syntax-check every Python source under all three modes
+        working-directory: studies/cyclic-css-qldpc-frontier
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          for f in *.py; do
+            python3 -I -B -c "import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_text())" "$f"
+            python3 -I -O -B -c "import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_text())" "$f"
+            python3 -I -B -W error -c "import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_text())" "$f"
+          done
+
+      - name: Verify SHA256SUMS integrity
+        working-directory: studies/cyclic-css-qldpc-frontier
+        run: sha256sum -c SHA256SUMS
+
+  cpp-sources-build:
+    name: C++17 Sources Build Clean
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compile exact.cpp, minsum.cpp and sweep.cpp with strict warnings
+        working-directory: studies/cyclic-css-qldpc-frontier
+        run: |
+          set -euo pipefail
+          for f in exact.cpp minsum.cpp sweep.cpp; do
+            g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -fsyntax-only "$f"
+          done
