@@ -1,0 +1,7 @@
+name = "packings"
+version = "1.0.0"
+defaultTargets = ["Records"]
+
+[[lean_lib]]
+name = "Records"
+roots = ["Records"]
