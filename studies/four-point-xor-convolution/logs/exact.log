@@ -1,0 +1,15 @@
+dimension quotient_spaces full_preimages
+0 1 0
+1 201 0
+2 18012 0
+3 926027 0
+4 29027691 3840
+adds=19 bases=6528
+adds=20 bases=13248
+adds=21 bases=34128
+adds=22 bases=36864
+adds=23 bases=18432
+adds=24 bases=4320
+adds=25 bases=48
+distinct_noninput_forms_plus_four_min=19 attaining=7392
+rank8_schemes=113568 best=19 lift_attempts=1 sign_assignments=2 integer_witness=1
