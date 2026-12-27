@@ -1,0 +1,6 @@
+name = "quadrilateral"
+version = "1.0.0"
+defaultTargets = ["Quadrilateral"]
+
+[[lean_lib]]
+name = "Quadrilateral"
