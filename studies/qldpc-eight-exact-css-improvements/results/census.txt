@@ -1,0 +1,16 @@
+parent 120 k 8 d 12 minimum_X 1080 minimum_Z 1080
+child 116 k 8 w 6 floor 11 | 68 91 | 9 32
+parent 124 k 10 d 12 minimum_X 2728 minimum_Z 2728
+child 118 k 10 w 6 floor 10 | 5 36 60 | 12 25 65
+parent 144 k 12 d 12 minimum_X 1884 minimum_Z 1884
+child 138 k 12 w 6 floor 11 | 4 24 50 | 10 30 56
+parent 126 k 12 d 12 minimum_X 63 minimum_Z 63
+child 120 k 12 w 7 floor 11 | 26 74 118 | 1 41 44
+parent 160 k 16 d 12 minimum_X 270 minimum_Z 270
+child 152 k 16 w 7 floor 11 | 36 43 61 80 | 14 56 123 150
+parent 96 k 26 d 8 minimum_X 915 minimum_Z 915
+child 94 k 26 w 8 floor 7 | 51 | 1
+parent 100 k 16 d 10 minimum_X 745 minimum_Z 745
+child 96 k 16 w 8 floor 9 | 3 5 | 21 92
+parent 160 k 44 d 10 minimum_X 2284 minimum_Z 2284
+child 158 k 44 w 8 floor 9 | 0 | 1

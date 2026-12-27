@@ -1,0 +1,16 @@
+summary 8 18 primitive 147449 clean 509
+summary 8 19 primitive 150000 clean 870
+summary 8 17 primitive 150000 clean 320
+summary 8 16 primitive 147626 clean 191
+summary 8 15 primitive 149777 clean 57
+summary 8 14 primitive 147623 clean 60
+summary 8 13 primitive 150000 clean 12
+summary 12 12 primitive 9255 clean 3646
+summary 12 13 primitive 10000 clean 4006
+summary 12 11 primitive 9999 clean 3255
+summary 12 10 primitive 9315 clean 2829
+summary 12 9 primitive 9885 clean 2416
+summary 8 19 primitive 3000000 clean 17510
+summary 8 18 primitive 2948750 clean 10207
+summary 8 17 primitive 2999999 clean 6595
+summary 8 16 primitive 2952725 clean 3598
