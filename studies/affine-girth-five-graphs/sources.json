@@ -1,0 +1,456 @@
+{
+  "accessed": "2026-12-27",
+  "scope": "Published articles, preprints, repositories and public data located by this date. A direct lower bound is an explicit count for that order. We did not exhaust unpublished graphs or all consequences of general constructions. No global priority claim. Digests refer to fetched bytes where available.",
+  "sources": {
+    "Goedgebeur": {
+      "citation": "Jan Goedgebeur, Jorik Jooken, Gwenaël Joret and Tibo Van den Eede. Improved lower bounds on the maximum size of graphs with girth 5. arXiv:2508.05562v2, 22 September 2026. Tables 1, 7, 8 and footnote 1.",
+      "url": "https://arxiv.org/pdf/2508.05562v2",
+      "accessed": "2026-12-27",
+      "scope": "Direct lower bounds through 203. The unversioned paper had the same digest. The authors omitted the lower bounds attributed by Bong to an unavailable manuscript. This comparison includes them.",
+      "sha256": "5f589cf67f954bf97816eba7d09e18d6ec75de76f748477f1081d3be2e42919d",
+      "article": "https://doi.org/10.1080/10586458.2026.2731953",
+      "data": "https://github.com/AGT-Kulak/searchMaxSizeMinGirth/tree/main/resultGraphs",
+      "archives": [
+        {
+          "file": "iter1UpXtra_150.zip",
+          "sha256": "33543378dc7e86a957ad6bbc80c5c73a7d7e1cfb1b85f5b42bf38015ca560087"
+        },
+        {
+          "file": "iter1DownXtra_150.zip",
+          "sha256": "80968aeaa1263d687a9e0a08ca7d01a00b17322744bb1d7ee384d669f3ee46ed"
+        },
+        {
+          "file": "iter2UpXtra_150.zip",
+          "sha256": "925936ace275c20fb7afa7ab353b12dc1f95cc42f1eff6e159b2d0582fc5ffc8"
+        },
+        {
+          "file": "iter2DownXtra_150.zip",
+          "sha256": "40b233f679bd01a42a0d67bd4f5bb3622b757163c59b4ed555c80be8efcfe94c"
+        }
+      ]
+    },
+    "Bong": {
+      "citation": "N. H. Bong. Some new upper bounds of ex(n;{C3,C4}). AKCE International Journal of Graphs and Combinatorics 14 (2017), 251–260. Table 1, p. 259. DOI 10.1016/j.akcej.2017.03.006.",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1016/j.akcej.2017.03.006#page=10",
+      "accessed": "2026-12-27",
+      "scope": "The first number in each cell is the lower bound. The caption says n ≤ 210. The last visible cell is row 200, column 9. No extrapolation to 210. Read through the indexed PDF text. No underlying graph files verified.",
+      "doi": "https://doi.org/10.1016/j.akcej.2017.03.006"
+    },
+    "Marshall": {
+      "citation": "Kim Marshall. Extremal Networks and Connectivity. University of Newcastle PhD thesis, 2011. Table 4.3, p. 44 and Tables B.1 and B.2.",
+      "url": "https://ndownloader.figshare.com/files/54385331",
+      "accessed": "2026-12-27",
+      "scope": "Table 4.3 extends through 209. The appendix stops at 200. Table B.2 concerns girth at least six.",
+      "sha256": "9d96d3f3017f57cd76b5efeacea5893b55f022833a9161a8939e5b4d5c11f64e",
+      "record": "https://openresearch.newcastle.edu.au/articles/thesis/Extremal_networks_and_connectivity/29001785"
+    },
+    "Pullagurla": {
+      "citation": "Aditya Reddy Pullagurla. New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted). Version 3, 24 December 2026. Section 5, Tables 10 and 11 and Section 5.7.",
+      "url": "https://zenodo.org/records/25607898/files/new-bounds-and-exact-values.pdf",
+      "accessed": "2026-12-27",
+      "scope": "Unrefereed. Table 10 covers 191–201. The comparison also uses the archive counts for 187–190, 202 and 204–210. In the archive those last seven examples carry no priority claim. Graph6 edge totals were recounted.",
+      "sha256": "48bd23d5397a052971657eed3825a22c45f1c007e9a41a13542b4b722c94cb25",
+      "doi": "https://doi.org/10.5281/zenodo.25607898",
+      "archive": "https://zenodo.org/records/25607898/files/new-bounds-and-exact-values.zip",
+      "archive_sha256": "c99a2c56fac502607c59bcbe452f422906537c6128fc99b91af5f8b264b4ccfe",
+      "paths": [
+        "results/girth5/README.md",
+        "results/girth5/certs/",
+        "results/girth5/no_literature/",
+        "results/higher-girth/results.csv",
+        "results/synthesis-graphs/"
+      ]
+    },
+    "Jacklinge12": {
+      "citation": "Jacklinge12. New lower bound for ex(198; {C3,C4}), December 2026.",
+      "url": "https://raw.githubusercontent.com/Jacklinge12/girth5-records/main/README.md",
+      "accessed": "2026-12-27",
+      "scope": "Single direct value of 1167.",
+      "sha256": "70fa8bceabac5f19341e8f61368112305a61c1f08bb6bab22fed14d4e445b55c"
+    },
+    "Larkin198": {
+      "citation": "Sean Larkin. New Extremal Girth-5 Graph Lower Bound: ex(198; {C3, C4}) >= 1167 (Lean 4.36.0 Pure-Kernel Verified). December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25551382",
+      "accessed": "2026-12-27",
+      "scope": "DataCite title and abstract report 1167 edges on 198 vertices. Counted as prior public work."
+    },
+    "Larkin199": {
+      "citation": "Sean Larkin. New Extremal Girth-5 Graph Lower Bound: ex(199; {C3, C4}) >= 1174 (Lean 4.36.0 Pure-Kernel Verified). December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25569824",
+      "accessed": "2026-12-27",
+      "scope": "DataCite title and abstract report 1174 edges on 199 vertices. Counted as prior public work."
+    },
+    "Larkin64": {
+      "citation": "Sean Larkin. New Extremal Girth-5 Graph Lower Bound: ex(64; {C3, C4}) >= 231 (Lean 4.36.0 Pure-Kernel Verified). December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25604838",
+      "accessed": "2026-12-27",
+      "scope": "DataCite title and abstract report 231 edges on 64 vertices. Counted as prior public work."
+    },
+    "House": {
+      "citation": "House of Graphs. Graph search, 27 December 2026.",
+      "url": "https://houseofgraphs.org/search",
+      "accessed": "2026-12-27",
+      "scope": "The numerical query returned 36 candidates and 36 results with no timeout. Counts came from adjacency lists. The keyword search returned 281 results across all orders and included the examples referenced by Goedgebeur et al. The catalogue may lack graphs or computed invariants.",
+      "sha256": "9b04ada177439d03111de3f125329b5a2c61f12cd70c51e82637521f42252eae",
+      "api": "https://houseofgraphs.org/api/enquiry?page=0&size=200",
+      "method": "POST",
+      "query": {
+        "invariantEnquiries": [],
+        "invariantRangeEnquiries": [
+          {
+            "id": 0,
+            "invariantId": 15,
+            "from": 186,
+            "to": 220
+          },
+          {
+            "id": 1,
+            "invariantId": 14,
+            "from": 1080,
+            "to": 3000
+          },
+          {
+            "id": 2,
+            "invariantId": 9,
+            "from": 5,
+            "to": 220
+          }
+        ],
+        "interestingInvariantEnquiries": [],
+        "graphClassEnquiries": [],
+        "invariantParityEnquiries": [],
+        "textEnquiries": [],
+        "formulaEnquiries": [],
+        "mostRecent": -1,
+        "mostPopular": -1,
+        "subgraphEnquiries": []
+      },
+      "invariants": {
+        "9": "girth",
+        "14": "edges",
+        "15": "vertices"
+      },
+      "keyword": "maximum size of graphs with girth 5",
+      "matches": [
+        {
+          "n": 186,
+          "m": 1088,
+          "id": 53458
+        },
+        {
+          "n": 186,
+          "m": 1088,
+          "id": 53459
+        },
+        {
+          "n": 187,
+          "m": 1094,
+          "id": 53460
+        },
+        {
+          "n": 187,
+          "m": 1094,
+          "id": 53461
+        },
+        {
+          "n": 188,
+          "m": 1101,
+          "id": 53462
+        },
+        {
+          "n": 188,
+          "m": 1101,
+          "id": 53463
+        },
+        {
+          "n": 189,
+          "m": 1107,
+          "id": 53464
+        },
+        {
+          "n": 189,
+          "m": 1107,
+          "id": 53465
+        },
+        {
+          "n": 190,
+          "m": 1114,
+          "id": 53466
+        },
+        {
+          "n": 190,
+          "m": 1114,
+          "id": 53467
+        },
+        {
+          "n": 191,
+          "m": 1120,
+          "id": 53468
+        },
+        {
+          "n": 191,
+          "m": 1120,
+          "id": 53469
+        },
+        {
+          "n": 192,
+          "m": 1126,
+          "id": 53470
+        },
+        {
+          "n": 192,
+          "m": 1126,
+          "id": 53471
+        },
+        {
+          "n": 193,
+          "m": 1133,
+          "id": 53472
+        },
+        {
+          "n": 193,
+          "m": 1133,
+          "id": 53473
+        },
+        {
+          "n": 194,
+          "m": 1139,
+          "id": 53474
+        },
+        {
+          "n": 194,
+          "m": 1139,
+          "id": 53475
+        },
+        {
+          "n": 195,
+          "m": 1146,
+          "id": 53476
+        },
+        {
+          "n": 195,
+          "m": 1146,
+          "id": 53477
+        },
+        {
+          "n": 196,
+          "m": 1152,
+          "id": 53478
+        },
+        {
+          "n": 196,
+          "m": 1152,
+          "id": 53479
+        },
+        {
+          "n": 197,
+          "m": 1159,
+          "id": 53480
+        },
+        {
+          "n": 197,
+          "m": 1159,
+          "id": 53481
+        },
+        {
+          "n": 198,
+          "m": 1166,
+          "id": 53482
+        },
+        {
+          "n": 198,
+          "m": 1166,
+          "id": 53483
+        },
+        {
+          "n": 198,
+          "m": 1167,
+          "id": 58303
+        },
+        {
+          "n": 199,
+          "m": 1173,
+          "id": 53484
+        },
+        {
+          "n": 199,
+          "m": 1173,
+          "id": 53485
+        },
+        {
+          "n": 199,
+          "m": 1174,
+          "id": 58304
+        },
+        {
+          "n": 200,
+          "m": 1184,
+          "id": 53486
+        },
+        {
+          "n": 200,
+          "m": 1184,
+          "id": 53487
+        },
+        {
+          "n": 201,
+          "m": 1195,
+          "id": 53488
+        },
+        {
+          "n": 201,
+          "m": 1195,
+          "id": 53489
+        },
+        {
+          "n": 202,
+          "m": 1206,
+          "id": 53490
+        },
+        {
+          "n": 203,
+          "m": 1218,
+          "id": 53178
+        }
+      ],
+      "graph_url": "https://houseofgraphs.org/graphs/{id}"
+    },
+    "Cages": {
+      "citation": "House of Graphs. Cages, column for girth five.",
+      "url": "https://houseofgraphs.org/meta-directory/cages",
+      "accessed": "2026-12-27",
+      "scope": "Orders 203 and 226 at degrees 12 and 13. The two downloaded graphs were checked for order, regularity and absence of triangles and quadrangles.",
+      "sha256": "4210f4dbe73b61d6359eeb27f6c40fc6f749ce2088d89c4a776a5784b02773f1",
+      "table_asset": "https://houseofgraphs.org/assets/index-C6OSk8-R.js"
+    },
+    "Exoo": {
+      "citation": "Geoffrey Exoo. A 12-regular graph of girth five, listed by House of Graphs.",
+      "url": "https://houseofgraphs.org/data/cages/k12_g5_n203.g6",
+      "accessed": "2026-12-27",
+      "scope": "203 vertices and 1218 edges. Used also for the deletion ceiling.",
+      "sha256": "329ed0c71f984a0b92f2993ece3a7c3b2360f7747a5daef4f43e7a47517ebac4"
+    },
+    "Abajo226": {
+      "citation": "E. Abajo, C. Balbuena, M. Bendala and X. Marcote. Improving bounds on the order of regular graphs of girth 5. Discrete Mathematics 342 (2019), 2900–2910. Theorem 3.1, q = 11.",
+      "url": "https://idus.us.es/server/api/core/bitstreams/89054962-efb0-477b-b075-63fee8b5d5ad/content",
+      "accessed": "2026-12-27",
+      "scope": "A 13-regular example with 226 vertices and 1469 edges. This supplies a deletion comparison. See Definition 2.1 and Proposition 2.1 for the related elliptic semiplane construction.",
+      "sha256": "d6abf08a940e47ce83c4d933e3a749b5fa7ed5568e21d9411387cd096f42eb0d",
+      "doi": "https://doi.org/10.1016/j.disc.2019.02.007",
+      "graph": "https://houseofgraphs.org/data/cages/k13_g5_n226.g6",
+      "graph_sha256": "8821329709ef5cb58867de78ecf1783942b861d5dd5e477c2cab1b9ca607abca"
+    },
+    "ExooJajcay": {
+      "citation": "Geoffrey Exoo and Robert Jajcay. Dynamic Cage Survey. Electronic Journal of Combinatorics, DS16, version 3, 26 July 2013. Table 4.",
+      "url": "https://www.combinatorics.org/files/Surveys/ds16/ds16v3-2013.pdf",
+      "accessed": "2026-12-27",
+      "scope": "Earlier upper bounds on orders, 203 and 230. The latter was superseded in 2019.",
+      "sha256": "dc4371791e16ae94ccef2e34533e6a61da05c7ebef9608b40901cece5cca8002"
+    },
+    "Leaps": {
+      "citation": "Leaps in Bounds. Cages, column for girth five.",
+      "url": "https://leapsinbounds.org/families/cage/",
+      "accessed": "2026-12-27",
+      "scope": "The order intervals for degrees 12 and 13 were [149,203] and [174,226]. The table concerns regular graphs.",
+      "sha256": "9c95547b5427347828c174f6e438f3c150f92e6f3f929a147ecc32838c3f43b5"
+    },
+    "AfzalyMcKay": {
+      "citation": "Narjess Afzaly and Brendan McKay. Extremal Graphs and Turan numbers. Sections for C4, {C3,C4} and {C3,C4,C5}.",
+      "url": "https://users.cecs.anu.edu.au/~bdm/data/extremal.html",
+      "accessed": "2026-12-27",
+      "scope": "The exact counts for 5–40 in the second section give the small deletion ceilings. The C4-only listings reach order 49.",
+      "sha256": "be46a697f39688106c9719d661167cfb862704a7ec19e0b8ef1da0cba7731409"
+    },
+    "Abajo": {
+      "citation": "E. Abajo, C. Balbuena and A. Diánez. New families of graphs without short cycles and large size. Discrete Applied Mathematics 158 (2010), 1127–1135. Tables 1–3.",
+      "url": "https://idus.us.es/server/api/core/bitstreams/606c1f82-6503-4060-86f4-8d9736481dfe/content",
+      "accessed": "2026-12-27",
+      "scope": "The girth-five entries in Table 2 end at 176. Table 3 concerns a different girth.",
+      "sha256": "1a06c99d53b457e73b8a52fe2a0404b8718c554c02589fc9f94876b3de6310a8",
+      "doi": "https://doi.org/10.1016/j.dam.2010.03.007"
+    },
+    "OEIS5": {
+      "citation": "OEIS A006856, maximum number of edges without triangles or quadrilaterals.",
+      "url": "https://oeis.org/A006856",
+      "accessed": "2026-12-27",
+      "scope": "The exact sequence runs through 53.",
+      "sha256": "e14507263de722486b2f3151d76909668f9c00ff593834dd0e77dfeaffc8679d"
+    },
+    "OEIS4": {
+      "citation": "OEIS A006855, maximum number of edges without quadrilaterals.",
+      "url": "https://oeis.org/A006855",
+      "accessed": "2026-12-27",
+      "scope": "Separate problem. The main sequence ends at 40. Comments give bounds through 49. The page cites Clapham, Flockhart and Sheehan, Graphs without four-cycles, J. Graph Theory 13 (1989), 29–47.",
+      "sha256": "ec62d5842c065a929d54f6018812a5060c541e1a7d77f44ab024e999ae0f9635",
+      "reference": "https://doi.org/10.1002/jgt.3190130107"
+    },
+    "YangRowlinson": {
+      "citation": "Y. Yang and P. Rowlinson. On extremal graphs without 4-cycles. Utilitas Mathematica 41 (1992), 204–210.",
+      "url": "https://www.stir.ac.uk/research/hub/publication/652985",
+      "accessed": "2026-12-27",
+      "scope": "Bibliographic record for the separate C4-only problem.",
+      "sha256": "c1c4536fea0006bb78ceba25efcc4c62a3df6e6565ace8f9d3ebea7a427e4003"
+    },
+    "EventCompute": {
+      "citation": "EventCompute. A graph with 50 vertices and 181 edges and no 4-cycle. October 2026.",
+      "url": "https://eventcompute.com/en/challenges/c4-free-50/",
+      "accessed": "2026-12-27",
+      "scope": "Separate C4-only example. No claim made for this problem.",
+      "sha256": "c24d1e30f838630b60269870d6b3183c9b4056dbdb9fb024fa3a603c3c71e091"
+    },
+    "Jacklinge6": {
+      "citation": "Jacklinge12. New lower bounds for girth at least six, orders 186–194. December 2026.",
+      "url": "https://raw.githubusercontent.com/Jacklinge12/high-girth-records/main/girth6/README.md",
+      "accessed": "2026-12-27",
+      "scope": "Separate girth-six results, also compared by Pullagurla.",
+      "sha256": "ca32efa5e4ed315cfc4840667951a7d581497d38c5dfb56080d7ad18d311e360"
+    },
+    "aiXiv": {
+      "citation": "aiXiv. Turán number of graphs with girth five, problem 573.",
+      "url": "https://aixiv.online/problems/erdos-573",
+      "accessed": "2026-12-27",
+      "scope": "Asymptotic results and provenance of the recent constructions.",
+      "sha256": "cb16d99e81517a9e369ec610f9b9111f03ef8516794dff89389e99cc875997df"
+    },
+    "Howe": {
+      "citation": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer. A counterexample to the Erdős triangle–four-cycle asymptotic. November 2026.",
+      "url": "https://aixiv.online/pdf/2611.02209",
+      "accessed": "2026-12-27",
+      "scope": "Asymptotic family with q at least 659.",
+      "sha256": "1285294a45fc5970526be2775a02d5542ef097eb0b43523117487fdc342565ac"
+    },
+    "Nagy": {
+      "citation": "Zoltán Lóránt Nagy. Dense graphs of girth five. arXiv:2612.27630v1, 16 December 2026.",
+      "url": "https://arxiv.org/pdf/2612.27630",
+      "accessed": "2026-12-27",
+      "scope": "Asymptotic result. No direct comparison found in the reported interval.",
+      "sha256": "15b8311ccb068219b00c9013a30964512d9816443b27deafb9a3002d0e7e0653"
+    },
+    "Quintero": {
+      "citation": "Bernardo Quintero. Fourteen directions for graphs of girth at least five. December 2026.",
+      "url": "https://aixiv.online/pdf/2612.10028",
+      "accessed": "2026-12-27",
+      "scope": "Asymptotic family with q at least 169.",
+      "sha256": "428a402550d6eec04f186e7cd340891150f158c26bb04c34437c030d1bd45049"
+    },
+    "Ye": {
+      "citation": "Zi-Ning Ye. The pair excess of (12,10)-free templates and denser graphs of girth five. December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25640685",
+      "accessed": "2026-12-27",
+      "scope": "DataCite abstract. Asymptotic construction over fields of order 121^k."
+    },
+    "LeeMarshall": {
+      "citation": "Lee Marshall. A small improvement to the lower bound for ex(n, {C3, C4}). December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.24990980",
+      "accessed": "2026-12-27",
+      "scope": "DataCite abstract. An asymptotic construction, with the small instance at 859995 vertices."
+    },
+    "DataCite": {
+      "citation": "DataCite title search for girth 5 or girth five.",
+      "url": "https://api.datacite.org/dois?query=titles.title:%22girth%205%22%20OR%20titles.title:%22girth%20five%22&page%5Bsize%5D=100",
+      "accessed": "2026-12-27",
+      "scope": "Metadata for recent records, including the entries by Larkin and Ye.",
+      "sha256": "c6f6d73f2c684ce4b8bfa9083c77bbc8723339a86ae8e7d24e14540785cbe327"
+    }
+  }
+}

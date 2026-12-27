@@ -1,0 +1,6 @@
+name = "densegraphs"
+version = "1.0.0"
+defaultTargets = ["Girth"]
+
+[[lean_lib]]
+name = "Girth"

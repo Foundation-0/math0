@@ -1,0 +1,39 @@
+ℹ [3/5] Built Girth (110s)
+info: Girth.lean:197:0: 'certify' does not depend on any axioms
+info: Girth.lean:407:0: 'N186.bound' does not depend on any axioms
+info: Girth.lean:619:0: 'N187.bound' does not depend on any axioms
+info: Girth.lean:832:0: 'N188.bound' does not depend on any axioms
+info: Girth.lean:1046:0: 'N189.bound' does not depend on any axioms
+info: Girth.lean:1261:0: 'N190.bound' does not depend on any axioms
+info: Girth.lean:1477:0: 'N191.bound' does not depend on any axioms
+info: Girth.lean:1694:0: 'N192.bound' does not depend on any axioms
+info: Girth.lean:1912:0: 'N193.bound' does not depend on any axioms
+info: Girth.lean:2131:0: 'N194.bound' does not depend on any axioms
+info: Girth.lean:2351:0: 'N195.bound' does not depend on any axioms
+info: Girth.lean:2572:0: 'N196.bound' does not depend on any axioms
+info: Girth.lean:2794:0: 'N197.bound' does not depend on any axioms
+info: Girth.lean:3017:0: 'N198.bound' does not depend on any axioms
+info: Girth.lean:3241:0: 'N199.bound' does not depend on any axioms
+info: Girth.lean:3466:0: 'N200.bound' does not depend on any axioms
+info: Girth.lean:3692:0: 'N201.bound' does not depend on any axioms
+info: Girth.lean:3919:0: 'N202.bound' does not depend on any axioms
+info: Girth.lean:4147:0: 'N203.bound' does not depend on any axioms
+info: Girth.lean:4376:0: 'N204.bound' does not depend on any axioms
+info: Girth.lean:4606:0: 'N205.bound' does not depend on any axioms
+info: Girth.lean:4837:0: 'N206.bound' does not depend on any axioms
+info: Girth.lean:5069:0: 'N207.bound' does not depend on any axioms
+info: Girth.lean:5302:0: 'N208.bound' does not depend on any axioms
+info: Girth.lean:5536:0: 'N209.bound' does not depend on any axioms
+info: Girth.lean:5771:0: 'N210.bound' does not depend on any axioms
+info: Girth.lean:6007:0: 'N211.bound' does not depend on any axioms
+info: Girth.lean:6244:0: 'N212.bound' does not depend on any axioms
+info: Girth.lean:6482:0: 'N213.bound' does not depend on any axioms
+info: Girth.lean:6721:0: 'N214.bound' does not depend on any axioms
+info: Girth.lean:6961:0: 'N215.bound' does not depend on any axioms
+info: Girth.lean:7202:0: 'N216.bound' does not depend on any axioms
+info: Girth.lean:7444:0: 'N217.bound' does not depend on any axioms
+info: Girth.lean:7687:0: 'N218.bound' does not depend on any axioms
+info: Girth.lean:7931:0: 'N219.bound' does not depend on any axioms
+info: Girth.lean:8176:0: 'N220.bound' does not depend on any axioms
+Build completed successfully (5 jobs).
+rc 0 seconds 110.57 peak KiB 950904
