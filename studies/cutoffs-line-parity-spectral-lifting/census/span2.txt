@@ -1,0 +1,1 @@
+5x5 span=2 outer=4211743 pairs=4331065 canonical=4262073 shells=4262073 centers=0 candidates=0 horizontal=0 all=0 spanning=0
