@@ -1,0 +1,6 @@
+name = "CubeGlue"
+version = "1.0.0"
+defaultTargets = ["CubeGlue"]
+
+[[lean_lib]]
+name = "CubeGlue"
