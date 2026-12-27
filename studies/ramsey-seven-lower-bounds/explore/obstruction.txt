@@ -1,0 +1,4 @@
+37 3 6 5 1998 maximum 7
+41 3 7 6 1230 maximum 10
+53 3 9 8 689 maximum 15
+53 5 5 4 13091 bound 26
