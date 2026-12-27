@@ -1,0 +1,35 @@
+Andries E. Brouwer, Bounds for binary constant weight codes
+Requested https://www.win.tue.nl/~aeb/codes/Andw.html
+Redirected to https://aeb.win.tue.nl/codes/Andw.html
+The links #d6, #d8, #d10 and #d12 point to sections in this same response.
+HTTP 200 on 2026-12-27 at 20:26:28 UTC and 20:44:37 UTC
+Last-Modified Sun, 27 Dec 2026 17:55:02 GMT
+Length 134062 bytes
+SHA256 46334a0c8d9c17beb9a6aa587c0fefa4d794090b2bb1becccc5122ca12eeee71
+
+Table extraction used weights 5 through 12 and lengths up to 80.
+Distance     Upper present     Lower only
+6                      168              5
+8                      203             20
+10                     200              0
+12                     148              4
+Total                  719             29
+
+The largest listed length in these sections is 64. The main grid and
+the longer length tables overlap. For repeated entries we kept the
+larger lower bound and checked agreement of numeric upper bounds.
+A period after a value marks equality. A dash followed by three dots
+leaves the upper bound unspecified. Only tables headed as bounds for
+A(n,d,w) count. Kissing numbers and order comparisons are excluded.
+
+Public starting codes in the order used by the search
+https://aeb.win.tue.nl/codes/cwc/d8/a44.8.7.2497H
+Rafael Portugal Porto, SHA256 63c7eb683aa7899ea369cede51f07e81e938daa13fa5a8a49e5243799212eea2
+https://aeb.win.tue.nl/codes/cwc/d8/a45.8.7.2577H
+Rafael Portugal Porto, SHA256 90caee772428d0d58fe032ffcbd0d02a06b871411e6c6cd2ed910d91ce5b44ce
+https://aeb.win.tue.nl/codes/cwc/d8/a53.8.7.4319H
+Yair Nik Atala Ríos, SHA256 5799579c024ed260dbda155c826bad0d18bda6dedb170b1df7b6586641921aa7
+
+The links for the published length 47, 48, 54 and 55 weight seven
+codes returned HTTP 403. The numerical entries were visible on the main
+page. The length 47 witness here comes from the length 45 starting code.

@@ -1,0 +1,201 @@
+C++ independent verification
+n words four_subsets d8 d10 d12 d14
+44 2498 87430 263434 663910 1362699 828710
+45 2619 91665 273079 716220 1500645 938327
+46 2708 94780 279289 754370 1604356 1027263
+47 2786 97510 279339 787029 1694259 1118878
+53 4333 151655 461003 1646420 4037563 3240292
+14944 words
+C++ exit 0
+python3 -I -B
+(26, 8, 7) 371 to 370 Johnson 371 448 loss 3 LP 2990/7 2600/7
+(27, 8, 8) 1252 to 1248 Johnson 1248 1514 loss 0 LP 40365/28 4995/4
+(29, 10, 11) 2036 to 2027 Johnson 2164 2331 loss 0 LP 1385475/674 857675/423
+(30, 10, 11) 2924 to 2737 Johnson 3043 3200 loss 0 LP 83128500/28219 14883960/5437
+(30, 10, 12) 5008 to 4573 Johnson 5067 5161 loss 0 LP 6927375/1348 1147965/251
+(31, 10, 7) 109 to 102 Johnson 110 109 loss 0 LP 775/7 15035/147
+(31, 10, 12) 7259 to 6924 Johnson 7070 7461 loss 0 LP 214748625/28219 1016476825/146799
+(32, 10, 12) 10446 to 10088 Johnson 11144 11078 loss 0 LP 2643060/229 1321530/131
+(33, 10, 7) 146 to 136 Johnson 150 157 loss 0 LP 5456/35 6688/49
+(34, 10, 8) 620 to 578 Johnson 578 668 loss 0 LP 23188/35 578
+(37, 10, 8) 832 to 831 Johnson 832 976 loss 3 LP 1887/2 1665/2
+(39, 6, 5) 889 to 888 Johnson 889 965 loss 2 LP 9139/10 4446/5
+(40, 6, 6) 5926 to 5920 Johnson 5920 6438 loss 0 LP 18278/3 5920
+(46, 8, 7) 4337 to 4336 Johnson 4337 4776 loss 2 LP 32637/7 30360/7
+(52, 8, 7) 7577 to 7576 Johnson 7577 8132 loss 2 LP 7735 53040/7
+(55, 8, 7) 9617 to 9616 Johnson 9617 9678 loss 2 LP 68211/7 67320/7
+(55, 10, 7) 707 to 706 Johnson 707 776 loss 2 LP 5247/7 4950/7
+(56, 10, 8) 4949 to 4942 Johnson 4942 5437 loss 0 LP 5247 4942
+719 comparisons
+deficit 26 8 7 level 3 required 15 available 5
+deficit 37 10 8 level 3 required 28 available 24
+deficit 39 6 5 level 2 required 2 available 0
+deficit 46 8 7 level 2 required 3 available 0
+deficit 52 8 7 level 2 required 3 available 0
+deficit 53 8 5 level 2 required 8 available 6
+deficit 55 8 7 level 2 required 3 available 0
+deficit 55 10 7 level 2 required 3 available 0
+dual 31 10 7 neighbours 76 ratio 15035/147 floor 102
+dual 33 10 7 neighbours 93 ratio 6688/49 floor 136
+dual 29 10 11 neighbours 528 ratio 857675/423 floor 2027
+dual 30 10 11 neighbours 594 ratio 14883960/5437 floor 2737
+dual 30 10 12 neighbours 792 ratio 1147965/251 floor 4573
+dual 31 10 12 neighbours 988 ratio 1016476825/146799 floor 6924
+dual 32 10 12 neighbours 1188 ratio 1321530/131 floor 10088
+upper 26 8 7 371 to 370 Upper.A26_8_7
+upper 27 8 8 1252 to 1248 Upper.A27_8_8
+upper 29 10 11 2036 to 2027 Spectral.A29_10_11
+upper 30 10 11 2924 to 2737 Spectral.A30_10_11
+upper 30 10 12 5008 to 4573 Spectral.A30_10_12
+upper 31 10 7 109 to 102 Spectral.A31_10_7
+upper 31 10 12 7259 to 6924 Spectral.A31_10_12
+upper 32 10 12 10446 to 10088 Spectral.A32_10_12
+upper 33 10 7 146 to 136 Spectral.A33_10_7
+upper 34 10 8 620 to 578 Spectral.A34_10_8
+upper 37 10 8 832 to 831 Upper.A37_10_8
+upper 39 6 5 889 to 888 Upper.A39_6_5
+upper 40 6 6 5926 to 5920 Upper.A40_6_6
+upper 46 8 7 4337 to 4336 Upper.A46_8_7
+upper 52 8 7 7577 to 7576 Upper.A52_8_7
+upper 55 8 7 9617 to 9616 Upper.A55_8_7
+upper 55 10 7 707 to 706 Upper.A55_10_7
+upper 56 10 8 4949 to 4942 Upper.A56_10_8
+n words pairs d8 d10 d12 d14
+44 2498 3118753 263434 663910 1362699 828710
+45 2619 3428271 273079 716220 1500645 938327
+46 2708 3665278 279289 754370 1604356 1027263
+47 2786 3879505 279339 787029 1694259 1118878
+53 4333 9385278 461003 1646420 4037563 3240292
+verified 18 upper bounds and 5 lower bounds
+14944 words 23477085 pairs
+Lean data and checks match the binary files
+Both checkers rejected five damaged witnesses. Python rejected two false bounds.
+python3 -I -B exit 0
+python3 -I -O -B
+(26, 8, 7) 371 to 370 Johnson 371 448 loss 3 LP 2990/7 2600/7
+(27, 8, 8) 1252 to 1248 Johnson 1248 1514 loss 0 LP 40365/28 4995/4
+(29, 10, 11) 2036 to 2027 Johnson 2164 2331 loss 0 LP 1385475/674 857675/423
+(30, 10, 11) 2924 to 2737 Johnson 3043 3200 loss 0 LP 83128500/28219 14883960/5437
+(30, 10, 12) 5008 to 4573 Johnson 5067 5161 loss 0 LP 6927375/1348 1147965/251
+(31, 10, 7) 109 to 102 Johnson 110 109 loss 0 LP 775/7 15035/147
+(31, 10, 12) 7259 to 6924 Johnson 7070 7461 loss 0 LP 214748625/28219 1016476825/146799
+(32, 10, 12) 10446 to 10088 Johnson 11144 11078 loss 0 LP 2643060/229 1321530/131
+(33, 10, 7) 146 to 136 Johnson 150 157 loss 0 LP 5456/35 6688/49
+(34, 10, 8) 620 to 578 Johnson 578 668 loss 0 LP 23188/35 578
+(37, 10, 8) 832 to 831 Johnson 832 976 loss 3 LP 1887/2 1665/2
+(39, 6, 5) 889 to 888 Johnson 889 965 loss 2 LP 9139/10 4446/5
+(40, 6, 6) 5926 to 5920 Johnson 5920 6438 loss 0 LP 18278/3 5920
+(46, 8, 7) 4337 to 4336 Johnson 4337 4776 loss 2 LP 32637/7 30360/7
+(52, 8, 7) 7577 to 7576 Johnson 7577 8132 loss 2 LP 7735 53040/7
+(55, 8, 7) 9617 to 9616 Johnson 9617 9678 loss 2 LP 68211/7 67320/7
+(55, 10, 7) 707 to 706 Johnson 707 776 loss 2 LP 5247/7 4950/7
+(56, 10, 8) 4949 to 4942 Johnson 4942 5437 loss 0 LP 5247 4942
+719 comparisons
+deficit 26 8 7 level 3 required 15 available 5
+deficit 37 10 8 level 3 required 28 available 24
+deficit 39 6 5 level 2 required 2 available 0
+deficit 46 8 7 level 2 required 3 available 0
+deficit 52 8 7 level 2 required 3 available 0
+deficit 53 8 5 level 2 required 8 available 6
+deficit 55 8 7 level 2 required 3 available 0
+deficit 55 10 7 level 2 required 3 available 0
+dual 31 10 7 neighbours 76 ratio 15035/147 floor 102
+dual 33 10 7 neighbours 93 ratio 6688/49 floor 136
+dual 29 10 11 neighbours 528 ratio 857675/423 floor 2027
+dual 30 10 11 neighbours 594 ratio 14883960/5437 floor 2737
+dual 30 10 12 neighbours 792 ratio 1147965/251 floor 4573
+dual 31 10 12 neighbours 988 ratio 1016476825/146799 floor 6924
+dual 32 10 12 neighbours 1188 ratio 1321530/131 floor 10088
+upper 26 8 7 371 to 370 Upper.A26_8_7
+upper 27 8 8 1252 to 1248 Upper.A27_8_8
+upper 29 10 11 2036 to 2027 Spectral.A29_10_11
+upper 30 10 11 2924 to 2737 Spectral.A30_10_11
+upper 30 10 12 5008 to 4573 Spectral.A30_10_12
+upper 31 10 7 109 to 102 Spectral.A31_10_7
+upper 31 10 12 7259 to 6924 Spectral.A31_10_12
+upper 32 10 12 10446 to 10088 Spectral.A32_10_12
+upper 33 10 7 146 to 136 Spectral.A33_10_7
+upper 34 10 8 620 to 578 Spectral.A34_10_8
+upper 37 10 8 832 to 831 Upper.A37_10_8
+upper 39 6 5 889 to 888 Upper.A39_6_5
+upper 40 6 6 5926 to 5920 Upper.A40_6_6
+upper 46 8 7 4337 to 4336 Upper.A46_8_7
+upper 52 8 7 7577 to 7576 Upper.A52_8_7
+upper 55 8 7 9617 to 9616 Upper.A55_8_7
+upper 55 10 7 707 to 706 Upper.A55_10_7
+upper 56 10 8 4949 to 4942 Upper.A56_10_8
+n words pairs d8 d10 d12 d14
+44 2498 3118753 263434 663910 1362699 828710
+45 2619 3428271 273079 716220 1500645 938327
+46 2708 3665278 279289 754370 1604356 1027263
+47 2786 3879505 279339 787029 1694259 1118878
+53 4333 9385278 461003 1646420 4037563 3240292
+verified 18 upper bounds and 5 lower bounds
+14944 words 23477085 pairs
+Lean data and checks match the binary files
+Both checkers rejected five damaged witnesses. Python rejected two false bounds.
+python3 -I -O -B exit 0
+python3 -I -B -W error
+(26, 8, 7) 371 to 370 Johnson 371 448 loss 3 LP 2990/7 2600/7
+(27, 8, 8) 1252 to 1248 Johnson 1248 1514 loss 0 LP 40365/28 4995/4
+(29, 10, 11) 2036 to 2027 Johnson 2164 2331 loss 0 LP 1385475/674 857675/423
+(30, 10, 11) 2924 to 2737 Johnson 3043 3200 loss 0 LP 83128500/28219 14883960/5437
+(30, 10, 12) 5008 to 4573 Johnson 5067 5161 loss 0 LP 6927375/1348 1147965/251
+(31, 10, 7) 109 to 102 Johnson 110 109 loss 0 LP 775/7 15035/147
+(31, 10, 12) 7259 to 6924 Johnson 7070 7461 loss 0 LP 214748625/28219 1016476825/146799
+(32, 10, 12) 10446 to 10088 Johnson 11144 11078 loss 0 LP 2643060/229 1321530/131
+(33, 10, 7) 146 to 136 Johnson 150 157 loss 0 LP 5456/35 6688/49
+(34, 10, 8) 620 to 578 Johnson 578 668 loss 0 LP 23188/35 578
+(37, 10, 8) 832 to 831 Johnson 832 976 loss 3 LP 1887/2 1665/2
+(39, 6, 5) 889 to 888 Johnson 889 965 loss 2 LP 9139/10 4446/5
+(40, 6, 6) 5926 to 5920 Johnson 5920 6438 loss 0 LP 18278/3 5920
+(46, 8, 7) 4337 to 4336 Johnson 4337 4776 loss 2 LP 32637/7 30360/7
+(52, 8, 7) 7577 to 7576 Johnson 7577 8132 loss 2 LP 7735 53040/7
+(55, 8, 7) 9617 to 9616 Johnson 9617 9678 loss 2 LP 68211/7 67320/7
+(55, 10, 7) 707 to 706 Johnson 707 776 loss 2 LP 5247/7 4950/7
+(56, 10, 8) 4949 to 4942 Johnson 4942 5437 loss 0 LP 5247 4942
+719 comparisons
+deficit 26 8 7 level 3 required 15 available 5
+deficit 37 10 8 level 3 required 28 available 24
+deficit 39 6 5 level 2 required 2 available 0
+deficit 46 8 7 level 2 required 3 available 0
+deficit 52 8 7 level 2 required 3 available 0
+deficit 53 8 5 level 2 required 8 available 6
+deficit 55 8 7 level 2 required 3 available 0
+deficit 55 10 7 level 2 required 3 available 0
+dual 31 10 7 neighbours 76 ratio 15035/147 floor 102
+dual 33 10 7 neighbours 93 ratio 6688/49 floor 136
+dual 29 10 11 neighbours 528 ratio 857675/423 floor 2027
+dual 30 10 11 neighbours 594 ratio 14883960/5437 floor 2737
+dual 30 10 12 neighbours 792 ratio 1147965/251 floor 4573
+dual 31 10 12 neighbours 988 ratio 1016476825/146799 floor 6924
+dual 32 10 12 neighbours 1188 ratio 1321530/131 floor 10088
+upper 26 8 7 371 to 370 Upper.A26_8_7
+upper 27 8 8 1252 to 1248 Upper.A27_8_8
+upper 29 10 11 2036 to 2027 Spectral.A29_10_11
+upper 30 10 11 2924 to 2737 Spectral.A30_10_11
+upper 30 10 12 5008 to 4573 Spectral.A30_10_12
+upper 31 10 7 109 to 102 Spectral.A31_10_7
+upper 31 10 12 7259 to 6924 Spectral.A31_10_12
+upper 32 10 12 10446 to 10088 Spectral.A32_10_12
+upper 33 10 7 146 to 136 Spectral.A33_10_7
+upper 34 10 8 620 to 578 Spectral.A34_10_8
+upper 37 10 8 832 to 831 Upper.A37_10_8
+upper 39 6 5 889 to 888 Upper.A39_6_5
+upper 40 6 6 5926 to 5920 Upper.A40_6_6
+upper 46 8 7 4337 to 4336 Upper.A46_8_7
+upper 52 8 7 7577 to 7576 Upper.A52_8_7
+upper 55 8 7 9617 to 9616 Upper.A55_8_7
+upper 55 10 7 707 to 706 Upper.A55_10_7
+upper 56 10 8 4949 to 4942 Upper.A56_10_8
+n words pairs d8 d10 d12 d14
+44 2498 3118753 263434 663910 1362699 828710
+45 2619 3428271 273079 716220 1500645 938327
+46 2708 3665278 279289 754370 1604356 1027263
+47 2786 3879505 279339 787029 1694259 1118878
+53 4333 9385278 461003 1646420 4037563 3240292
+verified 18 upper bounds and 5 lower bounds
+14944 words 23477085 pairs
+Lean data and checks match the binary files
+Both checkers rejected five damaged witnesses. Python rejected two false bounds.
+python3 -I -B -W error exit 0

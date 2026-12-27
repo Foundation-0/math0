@@ -1,0 +1,120 @@
+Lean 4.37.1
+lake build --wfail && lake env leanchecker --fresh Lower
+ℹ [4/9] Built Upper (1.1s)
+info: Upper.lean:201:0: 'Upper.johnson' does not depend on any axioms
+info: Upper.lean:202:0: 'Upper.capTail' does not depend on any axioms
+info: Upper.lean:203:0: 'Upper.base' does not depend on any axioms
+info: Upper.lean:261:0: 'Upper.refineOne' does not depend on any axioms
+info: Upper.lean:318:0: 'Upper.sumGap' does not depend on any axioms
+info: Upper.lean:319:0: 'Upper.five' does not depend on any axioms
+info: Upper.lean:357:0: 'Upper.A39_6_5' does not depend on any axioms
+info: Upper.lean:358:0: 'Upper.A40_6_6' does not depend on any axioms
+info: Upper.lean:359:0: 'Upper.A46_8_7' does not depend on any axioms
+info: Upper.lean:360:0: 'Upper.A52_8_7' does not depend on any axioms
+info: Upper.lean:361:0: 'Upper.A55_8_7' does not depend on any axioms
+info: Upper.lean:362:0: 'Upper.A55_10_7' does not depend on any axioms
+info: Upper.lean:363:0: 'Upper.A56_10_8' does not depend on any axioms
+ℹ [7/9] Built Lower (460s)
+info: Lower.lean:218:0: 'Packing.selection' does not depend on any axioms
+info: Lower.lean:219:0: 'Packing.count' does not depend on any axioms
+info: Lower.lean:220:0: 'Packing.runJoin' does not depend on any axioms
+info: Lower.lean:221:0: 'Packing.sound' does not depend on any axioms
+info: Lower.lean:712:0: 'Lower.A44_8_7' does not depend on any axioms
+info: Lower.lean:1224:0: 'Lower.A45_8_7' does not depend on any axioms
+info: Lower.lean:1766:0: 'Lower.A46_8_7' does not depend on any axioms
+info: Lower.lean:2338:0: 'Lower.A47_8_7' does not depend on any axioms
+info: Lower.lean:3316:0: 'Lower.A53_8_7' does not depend on any axioms
+Build completed successfully (9 jobs).
+Lower build and fresh replay exit 0
+lake build --wfail && lake env leanchecker --fresh Upper
+ℹ [3/13] Replayed Upper
+info: Upper.lean:201:0: 'Upper.johnson' does not depend on any axioms
+info: Upper.lean:202:0: 'Upper.capTail' does not depend on any axioms
+info: Upper.lean:203:0: 'Upper.base' does not depend on any axioms
+info: Upper.lean:261:0: 'Upper.refineOne' does not depend on any axioms
+info: Upper.lean:318:0: 'Upper.sumGap' does not depend on any axioms
+info: Upper.lean:319:0: 'Upper.five' does not depend on any axioms
+info: Upper.lean:357:0: 'Upper.A39_6_5' does not depend on any axioms
+info: Upper.lean:358:0: 'Upper.A40_6_6' does not depend on any axioms
+info: Upper.lean:359:0: 'Upper.A46_8_7' does not depend on any axioms
+info: Upper.lean:360:0: 'Upper.A52_8_7' does not depend on any axioms
+info: Upper.lean:361:0: 'Upper.A55_8_7' does not depend on any axioms
+info: Upper.lean:362:0: 'Upper.A55_10_7' does not depend on any axioms
+info: Upper.lean:363:0: 'Upper.A56_10_8' does not depend on any axioms
+info: Upper.lean:477:0: 'Upper.tripleLoss' does not depend on any axioms
+info: Upper.lean:478:0: 'Upper.full' does not depend on any axioms
+info: Upper.lean:479:0: 'Upper.aggregate' does not depend on any axioms
+info: Upper.lean:480:0: 'Upper.third' does not depend on any axioms
+info: Upper.lean:481:0: 'Upper.combine' does not depend on any axioms
+info: Upper.lean:505:0: 'Upper.A26_8_7' does not depend on any axioms
+info: Upper.lean:506:0: 'Upper.A27_8_8' does not depend on any axioms
+info: Upper.lean:507:0: 'Upper.A37_10_8' does not depend on any axioms
+ℹ [7/13] Replayed Lower
+info: Lower.lean:218:0: 'Packing.selection' does not depend on any axioms
+info: Lower.lean:219:0: 'Packing.count' does not depend on any axioms
+info: Lower.lean:220:0: 'Packing.runJoin' does not depend on any axioms
+info: Lower.lean:221:0: 'Packing.sound' does not depend on any axioms
+info: Lower.lean:712:0: 'Lower.A44_8_7' does not depend on any axioms
+info: Lower.lean:1224:0: 'Lower.A45_8_7' does not depend on any axioms
+info: Lower.lean:1766:0: 'Lower.A46_8_7' does not depend on any axioms
+info: Lower.lean:2338:0: 'Lower.A47_8_7' does not depend on any axioms
+info: Lower.lean:3316:0: 'Lower.A53_8_7' does not depend on any axioms
+ℹ [11/13] Replayed Spectral
+info: Spectral.lean:156:0: 'Spectral.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:497:0: 'Spectral.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:706:0: 'Spectral.A31_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:722:0: 'Spectral.A33_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:738:0: 'Spectral.A29_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:754:0: 'Spectral.A30_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:770:0: 'Spectral.A30_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:786:0: 'Spectral.A31_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:802:0: 'Spectral.A32_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:811:0: 'Spectral.A34_10_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13 jobs).
+Upper build and fresh replay exit 0
+lake build --wfail && lake env leanchecker --fresh Spectral
+ℹ [4/13] Replayed Lower
+info: Lower.lean:218:0: 'Packing.selection' does not depend on any axioms
+info: Lower.lean:219:0: 'Packing.count' does not depend on any axioms
+info: Lower.lean:220:0: 'Packing.runJoin' does not depend on any axioms
+info: Lower.lean:221:0: 'Packing.sound' does not depend on any axioms
+info: Lower.lean:712:0: 'Lower.A44_8_7' does not depend on any axioms
+info: Lower.lean:1224:0: 'Lower.A45_8_7' does not depend on any axioms
+info: Lower.lean:1766:0: 'Lower.A46_8_7' does not depend on any axioms
+info: Lower.lean:2338:0: 'Lower.A47_8_7' does not depend on any axioms
+info: Lower.lean:3316:0: 'Lower.A53_8_7' does not depend on any axioms
+ℹ [8/13] Built Upper (1.0s)
+info: Upper.lean:201:0: 'Upper.johnson' does not depend on any axioms
+info: Upper.lean:202:0: 'Upper.capTail' does not depend on any axioms
+info: Upper.lean:203:0: 'Upper.base' does not depend on any axioms
+info: Upper.lean:261:0: 'Upper.refineOne' does not depend on any axioms
+info: Upper.lean:318:0: 'Upper.sumGap' does not depend on any axioms
+info: Upper.lean:319:0: 'Upper.five' does not depend on any axioms
+info: Upper.lean:357:0: 'Upper.A39_6_5' does not depend on any axioms
+info: Upper.lean:358:0: 'Upper.A40_6_6' does not depend on any axioms
+info: Upper.lean:359:0: 'Upper.A46_8_7' does not depend on any axioms
+info: Upper.lean:360:0: 'Upper.A52_8_7' does not depend on any axioms
+info: Upper.lean:361:0: 'Upper.A55_8_7' does not depend on any axioms
+info: Upper.lean:362:0: 'Upper.A55_10_7' does not depend on any axioms
+info: Upper.lean:363:0: 'Upper.A56_10_8' does not depend on any axioms
+info: Upper.lean:477:0: 'Upper.tripleLoss' does not depend on any axioms
+info: Upper.lean:478:0: 'Upper.full' does not depend on any axioms
+info: Upper.lean:479:0: 'Upper.aggregate' does not depend on any axioms
+info: Upper.lean:480:0: 'Upper.third' does not depend on any axioms
+info: Upper.lean:481:0: 'Upper.combine' does not depend on any axioms
+info: Upper.lean:505:0: 'Upper.A26_8_7' does not depend on any axioms
+info: Upper.lean:506:0: 'Upper.A27_8_8' does not depend on any axioms
+info: Upper.lean:507:0: 'Upper.A37_10_8' does not depend on any axioms
+ℹ [11/13] Built Spectral (4.3s)
+info: Spectral.lean:156:0: 'Spectral.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:497:0: 'Spectral.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:706:0: 'Spectral.A31_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:722:0: 'Spectral.A33_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:738:0: 'Spectral.A29_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:754:0: 'Spectral.A30_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:770:0: 'Spectral.A30_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:786:0: 'Spectral.A31_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:802:0: 'Spectral.A32_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectral.lean:811:0: 'Spectral.A34_10_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13 jobs).
+Spectral build and fresh replay exit 0

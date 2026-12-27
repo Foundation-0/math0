@@ -1,0 +1,12 @@
+name = "codes"
+version = "1.0.0"
+defaultTargets = ["Upper", "Lower", "Spectral"]
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "Spectral"
