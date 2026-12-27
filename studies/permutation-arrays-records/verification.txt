@@ -1,0 +1,18 @@
+2026-12-27
+oracle_a.py -I -B passed
+oracle_a.py -I -O -B passed
+oracle_a.py -I -B -W error passed
+oracle_b.py -I -B passed
+oracle_b.py -I -O -B passed
+oracle_b.py -I -B -W error passed
+264 invalid inputs rejected across all modes
+C++17 replay matched all 11 files and the pair counts
+The second small search reproduced all 121 rows
+PASS README.md
+summary: 0 failure(s), 0 warning(s)
+PASS FINDINGS.md
+summary: 0 failure(s), 0 warning(s)
+PASS REPORT.md
+summary: 0 failure(s), 0 warning(s)
+PASS WHY_PEEL.md
+summary: 0 failure(s), 0 warning(s)
