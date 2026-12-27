@@ -1,0 +1,113 @@
+{
+  "cases": {
+    "braid_forest_level": {
+      "checks": 150,
+      "results": {
+        "identity": "forest det==matching at levels m and m+1; ratio=(p^3-p)*xyz+p*det",
+        "negative_control": "triangle det-matching=2abc != 0",
+        "status": "SURVIVES",
+        "sweep_cases": 48,
+        "tampered_control": "dropping 2abc term breaks determinant"
+      }
+    },
+    "braid_triangle_gather": {
+      "checks": 167,
+      "results": {
+        "identity": "det M - matching = 2abc on triangle with gather widths",
+        "negative_control": "4-cycle gap = -2abcd != 2abc",
+        "status": "SURVIVES",
+        "sweep_cases": 162,
+        "tampered_control": "off-by-one gather changes values, identity invariant"
+      }
+    },
+    "fwht_sign_spectrum": {
+      "checks": 794,
+      "results": {
+        "integral_lifts": {
+          "2": 4,
+          "4": 8,
+          "8": 16
+        },
+        "pairwise_fails": [
+          1,
+          1,
+          1,
+          -1
+        ],
+        "rna_mismatches": 128,
+        "rne_mismatches": 0,
+        "squared_norm": 2105353,
+        "tested_n": [
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    "qldpc_cochain": {
+      "checks": 26,
+      "results": {
+        "cochain_dims": {
+          "P14": [
+            0,
+            28,
+            0
+          ],
+          "P17": [
+            0,
+            34,
+            0
+          ],
+          "P24": [
+            0,
+            48,
+            0
+          ],
+          "Q20": [
+            2,
+            44,
+            2
+          ]
+        },
+        "g_2": 1,
+        "g_24": 144,
+        "g_6": 4,
+        "p17_mutation_defects": 102,
+        "p17_total_pairs": 7225
+      }
+    },
+    "quotient_flow_safety": {
+      "checks": 35,
+      "results": {
+        "base": [
+          8,
+          7,
+          6
+        ],
+        "full_3d_safe": 33,
+        "limit": 10,
+        "projected_2d": 143,
+        "projected_unsafe": 13,
+        "radius": 2
+      }
+    },
+    "sram_gather": {
+      "checks": 360,
+      "results": {
+        "concrete": [
+          16,
+          35,
+          4,
+          3
+        ],
+        "eligible": 178,
+        "excluded": 14,
+        "formula": "W(F_h)=k+1_{d+t<h}, t=gcd(B,p)|h, B=32",
+        "miss_by_one": 56,
+        "optimal": 122
+      }
+    }
+  },
+  "experiments": 6,
+  "total_checks": 1532
+}
