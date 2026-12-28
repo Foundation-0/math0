@@ -1,0 +1,69 @@
+verify_delta3.py: independent check of L3 = S3 u (TanSp+S1) u C_1 u C_2 u C_3
+PASS F_3 bitsliced add/neg/dot exhaustive self-test (errors=0)
+[1] rigidity lemma
+  rigidity p=2 2x2x2: ordered zero-sum triples of nonzero rank-ones = 162, violations = 0
+PASS rigidity lemma p=2 2x2x2
+  rigidity p=2 2x2x3: ordered zero-sum triples of nonzero rank-ones = 630, violations = 0
+PASS rigidity lemma p=2 2x2x3
+  rigidity p=3 2x2x2: ordered zero-sum triples of nonzero rank-ones = 2432, violations = 0
+PASS rigidity lemma p=3 2x2x2
+  rigidity p=3 2x2x3: ordered zero-sum triples of nonzero rank-ones = 15392, violations = 0
+PASS rigidity lemma p=3 2x2x3
+  rigidity p=2 3x3x3: ordered zero-sum triples of nonzero rank-ones = 6174, violations = 0
+PASS rigidity lemma p=2 3x3x3
+  (3x3x3 over F_3 skipped: 4394^2 pairs is too slow in pure Python)
+[5] census (run before [2]-[4] so the F_2 3x3x3 bitmap can be cross-checked)
+  census p=2 2x2x2: total=256 |S3|=256 |B|=256 |C1uC2uC3|=244 |L3|=256 excluded=0 C_not_in_S3uB=0
+  census p=2 2x2x3: total=4096 |S3|=4096 |B|=4096 |C1uC2uC3|=3004 |L3|=4096 excluded=0 C_not_in_S3uB=0
+  census p=2 2x3x3: total=262144 |S3|=102376 |B|=169408 |C1uC2uC3|=48868 |L3|=204688 excluded=57456 C_not_in_S3uB=7056
+    first excluded tensor (entries in (i,j,k) order) = 001010100010100000, flattening ranks = (2, 3, 3)
+  census p=3 2x2x2: total=6561 |S3|=6561 |B|=6561 |C1uC2uC3|=5697 |L3|=6561 excluded=0 C_not_in_S3uB=0
+  census p=3 2x2x3: total=531441 |S3|=531441 |B|=531441 |C1uC2uC3|=250641 |L3|=531441 excluded=0 C_not_in_S3uB=0
+  (p=3 sizes 2x3x3 and 3x3x3 skipped: universe 3^18 / 3^27 too large)
+  census p=2 3x3x3: total=134217728 |S3|=2415848 |B|=4218656 |C1uC2uC3|=806492 |L3|=5897984 excluded=128319744 C_not_in_S3uB=296352
+    first excluded tensor (entries in (i,j,k) order) = 001010100010100000000000000, flattening ranks = (2, 3, 3)
+    excluded with flattening ranks exactly (3,3,3) = 127113168
+    first such tensor = 000001100010000000100000000, recomputed flattening ranks = (3, 3, 3)
+PASS p=2 3x3x3 first excluded (3,3,3) tensor has flattening ranks (3,3,3)
+  smallest size (in the order 2x2x2, 2x2x3, 2x3x3, 3x3x3) with an excluded tensor: p=2 2x3x3
+[2]+[3] witnesses ALG and STR
+  ALG p=2: in C_3=True in S3=False in B=False flattening ranks=(3, 3, 3)
+PASS ALG in C_3 (p=2)
+PASS ALG not in S3 (p=2)
+PASS ALG not in B = TanSp + S1 (p=2)
+PASS ALG census flags agree: in C, not in S3 u B (p=2)
+PASS ALG integer lift: X = 0 mod p (p=2)
+PASS ALG integer lift: X/p = ALG mod p (p=2)
+  STR p=2: flattening ranks=(3, 3, 3) Strassen commutator K=[[1, 0, 0], [0, 1, 0], [0, 0, 0]] in S3=False in B=False in C_1,C_2,C_3=[False, False, False]
+PASS STR flattening ranks (3,3,3) (p=2)
+PASS STR Strassen commutator nonzero (p=2)
+PASS STR not in L3 (p=2)
+PASS STR census flags agree: not in L3 (p=2)
+  ALG p=3: in C_3=True in S3=False in B=False flattening ranks=(3, 3, 3)
+PASS ALG in C_3 (p=3)
+PASS ALG not in S3 (p=3)
+PASS ALG not in B = TanSp + S1 (p=3)
+PASS ALG integer lift: X = 0 mod p (p=3)
+PASS ALG integer lift: X/p = ALG mod p (p=3)
+  STR p=3: flattening ranks=(3, 3, 3) Strassen commutator K=[[1, 0, 0], [0, 2, 0], [0, 0, 0]] in S3=False in B=False in C_1,C_2,C_3=[False, False, False]
+PASS STR flattening ranks (3,3,3) (p=3)
+PASS STR Strassen commutator nonzero (p=3)
+PASS STR not in L3 (p=3)
+  CONCLUSION: Branch C produces residues outside sigma_3 u (TanSp + S1) (ALG, p=2 and p=3).
+[x] consistency of membership tests against the F_2 3x3x3 census bitmap
+  random tensors compared: 1500, flag mismatches: 0
+PASS independent S3/B/C tests agree with census bitmap on F_2 3x3x3
+[4] random integer lifts, 3x3x3
+  lifts p=2 branch=all_divisible: samples=1500 R in L3=1500 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=2 all_divisible all in L3
+  lifts p=2 branch=one_div_two_cancel: samples=1500 R in L3=1500 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=2 one_div_two_cancel all in L3
+  lifts p=2 branch=three_cancel: samples=1500 R in L3=1500 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=2 three_cancel all in L3
+  lifts p=3 branch=all_divisible: samples=400 R in L3=400 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=3 all_divisible all in L3
+  lifts p=3 branch=one_div_two_cancel: samples=400 R in L3=400 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=3 one_div_two_cancel all in L3
+  lifts p=3 branch=three_cancel: samples=400 R in L3=400 R not in L3=0 sum-not-0-mod-p=0
+PASS random lifts p=3 three_cancel all in L3
+SUMMARY: 0 check(s) failed
