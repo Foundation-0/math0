@@ -1,0 +1,9 @@
+name = "eim1_cert"
+version = "1.0.0"
+defaultTargets = ["Eim1Cert"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Eim1Cert"
