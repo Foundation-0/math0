@@ -1,0 +1,347 @@
+import Init
+
+namespace Oblique
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 30000
+set_option Elab.async false
+set_option exponentiation.threshold 2500
+
+-- Pack signed coefficient vectors, least significant coordinate first.
+def pack (b : Int) (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n+1 => f 0 + b * pack b (fun i => f (i+1)) n
+
+theorem pack_congr {f g : Nat → Int} {n : Nat} (b : Int)
+    (h : ∀ i, i < n → f i = g i) : pack b f n = pack b g n := by
+  induction n generalizing f g with
+  | zero => rfl
+  | succ n ih =>
+    rw [pack, pack, h 0 (by omega), ih (f := fun i => f (i+1))
+      (g := fun i => g (i+1)) (fun i hi => h (i+1) (by omega))]
+
+theorem pack_zero (b : Int) (n : Nat) : pack b (fun _ => 0) n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pack, ih, Int.mul_zero, Int.add_zero]
+
+theorem pack_add (b : Int) (f g : Nat → Int) (n : Nat) :
+    pack b (fun i => f i + g i) n = pack b f n + pack b g n := by
+  induction n generalizing f g with
+  | zero => rfl
+  | succ n ih =>
+    rw [pack, pack, pack, ih (fun i => f (i+1)) (fun i => g (i+1)), Int.mul_add]
+    omega
+
+theorem pack_sub (b : Int) (f g : Nat → Int) (n : Nat) :
+    pack b (fun i => f i - g i) n = pack b f n - pack b g n := by
+  induction n generalizing f g with
+  | zero => rfl
+  | succ n ih =>
+    rw [pack, pack, pack, ih (fun i => f (i+1)) (fun i => g (i+1)), Int.mul_sub]
+    omega
+
+theorem pack_mul (b c : Int) (f : Nat → Int) (n : Nat) :
+    pack b (fun i => c * f i) n = c * pack b f n := by
+  induction n generalizing f with
+  | zero => exact (Int.mul_zero _).symm
+  | succ n ih =>
+    rw [pack, pack, ih (fun i => f (i+1)), Int.mul_add, Int.mul_left_comm b c]
+
+-- A difference of less than a radix in each digit prevents a carry from
+-- cancelling the lowest nonzero difference. This works for signed digits.
+def Close (b x y : Int) : Prop := -b < x-y ∧ x-y < b
+
+theorem close_pack {b : Int} (hb : 0 < b) {n : Nat} {f g : Nat → Int}
+    (hc : ∀ i, i < n → Close b (f i) (g i)) :
+    Close (b^n) (pack b f n) (pack b g n) := by
+  induction n generalizing f g with
+  | zero => simp [Close, pack]
+  | succ n ih =>
+    have t := ih (f := fun i => f (i+1)) (g := fun i => g (i+1))
+      (fun i hi => hc (i+1) (by omega))
+    have h := hc 0 (by omega)
+    unfold Close at h t ⊢
+    rw [pack, pack, Int.pow_succ, Int.mul_comm _ b]
+    generalize pack b (fun i => f (i+1)) n = x at t ⊢
+    generalize pack b (fun i => g (i+1)) n = y at t ⊢
+    have l := Int.mul_le_mul_of_nonneg_left (show -(b^n) + 1 ≤ x-y by omega) (Int.le_of_lt hb)
+    have r := Int.mul_le_mul_of_nonneg_left (show x-y ≤ b^n - 1 by omega) (Int.le_of_lt hb)
+    rw [Int.mul_add, Int.mul_one, Int.mul_neg, Int.mul_sub] at l
+    rw [Int.mul_sub, Int.mul_sub, Int.mul_one] at r
+    omega
+
+theorem unpack {b : Int} (hb : 0 < b) {n : Nat} {f g : Nat → Int}
+    (hc : ∀ i, i < n → Close b (f i) (g i)) (he : pack b f n = pack b g n) :
+    ∀ i, i < n → f i = g i := by
+  induction n generalizing f g with
+  | zero => intro i hi; omega
+  | succ n ih =>
+    have h := hc 0 (by omega)
+    unfold Close at h
+    rw [pack, pack] at he
+    have tail : pack b (fun i => f (i+1)) n = pack b (fun i => g (i+1)) n := by
+      generalize pack b (fun i => f (i+1)) n = x at he ⊢
+      generalize pack b (fun i => g (i+1)) n = y at he ⊢
+      by_cases h₁ : x < y
+      · have l := Int.mul_le_mul_of_nonneg_left (show x+1 ≤ y by omega) (Int.le_of_lt hb)
+        rw [Int.mul_add, Int.mul_one] at l
+        omega
+      by_cases h₂ : y < x
+      · have l := Int.mul_le_mul_of_nonneg_left (show y+1 ≤ x by omega) (Int.le_of_lt hb)
+        rw [Int.mul_add, Int.mul_one] at l
+        omega
+      omega
+    intro i hi
+    cases i with
+    | zero => rw [tail] at he; omega
+    | succ i =>
+      exact ih (f := fun i => f (i+1)) (g := fun i => g (i+1))
+        (fun k hk => hc (k+1) (by omega)) tail i (by omega)
+
+def digit (x s i : Nat) : Nat := (x >>> (s*i)) % 2^s
+
+theorem repack {x s n : Nat} (h : x >>> (s*n) = 0) :
+    pack (↑(2^s : Nat)) (fun i => ↑(digit x s i)) n = ↑x := by
+  induction n generalizing x with
+  | zero => simp at h; rw [h]; rfl
+  | succ n ih =>
+    rw [Nat.mul_succ, Nat.add_comm, Nat.shiftRight_add] at h
+    have hshift (i : Nat) : digit x s (i+1) = digit (x >>> s) s i := by
+      simp only [digit, Nat.mul_succ, Nat.add_comm (s*i), Nat.shiftRight_add]
+    rw [pack, show (fun i => (↑(digit x s (i+1)) : Int)) = (fun i => ↑(digit (x >>> s) s i))
+      from funext (fun i => congrArg Int.ofNat (hshift i)), ih h]
+    simp only [digit, Nat.mul_zero, Nat.pow_zero, Nat.div_one, Nat.shiftRight_eq_div_pow,
+      ← Int.natCast_mul, ← Int.natCast_add, Nat.mod_add_div]
+
+theorem masked {x mask s i : Nat} (h : x &&& mask = x) : digit x s i ≤ digit mask s i := by
+  unfold digit
+  rw [← h, Nat.shiftRight_and_distrib, Nat.and_mod_two_pow]
+  exact Nat.and_le_right
+
+theorem single (b c : Int) (i n : Nat) (h : i < n) :
+    pack b (fun k => if k = i then c else 0) n = b^i * c := by
+  induction n generalizing i with
+  | zero => omega
+  | succ n ih =>
+    cases i with
+    | zero =>
+      rw [pack]
+      simp only [ite_true, Nat.succ_ne_zero, ite_false, pack_zero, Int.mul_zero,
+        Int.add_zero, Int.pow_zero, Int.one_mul]
+    | succ i =>
+      rw [pack]
+      simp only [Nat.zero_ne_add_one, ite_false, Nat.succ.injEq, Int.zero_add]
+      rw [ih i (by omega), Int.pow_succ, Int.mul_comm _ b, Int.mul_assoc]
+
+abbrev Term := Nat × Nat × Nat
+TERMS
+
+def B : Int := 2^25
+
+def u (t : Term) (i : Nat) : Int := ↑(digit t.1 2475 i) - 4
+def v (t : Term) (j : Nat) : Int := ↑((t.2.1 >>> (6*j)) % 64) - 32
+def w (t : Term) (k : Nat) : Int := ↑(digit t.2.2 25 k) - 256
+
+def valid (t : Term) : Bool :=
+  t.1 &&& maskU == t.1 && t.2.2 &&& maskW == t.2.2 &&
+    t.1 >>> (2475*99) == 0 && t.2.2 >>> (25*99) == 0
+
+def coeff (i j k : Nat) : List Term → Int
+  | [] => 0
+  | t::ts => v t j * (u t i * w t k) + coeff i j k ts
+
+def goal (i j k : Nat) : Int :=
+  if i%11 = j/11 then (if k = (i/11)*11+j%11 then 16 else 0) else 0
+
+def val (j : Nat) : List Term → Int
+  | [] => 0
+  | t::ts =>
+    if (t.2.1 >>> (6*j)) % 64 == 32 then val j ts else
+      v t j * ((Int.ofNat t.1 - Int.ofNat U0) * (Int.ofNat t.2.2 - Int.ofNat W0)) + val j ts
+
+def want (j : Nat) : Int :=
+  pack (B^99) (fun i => if i%11 = j/11 then B^((i/11)*11+j%11) * 16 else 0) 99
+
+theorem checks : data.length = 702 ∧ data.all valid = true := by decide +kernel
+theorem masks : ((List.range 99).all fun i =>
+    digit maskU 2475 i == 7 && digit maskW 25 i == 511) = true := by decide +kernel
+theorem offsets : pack (B^99) (fun _ => 4) 99 = ↑U0 ∧ pack B (fun _ => 256) 99 = ↑W0 :=
+  by decide +kernel
+
+theorem flatten (f : Nat → Nat → Int) (j : Nat)
+    (h : ∀ i k, i < 99 → k < 99 → Close B (f i k) (goal i j k))
+    (he : pack (B^99) (fun i => pack B (f i) 99) 99 =
+      pack (B^99) (fun i => pack B (goal i j) 99) 99) :
+    ∀ i k, i < 99 → k < 99 → f i k = goal i j k := by
+  intro i k hi hk
+  exact unpack (b := B) (by decide) (fun z hz => h i z hi hz)
+    (unpack (b := B^99) (by decide) (fun y hy =>
+      close_pack (b := B) (by decide) (fun z hz => h y z hy hz)) he i hi) k hk
+
+theorem dimensions (t : Term) (ht : valid t = true) (i k : Nat) (hi : i < 99) (hk : k < 99) :
+    (u t i).natAbs ≤ 4 ∧ (w t k).natAbs ≤ 256 := by
+  simp only [valid, Bool.and_eq_true, beq_iff_eq] at ht
+  have a := List.all_eq_true.mp masks i (List.mem_range.mpr hi)
+  have b := List.all_eq_true.mp masks k (List.mem_range.mpr hk)
+  simp only [Bool.and_eq_true, beq_iff_eq] at a b
+  have l := masked (s := 2475) (i := i) ht.1.1.1
+  have r := masked (s := 25) (i := k) ht.1.1.2
+  unfold u w
+  omega
+
+theorem sizeBound (i j k : Nat) (hi : i < 99) (hk : k < 99) (ts : List Term)
+    (ht : ts.all valid = true) : (coeff i j k ts).natAbs ≤ 32768 * ts.length := by
+  induction ts with
+  | nil => simp [coeff]
+  | cons t ts ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at ht
+    have ⟨hu,hw⟩ := dimensions t ht.1 i k hi hk
+    have hv : (v t j).natAbs ≤ 32 := by unfold v; omega
+    rw [coeff, List.length_cons]
+    apply Nat.le_trans (Int.natAbs_add_le _ _)
+    rw [Int.natAbs_mul, Int.natAbs_mul]
+    have ht' := Nat.mul_le_mul hv (Nat.mul_le_mul hu hw)
+    have hs := ih ht.2
+    omega
+
+theorem target_eq (j : Nat) :
+    pack (B^99) (fun i => pack B (goal i j) 99) 99 = want j := by
+  apply pack_congr
+  intro i hi
+  unfold goal
+  by_cases h : i%11 = j/11
+  · simp only [h, ite_true]
+    exact single B 16 ((i/11)*11+j%11) 99 (by omega)
+  · simp only [h, ite_false, pack_zero]
+
+theorem source_eq (j : Nat) (ts : List Term) (ht : ts.all valid = true) :
+    pack (B^99) (fun i => pack B (fun k => coeff i j k ts) 99) 99 = val j ts := by
+  induction ts with
+  | nil => simp only [coeff, pack_zero, val]
+  | cons t ts ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at ht
+    have h := ht.1
+    simp only [valid, Bool.and_eq_true, beq_iff_eq] at h
+    have uu : pack (B^99) (u t) 99 = ↑t.1 - ↑U0 := by
+      unfold u
+      rw [pack_sub, offsets.1]
+      exact congrArg (· - (↑U0 : Int)) (repack (x := t.1) (s := 2475) (n := 99) h.1.2)
+    have ww : pack B (w t) 99 = ↑t.2.2 - ↑W0 := by
+      unfold w
+      rw [pack_sub, offsets.2]
+      exact congrArg (· - (↑W0 : Int)) (repack (x := t.2.2) (s := 25) (n := 99) h.2)
+    have hz := ih ht.2
+    simp only [coeff, pack_add, pack_mul, hz]
+    rw [show (fun i => u t i * pack B (w t) 99) =
+      (fun i => pack B (w t) 99 * u t i) from funext (fun _ => Int.mul_comm _ _),
+      pack_mul, uu, ww, Int.mul_comm (_ - ↑W0) (_ - ↑U0), val]
+    split
+    · rename_i he
+      have hv : v t j = 0 := by unfold v; simp only [beq_iff_eq] at he; omega
+      rw [hv, Int.zero_mul, Int.zero_add]
+    · rfl
+
+def checked (r : Nat) : Bool :=
+  (List.range 11).all (fun c => val (11*r+c) data == want (11*r+c))
+
+theorem row0 : checked 0 = true := by decide +kernel
+theorem row1 : checked 1 = true := by decide +kernel
+theorem row2 : checked 2 = true := by decide +kernel
+theorem row3 : checked 3 = true := by decide +kernel
+theorem row4 : checked 4 = true := by decide +kernel
+theorem row5 : checked 5 = true := by decide +kernel
+theorem row6 : checked 6 = true := by decide +kernel
+theorem row7 : checked 7 = true := by decide +kernel
+theorem row8 : checked 8 = true := by decide +kernel
+theorem row9 : checked 9 = true := by decide +kernel
+theorem row10 : checked 10 = true := by decide +kernel
+
+theorem all_columns (j : Nat) (hj : j < 121) : val j data = want j := by
+  have h : ∀ r : Nat, r < 11 → checked r = true := by
+    intro r hr
+    rcases (show r=0 ∨ r=1 ∨ r=2 ∨ r=3 ∨ r=4 ∨ r=5 ∨ r=6 ∨ r=7 ∨ r=8 ∨ r=9 ∨ r=10 from
+      by omega) with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact row0
+    · exact row1
+    · exact row2
+    · exact row3
+    · exact row4
+    · exact row5
+    · exact row6
+    · exact row7
+    · exact row8
+    · exact row9
+    · exact row10
+  have a := List.all_eq_true.mp (h (j/11) (by omega)) (j%11) (List.mem_range.mpr (by omega))
+  rw [show 11*(j/11)+j%11 = j by omega] at a
+  exact eq_of_beq a
+
+-- Every coefficient of the integer tensor equals 16 times the matrix product.
+theorem rank702 (i j k : Nat) (hi : i < 99) (hj : j < 121) (hk : k < 99) :
+    coeff i j k data = goal i j k := by
+  apply flatten (fun a c => coeff a j c data) j _ _ i k hi hk
+  · intro a c ha hc
+    have h := sizeBound a j c ha hc data checks.2
+    rw [checks.1] at h
+    change Close 33554432 (coeff a j c data) (goal a j c)
+    unfold Close goal
+    split
+    · split <;> omega
+    · omega
+  · rw [target_eq, source_eq j data checks.2, all_columns j hj]
+
+-- n/d cannot be represented by x/y, even after clearing denominators
+-- modulo four, if n and y are odd while d is even.
+theorem evenDenominator {n d : Int} (hn : n%2 = 1) (hd : d%2 = 0)
+    (x y : Int) (hy : y%2 = 1) : (d*x)%4 ≠ (n*y)%4 := by
+  have h := Int.mul_emod d x 2
+  have g := Int.mul_emod n y 2
+  rw [hd, Int.zero_mul] at h
+  rw [hn, hy] at g
+  omega
+
+def witnesses : List (Int × Int) := [WITNESSES]
+
+theorem witnessed : witnesses.length = 58 ∧
+    ∀ t ∈ witnesses, ∀ x y : Int, y%2 = 1 → (t.2*x)%4 ≠ (t.1*y)%4 := by
+  constructor
+  · decide +kernel
+  · intro t ht
+    have a : (witnesses.all fun z => z.1%2 == 1 && z.2%2 == 0) = true := by decide +kernel
+    have e := List.all_eq_true.mp a t ht
+    simp only [Bool.and_eq_true, beq_iff_eq] at e
+    exact evenDenominator e.1 e.2
+
+def sample := data[40]?.getD (0,0,0)
+
+theorem fixedTerm : u sample 2 * v sample 28 * w sample 7 = -1 ∧
+    ∀ x y : Int, y%2 = 1 → (16*x)%4 ≠ (u sample 2 * v sample 28 * w sample 7 * y)%4 := by
+  have h : u sample 2 * v sample 28 * w sample 7 = -1 := by decide +kernel
+  exact ⟨h, evenDenominator (by rw [h]; decide) (by decide)⟩
+
+-- The small oblique restriction used in the flip search.
+abbrev Triple := List Int × List Int × List Int
+def small : List Triple := [
+RESTRICTION]
+
+def entry (i j k : Nat) : Int :=
+  small.foldl (fun a t => a + t.1[i]?.getD 0 * t.2.1[j]?.getD 0 * t.2.2[k]?.getD 0) 0
+
+def expected (i j k : Nat) : Int :=
+  if i%3 == j/3 && i/3 == k/3 && j%3 == k%3 then 8 else 0
+
+theorem restricted : small.length = 24 ∧
+    ∀ i j k : Nat, i < 6 → j < 9 → k < 6 → entry i j k = expected i j k := by
+  have h : ((List.range 6).all fun i => (List.range 9).all fun j =>
+      (List.range 6).all fun k => entry i j k == expected i j k) = true := by decide +kernel
+  refine ⟨by decide +kernel, ?_⟩
+  intro i j k hi hj hk
+  have a := List.all_eq_true.mp h i (List.mem_range.mpr hi)
+  have b := List.all_eq_true.mp a j (List.mem_range.mpr hj)
+  exact eq_of_beq (List.all_eq_true.mp b k (List.mem_range.mpr hk))
+
+#print axioms rank702
+#print axioms witnessed
+#print axioms fixedTerm
+#print axioms restricted
+end Oblique

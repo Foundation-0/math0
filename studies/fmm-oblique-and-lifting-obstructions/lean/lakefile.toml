@@ -1,0 +1,15 @@
+name = "bilinear"
+version = "1.0.0"
+defaultTargets = ["Identities", "Rectangles", "Lifting", "Oblique"]
+
+[[lean_lib]]
+name = "Identities"
+
+[[lean_lib]]
+name = "Rectangles"
+
+[[lean_lib]]
+name = "Lifting"
+
+[[lean_lib]]
+name = "Oblique"

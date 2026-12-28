@@ -1,0 +1,208 @@
+import Init
+
+namespace Lifting
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 6000
+
+-- The support of a dual certificate is a list of tensor coordinates.
+abbrev Row := Nat × Nat × Nat
+abbrev Term := Nat × Nat × Nat
+abbrev Delta := (Nat → Int) × (Nat → Int) × (Nat → Int)
+def S {α : Type} (xs : List α) (f : α → Int) : Int :=
+  (xs.map f).sum
+
+theorem S_add {α : Type} (xs : List α) (f g : α → Int) :
+    S xs (fun t => f t + g t) = S xs f + S xs g := by
+  induction xs with
+  | nil => simp [S]
+  | cons x xs ih =>
+    simp only [S, List.map_cons, List.sum_cons] at ih ⊢
+    omega
+
+theorem S_mod {α : Type} (xs : List α) (f g : α → Int)
+    (h : ∀ t ∈ xs, f t % 4 = g t % 4) : S xs f % 4 = S xs g % 4 := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have h₁ := h x (by simp)
+    have h₂ := ih (fun t ht => h t (by simp [ht]))
+    simp only [S, List.map_cons, List.sum_cons] at h₂ ⊢
+    omega
+
+-- The dot product evaluates an arbitrary edit on a packed mask.
+def dot (u : Nat → Int) (x : Nat) : Nat → Int
+  | 0 => 0
+  | n+1 => dot u x n + if x.testBit n then u n else 0
+
+theorem dot_zero (u : Nat → Int) (n : Nat) : dot u 0 n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [dot, ih]
+
+theorem dot_one (u : Nat → Int) (x n : Nat) :
+    dot u (2^x) n = if x < n then u x else 0 := by
+  induction n with
+  | zero => simp [dot]
+  | succ n ih =>
+    rw [dot, ih, Nat.testBit_two_pow]
+    by_cases h : x = n
+    · subst x
+      simp
+    · simp [h]
+      split <;> split <;> omega
+
+theorem dot_xor (u : Nat → Int) (x y n : Nat) :
+    dot u (x ^^^ y) n % 2 = (dot u x n + dot u y n) % 2 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [dot, Nat.testBit_xor]
+    cases x.testBit n <;> cases y.testBit n <;> simp <;> omega
+
+def masks (f : Row → Nat) : List Row → Nat
+  | [] => 0
+  | t :: ts => f t ^^^ masks f ts
+
+theorem sum_mask (w : Nat) (u : Nat → Int) (f : Row → Nat) (ts : List Row) :
+    S ts (fun t => dot u (f t) w) % 2 = dot u (masks f ts) w % 2 := by
+  induction ts with
+  | nil => rw [masks, dot_zero]; rfl
+  | cons x xs ih =>
+    rw [masks, dot_xor]
+    simp only [S, List.map_cons, List.sum_cons] at ih ⊢
+    omega
+
+theorem twice_zero (w : Nat) (u : Nat → Int) (f : Row → Nat) (ts : List Row)
+    (h : masks f ts = 0) : S ts (fun t => 2 * dot u (f t) w) % 4 = 0 := by
+  have s : S ts (fun t => 2 * dot u (f t) w) = 2 * S ts (fun t => dot u (f t) w) := by
+    clear h
+    induction ts with
+    | nil => rfl
+    | cons x xs ih =>
+      simp only [S, List.map_cons, List.sum_cons] at ih ⊢
+      omega
+  have k := sum_mask w u f ts
+  rw [h, dot_zero] at k
+  omega
+
+theorem expansion (a b c x y z : Int) :
+    ((a + 2*x) * (b + 2*y) * (c + 2*z)) % 4 =
+    (a*b*c + 2*(x*b*c) + 2*(y*a*c) + 2*(z*a*b)) % 4 := by
+  have h : (a + 2*x) * (b + 2*y) * (c + 2*z) =
+      a*b*c + 2*(x*b*c) + 2*(y*a*c) + 2*(z*a*b) +
+      2*(2*(x*y*c + x*b*z + a*y*z + 2*(x*y*z))) := by
+    simp only [Int.mul_add, Int.add_mul]
+    ac_rfl
+  rw [h]
+  omega
+
+def ok (n : Nat) (r : Row) : Bool := r.1 < 16 && r.2.1 < 4*n && r.2.2 < 4*n
+def bit (m i : Nat) : Int := if m.testBit i then 1 else 0
+
+def gate (i a j b k : Nat) : Nat :=
+  if a.testBit j && b.testBit k then 2^i else 0
+
+theorem dot_gate {w : Nat} (u : Nat → Int) (i a j b k : Nat) (h : i < w) :
+    dot u (gate i a j b k) w = u i * bit a j * bit b k := by
+  unfold gate bit
+  cases a.testBit j <;> cases b.testBit k <;> simp [dot_zero, dot_one, h]
+
+def X (t : Term) (r : Row) := gate r.1 t.2.1 r.2.1 t.2.2 r.2.2
+def Y (t : Term) (r : Row) := gate r.2.1 t.1 r.1 t.2.2 r.2.2
+def Z (t : Term) (r : Row) := gate r.2.2 t.1 r.1 t.2.1 r.2.1
+
+def unc (t : Term) (r : Row) : Int :=
+  bit t.1 r.1 * bit t.2.1 r.2.1 * bit t.2.2 r.2.2
+
+def edit (t : Term) (d : Delta) (r : Row) : Int :=
+  (bit t.1 r.1 + 2 * d.1 r.1) *
+  (bit t.2.1 r.2.1 + 2 * d.2.1 r.2.1) *
+  (bit t.2.2 r.2.2 + 2 * d.2.2 r.2.2)
+
+def vanishes (rows : List Row) (t : Term) : Bool :=
+  masks (X t) rows == 0 && masks (Y t) rows == 0 && masks (Z t) rows == 0
+
+theorem local_invariance {n : Nat} (t : Term) (d : Delta) (rs : List Row)
+    (b : rs.all (ok n) = true) (h : vanishes rs t = true) :
+    S rs (edit t d) % 4 = S rs (unc t) % 4 := by
+  simp only [vanishes, Bool.and_eq_true, beq_iff_eq] at h
+  have ex := twice_zero 16 d.1 (X t) rs h.1.1
+  have ey := twice_zero (4*n) d.2.1 (Y t) rs h.1.2
+  have ez := twice_zero (4*n) d.2.2 (Z t) rs h.2
+  let f := fun r =>
+    unc t r + 2 * dot d.1 (X t r) 16 + 2 * dot d.2.1 (Y t r) (4*n) +
+      2 * dot d.2.2 (Z t r) (4*n)
+  have e : S rs (edit t d) % 4 = S rs f % 4 := by
+    apply S_mod
+    intro r hr
+    have hb := List.all_eq_true.mp b r hr
+    simp only [ok, Bool.and_eq_true, decide_eq_true_eq] at hb
+    simp only [edit, f, unc, X, Y, Z, dot_gate _ _ _ _ _ _ hb.1.1,
+      dot_gate _ _ _ _ _ _ hb.1.2, dot_gate _ _ _ _ _ _ hb.2]
+    apply expansion
+  unfold f at e
+  rw [S_add, S_add, S_add] at e
+  omega
+
+def lifted : List Term → (Nat → Delta) → Row → Int
+  | [], _, _ => 0
+  | t :: ts, d, r => edit t (d 0) r + lifted ts (fun i => d (i+1)) r
+
+def base : List Term → Row → Int
+  | [], _ => 0
+  | t :: ts, r => unc t r + base ts r
+
+theorem invariance {n : Nat} (ts : List Term) (d : Nat → Delta) (rs : List Row)
+    (b : rs.all (ok n) = true) (h : ts.all (vanishes rs) = true) :
+    S rs (lifted ts d) % 4 = S rs (base ts) % 4 := by
+  induction ts generalizing d with
+  | nil => rfl
+  | cons t ts ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at h
+    have ht := local_invariance t (d 0) rs b h.1
+    have hr := ih (fun i => d (i+1)) h.2
+    change S rs (fun r => edit t (d 0) r + lifted ts (fun i => d (i+1)) r) % 4 =
+      S rs (fun r => unc t r + base ts r) % 4
+    rw [S_add, S_add]
+    omega
+
+-- This obstruction allows an arbitrary extra tensor with zero sum mod four
+-- on the selected equations. Each factor may change by any even integer.
+theorem obstruction {n : Nat} (ts : List Term) (rs : List Row) (target : Row → Int)
+    (b : rs.all (ok n) = true) (h : ts.all (vanishes rs) = true)
+    (gap : S rs (base ts) % 4 ≠ S rs target % 4)
+    (d : Nat → Delta) (extra : Row → Int) (h₀ : S rs extra % 4 = 0) :
+    ¬ ∀ r, ok n r = true → (lifted ts d r + extra r) % 4 = target r % 4 := by
+  intro lift
+  have h₁ := S_mod rs (fun r => lifted ts d r + extra r) target
+    (fun r hr => lift r (List.all_eq_true.mp b r hr))
+  have h₂ := invariance ts d rs b h
+  rw [S_add] at h₁
+  omega
+
+def matmul (n : Nat) (r : Row) : Int :=
+  if r.1 / 4 == r.2.2 / n && r.1 % 4 == r.2.1 / n && r.2.1 % n == r.2.2 % n
+  then 1 else 0
+
+#print axioms obstruction
+
+-- Matching just the selected equations is already impossible for every
+-- integer rescaling of a target whose selected total is divisible by four.
+theorem sparse {n : Nat} (ts : List Term) (rs : List Row) (target : Row → Int)
+    (b : rs.all (ok n) = true) (h : ts.all (vanishes rs) = true)
+    (gap : S rs (base ts) % 4 ≠ S rs target % 4)
+    (total : S rs target % 4 = 0) (d : Nat → Delta) (scale : Int) :
+    ¬ ∀ r ∈ rs, lifted ts d r % 4 = scale * target r % 4 := by
+  intro lift
+  have h₁ := S_mod rs (lifted ts d) (fun r => scale * target r) lift
+  have h₂ := invariance ts d rs b h
+  have mul (xs : List Row) :
+      S xs (fun r => scale * target r) = scale * S xs target := by
+    induction xs with
+    | nil => simp [S]
+    | cons x xs ih =>
+      simp only [S, List.map_cons, List.sum_cons, Int.mul_add] at ih ⊢
+      rw [ih]
+  rw [mul, Int.mul_emod, total, Int.mul_zero] at h₁
+  omega
+#print axioms sparse

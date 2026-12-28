@@ -1,0 +1,55 @@
+Build output and fresh replay excerpts from isolated copies of the listed sources
+7f7e73528535144b26aab7c9d04635641441226aabb0856eae143eead991d3ee  lean/Identities.lean
+c5dee71c59d2e78afdaf6515e6fb6bba1b7ebf69249418749d4a9ff6185447e0  lean/Lifting.lean
+04cf8e3573fb3f9d78ef2fba1196635c30d9949f320bc1841d4cf5cd3cbfb027  lean/Oblique.lean
+6116d2cfd7c3d4bc94cabd87d3d465fe4d5359bf2c58148b4acf0a036d37e481  lean/Rectangles.lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+info: bilinear: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [5/17] Built Rectangles (39s)
+info: Rectangles.lean:251:0: 'Rectangles.rect2x6x8_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rectangles.lean:408:0: 'Rectangles.rect3x8x8_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/17] Built Identities (54s)
+info: Identities.lean:290:0: 'Identities.f444_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:600:0: 'Identities.f445_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:778:0: 'Identities.fsym_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:918:0: 'Identities.oblique_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:1054:0: 'Identities.skew20_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:1165:0: 'Identities.skew22_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:1380:0: 'Identities.sym30_exact' depends on axioms: [propext, Quot.sound]
+info: Identities.lean:1566:0: 'Identities.sym32_exact' depends on axioms: [propext, Quot.sound]
+ℹ [12/17] Built Oblique (46s)
+info: Oblique.lean:1306:0: 'Oblique.rank702' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Oblique.lean:1307:0: 'Oblique.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Oblique.lean:1308:0: 'Oblique.fixedTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Oblique.lean:1309:0: 'Oblique.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/17] Built Lifting (67s)
+info: Lifting.lean:187:0: 'Lifting.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:208:0: 'Lifting.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:298:0: 'Lifting.f444.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:299:0: 'Lifting.f444.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:387:0: 'Lifting.c3.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:388:0: 'Lifting.c3.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:483:0: 'Lifting.atgl.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:484:0: 'Lifting.atgl.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:575:0: 'Lifting.path47.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:576:0: 'Lifting.path47.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:690:0: 'Lifting.f445.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:691:0: 'Lifting.f445.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:788:0: 'Lifting.optf444.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:789:0: 'Lifting.optf444.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:898:0: 'Lifting.optf445.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lifting.lean:899:0: 'Lifting.optf445.noPartialLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (17 jobs).
+replaying Lifting with --fresh
+checked Lifting
+replaying Identities with --fresh
+checked Identities
+replaying Rectangles with --fresh
+checked Rectangles
+replaying Oblique with --fresh
+checked Oblique
+lean/Identities.lean:9
+lean/Lifting.lean:34
+lean/Oblique.lean:35
+lean/Rectangles.lean:12

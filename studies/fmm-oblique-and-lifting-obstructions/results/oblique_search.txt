@@ -1,0 +1,16 @@
+cap denominator numerator nonintegral_terms column_scales
+1 256 176 465 1 1 1 1 1 1 1 1 1 1 1
+2 128 88 531 1 2 2 2 1 2 1 2 2 1 2
+4 64 44 537 1 4 4 4 1 4 1 4 4 1 4
+8 32 22 537 1 8 8 8 1 8 1 8 8 1 8
+16 16 16 466 1 8 8 8 1 8 1 16 8 1 8
+projection 0 oblique 0 terms 109 denominator 8 peak 4
+projection 1 oblique 15 terms 30 denominator 8 peak 4
+projection 2 oblique 16 terms 36 denominator 8 peak 4
+projection 3 oblique 15 terms 30 denominator 8 peak 6
+projection 4 oblique 19 terms 36 denominator 8 peak 6
+projection 5 oblique 15 terms 35 denominator 8 peak 4
+projection 6 oblique 20 terms 28 denominator 8 peak 4
+projection 7 oblique 21 terms 24 denominator 8 peak 7
+projection 8 oblique 17 terms 30 denominator 8 peak 4
+projection 9 oblique 16 terms 30 denominator 8 peak 4

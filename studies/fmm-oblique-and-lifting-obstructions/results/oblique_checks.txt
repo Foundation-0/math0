@@ -1,0 +1,8 @@
+rational weight (256, 9478, 176, 4, 655371)
+9x11x11 terms 702 denominator 256 numerator 176 nonintegral 465 exact 1185921
+rational weight (16, 9540, 16, 12, 138949)
+9x11x11 terms 702 denominator 16 numerator 16 nonintegral 466 exact 1185921
+dense orientation agrees in all 223938 sites, 39287 nonzeros
+all single-site residual tests 223938 + 39287 sign flips, six full negative replays
+2x3x3 terms 24 denominator 8 exact 324
+all single-site residual tests 504 + 404 sign flips, six full negative replays
