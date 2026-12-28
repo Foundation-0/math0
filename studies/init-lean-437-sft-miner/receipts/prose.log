@@ -1,0 +1,10 @@
+PASS RUN.md
+PASS receipts/axioms.json
+PASS receipts/build.json
+PASS receipts/cli_samples.json
+PASS receipts/probe_times.json
+PASS receipts/repairs.json
+PASS receipts/restored.json
+PASS receipts/summary.json
+PASS receipts/syntax.json
+summary: 0 failure(s), 0 warning(s)

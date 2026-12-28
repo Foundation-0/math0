@@ -1,0 +1,84 @@
+---
+pretty_name: Lean 4.37.1 proof exercises with Init
+license: apache-2.0
+language:
+- en
+task_categories:
+- text-generation
+tags:
+- lean4
+- formal-verification
+- theorem-proving
+size_categories:
+- 1K<n<10K
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train.parquet
+  - split: validation
+    path: data/validation.parquet
+  - split: test
+    path: data/test.parquet
+---
+
+# Lean proof exercises with Init
+
+This dataset gives proof models five ways to work on the same Lean theorem. The exercises come from two mathematical studies built with Lean 4.37.1 and its core library, Init. They cover finite sets, arithmetic and exact certificates for computations.
+
+| Split | Theorems | Full proofs | Continuations | With hints | Intermediate lemmas | Repairs | Rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+ROWS
+
+The 2,721 rows cover 553 theorems. Of those, 287 support all five tasks.
+
+The default view reads Parquet. The JSONL files contain the same rows. Use one format to avoid counting each exercise twice.
+
+## Using a row
+
+Train on `completion` as the answer. Give the model `exercise_type` and `prompt_prefix`, which includes the imports and earlier declarations in the file. Keep the whitespace in the completion. Add the fields below for the task you want.
+
+| Task | What to ask the model |
+| --- | --- |
+| `full_proof` | Finish the theorem after `:=` or `where`, or supply the cases of a definition by equations. |
+| `proof_continuation` | Finish the proof after a complete tactic, equation or field. The prefix covers 30% to 60% of the proof lines. |
+| `proof_with_hints` | Use the lemma names in `hints` to write the full proof. |
+| `intermediate_lemma` | Use `bridge` and `downstream` to state and prove a missing local fact or earlier theorem. |
+| `proof_repair` | Use `broken_proof` and Lean's `diagnostic` to restore a working proof. |
+
+Keep `prompt_suffix` for checking. It contains the rest of the file and can give away later answers. Each row has a unique `id`. The `theorem_id` names the theorem being studied. An intermediate task can target a helper it uses. Multiple local facts give separate exercises.
+
+```python
+import hashlib
+import json
+
+with open("data/train.jsonl", encoding="utf-8") as stream:
+    row = json.loads(next(stream))
+source = row["prompt_prefix"] + row["completion"] + row["prompt_suffix"]
+if hashlib.sha256(source.encode()).hexdigest() != row["source_sha256"]:
+    raise ValueError("Source changed")
+```
+
+## What Lean checked
+
+The two packages contain 666 written theorems in 47 modules. A proof qualifies if it has at least two tactics, cases or structure fields, or two written references to theorems. A task also needs a suitable place to cut, a helper or a confirmed failure. A short proof may have no suitable cut. A proof that uses no named helper gets no hint task.
+
+Lean compiled the original files. The kernel replayed each package and its imports from an empty environment with `leanchecker --fresh`. The axiom check allowed only `propext` and `Quot.sound`. A few comments discuss classical choice. No included proof depends on it.
+
+Each hint names a theorem that Lean resolved at a written identifier in the proof. The repair tests changed one place in a proof and ran Lean's compiler from the state just before the declaration. The data retain the compiler's errors. A dropped step can appear as the no-op tactic `skip`. Each corrected file compiled again. All rows restore the original file byte for byte.
+
+## What the splits measure
+
+Training and validation use separate Eim1Cert modules. Validation covers trees, coding, the period law and the parity of lines in a four by four by four cube. It shares some imported definitions and lemmas with training. Test holds out all of LubellRigidity. No theorem ID appears in two splits.
+
+Proofs in a file share context. Count results by theorem as well as by row. The included `sources` directory holds all the answers and imports for offline checks. Keep it out of training and retrieval. Long files may exceed a model's context window.
+
+These exercises give little evidence about performance with Mathlib tactics or other areas of mathematics. A different valid proof can fail a text comparison. Use Lean to evaluate generated proofs and check their axioms separately.
+
+## Sources and licence
+
+The two studies were prepared for Foundation-0/math0 under its Apache-2.0 terms. The release includes the licence and a list of file hashes in `verification_receipt.json`.
+
+The [LubellRigidity revision](https://github.com/Foundation-0/math0/tree/f8dc5e401f850b96ea20ad095d327e1253dafb0a/studies/lubell-forbidden-triple-rigidity) proves bounds on families of sets. Eim1Cert comes from a sealed project snapshot identified by its SHA-256 digest.
+
+The exercise design draws on Lai Wei and colleagues' [Riemann-8K, arXiv:2612.32252](https://arxiv.org/abs/2612.32252). No code or data from that project was used.

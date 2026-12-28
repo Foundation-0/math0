@@ -1,0 +1,87 @@
+{
+  "all_five": 287,
+  "by_split": {
+    "test": 156,
+    "train": 277,
+    "validation": 120
+  },
+  "census": {
+    "Eim1Cert": {
+      "axiom_sets": {
+        "Quot.sound,propext": 49,
+        "none": 103,
+        "propext": 328
+      },
+      "kernel_theorems": 1298,
+      "lines": 6533,
+      "modules": 30,
+      "targets": 397,
+      "written": 480
+    },
+    "LubellRigidity": {
+      "axiom_sets": {
+        "Quot.sound": 3,
+        "Quot.sound,propext": 116,
+        "none": 41,
+        "propext": 26
+      },
+      "kernel_theorems": 237,
+      "lines": 2989,
+      "modules": 17,
+      "targets": 156,
+      "written": 186
+    }
+  },
+  "counts": {
+    "test": {
+      "full_proof": 156,
+      "intermediate_lemma": 235,
+      "proof_continuation": 122,
+      "proof_repair": 156,
+      "proof_with_hints": 148
+    },
+    "train": {
+      "full_proof": 277,
+      "intermediate_lemma": 281,
+      "proof_continuation": 221,
+      "proof_repair": 277,
+      "proof_with_hints": 251
+    },
+    "validation": {
+      "full_proof": 120,
+      "intermediate_lemma": 155,
+      "proof_continuation": 100,
+      "proof_repair": 120,
+      "proof_with_hints": 102
+    }
+  },
+  "distinct_theorems": 553,
+  "exact_reconstructed": 2721,
+  "forbidden_axioms": [],
+  "gates": {
+    "K1": true,
+    "K2": true,
+    "K3": true
+  },
+  "local_hints": 358,
+  "mutations": {
+    "drop_final_case": 2,
+    "misspell_lemma": 91,
+    "omit_argument": 84,
+    "omit_field": 2,
+    "omit_rewrite": 231,
+    "omit_tactic": 19,
+    "reverse_rewrite": 121,
+    "wrong_case_proof": 3
+  },
+  "overlap": 0,
+  "rows": 2721,
+  "types": {
+    "full_proof": 553,
+    "intermediate_lemma": 671,
+    "proof_continuation": 443,
+    "proof_repair": 553,
+    "proof_with_hints": 501
+  },
+  "verified_repairs": 553
+}

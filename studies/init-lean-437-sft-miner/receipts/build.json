@@ -1,0 +1,487 @@
+{
+  "fresh": {
+    "Eim1Cert": {
+      "output": "replaying Eim1Cert with --fresh",
+      "rc": 0,
+      "wall_with_wait_s": 115.568
+    },
+    "LubellRigidity": {
+      "output": "replaying LubellRigidity with --fresh",
+      "rc": 0,
+      "wall_with_wait_s": 48.369
+    }
+  },
+  "modules": {
+    "Eim1Cert": {
+      "imports": [
+        "Eim1Cert.Archive",
+        "Eim1Cert.Arith",
+        "Eim1Cert.Basic",
+        "Eim1Cert.Burst",
+        "Eim1Cert.BurstLogs",
+        "Eim1Cert.BurstMatrix",
+        "Eim1Cert.BurstRates",
+        "Eim1Cert.Clock",
+        "Eim1Cert.ClockSmall",
+        "Eim1Cert.ClockTableA",
+        "Eim1Cert.ClockTableB",
+        "Eim1Cert.ClockTableC",
+        "Eim1Cert.ClockTableD",
+        "Eim1Cert.CodeTrees",
+        "Eim1Cert.Copying",
+        "Eim1Cert.Det",
+        "Eim1Cert.Digits",
+        "Eim1Cert.Lear",
+        "Eim1Cert.LearDistance",
+        "Eim1Cert.Lift",
+        "Eim1Cert.Lucas",
+        "Eim1Cert.Marionettes",
+        "Eim1Cert.Orders",
+        "Eim1Cert.PeriodLaw",
+        "Eim1Cert.Relay",
+        "Eim1Cert.TagMenu",
+        "Eim1Cert.Trees",
+        "Eim1Cert.Waves",
+        "Eim1Cert.Windows"
+      ],
+      "lines": 29,
+      "rc": 0,
+      "sha256": "0268fe18baaf18868b5429cdceea6a003dae2e720b06cfc3324044b3ffbdd7c7",
+      "wall_with_wait_s": 0.257
+    },
+    "Eim1Cert.Archive": {
+      "imports": [
+        "Eim1Cert.Digits",
+        "Eim1Cert.Lucas",
+        "Eim1Cert.TagMenu",
+        "Eim1Cert.Windows"
+      ],
+      "lines": 145,
+      "rc": 0,
+      "sha256": "eb2f82dedfba8d94e6ba6471c22df7bfd4d3a7a935e1aa933d00ba50c1dfb293",
+      "wall_with_wait_s": 0.415
+    },
+    "Eim1Cert.Arith": {
+      "imports": [],
+      "lines": 519,
+      "rc": 0,
+      "sha256": "633f3958d9439c61c920eabab72e156801f820626349836593249c87fd3a6059",
+      "wall_with_wait_s": 3.093
+    },
+    "Eim1Cert.Basic": {
+      "imports": [
+        "Eim1Cert.Arith"
+      ],
+      "lines": 128,
+      "rc": 0,
+      "sha256": "49f96315949c36d1ea393ae6cdea86ac879948118047aa33b01353d57acf4112",
+      "wall_with_wait_s": 0.363
+    },
+    "Eim1Cert.Burst": {
+      "imports": [
+        "Eim1Cert.Digits"
+      ],
+      "lines": 120,
+      "rc": 0,
+      "sha256": "bbeed2cbcd1cd2c74a4c392bdd995ade1e08f61ec4be60d6fcbaced580918555",
+      "wall_with_wait_s": 0.708
+    },
+    "Eim1Cert.BurstLogs": {
+      "imports": [
+        "Eim1Cert.BurstRates"
+      ],
+      "lines": 362,
+      "rc": 0,
+      "sha256": "e65ac5bc67161640aa906b1ade4c14913164965fad8b5ff98f5ef3b7c89103b0",
+      "wall_with_wait_s": 2.157
+    },
+    "Eim1Cert.BurstMatrix": {
+      "imports": [
+        "Eim1Cert.BurstRates",
+        "Eim1Cert.Det"
+      ],
+      "lines": 291,
+      "rc": 0,
+      "sha256": "9b66f2e37209ee74aa9f472fa5d6dee88f3ff42057821d5b615c4e8e962934e9",
+      "wall_with_wait_s": 3.968
+    },
+    "Eim1Cert.BurstRates": {
+      "imports": [
+        "Eim1Cert.Burst"
+      ],
+      "lines": 126,
+      "rc": 0,
+      "sha256": "a5509886175dcbfae75586c3bd21a72de8255af9a3c3d38a5b22852751236fce",
+      "wall_with_wait_s": 0.506
+    },
+    "Eim1Cert.Clock": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 180,
+      "rc": 0,
+      "sha256": "573f366e77f0f92855b7c0d8e16d2100dc4096eee9a48f121abf5720b777d2be",
+      "wall_with_wait_s": 1.058
+    },
+    "Eim1Cert.ClockSmall": {
+      "imports": [
+        "Eim1Cert.ClockTableA",
+        "Eim1Cert.ClockTableB",
+        "Eim1Cert.ClockTableC",
+        "Eim1Cert.ClockTableD"
+      ],
+      "lines": 36,
+      "rc": 0,
+      "sha256": "5e730d185303041ea8c9cd53246562dc25a721147981746ca4aa93de379e9ffd",
+      "wall_with_wait_s": 0.307
+    },
+    "Eim1Cert.ClockTableA": {
+      "imports": [
+        "Eim1Cert.Clock"
+      ],
+      "lines": 7,
+      "rc": 0,
+      "sha256": "00899481644e409b448fbb4dc41cb07d9c610b5f0b7718a1bafcbef9cc8c49d0",
+      "wall_with_wait_s": 18.598
+    },
+    "Eim1Cert.ClockTableB": {
+      "imports": [
+        "Eim1Cert.Clock"
+      ],
+      "lines": 7,
+      "rc": 0,
+      "sha256": "720c062e1387b93c2947e5975767419f57cce63c621b8c06d4a05b73d1d14e48",
+      "wall_with_wait_s": 15.385
+    },
+    "Eim1Cert.ClockTableC": {
+      "imports": [
+        "Eim1Cert.Clock"
+      ],
+      "lines": 7,
+      "rc": 0,
+      "sha256": "53e56ab3dd1fc3a1499e611d960669a67542f3a4dd5ef2eec9ce44eeeb78f261",
+      "wall_with_wait_s": 13.858
+    },
+    "Eim1Cert.ClockTableD": {
+      "imports": [
+        "Eim1Cert.Clock"
+      ],
+      "lines": 7,
+      "rc": 0,
+      "sha256": "ee829da58a35378fa4437a42c96da88be0d36ce901c3e2b60c9de44a264bf257",
+      "wall_with_wait_s": 13.272
+    },
+    "Eim1Cert.CodeTrees": {
+      "imports": [
+        "Eim1Cert.Det",
+        "Eim1Cert.Windows"
+      ],
+      "lines": 267,
+      "rc": 0,
+      "sha256": "f4f9790ccfd5441aec58511f063525a1b502d5c45370ef03a8840bb434897c1f",
+      "wall_with_wait_s": 3.632
+    },
+    "Eim1Cert.Copying": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 174,
+      "rc": 0,
+      "sha256": "87629d83b7108c1ba6201d0327d690453d62da7e765f45966e227f956047e54e",
+      "wall_with_wait_s": 0.409
+    },
+    "Eim1Cert.Det": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 273,
+      "rc": 0,
+      "sha256": "825293056ee199d5100646c7d70502154c1224b0f42b065f0707e7521d0226aa",
+      "wall_with_wait_s": 0.509
+    },
+    "Eim1Cert.Digits": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 171,
+      "rc": 0,
+      "sha256": "db40e35360326d302d9ef5b42857d25a662671cfe494455c4d2a841f4ab4e4be",
+      "wall_with_wait_s": 0.519
+    },
+    "Eim1Cert.Lear": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 385,
+      "rc": 0,
+      "sha256": "7edd49fd2c577d32a74730a73f07e4c0ef0acc49798d70af456b8869c5059467",
+      "wall_with_wait_s": 0.759
+    },
+    "Eim1Cert.LearDistance": {
+      "imports": [
+        "Eim1Cert.Lear"
+      ],
+      "lines": 400,
+      "rc": 0,
+      "sha256": "ab4a623be925c2bcb23347a660de1c9c09a5f98523fbd133d3bc7c3eb14f7896",
+      "wall_with_wait_s": 5.769
+    },
+    "Eim1Cert.Lift": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 126,
+      "rc": 0,
+      "sha256": "337e8711604e31600ed71ebd0d0e0dafeab3a3df74278abd34d6727b12075fa8",
+      "wall_with_wait_s": 1.115
+    },
+    "Eim1Cert.Lucas": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 375,
+      "rc": 0,
+      "sha256": "a0b270f330d2b7763369080a83568dc4f408d85c67fd10696dfa4287ec779349",
+      "wall_with_wait_s": 1.059
+    },
+    "Eim1Cert.Marionettes": {
+      "imports": [
+        "Eim1Cert.Det"
+      ],
+      "lines": 216,
+      "rc": 0,
+      "sha256": "80d363a06afb6753241b9e3d978a3f438c1e07d7401ff0d556d4432bb7e942b0",
+      "wall_with_wait_s": 4.317
+    },
+    "Eim1Cert.Orders": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 163,
+      "rc": 0,
+      "sha256": "4afeb08b7338384565c4af6b59ca1169331e0c20e62d5b26d5952fb1b0d6e355",
+      "wall_with_wait_s": 0.356
+    },
+    "Eim1Cert.PeriodLaw": {
+      "imports": [
+        "Eim1Cert.Copying",
+        "Eim1Cert.Lucas"
+      ],
+      "lines": 643,
+      "rc": 0,
+      "sha256": "86f57ce85c98f59aa9e7f7621465c0ab612b9539a2b17b99b734c28408fde209",
+      "wall_with_wait_s": 2.262
+    },
+    "Eim1Cert.Relay": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 120,
+      "rc": 0,
+      "sha256": "0f1f894782f534af7efbd06e037f85e88fe1c57eb50f51292019997e11881505",
+      "wall_with_wait_s": 4.207
+    },
+    "Eim1Cert.TagMenu": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 397,
+      "rc": 0,
+      "sha256": "dfa619442e4f90b80885209932c4fbb942539f2bd7b9ad7ec2de4b2b07edce4d",
+      "wall_with_wait_s": 0.766
+    },
+    "Eim1Cert.Trees": {
+      "imports": [
+        "Eim1Cert.Det"
+      ],
+      "lines": 332,
+      "rc": 0,
+      "sha256": "55d80905907f87915af17aac846a156b98fcab429dbf0998c50c0e287eda1e1b",
+      "wall_with_wait_s": 0.458
+    },
+    "Eim1Cert.Waves": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 295,
+      "rc": 0,
+      "sha256": "77a6c15161695038386d80f2b632be6dbce4804e07fe006ac1937a65f6a18fbb",
+      "wall_with_wait_s": 18.548
+    },
+    "Eim1Cert.Windows": {
+      "imports": [
+        "Eim1Cert.Basic"
+      ],
+      "lines": 232,
+      "rc": 0,
+      "sha256": "263aa4a171d61932a899efab6901abddac7b12a9b29be416771d7bfbfc84dc43",
+      "wall_with_wait_s": 1.061
+    },
+    "LubellRigidity": {
+      "imports": [
+        "LubellRigidity.Arith",
+        "LubellRigidity.Sets",
+        "LubellRigidity.LYM",
+        "LubellRigidity.Cost",
+        "LubellRigidity.Layers",
+        "LubellRigidity.Rigidity",
+        "LubellRigidity.Main",
+        "LubellRigidity.Ramsey",
+        "LubellRigidity.Variants",
+        "LubellRigidity.Parity"
+      ],
+      "lines": 10,
+      "rc": 0,
+      "sha256": "b9209949a31cbf47091f714e30994416de145f1454cfdeb5701486b1d67b2aa5",
+      "wall_with_wait_s": 0.253
+    },
+    "LubellRigidity.Arith": {
+      "imports": [],
+      "lines": 286,
+      "rc": 0,
+      "sha256": "cbcd57bf131d57358369707d4b11507d278ce1ed0bf5babc0293b76fe1ca6c01",
+      "wall_with_wait_s": 1.01
+    },
+    "LubellRigidity.Cost": {
+      "imports": [
+        "LubellRigidity.LYM"
+      ],
+      "lines": 183,
+      "rc": 0,
+      "sha256": "67f663ae20af95401ba2f6bfbbe8e3ace2b189a04060e96aa38c84abac6a52f5",
+      "wall_with_wait_s": 0.659
+    },
+    "LubellRigidity.LYM": {
+      "imports": [
+        "LubellRigidity.Sets"
+      ],
+      "lines": 180,
+      "rc": 0,
+      "sha256": "da6b1ed80ded75eaa3059bc3f6b939717670c26f77fd2e0d46377b64e1182589",
+      "wall_with_wait_s": 0.408
+    },
+    "LubellRigidity.Layers": {
+      "imports": [
+        "LubellRigidity.Cost"
+      ],
+      "lines": 316,
+      "rc": 0,
+      "sha256": "6305070306a32ea9c0ca949c7ca20ef6d1f1a7a2b6e4a53b9f9d6c18539b20d6",
+      "wall_with_wait_s": 0.455
+    },
+    "LubellRigidity.Main": {
+      "imports": [
+        "LubellRigidity.Rigidity"
+      ],
+      "lines": 414,
+      "rc": 0,
+      "sha256": "05114b0896abd834cc7dc5848c5d0be5bce9dd74796a109d73669a0bf167a817",
+      "wall_with_wait_s": 0.456
+    },
+    "LubellRigidity.Parity": {
+      "imports": [
+        "LubellRigidity.Parity.Part0",
+        "LubellRigidity.Parity.Part1",
+        "LubellRigidity.Parity.Part2",
+        "LubellRigidity.Parity.Part3"
+      ],
+      "lines": 24,
+      "rc": 0,
+      "sha256": "fd404fd81e2aa831ed0be5872672a84f5cbdb9c2afdf49d072bfc5a2c04eef2e",
+      "wall_with_wait_s": 0.256
+    },
+    "LubellRigidity.Parity.Part0": {
+      "imports": [
+        "LubellRigidity.ParityCheck",
+        "LubellRigidity.ParityData"
+      ],
+      "lines": 8,
+      "rc": 0,
+      "sha256": "e9c227a4d71abc74c8c6ac5b16dd5c0ac5e7fca2ae06ed4d7d1f25f25a28e131",
+      "wall_with_wait_s": 2.666
+    },
+    "LubellRigidity.Parity.Part1": {
+      "imports": [
+        "LubellRigidity.ParityCheck",
+        "LubellRigidity.ParityData"
+      ],
+      "lines": 8,
+      "rc": 0,
+      "sha256": "337c84ff824034650fa9b0a5dd5997ece4ddf2318b3d009ef918d06fef13a2eb",
+      "wall_with_wait_s": 2.426
+    },
+    "LubellRigidity.Parity.Part2": {
+      "imports": [
+        "LubellRigidity.ParityCheck",
+        "LubellRigidity.ParityData"
+      ],
+      "lines": 8,
+      "rc": 0,
+      "sha256": "cc697842a1860e2e632968997696bf00f281ca500898c2e062da27cfa1a0bd1f",
+      "wall_with_wait_s": 2.662
+    },
+    "LubellRigidity.Parity.Part3": {
+      "imports": [
+        "LubellRigidity.ParityCheck",
+        "LubellRigidity.ParityData"
+      ],
+      "lines": 8,
+      "rc": 0,
+      "sha256": "ce6840748989953b5b8d7601b293335f2c15f909bcf29e772aac034a54c42832",
+      "wall_with_wait_s": 2.765
+    },
+    "LubellRigidity.ParityCheck": {
+      "imports": [
+        "LubellRigidity.Variants"
+      ],
+      "lines": 26,
+      "rc": 0,
+      "sha256": "37986ddb6088e0daac23bba9ad987ae108b2c1fca4641118f9e573df899b8046",
+      "wall_with_wait_s": 0.378
+    },
+    "LubellRigidity.ParityData": {
+      "imports": [],
+      "lines": 301,
+      "rc": 0,
+      "sha256": "fcec8519e88ead5b4c83446a25be35a7e466d0f4b33c2d7d879f0d7cee167ded",
+      "wall_with_wait_s": 0.561
+    },
+    "LubellRigidity.Ramsey": {
+      "imports": [
+        "LubellRigidity.Main"
+      ],
+      "lines": 287,
+      "rc": 0,
+      "sha256": "5154c6f5b309b498e470b35cddb96887a4146e57af6bb867d223687d703a9d4c",
+      "wall_with_wait_s": 0.462
+    },
+    "LubellRigidity.Rigidity": {
+      "imports": [
+        "LubellRigidity.Layers"
+      ],
+      "lines": 355,
+      "rc": 0,
+      "sha256": "0db071bcd77d7f94fd3401138d0c1181b21025756b9ca4d8810ef1bf9dac8057",
+      "wall_with_wait_s": 0.516
+    },
+    "LubellRigidity.Sets": {
+      "imports": [
+        "LubellRigidity.Arith"
+      ],
+      "lines": 327,
+      "rc": 0,
+      "sha256": "acdabf74ad326957b60724aace87bfa8fce7a1168826da2f9958e7d2bd5866da",
+      "wall_with_wait_s": 0.457
+    },
+    "LubellRigidity.Variants": {
+      "imports": [
+        "LubellRigidity.Ramsey"
+      ],
+      "lines": 248,
+      "rc": 0,
+      "sha256": "dd9d0532d4ff416f0a8c14dcc4c6c75f1b931f56b16d0881b9656e88afb1d98d",
+      "wall_with_wait_s": 0.407
+    }
+  },
+  "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)"
+}
