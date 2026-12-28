@@ -4,6 +4,8 @@ This package lets researchers search for shorter matrix products and check the a
 
 [Results and proofs](RESULTS.md) explains the sharp bound, two rectangular exclusions and the limits of the search. [The comparison table](results/records.csv) lists 16 formats. Each rank is a published upper bound or the best upper bound located in the cited sources. The true minimum can be smaller.
 
+A Lean 4.37.1 formalization of the integrality rigidity proof is in [lean/](lean/). It uses only the core library and verifies with `lake build`.
+
 ## Check the data
 
 Run from this directory on Linux. The recorded run used Python 3.14.8 and GCC 16.2.1 with C++20 and OpenMP. The Python code uses the standard library. Each search runs at most four workers. No GPU or proof assistant is needed.
