@@ -1,0 +1,13 @@
+name = "a380592_congruence"
+version = "1.0.0"
+defaultTargets = ["A380592Congruence", "AxiomAudit"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "A380592Congruence"
+
+[[lean_lib]]
+name = "AxiomAudit"

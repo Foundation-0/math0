@@ -65,3 +65,16 @@ The direct program writes cache statistics to standard error. Each line gives th
 With Lean 4.37.1 installed, run `lean src/Blocks.lean`. The file imports only `Init`. It proves the internal score formula and the criterion for two blocks to finish level given the lists of orbit results. The orbit argument and the numerical computations are separate from this formal proof.
 
 The file is standalone, not a full Lake package. Direct `lean` invocation gives zero warnings, zero `sorryAx` and zero `Classical.choice`, and `#print` confirms both theorems are non-vacuous. No `leanchecker` oleans exist yet because there is no Lake build.
+
+## Lean package in `lean/`
+
+The `lean/` subdirectory holds `A380592Congruence`, a standalone Lake package.
+It gives an unconditional `Init`-only Lean 4.37.1 proof of `prime_congruence`
+for all primes `p` and `k >= 1`, with a closed-form `card_fixed` count.
+
+Edge cases cover `p = 2`, `p = 3` and `k = 1`, plus a non-prime failure at `p = 4`.
+In-kernel checks confirm `a 0` through `a 4` equal `1, 1, 3, 27, 1083`.
+
+The package builds clean with `lake build --wfail` and `leanchecker --fresh`.
+Its theorems use only `[propext, Quot.sound]`, with zero `Classical.choice`,
+`sorryAx` or `ofReduceBool`. See [lean/README.md](lean/README.md).
