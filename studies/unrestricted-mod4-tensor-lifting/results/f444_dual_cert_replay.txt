@@ -1,0 +1,6 @@
+mode 1 lines 65535 bad 0 duplicates 0 missing 0 => ALL CERTIFICATES VALID: mu >= 2
+real	0m2.863s
+mode 2 lines 65535 bad 0 duplicates 0 missing 0 => ALL CERTIFICATES VALID: mu >= 2
+real	0m2.859s
+mode 3 lines 65535 bad 0 duplicates 0 missing 0 => ALL CERTIFICATES VALID: mu >= 2
+real	0m2.826s
