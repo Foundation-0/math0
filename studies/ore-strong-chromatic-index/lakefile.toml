@@ -1,0 +1,10 @@
+name = "ore_strong"
+version = "1.0.0"
+defaultTargets = ["OreStrong"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "OreStrong"
