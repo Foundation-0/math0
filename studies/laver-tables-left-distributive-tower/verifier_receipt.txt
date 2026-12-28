@@ -1,0 +1,64 @@
+PASS  laws of A_m on all triples, m <= 8
+PASS  mask recursion gives the same tables, m <= 9
+PASS  identity and absorbing element, m <= 9
+PASS  period structure, m <= 9
+PASS  reduction and section, A_9 down to A_0
+PASS  doubling dichotomy and thresholds, up to A_9
+PASS  first periods, m <= 9
+PASS  composition laws, m <= 8
+PASS  idempotents are 2^m - 2^k, m <= 8
+PASS  action on codes and valuations, m <= 8
+PASS  rows of codes, divisibility, digits, m <= 8
+PASS  maximal masks, product law, splits, m <= 8
+PASS  number of maximal masks, m <= 8
+PASS  first-order formulas by direct evaluation, m <= 4
+PASS  single entry changes of A_1 to A_4
+PASS  orders 1 to 64 of cyclic left-distributive tables
+PASS  explicit failing triples, m <= 8
+PASS  trivial automorphism group, m <= 6
+PASS  first rows stated in Lean
+REJECTED  A2 entry (1,2): step fails at a=1 b=1
+REJECTED  A2 entry (3,3): step fails at a=2 b=1
+REJECTED  A3 entry (1,2): step fails at a=1 b=1
+REJECTED  A3 entry (4,6): step fails at a=4 b=5
+REJECTED  A5 entry (17,9): step fails at a=17 b=8
+REJECTED  A8 last entry: step fails at a=254 b=1
+REJECTED  A8 entry (1,4): step fails at a=1 b=3
+REJECTED  A3 rows 1 and 2 exchanged: step fails at a=0 b=1
+REJECTED  column of 1 in A4: step fails at a=0 b=5
+REJECTED  0 not a left identity: 0*5 is not 5
+REJECTED  0 not absorbing: 2*0 is not 0
+REJECTED  row of A4 not increasing: row 1 is not 4-periodic
+REJECTED  extra zero in A4: row 0 is not 8-periodic
+REJECTED  reduction A4 to A3: reduction fails at a=1 b=2
+REJECTED  section A3 to A4: section fails at a=1 b=1
+REJECTED  threshold in A4: no threshold at a=1
+REJECTED  doubling in A4: no threshold at a=1
+REJECTED  composition entry: action of 1 o 1
+REJECTED  composition taken as *: exchange law at 0, 1
+REJECTED  composition taken as +: action of 1 o 1
+REJECTED  idempotents 2^k: idempotents [0, 8, 12, 14, 15]
+REJECTED  idempotent missing: idempotents [0, 8, 12, 14, 15]
+REJECTED  action of 1 shifted: action of 1 at 1
+REJECTED  action read as identity: action of 1 at 0
+REJECTED  row of a code: -2^2 o 5
+REJECTED  maximal mask added: maximality of 1
+REJECTED  maximal mask removed: maximality of 0
+REJECTED  all masks maximal: maximality of 1
+REJECTED  addition formula off by one: addition formula
+REJECTED  addition formula as maximum: addition formula
+REJECTED  formulas on a corrupted table: digit formula at 0
+REJECTED  no survivor in A1: survivors at m=1: [(0, 1, 0), (1, 1, 1)]
+REJECTED  survivor in A2: survivors at m=2: []
+REJECTED  order 12 allowed: orders [1, 2, 4, 8, 16]
+REJECTED  order 16 denied: orders [1, 2, 4, 8, 16]
+REJECTED  first period doubles at 4: first periods [1, 1, 2, 4, 4, 8, 8, 8, 8, 16]
+REJECTED  first period 16 at 8: first periods [1, 1, 2, 4, 4, 8, 8, 8, 8, 16]
+REJECTED  first period 8 at 9: first periods [1, 1, 2, 4, 4, 8, 8, 8, 8, 16]
+REJECTED  maximal count at 4: maximal counts [1, 2, 4, 8, 14, 24, 38, 58, 84]
+REJECTED  Lean row altered: Lean first row at m=6
+REJECTED  Lean period altered: Lean first period at m=9
+first periods: [1, 1, 2, 4, 4, 8, 8, 8, 8, 16]
+maximal masks: [1, 2, 4, 8, 14, 24, 38, 58, 84]
+checks: 19, failed: 0
+mutations: 41, rejected: 41, missed: 0
