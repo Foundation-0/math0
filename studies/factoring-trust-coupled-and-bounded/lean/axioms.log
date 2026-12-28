@@ -1,0 +1,94 @@
+'FactoringTrustExt.oracle_closed' does not depend on any axioms
+'FactoringTrustExt.Growth.Star.trans' does not depend on any axioms
+'FactoringTrustExt.Growth.Star.single' does not depend on any axioms
+'FactoringTrustExt.Monotone.star' does not depend on any axioms
+'FactoringTrustExt.cohesive_of_injective' does not depend on any axioms
+'FactoringTrustExt.recorded_determined' does not depend on any axioms
+'FactoringTrustExt.Certifiable.determined' does not depend on any axioms
+'FactoringTrustExt.Verifiable.accepts' does not depend on any axioms
+'FactoringTrustExt.Verifiable.determined' does not depend on any axioms
+'FactoringTrustExt.Verifiable.monotone' does not depend on any axioms
+'FactoringTrustExt.verifiable_iff' does not depend on any axioms
+'FactoringTrustExt.certifiable_iff_split' does not depend on any axioms
+'FactoringTrustExt.oracle_certifiable_iff' does not depend on any axioms
+'FactoringTrustExt.closure_gap' depends on axioms: [propext, Quot.sound]
+'FactoringTrustExt.leaky_clauses' depends on axioms: [propext, Quot.sound]
+'FactoringTrustExt.CoupledVerifiable.determined' does not depend on any axioms
+'FactoringTrustExt.CoupledVerifiable.monoC' does not depend on any axioms
+'FactoringTrustExt.coupled_iff_push' does not depend on any axioms
+'FactoringTrustExt.monoC_iff_push' does not depend on any axioms
+'FactoringTrustExt.coupled_iff_certifiable' depends on axioms: [propext]
+'FactoringTrustExt.coupled_characterization' depends on axioms: [propext]
+'FactoringTrustExt.coupled_cohesion_exact' depends on axioms: [propext]
+'FactoringTrustExt.monoC_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.frozen_suffices_iff' does not depend on any axioms
+'FactoringTrustExt.coupled_obstruction' depends on axioms: [propext]
+'FactoringTrustExt.coupled_obstruction_minimal' does not depend on any axioms
+'FactoringTrustExt.no_frozen_factorization' depends on axioms: [propext]
+'FactoringTrustExt.monoC_push_separate' depends on axioms: [propext]
+'FactoringTrustExt.le_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.cover_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.fails_cover' does not depend on any axioms
+'FactoringTrustExt.rank_of_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.rank_eq_of_single_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.mem_all8' depends on axioms: [propext]
+'FactoringTrustExt.clash_or_span' does not depend on any axioms
+'FactoringTrustExt.famOf_eq' depends on axioms: [Quot.sound]
+'FactoringTrustExt.spans_iff' does not depend on any axioms
+'FactoringTrustExt.rank_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.rank_three_without_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.gauge_closed' does not depend on any axioms
+'FactoringTrustExt.gauge_dec_eq' does not depend on any axioms
+'FactoringTrustExt.gauge_certifiable_iff' depends on axioms: [propext]
+'FactoringTrustExt.gauge_given_iff' depends on axioms: [propext]
+'FactoringTrustExt.monoC_live' does not depend on any axioms
+'FactoringTrustExt.verdict_iff' depends on axioms: [propext]
+'FactoringTrustExt.sixteen_profiles' depends on axioms: [propext, Classical.choice]
+'FactoringTrustExt.fail4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.fail3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.lone_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.sixteen_settings_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.eight_settings_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.CertifiableWithin.determined' does not depend on any axioms
+'FactoringTrustExt.VerifiableWithin.monotone' does not depend on any axioms
+'FactoringTrustExt.VerifiableWithin.certifiable' does not depend on any axioms
+'FactoringTrustExt.within_iff' does not depend on any axioms
+'FactoringTrustExt.budget_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.poly_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.poly_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.sized_closed' does not depend on any axioms
+'FactoringTrustExt.sized_poly_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.trunc_monotone_iff' does not depend on any axioms
+'FactoringTrustExt.trunc_monotone_iff_le' depends on axioms: [propext]
+'FactoringTrustExt.trunc_verifiable' does not depend on any axioms
+'FactoringTrustExt.budget_drop' does not depend on any axioms
+'FactoringTrustExt.budget_starve' does not depend on any axioms
+'FactoringTrustExt.once_monotone' does not depend on any axioms
+'FactoringTrustExt.hence_monotone' does not depend on any axioms
+'FactoringTrustExt.once_adjoint' does not depend on any axioms
+'FactoringTrustExt.hence_adjoint' does not depend on any axioms
+'FactoringTrustExt.once_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.once_budget_drop' does not depend on any axioms
+'FactoringTrustExt.tick_trans' does not depend on any axioms
+'FactoringTrustExt.hence_diagonal' does not depend on any axioms
+'FactoringTrustExt.hence_not_certifiable' does not depend on any axioms
+'FactoringTrustExt.no_best_below_quiet' does not depend on any axioms
+'FactoringTrustExt.small_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.small_coded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.adjoint_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.Within.fed' does not depend on any axioms
+'FactoringTrustExt.Within.remove' does not depend on any axioms
+'FactoringTrustExt.Within.add' does not depend on any axioms
+'FactoringTrustExt.best_above_core' does not depend on any axioms
+'FactoringTrustExt.best_above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.best_below_iff' depends on axioms: [propext, Quot.sound]
+'FactoringTrustExt.starved_sides' depends on axioms: [propext, Quot.sound]
+'FactoringTrustExt.divergence_iff_forkStable' does not depend on any axioms
+'FactoringTrustExt.ForkStable.downLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.forkStable_iff_downLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.short_path' depends on axioms: [propext]
+'FactoringTrustExt.climb_add' does not depend on any axioms
+'FactoringTrustExt.ancestor_trans' does not depend on any axioms
+'FactoringTrustExt.ancestor_downLinear' depends on axioms: [propext]
+'FactoringTrustExt.ancestor_forkStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactoringTrustExt.diamond_heals' depends on axioms: [propext]
