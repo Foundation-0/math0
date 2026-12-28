@@ -40,3 +40,15 @@ For the rectangle, `.search` tests Z and `.replay` tests X. Each partition line 
 | `src/verify.py` | Verify checks, ranks, supports and sector symmetries directly from JSON |
 | `src/gaps.cpp` | Verify product distance from independent kernel bases |
 | `src/export.py` | Write dense binary vectors and sparse data modules |
+
+## Lean package in `lean/`
+
+The `lean/` subdirectory holds `QldpcKunneth`, a standalone Lake package with an `Init`-only Lean 4.37.1 formalization of the CSS logical-dimension results.
+
+It proves exact `F_2` CSS check orthogonality and the cyclic two-block dimension `k = 2 deg gcd(a, b, t^L - 1)` for every `L >= 1`, the general Smith-normal-form lifted-product Kunneth law `k = 2 sum_{i,j} deg gcd(d_i, e_j, t^L - 1)`, the hypergraph product law `k = dim ker A * dim ker B^T + dim ker A^T * dim ker B`, and the cyclic layered `k = 2K` law under its stated hypotheses.
+
+The general `k_LP = 2K` claim fails, and both failures are Lean theorems: at `L = 7`, the polynomials `1 + t + t^3` and `1 + t^2 + t^3` have `K = 3` and `k = 0`; at `L = 3`, the `2 x 2` diagonal matrix with entries `1 + t` has `K = 2` and `k = 8`.
+
+The kernel also checks the `[[254, 28]]` two-block code at `L = 127`, the `[[126, 28]]` code, the `L = 12` `[[24, 4]]` code, the weight-6 and weight-8 square hypergraph products and their lifted products, and the ranks and orthogonality of the rectangular `[[1270, 254]]` `P = 127` code.
+
+Minimum distances are not formalized in Lean; they remain certified by the exact search and SAT scripts in this study. All 1,066 constants in namespace `QldpcKunneth` (564 theorems, 12 modules) depend only on `[propext, Quot.sound]`, and `leanchecker --fresh QldpcKunneth` exits 0. The package builds clean with `lake build --wfail`. See [lean/README.md](lean/README.md).

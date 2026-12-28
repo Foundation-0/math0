@@ -1,0 +1,13 @@
+name = "qldpc_kunneth"
+version = "0.1.0"
+defaultTargets = ["QldpcKunneth", "AxiomAudit"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "QldpcKunneth"
+
+[[lean_lib]]
+name = "AxiomAudit"
