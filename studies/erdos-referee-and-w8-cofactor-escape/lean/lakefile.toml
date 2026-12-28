@@ -1,0 +1,5 @@
+name = "CofactorEscape"
+defaultTargets = ["CofactorEscape"]
+
+[[lean_lib]]
+name = "CofactorEscape"

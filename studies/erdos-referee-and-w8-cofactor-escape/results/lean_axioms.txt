@@ -1,0 +1,10 @@
+'ErdosSeed.seed_certificate' depends on axioms: [propext, Classical.choice]
+'ErdosSeed.count_implication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSeed.sampling_constants' does not depend on any axioms
+'ErdosSeed.construction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofactorEscape.exceptional_constant' depends on axioms: [propext]
+'CofactorEscape.triple_constant' depends on axioms: [propext]
+'CofactorEscape.final_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofactorEscape.cramer_3x4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofactorEscape.wall_3x8' depends on axioms: [propext, Classical.choice]
+'CofactorEscape.ceiling_4x10' depends on axioms: [propext, Classical.choice]

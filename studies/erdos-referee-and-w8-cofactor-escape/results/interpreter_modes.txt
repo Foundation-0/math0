@@ -1,0 +1,12 @@
+python3 -I -B py/a1_ramsey_probe.py -> exit 0 sha256(stdout) 1c9d8744fc200a85
+python3 -I -B py/b0_support_ceiling_probe.py -> exit 0 sha256(stdout) 92a593eaf4061fc3
+python3 -I -B py/b2_escape_search.py 1 61 60 -> exit 0 sha256(stdout) b78aece3707e1ef0
+python3 -I -B py/qc_core.py -> exit 0 sha256(stdout) e3b0c44298fc1c14
+python3 -I -O -B py/a1_ramsey_probe.py -> exit 0 sha256(stdout) 1c9d8744fc200a85
+python3 -I -O -B py/b0_support_ceiling_probe.py -> exit 0 sha256(stdout) 92a593eaf4061fc3
+python3 -I -O -B py/b2_escape_search.py 1 61 60 -> exit 0 sha256(stdout) b78aece3707e1ef0
+python3 -I -O -B py/qc_core.py -> exit 0 sha256(stdout) e3b0c44298fc1c14
+python3 -I -B -W error py/a1_ramsey_probe.py -> exit 0 sha256(stdout) 1c9d8744fc200a85
+python3 -I -B -W error py/b0_support_ceiling_probe.py -> exit 0 sha256(stdout) 92a593eaf4061fc3
+python3 -I -B -W error py/b2_escape_search.py 1 61 60 -> exit 0 sha256(stdout) b78aece3707e1ef0
+python3 -I -B -W error py/qc_core.py -> exit 0 sha256(stdout) e3b0c44298fc1c14

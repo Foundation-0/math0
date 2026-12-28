@@ -1,0 +1,4 @@
+## py/b0_support_ceiling_probe.py
+4 9 supports 15 Gamma histogram {24: 1, 42: 4, 48: 3, 50: 6, 53: 1}
+4 10 supports 1331 Gamma histogram {6: 16, 8: 72, 9: 28, 12: 4, 14: 78, 16: 266, 17: 244, 18: 48, 19: 192, 20: 99, 24: 159, 25: 80, 30: 44, 40: 1}
+exit 0 wall 6s
