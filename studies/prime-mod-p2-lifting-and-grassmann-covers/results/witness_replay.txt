@@ -1,0 +1,8 @@
+OK f444_mode3_witness.txt seed=f444 mode=3 p1=3 p2=46848 flat_rank=2 fiber_span=yes affine_eq=yes
+OK path47_mode2_witness_132_8320.txt seed=path47 mode=2 p1=132 p2=8320 flat_rank=2 fiber_span=yes affine_eq=yes
+OK path47_mode2_witness_768_183.txt seed=path47 mode=2 p1=768 p2=183 flat_rank=2 fiber_span=yes affine_eq=yes
+OK atgl_mode3_witness_8224_32779.txt seed=atgl mode=3 p1=8224 p2=32779 flat_rank=2 fiber_span=yes affine_eq=yes
+OK c3_mode1_witness_3590_57504.txt seed=c3 mode=1 p1=3590 p2=57504 flat_rank=2 fiber_span=yes affine_eq=yes
+OK c3_mode1_witness_3598_57512.txt seed=c3 mode=1 p1=3598 p2=57512 flat_rank=2 fiber_span=yes affine_eq=yes
+OK c3_mode1_witness_3654_57568.txt seed=c3 mode=1 p1=3654 p2=57568 flat_rank=2 fiber_span=yes affine_eq=yes
+witness_replay: 7/7 witnesses verified

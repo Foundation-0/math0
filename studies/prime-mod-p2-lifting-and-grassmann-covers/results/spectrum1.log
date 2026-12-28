@@ -1,0 +1,15 @@
+f444: spectrum1 mode 1 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+f444: spectrum1 mode 2 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+f444: spectrum1 mode 3 u_tested 65535 contraction_full_rank 56663 rank1_dual_found 0
+path47: spectrum1 mode 1 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+path47: spectrum1 mode 2 u_tested 65535 contraction_full_rank 56663 rank1_dual_found 0
+path47: spectrum1 mode 3 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+atgl: spectrum1 mode 1 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+atgl: spectrum1 mode 2 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+atgl: spectrum1 mode 3 u_tested 65535 contraction_full_rank 56663 rank1_dual_found 0
+c3: spectrum1 mode 1 u_tested 65535 contraction_full_rank 57211 rank1_dual_found 0
+c3: spectrum1 mode 2 u_tested 65535 contraction_full_rank 56195 rank1_dual_found 0
+c3: spectrum1 mode 3 u_tested 65535 contraction_full_rank 57211 rank1_dual_found 0
+optf444: spectrum1 mode 1 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+optf444: spectrum1 mode 2 u_tested 65535 contraction_full_rank 56725 rank1_dual_found 0
+optf444: spectrum1 mode 3 u_tested 65535 contraction_full_rank 56663 rank1_dual_found 0
