@@ -1,0 +1,624 @@
+'SimplicialTopology.CellComplex.bd_bd' does not depend on any axioms
+'SimplicialTopology.CellComplex.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.CellComplex.euler_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.CellComplex.lin' does not depend on any axioms
+'SimplicialTopology.CellComplex.mk.inj' does not depend on any axioms
+'SimplicialTopology.CellComplex.mk.injEq' depends on axioms: [propext]
+'SimplicialTopology.CellComplex.mk.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.CellComplex.nodup' does not depend on any axioms
+'SimplicialTopology.CellComplex.rk.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.CellComplex.rk.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.CellComplex.supp' does not depend on any axioms
+'SimplicialTopology.ClosedSurface.TorsionZ2.not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.bd2_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.bd2_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.betti2_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.betti2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.betti_char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.betti_nonorientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.betti_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.connected_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.cycle_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.f2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.face_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.fundamental_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.fundamental_class_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.half_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.half_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.linked_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.linked_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.no_tets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.orientable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.orientable_of_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.planar_of_betti1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.planar_of_chi_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.seven_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.six_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.step_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.three_dvd_f1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.three_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.torsionZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.torsion_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.two_tris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ClosedSurface.vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.bd1_bd2_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.bd1_bd2_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.bd2_bd3_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.bd2_bd3_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.betti0_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.betti0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.betti3_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.betti_sum_eq_of_chi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.betti_sum_field_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.count0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.count1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.count2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.door_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.door_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.euler_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.euler_poincare_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.euler_poincare_Rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.euler_poincare_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.filter_faces_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.flip_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.flip_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.mk.congr_simp' does not depend on any axioms
+'SimplicialTopology.Complex.mk.inj' does not depend on any axioms
+'SimplicialTopology.Complex.mk.injEq' depends on axioms: [propext]
+'SimplicialTopology.Complex.mk.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Complex.rainbow_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.stellar_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.stellar_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.subdivideEdge_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.subdivideEdge_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Complex.tet_faces' does not depend on any axioms
+'SimplicialTopology.Complex.tet_lt' does not depend on any axioms
+'SimplicialTopology.Complex.tets_nodup' does not depend on any axioms
+'SimplicialTopology.Complex.tri_faces' does not depend on any axioms
+'SimplicialTopology.Complex.tri_lt' does not depend on any axioms
+'SimplicialTopology.Complex.tris_nodup' does not depend on any axioms
+'SimplicialTopology.Edit.addEntry.inj' does not depend on any axioms
+'SimplicialTopology.Edit.addEntry.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.addEntry.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.doubleRow.inj' does not depend on any axioms
+'SimplicialTopology.Edit.doubleRow.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.doubleRow.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.dropEntry.inj' does not depend on any axioms
+'SimplicialTopology.Edit.dropEntry.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.dropEntry.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.dropRow.inj' does not depend on any axioms
+'SimplicialTopology.Edit.dropRow.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.dropRow.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.setEntry.inj' does not depend on any axioms
+'SimplicialTopology.Edit.setEntry.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.setEntry.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.setKind.inj' does not depend on any axioms
+'SimplicialTopology.Edit.setKind.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.setKind.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Edit.swapEntries.inj' does not depend on any axioms
+'SimplicialTopology.Edit.swapEntries.injEq' depends on axioms: [propext]
+'SimplicialTopology.Edit.swapEntries.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.F2.beq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.F2.cases' depends on axioms: [propext]
+'SimplicialTopology.F2.mul_ne_zero' depends on axioms: [propext]
+'SimplicialTopology.F2.ne_zero' depends on axioms: [propext]
+'SimplicialTopology.F2_char_two' depends on axioms: [propext]
+'SimplicialTopology.Fault.bettiWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.boundHolds.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.boundaryThreeWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.boundaryTwoWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.chainIndex.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.colourRange.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.cornerWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.edgeDegree.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.edgeOrder.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.edgeRepeated.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.edgeVertexMissing.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.eulerWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.girthWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.halfWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.innerEdgeWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.lengthMismatch.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.negativeEntry.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.notConnected.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.ofNat_ctorIdx' does not depend on any axioms
+'SimplicialTopology.Fault.orientationWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rainbowCountWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rankOneWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rankThreeWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rankTwoWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.ringBroken.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rowCount.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.rowShape.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.sideEdgeWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.signWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.spernerCondition.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.subgraphEdge.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.subgraphVertex.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.tetOrder.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.tetRepeated.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.tetTriangleMissing.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.tetsPresent.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.triangleEdgeMissing.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.triangleFound.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.triangleOrder.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.triangleRepeated.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.unknownKind.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.vertexRepeated.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.walkWrong.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.witnessCount.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Fault.witnessRow.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.FlipData.distinct' does not depend on any axioms
+'SimplicialTopology.FlipData.fresh' does not depend on any axioms
+'SimplicialTopology.FlipData.left' does not depend on any axioms
+'SimplicialTopology.FlipData.no_tets' does not depend on any axioms
+'SimplicialTopology.FlipData.only' does not depend on any axioms
+'SimplicialTopology.FlipData.right' does not depend on any axioms
+'SimplicialTopology.Graph.Planar.degree_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.degree_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.edges_le_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.euler_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.four_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.girth_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.six_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Planar.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.Reach.brecOn' does not depend on any axioms
+'SimplicialTopology.Graph.Reach.trans' does not depend on any axioms
+'SimplicialTopology.Graph.betti2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.cycle_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.cyclomatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.deleteVertex_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.edge_left' does not depend on any axioms
+'SimplicialTopology.Graph.edge_lt' does not depend on any axioms
+'SimplicialTopology.Graph.edge_right' does not depend on any axioms
+'SimplicialTopology.Graph.edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.edges_nodup' does not depend on any axioms
+'SimplicialTopology.Graph.euler_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.exists_low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.mk.congr_simp' does not depend on any axioms
+'SimplicialTopology.Graph.mk.inj' does not depend on any axioms
+'SimplicialTopology.Graph.mk.injEq' depends on axioms: [propext]
+'SimplicialTopology.Graph.mk.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Graph.other_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.reach_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.subdivideEdge_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Graph.verts_nodup' does not depend on any axioms
+'SimplicialTopology.HasDim.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.HasDim.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.HasDim.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.HasDim.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.HasDim.qdim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.HasDim.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsIdeal.add' does not depend on any axioms
+'SimplicialTopology.IsIdeal.smul' does not depend on any axioms
+'SimplicialTopology.IsIdeal.zero' does not depend on any axioms
+'SimplicialTopology.IsLin.add' does not depend on any axioms
+'SimplicialTopology.IsLin.map_lincomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsLin.smul' does not depend on any axioms
+'SimplicialTopology.IsLin.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsLin.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSimplicialMap.edges' does not depend on any axioms
+'SimplicialTopology.IsSimplicialMap.tris' does not depend on any axioms
+'SimplicialTopology.IsSimplicialMap.verts' does not depend on any axioms
+'SimplicialTopology.IsSperner.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSperner.on01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSperner.on02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSperner.on12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSub.add' does not depend on any axioms
+'SimplicialTopology.IsSub.lincomb' depends on axioms: [propext]
+'SimplicialTopology.IsSub.smul' does not depend on any axioms
+'SimplicialTopology.IsSub.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.IsSub.zero' does not depend on any axioms
+'SimplicialTopology.K33_not_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.K33_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.K5_not_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.K6_not_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.K7_torus_not_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Linked.brecOn' does not depend on any axioms
+'SimplicialTopology.Linked.mono' does not depend on any axioms
+'SimplicialTopology.Rat_char_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Raw.mk.inj' does not depend on any axioms
+'SimplicialTopology.Raw.mk.injEq' depends on axioms: [propext]
+'SimplicialTopology.Raw.mk.sizeOf_spec' does not depend on any axioms
+'SimplicialTopology.Region.bdry_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.bdry_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.bdry_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.boundary_doors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.boundary_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.head01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.head02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.head12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.inner_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.last01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.last02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.last12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.Region.no_tets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.RelBasis.indep' does not depend on any axioms
+'SimplicialTopology.RelBasis.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.RelBasis.mem' does not depend on any axioms
+'SimplicialTopology.RelBasis.nodup' does not depend on any axioms
+'SimplicialTopology.RelBasis.span' does not depend on any axioms
+'SimplicialTopology.TwoBasis.cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.TwoBasis.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.TwoBasis.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.all_iff' depends on axioms: [propext, Quot.sound]
+'SimplicialTopology.altSum.eq_def' does not depend on any axioms
+'SimplicialTopology.approximate_brouwer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd1_bd2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd1_isLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd1_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd1_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd2_bd3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd2_congr' depends on axioms: [propext]
+'SimplicialTopology.bd2_isLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd2_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd2_sub_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd2_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd3_isLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bd3_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.betti_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.bfs.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.bfs.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.bfs.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.bfs.match_1.congr_eq_3' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.bfs_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.brouwer_simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_bd1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_bd2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_bd3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_inc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_inc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_inc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cast_ind' depends on axioms: [propext]
+'SimplicialTopology.cast_lsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cellBd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cellSum.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.cellSum_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.check.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.check.match_11.congr_eq_7' does not depend on any axioms
+'SimplicialTopology.check.match_3.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.check.match_5.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.check.match_7.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.check.match_9.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.checkChain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkEuler_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkGraph_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkNonorientable_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkOrientable_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkPlanar.match_1.congr_eq_3' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.checkPlanar_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkRank_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkRaw_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkSperner_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.checkSurface_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.chi_orientable_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.chi_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.code_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.code_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.code_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.coefOf.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.coefOf.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.coefOf.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.coefOf.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.coefOf_cons_ne' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.coefOf_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.coefOf_not_mem' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.complete_skeleta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.connectedB.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.connectedB.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.connectedB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.countP_eq_nsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.countP_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.counts' does not depend on any axioms
+'SimplicialTopology.cycle_without_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.discrete_brouwer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.doors_not_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.doors_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.doors_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.doors_side_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eD_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eH_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eH_ne_eD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eV_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eV_ne_eD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.eV_ne_eH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.echelonB.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.echelonB.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.echelonB.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.echelonB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.echelon_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.echelon_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.encodes_eq' does not depend on any axioms
+'SimplicialTopology.eq_mkT_of_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.euler_bound_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.euler_bound_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_min_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_nontrivial_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_other_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_other_of_lsum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.exists_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.face_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.fin3_cases' depends on axioms: [propext]
+'SimplicialTopology.fvec_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.greedy_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.gridBoundary_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.gridSide01_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.gridSide02_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.gridSide12_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.grid_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.hasDim_qdim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.hasDim_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.homology_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.imOn_isSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.imOn_nil_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_map_bd2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inSpan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc1_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc1_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc1_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc2_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc2_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc2_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.inc3_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ind.congr_simp' depends on axioms: [Quot.sound]
+'SimplicialTopology.ind_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ind_ne' depends on axioms: [propext]
+'SimplicialTopology.ind_self' depends on axioms: [propext]
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_10' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_11' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_12' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_13' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_14' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_15' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_16' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_17' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_18' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_19' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_20' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_21' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_22' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_23' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_24' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_25' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_26' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_27' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_28' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_29' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_3' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_30' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_31' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_32' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_33' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_34' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_35' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_36' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_37' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_38' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_39' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_4' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_40' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_41' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_42' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_43' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_44' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_5' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_6' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_7' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_8' does not depend on any axioms
+'SimplicialTopology.instReprFault.repr.match_1.congr_eq_9' does not depend on any axioms
+'SimplicialTopology.integer_cycles_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isCyc_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isCyc_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isCyc_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isDoor_iff_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isDoor_mkE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isEnd_mkE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isIdeal_dvd' depends on axioms: [propext]
+'SimplicialTopology.isIdeal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isRainbow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.isZero_isSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.kerOn_isSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.klein8_betti_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.klein8_betti_Rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.klein8_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.klein8_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.klein8_not_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.kuratowski_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.length_filter_add_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.length_flatMap_nsum' depends on axioms: [propext]
+'SimplicialTopology.length_flatMap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.length_le_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_F2_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_bd1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_congr' depends on axioms: [propext]
+'SimplicialTopology.lsum_cons' does not depend on any axioms
+'SimplicialTopology.lsum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_inc2_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_inc3_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_map' depends on axioms: [propext]
+'SimplicialTopology.lsum_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_nil' does not depend on any axioms
+'SimplicialTopology.lsum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.lsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.matchesB.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.matchesB.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.matchesB.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.matchesB.match_1.congr_eq_3' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.matchesB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_coefOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_down_eD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_down_eH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_down_eV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_gridBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_gridEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_gridTris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mem_triFaces_mkT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.minimal_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkE_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkE_ends' depends on axioms: [propext]
+'SimplicialTopology.mkE_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkE_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkT_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkT_ne_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mkT_ne_of_ne_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mod_two_betti_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutant_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants0_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants10_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants11_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants1_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants2_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants3_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants4_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants5_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants6_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants7_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants8_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.mutants9_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.need.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.need.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.need_none' depends on axioms: [propext]
+'SimplicialTopology.no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.no_face_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.no_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.no_retraction_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nodupB.eq_def' does not depend on any axioms
+'SimplicialTopology.nodupB.match_1.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.nodupB.match_1.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.nodupB_sound' depends on axioms: [propext]
+'SimplicialTopology.nodup_map_of' depends on axioms: [propext, Quot.sound]
+'SimplicialTopology.not_planar_of_subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_congr' depends on axioms: [propext]
+'SimplicialTopology.nsum_cons' does not depend on any axioms
+'SimplicialTopology.nsum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_filter' depends on axioms: [propext]
+'SimplicialTopology.nsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_map' depends on axioms: [propext]
+'SimplicialTopology.nsum_mod_congr' depends on axioms: [propext]
+'SimplicialTopology.nsum_mul_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.nsum_nil' does not depend on any axioms
+'SimplicialTopology.nsum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.orientB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.pairs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.pairs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.pathEdges.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pathEdges.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pathEdges.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pathEdges_map_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.pick.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pick.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pick.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.pick.match_4.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.pick.match_4.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.pick.match_6.congr_eq_1' does not depend on any axioms
+'SimplicialTopology.pick.match_6.congr_eq_2' does not depend on any axioms
+'SimplicialTopology.pick_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.proj6_betti_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.proj6_betti_Rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.proj6_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.proj6_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.proj6_not_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rainbow_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rankB.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rankB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rankOn_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rank_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.rational_betti_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.readRows.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.readRows.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.readRows.match_3.congr_eq_3' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.readRows_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.reversingB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.ringB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sperner_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sperner_1d_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sperner_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sperner_2d_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sperner_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere4_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere4_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere4_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere4_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere6_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere6_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere6_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere6_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sphere_skeleta_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.stepSign_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.stored0_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.stored1_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.stored2_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.stored_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.sumMap_isLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.supported_isSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torsion_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus7_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus7_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus7_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus7_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus7_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus_klein_same_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.torus_klein_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triCount_eD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triCount_eH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triCount_eV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triCount_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triFaces_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.triFaces_tD' does not depend on any axioms
+'SimplicialTopology.triFaces_tU' does not depend on any axioms
+'SimplicialTopology.triangleFreeB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.twoBasis_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.twoBasis_irredundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.twoBasis_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.upCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.verdict_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.walkSign.eq_def' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.walkSign.match_1.congr_eq_1' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.walkSign.match_1.congr_eq_2' depends on axioms: [propext, Classical.choice]
+'SimplicialTopology.walkSign_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.weight_ge_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.weight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.withRaw_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplicialTopology.zipSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
