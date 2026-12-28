@@ -1,0 +1,19 @@
+Verified 330 lift tests
+Matched results/Example.lean
+Matched results/algebra.txt
+Matched results/basis.csv
+Matched results/columns.jsonl
+Matched results/compat.json
+Matched results/covers.jsonl
+Matched results/endpoints.jsonl
+Matched results/equivalence.json
+Matched results/extended.csv
+Matched results/extended_endpoints.jsonl
+Matched results/invariants.jsonl
+Matched results/lift.jsonl
+Matched results/oblique.jsonl
+Matched results/project.csv
+Matched results/projections.jsonl
+Matched results/rigidity.jsonl
+Matched results/verified.jsonl
+Matched results/walk.csv

@@ -1,0 +1,84 @@
+name: FMM Integrality Rigidity CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/fmm-integrality-rigidity/**"
+      - ".github/workflows/fmm-integrality-rigidity-ci.yml"
+  pull_request:
+    paths:
+      - "studies/fmm-integrality-rigidity/**"
+      - ".github/workflows/fmm-integrality-rigidity-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify-fmm-rigidity:
+    name: Verify manifest, hygiene, exact checks and the 3-mode test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Manifest, hygiene and leak audit
+        working-directory: studies/fmm-integrality-rigidity
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import re
+          from pathlib import Path
+
+          slash = chr(47)
+          rx_home = re.compile(slash + "ho" + "me" + slash + r"[A-Za-z0-9._-]+")
+          rx_users = re.compile(slash + "Us" + "ers" + slash + r"[A-Za-z0-9._-]+")
+          rx_secret = re.compile(r"(?:hf_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")
+          for p in sorted(Path(".").rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Symlink forbidden: {p}")
+              if p.name == "__pycache__" or p.suffix in (".pyc", ".pyo"):
+                  raise SystemExit(f"Bytecode artifact forbidden: {p}")
+              if p.is_file():
+                  raw = p.read_bytes()
+                  if b"\r" in raw:
+                      raise SystemExit(f"CRLF forbidden: {p}")
+                  txt = raw.decode("utf-8")
+                  if rx_home.search(txt) or rx_users.search(txt):
+                      raise SystemExit(f"Host path leak in {p}")
+                  if rx_secret.search(txt):
+                      raise SystemExit(f"Secret pattern in {p}")
+          print("HYGIENE_PASS=1")
+          PY
+
+      - name: Exact verification and 3-mode test suite
+        working-directory: studies/fmm-integrality-rigidity
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          OMP_THREAD_LIMIT: "4"
+        run: |
+          set -euo pipefail
+          python3 -I -B src/verify.py schemes/*.json > /tmp/fmm_verified.jsonl
+          python3 -I -B src/check_dual.py
+          bash tests/run.sh
+          rm -f /tmp/fmm_verified.jsonl
+          if git status --porcelain --untracked-files=all | grep -q .; then
+            echo "Dirty working tree"
+            exit 1
+          fi
+          echo "CLEAN_TREE=1"
