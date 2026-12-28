@@ -1,0 +1,21 @@
+Part A: dual side, direct carry on a kernel basis, lifts in {p..2p-1}
+A 2x2x2 p=2 duals=256 max|S|=27 dimK>0=28 hits=0
+A 2x2x2 p=3 duals=6561 max|S|=64 dimK>0=705 hits=0
+A 2x2x3 p=2 duals=4096 max|S|=63 dimK>0=736 hits=0
+Part B: primal side, every cancelling multiset of distinct nonzero rank-one tensors
+B 2x2x2 p=2 Delta<=5 cancelling=1485 nonzero-classes=0
+B 2x2x3 p=2 Delta<=4 cancelling=2688 nonzero-classes=0
+B 2x2x2 p=3 Delta<=3 cancelling=576 nonzero-classes=0
+B 2x2x2x2 p=2 Delta<=3 cancelling=189 nonzero-classes=0
+B 2x2 p=5 Delta<=4 cancelling=32748 nonzero-classes=0
+B 3x3 p=2 Delta<=4 cancelling=1911 nonzero-classes=0
+Part C: random cancelling tuples covered by the Lean theorems
+C matrices p=2 tuples=60 nonzero-classes=0
+C order3 Delta<=3 p=2 tuples=120 nonzero-classes=0
+C matrices p=3 tuples=60 nonzero-classes=0
+C order3 Delta<=3 p=3 tuples=120 nonzero-classes=0
+C matrices p=5 tuples=60 nonzero-classes=0
+C order3 Delta<=3 p=5 tuples=120 nonzero-classes=0
+C matrices p=7 tuples=60 nonzero-classes=0
+C order3 Delta<=3 p=7 tuples=120 nonzero-classes=0
+RESULT PASS

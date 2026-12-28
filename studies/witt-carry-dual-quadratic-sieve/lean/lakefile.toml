@@ -1,0 +1,10 @@
+name = "WittCarryDualSieve"
+version = "0.1.0"
+defaultTargets = ["WittCarryDualSieve"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "WittCarryDualSieve"
