@@ -1,0 +1,6 @@
+{"w": 6, "universal_upper": 23, "twists": [0, 2]}
+{"consistent": 0, "draws": 90000, "family": "cyclic", "kept": 75086, "patterns": 18, "selected": 9, "w": 6}
+{"consistent": 0, "draws": 60000, "family": "dihedral", "kept": 29431, "patterns": 12, "selected": 6, "w": 6}
+{"consistent": 0, "draws": 60000, "family": "cyclic", "kept": 42723, "patterns": 840, "selected": 6, "w": 8}
+{"consistent": 0, "draws": 40000, "family": "dihedral", "kept": 20559, "patterns": 560, "selected": 4, "w": 8}
+{"consistent": 0, "draws": 300000, "family": "orbit", "kept": 231922, "patterns": 4200, "selected": 30, "w": 8}

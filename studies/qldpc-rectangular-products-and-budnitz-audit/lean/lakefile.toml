@@ -1,0 +1,14 @@
+name = "rectangular"
+version = "1.0.0"
+defaultTargets = ["Pairs", "Portal", "Products", "Twists"]
+
+[[lean_lib]]
+name = "Pairs"
+[[lean_lib]]
+name = "Products"
+
+[[lean_lib]]
+name = "Portal"
+
+[[lean_lib]]
+name = "Twists"

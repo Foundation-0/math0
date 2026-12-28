@@ -1,0 +1,60 @@
+{
+ "results": 626,
+ "fields": 104,
+ "status": {
+  "Main theorem checked": 327,
+  "Partial Lean proof": 164,
+  "All stated results checked": 38,
+  "Written proof": 51,
+  "Exact theorem checked by Lean native replay": 6,
+  "Homology formula checked": 1,
+  "Named results checked": 27,
+  "Native Lean witness replay": 1,
+  "Exact infinite result checked by Lean native replay": 1,
+  "Computational evidence": 8,
+  "Named result check": 1,
+  "Lean certificate replay": 1
+ },
+ "sources": {
+  "tex": 600,
+  "pdf": 17,
+  "html": 9
+ },
+ "statement_spans": 1221,
+ "spans_by_type": {
+  "abstract": 51,
+  "labelled statement": 55,
+  "theorem": 883,
+  "corollary": 69,
+  "proposition": 109,
+  "PDF statement": 45,
+  "reader section": 9
+ },
+ "math_expressions": 7595,
+ "directory_urls": 661,
+ "urls": 4256,
+ "http": {
+  "200": 4098,
+  "0": 13,
+  "404": 13,
+  "403": 50,
+  "500": 1,
+  "503": 55,
+  "202": 8,
+  "410": 16,
+  "203": 2
+ },
+ "local_http": {
+  "200": 2778,
+  "404": 5
+ },
+ "empty_200": 1,
+ "repository_http": {
+  "200": 121
+ },
+ "lean_inventory": 14078,
+ "with_lean_files": 548,
+ "repository_files": 1738,
+ "matching_files": 880,
+ "distinct_matching_blobs": 869
+}
