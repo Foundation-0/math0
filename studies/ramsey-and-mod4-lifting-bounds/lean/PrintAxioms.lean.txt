@@ -1,0 +1,17 @@
+import RamseyMod4
+open RamseyMod4
+#print axioms RamseyMod4.Parity.parity_deficit_not_regular
+#print axioms RamseyMod4.Parity.deficient_count_bounds
+#print axioms RamseyMod4.Parity.regular_odd_order_even_degree
+#print axioms RamseyMod4.Parity.r36_n17_extremal_not_regular
+#print axioms RamseyMod4.Parity.r36_n17_regular_le_34
+#print axioms RamseyMod4.Parity.r3k_regular_gap
+#print axioms RamseyMod4.R36.no_circulant_36
+#print axioms RamseyMod4.Lifting.coset_reduction
+#print axioms RamseyMod4.Lifting.dual_certificate_excludes
+#print axioms RamseyMod4.Lifting.lifting_lower_bound_mode1
+#print axioms RamseyMod4.Lifting.lifting_lower_bound_mode2
+#print axioms RamseyMod4.Lifting.lifting_lower_bound_mode3
+#print axioms RamseyMod4.Lifting.no_lift_rank_R
+#print axioms RamseyMod4.LiftingToy.toy_no_lift_one_extra
+#print axioms RamseyMod4.LiftingToy.toy_no_lift_rank_one

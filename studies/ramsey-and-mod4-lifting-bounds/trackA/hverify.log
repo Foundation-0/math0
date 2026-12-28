@@ -1,0 +1,22 @@
+### witnesses/R_4_4_4_3_n101_2x_AGL1_F49_idx16+3inf.txt
+group_order 147
+vertex_orbits 5 : [size 49 rep 0 stab 3] [size 49 rep 49 stab 3] [size 1 rep 98 stab 147] [size 1 rep 99 stab 147] [size 1 rep 100 stab 147]
+t_orbits 1162 (supplied 1162) MATCH
+t_orbit_length_histogram: 1^1 49^41 147^1120
+colour_class_sizes: 56645 49539 60466
+k_subsets_checked 4082925 expected 4082925 MATCH
+monochromatic 0
+VERDICT VALID
+/usr/bin/bash: line 1: bc: command not found
+exit=0 wall= s
+### witnesses/R_6_6_5_n86_AGL1_F83+3inf.txt
+group_order 6806
+vertex_orbits 4 : [size 83 rep 0 stab 82] [size 1 rep 83 stab 6806] [size 1 rep 84 stab 6806] [size 1 rep 85 stab 6806]
+t_orbits 5159 (supplied 5159) MATCH
+t_orbit_length_histogram: 3403^84 6806^5075
+colour_class_sizes: 17409748 17416554
+k_subsets_checked 470155077 expected 470155077 MATCH
+monochromatic 0
+VERDICT VALID
+/usr/bin/bash: line 1: bc: command not found
+exit=0 wall= s

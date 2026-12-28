@@ -1,0 +1,10 @@
+### witnesses/R_4_4_4_3_n101_2x_AGL1_F49_idx16+3inf.txt
+copy labelling aligned with generators: yes
+symmetry probe apex_transposition(98,99) : INVARIANT up to colour map [0->0 1->1 2->2 ]
+symmetry probe apex_transposition(98,100) : INVARIANT up to colour map [0->0 1->1 2->2 ]
+symmetry probe apex_transposition(99,100) : INVARIANT up to colour map [0->0 1->1 2->2 ]
+symmetry probe copy_swap(v<->v+49) : not a symmetry
+### witnesses/R_6_6_5_n86_AGL1_F83+3inf.txt
+symmetry probe apex_transposition(83,84) : not a symmetry
+symmetry probe apex_transposition(83,85) : not a symmetry
+symmetry probe apex_transposition(84,85) : not a symmetry

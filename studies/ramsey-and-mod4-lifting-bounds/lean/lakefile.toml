@@ -1,0 +1,10 @@
+name = "ramsey_mod4_lifting"
+version = "0.1.0"
+defaultTargets = ["RamseyMod4"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "RamseyMod4"

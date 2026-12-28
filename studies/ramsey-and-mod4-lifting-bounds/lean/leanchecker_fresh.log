@@ -1,0 +1,24 @@
+lake build --wfail: Build completed successfully (13 jobs)
+grep sorry/native_decide/axiom decl/Mathlib in RamseyMod4/*.lean RamseyMod4.lean: 0 code hits
+leanchecker --fresh -v RamseyMod4.ParityDeficit: completed, no error output
+leanchecker --fresh -v RamseyMod4.R36Witness: completed, no error output
+leanchecker --fresh -v RamseyMod4.LiftingCore: completed, no error output
+leanchecker --fresh -v RamseyMod4.LiftingToy: completed, no error output
+root: replaying RamseyMod4 with --fresh
+root: exit=0
+#print axioms (15 key theorems):
+'RamseyMod4.Parity.parity_deficit_not_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Parity.deficient_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Parity.regular_odd_order_even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Parity.r36_n17_extremal_not_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Parity.r36_n17_regular_le_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Parity.r3k_regular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.R36.no_circulant_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.coset_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.dual_certificate_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.lifting_lower_bound_mode1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.lifting_lower_bound_mode2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.lifting_lower_bound_mode3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.Lifting.no_lift_rank_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.LiftingToy.toy_no_lift_one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMod4.LiftingToy.toy_no_lift_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
