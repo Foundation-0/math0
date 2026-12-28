@@ -1,0 +1,10 @@
+name = "finite_groups_sylow_a5_burnside"
+version = "1.0.0"
+defaultTargets = ["FiniteGroupsSylow"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "FiniteGroupsSylow"

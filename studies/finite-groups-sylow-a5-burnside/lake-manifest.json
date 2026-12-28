@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "finite_groups_sylow_a5_burnside",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
