@@ -1,0 +1,16 @@
+The original 47-product binary factors are copyright 2022 DeepMind Technologies Limited.
+Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Fawzi et al., https://doi.org/10.1038/s41586-022-05172-4
+https://github.com/google-deepmind/alphatensor/blob/main/algorithms/factorizations_f2.npz
+Source SHA-256 70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da
+Adaptations include output transposition, basis changes, new addition schedules and lifting certificates.
+
+The C3 input uses gate indices posted by viftode4.
+https://github.com/google-deepmind/alphatensor/issues/21#issuecomment-7689893702
+The scaled 48-product input follows Listings 1 to 4 of Dumas, Pernet, Sedoglavic,
+Stapleton and Tichavský, https://arxiv.org/abs/2609.12027v2
+
+The unmodified binary expression 445.exp comes from Kauers and Moosbauer's collection.
+https://github.com/jakobmoosbauer/flips/blob/e31a0a0f0d2577cee5da047ca7dcae0c61992e40/solutions/445-60-mod2.exp
+See LICENSE.flips. For the rectangular, structured, path and oblique data see
+the adjacent licence files.

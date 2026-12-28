@@ -1,0 +1,260 @@
+{
+  "censuses": [
+    {
+      "cayley_odd_count": 120,
+      "cayley_odd_eq_excluded": false,
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "excluded": 12,
+      "p": 2,
+      "pencil_excluded_count": 12,
+      "pencil_matches_excluded": true,
+      "rank1": 28,
+      "reach": 244,
+      "reach_eq_union": true,
+      "sigma2": 190,
+      "sigma2_inter_tan": 82,
+      "tan": 136,
+      "total": 256,
+      "union": 244
+    },
+    {
+      "cayley_excluded_count": 864,
+      "cayley_matches_excluded": true,
+      "cayley_nonzero_count": 4320,
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "excluded": 864,
+      "p": 3,
+      "rank1": 129,
+      "reach": 5697,
+      "reach_eq_union": true,
+      "sigma2": 4161,
+      "sigma2_inter_tan": 705,
+      "tan": 2241,
+      "total": 6561,
+      "union": 5697
+    },
+    {
+      "dims": [
+        2,
+        2,
+        3
+      ],
+      "excluded": 2604,
+      "p": 2,
+      "rank1": 64,
+      "reach": 1492,
+      "reach_eq_union": true,
+      "sigma2": 1114,
+      "sigma2_inter_tan": 358,
+      "tan": 736,
+      "total": 4096,
+      "union": 1492
+    }
+  ],
+  "schemes": [
+    {
+      "A": 16,
+      "B": 16,
+      "C": 16,
+      "K": 4,
+      "M": 4,
+      "N": 4,
+      "R": 47,
+      "defect_weight": 1010,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 1979,
+      "rank1_span_dim": 47,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 34,
+      "reduced_flattening_ranks": [
+        5,
+        7,
+        7
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "atgl",
+      "tangent_rank": 2117,
+      "unreduced_flattening_ranks": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "A": 16,
+      "B": 16,
+      "C": 16,
+      "K": 4,
+      "M": 4,
+      "N": 4,
+      "R": 47,
+      "defect_weight": 1298,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 1979,
+      "rank1_span_dim": 47,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 74,
+      "reduced_flattening_ranks": [
+        5,
+        8,
+        13
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "c3",
+      "tangent_rank": 2117,
+      "unreduced_flattening_ranks": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "A": 16,
+      "B": 16,
+      "C": 16,
+      "K": 4,
+      "M": 4,
+      "N": 4,
+      "R": 47,
+      "defect_weight": 396,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 1979,
+      "rank1_span_dim": 47,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 12,
+      "reduced_flattening_ranks": [
+        3,
+        3,
+        5
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "f444",
+      "tangent_rank": 2117,
+      "unreduced_flattening_ranks": [
+        16,
+        16,
+        15
+      ]
+    },
+    {
+      "A": 16,
+      "B": 16,
+      "C": 16,
+      "K": 4,
+      "M": 4,
+      "N": 4,
+      "R": 47,
+      "defect_weight": 640,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 1979,
+      "rank1_span_dim": 47,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 24,
+      "reduced_flattening_ranks": [
+        3,
+        4,
+        6
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "optf444",
+      "tangent_rank": 2117,
+      "unreduced_flattening_ranks": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "A": 16,
+      "B": 16,
+      "C": 16,
+      "K": 4,
+      "M": 4,
+      "N": 4,
+      "R": 47,
+      "defect_weight": 396,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 1979,
+      "rank1_span_dim": 47,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 87,
+      "reduced_flattening_ranks": [
+        3,
+        11,
+        8
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "path47",
+      "tangent_rank": 2117,
+      "unreduced_flattening_ranks": [
+        16,
+        15,
+        16
+      ]
+    },
+    {
+      "A": 16,
+      "B": 20,
+      "C": 20,
+      "K": 4,
+      "M": 4,
+      "N": 5,
+      "R": 60,
+      "defect_weight": 1743,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 3237,
+      "rank1_span_dim": 60,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 143,
+      "reduced_flattening_ranks": [
+        7,
+        18,
+        14
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "f445",
+      "tangent_rank": 3163,
+      "unreduced_flattening_ranks": [
+        16,
+        20,
+        20
+      ]
+    },
+    {
+      "A": 16,
+      "B": 20,
+      "C": 20,
+      "K": 4,
+      "M": 4,
+      "N": 5,
+      "R": 60,
+      "defect_weight": 997,
+      "obstruction": "flattening rank > 2 in mode(s): 1,2,3",
+      "quotient_dim": 3242,
+      "rank1_span_dim": 60,
+      "reduced_all_flattenings_le_2": false,
+      "reduced_defect_weight": 105,
+      "reduced_flattening_ranks": [
+        5,
+        8,
+        13
+      ],
+      "reduced_in_secTan": false,
+      "scheme": "optf445",
+      "tangent_rank": 3158,
+      "unreduced_flattening_ranks": [
+        15,
+        19,
+        19
+      ]
+    }
+  ]
+}

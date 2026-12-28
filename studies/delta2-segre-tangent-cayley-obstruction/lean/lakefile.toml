@@ -1,0 +1,10 @@
+name = "Delta2SegreTangent"
+version = "0.1.0"
+defaultTargets = ["Delta2SegreTangent"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Delta2SegreTangent"

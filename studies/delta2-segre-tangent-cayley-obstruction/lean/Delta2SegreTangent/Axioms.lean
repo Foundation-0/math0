@@ -1,0 +1,29 @@
+import Delta2SegreTangent.Census
+
+#print axioms Delta2SegreTangent.delta2_mod_p2_iff_secant_or_tangent
+#print axioms Delta2SegreTangent.delta2_mod4_iff_secant_or_tangent
+#print axioms Delta2SegreTangent.delta2_exact_iff
+#print axioms Delta2SegreTangent.tan_absorbs_diagonal
+#print axioms Delta2SegreTangent.secTan_act
+#print axioms Delta2SegreTangent.secTan_act_iff
+#print axioms Delta2SegreTangent.secTan_iff_of_core
+#print axioms Delta2SegreTangent.secTan_minors_vanish
+#print axioms Delta2SegreTangent.not_reach_of_minor1
+#print axioms Delta2SegreTangent.not_reach_of_minor2
+#print axioms Delta2SegreTangent.not_reach_of_minor3
+#print axioms Delta2SegreTangent.cayley_eq_disc
+#print axioms Delta2SegreTangent.secTan_iff_isotropic
+#print axioms Delta2SegreTangent.isotropic_iff_cayley_square
+#print axioms Delta2SegreTangent.isotropic_two_iff
+#print axioms Delta2SegreTangent.cayley_odd_of_not_secTan
+#print axioms Delta2SegreTangent.cayley_mod2_not_criterion
+#print axioms Delta2SegreTangent.reach_iff_core_isotropic
+#print axioms Delta2SegreTangent.reach_iff_core_cayley_square
+#print axioms Delta2SegreTangent.reach4_iff_core
+#print axioms Delta2SegreTangent.reach_iff_exists_isotropic_core
+#print axioms Delta2SegreTangent.not_secTan_two_iff
+#print axioms Delta2SegreTangent.not_secTan_three_iff
+#print axioms Delta2SegreTangent.census_f2_excluded
+#print axioms Delta2SegreTangent.census_f2_cayley_odd
+#print axioms Delta2SegreTangent.census_f3_excluded
+#print axioms Delta2SegreTangent.census_f3_cayley_nonzero
