@@ -41,3 +41,9 @@ cmp data/integer17.txt rebuilt/integer.txt
 ```
 
 Mode 2 uses binary arithmetic. Mode 3 restricts integer coefficients to 0 and ±1. The remaining arguments are the number of proposals, the output file and the seed. The initial 32 products come from splitting eight slices into four products each. The search exchanges factors in pairs with a common vector, occasionally splitting a term to create such a pair.
+
+## Lean package in `lean/`
+
+The `lean/` subdirectory holds `TcoreRank`, a standalone Lake package with an `Init`-only Lean 4.37.1 formalization. It proves entrywise `T444 = TA + TB`, rank equivalence between `TB` and `Tcore` over `ℤ`, `𝔽₂` and `ℤ[1/2]`, the upper bounds `R_{ℤ[1/2]}(Tcore) ≤ 16`, `R_ℤ(Tcore) ≤ 17` and `R_ℤ(T444) ≤ 49`, and the lower bound `14 ≤ R_{𝔽₂}(Tcore)`.
+
+The package builds clean with `lake build --wfail`. All 299 constants in namespace `TcoreRank` (150 theorems) depend only on `[propext, Quot.sound]`, and `leanchecker --fresh TcoreRank` exits 0. The exact value `R_{𝔽₂}(Tcore) = 17`, including exclusion of 15 and 16 products, is not proved in Lean; it comes from the SAT and Z3 refutation in this study. See [lean/README.md](lean/README.md).
