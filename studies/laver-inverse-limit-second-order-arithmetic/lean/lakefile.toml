@@ -1,0 +1,5 @@
+name = "LaverInverseLimit"
+defaultTargets = ["LaverInverseLimit"]
+
+[[lean_lib]]
+name = "LaverInverseLimit"
