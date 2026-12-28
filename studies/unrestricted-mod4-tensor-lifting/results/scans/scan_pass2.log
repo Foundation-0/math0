@@ -1,0 +1,9 @@
+f444: scan mode 3 first_p1 5 weight1_p1_completed 11/11 pairs_tested 720874 filter_hits 0 exact_feasible 0 seconds 50.7 COMPLETE
+path47: scan mode 2 first_p1 5 weight1_p1_completed 11/11 pairs_tested 720874 filter_hits 0 exact_feasible 0 seconds 48.3 COMPLETE
+atgl: scan mode 3 first_p1 6 weight1_p1_completed 10/10 pairs_tested 655340 filter_hits 0 exact_feasible 0 seconds 45.3 COMPLETE
+c3: scan mode 1 first_p1 6 weight1_p1_completed 10/10 pairs_tested 655340 filter_hits 0 exact_feasible 0 seconds 45.0 COMPLETE
+c3: FEASIBLE mode 3 p1=1024 p2=37847
+c3: FEASIBLE mode 3 p1=1024 p2=38871
+c3: FEASIBLE mode 3 p1=16384 p2=54231
+c3: scan mode 3 first_p1 6 weight1_p1_completed 10/10 pairs_tested 655340 filter_hits 4 exact_feasible 4 seconds 47.5 COMPLETE
+f445: scan mode 1 first_p1 0 weight1_p1_completed 4/16 pairs_tested 270327 filter_hits 0 exact_feasible 0 seconds 55.8 TIMEOUT

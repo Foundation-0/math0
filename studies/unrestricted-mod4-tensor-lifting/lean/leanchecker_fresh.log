@@ -1,0 +1,15 @@
+== Mod4Lifting.Core
+replaying Mod4Lifting.Core with --fresh
+exit=0 secs=41
+== Mod4Lifting.Rank1
+replaying Mod4Lifting.Rank1 with --fresh
+exit=0 secs=39
+== Mod4Lifting.Matrix
+replaying Mod4Lifting.Matrix with --fresh
+exit=0 secs=39
+== Mod4Lifting.Lift
+replaying Mod4Lifting.Lift with --fresh
+exit=0 secs=39
+== Mod4Lifting.Axioms
+replaying Mod4Lifting.Axioms with --fresh
+exit=0 secs=37

@@ -1,0 +1,4 @@
+optf444: boxscan p=(16,2184) q1_weight<=2 q1_count 136 filter_hits 0 exact_boxes_run 0
+f444: boxscan p=(16,2184) q1_weight<=2 q1_count 136 filter_hits 0 exact_boxes_run 0
+path47: boxscan p=(1,53248) q1_weight<=2 q1_count 136 filter_hits 0 exact_boxes_run 0
+atgl: boxscan p=(1,1028) q1_weight<=2 q1_count 136 filter_hits 0 exact_boxes_run 0
