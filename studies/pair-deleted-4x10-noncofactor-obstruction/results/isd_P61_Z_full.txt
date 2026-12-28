@@ -1,0 +1,3 @@
+subset 0 1 2 3 4 5 6 7 8 9 dim 366 iters 81851 min_nonzero 8 min_nontrivial 19
+RESULT sector Z P 61 s 0 total_iters 81851 min_nonzero 8 best_nontrivial 19 time 55.0
+WITNESS 46 78 104 169 207 216 233 237 248 292 321 393 397 468 542 557 561 582 586
