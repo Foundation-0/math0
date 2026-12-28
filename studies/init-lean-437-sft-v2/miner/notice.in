@@ -1,0 +1,14 @@
+These Lean packages come from Foundation-0/math0 under Apache License 2.0.
+LICENSE contains the full terms. The verification receipt lists the hashes
+of the unchanged files and the upstream manifest for each revision.
+
+ORIGINS
+
+FmmRigidity uses two formulas from gsidebottom/mat_mul at revision
+a39a5b6cb900de9a6f461277a1b99b5418b37bcd under the same Apache 2.0 terms.
+The files are oblique/base/4x4x4_m48_201.json and
+products/base/3x3x6_m40_DPS-accurate.json.
+
+The exercises split the original text into prompts and answers. The
+broken_proof field contains a deliberately modified proof. The mutation
+field identifies the change. Lean produced the diagnostic text.

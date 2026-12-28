@@ -1,0 +1,102 @@
+---
+pretty_name: Lean 4.37.1 proof exercises with Init, version 2
+license: apache-2.0
+language:
+- en
+task_categories:
+- text-generation
+tags:
+- lean4
+- formal-verification
+- theorem-proving
+size_categories:
+- 1K<n<10K
+
+METADATA
+
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train.parquet
+  - split: validation
+    path: data/validation.parquet
+  - split: test
+    path: data/test.parquet
+---
+
+# Lean proof exercises with Init
+
+These TOTAL exercises train and test models on TARGETS theorems in Lean 4.37.1. Each proof uses only Lean's core library, Init, and definitions from its own study.
+
+Suppose a model can finish a proof once you give it the right lemma. Can it supply the lemma if you give it the rest of the argument? For ALLFIVE theorems you can test both directions and compare the results with how often it solves the same problem from scratch, with a hint or with a broken proof.
+
+| Split | Theorems | Full proofs | Continuations | Hinted proofs | Intermediate lemmas | Repairs | Rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+ROWS
+
+The default configuration reads Parquet. The JSONL files contain the same rows. Use one format to avoid counting each exercise twice.
+
+## Using an exercise
+
+Give the model `exercise_type` and `prompt_prefix`. Use `completion` as the answer and keep its whitespace. Save `prompt_suffix` for verification. It contains the rest of the source file and can reveal later answers.
+
+| Task | Input and goal |
+| --- | --- |
+| `full_proof` | Supply the proof after `:=` or `where`, or write the equation cases. |
+| `proof_continuation` | Complete a proof after a tactic, field or case. The prefix covers 30% to 60% of its proof lines. |
+| `hinted_proof` | Use the theorem names in `hints` to write a proof. Lean resolved those names in the original proof. |
+| `intermediate_lemma` | Use `bridge` and `downstream` to supply a missing local fact or an earlier theorem. |
+| `proof_repair` | Use `broken_proof` and Lean's `diagnostic` to write a corrected proof. The `mutation` field records the edit. |
+
+Each `id` identifies one exercise. The `theorem_id` names the theorem under study. An intermediate lemma can be a helper used by that theorem. The `axioms` field describes the theorem under study. Multiple helpers can yield separate exercises.
+
+```python
+import hashlib
+import pyarrow.parquet as pq
+
+batch = next(pq.ParquetFile("data/test.parquet").iter_batches(batch_size=1))
+row = batch.to_pylist()[0]
+text = row["prompt_prefix"] + row["completion"] + row["prompt_suffix"]
+if hashlib.sha256(text.encode()).hexdigest() != row["source_sha256"]:
+    raise ValueError("The reconstructed file differs from the original")
+```
+
+## What the splits measure
+
+| Split | Study and domain |
+| --- | --- |
+| Train | Eim1Cert covers coding theory, FmmRigidity covers matrix multiplication and A380592Congruence covers number theory. |
+| Validation | QldpcKunneth covers quantum error correction and TcoreRank covers tensor rank. |
+| Test | LubellRigidity covers extremal set theory and CycleWilf covers permutation patterns. |
+
+Every study stays in one split, including its imports. The miner compares statement bytes in train, validation, test order and drops repeated targets from later splits. This removes FILTERED otherwise eligible targets. The original files still share elementary facts. The two studies of matrix multiplication in particular can use similar arguments.
+
+## Comparison with [ahrazzle/init-lean-437-sft-v1](https://huggingface.co/datasets/ahrazzle/init-lean-437-sft-v1)
+
+| Measure | v1 | v2 |
+| --- | ---: | ---: |
+| Studies | 2 | 7 |
+| Proof modules | 47 | MODULES |
+| Target theorems | 553 | TARGETS |
+| Exercises | 2,721 | TOTAL |
+| Theorems with all five tasks | 287 | ALLFIVE |
+| Verified repairs | 553 | REPAIRS |
+
+The validation set in version 1 came from the same study as the training set. You can now measure how well a model transfers to two other studies before testing it on a further two.
+
+To recover the 817 test exercises from version 1, filter test by `study == "LubellRigidity"`. The `in_v1` flag marks exercises from that study and Eim1Cert. All of Eim1Cert is now in training. The earlier task name `proof_with_hints` is now `hinted_proof`.
+
+Keep `sources/` out of training and retrieval. These files include every answer. Some prompts may exceed a model's context window. Report results by theorem as well as by row, since exercises can share proofs. Lean can accept correct alternatives to the reference text. Check their axiom dependencies separately.
+
+## Verification and sources
+
+The MODULES proof modules contain WRITTEN theorem declarations. The miner selects proofs with at least two steps in the parsed proof or two resolved theorem references. A continuation needs a suitable cut and a hint task needs a named reference. The verification receipt records counts and exclusions.
+
+Each included library passed a build with warnings as errors and a fresh kernel replay. A separate Lean tool checked the axioms of every library constant, including generated declarations. Only `propext` and `Quot.sound` were allowed. Six of the thirteen libraries relied on `Classical.choice`. The receipt names a declaration in each that depends on it. Those libraries contribute no rows.
+
+Lean rejected all REPAIRS broken proofs from the state before each declaration. The miner restored the original bytes for every exercise and rebuilt the complete libraries. In TRIALS independent whole-file trials, the Lean command line reproduced the errors and accepted the repairs.
+
+Each directory under `sources/` is a separate Lake package. Two packages include an auxiliary audit file that imports Lean tooling. Those files sit outside the proof modules. See `verification_receipt.json` for the module hashes and `NOTICE_UPSTREAM_LICENSE.txt` for the Foundation-0/math0 revisions and Apache-2.0 terms.
+
+The exercise design draws on [Riemann-8K](https://arxiv.org/abs/2612.32252). The proofs come from [Foundation-0/math0](https://github.com/Foundation-0/math0).
