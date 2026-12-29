@@ -1,0 +1,6 @@
+name = "symmetric"
+version = "1.0.0"
+defaultTargets = ["Symmetric"]
+
+[[lean_lib]]
+name = "Symmetric"
