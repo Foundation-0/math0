@@ -1,0 +1,6 @@
+caps 6x3 h=3 margin=2 cutoff=34
+normalized=226304 groups=1070
+width_ok=5952225 canonical=1497301 over_budget=0 singleton_parity=27503 lineparity=39834
+systems=1429964 single_site=9484 flat_box=1215852 empty_box=0 consistent=0 solutions=0 cost_ok=0 horizontal=0 spanning=0
+free:
+hits:
