@@ -1,0 +1,57 @@
+{
+  "accessed_utc": "2026-12-27",
+  "documents": {
+    "keri5": {
+      "source": "G. Kéri, Tables for bounds on covering codes, non-mixed quinary table, page 2. The index dates the last update to 2011-11-21.",
+      "url": "https://old.sztaki.hu/~keri/codes/4-5_tables.pdf",
+      "sha256": "2fc92770217c3428c3b0d15abb13df3ce3e364ce225e6be3fb8481d23bad12dd"
+    },
+    "keri6": {
+      "source": "G. Kéri, Tables for bounds on covering codes, q = 6 through 21, pages 1 through 8. Page number is floor(q/2) minus 2. Each row gives the lower bound first.",
+      "url": "https://old.sztaki.hu/~keri/codes/6-21_tables.pdf",
+      "sha256": "6191ab9410329cc1887e903b06d1969e1b1602bfa70456a357eaad7768805c62"
+    },
+    "haas_et_al": {
+      "source": "W. Haas, I. Halupczok and J.-C. Schlage-Puchta, Lower Bounds for q-ary Codes with Large Covering Radius, Electronic Journal of Combinatorics 16 (2009), R133. Tables by q, new lower column. Included where rows overlap.",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i1r133/pdf/",
+      "sha256": "39748ca3c7b68fd7f6a8e499f82ff0c24c56c11570920ee12eb7e0d29f3a247a"
+    },
+    "gijswijt_polak": {
+      "source": "D. Gijswijt and S. Polak, Semidefinite lower bounds for covering codes, arXiv:2504.01932v2, 2026-06-19, Table 3, integer lower bounds.",
+      "url": "https://arxiv.org/pdf/2504.01932v2",
+      "sha256": "35800b9d8a37a526c73d86eec5508f1a3650c3ad3c70835d06e9cf0738ca82b5"
+    },
+    "marosi": {
+      "source": "M. Marosi, New upper and lower bounds on covering codes K_q(n,R) for alphabets of size 5 <= q <= 21, arXiv:2608.19872v3, 2026-09-02, Table 2, page 4. All 58 rows were matched by parameters and previous value.",
+      "url": "https://arxiv.org/pdf/2608.19872v3",
+      "sha256": "42cc6b49871fe2c25dbf86e0035ddbc95dac42f5dffe46a81acc9ec0f37f0334"
+    },
+    "comparison": {
+      "source": "Machine-readable table from Marosi's repository. Fields lb and lb_updated check Kéri and Gijswijt-Polak. The 58 later updates come directly from Table 2.",
+      "url": "https://raw.githubusercontent.com/Mapika/coldcase/56a8cce68ec3f6f406c845f5cc3e51711e5b8294/cov/bounds.json",
+      "sha256": "7efb0122b7d6a60302194455953591c3e9842a8e7eff9b6f8f49858de3f7522c"
+    },
+    "transcription": {
+      "source": "A. Florath, transcription of the original Kéri lower bounds. Used as a separate numeric check.",
+      "url": "https://raw.githubusercontent.com/florath/covering-codes-lean/bbed9a690e6c54f8bba423031d4d516f70d267b9/reference-data/keri/non_mixed_covering_codes.csv",
+      "sha256": "893928edf2b14523d99deda6dc18087a87fef89c2cc9b49a1bc8e6122ad7bc23"
+    },
+    "post_keri": {
+      "source": "Florath's updated reference table, lower_bound. This is a literature comparison file.",
+      "url": "https://raw.githubusercontent.com/florath/covering-codes-lean/bbed9a690e6c54f8bba423031d4d516f70d267b9/reference-data/post-keri/non_mixed_covering_codes.csv",
+      "sha256": "5efaf8d94a3ef15e9efc052233259697fc5f0b5e51389bcc5c8c108b6c3ad1d6"
+    },
+    "formal_table": {
+      "source": "Florath's generated table, lower_bound.",
+      "url": "https://raw.githubusercontent.com/florath/covering-codes-lean/bbed9a690e6c54f8bba423031d4d516f70d267b9/reference-data/lean/non_mixed_covering_codes.csv",
+      "sha256": "3af2333066126bc642999ed06bbf94acc87583ea46fd72902dd3434259333eec"
+    }
+  },
+  "leaps": {
+    "source": "Leaps in Bounds, inspected on 2026-12-27. Of the listed improvements only this cell is in its small-alphabet range.",
+    "url": "https://leapsinbounds.org/constants/covering-code-5-9-3/",
+    "family_url": "https://leapsinbounds.org/families/covering-code/",
+    "q": 5, "n": 9, "R": 3, "lower": 354
+  },
+  "scope": "baselines.json holds the largest observed lower bound for each parameter triple. The inequalities in the proof apply to arbitrary codes. Publication priority and future table updates are outside the proof."
+}

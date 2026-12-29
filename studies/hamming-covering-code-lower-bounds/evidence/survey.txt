@@ -1,0 +1,33 @@
+Scope of the comparison, 27 December 2026
+
+The initial survey used the community status database for Erdős problems.
+https://github.com/teorth/erdosproblems
+The retrieved problems.yaml contained 1,221 entries, with 568 marked open
+under informal_status. Its SHA-256 was
+032d426d59060ffac254e1dd8baaed7b789ae336561cabf718422f2a9a28c714
+The site itself blocked direct retrieval. No result here depends on an
+Erdős problem being open.
+
+Other tables inspected included van der Waerden numbers, book Ramsey
+numbers, non-overlapping codes, finite unions and Hamming covering codes.
+https://leapsinbounds.org/families/van-der-waerden/
+https://leapsinbounds.org/families/book-ramsey/
+https://leapsinbounds.org/families/binary-nonoverlapping-code/
+https://leapsinbounds.org/families/finite-unions/
+https://leapsinbounds.org/families/covering-code/
+
+The selected problem minimises the number of Hamming balls that cover
+the entire space. Coordinates take values in one common alphabet.
+The centres may have any weight and need not be separated from one another.
+
+Kéri's tables give the common parameter grid. See sources.json for
+the versions compared. Florath's reference data and generated tables
+were checked separately. Marosi's Table 2 supersedes 58 entries in the
+reference data, so a comparison with those files alone would overstate
+the gains. The four quinary comparisons use Gijswijt and Polak's Table 3.
+All 116 triples have n - R at least 3, outside the radius n - 2 case.
+Only one of the 116 triples is within the Leaps in Bounds size limit.
+
+The recorded comparisons apply to lower bounds. A new construction that
+reduces an upper bound addresses a different side of the same question.
+The search for later work cannot exclude other independent results.
