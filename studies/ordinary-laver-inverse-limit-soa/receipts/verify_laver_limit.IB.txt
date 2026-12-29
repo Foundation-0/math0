@@ -1,0 +1,11 @@
+A01 p=1 max_pair_counts=1,1 sha256=41b8f24b79ae38bb5f3af44cf187d022c20517a6f576791e466d536517b68fb9
+A02 p=2 max_pair_counts=1,2,1 sha256=daa2ec24a2093a48b2828cb8f77b106d18ed4679cb2219be35dabde9c6003e82
+A03 p=4 max_pair_counts=1,3,3,1 sha256=89670090c5aa6b2601a1bfc809367cf7bcc2404bf29f6989b9bf4955a7c35f35
+A04 p=4 max_pair_counts=1,2,6,2,1 sha256=f94b7bab2457b25d1e2a3a2c76ec844b4fa50d37a5747d1318796822e94a7005
+A05 p=8 max_pair_counts=1,3,4,4,3,1 sha256=d547521b4e8cc74c1049faeff32c505a7969c5d9b35d410f3976b0621a01704f
+A06 p=8 max_pair_counts=1,2,7,4,7,2,1 sha256=d333e6d88e4cb6669201561e6e5eebe278c98fb56b2dc11f790391da3e1b639f
+A07 p=8 max_pair_counts=1,3,3,7,7,3,3,1 sha256=f71bb7796ac6d15b1715c8cb87abda208afb205129f18db9f066da9f4b328ffa
+A08 p=8 max_pair_counts=1,2,6,2,14,2,6,2,1 sha256=42fcb8969c5e84d3e06c2c663d9cee8a692bc15c1d7ed0c808bb33439dd00c44
+A09 p=16 max_pair_counts=1,3,4,4,4,4,4,4,3,1 sha256=7fd2a623afc9121d98e103114e08da506398020cabfee2f2a6ef0fea75416149
+A10 p=16 max_pair_counts=1,2,7,4,8,4,8,4,7,2,1 sha256=f7cdcf8cf46b2dbb0f7e64bf4493c7c3e4983679ae81266ddf205db39bdffd42
+PASS m=1..10 composition_pairs=1398100 partition_pairs=1398100 LD_triples_by_composition=1227133512 cell_mutations=1402100 mask_mutations=155369

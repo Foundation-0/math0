@@ -1,0 +1,6 @@
+name = "LaverInverseLimitCert"
+version = "0.1.0"
+defaultTargets = ["LaverInverseLimitCert"]
+
+[[lean_lib]]
+name = "LaverInverseLimitCert"

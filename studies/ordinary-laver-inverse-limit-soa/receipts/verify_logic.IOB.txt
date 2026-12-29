@@ -1,0 +1,17 @@
+A01 marked_types=2 mixed=0
+A01 sum_QR3=1 product_QR5=1 triples_each=1 PASS
+A02 marked_types=6 mixed=0
+A02 sum_QR3=3 product_QR5=4 triples_each=8 PASS
+A03 marked_types=12 mixed=0
+A03 sum_QR3=6 product_QR5=8 triples_each=27 PASS
+A04 marked_types=20 mixed=0
+A04 sum_QR3=10 product_QR5=12 triples_each=64 PASS
+A05 marked_types=31 mixed=1
+A05 sum_QR3=15 product_QR5=17 triples_each=125 PASS
+A06 sum_QR3=21 product_QR5=21 triples_each=216 PASS
+A07 sum_QR3=28 product_QR5=27 triples_each=343 PASS
+A08 sum_QR3=36 product_QR5=31 triples_each=512 PASS
+A09 sum_QR3=45 product_QR5=37 triples_each=729 PASS
+A10 sum_QR3=55 product_QR5=42 triples_each=1000 PASS
+A11 sum_QR3=66 product_QR5=48 triples_each=1331 PASS
+A12 sum_QR3=78 product_QR5=52 triples_each=1728 PASS

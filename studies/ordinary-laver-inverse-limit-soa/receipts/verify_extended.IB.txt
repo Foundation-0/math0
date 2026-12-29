@@ -1,0 +1,18 @@
+descriptor_recurrence=1048576 sha256=bcf1cc013e36d34c810aea83c5fa2f28e960c2682c565fa2e009ba7f6e15506f
+A01 codes=1 cut_sums=3 products=1 membership=2 PASS
+A02 codes=2 cut_sums=6 products=4 membership=8 PASS
+A03 codes=3 cut_sums=10 products=8 membership=24 PASS
+A04 codes=4 cut_sums=15 products=12 membership=64 PASS
+A05 codes=5 cut_sums=21 products=17 membership=160 PASS
+A06 codes=6 cut_sums=28 products=21 membership=384 PASS
+A07 codes=7 cut_sums=36 products=27 membership=896 PASS
+A08 codes=8 cut_sums=45 products=31 membership=2048 PASS
+A09 codes=9 cut_sums=55 products=37 membership=4608 PASS
+A10 codes=10 cut_sums=66 products=42 membership=10240 PASS
+A11 codes=11 cut_sums=78 products=48 membership=22528 PASS
+A12 codes=12 cut_sums=91 products=52 membership=49152 PASS
+A13 codes=13 cut_sums=105 products=60 membership=106496 PASS
+A14 codes=14 cut_sums=120 products=64 membership=229376 PASS
+A15 codes=15 cut_sums=136 products=70 membership=491520 PASS
+A16 codes=16 cut_sums=153 products=76 membership=1048576 PASS
+PASS dense=1..12 packed=1..20 decoder=1..16 Jordan_direct=1..9 first_projection=2..28
