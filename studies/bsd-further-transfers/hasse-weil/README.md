@@ -30,9 +30,15 @@ L-function of every elliptic curve over ℚ.
   analytic orders of `F`, and proves finiteness of strip zeros at bounded height
   for both functions.
 
+- [`HasseWeilGlobalParity.lean`](HasseWeilGlobalParity.lean) proves global
+  rank parity and related consequences assuming ellipticity and
+  `WeakBSDEndpoint E` for its first 12 theorems. The finite-points theorem
+  additionally assumes `[Module.Finite ℤ E.toAffine.Point]`; its companion
+  instead assumes equality of the cardinal rank and natural rank.
+
 These results make no critical-line or generalized Riemann hypothesis claim.
 
 [`CheckFE.lean`](CheckFE.lean) checks the statements and permitted axioms,
-including exact signatures for all 26 zeros and real-axis theorems. The
+including exact signatures for all 26 zeros and real-axis theorems and 14 global parity theorems. The
 package builds with Lean 4.34.1, with implicit variable creation disabled
 and warnings treated as errors. CI replays the proofs with `leanchecker`.

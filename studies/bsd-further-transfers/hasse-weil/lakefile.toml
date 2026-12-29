@@ -1,6 +1,6 @@
 name = "hasse_weil_rat"
 version = "0.1.0"
-defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "HasseWeilZeros", "HasseWeilRealAxis", "CheckFE"]
+defaultTargets = ["HasseWeilRat", "HasseWeilFE", "ModularityObstruction", "HasseWeilParity", "ModularityRat", "HasseWeilZeros", "HasseWeilRealAxis", "HasseWeilGlobalParity", "CheckFE"]
 
 [leanOptions]
 autoImplicit = false
@@ -33,6 +33,9 @@ name = "HasseWeilZeros"
 
 [[lean_lib]]
 name = "HasseWeilRealAxis"
+
+[[lean_lib]]
+name = "HasseWeilGlobalParity"
 
 [[lean_lib]]
 name = "CheckFE"
