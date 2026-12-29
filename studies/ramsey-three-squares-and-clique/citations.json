@@ -1,0 +1,97 @@
+{
+  "checked_on": "2026-12-27",
+  "question": "R(C4,C4,C4,K4), ordinary monochromatic subgraphs of a complete graph",
+  "baseline": {
+    "published_in_DS1": [
+      34,
+      48
+    ],
+    "previous_local_lower": 36,
+    "certificate_lower": 37
+  },
+  "retrieval": {
+    "supplied_index": "https://www.cs.rit.edu/~spr/ElJC/surveys.html",
+    "http_status": 404,
+    "author_index": "https://www.cs.rit.edu/~spr/ElJC/eline.html",
+    "revision": 18,
+    "revision_date": "2026-04-24"
+  },
+  "sources": [
+    {
+      "title": "Small Ramsey Numbers",
+      "authors": "Stanisław P. Radziszowski",
+      "year": 2026,
+      "pdf": "https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf",
+      "location": "DS1 revision 18, section 6.3.3(a), p. 64. Also Table XII, p. 61 and section 6.3.2, p. 63.",
+      "finding": "The requested interval is [34,48]. Three square colours alone give 11, and four give 18. The three-colour value is used only for the extension argument.",
+      "pdf_sha256": "9519a676ee381f02f03269c22e3f101162b2fdcc9d432e4103cb1192fdff91bc"
+    },
+    {
+      "title": "On some Ramsey numbers for quadrilaterals",
+      "authors": "Janusz Dybizbański and Tomasz Dzido",
+      "year": 2011,
+      "pdf": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v18i1p154/pdf/",
+      "location": "Theorem 6, p. 5 and Figure 7",
+      "finding": "A colouring on 33 vertices gives 34 as a lower bound. The upper bound given there is 50.",
+      "pdf_sha256": "1eed3cf09ae8d2f1ac68e6afba54f5997649d982020b99c98fcf2e5ec302dfe7"
+    },
+    {
+      "title": "Semidefinite Programming and Ramsey Numbers",
+      "authors": "Bernard Lidický and Florian Pfender",
+      "year": 2020,
+      "pdf": "https://arxiv.org/pdf/1704.03592",
+      "location": "Version 2, Theorem 8, p. 4",
+      "finding": "Gives upper bound 48 and cites lower bound 34 for the same ordered targets.",
+      "pdf_sha256": "96ea9bc08fa287e3ab859468152a9bed47effd39d368ab6272ab0c65e819c5be"
+    },
+    {
+      "title": "Some Upper Bounds on Ramsey Numbers Involving C4",
+      "authors": "Luis Boza and Stanisław P. Radziszowski",
+      "year": 2023,
+      "pdf": "https://arxiv.org/pdf/2311.13582",
+      "location": "Version 1, Table 1. Journal publication in 2025.",
+      "finding": "Adjacent four-colour entries have two squares and either two cliques of order four or a triangle and a clique of order four.",
+      "pdf_sha256": "ceb2dd44f044ce708f6b6799a0caa9e77dd7596711bd3c5d2a207148cce98f8a"
+    },
+    {
+      "title": "Multicolor, multipartite Ramsey numbers for quadrilateral",
+      "authors": "Janusz Dybizbański and Yaser Rowshan",
+      "year": 2024,
+      "pdf": "https://arxiv.org/pdf/2402.16816",
+      "location": "Version 1, abstract and problem definition",
+      "finding": "Complete multipartite hosts with square targets in all colours.",
+      "pdf_sha256": "5c0fe3584de36cde63376e615ebf70e8eb8f35ecf899c9c492b99fdbbcd5a298"
+    },
+    {
+      "title": "New bounds for some small multicolor Ramsey numbers",
+      "authors": "William J. Wesley",
+      "year": 2025,
+      "pdf": "https://arxiv.org/pdf/2509.03784",
+      "location": "Version 1, Theorem 2",
+      "finding": "The 48-vertex construction gives 49 for R(K3,K4,C4,C4). It has a triangle target in place of a square.",
+      "pdf_sha256": "4b8e6947850feedd0a690eadedb7ffe9105bfb979648372af6ea023e2abc3ad3"
+    },
+    {
+      "title": "Wild-matching Ramsey numbers",
+      "authors": "Nicholas Crawford, Aleyah Dawkins, Emily Heath, Owen Henderschedt and Coy Schwieder",
+      "year": 2026,
+      "pdf": "https://arxiv.org/pdf/2612.40025",
+      "location": "Version 1, 23 December, abstract and definition",
+      "finding": "A designated maximum matching can serve any colour. This changes the forcing problem.",
+      "pdf_sha256": "1fd6e90b3c209633fe6e2ba4c4788162b2a31728f383e325196458c24c50e42b"
+    }
+  ],
+  "searches": {
+    "scope": "Author index and survey, primary PDFs, web and arXiv full-text searches including 2024 through 2026.",
+    "queries": [
+      "\"Ramsey numbers\" \"C_4,C_4,C_4,K_4\"",
+      "\"multicolor Ramsey numbers\" \"quadrilaterals\" \"C_4\" 2026",
+      "small multicolour Ramsey numbers lower bounds quadrilateral R(C4,C4,C4,K4) 2024 2025 2026",
+      "2026 four color \"C4, C4, C4\" K4 graph Ramsey numbers lower bounds 36 37",
+      "site:arxiv.org multicolor ramsey numbers quadrilaterals C4 clique R(C_4,C_4,C_4,K_4) 2024 2025 2026",
+      "\"Ramsey\" \"C4, C4, C4, K4\" 2026 34 48 colorings lower bound four-colour",
+      "\"multicolor\" Ramsey numbers quadrilaterals \"K4\" 2026 lower bounds cycles after:2026-04-24"
+    ],
+    "result": "No public lower bound of 37 or more for this tuple was found. Coverage of preprints, public witnesses and unpublished work may be incomplete."
+  }
+}
