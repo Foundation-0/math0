@@ -1,0 +1,1 @@
+All 2184 roots, 7509135 search nodes, no compatible 17-set.
