@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for stage in "$@"; do
+  echo "$stage started $(date -u)"
+  rc=0
+  ./verify "$stage" > "live/$stage.log" 2>&1 || rc=$?
+  echo "RC=$rc" >>"live/$stage.log"
+  tail -15 "live/$stage.log" |cut -c1-240
+  echo "$stage finished $(date -u)"
+  test "$rc" = 0 || exit "$rc"
+done
