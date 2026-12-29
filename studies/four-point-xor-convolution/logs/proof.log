@@ -1,0 +1,20 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+Init copies identical
++ lake build --wfail
+ℹ [3/5] Built Astra (2.2s)
+info: Astra.lean:122:0: 'Astra.bilinear_cost' depends on axioms: [propext, Classical.choice]
+info: Astra.lean:123:0: 'Astra.decode' depends on axioms: [propext, Classical.choice]
+info: Astra.lean:124:0: 'Astra.tile_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:125:0: 'Astra.walsh_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:126:0: 'Astra.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:127:0: 'Astra.axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:128:0: 'Astra.lut16_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:146:0: 'Astra.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:147:0: 'Astra.lut16_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra.lean:174:0: 'Astra.fixed_factor_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+RC=0 peak_child_RSS_KiB=374760
++ lake env $HOME/.local/bin/leanchecker --fresh -v Astra
+replaying Astra with --fresh
+RC=0 peak_child_RSS_KiB=351700
