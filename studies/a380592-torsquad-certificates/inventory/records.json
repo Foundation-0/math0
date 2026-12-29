@@ -1,0 +1,347 @@
+[
+  {
+    "group": [],
+    "lower": 36,
+    "parity_lower": null,
+    "d": -3,
+    "parity_d": null,
+    "references": [
+      "Li2",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      2
+    ],
+    "lower": 28,
+    "parity_lower": null,
+    "d": -1,
+    "parity_d": null,
+    "references": [
+      "Wa",
+      "ACP",
+      "ADJBP"
+    ]
+  },
+  {
+    "group": [
+      3
+    ],
+    "lower": 22,
+    "parity_lower": null,
+    "d": -3,
+    "parity_d": null,
+    "references": [
+      "Na",
+      "ER"
+    ]
+  },
+  {
+    "group": [
+      4
+    ],
+    "lower": 16,
+    "parity_lower": null,
+    "d": 605113,
+    "parity_d": null,
+    "references": [
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      5
+    ],
+    "lower": 13,
+    "parity_lower": null,
+    "d": 367327,
+    "parity_d": null,
+    "references": [
+      "EK1",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      6
+    ],
+    "lower": 15,
+    "parity_lower": null,
+    "d": 330374,
+    "parity_d": null,
+    "references": [
+      "EK1",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      7
+    ],
+    "lower": 10,
+    "parity_lower": null,
+    "d": 30781,
+    "parity_d": null,
+    "references": [
+      "DK",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      8
+    ],
+    "lower": 10,
+    "parity_lower": 11,
+    "d": 1680281,
+    "parity_d": 23527693330602837355,
+    "references": [
+      "DP1",
+      "Vo",
+      "Si2",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      9
+    ],
+    "lower": 8,
+    "parity_lower": null,
+    "d": 408729,
+    "parity_d": null,
+    "references": [
+      "Du",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      10
+    ],
+    "lower": 8,
+    "parity_lower": null,
+    "d": 234649,
+    "parity_d": null,
+    "references": [
+      "Ra2",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      11
+    ],
+    "lower": 3,
+    "parity_lower": null,
+    "d": 12601,
+    "parity_d": null,
+    "references": [
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      12
+    ],
+    "lower": 8,
+    "parity_lower": 9,
+    "d": -1710849663628419902232630032709716101813610538206568927998379633508330028644761412611345001984850418124092189946962118377294819723945782556558114746183031351052508746019944218361026816911995942488777284029675602568126799193531151188223526161890326155,
+    "parity_d": -1710849663628419902232630032709716101813610538206568927998379633508330028644761412611345001984850418124092189946962118377294819723945782556558114746183031351052508746019944218361026816911995942488777284029675602568126799193531151188223526161890326155,
+    "references": [
+      "Ad"
+    ]
+  },
+  {
+    "group": [
+      13
+    ],
+    "lower": 2,
+    "parity_lower": null,
+    "d": 193,
+    "parity_d": null,
+    "references": [
+      "Ra1"
+    ]
+  },
+  {
+    "group": [
+      14
+    ],
+    "lower": 3,
+    "parity_lower": null,
+    "d": 430,
+    "parity_d": null,
+    "references": [
+      "HH"
+    ]
+  },
+  {
+    "group": [
+      15
+    ],
+    "lower": 2,
+    "parity_lower": null,
+    "d": 190,
+    "parity_d": null,
+    "references": [
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      16
+    ],
+    "lower": 4,
+    "parity_lower": null,
+    "d": -183443183,
+    "parity_d": null,
+    "references": [
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      18
+    ],
+    "lower": 2,
+    "parity_lower": null,
+    "d": 9049,
+    "parity_d": null,
+    "references": [
+      "BBDN",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      2,
+      2
+    ],
+    "lower": 22,
+    "parity_lower": 23,
+    "d": -13080202451791728142732419552620039421,
+    "parity_d": -13080202451791728142732419552620039421,
+    "references": [
+      "Li1",
+      "Li1",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      2,
+      4
+    ],
+    "lower": 15,
+    "parity_lower": null,
+    "d": 9739,
+    "parity_d": null,
+    "references": [
+      "Si1",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      2,
+      6
+    ],
+    "lower": 10,
+    "parity_lower": 11,
+    "d": 624341,
+    "parity_d": 4454913854112584571623276179027012064982562067856585474833311706888053664954150078659388088067321253726708415109465729836777758026708085855423301644801178313703296318233309644566296434025940770354848983109405491882760563922532994782021,
+    "references": [
+      "ADJBP",
+      "Ad"
+    ]
+  },
+  {
+    "group": [
+      2,
+      8
+    ],
+    "lower": 8,
+    "parity_lower": null,
+    "d": 31230597,
+    "parity_d": null,
+    "references": [
+      "ADJBP"
+    ]
+  },
+  {
+    "group": [
+      2,
+      10
+    ],
+    "lower": 5,
+    "parity_lower": null,
+    "d": 2740223761,
+    "parity_d": null,
+    "references": [
+      "He",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      2,
+      12
+    ],
+    "lower": 5,
+    "parity_lower": null,
+    "d": -295935,
+    "parity_d": null,
+    "references": [
+      "Du",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      3,
+      3
+    ],
+    "lower": 10,
+    "parity_lower": null,
+    "d": -3,
+    "parity_d": null,
+    "references": [
+      "Be",
+      "Be",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      3,
+      6
+    ],
+    "lower": 6,
+    "parity_lower": null,
+    "d": -3,
+    "parity_d": null,
+    "references": [
+      "JB",
+      "At",
+      "Vo",
+      "At",
+      "Pe",
+      "Vo"
+    ]
+  },
+  {
+    "group": [
+      4,
+      4
+    ],
+    "lower": 8,
+    "parity_lower": null,
+    "d": -1,
+    "parity_d": null,
+    "references": [
+      "Pe"
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+screened 250
+C15-x-8/7 16017 score_floor_1e6 14939646 lifts 6 columns 0
+C15-x-7/8 16017 score_floor_1e6 14939646 lifts 6 columns 0
+C15-y-7/3 -7959 score_floor_1e6 11726353 lifts 11 columns 0
+C15-y-3/7 -7959 score_floor_1e6 11726353 lifts 6 columns 0
+C15-y-5/3 -3615 score_floor_1e6 7259714 lifts 12 columns 0
+C15-y-3/5 -3615 score_floor_1e6 7259714 lifts 6 columns 0
+C15-x--3/8 97 score_floor_1e6 7142474 lifts 10 columns 0
+C15-x--8/3 97 score_floor_1e6 7142474 lifts 11 columns 0
+C15-y-10/9 -3385 score_floor_1e6 6315434 lifts 6 columns 0
+C15-y-9/10 -3385 score_floor_1e6 6315434 lifts 6 columns 0
+C15-x--2/7 737 score_floor_1e6 6148450 lifts 12 columns 0
+C15-x--7/2 737 score_floor_1e6 6148450 lifts 23 columns 0
+C15-x--1/2 -7 score_floor_1e6 6116166 lifts 122 columns 1
+{"a": [[15, 2], [-14, -26], [-14, -26], 0, 0], "d": -7, "id": "C15-x--1/2", "orders": [15], "points": [[[-280, -100], 8400]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+C15-x--2 -7 score_floor_1e6 6116166 lifts 122 columns 1
+{"a": [["177/128", "13/128"], ["301/4096", "409/4096"], ["301/4096", "409/4096"], 0, 0], "d": -7, "id": "C15-x--2", "orders": [15], "points": [[["-21/8", "-17/8"], ["497/32", "77/32"]]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+C15-x--3/10 2641 score_floor_1e6 6042998 lifts 6 columns 0
+C15-x--10/3 2641 score_floor_1e6 6042998 lifts 8 columns 0
+C15-y-7/5 -18935 score_floor_1e6 5869320 lifts 6 columns 0
+C15-y-5/7 -18935 score_floor_1e6 5869320 lifts 6 columns 0
+C15-x--5/6 -2639 score_floor_1e6 5715390 lifts 59 columns 1
+{"a": [["95887/15625", "-4302/15625"], ["211890042/48828125", "19293318/48828125"], ["211890042/48828125", "19293318/48828125"], 0, 0], "d": -2639, "id": "C15-x--5/6", "orders": [15], "points": [[["1738028292/48828125", "23590068/48828125"], ["-35152024318866/152587890625", "622919519586/152587890625"]]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+C15-x--6/5 -2639 score_floor_1e6 5715390 lifts 58 columns 1
+{"a": [["254837/93312", "10525/93312"], ["-3421165475/725594112", "14627525/725594112"], ["-3421165475/725594112", "14627525/725594112"], 0, 0], "d": -2639, "id": "C15-x--6/5", "orders": [15], "points": [[["4437822935/362797056", "-54836465/362797056"], ["-138590287628975/5642219814912", "-3504691255975/5642219814912"]]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+C15-y-8/5 -1590 score_floor_1e6 5667201 lifts 6 columns 0
+C15-y-5/8 -1590 score_floor_1e6 5667201 lifts 6 columns 0
+C15-y--1/5 345 score_floor_1e6 5658379 lifts 17 columns 0
+C15-y--5 345 score_floor_1e6 5658379 lifts 39 columns 1
+{"a": [["53149/57344", "487/57344"], ["10953515/58720256", "-498447/58720256"], ["10953515/58720256", "-498447/58720256"], 0, 0], "d": 345, "id": "C15-y--5", "orders": [15], "points": [[["54995/6144", "-989/2048"], ["439400285/12582912", "-70987915/37748736"]]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+C15-x--8/9 -15407 score_floor_1e6 5206588 lifts 21 columns 0
+C15-x--9/8 -15407 score_floor_1e6 5206588 lifts 21 columns 0
+C15-y-9/7 -7 score_floor_1e6 5102167 lifts 6 columns 0
+C15-y-7/9 -7 score_floor_1e6 5102167 lifts 6 columns 0
+C15-x-7/4 5513 score_floor_1e6 4826344 lifts 7 columns 0
+C15-x-4/7 5513 score_floor_1e6 4826344 lifts 6 columns 0
+C15-y--5/8 190 score_floor_1e6 3249041 lifts 6 columns 0
+C15-y--8/5 190 score_floor_1e6 3249041 lifts 8 columns 0
+C15-x-2/3 217 score_floor_1e6 1922120 lifts 48 columns 1
+{"a": [["-943/128", "369/640"], ["4068477/20480", "-276039/20480"], ["4068477/20480", "-276039/20480"], 0, 0], "d": 217, "id": "C15-x-2/3", "orders": [15], "points": [[["-128751/102400", "7869/102400"], ["21053529/8192000", "-1418139/8192000"]]], "rank": 1, "source": "targeted/search15.py", "torsion": [[0, 0]]}
+elapsed_ns 40200323099

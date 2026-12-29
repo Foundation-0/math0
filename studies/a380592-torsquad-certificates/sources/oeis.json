@@ -1,0 +1,32 @@
+[
+	{
+		"number": 380592,
+		"data": "1,3,27,1083,296081,696779523,16503494334993,3439079361325736243",
+		"name": "Number of ways that a European soccer league tournament with n teams can complete with all teams having the same number of points.",
+		"comment": [
+			"Teams play each other twice for a total of M = n*(n-1) matches.",
+			"A victory is awarded 3 points, a draw 1 point and a defeat 0 points.",
+			"The total number of possible match outcomes is 3^M = A053764(n) and a(n) is how many of them result in all teams finishing with the same points score.",
+			"If all matches were randomly assigned a result, the probability that all teams would end up with the same number of points is a(n)/A053764(n), which in a typical league of 18 or 20 teams is very small.",
+			"A007080(n) is the number of ways if there are no draws."
+		],
+		"link": [
+			"Ruediger Jehn, \u003ca href=\"/A380592/a380592.jl.txt\"\u003eJulia brute-force program\u003c/a\u003e",
+			"Rüdiger Jehn, Kester Habermann, and Misha Lavrov, \u003ca href=\"https://arxiv.org/abs/2503.14509\"\u003eNumber of ways that a football league can complete with all teams having the same number of points\u003c/a\u003e, arXiv:2503.14509 [math.GM], 2025.",
+			"Ruediger Jehn, \u003ca href=\"/A380592/a380592_2.jl.txt\"\u003eJulia program based on fast algorithm\u003c/a\u003e"
+		],
+		"example": [
+			"We denote the vector (r1, r2 ... r_M) with r_i in {0, 1, 3} as a possible sequence of match results. Then a(2) = 3: (0, 0) - both teams lose their home game and have 3 points at the end, (1,1) - both matches end with a draw and both teams have 2 points, (3,3) - both teams win their home game and have 3 points."
+		],
+		"xref": [
+			"Cf. A053764, A007080."
+		],
+		"keyword": "nonn,hard,more",
+		"offset": "1,2",
+		"author": "_Ruediger Jehn_, Jan 27 2025",
+		"references": 2,
+		"revision": 35,
+		"time": "2025-03-25T19:52:02-04:00",
+		"created": "2025-02-25T11:34:58-05:00"
+	}
+]

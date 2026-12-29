@@ -1,0 +1,58 @@
+A380592 | full enumeration 1..4 | labelled backtracking 1..8 | two CRT reconstructions 1..11
+n= 1  1
+n= 2  3
+n= 3  27
+n= 4  1083
+n= 5  296081
+n= 6  696779523
+n= 7  16503494334993
+n= 8  3439079361325736243
+n= 9  6939097800033895442470737
+n=10  121040215950296718995771508111153
+n=11  16892685077134956432626821285067206614729
+a(11) residues checked against six 64-bit primes
+9772811191393976321  5662692486384608852
+14240382021745508353  392781049963455761
+14379993610193993729  11490958327123368084
+14659216787090964481  360086210640165118
+10261451750963675137  6371098982844499050
+13751741462175809537  2428753958140698318
+Dujella inventory | 26 types | 4 conditional extensions
+Exact torsion and independent point certificates
+lit-13  d=193  T=C13  rank>=2  ell=2
+lit-14  d=430  T=C14  rank>=3  ell=5
+direct-11  d=12601  T=C11  rank>=3  ell=2
+direct-16  d=-183443183  T=C16  rank>=2  ell=3
+direct-2x10  d=2740223761  T=C2xC10  rank>=4  ell=3
+JB-3x6  d=-3  T=C3xC6  rank>=6  ell=7
+BBDN-18  d=26521  T=C18  rank>=2  ell=5
+BBDN-2x10  d=55325286553  T=C2xC10  rank>=4  ell=3
+Li2-36  d=-3  T=0  rank>=36  ell=7
+Li1-22  d=-13080202451791728142732419552620039421  T=C2xC2  rank>=22  ell=3
+DJB-4x4  d=-1  T=C4xC4  rank>=7  ell=3
+Fisher-2x12  d=2947271015  T=C2xC12  rank>=4  ell=5
+ER-3  d=-3  T=C3  rank>=22  ell=7
+BBDN-15  d=345  T=C15  rank>=1  ell=2
+Pe-4x4  d=-1  T=C4xC4  rank>=8  ell=3
+targeted-210  d=2740223761  T=C2xC10  rank>=3  ell=3
+targeted-212  d=-295935  T=C2xC12  rank>=3  ell=5
+hunt-11-15/14  d=12601  T=C11  rank>=3  ell=2
+hunt-13-2  d=193  T=C13  rank>=2  ell=2
+hunt-14-8/3  d=430  T=C14  rank>=3  ell=3
+hunt-15-2/3  d=217  T=C15  rank>=1  ell=2
+hunt-16-9  d=205  T=C16  rank>=3  ell=3
+hunt-18-5/3  d=9049  T=C18  rank>=2  ell=7
+hunt-210-2/7  d=1281  T=C2xC10  rank>=3  ell=3
+hunt-212-4  d=73  T=C2xC12  rank>=3  ell=5
+hunt-36-1/9  d=-3  T=C3xC6  rank>=3  ell=5
+hunt-44-4/11  d=-1  T=C4xC4  rank>=3  ell=3
+C15-x--1/2  d=-7  T=C15  rank>=1  ell=7
+C15-x--2  d=-7  T=C15  rank>=1  ell=7
+C15-x--5/6  d=-2639  T=C15  rank>=1  ell=2
+C15-x--6/5  d=-2639  T=C15  rank>=1  ell=2
+C15-y--5  d=345  T=C15  rank>=1  ell=2
+C15-x-2/3  d=217  T=C15  rank>=1  ell=2
+33 witnesses | 9 torsion types match a listed bound | 6 of 10 targets
+20 semantic mutations rejected
+eleven-count shift-residue false-total bad-grid false-backtrack no-draw same-total bad-torsion-x false-order singular rational-field bad-point-y dependent torsion-in-free inflated-rank bad-rational dependent-torsion rank-table chart-field matrix
+PASS
