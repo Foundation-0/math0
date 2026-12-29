@@ -1,0 +1,31 @@
+import FourOrbitSuperVandermonde
+
+#print axioms step
+#print axioms cols
+#print axioms rows
+#print axioms factor
+#print axioms positive
+#print axioms regular
+#print axioms shift
+#print axioms valuation
+#print axioms jet
+#print axioms law
+#print axioms sharp
+#print axioms liftLaw
+#print axioms allDepths
+#print axioms order_pos
+#print axioms orbit_lt
+#print axioms hankel_pos
+#print axioms prime_two
+#print axioms prime_three
+#print axioms prime_five
+#print axioms residual_even
+#print axioms R_even_eq_two_Rhalf
+#print axioms two_adic_slope_mod32
+#print axioms two_adic_jet_boost
+#print axioms liftLawPow
+#print axioms allDepths_two
+#print axioms allDepths_two_quartic
+#print axioms allDepths_three
+#print axioms sharp_three
+#print axioms sharp_two_nodes
