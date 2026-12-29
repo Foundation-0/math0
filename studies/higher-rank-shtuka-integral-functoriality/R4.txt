@@ -1,0 +1,37 @@
+Higher-Rank Shtuka Integral Functoriality | CPU | CUDA_VISIBLE_DEVICES empty
+Python 3.14.8
+Invocation | exit | bytes | stdout SHA-256
+python3 -I -B verify_higher_rank_shtuka.py | 0 | 652 | c09d049b5c7aeda9eeba16a1d72c8fe3d57de36ebeaf6f55bf89e5bc556a429b
+python3 -I -O -B verify_higher_rank_shtuka.py | 0 | 652 | c09d049b5c7aeda9eeba16a1d72c8fe3d57de36ebeaf6f55bf89e5bc556a429b
+python3 -I -B -W error verify_higher_rank_shtuka.py | 0 | 652 | c09d049b5c7aeda9eeba16a1d72c8fe3d57de36ebeaf6f55bf89e5bc556a429b
+cmp default optimized = 0
+cmp default warnings = 0
+R4 3/3 PASS | byte-identical stdout
+097082eac36e74e52d64aa5ba533a4995579d3cbf7a59896ea6cc3014422b064  verify_higher_rank_shtuka.py
+1b6fdc68ec00c51b713e66b0b965be71aed68b37eba41614c930ec64b434afa3  certificates.json
+62b8885af2fc544979d452921e2d04d8bf74c791995e874a0a21d6304bbb63a4  HigherRankShtukaComparison.lean
+
+Higher-rank shtuka integral functoriality | exact symbolic and finite checks | PASS
+adjoint_generators 20
+adjoint_span_dimensions 298
+bad_prime_witnesses 15
+border_certificates 4
+carry_intervals 1872
+common_factor_laws 125
+local_tests 720
+mixed_differences 408
+negative_controls 10
+order_profiles 24
+parsed_coefficients 41
+phantom_pairs 77171
+prime_rows 1344
+source_theorems 140
+span_rounds 105
+symbolic_power_pairs 7
+symbolic_tensor_pairs 2
+table_cases 29
+tensor_contractions 75
+tensor_indices 36
+Smith profiles 45
+order differences at m=6 exactly at 2 and 5 among tested powers
+No flag model, Galois computation, or Lean elaboration in this receipt.
