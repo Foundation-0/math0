@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 678" width="1340" height="678" role="img" aria-labelledby="title desc">
+<title id="title">Single-cycle logical errors per million</title>
+<desc id="desc">Points and Wilson intervals for five CSS schedules, comparing block failure with an equivalent rate per logical qubit. All numeric data are in the companion table.</desc>
+<rect width="1340" height="678" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#182a41">
+<text x="34" y="35" font-size="25" fill="#182a41" font-weight="700" text-anchor="start">One noisy cycle</text>
+<text x="1308" y="35" font-size="17" fill="#182a41" font-weight="400" text-anchor="end">131,072 trials per code and physical error probability</text>
+<path d="M60.00 74.00 L90.00 74.00" stroke="#182a41" stroke-width="2.5" />
+<g transform="translate(75.00 74.00)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<text x="100" y="80" font-size="17" fill="#182a41" font-weight="600" text-anchor="start">[[144,12,12]]  N0</text>
+<path d="M314.00 74.00 L344.00 74.00" stroke="#00759b" stroke-width="2.5" />
+<g transform="translate(329.00 74.00)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<text x="354" y="80" font-size="17" fill="#00759b" font-weight="600" text-anchor="start">[[144,18,10]]</text>
+<path d="M568.00 74.00 L598.00 74.00" stroke="#157050" stroke-width="2.5" />
+<g transform="translate(583.00 74.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<text x="608" y="80" font-size="17" fill="#157050" font-weight="600" text-anchor="start">[[132,2,14]]</text>
+<path d="M822.00 74.00 L852.00 74.00" stroke="#b94e00" stroke-width="2.5" />
+<g transform="translate(837.00 74.00)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<text x="862" y="80" font-size="17" fill="#b94e00" font-weight="600" text-anchor="start">[[150,30,11]]</text>
+<path d="M1076.00 74.00 L1106.00 74.00" stroke="#96346c" stroke-width="2.5" />
+<g transform="translate(1091.00 74.00)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<text x="1116" y="80" font-size="17" fill="#96346c" font-weight="600" text-anchor="start">[[160,32,10]]</text>
+<text x="96" y="122" font-size="20" fill="#182a41" font-weight="700" text-anchor="start">Block failures per million</text>
+<path d="M96.00 508.14 L641.00 508.14" stroke="#d4dde4" stroke-width="1" />
+<text x="83" y="513.1" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">1</text>
+<path d="M96.00 429.11 L641.00 429.11" stroke="#d4dde4" stroke-width="1" />
+<text x="83" y="434.1" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">10</text>
+<path d="M96.00 350.07 L641.00 350.07" stroke="#d4dde4" stroke-width="1" />
+<text x="83" y="355.1" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">100</text>
+<path d="M96.00 271.04 L641.00 271.04" stroke="#d4dde4" stroke-width="1" />
+<text x="83" y="276.0" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">1,000</text>
+<path d="M96.00 192.00 L641.00 192.00" stroke="#d4dde4" stroke-width="1" />
+<text x="83" y="197.0" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">10,000</text>
+<path d="M142.00 143.00 L142.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="142" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">1</text>
+<path d="M255.00 143.00 L255.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="255" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">2</text>
+<path d="M368.00 143.00 L368.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="368" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">3</text>
+<path d="M594.00 143.00 L594.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="594" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">5</text>
+<path d="M96.00 520.00 L641.00 520.00" stroke="#9baebd" stroke-width="1.25" />
+<text x="83" y="546" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">0</text>
+<path d="M96.00 541.00 L641.00 541.00" stroke="#e0e6ec" stroke-width="1" />
+<text x="369" y="610" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">Physical error probability  (× 10⁻³)</text>
+<path d="M118.00 438.40 L231.00 438.40" stroke="#182a41" stroke-width="2.3" />
+<path d="M231.00 438.40 L344.00 383.15" stroke="#182a41" stroke-width="2.3" />
+<path d="M344.00 383.15 L570.00 278.33" stroke="#182a41" stroke-width="2.3" />
+<path d="M118.00 497.93 L118.00 378.87" stroke="#182a41" stroke-width="1.55" />
+<path d="M114.00 497.93 L122.00 497.93" stroke="#182a41" stroke-width="1.55" />
+<path d="M114.00 378.87 L122.00 378.87" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(118.00 438.40)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M231.00 497.93 L231.00 378.87" stroke="#182a41" stroke-width="1.55" />
+<path d="M227.00 497.93 L235.00 497.93" stroke="#182a41" stroke-width="1.55" />
+<path d="M227.00 378.87 L235.00 378.87" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(231.00 438.40)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M344.00 412.35 L344.00 353.96" stroke="#182a41" stroke-width="1.55" />
+<path d="M340.00 412.35 L348.00 412.35" stroke="#182a41" stroke-width="1.55" />
+<path d="M340.00 353.96 L348.00 353.96" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(344.00 383.15)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M570.00 284.85 L570.00 271.80" stroke="#182a41" stroke-width="1.55" />
+<path d="M566.00 284.85 L574.00 284.85" stroke="#182a41" stroke-width="1.55" />
+<path d="M566.00 271.80 L574.00 271.80" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(570.00 278.33)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M243.00 371.60 L356.00 320.53" stroke="#00759b" stroke-width="2.3" />
+<path d="M356.00 320.53 L582.00 237.23" stroke="#00759b" stroke-width="2.3" />
+<path d="M130.00 541.00 L130.00 392.20" stroke="#00759b" stroke-width="1.55" />
+<path d="M126.00 541.00 L134.00 541.00" stroke="#00759b" stroke-width="1.55" />
+<path d="M126.00 392.20 L134.00 392.20" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(130.00 541.00)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M243.00 396.48 L243.00 346.73" stroke="#00759b" stroke-width="1.55" />
+<path d="M239.00 396.48 L247.00 396.48" stroke="#00759b" stroke-width="1.55" />
+<path d="M239.00 346.73 L247.00 346.73" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(243.00 371.60)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M356.00 332.55 L356.00 308.51" stroke="#00759b" stroke-width="1.55" />
+<path d="M352.00 332.55 L360.00 332.55" stroke="#00759b" stroke-width="1.55" />
+<path d="M352.00 308.51 L360.00 308.51" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(356.00 320.53)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M582.00 240.81 L582.00 233.64" stroke="#00759b" stroke-width="1.55" />
+<path d="M578.00 240.81 L586.00 240.81" stroke="#00759b" stroke-width="1.55" />
+<path d="M578.00 233.64 L586.00 233.64" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(582.00 237.23)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M142.00 541.00 L142.00 392.20" stroke="#157050" stroke-width="1.55" />
+<path d="M138.00 541.00 L146.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M138.00 392.20 L146.00 392.20" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(142.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M255.00 541.00 L255.00 392.20" stroke="#157050" stroke-width="1.55" />
+<path d="M251.00 541.00 L259.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M251.00 392.20 L259.00 392.20" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(255.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M368.00 541.00 L368.00 392.20" stroke="#157050" stroke-width="1.55" />
+<path d="M364.00 541.00 L372.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M364.00 392.20 L372.00 392.20" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(368.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M594.00 497.93 L594.00 378.87" stroke="#157050" stroke-width="1.55" />
+<path d="M590.00 497.93 L598.00 497.93" stroke="#157050" stroke-width="1.55" />
+<path d="M590.00 378.87 L598.00 378.87" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(594.00 438.40)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M154.00 438.40 L267.00 337.33" stroke="#b94e00" stroke-width="2.3" />
+<path d="M267.00 337.33 L380.00 263.98" stroke="#b94e00" stroke-width="2.3" />
+<path d="M380.00 263.98 L606.00 167.48" stroke="#b94e00" stroke-width="2.3" />
+<path d="M154.00 497.93 L154.00 378.87" stroke="#b94e00" stroke-width="1.55" />
+<path d="M150.00 497.93 L158.00 497.93" stroke="#b94e00" stroke-width="1.55" />
+<path d="M150.00 378.87 L158.00 378.87" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(154.00 438.40)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M267.00 352.64 L267.00 322.02" stroke="#b94e00" stroke-width="1.55" />
+<path d="M263.00 352.64 L271.00 352.64" stroke="#b94e00" stroke-width="1.55" />
+<path d="M263.00 322.02 L271.00 322.02" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(267.00 337.33)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M380.00 269.27 L380.00 258.69" stroke="#b94e00" stroke-width="1.55" />
+<path d="M376.00 269.27 L384.00 269.27" stroke="#b94e00" stroke-width="1.55" />
+<path d="M376.00 258.69 L384.00 258.69" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(380.00 263.98)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M606.00 168.76 L606.00 166.19" stroke="#b94e00" stroke-width="1.55" />
+<path d="M602.00 168.76 L610.00 168.76" stroke="#b94e00" stroke-width="1.55" />
+<path d="M602.00 166.19 L610.00 166.19" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(606.00 167.48)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M166.00 438.40 L279.00 341.15" stroke="#96346c" stroke-width="2.3" />
+<path d="M279.00 341.15 L392.00 266.18" stroke="#96346c" stroke-width="2.3" />
+<path d="M392.00 266.18 L618.00 181.17" stroke="#96346c" stroke-width="2.3" />
+<path d="M166.00 497.93 L166.00 378.87" stroke="#96346c" stroke-width="1.55" />
+<path d="M162.00 497.93 L170.00 497.93" stroke="#96346c" stroke-width="1.55" />
+<path d="M162.00 378.87 L170.00 378.87" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(166.00 438.40)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M279.00 357.31 L279.00 324.98" stroke="#96346c" stroke-width="1.55" />
+<path d="M275.00 357.31 L283.00 357.31" stroke="#96346c" stroke-width="1.55" />
+<path d="M275.00 324.98 L283.00 324.98" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(279.00 341.15)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M392.00 271.65 L392.00 260.71" stroke="#96346c" stroke-width="1.55" />
+<path d="M388.00 271.65 L396.00 271.65" stroke="#96346c" stroke-width="1.55" />
+<path d="M388.00 260.71 L396.00 260.71" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(392.00 266.18)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M618.00 182.75 L618.00 179.60" stroke="#96346c" stroke-width="1.55" />
+<path d="M614.00 182.75 L622.00 182.75" stroke="#96346c" stroke-width="1.55" />
+<path d="M614.00 179.60 L622.00 179.60" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(618.00 181.17)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<text x="751" y="122" font-size="20" fill="#182a41" font-weight="700" text-anchor="start">Equivalent errors per million logical qubits</text>
+<path d="M751.00 472.26 L1296.00 472.26" stroke="#d4dde4" stroke-width="1" />
+<text x="738" y="477.3" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">0.1</text>
+<path d="M751.00 389.94 L1296.00 389.94" stroke="#d4dde4" stroke-width="1" />
+<text x="738" y="394.9" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">1</text>
+<path d="M751.00 307.63 L1296.00 307.63" stroke="#d4dde4" stroke-width="1" />
+<text x="738" y="312.6" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">10</text>
+<path d="M751.00 225.31 L1296.00 225.31" stroke="#d4dde4" stroke-width="1" />
+<text x="738" y="230.3" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">100</text>
+<path d="M751.00 143.00 L1296.00 143.00" stroke="#d4dde4" stroke-width="1" />
+<text x="738" y="148.0" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">1,000</text>
+<path d="M797.00 143.00 L797.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="797" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">1</text>
+<path d="M910.00 143.00 L910.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="910" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">2</text>
+<path d="M1023.00 143.00 L1023.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1023" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">3</text>
+<path d="M1249.00 143.00 L1249.00 520.00" stroke="#dde4e9" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1249" y="581" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">5</text>
+<path d="M751.00 520.00 L1296.00 520.00" stroke="#9baebd" stroke-width="1.25" />
+<text x="738" y="546" font-size="15" fill="#182a41" font-weight="400" text-anchor="end">0</text>
+<path d="M751.00 541.00 L1296.00 541.00" stroke="#e0e6ec" stroke-width="1" />
+<text x="1024" y="610" font-size="17" fill="#182a41" font-weight="400" text-anchor="middle">Physical error probability  (× 10⁻³)</text>
+<path d="M773.00 406.13 L886.00 406.13" stroke="#182a41" stroke-width="2.3" />
+<path d="M886.00 406.13 L999.00 348.60" stroke="#182a41" stroke-width="2.3" />
+<path d="M999.00 348.60 L1225.00 239.41" stroke="#182a41" stroke-width="2.3" />
+<path d="M773.00 468.13 L773.00 344.14" stroke="#182a41" stroke-width="1.55" />
+<path d="M769.00 468.13 L777.00 468.13" stroke="#182a41" stroke-width="1.55" />
+<path d="M769.00 344.14 L777.00 344.14" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(773.00 406.13)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M886.00 468.13 L886.00 344.14" stroke="#182a41" stroke-width="1.55" />
+<path d="M882.00 468.13 L890.00 468.13" stroke="#182a41" stroke-width="1.55" />
+<path d="M882.00 344.14 L890.00 344.14" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(886.00 406.13)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M999.00 379.01 L999.00 318.19" stroke="#182a41" stroke-width="1.55" />
+<path d="M995.00 379.01 L1003.00 379.01" stroke="#182a41" stroke-width="1.55" />
+<path d="M995.00 318.19 L1003.00 318.19" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(999.00 348.60)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M1225.00 246.20 L1225.00 232.61" stroke="#182a41" stroke-width="1.55" />
+<path d="M1221.00 246.20 L1229.00 246.20" stroke="#182a41" stroke-width="1.55" />
+<path d="M1221.00 232.61 L1229.00 232.61" stroke="#182a41" stroke-width="1.55" />
+<g transform="translate(1225.00 239.41)" stroke="white" stroke-width="1.15" fill="#182a41"><circle r="5.1"/></g>
+<path d="M898.00 351.06 L1011.00 297.86" stroke="#00759b" stroke-width="2.3" />
+<path d="M1011.00 297.86 L1237.00 211.07" stroke="#00759b" stroke-width="2.3" />
+<path d="M785.00 541.00 L785.00 372.52" stroke="#00759b" stroke-width="1.55" />
+<path d="M781.00 541.00 L789.00 541.00" stroke="#00759b" stroke-width="1.55" />
+<path d="M781.00 372.52 L789.00 372.52" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(785.00 541.00)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M898.00 376.98 L898.00 325.15" stroke="#00759b" stroke-width="1.55" />
+<path d="M894.00 376.98 L902.00 376.98" stroke="#00759b" stroke-width="1.55" />
+<path d="M894.00 325.15 L902.00 325.15" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(898.00 351.06)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M1011.00 310.38 L1011.00 285.34" stroke="#00759b" stroke-width="1.55" />
+<path d="M1007.00 310.38 L1015.00 310.38" stroke="#00759b" stroke-width="1.55" />
+<path d="M1007.00 285.34 L1015.00 285.34" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(1011.00 297.86)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M1237.00 214.81 L1237.00 207.33" stroke="#00759b" stroke-width="1.55" />
+<path d="M1233.00 214.81 L1241.00 214.81" stroke="#00759b" stroke-width="1.55" />
+<path d="M1233.00 207.33 L1241.00 207.33" stroke="#00759b" stroke-width="1.55" />
+<g transform="translate(1237.00 211.07)" stroke="white" stroke-width="1.15" fill="#00759b"><path d="M0 -6.6 L6.6 0 L0 6.6 L-6.6 0 Z"/></g>
+<path d="M797.00 541.00 L797.00 293.97" stroke="#157050" stroke-width="1.55" />
+<path d="M793.00 541.00 L801.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M793.00 293.97 L801.00 293.97" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(797.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M910.00 541.00 L910.00 293.97" stroke="#157050" stroke-width="1.55" />
+<path d="M906.00 541.00 L914.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M906.00 293.97 L914.00 293.97" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(910.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M1023.00 541.00 L1023.00 293.97" stroke="#157050" stroke-width="1.55" />
+<path d="M1019.00 541.00 L1027.00 541.00" stroke="#157050" stroke-width="1.55" />
+<path d="M1019.00 293.97 L1027.00 293.97" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(1023.00 541.00)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M1249.00 404.08 L1249.00 280.08" stroke="#157050" stroke-width="1.55" />
+<path d="M1245.00 404.08 L1253.00 404.08" stroke="#157050" stroke-width="1.55" />
+<path d="M1245.00 280.08 L1253.00 280.08" stroke="#157050" stroke-width="1.55" />
+<g transform="translate(1249.00 342.08)" stroke="white" stroke-width="1.15" fill="#157050"><path d="M0 -6.1 L6 4.8 L-6 4.8 Z"/></g>
+<path d="M809.00 438.89 L922.00 333.63" stroke="#b94e00" stroke-width="2.3" />
+<path d="M922.00 333.63 L1035.00 257.22" stroke="#b94e00" stroke-width="2.3" />
+<path d="M1035.00 257.22 L1261.00 156.38" stroke="#b94e00" stroke-width="2.3" />
+<path d="M809.00 500.89 L809.00 376.89" stroke="#b94e00" stroke-width="1.55" />
+<path d="M805.00 500.89 L813.00 500.89" stroke="#b94e00" stroke-width="1.55" />
+<path d="M805.00 376.89 L813.00 376.89" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(809.00 438.89)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M922.00 349.57 L922.00 317.69" stroke="#b94e00" stroke-width="1.55" />
+<path d="M918.00 349.57 L926.00 349.57" stroke="#b94e00" stroke-width="1.55" />
+<path d="M918.00 317.69 L926.00 317.69" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(922.00 333.63)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M1035.00 262.73 L1035.00 251.70" stroke="#b94e00" stroke-width="1.55" />
+<path d="M1031.00 262.73 L1039.00 262.73" stroke="#b94e00" stroke-width="1.55" />
+<path d="M1031.00 251.70 L1039.00 251.70" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(1035.00 257.22)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M1261.00 157.73 L1261.00 155.02" stroke="#b94e00" stroke-width="1.55" />
+<path d="M1257.00 157.73 L1265.00 157.73" stroke="#b94e00" stroke-width="1.55" />
+<path d="M1257.00 155.02 L1265.00 155.02" stroke="#b94e00" stroke-width="1.55" />
+<g transform="translate(1261.00 156.38)" stroke="white" stroke-width="1.15" fill="#b94e00"><rect x="-5" y="-5" width="10" height="10"/></g>
+<path d="M821.00 441.20 L934.00 339.91" stroke="#96346c" stroke-width="2.3" />
+<path d="M934.00 339.91 L1047.00 261.82" stroke="#96346c" stroke-width="2.3" />
+<path d="M1047.00 261.82 L1273.00 173.06" stroke="#96346c" stroke-width="2.3" />
+<path d="M821.00 503.20 L821.00 379.20" stroke="#96346c" stroke-width="1.55" />
+<path d="M817.00 503.20 L825.00 503.20" stroke="#96346c" stroke-width="1.55" />
+<path d="M817.00 379.20 L825.00 379.20" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(821.00 441.20)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M934.00 356.75 L934.00 323.07" stroke="#96346c" stroke-width="1.55" />
+<path d="M930.00 356.75 L938.00 356.75" stroke="#96346c" stroke-width="1.55" />
+<path d="M930.00 323.07 L938.00 323.07" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(934.00 339.91)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M1047.00 267.51 L1047.00 256.12" stroke="#96346c" stroke-width="1.55" />
+<path d="M1043.00 267.51 L1051.00 267.51" stroke="#96346c" stroke-width="1.55" />
+<path d="M1043.00 256.12 L1051.00 256.12" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(1047.00 261.82)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<path d="M1273.00 174.71 L1273.00 171.41" stroke="#96346c" stroke-width="1.55" />
+<path d="M1269.00 174.71 L1277.00 174.71" stroke="#96346c" stroke-width="1.55" />
+<path d="M1269.00 171.41 L1277.00 171.41" stroke="#96346c" stroke-width="1.55" />
+<g transform="translate(1273.00 173.06)" stroke="white" stroke-width="1.15" fill="#96346c"><path d="M0 6.4 L-6 -4.6 L6 -4.6 Z"/></g>
+<text x="670" y="650" font-size="16" fill="#405569" font-weight="400" text-anchor="middle">Vertical bars show pointwise 95% Wilson intervals. Log scales have a separate zero row. Horizontal offsets separate codes.</text>
+</g>
+</svg>
