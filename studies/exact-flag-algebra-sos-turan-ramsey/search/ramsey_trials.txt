@@ -1,0 +1,43 @@
+(3, 10) n=39 orbits=741 best=0 per_color=0,0
+(3, 10) extend 1 75000 611109 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) block 5 7000 611109 n=40 orbits=156 best=25 per_color=25,0
+(3, 10) block 2 10000 611109 n=40 orbits=400 best=40 per_color=40,0
+(3, 10) extend 1 75000 6141 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6142 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6143 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6144 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6145 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6146 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6147 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6148 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6149 n=40 orbits=780 best=3 per_color=3,0
+(3, 10) extend 1 75000 6150 n=40 orbits=780 best=3 per_color=3,0
+(3, 11) n=46 orbits=1035 best=0 per_color=0,0
+(3, 11) extend 1 22000 611116 n=47 orbits=1081 best=9 per_color=9,0
+(3, 12) n=52 orbits=1326 best=0 per_color=0,0
+(3, 12) extend 1 12000 611122 n=53 orbits=1378 best=11 per_color=11,0
+(3, 3, 3, 3) n=50 orbits=1225 best=0 per_color=0,0,0,0
+(3, 3, 3, 3) extend 1 2000000 611120 n=51 orbits=1275 best=1 per_color=0,0,0,1
+(3, 3, 3, 3) block 3 60000 611120 n=51 orbits=425 best=134 per_color=9,19,0,106
+(3, 3, 4) n=29 orbits=406 best=0 per_color=0,0,0
+(4, 6) n=35 orbits=595 best=0 per_color=0,0
+(4, 6) extend 1 800000 611105 n=36 orbits=630 best=15 per_color=9,6
+(4, 6) block 6 50000 611105 n=36 orbits=108 best=45 per_color=30,15
+(4, 7) n=48 orbits=1128 best=0 per_color=0,0
+(4, 7) extend 1 240000 611118 n=49 orbits=1176 best=35 per_color=35,0
+(4, 8) n=58 orbits=1653 best=0 per_color=0,0
+(4, 8) extend 1 100000 611128 n=59 orbits=1711 best=10 per_color=10,0
+(5, 5) n=42 orbits=861 best=0 per_color=0,0
+(5, 5) extend 1 500000 611112 n=43 orbits=903 best=2 per_color=0,2
+(5, 5) extend 1 500000 6141 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6142 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6143 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6144 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6145 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6146 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6147 n=43 orbits=903 best=2 per_color=0,2
+(5, 5) extend 1 500000 6148 n=43 orbits=903 best=2 per_color=0,2
+(5, 5) extend 1 500000 6149 n=43 orbits=903 best=2 per_color=2,0
+(5, 5) extend 1 500000 6150 n=43 orbits=903 best=2 per_color=2,0
+(5, 6) n=58 orbits=1653 best=0 per_color=0,0
+(5, 6) extend 1 100000 611128 n=59 orbits=1711 best=90 per_color=59,31

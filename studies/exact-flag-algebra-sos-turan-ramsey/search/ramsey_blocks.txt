@@ -1,0 +1,17 @@
+(4, 6) 36 C18 orbits=36 nodes=641165 solutions=0
+(4, 6) 36 D18 orbits=44 nodes=3390241 solutions=0
+(4, 6) 36 C3xC3_C2_-1 orbits=44 nodes=92980 solutions=0
+(4, 6) 36 C3xC3_C2_1 orbits=38 nodes=10136 solutions=0
+(4, 6) 36 C3xC3xC2 orbits=36 nodes=9239 solutions=0
+(3, 10) 40 C20 orbits=40 nodes=603417 solutions=0
+(3, 10) 40 D20 orbits=50 nodes=4637301 solutions=0
+(3, 10) 40 Dic5 orbits=40 nodes=102822 solutions=0
+(3, 10) 40 F5 orbits=44 nodes=121343 solutions=0
+(3, 10) 40 C2xC10 orbits=42 nodes=513167 solutions=0
+(4, 7) 49 C24 orbits=50 nodes=1918 solutions=0
+(5, 5) 43 C21 orbits=43 nodes=7468 solutions=0
+(5, 5) 43 C7_C3 orbits=43 nodes=4547671 solutions=0
+(3, 11) 47 C23 orbits=47 nodes=432 solutions=0
+(3, 12) 53 C26 orbits=54 nodes=891 solutions=0
+(4, 8) 59 C29 orbits=59 nodes=5643 solutions=0
+(5, 6) 59 C29 orbits=59 nodes=19520840 solutions=0
