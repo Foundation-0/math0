@@ -1,0 +1,22 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+31dd6d45948ba78e1e2492e572f1477a10458d5cb0951f855da75a133cd653e1  BilayerCircuitCoDesign.lean
+PASS with warnings treated as errors
+
+=== Build receipt ===
+lake build: Build completed successfully (5 jobs).
+lake env leanchecker --fresh BilayerCircuitCoDesign: OK (exit 0)
+
+=== Scope check ===
+Imports: import Init 
+Forbidden constructs (sorry/admit/axiom/native_decide/unsafe/Mathlib): 0
+0
+Theorems: 67
+Definitions: 83
+
+=== Axiom audit (representative theorems) ===
+bits_xor: [propext]
+twoBlockCSS: [propext, Quot.sound]
+commutingActionsCSS: [propext, Quot.sound]
+Prism.euler: [propext, Classical.choice, Quot.sound]
+Memory.repeatedExact: [propext, Classical.choice, Quot.sound]
+All axioms are standard Lean foundations. No additional axioms.
