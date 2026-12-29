@@ -1,0 +1,6 @@
+name = "CyclotomicAutocorrBridge"
+version = "0.1.0"
+defaultTargets = ["CyclotomicAutocorrBridge"]
+
+[[lean_lib]]
+name = "CyclotomicAutocorrBridge"

@@ -1,0 +1,10 @@
+phase classes 333 SIC [92, (600, 2020), 44, 99]
+octet passes [6, 8, 8, 8]
+cover passes 6
+directed layers and projection tests [[[1, 3, 9, 25, 34], 6, [0, 0]], [[1, 3, 9, 27, 78, 150, 92], 6, [0, 0]], [[1, 4, 15, 52], 7, [4, 0]]]
+pairs 6 aperiodic words 64
+lift survivors 507033 rejected Gaussian candidates 16 cover tails [14, 14]
+norm exclusions 8 league 16892685077134956432626821285067206614729
+rejected 5024 {"block entry": 736, "block sign": 32, "bytes": 12, "central sign": 1, "energy": 64, "grid": 2, "lift": 3, "pair": 12, "phase": 126, "place": 8, "polynomial": 6, "quartic": 1, "result values": 4009, "spectrum": 3, "table": 1, "valuation": 2, "weight": 6}
+verified f3687ea2a02bf22ac6759ba898d93a9f7386e867c46dbc79241a09a993ba7253
+3 identical runs  0ec66dcff29777799957dffc00ef23dc2dcd6aef371c49e7d675cd413c88f36b
