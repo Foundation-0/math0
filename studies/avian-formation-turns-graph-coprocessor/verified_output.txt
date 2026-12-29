@@ -1,0 +1,11 @@
+Q ok, killed W H L reach S5 DAG 10 10 10 10 10 10 60/60
+ring n, heat 1%, wave mean rounds, RW/LW max error
+33 508 32 2.2e-15 4.9e-15
+65 1971 64 5.2e-15 1.3e-14
+129 7764 128 4.7e-14 1.9e-14
+257 30818 256 2.3e-13 7.6e-14
+hits/768 R L RW LW shuffledLW G shuffledG
+copy 768 768 768 768 685 768 420 LW-R [0, 0, 0]
+reach 530 539 521 510 515 768 468 LW-R [1, -6, -15]
+S5 9 7 7 6 9 768 13 LW-R [-2, 0, -1]
+DAG 97 93 97 96 103 768 69 LW-R [0, 1, -2]
