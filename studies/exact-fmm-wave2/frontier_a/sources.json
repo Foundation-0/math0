@@ -1,0 +1,16 @@
+{
+  "3x3x6_m42_cr139_cn287_ZT_reduced.json": "ba1b9db822cf7739c68e3b8b428960730b6f8f5c71fdb262fbeca9c6bff266bf",
+  "3x4x5_m47_cr161_cn277_ZT_reduced.json": "d1248a3a32dd03bf5d9216edfdaf6b01be95987d7cefee03f5f9f9645271319a",
+  "3x4x6_m54_cr196_cn368_ZT_reduced.json": "9ae83f278918b822f7a71dd1608d1f85bb06ecfcb9ae3e040bb62875f2b23602",
+  "3x6x6_m82_cr325_cn1028_ZT_reduced.json": "8cfe2b1b1582cefab34febd8591afaed8fcfe0be6b9be8eeaf0ad0c7ea2353ce",
+  "445-60-mod2.exp": "3b134ae7c85225084185dc02d98c3889b11038b796bd37b85f7913472b0e15b7",
+  "4x4x4_m49_cr156_cn474_ZT_reduced.json": "57925070dc5409e53fcdcec7ff7ae0f5bfb9785f850a0baf4c6ed1830fac02cd",
+  "4x4x5_m61_cr221_cn452_ZT_reduced.json": "aafe7627712201e7787e5bff20096ad95c625b37f3c84aedd943e4a62ed858de",
+  "4x4x6_m73_cr256_cn540_ZT_reduced.json": "f582aa745541d2cf446827ee93a7fab893c584f208e1ed402d33a821fd3f357b",
+  "4x5x5_m76_cr278_cn530_ZT_reduced.json": "b1aceedb69bddff81a3d4238f14cfc3693a10d9e0f9f668b42202a5bb661e17b",
+  "4x5x6_m90_cr317_cn767_ZT_reduced.json": "df33ded739ab084434637958bd711cf6844ae6650d8551348a4c643952fd541f",
+  "4x6x6_m105_cr373_cn1348_ZT_reduced.json": "de9dfc7e6e67bc4ff6ca630b7b796605d12d5a65d008e704891f9367f86e0508",
+  "5x5x5_m93_cr328_cn841_ZT_reduced.json": "53bafbee91f2ae0f36cf9ea1995db4ef98500d12256ee6df5f6c5f91d570c053",
+  "5x5x6_m110_cr404_cn1192_ZT_reduced.json": "05bc9f42e0d7f91983f59e2518638f259388764fc450f5bc175ca9fee3082555",
+  "factorizations_f2.npz": "70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da"
+}

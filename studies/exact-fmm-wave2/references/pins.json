@@ -1,0 +1,290 @@
+{
+  "Canli": {
+    "commit": "ba3d7eb364d293c5db5c8b86f065aa835e960524",
+    "commit_utc": "2026-11-21T12:25:09Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "records.json": "e0f755982cd8c397ff1c8f93bc9d402dabd90f456f52849e017e716ea7e9e515"
+    },
+    "repo": "arhancanli/quantavane-fmm-records"
+  },
+  "Cloudroom": {
+    "commit": "c1afe73b1f6dc3175c702c72a7dffe36a9588ddb",
+    "commit_utc": "2026-10-08T22:38:55Z",
+    "fetched_utc": "2026-12-29T18:36:31+00:00",
+    "files": {
+      "README.md": "5d97910225ed2ff9e5a8de65af12d87d8d5f58ebebefc671c1dcd5e0d6ad64a1",
+      "overview.md": "0ece6d1c236eabed5c1b1031626ef159dd9195fb8927bb22056a29fd47d8d5ac"
+    },
+    "repo": "matyasstoch/cloudroom-math"
+  },
+  "Kim": {
+    "commit": "0f484535c52c639a727c41d66408d54c3058c300",
+    "commit_utc": "2026-12-20T02:48:24Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "matmulcatalog-index.json": "e2f4bf10a38e5da91c4490670ea359017ae20e11f49899ed937065fcf20072f6"
+    },
+    "repo": "ybkim95/world1-math-records-2026"
+  },
+  "LITA": {
+    "commit": "1486ce42b393f689f509ecd79717f8bc98a9d57b",
+    "commit_utc": "2026-12-12T17:09:20Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "README.md": "8dbfb2022e5fd4526ee0a6b095b33a5156f823dc642767072f721e6ebe86dcd8"
+    },
+    "repo": "khoruzhii/lita"
+  },
+  "MMC": {
+    "commit": "70ffd8ecee39aff01c758bf8825612f4cbc8b0b9",
+    "commit_utc": "2026-12-29T18:17:51Z",
+    "fetched_utc": "2026-12-29T18:39:14+00:00",
+    "files": {
+      "docs/catalog/d02.json": "1a26963f8a303bdf8d6b792c0d44c2f5a61a51fe6b6f8b666b143ca943867c2a",
+      "docs/catalog/d03.json": "28f60c449a4372059043d9d41f7134f8967dc1ee703cc7a173a64be2dadc2ba1",
+      "docs/catalog/d04.json": "60a6ee1054a601fe58f9fd5510a188d08908b483339d8be7aa6f2a7149abbe42",
+      "docs/catalog/d05.json": "8ca8c6a4d83207cd94b87c7ea4ec70188a12c3964f75d2b26dc901b088cf4391",
+      "docs/catalog/d06.json": "2646a308007965b824d44d990aab7c4cef176a0efa09f9bcf710fcb947da1c7b",
+      "docs/catalog/d07.json": "3716ebb6f983bac112e9f2ec6b5da18b3692ff4f782f73e1d8214a5b463dced5",
+      "docs/catalog/d08.json": "573f01a199ab698a0d7ebbc3a3a1b8dae7c6ad2ccfe57748d1f1f321a7a84675",
+      "docs/catalog/d09.json": "9638ee0e983926cea42ee364ec16ce1971af6103a365c6465362b78b223cead2",
+      "docs/catalog/d10.json": "933fe91f5eaed948f19c2d0ebbfaf51ead703e07f96cd34f6d82bfa1adaaa136",
+      "docs/catalog/d11.json": "1e0482e2a464650772aed4f86c81fd7eae5a1a18ddb6781ba553ff67a82dd470",
+      "docs/catalog/d12.json": "db3f34a675f40a3065401a6dd8d3d7769b59640095ef42954c02cf536c925b4f",
+      "docs/catalog/d13.json": "26346e7381bc6b4362fa385e27d4fe3db6c76973c19b2afa8a60297627242f5f",
+      "docs/catalog/d14.json": "2c5a8302ff44b14415191646ea724f893e9bd12d17a03a172eda552ae44e51d3",
+      "docs/catalog/d15.json": "84115be28d6f735a21f47caab19b8babd50248096aa1923f4b7b504ae111661a",
+      "docs/catalog/d16.json": "4eca8832d5b2da7c412355a7b0d14320962196f2b9d5dd35d1fa241092077dad",
+      "docs/catalog/d17.json": "c1c439e6a7b57f0efc848a0e7633edeb68a0e412e74380af44bfdd00ec59a3df",
+      "docs/catalog/d18.json": "22fc2d8c38d36ba2be2bf7d5993fab1480c90562db886c9cec4d903e38ea5863",
+      "docs/catalog/d19.json": "5f2cd8b8773cb13a7bf7630435901024a12c20046a421de4a29a18b2d73efd41",
+      "docs/catalog/d20.json": "b057a2563edbfdb3a0050ba0c4305420fc18b8183c0b0520cf8bcb923a5aded3",
+      "docs/catalog/d21.json": "efa359d0a597fedb1727d58ce1791226552a53d06742a46a7a8c917172afdd74",
+      "docs/catalog/d22.json": "89b44abc8acae3e35ddbc21a75ef183fdf4cd161ed2d73ce04266c9f1357f888",
+      "docs/catalog/d23.json": "5c1a0cef8eda98b1b2c2e9ea1a4ccd652c0bab1ea9a104d2aad151540ba9f640",
+      "docs/catalog/d24.json": "d9a7e9028a04fab9c609370a90b41fcca55cc004601e32923df203813e7216df",
+      "docs/catalog/d25.json": "ab89a73733a7dc7161050b2fd0c7e06e311deba6e7c59552e210213948151690",
+      "docs/catalog/d26.json": "3fbac64d3e5c4aee9fe59f9153ff23317191fb959ddc5bfeca08d8919de7ec01",
+      "docs/catalog/d27.json": "c69dc17191cb0caaba5933d145e91ccec6442d336746a48c41c7a818d6e6b678",
+      "docs/catalog/d28.json": "a1e19e0ef20c3a61808447cab0d64a554f40152a7d19a490d8634113f0a804ce",
+      "docs/catalog/d29.json": "3f000864dfb3440e359e094a4e2f20abb699ab1d0cf53dffad7c9bde84064ebf",
+      "docs/catalog/d30.json": "e8339dc00fffd9be0f93d421773721c993930edbdbff97f0e4485eb2e3a80f2b",
+      "docs/catalog/d31.json": "7226ef6ba5631b5aa7defefd0807db7a01c6811d404f192fc784da5bd9b604a2",
+      "docs/catalog/d32.json": "045e28005aec8d1f0b548b81dab414fd56a98581bef9a6a7f35d99b76241347e",
+      "docs/cited-bounds.json": "29bb4750eeed8cbc0d4aca109150f3b80c3d67119a14819a8601a8519a528199",
+      "docs/comparison/us-vs-fmm-vs-perminov-F2.json": "2befadd90c8ccec631299ef3d52585bf52efaf617aa6e84b87bd367d6c5131f1",
+      "docs/comparison/us-vs-fmm-vs-perminov-Q.json": "996cb19d0719d484b45b946ce685314d1ff9831c49d0910348a38e53308624e1",
+      "docs/comparison/us-vs-fmm-vs-perminov-Z.json": "5d0a88456c4f4db92452e90508ae946ff034765f45b85657ab2283cd06063f54",
+      "references/catalogs/perminov-serendipitous-catalog.json": "f6c1486757aa783525941e5e1d40c6dd8284080f518ba1c5f552f58c94313852",
+      "references/catalogs/upstream-repo-ranks.json": "bc2091f2dbd304f74e6b0ea5a7d51acd3ecd0481648fdcbc4df40008df17b8ef",
+      "references/catalogs/upstream-repositories.json": "4e18533a48c3d3ad12f29837fb0c35bd26d1c6a0167b0a678c8bb218daa0c1ae",
+      "references/perminov-serendipitous-17-32.json": "9220e0b7e4147c3c45adda85c72dc5dd8eac3c0a9d9a253515db6ac099dfe388"
+    },
+    "repo": "solven-eu/matmulcatalog"
+  },
+  "MetaFlip": {
+    "commit": "4c7404ca79fab43ea9176ea944e75ccab6023093",
+    "commit_utc": "2026-12-13T20:58:04Z",
+    "fetched_utc": "2026-12-29T18:36:30+00:00",
+    "files": {
+      "index.tsv": "3394a937844e2f2dead0dd53d6669688991b9b1fb8a4581a84f1a511e209b383",
+      "matmulcatalog-index.json": "fd41d362388999506e64c63755ad4c6f46559bfd73f21a0f5514103da77dbfd9"
+    },
+    "repo": "tungsten-lang/metaflip-gf2"
+  },
+  "Orly": {
+    "commit": "5409bc96ac7af970e59cacd66c7bc1a17c6e843f",
+    "commit_utc": "2026-12-14T08:26:22Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "matmulcatalog-index.json": "5d373e3832df6924426b8b580e44b235ff0cd64e635a0e38464f41502d938d0e"
+    },
+    "repo": "avivorly/matmul-explicit-schemes"
+  },
+  "Paprzycki": {
+    "commit": "bb89c263f8e9908cbdce665dfc9e29af4e238a76",
+    "commit_utc": "2026-12-29T15:47:05Z",
+    "fetched_utc": "2026-12-29T18:36:31+00:00",
+    "files": {
+      "GROUPED.md": "d5abc34f36942f895a8ed18a435e71054c30da47acafa0099fd658b19f6d0b7c",
+      "catalogue/README.md": "b9574719c56e68329bfd5a4cdf9598ae95e99682260956c905a72e7ef54f5f88",
+      "catalogue/grouped_reference.csv": "d598f436c255e7977e7e91670f32272e8594ae33a7993e4022d6e1b29c0b458d",
+      "matmulcatalog-index.json": "86bb5449b84f08ed0ec471baf62b585e54d6eef99d0547349f5f0857964a1d55"
+    },
+    "repo": "compxed/fmm-4x4x6"
+  },
+  "Putumbaka": {
+    "commit": "30949b89f4a3ceae27c549c12119aa211441b551",
+    "commit_utc": "2026-12-29T16:51:22Z",
+    "fetched_utc": "2026-12-29T18:41:00+00:00",
+    "files": {
+      "table.csv": "35d60ed31951ea63e58c833730a14941744623b38af8f25c31af787306a1f336"
+    },
+    "repo": "sriputumbaka/fmm-verified-table"
+  },
+  "Sidebottom": {
+    "commit": "a39a5b6cb900de9a6f461277a1b99b5418b37bcd",
+    "commit_utc": "2026-11-29T20:48:05Z",
+    "fetched_utc": "2026-12-29T18:39:24+00:00",
+    "files": {
+      "README.md": "1467d7bbe494fad19b542f7c4f0b46ba8ac054fd6041f25ff9426398fc468435",
+      "constructions/INDEX.md": "5355349230fd0069cef0e97a5e3ea30c5f647136ebfbd3297f512f40c232c42b",
+      "oblique/INDEX.md": "eeeed7adbe44d3520208fdb9b648f6356a5b83df1b46eaa5de7d76ea23ee8dc4",
+      "products/INDEX.md": "a52b1a0b1746045f950b88f89f2dfff04128d5f164a5ec78f07e0e8c70670a62"
+    },
+    "repo": "gsidebottom/mat_mul"
+  },
+  "Stapleton": {
+    "commit": "40f5236c6f48e7f4cfecf73319fe6b4787e6ed4d",
+    "commit_utc": "2026-12-26T12:43:55Z",
+    "fetched_utc": "2026-12-29T18:46:23+00:00",
+    "files": {
+      "README.md": "37a32722caf80a4907ba23c98a323f81d7126d9329c97e2cb726c491079a905b",
+      "experiments/impact_pack_2026/packets/lille_fmm_71_unbeaten/lille_71_world_records.csv": "82cc400301fd03429eacb27b5f47953a63142f18225f1fd2679720ce11fa3ab3"
+    },
+    "repo": "drakestapleton/omega-fmm"
+  },
+  "Tilloy": {
+    "commit": "68c216a26e76a002977fb766bafaf0bf146653b5",
+    "commit_utc": "2026-12-12T02:46:00Z",
+    "fetched_utc": "2026-12-29T18:46:23+00:00",
+    "files": {
+      "README.md": "30c0d9d4091d85d7bcd86297642420ef6b631e26706c877f94dc3ebbb205efcd",
+      "catalogue.json": "f3aa256b4404e8ebe45e788f9a154fe0f90dc77eb7e3393d2bc2542d8235fabe"
+    },
+    "repo": "AntoineTilloy/explicit-matmul-schemes"
+  },
+  "Witteveen": {
+    "commit": "e4c499ff6bd5ac7d7d58d35eccce9947c56888ec",
+    "commit_utc": "2026-09-30T13:41:27Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "README.md": "6ef17ff86e9a74b710e4e6173f67187b735ecdef760d2634a16d33bdf73b904b"
+    },
+    "repo": "MerlijnW70/fmm-schemes"
+  },
+  "Zelaya": {
+    "commit": "946dbd2680c766c1bd94555c79590da0c0431d7e",
+    "commit_utc": "2026-12-22T20:51:52Z",
+    "fetched_utc": "2026-12-29T18:42:52+00:00",
+    "files": {
+      "README.md": "c4ccd92df84095612c54c7be02d66ac52f90400f3d063cbc090696fd13354b8e",
+      "matmulcatalog-index.json": "f9065732f13c732d8800bcb085d758237a38eed7fd5719af9f56daf6c7b40b18"
+    },
+    "repo": "riorio3/fmm-records-2026"
+  },
+  "Zer0": {
+    "commit": "6c4bb0a15098237cb03c33c539af1177f1c672de",
+    "commit_utc": "2026-12-29T16:10:44Z",
+    "fetched_utc": "2026-12-29T18:41:01+00:00",
+    "files": {
+      "LARGE-FILES.sha256": "c9f287a0566d0772275e23ee84797ac79a4f96c96b31e9f39d3c8f5bb3ef3f6c",
+      "README.md": "dfa23771bed7ca288f69735acce3b2c4baeae6d3957067247bb43376111172e2",
+      "astra-research/INDICE-RISULTATI.md": "702c62f3b6d54ad8c9f3ef2ffbaa5e3219bd648b98684ade4352951de62aec2c",
+      "astra-research/RISULTATO-313-SU-Z.md": "974488a282feda025c1af34adf9438bec1840c74f781bc9d85ff851cf7f2bd24",
+      "astra-research/RISULTATO-313-TERNARIO.md": "380bcfc1708fc04bc5a094ee97b95ca51b7a17624b277da0214e5b78cc7f426f",
+      "astra-research/RISULTATO-FAMIGLIA-RETTANGOLARE.md": "17096dd014f13b50a14ef6d23ca5be33aaa3280aa86f7d06c67485f53b5200bf",
+      "astra-research/branches/astra-C/C-FMM-17-closure-changes.csv": "d724cf53f5c393e8c9c7587fc2e6ebf7d171165809366b692ae78e2349a1801a",
+      "derived.csv": "178a3af723310dc542fdc74cf06e0ab3e939ee07a0da0c4fa03775c5904b0170",
+      "research-archive/README.md": "28745b792250b92ef6d585614189e8e5a9403489d142891dd62cc90110596300",
+      "research-archive/independent-integral-vertex-dilation/README.md": "74b253bca8d0ea7cf07afb4ac8197e65091452c10850bd071d8e0b4761e18307",
+      "results.csv": "bbac3f4b51c0900241728fe6eaaa03fb24dc3c7f858b34fd1f88a33f58ae0312"
+    },
+    "repo": "Zer0codestuff/fast-matrix-multiplication"
+  },
+  "Zortex": {
+    "commit": "0ec8f38ede85dc1135bfea61ff32f301b06524f0",
+    "commit_utc": "2026-12-22T12:18:32Z",
+    "fetched_utc": "2026-12-29T18:43:52+00:00",
+    "files": {
+      "README.md": "90c041a729167c3d67943a01a6dce81d9d8aa677f6e5aac938b33170c6e6182a",
+      "all_438_certified_manifest.json": "e1bb205de75b65e2749c6786fad931c050e028ad548f489ea93e07660c58284d",
+      "catalog/improved_ranks.json": "4cae83c5643cbbe776b86ce2d0c9aea85606cddcbfacac875c44f0979f1b4fd8",
+      "results/full-482-output.txt": "fb8fbe9d0e4620393c6d158e3cb64d043b31924b263f15ae16dc1639ede8f662"
+    },
+    "repo": "ZortexHQ/fast-matrix-multiplication-certificates"
+  },
+  "avecvu": {
+    "commit": "852ce4b450d2f840c4f4d88afa21ff972918dfc4",
+    "commit_utc": "2026-12-09T22:32:49Z",
+    "fetched_utc": "2026-12-29T18:42:52+00:00",
+    "files": {
+      "README.md": "45feff728ed337824ee01e4915694cac1214de1a37fe95aa13029da5008bb7c0"
+    },
+    "repo": "avecvu/matmul-integer-schemes"
+  },
+  "kjhq": {
+    "commit": "610bd511a8fc3a25fd211d89ee2ceb70c70fc617",
+    "commit_utc": "2026-12-11T07:21:44Z",
+    "fetched_utc": "2026-12-29T18:43:08+00:00",
+    "files": {
+      "README.md": "c9ab7cca2e28b9f86f34d5f48bfdbd89fa49b45065a8ecd43550da1ae3d00f0f",
+      "records.tsv": "19732a6d924cfac2b120466330c3597089fc877551d581636e5bfe30ad98ad2b"
+    },
+    "repo": "kjhq/fmm-flip-records"
+  },
+  "verifyhash/fmm-4x12x17-rank554": {
+    "commit": "c7a62f9c68fa2936ed9a26236987b942843882f2",
+    "commit_utc": "2026-12-13T11:37:28Z",
+    "fetched_utc": "2026-12-29T18:46:08+00:00",
+    "files": {
+      "README.md": "e6b0b8364a740fc07dc6e6d00df22edff63f4ad22e6543160780b854bd83ecf9"
+    },
+    "repo": "verifyhash/fmm-4x12x17-rank554"
+  },
+  "verifyhash/fmm-4x17x22-rank981": {
+    "commit": "8625df56bcf90a9d2687232a14261c8b3a380e82",
+    "commit_utc": "2026-12-13T11:37:31Z",
+    "fetched_utc": "2026-12-29T18:46:07+00:00",
+    "files": {
+      "README.md": "5f900fbb0a22a3f8d2bdfff2fd547b05bdf3cb2eee5008c56a641823398181df"
+    },
+    "repo": "verifyhash/fmm-4x17x22-rank981"
+  },
+  "verifyhash/fmm-5x7x25-rank617": {
+    "commit": "4953f47a89efdb50e23540133df31a79122c287b",
+    "commit_utc": "2026-12-13T11:37:34Z",
+    "fetched_utc": "2026-12-29T18:46:06+00:00",
+    "files": {
+      "README.md": "94c8b7045c130f65b46ae2ae285037539de8a8902ad880c58bf6b4e4abf6bd71"
+    },
+    "repo": "verifyhash/fmm-5x7x25-rank617"
+  },
+  "verifyhash/fmm-6x16x19-rank1152": {
+    "commit": "b8e30c7ac2dde371cc15c4c7ded11aee10e1bd72",
+    "commit_utc": "2026-12-13T11:37:36Z",
+    "fetched_utc": "2026-12-29T18:46:03+00:00",
+    "files": {
+      "README.md": "6782de51e471c045334e68f74eaa2e8d0f5d0c75db4ddb43eb3b1701cb15fe0c"
+    },
+    "repo": "verifyhash/fmm-6x16x19-rank1152"
+  },
+  "verifyhash/fmm-6x8x24-6x12x17-basis-change": {
+    "commit": "ca22ea979c16e36af9b43acb459f4e88672aa6c4",
+    "commit_utc": "2026-12-13T10:46:00Z",
+    "fetched_utc": "2026-12-29T18:46:04+00:00",
+    "files": {
+      "README.md": "0e8192541768de7b3539ad3f61cc5f8825c30d8ba10614a11420841a03ff2837"
+    },
+    "repo": "verifyhash/fmm-6x8x24-6x12x17-basis-change"
+  },
+  "verifyhash/fmm-7x7x22-rank736": {
+    "commit": "3f691b7cc1601b8cd994906a235e2da3375b71a2",
+    "commit_utc": "2026-12-13T11:37:39Z",
+    "fetched_utc": "2026-12-29T18:46:09+00:00",
+    "files": {
+      "README.md": "c5e41e2e8a95c16dd2b6c5c08c9cd35295f6ed87e7469b49a5749a8caf2d350f"
+    },
+    "repo": "verifyhash/fmm-7x7x22-rank736"
+  },
+  "waydelyle": {
+    "commit": "6c40c11b583eb8cf668a392a6bb04e80383ead52",
+    "commit_utc": "2026-12-29T15:06:05Z",
+    "fetched_utc": "2026-12-29T18:36:32+00:00",
+    "files": {
+      "SHA256SUMS": "f34f6f0c2f8ce2e48b86ce91759e948fb241cc0d9ff76ad00f4a2a4a696d00e4"
+    },
+    "repo": "waydelyle/fmm-ternary-records"
+  }
+}

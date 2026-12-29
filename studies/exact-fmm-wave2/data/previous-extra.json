@@ -1,0 +1,134 @@
+{
+  "utc": "2026-12-29T17:30:21+00:00",
+  "commit": "6c4bb0a15098237cb03c33c539af1177f1c672de",
+  "commit_utc": "2026-12-29T16:10:44Z",
+  "witnesses": [
+    {
+      "format": "7x7x7",
+      "field": "Z",
+      "rank": 248,
+      "url": "https://raw.githubusercontent.com/Zer0codestuff/fast-matrix-multiplication/6c4bb0a15098237cb03c33c539af1177f1c672de/astra-research/branches/neon-square-hunt/7x7x7_m248_ZT.fmm",
+      "sha256": "6c7b2b9e44ad586a62d50542c132aeb2f052159b7792d9908a0aa9b28becb527",
+      "denominator": 1
+    },
+    {
+      "format": "8x12x12",
+      "field": "Z",
+      "rank": 720,
+      "url": "https://raw.githubusercontent.com/Zer0codestuff/fast-matrix-multiplication/6c4bb0a15098237cb03c33c539af1177f1c672de/research-archive/independent-integral-vertex-dilation/factors-8x12x12-720.json",
+      "sha256": "43cc600e36ef305dfede5d8daa7f83b1210f3ef8663d180ced8039da79afd7eb",
+      "denominator": 1
+    },
+    {
+      "format": "13x16x16",
+      "field": "Q",
+      "rank": 1984,
+      "url": "https://raw.githubusercontent.com/Zer0codestuff/fast-matrix-multiplication/6c4bb0a15098237cb03c33c539af1177f1c672de/astra-research/branches/astra-E/13x16x16_m1984_Q_E48-gauged-outer.txt.gz",
+      "sha256": "53956e282ee0748c05ae8b73be384229e0a1789ac0a15858b8c63f7a3f949183",
+      "denominator": 64
+    },
+    {
+      "format": "14x16x16",
+      "field": "Q",
+      "rank": 2098,
+      "url": "https://raw.githubusercontent.com/Zer0codestuff/fast-matrix-multiplication/6c4bb0a15098237cb03c33c539af1177f1c672de/astra-research/branches/astra-C/14x16x16_m2098_triangle_bridge_Q.txt.gz",
+      "sha256": "b5e280af6253af761c6bd680b4ba01580709688844711c35663ce1ae628d119a",
+      "denominator": 341397504
+    }
+  ],
+  "claim_only": {
+    "url": "https://github.com/compxed/fmm-4x4x6/pull/1",
+    "format": "7x11x12",
+    "rank": 616,
+    "field": "Q",
+    "head": "fbae6549e7cdde8c2efa20493c1f3db1f7b7944c",
+    "status": "In PR description only. No corresponding file visible in the 15 files changed or in the PR head tree."
+  },
+  "issue_queries": [
+    {
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/issues?state=all&per_page=100&sort=updated",
+      "sha256": "73abe1afb7e726e8b15a3ff3e0e659ea949b128daf5188d76d0b2c3304581ab7",
+      "count": 47
+    },
+    {
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/issues?state=all&per_page=100&sort=updated",
+      "sha256": "8b438c3a912f736d87938dca8ec65f8eb1805001bc8f92263adaf08bc80c4b64",
+      "count": 1
+    },
+    {
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/issues?state=all&per_page=100&sort=updated",
+      "sha256": "f1f58b9f2a0db1676ffece4ebc0e7984cb2553b9c46367e4be9f45e6fd6ae6b9",
+      "count": 6
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues?state=all&per_page=100&sort=updated",
+      "sha256": "1486b27568fa5fc609553811ac963e72eb32c95fd517cf94501d762837203d51",
+      "count": 100
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog_schemes/issues?state=all&per_page=100&sort=updated",
+      "sha256": "17613c4c5c2ab3309ac01f0ea15591dc57546f66eaeb2752bf8e1f92e19a3096",
+      "count": 29
+    },
+    {
+      "url": "https://api.github.com/repos/compxed/fmm-4x4x6/issues?state=all&per_page=100&sort=updated",
+      "sha256": "75294edf9001e3df5d6f670c763bd18593a9be62495b9e3f8dc55311c1c50d0f",
+      "count": 1
+    },
+    {
+      "url": "https://api.github.com/repos/sriputumbaka/fmm-verified-table/issues?state=all&per_page=100&sort=updated",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    },
+    {
+      "url": "https://api.github.com/repos/mkauers/matrix-multiplication/issues?state=all&per_page=100&sort=updated",
+      "sha256": "d5b19281702c2b7da6da97cc2de94306e57fbbdc722bb6ac6ab3d0922b43d5da",
+      "count": 1
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues?state=all&per_page=100&sort=updated&page=2",
+      "sha256": "d6fa49a90f3ad5b21fe746202662864b69ae8abc43788c8dcea09ec3befa229e",
+      "count": 20
+    },
+    {
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "83fe5dc8ee0eead53c75a7d33c69b4219aa43750f641635e487f69e0de6b1507",
+      "count": 64
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "58dc9695a0fc5b5d5d5e10eb738d2c54aa40076f484a557a67743da73f883ccb",
+      "count": 100
+    },
+    {
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "a56b72795b3eaee5ed2d86810406bac64159d3e75f98474750a07078d7d471c5",
+      "count": 7
+    },
+    {
+      "url": "https://api.github.com/repos/compxed/fmm-4x4x6/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues/comments?per_page=100&sort=updated&direction=desc&page=2",
+      "sha256": "daf1bf876342c57ee5ba22026c0c46cca016fe1e82078f056eb08d335d4f9b38",
+      "count": 4
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog_schemes/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/pulls/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    },
+    {
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/pulls/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    }
+  ]
+}

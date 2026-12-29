@@ -1,0 +1,366 @@
+{
+  "224T": {
+    "sha256": "a3940dbd074e88148f6cbbef7c7c822ead3da03bd34181c8825af352a1f564db",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x2x4_m14_cr31_cn36_ZT_reduced.json"
+  },
+  "233T": {
+    "sha256": "dc9789115ec3c35ce36a25c741158b11a0ebdc9b6fd4c1c26fe38d194d7dc123",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x3x3_m15_cr46_cn58_ZT_reduced.json"
+  },
+  "234T": {
+    "sha256": "e255a708e25dd0927fb51fe235960fdad2b6838cf44ba5c0faf97e2f6ae7ef30",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x3x4_m20_cr58_cn82_ZT_reduced.json"
+  },
+  "235T": {
+    "sha256": "7e73c1e118a5a222bacc312e13ac1ce54ff874ece44dc02a947d88917127c8ef",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x3x5_m25_cr70_fv18_cn100_ZT_reduced.json"
+  },
+  "236T": {
+    "sha256": "7b508ab80d5f493454c920a70ca6f469bca3beca1257668e4eca642fd56c021d",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x3x6_m30_cr81_cn116_ZT_reduced.json"
+  },
+  "244T": {
+    "sha256": "5cd44c4bd91305c0d427a48a397de2454d453e7c8f9f2eb30aa8029fd0fc7cd7",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x4x4_m26_cr92_cn130_ZT_reduced.json"
+  },
+  "245Q": {
+    "sha256": "e03c7743a60f53ae21a3413af4a5f019600a12befc8ed22ffdf2baa8b0f7dd4b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/known/tensor/2x4x5_tensor.mpl"
+  },
+  "245T": {
+    "sha256": "c6e7de7ab181419a0be560ba47e77c0f288284425b90707c8413dcd43cf07321",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x4x5_m33_cr99_cn165_ZT_reduced.json"
+  },
+  "246T": {
+    "sha256": "443ea3541858eaac0b7f20912efdc6263830b11bc4e6236c92b9ebccfdefa526",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/2x4x6_m39_cr136_cn202_ZT_reduced.json"
+  },
+  "247T": {
+    "sha256": "b839eb6e30cfd9e0b045d249dfdacfd832ad2d7a5770f6a8d88c29f6ff486e84",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x4x7_m45_cr174_cn308_ZT_reduced.json"
+  },
+  "248T": {
+    "sha256": "b68445935df00311217280a30d628395594619584691d8264723045b2b62131a",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x4x8_m51_cr188_cn354_ZT_reduced.json"
+  },
+  "249T": {
+    "sha256": "7cb2e884d2f0453f8829ad5807c1f3e15257a68c01629088e3529e747ca06341",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/2x4x9_m58_ZT.json"
+  },
+  "255T": {
+    "sha256": "c87cf5e3e43ca8f87dc3936a0e6bf19ff43894eea8fb715bc8148b40f14d395f",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x5x5_m40_cr139_cn295_ZT_reduced.json"
+  },
+  "256T": {
+    "sha256": "3fa1d3759dbc1fec75c4330046151e028ef5cccaaebb70e7b936db4d0ecd5db9",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x5x6_m47_cr181_fv63_cn332_ZT_reduced.json"
+  },
+  "257T": {
+    "sha256": "8553abd052a7922cf7768a25d53b3da42b00c82a61f902137b8000b93de55d52",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x5x7_m55_cr211_cn515_ZT_reduced.json"
+  },
+  "258T": {
+    "sha256": "60c13a061618bea8e7e70b95496831c9ab1dbd1709098e070e91abbf3d43e995",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x5x8_m63_cr230_cn662_ZT_reduced.json"
+  },
+  "266T": {
+    "sha256": "a934e6c154d551dedd3a515ff644edf351a4da4fa1f65168ec48e39a1b23dd74",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x6x6_m56_cr219_cn549_ZT_reduced.json"
+  },
+  "267T": {
+    "sha256": "85338312799b6cae59941d4f1d684204e6f5ee84ebd4444a189edca04908d5c0",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x6x7_m65_cr264_cn704_ZT_reduced.json"
+  },
+  "268T": {
+    "sha256": "aecc491899498ad20a729ad45f040d6512fe92b7dc50c0b2b99df8e43ee32dcc",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x6x8_m75_cr309_cn938_ZT_reduced.json"
+  },
+  "269Q": {
+    "sha256": "011c479b99103ea5ccb88b456315fbbd8ccf1cbf9961a7494fb7ad8263fcea00",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/avivorly/2x6x9_m83_Q.json"
+  },
+  "269T": {
+    "sha256": "f4a7ad9340c8b0fe5aa11371b6724952a2cd6d4f148abdac84f9d422a2d11ec1",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/2x6x9_m86_cr293_fv125_cn548_ZT_reduced.json"
+  },
+  "2x11x13Q": {
+    "sha256": "e357c8bb7422d67d182a69e333929ed186e9fdd8f5bddc0ff9b7a54d19dda4c2",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/avivorly/2x11x13_m210_Q.json"
+  },
+  "2x11x16Q": {
+    "sha256": "5a43374fb356e30899b29860b028b6ac7f59b0cb8cf82881e936a6462b12b9e6",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/avivorly/2x11x16_m254_Q.json"
+  },
+  "333T": {
+    "sha256": "af1cca6bf2bda3b05f2a8f9eb4b4b8bbaa850c77515a1c0ae502a5b88e621fe3",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x3x3_m23_cr60_cn97_ZT_reduced.json"
+  },
+  "334T": {
+    "sha256": "2a267bf0118974d4269c5b18470ad2117eafdd018a146630c75fcb994829ed49",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x3x4_m29_cr89_cn134_ZT_reduced.json"
+  },
+  "335T": {
+    "sha256": "064d4c9d40bacd362619324c4d211316788d09e90859763548cf6f58f6f7e757",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x3x5_m36_cr109_cn178_ZT_reduced.json"
+  },
+  "336Q": {
+    "sha256": "3e79357c5d2540e5c54c2a5f484f17009f70799b10bd45ed8e4bf893b5e223ab",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/known/tensor/3x3x6_tensor.mpl"
+  },
+  "336T": {
+    "sha256": "ba1b9db822cf7739c68e3b8b428960730b6f8f5c71fdb262fbeca9c6bff266bf",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x3x6_m42_cr139_cn287_ZT_reduced.json"
+  },
+  "337T": {
+    "sha256": "52147707b318e29596e6faf0d66102911dd9e3f86d9bd0094b0e6b1896070fff",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x3x7_m49_ZT.json"
+  },
+  "338Q": {
+    "sha256": "732cd97ab5668e27d72df6c285be4cd5dc23189d0a708fbbae37420bd791e2eb",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/3x3x8_tensor.mpl"
+  },
+  "338T": {
+    "sha256": "3ffbe82a459b7a14d22d36a806ce266b413b8fd07bbc9acd18e7b61e7606319c",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x3x8_m56_cr193_cn473_ZT_reduced.json"
+  },
+  "339T": {
+    "sha256": "c41ad41d6501323f41181fed2af63b47f46fd887d4ac9214c68cc13f3cf5b049",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x3x9_m63_cr209_cn414_ZT_reduced.json"
+  },
+  "344T": {
+    "sha256": "e95edf8544b532e71ab5e48a8739a24f7453dee78902d70bcbc65e346e2b2c52",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x4x4_m38_cr127_cn194_ZT_reduced.json"
+  },
+  "345T": {
+    "sha256": "d1248a3a32dd03bf5d9216edfdaf6b01be95987d7cefee03f5f9f9645271319a",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x4x5_m47_cr161_cn277_ZT_reduced.json"
+  },
+  "346T": {
+    "sha256": "9ae83f278918b822f7a71dd1608d1f85bb06ecfcb9ae3e040bb62875f2b23602",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x4x6_m54_cr196_cn368_ZT_reduced.json"
+  },
+  "347Q": {
+    "sha256": "c2ae429b5bfbcfe451a52ccb018a19d10745eb4b53f52268fae4f715360825c7",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/3x4x7_tensor.mpl"
+  },
+  "347T": {
+    "sha256": "59f12164b3d18b8d14675a0ab2e9850504c493db7f7324680900f76c274ba955",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x4x7_m64_cr233_cn427_ZT_reduced.json"
+  },
+  "348G": {
+    "sha256": "d566dd6c11f050e3ee7c250ee5ade21a0258e662368fd6e0f19392dc083f5c85",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/serendipitous_base/3x4x8_m75_f414ce116a1ae0b95abc65307547c2e3709b7f81_ZT.json"
+  },
+  "348Q": {
+    "sha256": "b15a59b298532b6b38d19929cc910f5859991045641502acf23a20a9c1720f08",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/Q/3x4x8_m72_Q.json"
+  },
+  "348T": {
+    "sha256": "b4fc8c459a3080e3c525aa521cb9e71cc497790f140df8ae0e0756aa05a2d418",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x4x8_m73_cr293_cn1005_ZT_reduced.json"
+  },
+  "349Q": {
+    "sha256": "11c10917658b89c52b460537e7cbd706429464fcc6d35edc9a7d366a2245a66d",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/compxed/3x4x9_m80_Q.json"
+  },
+  "349T": {
+    "sha256": "b7374f604176025a27cb7f38ab1f53c680c676a88b9e93f4c796e187a6515c8b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x4x9_m83_ZT.json"
+  },
+  "355T": {
+    "sha256": "9d6e43c5186138f9a0475f18a9e274242ad609554afc4c555b94d163734b29ac",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x5x5_m58_cr211_cn357_ZT_reduced.json"
+  },
+  "356T": {
+    "sha256": "8d1a98df36892f48532281241bbc9f6dbd2129d1483a915188ed6a5cb4cbdae7",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/3x5x6_m68_cr245_cn494_ZT_reduced.json"
+  },
+  "357T": {
+    "sha256": "9f94da6729e900a0ee525b97935d03d35306159626459768a553abf852cff0c6",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x5x7_m79_ZT.json"
+  },
+  "358T": {
+    "sha256": "6cfe906e793df5419507591fb35d73372bb08a2a23e413786c78eb10f9e11ed2",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x5x8_m90_cr343_cn698_ZT_reduced.json"
+  },
+  "359T": {
+    "sha256": "24c2fb308a34809073f57ca41bcff02f049a03d338e6ee12940d6ffe4a89eaa8",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x5x9_m102_ZT.json"
+  },
+  "366Q": {
+    "sha256": "54a9d6cac39e25eb2b7e3dbbc1124a5c0660d096b6eda5a8012f751747856495",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/3x6x6_tensor.mpl"
+  },
+  "366T": {
+    "sha256": "299d9ad5718203469d2b6eca3ee8cb65ba0119e8039d621e514d5fc99380421b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x6x6_m82_ZT.json"
+  },
+  "367Q": {
+    "sha256": "aa4e6217fb1c6c347abe8328ed003d4856a301954fbe557f3a4c2fe7628eb9f1",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/3x6x7_tensor.mpl"
+  },
+  "367T": {
+    "sha256": "aa1681c5de78b1fb21348f1fb97a881bab43227d852a1ae1d59b277a3748a55d",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x6x7_m96_cr343_cn670_ZT_reduced.json"
+  },
+  "368T": {
+    "sha256": "5700283f271289f8be4cc7486349fa496753f2c336290f298f363291910bf6eb",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/3x6x8_m108_cr353_cn748_ZT_reduced.json"
+  },
+  "369Q": {
+    "sha256": "0563b530699755205dc762cdc569b5ba6f152c08e757efa8b7ecbf66e32c439c",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/3x6x9_tensor.mpl"
+  },
+  "369T": {
+    "sha256": "abc0007a4f38139241ecb41d20784f67d80dcd621731ebf73ee969e8d17aa229",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/3x6x9_m122_ZT.json"
+  },
+  "444F": {
+    "sha256": "70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da",
+    "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz"
+  },
+  "444Q": {
+    "sha256": "4aa4f7bc77259ca853bbd1074ae37dcd8b6272d58053b8992392fb4344320068",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/known/tensor/4x4x4_tensor.mpl"
+  },
+  "444T": {
+    "sha256": "57925070dc5409e53fcdcec7ff7ae0f5bfb9785f850a0baf4c6ed1830fac02cd",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/4x4x4_m49_cr156_cn474_ZT_reduced.json"
+  },
+  "445F": {
+    "sha256": "3b134ae7c85225084185dc02d98c3889b11038b796bd37b85f7913472b0e15b7",
+    "url": "https://raw.githubusercontent.com/jakobmoosbauer/flips/e31a0a0f0d2577cee5da047ca7dcae0c61992e40/solutions/445-60-mod2.exp"
+  },
+  "445T": {
+    "sha256": "aafe7627712201e7787e5bff20096ad95c625b37f3c84aedd943e4a62ed858de",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/4x4x5_m61_cr221_cn452_ZT_reduced.json"
+  },
+  "446Q": {
+    "sha256": "4f0c1441c6ef00600bfc94d37f98677a222008012b550daa60b684123c585183",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/known/compxed/4x4x6_m72_Q.json"
+  },
+  "446T": {
+    "sha256": "f582aa745541d2cf446827ee93a7fab893c584f208e1ed402d33a821fd3f357b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/4x4x6_m73_cr256_cn540_ZT_reduced.json"
+  },
+  "447T": {
+    "sha256": "dc7b4ef436d90acd4d6de6f3b913a7f6f2f9b8c33ccadd119b7f95e1179e05f1",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x4x7_m85_cr319_fv119_cn631_ZT_reduced.json"
+  },
+  "448Q": {
+    "sha256": "b06133737f6e00ce8e8371892a2274617e54b4e50dfe9fe4f52f9ddad332ebc6",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/Q/4x4x8_m95_Q.json"
+  },
+  "448T": {
+    "sha256": "863e60670390711217e747b3df195823fde7e08bc7ed3412adad2345eb95839b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x4x8_m96_cr377_fv171_cn973_ZT_reduced.json"
+  },
+  "449Q": {
+    "sha256": "53a672c53aff46a8fec76b8f3135e928a26756fb7764b242eccc371e6e737404",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/tensor/4x4x9_tensor.mpl"
+  },
+  "449T": {
+    "sha256": "13649892f261305a5bfc86e518f0d0a25df261195bfd5eeaee90298164f7e1f3",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/4x4x9_m107_ZT.json"
+  },
+  "455F": {
+    "sha256": "cbb0fbf1be1cda95113abe2a6ec0e59cfc7b071b316e4463981100751512dc26",
+    "url": "https://raw.githubusercontent.com/Yamato-Arai/adap/fe7b20408a329815c0431115b5d1861f2b564a65/data/455_73.m"
+  },
+  "455T": {
+    "sha256": "b1aceedb69bddff81a3d4238f14cfc3693a10d9e0f9f668b42202a5bb661e17b",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/4x5x5_m76_cr278_cn530_ZT_reduced.json"
+  },
+  "456F": {
+    "sha256": "848598e02b5b4972b6e3aad7f30340fdadd9e9776d4f5250c42615e4e2ddfbc5",
+    "url": "https://raw.githubusercontent.com/mkauers/matrix-multiplication/12c26b29a5458e173813911fb4f2c2865fba841e/456/k08dcabe7aa6634b.mod2.exp"
+  },
+  "456T": {
+    "sha256": "df33ded739ab084434637958bd711cf6844ae6650d8551348a4c643952fd541f",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/results/addition_reduced_ZT/4x5x6_m90_cr317_cn767_ZT_reduced.json"
+  },
+  "457T": {
+    "sha256": "1fe1f2a9ee636c3f539e0bc297679d76917256888ab2eb0a1df6760288115a9e",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x5x7_m104_cr374_cn908_ZT_reduced.json"
+  },
+  "458T": {
+    "sha256": "151581b3a1721fa01193c5fcc8be8cac2dd23bdd762bed6de6e879660b173752",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x5x8_m118_cr428_cn1042_ZT_reduced.json"
+  },
+  "459T": {
+    "sha256": "8f1428b56ff16a69ecf07b55290e123816582ac3f70587dcd9e798ee83a7c826",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/serendipitous_base/4x5x9_m132_a0a4706b24c30d557886f170b0e01096823dd8f2_ZT.json"
+  },
+  "466T": {
+    "sha256": "9427b13b5509d45df8c56294f2abe6bc4e478f2aa079a1925e600ca2183739b5",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x6x6_m105_cr430_fv243_cn894_ZT_reduced.json"
+  },
+  "467T": {
+    "sha256": "8c385f50b3e85e7c750e6ace7e1e3b835e2fdf3f348f8ff9ae94931a755367dd",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x6x7_m123_cr517_cn1586_ZT_reduced.json"
+  },
+  "468T": {
+    "sha256": "84837d4cba32dda85fce308560bf60d1b1dcea7af0e40b725fdba81c98c8b02f",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/4x6x8_m140_cr551_cn1248_ZT_reduced.json"
+  },
+  "469T": {
+    "sha256": "58f3a0e0ba5fc4135cde0a994dc3fcbbe04ee7a477ba5ddbe0162f8d618fa2d1",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/4x6x9_m159_ZT.json"
+  },
+  "555T": {
+    "sha256": "7d819ea58f287d61f80c5342ac6e478f670670f7ab0bc46a78fd3dec6f0b1a91",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x5x5_m93_cr331_cn834_ZT_reduced.json"
+  },
+  "556T": {
+    "sha256": "cf3594827381eb28f74442e5c6f1699c24d487fc67791bfa523af08d66e2129e",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x5x6_m110_cr460_fv204_cn1215_ZT_reduced.json"
+  },
+  "557T": {
+    "sha256": "9adf1d758482220195bcb6868c46440059153d072f9b716da58734f8ce9d064c",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x5x7_m127_cr531_fv245_cn1607_ZT_reduced.json"
+  },
+  "558T": {
+    "sha256": "f8da82de3400cfbf57d0061a47567ef05c1c241cb6a0dea9c250b5083e910a33",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x5x8_m144_cr620_fv281_cn1924_ZT_reduced.json"
+  },
+  "559T": {
+    "sha256": "125c438fd1ed9057fecdad748e33a8715090e2514aa71b4769691a1787256782",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/serendipitous_base/5x5x9_m161_5d8d7f0c4106fe696fa58b9bbb666828532660d5_ZT.json"
+  },
+  "566T": {
+    "sha256": "8f899e560b2d2976b031272c59ebf6ea0472ae2d9616eaeb05d52027d818344f",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x6x6_m130_cr562_fv250_cn1716_ZT_reduced.json"
+  },
+  "567T": {
+    "sha256": "ee197c7c8fa4d02aa282ed9273a0cb6cd76ab27e1b7019b338beefa8ef763ffb",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x6x7_m150_cr664_fv310_cn2039_ZT_reduced.json"
+  },
+  "568T": {
+    "sha256": "d448e0b5c4977193f9c0024aefdc6a9ff761eec985122355dd7bd17edff2efbd",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/5x6x8_m170_cr720_fv345_cn2312_ZT_reduced.json"
+  },
+  "569T": {
+    "sha256": "e565a62a9b83fc2e4d2a7e0ef9bfda07bc41bf69ab68ca2f508241206bdb0adc",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/serendipitous_base/5x6x9_m193_7ca0ba1e254df38e43c5e8bd9a6eab1f680bc3f8_ZT.json"
+  },
+  "666Q": {
+    "sha256": "adad8ef40d84dec1affd04aae2d904d14ec4f0659ea1f272f78dd207edaedd5d",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/known/compxed/6x6x6_m151_Q.json"
+  },
+  "666T": {
+    "sha256": "1fcee02b8d2d456feed1ba912083f8f46eeb8d9241fb669c7bf4db05fb6d22f9",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/6x6x6_m153_cr655_fv329_cn2182_ZT_reduced.json"
+  },
+  "667T": {
+    "sha256": "bc960780454fc916a5ff8528a0a698469d54f598fbf59fa38279ed17b71b85f6",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/6x6x7_m183_cr769_fv370_cn2502_ZT_reduced.json"
+  },
+  "668T": {
+    "sha256": "f7aae7b9164be1454fb5c424510eb13efe98c15e0a33beb991c9e2bea02b01cb",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/6x6x8_m203_cr836_fv454_cn1994_ZT_reduced.json"
+  },
+  "669T": {
+    "sha256": "ffa70046d85dbb5756439037df105abd76e195effb421a19d5a329e34ecddc96",
+    "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/addition_reduced_ZT/6x6x9_m225_cr923_fv503_cn2440_ZT_reduced.json"
+  }
+}

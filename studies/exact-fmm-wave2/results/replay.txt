@@ -1,0 +1,15 @@
+PASS portal census | 5456 formats through 32 | 2300 through 24
+PASS bytewise scheme and plan reconstruction
+scores 244 Counter({'F2': 121, 'Q': 63, 'T': 33, 'Z': 27}) files 202 Counter({'F2': 114, 'Q': 53, 'T': 33, 'Z': 2})
+shapes 154 outside the 32 earlier winning shapes 132 12,16,larger Counter({24: 106, 16: 47, 12: 1})
+entries 2324310351 prior claims Counter({'F2': 20, 'Q': 5, 'Z': 3, 'T': 3})
+only T [(15, 16, 16), (8, 11, 12), (9, 12, 16)]
+best margins [('F2', (60, '13x16x20')), ('Z', (22, '13x16x20')), ('T', (23, '11x15x16')), ('Q', (45, '16x18x23'))]
+formats whose smallest new count also beats the numerical minimum across fields 125
+MATCH after.json.gz
+MATCH bases.json
+MATCH before.json.gz
+MATCH gauges.csv
+MATCH walks.csv
+MATCH projections.csv
+max child RSS KiB 139832

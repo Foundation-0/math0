@@ -1,0 +1,25 @@
+{
+  "457": {
+    "branch": "feat/exact-fmm-records-q",
+    "commit_time": "2026-12-29T17:49:22Z",
+    "files": {
+      "studies/exact-fmm-records-q/results/bounds.csv": "adb1ab8fa8adec22d5700f2a82258240b56a70d80bb9fe76703476d3fa16daf9",
+      "studies/exact-fmm-records-q/schemes/SHA256SUMS": "0cd8ea7de7711fd15f158c653af95a92494f7cae36434c828541bd6371bfa067"
+    },
+    "head": "02cb7ac1c05a2155a3b74ffbfda53dfc63aa7923",
+    "retrieved_utc": "2026-12-29T19:00:39+00:00",
+    "state": "open",
+    "url": "https://github.com/Foundation-0/math0/pull/457"
+  },
+  "458": {
+    "branch": "feat/lean-bilinear-rank-and-coxeter-cutoff",
+    "commit_time": "2026-12-29T18:05:56Z",
+    "files": {
+      "studies/bilinear-rank-and-coxeter-cutoff/BilinearRankAndCoxeter/Products.lean": "4819ea1090768ed019e3b98d47052bad7c95662568882e12913bbc0fadace676"
+    },
+    "head": "ed3314a19c6377719837436a7b4b6b807905abd8",
+    "retrieved_utc": "2026-12-29T19:00:41+00:00",
+    "state": "open",
+    "url": "https://github.com/Foundation-0/math0/pull/458"
+  }
+}
