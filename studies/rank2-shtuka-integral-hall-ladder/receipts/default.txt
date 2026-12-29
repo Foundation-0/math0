@@ -1,0 +1,9 @@
+rank2 integral Hall ladder | exact integers + Fraction | assertion nodes=0
+A PASS integral profiles=24 local profiles=480 GL2 distinct=2870 GL3=20 orders=80
+A PASS polynomials=exact exceptional_GL2(F2)=1 carries=780 D8=64 rejected=10/10
+B Hall records=54 (<10^18: 26), Pell=32, Lucas nodes=686, small pairs=837, local envelopes=348
+B gap record x=5853886516781223, min powered slack/K^36 at x=2, failures=0
+B charts=12990, projective candidates n=4,5: 10662,1553, E=94,102; rejected=7/7
+C PASS cuts=(4,4),(7,7),(8,8) H8=64 Fano=343 pencils=8,15,18 exterior=24 quadrics=10 spin=10,10 SWAP=63/2 rejected=7/7 Gram=268/1024
+Extra PASS projected grids=27 digit thresholds=192 cleared trace forms=2
+PASS | 24/24 corruptions rejected | arithmetic and finite certificates
