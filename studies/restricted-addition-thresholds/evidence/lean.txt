@@ -1,0 +1,34 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+d101912b726a0e83c1e2c0b4fd7314cd6883680f83eb957dd833f398eefa37e6  Threshold.lean
+lake build --wfail
+ℹ [3/5] Built Threshold (10s)
+info: Threshold.lean:1005:0: 'Threshold.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1006:0: 'Threshold.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1007:0: 'Threshold.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1008:0: 'Threshold.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1009:0: 'Threshold.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1010:0: 'Threshold.stable_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1011:0: 'Threshold.orderFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1012:0: 'Threshold.orderEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1013:0: 'Threshold.restricted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1014:0: 'Threshold.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Threshold.lean:1015:0: 'Threshold.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+RC=0 cgroup_peak_bytes=291442688 cgroup_max_bytes=492830720
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+$HOME/.local/bin/leanchecker --fresh -v Threshold
+replaying Threshold with --fresh
+RC=0 cgroup_peak_bytes=173953024 cgroup_max_bytes=492830720
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
