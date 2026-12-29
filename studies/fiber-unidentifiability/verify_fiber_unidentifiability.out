@@ -1,0 +1,15 @@
+PASS fibers checks=24463 pairs=0 | finite minimax, weighted radius, L2, factorization, overlap
+PASS linear checks=529 pairs=1 | linear rank, affine cube dual gap 0, one-sided quotient LP
+PASS quadratic checks=2267 pairs=1 | quadratic secants and spurious lifted kernel
+PASS ridge checks=5545 pairs=2 | codec minimax 1/16, equal variance ratios 41/32 vs 5248/8281, n=2 win
+PASS clocks checks=32 pairs=4 | P5 free bits, clock counts 20/10/4 and cyclic action
+PASS peer checks=66 pairs=5 | P2/P3 prefix scaling, signed poles, complex fitting, paired five-view laws
+PASS crystal checks=193 pairs=3 | P2 mirror, radial 1/45 vs 0, two-write comparison joint Gram
+PASS sturm checks=7995 pairs=2 | P1 ordinary prefix 4058, corrected 7980, ordinary 4059, dense LDL
+PASS walsh checks=77 pairs=9 | P3 W8/W16 basis, XOR and sign
+PASS boolean checks=2315 pairs=128 | P3 Boolean tables 128/128, 2048 Walsh coefficients, 9 covers
+PASS networks checks=53 pairs=1 | P4 Schur interior voltage, 24 two-terminal responses
+PASS foster checks=99 pairs=1 | P5 Foster 9, unit and weighted 45+45 resistances and inversion
+PASS directed checks=8 pairs=1 | P6 reversed cycles, shifts 6/10/13 and guards
+PASS audit checks=22 pairs=1 | P7 premise and provenance records, 6 bridge controls
+PASS suites=14 checks=43664 pairs=159 failures=0 CPU-only
