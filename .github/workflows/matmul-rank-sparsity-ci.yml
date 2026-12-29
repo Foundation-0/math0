@@ -1,0 +1,161 @@
+name: Matmul Rank Sparsity Zero-Import CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/matmul-rank-sparsity-zero-import/**"
+      - ".github/workflows/matmul-rank-sparsity-ci.yml"
+  pull_request:
+    paths:
+      - "studies/matmul-rank-sparsity-zero-import/**"
+      - ".github/workflows/matmul-rank-sparsity-ci.yml"
+  # Each run above checks only what a change touches; a weekly run checks everything again.
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify-matmul-rank-sparsity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Hygiene, zero-import, zero-sorry, zero-assert, zero-float, and path-leak audit
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          import re
+
+          slash = chr(47)
+          rx_home = re.compile(slash + "ho" + "me" + slash + r"[A-Za-z0-9._-]+")
+          rx_users = re.compile(slash + "Us" + "ers" + slash + r"[A-Za-z0-9._-]+")
+          rx_secret = re.compile(r"(?:hf_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")
+          dashes = (chr(0x2013), chr(0x2014))
+          study = Path("studies/matmul-rank-sparsity-zero-import")
+          targets = [study, Path(".github/workflows/matmul-rank-sparsity-ci.yml")]
+          for root in targets:
+              paths = [root] if root.is_file() else sorted(root.rglob("*"))
+              for p in paths:
+                  if p.is_symlink():
+                      raise SystemExit(f"Symlink forbidden: {p}")
+                  if ".lake" in p.parts or p.name == "__pycache__" or p.suffix in (".pyc", ".pyo", ".olean", ".ilean"):
+                      raise SystemExit(f"Build/bytecode artifact forbidden: {p}")
+                  if p.is_file():
+                      raw = p.read_bytes()
+                      if raw.startswith(b"\x7fELF"):
+                          raise SystemExit(f"ELF binary forbidden: {p}")
+                      if b"\r" in raw:
+                          raise SystemExit(f"CRLF forbidden: {p}")
+                      txt = raw.decode("utf-8")
+                      if rx_home.search(txt) or rx_users.search(txt):
+                          raise SystemExit(f"Host path leak in {p}")
+                      if rx_secret.search(txt):
+                          raise SystemExit(f"Secret pattern in {p}")
+                      if any(d in txt for d in dashes):
+                          raise SystemExit(f"En or em dash in {p}")
+                      if p.suffix == ".py":
+                          tree = ast.parse(txt, filename=str(p))
+                          for node in ast.walk(tree):
+                              if isinstance(node, ast.Assert):
+                                  raise SystemExit(f"Bare assert in {p}:{getattr(node, 'lineno', 0)}")
+                              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                                  raise SystemExit(f"Float literal in {p}:{getattr(node, 'lineno', 0)}")
+                              if isinstance(node, ast.Div):
+                                  raise SystemExit(f"True division in {p}:{getattr(node, 'lineno', 0)}")
+
+          lean = (study / "MatmulRankBounds.lean").read_text(encoding="utf-8")
+          code = re.sub(r"/-.*?-/", "", lean, flags=re.S)
+          code = re.sub(r"--[^\n]*", "", code)
+          for word in ("import", "sorry", "admit", "axiom", "native_decide", "implemented_by", "extern", "unsafe", "partial", "opaque"):
+              if re.search(r"(?<![A-Za-z0-9_.'])" + word + r"(?![A-Za-z0-9_'])", code):
+                  raise SystemExit(f"Forbidden token in Lean source: {word}")
+          free = re.findall(r"/-- info: 'Matmul\.\w+' does not depend on any axioms -/\n#guard_msgs in\n#print axioms \w+\n", lean)
+          prop = re.findall(r"/-- info: 'Matmul\.\w+' depends on axioms: \[propext\] -/\n#guard_msgs in\n#print axioms \w+\n", lean)
+          total = lean.count("#print axioms")
+          if (len(free), len(prop), total) != (10, 12, 22):
+              raise SystemExit(f"Axiom guard census mismatch: {(len(free), len(prop), total)}")
+          print("MATMUL_RANK_SPARSITY_CI_HYGIENE_PASS=1")
+          PY
+
+      - name: Run Lean 4.36.0 standalone compile, leanchecker --fresh, and 3x -I Python parity
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          STUDY_DIR="studies/matmul-rank-sparsity-zero-import"
+          OUT_DIR="$(mktemp -d)"
+          lean -o "$OUT_DIR/MatmulRankBounds.olean" "$STUDY_DIR/MatmulRankBounds.lean" > "$OUT_DIR/lean.log" 2>&1
+          if [ -s "$OUT_DIR/lean.log" ]; then cat "$OUT_DIR/lean.log"; echo "Lean emitted output"; exit 1; fi
+          LEAN_PATH="$OUT_DIR" leanchecker --fresh MatmulRankBounds
+          rm -rf "$OUT_DIR"
+          echo "DIRECT_LEAN_KERNEL_AND_LEANCHECKER_PASS=1"
+          (
+            cd "$STUDY_DIR"
+            python3 -I -B verify_matmul_schemes.py > /tmp/mm_out_1.txt 2> /tmp/mm_err_1.txt
+            python3 -I -O -B verify_matmul_schemes.py > /tmp/mm_out_2.txt 2> /tmp/mm_err_2.txt
+            python3 -I -B -W error verify_matmul_schemes.py > /tmp/mm_out_3.txt 2> /tmp/mm_err_3.txt
+            for i in 1 2 3; do [ ! -s "/tmp/mm_err_$i.txt" ] || { cat "/tmp/mm_err_$i.txt"; exit 1; }; done
+            cmp -s /tmp/mm_out_1.txt /tmp/mm_out_2.txt
+            cmp -s /tmp/mm_out_1.txt /tmp/mm_out_3.txt
+            printf '%s  %s\n' "88e1d19018504539fdcf950c9f03caa65e235e7db89fec1e9c30d91557d6e0b1" /tmp/mm_out_1.txt | sha256sum -c -
+            rm -f /tmp/mm_out_1.txt /tmp/mm_out_2.txt /tmp/mm_out_3.txt /tmp/mm_err_1.txt /tmp/mm_err_2.txt /tmp/mm_err_3.txt
+          )
+          if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+            echo "Dirty working tree"
+            exit 1
+          fi
