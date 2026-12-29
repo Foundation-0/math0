@@ -1,0 +1,12 @@
+name = "shtukaExtVisibility"
+version = "0.1.0"
+defaultTargets = ["ShtukaExtVisibility"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "ShtukaExtVisibility"
+
+[[lean_lib]]
+name = "AxiomAudit"
