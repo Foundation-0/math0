@@ -1,0 +1,7 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+8c7db0aaf2b6e929a5b8c15230b3229d7ca8a5f93c0f6b40ca2b1ab8ea4fb1e2  QuantumHolonomyCircuitLaw.lean
+-j1 -M 1500 -DwarningAsError=true QuantumHolonomyCircuitLaw.lean
+Pool lean, minimum available 8 GiB, timeout 600 seconds
+Only Init imported
+Guarded compilation and check passed
+Maximum child RSS in KiB 371424
