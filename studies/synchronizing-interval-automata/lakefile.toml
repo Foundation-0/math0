@@ -1,0 +1,6 @@
+name = "SynchronizingIntervalAutomata"
+version = "0.1.0"
+defaultTargets = ["SynchronizingIntervalAutomata"]
+
+[[lean_lib]]
+name = "SynchronizingIntervalAutomata"
