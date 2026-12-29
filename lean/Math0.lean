@@ -159,6 +159,11 @@ import Math0.OEIS.OeisA51903_conjecture2
 import Math0.OEIS.OeisA51903_conjecture3
 import Math0.TaletskiiDomination
 
+import Math0.ScaleReversalDuality
+import Math0.EquilibriumEquidistance
+import Math0.PureGradientFlow
+import Math0.TimeQuotientMetriplectic
+
 /-!
 # math0
 
