@@ -1,0 +1,7 @@
+name = "fastmatmulcert"
+version = "1.0.0"
+defaultTargets = ["FastMatMulCert"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FastMatMulCert"

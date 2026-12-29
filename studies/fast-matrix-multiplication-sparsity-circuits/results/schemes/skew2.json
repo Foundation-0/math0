@@ -1,0 +1,1 @@
+{"kind":"skew","shape":[2],"field":"ZT","rank":1,"nnz":4,"naive":0,"adds":[0,0,0],"scales":0,"height":1,"source":"structured","terms":[[[1],[1],[-1,0,0,-1]]],"circuits":[{"g":[],"o":[[1,0]]},{"g":[],"o":[[1,0]]},{"g":[],"o":[[-1,0],[0,0],[0,0],[-1,0]]}]}

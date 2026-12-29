@@ -1,0 +1,9 @@
+[
+  {"authors":"Fawzi et al.","url":"https://doi.org/10.1038/s41586-022-05172-4","repository":"https://api.github.com/repositories/539939523/commits/1949163da3bef7e3eb268a3ac015fd1c2dbfc767","retrieved_utc":"2026-12-29T21:21:30Z","benchmark":"4x4x4 over F2, length 47"},
+  {"authors":"Kauers and Moosbauer","url":"https://arxiv.org/abs/2212.01175","repository":"https://github.com/jakobmoosbauer/flips/commit/e31a0a0f0d2577cee5da047ca7dcae0c61992e40","retrieved_utc":"2026-12-29T21:21:30Z","benchmark":"5x5x5, historical lengths 95 over F2 and 97 over Z"},
+  {"authors":"Novikov et al.","url":"https://arxiv.org/abs/2506.13131","repository":"https://api.github.com/repositories/1445583863/commits/c42694909d50f92cb01c2d50916f022b1c7e74d1","retrieved_utc":"2026-12-29T21:21:30Z","benchmark":"4x4x4 over C, length 48"},
+  {"authors":"Dumas, Pernet and Sedoglavic","url":"https://arxiv.org/abs/2506.13242","benchmark":"4x4x4 over Q, length 48"},
+  {"authors":"Dumas et al.","url":"https://arxiv.org/abs/2609.12027","benchmark":"4x4x4 with 48 products and 216 other operations"},
+  {"authors":"Khoruzhii, Gelß and Pokutta","url":"https://arxiv.org/abs/2511.10786","repository":"https://github.com/khoruzhii/flip-cpd/tree/9eeb17f487f14103d7128cf290ae61535d8983b1/data/schemes_paper","retrieved_utc":"2026-12-29T21:04:18Z"},
+  {"authors":"Makarov","url":"https://doi.org/10.1016/0041-5553(86)90203-X","benchmark":"3x3x3 with 22 commutative multiplications"}
+]

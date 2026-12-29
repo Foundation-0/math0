@@ -1,0 +1,11 @@
+{
+  "receipt": "R4.txt",
+  "isolated_no_bytecode_sha256": "ae76c1c5475be1da4fefa8642f861465b5d9b8b4d43fd94dd8cc3c6501a26f6f",
+  "isolated_optimized_no_bytecode_sha256": "ae76c1c5475be1da4fefa8642f861465b5d9b8b4d43fd94dd8cc3c6501a26f6f",
+  "isolated_warnings_fatal_no_bytecode_sha256": "ae76c1c5475be1da4fefa8642f861465b5d9b8b4d43fd94dd8cc3c6501a26f6f",
+  "proof_status": "compiled_clean",
+  "version": "4.37.1",
+  "release_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "warnings_fatal": true,
+  "module_sha256": "3c28a24fc81e4e87c396c44e685bb8c313c6c4cea1111a24813b1469fc88974f"
+}
