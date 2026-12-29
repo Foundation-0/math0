@@ -1,0 +1,17 @@
+{
+  "kind": "maxdet",
+  "n": 7,
+  "matrix": [
+    "-+++---",
+    "+-++---",
+    "++---+-",
+    "++--+--",
+    "---+++-",
+    "--+-++-",
+    "------+"
+  ],
+  "det": 576,
+  "best": 576,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-7-lower-576.yml",
+  "verdict": "N0"
+}

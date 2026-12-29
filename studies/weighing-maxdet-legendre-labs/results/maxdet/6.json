@@ -1,0 +1,16 @@
+{
+  "kind": "maxdet",
+  "n": 6,
+  "matrix": [
+    "-+++++",
+    "+-++++",
+    "++-+++",
+    "----++",
+    "---+-+",
+    "---++-"
+  ],
+  "det": 160,
+  "best": 160,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-6-lower-160.yml",
+  "verdict": "N0"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "maxdet",
+  "n": 2,
+  "matrix": [
+    "++",
+    "+-"
+  ],
+  "det": 2,
+  "best": 2,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-2-lower-2.yml",
+  "verdict": "N0"
+}
