@@ -1,0 +1,7 @@
+{
+"768-64-13": {"w": 5, "period": 32, "source": "984-82-13", "coords": [1, 2, 30, 19], "seed": 42, "draw": 412, "passed": 410, "fixed_first": true, "limit": 0},
+"792-88-19": {"w": 6, "period": 44, "source": "972-108-23", "coords": [1, 32, 12, 14], "seed": 565, "draw": 29, "passed": 25, "fixed_first": true, "limit": 0},
+"800-204-20": {"w": 8, "period": 100, "source": "472-122-16", "coords": [3, 92, 56, 83, 21, 69], "seed": 60, "draw": 1232, "passed": 15, "fixed_first": false, "limit": 63},
+"810-162-17": {"w": 7, "period": 81, "source": "210-42-11", "coords": [1, 61, 53, 21], "seed": 718, "draw": 829, "passed": 29, "fixed_first": true, "limit": 280},
+"952-242-20": {"w": 8, "period": 119, "source": "472-122-16", "coords": [14, 81, 50, 93, 7, 56], "seed": 36, "draw": 217, "passed": 3, "fixed_first": false, "limit": 58}
+}
