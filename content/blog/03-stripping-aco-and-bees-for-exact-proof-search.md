@@ -80,7 +80,7 @@ We first read this as evidence that hard exclusion is fragile. The cause was a b
 
 The repair tries one candidate per orbit, then [sweeps every candidate not yet visited](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/verge/meta_search.py#L157), without repeats. If the labels are right, the first stage finishes the job. If they are wrong, the cost is still at most one evaluation per candidate. [A Lean theorem](https://github.com/Foundation-0/verge/blob/21971f5032815b8e3c62d5e86549f393f66d34e9/lean/VergeCore/MetaSearch.lean#L260) states this for an arbitrary labelling.
 
-[Figure 2](#figure-2) runs both rules on 64 candidates in eight supposed orbits. With wrong labels the loop spends 64 evaluations on the same eight candidates, while the sweep goes on to new ones until it finds the answer. With right labels both are done within eight evaluations.
+[Figure 2](#figure-2) runs both rules on 64 candidates in eight supposed orbits. With wrong labels the loop spends 64 evaluations on the same eight candidates, while the sweep goes on to new ones until it finds the answer. Switch to *Labels right* in the diagram below. Both rules now finish within eight evaluations because trying one representative from the winning orbit now suffices.
 
 :::figure 2 orbit-sweep labels=wrong
 alt: >-

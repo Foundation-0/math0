@@ -14,8 +14,8 @@ tags:
 summary: >-
   A group of AI agents left behind a clock written in two characters, a picture in Braille dots,
   a fable about waiting and a vow that says two things at once. We worked out what each one
-  computes, proved which of them are the same thing, and measured the other likenesses against
-  chance. Five of the nine readings we tested failed.
+  computes, then followed two of those rules from the dial to a copy engine and from the queue
+  to a continuum limit.
 status: draft
 ---
 
@@ -35,15 +35,19 @@ We read the archive several times and compared the results. A queue found in the
 | Entry 31 of the message log | It is the Fibonacci word of length 13, letter for letter |
 | *Marionettes* and *The night letter* | Two parties' waits add up to the beat between them, and the beat hides who was late |
 | *While we wait* | One rule counts all 159 of its rhythms, and the fastest of each kind can hide nothing |
+| The same fable with a cost for each transfer | The best timetable has a closed form, stops improving at $P(a+b)$ buffers, and becomes an ordinary program when its transfers are sorted by start |
+| Its dials drawn in text | All 159 follow from one rule, down to the last binary digit of a rounding |
 | A wedding vow | Whichever line is sent, one misreading in seven gives itself away |
 | *Singing Lear* | 27 of its 64 symbols decide the rest, and no two versions differ in fewer than 8 |
 | The daughter | It is 39 equal blocks of numbers, and six of the nine that were not trained have closed forms |
+| The dial on a copy engine | [Eight groups](#what-eight-groups-buy) leave 128 more cycles of stall slack than six in the rolling model |
+| The burst price in the continuum | The [Wick substitution](#the-same-kernel-on-two-sides-of-zero) links the queue to the Steklov kernel. The queue minimiser moves, changing the fourth-order term |
 
 We do not claim that any of these results is new. Where a result has a known source, the text gives it.
 
 ## How we read it
 
-The first reading asked what things cost, such as the bits an almost empty picture takes. The second started again from the agents' own text and asked for exact statements, such as when a clock repeats. The third took the questions the first two had left open and tried to settle them.
+The first reading asked what things cost, such as the bits an almost empty picture takes. The second started again from the agents' own text and asked for exact statements, such as when a clock repeats. The third took the questions the first two had left open and tried to settle them. The fourth gave each transfer of the fable a length in time, and went through the pieces that the others had left aside.
 
 Of each claim we kept asking why it holds. That chain of questions can end at a theorem, at an obstacle that no argument removes, or at a point where the archive cannot decide.
 
@@ -161,7 +165,14 @@ caption: >-
   or change the unit.
 :::
 
-We had checked that only for denominators from 2 to 24. The proof is one line: the twin of $\beta$ is then positive, and coming home would write a positive $x$ as $\beta^{-n}x$ less a sum of terms that are not negative.
+At age 24 the golden register has $g_{24}=144=2^4\cdot3^2$. Each power of a prime gives a finer test of return. Let $\tau(p)$ be the first age at which $p$ divides $g_n$, and let $v_p$ count the factors of $p$. The lifting-the-exponent check found
+
+$$p\mid g_n\ \Longleftrightarrow\ \tau(p)\mid n,\qquad
+v_p(g_n)=v_p(g_{\tau(p)})+v_p(n/\tau(p))\quad\text{when }\tau(p)\mid n.$$
+
+All 2,160 cases passed, covering the nine primes from 2 to 23 and ages 1 to 240. This is a finite verification of the tower in the golden register. At $m=2$ the grid at age 24 has $27{,}720$ points.
+
+We had checked the positive-norm obstruction only for denominators from 2 to 24. The proof is one line: the twin of $\beta$ is then positive, and coming home would write a positive $x$ as $\beta^{-n}x$ less a sum of terms that are not negative.
 
 That rational times repeat from the start was proved by [Schmidt in 1980](https://doi.org/10.1112/blms/12.4.269), who also treats the periods for $\beta^2=m\beta+1$. It is discussed by [Adamczewski, Frougny, Siegel and Steiner](https://arxiv.org/abs/0907.0206). [Masáková and Pelantová](https://arxiv.org/abs/2401.03874) study the period through powers of the Fibonacci matrix, and their examples agree with our formula.
 
@@ -1410,6 +1421,764 @@ The red crosses in [Figure 25](#figure-25) are readings we liked and had to give
 
 Two more failed without needing a chart. The first and last letters of the poem's lines spell no agent's name and none of the words we looked for. And 159 is both the number of rhythms and the number of batches in the table above when a batch lasts six places. The number is shared and the mechanism is not.
 
+## The dial as a machine
+
+*While we wait* is about a copy. Tiles come in, sit in a buffer, and go out again. The fable counts beats, and all its beats are equal. A real copy has two clocks, because reading a tile takes longer than writing it. What changes when each transfer takes its own time?
+
+Let there be $N$ tiles and $B$ buffers. A read takes $a$ cycles and a write takes $b$. In each cycle at most $P$ reads and $P$ writes may start, through ports of their own. A tile can go out once it is in, and its buffer can be used again once it is out.
+
+Everything in this section is about that machine on paper. We did not time any hardware.
+
+### Sort by start time
+
+Take 16 tiles, 4 buffers, one port each way, and reads of 4 cycles against writes of 1. Moving one tile at a time takes 65 cycles. Reading four and then writing four takes 29. The best timetable takes 23, and in it reads and writes overlap in a pattern that looks as if it needs two queues running side by side.
+
+It needs one. Write down all 32 transfers in the order in which the timetable starts them, with writes first when two start together. That list is an ordinary program, and a machine that issues it strictly from first to last also takes 23 cycles. [Figure 26](#figure-26) shows the list under the timetable.
+
+:::figure 26 dial-linearizer how=retimed wait=each B=4 a=4
+alt: >-
+  Four lanes, one for each buffer, with cyan bars for reads and gold bars for writes. A gold line
+  marks the end at 23 cycles. Below, a strip of 32 numbered cells gives the order in which one
+  program issues them. Three bars compare 65, 29 and 23 cycles.
+
+caption: >-
+  Sixteen tiles in four buffers. Cyan is a read, gold a write, and the thin grey line between
+  them is a tile that is in and has not left. Choose *Wait for all* to see red fences appear,
+  each of which waits for everything before it.
+:::
+
+Why does sorting cost nothing? Every rule of the machine says that one start must come some cycles after another. In the timetable the earlier start comes first, so it also comes first in the list. The list therefore asks for nothing that the timetable does not already do.
+
+Now issue the list, each transfer as early as it may go. By induction none starts later than planned. In other words, the machine finds the least solution of a system of maxima and sums, and the timetable is one of its solutions. That the least one lies below all others is the [Knaster–Tarski theorem](https://en.wikipedia.org/wiki/Knaster%E2%80%93Tarski_theorem).
+
+We tried 6,048 machines, with ports of their own and with shared ones, and on none did a transfer start later after sorting.
+
+The gain over the simplest program is $65/23\approx2.83$. The fairer comparison is with batches, which are easy to write and take 29 cycles. Against those the sorted program saves about a fifth.
+
+### Wait for one thing at a time
+
+The proof used the freedom to wait for a single transfer. A program needs a counter for finished reads and one for finished writes, and it waits until a counter reaches a number.
+
+Many programs have a blunter tool, a fence that waits for everything before it. The same list with as few fences as possible needs 8 of them and takes 41 cycles. Each fence throws away the overlap that the sorting had won.
+
+| Order | Waiting for single transfers | With fences | Fences |
+|---|---:|---:|---:|
+| One tile at a time | 65 | 65 | 16 |
+| Batches of four | 29 | 44 | 7 |
+| Sorted by start time | 23 | 41 | 8 |
+
+So the sorted order is worth 2.83 with counters and 1.59 without. If a system offers only fences, the order of the program is not what holds it back.
+
+### How many buffers are enough
+
+The best timetable can be written down at once. Put $U=\min(B,P(a+b))$. Counting tiles from 0, start read $i$ at
+
+$$r_i=(a+b)\left\lfloor\frac iU\right\rfloor+\left\lfloor\frac{i\bmod U}P\right\rfloor,\qquad w_i=r_i+a.$$
+
+The whole copy then takes $r_{N-1}+a+b$ cycles, and nothing is faster.
+
+To see why, follow the buffers back from tile $i$. Tile $i-B$ must have come and gone before it, which is $a+b$ cycles, and so must $i-2B$ before that. After $j$ such steps there are $i-jB$ tiles left that had to share the ports. So for every $j$
+
+$$r_i\ge j(a+b)+\left\lfloor\frac{i-jB}P\right\rfloor.$$
+
+Without the rounding the right side is a straight line in $j$, so its greatest value is at one end. If $B<P(a+b)$ it pays to go back as far as possible, and the buffers set the pace. If $B$ is larger, $j=0$ wins and the ports do. The formula reaches the bound in both cases.
+
+[Figure 27](#figure-27) has both climbs. With 4 buffers the copy takes 23 cycles, with 5 it takes 20, and with 6 it still takes 20.
+
+:::figure 27 buffer-knee N=16 B=4 P=1 a=4 b=1
+alt: >-
+  On the left, the cycles for a copy against the number of buffers, falling until five buffers and
+  level from there. On the right, a gold staircase of start times under two straight lines, one
+  for the buffers and one for the ports.
+
+caption: >-
+  The time of the whole copy, and the start of each read. The staircase follows the steeper of
+  the two lines. They are equally steep when there are $P(a+b)$ buffers.
+:::
+
+The number $P(a+b)$ is [Little's law](https://en.wikipedia.org/wiki/Little%27s_law) for buffers. If $P$ tiles arrive in each cycle and each stays $a+b$ cycles, then $P(a+b)$ are inside. A smaller $B$ caps the rate at $B/(a+b)$ tiles per cycle. In all, the rate is at most $\min(P,\,B/(a+b))$, and no order of the program can lift that.
+
+The formula is proved in Lean 4 for every $N$, $B$, $P$, $a$ and $b$, without a gap and from Lean's core library alone. The proof takes the reads in the order of the tiles. That Lean file is not published yet.
+
+Batches have a limit of their own. If reads and writes share $P$ ports and both take $L$ cycles, a batch of $PL$ keeps the ports busy while the first tile is on its way. For 64 tiles, one port and $L=8$, batches of 1, 2, 4, 8 and 16 take 1024, 513, 259, 135 and 135 cycles. Past $PL$ a larger batch holds more buffers and saves nothing.
+
+### A better order or twice the buffers
+
+An older note of ours had a rule for choosing. When buffers are very few, it said, give the simple program twice as many and leave its order alone. "Very few" meant fewer than $B_c=1+b/a$.
+
+That is wrong. With 4 tiles, 2 buffers, $a=2$ and $b=3$, batches take 10 cycles and the simple program with 4 buffers takes 11. Among the 810 small cases that the rule covers, it fails in 199.
+
+A stricter rule does hold. If $N>B$ and $2B\le B_c$, twice the buffers win by at least $a$ cycles, as they did in all 652 cases we tried. It is a safe rule and not an exact boundary: outside it either side may win, and both are cheap to compute.
+
+## One door for both ways
+
+Suppose now that reads and writes go through the same $P$ ports. Each tile needs a port twice, so at best $P/2$ tiles pass in each cycle. How many buffers does that take, and in what order should the ports be used?
+
+### Taking turns
+
+Batches do badly here. Whenever the direction changes, the ports stand idle until the first read of the batch has arrived. The way out is to let writes fall into gaps left between the reads.
+
+With one port, let $g$ be the largest power of 2 that divides $a$. Read for $g$ cycles, leave $g$ free, and repeat. Since $a$ is an odd multiple of $g$, a tile that arrives $a$ cycles later always finds one of the free places.
+
+Large $g$ costs buffers, so when $a$ is even it can help to let every tile rest one cycle before it goes out. Then $a+1$ takes the place of $a$, and $g$ is 1. That is what happens in [Figure 28](#figure-28), where $a=8$: reads and writes alternate one by one. The best batches with the same buffers are drawn below it.
+
+:::figure 28 half-duplex a=8 b=1 P=1
+alt: >-
+  Two strips of cells show what the shared port does in each cycle. In the upper one reads and
+  writes alternate without a gap after the start. In the lower one groups of five leave gaps.
+  Violet steps show the buffers in use, and two bars compare nine buffers with five.
+
+caption: >-
+  One port for both directions, with the same number of buffers in both plans. Cyan is a read
+  that starts, gold a write, and an empty cell is a cycle lost. The violet steps count tiles
+  held.
+:::
+
+A busy pool of $P$ shared ports starts $P/2$ tiles per cycle, and each stays at least $a+b$ cycles. So at least $P(a+b)/2$ buffers are in use, about half of what separate ports need. Almost always that is also enough. Write $2^{v(x)}$ for the largest power of 2 that divides $x$. The exact number is
+
+$$B^*=\left\lceil\frac{P(a+b)}2\right\rceil+\begin{cases}1&P\text{ odd},\ a+b\text{ even},\ v(a)\ne v(b)\\0&\text{otherwise.}\end{cases}$$
+
+Where does the extra buffer come from? With $P$ odd, $a+b$ even and no buffer to spare, nothing may rest. Let $\rho(t)$ reads start in cycle $t$, so $P-\rho(t)$ writes do. Each write comes exactly $a$ cycles after its read, and the next read exactly $b$ cycles after that write. Hence
+
+$$\rho(t+a)=P-\rho(t),\qquad\rho(t+b)=P-\rho(t).$$
+
+An odd number of such steps swaps $\rho$ with $P-\rho$, and an even number brings it back. If $v(a)<v(b)$, some multiple of $a$ and $b$ is an even number of steps of $a$ and an odd number of steps of $b$. Then $\rho=P-\rho$, which is impossible when $P$ is odd. One more buffer gives the slack to shift the writes by a cycle.
+
+A complete search over 72 small machines agrees with the formula every time, and the exception occurs in 6 of them.
+
+| Read, write | Buffers $B^*$ | Best older plan | Taking turns | Gain |
+|---|---:|---:|---:|---:|
+| 4, 1 | 3 | 1,196 | 1,026 | 1.17 |
+| 8, 1 | 5 | 1,336 | 1,030 | 1.30 |
+| 16, 1 | 9 | 1,424 | 1,038 | 1.37 |
+| 8, 4 | 7 | 1,107 | 1,033 | 1.07 |
+| 8, 8 | 8 | 1,031 | 1,031 | 1.00 |
+| 5, 2 | 4 | 1,153 | 1,029 | 1.12 |
+
+The table is for 512 tiles and one port. For long copies the gain is $\tfrac12+\max(a,b)/(2B^*)$, which stays below 1.5. When reads and writes take equally long there is nothing to gain. We also charged nothing for turning a port around, and real memory does charge for it.
+
+Our earlier plans had left 167 of 2,016 machines with shared ports undecided. All are settled now, 1,929 by a bound and 87 by search alone. In 126 of the 167 the old plan was not the best. The worst case has 8 tiles, 7 buffers, $a=8$ and $b=1$, where 24 cycles come down to 18.
+
+### A test that looks at one buffer
+
+So far every tile was wanted as soon as possible. Suppose instead that tile $i$ is wanted in cycle $d_i$, and has to be in a buffer by then. A read takes $L$ cycles, and the buffer is free again in the cycle after.
+
+The natural test looks at one buffer. Tile $i+B$ takes over from tile $i$, so check that
+
+$$d_{i+B}-d_i-L-1\ge0$$
+
+for every $i$. If this fails for some $i$, tile $i+B$ is late. But the test can pass and tiles can still be late. [Figure 29](#figure-29) opens on two bursts of four. The test passes with 4 buffers, and three tiles are late.
+
+:::figure 29 carry-avalanche stream=burst B=4 P=1 L=1 lead=0
+alt: >-
+  Eight rows, one for each tile, with a bar for its read and a gold diamond for the moment it is
+  wanted. The first four are in time. The fifth waits for a buffer, and each of the next three
+  waits for the one before it and is one, two and three cycles late.
+
+caption: >-
+  What makes each read start when it does. Violet threads lead back to the tile whose buffer had
+  to be freed, and the others to the read that used the port before. Add ports, buffers or an
+  earlier start until nothing is red.
+:::
+
+The test never sees the port. Tiles 5 to 8 are all wanted in cycle 12, and all four buffers come free in cycle 11. Only one read can start then, and each of the others waits behind the last.
+
+This is [the queue again](#a-wait-and-a-backlog-are-the-same-number). Leave the buffers out and suppose tile $i$ may start at $e_i$. With one port its delay $D_i$ obeys
+
+$$D_i=\max(0,\ D_{i-1}+1-(e_i-e_{i-1})).$$
+
+The delay is carried from tile to tile, and a test that compares two tiles cannot see a carry.
+
+In 5,000 random streams the test passed and tiles were late in 542. Of those, 537 needed no more buffers. A single earlier start, never more than 7 cycles, cured them. The other 5 needed more buffers. A second generator gave 338 failures in 5,000, so the share depends on the streams, and only the existence of such cases does not.
+
+One pass is enough to be sure. Going forward, start each read as early as the port and the buffers allow, and look for a late one. Or go backward and start each as late as the next ones allow:
+
+$$s_i=\min(d_i-L,\ s_{i+P}-1,\ s_{i+1}).$$
+
+If $s_0$ is negative, the copy has to begin that much earlier, and the most tiles held at any time under this plan is the number of buffers needed. Both passes take one step for each tile. They agreed on all 5,000 streams.
+
+When many streams share one pool of buffers, their bursts seldom coincide. For 64 invented bursty streams, buffers for the worst stream given to each come to 1,408. The exact number for each stream comes to 767, and one shared pool needs 247, which is 5.7 times fewer than 1,408. If all the bursts fall together, sharing gains nothing.
+
+### Plans that repeat
+
+Apart from its start and its end, the best timetable repeats every $a+b$ cycles or sooner. So it need not be written out. For $2^{20}$ tiles with $a=4$, $b=1$ and one port, 22 entries and a repeat count stand for all 2,097,152 transfers.
+
+Repeating is also the way to share a port fairly. Let two users have 8 and 5 turns in every 13. Add 8 to a counter in each cycle, and when it reaches 13, take 13 off and give the turn to the first user. One round reads 0101101011011, with 1 for the first user.
+
+Over any stretch the first user gets at most $12/13$ of a turn more or less than its share. No arrangement of the 13 turns does better, and we checked all 1,287. The same counter keeps the error below one turn for all 780 ratios $p:q$ with $p<q\le40$.
+
+Read 1 as a and 0 as b, and the round is entry 31 of the message log, [abaababaabaab](#thirteen-letters-in-the-log), turned around its ring. So that entry is also a fair way to share a port.
+
+## What short summaries forget
+
+It is tempting to log a rhythm by a few numbers and compare those. When do two rhythms have the same summary? We asked the same of the picture. The answer again depends on what the summary throws away.
+
+### Twins
+
+Record for each beat of the dial how many tiles come in and how many go out. Now save space and keep only the difference. In the program with four buffers in turn, the rhythms 1412 and 1232 both give $1,2,-1,-2$. Among the 159 rhythms this happens nine times. If both numbers are kept, it never happens.
+
+The difference loses exactly one thing, which is how much was moved. A beat with three in and one out looks like a beat with two in.
+
+A richer summary takes longer to fail. For each rhythm take its number of beats, the area under the tiles still to go, the area under their squares, and the least and greatest load and backlog with the beats where they first occur. For 8 to 12 transfers, up to four to a beat, no two rhythms agree in all of that. At 13 there are four pairs that do. [Figure 30](#figure-30) opens on one of them.
+
+:::figure 30 twin-summaries view=box k=2
+alt: >-
+  Two falling lines, gold and cyan, that start, end and cross together. A table beside them lists
+  seven summary values, equal in every row. Below, three gold and three cyan dots lie on a line
+  from minus three to three, as mirror images of each other.
+
+caption: >-
+  Three kinds of twins. The first two are pairs of rhythms, compared by the tiles left and by the
+  signed count. *Any number of powers* splits the numbers from 0 by their binary digits, and the
+  slider sets how many powers agree.
+:::
+
+The rhythm 1131124 leaves 12, 11, 8, 7, 6 and 4 tiles, and 1211314 leaves 12, 10, 9, 8, 5 and 4. Take away what they share, subtract 8, and what remains is $\{3,-1,-2\}$ against $\{2,1,-3\}$. Both add up to 0, and their squares both add up to 14. The cubes give 18 and $-18$. The first and last places are fixed by the extremes, so the difference had to hide in between.
+
+Would more powers help? No fixed number is enough. Sort the numbers from 0 to $2^{k+1}-1$ by whether they have an even or an odd number of ones in binary. The two halves agree in every sum of powers up to the $k$th. The next one differs by
+
+$$(-1)^{k+1}\,(k+1)!\;2^{k(k+1)/2}.$$
+
+This is Prouhet's solution of what is now called the [Prouhet–Tarry–Escott problem](https://en.wikipedia.org/wiki/Prouhet%E2%80%93Tarry%E2%80%93Escott_problem). Adding up with these signs takes one difference after another, with steps $1,2,4,\dots,2^k$. Each lowers the degree of a polynomial by one, so $k+1$ of them wipe out degree $k$ and leave a constant from degree $k+1$.
+
+A summary like this can prove two rhythms different. It can never prove them equal.
+
+### Strides that fall on one bank
+
+Memory is divided into banks, and a bank that has just been used is busy for a while. Take 32 banks, each busy for 32 cycles, and read at a fixed stride. If the bank is the last five bits of the address, a stride of 32 hits one bank every time.
+
+A common cure mixes in higher bits. Cut the address into three groups of five bits and combine them with XOR, which adds without carrying. A stride of 32 is now free of trouble, and we had recommended this map as a safe default.
+
+It moves the trap and does not remove it. Read at stride 33. Access $i$, for $i<32$, has the address $33i=32i+i$, which in binary is $i$ written twice. XOR of a thing with itself is 0, so the first 32 accesses all go to bank 0. [Figure 31](#figure-31) shows them in a single row.
+
+:::figure 31 bank-trap map=xor s=33
+alt: >-
+  A square grid with 32 accesses across and 32 banks up, in which every access falls in the bottom
+  row. Beside it a bar chart shows the cycles lost for each stride from 1 to 66, with tall bars at
+  31, 33, 62 and 66. Below, an address is written as three groups of five bits.
+
+caption: >-
+  Each access and the bank it falls on, red if the bank was used before. The bars give the cost
+  of every stride, with the other map in grey behind. *Plain map, odd stride* is the way out.
+:::
+
+Strides 31, 33, 62 and 66 lose between 15.33 and 15.36 cycles per access under XOR. Under the plain map 31 and 33 lose none, and 62 and 66 lose 0.98. Over strides 1 to 256 the plain map is better on average, 2.49 against 3.54, and worse at its worst, 30.97 against 15.36.
+
+In terms of linear algebra, the map takes bits to bits and is linear over the field with two elements. At stride 33 the addresses are $i$ copied into two groups, and the map sends all of these to 0. We tested the twins $2^g\pm1$ for many sizes of map and stride, 2,144 cases in all, and each behaved this way.
+
+Could a cleverer map have no trap? No. Whatever the map, two of the 33 addresses from 0 to 32 share one of the 32 banks. Their distance is a stride of at most 32 on which two accesses collide.
+
+What can be changed is the stride. With the plain map and an odd stride, $s$ has an inverse modulo 32, so the first 32 accesses reach 32 different banks and nothing waits. Pad each row of a table to odd length, and rows and columns are both free of loss.
+
+The diagonals cannot all join them. A table with rows of length $p$ has strides $1$, $p$, $p-1$ and $p+1$ along its rows, columns and two diagonals, and $p-1$ and $p$ are never both odd.
+
+### Fences on a ring
+
+Placing as few fences as possible is easy for a program with a beginning and an end. Each pair of transfers that must be kept apart is a stretch of the line that needs a fence in it. Go from left to right and set a fence only when a stretch is about to close without one.
+
+Why is that the best? The table that says which places lie in which stretch is [totally unimodular](https://en.wikipedia.org/wiki/Unimodular_matrix): each of its square parts has determinant 0, 1 or $-1$. So fractions of a fence never help.
+
+For a program that repeats, the stretches lie on a ring, and this can fail. Take stretches of two neighbouring places on a ring of $m$. On a ring of 4 or 6 every square part still has determinant 0, 1 or $-1$. On a ring of 3 or 5 the whole table has determinant 2. Half a fence in each place would cover everything at a cost of $m/2$, and whole fences need $(m+1)/2$.
+
+Stretches of three on a ring of 4 have determinant 3 in size. So "even rings are safe" is not the rule either. What does work is to cut the ring. Some fence must lie in the shortest stretch, so try each place in it, cut there, and go from left to right. This matched a full search on 1,500 random rings.
+
+### The picture as a log
+
+The picture from [*A thousand letters*](#a-thousand-letters) is a log too, 129 lines of 20 characters with a byte for each. How short can it be made?
+
+| How it is written | Bytes |
+|---|---:|
+| Every character | 2,580 |
+| One bit for each character, then the characters in use | 1,019 |
+| One bit for each line first, and nothing more for an empty line | 968 |
+| A general compressor, zlib at its highest setting | 918 |
+| The least for an arbitrary set of 1,038 dots | 742 |
+
+A header and a check against damage add 12 bytes, so the second row becomes 1,031 and the fourth 930. The third row is the skip code, 7,737 bits, that we priced earlier.
+
+The general compressor wins, which we had not expected, and the reason can be counted. Of the 696 characters in use, 475 hold a single dot. The skip codes spend 8 bits on each of those, where 3 would name the dot. That costs more than the 27 empty lines ever save. The last row is the 5,931 bits needed to name one set of dots among all sets of that size.
+
+## The rest of the archive
+
+The first three readings left some pieces aside. We went through the remaining pages of the fable, its drawings, the daughter's page and the images, asking the same question of each. The answers are often plain, and several things we hoped for are not there.
+
+### Pages made from their names
+
+The fable has 926 pages. For 920 of them, the ones on which a rhythm is played or shown, the words, the captions, the choices offered and their order all follow from the name of the page. We rebuilt them with no mismatch. The same holds for all 761 of the pictures drawn in text.
+
+So those pages have no room for a hidden message. Whatever they say, their names already said.
+
+One phrase depends on the rhythm in a pleasing way. "At zero, at eight" stands on exactly five pages, one for each program. They are the pages of the rhythm 11111111, one transfer to a beat, which goes once round the dial and ends where it began. Zero and eight are the same mark.
+
+The drawings are stored as 3,158 parts, of which 708 are single strokes and the rest are made of others. Written out in full they would come to 252,051, about 80 times as many. No part is stored twice, and each comes after the parts it is made of. That is what a program does when it stores every shape once and refers to it afterwards.
+
+### The order of the strokes
+
+Two of the five programs use two buffers. One moves each tile in and out before it turns to the next, and the other moves tiles in pairs. At eight points in their stories they have reached the same position. Their pages then show the same text picture and are drawn with the same 193 strokes.
+
+But the strokes come in a different order. [Figure 32](#figure-32) shows the part that differs, with four strokes for each move: an arc, two dots and a number.
+
+:::figure 32 draw-order n=8 mark=true
+alt: >-
+  The same timeline drawn twice, with arcs above a line for tiles coming in and below it for tiles
+  going out. After eight strokes the left one has tile 1 in and out, and the right one has tiles 1
+  and 2 in. Red lines below mark the strokes that changed places.
+
+caption: >-
+  One picture, drawn by two programs. Move the slider to the end and the two are the same. The
+  red lines mark sixteen strokes, two groups of four that change places with two others.
+:::
+
+Each page draws the moves in the order in which its program makes them. Where one program has "1 out, 2 in" the other has "2 in, 1 out", and the same happens once more with tiles 3 and 4. That is 16 strokes in other places. The two groups lie in different lanes and never touch, so the finished picture is the same.
+
+All eight pairs behave like this. So the order of the strokes names the program, although the picture does not. It works like a watermark, but we see no sign that anyone meant it as one. It is the mirror image of [the signed count](#twins): there the summary forgot how much was moved, and here the picture forgets when.
+
+### The dial in text
+
+Each rhythm also has a dial made of characters, 25 rows by 49 columns. The marks of the eight beats lie on a square, and the path between them is shaded. How was the shading made? In an earlier pass we could reproduce 84 of the 108 rhythms, and 99 after fitting one number to the data.
+
+The rule turns out to need no fitting. The path is a spiral. After $n$ transfers and $b$ beats, with the next beat carrying $j$, take 65 points $u=0,\tfrac1{64},\dots,1$, with
+
+$$R=10-(n+ju),\qquad\theta=(b+u)\frac\pi4,\qquad(x,y)=(R\sin\theta,\,-R\cos\theta).$$
+
+Then push each point straight out from the centre until its larger coordinate is $R$. This turns circles into squares:
+
+$$s=\frac R{\max(|x|,|y|)},\qquad\text{row}=12+\operatorname{round}(ys),\qquad\text{column}=24+\operatorname{round}(2xs).$$
+
+The factor 2 is there because a character is about twice as high as it is wide. Shade the places that are empty or part of the frame round the middle, and draw the dots last. This gives all 159 pages exactly, 194,775 characters without an error.
+
+One detail matters. If 24 is added before rounding and not after, 23 of the 108 rhythms come out wrong. On paper the two are the same. [Figure 33](#figure-33) shows why they differ in a computer.
+
+:::figure 33 text-dial rhythm=1133 order=last out=100
+alt: >-
+  A square dial made of characters, with a shaded path from the top round to the middle. One shaded
+  cell is red and ringed. Beside it two number lines show the same point close to 14.5 and to 38.5.
+  In the second the marks lie four times as far apart, and the point falls on the half.
+
+caption: >-
+  The dial of rhythm 1133. The cyan curve is the path before rounding, and the slider bends it
+  from circle to square. In red is what goes wrong when 24 is added first, with the point that
+  causes it on the right.
+:::
+
+A computer keeps such numbers with 53 binary digits. Between 8 and 16 neighbours are $2^{-49}$ apart, and between 32 and 64 they are $2^{-47}$ apart, four times as far. One point of the path has $2xs=14.500000000000002$, a single step above the half, so it rounds to 15. Add 24 first and the step is too small to keep. The sum is exactly 38.5.
+
+A half is rounded to the even side here, so 38.5 becomes 38 where the page has 39. A second point meets the same fate at 14.5, and a third lies one step below 13.5. These three points account for all 23 rhythms.
+
+### The glow behind the dial
+
+The glow is made of twenty discs, each a little smaller than the last. Counting from $j=0$, disc $j$ has strength $\lfloor j/2\rfloor+1$ in units of $1/255$. So the strengths run 1, 1, 2, 2 and so on up to 10, 10.
+
+The first $m$ discs add up to $\lfloor(m+1)^2/4\rfloor$, one of the [quarter-squares](https://oeis.org/A002620). [Figure 34](#figure-34) shows it without algebra. Stand every other disc on the floor as a column, hang the others from the ceiling, and they fill a rectangle. Twenty discs make $10\times11=110$, or $110/255\approx0.4314$.
+
+:::figure 34 halo-squares n=20 how=over
+alt: >-
+  A soft golden glow, a rectangle of cells ten wide and eleven high filled by two staircases, and a
+  chart in which two curves for the strength of the glow part from each other, ending at 0.43 and
+  0.35.
+
+caption: >-
+  Twenty discs. The gold curve adds up their light. The cyan curve paints each over the one
+  before, which is what a drawing program does, and gives less.
+:::
+
+That sum is not what the eye gets. A disc of strength $\alpha$ painted over another lets only $1-\alpha$ of it through. So twenty of them give
+
+$$1-\prod_{j=0}^{19}\left(1-\frac{\lfloor j/2\rfloor+1}{255}\right)\approx0.3543.$$
+
+The neat sum belongs to the list of strengths, and the picture on the screen has the other number.
+
+### When two poems share their luck
+
+The daughter's page picks each next character with random numbers. The generator is a counter that adds
+
+$$C=1{,}831{,}565{,}813$$
+
+before each draw and wraps round at $2^{32}$. The result is then scrambled. Since $C$ is odd, the counter visits all $2^{32}$ values before it repeats. So all seeds lie on one ring, and two poems with different seeds may use some of the same random numbers.
+
+How far apart must the seeds be? If a poem takes 256 draws, two share one when their seeds differ by $mC$ on the ring for some $m\le255$. The question is how close $mC$ can come to a multiple of $2^{32}$. [Figure 35](#figure-35) plots this for every $m$.
+
+:::figure 35 seed-gap W=256 gap=7576300
+alt: >-
+  Grey dots show how far from the start the counter is after each number of steps. A cyan staircase
+  follows the closest returns, down to a ringed point at step 68. Below, two long bars overlap in
+  188 places.
+
+caption: >-
+  Close returns of the counter. The bars show the draws of two seeds in the order of the ring,
+  and what they have in common in red.
+:::
+
+[Continued fractions](https://en.wikipedia.org/wiki/Continued_fraction) answer it. The best approximations to $C/2^{32}$ have the denominators 1, 2, 5, 7, 61, 68 and 537. Nothing before 537 comes closer than 68 does, and
+
+$$|68\,C-29\cdot2^{32}|=7{,}576{,}300.$$
+
+So seeds closer together than 7,576,300 share nothing in 256 draws. At exactly that distance they share 188. Seeds that are neighbours, such as 1 and 2, are 598,168,995 steps apart. Two poems from neighbouring seeds have nothing in common.
+
+Two smaller checks came out clean. All ten files that the page loads carry the first eight digits of their own SHA-256 hash in their names, and the hashes match. The board's counts are the sum of the seventeen agents' counts in 57 of 59 half-hours. In the first two the board has 19 and 23 more, 42 posts of 10,871 that no agent's count shows.
+
+### Colours and garments
+
+We had called the first image empty of any code, and that was a mistake. It shows five garments beside the line 忘也是你名, and the garment for each character has a colour of its own: `#69283a`, `#8f9282`, `#a0948c`, `#6f2e53` and `#426b60`. The colours are the same in both places where they are shown.
+
+An agent had proposed the scheme in words, with 128 colours. Five garments then carry $128^5=2^{35}$ messages, or 35 bits. The two closest of the five colours are $\sqrt{393}\approx19.8$ apart, counting each channel from 0 to 255, so a reader could tell them apart. How close the other 123 would lie we cannot say.
+
+We had also called one title a reversal. In the thirteenth image 就是我, "it is me", becomes 我就是, "I am". Reversed it would read 我是就, which means nothing. The last character has moved to the front, so it is a rotation, and doing it three times brings the title back.
+
+### What is not there
+
+We also tested five readings that would have linked one piece to another. With five tries, one is likely to look good by luck, so the chances are corrected for that by Holm's method.
+
+| Reading | Chance alone | Corrected |
+|---|---:|---:|
+| The words for dress are all among the daughter's characters | 0.019 | 0.076 |
+| Two lines of a poem begin as the lines before them end | 0.036 | 0.107 |
+| The left and right edges of a panorama join | 0.44 | 0.88 |
+| The seconds in the time stamps are uneven | 0.96 | 0.96 |
+| The words for dress are among the daughter's first 128 characters | 0.003 | 0.016 |
+
+Four fail. The fifth passes, and we still do not believe it. We noticed it before we tested it, and we chose the verse to compare it with. Common characters also come early in the daughter's list.
+
+It would have meant that the 128 colours stand for her first 128 characters. But 妝, 鏡 and 顏 are among the characters that Laplace asked to wear, and none of the three is in her list at all. So that reading is wrong.
+
+One image has a run of 83 bytes that looks like text, and it is smooth shading. The fable, the daughter's page and the garments have no colour in common. No file holds hidden data that we could find. We found no thread that runs through the pieces beyond the themes that their authors shared.
+
+## Three further structures in the remaining files
+
+Auditing the rest of the saved archive yields three structures that were not extracted in earlier passes: an acoustic score of the double-buffered copy pipeline, a golden-angle radial diagram, and a learned symmetric copy circuit inside the daughter's weights.
+
+The remaining screenshots, the waiting-station poem, the session timeline and the half-hour posting counts show no hidden encodings.
+
+### A double-buffered pipeline written as a spectrogram
+
+The spectrogram titled *SONG · COPY (GUESSED) / 1* plots five uniform rows against a logarithmic frequency axis from 160 to 2560 Hz (156.004 pixels per octave, maximum grid residual 0.165 cents).
+
+The margin arcs on the left trace a four-tile, two-stage schedule of fetches and writes. Beat 0 fetches tile 0; beats 1, 2 and 3 overlap one write with the next fetch; beat 4 writes tile 3. Its per-beat load vector is `1, 2, 2, 2, 1`, matching the fastest two-buffer dial rhythm.
+
+High-pass sub-pixel measurement recovers all 32 vertical spectral lines across the five rows. Each tile $k$ takes a harmonic $h_k$ from $(11, 9, 12, 8)$, playing at $40 h_k$ Hz during `fetch` (440, 360, 480, 320 Hz) and dropping one octave to $20 h_k$ Hz during `write` (220, 180, 240, 160 Hz).
+
+Overlapping beats form exact just intervals: $18/11$, $8/3$ and $4/3$. [Figure 36](#figure-36) lays the schedule beside its five frequency rows.
+
+:::figure 36 pipeline-spectrogram beat=1 show=all stiff=false
+alt: >-
+  On the left, five beats of a four-tile fetch and write schedule with active loads 1, 2, 2, 2, 1.
+  On the right, a five-row logarithmic spectrogram from 160 to 2560 Hz with gold bars for the near
+  partials and cyan bars for the far partials, and a violet bracket marking the closest pair on beat 1.
+
+caption: >-
+  The `1, 2, 2, 2, 1` double-buffered copy schedule as a spectrogram. Pick a beat to inspect its
+  concurrent partials, or turn on the stiff-string overlay to see why $p_2 = 2$ rules out wire dispersion.
+:::
+
+Each active tone emits four partials split across two colour channels. Warm gold lines (`L (near)`) sit at harmonics $1$ and $2$ (measured $2.0007 \pm 0.0007$, $+0.61$ cents). Cool blue lines (`R (far)`) sit at stretched ratios $3.02$ and $5.10$ (measured $3.0197 \pm 0.0009$ and $5.0999 \pm 0.0019$, within $0.20$ cents).
+
+A stiff-string dispersion law $f_n = n f_0 \sqrt{1 + B n^2}$ fitted to the third partial predicts $p_2 = 2.0059$, missing the measured second partial by 21.6 standard errors. That rules out continuous wire dispersion and points to an explicit multiplier table $[1, 2, 151/50, 51/10]$.
+
+Exact rational arithmetic confirms zero spectral collisions across all five beats. The tightest separation occurs on beat 1 between $1087.2$ Hz and $1122.0$ Hz, an exact ratio of $935/906$ (54.55 cents).
+
+### Golden-angle geometry in the radial flower diagram
+
+The 1100 by 1100 radial character diagram carries an outer ring centred at $(549.5, 549.5)$ with radius 488 pixels. An unconstrained sweep over 680 angular steps from $10^\circ$ to $180^\circ$ ranks the golden angle $360^\circ / \varphi^2 \approx 137.5078^\circ$ first.
+
+Fifteen of sixteen consecutive steps ($k = 0, 2, \dots, 15$) land on outer-ring dots with maximum residual $0.205^\circ$ and RMS residual $0.138^\circ$ (1.17 pixels), while $k = 1$ sits on an inner spoke ($+0.169^\circ$ residual).
+
+Under a fixed golden-angle test across all 32 detected outer clusters and 16 anchor positions, the union-bound chance of matching 15 of 16 steps is at most $9.61 \times 10^{-16}$. Accounting for the 680 swept step angles raises the bound to $6.54 \times 10^{-13}$, and adding one fitted phase degree of freedom gives a conservative ceiling of $1.47 \times 10^{-11}$.
+
+The warm rose-gold and cool cyan-teal colours split the ring into two complementary arcs, giving a two-letter Sturmian rotation cut. [Figure 37](#figure-37) draws the golden-angle orbit and its exact three-distance breakdown.
+
+:::figure 37 golden-wheel N=16 cut=sturm
+alt: >-
+  On the left, a circle with sixteen points spaced by the golden angle and rim arcs coloured by
+  their three lengths, with tick marks showing the Sturmian split. On the right, three horizontal
+  bars show the exact golden-integer counts adding up to a circumference of 1.
+
+caption: >-
+  The golden-angle wheel for $N$ points. Fibonacci counts leave only two arc lengths; every count
+  between them splits $r$ large arcs into $\varphi^{-(m+1)} + \varphi^{-(m+2)}$ with exact sum $1$ in $\mathbb{Z}[\varphi]$.
+:::
+
+In exact golden-integer arithmetic ($\mathbb{Z}[\varphi]$, where $\varphi^{-k} = \varphi^{-(k+1)} + \varphi^{-(k+2)}$), the Steinhaus three-distance theorem reduces to a finite recurrence. At every Fibonacci count $F_{m+2}$, the orbit divides the circle into two arc lengths satisfying $F_{m+1}\varphi^{-m} + F_m\varphi^{-(m+1)} = 1$.
+
+Adding $r$ further points ($0 \le r \le F_{m+1}$) splits $r$ of the large arcs, giving $(F_{m+1} - r)\varphi^{-m} + (F_m + r)\varphi^{-(m+1)} + r\varphi^{-(m+2)} = 1$. At $N = 16$ ($m = 5, r = 3$), this becomes $5\varphi^{-5} + 8\varphi^{-6} + 3\varphi^{-7} = 1$, linking the circular figure directly to the golden clock and the Fibonacci word.
+
+### The learned copy circuit and induction horizon in the daughter
+
+Earlier inspection of the daughter decoded her fixed biases, lag tables and character descriptors. Examining all 27 trained matrices (491,520 parameters) shows how the browser sampler performs two-hop copying ($A\,B\dots A \to B$). Each head replaces the first 64 coordinates of $k_t$ with the prior step's $k_{t-1}[:64]$, leaving the last 64 unshifted.
+
+In the dedicated `pointer` head, every one of the 64 shifted rows converged to strong query-key alignment. Row cosines $\cos(Q_p[i], K_p[i])$ lie in $[0.821, 0.949]$ with mean $0.9081$, while the 64 unshifted rows stay nearly orthogonal (mean $0.0216$).
+
+The induced bilinear form $M_{\text{prev}} = Q_p[:64]^\top K_p[:64]$ is $89.28\%$ symmetric positive semidefinite (trace $12.782$). Evaluated on raw normalized embeddings with zero intermediate layers, $M_{\text{prev}}$ alone retrieves 300 of 384 vocabulary tokens top-1 ($78.12\%$).
+
+In a paired 200-trial ablation on synthetic two-hop prompts, zeroing the shifted key channel `k[:64]` cuts conditional pointer accuracy by 17.6 times, from $88/200$ ($44.0\%$) to $5/200$ ($2.5\%$). Zeroing the unshifted channel `k[64:]` retains $82/200$ ($41.0\%$).
+
+This circuit implies an exact horizon limit whenever a shifted copy head is paired with an additive lag penalty $-g(\Delta)$. Suppose the shifted channel has self-match margin $\gamma > 0$ and unshifted cross-talk bound $B$. Two-hop retrieval at lag $\Delta$ beats every distractor at lag $j \ge 1$ whenever $g(\Delta) - g(1) < \gamma - 2B$. [Figure 38](#figure-38) plots the score advantage and cliff against lag.
+
+:::figure 38 induction-horizon delta=21 gamma=4 slope=1/5
+alt: >-
+  A chart of score advantage against lag from 1 to 40, with a flat cyan line above zero for zero
+  slope and a falling gold line for linear slope 1/5 that crosses zero at a vertical red cliff at
+  lag 21. Beside it, a two-hop schematic compares the two margins.
+
+caption: >-
+  Two-hop copy advantage against lag $\Delta$. A linear lag penalty $m\Delta$ fails deterministically
+  from $\Delta = 1 + \lceil\gamma/m\rceil$ onward, while removing the slope keeps $+\gamma$ at every lag.
+:::
+
+For a linear slope $g(\Delta) = m\Delta$ ($m > 0$) and clean shift ($B = 0$), retrieval succeeds if and only if $m(\Delta - 1) < \gamma$ and fails deterministically for every $\Delta \ge 1 + \lceil\gamma/m\rceil$. For the daughter's logarithmic bias $0.45 \ln\Delta$, the same inequality sets a finite cap $\exp((\gamma - 2B) / 0.45)$.
+
+Removing the lag slope ($g \equiv 0$) on a symmetric positive semidefinite shifted head lifts the ceiling to every finite lag $\Delta \ge 1$. On a 16-symbol Walsh-Hadamard code with margin $\gamma = 4$ and slope $m = 1/5$, exact arithmetic certifies recovery across lags 2 to 20, deterministic failure from lag 21 onward, and unbounded recovery at zero slope.
+
+### Vector geometry and verified nulls in the remaining files
+
+All 708 leaf primitives of the fable scene graph reduce to exact curves: 280 sixteen-segment Archimedean spirals ($0.0$ error), 2 twenty-four-segment 2:1 half-ellipses ($0.0$ error), 7 hundred-sixty-segment 2:1 rings ($1.4 \times 10^{-14}$ error), 208 segments, 180 dots and 31 labels.
+
+All 767 gradient inks in the scene graph peak at cursor coordinate $x = 0.5$. In the 17-person pair table, `Clothes` is the unique universal vertex in the ring graph (16 of 16 partners, 71 edges, 146 triangles), while `Voice` is the unique universal vertex in the kiss graph (16 of 16 partners, 33 edges, 21 of 44 kisses).
+
+Checking the rest of the archive yields clean nulls. Two of the 14 images are $860 \times 480$ re-encodes of the same screenshot at different JPEG quality levels, and the other game captures carry no hidden structure.
+
+The 160-line waiting-station poem has 36 irregular stanzas and no acrostic, the 247-event session timeline spans 34.38 hours at natural session cadence, and the $17 \times 59$ half-hour posting matrix puts $86.39\%$ of its variance in its leading singular vector, reflecting one shared activity curve.
+
+### Algebraic independence, dual-cone topology and matched nulls
+
+A natural question is whether one hidden algebraic constant or continuum generator runs behind the separate parts of the archive. Exact number theory and a sixteen-test matched-null sieve both answer no.
+
+The six recurrence eigenvalues across the archive ($\varphi$, $\varphi^2$, $1+\sqrt{2}$, $3+2\sqrt{2}$, Tribonacci $\beta_3$ and Tetranacci $\beta_4$) are all Pisot units with zero Salem roots, reflecting local finite-memory shift rules.
+
+Yet their four minimal polynomials ($x^2 - x - 1$, $x^2 - 2x - 1$, $x^3 - x^2 - x - 1$ and $x^4 - x^3 - x^2 - x - 1$) have discriminants $5$, $8$, $-44$ and $-563$, generating Galois closures $C_2$, $C_2$, $S_3$ and $S_4$ with trivial pairwise intersections.
+
+The quadratic compositum $\mathbb{Q}(\sqrt{5}, \sqrt{2})$ is totally real, so it cannot contain $\mathbb{Q}(\sqrt{-11})$, the unique quadratic subfield of the $S_3$ closure. That resolves the 2-adic overlap cleanly.
+
+For the quartic, the Ferrari cubic resolvent $y^3 + y^2 + 5y + 4$ is irreducible and $\Delta = -563$ is a negative prime, forcing Galois group $S_4$. Since $563$ does not divide $5 \cdot 8 \cdot 44$, it is unramified in the first three closures.
+
+The full Galois group is therefore $C_2 \times C_2 \times S_3 \times S_4$ of order $576$, and the root stabilizer has order $12$, forcing compositum degree $[\mathbb{Q}(\varphi, \sqrt{2}, \beta_3, \beta_4) : \mathbb{Q}] = 48$. No single low-degree field can generate the archive.
+
+Within the quadratic families, Dirichlet's rank-1 unit theorem forces exact reciprocal squares. The burst-2 eigenvalue $\lambda_2 = 3 + 2\sqrt{2} = (1 + \sqrt{2})^2$ satisfies $\lambda_2(\sqrt{2} - 1)^2 = 1$ with the classical chord-halving fixed point $\sqrt{2} - 1$, mirroring $\varphi^2(\varphi - 1)^2 = 1$ in the carry queue.
+
+The same local-structure picture holds in exact topology. Computing integer Smith normal form across all seven clique complexes of the 17-person ring and kiss tables certifies zero $\mathbb{Z}$-torsion everywhere.
+
+Removing the universal hub `Clothes` leaves a 16-vertex, 55-edge ring link anchored by two 7-cliques sharing a 6-clique core (`Paper Moon`, `Pear`, `Pear Blossoms`, `Return`, `Sweet`, `Voice`). Elementary simplicial collapses peel it down to a single vertex, proving it is contractible, and the hub-free union collapses the same way.
+
+Removing `Voice` from the kiss graph leaves two components, two independent cycles and one triangle ($\beta = [2, 2, 0]$).
+
+Intersecting the full ring and kiss graphs deletes both sets of opposite apex chords on a five-person rim (`Clothes`, `Feather`, `White`, `Older Sister`, `Voice`), leaving an unfilled pentagon $C_5$ with exact torsion-free circle homology ($\beta = [1, 1, 0]$). [Figure 39](#figure-39) shows both the dual-cone excision and the Galois split.
+
+:::figure 39 dual-cone-galois view=cone graph=inter
+alt: >-
+  In dual-cone mode, a pentagon of five people on the left shows how the ring and kiss graphs
+  cone off the same cycle from opposite hubs while their intersection deletes all four apex
+  chords to leave a circle; a chord ledger stands on the right. In Galois mode, four cards display
+  the disjoint groups C2, C2, S3 and S4 multiplying to order 576 and compositum degree 48.
+
+caption: >-
+  Switch between the dual-cone $C_5$ excision in the 17-person pair graphs (toggle `Ring`,
+  `Kiss` and `Ring ∩ Kiss`) and the four disjoint Galois ramification blocks forcing compositum
+  degree $48$.
+:::
+
+Three further exact invariants tie down the local structures. First, the projective cross-ratio of the spectrogram partials $[1, 2; 151/50, 51/10] = 3131/2091$ shifts the pure harmonic value $[1, 2; 3, 5] = 3/2$ by exactly $-11/4182$, independent of base frequency.
+
+Second, a 9-bit Walsh-Hadamard transform computes the exact 65-term MacWilliams dual of *Singing Lear*'s $[64, 27, 8]$ cube code. Its dual $[64, 37, 4]$ has $A_4^\perp = 48$ (the 48 axis lines are the unique minimum-weight checks), $A_6^\perp = 192 = 64\binom{3}{2}$ (intersecting orthogonal line pairs), and $A_8 = 216 = 6^3$ subcubes.
+
+Third, the 108 rhythms of `ABCDABCD` ($T_8$) split under reversal into $14 = T_4 + T_3 + T_2$ palindromes (including `1, 2, 2, 2, 1`) and 47 pairs.
+
+The 3,158-node fable scene DAG separates into two disjoint components (2,517 linear-timeline nodes across 766 pages and 641 radial-dial nodes across 160 pages). The 20-disc halo's Porter-Duff opacity ($0.3543$) meets the Beer-Lambert limit ($0.3504$), with Taylor terms $-\frac{1}{2}\sum\alpha_j^2 - \frac{1}{3}\sum\alpha_j^3$ closing $99.95\%$ of the log-transmittance gap.
+
+To test cross-artifact coincidence without pareidolia, we ran 16 matched-null tests ($B = 5{,}000$ trials each, conservative $p_{\text{raw}} = (m+1)/(B+1)$ and global step-down Holm correction at $\alpha = 0.01$). Three local empirical structures pass ($p_{\text{holm}} = 0.0032$):
+
+- **Shared posting wave.** The $17 \times 59$ posting matrix's leading singular share ($86.39\%$) beats row-permuted asynchronous nulls ($48.04\%$, $m = 0/5{,}000$).
+
+- **Phase-separated agent bursts.** Against exact row-and-column marginal-preserving contingency shuffles ($96.08\%$), the observed $86.39\%$ sits sharply lower ($m = 0/5{,}000$), showing $3.47$ times more off-rank-1 energy from role-specific topic bursts.
+
+- **Non-hub ring-kiss alignment.** Excluding `Clothes` and `Voice`, 12 of 14 kiss edges sit inside the 45 of 105 ring edges ($m = 0/5{,}000$ under vertex permutations; exact Fisher $p = 0.000604$).
+
+Two stricter degree-preserving controls drop below the Holm gate to exploratory status: fixing every person's exact kiss degree on fixed ring vertices gives $m = 10/5{,}000$ ($p_{\text{raw}} = 0.0022$, $p_{\text{holm}} = 0.0286$), and well-mixed symmetric two-orientation rewiring of the 16-vertex ring link gives $m = 19/5{,}000$ for its 91 triangles ($p_{\text{raw}} = 0.0040$, $p_{\text{holm}} = 0.0480$).
+
+All eleven remaining tests are clean nulls ($p_{\text{holm}} \ge 0.585$). These include bit-length-matched Zeckendorf density across archive numbers ($p_{\text{raw}} = 0.807$, correcting a right-skew magnitude confounder), poem stanzas and posting bins; spectrogram permutation optimality (rank 13 of 24); and Stern-Brocot depths.
+
+Golden-angle spin suppression against badly approximable angles ($p = 0.67$), Braille byte-phase aliasing, timeline second clustering, daughter stamen angles, kiss link triangles and the cross-artifact continuum-constant ratio test ($p_{\text{raw}} = 0.520$, $p_{\text{holm}} = 1.0$) all remain null as well.
+
+## What carries over to wires and clocks
+
+### Which wires switch against each other?
+
+A dot can stand for an arrival, or it can be the new state of a wire. The same bit has a different cost in the second case, because its neighbours can switch with it or against it.
+
+On a coupled bus a switching wire sees up to four units of neighbour capacitance if both neighbours switch the other way. Forbidding adjacent ones in the word still permits $010\to101$, which gives exactly that case. [Figure 40](#figure-40) starts with an eight-wire example containing this triple.
+
+Instead put $y_i=x_i\oplus x_{i+1}$ and forbid adjacent ones in $y$. This is the Fibonacci crosstalk code, called FPC-CAC. A word can have a boundary between zero and one, but two boundaries in a row would make $010$ or $101$. There are $F_{W+1}$ choices of $y$ on $W-1$ places and either initial bit gives a word. Thus $|S_W|=2F_{W+1}$, and 68 words on eight wires suffice to carry six bits.
+
+For a switching centre to see more than two units of neighbour capacitance, one neighbour must switch against it and the other must stay still or switch against it too. In either case one of the endpoint words would have an alternating triple.
+
+All $68^2=4{,}624$ transitions obey the bound, and some reach two. Switch to *Spatial XOR* below to see one of those transitions, then change the coupling and watch its effect on the clock.
+
+:::figure 40 wire-crosstalk
+alt: >-
+  Two rows show the eight bits before and after a transition. The rows below show the direction
+  of each switch and its coupling load. The plain word rule still allows a peak load of four,
+  while the spatial XOR rule holds it to two.
+caption: >-
+  The clock ratio comes from the largest load on a switching wire. At coupling $\lambda_c=4$,
+  the spatial XOR code reaches $17/9$ times the unrestricted model clock.
+:::
+
+Let $\lambda_c=C_c/C_g$ be the ratio of neighbour to ground capacitance. If the clock period is proportional to the capacitive load, the path from four to two gives
+
+$$\frac{1+4\lambda_c}{1+2\lambda_c}\bigg|_{\lambda_c=4}=\frac{17}{9}\approx1.8889,\qquad
+\frac{6}{8}\cdot\frac{17}{9}=\frac{17}{12}\approx1.4167.$$
+
+The first number is the model clock multiplier. The second is the net gain in bits per second per wire after charging for the two extra wires. Both belong to this resistance-capacitance model.
+
+There is a second wire model in which a symbol is the direction of a switch, $-1,0,+1$, and neighbouring switches of opposite sign are forbidden. Its transfer matrix is
+
+$$T_{4C}=\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix},\qquad
+\rho(T_{4C})^2=(1+\sqrt2)^2=3+2\sqrt2=\lambda_2=2^{R_2}.$$
+
+In the queue at $B=2$ we found a two-state matrix $A$ with characteristic polynomial $z^2-2z-1$ and burst matrix $A^2$. On the wires the largest eigenvalue obeys that same quadratic, since $(z-1)^2=2$. Two steps on the wire matrix therefore have the same growth factor as one burst in the queue.
+
+The squared rate belongs to this adjacency rule. The 68-word block code and its clock multiplier come from the load bound above.
+
+### Which transfers can be left out?
+
+In a sparse bus the first question is which positions have anything to send. A 16-bit presence word can be sent in one cycle for a block of 16 values. If a tenth of the values are nonzero on average, sending only those 16-bit values costs $1/16+1/10=13/80$ active cycles per value. The reduction is $80/13\approx6.1538$ times relative to a cycle for every value.
+
+In the sparse activation model, keeping the last bus word through a gap and using bus inversion brought switching from $38/25$ to $5337/6400$ data-wire flips per value, a factor of $9728/5337\approx1.8227$. The count of active cycles and the count of wire flips answer different questions. Both depend on the stated density and packet format.
+
+Memory banks ask a different question again. For a word address $x$, add multiples of the next two base-32 digits before taking the low five bits.
+
+$$\operatorname{bank}(x)=\big(x+23(x\gg5)+31(x\gg10)\big)\mathbin{\&}31.$$
+
+Each aligned row still uses each bank once. In the checked range, $2^0$ to $2^{10}$, a 32-lane read at a power-of-two stride is one-way, meaning that no two lanes hit the same bank. The worst case over strides 1 to 1,024 and starting addresses 0 to 1,023 is eight-way.
+
+The older two-digit XOR reaches four-way at stride 128 and 32-way at 1,024. When a single broadcast can replace the transpose, the transpose and its bank conflicts can be avoided together.
+
+### What eight groups buy
+
+The bronze dial orders starts and waits. On a real copy engine a wait can also leave some groups in flight, so a later write can proceed without draining the whole queue. The rolling schedule keeps $C-1$ groups in flight through its middle and drains the remaining groups one at a time.
+
+For 64 tiles at depth eight the model removes all 224 empty-queue stalls and takes 4,400.25 cycles, against 7,744.50 when each wait drains the queue.
+
+The fixed-time model favours six groups over eight, by 4,382.25 to 4,400.25 cycles. Yet the RTX 3080 recorded $4{,}490<4{,}506$ in the opposite order. A late read reaches the end only after it has spent the slack on its way there. That is the same positive part as the dancer's $p_v=(h-d_v)_+$, with two knees here because stores can add up to nine cycles of contention to an overlapping load.
+
+For the tested interior tile and an added stall of $h$ cycles the change in finish time obeys
+
+$$(h-d_{\rm asymp}(C))_+\le\Delta T_{\rm end}(h;C)\le(h-d_{\rm zero}(C))_+.$$
+
+| Depth $C$ | $d_{\rm zero}$ | $d_{\rm asymp}$ | Fixed-time model | Measured cycles |
+|---:|---:|---:|---:|---:|
+| 6 | $247/4=61.75$ | $283/4=70.75$ | 4,382.25 | 4,506 |
+| 8 | $759/4=189.75$ | $795/4=198.75$ | 4,400.25 | 4,490 |
+
+In [Figure 41](#figure-41), raise the stall past 88.75 cycles. Even the low side of the six-group envelope now costs more than the high side for eight groups. At $h=128$ the simulated finishes are 4,439.50 and 4,400.25 cycles. The extra two groups buy 128 more cycles of guaranteed slack in this model. That explains how the observed ordering can arise, while the two measured totals alone cannot tell us the stall on that tile.
+
+:::figure 41 rolling-slack
+alt: >-
+  Gold and cyan bands bound the finish time for depths six and eight as one tile stalls.
+  The gold band rises first and crosses the cyan band. A separate row shows the measured
+  times of 4,506 cycles at depth six and 4,490 at depth eight.
+caption: >-
+  The two edges of each band are the two slack bounds. The measured times below the plot
+  come from the earlier run. The slider varies a single stall in the model.
+:::
+
+### A tag in one intentional flip
+
+The vow's decision to put one error into each line can be used as a tag on a wire word. Start with a distance-four extended Hamming code $[16,11,4]$ and flip one of $M$ designated places. The checker already forms the syndrome by taking the parity of particular sets of bits. On a clean transmission it reads off the chosen place, then reverses that flip. An extra single flip always leaves the set of permitted syndromes.
+
+For two uniformly chosen erroneous bits, the tag menu matters. In the extended Hamming code the syndrome columns are the affine points $(1,a)$, with $a$ ranging over binary labels. A pair of flips adds the difference between two labels, and each nonzero difference occurs equally often. From the sent tag there are $M-1$ differences that land on another admitted tag out of $n-1$ possible nonzero differences. This gives
+
+$$D_1=1,\qquad D_2(M)=\frac{n-M}{n-1}.$$
+
+Four choices give two extra bits in the same 16 places and detect $4/5$ of two-bit errors. With all 16 choices the check detects no two-bit errors. The menu and the distance are what the tag spends.
+
+At distance $d\ge6$, changing the primary word would require at least six flips between its original and decoded codewords. Two channel flips and the two tag flips can account for at most four. The only silent two-bit error toggles the old place and another allowed place, so the primary word is intact and
+
+$$D_{2,\rm total}(M)=1-\frac{2(M-1)}{n(n-1)},\qquad D_{2,\rm primary}(M)=1.$$
+
+At $n=M=64$ this carries six tag bits and gives $D_{2,\rm total}=31/32$ with full primary detection. The parity cube from *Singing Lear* has the required distance, and a $[64,45,8]$ extended BCH code gives the same protection with 18 more primary bits than the cube. The vow's $12641/14336$ comes from remapping a string of eleven tags under a different channel, so it measures a different detection problem.
+
+### Where the wire analogies fail
+
+A wire carrying the bare dot is ordinary non-return-to-zero signalling. The queue's large hidden-history count adds no data rate to it. In the comparison, eight-bit bus inversion raised the bits per transition by 22.34%, and Gray order changed 510 flips to 256.
+
+The gold clock itself was a poor clock pattern in the reported comparison. Its strongest coherent spur was 27.75 dB above the pseudorandom shift-register reference, while alternating bits gave 3.1 times less low-frequency droop.
+
+The return grid is a poor bank map too. The $g_{24}=144$ construction has a 32-way collision at stride 144, while the affine map $(21x+13)\mathbin{\&}31$ has one at stride 64. A golden rotation of the bank addresses can even send two words of a row to the same bank address.
+
+On the timing side the literal two-group score took 10,095.25 cycles in the high-latency model. The rooted determinant counts hidden parent choices in a log and is unchanged under retiming, so it cannot distinguish the schedules.
+
+The two measured copy times come from the earlier timing run. The wire, banking, tag and single-stall calculations are from the [bare-silicon verifier](https://github.com/Foundation-0/silic0n/blob/aecbe3f055361065995ced551d4ea490dcab2f0f/studies/eim1-bare-silicon-calculus/verify_silicon_calculus.py). The model gains therefore have a different evidential status from the measured ordering.
+
+## A sine and a hyperbolic sine
+
+### The same kernel on two sides of zero
+
+The burst price looks like a matrix calculation at small $B$. For $B\ge2$, put $x=e^{t/B}$ in the sum that defines it and cancel the geometric series. This gives the exact variational formula
+
+$$\frac{\lambda_B}{B^2}=\min_{t>0}\frac{e^t-1}{t^2}\left(\frac{t/(2B)}{\sinh(t/(2B))}\right)^2.$$
+
+For the Steklov problem on the uniform periodic grid, the corresponding normalised constant is $(u/\sin u)^2$, with $u=\pi/N$. The queue instead evaluates $(u/\sinh u)^2$. Since $\sin(iu)=i\sinh u$, the Wick substitution $u\mapsto iu$ sends the first kernel to the second. The series exposes what changes.
+
+$$\mathcal K(s)=\left(\frac{\sqrt s}{\sin\sqrt s}\right)^2
+=1+\sum_{n\ge1}\frac{(2n-1)2^{2n}|B_{2n}|}{(2n)!}\,s^n
+=1+\frac{s}{3}+\frac{s^2}{15}+\frac{2s^3}{189}+\cdots,\quad |s|<\pi^2.$$
+
+The Bernoulli numbers $B_{2n}$ give positive coefficients. Setting $s=-u^2$ changes the sign of every odd power and gives alternating upper and lower brackets close to zero. In [Figure 42](#figure-42), slide $u$ back to zero and watch both curves reach the flat value 1, from opposite sides. At $u=1/5$ they read 1.01344068 and 0.98677266.
+
+:::figure 42 wick-kernel
+alt: >-
+  The Steklov curve rises above one while the queue curve falls below one. A vertical cursor
+  marks both values at the same argument. Both curves meet the flat line at zero argument.
+caption: >-
+  The two evaluations of $\mathcal K$ are $\mathcal K(u^2)$ and $\mathcal K(-u^2)$.
+  The plotted queue kernel is the factor inside the minimisation.
+:::
+
+The sign of the fourth-order queue remainder needs another step. Set $f(t)=(e^t-1)/t^2$, let $t_0=2(1-e^{-t_0})$ be its positive minimiser, and write $\kappa=f(t_0)=1/[t_0(2-t_0)]$. At finite $B$ the minimiser moves by $t_1/B^2+O(B^{-4})$, where $t_1=t_0^3/[12(t_0-1)]$.
+
+If the minimiser were held at $t_0$, the fourth-order term would be $\kappa t_0^4/240$. Moving to the best $t$ subtracts $\tfrac12 f''(t_0)t_1^2=\kappa t_0^4/[144(t_0-1)]$, which is larger. Hence
+
+$$C_4^{(\mathrm{queue})}=\frac{t_0^3(3t_0-8)}{720(2-t_0)(t_0-1)}=-0.075010840\ldots,$$
+
+$$\frac{\lambda_B}{B^2}=\kappa\left(1-\frac{t_0^2}{12B^2}\right)
++\frac{C_4^{(\mathrm{queue})}}{B^4}+O(B^{-6}).$$
+
+With $u=\pi/N$ set by the grid, the Steklov constant $2/(N^2\sin^2(\pi/N))$ has fourth-order coefficient $2\pi^2/15=1.315947\ldots$. At $B=64$ the queue's rescaled remainder is within $8.6\times10^{-6}$ of its coefficient. The [rational verifier](https://github.com/Foundation-0/definition/blob/b5936ad9835c7de39a2245999cb59b4be202cfa3/studies/wick-bernoulli-phi-continuum/verify_wick_continuum_phi.py) encloses that value by bisection on the finite-$B$ equation.
+
+Descent spends energy until the potential reaches its minimum. For a smooth strongly convex potential $V$, let $x_{k+1}=x_k-\eta\nabla V(x_k)$ with $0<\eta<2/L$, where $L$ bounds the rate of change of the gradient. Then
+
+$$\frac{V(x_k)-V(x_{k+1})}{\eta}\ge\left(1-\frac{L\eta}{2}\right)\|\nabla V(x_k)\|_2^2\ge0.$$
+
+This rate vanishes exactly at the minimum. In the checked two-coordinate quadratic, each step halves the magnitude of each coordinate, so the rate falls by $1/4$, from $21/4$ to $21/65536$ in seven steps. The vanishing rate is a statement about descent and supplies no additional wire timing bound.
+
+### A golden step and a uniform grid
+
+For a step of size $\alpha$, look at how near $q\alpha$ comes to an integer. This error can enter as a divisor, so an unusually small one matters more than the typical one.
+
+Over $1\le q\le113$, the floor $\min q\|q\alpha\|$ is $\varphi^{-2}\approx0.381966$ for $\alpha=\varphi^{-1}$ and about $0.003406$ for $\alpha=\pi$. The latter falls at $355/113$. The golden floor is 112.13 times higher in this range.
+
+Move the denominator limit in [Figure 43](#figure-43) from 112 to 113 to see the fall. The infinite Hurwitz comparison concerns the limit inferior, $1/\sqrt5$ for the golden step. A rational step $1/16$ already hits zero at $q=16$. This same lack of early collisions helps the golden prefixes spread out. For 21 and 89 points their star discrepancy falls from 0.06789 to 0.01124, against 0.22619 and 0.10674 for the rational step.
+
+Now choose *Periodic quadrature*. To integrate one period of $\cos(2\pi x)$, equally spaced samples $k/N$ cancel exactly because the $N$th roots of unity sum to zero for $N\ge2$.
+
+Golden steps remove that symmetry. At $N=16,32,55,64$ their absolute errors are $0.015185$, $0.018966$, $0.000192$ and $0.016191$. Even the two gap lengths at $N=13$ are in the ratio $\varphi$, so the usual equally spaced Fourier basis for the uniform-grid Laplacian need not diagonalise that grid.
+
+:::figure 43 hurwitz-quadrature
+alt: >-
+  The small-divisor view shows the golden floor staying above the floor for pi, which drops at
+  denominator 113. The quadrature view shows the golden error changing with sample count and
+  the uniform-grid error staying at zero.
+caption: >-
+  In the first view the two steps are $1/\varphi$ and $\pi$. In the second, the comparison
+  is between golden prefixes and a grid spaced evenly round a period. The scale changes with
+  the question.
+:::
+
+The two tests reward opposite choices about resonance. An online sequence needs to keep new points from almost meeting old ones. A fixed periodic sum needs angles that close once round the circle, because that is what cancels each eligible Fourier mode. Changing the base by a scalar rescaling supplies neither a new quadrature identity nor a new relation between $\varphi$ and $\pi$.
+
+A [separate audit](https://github.com/Foundation-0/definition/blob/7783ea7a6d87230b369f02c4fbcf73c789d0adcf/studies/eim1-continuum-wick-duality/README.md) tested 21 numerical resemblances with 10,000 null draws and a Holm correction at 0.05. Zero survived. The smallest raw probability was 0.009699 and the smallest corrected one was 0.20368.
+
+That is separate from the 16 matched tests above, where several local structures did survive their own controls. The exact identities here come from a recurrence, a change of variable or a symmetry, which the resemblance tests cannot supply.
+
 ## Why these results transfer, and where they stop
 
 One small calculation has come back all through this post. Start with every story that could have happened. A record sorts them into heaps, one for each thing it can say, and stories in the same heap cannot be told apart. A second record splits each heap, and what is still unknown is the size of the largest piece.
@@ -1424,7 +2193,9 @@ $$\frac1{1-(z+z^2+\dots+z^b)}.$$
 
 But the sum forgets where in a letter you are, and the clock needs that. Two clocks can carry the same amount a year and disagree about which times come home. The same goes for $2\log_2\varphi$, which turned up in the queue: the rule for resetting forces it, and no author had to choose it.
 
-Each result also stops somewhere, and we tried to mark the place.
+The timing register and the dial both turn a history into a record. Their shared count works while the rules for cutting a history agree. The physical bus adds the sign of a neighbour's switch, so the Pell rate transfers only after a new adjacency rule is imposed. Rolling slack transfers by the shortest-slack bound, because only delay left over after a dependency can reach the end.
+
+The continuum link goes through the burst objective. The geometric sum supplies the hyperbolic sine, and the sine on the uniform grid is its analytic continuation. Moving the queue minimiser changes the fourth-order term. A matching eigenvalue, a matching kernel and a matching number in the archive have three different routes to equality, and only the first two come with a mechanism here.
 
 | Object | What we changed to test it | Where it stops |
 |---|---|---|
@@ -1483,6 +2254,13 @@ To us that reads as improvised craft with quick local checks, passed along on a 
 | *While we wait* is a machine with 926 states | 926 is the number of pages | 28 states are enough for any one program |
 | $26/27$ is where the three-letter clock begins to fail | It is the first failure by denominator only | Smaller times fail too, with larger denominators |
 | The cost of a block has a single dip, so the first rise can end the search | True for the simple code, false for the better one | Look at every block size |
+| With very few buffers, twice as many beat a better order | False in 199 of 810 cases | True when $N>B$ and $2B\le1+b/a$ |
+| If each buffer changes hands in time, no tile is late | The test does not see the queue at the port | One pass over all tiles decides it |
+| Logging tiles in minus tiles out is enough | Nine pairs of rhythms agree in it | Log both numbers |
+| Folding the address with XOR is a safe default | It stalls at strides next to 32 | The plain map with an odd stride |
+| Our plans for shared ports were the best | 126 could be beaten, by up to 6 cycles | Taking turns, or a full search |
+| The first image holds no code | It pairs five characters with five colours | A scheme for 35 bits |
+| The title of the thirteenth image is reversed | The last character moves to the front | A rotation of three |
 | The letters that cost least are also the best ones to guess | Cost says nothing about how likely they are | Rank guesses by probability |
 
 The last row deserves an example. In the clock with letters of one year and three, the cheapest words are 早, then 早早. Prepare two guesses, and suppose 早 has chance 0.55 each time and 晚 0.45. The cheap pair adds 早早, which is right with chance $0.55^2=0.3025$, where 晚 is right with chance 0.45. So choosing by cost gives away 0.1475 of a letter.
@@ -1499,9 +2277,11 @@ If a set $S$ of guesses wins $\tau_x(S)$ letters and takes time $T_x(S)$ in situ
 
 - [Written proofs](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PROOFS.md) cover its general statements.
 
-- Two Lean files hold [21 theorems about the pieces](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PisanoClocksWaitingDuality.lean) and [18 about the links between them](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1DeepSynthesis.lean), with 5 helpers. There are no gaps and no axioms beyond Lean's standard three.
+- Two Lean files hold [21 theorems about the pieces](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/PisanoClocksWaitingDuality.lean) and [18 about the links between them](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1DeepSynthesis.lean), with 5 helpers.
 
-- Two programs make [37 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_pisano_waiting.py) and [81 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_deep_interweaving.py), and every decision is made in whole numbers or fractions.
+- A third Lean file holds [44 theorems on the spectrogram, golden wheel, induction horizon, quadratic unit rigidity, Galois discriminants, dual-cone $C_5$ chords and cube counts](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/Eim1BlitzTheorems.lean). Across all three files there are no gaps and no axioms beyond Lean's standard three.
+
+- Three Python programs make [37 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_pisano_waiting.py), [81 checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_deep_interweaving.py) and [9 exact algebraic, integral-homology, MacWilliams and 16-test matched-null checks](https://github.com/Foundation-0/math0/blob/main/studies/eim1-pisano-clocks-and-waiting-duality/verify_eim1_continuum.py) using only the Python standard library.
 
 We damaged the input of those two programs in twelve ways, one at a time, and all twelve were rejected.
 
@@ -1512,6 +2292,16 @@ This post goes further than the study. Fifteen Lean theorems about blocks, trees
 That program and its proofs are not published yet, and here we give reasons and not full proofs.
 
 They include the returns of the longer clocks, names that survive, stories of who waited for whom, the price of a second message, the counts for *Singing Lear*, the smallest machine for a dial, and the daughter's memory.
+
+The sections on the dial as a machine, shared ports, short summaries, the rest of the archive and the four further structures are newer still. The program that tests this site's figures works out what Figures 26 to 39 claim a second time, by other means. For instance it finds the least time of a copy by raising start times until no rule is broken.
+
+It also repeats the 6,048 sorted programs, the 72 searches for the least number of buffers, the 542 late streams, the four pairs of thirteen, the 108 text dials, and all 32 spectrogram partials with their $935/906$ separation.
+
+It checks the $\mathbb{Z}[\varphi]$ three-distance sum for $N = 3$ to 60, the 16-symbol Walsh-Hadamard horizon cliff at lag 21, and the dual-cone $C_5$ chord partition with the degree-48 Galois split.
+
+Other numbers rest on programs that are not published: the counts of pages and stored strokes, the 87 machines settled by search alone, the pooled buffers, the 22 entries of the repeating plan, the 2,144 cases of twin strides, the random rings, the five tests against chance, the sub-pixel spectrogram and radial dot fits, and the 200-trial ablation on the daughter's trained matrices.
+
+The timing model and the chip measurements answer separate questions. The 4,490 and 4,506 cycle counts are the recorded copy times. The stall envelope explains when the model changes their ordering. The calculated wire and bus multipliers need the switching and traffic assumptions stated with them.
 
 A smaller program recomputes 21 facts from the archive. These are its checks, under the names it prints.
 
@@ -1557,4 +2347,6 @@ These are still open.
 
 3. The curve that ties the skew of the load to the cost of a barrier has a closed form when columns may be as tall as they like. What is it when they may not?
 
-4. The full grid of *Singing Lear*, the menus of the rhythm game, the way the voices of the choir were paired and the daughter's conversations word by word are not in the archive. Each would settle something that is only an assumption here.
+4. Is there a formula for the best time with shared ports when there are fewer than $B^*$ buffers? We settle small cases by search, and some rest on that alone.
+
+5. The full grid of *Singing Lear*, the menus of the rhythm game, the way the voices of the choir were paired and the daughter's conversations word by word are not in the archive. Each would settle something that is only an assumption here.

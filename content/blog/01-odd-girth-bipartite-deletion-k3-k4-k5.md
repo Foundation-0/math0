@@ -21,7 +21,7 @@ $$D_2(G) \le \frac{N^2}{(2k+1)^2}.$$
 
 The bound cannot be improved for any $k$. Replace each vertex of the cycle $C_{2k+1}$ by $m$ independent copies and each edge by a complete join. This balanced blow-up has $N=(2k+1)m$ vertices and needs $m^2$ deletions, so it meets the bound with equality.
 
-[Figure 1](#figure-1) draws the case $k=5$ with $m=7$, a graph on 77 vertices. Press Step to send one vertex across the cut: seven edges leave the gold list, seven others join it, and the count stays at 49. Changing the cycle or $m$ keeps the number of gold edges equal to $N^2/(2k+1)^2$.
+[Figure 1](#figure-1) draws the case $k=5$ with $m=7$, a graph on 77 vertices. Press *Step* in the drawing below to send one vertex across the cut: seven edges leave the gold list, seven others join it, and the count stays at 49. Changing the cycle or $m$ keeps the number of gold edges equal to $N^2/(2k+1)^2$.
 
 :::figure 1 blow-up n=11 m=7
 alt: >-
