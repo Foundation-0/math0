@@ -1,0 +1,12 @@
+ObstructionInversionTax.lean
+Source SHA256 338ebbdc6868c766fab764ed491b181d0c9ec3252bf85aab93e6deacdbfe70f5
+Toolchain version 4.37.1
+Imports Init
+Options -j1 -M 1500 -DwarningAsError=true
+Guard pool lean, minimum available GiB 8, deadline seconds 600
+One allowed logical CPU, one worker, accelerator visibility empty
+Compiler diagnostics 0
+Exit 0
+Peak child RSS KiB 919576
+Theorem declarations 30
+Proof placeholders, added axioms, native decisions and unsafe declarations 0
