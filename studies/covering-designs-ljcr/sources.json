@@ -1,0 +1,430 @@
+{
+  "fetched": "2026-12-27",
+  "repository": {
+    "name": "La Jolla Coverings Repository, Daniel M. Gordon and contributors, version 1.2.1",
+    "notice": "https://dmgordon.org/ljcr/",
+    "page": "https://dmgordon.org/covering-designs/",
+    "frozen_after": "2026-03-01",
+    "release": "2026-11-10",
+    "doi": "https://doi.org/10.5281/zenodo.24119701",
+    "metadata": "https://zenodo.org/api/records/10779736",
+    "url": "https://zenodo.org/api/records/24119701/files/coverdata.json/content",
+    "md5": "b2c626b07f216aac830d344eff5ad523",
+    "sha256": "9e7da3710921066b10234fdc95379a18df3a7d3ae0f8a08ae188ea6bbca92f87",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "use": "Extracted size and low_bd fields. Compared with independent witnesses here.",
+    "retired": [
+      "https://ljcr.dmgordon.org/cover/table.html",
+      "https://www.dmgordon.org/cover/"
+    ]
+  },
+  "subsequent": [
+    {
+      "url": "https://dmgordon.org/AI_Results/",
+      "scope": "Recent announcements including Ayuso on December 22."
+    },
+    {
+      "url": "https://www.coveringrepository.com/systems.aspx?li=2",
+      "scope": "Indexed recent changes only. Direct access denied. No complete cell table retrieved."
+    },
+    {
+      "url": "https://coveringrepository.com/systems.aspx",
+      "scope": "Indexed December 27 list includes C(20,8,5) at 408, excluded."
+    },
+    {
+      "url": "https://leapsinbounds.org/families/covering-design/",
+      "scope": "Selected small cases, including C(16,7,5) at 280, excluded."
+    },
+    {
+      "url": "https://github.com/davidayusosanchez-ops/covering-designs-genesis",
+      "scope": "December 22 and 23 results. Second batch gives C(19,7,5) <= 660."
+    },
+    {
+      "url": "https://github.com/codeNinja62/covering-design-records-repair",
+      "scope": "Sameer Ahmed, comparison on December 15. C(44,5,3) <= 1468."
+    },
+    {
+      "url": "https://github.com/amorello77/covering-designs/blob/main/designs.csv",
+      "scope": "December 26 list of 369 designs, no overlap with the nine cells."
+    },
+    {
+      "url": "https://github.com/renidrag/covering",
+      "scope": "Readme review of numerical results."
+    },
+    {
+      "url": "https://arxiv.org/abs/2209.12275",
+      "scope": "November 2025 revision, double-change coverings have an ordering constraint."
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.23766",
+      "scope": "Exact result on 12 points, different parameters."
+    },
+    {
+      "url": "https://www.preprints.org/manuscript/202610.2905",
+      "scope": "Local Search and a Construction Scan for Covering-Design and Lottery-Covering Tables. Method and summary screened."
+    }
+  ],
+  "scope": "Bounds below the final Gordon archive and the additional numerical claims located. Global priority and current successor entries remain unverified.",
+  "search": {
+    "parameters": [
+      "v",
+      "k",
+      "t",
+      "translation_order",
+      "multiplier_or_map_seed",
+      "mode",
+      "seed",
+      "steps",
+      "initial_limit"
+    ],
+    "small_A": [
+      20,
+      7,
+      5,
+      16,
+      2,
+      1,
+      37111,
+      20000,
+      1000000
+    ],
+    "small_B": [
+      20,
+      8,
+      6,
+      16,
+      13012,
+      6,
+      37012,
+      6500,
+      1000000
+    ],
+    "core": [
+      44,
+      5,
+      3,
+      38,
+      29,
+      3,
+      37035,
+      4000,
+      1000000
+    ],
+    "anneal_21": {
+      "seed": 907,
+      "initial_steps": 240000,
+      "rule": "Add one quarter of the current budget on first reaching at most three holes after a deletion."
+    }
+  },
+  "designs": [
+    {
+      "v": 19,
+      "k": 7,
+      "t": 5,
+      "b": 654,
+      "file": "19_7_5_654.txt",
+      "key": "C(19,7,5)",
+      "schonheim": 554,
+      "ljcr_lower": 557,
+      "ljcr_upper": 703,
+      "comparison": 660,
+      "gain_ljcr": 49,
+      "gain_comparison": 6,
+      "subsets": 11628,
+      "construction": "link of small_B at point 0",
+      "sha256": "48f7c0a0ef8dca0dd0bec5a230adb2c71057c12a7e07d7a3f7a164b188e17b45"
+    },
+    {
+      "v": 20,
+      "k": 7,
+      "t": 5,
+      "b": 972,
+      "file": "20_7_5_972.txt",
+      "key": "C(20,7,5)",
+      "schonheim": 852,
+      "ljcr_lower": 852,
+      "ljcr_upper": 977,
+      "comparison": 977,
+      "gain_ljcr": 5,
+      "gain_comparison": 5,
+      "subsets": 15504,
+      "construction": "small_A",
+      "sha256": "88acd2d3344dc317d78bf3bf47d0ca7ca8914b82c47f9c80fe05ec00a9c5e5e4"
+    },
+    {
+      "v": 20,
+      "k": 8,
+      "t": 6,
+      "b": 1644,
+      "file": "20_8_6_1644.txt",
+      "key": "C(20,8,6)",
+      "schonheim": 1385,
+      "ljcr_lower": 1393,
+      "ljcr_upper": 1979,
+      "comparison": 1979,
+      "gain_ljcr": 335,
+      "gain_comparison": 335,
+      "subsets": 38760,
+      "construction": "small_B",
+      "sha256": "fc17dd67b842403fbaf69d05e13a74ff36258234e85ac4a56abaf431b7f9b9f2"
+    },
+    {
+      "v": 21,
+      "k": 8,
+      "t": 6,
+      "b": 2614,
+      "file": "21_8_6_2614.txt",
+      "key": "C(21,8,6)",
+      "schonheim": 2237,
+      "ljcr_lower": 2237,
+      "ljcr_upper": 2888,
+      "comparison": 2888,
+      "gain_ljcr": 274,
+      "gain_comparison": 274,
+      "subsets": 54264,
+      "construction": "extension of small_B by small_A with individual block annealing",
+      "sha256": "d16f4b1a8fc194df20cf67eb84ed99959a09cf38f2c7529d4bdf47149a552417"
+    },
+    {
+      "v": 43,
+      "k": 5,
+      "t": 3,
+      "b": 1330,
+      "file": "43_5_3_1330.txt",
+      "key": "C(43,5,3)",
+      "schonheim": 1265,
+      "ljcr_lower": 1265,
+      "ljcr_upper": 1390,
+      "comparison": 1390,
+      "gain_ljcr": 60,
+      "gain_comparison": 60,
+      "subsets": 12341,
+      "construction": "38 point core with 5 special points",
+      "sha256": "dc03cac0242f7f76e3e9cbf3e4f3bc5d1c3738f5063ce5552162810c74843413"
+    },
+    {
+      "v": 44,
+      "k": 5,
+      "t": 3,
+      "b": 1368,
+      "file": "44_5_3_1368.txt",
+      "key": "C(44,5,3)",
+      "schonheim": 1329,
+      "ljcr_lower": 1329,
+      "ljcr_upper": 1469,
+      "comparison": 1468,
+      "gain_ljcr": 101,
+      "gain_comparison": 100,
+      "subsets": 13244,
+      "construction": "38 point core with 6 special points",
+      "sha256": "bb2674eaa23ef71771366878b96c12af982f400fa3a2dc6e967ad52cc270a4d0"
+    },
+    {
+      "v": 45,
+      "k": 5,
+      "t": 3,
+      "b": 1501,
+      "file": "45_5_3_1501.txt",
+      "key": "C(45,5,3)",
+      "schonheim": 1485,
+      "ljcr_lower": 1485,
+      "ljcr_upper": 1582,
+      "comparison": 1582,
+      "gain_ljcr": 81,
+      "gain_comparison": 81,
+      "subsets": 14190,
+      "construction": "38 point core with 7 special points",
+      "sha256": "c564b15f88116d4c695e3363a6c4d3efa199900bf60bb85d14585e4a9aa9e078"
+    },
+    {
+      "v": 46,
+      "k": 5,
+      "t": 3,
+      "b": 1674,
+      "file": "46_5_3_1674.txt",
+      "key": "C(46,5,3)",
+      "schonheim": 1555,
+      "ljcr_lower": 1555,
+      "ljcr_upper": 1688,
+      "comparison": 1688,
+      "gain_ljcr": 14,
+      "gain_comparison": 14,
+      "subsets": 15180,
+      "construction": "38 point core with 8 special points",
+      "sha256": "cf047780549cc1c75187e0f341221f8d4f5ee21ecfc857199ecad810a8d24949"
+    },
+    {
+      "v": 47,
+      "k": 5,
+      "t": 3,
+      "b": 1808,
+      "file": "47_5_3_1808.txt",
+      "key": "C(47,5,3)",
+      "schonheim": 1627,
+      "ljcr_lower": 1627,
+      "ljcr_upper": 1820,
+      "comparison": 1820,
+      "gain_ljcr": 12,
+      "gain_comparison": 12,
+      "subsets": 16215,
+      "construction": "38 point core with 9 special points",
+      "sha256": "99ffd25a13ea9fa2aad31bf9ff06f39e017d5f87a3f63dbed748f2728c65de16"
+    }
+  ],
+  "screened_readmes": [
+    {
+      "url": "https://github.com/113121101/covering-designs-2026",
+      "readme_blob": "2b3783f6026918ddcd78818bc5353542538e016c"
+    },
+    {
+      "url": "https://github.com/AleksandrG11/pair-covering-design-lab",
+      "readme_blob": "4fa9016e421f34cbef1cec713f4b48fb82ba73ec"
+    },
+    {
+      "url": "https://github.com/AytuncUnal/covering-designs",
+      "readme_blob": "a626fff24837ae71bcdfdb91ab01ef955f4b57e8"
+    },
+    {
+      "url": "https://github.com/JackYBT/improved-covering-designs",
+      "readme_blob": "23aac4058dd91216bd590216573c51f43881100d"
+    },
+    {
+      "url": "https://github.com/Jacklinge12/covering-design-records",
+      "readme_blob": "b514a9f755b4c54efc44abe68478c7ed4954fbe3"
+    },
+    {
+      "url": "https://github.com/Lastoneparis/covering-designs-derived",
+      "readme_blob": "79693dae4086ee8862a5055c1750d1cb8a98802c"
+    },
+    {
+      "url": "https://github.com/QingCaiA/lotto-covering-thresholds",
+      "readme_blob": "ed7bedd14a0b08f130663d1a5989c51cea848732"
+    },
+    {
+      "url": "https://github.com/The-Foundry-2026/covering-designs",
+      "readme_blob": "015aca7b93070614e52e49700e453ca5ac601c08"
+    },
+    {
+      "url": "https://github.com/amorello77/covering-designs",
+      "readme_blob": "709693568c49cf459abade143fbd7eca339cb2df"
+    },
+    {
+      "url": "https://github.com/arhancanli/quantavane-covering-records",
+      "readme_blob": "e7bb8bf634ba2a23094faf755c3810b686599969"
+    },
+    {
+      "url": "https://github.com/ashtonwallen/covering-designs",
+      "readme_blob": "aebf0f518d3dc2be132e22613a83a3087be5f381"
+    },
+    {
+      "url": "https://github.com/ceedot-rock/covering-94-13-5",
+      "readme_blob": "b2013f5e9868618c8ac41c251da09e00acd2cff3"
+    },
+    {
+      "url": "https://github.com/codeNinja62/covering-design-records-repair",
+      "readme_blob": "e5020ed1cca5b8e425d50502008e41f742403877"
+    },
+    {
+      "url": "https://github.com/cronosn8n-ops/covering-designs",
+      "readme_blob": "bc5259165a9dedaae89569fd51e9eb919adebf33"
+    },
+    {
+      "url": "https://github.com/curiosityz/math-coverings",
+      "readme_blob": "617cf79b16e1b4751efc73ae7ec69873e97b929d"
+    },
+    {
+      "url": "https://github.com/danielkim-research/covering-designs",
+      "readme_blob": "76e0e0739e1a6ca83c9ce81a5f156c8cd51f2179"
+    },
+    {
+      "url": "https://github.com/davidayusosanchez-ops/covering-designs-genesis",
+      "readme_blob": "e08869c3234b0c36395e59c5217b7aa0a264f30f"
+    },
+    {
+      "url": "https://github.com/dimabendera/covering-design-verifier",
+      "readme_blob": "de6e26993dbdf7cd166864f1a3c36ae47d901cbc"
+    },
+    {
+      "url": "https://github.com/hectorfarahani/covering-designs",
+      "readme_blob": "cee14716839b237f604d3a5974af2e7af6dbf8ae"
+    },
+    {
+      "url": "https://github.com/keyolk/covering-designs",
+      "readme_blob": "59aab7d1b510a8e03654ca97abbe9065f148da6a"
+    },
+    {
+      "url": "https://github.com/leaderofcults-pixel/math-coverings",
+      "readme_blob": "617cf79b16e1b4751efc73ae7ec69873e97b929d"
+    },
+    {
+      "url": "https://github.com/leticiacosta-tech/combinatorial-covering-monte-carlo",
+      "readme_blob": "0e361b53728771acdf2efdad529539d8497a0a51"
+    },
+    {
+      "url": "https://github.com/luizbizzio/covering-designs",
+      "readme_blob": "8e6094fd9d92fd9747454f7da7e32f8ccd933ca1"
+    },
+    {
+      "url": "https://github.com/maximusrufus/kernelbound",
+      "readme_blob": "0b5249142cdce15d75bcbe86dc031dc480153573"
+    },
+    {
+      "url": "https://github.com/mobluehq-llc/covering-records-2026",
+      "readme_blob": "bfa1c6f095ec282a83f73c4858ef94dc5a89bbd7"
+    },
+    {
+      "url": "https://github.com/morganb180/ai-covering-designs",
+      "readme_blob": "e82ca3005d29cd0b0fda44e497434a4742de0caf"
+    },
+    {
+      "url": "https://github.com/twentydollarai/ai-covering-designs",
+      "readme_blob": "28d62d5a4dc511e05e3700e46abed065eb502ec3"
+    },
+    {
+      "url": "https://github.com/verifyhash/combinatorial-designs",
+      "readme_blob": "a4756125587d04dcc72f2c03e5d107d3ff96bde2"
+    },
+    {
+      "url": "https://github.com/viftode4/covering-designs",
+      "readme_blob": "59aab7d1b510a8e03654ca97abbe9065f148da6a"
+    },
+    {
+      "url": "https://github.com/viftode4/slime-covering-designs",
+      "readme_blob": "5269e4481140c6dee8c99f12c0c4e244195cef6a"
+    }
+  ],
+  "suggested_cells": {
+    "C(20,6,3)": 71,
+    "C(22,6,3)": 77,
+    "C(23,6,3)": 104,
+    "C(25,6,3)": 130,
+    "C(27,6,3)": 167,
+    "C(28,6,3)": 185,
+    "C(29,6,3)": 217,
+    "C(24,7,3)": 76,
+    "C(26,7,3)": 94,
+    "C(27,7,3)": 104,
+    "C(29,7,3)": 132,
+    "C(16,6,4)": 152,
+    "C(17,6,4)": 188,
+    "C(18,6,4)": 236,
+    "C(19,6,4)": 325,
+    "C(20,6,4)": 382,
+    "C(21,6,4)": 484,
+    "C(17,7,4)": 98,
+    "C(18,7,4)": 126,
+    "C(19,7,4)": 151,
+    "C(13,6,5)": 245,
+    "C(13,7,5)": 78,
+    "C(14,6,5)": 371,
+    "C(14,7,5)": 138,
+    "C(15,6,5)": 578,
+    "C(15,7,5)": 189,
+    "C(16,6,5)": 808,
+    "C(16,7,5)": 283,
+    "C(17,6,5)": 1202,
+    "C(17,7,5)": 398,
+    "C(18,6,5)": 1530,
+    "C(18,7,5)": 548
+  }
+}
