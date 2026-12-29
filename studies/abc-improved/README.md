@@ -38,7 +38,7 @@ for purposes of this study. The separate numeric comparison in
 | Path | Contents |
 |---|---|
 | `lean/AbcImproved.lean` | root facade: pure imports plus four `export`s, no theorems of its own |
-| `lean/AbcImproved/` | the sharpened proof chain, 11 modules; `PlainCount.lean`, the quadratic case from a count in two Witt coordinates; and `StableLevel.lean`, which explains the shape of the bound |
+| `lean/AbcImproved/` | the sharpened proof chain, 13 modules in all: the eleven of the original chain, plus `StableLevel.lean`, which explains the shape of the bound, and `PlainCount.lean`, the quadratic case from a count in two Witt coordinates |
 | `lean/Effective/` | explicit quantitative consequences instantiating upstream `Theorems.abc_explicit` |
 | `lean/Consequences/` | ABC-conditional Erdős closures; each theorem takes its `abc` hypothesis as an explicit argument |
 | `scripts/` | exact-arithmetic Python checks of the numeric coefficients, of the certificate table of `Tuned.lean` and of the level statements of `StableLevel.lean`; and `verify_auxiliary_rank.py`, which solves the linear system of the auxiliary polynomial exactly for small parameters |

@@ -8,6 +8,7 @@ case "${1:-}" in
              AbcImproved.Pullback AbcImproved.Range AbcImproved.Vanishing
              AbcImproved.Count AbcImproved.Rational AbcImproved.Slope AbcImproved.Comparison
              AbcImproved.Tuned AbcImproved.StableLevel AbcImproved.PlainCount)
+    # number of `#print axioms` reports in scripts/Audit-sharp.lean (not the number of modules above)
     expected=11
     ;;
   consequences)

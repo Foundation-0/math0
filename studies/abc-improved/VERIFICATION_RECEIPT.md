@@ -11,8 +11,8 @@
 ## What is checked
 
 - **Sharp:** `Defs`, `GluedSystem`, `OnLine`, `Pullback`, `Range`,
-  `Vanishing`, `Count`, `Rational`, `Slope`, `Comparison`, `Tuned`
-  under `AbcImproved.*`. This target still imports pinned upstream
+  `Vanishing`, `Count`, `Rational`, `Slope`, `Comparison`, `Tuned`,
+  `StableLevel`, `PlainCount` under `AbcImproved.*`. This target still imports pinned upstream
   infrastructure. It does not replay the separate upstream `Theorems.Abc`
   endpoint for the Effective library.
 - **Conditional consequences:** `Wave4ABC`, `Wave4Block`,
