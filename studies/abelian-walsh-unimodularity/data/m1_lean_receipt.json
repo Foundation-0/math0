@@ -1,0 +1,163 @@
+{
+  "schema": "m1.lean_receipt.v1",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "author_model": "claude-opus-5-6",
+  "lake_build_exit": 0,
+  "leanchecker_fresh_exit": 0,
+  "check_signatures_exit": 0,
+  "nanoda_exit": 0,
+  "lean_module_count": 39,
+  "lean_total_loc": 15047,
+  "proof_library_constants_audited": 2717,
+  "definition_locks_count": 99,
+  "inductive_locks_count": 33,
+  "audited_theorem_count": 40,
+  "headline_axiom_lists_pinned": 40,
+  "check_axioms_stdout_sha256": "09ad58169f6cb6036e05668f002534f4c4306f5423ff458ce1ec9225d08a9a8a",
+  "check_signatures_stdout_sha256": "917fa9a6ac309afdf30ef843c0f9a210f4e3b5ef85c3d089073e140790f5b8c9",
+  "nanoda_stdout_sha256": "6be05fff8d4d3e140724adb1076187f33a29f7cb9bf82cf0deaa3b795a9a0196",
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "float_count": 0,
+  "classical_choice_proof_lib_count": 0,
+  "theorem_axioms": {
+    "AbelianWalsh.safe_iff_U": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.excluded_minor_iff_U": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.safe_iff_noForbiddenMinor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.lemmaA_projection_closure": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.u_implies_safe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.u_safe_both": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.not_safe_Ok_and_det_ratio": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.det_ratio_six": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.not_safe_sporadics": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.Forbidden.not_safe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.Forbidden.compl": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.large_dim": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.missing_point_U": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.quad_det": [],
+    "AbelianWalsh.quad_obstruction": [],
+    "AbelianWalsh.quad_obstruction_span": [],
+    "AbelianWalsh.int_oddDomain": [
+      "propext"
+    ],
+    "AbelianWalsh.quad_needs_domain": [
+      "propext"
+    ],
+    "AbelianWalsh.cyc4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.FinAb.two_sep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.FinAb.three_sep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.FinAb.three_sep_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.FinAb.subgroup_size_pow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.twoGroup_V": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.marker_orthogonal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.marker_pair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.normalize": [
+      "propext"
+    ],
+    "AbelianWalsh.realize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.projection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.col_independent": [],
+    "AbelianWalsh.det_norms": [
+      "propext"
+    ],
+    "AbelianWalsh.no_four_in_plane": [
+      "propext"
+    ],
+    "AbelianWalsh.no_binary_U24": [],
+    "AbelianWalsh.transversal_excluded": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.lift_decomp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.proj_lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.lift_choice_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.excluded_iff": [
+      "Quot.sound"
+    ],
+    "AbelianWalsh.excluded_lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AbelianWalsh.counts": [
+      "propext"
+    ]
+  }
+}
