@@ -1,0 +1,27 @@
+MemoryMax bytes 503316480
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+ℹ [3/5] Built Blitz (3.1s)
+info: Blitz.lean:483:0: 'Blitz.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:484:0: 'Blitz.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:485:0: 'Blitz.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:486:0: 'Blitz.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:487:0: 'Blitz.family6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:488:0: 'Blitz.family12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:489:0: 'Blitz.family13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:490:0: 'Blitz.family14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:491:0: 'Blitz.family15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:492:0: 'Blitz.exact620' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:493:0: 'Blitz.exact714' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blitz.lean:494:0: 'Blitz.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+Peak through build in bytes 227209216
+replaying Blitz with --fresh
+leanchecker RC=0
+Scope peak in bytes 227209216
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
