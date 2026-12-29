@@ -1,0 +1,5 @@
+name = "butson_bh19_maxdet"
+defaultTargets = ["ButsonBH19Maxdet"]
+
+[[lean_lib]]
+name = "ButsonBH19Maxdet"
