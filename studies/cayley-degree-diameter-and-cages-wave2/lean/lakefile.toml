@@ -1,0 +1,6 @@
+name = "CayleySchreierInterconnects"
+version = "1.0.0"
+defaultTargets = ["CayleySchreierInterconnects"]
+
+[[lean_lib]]
+name = "CayleySchreierInterconnects"

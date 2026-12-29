@@ -1,0 +1,10 @@
+n 168 q 7 d 3 D 5 trial 1 missing 26 71 72 73
+n 168 q 7 d 3 D 5 trial 2 missing 10 71 72 74
+n 168 q 7 d 3 D 5 trial 28 missing 9 71 72 375
+n 168 q 7 d 3 D 5 trial 43 missing 8 71 72 425
+n 168 q 7 d 3 D 5 trial 69 missing 7 71 72 502
+n 168 q 7 d 3 D 5 trial 99 missing 6 71 72 597
+n 168 q 7 d 3 D 5 trial 133 missing 4 71 73 351
+n 168 q 7 d 3 D 5 trial 662 missing 2 71 86 358
+n 168 q 7 d 3 D 5 trial 749 missing 0 71 86 560
+done 168 749 0

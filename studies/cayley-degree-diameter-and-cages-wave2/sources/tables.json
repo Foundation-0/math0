@@ -1,0 +1,1611 @@
+{
+ "Vertex_Symmetric_Digraphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Vertex_Symmetric_Digraphs",
+  "utc": "2026-12-29T21:06:07+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "4ff50483dde1eb9aa0669838d6606a7be5ed799acac3ffbdcfd3164281feee67",
+  "tables": [
+   [
+    [
+     "d\\k",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "2",
+     "6",
+     "10",
+     "20",
+     "27",
+     "72",
+     "144",
+     "171",
+     "336",
+     "504",
+     "737",
+     ""
+    ],
+    [
+     "3",
+     "12",
+     "27",
+     "60",
+     "165",
+     "333",
+     "1 152",
+     "2 041",
+     "5 115",
+     "11 568",
+     "41 472",
+     ""
+    ],
+    [
+     "4",
+     "20",
+     "60",
+     "168",
+     "720",
+     "1 378",
+     "7 200",
+     "14 400",
+     "42 309",
+     "172 800",
+     "1 036 800",
+     "1 296 000"
+    ],
+    [
+     "5",
+     "30",
+     "120",
+     "360",
+     "2 520",
+     "5 040",
+     "40 320",
+     "86 400",
+     "362 880",
+     "1 814 405",
+     "12 700 800",
+     "15 552 000"
+    ],
+    [
+     "6",
+     "42",
+     "210",
+     "840",
+     "6 720",
+     "20 160",
+     "181 440",
+     "362 880",
+     "3 628 800",
+     "11 289 600",
+     "39 916 800",
+     "270 950 400"
+    ],
+    [
+     "7",
+     "56",
+     "336",
+     "1 680",
+     "15 120",
+     "60 480",
+     "604 800",
+     "1 814 400",
+     "19 958 400",
+     "50 803 200",
+     "479 001 600",
+     "1 828 915 200"
+    ],
+    [
+     "8",
+     "72",
+     "504",
+     "3 024",
+     "30 240",
+     "151 200",
+     "1 663 200",
+     "6 692 800",
+     "79 833 600",
+     "239 500 800",
+     "3 113 510 400",
+     "9 144 576 000"
+    ],
+    [
+     "9",
+     "90",
+     "720",
+     "5 040",
+     "55 400",
+     "332 640",
+     "3 991 680",
+     "19 958 400",
+     "259 459 200",
+     "1 037 836 800",
+     "14 329 715 200",
+     "43 589 145 600"
+    ],
+    [
+     "10",
+     "110",
+     "990",
+     "7 920",
+     "95 040",
+     "665 280",
+     "8 648 640",
+     "58 891 840",
+     "716 485 750",
+     "3 632 428 800",
+     "54 486 432 000",
+     "217 945 728 000"
+    ],
+    [
+     "11",
+     "132",
+     "1 320",
+     "11 880",
+     "154 440",
+     "1 235 520",
+     "17 297 280",
+     "121 080 960",
+     "1 816 214 400",
+     "10 897 286 400",
+     "174 356 582 400",
+     "871 782 912 000"
+    ],
+    [
+     "12",
+     "156",
+     "1 716",
+     "17 160",
+     "240 240",
+     "2 162 160",
+     "32 432 400",
+     "259 459 200",
+     "4 151 347 200",
+     "29 059 430 400",
+     "494 010 316 800",
+     "2 964 061 900 800"
+    ],
+    [
+     "13",
+     "182",
+     "2 184",
+     "24 024",
+     "360 360",
+     "3 603 600",
+     "57 657 600",
+     "518 918 400",
+     "8 831 612 800",
+     "70 572 902 400",
+     "1 270 312 243 200",
+     "8 892 185 702 400"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "Family of digraphs found by W.H.Kautz. More details are available in a paper by the author."
+    ],
+    [
+     "*",
+     "Family of digraphs found by V.Faber and J.W.Moore. More details are available also by other authors."
+    ],
+    [
+     "*",
+     "Digraph found by V.Faber and J.W.Moore. The complete set of cayley digraphs in that order was found by Eyal Loz."
+    ],
+    [
+     "*",
+     "Digraphs found by Francesc Comellas and M. A. Fiol. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Cayley digraphs found by Michael J. Dinneen. Details about this graph are available in a paper by the author."
+    ],
+    [
+     "*",
+     "Cayley digraphs found by Michael J. Dinneen. The complete set of cayley digraphs in that order was found by Eyal Loz."
+    ],
+    [
+     "*",
+     "Cayley digraphs found by Paul Hafner. Details about this graph are available in a paper by the author."
+    ],
+    [
+     "*",
+     "Cayley digraph found by Paul Hafner. The complete set of cayley digraphs in that order was found by Eyal Loz."
+    ],
+    [
+     "*",
+     "Digraphs found by J. Gómez. More details are available in two papers by the author."
+    ],
+    [
+     "*",
+     "Cayley digraphs found by Eyal Loz. More details are available in a paper by Eyal Loz and Jozef Širáň."
+    ]
+   ]
+  ]
+ },
+ "Cayley_Graphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Cayley_Graphs",
+  "utc": "2026-12-29T21:06:08+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "439cf0be3eb810bbaa26a5027ecda6b5aa8c2d7511781d8a1abdbbbb0b539a77",
+  "tables": [
+   [
+    [
+     "[math]d[/math] \\ [math]k[/math]",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "3",
+     "8",
+     "14",
+     "24",
+     "60",
+     "72",
+     "168",
+     "300",
+     "506",
+     "882"
+    ],
+    [
+     "4",
+     "13",
+     "30",
+     "84",
+     "216",
+     "513",
+     "1 155",
+     "3 080",
+     "7 550",
+     "17 604"
+    ],
+    [
+     "5",
+     "18",
+     "60",
+     "210",
+     "546",
+     "1 640",
+     "5 500",
+     "16 965",
+     "57 840",
+     "187 056"
+    ],
+    [
+     "6",
+     "32",
+     "108",
+     "375",
+     "1 395",
+     "5 115",
+     "19 383",
+     "76 461",
+     "307 845",
+     "1 253 615"
+    ],
+    [
+     "7",
+     "36",
+     "168",
+     "672",
+     "2 756",
+     "11 988",
+     "52 768",
+     "249 660",
+     "1 223 050",
+     "6 007 230"
+    ],
+    [
+     "8",
+     "48",
+     "253",
+     "1 100",
+     "5 060",
+     "23 991",
+     "131 137",
+     "734 820",
+     "4 243 100",
+     "24 897 161"
+    ],
+    [
+     "9",
+     "60",
+     "294",
+     "1 550",
+     "8 200",
+     "45 612",
+     "279 616",
+     "1 686 600",
+     "12 123 288",
+     "65 866 350"
+    ],
+    [
+     "10",
+     "72",
+     "406",
+     "2 286",
+     "13 140",
+     "81 235",
+     "583 083",
+     "4 293 452",
+     "27 997 191",
+     "201 038 922"
+    ],
+    [
+     "11",
+     "84",
+     "486",
+     "2 860",
+     "19 500",
+     "139 446",
+     "1 001 268",
+     "7 442 328",
+     "72 933 102",
+     "500 605 110"
+    ],
+    [
+     "12",
+     "96",
+     "605",
+     "3 775",
+     "29 470",
+     "229 087",
+     "1 999 500",
+     "15 924 326",
+     "158 158 875",
+     "1 225 374 192"
+    ],
+    [
+     "13",
+     "112",
+     "680",
+     "4 788",
+     "40 260",
+     "347 126",
+     "3 322 080",
+     "29 927 790",
+     "233 660 788",
+     "2 129 329 324"
+    ],
+    [
+     "14",
+     "128",
+     "873",
+     "6 510",
+     "57 837",
+     "530 448",
+     "5 600 532",
+     "50 128 239",
+     "579 328 377",
+     "7 041 746 081"
+    ],
+    [
+     "15",
+     "144",
+     "972",
+     "7 956",
+     "76 518",
+     "787 116",
+     "8 599 986",
+     "88 256 520",
+     "1 005 263 436",
+     "10 012 349 898"
+    ],
+    [
+     "16",
+     "200",
+     "1 155",
+     "9 576",
+     "100 650",
+     "1 125 264",
+     "12 500 082",
+     "135 340 551",
+     "1 995 790 371",
+     "12 951 451 931"
+    ],
+    [
+     "17",
+     "200",
+     "1 260",
+     "12 090",
+     "133 144",
+     "1 609 830",
+     "18 495 162",
+     "220 990 700",
+     "3 372 648 954",
+     ""
+    ],
+    [
+     "18",
+     "200",
+     "1 510",
+     "15 026",
+     "171 828",
+     "2 193 321",
+     "26 515 120",
+     "323 037 476",
+     "5 768 971 167",
+     ""
+    ],
+    [
+     "19",
+     "200",
+     "1 638",
+     "17 658",
+     "221 676",
+     "3 030 544",
+     "39 123 116",
+     "501 001 000",
+     "8 855 580 344",
+     ""
+    ],
+    [
+     "20",
+     "210",
+     "1 958",
+     "21 333",
+     "281 820",
+     "4 040 218",
+     "55 625 185",
+     "762 374 779",
+     "12 951 451 931",
+     ""
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "Graphs found by Michael J. Dinneen and Paul Hafner. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graph found by Mitjana M. and Francesc Comellas. This graph was also found independently by Michael Sampels."
+    ],
+    [
+     "*",
+     "Graph found by Wohlmuth, and shown to be optimal by Marston Conder."
+    ],
+    [
+     "*",
+     "Graphs found by Michael Sampels."
+    ],
+    [
+     "*",
+     "Graphs found (and verified as optimal in most cases) by Marston Conder. See Graphs found by Marston Conder for more details."
+    ],
+    [
+     "*",
+     "Optimal graph found by Marston Conder. This graph was also found independently by Eyal Loz."
+    ],
+    [
+     "*",
+     "Graph found by Eugene Curtin, and shown to be optimal by Marston Conder. This graph was also found independently by Eyal Loz."
+    ],
+    [
+     "*",
+     "Graphs found by Eyal Loz as part of the joint project The degree/diameter problem for several classes of graphs by E. Loz, H. Pérez-Rosés and G. Pineda-Villavicencio."
+    ],
+    [
+     "*",
+     "Graphs found by Eyal Loz. More details are available in a paper by Eyal Loz and Jozef Širáň."
+    ],
+    [
+     "*",
+     "Graphs found by Eyal Loz and Guillermo Pineda-Villavicencio. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graph found by P. Potočnik, P. Spiga and G. Verret, Cubic vertex-transitive graphs on up to 1280 vertices ."
+    ],
+    [
+     "*",
+     "Graphs found by Marcel Abas."
+    ]
+   ],
+   [
+    [
+     "[math]d[/math] \\ [math]k[/math]",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "3",
+     "8"
+    ],
+    [
+     "100%"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "Graphs shown to be optimal by Marston Conder."
+    ],
+    [
+     "*",
+     "Graphs shown to be optimal by P. Potočnik, P. Spiga and G. Verret."
+    ],
+    [
+     "*",
+     "Upper bound introduced by A. Hoffman, R. Singleton, Bannai, E. and Ito, T."
+    ]
+   ],
+   [
+    [
+     "[math]d[/math]",
+     "Order",
+     "% Moore Bound"
+    ],
+    [
+     "4",
+     "13",
+     "76.47%"
+    ],
+    [
+     "5",
+     "18",
+     "69.23%"
+    ],
+    [
+     "6",
+     "32",
+     "86.48%"
+    ],
+    [
+     "7",
+     "36",
+     "72%"
+    ],
+    [
+     "8",
+     "48",
+     "73.84%"
+    ],
+    [
+     "9",
+     "60",
+     "73.17%"
+    ],
+    [
+     "10",
+     "72",
+     "71.28%"
+    ],
+    [
+     "11",
+     "84",
+     "68.85%"
+    ],
+    [
+     "12",
+     "96",
+     "66.20%"
+    ],
+    [
+     "13",
+     "112",
+     "65.88%"
+    ],
+    [
+     "14",
+     "128",
+     "64.97%"
+    ],
+    [
+     "15",
+     "144",
+     "63.71%"
+    ],
+    [
+     "16",
+     "200",
+     "77.82%"
+    ],
+    [
+     "17",
+     "200",
+     "68.96%"
+    ],
+    [
+     "18",
+     "200",
+     "61.53%"
+    ],
+    [
+     "19",
+     "200",
+     "55.24%"
+    ],
+    [
+     "20",
+     "210",
+     "52.36%"
+    ],
+    [
+     "21",
+     "288",
+     "65.15%"
+    ],
+    [
+     "22",
+     "288",
+     "59.38%"
+    ],
+    [
+     "23",
+     "392",
+     "73.96%"
+    ],
+    [
+     "24",
+     "392",
+     "67.93%"
+    ],
+    [
+     "25",
+     "392",
+     "62.61%"
+    ],
+    [
+     "26",
+     "392",
+     "57.90%"
+    ],
+    [
+     "27",
+     "392",
+     "53.69%"
+    ],
+    [
+     "28",
+     "512",
+     "65.22%"
+    ],
+    [
+     "29",
+     "512",
+     "60.80%"
+    ],
+    [
+     "30",
+     "512",
+     "56.82%"
+    ]
+   ],
+   [
+    [
+     "[math]d[/math]",
+     "Order",
+     "% Moore Bound"
+    ],
+    [
+     "31",
+     "648",
+     "67.35%"
+    ],
+    [
+     "32",
+     "648",
+     "63.21%"
+    ],
+    [
+     "33",
+     "648",
+     "59.44%"
+    ],
+    [
+     "34",
+     "648",
+     "56.00%"
+    ],
+    [
+     "35",
+     "648",
+     "52.85%"
+    ],
+    [
+     "36",
+     "648",
+     "49.96%"
+    ],
+    [
+     "37",
+     "800",
+     "58.39%"
+    ],
+    [
+     "38",
+     "800",
+     "55.36%"
+    ],
+    [
+     "39",
+     "800",
+     "52.56%"
+    ],
+    [
+     "40",
+     "968",
+     "60.46%"
+    ],
+    [
+     "41",
+     "968",
+     "57.55%"
+    ],
+    [
+     "42",
+     "968",
+     "54.84%"
+    ],
+    [
+     "43",
+     "968",
+     "52.32%"
+    ],
+    [
+     "44",
+     "968",
+     "49.97%"
+    ],
+    [
+     "45",
+     "1058",
+     "52.22%"
+    ],
+    [
+     "46",
+     "1152",
+     "54.41%"
+    ],
+    [
+     "47",
+     "1152",
+     "52.12%"
+    ],
+    [
+     "48",
+     "1152",
+     "49.97%"
+    ],
+    [
+     "49",
+     "1352",
+     "56.28%"
+    ],
+    [
+     "50",
+     "1352",
+     "54.05%"
+    ],
+    [
+     "51",
+     "1352",
+     "51.96%"
+    ],
+    [
+     "52",
+     "1352",
+     "49.98%"
+    ],
+    [
+     "53",
+     "1458",
+     "51.88%"
+    ],
+    [
+     "54",
+     "1568",
+     "53.75%"
+    ],
+    [
+     "55",
+     "1568",
+     "51.81%"
+    ],
+    [
+     "56",
+     "1568",
+     "49.98%"
+    ],
+    [
+     "57",
+     "1682",
+     "51.75%"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "Optimal Cayley Graphs found by Marston Conder."
+    ],
+    [
+     "*",
+     "Cayley Graphs found by Eyal Loz."
+    ],
+    [
+     "*",
+     "Cayley Graphs found by Jana Šiagiová and Jozef Širáň."
+    ],
+    [
+     "*",
+     "Cayley Graphs found by Marcel Abas."
+    ],
+    [
+     "*",
+     "Cayley Graphs found by Marcel Abas."
+    ]
+   ]
+  ]
+ },
+ "Vertex_Symmetric_Graphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Vertex_Symmetric_Graphs",
+  "utc": "2026-12-29T21:06:07+00:00",
+  "code": "404",
+  "status": 0,
+  "sha256": "9beee7168c3dc37956f2235cf67f4848d56c691579e10e22eddc52ddfcada56f",
+  "tables": []
+ },
+ "General_Graphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_General_Graphs",
+  "utc": "2026-12-29T21:06:08+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "d4b4a3c686e7bff211c43fcca52e58f375adff9a3085adb75755eec93d9a22fa",
+  "tables": [
+   [
+    [
+     "[math]d[/math] \\ [math]k[/math]",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "3",
+     "10",
+     "20",
+     "38",
+     "70",
+     "132",
+     "196",
+     "360",
+     "600",
+     "1 250"
+    ],
+    [
+     "4",
+     "15",
+     "41",
+     "98",
+     "364",
+     "740",
+     "1 320",
+     "3 243",
+     "7 575",
+     "17 703"
+    ],
+    [
+     "5",
+     "24",
+     "72",
+     "212",
+     "624",
+     "2 772",
+     "5 516",
+     "17 030",
+     "57 840",
+     "187 056"
+    ],
+    [
+     "6",
+     "32",
+     "111",
+     "390",
+     "1 404",
+     "7 917",
+     "19 383",
+     "76 461",
+     "331 387",
+     "1 253 615"
+    ],
+    [
+     "7",
+     "50",
+     "168",
+     "672",
+     "2 756",
+     "11 988",
+     "52 768",
+     "249 660",
+     "1 223 050",
+     "6 007 230"
+    ],
+    [
+     "8",
+     "57",
+     "253",
+     "1 100",
+     "5 060",
+     "39 672",
+     "131 137",
+     "734 820",
+     "4 243 100",
+     "24 897 161"
+    ],
+    [
+     "9",
+     "74",
+     "585",
+     "1 550",
+     "8 268",
+     "75 893",
+     "279 616",
+     "1 697 688",
+     "12 123 288",
+     "65 866 350"
+    ],
+    [
+     "10",
+     "91",
+     "650",
+     "2 286",
+     "13 140",
+     "134 690",
+     "583 083",
+     "4 293 452",
+     "27 997 191",
+     "201 038 922"
+    ],
+    [
+     "11",
+     "104",
+     "715",
+     "3 200",
+     "19 500",
+     "156 864",
+     "1 001 268",
+     "7 442 328",
+     "72 933 102",
+     "600 380 000"
+    ],
+    [
+     "12",
+     "133",
+     "786",
+     "4 680",
+     "29 470",
+     "359 772",
+     "1 999 500",
+     "15 924 326",
+     "158 158 875",
+     "1 506 252 500"
+    ],
+    [
+     "13",
+     "162",
+     "856",
+     "6 560",
+     "40 260",
+     "531 440",
+     "3 322 080",
+     "29 927 790",
+     "249 155 760",
+     "3 077 200 700"
+    ],
+    [
+     "14",
+     "183",
+     "916",
+     "8 200",
+     "57 837",
+     "816 294",
+     "6 200 460",
+     "55 913 932",
+     "600 123 780",
+     "7 041 746 081"
+    ],
+    [
+     "15",
+     "187",
+     "1 215",
+     "11 712",
+     "76 518",
+     "1 417 248",
+     "8 599 986",
+     "90 001 236",
+     "1 171 998 164",
+     "10 012 349 898"
+    ],
+    [
+     "16",
+     "200",
+     "1 600",
+     "14 640",
+     "132 496",
+     "1 771 560",
+     "14 882 658",
+     "140 559 416",
+     "2 025 125 476",
+     "12 951 451 931"
+    ],
+    [
+     "17",
+     "274",
+     "1 610",
+     "19 040",
+     "133 144",
+     "3 217 872",
+     "18 495 162",
+     "220 990 700",
+     "3 372 648 954",
+     "15 317 070 720"
+    ],
+    [
+     "18",
+     "307",
+     "1 620",
+     "23 800",
+     "171 828",
+     "4 022 340",
+     "26 515 120",
+     "323 037 476",
+     "5 768 971 167",
+     "16 659 077 632"
+    ],
+    [
+     "19",
+     "338",
+     "1 638",
+     "23 970",
+     "221 676",
+     "4 024 707",
+     "39 123 116",
+     "501 001 000",
+     "8 855 580 344",
+     "18 155 097 232"
+    ],
+    [
+     "20",
+     "381",
+     "1 958",
+     "34 952",
+     "281 820",
+     "8 947 848",
+     "55 625 185",
+     "762 374 779",
+     "12 951 451 931",
+     "78 186 295 824"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "The Petersen and Hoffman–Singleton graphs."
+    ],
+    [
+     "*",
+     "Other non Moore but optimal graphs."
+    ],
+    [
+     "*",
+     "Graph found by J. Allwright."
+    ],
+    [
+     "*",
+     "Graph found by G. Wegner."
+    ],
+    [
+     "*",
+     "Graphs found by G. Exoo."
+    ],
+    [
+     "*",
+     "Graphs found by V. Pelekhaty. The adjacency list can be found here File:Pelekhaty-856-13-3.pdf ."
+    ],
+    [
+     "*",
+     "Family of graphs found by B. D. McKay, M. Miller and J. Širáň. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graphs found by J. Gómez."
+    ],
+    [
+     "*",
+     "Graph found by M. Mitjana and F. Comellas. This graph was also found independently by M. Sampels."
+    ],
+    [
+     "*",
+     "Graphs found by C. Delorme."
+    ],
+    [
+     "*",
+     "Graphs found by C. Delorme and G. Farhi."
+    ],
+    [
+     "*",
+     "Graphs found by E. Canale. (2012)"
+    ],
+    [
+     "*",
+     "Graph found by J. C. Bermond, C. Delorme, and G. Farhi"
+    ],
+    [
+     "*",
+     "Graphs found by J. Gómez and M. A. Fiol."
+    ],
+    [
+     "*",
+     "Graphs found by J. Gómez, M. A. Fiol, and O. Serra."
+    ],
+    [
+     "*",
+     "Graph found by M.A. Fiol and J.L.A. Yebra."
+    ],
+    [
+     "*",
+     "Graph found by F. Comellas and J. Gómez."
+    ],
+    [
+     "*",
+     "Graph found by Jianxiang Chen."
+    ],
+    [
+     "*",
+     "Graphs found by G. Pineda-Villavicencio, J. Gómez, M. Miller and H. Pérez-Rosés. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graphs found by E. Loz. More details are available in a paper by E. Loz and J. Širáň."
+    ],
+    [
+     "*",
+     "Graphs found by E. Loz and G. Pineda-Villavicencio. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graphs found by A. Rodriguez. (2012)"
+    ],
+    [
+     "*",
+     "Graphs found by M. Sampels."
+    ],
+    [
+     "*",
+     "Graphs found by M. J. Dinneen and P. Hafner. More details are available in a paper by the authors."
+    ],
+    [
+     "*",
+     "Graph found by M. Conder."
+    ],
+    [
+     "*",
+     "Graphs found by Brown, W. G. (1966)."
+    ],
+    [
+     "*",
+     "Graph found by M. Abas. (2017). More details are available in a paper by the author."
+    ]
+   ],
+   [
+    [
+     "[math]d[/math] \\ [math]k[/math]",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "3",
+     "10"
+    ],
+    [
+     "100%"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "The Moore bound."
+    ],
+    [
+     "*",
+     "Upper bound introduced by A. Hoffman, R. Singleton, Bannai, E. and Ito, T."
+    ],
+    [
+     "*",
+     "Upper bound introduced by Leif Jorgensen."
+    ],
+    [
+     "*",
+     "Optimal graphs found by Buset and by Molodtsov."
+    ],
+    [
+     "*",
+     "Graphs shown optimal."
+    ]
+   ]
+  ]
+ },
+ "General_Digraphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_General_Digraphs",
+  "utc": "2026-12-29T21:06:08+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "16319f79d56393d5d0a356a4c3ed0494a6b1e9a685a938d573b29a86a6c7cbe5",
+  "tables": [
+   [
+    [
+     "[math]d[/math] \\ [math]k[/math]",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "2",
+     "6",
+     "12",
+     "25",
+     "50",
+     "100",
+     "200",
+     "400",
+     "800",
+     "1600"
+    ],
+    [
+     "3",
+     "12",
+     "36",
+     "108",
+     "324",
+     "972",
+     "2 916",
+     "8 748",
+     "26 244",
+     "78 732"
+    ],
+    [
+     "4",
+     "20",
+     "80",
+     "320",
+     "1 280",
+     "5 120",
+     "20 480",
+     "81 920",
+     "327 680",
+     "1 310 720"
+    ],
+    [
+     "5",
+     "30",
+     "150",
+     "750",
+     "3 750",
+     "18 750",
+     "93 750",
+     "468 750",
+     "2 343 750",
+     "11 718 750"
+    ],
+    [
+     "6",
+     "42",
+     "252",
+     "1 512",
+     "9 072",
+     "54 432",
+     "326 592",
+     "1 959 552",
+     "11 757 312",
+     "70 543 872"
+    ],
+    [
+     "7",
+     "56",
+     "392",
+     "2 744",
+     "19 208",
+     "134 456",
+     "941 192",
+     "6 588 344",
+     "46 118 408",
+     "322 828 856"
+    ],
+    [
+     "8",
+     "72",
+     "576",
+     "4 608",
+     "36 864",
+     "294 912",
+     "2 359 296",
+     "18 874 368",
+     "150 994 944",
+     "1 207 959 552"
+    ],
+    [
+     "9",
+     "90",
+     "810",
+     "7 290",
+     "65 610",
+     "590 490",
+     "5 314 410",
+     "47 829 690",
+     "430 467 210",
+     "3 874 204 890"
+    ],
+    [
+     "10",
+     "110",
+     "1 100",
+     "11 000",
+     "110 000",
+     "1 100 000",
+     "11 000 000",
+     "110 000 000",
+     "1 100 000 000",
+     "11 000 000 000"
+    ],
+    [
+     "11",
+     "132",
+     "1 452",
+     "15 972",
+     "175 692",
+     "1 932 612",
+     "21 258 732",
+     "233 846 052",
+     "2 572 306 572",
+     "28 295 372 292"
+    ],
+    [
+     "12",
+     "156",
+     "1 872",
+     "22 464",
+     "269 568",
+     "3 234 816",
+     "38 817 792",
+     "465 813 504",
+     "5 589 762 048",
+     "67 077 144 576"
+    ],
+    [
+     "13",
+     "182",
+     "2 366",
+     "30 758",
+     "399 853",
+     "5 198 102",
+     "67 575 326",
+     "878 479 238",
+     "11 420 230 094",
+     "148 462 991 222"
+    ]
+   ],
+   [
+    [
+     "Color",
+     "Details"
+    ],
+    [
+     "*",
+     "Alegre digraph and the corresponding line digraphs."
+    ],
+    [
+     "*",
+     "Kautz digraphs."
+    ]
+   ]
+  ]
+ },
+ "Vertex_Transitive_Graphs": {
+  "url": "http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Vertex_Transitive_Graphs",
+  "utc": "2026-12-29T21:06:08+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "7ba326298d97b82ee048c24fb31b51a57f650daf80ccdbe3ac683ad07e0ccd95",
+  "tables": []
+ },
+ "secure": {
+  "url": "https://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Vertex_Symmetric_Digraphs",
+  "utc": "2026-12-29T21:06:07+00:00",
+  "code": "000",
+  "status": 60,
+  "sha256": null,
+  "tables": []
+ },
+ "updates": {
+  "url": "https://quantavane.com/achievements/vertex-symmetric-digraphs/",
+  "utc": "2026-12-29T21:06:06+00:00",
+  "code": "200",
+  "status": 0,
+  "sha256": "198f75a9f923660fe0c918c85e65418993d52c372de59f462083f24ade696025",
+  "tables": [
+   [
+    [
+     "Record",
+     "Previous best",
+     "Ours",
+     "Margin",
+     "Status"
+    ],
+    [
+     "(2,10)",
+     "504 Faber and Moore",
+     "≥ 660",
+     "+156",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected; also proved in Lean 4"
+    ],
+    [
+     "(2,11)",
+     "737 Dinneen",
+     "≥ 1,092",
+     "+355",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(2,12)",
+     "none the cell was open",
+     "≥ 2,184",
+     "first entry",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(3,5)",
+     "165 Hafner",
+     "≥ 168",
+     "+3",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected; also proved in Lean 4"
+    ],
+    [
+     "(3,6)",
+     "333 Dinneen",
+     "≥ 336",
+     "+3",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected; also proved in Lean 4"
+    ],
+    [
+     "(3,8)",
+     "2,041 Loz",
+     "≥ 2,184",
+     "+143",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(3,9)",
+     "5,115 Loz",
+     "≥ 6,072",
+     "+957",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(3,10)",
+     "11,568 Loz",
+     "≥ 12,180",
+     "+612",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(3,12)",
+     "none the cell was open",
+     "≥ 74,412",
+     "first entry",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(4,9)",
+     "42,309 Loz",
+     "≥ 42,504",
+     "+195",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(4,12)",
+     "1,296,000 Gómez",
+     "≥ 1,721,400",
+     "+425,400",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(5,12)",
+     "15,552,000 Gómez",
+     "≥ 19,136,208",
+     "+3,584,208",
+     "submitted to the keeper sent to the table's keepers, 11 November 2026 Three separate programs; red controls rejected"
+    ],
+    [
+     "(4,8) a Cayley digraph of PSL(2,31)",
+     "14,400 the table’s listed value, 2019",
+     "≥ 14,880",
+     "+480",
+     "verified, not yet sent goes to the table’s keepers with our next note Three separate programs (every vertex at diameter 8); red controls rejected"
+    ],
+    [
+     "(3,3) the line digraph of the symmetric digraph of the Petersen graph; not a Cayley digraph (its automorphism group, S5, has no subgroup of order 30), which may be why searches over Cayley digraphs missed it",
+     "27 the table’s listed value",
+     "≥ 30",
+     "+3",
+     "submitted to the keeper sent to the table’s keeper, 15 November 2026 Separately written programs (the order, the degrees, and the diameter by breadth-first search from every vertex) and explicit automorphisms for vertex-transitivity"
+    ],
+    [
+     "(7,3) the line digraph of the symmetric digraph of the Hoffman–Singleton graph, vertex-transitive because that graph is arc-transitive",
+     "336 the table’s listed value",
+     "≥ 350",
+     "+14",
+     "submitted to the keeper sent to the table’s keeper, 15 November 2026 Separately written programs (the order, the degrees, and the diameter by breadth-first search from every vertex) and explicit automorphisms for vertex-transitivity"
+    ]
+   ]
+  ]
+ }
+}

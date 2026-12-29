@@ -1,0 +1,8 @@
+n 660 q 11 d 2 D 10 trial 1 missing 51 144 145
+n 660 q 11 d 2 D 10 trial 3 missing 24 144 147
+n 660 q 11 d 2 D 10 trial 9 missing 10 144 153
+n 660 q 11 d 2 D 10 trial 18 missing 9 144 195
+n 660 q 11 d 2 D 10 trial 39 missing 8 144 1343
+n 660 q 11 d 2 D 10 trial 46 missing 7 144 1376
+n 660 q 11 d 2 D 10 trial 119 missing 0 145 1672
+done 660 119 0

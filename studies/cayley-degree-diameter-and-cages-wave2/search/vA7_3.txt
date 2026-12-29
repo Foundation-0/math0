@@ -1,0 +1,7 @@
+A7 m 17 mode 3 trial 1 missing 42432 2400 1 1750 4 1366 16 2098 13
+A7 m 17 mode 3 trial 2 missing 39984 773 1 243 4 1371 16 223 13
+A7 m 17 mode 3 trial 3 missing 159 593 1 2418 4 877 16 513 13
+A7 m 17 mode 3 trial 4 missing 56 1646 1 2143 4 1543 16 432 13
+A7 m 17 mode 3 trial 8 missing 27 1622 1 384 4 2186 16 2164 13
+A7 m 17 mode 3 trial 28 missing 8 2396 1 2199 4 2214 16 2410 13
+done 190000 8

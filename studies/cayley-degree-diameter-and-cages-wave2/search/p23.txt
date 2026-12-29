@@ -1,0 +1,10 @@
+n 6072 q 23 d 3 D 9 trial 1 missing 56 645 646 647
+n 6072 q 23 d 3 D 9 trial 5 missing 29 645 646 651
+n 6072 q 23 d 3 D 9 trial 10 missing 24 645 646 656
+n 6072 q 23 d 3 D 9 trial 51 missing 21 645 646 770
+n 6072 q 23 d 3 D 9 trial 117 missing 17 645 646 888
+n 6072 q 23 d 3 D 9 trial 692 missing 15 645 646 13171
+n 6072 q 23 d 3 D 9 trial 1035 missing 10 645 646 13969
+n 6072 q 23 d 3 D 9 trial 6494 missing 6 645 647 14018
+n 6072 q 23 d 3 D 9 trial 463215 missing 0 645 12192 13770
+done 6072 463215 0

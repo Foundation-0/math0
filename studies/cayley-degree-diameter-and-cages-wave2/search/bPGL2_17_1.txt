@@ -1,0 +1,11 @@
+PGL2_17 m 9 mode 1 trial 1 missing 73 1778 1 3411 3 4824 8 255 6
+PGL2_17 m 9 mode 1 trial 9 missing 61 514 1 1253 3 3986 8 2625 6
+PGL2_17 m 9 mode 1 trial 12 missing 42 2707 1 4585 3 3686 8 1886 6
+PGL2_17 m 9 mode 1 trial 37 missing 35 76 1 4741 3 405 8 4 6
+PGL2_17 m 9 mode 1 trial 148 missing 24 1572 1 3483 3 1602 8 1008 6
+PGL2_17 m 9 mode 1 trial 1840 missing 22 736 1 3732 3 4514 8 3432 6
+PGL2_17 m 9 mode 1 trial 2313 missing 15 2330 1 702 3 1123 8 1312 6
+PGL2_17 m 9 mode 1 trial 3502 missing 10 124 1 1782 3 1607 8 3067 6
+PGL2_17 m 9 mode 1 trial 9221 missing 8 4404 1 1396 3 1864 8 1480 6
+PGL2_17 m 9 mode 1 trial 164180 missing 4 3808 1 743 3 2577 8 654 6
+done 460000 4

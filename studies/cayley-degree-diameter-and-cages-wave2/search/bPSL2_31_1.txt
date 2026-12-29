@@ -1,0 +1,13 @@
+PSL2_31 m 3 mode 1 trial 1 missing 50 6073 0 710 1 774 0 12107 2
+PSL2_31 m 3 mode 1 trial 3 missing 23 11387 0 4659 1 3014 0 4613 2
+PSL2_31 m 3 mode 1 trial 7 missing 13 11671 0 3679 1 4181 0 14672 2
+PSL2_31 m 3 mode 1 trial 157 missing 12 9389 0 9575 1 14654 0 7782 2
+PSL2_31 m 3 mode 1 trial 188 missing 11 1282 0 3655 1 396 0 13321 2
+PSL2_31 m 3 mode 1 trial 541 missing 10 11013 0 626 1 5049 0 11017 2
+PSL2_31 m 3 mode 1 trial 655 missing 7 10901 0 2733 1 9655 0 3004 2
+PSL2_31 m 3 mode 1 trial 1306 missing 5 1140 0 7943 1 3548 0 5192 2
+PSL2_31 m 3 mode 1 trial 2486 missing 4 12101 0 14319 1 4601 0 14125 2
+PSL2_31 m 3 mode 1 trial 22705 missing 3 14318 0 9030 1 1421 0 12981 2
+PSL2_31 m 3 mode 1 trial 38735 missing 2 3374 0 8233 1 6626 0 5877 2
+PSL2_31 m 3 mode 1 trial 138210 missing 1 13819 0 3433 1 12657 0 3935 2
+PSL2_31 m 3 mode 1 trial 265908 missing 0 7903 0 9442 1 7512 0 3 2

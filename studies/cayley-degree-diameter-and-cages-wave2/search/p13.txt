@@ -1,0 +1,14 @@
+n 2184 q 13 d 3 D 8 trial 1 missing 1092 183 184 185
+n 2184 q 13 d 3 D 8 trial 10 missing 165 183 184 195
+n 2184 q 13 d 3 D 8 trial 11 missing 36 183 184 196
+n 2184 q 13 d 3 D 8 trial 13 missing 14 183 184 198
+n 2184 q 13 d 3 D 8 trial 14 missing 12 183 184 199
+n 2184 q 13 d 3 D 8 trial 17 missing 10 183 184 202
+n 2184 q 13 d 3 D 8 trial 264 missing 9 183 184 2329
+n 2184 q 13 d 3 D 8 trial 268 missing 6 183 184 2333
+n 2184 q 13 d 3 D 8 trial 324 missing 5 183 184 2396
+n 2184 q 13 d 3 D 8 trial 4065 missing 3 183 186 2256
+n 2184 q 13 d 3 D 8 trial 4185 missing 2 183 186 2406
+n 2184 q 13 d 3 D 8 trial 4751 missing 1 183 186 3200
+n 2184 q 13 d 3 D 8 trial 98768 missing 0 183 331 2269
+done 2184 98768 0

@@ -1,0 +1,12 @@
+PSL2_17 m 18 mode 2 trial 1 missing 197 536 2 2042 3 930 16 1479 15
+PSL2_17 m 18 mode 2 trial 2 missing 64 1107 2 2431 3 1936 16 1612 15
+PSL2_17 m 18 mode 2 trial 3 missing 55 1885 2 21 3 244 16 2271 15
+PSL2_17 m 18 mode 2 trial 76 missing 53 2350 2 2229 3 287 16 2368 15
+PSL2_17 m 18 mode 2 trial 150 missing 42 1602 2 1775 3 77 16 187 15
+PSL2_17 m 18 mode 2 trial 285 missing 30 2095 2 1642 3 76 16 1451 15
+PSL2_17 m 18 mode 2 trial 2042 missing 28 1342 2 1441 3 2166 16 2211 15
+PSL2_17 m 18 mode 2 trial 2475 missing 27 401 2 57 3 1250 16 1176 15
+PSL2_17 m 18 mode 2 trial 4981 missing 25 179 2 1293 3 2297 16 847 15
+PSL2_17 m 18 mode 2 trial 9617 missing 22 587 2 1867 3 1316 16 736 15
+PSL2_17 m 18 mode 2 trial 12724 missing 17 972 2 2245 3 1469 16 152 15
+done 500000 17
