@@ -1,0 +1,5 @@
+Original seal 2026-12-29T20:02:12Z (pre-release identifiers)
+9e5ccc3b18b7c62ad3988395fc24299a9e7e0bdbbcab9cb2cee8cbf091813a84  PREREGISTRATION.json
+Release re-seal 2026-12-29T20:35:34Z after public identifier scrubbing
+5ef28b859d1ba04667acef810cd59871b23cbcd31cec6207e81519dee0a489b0  PREREGISTRATION.json
+PREREGISTRATION.json: OK

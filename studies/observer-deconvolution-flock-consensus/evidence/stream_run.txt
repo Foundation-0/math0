@@ -1,0 +1,32 @@
+2026-12-29T20:05:26.078035+00:00 seal 5ef28b859d1ba04667acef810cd59871b23cbcd31cec6207e81519dee0a489b0
+iid 256 6201 both bit depths
+iid 256 6202 both bit depths
+iid 256 6203 both bit depths
+iid 256 6204 both bit depths
+iid 256 6205 both bit depths
+iid 512 6201 both bit depths
+iid 512 6202 both bit depths
+iid 512 6203 both bit depths
+iid 512 6204 both bit depths
+iid 512 6205 both bit depths
+iid 1024 6201 both bit depths
+iid 1024 6202 both bit depths
+iid 1024 6203 both bit depths
+iid 1024 6204 both bit depths
+iid 1024 6205 both bit depths
+smol 256 6201 both bit depths
+smol 256 6202 both bit depths
+smol 256 6203 both bit depths
+smol 256 6204 both bit depths
+smol 256 6205 both bit depths
+smol 512 6201 both bit depths
+smol 512 6202 both bit depths
+smol 512 6203 both bit depths
+smol 512 6204 both bit depths
+smol 512 6205 both bit depths
+smol 1024 6201 both bit depths
+smol 1024 6202 both bit depths
+smol 1024 6203 both bit depths
+smol 1024 6204 both bit depths
+smol 1024 6205 both bit depths
+2026-12-29T20:06:34.566460+00:00 complete

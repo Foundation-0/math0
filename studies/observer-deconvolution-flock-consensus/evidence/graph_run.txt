@@ -1,0 +1,15 @@
+2026-12-29T20:04:37Z
+PREREGISTRATION.json: OK
+grid N=64 complete
+regular N=64 complete
+dense N=64 complete
+grid N=256 complete
+regular N=256 complete
+dense N=256 complete
+grid N=1024 complete
+regular N=1024 complete
+dense N=1024 complete
+grid N=4096 complete
+regular N=4096 complete
+dense N=4096 complete
+2026-12-29T20:04:46Z
