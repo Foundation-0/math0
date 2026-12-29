@@ -1,0 +1,8 @@
+/reference/qc/
+/reference/tfp/
+/special/out/
+/special/splits/
+/extras/out/
+*.log
+__pycache__/
+.ruff_cache/

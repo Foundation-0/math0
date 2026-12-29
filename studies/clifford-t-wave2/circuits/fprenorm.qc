@@ -1,0 +1,351 @@
+.v q1 q2 a1 a2 a3 x1 x2 x3 x4 t
+.i q1 q2 a1 a2 a3 x1 x2 x3 x4 t
+BEGIN
+X t
+CNOT x1 t
+H q1
+CNOT t x2
+T q1
+T t
+T* x2
+CNOT t x2
+CNOT x2 q1
+CNOT t x2
+CNOT q1 t
+CNOT q1 x2
+T* q1
+T* x2
+T t
+CNOT q1 x2
+CNOT q1 t
+CNOT t x2
+CNOT x2 q1
+H q1
+CNOT q1 t
+H q2
+CNOT x2 q2
+CNOT t x2
+CNOT x2 x3
+T q2
+T x2
+T* x3
+CNOT x2 x3
+CNOT t x2
+CNOT x2 q2
+CNOT x2 q2
+CNOT x3 q2
+CNOT t x3
+CNOT q2 t
+CNOT q2 x3
+T* q2
+T* x3
+T t
+CNOT q2 x3
+CNOT q2 t
+CNOT t x3
+CNOT x3 q2
+CNOT x2 q2
+H q2
+CNOT q2 t
+CNOT q1 q2
+H q1
+CNOT x2 q1
+CNOT x3 q1
+CNOT q1 t
+CNOT q1 x4
+T q1
+T* x4
+T* t
+CNOT q1 x4
+CNOT q1 t
+CNOT x3 q1
+CNOT x2 q1
+CNOT x2 q1
+CNOT x3 q1
+CNOT x4 q1
+CNOT t q1
+CNOT x3 x2
+CNOT x4 x2
+CNOT t x4
+CNOT x2 t
+CNOT x2 x4
+T x2
+T x4
+T* t
+T q1
+CNOT x2 x4
+CNOT x2 t
+CNOT t x4
+CNOT x4 x2
+CNOT x3 x2
+CNOT t q1
+CNOT x4 q1
+CNOT x3 q1
+CNOT x2 q1
+H q1
+CNOT q1 q2
+CNOT x4 a2
+CNOT x3 a3
+CNOT x2 x1
+H x4
+H x3
+H x2
+H t
+CNOT t q2
+CNOT x3 a2
+CNOT t a2
+CNOT x3 x1
+CNOT x4 t
+CNOT x3 x4
+CNOT x2 x3
+CNOT x1 x2
+CNOT a3 x2
+CNOT a3 x3
+CNOT a3 x1
+CNOT a2 x4
+CNOT a2 a3
+CNOT a2 x2
+CNOT a2 x3
+CNOT a2 x1
+CNOT q1 x4
+CNOT q1 t
+CNOT q1 a3
+CNOT q1 a2
+CNOT q1 x2
+CNOT q1 x3
+CNOT q1 x1
+CNOT q1 q2
+T q1
+T q2
+T* x1
+T* x3
+T x2
+T* a2
+T a3
+T* t
+T x4
+CNOT q1 q2
+CNOT q1 x1
+CNOT q1 x3
+CNOT q1 x2
+CNOT q1 a2
+CNOT q1 a3
+CNOT q1 t
+CNOT q1 x4
+CNOT a2 x1
+CNOT a2 x3
+CNOT a2 x2
+CNOT a2 a3
+CNOT a2 x4
+CNOT a3 x1
+CNOT a3 x3
+CNOT a3 x2
+CNOT x1 x2
+CNOT x2 x3
+CNOT x3 x4
+CNOT x4 t
+CNOT x3 x1
+CNOT t a2
+CNOT x3 a2
+CNOT t q2
+CNOT t q2
+CNOT x3 a2
+CNOT t a2
+CNOT x3 x1
+CNOT x4 t
+CNOT x3 x4
+CNOT x2 x3
+CNOT x1 x2
+CNOT a3 x2
+CNOT a3 x3
+CNOT a3 x1
+CNOT a2 x4
+CNOT a2 a3
+CNOT a2 x2
+CNOT a2 x3
+CNOT a2 x1
+T* q2
+T x1
+T x3
+T* x2
+T a2
+T* a3
+T t
+T* x4
+CNOT a2 x1
+CNOT a2 x3
+CNOT a2 x2
+CNOT a2 a3
+CNOT a2 x4
+CNOT a3 x1
+CNOT a3 x3
+CNOT a3 x2
+CNOT x1 x2
+CNOT x2 x3
+CNOT x3 x4
+CNOT x4 t
+CNOT x3 x1
+CNOT t a2
+CNOT x3 a2
+CNOT t q2
+H x4
+H x3
+H x2
+H t
+CNOT x4 a2
+CNOT x3 a3
+CNOT x2 x1
+CNOT q1 q2
+CNOT x4 a1
+CNOT x3 a2
+CNOT x2 a3
+H x4
+H x3
+H x2
+CNOT a1 q2
+CNOT x4 q2
+CNOT x4 a1
+CNOT x2 a2
+CNOT x4 a2
+CNOT x3 x2
+CNOT x4 x3
+CNOT a2 x2
+CNOT a2 a3
+CNOT a1 x2
+CNOT a1 x3
+CNOT a1 a3
+CNOT a1 a2
+T* a1
+T a2
+T* a3
+T x3
+T* x2
+T x4
+T q2
+CNOT a1 a2
+CNOT a1 a3
+CNOT a1 x3
+CNOT a1 x2
+CNOT a2 a3
+CNOT a2 x2
+CNOT x4 x3
+CNOT x3 x2
+CNOT x4 a2
+CNOT x2 a2
+CNOT x4 a1
+CNOT x4 q2
+CNOT a1 q2
+CNOT x4 q2
+CNOT x3 a1
+CNOT x4 a1
+CNOT x3 a3
+CNOT x2 x3
+CNOT a3 x4
+CNOT a3 x2
+CNOT a2 x4
+CNOT a2 x2
+CNOT a2 x3
+CNOT a2 a3
+CNOT a1 x4
+CNOT a1 a2
+CNOT a1 x2
+CNOT a1 x3
+CNOT a1 a3
+CNOT q2 a2
+CNOT q2 a1
+CNOT q2 x2
+CNOT q2 x3
+CNOT q2 a3
+T* a3
+T* x3
+T x2
+T* a1
+T a2
+T* q2
+T x4
+CNOT q2 a3
+CNOT q2 x3
+CNOT q2 x2
+CNOT q2 a1
+CNOT q2 a2
+CNOT a1 a3
+CNOT a1 x3
+CNOT a1 x2
+CNOT a1 a2
+CNOT a1 x4
+CNOT a2 a3
+CNOT a2 x3
+CNOT a2 x2
+CNOT a2 x4
+CNOT a3 x2
+CNOT a3 x4
+CNOT x2 x3
+CNOT x3 a3
+CNOT x4 a1
+CNOT x3 a1
+CNOT x4 q2
+H x4
+H x3
+H x2
+CNOT x4 a1
+CNOT x3 a2
+CNOT x2 a3
+CNOT q1 q2
+CNOT x2 a1
+CNOT x1 a2
+H x2
+H x1
+CNOT a1 q2
+CNOT x2 q2
+CNOT x2 a1
+CNOT x1 a2
+CNOT x2 a2
+CNOT x2 x1
+CNOT a1 a2
+CNOT a1 x1
+T* a1
+T x1
+T* a2
+T x2
+T q2
+CNOT a1 x1
+CNOT a1 a2
+CNOT x2 x1
+CNOT x2 a2
+CNOT x1 a2
+CNOT x2 a1
+CNOT x2 q2
+CNOT a1 q2
+CNOT x2 q2
+CNOT a2 a1
+CNOT x1 a2
+CNOT x2 a2
+CNOT x2 x1
+CNOT a1 x1
+CNOT a1 a2
+CNOT a1 x2
+CNOT q2 x1
+CNOT q2 a2
+CNOT q2 x2
+T* x2
+T* a2
+T x1
+T* q2
+T a1
+CNOT q2 x2
+CNOT q2 a2
+CNOT q2 x1
+CNOT a1 x2
+CNOT a1 a2
+CNOT a1 x1
+CNOT x2 x1
+CNOT x2 a2
+CNOT x1 a2
+CNOT a2 a1
+CNOT x2 q2
+S q2
+H x2
+H x1
+CNOT x2 a1
+CNOT x1 a2
+END

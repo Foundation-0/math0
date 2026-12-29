@@ -1,0 +1,87 @@
+.v x0 x1 x2 y0 y1 y2 y3 y4 y5
+.i x0 x1 x2 y0 y1 y2 y3 y4 y5
+BEGIN
+CNOT y5 y4
+CNOT x0 y4
+CNOT x2 y4
+CNOT x2 y5
+CNOT y3 y0
+CNOT y3 y2
+CNOT y2 y0
+H y2
+CNOT y2 x1
+CNOT y4 x1
+T x1
+CNOT y4 x1
+CNOT y2 x1
+CNOT y5 y3
+H y5
+CNOT y5 x0
+CNOT y4 y2
+CNOT x0 x2
+T* y2
+T x0
+T* x2
+CNOT x0 x2
+CNOT y5 x0
+CNOT y5 x2
+T* y5
+T x2
+CNOT y5 x2
+H y5
+CNOT y5 y2
+CNOT y5 y4
+T* y4
+T y2
+CNOT y5 y4
+CNOT y5 y2
+CNOT y4 y2
+CNOT y4 x1
+CNOT y5 x1
+CNOT x1 y2
+T x1
+T* y2
+CNOT x1 y2
+CNOT y5 x1
+CNOT y4 x1
+CNOT y5 y3
+CNOT y2 y4
+CNOT x1 y4
+CNOT y5 y4
+CNOT y2 y4
+CNOT x1 y4
+CNOT y5 y4
+H y5
+CNOT x2 x0
+CNOT y5 x0
+CNOT y5 x1
+CNOT y5 x2
+CNOT y4 y5
+CNOT x1 y4
+T x1
+T* x2
+T x0
+T y5
+T* y4
+CNOT x1 y4
+CNOT y4 y5
+CNOT y5 x2
+CNOT y5 x1
+CNOT y5 x0
+CNOT x2 x0
+H y2
+CNOT y5 x0
+T* x0
+CNOT y5 x0
+CNOT y2 y0
+H y5
+T* x1
+CNOT y5 y3
+CNOT y3 y1
+CNOT x2 y5
+CNOT x1 y5
+CNOT x1 y2
+CNOT x1 y0
+CNOT y4 y0
+X y0
+END

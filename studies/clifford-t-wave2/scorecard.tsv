@@ -1,0 +1,46 @@
+name	width	raw_T	T	depth	CX	H	method	omega	paper_T	paper_source	paper_url	best_T	source	url	paired_T	paired_D	paired_source	tower_derived	previous_T	previous_D	count_threshold	tag
+adder_8	24	399	79	24	282	30	delta+ANF	0	153	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	153	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	156	40	TfP	-	79	58	79	N1 D
+barenco_tof_10	19	224	72	36	178	34	delta+bits	0	72	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	72	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	72	72	TfP	-	-	-	72	N1 D
+barenco_tof_3	5	28	16	8	24	6	delta+ANF+cyclotomic	0	16	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	16	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	16	8	Tpar	-	-	-	16	N0
+barenco_tof_4	7	56	24	12	46	10	delta+ANF+cyclotomic	0	24	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	24	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	24	24	TfP	-	-	-	24	N1 D
+barenco_tof_5	9	84	32	16	68	14	delta+ANF+cyclotomic	0	32	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	32	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	32	32	TfP	-	-	-	32	N1 D
+csla_mux_3	15	70	39	9	374	14	delta+ANF	0	40	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	40	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	40	34	TfP	-	39	39	39	N1 D
+csum_mux_9	30	196	71	6	926	28	paths	0	71	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	71	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	71	69	TfP	-	-	-	71	N1 D
+cycle_17_3	35	4739	1725	628	6857	654	delta+ANF*3	0	1797	PyZX+TODD	https://arxiv.org/pdf/1903.10477v3#page=4	1797	PyZX+TODD	https://arxiv.org/pdf/1903.10477v3#page=4	1975	1360	Feynopt	-	-	-	1797	N0 conditional
+fprenorm	10	112	60	12	261	24	delta+bits	0	-	-	-	94	Feynopt	https://github.com/meamy/feynman/releases/tag/v0.1.0	94	40	Feynopt	-	-	-	94	N1 T
+gf2^10_mult	30	700	139	5	3441	20	delta+ANF	0	157	VarTODD	https://arxiv.org/pdf/2603.29894v2#page=5	139	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-10	252	193	TfP	-	-	-	139	N1 D
+gf2^128_mult	384	114688	2901	8	619989	256	delta+ANF	0	11545	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	11545	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	65664	1145	Feynopt	3069	-	-	3069	N1 T
+gf2^16_mult	48	1792	261	6	10049	32	delta+ANF	0	425	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	261	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-16	1040	24	Tpar	-	267	267	261	N1 D
+gf2^256_mult	768	458752	6037	8	2444799	512	delta+ANF	0	34731	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	34731	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	-	-	-	6237	-	-	6237	N1 T
+gf2^32_mult	96	7168	437	5	26312	64	delta+ANF	0	3213	FastTODD-direct	https://arxiv.org/pdf/2407.08695v2#page=23	3213	FastTODD-direct	https://arxiv.org/pdf/2407.08695v2#page=23	4128	47	Tpar	-	-	-	3213	N1 T
+gf2^4_mult	12	112	39	4	359	8	delta+ANF	0	39	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	39	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	39	37	TfP	-	-	-	39	N1 D
+gf2^5_mult	15	175	59	4	610	10	delta+ANF	0	59	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	59	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	59	54	TfP	-	-	-	59	N1 D
+gf2^64_mult	192	28672	1333	7	148077	128	delta+ANF	0	3817	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	3817	FastTODD+K	https://arxiv.org/pdf/2407.08695v2#page=23	16448	569	Feynopt	1485	-	-	1485	N1 T
+gf2^6_mult	18	252	69	4	999	12	delta+ANF	0	77	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	69	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-6	77	77	TfP	-	-	-	69	N1 D
+gf2^7_mult	21	343	97	5	1650	14	delta+ANF	0	101	VarTODD	https://arxiv.org/pdf/2603.29894v2#page=5	97	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-7	101	100	TfP	-	-	-	97	N1 D
+gf2^8_mult	24	448	99	5	1759	16	delta+ANF	0	123	ATQ	https://arxiv.org/pdf/2402.14396v2#page=9	99	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-8	154	122	TfP	-	115	114	99	N1 D
+gf2^9_mult	27	567	135	5	2796	18	delta+ANF	0	139	VarTODD	https://arxiv.org/pdf/2603.29894v2#page=5	135	QArena	https://qarena.ai/b/tcount/leaderboard?i=mult-9	215	164	TfP	-	-	-	135	N1 D
+grover_5	9	336	0	0	0	6	cyclotomic	0	154	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	0	TfP	https://www.tokensforprogress.org/verifications/vrn_gv0kjali3h	0	0	TfP	-	-	-	0	N0
+ham15-high	20	2457	749	265	2859	326	delta+bits	2	936	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	936	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	1001	821	TfP	-	1587	1105	936	N1 T
+ham15-low	17	161	81	34	298	38	delta+bits	0	89	MCRC	https://arxiv.org/pdf/2612.06602v1#page=5	88	TfP	https://www.tokensforprogress.org/verifications/vrn_dsspioldvw	88	56	TfP	-	85	71	85	N1 T
+ham15-med	17	574	153	46	1204	74	delta+bits	0	193	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	184	TfP	https://www.tokensforprogress.org/verifications/vrn_dveyzb5mzz	184	123	TfP	-	180	139	180	N1 T
+hwb10	16	29939	14374	5172	51830	6154	delta+bits*80,paths*64	6	15681	Qsyn	https://arxiv.org/pdf/2405.07197v3	15681	Qsyn	https://arxiv.org/pdf/2405.07197v3	16401	9426	Feynopt	-	-	-	15681	N1 T
+hwb11	15	84196	35825	12652	140573	14638	delta+bits*278	1	44188	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	44188	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	45614	27151	Feynopt	-	-	-	44188	N1 T
+hwb12	20	171465	74973	24376	244789	32260	delta+bits*439,paths*226	1	85233	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	85233	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	-	-	-	-	-	-	85233	N1 T
+hwb6	7	105	59	26	250	26	delta+bits+cyclotomic	6	66	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	63	TfP	https://www.tokensforprogress.org/verifications/vrn_c1gzr23y88	63	34	TfP	-	67	53	63	N1 T
+hwb8	12	5887	2607	1006	10933	1134	delta+bits	3	3200	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	3200	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	3517	2276	PyZX	-	-	-	3200	N1 T
+mod5_4	5	28	7	3	28	2	delta+ANF+cyclotomic	0	7	PyZX+TODD	https://arxiv.org/pdf/1903.10477v3#page=4	7	PyZX+TODD	https://arxiv.org/pdf/1903.10477v3#page=4	7	4	TfP	-	-	-	7	N1 D
+mod_adder_1024	28	1995	931	295	5423	330	delta+bits	0	933	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	931	TfP	https://www.tokensforprogress.org/verifications/vrn_ud77etu83y	931	694	TfP	-	-	-	931	N1 D
+mod_adder_1048576	58	17290	6675	2323	25106	2492	delta+ANF*17,paths*3	0	7298	T-par	https://github.com/meamy/t-par/blob/2141d1b4669b4e40e38749e1e9d5901cfcfdf948/Benchmarks/Benchmarks-opt.zip	7298	T-par	https://github.com/meamy/t-par/blob/2141d1b4669b4e40e38749e1e9d5901cfcfdf948/Benchmarks/Benchmarks-opt.zip	7298	1910	Tpar	-	-	-	7298	N0 conditional
+mod_mult_55	9	49	17	6	59	6	delta+ANF+cyclotomic	0	20	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	18	TfP	https://www.tokensforprogress.org/verifications/vrn_0ak6jytmrp	18	11	TfP	-	17	14	17	N1 D
+mod_red_21	11	119	62	23	139	30	delta+bits	6	64	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	64	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	65	41	TfP	-	-	-	64	N1 T
+qcla_adder_10	36	238	79	15	1028	20	delta+ANF	0	131	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	131	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	132	59	TfP	-	79	79	79	N1 D
+qcla_com_7	24	203	67	17	297	27	delta+ANF	0	91	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	86	TfP	https://www.tokensforprogress.org/verifications/vrn_csewk886tp	86	34	TfP	-	67	49	67	N1 D
+qcla_mod_7	26	413	155	44	1112	54	delta+bits	1	204	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	202	TfP	https://www.tokensforprogress.org/verifications/vrn_rch6e8ud70	202	97	TfP	-	187	120	187	N1 T
+qft_4	5	69	59	39	101	46	cyclotomic	2	64	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	59	TfP	https://www.tokensforprogress.org/verifications/vrn_oszodd0z2f	59	52	TfP	-	-	-	59	N1 D
+rc_adder_6	14	77	47	14	109	22	paths	0	47	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	47	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	47	30	Feynopt	-	47	35	47	N1 D
+tof_10	19	119	71	20	136	34	paths	0	71	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	71	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	71	27	Tpar	-	-	-	71	N1 D
+tof_3	5	21	15	6	20	6	paths+cyclotomic	0	15	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	15	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	15	6	Tpar	-	-	-	15	N0
+tof_4	7	35	23	8	36	10	paths+cyclotomic	0	23	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	23	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	23	9	Tpar	-	-	-	23	N1 D
+tof_5	9	49	31	10	56	14	paths+cyclotomic	0	31	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	31	FastTODD	https://arxiv.org/pdf/2407.08695v2#page=22	31	12	Tpar	-	-	-	31	N1 D
+vbe_adder_3	10	70	23	9	55	10	delta+ANF	0	23	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	23	GTO	https://arxiv.org/pdf/2612.06602v1#page=5	23	17	TfP	-	-	-	23	N1 D

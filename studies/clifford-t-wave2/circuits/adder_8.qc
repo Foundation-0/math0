@@ -1,0 +1,395 @@
+.v b0 a0 b1 a1 c1 b2 a2 b3 a3 c3 d3 b4 a4 b5 a5 c5 d5 e5 b6 a6 b7 a7 z c7
+.i b0 a0 b1 a1 c1 b2 a2 b3 a3 c3 d3 b4 a4 b5 a5 c5 d5 e5 b6 a6 b7 a7 z c7
+BEGIN
+CNOT a0 b0
+CNOT a1 b1
+CNOT a2 b2
+CNOT a3 b3
+CNOT a4 b4
+CNOT a5 b5
+CNOT a6 b6
+CNOT a7 b7
+CNOT a1 c1
+H c1
+CNOT c1 b1
+CNOT b7 e5
+T c1
+T* b1
+T e5
+CNOT b7 e5
+CNOT c1 b1
+CNOT a0 a1
+H a1
+CNOT a1 a0
+T a1
+T* a0
+CNOT a1 a0
+CNOT a1 b0
+CNOT b0 a0
+T* b0
+T a0
+CNOT b0 a0
+CNOT a1 b0
+H a1
+CNOT a1 b1
+CNOT c1 b1
+CNOT c1 a1
+T* a1
+T b1
+CNOT c1 a1
+CNOT c1 b1
+CNOT a1 b1
+CNOT a1 c1
+CNOT b1 c1
+CNOT a1 c1
+CNOT b1 c1
+CNOT a3 c3
+H c3
+T c3
+CNOT a2 a3
+H a3
+CNOT a3 b2
+T a3
+T* b2
+CNOT a3 b2
+CNOT b2 a3
+CNOT a2 a3
+H c1
+CNOT a3 c1
+CNOT c1 b2
+T c1
+T* b2
+CNOT c1 b2
+CNOT a3 c1
+CNOT c1 a3
+CNOT b2 a3
+CNOT a2 a3
+CNOT c1 a3
+CNOT b3 c3
+H a3
+CNOT c3 a3
+T* c3
+T a3
+CNOT c3 a3
+CNOT a3 c3
+CNOT b3 c3
+CNOT c1 c3
+CNOT d3 c3
+CNOT c1 c3
+CNOT a3 c3
+CNOT d3 c3
+CNOT a5 c5
+H c5
+CNOT a3 c1
+CNOT c3 c1
+CNOT c3 a3
+CNOT d3 a3
+CNOT c1 d3
+T* c1
+T* a3
+T d3
+T c5
+CNOT c1 d3
+CNOT d3 a3
+CNOT c3 a3
+CNOT c3 c1
+CNOT a4 a5
+H a5
+CNOT a5 b4
+T a5
+T* b4
+CNOT a5 b4
+CNOT b4 a5
+CNOT a4 a5
+H c3
+CNOT a5 c3
+CNOT b7 a5
+CNOT a5 e5
+CNOT c3 e5
+CNOT c3 a5
+CNOT c3 b4
+T c3
+T* b4
+T a5
+T* e5
+CNOT c3 b4
+CNOT c3 a5
+CNOT c3 e5
+CNOT a5 e5
+CNOT b7 a5
+CNOT a5 c3
+CNOT c3 a5
+CNOT b4 a5
+CNOT a4 a5
+CNOT c3 a5
+CNOT b5 c5
+H a5
+CNOT c5 a5
+T* c5
+T a5
+CNOT c5 a5
+CNOT a5 c5
+CNOT b5 c5
+CNOT c3 c5
+CNOT d5 c5
+CNOT c3 c5
+CNOT a5 c5
+CNOT d5 c5
+CNOT a7 z
+H z
+CNOT a5 c3
+CNOT c5 c3
+CNOT c5 a5
+CNOT b7 a5
+CNOT z a5
+CNOT a5 e5
+CNOT c3 e5
+CNOT c3 a5
+CNOT c3 d5
+T* c3
+T d5
+T* a5
+T e5
+CNOT c3 d5
+CNOT c3 a5
+CNOT c3 e5
+CNOT a5 e5
+CNOT z a5
+CNOT b7 a5
+CNOT c5 a5
+CNOT c5 c3
+CNOT a5 c3
+CNOT c5 a5
+CNOT d5 a5
+CNOT b7 e5
+CNOT z e5
+T* a5
+T z
+T* e5
+CNOT z e5
+CNOT b7 e5
+CNOT d5 a5
+CNOT c5 a5
+CNOT a6 a7
+H a7
+CNOT a7 b6
+T a7
+T* b6
+CNOT a7 b6
+CNOT b6 a7
+CNOT a6 a7
+H c5
+CNOT a7 c5
+CNOT c5 b6
+T c5
+T* b6
+CNOT c5 b6
+CNOT a7 c5
+CNOT c5 a7
+CNOT b6 a7
+CNOT a6 a7
+CNOT c5 a7
+H a7
+CNOT a7 c5
+CNOT c7 a7
+CNOT a7 z
+T c5
+T a7
+T* z
+CNOT a7 z
+CNOT c7 a7
+CNOT z c5
+CNOT c7 z
+CNOT c5 c7
+CNOT c5 z
+T* c5
+T* z
+T c7
+CNOT c5 z
+CNOT c5 c7
+CNOT c7 z
+CNOT z c5
+CNOT a7 c5
+CNOT b7 a7
+CNOT z a7
+CNOT b7 a7
+CNOT c5 a7
+CNOT z a7
+CNOT c7 a7
+CNOT z a7
+CNOT c5 a7
+CNOT z a7
+CNOT c7 a7
+CNOT c3 b7
+CNOT e5 b7
+CNOT z b7
+CNOT e5 b7
+CNOT c3 b7
+CNOT e5 b7
+CNOT z b7
+CNOT e5 b7
+CNOT a7 b7
+H a7
+CNOT b6 c5
+CNOT a6 c5
+CNOT a7 c5
+CNOT a7 b6
+T* b7
+T b6
+T* c5
+CNOT a7 b6
+CNOT a7 c5
+CNOT a6 c5
+CNOT b6 c5
+CNOT a6 c5
+CNOT a7 c5
+CNOT z b7
+T* a7
+T c5
+T b7
+CNOT z b7
+CNOT a7 c5
+CNOT a6 c5
+H a7
+CNOT a6 a7
+CNOT a7 b7
+CNOT c5 b6
+H c5
+CNOT a5 c3
+CNOT c5 c3
+CNOT c5 b5
+CNOT c5 a5
+CNOT d5 a5
+CNOT c3 d5
+T* c5
+T b5
+T c3
+T a5
+T* d5
+CNOT c3 d5
+CNOT d5 a5
+CNOT c5 a5
+CNOT c5 b5
+CNOT c5 c3
+CNOT a5 c3
+CNOT d5 c5
+CNOT a5 c5
+CNOT c3 c5
+CNOT d5 c5
+CNOT c3 c5
+CNOT b5 c5
+CNOT a5 c5
+CNOT b5 c5
+CNOT a5 b5
+H a5
+CNOT a4 c3
+CNOT a5 c3
+CNOT c5 b5
+T* a5
+T c3
+T* b5
+CNOT c5 b5
+CNOT a5 c3
+CNOT a4 c3
+CNOT b4 c3
+CNOT a4 c3
+CNOT a5 c3
+CNOT a5 b4
+T b4
+T* c3
+CNOT a5 b4
+CNOT a5 c3
+CNOT a4 c3
+CNOT b4 c3
+H a5
+CNOT a4 a5
+CNOT a5 b5
+H c5
+CNOT a5 c5
+CNOT c3 b4
+H c3
+CNOT c3 c1
+CNOT c3 b3
+CNOT c3 a3
+CNOT d3 a3
+CNOT c1 d3
+T* c3
+T b3
+T c1
+T a3
+T* d3
+CNOT c1 d3
+CNOT d3 a3
+CNOT c3 a3
+CNOT c3 b3
+CNOT c3 c1
+CNOT a3 c1
+CNOT d3 c3
+CNOT a3 c3
+CNOT c1 c3
+CNOT d3 c3
+CNOT c1 c3
+CNOT b3 c3
+CNOT a3 c3
+CNOT b3 c3
+CNOT a3 b3
+H a3
+CNOT a2 c1
+CNOT a3 c1
+CNOT c3 b3
+T* a3
+T c1
+T* b3
+CNOT c3 b3
+CNOT a3 c1
+CNOT a2 c1
+CNOT b2 c1
+CNOT a2 c1
+CNOT a3 c1
+CNOT a3 b2
+T b2
+T* c1
+CNOT a3 b2
+CNOT a3 c1
+CNOT a2 c1
+CNOT b2 c1
+H a3
+CNOT a2 a3
+CNOT a3 b3
+H c3
+CNOT a3 c3
+CNOT c1 b2
+H c1
+CNOT c1 b1
+CNOT c1 a1
+T* c1
+T b1
+T a1
+CNOT c1 a1
+CNOT c1 b1
+CNOT b1 c1
+CNOT a1 c1
+CNOT b1 c1
+CNOT a1 c1
+CNOT a1 b1
+H a1
+CNOT a1 a0
+CNOT c1 b1
+T* a1
+T a0
+T* b1
+CNOT c1 b1
+CNOT a1 a0
+CNOT a1 b0
+CNOT b0 a0
+T b0
+T* a0
+CNOT b0 a0
+CNOT a1 b0
+H a1
+CNOT a0 a1
+CNOT a1 b1
+H c1
+CNOT a1 c1
+H z
+END

@@ -1,0 +1,235 @@
+.v x1 x2 x3 x4 0
+.i x1 x2 x3 x4 0
+BEGIN
+CNOT x2 x1
+H x3
+CNOT x2 x3
+H x3
+S x3
+H 0
+CNOT 0 x3
+T* x3
+H x1
+CNOT x3 x1
+CNOT 0 x3
+CNOT x1 x3
+T x1
+T 0
+T* x3
+CNOT x1 x3
+CNOT 0 x3
+CNOT x3 x1
+S x1
+Z 0
+CNOT x3 x2
+CNOT 0 x1
+CNOT 0 x2
+CNOT x3 x1
+CNOT 0 x1
+CNOT x3 0
+CNOT x2 x1
+CNOT x1 x3
+H x1
+CNOT 0 x3
+CNOT x2 x3
+T* x1
+T x2
+T x3
+CNOT x2 x3
+CNOT 0 x3
+H x1
+CNOT x1 0
+T* x1
+T* x3
+T* 0
+CNOT x1 0
+CNOT 0 x1
+CNOT x2 x1
+H x2
+CNOT x3 x1
+H x3
+CNOT x4 x3
+CNOT x1 0
+T x1
+T x3
+T 0
+CNOT x1 0
+CNOT 0 x1
+H x1
+CNOT x3 x1
+CNOT x4 x3
+CNOT x1 x4
+T x1
+T x3
+T x4
+CNOT x1 x4
+CNOT x4 x3
+CNOT x3 x1
+CNOT x4 x1
+CNOT x3 x1
+CNOT x4 x1
+CNOT x2 x1
+CNOT x4 x1
+CNOT x2 x1
+CNOT x3 x1
+CNOT x2 x3
+CNOT 0 x3
+H x2
+CNOT x1 x4
+T x1
+T x2
+T x4
+CNOT x1 x4
+Z x1
+S x3
+CNOT x3 x1
+CNOT x2 x3
+H x2
+T x2
+S* x3
+H x2
+T* x2
+H x2
+T x2
+H x2
+T* x2
+Z x2
+H x2
+CNOT 0 x1
+T x2
+T x1
+CNOT 0 x1
+H x2
+T* x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T* x2
+Z x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T x1
+T x2
+Z x1
+H x2
+T* x2
+H x2
+T x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T* x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T x2
+H x2
+T x2
+H x2
+T* x2
+H x2
+T* x2
+Z x2
+H x2
+T* x2
+Z x2
+CNOT 0 x2
+H 0
+H x2
+T x2
+Z x2
+CNOT x3 x2
+H x3
+H x4
+T 0
+Z 0
+CNOT x2 x4
+H x4
+H 0
+CNOT x2 0
+H 0
+CNOT 0 x3
+CNOT x3 x4
+T x3
+T x4
+CNOT x3 x4
+CNOT 0 x3
+CNOT x3 x2
+CNOT 0 x2
+CNOT x2 x4
+T x2
+T x4
+CNOT x2 x4
+CNOT 0 x2
+CNOT x3 x2
+S 0
+CNOT x4 0
+CNOT x3 0
+CNOT x2 0
+CNOT x4 0
+CNOT x1 x4
+CNOT 0 x2
+CNOT x2 x3
+CNOT 0 x2
+CNOT x4 0
+H 0
+T 0
+S* x4
+H 0
+CNOT 0 x1
+CNOT x4 x3
+CNOT 0 x3
+CNOT x1 x4
+CNOT x1 x3
+T* x3
+T* x1
+T* x4
+CNOT x1 x3
+CNOT x1 x4
+CNOT 0 x3
+CNOT x4 x3
+CNOT 0 x1
+CNOT 0 x4
+T 0
+T x4
+CNOT 0 x4
+Z x4
+CNOT x4 0
+CNOT x1 0
+CNOT x4 0
+H 0
+S* x2
+S x2
+S 0
+CNOT x2 0
+S* 0
+CNOT x2 0
+S* x3
+S x3
+S 0
+CNOT x3 0
+S* 0
+CNOT x3 0
+Z 0
+CNOT 0 x3
+CNOT 0 x2
+CNOT x4 x2
+CNOT x1 x4
+CNOT x2 x3
+CNOT x1 x2
+CNOT x2 x1
+CNOT x1 x2
+END

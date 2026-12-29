@@ -1,0 +1,2 @@
+PASS 156 Gram factorizations, 24 full signature checks, 75 exhaustive matroid bounds, 6 network widths
+trials, TODD reductions, neutral TODD moves, RM moves 2850 429 2 6
