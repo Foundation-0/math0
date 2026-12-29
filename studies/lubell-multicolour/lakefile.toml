@@ -1,0 +1,13 @@
+name = "lubell_multicolour"
+version = "1.0.0"
+defaultTargets = ["LubellMulticolour"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "LubellRigidity"
+
+[[lean_lib]]
+name = "LubellMulticolour"
