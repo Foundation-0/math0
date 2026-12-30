@@ -1,0 +1,54 @@
+BV2              [1.1865620518149, 1.1865620518150]
+Davie            [1.3380703572834, 1.3380703572835]
+Fishburn_Reeds   [1.4285714285714, 1.4285714285715]
+Haagerup         [1.4049091327357, 1.4049091327358]
+Krivine          [1.7822139781913, 1.7822139781914]
+Reeds            [1.6769566742155, 1.6769566742156]
+cubic10          [1.6526752105220, 1.6526752105221]
+cubic9           [1.6404747180257, 1.6404747180258]
+inverse2         [1.2157821496465, 1.2157821496466]
+inverse3         [1.2744614262652, 1.2744614262653]
+projection       [1.2732395447351, 1.2732395447352]
+shift2           [1.1525940310166, 1.1525940310167]
+shift3           [1.2107736425518, 1.2107736425519]
+shift4           [1.2412578785619, 1.2412578785620]
+shift5           [1.2599873287394, 1.2599873287395]
+shift6           [1.2726535967372, 1.2726535967373]
+complex 2        > 1.175443971182049  blocks=14
+complex 3        > 1.219319986792389  blocks=56  radial method <= 1.219320120
+complex 4        > 1.251721606631756  blocks=56  radial method <= 1.251721780
+complex 5        > 1.271720640068918  blocks=56  radial method <= 1.271720860
+complex 6        > 1.285285111635076  blocks=56  radial method <= 1.285285390
+complex gaussian > 1.355846325973233  blocks=132
+real    9        > 1.645078777822548  cover leaves=70
+real    10       > 1.657152619501032  cover leaves=87
+real    gaussian > 1.696629879162431
+Gaussian complex degree  3 > 1.355244405294961
+Gaussian complex degree  5 > 1.355778759570374
+Gaussian complex degree  9 > 1.355828703985966
+PASS  11 certificates, exact rational arithmetic
+Division audit: 124/124 sites, 256781 exact Fraction results
+Power audit: 142/142 sites, 4612681 exact integer or Fraction results
+complex parameters             36
+complex weights and tails      54
+phase sectors and PSD          30
+zonal transfer                 30
+asymmetric phase test          5
+recomputed shell weights       4
+radial ceiling                 16
+harmonic polarity              2
+real parameters                36
+real grid and values           20
+real tails and covers          22
+benchmark endpoints            43
+wrong root signs               9
+real Gaussian                  10
+real Gaussian inequalities     6
+Gaussian search cases          15
+inequality probes              22
+source inequalities            10
+PSD failure modes              5
+JSON rejection                 11
+consistency kills (table or record equality): 299
+inequality kills (mathematical checks): 87
+rejected=386 survivors=0
