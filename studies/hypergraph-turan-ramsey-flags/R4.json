@@ -1,0 +1,83 @@
+{
+ "R4_pass": true,
+ "environment": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "LC_ALL": "C",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "python": "3.14.8"
+ },
+ "runs": {
+  "independent_recheck.py": {
+   "IB": {
+    "exit": 0,
+    "flags": "-I -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 4418,
+    "stdout_sha256": "6c8cb40d8ae6cfd8c5390478c7ca4d2c45d25111ed04c3c4e8f57a68cc0f2d17"
+   },
+   "IBWerror": {
+    "exit": 0,
+    "flags": "-I -B -W error",
+    "stderr_bytes": 0,
+    "stdout_bytes": 4418,
+    "stdout_sha256": "6c8cb40d8ae6cfd8c5390478c7ca4d2c45d25111ed04c3c4e8f57a68cc0f2d17"
+   },
+   "IOB": {
+    "exit": 0,
+    "flags": "-I -O -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 4418,
+    "stdout_sha256": "6c8cb40d8ae6cfd8c5390478c7ca4d2c45d25111ed04c3c4e8f57a68cc0f2d17"
+   },
+   "byte_identical_stdout": true
+  },
+  "mutate_hypergraph_flags.py": {
+   "IB": {
+    "exit": 0,
+    "flags": "-I -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 72390,
+    "stdout_sha256": "f286c9219b3709f709d3322e067cbca22efb70e3a36b3e58f323c97afd4b6395"
+   },
+   "IBWerror": {
+    "exit": 0,
+    "flags": "-I -B -W error",
+    "stderr_bytes": 0,
+    "stdout_bytes": 72390,
+    "stdout_sha256": "f286c9219b3709f709d3322e067cbca22efb70e3a36b3e58f323c97afd4b6395"
+   },
+   "IOB": {
+    "exit": 0,
+    "flags": "-I -O -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 72390,
+    "stdout_sha256": "f286c9219b3709f709d3322e067cbca22efb70e3a36b3e58f323c97afd4b6395"
+   },
+   "byte_identical_stdout": true
+  },
+  "verify_hypergraph_flags.py": {
+   "IB": {
+    "exit": 0,
+    "flags": "-I -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 12077,
+    "stdout_sha256": "b12626c3eeac0938e31914f207492663706984fc1e28cd727c6d38afbe88d77c"
+   },
+   "IBWerror": {
+    "exit": 0,
+    "flags": "-I -B -W error",
+    "stderr_bytes": 0,
+    "stdout_bytes": 12077,
+    "stdout_sha256": "b12626c3eeac0938e31914f207492663706984fc1e28cd727c6d38afbe88d77c"
+   },
+   "IOB": {
+    "exit": 0,
+    "flags": "-I -O -B",
+    "stderr_bytes": 0,
+    "stdout_bytes": 12077,
+    "stdout_sha256": "b12626c3eeac0938e31914f207492663706984fc1e28cd727c6d38afbe88d77c"
+   },
+   "byte_identical_stdout": true
+  }
+ }
+}
