@@ -1,0 +1,722 @@
+[
+  {
+    "name": "adder_8.qc",
+    "path": "benchmarks/qc/adder_8.qc",
+    "sha": "4f247f9f23af0c65c87acab5c54a6f9a82493418",
+    "size": 1945,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/adder_8.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/adder_8.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/4f247f9f23af0c65c87acab5c54a6f9a82493418",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/adder_8.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/adder_8.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/4f247f9f23af0c65c87acab5c54a6f9a82493418",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/adder_8.qc"
+    }
+  },
+  {
+    "name": "barenco_tof_10.qc",
+    "path": "benchmarks/qc/barenco_tof_10.qc",
+    "sha": "6b71486e42a0be77cbab470cfe598b5b5cf76623",
+    "size": 622,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_10.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/6b71486e42a0be77cbab470cfe598b5b5cf76623",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_10.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/6b71486e42a0be77cbab470cfe598b5b5cf76623",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_10.qc"
+    }
+  },
+  {
+    "name": "barenco_tof_3.qc",
+    "path": "benchmarks/qc/barenco_tof_3.qc",
+    "sha": "ce6eae7e37da6756091dd805272f324cc0444888",
+    "size": 108,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_3.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/ce6eae7e37da6756091dd805272f324cc0444888",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_3.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/ce6eae7e37da6756091dd805272f324cc0444888",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_3.qc"
+    }
+  },
+  {
+    "name": "barenco_tof_4.qc",
+    "path": "benchmarks/qc/barenco_tof_4.qc",
+    "sha": "44380659a8163052284b0519518f5f9d2be9cc26",
+    "size": 156,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_4.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/44380659a8163052284b0519518f5f9d2be9cc26",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_4.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/44380659a8163052284b0519518f5f9d2be9cc26",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_4.qc"
+    }
+  },
+  {
+    "name": "barenco_tof_5.qc",
+    "path": "benchmarks/qc/barenco_tof_5.qc",
+    "sha": "e59e741dafb93bccc698ea6fe11f3d2312664cff",
+    "size": 214,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_5.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/e59e741dafb93bccc698ea6fe11f3d2312664cff",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_5.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/barenco_tof_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/e59e741dafb93bccc698ea6fe11f3d2312664cff",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/barenco_tof_5.qc"
+    }
+  },
+  {
+    "name": "csla_mux_3.qc",
+    "path": "benchmarks/qc/csla_mux_3.qc",
+    "sha": "a523342986103aff369c80486ad6f91b559c9daa",
+    "size": 523,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/csla_mux_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csla_mux_3.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/a523342986103aff369c80486ad6f91b559c9daa",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csla_mux_3.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/csla_mux_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/a523342986103aff369c80486ad6f91b559c9daa",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csla_mux_3.qc"
+    }
+  },
+  {
+    "name": "csum_mux_9.qc",
+    "path": "benchmarks/qc/csum_mux_9.qc",
+    "sha": "a1b0e2c4f1ed6fdc65694b48e5dbcbb00115a0e3",
+    "size": 965,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/csum_mux_9.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csum_mux_9.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/a1b0e2c4f1ed6fdc65694b48e5dbcbb00115a0e3",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csum_mux_9.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/csum_mux_9.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/a1b0e2c4f1ed6fdc65694b48e5dbcbb00115a0e3",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csum_mux_9.qc"
+    }
+  },
+  {
+    "name": "cycle_17_3.qc",
+    "path": "benchmarks/qc/cycle_17_3.qc",
+    "sha": "69ef1a8d093ca2eced73ffbead0188132585e4d2",
+    "size": 11533,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/cycle_17_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/cycle_17_3.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/69ef1a8d093ca2eced73ffbead0188132585e4d2",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/cycle_17_3.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/cycle_17_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/69ef1a8d093ca2eced73ffbead0188132585e4d2",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/cycle_17_3.qc"
+    }
+  },
+  {
+    "name": "fprenorm.qc",
+    "path": "benchmarks/qc/fprenorm.qc",
+    "sha": "39ce94f237a5862b910b3a1d31589a0604bdc721",
+    "size": 544,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/fprenorm.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/fprenorm.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/39ce94f237a5862b910b3a1d31589a0604bdc721",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/fprenorm.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/fprenorm.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/39ce94f237a5862b910b3a1d31589a0604bdc721",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/fprenorm.qc"
+    }
+  },
+  {
+    "name": "gf2^10_mult.qc",
+    "path": "benchmarks/qc/gf2^10_mult.qc",
+    "sha": "e8c3fc2bd2b4bc51eb354abd4695b18008e3b7b9",
+    "size": 1558,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E10_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E10_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/e8c3fc2bd2b4bc51eb354abd4695b18008e3b7b9",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E10_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E10_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/e8c3fc2bd2b4bc51eb354abd4695b18008e3b7b9",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E10_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^128_mult.qc",
+    "path": "benchmarks/qc/gf2^128_mult.qc",
+    "sha": "363d7aa0edb1c53f4e3ec20ad33c68cf8e5d6a74",
+    "size": 247738,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E128_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E128_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/363d7aa0edb1c53f4e3ec20ad33c68cf8e5d6a74",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E128_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E128_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/363d7aa0edb1c53f4e3ec20ad33c68cf8e5d6a74",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E128_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^16_mult.qc",
+    "path": "benchmarks/qc/gf2^16_mult.qc",
+    "sha": "45c446e35da1b27eec31a14d712c0ad9403d8c5c",
+    "size": 4478,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E16_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E16_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/45c446e35da1b27eec31a14d712c0ad9403d8c5c",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E16_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E16_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/45c446e35da1b27eec31a14d712c0ad9403d8c5c",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E16_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^256_mult.qc",
+    "path": "benchmarks/qc/gf2^256_mult.qc",
+    "sha": "976e46119b893c13c33d4f9a4c4f1485a19eb68e",
+    "size": 1054141,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E256_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E256_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/976e46119b893c13c33d4f9a4c4f1485a19eb68e",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E256_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E256_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/976e46119b893c13c33d4f9a4c4f1485a19eb68e",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E256_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^32_mult.qc",
+    "path": "benchmarks/qc/gf2^32_mult.qc",
+    "sha": "7513a7262fc2748a3175f28e8ee6eec7b13a98a7",
+    "size": 16481,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E32_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E32_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/7513a7262fc2748a3175f28e8ee6eec7b13a98a7",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E32_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E32_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/7513a7262fc2748a3175f28e8ee6eec7b13a98a7",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E32_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^4_mult.qc",
+    "path": "benchmarks/qc/gf2^4_mult.qc",
+    "sha": "ff3cb964be359dd18d650c63a9cd4cf970ae5bbc",
+    "size": 369,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E4_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E4_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/ff3cb964be359dd18d650c63a9cd4cf970ae5bbc",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E4_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E4_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/ff3cb964be359dd18d650c63a9cd4cf970ae5bbc",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E4_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^5_mult.qc",
+    "path": "benchmarks/qc/gf2^5_mult.qc",
+    "sha": "2720c420bb96d0fb1f377cfb18d72bcb237938f9",
+    "size": 515,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E5_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E5_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/2720c420bb96d0fb1f377cfb18d72bcb237938f9",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E5_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E5_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/2720c420bb96d0fb1f377cfb18d72bcb237938f9",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E5_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^64_mult.qc",
+    "path": "benchmarks/qc/gf2^64_mult.qc",
+    "sha": "5078549af22b21e20f9e16e38c228ccdbe30c6e8",
+    "size": 60924,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E64_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E64_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/5078549af22b21e20f9e16e38c228ccdbe30c6e8",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E64_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E64_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/5078549af22b21e20f9e16e38c228ccdbe30c6e8",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E64_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^6_mult.qc",
+    "path": "benchmarks/qc/gf2^6_mult.qc",
+    "sha": "a5839150a8cb5bf28666e22feaeabec1c0795f85",
+    "size": 671,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E6_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E6_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/a5839150a8cb5bf28666e22feaeabec1c0795f85",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E6_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E6_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/a5839150a8cb5bf28666e22feaeabec1c0795f85",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E6_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^7_mult.qc",
+    "path": "benchmarks/qc/gf2^7_mult.qc",
+    "sha": "35b9d636271044f93a9fe00e3cec90925aa999e9",
+    "size": 859,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E7_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E7_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/35b9d636271044f93a9fe00e3cec90925aa999e9",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E7_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E7_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/35b9d636271044f93a9fe00e3cec90925aa999e9",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E7_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^8_mult.qc",
+    "path": "benchmarks/qc/gf2^8_mult.qc",
+    "sha": "654de26c6aec0fd1d291ae116e34fce000dfbe4f",
+    "size": 1209,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E8_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E8_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/654de26c6aec0fd1d291ae116e34fce000dfbe4f",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E8_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E8_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/654de26c6aec0fd1d291ae116e34fce000dfbe4f",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E8_mult.qc"
+    }
+  },
+  {
+    "name": "gf2^9_mult.qc",
+    "path": "benchmarks/qc/gf2^9_mult.qc",
+    "sha": "34cf5c8804a23b488532dbf80e8baea26c24f98d",
+    "size": 1301,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E9_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E9_mult.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/34cf5c8804a23b488532dbf80e8baea26c24f98d",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E9_mult.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/gf2%5E9_mult.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/34cf5c8804a23b488532dbf80e8baea26c24f98d",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E9_mult.qc"
+    }
+  },
+  {
+    "name": "grover_5.qc",
+    "path": "benchmarks/qc/grover_5.qc",
+    "sha": "38b7139df4f2adfd639dac21103e8715cdeeaa08",
+    "size": 1360,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/grover_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/grover_5.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/38b7139df4f2adfd639dac21103e8715cdeeaa08",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/grover_5.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/grover_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/38b7139df4f2adfd639dac21103e8715cdeeaa08",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/grover_5.qc"
+    }
+  },
+  {
+    "name": "ham15-high.qc",
+    "path": "benchmarks/qc/ham15-high.qc",
+    "sha": "d6d517be0a5a3b4078bbecdf2454f109e4eaa74a",
+    "size": 6210,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-high.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-high.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/d6d517be0a5a3b4078bbecdf2454f109e4eaa74a",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-high.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-high.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/d6d517be0a5a3b4078bbecdf2454f109e4eaa74a",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-high.qc"
+    }
+  },
+  {
+    "name": "ham15-low.qc",
+    "path": "benchmarks/qc/ham15-low.qc",
+    "sha": "01ab930833ba2419551d76b3d3a9cf3a0aa96c48",
+    "size": 1271,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-low.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-low.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/01ab930833ba2419551d76b3d3a9cf3a0aa96c48",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-low.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-low.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/01ab930833ba2419551d76b3d3a9cf3a0aa96c48",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-low.qc"
+    }
+  },
+  {
+    "name": "ham15-med.qc",
+    "path": "benchmarks/qc/ham15-med.qc",
+    "sha": "b7aa2bacb430b543ad0f5adc1242a93ad7f6ea66",
+    "size": 1865,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-med.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-med.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/b7aa2bacb430b543ad0f5adc1242a93ad7f6ea66",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-med.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/ham15-med.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/b7aa2bacb430b543ad0f5adc1242a93ad7f6ea66",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-med.qc"
+    }
+  },
+  {
+    "name": "hwb10.qc",
+    "path": "benchmarks/qc/hwb10.qc",
+    "sha": "9a0d178999c7d88581c709a483614ed73f8a3a33",
+    "size": 148425,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb10.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/9a0d178999c7d88581c709a483614ed73f8a3a33",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb10.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/9a0d178999c7d88581c709a483614ed73f8a3a33",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb10.qc"
+    }
+  },
+  {
+    "name": "hwb11.qc",
+    "path": "benchmarks/qc/hwb11.qc",
+    "sha": "059299f3fe1c92ce2377c55a0b57a3a84ec91312",
+    "size": 406911,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb11.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb11.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/059299f3fe1c92ce2377c55a0b57a3a84ec91312",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb11.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb11.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/059299f3fe1c92ce2377c55a0b57a3a84ec91312",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb11.qc"
+    }
+  },
+  {
+    "name": "hwb12.qc",
+    "path": "benchmarks/qc/hwb12.qc",
+    "sha": "f4f6bedf11978e522788608677497edd6eed94a3",
+    "size": 767741,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb12.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb12.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/f4f6bedf11978e522788608677497edd6eed94a3",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb12.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb12.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/f4f6bedf11978e522788608677497edd6eed94a3",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb12.qc"
+    }
+  },
+  {
+    "name": "hwb6.qc",
+    "path": "benchmarks/qc/hwb6.qc",
+    "sha": "4527e28e9a920568494d6ee14ad5c0e9b202286d",
+    "size": 893,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb6.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb6.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/4527e28e9a920568494d6ee14ad5c0e9b202286d",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb6.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb6.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/4527e28e9a920568494d6ee14ad5c0e9b202286d",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb6.qc"
+    }
+  },
+  {
+    "name": "hwb8.qc",
+    "path": "benchmarks/qc/hwb8.qc",
+    "sha": "65ba4ec61b22a64568e06b5b247d2173b96048ee",
+    "size": 31207,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb8.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb8.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/65ba4ec61b22a64568e06b5b247d2173b96048ee",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb8.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/hwb8.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/65ba4ec61b22a64568e06b5b247d2173b96048ee",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/hwb8.qc"
+    }
+  },
+  {
+    "name": "mod5_4.qc",
+    "path": "benchmarks/qc/mod5_4.qc",
+    "sha": "9c54c6cdc42617635f4fa7435c37244237f37ff3",
+    "size": 138,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod5_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod5_4.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/9c54c6cdc42617635f4fa7435c37244237f37ff3",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod5_4.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod5_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/9c54c6cdc42617635f4fa7435c37244237f37ff3",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod5_4.qc"
+    }
+  },
+  {
+    "name": "mod_adder_1024.qc",
+    "path": "benchmarks/qc/mod_adder_1024.qc",
+    "sha": "79533d34d74c804c4d8470fd6e625b681c2cf67d",
+    "size": 5960,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_adder_1024.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1024.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/79533d34d74c804c4d8470fd6e625b681c2cf67d",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1024.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_adder_1024.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/79533d34d74c804c4d8470fd6e625b681c2cf67d",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1024.qc"
+    }
+  },
+  {
+    "name": "mod_adder_1048576.qc",
+    "path": "benchmarks/qc/mod_adder_1048576.qc",
+    "sha": "f4adcdc8b29d168598850b76ee7db2a839163b7f",
+    "size": 47528,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_adder_1048576.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1048576.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/f4adcdc8b29d168598850b76ee7db2a839163b7f",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1048576.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_adder_1048576.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/f4adcdc8b29d168598850b76ee7db2a839163b7f",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_adder_1048576.qc"
+    }
+  },
+  {
+    "name": "mod_mult_55.qc",
+    "path": "benchmarks/qc/mod_mult_55.qc",
+    "sha": "43d5457479fc2eaa899238abbaf5f13de253485a",
+    "size": 341,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_mult_55.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_mult_55.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/43d5457479fc2eaa899238abbaf5f13de253485a",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_mult_55.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_mult_55.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/43d5457479fc2eaa899238abbaf5f13de253485a",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_mult_55.qc"
+    }
+  },
+  {
+    "name": "mod_red_21.qc",
+    "path": "benchmarks/qc/mod_red_21.qc",
+    "sha": "51b65f81019c746664b0ce0fe72c81aa37e52199",
+    "size": 613,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_red_21.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_red_21.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/51b65f81019c746664b0ce0fe72c81aa37e52199",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_red_21.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/mod_red_21.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/51b65f81019c746664b0ce0fe72c81aa37e52199",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_red_21.qc"
+    }
+  },
+  {
+    "name": "qcla_adder_10.qc",
+    "path": "benchmarks/qc/qcla_adder_10.qc",
+    "sha": "cd571a7bc2d30698047e43105e9e17adb647e912",
+    "size": 1126,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_adder_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_adder_10.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/cd571a7bc2d30698047e43105e9e17adb647e912",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_adder_10.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_adder_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/cd571a7bc2d30698047e43105e9e17adb647e912",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_adder_10.qc"
+    }
+  },
+  {
+    "name": "qcla_com_7.qc",
+    "path": "benchmarks/qc/qcla_com_7.qc",
+    "sha": "7ffb591fca55d10bf259774238ba32a768868d60",
+    "size": 876,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_com_7.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_com_7.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/7ffb591fca55d10bf259774238ba32a768868d60",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_com_7.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_com_7.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/7ffb591fca55d10bf259774238ba32a768868d60",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_com_7.qc"
+    }
+  },
+  {
+    "name": "qcla_mod_7.qc",
+    "path": "benchmarks/qc/qcla_mod_7.qc",
+    "sha": "3646ca663c06999a559fa4919189ab91892ed25a",
+    "size": 1561,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_mod_7.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_mod_7.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/3646ca663c06999a559fa4919189ab91892ed25a",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_mod_7.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qcla_mod_7.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/3646ca663c06999a559fa4919189ab91892ed25a",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_mod_7.qc"
+    }
+  },
+  {
+    "name": "qft_4.qc",
+    "path": "benchmarks/qc/qft_4.qc",
+    "sha": "84347c8daa102832d278b52c3ca018eea6f8a690",
+    "size": 920,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qft_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qft_4.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/84347c8daa102832d278b52c3ca018eea6f8a690",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qft_4.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/qft_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/84347c8daa102832d278b52c3ca018eea6f8a690",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qft_4.qc"
+    }
+  },
+  {
+    "name": "rc_adder_6.qc",
+    "path": "benchmarks/qc/rc_adder_6.qc",
+    "sha": "8c4c966fe60a853ec61666c3eb044fc7c7502255",
+    "size": 686,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/rc_adder_6.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/rc_adder_6.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/8c4c966fe60a853ec61666c3eb044fc7c7502255",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/rc_adder_6.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/rc_adder_6.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/8c4c966fe60a853ec61666c3eb044fc7c7502255",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/rc_adder_6.qc"
+    }
+  },
+  {
+    "name": "tof_10.qc",
+    "path": "benchmarks/qc/tof_10.qc",
+    "sha": "72465ac54894f24b07176c02ec1bce69dad0803a",
+    "size": 438,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_10.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/72465ac54894f24b07176c02ec1bce69dad0803a",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_10.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_10.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/72465ac54894f24b07176c02ec1bce69dad0803a",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_10.qc"
+    }
+  },
+  {
+    "name": "tof_3.qc",
+    "path": "benchmarks/qc/tof_3.qc",
+    "sha": "7a0a2e0201fefcf7c8af60dc2869b85d64b5cbd6",
+    "size": 86,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_3.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/7a0a2e0201fefcf7c8af60dc2869b85d64b5cbd6",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_3.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/7a0a2e0201fefcf7c8af60dc2869b85d64b5cbd6",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_3.qc"
+    }
+  },
+  {
+    "name": "tof_4.qc",
+    "path": "benchmarks/qc/tof_4.qc",
+    "sha": "7ff94b0465f7b2b1c7b8633452aff1fc1a72d400",
+    "size": 125,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_4.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/7ff94b0465f7b2b1c7b8633452aff1fc1a72d400",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_4.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_4.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/7ff94b0465f7b2b1c7b8633452aff1fc1a72d400",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_4.qc"
+    }
+  },
+  {
+    "name": "tof_5.qc",
+    "path": "benchmarks/qc/tof_5.qc",
+    "sha": "a02da5f02e1aceaa96c94b1364c5a45e2958d2d0",
+    "size": 164,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_5.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/a02da5f02e1aceaa96c94b1364c5a45e2958d2d0",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_5.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/tof_5.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/a02da5f02e1aceaa96c94b1364c5a45e2958d2d0",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/tof_5.qc"
+    }
+  },
+  {
+    "name": "vbe_adder_3.qc",
+    "path": "benchmarks/qc/vbe_adder_3.qc",
+    "sha": "5e1bbaeacd748ae63e4f11856452d4486ab3b6cf",
+    "size": 274,
+    "url": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/vbe_adder_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+    "html_url": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/vbe_adder_3.qc",
+    "git_url": "https://api.github.com/repos/meamy/feynman/git/blobs/5e1bbaeacd748ae63e4f11856452d4486ab3b6cf",
+    "download_url": "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/vbe_adder_3.qc",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/meamy/feynman/contents/benchmarks/qc/vbe_adder_3.qc?ref=cbf70f6ba1dd743c929f838cf1482f83407ee170",
+      "git": "https://api.github.com/repos/meamy/feynman/git/blobs/5e1bbaeacd748ae63e4f11856452d4486ab3b6cf",
+      "html": "https://github.com/meamy/feynman/blob/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/vbe_adder_3.qc"
+    }
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "qcla_adder_10": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_adder_10.qc",
+    "a52d55356226f622962c7556cec0d8b4fedb0dabb7c0804e221fd752a8354bdb"
+  ],
+  "qcla_com_7": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_com_7.qc",
+    "5665bb5381f1af582a3d667a23f6719ba0acc3835f28f6404389b50e3f44c4e6"
+  ],
+  "mod5_4": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod5_4.qc",
+    "40bb75955526922fb348421a151119e6284739872492a260b9acf39f2dedf0d4"
+  ],
+  "adder_8": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/adder_8.qc",
+    "a1853896f8f51ed4829fc8d0d529fc727c4988dd19740644af40c8ba0763cb5a"
+  ],
+  "csum_mux_9": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/csum_mux_9.qc",
+    "cce08cd1773fb8eee05c9e6fea124038d1d0605c120646fd58e94ce613112a7a"
+  ],
+  "ham15-low": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-low.qc",
+    "8894bfbebc21b42bcf473bea53225c7f6a9b30ac58f43ee67e319c8c08e1c77e"
+  ],
+  "ham15-med": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/ham15-med.qc",
+    "f542c1d7363ce0955e285823468de84270fe8c2b7fb262be0ed190277c551b95"
+  ],
+  "rc_adder_6": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/rc_adder_6.qc",
+    "1e9ec1c095cfe62143259c58e76f9494fa21ad248d5dd60ec0dce4f68aa1d246"
+  ],
+  "mod_mult_55": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_mult_55.qc",
+    "353063b69de6db4c1902611c2480fa47851a9a5ec946bc7747161ccae4d8121f"
+  ],
+  "mod_red_21": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/mod_red_21.qc",
+    "03601fcdd43164d7fe52855a853cd3eaadca948fed67c92b6b51fb582bccfb82"
+  ],
+  "qcla_mod_7": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/qcla_mod_7.qc",
+    "296f126942aeecb75fa4a34deced6dde6cee9bc1db3608c8a11577424ca9829b"
+  ],
+  "vbe_adder_3": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/vbe_adder_3.qc",
+    "61f426d2225192d384a3a561b70fb8ed76d6d4babb0f27817ef4d1a5f3c7bc7c"
+  ],
+  "gf2^4_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E4_mult.qc",
+    "18a65bfd1da21420667677af10b5d900d6897918dd4258626ae9c5d6d011d285"
+  ],
+  "gf2^5_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E5_mult.qc",
+    "b2f132b8f67fad9226d881b42da47f4cc6bd06047d53e014cc77ea9070246f48"
+  ],
+  "gf2^6_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E6_mult.qc",
+    "f5257ff4d676a620965cee583aca512c79431adcd4df2949b9f1e2f28e3af094"
+  ],
+  "gf2^7_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E7_mult.qc",
+    "e67ac1b4b5d249a89e20d57fdaff5f5b40192c9a5f31a76acccbbd938e91856c"
+  ],
+  "gf2^8_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E8_mult.qc",
+    "dd76f74551df269b7b1274b405105d353d82ba67a75930c1dc35ca8c41c6a4a6"
+  ],
+  "gf2^9_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E9_mult.qc",
+    "259918a7b607a31d7273c020ecaf995604da596d16d211a4b0bf6b76ce5e65f2"
+  ],
+  "gf2^10_mult": [
+    "https://raw.githubusercontent.com/meamy/feynman/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks/qc/gf2%5E10_mult.qc",
+    "b9831bb0a11e6658ac44f7ebed97198d4f8b88c9f421c09e0839aeb102df8ae6"
+  ]
+}

@@ -1,0 +1,11 @@
+rank,participant,role,score (T gates),score_exact,submission,submitted_utc,url,matches_proved_optimum
+1,wrigleyeric,participant,139,139,192,2026-12-21T20:32:42Z,https://qarena.ai/b/tcount/s/192,
+2,tjcolvin,participant,141,141,190,2026-12-16T16:45:04Z,https://qarena.ai/b/tcount/s/190,
+3,qarena_auto_research,"QArena's own account (not a participant, no medal)",147,147,117,2026-11-21T06:39:05Z,https://qarena.ai/b/tcount/s/117,
+4,basalt,participant,149,149,91,2026-11-14T15:14:34Z,https://qarena.ai/b/tcount/s/91,
+5,dune,participant,157,157,70,2026-11-14T08:38:51Z,https://qarena.ai/b/tcount/s/70,
+6,aurora,participant,169,169,77,2026-11-14T08:39:55Z,https://qarena.ai/b/tcount/s/77,
+7,lit-polytof-paper,"from the literature, run by QArena",173,173,138,2026-11-22T12:50:38Z,https://qarena.ai/b/tcount/s/138,
+8,cypress,participant,189,189,55,2026-11-14T08:29:45Z,https://qarena.ai/b/tcount/s/55,
+9,ref-alphatensor-quantum,"baseline: published result, imported",196,196,54,2026-11-14T08:26:56Z,https://qarena.ai/b/tcount/s/54,
+10,lit-polytof-fasttodd,"from the literature, run by QArena",293,293,92,2026-11-15T20:40:12Z,https://qarena.ai/b/tcount/s/92,
