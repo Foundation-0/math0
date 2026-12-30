@@ -1,0 +1,182 @@
+[
+ {
+  "rank": 1,
+  "group": "C_24 \u22ca_17 C_2",
+  "n": 96,
+  "k_recorded": 16,
+  "w": 5,
+  "components": 4,
+  "file": "shortlist/rank01.code"
+ },
+ {
+  "rank": 2,
+  "group": "C_12 \u22ca_11 C_4",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank02.code"
+ },
+ {
+  "rank": 3,
+  "group": "C_24 \u22ca_17 C_2",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank03.code"
+ },
+ {
+  "rank": 4,
+  "group": "C_6 \u22ca_5 C_8",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank04.code"
+ },
+ {
+  "rank": 5,
+  "group": "C_8 \u22ca_7 C_6",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank05.code"
+ },
+ {
+  "rank": 6,
+  "group": "D12 \u00d7 C_4",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank06.code"
+ },
+ {
+  "rank": 7,
+  "group": "SL23 \u00d7 C_2",
+  "n": 96,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank07.code"
+ },
+ {
+  "rank": 8,
+  "group": "C_27 \u22ca_26 C_2 (dihedral D_54)",
+  "n": 108,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank08.code"
+ },
+ {
+  "rank": 9,
+  "group": "C_3 \u22ca_2 C_18",
+  "n": 108,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank09.code"
+ },
+ {
+  "rank": 10,
+  "group": "C_9 \u22ca_8 C_6",
+  "n": 108,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank10.code"
+ },
+ {
+  "rank": 11,
+  "group": "C_9 \u22ca_8 C_6",
+  "n": 108,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank11.code"
+ },
+ {
+  "rank": 12,
+  "group": "A4 \u00d7 C_5",
+  "n": 120,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank12.code"
+ },
+ {
+  "rank": 13,
+  "group": "C_30 \u22ca_29 C_2 (dihedral D_60)",
+  "n": 120,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank13.code"
+ },
+ {
+  "rank": 14,
+  "group": "C_21 \u22ca_4 C_3",
+  "n": 126,
+  "k_recorded": 14,
+  "w": 4,
+  "components": 7,
+  "file": "shortlist/rank14.code"
+ },
+ {
+  "rank": 15,
+  "group": "D8 \u00d7 C_8",
+  "n": 128,
+  "k_recorded": 16,
+  "w": 4,
+  "components": 8,
+  "file": "shortlist/rank15.code"
+ },
+ {
+  "rank": 16,
+  "group": "D8 \u00d7 C_8",
+  "n": 128,
+  "k_recorded": 16,
+  "w": 4,
+  "components": 8,
+  "file": "shortlist/rank16.code"
+ },
+ {
+  "rank": 17,
+  "group": "D8 \u00d7 D8",
+  "n": 128,
+  "k_recorded": 16,
+  "w": 4,
+  "components": 8,
+  "file": "shortlist/rank17.code"
+ },
+ {
+  "rank": 18,
+  "group": "Dic_16 (dicyclic, order 64)",
+  "n": 128,
+  "k_recorded": 16,
+  "w": 4,
+  "components": 8,
+  "file": "shortlist/rank18.code"
+ },
+ {
+  "rank": 19,
+  "group": "C_11 \u22ca_10 C_6",
+  "n": 132,
+  "k_recorded": 12,
+  "w": 4,
+  "components": 6,
+  "file": "shortlist/rank19.code"
+ },
+ {
+  "rank": 20,
+  "group": "C_5 \u22ca_4 C_14",
+  "n": 140,
+  "k_recorded": 12,
+  "w": 5,
+  "components": 2,
+  "file": "shortlist/rank20.code"
+ }
+]
