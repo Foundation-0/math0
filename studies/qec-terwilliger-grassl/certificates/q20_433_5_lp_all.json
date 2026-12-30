@@ -1,0 +1,1 @@
+{"D":2,"K":433,"d":5,"id":"q20_433_5_lp_all","k":"na","kind":"lp","mode":"all","n":20,"novelty":"N0","proof":{"below":[27,0,0,0,0,0,0,0,0,0,0,0,5948,15312,8880,2144,13305,15312,4608,0,0],"dual":{"D0":-213,"D1":-39,"D2":-21,"D3":-3,"D4":-1,"H0":31176,"H1":1732,"H2":1732}},"scope":"general_quantum","statement":"for 20 qubits at distance at least 5, dimension <= 432"}

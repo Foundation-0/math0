@@ -1,0 +1,1 @@
+{"D":2,"K":2,"d":4,"id":"q08_2_4_lp_all","k":"na","kind":"lp","mode":"all","n":8,"novelty":"N0","proof":{"below":[1,0,0,0,26,64,72,64,29],"dual":{"D0":-8,"D1":-5,"D2":-2,"D3":-1,"H1":8}},"scope":"general_quantum","statement":"for 8 qubits at distance at least 4, dimension <= 1"}

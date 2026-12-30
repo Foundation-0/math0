@@ -1,0 +1,1 @@
+{"D":2,"K":205,"d":3,"id":"q13_205_3_lp_all","k":"na","kind":"lp","mode":"all","n":13,"novelty":"N0","proof":{"below":[51,0,0,0,0,0,0,0,0,11,1977,9,0,0],"dual":{"D0":-48,"D1":2,"D2":-3,"H1":820}},"scope":"general_quantum","statement":"for 13 qubits at distance at least 3, dimension <= 204"}

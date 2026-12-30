@@ -1,0 +1,1 @@
+{"D":2,"K":1711,"d":5,"id":"q22_1711_5_lp_all","k":"na","kind":"lp","mode":"all","n":22,"novelty":"N0","proof":{"below":[4275,0,0,0,0,0,0,0,0,0,0,0,0,1624,2458615,2650664,0,0,3269861,2058560,42161,0,0],"dual":{"D0":-4473,"D1":-630,"D2":-278,"D3":-39,"D4":-15,"H2":136880}},"scope":"general_quantum","statement":"for 22 qubits at distance at least 5, dimension <= 1710"}
