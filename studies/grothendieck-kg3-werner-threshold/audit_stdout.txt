@@ -1,0 +1,16 @@
+baseline accepted, v_c lower bound 0.691985551485010
+weights               17 mutants  17 killed
+structure              3 mutants   3 killed
+root                  11 mutants  11 killed
+degree                 9 mutants   9 killed
+radii                  6 mutants   6 killed
+cells                 20 mutants  20 killed
+claim                 10 mutants  10 killed
+enclosures            26 mutants  26 killed
+constants              7 mutants   7 killed
+purity                 8 mutants   8 killed
+curve validity        11 mutants  11 killed
+curve coefficients    20 mutants  20 killed
+total 148 killed 148 survivors 0
+division sites 35 executed 32 calls 84779 all Fraction
+ALL MUTANTS KILLED
