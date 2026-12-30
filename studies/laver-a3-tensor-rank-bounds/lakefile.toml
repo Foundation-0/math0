@@ -1,0 +1,6 @@
+name = "laverA3TensorRank"
+version = "0.1.0"
+defaultTargets = ["LaverTensorRank"]
+
+[[lean_lib]]
+name = "LaverTensorRank"

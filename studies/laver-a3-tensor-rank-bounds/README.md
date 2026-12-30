@@ -14,7 +14,8 @@ exact Python verifier.
   `sorry`, `admit`, `axiom`, `native_decide` or `unsafe`.
 - `verify_laver_a3_tensor_rank.py`: exact zero-float verifier. It imports
   nothing beyond the standard library, uses no bare asserts and no floats.
-- `SHA256SUMS`: checksums of the two files above.
+- `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`: Lake build files.
+- `SHA256SUMS`: checksums of the files above.
 
 ## The tensor
 
