@@ -1,0 +1,9 @@
+R4 parity receipt | 2026-12-30T06:39:13Z | Python 3.14.8
+AST lint: bare assert statements = 0
+AST lint: float literals = 0
+AST lint: imports = ['fractions', 'itertools', 'math', 'sys']
+python3 -I -B verify_shtuka_bedrock.py | exit 0 | stdout 10483 B | stderr 0 B | sha256 87c519f046e778da583a5b3c25de875576a6f6b72c56ab05f3ec5db33b03bd8f
+python3 -I -O -B verify_shtuka_bedrock.py | exit 0 | stdout 10483 B | stderr 0 B | sha256 87c519f046e778da583a5b3c25de875576a6f6b72c56ab05f3ec5db33b03bd8f
+python3 -I -B -W error verify_shtuka_bedrock.py | exit 0 | stdout 10483 B | stderr 0 B | sha256 87c519f046e778da583a5b3c25de875576a6f6b72c56ab05f3ec5db33b03bd8f
+R4 3/3 byte-identical: YES
+SUMMARY checks=156 pass=156 fail=0
