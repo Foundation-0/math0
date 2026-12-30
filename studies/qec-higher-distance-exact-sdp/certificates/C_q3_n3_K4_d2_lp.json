@@ -1,0 +1,28 @@
+{
+ "K": 4,
+ "best_known_lower": "3: [[3,1,2]]_3",
+ "claim": "no ((3,4,2))_3 quantum code exists",
+ "d": 2,
+ "id": "C_q3_n3_K4_d2_lp",
+ "implies": "K_max(n=3,d=2)_3 <= 3 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 4 contains a ((3,4,2)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-5/3",
+   "-4/3",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/9",
+   "KL1": "-1/27"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 3,
+ "novelty": "N0",
+ "novelty_note": "odd length qutrit d=2: LP = Singleton, no odd-n gap (unlike q=2)",
+ "payload_sha256": "c160ae6f58abf9ffa47af22d9584dfc758646c37f160ebaff0bb1f4ce114d5af",
+ "published_upper": "3 (quantum Singleton, Rains 1999 nonbinary)",
+ "q": 3,
+ "regime": "C"
+}

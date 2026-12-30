@@ -1,0 +1,37 @@
+{
+ "K": 54,
+ "best_known_lower": "32",
+ "claim": "no ((11,54,3))_2 quantum code exists",
+ "d": 3,
+ "id": "A_q2_n11_K54_d3_lp",
+ "implies": "K_max(n=11,d=3)_2 <= 53 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 54 contains a ((11,54,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-157/3",
+   "-503/12",
+   "-135/4",
+   "-45/2",
+   "-27/2",
+   "-27/4",
+   "-9/4",
+   "0",
+   "0",
+   "-9/4",
+   "-27/4"
+  ],
+  "multipliers": {
+   "KL0": "-5/128",
+   "KL1": "-1/192",
+   "KL2": "-1/384"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 11,
+ "novelty": "N0",
+ "novelty_note": "Historical LP threshold only",
+ "payload_sha256": "53b487954a5b8c96c11b4c5e6ef83dcdbdcae7ef88aa23cb05d50165cf0ffb82",
+ "published_upper": "42 (Angles Munne and Huber, arXiv:2603.19901, Table 4.1), LP 53",
+ "q": 2,
+ "regime": "A"
+}

@@ -1,0 +1,34 @@
+{
+ "K": 10,
+ "best_known_lower": "8: [[8,3,3]]",
+ "claim": "no ((8,10,3))_2 quantum code exists",
+ "d": 3,
+ "id": "A_q2_n8_K10_d3_lp",
+ "implies": "K_max(n=8,d=3)_2 <= 9 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 10 contains a ((8,10,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-17/3",
+   "-14/3",
+   "-10/3",
+   "-5/3",
+   "-5/9",
+   "0",
+   "0",
+   "-5/9"
+  ],
+  "multipliers": {
+   "KL0": "-1/24",
+   "KL1": "-1/96",
+   "KL2": "-1/288"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 8,
+ "novelty": "N0",
+ "novelty_note": "LP control at n=8",
+ "payload_sha256": "d838557552f89872cdfcfa91d2c1ddc34a5f24dbc36f501d64fac4a0a130e64f",
+ "published_upper": "9 (LP), 8 (MNH SDP)",
+ "q": 2,
+ "regime": "A"
+}

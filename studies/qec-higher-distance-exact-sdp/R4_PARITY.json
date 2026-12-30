@@ -1,0 +1,84 @@
+{
+ "parity_ok": true,
+ "python": "3.14.8",
+ "runs": [
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B",
+   "script": "verify_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "3af1697cfb5388cbe01362f34823f1377bbd5bcae9fc63c649081d189407e0ab"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -O -B",
+   "script": "verify_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "3af1697cfb5388cbe01362f34823f1377bbd5bcae9fc63c649081d189407e0ab"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B -W error",
+   "script": "verify_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "3af1697cfb5388cbe01362f34823f1377bbd5bcae9fc63c649081d189407e0ab"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B",
+   "script": "mutate_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "e1552b480c2ab14bab8fcb16a3ba205ab46ba3897c37da31f3d7204ba056e263"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -O -B",
+   "script": "mutate_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "e1552b480c2ab14bab8fcb16a3ba205ab46ba3897c37da31f3d7204ba056e263"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B -W error",
+   "script": "mutate_qec_higher_distance.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "e1552b480c2ab14bab8fcb16a3ba205ab46ba3897c37da31f3d7204ba056e263"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B",
+   "script": "independent_audit_qec_hd.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "ae268fee03eacf5759abed676e36e475bffcfae27e11eceac2ec736028eb5cd2"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -O -B",
+   "script": "independent_audit_qec_hd.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "ae268fee03eacf5759abed676e36e475bffcfae27e11eceac2ec736028eb5cd2"
+  },
+  {
+   "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+   "exit": 0,
+   "flags": "python3 -I -B -W error",
+   "script": "independent_audit_qec_hd.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "ae268fee03eacf5759abed676e36e475bffcfae27e11eceac2ec736028eb5cd2"
+  }
+ ],
+ "script_sha256": {
+  "independent_audit_qec_hd.py": "cb5a4dd082eccfb82e37dc136489ac561f05c054247b10f1af571b3bec2f94c6",
+  "mutate_qec_higher_distance.py": "fe3199d06e8b083a353f905c454879671414eaae74215b3278a9befc7a07028d",
+  "verify_qec_higher_distance.py": "34d3949bf21c538bb40205786a6a3d616b1cd871ecab035718330415eb4c876f"
+ },
+ "verifier_portfolio_digest": "84711a5f68c4b8ec6580734efca88676bd677e46eea2f0346def9fefde05ccf6"
+}

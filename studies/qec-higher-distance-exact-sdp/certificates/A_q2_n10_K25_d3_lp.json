@@ -1,0 +1,37 @@
+{
+ "K": 25,
+ "best_known_lower": "24: Yu-Chen-Oh ((10,24,3))",
+ "claim": "no ((10,25,3))_2 quantum code exists",
+ "d": 3,
+ "id": "A_q2_n10_K25_d3_lp",
+ "implies": "K_max(n=10,d=3)_2 <= 24 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 25 contains a ((10,25,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-67/3",
+   "-59/6",
+   "-25/2",
+   "-25/6",
+   "-25/6",
+   "0",
+   "0",
+   "0",
+   "0",
+   "-25/6"
+  ],
+  "multipliers": {
+   "KL0": "-3/128",
+   "KL1": "-1/384",
+   "KL2": "-1/384",
+   "SH1": "25/192"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 10,
+ "novelty": "N0",
+ "novelty_note": "LP tight",
+ "payload_sha256": "031aaf3d7908e3defc7164468ab3dc47107fbe8f7014cc5ce1ac158887087f66",
+ "published_upper": "24 (Rigby-Olivier-Jarvis, PRA 100, 062303 (2019) [arXiv:1907.04537], Table III, verbatim row n=10)",
+ "q": 2,
+ "regime": "A"
+}

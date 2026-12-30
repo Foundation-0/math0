@@ -1,0 +1,39 @@
+{
+ "K": 6,
+ "best_known_lower": "4: [[10,2,4]]",
+ "claim": "no ((10,6,4))_2 quantum code exists",
+ "d": 4,
+ "id": "B_q2_n10_K6_d4_lp",
+ "implies": "K_max(n=10,d=4)_2 <= 5 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 6 contains a ((10,6,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-9/2",
+   "-4",
+   "-13/4",
+   "-3/2",
+   "-3/4",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-7/512",
+   "KL1": "-3/512",
+   "KL2": "-1/512",
+   "KL3": "-1/2048",
+   "SH0": "3/128",
+   "SH1": "3/256"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 10,
+ "novelty": "N0",
+ "novelty_note": "LP control",
+ "payload_sha256": "358832d5c4983ad3b647a7efae8b40cdda55262f01b9ef1a8b52155149d55cf7",
+ "published_upper": "5 (LP) / 4 (MNH)",
+ "q": 2,
+ "regime": "B"
+}
