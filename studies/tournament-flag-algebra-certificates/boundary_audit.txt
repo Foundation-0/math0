@@ -1,0 +1,101 @@
+STUDY_DIR .
+AST OK  floats=0 true_div=0 assert=0 imports=stdlib
+O-Mant original certificate Mantel                                        expect=ACCEPT                       got=ACCEPT                                   PASS
+O-C3   original certificate C3                                            expect=ACCEPT                       got=ACCEPT                                   PASS
+O-two_ original certificate two_triples                                   expect=ACCEPT                       got=ACCEPT                                   PASS
+O-E5   original certificate E5                                            expect=ACCEPT                       got=ACCEPT                                   PASS
+O-E7   original certificate E7                                            expect=ACCEPT                       got=ACCEPT                                   PASS
+O-G3   original certificate G3                                            expect=ACCEPT                       got=ACCEPT                                   PASS
+O-P7   original certificate P7                                            expect=ACCEPT                       got=ACCEPT                                   PASS
+O-othe original certificate other7                                        expect=ACCEPT                       got=ACCEPT                                   PASS
+O-sand original certificate sandwich                                      expect=ACCEPT                       got=ACCEPT                                   PASS
+O-twot original certificate twotop                                        expect=ACCEPT                       got=ACCEPT                                   PASS
+O-cone original certificate cone                                          expect=ACCEPT                       got=ACCEPT                                   PASS
+O-Reg7 original certificate Reg7                                          expect=ACCEPT                       got=ACCEPT                                   PASS
+P01    psd [[0,1],[1,0]] zero diagonal, live off-diagonal                 expect=REJECT                       got=REJECT(zero pivot with live row)         PASS
+P02    psd [[0,0],[0,1]] singular PSD                                     expect=ACCEPT(1)                    got=ACCEPT(1)                                PASS
+P03    psd [[1,2],[2,4]] rank-one PSD                                     expect=ACCEPT(1)                    got=ACCEPT(1)                                PASS
+P04    psd [[1,2],[2,3]] indefinite, positive diagonal                    expect=REJECT                       got=REJECT(negative pivot)                   PASS
+P05    psd 3x3 indefinite: zero Schur pivot with live row                 expect=REJECT                       got=REJECT(zero pivot with live row)         PASS
+P06    psd all-ones 3x3 (rank 1)                                          expect=ACCEPT(1)                    got=ACCEPT(1)                                PASS
+P07    psd [[-1]]                                                         expect=REJECT                       got=REJECT(negative pivot)                   PASS
+P08    psd [[0]]                                                          expect=ACCEPT(0)                    got=ACCEPT(0)                                PASS
+P09    psd tridiag(-1,2,-1) 3x3                                           expect=ACCEPT(3)                    got=ACCEPT(3)                                PASS
+P10    psd [[4,2,2],[2,1,1],[2,1,0]] negative Schur pivot                 expect=REJECT                       got=REJECT(negative pivot)                   PASS
+P11    psd leading zero row then PSD tail                                 expect=ACCEPT(1)                    got=ACCEPT(1)                                PASS
+P12    psd zero diagonal deep inside (row 2) with live entry              expect=REJECT                       got=REJECT(zero pivot with live row)         PASS
+P13    fuzz 3000 matrices: verifier psd == independent LDL (rank)         expect=ACCEPT(0)                    got=ACCEPT(0)                                PASS
+       fuzz detail: verifier accepted=1377 rejected=1623 disagreements=0
+C01    G3 block0 lambda*Q - x x^T, x in kernel (indefinite, diag>0)       expect=REJECT                       got=REJECT(negative pivot)                   PASS
+C02    G3 5-root type-0 block (rank 23) null-direction attack             expect=REJECT                       got=REJECT(negative pivot)                   PASS
+C03    Reg7 block (rank 29) null-direction attack                         expect=REJECT                       got=REJECT(negative pivot)                   PASS
+C04    E5 block1: zero diagonal with nonzero off-diagonal                 expect=REJECT                       got=REJECT(negative pivot)                   PASS
+C05    duplicate top-level key U                                          expect=REJECT(duplicate key)        got=REJECT(duplicate key)                    PASS
+C06    duplicate key inside a block type                                  expect=REJECT(duplicate key)        got=REJECT(duplicate key)                    PASS
+C07    duplicate key inside an H pattern                                  expect=REJECT(duplicate key)        got=REJECT(duplicate key)                    PASS
+C08    bool vertex index True in H edge                                   expect=REJECT(integer required)     got=REJECT(integer required)                 PASS
+C09    bool Q entry False                                                 expect=REJECT(integer required)     got=REJECT(integer required)                 PASS
+C10    bool automorphism count True                                       expect=REJECT(integer required)     got=REJECT(integer required)                 PASS
+C11    bool type order n=True                                             expect=REJECT(integer required)     got=REJECT(integer required)                 PASS
+C12    bool U numerator                                                   expect=REJECT(integer required)     got=REJECT(integer required)                 PASS
+C13    missing N-vertex model (drop last receipt)                         expect=REJECT                       got=REJECT(array size)                       PASS
+C14    two model receipts swapped                                         expect=REJECT(model mismatch)       got=REJECT(model mismatch)                   PASS
+C15    model receipt duplicated over another                              expect=REJECT(model mismatch)       got=REJECT(model mismatch)                   PASS
+C16    G3 sharp: U - 1/(D*7!)                                             expect=REJECT(inequality)           got=REJECT(inequality)                       PASS
+C17    E5 strict: U - 2/(D*7!)                                            expect=REJECT(inequality)           got=REJECT(inequality)                       PASS
+C18    E5 strict: U - 1/(D*7!) (receipts stale)                           expect=REJECT                       got=REJECT(slack mismatch)                   PASS
+C19    asymmetric Q (G3 5-root block [0][1]+1)                            expect=REJECT(asymmetric matrix)    got=REJECT(asymmetric matrix)                PASS
+C20    swapped orientation of one arc in G3 target                        expect=REJECT(target mismatch)      got=REJECT(target mismatch)                  PASS
+C21    full converse labelling of G3 target (G3 is self-converse)         expect=REJECT(target mismatch)      got=REJECT(target mismatch)                  PASS
+C22    isomorphic non-canonical relabelling of G3 target                  expect=REJECT(target mismatch)      got=REJECT(target mismatch)                  PASS
+C23    swapped orientation of an arc in a root type                       expect=REJECT(type mismatch)        got=REJECT(type mismatch)                    PASS
+C24    two blocks swapped                                                 expect=REJECT(type mismatch)        got=REJECT(type mismatch)                    PASS
+C25    Q padded with an extra zero row/column                             expect=REJECT(array size)           got=REJECT(array size)                       PASS
+C26    U > 1                                                              expect=REJECT                       got=REJECT(bound range)                      PASS
+C27    U not in lowest terms                                              expect=REJECT(fraction)             got=REJECT(fraction)                         PASS
+C28    U negative denominator                                             expect=REJECT(fraction)             got=REJECT(fraction)                         PASS
+C29    D = 0                                                              expect=REJECT(matrix denominator)   got=REJECT(matrix denominator)               PASS
+C30    D negative                                                         expect=REJECT(matrix denominator)   got=REJECT(matrix denominator)               PASS
+C31    float token in U                                                   expect=REJECT(noninteger number)    got=REJECT(noninteger number)                PASS
+C32    NaN token                                                          expect=REJECT(noninteger number)    got=REJECT(noninteger number)                PASS
+C33    exponent token 4e0                                                 expect=REJECT(noninteger number)    got=REJECT(noninteger number)                PASS
+C34    top-level JSON array                                               expect=REJECT                       got=REJECT(object keys)                      PASS
+C35    string "3" for N                                                   expect=REJECT                       got=REJECT(integer required)                 PASS
+C36    G3 certificate presented as P7                                     expect=REJECT                       got=REJECT(identity)                         PASS
+C37    unregistered problem name                                          expect=REJECT(unregistered problem) got=REJECT(unregistered problem)             PASS
+C38    extra element in a model receipt row                               expect=REJECT(array size)           got=REJECT(array size)                       PASS
+C39    extra unknown top-level key                                        expect=REJECT(object keys)          got=REJECT(object keys)                      PASS
+C40    Mantel: forbidden K3 weakened to a path                            expect=REJECT(forbidden mismatch)   got=REJECT(forbidden mismatch)               PASS
+C41    Mantel: forbidden family removed                                   expect=REJECT(array size)           got=REJECT(array size)                       PASS
+C42    two_triples: target with three triples                             expect=REJECT                       got=REJECT(target mismatch)                  PASS
+C43    self-loop arc [0,0] in tournament target                           expect=REJECT                       got=REJECT(invalid edge)                     PASS
+C44    out-of-range vertex in a type                                      expect=REJECT(vertex range)         got=REJECT(vertex range)                     PASS
+C45    G3 equivalently rescaled (D,Q,receipts x2) - sound                 expect=ACCEPT                       got=ACCEPT(G3 U=7/64 L=7/64 models=456 labeled=2097152 rank/dim=8/12,46/64,46/64,23/32,32/32,32/32,32/32,23/32,32/32,32/32,32/32,23/32,32/32,32/32,23/32 min_slack=0 tight=10) PASS
+C46    integer with 5000 digits in Q                                      expect=REJECT                       got=REJECT(malformed JSON)                   PASS
+C47    truncated JSON                                                     expect=REJECT                       got=REJECT(malformed JSON)                   PASS
+C48    deeply nested JSON (200000 levels)                                 expect=REJECT                       got=REJECT(malformed JSON)                   PASS
+C49    invalid UTF-8 byte                                                 expect=REJECT                       got=REJECT(malformed JSON)                   PASS
+W01    E5 witness corrupted to exceed U                                   expect=REJECT(construction)         got=REJECT(construction)                     PASS
+W02    G3 sharp witness corrupted to 7/64 - 1e-12                         expect=REJECT(construction)         got=REJECT(construction)                     PASS
+W03    E7 witness replaced by SK two-part example (71/4096)               expect=REJECT(seven-set witness)    got=REJECT(seven-set witness)                PASS
+W04    P7 witness corrupted to 120/19607 (> U)                            expect=REJECT(construction)         got=REJECT(construction)                     PASS
+W05    E5 witness weakened to SK five-part value (not > SK)               expect=REJECT(five-set witness)     got=REJECT(five-set witness)                 PASS
+W06    G3 definition swapped to pivot-beats-blue variant                  expect=REJECT(target mismatch)      got=REJECT(target mismatch)                  PASS
+W07    G3 stability: control (original data)                              expect=ACCEPT                       got=ACCEPT                                   PASS
+W08    G3 stability: first block replaced by 0 matrix                     expect=REJECT(negative pivot)       got=REJECT(negative pivot)                   PASS
+W09    G3 stability: a non-locally-transitive model made tight            expect=REJECT(local transitivity)   got=REJECT(local transitivity)               PASS
+W10    G3 stability: non-LT slack just below 1/125                        expect=REJECT(stability slack)      got=REJECT(stability slack)                  PASS
+W11    G3 stability: rank-one weight 1/1000 -> D scaled x1000 fails       expect=REJECT(negative pivot)       got=REJECT(negative pivot)                   PASS
+W12    comparison: P7 U above 120/19607                                   expect=REJECT(deletion bound)       got=REJECT(deletion bound)                   PASS
+W13    comparison: G3 U = 7/64 + 1e-9                                     expect=REJECT(pivot bound)          got=REJECT(pivot bound)                      PASS
+W14    comparison: twotop U at 5B/2 lower enclosure                       expect=REJECT(diamond deletion bound) got=REJECT(diamond deletion bound)           PASS
+H01    AST audit control: injected '1/2' (true division)                  expect=REJECT(unsafe syntax)        got=REJECT(unsafe syntax)                    PASS
+H02    AST audit control: injected float('1')                             expect=REJECT(unsafe call)          got=REJECT(unsafe call)                      PASS
+H03    AST audit control: injected 'import os'                            expect=REJECT(foreign import)       got=REJECT(foreign import)                   PASS
+H04    AST audit: injected math.sqrt(2) (inexact float)                   expect=REJECT                       got=REJECT(inexact math attribute)           PASS
+H05    AST audit: injected math.pow(2, 3) (float pow)                     expect=REJECT                       got=REJECT(inexact math attribute)           PASS
+H06    AST audit: injected math.e (float constant)                        expect=REJECT                       got=REJECT(inexact math attribute)           PASS
+H07    AST audit: injected (7).__truediv__(2)                             expect=REJECT                       got=REJECT(unsafe attribute)                 PASS
+H08    read() when loaded via a relative path (finds ./certificates)      expect=ACCEPT                       got=ACCEPT                                   PASS
+H09    orbit_function on >21 slots (3-graphs, n=7)                        expect=ACCEPT                       got=ACCEPT                                   PASS
+SUMMARY tests=97 as_expected=97 deviations=0 -
