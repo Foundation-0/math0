@@ -1,0 +1,14 @@
+name = "strike06"
+version = "1.0.0"
+defaultTargets = ["WittGolayDualityCert"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "WittGolayDualityCert"
+globs = ["WittGolayDualityCert", "WittGolay.+"]
+
+[[lean_lib]]
+name = "Strike06Core"
+globs = ["Strike06Core.+"]
