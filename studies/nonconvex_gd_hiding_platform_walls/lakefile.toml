@@ -1,0 +1,5 @@
+name = "GdCounterAuditPlus"
+defaultTargets = ["GdCounterAuditPlus"]
+
+[[lean_lib]]
+name = "GdCounterAuditPlus"

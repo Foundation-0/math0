@@ -1,0 +1,24 @@
+R4 RECEIPT: 3x isolated-mode byte-identical verification
+=========================================================
+
+verify_counter_audit.py
+  Run 1: python3 -I -B           rc=0  stderr=0B  sha256=199e9a61bba29f591110d3b8c2cd194789afbd10f4a47ae9fae92306e5ad1868
+  Run 2: python3 -I -O -B        rc=0  stderr=0B  sha256=199e9a61bba29f591110d3b8c2cd194789afbd10f4a47ae9fae92306e5ad1868
+  Run 3: python3 -I -B -W error  rc=0  stderr=0B  sha256=199e9a61bba29f591110d3b8c2cd194789afbd10f4a47ae9fae92306e5ad1868
+  Byte-identical 3/3: YES
+  Total stderr bytes: 0
+  Exact checks: 52882
+  AST lint: verify_counter_audit.py: bare_asserts=0 floats=0
+
+verify_hop4_standalone.py
+  Run 1: python3 -I -B           rc=0  stderr=0B  sha256=02ede3202771a0c4dacfd5f0bbbbed68ced8c93253a3f347c2cc1d22829eb83d
+  Run 2: python3 -I -O -B        rc=0  stderr=0B  sha256=02ede3202771a0c4dacfd5f0bbbbed68ced8c93253a3f347c2cc1d22829eb83d
+  Run 3: python3 -I -B -W error  rc=0  stderr=0B  sha256=02ede3202771a0c4dacfd5f0bbbbed68ced8c93253a3f347c2cc1d22829eb83d
+  Byte-identical 3/3: YES
+  Total stderr bytes: 0
+  Exact checks: 78113
+  Adversarial mutations rejected: 50/50
+  AST lint: verify_hop4_standalone.py: bare_asserts=0 floats=0
+
+Stdlib-only imports confirmed: ast, collections, fractions, itertools, math, pathlib, re, sys
+Zero bare asserts, zero float literals in both files.
