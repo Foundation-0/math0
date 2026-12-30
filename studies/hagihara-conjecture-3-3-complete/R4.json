@@ -1,0 +1,71 @@
+{
+ "passed": 9,
+ "python": "3.14.8",
+ "runs": [
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "verify_conj33_complete.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7f24944915bc61b7d34bd27cb705b76abdfbd188279f81978e0e17e8169f1a93"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "verify_conj33_complete.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7f24944915bc61b7d34bd27cb705b76abdfbd188279f81978e0e17e8169f1a93"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "verify_conj33_complete.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7f24944915bc61b7d34bd27cb705b76abdfbd188279f81978e0e17e8169f1a93"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "b43a7510c515606fe008122f780ebe969919c913d12f662e813a3a47961a7e61"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "b43a7510c515606fe008122f780ebe969919c913d12f662e813a3a47961a7e61"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "b43a7510c515606fe008122f780ebe969919c913d12f662e813a3a47961a7e61"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "mutation_test.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "90c50c214afddfa9702a4e08d91aa489da44e6e1a44e2ce94fb57f66fad79eaf"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "mutation_test.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "90c50c214afddfa9702a4e08d91aa489da44e6e1a44e2ce94fb57f66fad79eaf"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "mutation_test.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "90c50c214afddfa9702a4e08d91aa489da44e6e1a44e2ce94fb57f66fad79eaf"
+  }
+ ],
+ "stdout_parity": true,
+ "total": 9
+}
