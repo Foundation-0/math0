@@ -1,0 +1,42 @@
+CliffordT clean staging receipt
+UTC: 2026-12-30T04:01:13Z
+Toolchain: leanprover/lean4:v4.37.1
+Execution: serialized with LEAN_NUM_THREADS=4, MemoryMax=8G, MemorySwapMax=0
+GPU memory before Lean runs: 2 MiB
+
+Command: lake build CliffordT
+Result: RC=0, 73 jobs, 0 warnings, empty .lake/ at start
+
+Command: lake env leanchecker --fresh CliffordT
+Result: RC=0
+
+Command: lake env lean dev/Axioms.lean
+Result: RC=0, 13/13 audited declarations use only propext, Classical.choice, Quot.sound
+
+Command: lake env lean dev/Statements.lean
+Result: RC=0, all five headline theorem signatures confirmed
+
+Command: lake env lean dev/Neg.lean
+Result: RC=0, 17/17 negative controls rejected
+
+Command: lake env lean dev/NegComparator.lean
+Result: RC=0, 7/7 negative controls rejected
+
+Negative controls total: 24/24 rejected
+
+Commands: python3 -I -B dev/check_literals.py
+          python3 -I -O -B dev/check_literals.py
+          python3 -I -B -W error dev/check_literals.py
+Result: RC=0 in all three modes, empty stderr, byte-identical stdout
+Stdout SHA-256: fefc1cd5c8f19417d463068b455c1b3f4e43c003bd5281ddf2bad93d77cd0fb8
+Literal checks: 13/13 passed, including eight gate lists and five table checks
+
+Commands: python3 -I -B gen_lean_data.py --check
+          python3 -I -O -B gen_lean_data.py --check
+          python3 -I -B -W error gen_lean_data.py --check
+Result: RC=0 in all three modes, empty stderr, byte-identical stdout
+Stdout SHA-256: 83cbcf33e06b7da86eb0d685997f47b0fcaf44c29936f923de63715995da3b8d
+Generated files: 27/27 byte-identical, 0 different
+
+Bundle SHA-256: 2078e80af10e711db3ab211f369e43df92ecba8462e6f1337ca24caee1bd9a84
+Build artifacts: .lake/ removed after verification; no .olean, .log, or __pycache__ files included

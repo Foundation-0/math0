@@ -1,0 +1,10 @@
+import CliffordT
+open CliffordT
+#print amp
+#print num
+#check @u14_adder_exact
+#check @u14_com_exact
+#check @adder10_79_20_208_exact
+#check @com7_67_16_120_exact
+#check @gf4_39_4_138_exact
+#check @certify_sound
