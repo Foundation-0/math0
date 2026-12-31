@@ -1112,8 +1112,8 @@ def motives():
 SECTIONS = (four, albert, cone, local, integral, motives)
 COUNTS = {"four": 33, "albert": 23, "cone": 12, "local": 23, "integral": 35, "motives": 15}
 TEXT = {
-    "MANUSCRIPT.md": "c89affa32f870d1c0bb55e729c19f0e904fbe992a0c0afa80233b022c6d0ec94",
-    "STUDY_REPORT.md": "22bfc94e58def23d3f936a51ffc1a8e0a5a5169c5a736f7d0c4681b85c73a430",
+    "MANUSCRIPT.md": "d4f327235a4a7bb562979b85a8f790691e000071698713714b836277ac09c8cf",
+    "STUDY_REPORT.md": "034921a8a909546b52cfb27e0884115a71b82e5b8649f0f361770f8036de7786",
 }
 
 
