@@ -1,0 +1,121 @@
+{
+  "file_sha256": {
+    "MANUSCRIPT.md": "a242c9108cd87478ca2d8c1e12c70ac78251481aee0a24e295a3a2adc72d13e2",
+    "README.md": "66a954a6ff10076d94268343743c73197a3dfb36034cbb8236e3b46240f03156",
+    "independent_checks.py": "81d90495a87a3e26cdb9577758d1fc9a0af6960a9efa4b989f68559932f5bbdd",
+    "mutate_witt_carry.py": "450d5175e33247fe3d1f86138fa7f6f9cfc938727ca8382cb37fb3482c818391",
+    "run_r4.py": "b422eb51606f45d5cc160c3f1ff8bb3798494310ff9e99f4e87e52c8b212a8d8",
+    "verify_witt_carry.py": "c6b5a54dcf3a072fc81ae8b82f0eb6074039c6759ee7053cfae53ad9e5a46a45",
+    "witt_carry_certificates.json": "ea61a01ba6dad8ae55635ae260c5cf5020b3278182b6e677ea160d6e4141a15c"
+  },
+  "interpreter_modes": [
+    "-I -B",
+    "-I -O -B",
+    "-I -B -W error"
+  ],
+  "mutation_summary": {
+    "classifier_controls": 10,
+    "crash_as_kill": 0,
+    "killed_prose": 2,
+    "killed_semantic": 14,
+    "skipped": 0,
+    "survivors": 0,
+    "total": 16,
+    "unexpected_errors": 0
+  },
+  "orchestrator": "run_r4.py",
+  "package": "allprime_witt_carry_obstruction",
+  "pycache_zero": true,
+  "scripts": {
+    "independent_checks.py": {
+      "modes": [
+        {
+          "mode": "-I -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 858,
+          "stdout_sha256": "662bae11883fc5c5379cc17a3865d783aa08bb80f9df8c34a9c368bd7243b387"
+        },
+        {
+          "mode": "-I -O -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 858,
+          "stdout_sha256": "662bae11883fc5c5379cc17a3865d783aa08bb80f9df8c34a9c368bd7243b387"
+        },
+        {
+          "mode": "-I -B -W error",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 858,
+          "stdout_sha256": "662bae11883fc5c5379cc17a3865d783aa08bb80f9df8c34a9c368bd7243b387"
+        }
+      ],
+      "stdout_bytes": 858,
+      "stdout_sha256": "662bae11883fc5c5379cc17a3865d783aa08bb80f9df8c34a9c368bd7243b387"
+    },
+    "mutate_witt_carry.py": {
+      "modes": [
+        {
+          "mode": "-I -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 768,
+          "stdout_sha256": "9edcd637ec7d712abeed408c07e14399aa6358a7739785e9cdc0880af0154ed4"
+        },
+        {
+          "mode": "-I -O -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 768,
+          "stdout_sha256": "9edcd637ec7d712abeed408c07e14399aa6358a7739785e9cdc0880af0154ed4"
+        },
+        {
+          "mode": "-I -B -W error",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 768,
+          "stdout_sha256": "9edcd637ec7d712abeed408c07e14399aa6358a7739785e9cdc0880af0154ed4"
+        }
+      ],
+      "stdout_bytes": 768,
+      "stdout_sha256": "9edcd637ec7d712abeed408c07e14399aa6358a7739785e9cdc0880af0154ed4"
+    },
+    "verify_witt_carry.py": {
+      "modes": [
+        {
+          "mode": "-I -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 7689,
+          "stdout_sha256": "ea61a01ba6dad8ae55635ae260c5cf5020b3278182b6e677ea160d6e4141a15c"
+        },
+        {
+          "mode": "-I -O -B",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 7689,
+          "stdout_sha256": "ea61a01ba6dad8ae55635ae260c5cf5020b3278182b6e677ea160d6e4141a15c"
+        },
+        {
+          "mode": "-I -B -W error",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 7689,
+          "stdout_sha256": "ea61a01ba6dad8ae55635ae260c5cf5020b3278182b6e677ea160d6e4141a15c"
+        }
+      ],
+      "stdout_bytes": 7689,
+      "stdout_sha256": "ea61a01ba6dad8ae55635ae260c5cf5020b3278182b6e677ea160d6e4141a15c"
+    }
+  }
+}

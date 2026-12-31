@@ -1,0 +1,365 @@
+{
+  "binary_fano": {
+    "ambient_dimension": 147,
+    "budget_delta": 28,
+    "carry_outside_tangent_span": true,
+    "carry_weight": 90,
+    "complementary_fibers_verified": true,
+    "coordinate_expansion_bound": 21,
+    "dual_pairing_integer": 9,
+    "dual_pairing_mod_p": 1,
+    "fiber_0_coordinate_count": 135,
+    "fiber_1_coordinate_count": 12,
+    "global_union_full": true,
+    "global_witness": {
+      "carry_weight": 0,
+      "tangent_rank": 147,
+      "terms": 21
+    },
+    "length": 28,
+    "prime": 2,
+    "shape": [
+      3,
+      7,
+      7
+    ],
+    "tangent_codimension": 1,
+    "tangent_equals_ker_lambda": true,
+    "tangent_rank": 146,
+    "tangent_variations": 476
+  },
+  "length_7_vanishing": {
+    "admissible_by_size": [
+      132,
+      52,
+      0
+    ],
+    "cases_checked": 139,
+    "proportional_exclusions": 6,
+    "support_tests": 1522
+  },
+  "odd_primes": [
+    {
+      "ambient_dimension": 192,
+      "budget_delta": 32,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 24,
+      "dim_A": 29,
+      "dim_B": 16,
+      "dim_C": 16,
+      "dual_pairing_mod_p": 2,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -3,
+        "normal_index": 5,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 192,
+        "terms": 24
+      },
+      "length": 32,
+      "nonzero_incident_dot": -3,
+      "prime": 3,
+      "shape": [
+        3,
+        8,
+        8
+      ],
+      "structured_vector_count": 343,
+      "supported_incidences": 24,
+      "tangent_codimension": 1,
+      "tangent_rank": 191,
+      "tangent_variations": 608
+    },
+    {
+      "ambient_dimension": 432,
+      "budget_delta": 52,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 36,
+      "dim_A": 49,
+      "dim_B": 24,
+      "dim_C": 24,
+      "dual_pairing_mod_p": 4,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -5,
+        "normal_index": 9,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 432,
+        "terms": 36
+      },
+      "length": 52,
+      "nonzero_incident_dot": -5,
+      "prime": 5,
+      "shape": [
+        3,
+        12,
+        12
+      ],
+      "structured_vector_count": 723,
+      "supported_incidences": 40,
+      "tangent_codimension": 1,
+      "tangent_rank": 431,
+      "tangent_variations": 1404
+    },
+    {
+      "ambient_dimension": 768,
+      "budget_delta": 72,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 48,
+      "dim_A": 69,
+      "dim_B": 32,
+      "dim_C": 32,
+      "dual_pairing_mod_p": 6,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -7,
+        "normal_index": 13,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 768,
+        "terms": 48
+      },
+      "length": 72,
+      "nonzero_incident_dot": -7,
+      "prime": 7,
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "structured_vector_count": 1231,
+      "supported_incidences": 56,
+      "tangent_codimension": 1,
+      "tangent_rank": 767,
+      "tangent_variations": 2520
+    },
+    {
+      "ambient_dimension": 1728,
+      "budget_delta": 112,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 72,
+      "dim_A": 109,
+      "dim_B": 48,
+      "dim_C": 48,
+      "dual_pairing_mod_p": 10,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -11,
+        "normal_index": 21,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 1728,
+        "terms": 72
+      },
+      "length": 112,
+      "nonzero_incident_dot": -11,
+      "prime": 11,
+      "shape": [
+        3,
+        24,
+        24
+      ],
+      "structured_vector_count": 2631,
+      "supported_incidences": 88,
+      "tangent_codimension": 1,
+      "tangent_rank": 1727,
+      "tangent_variations": 5712
+    },
+    {
+      "ambient_dimension": 2352,
+      "budget_delta": 132,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 84,
+      "dim_A": 129,
+      "dim_B": 56,
+      "dim_C": 56,
+      "dual_pairing_mod_p": 12,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -13,
+        "normal_index": 25,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 2352,
+        "terms": 84
+      },
+      "length": 132,
+      "nonzero_incident_dot": -13,
+      "prime": 13,
+      "shape": [
+        3,
+        28,
+        28
+      ],
+      "structured_vector_count": 3523,
+      "supported_incidences": 104,
+      "tangent_codimension": 1,
+      "tangent_rank": 2351,
+      "tangent_variations": 7788
+    },
+    {
+      "ambient_dimension": 3888,
+      "budget_delta": 172,
+      "carry_outside_tangent_span": true,
+      "coordinate_expansion_bound": 108,
+      "dim_A": 169,
+      "dim_B": 72,
+      "dim_C": 72,
+      "dual_pairing_mod_p": 16,
+      "exceptional_incidence": {
+        "coefficient": 1,
+        "dot": -17,
+        "normal_index": 33,
+        "point": [
+          0,
+          1,
+          1
+        ]
+      },
+      "global_union_full": true,
+      "global_witness": {
+        "carry_weight": 0,
+        "tangent_rank": 3888,
+        "terms": 108
+      },
+      "length": 172,
+      "nonzero_incident_dot": -17,
+      "prime": 17,
+      "shape": [
+        3,
+        36,
+        36
+      ],
+      "structured_vector_count": 5691,
+      "supported_incidences": 136,
+      "tangent_codimension": 1,
+      "tangent_rank": 3887,
+      "tangent_variations": 12900
+    }
+  ],
+  "thin_mode_vanishing": {
+    "by_rank_and_parameter": [
+      {
+        "equations": [
+          25088,
+          784,
+          784
+        ],
+        "first_slice_rank": 0,
+        "needs_correction": 6,
+        "nonzero_carry_bits": [
+          0,
+          6,
+          6
+        ],
+        "parameter_visits": [
+          512,
+          512,
+          512
+        ],
+        "pencils": 512
+      },
+      {
+        "equations": [
+          4608,
+          784,
+          784
+        ],
+        "first_slice_rank": 1,
+        "needs_correction": 96,
+        "nonzero_carry_bits": [
+          0,
+          6,
+          186
+        ],
+        "parameter_visits": [
+          512,
+          512,
+          512
+        ],
+        "pencils": 512
+      },
+      {
+        "equations": [
+          512,
+          784,
+          784
+        ],
+        "first_slice_rank": 2,
+        "needs_correction": 166,
+        "nonzero_carry_bits": [
+          0,
+          6,
+          330
+        ],
+        "parameter_visits": [
+          512,
+          512,
+          512
+        ],
+        "pencils": 512
+      },
+      {
+        "equations": [
+          0,
+          784,
+          784
+        ],
+        "first_slice_rank": 3,
+        "needs_correction": 219,
+        "nonzero_carry_bits": [
+          0,
+          6,
+          438
+        ],
+        "parameter_visits": [
+          512,
+          512,
+          512
+        ],
+        "pencils": 512
+      }
+    ],
+    "equations": 36480,
+    "needs_correction": 487,
+    "nonzero_carry_bits": 984,
+    "pencils_checked": 2048
+  }
+}
