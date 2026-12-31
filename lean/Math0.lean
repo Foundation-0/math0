@@ -156,6 +156,7 @@ import Math0.Frontier.OEIS.A397315
 import Math0.GreensOpenProblems.Green44_green_44
 import Math0.OEIS.OeisA51903_conjecture2
 import Math0.OEIS.OeisA51903_conjecture3
+import Math0.TripodSchurReflectionWall
 
 /-!
 # math0
