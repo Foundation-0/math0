@@ -82,6 +82,56 @@ def injections(E,F):
                 del mapped[u]
     yield from build(set(s),set(t))
 
+def isomorphic(E,F):
+    return (len(neighbors(E))==len(neighbors(F)) and len(E)==len(F)
+            and next(injections(E,F),None) is not None)
+
+def panel_template(name):
+    if name[0].isnumeric():
+        t,k=int(name[0]),int(name[2])
+        return tuple((u,v) for u,v in combinations(range(t*k),2) if u//k==v//k)
+    if name[0]=='C':
+        m=int(name[1:])
+        return tuple(sorted(tuple(sorted((i,(i+1)%m))) for i in range(m)))
+    if name=='K23':
+        return tuple((u,v) for u in (0,1) for v in (2,3,4))
+    if name=='K33':
+        return tuple((u,v) for u in (0,1,2) for v in (3,4,5))
+    if name=='K3+K2':
+        return ((0,1),(0,2),(1,2),(3,4))
+    if name=='Petersen':
+        V=list(combinations(range(5),2))
+        return tuple((i,j) for i,j in combinations(range(10),2) if set(V[i]).isdisjoint(V[j]))
+    if name=='Q3':
+        return tuple((i,j) for i,j in combinations(range(8),2) if bin(i^j).count('1')==1)
+    if name=='diamond':
+        return ((0,1),(0,2),(0,3),(1,2),(1,3))
+    if name=='prism':
+        return ((0,1),(0,2),(1,2),(3,4),(3,5),(4,5),(0,3),(1,4),(2,5))
+    if name=='rigid':
+        return ((0,1),(0,2),(1,2),(1,5),(2,3),(3,4))
+    raise Defect('panel template')
+
+LONG_TEMPLATES={
+    'A':((0,1),(1,2)),
+    'B':((0,1),(1,2),(2,3)),
+    'C':((0,1),(0,2),(0,3)),
+    'D':((0,1),(1,2),(2,3),(3,4)),
+    'E':((0,1),),
+    'F':((0,1),(0,2),(0,3),(0,4)),
+    'G':((0,1),(0,2),(0,3),(3,4)),
+    'T':((0,1),(0,2),(1,2)),
+}
+
+def long_template(label):
+    edges=[]
+    offset=0
+    for ch in sorted(label):
+        part=LONG_TEMPLATES[ch]
+        edges.extend((u+offset,v+offset) for u,v in part)
+        offset+=1+max(max(e) for e in part)
+    return tuple(sorted(edges))
+
 @cache
 def group(E):
     types=[]
@@ -201,6 +251,7 @@ def bias_test(label,entry):
     E=tuple(tuple(e) for e in entry['h'])
     must(all(0<=x<y<=11 for x,y in E) and sorted(set(E))==list(E))
     must(group(E)==entry['group'])
+    must(isomorphic(E,panel_template(label)))
     t=entry['copies']
     if label[0].isnumeric():
         k=int(label[2])
@@ -236,9 +287,10 @@ def component_test(E,F,profile):
 def beyond(cases):
     samples=[]
     count=0
-    for edges,host,profile in cases.values():
+    for label,(edges,host,profile) in cases.items():
         E=tuple(map(tuple,edges))
         F=tuple(map(tuple,host))
+        must(isomorphic(E,long_template(label)))
         count+=component_test(E,F,tuple(profile))
         for S in samples:
             if len(E)==len(S) and len(neighbors(E))==len(neighbors(S)):
@@ -304,12 +356,21 @@ def finite(w,q):
     must(vector==w['controls'])
     must(len(q['hits'])==31 and set(q['hits'])<=set(q['targets']))
     must(set(w['extras'])=={'seven'})
-    cases=[(h,g,masks) for h,(g,masks) in q['hits'].items()]+list(w['extras'].values())
+    name,host,masks=w['extras']['seven']
+    H=readcode(name)
+    F=readcode(host)
+    must(isomorphic(H,((0,1),(2,3))))
+    must(len(neighbors(F))==7 and len(F)==6
+         and isomorphic(F,((0,1),(1,2),(2,3),(3,4),(0,4),(5,6))))
+    must(type(masks) is list and len(masks)==17)
+    cases=[(h,g,masks) for h,(g,masks) in q['hits'].items()]+[(name,host,masks)]
     pairs=0
     for h,g,masks in cases:
         must(type(masks)==list)
         pairs+=certify(h,g,tuple(masks))
-    return pairs+beyond(w["long"]),size
+    result=pairs+beyond(w["long"])
+    must(result==3542)
+    return result,size
 
 # Compute the unlabeled counts by partitions of a vertex permutation into cycles.
 def part(n,first=1):

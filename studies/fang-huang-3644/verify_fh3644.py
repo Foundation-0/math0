@@ -98,6 +98,71 @@ def invariant(g):
     return tuple(sorted(bytes([x.bit_count()]+sorted(((x>>i&1)<<6)+8*y.bit_count()+(x&y).bit_count()
                       for i,y in enumerate(a) if y)) for x in a if x))
 
+def isomorphic(g,h):
+    a,b=rows(g),rows(h)
+    n=len(a)
+    if n!=len(b) or len(g)!=len(h):return False
+    if sorted(x.bit_count() for x in a)!=sorted(x.bit_count() for x in b):return False
+    order=sorted(range(n),key=lambda i:(-a[i].bit_count(),i))
+    p=[-1]*n
+    def go(k,used):
+        if k==n:return True
+        u=order[k]
+        for v in range(n):
+            if used>>v&1 or b[v].bit_count()!=a[u].bit_count():continue
+            if all((a[u]>>order[j]&1)==(b[v]>>p[order[j]]&1) for j in range(k)):
+                p[u]=v
+                if go(k+1,used|(1<<v)):return True
+                p[u]=-1
+        return False
+    return go(0,0)
+
+def panel_template(name):
+    if name[0].isdigit():
+        t,k=int(name[0]),int(name[-1])
+        return tuple((u,v) for u,v in combinations(range(t*k),2) if u//k==v//k)
+    if name[0]=='C':
+        m=int(name[1:])
+        return tuple(sorted(tuple(sorted((i,(i+1)%m))) for i in range(m)))
+    if name=='K23':
+        return tuple((u,v) for u in (0,1) for v in (2,3,4))
+    if name=='K33':
+        return tuple((u,v) for u in (0,1,2) for v in (3,4,5))
+    if name=='K3+K2':
+        return ((0,1),(0,2),(1,2),(3,4))
+    if name=='Petersen':
+        V=list(combinations(range(5),2))
+        return tuple((i,j) for i,j in combinations(range(10),2) if set(V[i]).isdisjoint(V[j]))
+    if name=='Q3':
+        return tuple((i,j) for i,j in combinations(range(8),2) if bin(i^j).count('1')==1)
+    if name=='diamond':
+        return ((0,1),(0,2),(0,3),(1,2),(1,3))
+    if name=='prism':
+        return ((0,1),(0,2),(1,2),(3,4),(3,5),(4,5),(0,3),(1,4),(2,5))
+    if name=='rigid':
+        return ((0,1),(0,2),(1,2),(1,5),(2,3),(3,4))
+    raise Rejected('panel template')
+
+LONG_TEMPLATES={
+    'A':((0,1),(1,2)),
+    'B':((0,1),(1,2),(2,3)),
+    'C':((0,1),(0,2),(0,3)),
+    'D':((0,1),(1,2),(2,3),(3,4)),
+    'E':((0,1),),
+    'F':((0,1),(0,2),(0,3),(0,4)),
+    'G':((0,1),(0,2),(0,3),(3,4)),
+    'T':((0,1),(0,2),(1,2)),
+}
+
+def long_template(label):
+    edges=[]
+    offset=0
+    for ch in sorted(label):
+        part=LONG_TEMPLATES[ch]
+        edges.extend((u+offset,v+offset) for u,v in part)
+        offset+=1+max(max(e) for e in part)
+    return tuple(sorted(edges))
+
 def witness(h,host,D):
     require(type(D)==list, "deletions")
     return check_pair_list(h,host,tuple(D))
@@ -204,6 +269,7 @@ def panels(w):
         g=tuple(map(tuple,r['h']))
         require(g==tuple(sorted(set(g))) and all(0<=u<v<13 for u,v in g),'panel graph')
         require(automorphisms(g)==r['group'],'panel automorphisms')
+        require(isomorphic(g,panel_template(name)),'panel template')
         t=r['copies']
         require(t==(int(name[0]) if name[0].isdigit() else 1),'copies')
         if name[0].isdigit():
@@ -226,7 +292,13 @@ def panels(w):
         controls.append(len(f))
     require(controls==w['controls'],'threshold count')
     require(w['extras'].keys()=={'seven'},'extra')
-    return witness(*w['extras']['seven'])
+    name,host,masks=w['extras']['seven']
+    target=graph(name)
+    g=graph(host)
+    require(isomorphic(target,((0,1),(2,3))),'seven target')
+    require(len(rows(g))==7 and isomorphic(g,((0,1),(1,2),(2,3),(3,4),(0,4),(5,6))),'seven host')
+    require(type(masks) is list and len(masks)==17 and len(g)==6,'seven rule')
+    return witness(name,host,masks)
 
 def forest_code(edges):
     # Unrooted trees by minimizing the rooted parenthesis word. Also allow triangles.
@@ -266,10 +338,11 @@ def extension(h,g,info):
 
 def long_cases(w):
     seen=set()
-    for h,g,meta in w['long'].values():
+    for label,(h,g,meta) in w['long'].items():
         for z in (h,g):
             require(z==sorted(z) and len(set(map(tuple,z)))==len(z) and
                     all(0<=x<y<17 for x,y in z),'long graph')
+        require(isomorphic(tuple(map(tuple,h)),long_template(label)),'long label')
         seen.add(extension(tuple(map(tuple,h)),tuple(map(tuple,g)),tuple(meta)))
     require(len(seen)==len(w['long'])==14,'large orders')
     return 25*len(seen)
@@ -320,7 +393,9 @@ def check(w,q):
     require(len(q['hits'])==31 and q['hits'].keys()<=w['groups'].keys(),'hit list')
     require(w['degree_cases']==degree_cases(),'degree table')
     total=sum(witness(k,*v) for k,v in q['hits'].items())
-    return total+panels(w)+long_cases(w),matching_checks(w)
+    result=total+panels(w)+long_cases(w)
+    require(result==3542,'pair total')
+    return result,matching_checks(w)
 
 def burnside():
     prev=[0]*11
