@@ -1,0 +1,6 @@
+base,degree,D,deck,m,trials,success,min_missing_at_root
+K5,4,3,C3xC3,9,531441,0,4
+Petersen,3,5,C3xC3,9,531441,0,12
+Petersen,3,5,C4xC2,8,262144,0,7
+Petersen,3,5,C2xC2xC2,8,262144,0,11
+Petersen,3,5,Q8,8,262144,0,4

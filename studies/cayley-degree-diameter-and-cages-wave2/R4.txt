@@ -1,0 +1,54 @@
+Offline exact replay
+d_2_10 660 girth 5 mean 5207/659 cut 42 baseline Vertex_Symmetric_Digraphs=504 rejections 11
+d_3_10 12600 girth 5 mean 102755/12599 cut 1082 baseline Vertex_Symmetric_Digraphs=11568 rejections 11
+d_3_3 30 girth 2 mean 73/29 cut 11 baseline Vertex_Symmetric_Digraphs=27 rejections 11
+d_3_5 168 girth 4 mean 674/167 cut 29 baseline Vertex_Symmetric_Digraphs=165 rejections 11
+d_3_6 432 girth 3 mean 2134/431 cut 63 baseline Vertex_Symmetric_Digraphs=333 rejections 11
+d_3_8 2184 girth 6 mean 14236/2183 cut 234 baseline Vertex_Symmetric_Digraphs=2041 rejections 11
+d_3_9 6072 girth 9 mean 44754/6071 cut 572 baseline Vertex_Symmetric_Digraphs=5115 rejections 11
+d_4_6 1440 girth 4 mean 7173/1439 cut 255 baseline Vertex_Symmetric_Digraphs=1378 rejections 11
+d_4_9 44640 girth 5 mean 338330/44639 cut 5320 baseline Vertex_Symmetric_Digraphs=42309 rejections 11
+d_7_3 350 girth 2 mean 985/349 cut 280 baseline Vertex_Symmetric_Digraphs=336 rejections 11
+u_10_3 420 girth 4 mean 1148/419 cut 420 baseline Cayley_Graphs=406 rejections 12
+u_10_4 2485 girth 5 mean 2248/621 cut 2921 baseline General_Graphs=2286,Cayley_Graphs=2286 rejections 12
+u_11_3 506 girth 4 mean 277/101 cut 767 baseline Cayley_Graphs=486 rejections 12
+u_12_3 657 girth 5 mean 453/164 cut 1049 baseline Cayley_Graphs=605 rejections 12
+u_13_3 756 girth 4 mean 2087/755 cut 1323 baseline Cayley_Graphs=680 rejections 12
+u_14_3 1053 girth 5 mean 1473/526 cut 2077 baseline General_Graphs=916,Cayley_Graphs=873 rejections 12
+u_5_5 648 girth 7 mean 2743/647 cut 206 baseline General_Graphs=624,Cayley_Graphs=546 rejections 12
+u_6_5 1518 girth 6 mean 6565/1517 cut 733 baseline General_Graphs=1404 rejections 12
+u_9_3 300 girth 5 mean 807/299 cut 321 baseline Cayley_Graphs=294 rejections 12
+u_9_4 1640 girth 5 mean 5853/1639 cut 1638 baseline General_Graphs=1550,Cayley_Graphs=1550 rejections 12
+Interconnects 20 mutations rejected 230
+([(1, 6), (4, 378)], 6072)
+30 (11, [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 22, 25, 26, 29])
+350 (280, None)
+Cage checks rejected 14/14 mutations and ruled out 116547 excisions
+Cage upper bound (20,7) 14204, diameter 6, girth 7, mean 347144625/100869706, cut at least 47237
+W(11) inversion obstruction checked on 30415 pairs and 1919 triples, at most 37 residual deletions
+Total distinct mutation checks rejected 244/244
+extended 51779226
+near 27399600
+offsets 87705391
+refine 65000000
+triangle 172913523
+degree 6 min missing 10 best order 0
+degree 7 min missing 42 best order 0
+degree 8 min missing 6 best order 0
+degree 9 min missing 1 best order 0
+degree 10 min missing 0 best order 420
+degree 11 min missing 0 best order 506
+degree 12 min missing 0 best order 657
+degree 13 min missing 0 best order 756
+degree 14 min missing 0 best order 969
+capacity 46
+exhaustive 652
+exhaustive_represented 10573005240
+exhaustive_trials 64806721
+sample 102
+sample_represented 445118
+sample_trials 445118
+size 82
+small_trials 1849314
+Verified 25 strict comparisons and 21 distinct witnesses
+PASS

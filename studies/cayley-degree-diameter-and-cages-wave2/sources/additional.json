@@ -1,0 +1,39 @@
+{
+  "upc.html": {
+    "url": "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html",
+    "utc": "2026-12-29T21:32:13+00:00",
+    "sha256": "964f94f8f1082977740622cab9cad144025e4fda245df64e4d8035ad58220fbf",
+    "undirected": {
+      "5,5": 660,
+      "6,5": 1518,
+      "9,3": 585,
+      "10,3": 650,
+      "11,3": 744,
+      "12,3": 880,
+      "13,3": 1032,
+      "14,3": 1228,
+      "9,4": 1838,
+      "10,4": 2708
+    }
+  },
+  "desc3": {
+    "url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g3.html",
+    "utc": "2026-12-29T21:07:14+00:00",
+    "sha256": "ec3070455a8cd0a37dafe4c5d63adf263122dd1e6d285c7378589e2f37912bda"
+  },
+  "desc4": {
+    "url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g4.html",
+    "utc": "2026-12-29T21:31:05+00:00",
+    "sha256": "2a542c81624039c7e56c42d980fd90802c7bdc2bb3f329bc124fae7c4edd248c"
+  },
+  "desc5": {
+    "url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g5.html",
+    "utc": "2026-12-29T21:31:05+00:00",
+    "sha256": "f0c2624da20e1fa76fab2d85f34388032afe932961d757a5dafb320eedfa4f20"
+  },
+  "conder": {
+    "url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/adjacencies/adjD5/648-Conder-SageMath.txt",
+    "utc": "2026-12-29T21:31:20+00:00",
+    "sha256": "d25d9b227781486697e4f4c2d357e62133c195390fdcae50161063714e9704c1"
+  }
+}

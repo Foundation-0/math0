@@ -1,0 +1,13 @@
+PSL3_3 m 8 mode 1 trial 1 missing 69 3416 1 1344 2 5543 7 2893 6
+PSL3_3 m 8 mode 1 trial 9 missing 54 364 1 2265 2 728 7 2368 6
+PSL3_3 m 8 mode 1 trial 14 missing 44 2198 1 2102 2 3760 7 2866 6
+PSL3_3 m 8 mode 1 trial 35 missing 27 226 1 480 2 3443 7 1129 6
+PSL3_3 m 8 mode 1 trial 68 missing 25 3383 1 1746 2 179 7 999 6
+PSL3_3 m 8 mode 1 trial 141 missing 22 4679 1 5606 2 1961 7 4122 6
+PSL3_3 m 8 mode 1 trial 607 missing 20 935 1 2214 2 1230 7 3034 6
+PSL3_3 m 8 mode 1 trial 1322 missing 14 5251 1 440 2 1434 7 3390 6
+PSL3_3 m 8 mode 1 trial 4055 missing 11 4394 1 536 2 4374 7 3559 6
+PSL3_3 m 8 mode 1 trial 20399 missing 10 1293 1 3295 2 5152 7 1743 6
+PSL3_3 m 8 mode 1 trial 26337 missing 8 3273 1 3106 2 4948 7 809 6
+PSL3_3 m 8 mode 1 trial 65132 missing 7 408 1 5143 2 728 7 404 6
+done 380000 7
