@@ -1,0 +1,15 @@
+/* The background button in the menu, and the plain black page it switches to (js/plain.js). Shared by every page. */
+.bg-toggle { flex: none; align-self: center; display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 1px solid var(--faint); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: border-color 0.25s; }
+.bg-toggle:hover { border-color: rgba(255, 255, 255, 0.5); }
+.bg-toggle svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.bg-toggle .off, html.plain .bg-toggle .on { display: none; }
+html.plain .bg-toggle .off { display: inline; }
+html:not(.js) .bg-toggle { display: none; }
+button.bg-toggle:focus-visible { border-radius: 50%; }
+#nav .links { margin-left: auto; min-width: 0; }
+/* on phones the links scroll if they must and the button stays put; GitHub is also in the footer */
+@media (max-width: 600px) { #nav { gap: 8px; } #nav .links { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; } #nav .links::-webkit-scrollbar { display: none; } }
+@media (max-width: 430px) { #nav #gh-link { display: none; } }
+
+html.plain, html.plain body, html.plain body.article { background: #000; }
+html.plain :is(#bg, .veil, #formulae, #hud, #poly, #poly-label) { display: none; }

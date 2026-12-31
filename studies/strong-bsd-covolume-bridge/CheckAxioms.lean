@@ -1,0 +1,59 @@
+/- Axiom audit: every theorem of the three modules. -/
+import GramCovolume
+import BsdQuotientIsogeny
+import ExplicitFormulaSeparation
+
+#print axioms GramCovolume.M2.det_mul
+#print axioms GramCovolume.M2.det_tr
+#print axioms GramCovolume.M2.det_smul
+#print axioms GramCovolume.M2.det_one
+#print axioms GramCovolume.M2.mul_adj
+#print axioms GramCovolume.M2.gram_covolume
+#print axioms GramCovolume.M2.regulator_law
+#print axioms GramCovolume.M2.dual_index
+#print axioms GramCovolume.M2.det_rescale
+#print axioms GramCovolume.M2.correlation_rescale
+#print axioms GramCovolume.M3.det_mul
+#print axioms GramCovolume.M3.det_tr
+#print axioms GramCovolume.M3.det_smul
+#print axioms GramCovolume.M3.det_one
+#print axioms GramCovolume.M3.gram_covolume
+#print axioms GramCovolume.M3.regulator_law
+#print axioms GramCovolume.M3.dual_index
+#print axioms GramCovolume.regulator_law_rank_one
+#print axioms GramCovolume.small_multiple
+#print axioms GramCovolume.hnf_coset_exists
+#print axioms GramCovolume.hnf_coset_unique
+#print axioms BsdQuotientIsogeny.mul_cancel_left
+#print axioms BsdQuotientIsogeny.mul_self_ne_zero
+#print axioms BsdQuotientIsogeny.reg_index
+#print axioms BsdQuotientIsogeny.selmer_bookkeeping
+#print axioms BsdQuotientIsogeny.index_core
+#print axioms BsdQuotientIsogeny.quotient_isogeny_invariant
+#print axioms BsdQuotientIsogeny.class11a_invariant
+#print axioms BsdQuotientIsogeny.class37b_invariant
+#print axioms BsdQuotientIsogeny.class681b_invariant
+#print axioms BsdQuotientIsogeny.class777_invariant
+#print axioms BsdQuotientIsogeny.class65a_invariant
+#print axioms BsdQuotientIsogeny.class2454_invariant
+#print axioms BsdQuotientIsogeny.class11a_factors_jump
+#print axioms BsdQuotientIsogeny.class777_sha_jumps
+#print axioms BsdQuotientIsogeny.class65a_regsha_jumps
+#print axioms BsdQuotientIsogeny.class2454_regsha_jumps
+#print axioms BsdQuotientIsogeny.even_of_sq_even
+#print axioms BsdQuotientIsogeny.sq_ne_two_mul_sq
+#print axioms BsdQuotientIsogeny.sq_ne_odd_pow_two_mul_sq
+#print axioms BsdQuotientIsogeny.reg_sha_not_invariant
+#print axioms BsdQuotientIsogeny.weil_etale_index_cancel
+#print axioms ExplicitFormulaSeparation.mul_cancel_left
+#print axioms ExplicitFormulaSeparation.div_scale
+#print axioms ExplicitFormulaSeparation.jet_scale_invariant
+#print axioms ExplicitFormulaSeparation.riesz_scale_invariant
+#print axioms ExplicitFormulaSeparation.slope_blind_to_leading_coefficient
+#print axioms ExplicitFormulaSeparation.riesz_is_residue
+#print axioms ExplicitFormulaSeparation.normalised_deviation
+#print axioms ExplicitFormulaSeparation.window
+#print axioms ExplicitFormulaSeparation.leading_from_power_sums₂
+#print axioms ExplicitFormulaSeparation.leading_from_power_sums₃
+#print axioms ExplicitFormulaSeparation.constant_curve_leading_term
+#print axioms ExplicitFormulaSeparation.constant_curve_regulator_pos

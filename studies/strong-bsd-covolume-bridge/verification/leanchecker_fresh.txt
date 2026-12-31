@@ -1,0 +1,6 @@
+leanchecker --fresh GramCovolume
+RC=0
+leanchecker --fresh BsdQuotientIsogeny
+RC=0
+leanchecker --fresh ExplicitFormulaSeparation
+RC=0

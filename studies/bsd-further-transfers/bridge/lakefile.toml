@@ -1,0 +1,23 @@
+name = "weak_bsd_bridge"
+version = "0.1.0"
+defaultTargets = ["WeakBSDBridge"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The same pins as math0's main Lean project (lean/lakefile.toml), so the upstream statement
+# below is the one math0's catalogue is checked against.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "c77fdd446d23539302aa73bcfae4a9fa962b8382"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "WeakBSDBridge"

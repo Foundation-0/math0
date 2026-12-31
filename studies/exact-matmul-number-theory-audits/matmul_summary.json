@@ -1,0 +1,878 @@
+{
+  "complete": true,
+  "corpus_fingerprint_sha256": "4ed3afccd39142894770badb91f63ee2ca558412f73d68488b0e5f36901e0b28",
+  "corrupted_rejected_by_both": [
+    "r09/orly_2026-2x8x8_m99.json",
+    "r09/orly_2026-2x7x9_m98.json",
+    "r10/orly_2026-2x6x9_m85.json",
+    "r09/orly_2026-2x9x9_m125.json",
+    "r09/orly_2026-2x7x10_m109.json",
+    "r09/orly_2026-2x8x10_m124.json",
+    "r10/orly_2026-2x8x11_m137.json",
+    "r09/orly_2026-2x10x10_m154.json",
+    "r09/orly_2026-2x7x11_m120.json",
+    "r09/orly_2026-2x9x11_m153.json",
+    "r10/orly_2026-2x10x12_m184.json",
+    "r09/orly_2026-2x11x11_m186.json",
+    "r10/orly_2026-2x11x11_m185.json",
+    "r10/orly_2026-2x7x12_m130.json",
+    "r09/orly_2026-2x8x12_m149.json",
+    "r10/orly_2026-2x10x13_m200.json",
+    "r10/orly_2026-2x10x11_m170.json",
+    "r10/orly_2026-2x8x12_m148.json",
+    "r09/orly_2026-2x9x12_m167.json",
+    "r10/orly_2026-2x9x12_m166.json",
+    "r10/orly_2026-2x10x14_m215.json",
+    "r09/orly_2026-2x12x12_m220.json",
+    "r09/orly_2026-2x11x12_m203.json",
+    "r10/orly_2026-2x7x13_m141.json",
+    "r10/orly_2026-4x7x9_m185.json",
+    "r09/orly_2026-2x13x13_m258.json",
+    "r10/orly_2026-2x9x13_m180.json",
+    "r09/orly_2026-2x12x13_m240.json",
+    "r10/orly_2026-2x11x12_m202.json",
+    "r09/orly_2026-2x11x13_m220.json",
+    "r10/orly_2026-2x8x13_m161.json",
+    "r09/orly_2026-2x14x14_m299.json",
+    "r10/orly_2026-2x7x15_m163.json",
+    "r10/orly_2026-7x7x7_m246.json",
+    "r10/orly_2026-2x8x14_m173.json",
+    "r10/orly_2026-2x12x15_m276.json",
+    "r09/orly_2026-2x12x14_m258.json",
+    "r10/orly_2026-2x9x14_m194.json",
+    "r09/orly_2026-2x15x15_m343.json",
+    "r10/orly_2026-2x11x13_m219.json",
+    "r09/orly_2026-2x10x15_m231.json",
+    "r09/orly_2026-2x13x14_m278.json",
+    "r10/orly_2026-2x8x15_m186.json",
+    "r09/orly_2026-2x13x16_m318.json",
+    "r09/orly_2026-2x11x15_m253.json",
+    "r10/orly_2026-2x15x15_m342.json",
+    "r09/orly_2026-2x10x16_m246.json",
+    "r10/orly_2026-2x16x16_m389.json",
+    "r09/orly_2026-2x16x16_m390.json",
+    "r09/orly_2026-2x12x16_m294.json",
+    "r10/orly_2026-7x7x8_m274.json",
+    "r09/orly_2026-2x11x16_m270.json",
+    "r09/orly_2026-2x14x17_m364.json",
+    "r09/orly_2026-2x14x15_m321.json",
+    "r09/orly_2026-2x15x18_m411.json",
+    "r10/orly_2026-2x17x17_m439.json",
+    "r10/orly_2026-2x9x15_m208.json",
+    "r10/orly_2026-2x7x18_m195.json",
+    "r09/orly_2026-2x17x17_m440.json",
+    "r09/orly_2026-2x10x17_m262.json"
+  ],
+  "counts": {
+    "fail": 0,
+    "pass": 1245,
+    "skip": 0
+  },
+  "original_output_sha256": "4f5d8e2c2292b1635cd8d069f9e34d167e3cc79766bade74675f906c35a97a33",
+  "pareto": [
+    {
+      "G": "5436362",
+      "G_per_mnp": "2718181/2784",
+      "addition_ratio": "11231/261",
+      "additions": 224620,
+      "denominators": [
+        1,
+        1,
+        32
+      ],
+      "file": "r10/orly_2026-12x16x29_m3180.json",
+      "max_abs_coeff": "2",
+      "max_denom": 32,
+      "nnz": 231328,
+      "omega_eff": 2.8051588566772905,
+      "product_reduction": 0.4288793103448276,
+      "rank": 3180,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 5220,
+      "schoolbook_products": 5568,
+      "shape": [
+        12,
+        16,
+        29
+      ]
+    },
+    {
+      "G": "17952414",
+      "G_per_mnp": "2992069/912",
+      "addition_ratio": "2417/64",
+      "additions": 195777,
+      "denominators": [
+        1,
+        1,
+        4
+      ],
+      "file": "r10/orly_2026-12x19x24_m3132.json",
+      "max_abs_coeff": "2",
+      "max_denom": 4,
+      "nnz": 202329,
+      "omega_eff": 2.8055257903981667,
+      "product_reduction": 0.4276315789473685,
+      "rank": 3132,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 5184,
+      "schoolbook_products": 5472,
+      "shape": [
+        12,
+        19,
+        24
+      ]
+    },
+    {
+      "G": "5637951",
+      "G_per_mnp": "56949/56",
+      "addition_ratio": "76169/2640",
+      "additions": 152338,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r10/orly_2026-12x21x22_m3192.json",
+      "max_abs_coeff": "4",
+      "max_denom": 8,
+      "nnz": 158986,
+      "omega_eff": 2.807875272362071,
+      "product_reduction": 0.4242424242424242,
+      "rank": 3192,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 5280,
+      "schoolbook_products": 5544,
+      "shape": [
+        12,
+        21,
+        22
+      ]
+    },
+    {
+      "G": "5633831",
+      "G_per_mnp": "804833/792",
+      "addition_ratio": "24607/756",
+      "additions": 172249,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r10/orly_2026-9x22x28_m3192.json",
+      "max_abs_coeff": "4",
+      "max_denom": 8,
+      "nnz": 178885,
+      "omega_eff": 2.807875272362071,
+      "product_reduction": 0.4242424242424242,
+      "rank": 3192,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 5292,
+      "schoolbook_products": 5544,
+      "shape": [
+        9,
+        22,
+        28
+      ]
+    },
+    {
+      "G": "9141272",
+      "G_per_mnp": "163237/114",
+      "addition_ratio": "92741/3024",
+      "additions": 185482,
+      "denominators": [
+        1,
+        1,
+        4
+      ],
+      "file": "r10/orly_2026-12x19x28_m3666.json",
+      "max_abs_coeff": "2",
+      "max_denom": 4,
+      "nnz": 193150,
+      "omega_eff": 2.810070009785359,
+      "product_reduction": 0.4257518796992481,
+      "rank": 3666,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 6048,
+      "schoolbook_products": 6384,
+      "shape": [
+        12,
+        19,
+        28
+      ]
+    },
+    {
+      "G": "6153784",
+      "G_per_mnp": "769223/765",
+      "addition_ratio": "17347/714",
+      "additions": 138776,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r01/orly_2026-24x15x17_m3530.json",
+      "max_abs_coeff": "1",
+      "max_denom": 1,
+      "nnz": 146244,
+      "omega_eff": 2.8106740922891094,
+      "product_reduction": 0.423202614379085,
+      "rank": 3530,
+      "rationality": "pure_int",
+      "schoolbook_additions": 5712,
+      "schoolbook_products": 6120,
+      "shape": [
+        24,
+        15,
+        17
+      ]
+    },
+    {
+      "G": "5386404",
+      "G_per_mnp": "448867/580",
+      "addition_ratio": "217609/6612",
+      "additions": 217609,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r10/orly_2026-12x20x29_m3987.json",
+      "max_abs_coeff": "1",
+      "max_denom": 8,
+      "nnz": 225931,
+      "omega_eff": 2.811094762287599,
+      "product_reduction": 0.4271551724137931,
+      "rank": 3987,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 6612,
+      "schoolbook_products": 6960,
+      "shape": [
+        12,
+        20,
+        29
+      ]
+    },
+    {
+      "G": "2042910",
+      "G_per_mnp": "68097/208",
+      "addition_ratio": "4297/247",
+      "additions": 103128,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r10/orly_2026-12x20x26_m3609.json",
+      "max_abs_coeff": "1",
+      "max_denom": 1,
+      "nnz": 110658,
+      "omega_eff": 2.8120267654943114,
+      "product_reduction": 0.42163461538461533,
+      "rank": 3609,
+      "rationality": "pure_int",
+      "schoolbook_additions": 5928,
+      "schoolbook_products": 6240,
+      "shape": [
+        12,
+        20,
+        26
+      ]
+    },
+    {
+      "G": "30962036",
+      "G_per_mnp": "7740509/2200",
+      "addition_ratio": "14767/350",
+      "additions": 354408,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r02/orly_2026-16x22x25_m4994.json",
+      "max_abs_coeff": "4",
+      "max_denom": 8,
+      "nnz": 364796,
+      "omega_eff": 2.8128772607835604,
+      "product_reduction": 0.4325,
+      "rank": 4994,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 8400,
+      "schoolbook_products": 8800,
+      "shape": [
+        16,
+        22,
+        25
+      ]
+    },
+    {
+      "G": "5562100",
+      "G_per_mnp": "1390525/2052",
+      "addition_ratio": "53849/2592",
+      "additions": 161547,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r05/orly_2026-16x19x27_m4738.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 171455,
+      "omega_eff": 2.817096713731151,
+      "product_reduction": 0.4227582846003899,
+      "rank": 4738,
+      "rationality": "pure_int",
+      "schoolbook_additions": 7776,
+      "schoolbook_products": 8208,
+      "shape": [
+        16,
+        19,
+        27
+      ]
+    },
+    {
+      "G": "1662032",
+      "G_per_mnp": "103877/338",
+      "addition_ratio": "22897/1300",
+      "additions": 91588,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r03/orly_2026-26x26x8_m3207.json",
+      "max_abs_coeff": "2",
+      "max_denom": 8,
+      "nnz": 98210,
+      "omega_eff": 2.8176248382106963,
+      "product_reduction": 0.40698964497041423,
+      "rank": 3207,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 5200,
+      "schoolbook_products": 5408,
+      "shape": [
+        26,
+        26,
+        8
+      ]
+    },
+    {
+      "G": "1266290",
+      "G_per_mnp": "633145/2024",
+      "addition_ratio": "769/46",
+      "additions": 64596,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r02/orly_2026-8x22x23_m2454.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 69688,
+      "omega_eff": 2.8192252954496406,
+      "product_reduction": 0.39377470355731226,
+      "rank": 2454,
+      "rationality": "pure_int",
+      "schoolbook_additions": 3864,
+      "schoolbook_products": 4048,
+      "shape": [
+        8,
+        22,
+        23
+      ]
+    },
+    {
+      "G": "416290",
+      "G_per_mnp": "10955/66",
+      "addition_ratio": "4150/297",
+      "additions": 33200,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r07/orly_2026-6x19x22_m1568.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 36468,
+      "omega_eff": 2.81998074159033,
+      "product_reduction": 0.3748006379585327,
+      "rank": 1568,
+      "rationality": "pure_int",
+      "schoolbook_additions": 2376,
+      "schoolbook_products": 2508,
+      "shape": [
+        6,
+        19,
+        22
+      ]
+    },
+    {
+      "G": "1201710",
+      "G_per_mnp": "600855/1936",
+      "addition_ratio": "1324/77",
+      "additions": 63552,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r02/orly_2026-8x22x22_m2360.json",
+      "max_abs_coeff": "1",
+      "max_denom": 8,
+      "nnz": 68448,
+      "omega_eff": 2.8202113543534395,
+      "product_reduction": 0.390495867768595,
+      "rank": 2360,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 3696,
+      "schoolbook_products": 3872,
+      "shape": [
+        8,
+        22,
+        22
+      ]
+    },
+    {
+      "G": "13388090",
+      "G_per_mnp": "6694045/5632",
+      "addition_ratio": "67641/2728",
+      "additions": 270564,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r10/orly_2026-11x32x32_m6478.json",
+      "max_abs_coeff": "1",
+      "max_denom": 1,
+      "nnz": 283872,
+      "omega_eff": 2.822110125793801,
+      "product_reduction": 0.42489346590909094,
+      "rank": 6478,
+      "rationality": "pure_int",
+      "schoolbook_additions": 10912,
+      "schoolbook_products": 11264,
+      "shape": [
+        11,
+        32,
+        32
+      ]
+    },
+    {
+      "G": "1245958",
+      "G_per_mnp": "88997/330",
+      "addition_ratio": "74183/4410",
+      "additions": 74183,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r10/orly_2026-7x22x30_m2859.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 80111,
+      "omega_eff": 2.8293739293592193,
+      "product_reduction": 0.38116883116883116,
+      "rank": 2859,
+      "rationality": "pure_int",
+      "schoolbook_additions": 4410,
+      "schoolbook_products": 4620,
+      "shape": [
+        7,
+        22,
+        30
+      ]
+    },
+    {
+      "G": "324404",
+      "G_per_mnp": "81101/525",
+      "addition_ratio": "27719/1995",
+      "additions": 27719,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r02/orly_2026-5x20x21_m1386.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 30596,
+      "omega_eff": 2.8370462196061164,
+      "product_reduction": 0.33999999999999997,
+      "rank": 1386,
+      "rationality": "pure_int",
+      "schoolbook_additions": 1995,
+      "schoolbook_products": 2100,
+      "shape": [
+        5,
+        20,
+        21
+      ]
+    },
+    {
+      "G": "101453",
+      "G_per_mnp": "101453/975",
+      "addition_ratio": "3073/225",
+      "additions": 12292,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r10/orly_2026-5x13x15_m671.json",
+      "max_abs_coeff": "2",
+      "max_denom": 8,
+      "nnz": 13709,
+      "omega_eff": 2.83712093182069,
+      "product_reduction": 0.31179487179487175,
+      "rank": 671,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 900,
+      "schoolbook_products": 975,
+      "shape": [
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "G": "153242",
+      "G_per_mnp": "76621/520",
+      "addition_ratio": "3317/240",
+      "additions": 13268,
+      "denominators": [
+        1,
+        1,
+        8
+      ],
+      "file": "r10/orly_2026-5x13x16_m715.json",
+      "max_abs_coeff": "2",
+      "max_denom": 8,
+      "nnz": 14778,
+      "omega_eff": 2.8381914160065054,
+      "product_reduction": 0.3125,
+      "rank": 715,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 960,
+      "schoolbook_products": 1040,
+      "shape": [
+        5,
+        13,
+        16
+      ]
+    },
+    {
+      "G": "104120",
+      "G_per_mnp": "26030/253",
+      "addition_ratio": "239/20",
+      "additions": 10994,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r03/orly_2026-4x11x23_m697.json",
+      "max_abs_coeff": "1",
+      "max_denom": 1,
+      "nnz": 12480,
+      "omega_eff": 2.8383314409248146,
+      "product_reduction": 0.31126482213438733,
+      "rank": 697,
+      "rationality": "pure_int",
+      "schoolbook_additions": 920,
+      "schoolbook_products": 1012,
+      "shape": [
+        4,
+        11,
+        23
+      ]
+    },
+    {
+      "G": "9636",
+      "G_per_mnp": "803/20",
+      "addition_ratio": "82/9",
+      "additions": 1968,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r10/orly_2026-2x10x12_m184.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 2360,
+      "omega_eff": 2.854559019787979,
+      "product_reduction": 0.23333333333333328,
+      "rank": 184,
+      "rationality": "pure_int",
+      "schoolbook_additions": 216,
+      "schoolbook_products": 240,
+      "shape": [
+        2,
+        10,
+        12
+      ]
+    },
+    {
+      "G": "66226",
+      "G_per_mnp": "33113/400",
+      "addition_ratio": "3843/380",
+      "additions": 7686,
+      "denominators": [
+        1,
+        1,
+        4
+      ],
+      "file": "r10/orly_2026-2x20x20_m605.json",
+      "max_abs_coeff": "4",
+      "max_denom": 4,
+      "nnz": 8936,
+      "omega_eff": 2.87461503479071,
+      "product_reduction": 0.24375000000000002,
+      "rank": 605,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 760,
+      "schoolbook_products": 800,
+      "shape": [
+        2,
+        20,
+        20
+      ]
+    },
+    {
+      "G": "75548",
+      "G_per_mnp": "37774/441",
+      "addition_ratio": "207/20",
+      "additions": 8694,
+      "denominators": [
+        1,
+        1,
+        2
+      ],
+      "file": "r10/orly_2026-2x21x21_m666.json",
+      "max_abs_coeff": "4",
+      "max_denom": 2,
+      "nnz": 10068,
+      "omega_eff": 2.875747081557084,
+      "product_reduction": 0.24489795918367352,
+      "rank": 666,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 840,
+      "schoolbook_products": 882,
+      "shape": [
+        2,
+        21,
+        21
+      ]
+    },
+    {
+      "G": "97464",
+      "G_per_mnp": "48732/529",
+      "addition_ratio": "471/44",
+      "additions": 10833,
+      "denominators": [
+        1,
+        1,
+        4
+      ],
+      "file": "r10/orly_2026-2x23x23_m798.json",
+      "max_abs_coeff": "4",
+      "max_denom": 4,
+      "nnz": 12475,
+      "omega_eff": 2.8785088211957564,
+      "product_reduction": 0.2457466918714556,
+      "rank": 798,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 1012,
+      "schoolbook_products": 1058,
+      "shape": [
+        2,
+        23,
+        23
+      ]
+    },
+    {
+      "G": "107560",
+      "G_per_mnp": "13445/144",
+      "addition_ratio": "6029/552",
+      "additions": 12058,
+      "denominators": [
+        1,
+        1,
+        2
+      ],
+      "file": "r10/orly_2026-2x24x24_m868.json",
+      "max_abs_coeff": "4",
+      "max_denom": 2,
+      "nnz": 13842,
+      "omega_eff": 2.879534872988763,
+      "product_reduction": 0.2465277777777778,
+      "rank": 868,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 1104,
+      "schoolbook_products": 1152,
+      "shape": [
+        2,
+        24,
+        24
+      ]
+    },
+    {
+      "G": "122522",
+      "G_per_mnp": "61261/625",
+      "addition_ratio": "4513/400",
+      "additions": 13539,
+      "denominators": [
+        1,
+        1,
+        4
+      ],
+      "file": "r10/orly_2026-2x25x25_m940.json",
+      "max_abs_coeff": "4",
+      "max_denom": 4,
+      "nnz": 15469,
+      "omega_eff": 2.8800912920732946,
+      "product_reduction": 0.248,
+      "rank": 940,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 1200,
+      "schoolbook_products": 1250,
+      "shape": [
+        2,
+        25,
+        25
+      ]
+    },
+    {
+      "G": "132070",
+      "G_per_mnp": "66035/676",
+      "addition_ratio": "14689/1300",
+      "additions": 14689,
+      "denominators": [
+        1,
+        1,
+        2
+      ],
+      "file": "r10/orly_2026-2x26x26_m1016.json",
+      "max_abs_coeff": "4",
+      "max_denom": 2,
+      "nnz": 16773,
+      "omega_eff": 2.881107722082002,
+      "product_reduction": 0.24852071005917165,
+      "rank": 1016,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 1300,
+      "schoolbook_products": 1352,
+      "shape": [
+        2,
+        26,
+        26
+      ]
+    },
+    {
+      "G": "154222",
+      "G_per_mnp": "77111/729",
+      "addition_ratio": "1363/117",
+      "additions": 16356,
+      "denominators": [
+        1,
+        1,
+        2
+      ],
+      "file": "r10/orly_2026-2x27x27_m1094.json",
+      "max_abs_coeff": "4",
+      "max_denom": 2,
+      "nnz": 18598,
+      "omega_eff": 2.8817164074310497,
+      "product_reduction": 0.2496570644718793,
+      "rank": 1094,
+      "rationality": "pure_dyadic",
+      "schoolbook_additions": 1404,
+      "schoolbook_products": 1458,
+      "shape": [
+        2,
+        27,
+        27
+      ]
+    },
+    {
+      "G": "169470",
+      "G_per_mnp": "12105/112",
+      "addition_ratio": "17765/1512",
+      "additions": 17765,
+      "denominators": [
+        1,
+        1,
+        1
+      ],
+      "file": "r10/orly_2026-2x28x28_m1174.json",
+      "max_abs_coeff": "2",
+      "max_denom": 1,
+      "nnz": 20169,
+      "omega_eff": 2.8820053047696033,
+      "product_reduction": 0.2512755102040817,
+      "rank": 1174,
+      "rationality": "pure_int",
+      "schoolbook_additions": 1512,
+      "schoolbook_products": 1568,
+      "shape": [
+        2,
+        28,
+        28
+      ]
+    }
+  ],
+  "rationality_counts": {
+    "non_dyadic": 441,
+    "pure_dyadic": 646,
+    "pure_int": 158
+  },
+  "reference_checks_complete": true,
+  "reference_selected": [
+    "r10/orly_2026-12x16x29_m3180.json",
+    "r10/orly_2026-12x19x24_m3132.json",
+    "r10/orly_2026-12x21x22_m3192.json",
+    "r10/orly_2026-9x22x28_m3192.json",
+    "r10/orly_2026-12x19x28_m3666.json",
+    "r01/orly_2026-24x15x17_m3530.json",
+    "r10/orly_2026-12x20x29_m3987.json",
+    "r10/orly_2026-12x20x26_m3609.json",
+    "r02/orly_2026-16x22x25_m4994.json",
+    "r05/orly_2026-16x19x27_m4738.json",
+    "r03/orly_2026-26x26x8_m3207.json",
+    "r02/orly_2026-8x22x23_m2454.json",
+    "r07/orly_2026-6x19x22_m1568.json",
+    "r02/orly_2026-8x22x22_m2360.json",
+    "r10/orly_2026-11x32x32_m6478.json",
+    "r10/orly_2026-7x22x30_m2859.json",
+    "r02/orly_2026-5x20x21_m1386.json",
+    "r10/orly_2026-5x13x15_m671.json",
+    "r10/orly_2026-5x13x16_m715.json",
+    "r03/orly_2026-4x11x23_m697.json",
+    "r10/orly_2026-2x10x12_m184.json",
+    "r10/orly_2026-2x20x20_m605.json",
+    "r10/orly_2026-2x21x21_m666.json",
+    "r10/orly_2026-2x23x23_m798.json",
+    "r10/orly_2026-2x24x24_m868.json"
+  ],
+  "top_15_omega": [
+    "r10/orly_2026-12x18x19_m2328.json",
+    "r10/orly_2026-9x19x24_m2328.json",
+    "r10/orly_2026-12x24x31_m4824.json",
+    "r10/orly_2026-12x18x20_m2454.json",
+    "r10/orly_2026-9x20x24_m2454.json",
+    "r10/orly_2026-12x24x26_m4108.json",
+    "r10/orly_2026-12x24x29_m4552.json",
+    "r06/orly_2026-6x9x19_m645.json",
+    "r10/orly_2026-12x23x30_m4540.json",
+    "r10/orly_2026-12x18x22_m2706.json",
+    "r10/orly_2026-9x22x24_m2706.json",
+    "r06/orly_2026-6x20x12_m890.json",
+    "r10/orly_2026-6x12x29_m1260.json",
+    "r10/orly_2026-12x23x24_m3710.json",
+    "r10/orly_2026-12x16x25_m2748.json"
+  ]
+}

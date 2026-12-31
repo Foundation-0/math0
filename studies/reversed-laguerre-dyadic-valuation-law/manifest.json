@@ -1,0 +1,58 @@
+{
+  "title": "Sharp dyadic valuation law for mixed differences of reversed Laguerre polynomials",
+  "branch": "feat/reversed-laguerre-dyadic-valuation-law",
+  "study_path": "studies/reversed-laguerre-dyadic-valuation-law",
+  "lean_version": "4.36.0",
+  "lean_imports": ["Init"],
+  "lean_flags": "-DwarningAsError=true",
+  "theorem_count": 20,
+  "theorems": [
+    "rook",
+    "der",
+    "lin",
+    "tay",
+    "dtay",
+    "dd",
+    "half",
+    "den",
+    "move",
+    "jet",
+    "even",
+    "P.add",
+    "P.mod",
+    "term",
+    "mixed",
+    "peel",
+    "slope",
+    "sharp",
+    "branch",
+    "hensel"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "axiom_audit": "Every public theorem depends on a subset of [propext, Classical.choice, Quot.sound]; rook depends only on [propext].",
+  "lean_compile": {
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "leanchecker": {
+    "v_exit_code": 0,
+    "fresh_exit_code": 0
+  },
+  "python_verification": {
+    "engine": "exact integer arithmetic",
+    "float_nodes": 0,
+    "assert_nodes": 0,
+    "runs": [
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error"
+    ],
+    "stdout_byte_identical": true,
+    "stdout": "OK"
+  },
+  "files": {
+    "LaguerreDyadicLaw.lean": "1698b9ce4c7e1a016d696c2de0878529e0a4c23e5f6a8acbc9bf4d0ea7e47843",
+    "verify_laguerre_dyadic_law.py": "22be19f40258e2b4a6819ce9cddaaaaf87c0a88608d9aff5ee93602c71b7626c",
+    "README.md": "0623acb1f2726a2b26ed1d405b27ca50c29b52cd6df33484120954d037b98833"
+  }
+}

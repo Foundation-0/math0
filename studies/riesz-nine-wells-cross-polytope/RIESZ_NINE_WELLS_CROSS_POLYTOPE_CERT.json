@@ -1,0 +1,38 @@
+{
+  "block1_planar_nine_wells": {
+    "ball_radius": "1/1000000000000",
+    "disjoint_balls": 9,
+    "hessian_lower_bound": "191/200",
+    "negative_controls_rejected": 10,
+    "outward_radial_margin": "91/200",
+    "sites": 7
+  },
+  "block2_planar_algebra": {
+    "isotropy_root_brackets": 8,
+    "negative_controls_rejected": 3,
+    "planar_rational_tests": 200
+  },
+  "block3_and_4_cross_polytope": {
+    "equilibrium_count_dims_checked": 24,
+    "full_hessian_checks": 300,
+    "negative_controls_rejected": 3,
+    "octahedron_q": "1342/1820523",
+    "octahedron_radial_eigenvalue": "5860556800/472729139",
+    "octahedron_tangent_eigenvalue": "822083584/472729139",
+    "off_ray_monotonicity_tests": 30
+  },
+  "block5_onset_classification": {
+    "central_onset_classes": 198,
+    "dimensions": "3..24",
+    "interior_onset_classes": 77,
+    "vertex_rays": 22
+  },
+  "block6_lattice_and_disc": {
+    "lattice_shell_checks": 10,
+    "mobius_disc_checks": 4
+  },
+  "block7_self_audit": {
+    "ast_assert_nodes": 0,
+    "float_literals": 0
+  }
+}

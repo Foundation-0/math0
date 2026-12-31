@@ -1,0 +1,17 @@
+✔ [2/13] Built HessenbergBasic (882ms)
+✔ [5/13] Built HessenbergDet (596ms)
+✔ [8/13] Built WindowBounds (1.8s)
+ℹ [11/13] Built CheckAxioms (366ms)
+info: lean/CheckAxioms.lean:9:0: 'Hessenberg.entry_identity' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:10:0: 'Hessenberg.below_cancel' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:11:0: 'Hessenberg.det_reads_lt' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:12:0: 'Hessenberg.det_cut_diag' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:13:0: 'Hessenberg.M_column_entries' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:14:0: 'Hessenberg.M_row0_small' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:15:0: 'WindowBounds.normalizedRatio' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:16:0: 'WindowBounds.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/CheckAxioms.lean:17:0: 'WindowBounds.coeffStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/CheckAxioms.lean:18:0: 'WindowBounds.cubicBox' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:19:0: 'WindowBounds.windowLoss' depends on axioms: [propext, Quot.sound]
+info: lean/CheckAxioms.lean:20:0: 'WindowBounds.pairBound' depends on axioms: [propext, Quot.sound]
+Build completed successfully (13 jobs).

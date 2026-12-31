@@ -35,19 +35,23 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="plain.css">
+<script src="js/plain.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="formulae" aria-hidden="true"></div>
 
-<nav id="nav">
+<nav id="nav" aria-label="Site">
   <a class="logo" href="#top">math<sub>0</sub></a>
   <div class="links">
-    <a href="#headliners"><span class="g">★</span>Headliners</a>
+    <a class="home-link" href="#headliners"><span class="g">★</span>Headliners</a>
     <a href="catalog.html">Catalogue</a>
+    <a href="blog/">Blog</a>
     <a class="repo-link" href="repo/" title="Review queue and repo health, for contributors and maintainers">Repo</a>
     <a class="gh" id="gh-link" href="https://github.com/Foundation-0/math0">GitHub ↗</a>
   </div>
+  <button class="bg-toggle" type="button" aria-label="Plain black background" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M3 8c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0"/><path class="off" d="M3 8c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0M4 21 20 3"/></svg></button>
 </nav>
 
 <header id="top" class="hero" data-scene="0" data-dim="0.72">
@@ -55,10 +59,10 @@
   <div class="hero-inner">
     <div class="tex hero-def" data-tex="\mathrm{math}_0 \;:=\; \{\, \varphi \;\mid\; \varphi\text{ has a proof} \,\}"></div>
     <h1 class="title" aria-label="math0">math<span class="sub">0</span></h1>
-    <p class="tagline">Original theorems and problems settled by Math0 at Foundation-0. Each result says what was proved and how it was checked.</p>
+    <p class="tagline">Original theorems and problems settled by Math0 at <span class="nb">Foundation-0</span>. Each result says what was proved and how it was checked.</p>
     <p class="poly-label" id="poly-label"></p>
   </div>
-  <div class="stats" id="stats"></div>
+  <div class="stats few" id="stats"></div>
   <a class="scroll-hint" href="#headliners" aria-label="Scroll to the headliners"><span class="tex" data-tex="\displaystyle\lim_{y\to\infty}"></span></a>
 </header>
 
@@ -77,10 +81,22 @@
   <p class="fine" id="records-fine">Every theorem, settled problem and record, with work in review, is in the <a href="catalog.html">full catalogue ↗</a></p>
 </section>
 
+<div class="divider" data-curve="dragon"></div>
+
+<section id="writeups" data-scene="4" data-dim="0.55">
+  <div class="sec-head">
+    <div class="sec-num">¶</div>
+    <h2>From the Blog</h2>
+  </div>
+  <div class="wrs" id="wr-list"></div>
+  <div class="more"><a class="btn" href="blog/">All writeups</a></div>
+</section>
+
 <footer data-scene="5" data-dim="0.7">
   <div class="qed">∎</div>
   <div class="tex foot-tex" data-tex="e^{i\pi} + 1 = 0"></div>
   <p class="foot-main">The mathematics lives on <a id="foot-gh" href="https://github.com/Foundation-0/math0">GitHub</a>, where it can be read and re-checked. Browse the <a href="catalog.html">full catalogue</a> for proofs, records, studies and work in review.</p>
+  <nav class="foot-nav" aria-label="Footer"><a href="./">Home</a><a href="catalog.html">Catalogue</a><a href="blog/">Blog</a><a href="repo/">Repo</a><a href="https://github.com/Foundation-0/math0">GitHub ↗</a></nav>
   <p class="credits">Directed by Ahraz Arifuddin · researched and verified by model families across Gemini, Claude, Grok, OpenAI and Muse.</p>
   <p class="build" id="build"></p>
 </footer>

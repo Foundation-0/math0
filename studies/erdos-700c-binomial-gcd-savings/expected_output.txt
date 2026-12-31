@@ -1,0 +1,12 @@
+PASS kicker_unitary: n<=1500, 3013 unitary prime powers, 0 failures
+PASS kicker_needs_prime_power_index: first exception (n,q)=(30, 6), total 76 below 200
+PASS kicker_excludes_prime_powers: q=n exceeds n/2 for n in 4,8,9,25,27
+PASS saving_dvd_gcd: 80199 pairs (n<=400), 0 failures
+PASS absent_prime_power_divides_k: 80199 pairs, 0 failures
+PASS legendre_vs_exact: n<160, primes<=11, 0 mismatches
+PASS f_4r_equals_4: 76 primes r in [5,400), 0 failures
+PASS prime_power_caveat: 28 prime powers n<=1500 with a>=2, n/f=p^(a-1)>=sqrt(n), 0 failures
+PASS six_prime_least_hit: 147 products of six distinct primes <= 275730; hits [275730]
+PASS f_275730: n/f = 101, f = 2730, first maximising k = 101
+PASS control_30030_not_hit: k=14 saves 14 > 13
+SUMMARY 0 checks failed

@@ -1,0 +1,11 @@
+name = "vpvnp-projection"
+version = "0.1.0"
+defaultTargets = ["VPVNP"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "VPVNP"
