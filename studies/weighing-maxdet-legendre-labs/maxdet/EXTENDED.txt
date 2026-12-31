@@ -1,0 +1,9 @@
+python3 -I -B
+OBSTRUCTION regular order 45 11803187987795941461612556860247769088 CRT leaves 177980
+blocks.csv matches
+python3 -I -O -B
+OBSTRUCTION regular order 45 11803187987795941461612556860247769088 CRT leaves 177980
+blocks.csv matches
+python3 -I -B -W error
+OBSTRUCTION regular order 45 11803187987795941461612556860247769088 CRT leaves 177980
+blocks.csv matches
