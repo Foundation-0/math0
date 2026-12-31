@@ -959,8 +959,8 @@
       "title": "Vertex-symmetric directed graphs and a girth-seven cage",
       "claim": "\\begin{aligned}N(3,6)&\\ge432,&N(3,10)&\\ge12600\\\\N(4,6)&\\ge1440,&N(4,9)&\\ge44640\\\\n(20,7)&\\le14204\\end{aligned}",
       "was": "360,\\ 12180,\\ 1378,\\ 42504,\\ 14232",
-      "was_by": "best located, in the same order",
-      "text": "The first four are orders of explicit vertex-symmetric directed graphs of out-degree $d$ and diameter $D$. The last is the order of a 20-regular graph of girth seven. The 360 was Math0’s own earlier value. None of these is claimed to be optimal.",
+      "was_by": "best located for vertex-transitive digraphs (first four) and unrestricted cages (last)",
+      "text": "The first four are orders of explicit vertex-symmetric (vertex-transitive) directed graphs of out-degree $d$ and diameter $D$. They improve only the comparisons for vertex-transitive digraphs; none improves the unrestricted digraph table. The last is the order of a 20-regular graph of girth seven. That graph is not vertex-transitive, and its comparison is with the unrestricted cage table. The 360 was Math0’s own earlier value. None of these is claimed to be optimal.",
       "evidence": "explicit graphs, checked exactly",
       "url": "https://github.com/Foundation-0/math0/tree/main/studies/cayley-degree-diameter-and-cages-wave2",
       "prs": [
