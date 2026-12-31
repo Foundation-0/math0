@@ -158,7 +158,12 @@ astronomically large `n`. -/
 theorem exponent_lt_step16 (n : ℕ) (hn : 4462 ≤ n) :
     exponent n < min (23 * n / 2 + 82) (91 * n / 8 + 84) := by
   unfold exponent
-  omega
+  have h : n % 16 < 16 := Nat.mod_lt _ (by decide)
+  generalize hr : n % 16 = r at h
+  match r, h with
+  | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ | 7, _
+  | 8, _ | 9, _ | 10, _ | 11, _ | 12, _ | 13, _ | 14, _ | 15, _ => omega
+  | _ + 16, h => omega
 
 #print axioms exponent_lt_step16
 

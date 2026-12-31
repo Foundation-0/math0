@@ -162,7 +162,12 @@ theorem exponent_eq_second (n : ℕ) (hn : 17 ≤ n) : exponent n = 91 * n / 8 +
 (with natural-number division the two branches tie at `n = 17` and `n = 19`). -/
 theorem second_branch_lt_first (n : ℕ) (hn : 20 ≤ n) :
     91 * n / 8 + 84 < 23 * n / 2 + 82 := by
-  omega
+  have h : n % 16 < 16 := Nat.mod_lt _ (by decide)
+  generalize hr : n % 16 = r at h
+  match r, h with
+  | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ | 7, _
+  | 8, _ | 9, _ | 10, _ | 11, _ | 12, _ | 13, _ | 14, _ | 15, _ => omega
+  | _ + 16, h => omega
 
 #print axioms exponent_eq_second
 #print axioms second_branch_lt_first
