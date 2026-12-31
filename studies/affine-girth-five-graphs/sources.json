@@ -451,6 +451,24 @@
       "accessed": "2026-12-27",
       "scope": "Metadata for recent records, including the entries by Larkin and Ye.",
       "sha256": "c6f6d73f2c684ce4b8bfa9083c77bbc8723339a86ae8e7d24e14540785cbe327"
+    },
+    "AlphaEvolve": {
+      "title": "Extremal girth 5 problem",
+      "url": "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/extremal_girth_5/verification.ipynb",
+      "locator": "Opening table and data cell, all seven orders",
+      "sha256": "3a3ed2a82b62332804ccaf77d76a818cfc6a1a89a13d6838cfc911a9c7962df0",
+      "entries": {
+        "73": 280,
+        "85": 356,
+        "101": 462,
+        "145": 784,
+        "163": 949,
+        "197": 1195,
+        "203": 1257
+      },
+      "repository_source": "https://github.com/Foundation-0/math0/blob/9adbf81fdf1e8343821211a28fd02d083e28950e/studies/girth-five-graphs/data/sources.json",
+      "license": "Apache-2.0; copyright 2026 Google DeepMind Technologies Limited",
+      "scope": "Source notebook SHA-256 checked; extracted 197/203 edge data stored in ae_edges.json."
     }
   }
 }

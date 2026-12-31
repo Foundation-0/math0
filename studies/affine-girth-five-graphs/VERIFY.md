@@ -8,7 +8,7 @@ sha256sum -c SHA256SUMS
 python3 -I -B audit.py
 ```
 
-The audit compiles the reconstruction and the independent walk counter with optimisation level 3. It uses a temporary directory inside the study. It reconstructs all 35 edge lists, checks their digests, decodes the formal graph inputs, checks the two controls in the construction note and compares the three graph readers.
+The audit compiles the reconstruction and the independent walk counter with optimisation level 3. It uses a temporary directory inside the study. It reconstructs all 35 edge lists, checks their digests, decodes the formal graph inputs, checks the two controls in the construction note and compares the three graph readers. It also replays all AlphaEvolve derived comparator witnesses from the extracted source edges and checks the reported differences (including ties and losses).
 
 ## Formal statements
 

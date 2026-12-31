@@ -1,48 +1,46 @@
 # Dense graphs of girth five on 186 to 220 vertices
 
-At 200 vertices, a graph with **1,226 edges** improves the previous lower bound of 1,208. This study gives graph theorists the edge lists and proofs for 35 graphs whose shortest cycle has length five.
+This study gives edge lists and proofs for 35 graphs whose shortest cycle has length five. Across orders 186–210, 16 exceed, 6 tie and 3 fall short of the best checked comparator after including the published AlphaEvolve graphs and derived examples. These are comparator-specific results, not worldwide records. Maximum possible edge counts remain open.
 
-For every order from 186 through 210, the graph has more edges than the largest explicit count found in the [sources checked](sources.json) on 27 December 2026. The remaining ten graphs improve on a deletion construction. The maximum possible edge counts remain open.
+## Checked comparisons
 
-## Direct comparisons
+The Turán number $\mathrm{ex}(n,\{C_3,C_4\})$ is the largest number of edges in a simple graph on $n$ vertices with neither triangles nor four-cycles. Each linked graph proves a lower bound. The comparison takes the largest of direct published counts, archived adjacent-order tests, valid derived AlphaEvolve graphs, and Bong attachment bounds where available; see [comparison data](baselines.json).
 
-The Turán number $\mathrm{ex}(n,\{C_3,C_4\})$ is the largest number of edges in a simple graph on $n$ vertices with no triangle or four-cycle. Each linked graph proves a lower bound. The previous column takes the largest direct count across the papers, public graph files and catalogues in [the comparison data](baselines.json).
-
-| Vertices | Previous | Source | Edges | Gain |
+| Vertices | Checked comparator | Source | Edges | Difference |
 | ---: | ---: | :--- | ---: | ---: |
-| 186 | 1,088 | Goedgebeur et al. | [1,089](graphs/186.edges) | +1 |
-| 187 | 1,095 | Pullagurla | [1,098](graphs/187.edges) | +3 |
-| 188 | 1,102 | Pullagurla | [1,107](graphs/188.edges) | +5 |
-| 189 | 1,108 | Pullagurla | [1,117](graphs/189.edges) | +9 |
-| 190 | 1,115 | Pullagurla | [1,127](graphs/190.edges) | +12 |
-| 191 | 1,122 | Pullagurla | [1,136](graphs/191.edges) | +14 |
-| 192 | 1,130 | Pullagurla | [1,146](graphs/192.edges) | +16 |
-| 193 | 1,138 | Bong | [1,155](graphs/193.edges) | +17 |
-| 194 | 1,148 | Bong | [1,165](graphs/194.edges) | +17 |
-| 195 | 1,158 | Bong | [1,175](graphs/195.edges) | +17 |
-| 196 | 1,168 | Bong | [1,186](graphs/196.edges) | +18 |
-| 197 | 1,178 | Bong | [1,195](graphs/197.edges) | +17 |
-| 198 | 1,188 | Bong | [1,205](graphs/198.edges) | +17 |
-| 199 | 1,198 | Bong | [1,215](graphs/199.edges) | +17 |
-| 200 | 1,208 | Bong | [1,226](graphs/200.edges) | +18 |
-| 201 | 1,218 | Bong | [1,235](graphs/201.edges) | +17 |
-| 202 | 1,228 | Bong | [1,246](graphs/202.edges) | +18 |
-| 203 | 1,238 | Bong | [1,257](graphs/203.edges) | +19 |
-| 204 | 1,248 | Bong | [1,267](graphs/204.edges) | +19 |
-| 205 | 1,258 | Bong | [1,278](graphs/205.edges) | +20 |
-| 206 | 1,268 | Bong | [1,289](graphs/206.edges) | +21 |
-| 207 | 1,278 | Bong | [1,299](graphs/207.edges) | +21 |
-| 208 | 1,288 | Bong | [1,309](graphs/208.edges) | +21 |
-| 209 | 1,298 | Bong | [1,319](graphs/209.edges) | +21 |
-| 210 | 1,271 | Pullagurla | [1,330](graphs/210.edges) | +59 |
+| 186 | 1,088 | direct | [1,089](graphs/186.edges) | +1 |
+| 187 | 1,095 | direct | [1,098](graphs/187.edges) | +3 |
+| 188 | 1,104 | AlphaEvolve delete | [1,107](graphs/188.edges) | +3 |
+| 189 | 1,114 | AlphaEvolve delete | [1,117](graphs/189.edges) | +3 |
+| 190 | 1,124 | AlphaEvolve delete | [1,127](graphs/190.edges) | +3 |
+| 191 | 1,134 | AlphaEvolve delete | [1,136](graphs/191.edges) | +2 |
+| 192 | 1,144 | AlphaEvolve delete | [1,146](graphs/192.edges) | +2 |
+| 193 | 1,154 | AlphaEvolve delete | [1,155](graphs/193.edges) | +1 |
+| 194 | 1,164 | AlphaEvolve delete | [1,165](graphs/194.edges) | +1 |
+| 195 | 1,175 | AlphaEvolve delete | [1,175](graphs/195.edges) | +0 |
+| 196 | 1,185 | AlphaEvolve delete | [1,186](graphs/196.edges) | +1 |
+| 197 | 1,195 | direct | [1,195](graphs/197.edges) | +0 |
+| 198 | 1,205 | AlphaEvolve extend | [1,205](graphs/198.edges) | +0 |
+| 199 | 1,215 | AlphaEvolve delete | [1,215](graphs/199.edges) | +0 |
+| 200 | 1,226 | AlphaEvolve delete | [1,226](graphs/200.edges) | +0 |
+| 201 | 1,236 | AlphaEvolve delete | [1,235](graphs/201.edges) | -1 |
+| 202 | 1,247 | AlphaEvolve delete | [1,246](graphs/202.edges) | -1 |
+| 203 | 1,257 | direct | [1,257](graphs/203.edges) | +0 |
+| 204 | 1,268 | AlphaEvolve extend | [1,267](graphs/204.edges) | -1 |
+| 205 | 1,274 | AlphaEvolve extend | [1,278](graphs/205.edges) | +4 |
+| 206 | 1,282 | AlphaEvolve extend | [1,289](graphs/206.edges) | +7 |
+| 207 | 1,286 | AlphaEvolve extend | [1,299](graphs/207.edges) | +13 |
+| 208 | 1,293 | AlphaEvolve extend | [1,309](graphs/208.edges) | +16 |
+| 209 | 1,302 | AlphaEvolve extend | [1,319](graphs/209.edges) | +17 |
+| 210 | 1,311 | AlphaEvolve extend | [1,330](graphs/210.edges) | +19 |
 
-**At 210 vertices**, the direct comparison uses the 1,271 edges in Pullagurla’s archive. Adding a leaf to the 209-vertex graph reported by Bong already gives 1,299. The gain over that consequence is **31 edges**.
+The [pinned AlphaEvolve notebook](https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/extremal_girth_5/verification.ipynb) is the same baseline source used by the sibling [girth-five-graphs study](../girth-five-graphs/data/sources.json). Notebook SHA-256 was verified; its 197-vertex and 203-vertex examples have 1,195 and 1,257 edges, respectively. [Derived witnesses](ae_comparisons.json) replay 100 deterministic seeds of greedy vertex deletion and distance-separated extension from both source examples. This is a bounded baseline search, not an exhaustive optimization.
 
 Bong’s table attributes some lower bounds to an unpublished manuscript. Goedgebeur and coauthors explain why they left those values out of their comparison. This study keeps the higher published numbers even where the corresponding edge lists could not be checked.
 
 ## Orders without a direct comparison
 
-No explicit table entries surfaced for 211 through 220. The ceiling below applies only to graphs obtained by deleting vertices from a 13-regular graph of order 226 and girth five. Each witness exceeds that ceiling. These ten rows do not count toward the 25 direct improvements.
+No explicit table entries surfaced for 211 through 220. The ceiling below applies only to graphs obtained by deleting vertices from a 13-regular graph of order 226 and girth five. Each witness exceeds that ceiling. These ten rows are kept separate from the comparisons above; AlphaEvolve extension counts for them are also recorded in baselines.json.
 
 | Vertices | Deletion ceiling | Edges | Excess |
 | ---: | ---: | ---: | ---: |

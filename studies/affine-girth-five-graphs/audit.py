@@ -92,6 +92,8 @@ def main(folder):
                              capture_output=True, text=True, env=env)
     records = json.loads(Path('baselines.json').read_text())
     sources = json.loads(Path('sources.json').read_text())['sources']
+    ae = json.loads(subprocess.check_output([sys.executable, '-I', '-B', 'ae_compare.py']))
+    require(ae == json.loads(Path('ae_comparisons.json').read_text()), 'AlphaEvolve comparators')
     nearby = {n: (count, score, plus, minus) for n, count, score, plus, minus in
               (map(int, line.split()) for line in Path('checks/nearby.txt').read_text().splitlines())}
     require({str(n): v[0] for n, v in nearby.items() if v[0]} == records['archive_input_counts'],
@@ -119,8 +121,16 @@ def main(folder):
         require(old == row['direct_max'], 'previous count')
         require(row['gain_over_direct'] == (None if old is None else m-old), 'margin')
         require((old is None) == (n > 210), 'coverage')
+        a = ae[str(n)]
+        require(a['edges'] == row['ae_derived'], 'AlphaEvolve count')
+        candidates = [(a['edges'], 'AlphaEvolve '+a['operation'])]
         if old is not None:
-            require(m > old, 'no improvement')
+            candidates.append((old, 'direct'))
+        for k in ('bong_with_attachment', 'best_by_adding_one', 'best_by_deleting_one'):
+            if row[k] is not None:
+                candidates.append((row[k], k))
+        require(max(candidates) == (row['checked_comparator'], row['comparator_source']), 'combined comparator')
+        require(m-row['checked_comparator'] == row['gain_over_checked_comparator'], 'combined margin')
         for v, k in ((226, 13), (203, 12)):
             if n <= v:
                 cap = v*k//2 - (v-n)*k + records['small_exact'][v-n]
