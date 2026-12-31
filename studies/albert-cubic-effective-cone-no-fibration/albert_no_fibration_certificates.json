@@ -1,0 +1,1109 @@
+{
+ "all_ok": true,
+ "bundle": "albert-cubic-effective-cone-no-fibration",
+ "checks": [
+  {
+   "cases": 30,
+   "check": "a=1: Jordan product = matrix product, (X^#)^# = N(X) X, T(X^#,X) = 3N, T(X x Y, Z) symmetric, X o X^# = N(X) 1",
+   "ok": true
+  },
+  {
+   "cases": 30,
+   "check": "a=2: Jordan product = matrix product, (X^#)^# = N(X) X, T(X^#,X) = 3N, T(X x Y, Z) symmetric, X o X^# = N(X) 1",
+   "ok": true
+  },
+  {
+   "cases": 30,
+   "check": "a=4: Jordan product = matrix product, (X^#)^# = N(X) X, T(X^#,X) = 3N, T(X x Y, Z) symmetric, X o X^# = N(X) 1",
+   "ok": true
+  },
+  {
+   "cases": 30,
+   "check": "a=8: Jordan product = matrix product, (X^#)^# = N(X) X, T(X^#,X) = 3N, T(X x Y, Z) symmetric, X o X^# = N(X) 1",
+   "ok": true
+  },
+  {
+   "cases": 20,
+   "check": "a=1: N is the determinant of the real symmetric 3 x 3 matrix",
+   "ok": true
+  },
+  {
+   "cases": 78,
+   "check": "a=1: inertia of X -> T(E, X^#) for all 26 diagonal sign patterns equals the prediction; at most one positive square iff E is in the closed cone",
+   "ok": true
+  },
+  {
+   "cases": 78,
+   "check": "a=2: inertia of X -> T(E, X^#) for all 26 diagonal sign patterns equals the prediction; at most one positive square iff E is in the closed cone",
+   "ok": true
+  },
+  {
+   "cases": 78,
+   "check": "a=4: inertia of X -> T(E, X^#) for all 26 diagonal sign patterns equals the prediction; at most one positive square iff E is in the closed cone",
+   "ok": true
+  },
+  {
+   "cases": 78,
+   "check": "a=8: inertia of X -> T(E, X^#) for all 26 diagonal sign patterns equals the prediction; at most one positive square iff E is in the closed cone",
+   "ok": true
+  },
+  {
+   "cases": 8,
+   "check": "a=1: the inertia depends only on the signs of the eigenvalues (unequal diagonal entries)",
+   "ok": true
+  },
+  {
+   "cases": 8,
+   "check": "a=2: the inertia depends only on the signs of the eigenvalues (unequal diagonal entries)",
+   "ok": true
+  },
+  {
+   "cases": 8,
+   "check": "a=4: the inertia depends only on the signs of the eigenvalues (unequal diagonal entries)",
+   "ok": true
+  },
+  {
+   "cases": 8,
+   "check": "a=8: the inertia depends only on the signs of the eigenvalues (unequal diagonal entries)",
+   "ok": true
+  },
+  {
+   "cases": 417,
+   "check": "a=1: non-diagonal rational E (random, rank one, rank two, indefinite): inertia matches the eigenvalue-sign prediction; p <= 1 iff tr, tr(E^#), N are all >= 0",
+   "ok": true
+  },
+  {
+   "cases": 315,
+   "check": "a=2: non-diagonal rational E (random, rank one, rank two, indefinite): inertia matches the eigenvalue-sign prediction; p <= 1 iff tr, tr(E^#), N are all >= 0",
+   "ok": true
+  },
+  {
+   "cases": 168,
+   "check": "a=4: non-diagonal rational E (random, rank one, rank two, indefinite): inertia matches the eigenvalue-sign prediction; p <= 1 iff tr, tr(E^#), N are all >= 0",
+   "ok": true
+  },
+  {
+   "cases": 126,
+   "check": "a=8: non-diagonal rational E (random, rank one, rank two, indefinite): inertia matches the eigenvalue-sign prediction; p <= 1 iff tr, tr(E^#), N are all >= 0",
+   "ok": true
+  },
+  {
+   "cases": 20,
+   "check": "rank of b_E on the closed cone: 2+a (rank one), 2+2a (rank two), 3+3a (interior); index (1, 3a+2) at the unit",
+   "ok": true
+  },
+  {
+   "cases": 42,
+   "check": "a=1: rad b_(E1) = {d2 = d3 = 0, x1 = 0} has dimension 1+2a, b_(E1) has index (1, 1+a), and on the radical the diagonal of X^# is (0, -|x2|^2, -|x3|^2), so radical meets cone in R+ E1",
+   "ok": true
+  },
+  {
+   "cases": 42,
+   "check": "a=2: rad b_(E1) = {d2 = d3 = 0, x1 = 0} has dimension 1+2a, b_(E1) has index (1, 1+a), and on the radical the diagonal of X^# is (0, -|x2|^2, -|x3|^2), so radical meets cone in R+ E1",
+   "ok": true
+  },
+  {
+   "cases": 42,
+   "check": "a=4: rad b_(E1) = {d2 = d3 = 0, x1 = 0} has dimension 1+2a, b_(E1) has index (1, 1+a), and on the radical the diagonal of X^# is (0, -|x2|^2, -|x3|^2), so radical meets cone in R+ E1",
+   "ok": true
+  },
+  {
+   "cases": 42,
+   "check": "a=8: rad b_(E1) = {d2 = d3 = 0, x1 = 0} has dimension 1+2a, b_(E1) has index (1, 1+a), and on the radical the diagonal of X^# is (0, -|x2|^2, -|x3|^2), so radical meets cone in R+ E1",
+   "ok": true
+  },
+  {
+   "cases": 64,
+   "check": "a=1: rank-two class D = diag(l1,l2,0): D^# = l1 l2 E3; ker(G -> G x D) has dimension 1+a and meets the cone in 0; Q_D on E3-perp is negative semidefinite with radical J_2(e) of dimension 2+a; on J_2(e) Y^# = det(Y) E3 and det has index (1, 1+a); Hopf null vectors",
+   "ok": true
+  },
+  {
+   "cases": 64,
+   "check": "a=2: rank-two class D = diag(l1,l2,0): D^# = l1 l2 E3; ker(G -> G x D) has dimension 1+a and meets the cone in 0; Q_D on E3-perp is negative semidefinite with radical J_2(e) of dimension 2+a; on J_2(e) Y^# = det(Y) E3 and det has index (1, 1+a); Hopf null vectors",
+   "ok": true
+  },
+  {
+   "cases": 64,
+   "check": "a=4: rank-two class D = diag(l1,l2,0): D^# = l1 l2 E3; ker(G -> G x D) has dimension 1+a and meets the cone in 0; Q_D on E3-perp is negative semidefinite with radical J_2(e) of dimension 2+a; on J_2(e) Y^# = det(Y) E3 and det has index (1, 1+a); Hopf null vectors",
+   "ok": true
+  },
+  {
+   "cases": 64,
+   "check": "a=8: rank-two class D = diag(l1,l2,0): D^# = l1 l2 E3; ker(G -> G x D) has dimension 1+a and meets the cone in 0; Q_D on E3-perp is negative semidefinite with radical J_2(e) of dimension 2+a; on J_2(e) Y^# = det(Y) E3 and det has index (1, 1+a); Hopf null vectors",
+   "ok": true
+  },
+  {
+   "cases": 378,
+   "check": "model: mu(x,y,z) = T(x x y, z) is integral on the coordinate lattice (cube = 6N)",
+   "ok": true
+  },
+  {
+   "cases": 800,
+   "check": "model: Wall's conditions mu(x,x,y) = mu(x,y,y) mod 2 and p1(x) = 4 mu(x,x,x) mod 24 with p1 = -2 c2, c2 = 12 tr; Riemann-Roch x^3/6 + c2.x/12 integral",
+   "ok": true
+  },
+  {
+   "cases": 216,
+   "check": "model: the 54 generators 2.1 +- e_i lie in the open cone and have c2 > 0",
+   "ok": true
+  },
+  {
+   "cases": 12,
+   "check": "model: Hodge index (1,26) at sampled generators",
+   "ok": true
+  },
+  {
+   "cases": 1,
+   "check": "model: the generators span a 27-dimensional cone",
+   "ok": true
+  },
+  {
+   "cases": 27,
+   "check": "2 L_x is an integer matrix on the coordinate lattice",
+   "ok": true
+  },
+  {
+   "cases": 19683,
+   "check": "L_x is self-adjoint for the trace form T",
+   "ok": true
+  },
+  {
+   "cases": 6,
+   "check": "regular bimodule identities: [L_a, L_(a^2)] = 0 and 2 L_a^3 - 3 L_(a^2) L_a + L_(a^3) = 0",
+   "ok": true
+  },
+  {
+   "cases": 3,
+   "check": "L is not a Jordan homomorphism: L_a L_a != L_(a o a) for the sampled a",
+   "ok": true
+  },
+  {
+   "cases": 2,
+   "check": "L_diag(1,0,-1) is diagonal with eigenvalues (li + lj)/2: {1,0,-1} once each, +-1/2 eight times each, 0 eight more times",
+   "ok": true
+  },
+  {
+   "cases": 378,
+   "check": "the 378 products L_a o L_b are T-symmetric",
+   "ok": true
+  },
+  {
+   "cases": 3,
+   "check": "dim span{L_a} = 27 and dim span{L_a o L_b} = 378 = dim Sym_27: the Jordan algebra generated by the multiplication operators is all T-symmetric matrices",
+   "ok": true
+  },
+  {
+   "cases": 3,
+   "check": "exceptional triple: G8(A,B,C) != 0 in J_3(O), with T(G8,C)/3 = -4 and T(G8,G8) = 72",
+   "ok": true
+  },
+  {
+   "cases": 2,
+   "check": "G8(L_A, L_B, L_C) = 0 in the special Jordan algebra of 27 x 27 matrices, while L_(G8(A,B,C)) != 0",
+   "ok": true
+  },
+  {
+   "cases": 1,
+   "check": "special triple in J_3(H): G8 = 0",
+   "ok": true
+  },
+  {
+   "cases": 2,
+   "check": "control: diag(1,1,-1) has N < 0 and b_E has 10 positive squares (not a prime divisor class)",
+   "ok": true
+  },
+  {
+   "cases": 2,
+   "check": "control: diag(1,-1,-1) has N > 0 but b_E has 17 positive squares (N > 0 does not imply the cone)",
+   "ok": true
+  },
+  {
+   "cases": 2,
+   "check": "control: for the reducible cubic s Q(x) (generic Jordan family) the class (0, t) with Q(t) < 0 lies outside the closed cone but has only one positive square, so the cone criterion of Theorem A is special to J_3(K); the class (1, t) has two",
+   "ok": true
+  },
+  {
+   "cases": 1,
+   "check": "control: reversing one octonion triple breaks (X^#)^# = N(X) X",
+   "ok": true
+  },
+  {
+   "cases": 8,
+   "check": "control: for a = 1, 2 the fibre bound 2 + a <= 4 is met by abelian surfaces (E^3 examples), for a = 4, 8 it is not",
+   "ok": true
+  }
+ ],
+ "data": {
+  "eigenvalue_sign_patterns_sampled": {
+   "1": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "2": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "4": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "8": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ]
+  },
+  "fibre_dimensions": {
+   "1": {
+    "J2_dimension": 3,
+    "exceeds_abelian_surface_rho_4": false,
+    "meyer_applies": false,
+    "radical_rank_one": 3,
+    "rank_one_fibre_image_rank": 3
+   },
+   "2": {
+    "J2_dimension": 4,
+    "exceeds_abelian_surface_rho_4": false,
+    "meyer_applies": false,
+    "radical_rank_one": 5,
+    "rank_one_fibre_image_rank": 4
+   },
+   "4": {
+    "J2_dimension": 6,
+    "exceeds_abelian_surface_rho_4": true,
+    "meyer_applies": true,
+    "radical_rank_one": 9,
+    "rank_one_fibre_image_rank": 6
+   },
+   "8": {
+    "J2_dimension": 10,
+    "exceeds_abelian_surface_rho_4": true,
+    "meyer_applies": true,
+    "radical_rank_one": 17,
+    "rank_one_fibre_image_rank": 10
+   }
+  },
+  "glennie": {
+   "G8": [
+    "-6",
+    "0",
+    "6",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "Q8": "-4",
+   "T(G8,G8)": "72",
+   "triple": {
+    "A": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "C": [
+     1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "inertia_table": {
+   "1": {
+    "+++": [
+     1,
+     5,
+     0
+    ],
+    "++-": [
+     3,
+     3,
+     0
+    ],
+    "++0": [
+     1,
+     3,
+     2
+    ],
+    "+-+": [
+     3,
+     3,
+     0
+    ],
+    "+--": [
+     3,
+     3,
+     0
+    ],
+    "+-0": [
+     2,
+     2,
+     2
+    ],
+    "+0+": [
+     1,
+     3,
+     2
+    ],
+    "+0-": [
+     2,
+     2,
+     2
+    ],
+    "+00": [
+     1,
+     2,
+     3
+    ],
+    "-++": [
+     3,
+     3,
+     0
+    ],
+    "-+-": [
+     3,
+     3,
+     0
+    ],
+    "-+0": [
+     2,
+     2,
+     2
+    ],
+    "--+": [
+     3,
+     3,
+     0
+    ],
+    "---": [
+     5,
+     1,
+     0
+    ],
+    "--0": [
+     3,
+     1,
+     2
+    ],
+    "-0+": [
+     2,
+     2,
+     2
+    ],
+    "-0-": [
+     3,
+     1,
+     2
+    ],
+    "-00": [
+     2,
+     1,
+     3
+    ],
+    "0++": [
+     1,
+     3,
+     2
+    ],
+    "0+-": [
+     2,
+     2,
+     2
+    ],
+    "0+0": [
+     1,
+     2,
+     3
+    ],
+    "0-+": [
+     2,
+     2,
+     2
+    ],
+    "0--": [
+     3,
+     1,
+     2
+    ],
+    "0-0": [
+     2,
+     1,
+     3
+    ],
+    "00+": [
+     1,
+     2,
+     3
+    ],
+    "00-": [
+     2,
+     1,
+     3
+    ]
+   },
+   "2": {
+    "+++": [
+     1,
+     8,
+     0
+    ],
+    "++-": [
+     4,
+     5,
+     0
+    ],
+    "++0": [
+     1,
+     5,
+     3
+    ],
+    "+-+": [
+     4,
+     5,
+     0
+    ],
+    "+--": [
+     5,
+     4,
+     0
+    ],
+    "+-0": [
+     3,
+     3,
+     3
+    ],
+    "+0+": [
+     1,
+     5,
+     3
+    ],
+    "+0-": [
+     3,
+     3,
+     3
+    ],
+    "+00": [
+     1,
+     3,
+     5
+    ],
+    "-++": [
+     4,
+     5,
+     0
+    ],
+    "-+-": [
+     5,
+     4,
+     0
+    ],
+    "-+0": [
+     3,
+     3,
+     3
+    ],
+    "--+": [
+     5,
+     4,
+     0
+    ],
+    "---": [
+     8,
+     1,
+     0
+    ],
+    "--0": [
+     5,
+     1,
+     3
+    ],
+    "-0+": [
+     3,
+     3,
+     3
+    ],
+    "-0-": [
+     5,
+     1,
+     3
+    ],
+    "-00": [
+     3,
+     1,
+     5
+    ],
+    "0++": [
+     1,
+     5,
+     3
+    ],
+    "0+-": [
+     3,
+     3,
+     3
+    ],
+    "0+0": [
+     1,
+     3,
+     5
+    ],
+    "0-+": [
+     3,
+     3,
+     3
+    ],
+    "0--": [
+     5,
+     1,
+     3
+    ],
+    "0-0": [
+     3,
+     1,
+     5
+    ],
+    "00+": [
+     1,
+     3,
+     5
+    ],
+    "00-": [
+     3,
+     1,
+     5
+    ]
+   },
+   "4": {
+    "+++": [
+     1,
+     14,
+     0
+    ],
+    "++-": [
+     6,
+     9,
+     0
+    ],
+    "++0": [
+     1,
+     9,
+     5
+    ],
+    "+-+": [
+     6,
+     9,
+     0
+    ],
+    "+--": [
+     9,
+     6,
+     0
+    ],
+    "+-0": [
+     5,
+     5,
+     5
+    ],
+    "+0+": [
+     1,
+     9,
+     5
+    ],
+    "+0-": [
+     5,
+     5,
+     5
+    ],
+    "+00": [
+     1,
+     5,
+     9
+    ],
+    "-++": [
+     6,
+     9,
+     0
+    ],
+    "-+-": [
+     9,
+     6,
+     0
+    ],
+    "-+0": [
+     5,
+     5,
+     5
+    ],
+    "--+": [
+     9,
+     6,
+     0
+    ],
+    "---": [
+     14,
+     1,
+     0
+    ],
+    "--0": [
+     9,
+     1,
+     5
+    ],
+    "-0+": [
+     5,
+     5,
+     5
+    ],
+    "-0-": [
+     9,
+     1,
+     5
+    ],
+    "-00": [
+     5,
+     1,
+     9
+    ],
+    "0++": [
+     1,
+     9,
+     5
+    ],
+    "0+-": [
+     5,
+     5,
+     5
+    ],
+    "0+0": [
+     1,
+     5,
+     9
+    ],
+    "0-+": [
+     5,
+     5,
+     5
+    ],
+    "0--": [
+     9,
+     1,
+     5
+    ],
+    "0-0": [
+     5,
+     1,
+     9
+    ],
+    "00+": [
+     1,
+     5,
+     9
+    ],
+    "00-": [
+     5,
+     1,
+     9
+    ]
+   },
+   "8": {
+    "+++": [
+     1,
+     26,
+     0
+    ],
+    "++-": [
+     10,
+     17,
+     0
+    ],
+    "++0": [
+     1,
+     17,
+     9
+    ],
+    "+-+": [
+     10,
+     17,
+     0
+    ],
+    "+--": [
+     17,
+     10,
+     0
+    ],
+    "+-0": [
+     9,
+     9,
+     9
+    ],
+    "+0+": [
+     1,
+     17,
+     9
+    ],
+    "+0-": [
+     9,
+     9,
+     9
+    ],
+    "+00": [
+     1,
+     9,
+     17
+    ],
+    "-++": [
+     10,
+     17,
+     0
+    ],
+    "-+-": [
+     17,
+     10,
+     0
+    ],
+    "-+0": [
+     9,
+     9,
+     9
+    ],
+    "--+": [
+     17,
+     10,
+     0
+    ],
+    "---": [
+     26,
+     1,
+     0
+    ],
+    "--0": [
+     17,
+     1,
+     9
+    ],
+    "-0+": [
+     9,
+     9,
+     9
+    ],
+    "-0-": [
+     17,
+     1,
+     9
+    ],
+    "-00": [
+     9,
+     1,
+     17
+    ],
+    "0++": [
+     1,
+     17,
+     9
+    ],
+    "0+-": [
+     9,
+     9,
+     9
+    ],
+    "0+0": [
+     1,
+     9,
+     17
+    ],
+    "0-+": [
+     9,
+     9,
+     9
+    ],
+    "0--": [
+     17,
+     1,
+     9
+    ],
+    "0-0": [
+     9,
+     1,
+     17
+    ],
+    "00+": [
+     1,
+     9,
+     17
+    ],
+    "00-": [
+     9,
+     1,
+     17
+    ]
+   }
+  },
+  "numerical_model": {
+   "c2": "12 tr",
+   "cone": "hull of 2*1 +- e_i (54 rays), contained in the open cone",
+   "cube": "6 N",
+   "lattice": "coordinate lattice Z^27",
+   "status": "passes integrality, Wall, Riemann-Roch, Hodge index; Theorems A-D are vacuous for it"
+  },
+  "operator_span": {
+   "dim_L_J": 27,
+   "dim_T_symmetric": 378,
+   "dim_span_L_a_o_L_b": 378
+  },
+  "rank_of_b_E": {
+   "1": {
+    "interior": 6,
+    "rank_one": 3,
+    "rank_two": 4
+   },
+   "2": {
+    "interior": 9,
+    "rank_one": 4,
+    "rank_two": 6
+   },
+   "4": {
+    "interior": 15,
+    "rank_one": 6,
+    "rank_two": 10
+   },
+   "8": {
+    "interior": 27,
+    "rank_one": 10,
+    "rank_two": 18
+   }
+  }
+ }
+}
