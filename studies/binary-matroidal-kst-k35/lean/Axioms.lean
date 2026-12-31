@@ -1,0 +1,32 @@
+import BinaryMatroidalKst
+
+#print axioms factorization
+#print axioms irred_7
+#print axioms irred_11
+#print axioms irred_modulus_m2
+#print axioms irred_modulus_m3
+#print axioms irred_modulus_m4
+#print axioms irred_modulus_m5
+#print axioms s7_eq
+#print axioms s11_eq
+#print axioms frobenius_obstruction
+#print axioms a3_bridge_pure_7
+#print axioms a3_bridge_pure_11
+#print axioms a3_bridge_root_7
+#print axioms a3_bridge_root_11
+#print axioms b1_derivative_identity
+#print axioms b2_line_splitting
+#print axioms c1_max_common_eq_4
+#print axioms c1_all_pairs_le_4
+#print axioms c1_witness_count
+#print axioms c1_witness_rank
+#print axioms c2_deg_dirs_count
+#print axioms c2_deg_dirs_xcheck
+#print axioms c2_witness_m3
+#print axioms c2_tampered_m3
+#print axioms c3_deg_dirs_count
+#print axioms c3_witness_m4
+#print axioms c4_deg_dirs_count
+#print axioms c4_witness_m5
+#print axioms c5_tampered_derivative_fails
+#print axioms c5_concrete_counterexample

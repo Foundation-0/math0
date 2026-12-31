@@ -1,0 +1,7 @@
+name = "binary_matroidal_kst"
+version = "0.1.0"
+defaultTargets = ["BinaryMatroidalKst"]
+
+[[lean_lib]]
+name = "BinaryMatroidalKst"
+globs = ["BinaryMatroidalKst"]
