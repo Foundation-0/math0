@@ -2,60 +2,60 @@
  "verify_j3o_g9_mubs.py": {
   "passed": true,
   "byte_identical_across_modes": true,
-  "summary": "SUMMARY 113/113 checks passed, 0 failed",
+  "summary": "SUMMARY 116/116 checks passed, 0 failed",
   "modes": [
    {
     "cmd": "python3 -I -B verify_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "97354cbcba99495a1043c1361cd4da62bf9cdc0f28fd36fe3337a0cdfcaabb84",
-    "json_sha256": "8e9e548b8dfd2df49c0a54542bef66c695dc6bd2cebc4774b96937fb681dd0d0"
+    "stdout_sha256": "6980880acee7038d386c59159f7fbb6e78072a57070ae7d5c4dee435c31bd435",
+    "json_sha256": "dbb137c8a97a593a4e8842687c6518a9bf20ee89954ed8821fe189ad74556446"
    },
    {
     "cmd": "python3 -I -O -B verify_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "97354cbcba99495a1043c1361cd4da62bf9cdc0f28fd36fe3337a0cdfcaabb84",
-    "json_sha256": "8e9e548b8dfd2df49c0a54542bef66c695dc6bd2cebc4774b96937fb681dd0d0"
+    "stdout_sha256": "6980880acee7038d386c59159f7fbb6e78072a57070ae7d5c4dee435c31bd435",
+    "json_sha256": "dbb137c8a97a593a4e8842687c6518a9bf20ee89954ed8821fe189ad74556446"
    },
    {
     "cmd": "python3 -I -B -W error verify_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "97354cbcba99495a1043c1361cd4da62bf9cdc0f28fd36fe3337a0cdfcaabb84",
-    "json_sha256": "8e9e548b8dfd2df49c0a54542bef66c695dc6bd2cebc4774b96937fb681dd0d0"
+    "stdout_sha256": "6980880acee7038d386c59159f7fbb6e78072a57070ae7d5c4dee435c31bd435",
+    "json_sha256": "dbb137c8a97a593a4e8842687c6518a9bf20ee89954ed8821fe189ad74556446"
    }
   ]
  },
  "mutate_j3o_g9_mubs.py": {
   "passed": true,
   "byte_identical_across_modes": true,
-  "summary": "SUMMARY 182 mutants: 182 killed, 0 survived, 0 misattributed, 0 crashed, 0 invalid; sweeps 335/335",
+  "summary": "SUMMARY 185 mutants: 185 killed, 0 survived, 0 misattributed, 0 crashed, 0 invalid; sweeps 335/335",
   "modes": [
    {
     "cmd": "python3 -I -B mutate_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "c3a17bbf1a69f30e7484ed8e8b1295dc0545f1e469afbe7afabf319c62fe39c3",
-    "json_sha256": "8fe6514e048e03cecb8daafb14fcae489f2a952f26cbc8f6e4296bed987139cd"
+    "stdout_sha256": "842664f507fedb6c11f3dc38c304a22c573107afbafe095780711f14adf0329c",
+    "json_sha256": "5c69d69f4ef04303ba7186c0e724114f1d89fc212855f2fb4dea80e3740d0a85"
    },
    {
     "cmd": "python3 -I -O -B mutate_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "c3a17bbf1a69f30e7484ed8e8b1295dc0545f1e469afbe7afabf319c62fe39c3",
-    "json_sha256": "8fe6514e048e03cecb8daafb14fcae489f2a952f26cbc8f6e4296bed987139cd"
+    "stdout_sha256": "842664f507fedb6c11f3dc38c304a22c573107afbafe095780711f14adf0329c",
+    "json_sha256": "5c69d69f4ef04303ba7186c0e724114f1d89fc212855f2fb4dea80e3740d0a85"
    },
    {
     "cmd": "python3 -I -B -W error mutate_j3o_g9_mubs.py",
     "rc": 0,
     "stderr_bytes": 0,
-    "stdout_sha256": "c3a17bbf1a69f30e7484ed8e8b1295dc0545f1e469afbe7afabf319c62fe39c3",
-    "json_sha256": "8fe6514e048e03cecb8daafb14fcae489f2a952f26cbc8f6e4296bed987139cd"
+    "stdout_sha256": "842664f507fedb6c11f3dc38c304a22c573107afbafe095780711f14adf0329c",
+    "json_sha256": "5c69d69f4ef04303ba7186c0e724114f1d89fc212855f2fb4dea80e3740d0a85"
    }
   ]
  },
- "table_sha256": "b6936ba50fa910bf341f1cef97f0ac75a75fc1a7c0390821c1e04aec6c199755",
+ "table_sha256": "59adc450c5a00d079fc8d5cbe3d1b2bad050ac880ea98fc440e4887706c64eec",
  "source_hygiene": {
   "verify_j3o_g9_mubs.py": {
    "bare_asserts": 0,
@@ -79,15 +79,15 @@
   }
  },
  "sealed_files_sha256": {
-  "MANUSCRIPT.md": "c5f70d128f64b673cbe205579095f28bd06606d6ad72529cbb45c6d8e8842dfd",
-  "README.md": "dcdcb2047869b1b17a9fb5322d3725b4206d80b83effff0304106b56db71ebd6",
-  "verify_j3o_g9_mubs.py": "9df697fa57443a2f041ae4aa96b848f0bbe710ce6aa020c84ea4f55bedd882ac",
-  "mutate_j3o_g9_mubs.py": "5595f56b660ae96ea043675c21aa7e7c13b49f13cd6ae46836e5b07ffeab32fa",
-  "run_r4.py": "d44a34c0d154898ce9d11af6816dc12b8549d72300fc0b507cba6975da2a9165",
+  "MANUSCRIPT.md": "c3a0df5bba000209aa9672483f06ecaa8f5f677353837cfcf29c13ec943406ae",
+  "README.md": "4060dece963b55a4c524341f5704469b4eaeff76b1180fd6571f8c5b04217d37",
+  "verify_j3o_g9_mubs.py": "91b7d509c95be0ab3ec5202c3fe06f67f31868d85d2dbc22367621e20f48aa39",
+  "mutate_j3o_g9_mubs.py": "b00cc29e8fa0d9ba81c4536272e651545cb9d1a9fec1186913031facedd2b3cd",
+  "run_r4.py": "5b0f50d3bcef9e57318f84eb4040c972232882ad8be195649d1577cdf00ffdc2",
   "explore_j3o_mubs_g9.py": "c7f48f321b2c3624ca1c9adcfe6f7d14044c5090f72ee0166d5a2b9675b21e14",
   "EXPLORE_SUMMARY.json": "0def52f96a8f0da601d9815304d8949a84b7a4d3fc83ba191f03496567bd65b5",
-  "verify_report.json": "8e9e548b8dfd2df49c0a54542bef66c695dc6bd2cebc4774b96937fb681dd0d0",
-  "mutation_report.json": "8fe6514e048e03cecb8daafb14fcae489f2a952f26cbc8f6e4296bed987139cd"
+  "verify_report.json": "dbb137c8a97a593a4e8842687c6518a9bf20ee89954ed8821fe189ad74556446",
+  "mutation_report.json": "5c69d69f4ef04303ba7186c0e724114f1d89fc212855f2fb4dea80e3740d0a85"
  },
  "all_ok": true
 }

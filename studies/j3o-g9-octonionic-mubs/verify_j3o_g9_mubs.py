@@ -412,14 +412,20 @@ def U2(x, z, y):
     return add(add(P(x, P(z, y)), P(z, P(x, y))), P(P(x, z), y), -1)
 
 
-def H8x64(x, y, z):
-    """64 H8,  H8 = {U_x U_y z, z, {x,y}} - U_x U_y U_z {x,y}"""
+def H8x128(x, y, z):
+    """128 H8,  H8 = {U_x U_y z, z, {x,y}} - U_x U_y U_z {x,y}.
+    Scale: the raw integer vector is 128 * H8_std (standard X o Y = (XY+YX)/2 convention, the one used by the
+    companion scalar study and its controls) and equally 64 * H8_McCrimmon (McCrimmon {x,y} = xy+yx = 2(X o Y)
+    doubled convention).  Divide by 128 for the standard scale, by 64 for the McCrimmon scale."""
     w = P(x, y)
     return add(scal(2, U2(U4(x, U4(y, z)), w, z)), U4(x, U4(y, U4(z, w))), -1)
 
 
-def G8x64(x, y, z):
-    return add(H8x64(x, y, z), H8x64(y, x, z), -1)
+def G8x128(x, y, z):
+    """128 G8 = H8x128(x,y,z) - H8x128(y,x,z).  Scale: raw vector = 128 * G8_std (standard, = grad_C Q8)
+    = 64 * G8_McCrimmon (= 2 * G8_std).  So <G8x128,C> = 3 * Q128 (standard <G8_std,C> = 3 Q8 after /128;
+    McCrimmon <G8_McCrimmon,C> = 6 Q8 after /64)."""
+    return add(H8x128(x, y, z), H8x128(y, x, z), -1)
 
 
 def H9x128(x, y, z):
@@ -1228,10 +1234,10 @@ def part_moduli():
 # ------------------------------------------------------------------ G: Glennie's identities
 def part_special():
     w = [Word({c: 1}) for c in "xyz"]
-    g8, g9 = G8x64(*w), G9x128(*w)
+    g8, g9 = G8x128(*w), G9x128(*w)
     CHECK("G.G8_and_G9_vanish_in_the_free_associative_algebra", not g8.t and not g9.t,
           "so they vanish identically on EVERY special Jordan algebra, incl. H_n(R), H_n(C), H_n(H)")
-    CHECK("G.H8_and_H9_are_the_expected_associative_words", H8x64(*w).t == {"xyzyxzxy": 64, "yxzxyzyx": 64}
+    CHECK("G.H8_and_H9_are_the_expected_associative_words", H8x128(*w).t == {"xyzyxzxy": 64, "yxzxyzyx": 64}
           and H9x128(*w).t == {"xzxxzyyzy": 128, "yzyyzxxzx": 128}, "H8 = xyzyxzxy + reversal, H9 = xzxxzyyzy + reversal: nonzero, "
           "symmetric in x <-> y")
     rng, ok, names = LCG(9), True, []
@@ -1246,7 +1252,7 @@ def part_special():
             return HM(M)
         for _ in range(2):
             X, Y, Z = herm(), herm(), herm()
-            ok = ok and G9x128(X, Y, Z).zero() and G8x64(X, Y, Z).zero() and not H9x128(X, Y, Z).zero()
+            ok = ok and G9x128(X, Y, Z).zero() and G8x128(X, Y, Z).zero() and not H9x128(X, Y, Z).zero()
             names.append(name)
     CHECK("G.G8=G9=0_but_H9!=0_on_special_integer_instances", ok, ", ".join(names), len(names))
     A, B, C = witness_K()
@@ -1281,25 +1287,29 @@ def part_g9_structure():
     n = slice_domain(A, B, C)
     CHECK("G.gradient_domain_is_the_whole_39-variable_slice", n == 39, "", n)
     q = Q128(A, B, C)
-    gc = G8x64(A, B, C)
+    gc = G8x128(A, B, C)
     gseq = grad128(A, B, C)
     dom = slice_domain(A, B, C)        # re-validate the exact operands evaluated above, after construction
-    CHECK("G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0", dom == 39 and ip(gc, C) == q * 3 and ip(gc, A) == 0 and ip(gc, B) == 0
-          and tr(gc) == 0)
+    CHECK("G.<G8x128,C>=3_Q128_standard_<G8_std,C>=3_Q8_and_<G8x128,A>=<G8x128,B>=<G8x128,I>=0",
+          dom == 39 and ip(gc, C) == q * 3 and ip(gc, A) == 0 and ip(gc, B) == 0
+          and tr(gc) == 0,
+          "raw vector G8x128 = 128*G8_std: <G8x128,C> = 3*Q128, i.e. standard <G8_std,C> = 3*Q8 after /128 "
+          "(McCrimmon doubled scale <G8_McCrimmon,C> = 6*Q8 after /64)")
     r, comp = [], set()
     for i in range(27):
         s, t = gseq[i], gc[i]          # the exact component pair about to be compared
         comp.add((tuple(sorted(s.t.items())), tuple(sorted(t.t.items()))))
         r.append(s == t)
-    CHECK("G.G8=2_grad_C_Q8", dom == 39 and all(r) and len(comp) == 27 and len(r) == 27,
-          "all 27 distinct component pairs on the slice", len(r))
+    CHECK("G.G8x128=grad128_standard_G8_std=grad_C_Q8", dom == 39 and all(r) and len(comp) == 27 and len(r) == 27,
+          "raw vector: G8x128 = grad128, i.e. standard G8_std = grad_C Q8 after /128 "
+          "(McCrimmon doubled scale G8_McCrimmon = 2*grad_C Q8 after /64); all 27 distinct component pairs on the slice", len(r))
 
 
 def part_g9_from_g8():
     A, B, C = slice_vars()
     n = slice_domain(A, B, C)
     CHECK("G.structure_domain_is_the_whole_39-variable_slice", n == 39, "", n)
-    rhs = add(add(P(A, G8x64(B, C, A)), P(B, G8x64(C, A, B))), P(C, G8x64(A, B, C)), -1)
+    rhs = add(add(P(A, G8x128(B, C, A)), P(B, G8x128(C, A, B))), P(C, G8x128(A, B, C)), -1)
     r = [s == t for s, t in zip(G9x128(A, B, C), rhs)]
     dom = slice_domain(A, B, C)        # re-validate the exact operands evaluated above, after construction
     CHECK("G.G9=A.G8(B,C,A)+B.G8(C,A,B)-C.G8(A,B,C)", dom == 39 and all(r) and len(r) == 27,
@@ -1331,21 +1341,22 @@ def part_g9_generic():
     ok, n = True, 0
     for a, b, c in dense_triples(rng, 3) + dense_triples(rng, 2, True):
         g9, q = G9x128(a, b, c), Q128(a, b, c)
-        rhs = add(add(P(a, G8x64(b, c, a)), P(b, G8x64(c, a, b))), P(c, G8x64(a, b, c)), -1)
-        ok = ok and q != 0 and veq(g9, rhs) and veq(G8x64(a, b, c), grad128(a, b, c))
+        rhs = add(add(P(a, G8x128(b, c, a)), P(b, G8x128(c, a, b))), P(c, G8x128(a, b, c)), -1)
+        ok = ok and q != 0 and veq(g9, rhs) and veq(G8x128(a, b, c), grad128(a, b, c))
         ok = ok and [tr(g9), ip(g9, a), ip(g9, b), ip(g9, c)] == [6 * q, 4 * tr(a) * q, 4 * tr(b) * q, 0]
         n += 1
     CHECK("G.identities_and_all_four_pairings_on_dense_off-slice_triples", ok, "integer and rational, nonzero traces; "
           "independent of the reduction to the slice", n)
     A, B, C = witness_K()
     q = K.lift(Q128(A, B, C)) * F(1, 128)
-    g8, g9 = scal(F(1, 64), G8x64(A, B, C)), scal(F(1, 128), G9x128(A, B, C))
+    g8, g9 = scal(F(1, 64), G8x128(A, B, C)), scal(F(1, 128), G9x128(A, B, C))
     CHECK("G.sup<G9,I>=8/9_attained_at_the_Q8_maximiser", q == F(4, 27) and K.lift(tr(g9)) == F(8, 9))
     CHECK("G.|G8|^2=32/81_at_the_Q8_maximiser", K.lift(ip(g8, g8)) == F(32, 81),
-          "equals the polarisation bound 4 (3 (4/27) 2 2^(-3/2))^2")
+          "McCrimmon doubled scale (g8 = G8x128/64 = 2*G8_std): |G8_McCrimmon|^2 = 32/81, which is 4x the "
+          "standard |G8_std|^2 = 8/81 (g8_std = G8x128/128, verified in part norm_scale); equals the polarisation bound 4 (3 (4/27) 2 2^(-3/2))^2")
     grad2 = 9 * F(4, 27) * F(4, 27) * 4 * F(1, 8)        # |grad Q8|^2 <= (3 M |C|^2)^2, M = (4/27) 2^(-3/2), |C|^2 = 2
     CHECK("G.polarisation_bound_arithmetic", 4 * grad2 == F(32, 81) and 36 * grad2 == F(32, 9),
-          "|G8|^2 <= 4|grad|^2 = 32/81 (sharp); |G9|^2 <= (2*3*|grad|)^2 = 32/9 (crude)")
+          "grad2 = |grad_C Q8|^2 <= (3 M |C|^2)^2 = 8/81 is the STANDARD bound; McCrimmon doubled scale |G8_McCrimmon|^2 <= 4|grad|^2 = 32/81 (sharp); |G9|^2 <= (2*3*|grad|)^2 = 32/9 (crude)")
     CHECK("G.|G9|^2=160/243_at_the_Q8_maximiser", K.lift(ip(g9, g9)) == F(160, 243))
     sq = [P(X, X) for X in (A, B, C)]
     CHECK("G.G9=(4/9)(A^2+B^2-C^2)_at_the_Q8_maximiser",
@@ -1908,13 +1919,48 @@ def part_inv_dims():
           "dim (S^a x S^b x S^c)^F4 on 26, a >= b >= c; all 30 distinct multidegrees evaluated", len(r))
 
 
+# ------------------------------------------------------------------ normalization scale cross-check
+def part_norm_scale():
+    """Report BOTH G8 scales side by side and pin the canonical(1) triple, so the standard X o Y convention
+    cannot be confused with McCrimmon's doubled {x,y} = xy+yx convention.
+    Raw integer vector G8x128 = 128 * G8_std (standard, = grad_C Q8) = 64 * G8_McCrimmon (= 2 * G8_std).
+    Standard scale (G8_std = G8x128/128):       <G8_std,C> = 3 Q8,  sup |G8_std|^2 = 8/81.
+    McCrimmon scale (G8_McCrimmon = G8x128/64): <G8_McCrimmon,C> = 6 Q8,  sup |G8_McCrimmon|^2 = 32/81.
+    The proved sup|Q8| = 4/27, the 13 octonionic MUBs and the G9 identities are unchanged by this relabel."""
+    A, B, C = witness_K()                       # normalized canonical triple, Q8 = +4/27
+    q8 = K.lift(Q128(A, B, C)) * F(1, 128)      # Q8 = 4/27 (rational)
+    g_raw = G8x128(A, B, C)                     # raw vector = 128 * G8_std
+    g_std = scal(F(1, 128), g_raw)              # standard scale G8_std = grad_C Q8
+    g_mcc = scal(F(1, 64), g_raw)               # McCrimmon doubled scale = 2 * G8_std
+    CHECK("N.standard_scale_<G8_std,C>=3_Q8_and_|G8_std|^2=8/81_at_the_canonical_triple",
+          K.lift(ip(g_std, C)) == 3 * q8 and K.lift(ip(g_std, g_std)) == F(8, 81)
+          and veq(g_std, scal(F(1, 128), grad128(A, B, C))),
+          "standard X o Y convention: G8_std = G8x128/128 = grad_C Q8; <G8_std,C> = 3 Q8 and |G8_std|^2 = 8/81", 3)
+    CHECK("N.mccrimmon_scale_<G8_McCrimmon,C>=6_Q8_and_|G8_McCrimmon|^2=32/81_equals_2x_vector_4x_norm2",
+          K.lift(ip(g_mcc, C)) == 6 * q8 and K.lift(ip(g_mcc, g_mcc)) == F(32, 81)
+          and veq(g_mcc, scal(2, g_std)),
+          "McCrimmon doubled convention: G8_McCrimmon = G8x128/64 = 2 G8_std; <.,C> = 6 Q8, |.|^2 = 32/81 = 4x standard", 3)
+    Ai = [0] * 27                               # unnormalized integer canonical(1) triple
+    Ai[3], Ai[11], Ai[20] = 1, 1, 1             # A = (0 | 1, 1, e1)
+    Bi = [0] * 27
+    Bi[5], Bi[15], Bi[26] = -1, -1, -1          # B = -(0 | e2, e4, e7)
+    Ci = [1, 0, -1] + [0] * 24                  # C = diag(1, 0, -1)
+    q128i = Q128(Ai, Bi, Ci)                    # integer, = 512 (= 128 * 4)
+    g_rawi = G8x128(Ai, Bi, Ci)                 # integer raw vector = 128 * G8_std
+    CHECK("N.canonical1_Q128=512_|G8_std|^2=72_<G8_std,C>=12=3_Q8_and_G8x128==grad128",
+          q128i == 512 and ip(g_rawi, g_rawi) == 128 * 128 * 72 and ip(g_rawi, Ci) == 3 * q128i
+          and ip(g_rawi, Ci) == 128 * 12 and veq(g_rawi, grad128(Ai, Bi, Ci)),
+          "unnormalized integer canonical triple: Q8 = 4, |G8_std|^2 = 72, <G8_std,C> = 12 = 3 Q8; kills any silent rescale", 5)
+
+
 # ================================================================== driver
 PARTS = [("hygiene", part_hygiene), ("algebra", part_algebra), ("reduction", part_reduction), ("mub_frames", part_mub_frames),
          ("triples", part_triples), ("stabilisers", part_stabilisers), ("moduli", part_moduli), ("special", part_special),
          ("g9_pairings", part_g9_pairings), ("g9_structure", part_g9_structure), ("g9_from_g8", part_g9_from_g8),
          ("g9_generic", part_g9_generic), ("g9_norm", part_g9_norm), ("unique_proof", part_unique_proof),
          ("unique_rank", part_unique_rank), ("free_jordan", part_free_jordan), ("free_freudenthal", part_free_freudenthal),
-         ("free_generic", part_free_generic), ("characters", part_characters), ("inv_dims", part_inv_dims)]
+         ("free_generic", part_free_generic), ("characters", part_characters), ("inv_dims", part_inv_dims),
+         ("norm_scale", part_norm_scale)]
 
 # the fixed table: (part, ((check, number of items it must visit), ...)), in order
 EXPECTED_CHECKS = (
@@ -1922,8 +1968,8 @@ EXPECTED_CHECKS = (
         ("H.no_bare_asserts_no_true_division_no_nonexact_literals", 1),
         ("H.no_banned_names", 1),
         ("H.stdlib_imports_only", 1),
-        ("H.registry_of_parts_matches_the_table", 20),
-        ("H.completeness_gate_rejects_every_single_tampering", 113),)),
+        ("H.registry_of_parts_matches_the_table", 21),
+        ("H.completeness_gate_rejects_every_single_tampering", 116),)),
     ("algebra", (
         ("A.octonion_norm_multiplicative_symbolic", 1),
         ("A.Jordan_table_equals_octonion_matrix_anticommutator", 729),
@@ -1988,8 +2034,8 @@ EXPECTED_CHECKS = (
         ("G.<G9,C>=0", 1),)),
     ("g9_structure", (
         ("G.gradient_domain_is_the_whole_39-variable_slice", 39),
-        ("G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0", 1),
-        ("G.G8=2_grad_C_Q8", 27),)),
+        ("G.<G8x128,C>=3_Q128_standard_<G8_std,C>=3_Q8_and_<G8x128,A>=<G8x128,B>=<G8x128,I>=0", 1),
+        ("G.G8x128=grad128_standard_G8_std=grad_C_Q8", 27),)),
     ("g9_from_g8", (
         ("G.structure_domain_is_the_whole_39-variable_slice", 39),
         ("G.G9=A.G8(B,C,A)+B.G8(C,A,B)-C.G8(A,B,C)", 27),)),
@@ -2051,6 +2097,10 @@ EXPECTED_CHECKS = (
         ("F.dim_Inv(273^3)=2,_both_alternating", 3),)),
     ("inv_dims", (
         ("F.table_of_invariant_dimensions_up_to_degree_(4,3,3)", 30),)),
+    ("norm_scale", (
+        ("N.standard_scale_<G8_std,C>=3_Q8_and_|G8_std|^2=8/81_at_the_canonical_triple", 3),
+        ("N.mccrimmon_scale_<G8_McCrimmon,C>=6_Q8_and_|G8_McCrimmon|^2=32/81_equals_2x_vector_4x_norm2", 3),
+        ("N.canonical1_Q128=512_|G8_std|^2=72_<G8_std,C>=12=3_Q8_and_G8x128==grad128", 5),)),
 )
 
 

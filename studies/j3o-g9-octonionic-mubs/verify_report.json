@@ -1,8 +1,8 @@
 {
  "study": "J3(O): mutually unbiased Jordan frames, Glennie's identities, coordinate-free Q8",
- "n_expected": 113,
- "n_checks": 113,
- "n_pass": 113,
+ "n_expected": 116,
+ "n_checks": 116,
+ "n_pass": 116,
  "manifest_exact": true,
  "all_pass": true,
  "partial_run": false,
@@ -29,13 +29,13 @@
   {
    "check": "H.registry_of_parts_matches_the_table",
    "pass": true,
-   "n": 20,
+   "n": 21,
    "detail": ""
   },
   {
    "check": "H.completeness_gate_rejects_every_single_tampering",
    "pass": true,
-   "n": 113,
+   "n": 116,
    "detail": "omit, repeat, rename, shorten, fail, swap: applied to each entry of the table and reported as such"
   },
   {
@@ -369,16 +369,16 @@
    "detail": ""
   },
   {
-   "check": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0",
+   "check": "G.<G8x128,C>=3_Q128_standard_<G8_std,C>=3_Q8_and_<G8x128,A>=<G8x128,B>=<G8x128,I>=0",
    "pass": true,
    "n": 1,
-   "detail": ""
+   "detail": "raw vector G8x128 = 128*G8_std: <G8x128,C> = 3*Q128, i.e. standard <G8_std,C> = 3*Q8 after /128 (McCrimmon doubled scale <G8_McCrimmon,C> = 6*Q8 after /64)"
   },
   {
-   "check": "G.G8=2_grad_C_Q8",
+   "check": "G.G8x128=grad128_standard_G8_std=grad_C_Q8",
    "pass": true,
    "n": 27,
-   "detail": "all 27 distinct component pairs on the slice"
+   "detail": "raw vector: G8x128 = grad128, i.e. standard G8_std = grad_C Q8 after /128 (McCrimmon doubled scale G8_McCrimmon = 2*grad_C Q8 after /64); all 27 distinct component pairs on the slice"
   },
   {
    "check": "G.structure_domain_is_the_whole_39-variable_slice",
@@ -414,13 +414,13 @@
    "check": "G.|G8|^2=32/81_at_the_Q8_maximiser",
    "pass": true,
    "n": 1,
-   "detail": "equals the polarisation bound 4 (3 (4/27) 2 2^(-3/2))^2"
+   "detail": "McCrimmon doubled scale (g8 = G8x128/64 = 2*G8_std): |G8_McCrimmon|^2 = 32/81, which is 4x the standard |G8_std|^2 = 8/81 (g8_std = G8x128/128, verified in part norm_scale); equals the polarisation bound 4 (3 (4/27) 2 2^(-3/2))^2"
   },
   {
    "check": "G.polarisation_bound_arithmetic",
    "pass": true,
    "n": 1,
-   "detail": "|G8|^2 <= 4|grad|^2 = 32/81 (sharp); |G9|^2 <= (2*3*|grad|)^2 = 32/9 (crude)"
+   "detail": "grad2 = |grad_C Q8|^2 <= (3 M |C|^2)^2 = 8/81 is the STANDARD bound; McCrimmon doubled scale |G8_McCrimmon|^2 <= 4|grad|^2 = 32/81 (sharp); |G9|^2 <= (2*3*|grad|)^2 = 32/9 (crude)"
   },
   {
    "check": "G.|G9|^2=160/243_at_the_Q8_maximiser",
@@ -685,6 +685,24 @@
    "pass": true,
    "n": 30,
    "detail": "dim (S^a x S^b x S^c)^F4 on 26, a >= b >= c; all 30 distinct multidegrees evaluated"
+  },
+  {
+   "check": "N.standard_scale_<G8_std,C>=3_Q8_and_|G8_std|^2=8/81_at_the_canonical_triple",
+   "pass": true,
+   "n": 3,
+   "detail": "standard X o Y convention: G8_std = G8x128/128 = grad_C Q8; <G8_std,C> = 3 Q8 and |G8_std|^2 = 8/81"
+  },
+  {
+   "check": "N.mccrimmon_scale_<G8_McCrimmon,C>=6_Q8_and_|G8_McCrimmon|^2=32/81_equals_2x_vector_4x_norm2",
+   "pass": true,
+   "n": 3,
+   "detail": "McCrimmon doubled convention: G8_McCrimmon = G8x128/64 = 2 G8_std; <.,C> = 6 Q8, |.|^2 = 32/81 = 4x standard"
+  },
+  {
+   "check": "N.canonical1_Q128=512_|G8_std|^2=72_<G8_std,C>=12=3_Q8_and_G8x128==grad128",
+   "pass": true,
+   "n": 5,
+   "detail": "unnormalized integer canonical triple: Q8 = 4, |G8_std|^2 = 72, <G8_std,C> = 12 = 3 Q8; kills any silent rescale"
   }
  ]
 }

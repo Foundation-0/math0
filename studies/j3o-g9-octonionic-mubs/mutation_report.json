@@ -1,16 +1,16 @@
 {
  "baseline_passes": true,
- "n_mutants": 182,
+ "n_mutants": 185,
  "counts": {
-  "killed": 182,
+  "killed": 185,
   "survived": 0,
   "misattributed": 0,
   "crashed": 0,
   "invalid": 0
  },
  "all_killed": true,
- "checks_with_assigned_mutant": 113,
- "n_checks": 113,
+ "checks_with_assigned_mutant": 116,
+ "n_checks": 116,
  "sweeps": [
   {
    "sweep": "omit_each_of_the_286_triples",
@@ -271,9 +271,9 @@
    "name": "G8.gradient_in_the_wrong_slot",
    "kind": "math",
    "part": "g9_structure",
-   "assigned_check": "G.G8=2_grad_C_Q8",
+   "assigned_check": "G.G8x128=grad128_standard_G8_std=grad_C_Q8",
    "status": "killed",
-   "first_failure": "G.G8=2_grad_C_Q8"
+   "first_failure": "G.G8x128=grad128_standard_G8_std=grad_C_Q8"
   },
   {
    "name": "Q8.gradient_term",
@@ -999,9 +999,9 @@
    "name": "G8.pairing_with_C^2",
    "kind": "math",
    "part": "g9_structure",
-   "assigned_check": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0",
+   "assigned_check": "G.<G8x128,C>=3_Q128_standard_<G8_std,C>=3_Q8_and_<G8x128,A>=<G8x128,B>=<G8x128,I>=0",
    "status": "killed",
-   "first_failure": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0"
+   "first_failure": "G.<G8x128,C>=3_Q128_standard_<G8_std,C>=3_Q8_and_<G8x128,A>=<G8x128,B>=<G8x128,I>=0"
   },
   {
    "name": "bound.G8_paired_with_G9",
@@ -1415,9 +1415,9 @@
    "name": "guard.reaudit_repeat_first_gradient_component",
    "kind": "guard",
    "part": "g9_structure",
-   "assigned_check": "G.G8=2_grad_C_Q8",
+   "assigned_check": "G.G8x128=grad128_standard_G8_std=grad_C_Q8",
    "status": "killed",
-   "first_failure": "G.G8=2_grad_C_Q8"
+   "first_failure": "G.G8x128=grad128_standard_G8_std=grad_C_Q8"
   },
   {
    "name": "guard.reaudit_shorten_rank_points_127",
@@ -1450,6 +1450,30 @@
    "assigned_check": "U.counterexample_multidegree_(6,3,6)_exact_homogeneity",
    "status": "killed",
    "first_failure": "U.counterexample_multidegree_(6,3,6)_exact_homogeneity"
+  },
+  {
+   "name": "normscale.std_scale_uses_mccrimmon_divisor",
+   "kind": "math",
+   "part": "norm_scale",
+   "assigned_check": "N.standard_scale_<G8_std,C>=3_Q8_and_|G8_std|^2=8/81_at_the_canonical_triple",
+   "status": "killed",
+   "first_failure": "N.standard_scale_<G8_std,C>=3_Q8_and_|G8_std|^2=8/81_at_the_canonical_triple"
+  },
+  {
+   "name": "normscale.mccrimmon_scale_uses_standard_divisor",
+   "kind": "math",
+   "part": "norm_scale",
+   "assigned_check": "N.mccrimmon_scale_<G8_McCrimmon,C>=6_Q8_and_|G8_McCrimmon|^2=32/81_equals_2x_vector_4x_norm2",
+   "status": "killed",
+   "first_failure": "N.mccrimmon_scale_<G8_McCrimmon,C>=6_Q8_and_|G8_McCrimmon|^2=32/81_equals_2x_vector_4x_norm2"
+  },
+  {
+   "name": "normscale.canonical1_wrong_C_spectrum",
+   "kind": "math",
+   "part": "norm_scale",
+   "assigned_check": "N.canonical1_Q128=512_|G8_std|^2=72_<G8_std,C>=12=3_Q8_and_G8x128==grad128",
+   "status": "killed",
+   "first_failure": "N.canonical1_Q128=512_|G8_std|^2=72_<G8_std,C>=12=3_Q8_and_G8x128==grad128"
   },
   {
    "name": "guard.cli_unknown_flag_bogus",

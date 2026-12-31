@@ -25,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODES = (("-I", "-B"), ("-I", "-O", "-B"), ("-I", "-B", "-W", "error"))
 VERIFY, MUTATE = "verify_j3o_g9_mubs.py", "mutate_j3o_g9_mubs.py"
 REPORT = {VERIFY: "verify_report.json", MUTATE: "mutation_report.json"}
-N_CHECKS, N_MUTANTS, N_SWEEP = 113, 182, 335
-TABLE_SHA256 = "b6936ba50fa910bf341f1cef97f0ac75a75fc1a7c0390821c1e04aec6c199755"
+N_CHECKS, N_MUTANTS, N_SWEEP = 116, 185, 335
+TABLE_SHA256 = "59adc450c5a00d079fc8d5cbe3d1b2bad050ac880ea98fc440e4887706c64eec"
 LAST_LINE = {VERIFY: "SUMMARY %d/%d checks passed, 0 failed" % (N_CHECKS, N_CHECKS),
              MUTATE: "SUMMARY %d mutants: %d killed, 0 survived, 0 misattributed, 0 crashed, 0 invalid; sweeps %d/%d"
                      % (N_MUTANTS, N_MUTANTS, N_SWEEP, N_SWEEP)}
