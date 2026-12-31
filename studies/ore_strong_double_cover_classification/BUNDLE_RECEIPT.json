@@ -1,0 +1,313 @@
+{
+  "certificate_sha256": "eed3475d32f1c81d3c1b4dccf4968a6004d94df87494d711dbcdccbecd6fdc81",
+  "exactness_controls_rejected": 18,
+  "format": 1,
+  "inventory": [
+    "BUNDLE_RECEIPT.json",
+    "CERTIFICATES.json",
+    "MANUSCRIPT.md",
+    "README.md",
+    "SHA256SUMS.txt",
+    "independent_oracle.py",
+    "mutate_ore_strong.py",
+    "verify_bundle.py",
+    "verify_ore_strong.py"
+  ],
+  "mutations": {
+    "certificate_mutants": 10,
+    "certificate_refusal_basis": {
+      "independent_oracle.py": "independent mathematical revalidation of the tampered bytes",
+      "verify_ore_strong.py": "byte inequality with the live construction"
+    },
+    "certificate_refusals": {
+      "CRLF": {
+        "independent_oracle.py": "canonical certificate bytes",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "assign a forbidden monochromatic pair": {
+        "independent_oracle.py": "monochromatic line-square conflict",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "change format version": {
+        "independent_oracle.py": "certificate header",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "change matching maximum": {
+        "independent_oracle.py": "certificate record values",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "change rank": {
+        "independent_oracle.py": "certificate record values",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "drop a normalized matrix": {
+        "independent_oracle.py": "certificate matrix coverage",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "omit a colour": {
+        "independent_oracle.py": "color coverage",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "overlap two valid witnesses": {
+        "independent_oracle.py": "certificate edge overlap",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "replace a witness with repeated cells": {
+        "independent_oracle.py": "certificate diagonal membership",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      },
+      "replace an integer with a truth value": {
+        "independent_oracle.py": "color range",
+        "verify_ore_strong.py": "certificate differs from the live construction"
+      }
+    },
+    "crash_controls": 6,
+    "crash_exceptions": {
+      "KeyError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ],
+      "OSError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ],
+      "RuntimeError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ],
+      "TypeError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ],
+      "ValueError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ],
+      "ZeroDivisionError": [
+        "verify_ore_strong.py:check_coloring",
+        "verify_ore_strong.py:binary_rank",
+        "verify_ore_strong.py:lift_complete",
+        "verify_ore_strong.py:diagonal_sheets",
+        "independent_oracle.py:validate_colors",
+        "independent_oracle.py:rank_by_span",
+        "independent_oracle.py:complete_edges",
+        "independent_oracle.py:triangles"
+      ]
+    },
+    "crash_injections": 48,
+    "semantic_mutants": 34,
+    "semantic_rejections": {
+      "accept a partial colouring": {
+        "independent_oracle.py": "validator rejects for the wrong reason",
+        "verify_ore_strong.py": "validator rejects for the wrong reason"
+      },
+      "accept an unused palette entry": {
+        "independent_oracle.py": "validator accepts a bad coloring",
+        "verify_ore_strong.py": "validator accepts a bad coloring"
+      },
+      "accept negative colours": {
+        "independent_oracle.py": "validator accepts a bad coloring",
+        "verify_ore_strong.py": "validator accepts a bad coloring"
+      },
+      "accept shared endpoints": {
+        "independent_oracle.py": "validator accepts a bad coloring",
+        "verify_ore_strong.py": "validator accepts a bad coloring"
+      },
+      "accept the upper endpoint of the palette": {
+        "independent_oracle.py": "validator accepts a bad coloring",
+        "verify_ore_strong.py": "validator accepts a bad coloring"
+      },
+      "accept truth values as colour integers": {
+        "independent_oracle.py": "validator rejects for the wrong reason",
+        "verify_ore_strong.py": "validator rejects for the wrong reason"
+      },
+      "admit incompatible diagonal entries": {
+        "independent_oracle.py": "triangle projects to a diagonal",
+        "verify_ore_strong.py": "low-rank diagonal exclusion"
+      },
+      "break the residual edge pair": {
+        "independent_oracle.py": "color range",
+        "verify_ore_strong.py": "color range"
+      },
+      "choose an incompatible lift for one cell": {
+        "independent_oracle.py": "monochromatic line-square conflict",
+        "verify_ore_strong.py": "monochromatic conflict"
+      },
+      "choose greedily in the exact packing search": {
+        "independent_oracle.py": "exact packing improves greedy",
+        "verify_ore_strong.py": "exact packing improves greedy"
+      },
+      "drop anchor correction": {
+        "independent_oracle.py": "switching normalization",
+        "verify_ore_strong.py": "switching normalization"
+      },
+      "drop column normalization": {
+        "independent_oracle.py": "switching normalization",
+        "verify_ore_strong.py": "switching normalization"
+      },
+      "drop one sheet": {
+        "independent_oracle.py": "lift edge count",
+        "verify_ore_strong.py": "lift edge count"
+      },
+      "drop the first greedy candidate": {
+        "independent_oracle.py": "positive greedy packing",
+        "verify_ore_strong.py": "positive greedy packing"
+      },
+      "fail to take both sheet choices": {
+        "independent_oracle.py": "packing color count",
+        "verify_ore_strong.py": "packing color count"
+      },
+      "give a triple only one fresh colour": {
+        "independent_oracle.py": "packing color count",
+        "verify_ore_strong.py": "packing color count"
+      },
+      "ignore bridge edges": {
+        "independent_oracle.py": "validator accepts a bad coloring",
+        "verify_ore_strong.py": "validator accepts a bad coloring"
+      },
+      "ignore edge signs": {
+        "independent_oracle.py": "switching edge image",
+        "verify_ore_strong.py": "switching edge image"
+      },
+      "ignore the last column in rank": {
+        "independent_oracle.py": "binary rank census",
+        "verify_ore_strong.py": "binary rank census"
+      },
+      "ignore the last row in rank": {
+        "independent_oracle.py": "binary rank census",
+        "verify_ore_strong.py": "binary rank census"
+      },
+      "introduce spurious conflicts": {
+        "independent_oracle.py": "monochromatic line-square conflict",
+        "verify_ore_strong.py": "monochromatic conflict"
+      },
+      "invert the odd cycle edge signs": {
+        "independent_oracle.py": "cycle switching image",
+        "verify_ore_strong.py": "cycle switching image"
+      },
+      "lose the selected matching edge in recursion": {
+        "independent_oracle.py": "low-rank induced matching maximum",
+        "verify_ore_strong.py": "low-rank induced matching maximum"
+      },
+      "miss all diagonal triples": {
+        "independent_oracle.py": "anchored diagonal witness",
+        "verify_ore_strong.py": "nonsingular minor has a diagonal"
+      },
+      "omit left relabelling": {
+        "independent_oracle.py": "switching edge image",
+        "verify_ore_strong.py": "switching edge image"
+      },
+      "omit left switching": {
+        "independent_oracle.py": "switching edge image",
+        "verify_ore_strong.py": "switching edge image"
+      },
+      "omit right relabelling": {
+        "independent_oracle.py": "switching edge image",
+        "verify_ore_strong.py": "switching edge image"
+      },
+      "omit right switching": {
+        "independent_oracle.py": "switching edge image",
+        "verify_ore_strong.py": "switching edge image"
+      },
+      "omit the last normalized matrix": {
+        "independent_oracle.py": "matrix enumeration completeness",
+        "verify_ore_strong.py": "matrix enumeration completeness"
+      },
+      "rank off by one": {
+        "independent_oracle.py": "binary rank census",
+        "verify_ore_strong.py": "binary rank census"
+      },
+      "repeat a vertex in the odd cycle": {
+        "independent_oracle.py": "lift odd cycle",
+        "verify_ore_strong.py": "lift odd cycle"
+      },
+      "repeat the first interior row in the enumeration": {
+        "independent_oracle.py": "matrix enumeration completeness",
+        "verify_ore_strong.py": "matrix enumeration uniqueness"
+      },
+      "reverse right fibres": {
+        "independent_oracle.py": "lift endpoints",
+        "verify_ore_strong.py": "lift endpoints"
+      },
+      "use union in binary addition": {
+        "independent_oracle.py": "low-rank induced matching maximum",
+        "verify_ore_strong.py": "rank two has a nonsingular minor"
+      }
+    }
+  },
+  "oracle": {
+    "checks": 178591,
+    "colorings": 2161,
+    "matrices": 597,
+    "odd_cycle_checks": 1,
+    "rank_at_least_two": 510,
+    "rank_at_most_one": 87,
+    "same_color_pairs": 42290,
+    "structured": 8,
+    "switching_lifts": 605
+  },
+  "oracle_certificate": {
+    "checks": 52614,
+    "colorings": 605,
+    "same_color_pairs": 12783
+  },
+  "primary": {
+    "checks": 96733,
+    "colorings": 2161,
+    "matrices": 597,
+    "odd_cycle_checks": 1,
+    "rank_at_least_two": 510,
+    "rank_at_most_one": 87,
+    "same_color_pairs": 42290,
+    "structured": 8,
+    "switching_lifts": 605
+  },
+  "replay_modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "replay_stdout_sha256": "223acecf2aa955d7a334c649a4e59a872888a9b4e996f4cebf1952d09341bfab"
+}
