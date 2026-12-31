@@ -1,0 +1,1 @@
+{"D":2,"K":7,"d":6,"id":"q16_7_6_lp_all","k":"na","kind":"lp","mode":"all","n":16,"novelty":"N0","proof":{"below":[3,0,0,0,0,0,8,0,870,2560,2928,4608,8360,7680,3720,1536,495],"dual":{"D0":-176,"D1":-85,"D2":-36,"D3":-14,"D4":-4,"D5":-1,"H0":448,"H1":252,"H2":56,"H3":28}},"scope":"general_quantum","statement":"for 16 qubits at distance at least 6, dimension <= 6"}

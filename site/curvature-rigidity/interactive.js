@@ -100,7 +100,7 @@
       note.classList.remove("bad", "eq");
       if (emin < -eqTol) {
         fill.style.width = "0%";
-        hv.textContent = "—";
+        hv.textContent = "NA";
         note.classList.add("bad");
         note.textContent = `ΔM² = ${fmt(rho * rho)} exceeds H(Z)·‖b−c‖² = ${fmt(hz)}: the parabola dips below zero, which 0 ≤ d² forbids. No pair b, c under HasFullNorm realises these values; this is information Bessel in its smallest case.`;
       } else if (Math.abs(emin) <= eqTol) {
@@ -506,8 +506,30 @@
 
   function boot() {
     renderMath(document.body);
-    const steps = [initChrome, initExplorer, initSpine];
-    steps.forEach((f) => { try { f(); } catch (e) { if (window.console) console.error(e); } });
+    initChrome();
+    const pending = new Map([[$("#explorer"), initExplorer], [$("#spine"), initSpine]]);
+    const observer = window.IntersectionObserver && new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) start(entry.target);
+    }, { rootMargin: "160px 0px" });
+    function start(figure) {
+      const init = pending.get(figure);
+      if (!init) return;
+      pending.delete(figure);
+      observer?.unobserve(figure);
+      try { init(); } catch (error) { console.error(error); }
+    }
+    for (const figure of pending.keys()) {
+      if (!observer) start(figure);
+      else {
+        observer.observe(figure);
+        figure.addEventListener("focusin", () => start(figure), { once: true });
+      }
+    }
+    // The link below the tripod proof must also work on the first visit to the figure.
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-tripod]")) start($("#explorer"));
+    }, true);
+    window.addEventListener("beforeprint", () => { for (const figure of pending.keys()) start(figure); }, { once: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

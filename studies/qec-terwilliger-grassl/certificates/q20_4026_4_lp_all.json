@@ -1,0 +1,1 @@
+{"D":2,"K":4026,"d":4,"id":"q20_4026_4_lp_all","k":"na","kind":"lp","mode":"all","n":20,"novelty":"N0","proof":{"below":[16100,0,0,0,0,0,0,0,0,0,0,0,0,1370,1917900,1795109,0,0,0,156985,306840],"dual":{"D0":-16340,"D1":-2375,"D2":-722,"D3":-113,"H3":80520}},"scope":"general_quantum","statement":"for 20 qubits at distance at least 4, dimension <= 4025"}

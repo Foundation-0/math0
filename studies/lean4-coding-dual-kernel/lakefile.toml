@@ -1,0 +1,9 @@
+name = "coding-dual-kernel"
+version = "1.0.0"
+defaultTargets = ["CodingDualKernel", "NewOptimalCodesCert"]
+
+[[lean_lib]]
+name = "CodingDualKernel"
+
+[[lean_lib]]
+name = "NewOptimalCodesCert"

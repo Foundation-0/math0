@@ -1,0 +1,1 @@
+{"D":2,"K":1,"d":4,"id":"s06_1_4_witness_all","k":0,"kind":"witness","mode":"all","n":6,"novelty":"N0","proof":{"minS":4,"rows":["100100|000011","000011|100111","010001|000110","000110|010111","001010|000101","000101|001111"]},"scope":"stabilizer","statement":"[[6,0,4]] exists at exact distance 4"}

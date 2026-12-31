@@ -1,0 +1,73 @@
+Lean 4.37.1, Init only, LEAN_NUM_THREADS=2
+Module     Build s   RSS KiB   Fresh s   RSS KiB
+Coverings    16.38    722540     68.43    837648
+Repairs      22.77    790272     58.46    813668
+Triples       9.85    654276     58.15    673004
+Quads        25.14    740600     59.16    771700
+Larger       12.85    697556     62.51    712112
+Sixes        25.76   1036752     69.43    991624
+Sevens       20.86   1015484     58.72    979964
+Tens         25.78    923756     57.60    933464
+
+Each build and fresh replay exited 0. The final aggregate lake build --wfail
+used the built modules and exited 0. RSS is the peak for an individual process.
+
+'D19_9_6.explicitCover' does not depend on any axioms
+'D19_9_6.upper' does not depend on any axioms
+'D55_9_3.explicitCover' does not depend on any axioms
+'D55_9_3.upper' does not depend on any axioms
+'D35_6_4.explicitCover' does not depend on any axioms
+'D35_6_4.upper' does not depend on any axioms
+'D47_8_3.explicitCover' does not depend on any axioms
+'D47_8_3.upper' does not depend on any axioms
+'D53_15_3.explicitCover' does not depend on any axioms
+'D53_15_3.upper' does not depend on any axioms
+'D45_14_3.explicitCover' does not depend on any axioms
+'D45_14_3.upper' does not depend on any axioms
+'D55_10_3.explicitCover' does not depend on any axioms
+'D55_10_3.upper' does not depend on any axioms
+'D31_8_4.explicitCover' does not depend on any axioms
+'D31_8_4.upper' does not depend on any axioms
+'D35_10_4.explicitCover' does not depend on any axioms
+'D35_10_4.upper' does not depend on any axioms
+'D62_14_3.explicitCover' does not depend on any axioms
+'D62_14_3.upper' does not depend on any axioms
+'D63_8_3.explicitCover' does not depend on any axioms
+'D63_8_3.upper' does not depend on any axioms
+'D38_6_4.explicitCover' does not depend on any axioms
+'D38_6_4.upper' does not depend on any axioms
+'D38_7_4.explicitCover' does not depend on any axioms
+'D38_7_4.upper' does not depend on any axioms
+'D38_10_4.explicitCover' does not depend on any axioms
+'D38_10_4.upper' does not depend on any axioms
+
+19 9 6 550 27132 OK
+31 8 4 614 31465 OK
+35 10 4 438 52360 OK
+35 6 4 4390 52360 OK
+38 10 4 588 73815 OK
+38 6 4 6009 73815 OK
+38 7 4 3046 73815 OK
+45 14 3 58 14190 OK
+47 8 3 344 16215 OK
+53 15 3 76 23426 OK
+55 10 3 310 26235 OK
+55 9 3 368 26235 OK
+62 14 3 148 37820 OK
+63 8 3 909 39711 OK
+Replayed and tested 19_9_6_550.txt
+Replayed and tested 31_8_4_614.txt
+Replayed and tested 35_10_4_438.txt
+Replayed and tested 35_6_4_4390.txt
+Replayed and tested 38_10_4_588.txt
+Replayed and tested 38_6_4_6009.txt
+Replayed and tested 38_7_4_3046.txt
+Replayed and tested 45_14_3_58.txt
+Replayed and tested 47_8_3_344.txt
+Replayed and tested 53_15_3_76.txt
+Replayed and tested 55_10_3_310.txt
+Replayed and tested 55_9_3_368.txt
+Replayed and tested 62_14_3_148.txt
+Replayed and tested 63_8_3_909.txt
+C++ and all six Python runs agree
+392 tamper attempts rejected

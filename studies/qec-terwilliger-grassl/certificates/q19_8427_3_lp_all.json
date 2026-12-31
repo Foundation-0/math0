@@ -1,0 +1,1 @@
+{"D":2,"K":8427,"d":3,"id":"q19_8427_3_lp_all","k":"na","kind":"lp","mode":"all","n":19,"novelty":"N0","proof":{"below":[4213,0,0,0,0,0,0,0,0,0,0,0,0,3,133407,124521,0,0,0,0],"dual":{"D0":-27,"D1":-2,"D2":-1}},"scope":"general_quantum","statement":"for 19 qubits at distance at least 3, dimension <= 8426"}

@@ -1,0 +1,62 @@
+{
+  "schema": "counterfactual_harness.verdict.v1",
+  "eps": "1/20",
+  "slices": [
+    {
+      "id": "m1_t1_affine_orbits_decided_k_le_5",
+      "raw": "432",
+      "nop_floor": "0",
+      "physical_ceiling": "432"
+    },
+    {
+      "id": "m1_t2_regular_invariant_matroids",
+      "raw": "1671",
+      "nop_floor": "0",
+      "physical_ceiling": "1671"
+    },
+    {
+      "id": "m1_t3_hub_elements",
+      "raw": "114",
+      "nop_floor": "0",
+      "physical_ceiling": "114"
+    },
+    {
+      "id": "m1_t4_excluded_orbit_reps",
+      "raw": "187",
+      "nop_floor": "0",
+      "physical_ceiling": "187"
+    }
+  ],
+  "gates": {
+    "decoy_collapse": {
+      "real_score": "1/1",
+      "decoy_score": "0/1",
+      "max_decoy_ratio": "1/10",
+      "chance": "0"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "perturbed_scores": {
+        "affine_translation_xor": "1/1",
+        "gl_linear_automorphism": "1/1",
+        "complement_duality": "1/1",
+        "abelian_group_automorphism": "1/1"
+      },
+      "max_drop": "0",
+      "required": [
+        "affine_translation_xor",
+        "gl_linear_automorphism",
+        "complement_duality",
+        "abelian_group_automorphism"
+      ]
+    },
+    "positive_control": {
+      "control_score": "1/1",
+      "min_control": "9/10"
+    },
+    "frame_parity": {
+      "expected_count": 738,
+      "actual_count": 738
+    }
+  }
+}

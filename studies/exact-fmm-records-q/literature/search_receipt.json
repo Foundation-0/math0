@@ -1,0 +1,489 @@
+{
+  "date_utc": "2026-12-29",
+  "purpose": "Targeted public search for previous statements of the 9 x 13 x 16 bounds. Search visibility, text indexing and revision histories are incomplete. No assertion of priority.",
+  "issues": [
+    {
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/issues?state=all&per_page=100&sort=updated",
+      "sha256": "0422a1a359318a46d56a13d6bf86b8a9980f342e8e104f0c5d9a3973eba1aa34",
+      "page": 1,
+      "count": 47,
+      "latest_update": "2026-12-29T16:03:57Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/issues?state=all&per_page=100&sort=updated",
+      "sha256": "3978003663e273012e38b5abd3c03d4ec8f8f4e50658b28c9063f01e7889cddd",
+      "page": 1,
+      "count": 1,
+      "latest_update": "2026-12-28T17:57:51Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/issues?state=all&per_page=100&sort=updated",
+      "sha256": "b114df25c4437182556a03d26dd46dcbdd5e649ac8163622610632339067eb86",
+      "page": 1,
+      "count": 6,
+      "latest_update": "2026-12-28T13:15:02Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues?state=all&per_page=100&sort=updated",
+      "sha256": "e1a5c5da6241c91eed32b7c39c00b517cbe734f2187c713f10bdbcbf601fe1fd",
+      "page": 1,
+      "count": 100,
+      "latest_update": "2026-12-28T13:15:17Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog_schemes/issues?state=all&per_page=100&sort=updated",
+      "sha256": "fb5e6bd4f4c21fca262f6c968faeb2d3c6cffc8a89e9c52f90f9865a9dd9e50f",
+      "page": 1,
+      "count": 29,
+      "latest_update": "2026-12-27T10:46:05Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/compxed/fmm-4x4x6/issues?state=all&per_page=100&sort=updated",
+      "sha256": "32b9e60bb03b8580fa48fb4b334f5e0b4bab2e7374a1fd6ead984f6e7e145b7f",
+      "page": 1,
+      "count": 1,
+      "latest_update": "2026-12-29T15:12:59Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/sriputumbaka/fmm-verified-table/issues?state=all&per_page=100&sort=updated",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "page": 1,
+      "count": 0,
+      "latest_update": null,
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/mkauers/matrix-multiplication/issues?state=all&per_page=100&sort=updated",
+      "sha256": "587feff45fa3faa2f552522246c559265422183bb67e662e862a9f7ec1a63be7",
+      "page": 1,
+      "count": 1,
+      "latest_update": "2025-06-01T09:18:50Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues?state=all&per_page=100&sort=updated&page=2",
+      "sha256": "d6fa49a90f3ad5b21fe746202662864b69ae8abc43788c8dcea09ec3befa229e",
+      "page": 2,
+      "count": 20,
+      "latest_update": "2026-11-26T14:34:32Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "83fe5dc8ee0eead53c75a7d33c69b4219aa43750f641635e487f69e0de6b1507",
+      "page": 1,
+      "count": 64,
+      "latest_update": "2026-12-29T16:03:57Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/solven-eu/matmulcatalog/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "58dc9695a0fc5b5d5d5e10eb738d2c54aa40076f484a557a67743da73f883ccb",
+      "page": 1,
+      "count": 100,
+      "latest_update": "2026-12-28T05:13:37Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "a56b72795b3eaee5ed2d86810406bac64159d3e75f98474750a07078d7d471c5",
+      "page": 1,
+      "count": 7,
+      "latest_update": "2026-12-24T12:39:12Z",
+      "title_or_body_target_hits": []
+    },
+    {
+      "url": "https://api.github.com/repos/compxed/fmm-4x4x6/issues/comments?per_page=100&sort=updated&direction=desc",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "page": 1,
+      "count": 0,
+      "latest_update": null,
+      "title_or_body_target_hits": []
+    }
+  ],
+  "indexed_search": [
+    {
+      "kind": "issues",
+      "query": "\"9x13x16\" \"1143\" in:body",
+      "url": "https://api.github.com/search/issues?q=%229x13x16%22+%221143%22+in%3Abody&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"9x13x16\"",
+      "url": "https://api.github.com/search/commits?q=%229x13x16%22&per_page=100",
+      "total_reported": 1,
+      "incomplete_results": false,
+      "target_announcement": "https://github.com/dronperminov/FastMatrixMultiplication/commit/54e325c2e96dd5be572fd0d0555cdd7e705a0b5e"
+    },
+    {
+      "kind": "commits",
+      "query": "\"1143\" \"matrix multiplication\"",
+      "url": "https://api.github.com/search/commits?q=%221143%22+%22matrix+multiplication%22&per_page=100",
+      "total_reported": 13,
+      "incomplete_results": false
+    },
+    {
+      "kind": "issues",
+      "query": "\"9x13x16\" \"rank\" in:body",
+      "url": "https://api.github.com/search/issues?q=%229x13x16%22+%22rank%22+in%3Abody&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "issues",
+      "query": "\"9,13,16\" \"rank\" \"matrix multiplication\" in:body",
+      "url": "https://api.github.com/search/issues?q=%229%2C13%2C16%22+%22rank%22+%22matrix+multiplication%22+in%3Abody&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "repositories",
+      "query": "\"9x13x16\" \"1143\" in:readme",
+      "url": "https://api.github.com/search/repositories?q=%229x13x16%22+%221143%22+in%3Areadme&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "repositories",
+      "query": "\"9x13x16\" \"matrix multiplication\" in:readme",
+      "url": "https://api.github.com/search/repositories?q=%229x13x16%22+%22matrix+multiplication%22+in%3Areadme&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"9x16x13\"",
+      "url": "https://api.github.com/search/commits?q=%229x16x13%22&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"13x9x16\"",
+      "url": "https://api.github.com/search/commits?q=%2213x9x16%22&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"13x16x9\"",
+      "url": "https://api.github.com/search/commits?q=%2213x16x9%22&per_page=100",
+      "total_reported": 2,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"16x9x13\"",
+      "url": "https://api.github.com/search/commits?q=%2216x9x13%22&per_page=100",
+      "total_reported": 0,
+      "incomplete_results": false
+    },
+    {
+      "kind": "commits",
+      "query": "\"16x13x9\"",
+      "url": "https://api.github.com/search/commits?q=%2216x13x9%22&per_page=100",
+      "total_reported": 1,
+      "incomplete_results": false
+    }
+  ],
+  "additional_index_files": [
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-14-anonymous-c6d1e0ab-710c8ff6/INDEX.csv",
+      "sha256": "9547dca793f3f361caed20b9c5f9f12be3a653bdc409fa27ddc51ec9aaa3def3",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-0daeb118/INDEX.csv",
+      "sha256": "59386398c342057a2b5f97b970830aa60edb81205598f8f736cba6c2c4283b8f",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-0dee0512/INDEX.csv",
+      "sha256": "b6e072e5527707acde7721aef097a4349b2abe60f0fff15b14402b36d23d0c36",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-2abc8962/INDEX.csv",
+      "sha256": "8e64a446c66a31f717034fe8f7653ff63a6a7b9d8d7d6765f9878eb55f792746",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-34a5c13c/INDEX.csv",
+      "sha256": "11fb6617652d726086f88af8fbb3a98141bb2e102a94d88cfe242ae6d4a4bfd8",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-353b9229/INDEX.csv",
+      "sha256": "b63ec6a18a9fe89f0af16d7dc7a0192a321d1438b712cf84ec0bd37535e7af15",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-45256d75/INDEX.csv",
+      "sha256": "41a5bdee76ae8f93487fefd051a93010a62fcbe3b5092dfcf98bd41701e78ba3",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-49ee1c4f/INDEX.csv",
+      "sha256": "bae983f5a9d52582be3e0b331787105cb491fb2cddf7c8770afd8f662d5e63c1",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-4abbbac3/INDEX.csv",
+      "sha256": "a4b984d819356f29c817a3add7e7e3e8d5d05900127dae21e7c9fcf81e9d718a",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-4b613512/INDEX.csv",
+      "sha256": "28a5947e1af5531f1e595bcf1c4ad12beadce800bba3be4c6f8ffe3bcad9f1bc",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-4b68518a/INDEX.csv",
+      "sha256": "cc508fadbcffe3e64575ac9521d76c16a9952d5168ed300294c71a3084ecff96",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-832b0866/INDEX.csv",
+      "sha256": "d8e6dcf1f6f32ddb2ac1093f2ae19ce2429f5cd5d844faadf5af8a583bdf40d6",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-9a8f254e/INDEX.csv",
+      "sha256": "f32ff5717bc69ea3d13fd27f16c127fc395d5e5e4e1c8250e2414c7ae67f148b",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-9d6ef02f/INDEX.csv",
+      "sha256": "fe436dbad28d9ca6b04ee39f76c56b884851731ff1cbe153ffb47f74f14d826d",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-ade76c2e/INDEX.csv",
+      "sha256": "a0aaeb0d8323eddd3d8d25099dba206eb5b079c061e8bac07a2ab8facd0ae0f6",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-b60a9f0b/INDEX.csv",
+      "sha256": "389e958eab75add11346e242bb8c1d2854dd43e8c15778156f957d6e8a376083",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-cd6b1a18/INDEX.csv",
+      "sha256": "4469ff333fc0389634149749052ef1d7d72c1dbc08f9ff9ccab3af62777d4dcd",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-d2d1c968/INDEX.csv",
+      "sha256": "5109bded0a7e8daba89112ee1ef6d8f081bdfb09ce00a3cc96ff79bca2e94c68",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-e738d0f3/INDEX.csv",
+      "sha256": "fb9a7782a23d620bc10814530f6979ae7dd18b79c4266e48648c5132bdf0095f",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-anonymous-c6d1e0ab-ea5b1d00/INDEX.csv",
+      "sha256": "5cd7c3ed5621358adba39a063da0f09863f690f3518c447a5efe095560bdbcf6",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-calgulbenkian-5b97769f/INDEX.csv",
+      "sha256": "5b2094e6a36998411e4741463f3e250efbce285773b2387ece7451e8d06a3e19",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-15-drzuzzjen-71fa63de/INDEX.csv",
+      "sha256": "391c20c3b96c40909dfa7d5a74b67b074007a5c49b87df7b571ab5fe0ff63140",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-08d7b199/INDEX.csv",
+      "sha256": "7623793a5b17db5d9bfd5109e39ec9cefd0c524dc531301f209449ab26f4a79a",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-0fb366e6/INDEX.csv",
+      "sha256": "f4f153c6c5fe74c744899ad4d037b9c949ead1aab5e739be33152e5eb0f618d7",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-1e59f08c/INDEX.csv",
+      "sha256": "ce4d401e5a41070f42ca98f9c0538157e1a09358ac2f5fb9cc221d598c21c0a6",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-3d1e40cf/INDEX.csv",
+      "sha256": "b4a393d597154b738e84a5a465de7c5cd83b345ab97b39abe633dc41b42e4eb2",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-62737a11/INDEX.csv",
+      "sha256": "60377ab79e396111f2e54c816554df0b5c21d07ced1d91578bb0281f494ce2ed",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-674e65a7/INDEX.csv",
+      "sha256": "e27bfad7e155b146591247f5c4b2b0c11ec06ee2b0697929f445d2e805e90d5e",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-760a6fab/INDEX.csv",
+      "sha256": "c9f67a6d0cfd6b335711c73e8cd32b14832bdcb635e97226ba7e0afb02ecc4b6",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-8f639688/INDEX.csv",
+      "sha256": "f238c93b7d96842f68608c3ad72902b7c2579a73b5ae856ebdc8482b75cf9c4c",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-9407c156/INDEX.csv",
+      "sha256": "fc81163cbb439eff449c83e3d6eeb1551d4cc8a304ca76b74b919e737375e82e",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-a6655488/INDEX.csv",
+      "sha256": "f92eebac8cd2a877a29d8a915c85cc641eadb5da78ec32590d160161f3a30ea5",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-b3b9b009/INDEX.csv",
+      "sha256": "26bb3f1bf2e0562f2a58d442d23116e1e931333c7d0d9176a004844ad455aaf5",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-df14df3c/INDEX.csv",
+      "sha256": "8e7aceb48d7605482f01cd5fdb51c6d6325834935178ea59ee8d3e168cda5093",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-e5731a01/INDEX.csv",
+      "sha256": "c756d8984642e438a00955dd63913dd650c24edae1c46c637611c75a7e96c2c5",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-e5f0f380/INDEX.csv",
+      "sha256": "0749e8f9ae3bb993b78f426bc4321560bbd32e4341130d7c5c4777ee3daa7908",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-efb7f10c/INDEX.csv",
+      "sha256": "3f330d9a35cb5e8ec4c790b4c90711885871a0a0eb56683d382b4c10bb91f7f9",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-calgulbenkian-feea5fbc/INDEX.csv",
+      "sha256": "93eedd031e7e0808423d5cfc37c7612a702b866f51201b539c964874e1f099bb",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-16-zerbytheboss-4cedfb03/INDEX.csv",
+      "sha256": "bd2a2760423a352560e4bdc0e7de3182f503deecd6f8f93aedcff1a777b19851",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-22-mizopl-e47a7dd8/INDEX.csv",
+      "sha256": "346feaac911ca10dd4ea1c1c00fa591b0134c8538fd3c159f5e6bb9bfec9292c",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-24-abshalom-dayan-37ffaf4d/INDEX.csv",
+      "sha256": "a42a8feb56a279aaa1585a4a6596b4ed4852aff8e846e2fe3c568d909461064d",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-24-abshalom-dayan-47419363/INDEX.csv",
+      "sha256": "9e66f45b8ae8d256b5f2b5ce2ab5bcf1122a6ccfa1d17273875952f4cdbdc7f3",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-0dd8ee87/INDEX.csv",
+      "sha256": "e13c5f06a231e9f67f0545a118c88f5c2a9e866a2224f299dd714cc9f7da96c8",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-15704011/INDEX.csv",
+      "sha256": "6fb2f7274848ddfabd5b8af4bb014e9136d8b05f7a705ec3f9026affbf5b5f1f",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-1d6c9f89/INDEX.csv",
+      "sha256": "6e4c9c0ee081b0003ba41118c296e8bd35aa192551794e4d21d8acf35b8b7fda",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-1f2cee23/INDEX.csv",
+      "sha256": "10a9d804b23a80925ace645f136f69d64d7007725ff8bc32a3d448d3bbe2a061",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-2054584d/INDEX.csv",
+      "sha256": "646ad68e786c1cf250e5c632d0f90020641c7cff522462a2315f58ce51fadf4b",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-3dbe67c0/INDEX.csv",
+      "sha256": "819bf00b00f69a6f28a3b97c6a3a909d15a7585b8bc9b594b73e363662ff1156",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-492ee6aa/INDEX.csv",
+      "sha256": "0eda586a6153b5be9b9bfd95796f82c7fe5d9146b37a4a9954f6ad5475d66181",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-528be0ed/INDEX.csv",
+      "sha256": "5887cdb14365b114def83d2db72864d971e5eae912b8dcc1a290d930c704ee5c",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-6612990a/INDEX.csv",
+      "sha256": "df609109aeaf4634e69aaff96c5330da092bc0d247b2383a454b188a1b3dbb57",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-94b9f4f8/INDEX.csv",
+      "sha256": "fd936de2d88737fb1a6d086c65d425c43fe63cea4b3ca018f0bbb4c1ac0025df",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-abae4fc7/INDEX.csv",
+      "sha256": "f360f4c3053e8cd13a3ac287f0f37d922ba358bb1819a7a70f9295c6cf99cace",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-b708a6f5/INDEX.csv",
+      "sha256": "c803abccbcee0c5ade959f6e4f69615ab23b212be02162ed79cbd4960c9276e7",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-25-abshalom-dayan-b9779600/INDEX.csv",
+      "sha256": "039ae7e1a7ac297396cda12e9ff635a4d1e28100e17103567e40a0425e587693",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-26-abshalom-dayan-74ccb3a6/INDEX.csv",
+      "sha256": "c267ffc23e4d3cb34eb7d9f375cd7d6a3de61842d167579995c96416a9b51719",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/2026-10-27-abshalom-dayan-d08b64bb/INDEX.csv",
+      "sha256": "c6bede5ca6a47eb263669a5733abf007fc507c04d2f1247244e71727dc6f5596",
+      "target_token_match": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elder-plinius/V3R1T4S/f74d96a764569e8c1b6c59984784c593bca07cc4/known-knowns/faster-matrix-multiplication/INDEX.csv",
+      "sha256": "8e5b2a6c3c2b6a18dd3c2489f742b73890b9c81bb9d051f0628bab25101e83b7",
+      "target_token_match": false
+    }
+  ]
+}

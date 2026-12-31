@@ -1,0 +1,5 @@
+k=3 g=13 presentations=238 trials=1401037 no hit
+k=4 g=9 presentations=280 trials=1629966 no hit
+k=4 g=10 presentations=203 trials=1390682 no hit
+k=4 g=11 presentations=1068 trials=6694863 no hit
+k=5 g=9 presentations=3263 trials=20599459 no hit

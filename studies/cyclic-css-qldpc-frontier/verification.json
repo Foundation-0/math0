@@ -1,0 +1,814 @@
+{
+  "codes": {
+    "P14": {
+      "ranks": [
+        70,
+        70
+      ],
+      "weights": {
+        "6": 140
+      },
+      "w": 6,
+      "degree": {
+        "5": 168
+      },
+      "degree_X": {
+        "2": 84,
+        "3": 84
+      },
+      "degree_Z": {
+        "2": 84,
+        "3": 84
+      },
+      "depth": 6,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 420,
+          "nontrivial_components": 2,
+          "faces_summed": 116
+        },
+        {
+          "edges": 420,
+          "nontrivial_components": 21,
+          "faces_summed": 154
+        }
+      ],
+      "n": 168,
+      "k": 28,
+      "d": 9,
+      "rate": "1/6",
+      "score": "27/2",
+      "compact_qubits": 308,
+      "protected_qubits": 448,
+      "protected_depth": 8,
+      "protected_distance": 9,
+      "compact_distance": [
+        6,
+        8
+      ]
+    },
+    "P17": {
+      "ranks": [
+        85,
+        85
+      ],
+      "weights": {
+        "6": 170
+      },
+      "w": 6,
+      "degree": {
+        "5": 204
+      },
+      "degree_X": {
+        "2": 102,
+        "3": 102
+      },
+      "degree_Z": {
+        "2": 102,
+        "3": 102
+      },
+      "depth": 6,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 510,
+          "nontrivial_components": 1,
+          "faces_summed": 138
+        },
+        {
+          "edges": 510,
+          "nontrivial_components": 1,
+          "faces_summed": 138
+        }
+      ],
+      "n": 204,
+      "k": 34,
+      "d": 10,
+      "rate": "1/6",
+      "score": "50/3",
+      "compact_qubits": 374,
+      "protected_qubits": 1394,
+      "protected_depth": 8,
+      "protected_distance": 10,
+      "compact_distance": [
+        6,
+        8
+      ]
+    },
+    "P24": {
+      "ranks": [
+        120,
+        120
+      ],
+      "weights": {
+        "6": 240
+      },
+      "w": 6,
+      "degree": {
+        "5": 288
+      },
+      "degree_X": {
+        "2": 144,
+        "3": 144
+      },
+      "degree_Z": {
+        "2": 144,
+        "3": 144
+      },
+      "depth": 6,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 720,
+          "nontrivial_components": 1,
+          "faces_summed": 194
+        },
+        {
+          "edges": 720,
+          "nontrivial_components": 1,
+          "faces_summed": 194
+        }
+      ],
+      "n": 288,
+      "k": 48,
+      "d": 11,
+      "rate": "1/6",
+      "score": "121/6",
+      "compact_qubits": 528,
+      "protected_qubits": 1968,
+      "protected_depth": 8,
+      "protected_distance": 11,
+      "compact_distance": [
+        8,
+        9
+      ]
+    },
+    "Q20": {
+      "ranks": [
+        58,
+        58
+      ],
+      "weights": {
+        "8": 120
+      },
+      "w": 8,
+      "degree": {
+        "6": 160
+      },
+      "degree_X": {
+        "3": 160
+      },
+      "degree_Z": {
+        "3": 160
+      },
+      "depth": 8,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        3
+      ],
+      "embedding": [
+        {
+          "edges": 320,
+          "nontrivial_components": 21,
+          "faces_summed": 122
+        },
+        {
+          "edges": 320,
+          "nontrivial_components": 45,
+          "faces_summed": 130
+        },
+        {
+          "edges": 320,
+          "nontrivial_components": 6,
+          "faces_summed": 92
+        }
+      ],
+      "n": 160,
+      "k": 44,
+      "d": 10,
+      "rate": "11/40",
+      "score": "55/2",
+      "compact_qubits": 280,
+      "protected_qubits": 1600,
+      "protected_depth": 10,
+      "protected_distance": 10,
+      "compact_distance": [
+        6,
+        8
+      ]
+    },
+    "BB72": {
+      "ranks": [
+        30,
+        30
+      ],
+      "weights": {
+        "6": 72
+      },
+      "w": 6,
+      "degree": {
+        "6": 72
+      },
+      "degree_X": {
+        "3": 72
+      },
+      "degree_Z": {
+        "3": 72
+      },
+      "depth": 7,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 216,
+          "nontrivial_components": 6,
+          "faces_summed": 84
+        },
+        {
+          "edges": 216,
+          "nontrivial_components": 6,
+          "faces_summed": 84
+        }
+      ],
+      "n": 72,
+      "k": 12,
+      "d": 6,
+      "rate": "1/6",
+      "score": "6",
+      "compact_qubits": 144,
+      "compact_distance": [
+        5,
+        6
+      ]
+    },
+    "BB90": {
+      "ranks": [
+        41,
+        41
+      ],
+      "weights": {
+        "6": 90
+      },
+      "w": 6,
+      "degree": {
+        "6": 90
+      },
+      "degree_X": {
+        "3": 90
+      },
+      "degree_Z": {
+        "3": 90
+      },
+      "depth": 7,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 270,
+          "nontrivial_components": 15,
+          "faces_summed": 120
+        },
+        {
+          "edges": 270,
+          "nontrivial_components": 3,
+          "faces_summed": 96
+        }
+      ],
+      "n": 90,
+      "k": 8,
+      "d": 10,
+      "rate": "4/45",
+      "score": "80/9",
+      "compact_qubits": 180,
+      "compact_distance": [
+        6,
+        9
+      ]
+    },
+    "BB108": {
+      "ranks": [
+        50,
+        50
+      ],
+      "weights": {
+        "6": 108
+      },
+      "w": 6,
+      "degree": {
+        "6": 108
+      },
+      "degree_X": {
+        "3": 108
+      },
+      "degree_Z": {
+        "3": 108
+      },
+      "depth": 7,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 324,
+          "nontrivial_components": 9,
+          "faces_summed": 126
+        },
+        {
+          "edges": 324,
+          "nontrivial_components": 3,
+          "faces_summed": 114
+        }
+      ],
+      "n": 108,
+      "k": 8,
+      "d": 10,
+      "rate": "2/27",
+      "score": "200/27",
+      "compact_qubits": 216,
+      "compact_distance": [
+        6,
+        9
+      ]
+    },
+    "Gross": {
+      "ranks": [
+        66,
+        66
+      ],
+      "weights": {
+        "6": 144
+      },
+      "w": 6,
+      "degree": {
+        "6": 144
+      },
+      "degree_X": {
+        "3": 144
+      },
+      "degree_Z": {
+        "3": 144
+      },
+      "depth": 7,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 432,
+          "nontrivial_components": 12,
+          "faces_summed": 168
+        },
+        {
+          "edges": 432,
+          "nontrivial_components": 6,
+          "faces_summed": 156
+        }
+      ],
+      "n": 144,
+      "k": 12,
+      "d": 12,
+      "rate": "1/12",
+      "score": "12",
+      "compact_qubits": 288,
+      "compact_distance": [
+        8,
+        12
+      ]
+    },
+    "BB288": {
+      "ranks": [
+        138,
+        138
+      ],
+      "weights": {
+        "6": 288
+      },
+      "w": 6,
+      "degree": {
+        "6": 288
+      },
+      "degree_X": {
+        "3": 288
+      },
+      "degree_Z": {
+        "3": 288
+      },
+      "depth": 7,
+      "girth": 4,
+      "girth_X": 6,
+      "girth_Z": 6,
+      "thickness": [
+        2,
+        2
+      ],
+      "embedding": [
+        {
+          "edges": 864,
+          "nontrivial_components": 12,
+          "faces_summed": 312
+        },
+        {
+          "edges": 864,
+          "nontrivial_components": 12,
+          "faces_summed": 312
+        }
+      ],
+      "n": 288,
+      "k": 12,
+      "d": 18,
+      "rate": "1/24",
+      "score": "27/2",
+      "compact_qubits": 576,
+      "compact_distance": [
+        9,
+        18
+      ]
+    },
+    "S6": {
+      "ranks": [
+        17,
+        18
+      ],
+      "weights": {
+        "4": 25,
+        "2": 10
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 16,
+        "4": 16
+      },
+      "degree_X": {
+        "1": 12,
+        "2": 24
+      },
+      "degree_Z": {
+        "1": 12,
+        "2": 24
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 120,
+          "nontrivial_components": 1,
+          "faces_summed": 51
+        }
+      ],
+      "n": 36,
+      "k": 1,
+      "d": 6,
+      "rate": "1/36",
+      "score": "1",
+      "compact_qubits": 71,
+      "compact_distance": [
+        6,
+        6
+      ]
+    },
+    "S9": {
+      "ranks": [
+        40,
+        40
+      ],
+      "weights": {
+        "4": 64,
+        "2": 16
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 28,
+        "4": 49
+      },
+      "degree_X": {
+        "1": 18,
+        "2": 63
+      },
+      "degree_Z": {
+        "1": 18,
+        "2": 63
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 288,
+          "nontrivial_components": 1,
+          "faces_summed": 129
+        }
+      ],
+      "n": 81,
+      "k": 1,
+      "d": 9,
+      "rate": "1/81",
+      "score": "1",
+      "compact_qubits": 161,
+      "compact_distance": [
+        9,
+        9
+      ]
+    },
+    "S10": {
+      "ranks": [
+        49,
+        50
+      ],
+      "weights": {
+        "4": 81,
+        "2": 18
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 32,
+        "4": 64
+      },
+      "degree_X": {
+        "1": 20,
+        "2": 80
+      },
+      "degree_Z": {
+        "1": 20,
+        "2": 80
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 360,
+          "nontrivial_components": 1,
+          "faces_summed": 163
+        }
+      ],
+      "n": 100,
+      "k": 1,
+      "d": 10,
+      "rate": "1/100",
+      "score": "1",
+      "compact_qubits": 199,
+      "compact_distance": [
+        10,
+        10
+      ]
+    },
+    "S11": {
+      "ranks": [
+        60,
+        60
+      ],
+      "weights": {
+        "4": 100,
+        "2": 20
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 36,
+        "4": 81
+      },
+      "degree_X": {
+        "1": 22,
+        "2": 99
+      },
+      "degree_Z": {
+        "1": 22,
+        "2": 99
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 440,
+          "nontrivial_components": 1,
+          "faces_summed": 201
+        }
+      ],
+      "n": 121,
+      "k": 1,
+      "d": 11,
+      "rate": "1/121",
+      "score": "1",
+      "compact_qubits": 241,
+      "compact_distance": [
+        11,
+        11
+      ]
+    },
+    "S12": {
+      "ranks": [
+        71,
+        72
+      ],
+      "weights": {
+        "4": 121,
+        "2": 22
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 40,
+        "4": 100
+      },
+      "degree_X": {
+        "1": 24,
+        "2": 120
+      },
+      "degree_Z": {
+        "1": 24,
+        "2": 120
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 528,
+          "nontrivial_components": 1,
+          "faces_summed": 243
+        }
+      ],
+      "n": 144,
+      "k": 1,
+      "d": 12,
+      "rate": "1/144",
+      "score": "1",
+      "compact_qubits": 287,
+      "compact_distance": [
+        12,
+        12
+      ]
+    },
+    "S18": {
+      "ranks": [
+        161,
+        162
+      ],
+      "weights": {
+        "4": 289,
+        "2": 34
+      },
+      "w": 4,
+      "degree": {
+        "2": 4,
+        "3": 64,
+        "4": 256
+      },
+      "degree_X": {
+        "1": 36,
+        "2": 288
+      },
+      "degree_Z": {
+        "1": 36,
+        "2": 288
+      },
+      "depth": 4,
+      "girth": 4,
+      "girth_X": 8,
+      "girth_Z": 8,
+      "thickness": [
+        1,
+        1
+      ],
+      "embedding": [
+        {
+          "edges": 1224,
+          "nontrivial_components": 1,
+          "faces_summed": 579
+        }
+      ],
+      "n": 324,
+      "k": 1,
+      "d": 18,
+      "rate": "1/324",
+      "score": "1",
+      "compact_qubits": 647,
+      "compact_distance": [
+        18,
+        18
+      ]
+    }
+  },
+  "comparison": {
+    "P14": {
+      "max_k": 24,
+      "examples": [
+        "168-24-10.json"
+      ],
+      "min_n": 180,
+      "nearest": [
+        "180-30-9.json"
+      ],
+      "side_by_side_max_k": 24,
+      "tuple": []
+    },
+    "P17": {
+      "max_k": 28,
+      "examples": [
+        "196-28-10.json"
+      ],
+      "min_n": 228,
+      "nearest": [
+        "228-38-10.json"
+      ],
+      "side_by_side_max_k": 28,
+      "tuple": []
+    },
+    "P24": {
+      "max_k": 40,
+      "examples": [
+        "280-40-11.json",
+        "280-40-12.json"
+      ],
+      "min_n": 336,
+      "nearest": [
+        "336-48-12.json"
+      ],
+      "side_by_side_max_k": 40,
+      "tuple": []
+    },
+    "Q20": {
+      "max_k": 32,
+      "examples": [
+        "160-32-10-b.json",
+        "160-32-11.json"
+      ],
+      "min_n": 168,
+      "nearest": [
+        "168-46-10.json"
+      ],
+      "side_by_side_max_k": 32,
+      "tuple": []
+    }
+  }
+}

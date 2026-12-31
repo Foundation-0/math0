@@ -1,0 +1,10 @@
+16.2.1
+Python 3.14.8
+C++ optimum matches
+integers.py -I -B RC=0 checked search, family and tiles
+rationals.py -I -B RC=0 checked search, family and tiles
+integers.py -I -O -B RC=0 checked search, family and tiles
+rationals.py -I -O -B RC=0 checked search, family and tiles
+integers.py -I -B -W error RC=0 checked search, family and tiles
+rationals.py -I -B -W error RC=0 checked search, family and tiles
+finite RC=0

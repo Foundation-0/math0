@@ -1,0 +1,7 @@
+name = "ramsey"
+version = "1.0.0"
+defaultTargets = ["Ramsey"]
+
+[[lean_lib]]
+name = "Ramsey"
+roots = ["Search","J58","J67","K8","K9","Three","Ramsey"]

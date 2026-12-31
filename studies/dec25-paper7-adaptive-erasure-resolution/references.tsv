@@ -1,0 +1,401 @@
+use_line	target_line	label_or_bibliography_key	TeX
+158	8607	cite FullSha	\cite[Theorem~1.1]{FullSha}
+159	8729	cite Cassels	\cite[p.~95, after Problem (a)]{Cassels}
+160	8697	cite TateBSD	\cite[p.~420]{TateBSD}
+166	172	period:bsd	\hyperref[period:bsd]
+304	8339	cite V	\cite[proof of Theorem~\inElliptic{theorem}{1.8}]{V}
+305	8631	cite H	\cite[Theorem~1.1]{H}
+307	315	proof:trace-ray	\hyperref[proof:trace-ray]
+308	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+309	394	proof:relative	\hyperref[proof:relative]
+310	432	proof:absolute-bsd	\hyperref[proof:absolute-bsd]
+311	5592	proof:bsd-close	\hyperref[proof:bsd-close]
+314	155	thm:bsd	\Cref{thm:bsd}
+316	8697	cite TateBSD	\cite[Section~2, p.~422]{TateBSD}
+323	8574	cite MilneWeil	\cite[remark after Proposition~3]{MilneWeil}
+346	164	eq:bsd	\eqref{eq:bsd}
+348	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+358	8706	cite WeilFrob	\cite{WeilFrob}
+358	8570	cite MilneAV	\cite[Chapter~I, Proposition~10.20 and Chapter~II, Theorem~1.1]{MilneAV}
+360	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+389	1705	lem:local	\Cref{lem:local}
+397	8607	cite FullSha	\cite[Theorem~1.1]{FullSha}
+398	8345	cite VI	\cite[Theorem~\inLFunctions{theorem}{1.2}]{VI}
+406	8345	cite VI	\cite[Theorem~\inLFunctions{theorem}{1.2}]{VI}
+416	8345	cite VI	\cite[Theorem~\inLFunctions{theorem}{1.3}]{VI}
+418	164	eq:bsd	\eqref{eq:bsd}
+422	401	eq:relative-germ	\eqref{eq:relative-germ}
+426	8345	cite VI	\cite[Corollary~\inLFunctions{theorem}{3.1}]{VI}
+427	8339	cite V	\cite[Theorem~\inElliptic{theorem}{1.1}]{V}
+428	8345	cite VI	\cite[Corollary~\inLFunctions{theorem}{3.2}]{VI}
+434	155	thm:bsd	\Cref{thm:bsd}
+435	394	proof:relative	\hyperref[proof:relative]
+443	8345	cite VI	\cite[Section~\inLFunctions{subsection}{2.2}]{VI}
+444	8574	cite MilneWeil	\cite[Propositions~2, 4 and~5 and proof of Theorem~1]{MilneWeil}
+452	8545	cite ArLang	\cite[Theorem~2]{ArLang}
+458	8345	cite VI	\cite[Corollary~\inLFunctions{theorem}{32.6}]{VI}
+466	8733	cite Bloch	\cite[(0.3), (1.1)--(1.3)]{Bloch}
+479	8339	cite V	\cite[Theorem~\inElliptic{theorem}{1.4}]{V}
+483	315	proof:trace-ray	\hyperref[proof:trace-ray]
+491	8345	cite VI	\cite[Lemma~\inLFunctions{theorem}{7.2}]{VI}
+494	8345	cite VI	\cite[Corollary~\inLFunctions{theorem}{11.3}]{VI}
+774	379	eq:bsd-window	\eqref{eq:bsd-window}
+815	155	thm:bsd	\Cref{thm:bsd}
+816	848	sec:coefficients	\Cref{sec:coefficients}
+817	2322	rg:fixed	\Cref{rg:fixed}
+817	1882	rg:graphs	\Cref{rg:graphs}
+818	2233	rg:unequal	\Cref{rg:unequal}
+819	5542	sec:finish-transport	\Cref{sec:finish-transport}
+820	837	sec:estimate	\Cref{sec:estimate,sec:euler}
+820	1490	sec:euler	\Cref{sec:estimate,sec:euler}
+821	5702	rg:mixed-fourier	\Cref{rg:mixed-fourier}
+822	5965	sec:tensors	\Cref{sec:tensors,sec:moments}
+822	7561	sec:moments	\Cref{sec:tensors,sec:moments}
+823	7953	sec:patterns	\Cref{sec:patterns}
+826	2458	rg:diagram	\Cref{rg:diagram}
+827	3390	rg:energy	\Cref{rg:energy}
+829	8321	cite II	\cite[Proposition~\inConstruction{theorem}{19.6}]{II}
+830	8321	cite II	\cite[Sections~\inConstruction{section}{31}--\inConstruction{section}{32}]{II}
+832	8315	cite ArtinI	\cite[Theorem~\inArtin{thm}{1.1}]{ArtinI}
+833	8601	cite ERH	\cite[Theorem~1.1]{ERH}
+835	8631	cite H	\cite[Theorem~4.41]{H}
+1126	905	rg:trace	\Cref{rg:trace}
+1127	4955	rg:transport	\Cref{rg:transport}
+1706	1684	eq:local	\eqref{eq:local}
+1721	8407	cite BLR	\cite[Section~7.4, proof of Theorem~5, $(*)$]{BLR}
+1721	8486	cite SGA7IX	\cite[Proposition~2.2.5]{SGA7IX}
+1735	8706	cite WeilFrob	\cite{WeilFrob}
+1736	8570	cite MilneAV	\cite[Chapter~I, Proposition~10.20 and Chapter~II, Theorem~1.1]{MilneAV}
+1750	8471	cite DDWeil	\cite[Corollary~1.6]{DDWeil}
+1891	1124	sec:cutoffs	\Cref{sec:cutoffs}
+1899	2233	rg:unequal	\Cref{rg:unequal}
+1902	4955	rg:transport	\Cref{rg:transport}
+1907	848	sec:coefficients	\Cref{sec:coefficients}
+1936	8595	cite Tensor	\cite{Tensor}
+1937	8631	cite H	\cite[Section~1.2]{H}
+2001	848	sec:coefficients	\Cref{sec:coefficients}
+2062	4955	rg:transport	\Cref{rg:transport}
+2071	1986	rg:column	\eqref{rg:column}
+2106	2397	rg:axes	\Cref{rg:axes}
+2118	2397	rg:axes	\Cref{rg:axes}
+2165	2397	rg:axes	\Cref{rg:axes}
+2186	1964	rg:table	\eqref{rg:table}
+2199	2458	rg:diagram	\Cref{rg:diagram}
+2231	2216	rg:response	\eqref{rg:response}
+2236	2216	rg:response	\eqref{rg:response}
+2318	5702	rg:mixed-fourier	\Cref{rg:mixed-fourier}
+2332	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+2332	2233	rg:unequal	\Cref{rg:unequal}
+2362	2233	rg:unequal	\Cref{rg:unequal}
+2366	2216	rg:response	\eqref{rg:response}
+2372	2233	rg:unequal	\Cref{rg:unequal}
+2391	2233	rg:unequal	\Cref{rg:unequal}
+2392	2397	rg:axes	\Crefrange{rg:axes}{rg:transport}
+2392	4955	rg:transport	\Crefrange{rg:axes}{rg:transport}
+2412	8321	cite II	\cite{II}
+2413	8321	cite II	\cite[Corollary~32.20]{II}
+2413	8321	cite II	\cite[(32.14)]{II}
+2423	8321	cite II	\cite[Definition~1.1]{II}
+2425	8321	cite II	\cite[Proposition~11.14]{II}
+2433	8321	cite II	\cite[Proposition~19.6]{II}
+2434	8321	cite II	\cite[Section~29]{II}
+2434	8321	cite II	\cite[Section~15.1]{II}
+2438	8321	cite II	\cite[Section~15.1]{II}
+2439	8631	cite H	\cite[Definition~5.2]{H}
+2442	1882	rg:graphs	\Cref{rg:graphs}
+2523	8321	cite II	\cite[Section~32]{II}
+2538	8321	cite II	\cite[Section~15.1]{II}
+2553	8321	cite II	\cite[Definition~15.8]{II}
+2553	8321	cite II	\cite[Theorem~15.12(1)]{II}
+2557	8321	cite II	\cite[Section~27]{II}
+2559	8321	cite II	\cite[(31.3)]{II}
+2583	8321	cite II	\cite[Theorem~29.3]{II}
+2594	8321	cite II	\cite[Proposition~31.4]{II}
+2597	8321	cite II	\cite[Section~32]{II}
+2598	8321	cite II	\cite[Proposition~19.6]{II}
+2602	8321	cite II	\cite[Theorem~17.6]{II}
+2602	8321	cite II	\cite[Proposition~19.6]{II}
+2605	3765	def:encoding	\Cref{def:encoding}
+2613	8321	cite II	\cite[Proposition~19.6]{II}
+2614	8321	cite II	\cite[Definition~15.7]{II}
+2618	8321	cite II	\cite[Section~15.4]{II}
+2624	8321	cite II	\cite[Section~15.1]{II}
+2625	8321	cite II	\cite[Section~19]{II}
+2631	2458	rg:diagram	\Cref{rg:diagram}
+2640	8321	cite II	\cite[Definition~5.4]{II}
+2667	8321	cite II	\cite[Section~31]{II}
+2669	1882	rg:graphs	\Cref{rg:graphs}
+2676	8321	cite II	\cite[Definition~5.4]{II}
+2694	8321	cite II	\cite[Theorem~31.5]{II}
+2712	8321	cite II	\cite[Corollary~5.5]{II}
+2722	8321	cite II	\cite[Lemma~5.1]{II}
+2728	8781	cite DedDifferent	\cite[p.~56]{DedDifferent}
+2729	8785	cite Hensel1897	\cite[pp.~252--253]{Hensel1897}
+2730	8666	cite Local	\cite[Chapter~III, Section~6, Remark~1 after Proposition~13]{Local}
+2739	2702	rg:cell	\eqref{rg:cell}
+2744	8321	cite II	\cite[Theorem~31.5]{II}
+2786	8321	cite II	\cite[Corollary~5.10]{II}
+2816	2178	rg:weight	\eqref{rg:weight}
+2847	8321	cite II	\cite[Proposition~31.4]{II}
+2884	8321	cite II	\cite[Theorem~32.3]{II}
+2891	8321	cite II	\cite[Corollary~5.10]{II}
+2926	8321	cite II	\cite[Theorem~32.17]{II}
+2940	8321	cite II	\cite[Corollary~32.20]{II}
+2992	2984	rg:kernel	\eqref{rg:kernel}
+2996	2702	rg:cell	\eqref{rg:cell}
+3008	8321	cite II	\cite[Section~29]{II}
+3020	2972	rg:joint	\Cref{rg:joint}
+3037	8321	cite II	\cite[(31.6)]{II}
+3042	8321	cite II	\cite[Theorem~30.2]{II}
+3063	3011	rg:negative	\eqref{rg:negative}
+3075	8321	cite II	\cite[Theorem~31.5]{II}
+3076	2831	rg:contact	\Cref{rg:contact}
+3082	8321	cite II	\cite[Proposition~31.4]{II}
+3088	2831	rg:contact	\Cref{rg:contact}
+3092	3011	rg:negative	\eqref{rg:negative}
+3099	2984	rg:kernel	\eqref{rg:kernel}
+3109	8321	cite II	\cite[Corollary~32.20]{II}
+3112	8321	cite II	\cite[Theorem~31.5]{II}
+3122	8321	cite II	\cite[(32.14)]{II}
+3134	8321	cite II	\cite[(31.5)]{II}
+3136	8321	cite II	\cite[(32.14)]{II}
+3152	8321	cite II	\cite[Corollary~32.20]{II}
+3159	8321	cite II	\cite[Section~32]{II}
+3167	2831	rg:contact	\Cref{rg:contact}
+3171	2178	rg:weight	\eqref{rg:weight}
+3175	8321	cite II	\cite[(32.14)]{II}
+3195	2972	rg:joint	\Cref{rg:joint}
+3224	8321	cite II	\cite[Theorem~5.13]{II}
+3233	8321	cite II	\cite[Definition~5.4]{II}
+3234	8321	cite II	\cite[Theorem~5.13]{II}
+3247	8321	cite II	\cite[Section~27]{II}
+3248	8321	cite II	\cite[Theorem~27.6]{II}
+3262	8321	cite II	\cite[Proposition~31.4]{II}
+3271	3011	rg:negative	\eqref{rg:negative}
+3279	8321	cite II	\cite[Equation~(31.5)]{II}
+3287	2972	rg:joint	\Cref{rg:joint}
+3288	3209	rg:layer-sum	\Cref{rg:layer-sum}
+3291	2984	rg:kernel	\eqref{rg:kernel}
+3291	2702	rg:cell	\eqref{rg:cell}
+3298	2458	rg:diagram	\Cref{rg:diagram}
+3302	2984	rg:kernel	\eqref{rg:kernel}
+3302	2702	rg:cell	\eqref{rg:cell}
+3308	2972	rg:joint	\Cref{rg:joint}
+3314	2748	rg:side-errors	\eqref{rg:side-errors}
+3340	8321	cite II	\cite[Proposition~31.4]{II}
+3341	8321	cite II	\cite[Corollary~30.6]{II}
+3357	2748	rg:side-errors	\eqref{rg:side-errors}
+3363	3209	rg:layer-sum	\Cref{rg:layer-sum}
+3397	8631	cite H	\cite[Definition~4.22]{H}
+3400	2458	rg:diagram	\Cref{rg:diagram}
+3408	4494	rg:gap	\Cref{rg:gap}
+3410	4955	rg:transport	\Cref{rg:transport}
+3412	2233	rg:unequal	\Cref{rg:unequal}
+3413	3439	fig:proof	\Cref{fig:proof}
+3414	2458	rg:diagram	\Cref{rg:diagram}
+3429	4630	rg:positive-gap	\Cref{rg:positive-gap}
+3430	5542	sec:finish-transport	\Cref{sec:finish-transport}
+3433	4119	rg:readings	\Cref{rg:readings}
+3437	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+3439	2322	rg:fixed	\Cref{rg:fixed}
+3460	8321	cite II	\cite[Definition~3.5]{II}
+3470	8321	cite II	\cite[Proposition~3.9]{II}
+3513	2952	rg:detection	\Cref{rg:detection}
+3529	3635	rg:stable	\Cref{rg:stable}
+3540	8445	cite intCornut	\cite[Proposition~2.12]{intCornut}
+3540	8631	cite H	\cite[Equation~(7.15)]{H}
+3544	3506	rg:strike	\eqref{rg:strike}
+3564	3491	rg:integral	\eqref{rg:integral}
+3566	8631	cite H	\cite[Lemma~5.9]{H}
+3589	3495	rg:pairing	\eqref{rg:pairing}
+3596	8321	cite II	\cite[Proposition~3.9]{II}
+3613	8607	cite FullSha	\cite[Example~28.6]{FullSha}
+3662	2458	rg:diagram	\Cref{rg:diagram}
+3678	3509	rg:score-energy	\eqref{rg:score-energy}
+3681	3491	rg:integral	\eqref{rg:integral}
+3682	3495	rg:pairing	\eqref{rg:pairing}
+3685	3491	rg:integral	\eqref{rg:integral}
+3687	3495	rg:pairing	\eqref{rg:pairing}
+3689	3542	rg:energy-bound	\Cref{rg:energy-bound}
+3698	8321	cite II	\cite[Proposition~3.9]{II}
+3744	8631	cite H	\cite[Definitions~4.20, 4.22 and Proposition~4.23]{H}
+3746	2458	rg:diagram	\Cref{rg:diagram}
+3785	8631	cite H	\cite[Definition~4.20]{H}
+3787	8631	cite H	\cite[Section~4.11]{H}
+3791	8631	cite H	\cite[Theorem~4.41]{H}
+3791	8321	cite II	\cite[Section~15.1]{II}
+3804	8631	cite H	\cite[Definitions~4.27, 4.28 and~4.33]{H}
+3806	8631	cite H	\cite[Theorem~5.29]{H}
+3807	8631	cite H	\cite[Theorem~4.41(3)]{H}
+3809	8321	cite II	\cite[Theorem~17.6]{II}
+3810	8321	cite II	\cite[Proposition~19.6]{II}
+3816	8321	cite II	\cite[Proposition~19.6]{II}
+3823	8631	cite H	\cite[Lemma~6.101]{H}
+3834	8321	cite II	\cite[Section~19]{II}
+3837	8631	cite H	\cite[Definition~5.58 and Proposition~4.21]{H}
+3840	2831	rg:contact	\Cref{rg:contact}
+3867	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+3869	8631	cite H	\cite[Proposition~4.23]{H}
+3870	8747	cite Adelic	\cite[Lemma~D.2, (D1), p.~102]{Adelic}
+3877	8753	cite Shannon	\cite[Theorem~3 and Appendix~3]{Shannon}
+3892	8631	cite H	\cite[proof of Proposition~4.21]{H}
+3948	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+3969	8321	cite II	\cite[Lemma~3.12]{II}
+3978	8321	cite II	\cite[Proposition~3.9]{II}
+3987	3959	rg:subset-score	\eqref{rg:subset-score}
+4036	8321	cite II	\cite[Proposition~3.9]{II}
+4041	8387	cite BBCM	\cite{BBCM}
+4069	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+4159	3635	rg:stable	\Cref{rg:stable}
+4164	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+4184	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+4186	3999	prop:covariance	\Cref{prop:covariance}
+4199	3635	rg:stable	\Cref{rg:stable}
+4221	2458	rg:diagram	\Cref{rg:diagram}
+4231	3635	rg:stable	\Cref{rg:stable}
+4236	2458	rg:diagram	\Cref{rg:diagram}
+4245	3635	rg:stable	\Cref{rg:stable}
+4279	4314	fig:prefix	\Cref{fig:prefix}
+4304	4257	rg:prefix	\Cref{rg:prefix}
+4320	3959	rg:subset-score	\eqref{rg:subset-score}
+4337	8321	cite II	\cite[Proposition~3.9]{II}
+4379	3495	rg:pairing	\eqref{rg:pairing}
+4381	3542	rg:energy-bound	\Cref{rg:energy-bound}
+4401	3542	rg:energy-bound	\Cref{rg:energy-bound}
+4402	3959	rg:subset-score	\eqref{rg:subset-score}
+4405	3635	rg:stable	\Cref{rg:stable}
+4438	8321	cite II	\cite[Proposition~3.9]{II}
+4453	3635	rg:stable	\Cref{rg:stable}
+4483	3852	rg:entropy-distance	\eqref{rg:entropy-distance}
+4486	8321	cite II	\cite[Section~3.3]{II}
+4491	3635	rg:stable	\Cref{rg:stable}
+4499	3959	rg:subset-score	\eqref{rg:subset-score}
+4520	4257	rg:prefix	\Cref{rg:prefix}
+4525	2006	def:words	\Cref{def:words}
+4535	1949	rg:parameters	\Cref{rg:parameters}
+4544	4955	rg:transport	\Cref{rg:transport}
+4558	2233	rg:unequal	\Cref{rg:unequal}
+4568	4630	rg:positive-gap	\Cref{rg:positive-gap}
+4570	2233	rg:unequal	\Cref{rg:unequal}
+4571	1949	rg:parameters	\Cref{rg:parameters}
+4581	4560	rg:words	\eqref{rg:words}
+4591	2322	rg:fixed	\Cref{rg:fixed}
+4611	4257	rg:prefix	\Cref{rg:prefix}
+4611	4630	rg:positive-gap	\Cref{rg:positive-gap}
+4627	4093	def:reading	\Cref{def:reading}
+4633	2233	rg:unequal	\Cref{rg:unequal}
+4672	4119	rg:readings	\Cref{rg:readings}
+4693	4119	rg:readings	\Cref{rg:readings}
+4727	4257	rg:prefix	\Cref{rg:prefix}
+4733	4658	rg:agreement	\Cref{rg:agreement}
+4739	3542	rg:energy-bound	\Cref{rg:energy-bound}
+4764	4119	rg:readings	\Cref{rg:readings}
+4768	1986	rg:column	\eqref{rg:column}
+4772	4119	rg:readings	\Cref{rg:readings}
+4812	4119	rg:readings	\Cref{rg:readings}
+4818	2204	rg:poly	\Cref{rg:poly}
+4829	4779	rg:real-change	\Cref{rg:real-change}
+4841	4119	rg:readings	\Cref{rg:readings}
+4853	1986	rg:column	\eqref{rg:column}
+4938	4933	fig:omissions	\Cref{fig:omissions}
+4941	4257	rg:prefix	\Cref{rg:prefix}
+4947	4743	rg:initial	\eqref{rg:initial}
+4952	4716	rg:free	\eqref{rg:free}
+4953	4630	rg:positive-gap	\Cref{rg:positive-gap}
+4957	2233	rg:unequal	\Cref{rg:unequal}
+4959	4494	rg:gap	\Cref{rg:gap}
+4962	4119	rg:readings	\Cref{rg:readings}
+4963	4630	rg:positive-gap	\Cref{rg:positive-gap}
+4966	2216	rg:response	\eqref{rg:response}
+4986	3509	rg:score-energy	\eqref{rg:score-energy}
+4989	3390	rg:energy	\Cref{rg:energy}
+4992	4494	rg:gap	\Cref{rg:gap}
+5022	3506	rg:strike	\eqref{rg:strike}
+5023	4999	rg:cost	\eqref{rg:cost}
+5029	3635	rg:stable	\Cref{rg:stable}
+5032	4119	rg:readings	\Cref{rg:readings}
+5033	3509	rg:score-energy	\eqref{rg:score-energy}
+5049	4999	rg:cost	\eqref{rg:cost}
+5101	5111	rg:distribution	\Cref{rg:distribution}
+5129	2458	rg:diagram	\Cref{rg:diagram}
+5130	5120	rg:keep	\eqref{rg:keep}
+5144	2458	rg:diagram	\Cref{rg:diagram}
+5147	5048	rg:exchange	\Cref{rg:exchange}
+5147	5120	rg:keep	\eqref{rg:keep}
+5149	5113	rg:marginal	\eqref{rg:marginal}
+5150	5120	rg:keep	\eqref{rg:keep}
+5165	2458	rg:diagram	\Cref{rg:diagram}
+5187	5120	rg:keep	\eqref{rg:keep}
+5189	2178	rg:weight	\eqref{rg:weight}
+5197	2458	rg:diagram	\Cref{rg:diagram}
+5199	5157	rg:whole	\eqref{rg:whole}
+5214	2458	rg:diagram	\Cref{rg:diagram}
+5216	5113	rg:marginal	\eqref{rg:marginal}
+5224	5111	rg:distribution	\Cref{rg:distribution}
+5229	4553	def:observations	\Cref{def:observations}
+5241	4494	rg:gap	\Cref{rg:gap}
+5275	4494	rg:gap	\Cref{rg:gap}
+5282	5245	rg:high	\eqref{rg:high}
+5297	5320	fig:activation	\Cref{fig:activation}
+5348	5291	rg:smooth	\eqref{rg:smooth}
+5353	5245	rg:high	\eqref{rg:high}
+5366	4119	rg:readings	\Cref{rg:readings,rg:stable}
+5366	3635	rg:stable	\Cref{rg:readings,rg:stable}
+5374	1964	rg:table	\eqref{rg:table}
+5378	5245	rg:high	\eqref{rg:high}
+5420	8564	cite Lovasz1983	\cite{Lovasz1983}
+5420	8757	cite Bach	\cite[Definition~3.1, (3.1)]{Bach}
+5433	5422	rg:chain-average	\eqref{rg:chain-average}
+5442	5291	rg:smooth	\eqref{rg:smooth}
+5443	5422	rg:chain-average	\eqref{rg:chain-average}
+5452	5113	rg:marginal	\eqref{rg:marginal}
+5459	5113	rg:marginal	\eqref{rg:marginal}
+5460	5291	rg:smooth	\eqref{rg:smooth}
+5468	5410	rg:derivative	\eqref{rg:derivative}
+5474	5332	rg:period	\Cref{rg:period}
+5474	5503	rg:phase	\Cref{rg:phase}
+5475	5407	rg:direction	\Cref{rg:direction}
+5478	1949	rg:parameters	\Cref{rg:parameters}
+5490	1882	rg:graphs	\Cref{rg:graphs}
+5505	5332	rg:period	\Cref{rg:period}
+5506	5407	rg:direction	\Cref{rg:direction}
+5521	5410	rg:derivative	\eqref{rg:derivative}
+5533	5332	rg:period	\Cref{rg:period}
+5539	5410	rg:derivative	\eqref{rg:derivative}
+5544	2233	rg:unequal	\Cref{rg:unequal}
+5554	2216	rg:response	\eqref{rg:response}
+5576	5508	rg:averaged	\eqref{rg:averaged}
+5583	4630	rg:positive-gap	\Cref{rg:positive-gap}
+5587	3509	rg:score-energy	\eqref{rg:score-energy}
+5588	4119	rg:readings	\Cref{rg:readings}
+5593	3439	fig:proof	\Cref{fig:proof}
+5595	2322	rg:fixed	\Cref{rg:fixed}
+5595	780	prop:smooth-trace	\Cref{prop:smooth-trace}
+5599	8706	cite WeilFrob	\cite{WeilFrob}
+5599	8570	cite MilneAV	\cite[Chapter~I, Proposition~10.20 and Chapter~II, Theorem~1.1]{MilneAV}
+5601	315	proof:trace-ray	\hyperref[proof:trace-ray]
+5608	193	example:zeta	\hyperref[example:zeta]
+5610	379	eq:bsd-window	\eqref{eq:bsd-window}
+5620	394	proof:relative	\hyperref[proof:relative]
+5621	401	eq:relative-germ	\eqref{eq:relative-germ}
+5622	8345	cite VI	\cite[Theorem~1.3]{VI}
+5625	432	proof:absolute-bsd	\Cref{proof:absolute-bsd}
+5634	8607	cite FullSha	\cite[Theorem~1.1]{FullSha}
+5645	2322	rg:fixed	\Cref{rg:fixed}
+5650	1124	sec:cutoffs	\Cref{sec:cutoffs}
+5703	5662	def:spread	\Cref{def:spread}
+8046	6023	th:tensor	\Cref{th:tensor}
+8070	996	prop:fields	\Cref{prop:fields}
+8076	996	prop:fields	\Cref{prop:fields}
+8110	1882	rg:graphs	\Cref{rg:graphs}
+8115	1882	rg:graphs	\Cref{rg:graphs,rg:axes}
+8115	2397	rg:axes	\Cref{rg:graphs,rg:axes}
+8127	2702	rg:cell	\eqref{rg:cell}
+8129	2748	rg:side-errors	\eqref{rg:side-errors}
+8135	2458	rg:diagram	\Cref{rg:diagram}
+8141	4658	rg:agreement	\Cref{rg:agreement}
+8145	4779	rg:real-change	\Cref{rg:real-change}
+8157	4119	rg:readings	\Cref{rg:readings}
+8158	4630	rg:positive-gap	\Cref{rg:positive-gap}
+8159	5508	rg:averaged	\eqref{rg:averaged}
+8160	2322	rg:fixed	\Cref{rg:fixed}

@@ -1,0 +1,6 @@
+name = "rulers"
+version = "1.0.0"
+defaultTargets = ["Rulers"]
+
+[[lean_lib]]
+name = "Rulers"

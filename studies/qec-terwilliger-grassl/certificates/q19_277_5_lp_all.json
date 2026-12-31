@@ -1,0 +1,1 @@
+{"D":2,"K":277,"d":5,"id":"q19_277_5_lp_all","k":"na","kind":"lp","mode":"all","n":19,"novelty":"N0","proof":{"below":[69,0,0,0,0,0,0,0,0,0,0,0,40708,15216,11472,6688,47079,9840,0,0],"dual":{"D0":-15624,"D1":-3464,"D2":-1628,"D3":-264,"D4":-81,"H2":23268,"H4":4709}},"scope":"general_quantum","statement":"for 19 qubits at distance at least 5, dimension <= 276"}

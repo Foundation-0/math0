@@ -1,0 +1,1 @@
+{"D":2,"K":15214,"d":3,"id":"q20_15214_3_lp_all","k":"na","kind":"lp","mode":"all","n":20,"novelty":"N0","proof":{"below":[15213,0,0,0,0,0,0,0,0,0,0,0,0,0,140480,524248,368595,40,0,0,0],"dual":{"D0":-26,"D1":-1,"D2":-1,"H0":60856}},"scope":"general_quantum","statement":"for 20 qubits at distance at least 3, dimension <= 15213"}

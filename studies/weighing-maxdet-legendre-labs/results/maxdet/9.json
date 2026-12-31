@@ -1,0 +1,19 @@
+{
+  "kind": "maxdet",
+  "n": 9,
+  "matrix": [
+    "+--------",
+    "-+-------",
+    "--+++----",
+    "--+----++",
+    "--+--++--",
+    "----+-+-+",
+    "----++-+-",
+    "---+--++-",
+    "---+-+--+"
+  ],
+  "det": 14336,
+  "best": 14336,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-9-lower-14336.yml",
+  "verdict": "N0"
+}

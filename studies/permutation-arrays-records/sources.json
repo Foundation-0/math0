@@ -1,0 +1,334 @@
+{
+  "fetch_date": "2026-12-27",
+  "metric": "Hamming",
+  "scope": "Best finite lower bounds identified in these sources. The survey cannot establish global priority.",
+  "table_location": "Bereg, Miah and Islam, Table 1, page 14. Row key plus zero-based column gives n. Only entries for distance n minus one are used.",
+  "table_rows": {
+    "50": [
+      392,
+      350,
+      260,
+      2756,
+      486,
+      432,
+      392,
+      399,
+      399,
+      3422
+    ],
+    "120": [
+      840,
+      14520,
+      1452,
+      738,
+      744,
+      15500,
+      1375,
+      16002,
+      16256,
+      1473
+    ],
+    "170": [
+      2366,
+      1368,
+      1368,
+      29756,
+      2402,
+      1225,
+      2464,
+      2214,
+      1593,
+      31862
+    ],
+    "290": [
+      5202,
+      1746,
+      1752,
+      85556,
+      5238,
+      1770,
+      2072,
+      2970,
+      2980,
+      3588
+    ]
+  },
+  "weighted_format": "[rows, a, prime gap, q] maximizing Supplement Theorem C prime. Null means no admissible instance. The previous column takes the larger of these bounds and Table 1.",
+  "cells": [
+    {
+      "n": 52,
+      "d": 51,
+      "p": 7,
+      "r": 3,
+      "table": 260,
+      "weighted": null,
+      "previous": 260,
+      "size": 288,
+      "gain": 28,
+      "upper": 2652
+    },
+    {
+      "n": 123,
+      "d": 122,
+      "p": 11,
+      "r": 2,
+      "table": 738,
+      "weighted": [
+        792,
+        11,
+        2,
+        11
+      ],
+      "previous": 792,
+      "size": 1200,
+      "gain": 408,
+      "upper": 15006
+    },
+    {
+      "n": 124,
+      "d": 123,
+      "p": 11,
+      "r": 3,
+      "table": 744,
+      "weighted": [
+        792,
+        11,
+        2,
+        11
+      ],
+      "previous": 792,
+      "size": 1200,
+      "gain": 408,
+      "upper": 15252
+    },
+    {
+      "n": 171,
+      "d": 170,
+      "p": 13,
+      "r": 2,
+      "table": 1368,
+      "weighted": null,
+      "previous": 1368,
+      "size": 2016,
+      "gain": 648,
+      "upper": 29070
+    },
+    {
+      "n": 172,
+      "d": 171,
+      "p": 13,
+      "r": 3,
+      "table": 1368,
+      "weighted": null,
+      "previous": 1368,
+      "size": 2016,
+      "gain": 648,
+      "upper": 29412
+    },
+    {
+      "n": 175,
+      "d": 174,
+      "p": 13,
+      "r": 6,
+      "table": 1225,
+      "weighted": null,
+      "previous": 1225,
+      "size": 2016,
+      "gain": 791,
+      "upper": 30450
+    },
+    {
+      "n": 291,
+      "d": 290,
+      "p": 17,
+      "r": 2,
+      "table": 1746,
+      "weighted": [
+        3570,
+        17,
+        2,
+        17
+      ],
+      "previous": 3570,
+      "size": 4608,
+      "gain": 1038,
+      "upper": 84390
+    },
+    {
+      "n": 292,
+      "d": 291,
+      "p": 17,
+      "r": 3,
+      "table": 1752,
+      "weighted": [
+        3570,
+        17,
+        2,
+        17
+      ],
+      "previous": 3570,
+      "size": 4608,
+      "gain": 1038,
+      "upper": 84972
+    },
+    {
+      "n": 295,
+      "d": 294,
+      "p": 17,
+      "r": 6,
+      "table": 1770,
+      "weighted": [
+        3570,
+        17,
+        2,
+        17
+      ],
+      "previous": 3570,
+      "size": 4608,
+      "gain": 1038,
+      "upper": 86730
+    },
+    {
+      "n": 296,
+      "d": 295,
+      "p": 17,
+      "r": 7,
+      "table": 2072,
+      "weighted": [
+        3570,
+        17,
+        2,
+        17
+      ],
+      "previous": 3570,
+      "size": 4608,
+      "gain": 1038,
+      "upper": 87320
+    },
+    {
+      "n": 297,
+      "d": 296,
+      "p": 17,
+      "r": 8,
+      "table": 2970,
+      "weighted": [
+        3570,
+        17,
+        2,
+        17
+      ],
+      "previous": 3570,
+      "size": 4608,
+      "gain": 1038,
+      "upper": 87907
+    }
+  ],
+  "sources": [
+    {
+      "title": "Efficient Decoding of Permutation Arrays in the Hamming Metric",
+      "url": "https://arxiv.org/pdf/2612.06826",
+      "doi": "10.48550/arXiv.2612.06826",
+      "role": "4 December 2026, version 1. Section 6, Table 1 and equation (2). Small lengths 8 through 18 have bounds 56, 72, 49, 110, 112, 156, 59, 90, 240, 272 and 90 for distance n minus one.",
+      "sha256": "ca664305b0a42513cc33e6e95a99e92bd67cbf741796090c96f4930827b3f39e"
+    },
+    {
+      "title": "Permutation codes at every length",
+      "url": "https://jonathanc.net/agents/permutation-codes/paper-v1.pdf",
+      "doi": null,
+      "role": "13 December 2026, version 1. Supplement pages 2 to 4, Theorem C prime and the length 291 example. The explicit example has 3360 rows at q = 16. The same theorem gives 3570 at q = 17. No DOI located.",
+      "sha256": "dbf6f3941b44c519abfcd5b684110decf2594af1bceddedc0d36098ee63ac0dc"
+    },
+    {
+      "title": "Improved Lower Bounds for Mutually Orthogonal Latin Squares (MOLS) at 33 Orders",
+      "url": "https://arxiv.org/pdf/2611.16299",
+      "doi": "10.48550/arXiv.2611.16299",
+      "role": "Table 1 includes seven squares for order 175, hence 1225 permutations.",
+      "sha256": "016de82e0f35361ba2d45191aad0fd5a2b42d75f3d8c978b2103606e099153bb"
+    },
+    {
+      "title": "Constructing permutation arrays using partition and extension",
+      "url": "https://arxiv.org/pdf/1804.08252",
+      "doi": "10.1007/s10623-019-00684-z",
+      "role": "Parallel extension and Tables 10 and 11. Table 11 gives 1368 at 172 and 2358 at 174. The later table raises 174 to 2402.",
+      "sha256": "bc678bbeb55017b1e7f1ef7eb8bc385eeb0e51448be3a01f3bc5d349c2fcfb38"
+    },
+    {
+      "title": "Constructing permutation arrays from groups",
+      "url": "https://arxiv.org/pdf/1511.04494",
+      "doi": "10.1007/s10623-017-0381-1",
+      "role": "Tables 1 and 2 for the small search. Includes earlier constructions and the coset reduction.",
+      "sha256": "f709b58a8f7f30f7c8ce04414c41023b211a9314690c67f7654780b33860082f"
+    },
+    {
+      "title": "UT Dallas coset files",
+      "url": "https://personal.utdallas.edu/~sxb027100/cosets/",
+      "doi": null,
+      "role": "Index of small constructions, including degrees 13 through 18. No DOI for this directory.",
+      "sha256": "4a4f4042f08c5f42a25a906190c97457b2e6f3a1dfb228b2b67361b42fb823e7"
+    },
+    {
+      "title": "New lower bounds for permutation arrays using contraction",
+      "url": "https://arxiv.org/pdf/1804.03768",
+      "doi": "10.1007/s10623-019-00607-y",
+      "role": "Contraction and small exceptional cases. These target other distances.",
+      "sha256": "85fa5bab5ce4a57a1673c9d85698a2e499a5f3774843a857f77add208fd15045"
+    },
+    {
+      "title": "Isometry invariant permutation codes and mutually orthogonal Latin squares",
+      "url": "https://arxiv.org/pdf/1812.06886",
+      "doi": "10.1002/jcd.21661",
+      "role": "Janiszczak and Staszewski, orders 35, 48, 63 and 96.",
+      "sha256": "b2ce47b0bd5699077bf2162b85386ad9b9e74b8ea3cd90fb704762b1236b69d3"
+    },
+    {
+      "title": "A lower bound on permutation codes of distance n minus one",
+      "url": "https://arxiv.org/pdf/1902.04153",
+      "doi": "10.1007/s10623-019-00670-5",
+      "role": "Theorem 4.1 treats one position beyond a square. Theorem 4.3 is asymptotic.",
+      "sha256": "236b0561c375a8753a7782d125b4a220e8b75d8d903fe029105906343fa9c4a0"
+    },
+    {
+      "title": "A bound on permutation codes",
+      "url": "https://emis.de/ft/31903",
+      "doi": "10.37236/2929",
+      "role": "Bierbrauer and Metsch, Proposition 3 and Theorem 6, used for the upper bound at 297.",
+      "sha256": "aee7979386fab4a8badae43ba594d618dda8126ca4e09f33a80f2952f1b4a54f"
+    },
+    {
+      "title": "The nonexistence of certain finite projective planes",
+      "url": "https://doi.org/10.4153/CJM-1949-009-2",
+      "doi": "10.4153/CJM-1949-009-2",
+      "role": "Bruck and Ryser. The obstruction applies at 297. Statement cross-checked in the MathWorld entry for the Bruck-Ryser-Chowla theorem."
+    },
+    {
+      "title": "Efficient Algorithms for Permutation Arrays from Permutation Polynomials",
+      "url": "https://www.mdpi.com/1099-4300/27/10/1031",
+      "doi": "10.3390/e27101031",
+      "role": "2025 polynomial constructions. Screened for other distances."
+    },
+    {
+      "title": "A new table of permutation codes",
+      "url": "https://doi.org/10.1007/s10623-011-9551-8",
+      "doi": "10.1007/s10623-011-9551-8",
+      "role": "Smith and Montemanni. Bibliographic record checked through Crossref. Comparisons use the later compilations above."
+    },
+    {
+      "title": "Constructions for permutation codes in powerline communications",
+      "url": "https://doi.org/10.1023/b:desi.0000029212.52214.71",
+      "doi": "10.1023/b:desi.0000029212.52214.71",
+      "role": "Chu, Colbourn and Dukes. Bibliographic record checked through Crossref. Comparisons use the later compilations above."
+    },
+    {
+      "title": "Implementing the MOLS Table for n Up to 500",
+      "url": "https://doi.org/10.3390/sym16121678",
+      "doi": "10.3390/sym16121678",
+      "role": "2024 Latin square compilation. Bibliographic record checked through Crossref. Comparisons use the later compilations above."
+    },
+    {
+      "title": "Extending permutation arrays: improving MOLS bounds",
+      "url": "https://doi.org/10.1007/s10623-016-0263-y",
+      "doi": "10.1007/s10623-016-0263-y",
+      "role": "Earlier work on adding one symbol. Bibliographic record checked through Crossref. Comparisons use the later compilations above."
+    }
+  ]
+}

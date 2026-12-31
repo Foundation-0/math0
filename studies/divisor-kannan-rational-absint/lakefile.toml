@@ -1,0 +1,6 @@
+name = "divisor-kannan-rational-absint"
+version = "1.0.0"
+defaultTargets = ["RationalAbsIntSoundness"]
+
+[[lean_lib]]
+name = "RationalAbsIntSoundness"

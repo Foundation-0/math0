@@ -1,0 +1,65 @@
+{
+  "title": "Exact eight-row bipartite Ramsey multiplicity",
+  "branch": "feat/eight-row-bipartite-ramsey-multiplicity",
+  "study_path": "studies/eight-row-bipartite-ramsey-multiplicity",
+  "lean_version": "4.36.0",
+  "lean_imports": ["Init"],
+  "lean_flags": "-DwarningAsError=true",
+  "theorem_count": 27,
+  "theorems": [
+    "one",
+    "add",
+    "mul",
+    "con",
+    "mono",
+    "swap",
+    "two",
+    "smap",
+    "app",
+    "dual",
+    "balance",
+    "mass",
+    "size",
+    "basic",
+    "oddBound",
+    "tiny",
+    "up",
+    "tangent",
+    "support",
+    "tight",
+    "large",
+    "shift",
+    "starts",
+    "shorts",
+    "extend",
+    "good",
+    "exactEight"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "axiom_audit": "Every public theorem depends on a subset of [propext, Classical.choice, Quot.sound].",
+  "lean_compile": {
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "leanchecker": {
+    "v_exit_code": 0,
+    "fresh_exit_code": 0
+  },
+  "python_verification": {
+    "engine": "exact integer arithmetic",
+    "float_nodes": 0,
+    "assert_nodes": 0,
+    "runs": [
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error"
+    ],
+    "stdout_byte_identical": true,
+    "stdout": "OK"
+  },
+  "files": {
+    "EightRowBipartiteRamsey.lean": "9d44ec16c45b0b7b7703255be2b60c840c548e4b5ef1f7538e90fadc2589c817",
+    "verify_eight_row_bipartite_ramsey.py": "852bfd9884131ff4203805b161da5706cba1a5994d4d87a5cf01c0ce5c8df339",
+    "README.md": "77e06cca9fd618ba8285ea0d5a6378be69df0027b014b89fecb807d2d318e370"
+  }
+}

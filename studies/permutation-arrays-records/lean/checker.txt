@@ -1,0 +1,3 @@
+replaying Records with --fresh
+Exit status 0
+Peak resident set across the two commands (KiB) 679472

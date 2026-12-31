@@ -110,7 +110,7 @@ $$|F_m| = 55m + 20, \qquad \text{frequencies } 27m+11,\ 27m+11,\ 27m+10,\ 27m+10
 
 The largest ratio decreases to $27/55$. For Theorem 2 a period of five fibres has 47 members with every base point in 23, and gives $|F_m| = 47m + 36$ with maximum frequency $23m + 19$.
 
-[Figure 3](#figure-3) follows the largest ratio as $m$ grows. At $m=1$ the commonest base point is in 38 of 75 members, at $m=2$ it is in exactly half, and from $m=3$ on it is below a half and falling towards the gold line without reaching it.
+Raise $m$ in [Figure 3](#figure-3) to see which side of a half the largest ratio lies on. At $m=1$ the commonest base point is in 38 of 75 members, at $m=2$ it is in exactly half, and from $m=3$ on it is below a half and falling towards the gold line without reaching it.
 
 :::figure 3 witness-limit pair=124 m=1
 alt: >-

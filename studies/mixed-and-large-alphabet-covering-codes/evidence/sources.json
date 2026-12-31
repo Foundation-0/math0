@@ -1,0 +1,220 @@
+{
+  "fetched": "2026-12-27",
+  "limits": {
+    "screen": "Searches and downloaded records only. No claim of global priority, exhaustive bibliographic coverage, acceptance by a table editor or exact minima. Upper bounds are comparison data only.",
+    "index_attempt": "https://www.sztaki.hu/~keri/codes/",
+    "response": "404 after redirection. Used the old.sztaki.hu mirror.",
+    "publisher_pages_unavailable": [
+      "https://onlinelibrary.wiley.com/doi/abs/10.1002/jcd.20008",
+      "https://research.aalto.fi/en/publications/bounds-for-covering-codes-over-large-alphabets/",
+      "https://www.sciencedirect.com/science/article/pii/0097316591900115",
+      "https://epubs.siam.org/doi/abs/10.1137/S089548019630978X"
+    ]
+  },
+  "queries": [
+    "\"mixed covering codes\" \"lower bounds\" after:2011-01-01 ternary binary excess table Kéri",
+    "\"binary/ternary\" \"covering codes\" after:2020-01-01 bounds excess binary ternary mixed tables arxiv GitHub Hamming",
+    "site:github.com \"mixed covering codes\" \"ternary\" bounds football pool",
+    "\"covering codes\" \"lower bounds\" \"Marosi\" Haas 2026 alphabets arXiv n-4 n-5 Keri covering codes new",
+    "\"q-ary\" \"covering codes\" 2026 December exact lower bounds new papers covering codes large radius site:arxiv.org",
+    "\"Janssen\" \"Kilakos\" Hamming \"codes\" lower bound football pool Janssen-Kilakos"
+  ],
+  "records": [
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/mixed_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 52007,
+      "sha256": "d1d56f22ff13c3af2e2415d0d853b75b25468490798726b3dea7fff7ba858dbd",
+      "scope": "Kéri, mixed covering codes. All 260 intervals on pages 1 to 3, lower-bound key on page 4. The PDF reaches length 14 and radius 4 despite the narrower description on the index page."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/6-21_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 71130,
+      "sha256": "6191ab9410329cc1887e903b06d1969e1b1602bfa70456a357eaad7768805c62",
+      "scope": "Kéri, uniform codes. Eleven selected intervals for q between 7 and 16. Key m."
+    },
+    {
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i1r133/pdf/",
+      "fetched": "2026-12-27",
+      "bytes": 212250,
+      "sha256": "39748ca3c7b68fd7f6a8e499f82ff0c24c56c11570920ee12eb7e0d29f3a247a",
+      "scope": "Haas, Halupczok and Schlage-Puchta (2009), Tables 5 to 14. The eleven entries agree with both endpoints in the tables of Kéri."
+    },
+    {
+      "url": "https://pure.tue.nl/ws/files/1995874/353803.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 8278980,
+      "sha256": "f8a3f30a774ace14c8904734b0ec0869ddae2a9567c5db07516e49b9f801470b",
+      "scope": "J. H. van Lint Jr and G. J. M. van Wee, Generalized bounds on binary/ternary mixed packing and covering codes. Thesis reprint, Chapter 6, Theorem 5, equation (10), printed page 105. The numerical comparison is recalculated including the longer lengths."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/index.htm",
+      "fetched": "2026-12-27",
+      "bytes": 24153,
+      "sha256": "b70664cffeee952b427a28db4bf7a6dff7a0d8a92bc771050a7331946f575fff",
+      "scope": "Kéri index on the institutional mirror. The requested www.sztaki.hu address redirected to an unavailable page."
+    },
+    {
+      "url": "https://leapsinbounds.org/families/covering-code/",
+      "fetched": "2026-12-27",
+      "bytes": 112205,
+      "sha256": "044d3b0a2a78795504b3962643083216b3d9d94b054329c2946bc67f90ee7dd5",
+      "scope": "Leaps in Bounds, 211 uniform cells, q from 2 to 5. No result claimed in this range. Last improvement displayed 2026-12-26."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/2_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 49779,
+      "sha256": "cce0402d5a8e93b7d94afd71237a51d307b714cfdbbca7059461f44c74b4d3ac",
+      "scope": "Kéri comparison table, outside the selected parameters."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/3_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 41539,
+      "sha256": "eec029871fafc967472810a27ba6776cfe410e1b2976b40fd3d535c69c88d3d5",
+      "scope": "Kéri comparison table, outside the selected parameters."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/4-5_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 44456,
+      "sha256": "2fc92770217c3428c3b0d15abb13df3ce3e364ce225e6be3fb8481d23bad12dd",
+      "scope": "Kéri comparison table, outside the selected parameters."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/qtb_tables.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 46811,
+      "sha256": "15966a508aff452f6df670c10236abb7eaaa9026681f238fe2abae64d846535f",
+      "scope": "Kéri comparison table, outside the selected parameters."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2608.19872",
+      "fetched": "2026-12-27",
+      "bytes": 416766,
+      "sha256": "42cc6b49871fe2c25dbf86e0035ddbc95dac42f5dffe46a81acc9ec0f37f0334",
+      "scope": "Marosi, arXiv:2608.19872v3, 2 September 2026. Checked Tables 1 and 2 and section 6.4. No strict improvement to a key m lower bound in Table 2."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2504.01932",
+      "fetched": "2026-12-27",
+      "bytes": 610571,
+      "sha256": "35800b9d8a37a526c73d86eec5508f1a3650c3ad3c70835d06e9cf0738ca82b5",
+      "scope": "Gijswijt and Polak, arXiv:2504.01932v2, 19 June 2026. Tables 1 to 3 cover uniform alphabets up to five symbols."
+    },
+    {
+      "url": "https://zenodo.org/records/24867073/files/Hashimoto_2026_Covering_Codes_Preprint.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 228736,
+      "sha256": "4282531cdfac156853b37bc93778fc74e00518bd1f4e77b60f9f3b206495d4a7",
+      "scope": "Hashimoto, December 2026. Checked the lower-bound lists and the improved upper bound at K9(10,5)."
+    },
+    {
+      "url": "https://zenodo.org/records/24867132",
+      "fetched": "2026-12-27",
+      "bytes": 69559,
+      "sha256": "51852e4daf1149147e405486556cbeb4c54fea37143559067484423998f98ac3",
+      "scope": "Hashimoto software record, version 1.0.0."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ramuza0113-sketch/covering-codes-lean4/main/README.md",
+      "fetched": "2026-12-27",
+      "bytes": 9117,
+      "sha256": "8795e16831145921959d20c63a39aa4a763ed0e0d4086817d19d937854ebd246",
+      "scope": "Hashimoto repository, results sections 2.1 and 2.2. The three reported improvements for q above 5 are for radius 2."
+    },
+    {
+      "url": "https://genesisinnovation.io/provas/cobertura.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 294848,
+      "sha256": "6e1f18aec5d099fc6ee12560f719ef79b0741c070802f18585e7873ef227af0b",
+      "scope": "Patzdorf. A smaller upper bound for K7(9,4) and an explicit acknowledgement of the prior lower bound 264."
+    },
+    {
+      "url": "https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/Codes_via_Partitions.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 247029,
+      "sha256": "840b97836b042bc518a9075419d443ef01362cdfaae76f30bc6a08ae768187a2",
+      "scope": "Haas, Schlage-Puchta and Quistorff. Partition matrices and the radius n minus 2 problem."
+    },
+    {
+      "url": "https://arxiv.org/pdf/math/0205303",
+      "fetched": "2026-12-27",
+      "bytes": 130535,
+      "sha256": "2a7a8f6865177d70be8c8741fef143a948fb0d4278a07e96a3ccecb021acc7f3",
+      "scope": "Applegate, Rains and Sloane, arXiv:math/0205303. Directed coverings have a different covering condition."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2606.09600",
+      "fetched": "2026-12-27",
+      "bytes": 466539,
+      "sha256": "0b8dd64a368f9354d69ab090a97feee4a7d2cd3b1f21795b67d627525b9b902b",
+      "scope": "Florath, arXiv:2606.09600. Formal treatment of uniform covering codes."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/survey.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 159297,
+      "sha256": "366a1cee908e96d391557994cffb5ee3488f6c76c94f797332c1b42f52704eb5",
+      "scope": "Survey from the Kéri tables, including mixed classifications."
+    },
+    {
+      "url": "https://old.sztaki.hu/~keri/codes/biblio.pdf",
+      "fetched": "2026-12-27",
+      "bytes": 82916,
+      "sha256": "1b0dbbb1bad9c86d056706acd217ff887970d2c1fa7fb3f152732b0945eabf83",
+      "scope": "Bibliography from the Kéri tables."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/notes/covering-code.md",
+      "fetched": "2026-12-27",
+      "bytes": 41625,
+      "sha256": "7c1ac51c3396b1601c8fc6c82cedb4783a9fe145b91c8c736bfcd44ae55e85cd",
+      "scope": "Leaps in Bounds search notes. Checked the shell bounds and the citations to the December preprint."
+    },
+    {
+      "url": "https://github.com/daniel-munro/leaps-in-bounds",
+      "fetched": "2026-12-27",
+      "bytes": 300526,
+      "sha256": "a99f2bde4f68d5c9749d63d2e487f09b4a080efba4a25360095a7b180d8b5dde",
+      "scope": "Leaps in Bounds repository landing page."
+    },
+    {
+      "url": "https://github.com/Mapika/coldcase",
+      "fetched": "2026-12-27",
+      "bytes": 226101,
+      "sha256": "97553d1b97854bb7dedae0b1b6c483cf3e2bbf3d7d4c78dbf9981ac5e2e891ff",
+      "scope": "Marosi repository landing page."
+    },
+    {
+      "url": "https://github.com/florath/covering-codes-lean",
+      "fetched": "2026-12-27",
+      "bytes": 326817,
+      "sha256": "c7a0ee5d0010a2cd7b065483b2ef1530fb40ee7f76ee759f3eef6c48f9dac14d",
+      "scope": "Florath repository landing page."
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1002/jcd.20008",
+      "fetched": "2026-12-27",
+      "bytes": 6670,
+      "sha256": "57f07eef94996f5c54d7231175bfe245533a23502cb5240b6220cccebaa23f1d",
+      "scope": "Bertolo, Östergård and Weakley (2004). Abstract and bibliographic record only. The mixed table covers lengths at most 13 and radii at most 3, with a general lower bound for radius 1."
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1007/s10623-004-3804-8",
+      "fetched": "2026-12-27",
+      "bytes": 7604,
+      "sha256": "980ce882be1ec69b36288e808b899217f7cf0ee55863d10be6bc0f9fba0f8550",
+      "scope": "Kéri and Östergård, Bounds for Covering Codes over Large Alphabets. Bibliographic record only."
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1137/S089548019630978X",
+      "fetched": "2026-12-27",
+      "bytes": 4565,
+      "sha256": "2b50b1b0b4b2f353b72a35b9e25ba71c2af1f8b2d26e259147981e8a91be0e20",
+      "scope": "Janssen and Kilakos, Bounded Stable Sets. The abstract concerns graph colouring. No relevant covering-code table by this author pair was identified."
+    }
+  ]
+}

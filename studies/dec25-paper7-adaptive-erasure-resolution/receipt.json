@@ -1,0 +1,333 @@
+{
+  "fixed_enumeration": 9216,
+  "fractional_splits": 188,
+  "histogram_checks": 310,
+  "median_trials": 256,
+  "profiles": [
+    {
+      "F": 5,
+      "N": 3,
+      "b": 2,
+      "continuous": {
+        "active_hinge": "1/16",
+        "cubic": "17/225",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "1/30"
+      },
+      "grid": {
+        "active_hinge": "1/16",
+        "cubic": "1/9",
+        "flat_hinge": "1/24",
+        "linear": "0",
+        "square": "1/18"
+      },
+      "n": 4
+    },
+    {
+      "F": 12,
+      "N": 4,
+      "b": 4,
+      "continuous": {
+        "active_hinge": "1/8",
+        "cubic": "29/288",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "1/24"
+      },
+      "grid": {
+        "active_hinge": "1/8",
+        "cubic": "9/64",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "1/16"
+      },
+      "n": 8
+    },
+    {
+      "F": 11,
+      "N": 5,
+      "b": 3,
+      "continuous": {
+        "active_hinge": "1/40",
+        "cubic": "834/15125",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "6/275"
+      },
+      "grid": {
+        "active_hinge": "3/50",
+        "cubic": "48/625",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "4/125"
+      },
+      "n": 10
+    },
+    {
+      "F": 13,
+      "N": 6,
+      "b": 3,
+      "continuous": {
+        "active_hinge": "0",
+        "cubic": "1015/18252",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "5/234"
+      },
+      "grid": {
+        "active_hinge": "5/108",
+        "cubic": "25/324",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "5/162"
+      },
+      "n": 9
+    },
+    {
+      "F": 2,
+      "N": 3,
+      "b": 1,
+      "continuous": {
+        "active_hinge": "1/8",
+        "cubic": "13/72",
+        "flat_hinge": "0",
+        "linear": "0",
+        "square": "1/12"
+      },
+      "grid": {
+        "active_hinge": "1/8",
+        "cubic": "2/9",
+        "flat_hinge": "1/12",
+        "linear": "0",
+        "square": "1/9"
+      },
+      "n": 2
+    }
+  ],
+  "rejected": [
+    "duplicate evaluation point",
+    "fixed mean passed off as uniform",
+    "undersized repair",
+    "affine labels passed off as independent",
+    "linear visibility passed off as quadratic",
+    "fractional minimum passed off as attainable"
+  ],
+  "scaling": [
+    {
+      "argmax": [
+        2
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "2"
+        },
+        {
+          "copies": 2,
+          "energy_after": "0",
+          "energy_before": "1/120",
+          "l1": "1/6",
+          "lost": "1/4",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/4",
+      "fixed_max": "5/36",
+      "k": 2,
+      "m": 1
+    },
+    {
+      "argmax": [
+        5
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "4"
+        },
+        {
+          "copies": 4,
+          "energy_after": "0",
+          "energy_before": "1/240",
+          "l1": "1/12",
+          "lost": "1/8",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/8",
+      "fixed_max": "2813/31752",
+      "k": 5,
+      "m": 2
+    },
+    {
+      "argmax": [
+        10
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "6"
+        },
+        {
+          "copies": 6,
+          "energy_after": "0",
+          "energy_before": "1/360",
+          "l1": "1/18",
+          "lost": "1/12",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/12",
+      "fixed_max": "7491455/119352376",
+      "k": 10,
+      "m": 3
+    },
+    {
+      "argmax": [
+        17
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "8"
+        },
+        {
+          "copies": 8,
+          "energy_after": "0",
+          "energy_before": "1/480",
+          "l1": "1/24",
+          "lost": "1/16",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/16",
+      "fixed_max": "92143044146953/1910778242113224",
+      "k": 17,
+      "m": 4
+    },
+    {
+      "argmax": [
+        37
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "12"
+        },
+        {
+          "copies": 12,
+          "energy_after": "0",
+          "energy_before": "1/720",
+          "l1": "1/36",
+          "lost": "1/24",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/24",
+      "fixed_max": "174194351489018079003628082030185/5320448868164605094306530507843024",
+      "k": 37,
+      "m": 6
+    },
+    {
+      "argmax": [
+        65
+      ],
+      "cases": [
+        {
+          "copies": 1,
+          "energy_after": "0",
+          "energy_before": "1/60",
+          "l1": "1/3",
+          "lost": "1/2",
+          "ratio": "16"
+        },
+        {
+          "copies": 16,
+          "energy_after": "0",
+          "energy_before": "1/960",
+          "l1": "1/48",
+          "lost": "1/32",
+          "ratio": "1"
+        }
+      ],
+      "eps": "1/32",
+      "fixed_max": "3113769739255049000630156527828087580574137209325915331019/125970178364929681433978810776730799100811748878109182055000",
+      "k": 65,
+      "m": 8
+    }
+  ],
+  "scope": "uniform in text; fixed mean only in weakened example",
+  "sources": {
+    "references.tsv": "37528fca275c199a27ad151b4401046c52018d46f388f57b4932362e6dbce52a",
+    "source_lines.txt": "6267f7c6af6b832077aa5ecba5a6c4409f7e6e704e77607ffc4b9167c16293df"
+  },
+  "toy": {
+    "cells": 25,
+    "counts": {
+      "3": {
+        "3/2": 25,
+        "4/3": 100
+      },
+      "4": {
+        "3/2": 25,
+        "4/3": 200,
+        "43/32": 400
+      }
+    },
+    "example": {
+      "linear": {
+        "energy": "3/2",
+        "profile": [
+          "0",
+          "1",
+          "4/3",
+          "2"
+        ]
+      },
+      "quadratic": {
+        "energy": "4/3",
+        "profile": [
+          "0",
+          "2/3",
+          "4/3",
+          "2"
+        ]
+      },
+      "zero": {
+        "energy": "3/2",
+        "profile": [
+          "0",
+          "1",
+          "4/3",
+          "2"
+        ]
+      }
+    },
+    "fiber_size": 5,
+    "signed": [
+      0,
+      10
+    ]
+  }
+}

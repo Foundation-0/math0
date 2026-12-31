@@ -1,0 +1,10 @@
+name = "tcore_rank"
+version = "1.0.0"
+defaultTargets = ["TcoreRank"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "TcoreRank"

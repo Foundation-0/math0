@@ -1,0 +1,14 @@
+Records.Base compiled object identical in the two clean builds
+Records.Hamming compiled object identical in the two clean builds
+Records.Johnson compiled object identical in the two clean builds
+Records.Parity compiled object identical in the two clean builds
+Records.Dual compiled object identical in the two clean builds
+Baseline reconstruction matches all intervals byte for byte.
+Exact search reproduces the complete certificate stream byte for byte.
+658 distinct intervals, no overlap with the 34 excluded cells.
+67 distinct strict improvements, matching baseline, formal statement and axiom report.
+All 127 theorem names audited. Bound statements use propext, Classical.choice, Quot.sound.
+Counts per route {'D': 42, 'S': 6, 'N': 19}
+Constant weight by distance {6: 12, 10: 4, 12: 13, 14: 3}
+Unrestricted by alphabet {2: 2, 3: 9, 4: 14, 5: 10}
+Earlier unrestricted bounds {'stronger': 30, 'equal': 5}

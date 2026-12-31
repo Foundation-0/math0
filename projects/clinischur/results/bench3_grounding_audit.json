@@ -1,0 +1,280 @@
+{
+ "cohort": {
+  "I(X;Y)": 0.001811,
+  "audit": {
+   "I(X;E|Y)": 0.003029,
+   "I(X;Y)": 0.001811,
+   "I(X;Y,E|Z)": 0.0,
+   "I(X;Z)": 0.00484,
+   "I(X;Z|Y,E)": 0.0,
+   "bayes_error": {
+    "Y": "1/4",
+    "Y,E": "1/4",
+    "Z": "1/4",
+    "prior": "1/4"
+   },
+   "fano_bound": {
+    "Y": 0.248358,
+    "Y,E": 0.24564,
+    "Z": 0.24564,
+    "prior": 0.25
+   },
+   "flags": [
+    "INFORMATIVE_BUT_SAME_ERROR: E adds information but does not lower the Bayes error"
+   ],
+   "gain": 0.003029,
+   "identity_exact": true,
+   "markov": true
+  },
+  "pair": {
+   "precision_gain": 2.062785,
+   "reference": 165,
+   "sentinel": true,
+   "signal": 3,
+   "univariate_rank": 451
+  },
+  "patients": 8000,
+  "reference_alone": {
+   "null_mean": 0.000166,
+   "p": 0.514,
+   "plug_in": 0.000131
+  },
+  "reference_given_signal_assay": {
+   "null_mean": 0.001132,
+   "p": 0.002,
+   "plug_in": 0.003029
+  }
+ },
+ "follow_up_ranking": [
+  {
+   "alone": 0.248295,
+   "assay": "orthogonal_assay",
+   "bayes_error": "5237/25000",
+   "bayes_error_float": 0.20948,
+   "conditional": 0.214861,
+   "per_cost": 0.001791
+  },
+  {
+   "alone": 0.0,
+   "assay": "nuisance_reference",
+   "bayes_error": "3679/12500",
+   "bayes_error_float": 0.29432,
+   "conditional": 0.016692,
+   "per_cost": 0.001391
+  },
+  {
+   "alone": 0.017204,
+   "assay": "correlated_marker",
+   "bayes_error": "14569/50000",
+   "bayes_error_float": 0.29138,
+   "conditional": 0.008736,
+   "per_cost": 0.000218
+  },
+  {
+   "alone": 0.009792,
+   "assay": "repeat_of_intake",
+   "bayes_error": "739/2500",
+   "bayes_error_float": 0.2956,
+   "conditional": 0.0,
+   "per_cost": 0.0
+  }
+ ],
+ "grounded": {
+  "best_single_call": {
+   "I(X;E|Y)": 0.214861,
+   "I(X;Y)": 0.07808,
+   "I(X;Y,E|Z)": 0.068854,
+   "I(X;Z)": 0.224087,
+   "I(X;Z|Y,E)": 0.0,
+   "bayes_error": {
+    "Y": "739/2500",
+    "Y,E": "5237/25000",
+    "Z": "5237/25000",
+    "prior": "3/10"
+   },
+   "fano_bound": {
+    "Y": 0.249479,
+    "Y,E": 0.147189,
+    "Z": 0.176633,
+    "prior": 0.296102
+   },
+   "flags": [
+    "COMPRESSION_LOSS: the score discards information in (Y, E)"
+   ],
+   "gain": 0.146007,
+   "identity_exact": true,
+   "markov": true
+  },
+  "four_level_risk": {
+   "I(X;E|Y)": 0.214861,
+   "I(X;Y)": 0.07808,
+   "I(X;Y,E|Z)": 0.040499,
+   "I(X;Z)": 0.252442,
+   "I(X;Z|Y,E)": 0.0,
+   "bayes_error": {
+    "Y": "739/2500",
+    "Y,E": "5237/25000",
+    "Z": "23831/100000",
+    "prior": "3/10"
+   },
+   "fano_bound": {
+    "Y": 0.249479,
+    "Y,E": 0.147189,
+    "Z": 0.164175,
+    "prior": 0.296102
+   },
+   "flags": [
+    "COMPRESSION_LOSS: the score discards information in (Y, E)"
+   ],
+   "gain": 0.174363,
+   "identity_exact": true,
+   "markov": true
+  },
+  "full_posterior": {
+   "I(X;E|Y)": 0.214861,
+   "I(X;Y)": 0.07808,
+   "I(X;Y,E|Z)": 0.0,
+   "I(X;Z)": 0.292941,
+   "I(X;Z|Y,E)": 0.0,
+   "bayes_error": {
+    "Y": "739/2500",
+    "Y,E": "5237/25000",
+    "Z": "5237/25000",
+    "prior": "3/10"
+   },
+   "fano_bound": {
+    "Y": 0.249479,
+    "Y,E": 0.147189,
+    "Z": 0.147189,
+    "prior": 0.296102
+   },
+   "flags": [],
+   "gain": 0.214861,
+   "identity_exact": true,
+   "markov": true
+  },
+  "ignores_follow_up": {
+   "I(X;E|Y)": 0.214861,
+   "I(X;Y)": 0.07808,
+   "I(X;Y,E|Z)": 0.214861,
+   "I(X;Z)": 0.07808,
+   "I(X;Z|Y,E)": 0.0,
+   "bayes_error": {
+    "Y": "739/2500",
+    "Y,E": "5237/25000",
+    "Z": "739/2500",
+    "prior": "3/10"
+   },
+   "fano_bound": {
+    "Y": 0.249479,
+    "Y,E": 0.147189,
+    "Z": 0.249479,
+    "prior": 0.296102
+   },
+   "flags": [
+    "COMPRESSION_LOSS: the score discards information in (Y, E)"
+   ],
+   "gain": 0.0,
+   "identity_exact": true,
+   "markov": true
+  }
+ },
+ "informative_same_error": {
+  "I(X;E|Y)": 0.085111,
+  "I(X;Y)": 0.0,
+  "I(X;Y,E|Z)": 0.0,
+  "I(X;Z)": 0.085111,
+  "I(X;Z|Y,E)": 0.0,
+  "bayes_error": {
+   "Y": "1/5",
+   "Y,E": "1/5",
+   "Z": "1/5",
+   "prior": "1/5"
+  },
+  "fano_bound": {
+   "Y": 0.2,
+   "Y,E": 0.145764,
+   "Z": 0.145764,
+   "prior": 0.2
+  },
+  "flags": [
+   "INFORMATIVE_BUT_SAME_ERROR: E adds information but does not lower the Bayes error"
+  ],
+  "gain": 0.085111,
+  "identity_exact": true,
+  "markov": true
+ },
+ "leaking_score": {
+  "I(X;E|Y)": 0.214861,
+  "I(X;Y)": 0.07808,
+  "I(X;Y,E|Z)": 0.070377,
+  "I(X;Z)": 0.26814,
+  "I(X;Z|Y,E)": 0.045576,
+  "bayes_error": {
+   "Y": "739/2500",
+   "Y,E": "5237/25000",
+   "Z": "25663/125000",
+   "prior": "3/10"
+  },
+  "fano_bound": {
+   "Y": 0.249479,
+   "Y,E": 0.147189,
+   "Z": 0.157482,
+   "prior": 0.296102
+  },
+  "flags": [
+   "MARKOV_VIOLATION: the score depends on the disease state beyond (Y, E)",
+   "ERROR_BELOW_FLOOR: the score beats the Bayes error of (Y, E)",
+   "COMPRESSION_LOSS: the score discards information in (Y, E)"
+  ],
+  "gain": 0.19006,
+  "identity_exact": true,
+  "markov": false
+ },
+ "max_float_residual": "2.22e-15",
+ "omitted_stage": {
+  "actual": 0.0,
+  "apparent": 0.693147,
+  "leak": true,
+  "log2": 0.693147,
+  "score_flags": [
+   "MARKOV_VIOLATION: the score depends on the disease state beyond (Y, E)",
+   "GAIN_EXCEEDS_EVIDENCE: I(X;Z) - I(X;Y) > I(X;E|Y)",
+   "ERROR_BELOW_FLOOR: the score beats the Bayes error of (Y, E)",
+   "NO_NEW_EVIDENCE: I(X;E|Y) = 0, so no score of (Y, E) can beat Y"
+  ]
+ },
+ "overfitted_recalibration": {
+  "apparent_error_in_sample": [
+   0.173213,
+   0.001216
+  ],
+  "bayes_floor": "467251/2198894",
+  "bayes_floor_float": 0.212494,
+  "levels": 60,
+  "patients": 250,
+  "share_of_trials_apparently_below_floor": 0.966667,
+  "share_of_trials_truly_below_floor": 0.0,
+  "true_error": [
+   0.24677,
+   0.000787
+  ]
+ },
+ "refinery": {
+  "I(X;Y)": 0.07808,
+  "bayes_error_of_Y": "739/2500",
+  "bayes_error_of_Y_float": 0.2956,
+  "best_bayes_error": "739/2500",
+  "by_kind": {
+   "deterministic": 203,
+   "random_chain_1": 100,
+   "random_chain_2": 25,
+   "random_chain_3": 25,
+   "random_chain_4": 25,
+   "random_chain_5": 25
+  },
+  "largest_information_gain": 0.0,
+  "passing_every_exact_check": 403,
+  "scores_tested": 403
+ }
+}

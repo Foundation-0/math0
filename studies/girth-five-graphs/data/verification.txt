@@ -1,0 +1,117 @@
+27 December 2026
+
+C++17 search replay
+Both the edge and cut files matched byte for byte.
+31 graphs, 26571 edges, no triangles or quadrilaterals.
+
+Python tests
+124 planted cycles rejected
+124 planted cycles rejected
+124 planted cycles rejected
+src/intersect.py -I -B Accepted 31 graphs and 26571 edges by set intersection.
+src/intersect.py -I -O -B Accepted 31 graphs and 26571 edges by set intersection.
+src/intersect.py -I -B -W error Accepted 31 graphs and 26571 edges by set intersection.
+src/paths.py -I -B Verified 31 orders and 272220 two-edge paths.
+src/paths.py -I -O -B Verified 31 orders and 272220 two-edge paths.
+src/paths.py -I -B -W error Verified 31 orders and 272220 two-edge paths.
+60 damaged files rejected
+
+Comparisons with the pinned data
+137 induced maximum from 145 713 new 715
+138 induced maximum from 145 722 new 724
+139 induced maximum from 145 731 new 733
+140 induced maximum from 145 740 new 742
+141 induced maximum from 145 749 new 750
+142 induced maximum from 145 757 new 759
+143 induced maximum from 145 766 new 767
+144 induced maximum from 145 775 new 776
+146 also reachable from 145 with 793 edges
+147 also reachable from 145 with 802 edges
+148 also reachable from 145 with 811 edges
+149 also reachable from 145 with 820 edges
+150 also reachable from 145 with 829 edges
+151 also reachable from 163 with 838 edges
+152 also reachable from 163 with 847 edges
+153 also reachable from 163 with 856 edges
+154 also reachable from 163 with 866 edges
+155 also reachable from 163 with 875 edges
+156 also reachable from 163 with 885 edges
+157 also reachable from 163 with 894 edges
+158 also reachable from 163 with 904 edges
+159 also reachable from 163 with 914 edges
+160 also reachable from 163 with 924 edges
+164 also reachable from 163 with 953 edges
+165 also reachable from 163 with 957 edges
+166 also reachable from 163 with 961 edges
+167 also reachable from 163 with 966 edges
+168 also reachable from 163 with 970 edges
+169 also reachable from 163 with 975 edges
+170 also reachable from 163 with 980 edges
+171 also reachable from 163 with 985 edges
+
+Lean 4.37.1
+'Girth.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.graph171' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Girth.bound171' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+Fresh kernel check of Girth exited 0.

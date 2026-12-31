@@ -16,21 +16,27 @@
 
   const links = [...document.querySelectorAll(".toc a")];
   const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-  let here = -2;
+  let here = -2, scheduled = false;
   function update() {
     const y = window.scrollY, room = document.documentElement.scrollHeight - window.innerHeight;
+    scheduled = false;
+    let k = -1;
+    heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) k = i; });
     if (bar) bar.style.transform = `scaleX(${room > 0 ? Math.min(1, y / room) : 0})`;
     // the world is bright behind the title and sinks to near black behind the text
     if (bg && rest) bg.dimTarget = rest + (dim - rest) * Math.max(0, 1 - y / (window.innerHeight * 0.55));
-    let k = -1;
-    heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) k = i; });
     if (k !== here) {
       here = k;
       links.forEach((a, i) => { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }
   }
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
 
   document.addEventListener("DOMContentLoaded", () => {
     if (window.katex) each(".tex[data-tex]", (el) => window.katex.render(el.dataset.tex, el, { displayMode: el.classList.contains("block"), throwOnError: false }));
@@ -43,6 +49,6 @@
     const reach = () => each(".tex.block", (el) => { if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; });
     reach();
     if (document.fonts) document.fonts.ready.then(reach);
-    update();
+    schedule();
   });
 })();

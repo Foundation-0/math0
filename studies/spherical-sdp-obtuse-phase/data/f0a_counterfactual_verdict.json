@@ -1,0 +1,54 @@
+{
+  "eps": "1/20",
+  "gates": {
+    "decoy_collapse": {
+      "chance": "1/2",
+      "decoy_score": "1/2",
+      "max_decoy_ratio": "1/10",
+      "real_score": "1"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "max_drop": "1/100",
+      "perturbed_scores": {
+        "positive_scale_invariance": "1",
+        "shell_permutation": "1",
+        "signed_diagonal_congruence": "1"
+      },
+      "required": [
+        "shell_permutation",
+        "signed_diagonal_congruence",
+        "positive_scale_invariance"
+      ]
+    },
+    "frame_parity": {
+      "actual_count": 16,
+      "expected_count": 16
+    },
+    "positive_control": {
+      "control_score": "1",
+      "min_control": "9/10"
+    }
+  },
+  "schema": "counterfactual_harness.verdict.v1",
+  "slices": [
+    {
+      "id": "three_pt_phase_low_dim_balanced",
+      "nop_floor": "1/2",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "three_pt_phase_high_dim_balanced",
+      "nop_floor": "1/2",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "m_point_clique_cutoff",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"D":2,"K":8192,"d":5,"id":"s25_8192_5_impurity_impure","k":13,"kind":"impurity","mode":"impure","n":25,"novelty":"N0","proof":{"D0":-410,"D1":-72,"D2":-27,"D3":-4,"D4":-1,"H0":655360,"I":4194304000},"scope":"stabilizer","statement":"exclude impure [[25,13,5]] at distance at least 5"}
