@@ -1,11 +1,15 @@
 # Two exact bounds for 3-uniform hypergraphs
 
-This study proves a finite upper bound for 3-graphs that avoid three edges on four vertices and finds the best limiting density of an iterated construction that avoids the tight five-cycle. The [manuscript](MANUSCRIPT.md) gives the proofs and places them in the literature.
+This study reproduces a classical finite upper bound for 3-graphs that avoid three edges on four vertices and verifies the known best limiting density of an iterated construction that avoids the tight five-cycle. The [manuscript](MANUSCRIPT.md) gives the proofs and places them in the literature.
 
-| Forbidden 3-graph | Result proved here |
+| Forbidden 3-graph | Self-contained verification |
 | ----------------- | ------------------ |
 | $K_4^{(3)-}$ | At most $\lfloor n^2(n-1)/18\rfloor$ edges, with equality at $n=3,4,5,6$. The limiting upper bound from this argument is $1/3$. |
-| Tight $C_5^{(3)}$ | The recursive $AAB$ construction has optimal limiting density $2\sqrt{3}-3$, with unique optimal constant recursive weight $(\sqrt{3}-1)/2$. |
+| Tight $C_5^{(3)}$ | The Mubayi–Rödl recursive $AAB$ family has optimal limiting density $2\sqrt{3}-3$, with unique optimal constant recursive weight $(\sqrt{3}-1)/2$. |
+
+The two results are known; no priority is claimed. The unrestricted tight-cycle equality appears in Graham’s November preprint and Dvořák–Lidický–Pfender–Volec’s December preprint (linked in the manuscript); their proofs are not verified or used here. The upper bound in Part II is restricted to the recursive family.
+
+The legacy `flag_gap` field checks arithmetic on a fixed unsourced constant, not a flag-algebra bound. The corresponding flag sampling fixtures are not proof certificates for either theorem.
 
 ## Run the checks
 

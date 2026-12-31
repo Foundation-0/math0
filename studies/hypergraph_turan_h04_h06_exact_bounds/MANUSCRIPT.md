@@ -1,6 +1,6 @@
 # An elementary finite bound and a recursive optimum for 3-graphs
 
-Every $n$-vertex 3-graph in which four vertices span at most two edges has at most $\lfloor n^2(n-1)/18\rfloor$ edges. This bound is attained for $n=3,4,5,6$. An iterated two-part construction that avoids the tight five-cycle reaches limiting density $2\sqrt{3}-3$. A square identity gives its unique optimal constant part ratio.
+We reproduce the classical codegree bound: every $n$-vertex 3-graph in which four vertices span at most two edges has at most $\lfloor n^2(n-1)/18\rfloor$ edges. This bound is attained for $n=3,4,5,6$. Mubayi–Rödl’s known iterated two-part construction that avoids the tight five-cycle reaches limiting density $2\sqrt{3}-3$. A square identity gives its unique optimal constant part ratio.
 
 ## Definitions and density
 
@@ -43,11 +43,7 @@ $$
 M\le\left\lfloor\frac{n^2(n-1)}{18}\right\rfloor.
 $$
 
-Dividing the unfloored bound by $\binom n3$ gives $n/(3(n-2))$, and hence $\pi(K_4^{(3)-})\le1/3$. The certificate also records the rational flag bound $1666666677/5000000000$, which lies just above $1/3$. Both engines verify the exact gap to $1/3$:
-$$
-\frac{1666666677}{5000000000}-\frac13
-=\frac{31}{15000000000}>\frac{1}{1500000000}.
-$$
+Dividing the unfloored bound by $\binom n3$ gives $n/(3(n-2))$, and hence $\pi(K_4^{(3)-})\le1/3$. The legacy certificate field `flag_gap` is only an arithmetic test comparing an unsourced fixed rational number with $1/3$; it is not evidence of any flag-algebra bound, has no flag certificate, and is not used in either theorem. It is retained solely to preserve the existing verifier and regression fixtures.
 
 ### Extremal examples on three through six vertices
 
@@ -62,29 +58,13 @@ The vertices in the table are $0,\ldots,n-1$ and each three-digit string denotes
 
 Every four-subset in these examples has at most two edges. Both verifiers count these edges and check the two codegree identities on each example. They also enumerate all 16 possible labelled edge sets on four vertices. The 11 permitted sets are the empty set, the four single-edge sets and the six two-edge sets.
 
-### Flag product normalisation
-
-In an $n$-vertex host, a type labels $l$ vertices of a fixed 3-graph and an $m$-vertex flag extends it by $a=m-l$ unlabelled vertices. The two extensions in a product are ordered as first and second. Their added vertex sets are individually unordered and disjoint. For $2m-l\le n$, the total number of samples is
-$$
-(n)_l\binom{n-l}{m-l}\binom{n-m}{m-l},
-\qquad (n)_l=n(n-1)\cdots(n-l+1).
-$$
-
-The first factor counts injections of the $l$ labels, including those that fail the type test. A failed type contributes zero to the numerator. The other factors choose the first extension and then the second. For an unlabelled induced graph density, the denominator counts all vertex subsets of the same size instead. Each subset contributes once to the density of its induced isomorphism class.
-
-For fixed roots and a matching type, let $w$ be the vector of flag probabilities for one uniform extension. If the two extension sets are sampled independently, the expected value of a matrix entry of $Q$ indexed by the two flags is $w^\mathsf{T}Qw$. This is nonnegative for positive semidefinite $Q$, meaning $x^\mathsf{T}Qx\ge0$ for all real vectors $x$.
-
-The probability of overlap in the independent sampling is at most $a^2/(n-l)$. Conditioning on disjoint extensions therefore changes the expectation by a quantity tending to zero at fixed $l,m,Q$. Averaging over the roots gives an asymptotically nonnegative term $\mathcal Q$. To certify an upper bound $B$ for an objective density $f$, the slack to check is $B-f-\mathcal Q$.
-
-The verifiers check the denominator on six parameter choices. The six-vertex example also checks the sign convention. With empty and single-edge flags on triples and $Q=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$, there are 20 ordered pairs of disjoint triples. The two mixed cells each occur ten times. Here $\mathcal Q=-1$, $f=1/2$, and $1-f-\mathcal Q=3/2$.
-
 ### Attribution
 
-The elementary $1/3$ bound is due to de Caen (Ars Combin. 16, 1983, 5-10). Frankl and Füredi (Discrete Math. 50, 1984, 323-328) gave the construction attaining limiting density $2/7$ and conjectured it optimal.
+The finite inequality above is the classical codegree count giving the elementary $1/3$ density bound due to de Caen (Ars Combin. 16, 1983, 5-10). Frankl and Füredi (Discrete Math. 50, 1984, 323-328) gave the construction attaining limiting density $2/7$ and conjectured it optimal.
 
 The flag method of Razborov gave further upper bounds, including Baber and Talbot's $0.2871$ ([arXiv:1004.3733](https://arxiv.org/abs/1004.3733)) and Falgas-Ravry and Vaughan's $0.286889$ ([doi:10.1017/S0963548312000508](https://doi.org/10.1017/S0963548312000508)).
 
-A different known finite upper bound for the same problem is $(n^3-n)/21$. Before flooring it is weaker than $n^2(n-1)/18$ for $n<6$, equal at $n=6$, and stronger for $n>6$, since their difference is $n(n-1)(6-n)/126$. After flooring the two bounds agree through $n=8$, and the first strict improvement is at $n=9$. The proof here concerns the elementary finite bound.
+For $n=6^k$, the Frankl–Füredi recursive construction has $M(n)=(n^3-n)/21$ edges: the six-vertex ten-edge template yields the recursion $M(n)=10(n/6)^3+6M(n/6)$, with $M(1)=0$. This is a construction count and hence a lower bound at these sizes, not an upper bound. The present proof gives only the classical finite upper bound above.
 
 ## Part II. The tight five-cycle in the recursive construction
 
@@ -162,6 +142,6 @@ For the larger convergent graphs it counts $\binom{a_i}{2}b_i$ at each split and
 
 Mubayi and Rödl gave the recursive lower bound in 2002 ([doi:10.1006/jcta.2002.3284](https://doi.org/10.1006/jcta.2002.3284)). The equality for unrestricted $C_5^{(3)}$-free 3-graphs was conjectured and stated explicitly by Mubayi, Pikhurko and Sudakov in the AIM problem list *Hypergraph Turán problem: some open questions* (2011).
 
-Razborov's flag computation gave the upper bound $0.4683$, and Falgas-Ravry and Vaughan improved it to $0.468287$ in the paper cited in Part I.
+Historical flag bounds include Razborov’s $0.4683$, Falgas-Ravry and Vaughan’s $0.468287$, and Lidický–Volec’s numerical $0.465031$ ([arXiv:2610.33850v1](https://arxiv.org/html/2610.33850v1), §6). The unrestricted equality is now claimed by P. Graham’s [*The Turán density of the tight five-cycle*, hexagon:2611.00770v1](https://hexagonmath.org/pdf/2611.00770v1), 20 November 2026, Theorem 1, and reproved in Michal Dvořák, Bernard Lidický, Florian Pfender and Jan Volec, [*The codegree-squared density of tight cycles*, arXiv:2612.00820v1](https://arxiv.org/html/2612.00820v1), 1 December 2026, Theorem 2. These are preprint claims confirmed from their primary texts; this study has not independently verified their proofs or certificates. Neither is needed for the elementary arguments here.
 
-The argument here gives the lower bound for all $C_5^{(3)}$-free 3-graphs and the matching upper bound within the recursive family.
+The argument here is a self-contained verification of the known Mubayi–Rödl recursive optimum and gives the lower bound for the unrestricted extremal problem and the matching upper bound within the recursive family only. No priority is claimed for the optimum or for the classical codegree inequality.
