@@ -1,0 +1,33 @@
+Running as unit: run-p529093-i4743579.scope; invocation ID: 69c87cb3abba47428ea3f3d4af02443b
+✔ [3/5] Built GdCounterAuditPlus (1.5s)
+Build completed successfully (5 jobs).
+LAKE_BUILD_RC=0
+LEAN_WAE_RC=0
+LEANCHECKER_RC=0
+'GdCounter.d4_chain' does not depend on any axioms
+'GdCounter.d4_optimum' does not depend on any axioms
+'GdCounter.d4_tree' depends on axioms: [propext, Classical.choice]
+'GdCounter.d5_chain' does not depend on any axioms
+'GdCounter.d5_optimum' does not depend on any axioms
+'GdCounter.d5s_chain' does not depend on any axioms
+'GdCounter.d5s_optimum' does not depend on any axioms
+'GdCounter.d5s_tree' depends on axioms: [propext, Classical.choice]
+'GdCounter.d5_tree' depends on axioms: [propext, Classical.choice]
+'GdCounter.d6_chain' does not depend on any axioms
+'GdCounter.d6_optimum' does not depend on any axioms
+'GdCounter.d6part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6part5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6part6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.d6s_chain' does not depend on any axioms
+'GdCounter.d6s_optimum' does not depend on any axioms
+'GdCounter.d6s_tree' depends on axioms: [propext, Classical.choice]
+'GdCounter.d6_tree' depends on axioms: [propext, Classical.choice]
+'GdCounter.halfBlockedByShortAxis' does not depend on any axioms
+'GdCounter.wallD3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.wallD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.wallD5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GdCounter.wallD6' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_RC=0
