@@ -14,7 +14,7 @@ The error is uniform in $T$. The coefficient $\lambda$ is maximal for the pointw
 
 ## Tournaments, types and extensions
 
-A tournament is an orientation of a complete graph with one arc on each pair. The target $G_3$ has a pivot $0$ and six other vertices in the order $1,\ldots,6$, coloured alternately red and blue starting with red. Same-colour pairs point forward in that order and mixed pairs point backward. The pivot beats red and loses to blue.
+A tournament is an orientation of a complete graph with one arc on each pair. The target $G_3$ is the pivot tournament of [Sikora and Kuc, arXiv:2612.14000v3, §5.5](https://arxiv.org/abs/2612.14000v3), credited there with the $7/64$ lower bound (as recorded in #507). It has a pivot $0$ and six other vertices in the order $1,\ldots,6$, coloured alternately red and blue starting with red. Same-colour pairs point forward in that order and mixed pairs point backward. The pivot beats red and loses to blue.
 
 The colours specify the target's arcs. Induced densities and all flags use the resulting uncoloured tournament. On vertices $0,\ldots,k-1$, the bit at $b(i,j)=j(j-1)/2+i$, for $i<j$, is one when $i$ beats $j$.
 
@@ -182,7 +182,7 @@ Every matrix and flag size is fixed, giving the claimed uniform $O(n^{-1})$.
 
 ## Sharpness of the unpenalized density and scope
 
-For the lower value, sample $n$ independent uniform points on a circle and orient each pair from a point to those in its next open semicircle. Antipodal or coincident samples have probability zero. Order a set of seven sampled points by angle modulo a half turn. Each then has an independent fair bit for its choice of half.
+The $7/64$ lower value is credited to Sikora and Kuc above; the carousel-limit identification in the earlier report uses [Coregliano, arXiv:1503.04124v2, Lemma 3.2](https://arxiv.org/abs/1503.04124v2). For the lower value, sample $n$ independent uniform points on a circle and orient each pair from a point to those in its next open semicircle. Antipodal or coincident samples have probability zero. Order a set of seven sampled points by angle modulo a half turn. Each then has an independent fair bit for its choice of half.
 
 Pairs of equal bits point forward in the order and pairs of opposite bits point backward. Number the binary words by reading the bit at position $i$ with weight $2^i$. The integers yielding the target orbit are
 
@@ -192,11 +192,11 @@ $$
 
 Thus the expected target density is $14/128=7/64$. At each $n$ some tournament has density at least this expectation. The upper inequality implies that the limiting maximum target density equals $7/64$.
 
-The earlier study *Exact flag certificates for small tournaments*, a research record dated 30 December 2026, established the same unpenalized value, the contrast term, and the diamond coefficient $1/125$. Its $G_3$ certificate file has SHA-256 `4346c0b227d4ebf6370ef0f1abdfedd22bcf9476b177bbd305917008929757e3`.
+The earlier study [merged #507, *Exact-rational flag-algebra certificates for small tournaments*, Section 1](https://github.com/Foundation-0/math0/blob/3b1e001de7378fb998bbaa77d67749af946a9642/studies/tournament-flag-algebra-certificates/REPORT.md), dated 30 December 2026, established the same unpenalized value, the contrast term, and the diamond coefficient $1/125$. Section 1 already publishes minimum nonzero slack $66534694309/7257600000000$. The minimizer (canonical mask 34961) has four diamond four-sets out of $\binom{7}{4}=35$, so multiplying that published slack by $35/4$ gives exactly $\lambda=66534694309/829440000000$. Its $G_3$ certificate file has SHA-256 `4346c0b227d4ebf6370ef0f1abdfedd22bcf9476b177bbd305917008929757e3`.
 
 The certificate here retains its target, root and flag order, all fifteen matrices, and the normalized slack on each model.
 
-It replaces the indicator of a positive diamond count by the diamond incidence itself. Maximality here concerns the pointwise slack comparison for these fixed matrices. Global optimality of the diamond coefficient and uniqueness of finite extremizers remain outside this claim.
+The incremental result is the pointwise accounting by diamond incidence rather than charging an indicator of a positive diamond count. It does not introduce new matrices or a new sharp inducibility value. Maximality here concerns the pointwise slack comparison for these fixed matrices. Global optimality of the diamond coefficient and uniqueness of finite extremizers remain outside this claim.
 
 ## Reproduction
 
