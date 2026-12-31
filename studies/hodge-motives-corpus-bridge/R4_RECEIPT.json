@@ -1,0 +1,56 @@
+{
+ "checks": 140,
+ "mutants": 200,
+ "runs": [
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "program": "verify_hodge_motives_bridge.py",
+   "stdout_sha256": "e4ad0cb25eaf05622213c6d41ccc94d15c96a57c62a501e7ac83040da8dd3794",
+   "summary": "PASS: 140/140 checks, 15371 items, 18 groups"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "program": "mutate_hodge_motives_bridge.py",
+   "stdout_sha256": "8de328f1f5ce17b8e7eb092a81e513e2f2066e937e070a118eb95f05ae5d9ce1",
+   "summary": "200/200 killed, 0 survivors, 0 misattributed, 0 exception-only, 0 invalid; 192 formula or input mutants, 8 claimed-value mutants"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "program": "verify_hodge_motives_bridge.py",
+   "stdout_sha256": "e4ad0cb25eaf05622213c6d41ccc94d15c96a57c62a501e7ac83040da8dd3794",
+   "summary": "PASS: 140/140 checks, 15371 items, 18 groups"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "program": "mutate_hodge_motives_bridge.py",
+   "stdout_sha256": "8de328f1f5ce17b8e7eb092a81e513e2f2066e937e070a118eb95f05ae5d9ce1",
+   "summary": "200/200 killed, 0 survivors, 0 misattributed, 0 exception-only, 0 invalid; 192 formula or input mutants, 8 claimed-value mutants"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "program": "verify_hodge_motives_bridge.py",
+   "stdout_sha256": "e4ad0cb25eaf05622213c6d41ccc94d15c96a57c62a501e7ac83040da8dd3794",
+   "summary": "PASS: 140/140 checks, 15371 items, 18 groups"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "program": "mutate_hodge_motives_bridge.py",
+   "stdout_sha256": "8de328f1f5ce17b8e7eb092a81e513e2f2066e937e070a118eb95f05ae5d9ce1",
+   "summary": "200/200 killed, 0 survivors, 0 misattributed, 0 exception-only, 0 invalid; 192 formula or input mutants, 8 claimed-value mutants"
+  }
+ ],
+ "sources": {
+  "MANUSCRIPT.md": "35b40c20c81a7c3d0a8bd42d694b13394db3ee0be52cfb9ceccb20fb5abf323e",
+  "mutate_hodge_motives_bridge.py": "81a83acca82569005d6f92d0619bad01642683011a05b7bc767c4e478147a414",
+  "run_r4.py": "285b1f23db07899be78b89be4b46a3d31a775cab4cc9d1f7a3ce0ee548db7ccf",
+  "verify_hodge_motives_bridge.py": "ba5723053a18aa1ad886e8df150460a2b7ecf25179aa9e5ca5965349a0371b4b"
+ },
+ "status": "PASS",
+ "usage_tests": 24
+}
