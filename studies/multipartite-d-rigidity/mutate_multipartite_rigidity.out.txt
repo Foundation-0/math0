@@ -1,0 +1,210 @@
+ok       baseline S0 dmax=8
+ok       baseline S1 dmax=4
+ok       baseline S1 dmax=5
+ok       baseline S1 dmax=6
+ok       baseline S1 dmax=7
+ok       baseline S1 dmax=8
+ok       baseline S1 dmax=14
+ok       baseline S1,S2,S3,S4 dmax=5
+ok       baseline S10 dmax=4
+ok       baseline S11 dmax=8
+ok       baseline S11 dmax=14
+ok       baseline S2 dmax=5
+ok       baseline S2 dmax=7
+ok       baseline S2 dmax=8
+ok       baseline S2 dmax=9
+ok       baseline S2 dmax=10
+ok       baseline S2 dmax=12
+ok       baseline S2 dmax=13
+ok       baseline S3 dmax=9
+ok       baseline S3 dmax=11
+ok       baseline S3 dmax=13
+ok       baseline S4 dmax=5
+ok       baseline S4 dmax=8
+ok       baseline S4 dmax=9
+ok       baseline S5 dmax=8
+ok       baseline S5 dmax=9
+ok       baseline S5 dmax=10
+ok       baseline S5 dmax=11
+ok       baseline S5c dmax=11
+ok       baseline S5c dmax=12
+ok       baseline S5c dmax=14
+ok       baseline S6 dmax=8
+ok       baseline S7 dmax=10
+ok       baseline S7 dmax=13
+ok       baseline S7 dmax=16
+ok       baseline S8 dmax=11
+ok       baseline S8 dmax=12
+ok       baseline S9 dmax=5
+ok       baseline S9 dmax=8
+ok       baseline S9 dmax=16
+killed   C01 [S0,d<=8] Q1 = 2305843009213693953
+killed   C02 [S0,d<=8] Q2 = 2147483649
+killed   C03 [S0,d<=8] Q2 = 1000003
+killed   C04 [S0,d<=8] import ast assert True
+killed   C05 [S0,d<=8] QDMAX = 13.0
+killed   C06 [S6,d<=8] return (delta + 3) * (delta + 2) // 2 if delta >= 0 else 0
+killed   C07 [S2,d<=9] return (delta + 1) * delta // 2 if delta >= 0 else 0
+killed   C08 [S2,d<=13] // 2 if delta >= 1 else 0
+killed   C09 [S5,d<=9] return edges - d * n + d * (d - 1) // 2
+killed   C10 [S1,d<=7] return edges - d * n + d * (d + 1) // 2 + 1
+killed   C11 [S2,d<=12] if e > 1: w += e
+killed   C12 [S2,d<=9] if best is None or w - a > best: best = w - a + 1
+killed   C13 [S2,d<=12] if j < i: e = pos_binom
+killed   C14 [S2,d<=9] w = max(w, e)
+killed   C15 [S2,d<=8] - s
+killed   C16 [S2,d<=13] - pos_binom(s - 2 * (n - d - 1) - 1) - s - 1
+killed   C17 [S2,d<=13] - pos_binom(s - 2 * (n - d - 1) - 1) - s + 1
+killed   C18 [S5,d<=9] return max(0, star(d, t))+1
+killed   C19 [S3,d<=11] maxwell(d, t) >= 0 and triangle(d, t) <= 0
+killed   C20 [S3,d<=13] maxwell(d, t) >= 0 and star(d, t) <= 0
+killed   C21 [S3,d<=9] maxwell(d, t) >= 1 and star(d, t) <= 0 and triangle(d, t) <= 0
+killed   C22 [S3,d<=9] d, t = d, t[:-1]
+killed   C23 [S1,d<=4] r = False
+killed   C24 [S2,d<=9] if e >= 6 and (min(a, b)
+killed   C25 [S2,d<=10] a + b <= pos_binom(e)):
+killed   C26 [S2,d<=9] a + b < pos_binom(e) - 1):
+killed   C27 [S5,d<=8] tot += tri_n(a[s])
+killed   C28 [S5,d<=8] for size in (1, 2):
+killed   C29 [S5,d<=9] f = max(0, a - d) * max(0, n - a - d)
+killed   C30 [S5,d<=9] f = max(0, a - d - 2) * max(0, n - a - d - 1)
+killed   C31 [S5,d<=9] for mask in range(2, 1 << (k - 1)):
+killed   C32 [S2,d<=9] for x in range(low, min(cap, rem // 2)):
+killed   C33 [S2,d<=9] for x in range(low + 1, min(cap, rem // 2) + 1):
+killed   C34 [S2,d<=5] for rho in range(1, d + 1):
+killed   C35 [S2,d<=9] for rho in range(0, d - 4):
+killed   C36 [S2,d<=9] b = max(d + 1, top)
+killed   C37 [S1,d<=7] if maxwell(d, t) >= 0 and (star
+killed   C38 [S1,d<=7] if sum(t) >= d + 2 and maxwell(d, t) >= 1 and (star
+killed   C39 [S1,d<=6] for j in range(3, h): sh
+killed   C40 [S1,d<=6] lim = (n - d) * (n - d - 1) // 2 - 1
+killed   C41 [S1,d<=6] for n in range(d + 2, h - 1): lim
+killed   C42 [S1,d<=6] min(t[-1], h - 1 - n)
+killed   C43 [S1,d<=6] c2 >= (n - d) * (n - d - 1)
+killed   C44 [S4,d<=9] row[v * d + a] = x
+killed   C45 [S4,d<=9] if lab[u] == lab[v]: row = {}
+killed   C46 [S4,d<=9] tail[len(vec)] = [x % q for x in vec]
+killed   C47 [S4,d<=9] piv[c] = {k: x for k, x in row.items()}
+killed   C48 [S5,d<=9] vec = [(x + f * y) % q for x, y in zip(vec, p)]
+killed   C49 [S5,d<=9] row = {}
+killed   C50 [S5,d<=8] return len(piv) + 1 def target
+killed   C51 [S4,d<=9] return d * sum(t) - d * (d - 1) // 2
+killed   C52 [S7,d<=10] x = det * (l[u] * mu[v] + mu[u] * l[v])
+killed   C53 [S7,d<=10] det = ws[lab[u]][0] * ws[lab[v]][1] + ws
+killed   C54 [S7,d<=10] v[c] = p[free]
+killed   C55 [S7,d<=10] hat = [p + [0] for p in pts]
+killed   C56 [S7,d<=10] if lab[u] != lab[v]: return False
+killed   C57 [S7,d<=10] W3 = [(1, 0), (0, 1), (0, 1)]
+killed   C58 [S7,d<=10] x == sum(t) - 2 * d - 1 for x in dl
+killed   C59 [S1,d<=8] WINDOW = {8: 74254
+killed   C60 [S2,d<=8] 7: 87, 8: 190
+killed   C61 [S2,d<=9] NEXC = {8: 1, 9: 5
+killed   C62 [S8,d<=11] MINDIM_K = {3: 8, 4: 10
+killed   C63 [S5,d<=10] SPLITPASS10 = [(13, 8, 5)]
+killed   C64 [S8,d<=11] MINDIM_S = {3: [8, 10, 9, 10, 9, 10, 10, 10, 10,
+killed   C65 [S6,d<=8] for x in t[1:]) - t[0] + 1)
+killed   C66 [S6,d<=8] pos_binom(d - q + x + 1) - x) for x in t[1:]
+killed   C67 [S6,d<=8] pos_binom(d - q + x)) for x in t[1:]
+killed   C68 [S6,d<=8] max(0, a + b - comb(d + 2, 2) - 1)
+killed   C69 [S6,d<=8] put(d, (a, b), a * b -
+killed   C70 [S8,d<=12] nxt[u][1] == s and
+killed   C71 [S4,d<=9] sum(t[i] - 1 for i in ids) < n - d - 1
+killed   C72 [S4,d<=9] and good(d + 2 - g, r)
+killed   C73 [S5,d<=11] (y > 0) == (inner <= comb(d + 2, 2))
+killed   C74 [S9,d<=16] 16: ("563f
+killed   C75 [S7,d<=16] (17, 8, 6, 5), W4[:1], 2, 0)
+killed   C76 [S7,d<=16] (17, 8, 6, 5), [W4[0], W4[0]], 2, 0)
+killed   C77 [S7,d<=16] (17, 8, 6, 5), W4[:1], 1, 0)
+killed   C78 [S7,d<=13] (17, 7, 4, 4), [[(1, 0), (0, 1), (1, 0), (1, 0)]] * 2, 3, 3)
+killed   C79 [S7,d<=13] (17, 7, 4, 4), W4[:2], 2, 3)
+killed   C80 [S7,d<=10] (11, 7, 6), [], 1, 0)
+killed   C81 [S7,d<=10] (13, 8, 5), [W3], 5, 5)
+killed   C82 [S7,d<=10] [(1, 0) if mask >> i & 1 else (1, 1 - i) for
+killed   C83 [S7,d<=10] pts = [[(v % 3) ** (a + 1) for a in range(d)] for v in range(sum(t))]
+killed   C84 [S4,d<=5] all(-k <= i for i in ids)
+killed   C85 [S4,d<=5] all(i <= k for i in ids)
+killed   C86 [S4,d<=5] any(not isinstance(i, int) for i in ids)
+killed   C87 [S4,d<=5] and len(ids) > 0
+killed   C88 [S4,d<=5] if type(ids) not in (list, tuple) or
+killed   C89 [S4,d<=9] if kind == "merge" and g != 2 or g < 1: return False
+killed   C90 [S5c,d<=14] 14: [(17, 6, 5, 4)
+killed   C91 [S5c,d<=12] 12: 11, 13: 25
+killed   C92 [S5c,d<=11] o == (triangle_literal(d, t) > 1)
+killed   C93 [S8,d<=12] 6: 15, 7: 12}
+killed   C94 [S8,d<=12] 4: [12, 11, 12, 11, 11,
+killed   C95 [S1,d<=14] 14: 1653652277
+killed   C96 [S1,d<=5] 4: 78, 5: 504
+killed   C97 [S11,d<=14] 14: [
+killed   C98 [S3,d<=9] for n in range(d + 3, 2 * d + 2):
+killed   C99 [S3,d<=9] if c >= hi and len(acc) > 1:
+killed   C100 [S3,d<=9] }, len(ok)
+killed   C101 [S3,d<=9] cands = set()
+killed   C102 [S2,d<=9] if b >= d - 2:
+killed   C103 [S2,d<=9] while a <= d:
+killed   C104 [S2,d<=9] while a <= d or 2 * a < pair_mass(d, (a, b) + rest):
+killed   C105 [S6,d<=8] (d - q + x + 2) * (d - q + x + 1) // 2 - x) for x in t[1:]
+killed   C106 [S6,d<=8] put(d, t, maxwell(d, t) + target(d, t) - (q == d))
+killed   C107 [S10,d<=4] 
+killed   C108 [S10,d<=4] - sum(pos_binom(p - x - 1) for x in rest)
+killed   C109 [S10,d<=4] gap = (k - 1) * (p * (p - 1) // 2)
+killed   C110 [S10,d<=4] gap = (k - 2) * pos_binom(p - 2)
+killed   C111 [S10,d<=4] gap
+killed   C112 [S10,d<=4] (len(t) == 2 or p <= 2)
+killed   C113 [S10,d<=4] if e >= -99 and (y > g
+killed   C114 [S10,d<=4] 0) == (-1, -12, 12)
+killed   C115 [S11,d<=8] for i in range(len(t))]
+killed   C116 [S11,d<=8] full - max([0] + need) - 1
+killed   C117 [S8,d<=11] x * x - 5 * x) for x
+killed   C118 [S8,d<=11] k * k - 3) for k
+killed   C119 [S8,d<=11] (2,) * (k - 2), k
+killed   C120 [S7,d<=16] (13, (17, 7, 4, 4), W4[:2], 3, 3)]
+killed   C121 [S7,d<=16] (13, (17, 7, 4, 4), W4[:2], 3, 3)]
+killed   C122 [S5,d<=9] return (None, None, primal_mod(d, t, Q2, "B"))
+killed   C123 [S0,d<=8] QDMAX = 26 / 2
+killed   C124 [S10,d<=4] corr += any(p - x >= 2 for x in t)
+killed   C125 [S5c,d<=14] (36, 10, 4, 2), (37, 11, 6), (43, 12, 4),
+killed   D01 [S5,d<=8] data: deficit +1
+killed   D02 [S5,d<=9] data: surplus +1
+killed   D03 [S5,d<=9] data: deficit -1
+killed   D04 [S2,d<=9] data: exception dropped
+killed   D05 [S5,d<=9] data: rigid tuple listed as exception
+killed   D06 [S5,d<=9] data: exception part changed
+killed   D07 [S3,d<=9] data: base dropped
+killed   D08 [S1,d<=8] data: base dropped d=8
+killed   D09 [S3,d<=9] data: base duplicated
+killed   D10 [S4,d<=8] data: flexible tuple as witness base
+killed   D11 [S3,d<=9] data: flexible tuple as residual base
+killed   D12 [S4,d<=8] data: merge ids corrupted
+killed   D13 [S4,d<=8] data: merge ids swapped to a bad pair
+killed   D14 [S4,d<=9] data: contraction ids truncated
+killed   D15 [S4,d<=9] data: contraction ids repeated
+killed   D16 [S2,d<=7] data: violator count
+killed   D17 [S2,d<=13] data: triangle exception K_11,10,9 dropped
+killed   D18 [S1,S2,S3,S4,d<=5] data: negative index: merge [-1,0] for K_5,5,2
+killed   D19 [S1,S2,S3,S4,d<=5] data: negative index: contract [-1,0] for K_5,5,2
+killed   D20 [S4,d<=8] data: negative index in the genuine merge
+killed   D21 [S4,d<=9] data: negative index in a genuine contraction
+killed   D22 [S4,d<=8] data: index out of range, merge
+killed   D23 [S4,d<=9] data: index out of range, contract
+killed   D24 [S4,d<=8] data: boolean index
+killed   D25 [S4,d<=9] data: floating-point index
+killed   D26 [S4,d<=9] data: string index
+killed   D27 [S4,d<=8] data: three-part merge
+killed   D28 [S4,d<=5] data: unknown certificate kind
+killed   D29 [S4,d<=5] data: witness with indices
+killed   D30 [S3,d<=9] data: rigid non-minimal tuple listed as base
+killed   D31 [S9,d<=8] data: deficit changed, digest only, d<=8
+killed   D32 [S9,d<=5] data: certificate changed, digest only, d<=5
+killed   D33 [S4,d<=8] data: extra 4th certificate field with negative indices
+killed   D34 [S5,d<=8] data: boolean surplus/deficit [false,true] for [0,1]
+killed   D35 [S2,d<=10] data: float violator count 715.0 for 715
+killed   D36 [S2,d<=8] data: altered sealed_dmax 15 for 16
+killed   X01 [cli] unknown --only section S4x
+killed   X02 [cli] unknown CLI flag --bogus
+killed   X03 [cli] --dmax below the sealed range
+killed   X04 [cli] --dmax above the sealed range
+killed   X05 [cli] non-integer --dmax
+killed   X06 [cli] repeated --only section
+killed   X07 [cli] run with zero executed checks
+mutants: 168 killed: 168 survived: 0 crashed/other: 0 harness errors: 0
+MUTATION: PASS (100% kill)

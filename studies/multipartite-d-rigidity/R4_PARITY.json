@@ -1,0 +1,97 @@
+{
+ "all_pass": true,
+ "inputs_sha256": {
+  "classify_multipartite_rigidity.py": "e211915d86bcf98e4b251535a95320318f4a9523f76c5872cdcf13f6ea7b170c",
+  "multipartite_rigidity_data.json": "258df7f6485c4c23e780a35128955d5be0da6199b7c532fe9b98f2880dafafe4",
+  "mutate_multipartite_rigidity.py": "2ba2be6884754fa28e0f3d649db7b3dbeadd1e22ffab36af3325b2a42b96215f",
+  "run_r4.py": "1ef9a1f2d5f1db7f8b13ba3d2a30dee4ee74ec766940f120d15c7e66721bac03",
+  "verify_multipartite_rigidity.py": "09048c083e9e7ae2dd15dbe0bf34c7b54e5e539b648a7a6ccabf3e47e23999c0"
+ },
+ "python": "3.14.8",
+ "scripts": {
+  "mutate_multipartite_rigidity.py": {
+   "parity": true,
+   "runs": [
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 10298,
+     "stdout_sha256": "fdd94631b43cfd9115f49519388103f0d6886f9220713037bcfb5a070134bf84",
+     "tail": [
+      "mutants: 168 killed: 168 survived: 0 crashed/other: 0 harness errors: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    },
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 10298,
+     "stdout_sha256": "fdd94631b43cfd9115f49519388103f0d6886f9220713037bcfb5a070134bf84",
+     "tail": [
+      "mutants: 168 killed: 168 survived: 0 crashed/other: 0 harness errors: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    },
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 10298,
+     "stdout_sha256": "fdd94631b43cfd9115f49519388103f0d6886f9220713037bcfb5a070134bf84",
+     "tail": [
+      "mutants: 168 killed: 168 survived: 0 crashed/other: 0 harness errors: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    }
+   ],
+   "source_sha256": "2ba2be6884754fa28e0f3d649db7b3dbeadd1e22ffab36af3325b2a42b96215f"
+  },
+  "verify_multipartite_rigidity.py": {
+   "parity": true,
+   "runs": [
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 12234,
+     "stdout_sha256": "9a03a74000c2577ded890f3cbf058e82dc52cabf953e90940e484f536a13e623",
+     "tail": [
+      "checks: 15955 failures: 0",
+      "RESULT: PASS"
+     ]
+    },
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 12234,
+     "stdout_sha256": "9a03a74000c2577ded890f3cbf058e82dc52cabf953e90940e484f536a13e623",
+     "tail": [
+      "checks: 15955 failures: 0",
+      "RESULT: PASS"
+     ]
+    },
+    {
+     "inputs_unchanged": true,
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 12234,
+     "stdout_sha256": "9a03a74000c2577ded890f3cbf058e82dc52cabf953e90940e484f536a13e623",
+     "tail": [
+      "checks: 15955 failures: 0",
+      "RESULT: PASS"
+     ]
+    }
+   ],
+   "source_sha256": "09048c083e9e7ae2dd15dbe0bf34c7b54e5e539b648a7a6ccabf3e47e23999c0"
+  }
+ }
+}
