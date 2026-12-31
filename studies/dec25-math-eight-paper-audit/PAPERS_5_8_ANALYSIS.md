@@ -6,7 +6,7 @@ The four arguments recover different information. Paper 5 fixes an **absolute mo
 
 ## Evidence and conventions
 
-Numbers such as **7:4630–4639** denote inclusive physical lines in the paper files listed below (paper number, then line range). Section numbering follows the authors, including the manual counter at 7:124,297–300. Names in parentheses such as `rg:averaged` are literal TeX labels. Source digests and a searchable index of theorem-like environments were recorded. The four texts contain 70,387 lines. The index was built from the TeX. I read selected statements and proof passages directly. This is a dependency and seam audit, with exact checks of specified reductions. It does not independently certify the papers, their cited theorems, the release provenance or the full Lean library.
+Numbers such as **7:4630–4639** denote inclusive physical lines in the paper files listed below (paper number, then line range). Section numbering follows the authors, including the manual counter at 7:124,297–300. Names in parentheses such as `rg:averaged` are literal TeX labels. The original notes report a source index, not shipped here. SOURCES.md records the upstream files reacquired and independently hashed during the review correction. The four texts contain 70,387 lines. The index was built from the TeX. I read selected statements and proof passages directly. This is a dependency and seam audit, with exact checks of specified reductions. It does not independently certify the papers, their cited theorems, the release provenance or the full Lean library.
 
 | Key | File | Lines |
 |---|---|---:|

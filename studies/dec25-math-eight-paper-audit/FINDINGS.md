@@ -1,25 +1,25 @@
 # Eight-Paper Audit: Executive Summary
 
-Independent cross-audit of the eight papers in the December 25, 2026 openai/math release against the raw texts. Zero shared code between the paper analyses and this audit. CPU-only.
+Independent cross-audit of the eight papers in the December 25, 2026 openai/math release against the raw texts. Zero shared code between the paper analyses and this audit. CPU-only. Selected reductions were re-derived; this does not independently certify the papers, their cited theorems, the release provenance or the full Lean library. See SOURCES.md.
 
-## Verdicts
+## Selected results
 
-| Paper | Verdict | Key finding |
+| Paper | Scope | Key finding |
 |-------|---------|-------------|
-| 1 | CONFIRMED | Half-line interpolation operator intact |
-| 2 | CONFIRMED | K3 triangle obstruction (chi - det M = -2) faithful |
-| 3 | CONFIRMED | Consecutive-level lift verified |
-| 4 | CONFIRMED | Period-height-regulator unification verified |
-| 5 | CONFIRMED | Descent-of-Lie-coordinates theorem verified verbatim |
-| 6 | CONFIRMED | 389A1 Gram corner 593303/4000000 gives #Sha = 1 |
-| 7 | CONFIRMED with seam | Uniform erasure for adaptive edges unproven |
-| 8 | CONFIRMED | Cyclotomic main conjecture excludes p=2; 32/64 sign-lift obstruction |
+| 1 | Selected checks | Half-line interpolation operator intact |
+| 2 | Selected checks | K3 triangle obstruction (chi - det M = -2) faithful |
+| 3 | Selected checks | Consecutive-level lift verified |
+| 4 | Selected checks | Period-height-regulator passage read |
+| 5 | Selected checks | Descent-of-Lie-coordinates statement located |
+| 6 | Selected checks | 389A1 Gram corner 593303/4000000 gives #Sha = 1 under source premises |
+| 7 | Selected checks | Adaptive-erasure objection withdrawn; paper states uniformity |
+| 8 | Selected checks | Cyclotomic main conjecture excludes p=2; 32/64 sign-lift obstruction |
 
 ## Main findings
 
 - Paper 2: the guarded acyclic triangle gives chi - det M = -2, faithful to the frame rules.
-- Paper 7: genuine seam. Erasure is fixed-set only; transport needs adaptive uniformity. The W=t^2 to W=t toy removes the 1/6 gap.
-- Paper 6: Gram = 593303/4000000; the odd square sieve leaves #Sha = 1.
+- Paper 7: the adaptive-erasure objection is withdrawn; the paper states uniformity over edge selections. The W=t^2 to W=t toy removes its own 1/6 gap, not the theorem’s gap.
+- Paper 6: Gram = 593303/4000000; the odd square sieve leaves #Sha = 1 under source premises.
 - Paper 8: only 32 of 64 unit pairs lift through the sign map at p=2.
 
 ## Executable transfers (1,532 checks, zero bare asserts)
@@ -36,4 +36,4 @@ Independent cross-audit of the eight papers in the December 25, 2026 openai/math
 
 ## Open studies
 
-Uniform erasure for adaptive edges (Paper 7) and the general triangle slot constant (Paper 2), both high impact; the p=2 sign-lift gluing congruence (Paper 8), medium impact.
+The general triangle slot constant (Paper 2) and p=2 sign-lift gluing congruence (Paper 8) are prospective follow-up questions within the stated source scope.

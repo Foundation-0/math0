@@ -2,36 +2,36 @@
 
 This study audits all eight papers of the December 25, 2026 openai/math release
 (arithmetic cohomology and the Birch and Swinnerton-Dyer conjecture) against the
-raw texts. Three CPU-only Python suites re-derive the exact claims and run 35,474
-checks, writing deterministic JSON receipts.
+raw texts. Three CPU-only Python suites re-derive selected finite reductions and run 35,474
+checks, writing deterministic JSON receipts. This does not independently certify the papers, their cited theorems, the release provenance or the full Lean library. See SOURCES.md for the pinned public reference.
 
 ## The eight papers
 
-| Paper | Title | Verdict |
+| Paper | Title | Scope of reading |
 |-------|-------|---------|
-| 1 | Artin holomorphy and positive interpolation | Confirmed |
-| 2 | Synthetic arithmetic cohomology I | Confirmed, with the K3 triangle obstruction |
-| 3 | Synthetic arithmetic cohomology II | Confirmed |
-| 4 | Synthetic arithmetic cohomology III | Confirmed |
-| 5 | Synthetic arithmetic cohomology IV | Confirmed |
-| 6 | Strong BSD for elliptic curves over Q | Confirmed |
-| 7 | BSD for abelian varieties over number fields | Confirmed, with one open seam |
-| 8 | Artin twists and equivariant BSD | Confirmed, with a p=2 obstruction |
+| 1 | Artin holomorphy and positive interpolation | Selected reductions checked |
+| 2 | Synthetic arithmetic cohomology I | Selected reductions checked; triangle fixture |
+| 3 | Synthetic arithmetic cohomology II | Selected reductions checked |
+| 4 | Synthetic arithmetic cohomology III | Selected reductions checked |
+| 5 | Synthetic arithmetic cohomology IV | Selected reductions checked |
+| 6 | Strong BSD for elliptic curves over Q | Selected reductions checked |
+| 7 | BSD for abelian varieties over number fields | Selected reductions checked; adaptive-erasure objection withdrawn |
+| 8 | Artin twists and equivariant BSD | Selected reductions checked; sign-lift fixture |
 
-## Verified claims
+## Selected finite deductions and paper statements
 
 - Paper 2: on a guarded acyclic triangle the frame rules force chi - det M = -2.
   The independent audit found no axiom that modifies this deduction.
 
 - Paper 6: for curve 389A1 the exact rational Gram corner is 593303/4000000.
-  The odd square sieve then forces #Sha = 1.
+  The odd square sieve then gives #Sha = 1 under the manuscript’s arithmetic inputs and square-sieve premise.
 
-- Paper 7: the proof has a genuine seam. The erasure bound is stated for fixed
-  edge sets, but the transport argument needs it uniformly over adaptive edge
-  selections. A toy model with W=t^2 replaced by W=t removes the 1/6 energy gap
-  while every fiber keeps size 5, so the gap depends on the test polynomial.
+- Paper 7: the original adaptive-erasure objection is withdrawn. The paper
+  states uniformity over all edge selections; see correction and source lines
+  in SOURCES.md. A toy model with W=t^2 replaced by W=t removes the 1/6 energy gap
+  while every fiber keeps size 5. This is sensitivity of the toy fixture, not a counterexample to the paper.
 
-- Paper 8: the cyclotomic main conjecture is proven at height-one primes that
+- Paper 8: the manuscript states the cyclotomic main conjecture at height-one primes that
   exclude 2. Only 32 of 64 truncated unit pairs lift through the sign map, so
   the p=2 gluing congruence stays open.
 

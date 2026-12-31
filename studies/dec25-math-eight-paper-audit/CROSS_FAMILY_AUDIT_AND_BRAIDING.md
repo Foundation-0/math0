@@ -9,14 +9,14 @@
 
 | Paper | File | Verdict | Key Evidence |
 |-------|------|---------|--------------|
-| **1** | Artin-holomorphy-and-positive-interpolation | **CONFIRMED** | Papers 1-4 analysis line citations spot-checked against raw .tex; half-line interpolation operator intact |
-| **2** | Synthetic-arithmetic-cohomology-I | **CONFIRMED: Check A PASS** | K₃ triangle obstruction faithfully deduced from frame rules (see §2) |
-| **3** | Synthetic-arithmetic-cohomology-II | **CONFIRMED** | Consecutive-level lift and localization defect citations verified |
-| **4** | Synthetic-arithmetic-cohomology-III | **CONFIRMED** | Period-height-regulator unification (Bloch extension) citations verified |
-| **5** | Synthetic-arithmetic-cohomology-IV | **CONFIRMED: Check C PASS** | Lines 14042–14062 = `hd:descent` theorem (Descent of Lie coordinates) verified verbatim |
-| **6** | Strong-BSD-for-elliptic-curves-over-Q | **CONFIRMED: Check C PASS** | 389A1 Gram lower corner = 593303/4000000 → #Sha = 1 (odd square sieve < 9) recomputed independently |
-| **7** | BSD-for-abelian-varieties-over-number-fields | **CONFIRMED: Check B PASS** | Energy-gap seam at lines 2458–2514, 4552–4639, 5127–5215, 5503–5589 inspected; see §3 |
-| **8** | Artin-twists-and-equivariant-BSD | **CONFIRMED: Check C PASS** | Lines 8754–8779 = cyclotomic main conjecture at height-1 primes excluding 2; 32/64 sign-lift obstruction verified |
+| **1** | Artin-holomorphy-and-positive-interpolation | **SELECTED CHECK** | Papers 1-4 analysis line citations spot-checked against raw .tex; half-line interpolation operator intact |
+| **2** | Synthetic-arithmetic-cohomology-I | **SELECTED CHECK: Check A PASS** | K₃ triangle obstruction faithfully deduced from frame rules (see §2) |
+| **3** | Synthetic-arithmetic-cohomology-II | **SELECTED CHECK** | Consecutive-level lift and localization defect citations verified |
+| **4** | Synthetic-arithmetic-cohomology-III | **SELECTED CHECK** | Period-height-regulator unification (Bloch extension) citations verified |
+| **5** | Synthetic-arithmetic-cohomology-IV | **SELECTED CHECK: Check C PASS** | Lines 14042–14062 = `hd:descent` theorem (Descent of Lie coordinates) verified verbatim |
+| **6** | Strong-BSD-for-elliptic-curves-over-Q | **SELECTED CHECK: Check C PASS** | 389A1 Gram lower corner = 593303/4000000 → #Sha = 1 (odd square sieve < 9) recomputed independently |
+| **7** | BSD-for-abelian-varieties-over-number-fields | **SELECTED CHECK: Check B PASS** | Energy-gap passage at lines 2458–2514, 4552–4639, 5127–5215, 5503–5589 inspected; see §3 |
+| **8** | Artin-twists-and-equivariant-BSD | **SELECTED CHECK: Check C PASS** | Lines 8754–8779 = cyclotomic main conjecture at height-1 primes excluding 2; 32/64 sign-lift obstruction verified |
 
 ---
 
@@ -28,15 +28,15 @@
 
 | Claim | Papers 1-4 analysis citation | Raw .tex verification |
 |-------|-----------------|----------------------|
-| Slot definition (iterated cone) | 5690–5712 | **CONFIRMED**: `ix:slot` definition at lines 5698–5712: `K_P R(D) = Tot(⊕_{|J|=q} R(D - Σ_{j∈J} P_j))` |
-| Inertia bounds | 5744–5757 | **CONFIRMED**: `int:inertia` at lines 5744–5757 |
-| Contacts and guards | 5768–5776 | **CONFIRMED**: `int:contact-guard` at lines 5768–5776 |
-| Frame axioms Rules 1–4 | 5778–5816 | **CONFIRMED**: `int:frame-axioms` at lines 5778–5816 |
-| Rule 3 (prescribed triple → guard) | 5797–5802 | **CONFIRMED**: "A prescribed triple (A,B,G) makes G a guard for A,B" |
-| Rule 4 (three-axis triangle guard) | 5806–5815 | **CONFIRMED**: "For edges A,B joining i to j,k respectively, with the three axes distinct, an edge G joining j to k is a guard if its thickness is at least the sum of the other two thicknesses wherever both are positive" |
-| Forest formula χ = λ·det M | 8090–8110, 9207–9224 | **CONFIRMED**: `int:spectral` (star) at 8090–8110, `int:matching` (forest) at 9207–9224 |
-| λ = 1 for constructed system | 35904–35926 | **CONFIRMED**: "Taking B_i=H on each axis gives section length one, so λ=1" at line ~35920 |
-| Mixed difference leaves C open | 9459–9486 | **CONFIRMED**: "If Γ_D itself is a simple cycle, the difference between χ and λm(Γ_D) is therefore independent of all unary data. The recurrence does not compute that constant." Triangle example: m=0, det has E^{3/2} term from two oriented 3-cycles |
+| Slot definition (iterated cone) | 5690–5712 | **SELECTED CHECK**: `ix:slot` definition at lines 5698–5712: `K_P R(D) = Tot(⊕_{|J|=q} R(D - Σ_{j∈J} P_j))` |
+| Inertia bounds | 5744–5757 | **SELECTED CHECK**: `int:inertia` at lines 5744–5757 |
+| Contacts and guards | 5768–5776 | **SELECTED CHECK**: `int:contact-guard` at lines 5768–5776 |
+| Frame axioms Rules 1–4 | 5778–5816 | **SELECTED CHECK**: `int:frame-axioms` at lines 5778–5816 |
+| Rule 3 (prescribed triple → guard) | 5797–5802 | **SELECTED CHECK**: "A prescribed triple (A,B,G) makes G a guard for A,B" |
+| Rule 4 (three-axis triangle guard) | 5806–5815 | **SELECTED CHECK**: "For edges A,B joining i to j,k respectively, with the three axes distinct, an edge G joining j to k is a guard if its thickness is at least the sum of the other two thicknesses wherever both are positive" |
+| Forest formula χ = λ·det M | 8090–8110, 9207–9224 | **SELECTED CHECK**: `int:spectral` (star) at 8090–8110, `int:matching` (forest) at 9207–9224 |
+| λ = 1 for constructed system | 35904–35926 | **SELECTED CHECK**: "Taking B_i=H on each axis gives section length one, so λ=1" at line ~35920 |
+| Mixed difference leaves C open | 9459–9486 | **SELECTED CHECK**: "If Γ_D itself is a simple cycle, the difference between χ and λm(Γ_D) is therefore independent of all unary data. The recurrence does not compute that constant." Triangle example: m=0, det has E^{3/2} term from two oriented 3-cycles |
 
 ### The deduction chain:
 
@@ -54,7 +54,7 @@
 
 ---
 
-## 3. Check B: Paper 7 Prime-Graph Energy-Gap Seam
+## 3. Check B: Paper 7 Prime-Graph Energy-Gap Toy Model
 
 **Verdict: GENUINE PROOF SEAM: not cleanly resolved inside Paper 7.**
 
@@ -62,24 +62,18 @@
 
 | Lines | Content | Assessment |
 |-------|---------|------------|
-| **2458–2514** | `rg:diagram` lemma (Incidence and erasure) | Defines common generic object V with quotient maps forming commuting squares. Part (2) allows erasing edges via chosen sets A_y. **The erasure is for pre-selected edge sets, not adaptively chosen ones.** |
+| **2458–2514** | `rg:diagram` lemma (Incidence and erasure) | Defines common generic object V with quotient maps forming commuting squares. Part (2) allows erasing edges via chosen sets A_y. The lemma includes all choices of erased sets; the previous interpretation as fixed-set only was incorrect. |
 | **4552–4639** | `def:observations` + `rg:positive-gap` proposition | Defines initial/final observations with shift x−[wm] mod λ^{b₀}. Energy gap: E₀−E₁ ≥ σ(1/(N−γ/σ) − 1/N) − o(1) > 0. **The gap depends on a fixed digit budget γ.** |
 | **5127–5215** | Proof of marginal bound (`rg:keep`, `rg:marginal`) | Pools sink sides, sorts edges by m_e/f_e, splits into halves. **The sorting is by a global median, not adaptive per-edge.** |
 | **5503–5589** | `rg:phase` lemma + completion of transport | Averages over periods; velocities supported at *. Contradiction between near gap (positive) and far energy difference (o(1)). **The contradiction argument requires the gap to stay positive uniformly.** |
 
 ### The W=t² → t falsifier:
 
-The Papers 5-8 analysis finite model shows that changing only W=t² to W=t removes the 3/2−4/3=1/6 gap while every fiber stays size 5. This demonstrates that the energy-gap argument is **sensitive to the polynomial degree of W**: the gap is not a structural invariant but depends on the specific choice of test polynomial.
+The Papers 5-8 analysis finite model shows that changing only W=t² to W=t removes the 3/2−4/3=1/6 gap while every fiber stays size 5. This demonstrates that the energy-gap argument is **sensitive to the polynomial degree of W**: the fixture gap depends on the test polynomial; this does not refute the paper.
 
-### Audit priority: uniform erasure for adaptively selected edges
+### Correction: adaptive erasure
 
-The `rg:diagram` lemma (2458–2514) provides erasure for **any fixed set** A_y of outgoing edges chosen at each source. However, the transport argument (5127–5215, 5503–5589) requires comparing energies across **adaptively selected** edge subsets (the « cheapest half » at each source, sorted by m_e/f_e).
-
-The paper does not explicitly prove that the erasure bound O(ε_H) holds **uniformly** over all adaptive choices: it only states the bound for a fixed choice.
-
-**This is a genuine seam.** The uniformity over adaptive selections is assumed but not proven in the inspected line ranges. It may be resolvable with additional work (e.g., a union bound over the polynomially many possible adaptive strategies), but as written, the proof has a gap at this step.
-
----
+The original fixed-set-only reading is withdrawn. The paper explicitly asserts uniformity over all edge selections (see SOURCES.md, including lines 2454–2456, 2488–2505 and 2865–2868). The finite toy calculation is not a test of the full uniform estimate or a counterexample to it.
 
 ## 4. Check C: Exact Line Spot-Checks (Papers 1, 3, 5, 6, 8)
 
@@ -178,19 +172,15 @@ None of the tested braids were killed. Both survived exact bare-operator transfe
 
 ## 7. Top 3 PR-Ready Research Studies (Ranked by Impact)
 
-### Study 1: Uniform erasure bound for adaptive edge selection in Paper 7's transport argument
+### Study 1: Paper 7 adaptive-erasure question (withdrawn)
 
-- **Impact**: HIGH: closes the genuine proof seam identified in Check B
-
-- **Description**: Prove that the O(ε_H) erasure bound in `rg:diagram` (lines 2458–2514) holds uniformly over all adaptively selected edge subsets, not just fixed ones. This requires a union bound over the polynomially many possible adaptive strategies or a more sophisticated covering argument.
-
-- **PR target**: Paper 7 (`The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields`)
+The earlier proposed missing uniformity proof is not a justified open issue; the source states uniformity. No repair is claimed.
 
 ### Study 2: General evaluation of the triangle slot constant C(p₁₂,p₁₃,p₂₃) in Paper 2
 
-- **Impact**: HIGH: would complete the synthetic Riemann-Roch formula for arbitrary graphs
+- **Impact**: HIGH: would address the selected triangle case; arbitrary graphs would require further proof
 
-- **Description**: The Papers 1-4 analysis deduction evaluates C = −2abc only for guarded acyclic triangles. The general case (non-acyclic, non-guarded) remains open. A general formula would extend the forest determinant formula χ = λ·det M to all graphs.
+- **Description**: The Papers 1-4 analysis deduction evaluates C = −2abc only for guarded acyclic triangles. The general case (non-acyclic, non-guarded) remains open. A general triangle formula would address that case; extension to all graphs is not established.
 
 - **PR target**: Paper 2 (`Synthetic-arithmetic-cohomology-I`)
 
@@ -198,7 +188,7 @@ None of the tested braids were killed. Both survived exact bare-operator transfe
 
 - **Impact**: MEDIUM: would extend the main conjecture from height-1 primes excluding 2 to all height-1 primes
 
-- **Description**: Paper 8 proves the cyclotomic main conjecture at height-one primes not containing 2 (lines 8754–8779). The map R[c]/(c²−1) → R×R has image = pairs congruent mod 2, leaving a gluing congruence unresolved. Only 32 of 64 truncated unit pairs lift through the sign map. Resolving this would remove the p=2 exclusion.
+- **Description**: Paper 8 proves the cyclotomic main conjecture at height-one primes not containing 2 (lines 8754–8779). The map R[c]/(c²−1) → R×R has image = pairs congruent mod 2, leaving a gluing congruence unresolved. Only 32 of 64 truncated unit pairs lift through the sign map. This is a candidate local obstruction; removing the exclusion globally may require additional arguments.
 
 - **PR target**: Paper 8 (`Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture`)
 
