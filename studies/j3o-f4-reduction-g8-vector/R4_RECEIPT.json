@@ -1,0 +1,73 @@
+{
+ "files": {
+  "MANUSCRIPT.md": "2e125528066bc6072c7c9b9f92ea40327155c561cee17f425b78e2262e7d2acc",
+  "mutate_f4_glennie_reduction.py": "981b213d70242b80f3d76abe3c5b796ce90fba18a7351fb779b39b4e0fc92b68",
+  "run_r4.py": "d8e51dd0ca453d202b6fffeef1de9789a7d60accf748eebf83d939bb06d422f8",
+  "verify_f4_glennie_reduction.py": "a6d61f6d2ae131c87400e0d457f6d14ab33091a87b1483fe852f8f370466eeb6"
+ },
+ "gate": "passed",
+ "modes": {
+  "-I -B": {
+   "mutation": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "cd848f9233d475bd1fb0a45081afed22260506a6efe11dfa78a5e7041a8796d9"
+   },
+   "verifier": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "ede14ede5ea42c8f231b919127b368b63b53a05f7f4e4832eca88b852f5f0bf6"
+   }
+  },
+  "-I -B -W error": {
+   "mutation": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "cd848f9233d475bd1fb0a45081afed22260506a6efe11dfa78a5e7041a8796d9"
+   },
+   "verifier": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "ede14ede5ea42c8f231b919127b368b63b53a05f7f4e4832eca88b852f5f0bf6"
+   }
+  },
+  "-I -O -B": {
+   "mutation": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "cd848f9233d475bd1fb0a45081afed22260506a6efe11dfa78a5e7041a8796d9"
+   },
+   "verifier": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "ede14ede5ea42c8f231b919127b368b63b53a05f7f4e4832eca88b852f5f0bf6"
+   }
+  }
+ },
+ "mutation_inventory_sha256": "2fe77360c59afc4fbccdcf53281f3b5fa0166cdf44e6a26b7eae6fcb58558ee9",
+ "mutation_summary": "mutants 162 (mathematics 144, workload 11, guard 7): killed 162, survived 0, misattributed 0, killed only by an exception 0; checks with a mutant 83",
+ "usage_exit_codes": {
+  "mutate_f4_glennie_reduction.py --bogus": 2,
+  "mutate_f4_glennie_reduction.py --jobs": 2,
+  "mutate_f4_glennie_reduction.py --jobs 0": 2,
+  "mutate_f4_glennie_reduction.py --jobs x": 2,
+  "mutate_f4_glennie_reduction.py --jobs \u00b2": 2,
+  "mutate_f4_glennie_reduction.py --jobs \u0663": 2,
+  "mutate_f4_glennie_reduction.py extra": 2,
+  "run_r4.py --check --bogus": 2,
+  "run_r4.py --check --jobs": 2,
+  "run_r4.py --check --jobs 0": 2,
+  "run_r4.py --check --jobs x": 2,
+  "run_r4.py --check --jobs \u00b2": 2,
+  "run_r4.py --check --jobs \u0663": 2,
+  "run_r4.py --check extra": 2,
+  "verify_f4_glennie_reduction.py --bogus": 2,
+  "verify_f4_glennie_reduction.py --jobs": 2,
+  "verify_f4_glennie_reduction.py --jobs 0": 2,
+  "verify_f4_glennie_reduction.py --jobs x": 2,
+  "verify_f4_glennie_reduction.py --jobs \u00b2": 2,
+  "verify_f4_glennie_reduction.py --jobs \u0663": 2,
+  "verify_f4_glennie_reduction.py extra": 2
+ },
+ "verifier_summary": "ALL PASS: 83 of 83 checks, 2682 items; full certificate"
+}
