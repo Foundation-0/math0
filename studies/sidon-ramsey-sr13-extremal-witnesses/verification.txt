@@ -1,0 +1,46 @@
+Verification record for this study.
+
+Python verifier (verify_sr13_c4.py) ran under three interpreter modes with PYTHONDONTWRITEBYTECODE=1 and CUDA_VISIBLE_DEVICES empty:
+
+  mode 1: python3 -I -B verify_sr13_c4.py
+  mode 2: python3 -I -O -B verify_sr13_c4.py
+  mode 3: python3 -I -B -W error verify_sr13_c4.py
+
+All three exited 0 with empty stderr and byte-identical stdout.
+
+SHA-256 of each mode's stdout:
+4fd6e84c7e86d836eda585e7553b55dc346168cca0ec13bee47d901fb81bb47f  mode1.out
+4fd6e84c7e86d836eda585e7553b55dc346168cca0ec13bee47d901fb81bb47f  mode2.out
+4fd6e84c7e86d836eda585e7553b55dc346168cca0ec13bee47d901fb81bb47f  mode3.out
+
+Stdout (identical in all three modes; graph rows check arithmetic candidates only, not graph-theoretic bounds):
+
+points 179 pair sums 1324
+shift 2 rejected 179 of 179
+rejected 2147 of 2148 legal [(153, 10, 11)]
+threshold 8 local checks 14560
+46 161 47
+47 166 48
+48 171 49
+49 176 50
+50 182 51
+51 188 52
+52 194 53
+53 200 54
+threshold 9 local checks 14560
+60 240 61
+61 244 62
+62 249 63
+63 255 64
+64 261 65
+
+Lean 4.37.1 formalization (lean/SidonRamseySR13.lean, import Init only):
+
+  lake build: completed successfully
+  lake env leanchecker --fresh SidonRamseySR13: exit 0
+  lake env lean Audit.lean output:
+
+    'SR13_lower' does not depend on any axioms
+    'sound' does not depend on any axioms
+
+  The sources contain no sorry, admit, axiom, native_decide, or unsafe.

@@ -1,0 +1,5 @@
+name = "sidon_ramsey_sr13"
+defaultTargets = ["SidonRamseySR13"]
+
+[[lean_lib]]
+name = "SidonRamseySR13"
