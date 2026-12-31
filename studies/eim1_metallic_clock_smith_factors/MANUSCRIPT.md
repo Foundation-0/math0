@@ -1,6 +1,6 @@
 # Periodic states of the greedy metallic clock
 
-For each positive integer $q$, the greedy metallic clock has exactly $q^2$ periodic states in $q^{-1}\mathbb Z[\beta]\cap[0,1)$. Conjugation identifies those states by two rectangles. Two integer factors of a matrix then count the states that return after any given number of steps.
+For each positive integer $q$, the greedy metallic clock has exactly $q^2$ periodic states in $q^{-1}\mathbb Z[\beta]\cap[0,1)$. Conjugation identifies those states by two rectangles. The earlier torus Smith-factor count then applies to the greedy periodic states via their unique residue representatives.
 
 ## The clock and exact order
 
@@ -76,8 +76,6 @@ Conversely, the same interval computation puts the image of each domain point in
 
 The lattice points on the supporting lines are determined by a single coordinate. The line $x=0$ gives $(0,0)$ and $x=1$ or $y=1$ gives $(1,1)$. Both $x=c$ and $y=-\beta$ give $(c,-\beta)$, which reaches zero after one step. The line $y=1-\beta$ gives $x=1+c$. The inverse cuts are accounted for above.
 
-The rectangle inequalities also specify the edges for pairs of real coordinates chosen independently.
-
 ## Theorem 2. One periodic state per residue class
 
 Fix integers $m\ge1$ and $q\ge1$. Each class of $q^{-1}R$ modulo $R$ contains exactly one purely periodic state, so there are $q^2$ periodic states in $q^{-1}R\cap[0,1)$.
@@ -100,6 +98,8 @@ There is one crossing of height $1$, and it gives one domain point in the class.
 The coefficients $(a,b)$ taken modulo $q$ identify $q^{-1}R/R$ with $(\mathbb Z/q\mathbb Z)^2$. Each of the $q^2$ classes therefore contributes one periodic state, including when $q=1$ or $q$ shares a factor with $m$.
 
 ## Theorem 3. Returns and the two Smith factors
+
+The factors and torus q-grid count are restated from [golden-return-grids, Theorem 1](https://github.com/Foundation-0/math0/blob/3f7be5a3eba6655e9cc560b4da05e2cf33c0263f/studies/golden-return-grids/FINDINGS.md), [its greedy-return report](https://github.com/Foundation-0/math0/blob/3f7be5a3eba6655e9cc560b4da05e2cf33c0263f/studies/golden-return-grids/REPORT.md), and the [Lean rational period law](https://github.com/Foundation-0/math0/blob/3f7be5a3eba6655e9cc560b4da05e2cf33c0263f/studies/eim1-exact-certificates/lean/Eim1Cert/PeriodLaw.lean). The earlier greedy argument concerns rational starting points. The extension here is the correspondence between the return kernel and all purely periodic states in the quadratic denominator lattice, by Theorems 1–2.
 
 Fix integers $m\ge1$, $n\ge1$ and $q\ge1$. The states in $q^{-1}R\cap[0,1)$ that return after $n$ steps number $\gcd(q,\delta_1)\gcd(q,\delta_2)$, where $\delta_1,\delta_2$ are the Smith factors of the return matrix $M^n-I$ defined below.
 
@@ -171,13 +171,13 @@ For $m=1$, $n=4$ and $q=5$, the factors $(1,5)$ give five fixed points, one rati
 
 ## Prior work and what is new
 
-Schmidt proved that for a Pisot base the purely periodic points in $[0,1)$ are exactly the rational points of $\mathbb Q(\beta)$ in that interval (K. Schmidt, On periodic expansions of Pisot numbers and Salem numbers, Bull. London Math. Soc. 12 (1980), 269-278).
+Schmidt proved that for a Pisot base the **eventually** periodic points in $[0,1)$ are precisely the elements of $\mathbb Q(\beta)$ in that interval (K. Schmidt, *On periodic expansions of Pisot numbers and Salem numbers*, Bull. London Math. Soc. 12 (1980), 269–278, [DOI](https://doi.org/10.1112/blms/12.4.269); primary abstract). This includes points with a preperiod: $c=1/\beta$ maps directly to zero. For the metallic units satisfying $\beta^2=m\beta+1$, Schmidt also establishes pure periodicity of rational starting points in $[0,1)$, as reported by Charlier et al., [*Periodicity and pure periodicity in alternate base systems*](https://doi.org/10.1007/s40993-024-00542-5). The full Schmidt paper was not accessible during this source check; the eventual-periodicity statement is confirmed by its primary abstract.
 
 Hama and Imahashi determined the periodic $\beta$-expansions for certain classes of Pisot numbers (M. Hama and T. Imahashi, Periodic $\beta$-expansions for certain classes of Pisot numbers, Comment. Math. Univ. St. Paul. 46 (1997), 103-116).
 
 Ito and Rao described purely periodic expansions with a Pisot unit base (S. Ito and H. Rao, Purely periodic $\beta$-expansions with Pisot unit base, Proc. Amer. Math. Soc. 133 (2005), 953-964).
 
-The metallic roots are Pisot units, so Theorem 1 sits inside this known theory. What this bundle adds is the explicit two-rectangle domain $D_m$ with its exact edge behavior, the count $q^2$ for every modulus $q$ including $\gcd(q,m)>1$, and the two Smith factors counting the states that return after $n$ steps.
+The metallic roots are Pisot units, so Theorem 1 is a self-contained derivation in known natural-extension theory, not a claim of priority for the two-rectangle domain. Relative to the merged repository work cited in Theorem 3, this bundle extends the rational greedy-return interpretation to all of $q^{-1}R$: it establishes a unique purely periodic representative for every class modulo $R$ (Theorem 2), including when $\gcd(q,m)>1$, and identifies the fixed set of the greedy map on that lattice with the existing torus kernel count. The Smith factors, torus q-grid count and rational period law are reused, not new. Hama–Imahashi and Ito–Rao are contextual references; their full texts were not checked during this comparison. No external priority is claimed.
 
 ## What the exact replay covers
 
