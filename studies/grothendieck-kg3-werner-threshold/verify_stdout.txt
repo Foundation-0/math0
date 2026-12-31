@@ -1,0 +1,16 @@
+certificate gzip sha256  b46cc5d6cd04cd8381a0341d2d460b37d1b886c0ab012c2487499a5e0eccd356
+certificate json sha256  5bb4953771dc78a25ec65f3c08b9105ae5bf18a5f32f70bba23de59a5b78adb2
+exact division sites     35
+pairs, N, m              46 3401 1702
+node products            951160000
+Legendre root bound q    0.999999002384299
+c_1 lower bound          0.691986372784586
+sum |c_n| upper bound    0.000000106186947
+uniform functional error 0.000000013219353
+aliasing part            0.000000000240014636
+v_c lower bound          0.691985551485010
+claimed v_cert           13839711/20000000
+K_G(3) <= 1/v_cert       20000000/13839711 < 1.445116881414649
+margin over v record     0.000000273950500
+margin under K record    0.000000572108351
+VERIFIED
