@@ -1,0 +1,8 @@
+{
+  "title": "Exact three-point semidefinite bounds for equiangular lines, and where they are not tight",
+  "tex": "\\mathrm{SDP}_3(d,1/a)=\\frac{(a^2-1)d}{a^2-d}\\qquad(a\\ge5,\\ a\\le d\\le a^2-2)",
+  "text": "In this range the three-point semidefinite bound equals the classical relative bound. For every odd a ≥ 5 a parity argument beats it by at least one line in an explicit dimension, giving infinitely many dimensions where it is not tight. At cosine 1/7 the discrete bounds are strictly smaller in sixteen dimensions. The results concern a fixed angle, not the unrestricted maximum.",
+  "evidence": "Written proof and exact checks",
+  "proof": "studies/equiangular-3pt-sdp-separation-d30/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/527"
+}

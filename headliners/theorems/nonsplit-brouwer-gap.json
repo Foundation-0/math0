@@ -1,0 +1,8 @@
+{
+  "title": "A sharp gap in Brouwer’s inequality for non-split graphs at k = 2",
+  "tex": "\\inf_{G\\ \\mathrm{non\\text{-}split}}\\bigl(m(G)+3-S_2(G)\\bigr)=2-\\sqrt2",
+  "text": "Here S₂ is the sum of the two largest Laplacian eigenvalues and m the number of edges. Every graph that is not split misses equality in the known k = 2 case of Brouwer’s inequality by more than 2 − √2. The constant is the best possible and is not attained. Larger k is not treated.",
+  "evidence": "Computer-assisted proof; Lean 4 checks only the algebraic core",
+  "proof": "studies/nonsplit-brouwer-k2-sharp-gap/README.md",
+  "problem": "https://doi.org/10.1016/j.laa.2009.03.038"
+}

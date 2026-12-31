@@ -1,0 +1,8 @@
+{
+  "title": "The worst Frobenius number after t generators are deleted",
+  "tex": "F_{\\max}=Khm+2q-1",
+  "text": "Start with m and the D + t consecutive integers after hm, where 1 ≤ t < D and m > D + t. Keep m and let an adversary delete any t of the others. The formula gives the largest possible Frobenius number, with K and q explicit in D, t and m, and an explicit deletion pattern attains it.",
+  "evidence": "Lean 4 proof and exact checks",
+  "proof": "studies/adversarial-frobenius-deletion-threshold/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/261"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "The exact fugacity threshold for Taletskii’s inequality with demands up to three",
+  "tex": "6\\lambda^3\\le5\\lambda+2",
+  "text": "Give each vertex a demand between 0 and 3 and each chosen vertex the weight λ. When the total demand is at least the sum of degrees, the weighted domination bound by independent sets holds for all graphs exactly when this inequality is satisfied, that is, up to λ ≈ 1.06998. An eight-vertex graph shows that the threshold is necessary.",
+  "evidence": "Lean 4 proof and exact checks",
+  "proof": "studies/taletskii-fugacity-boundary/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/367"
+}

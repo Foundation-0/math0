@@ -1,0 +1,8 @@
+{
+  "title": "The Lonely Runner spectrum in codimension three below one quarter",
+  "tex": "\\left\\{\\tfrac14\\right\\}\\cup\\left\\{\\tfrac{m}{4m+2}:m\\ge2,\\ m\\ne3\\right\\}",
+  "text": "The study classifies the connected codimension-three subtori whose maximum loneliness is below 1/4. For five or more runners, the set above is then exactly the part in (0, 1/4] of the derived set of order n − 4 of the spectrum. With D = 1/2 minus the loneliness, this proves the five-runner case of a conjecture of Giri and Kravitz only for D ≥ 1/4. The range D < 1/4 and the Lonely Runner Conjecture itself remain open.",
+  "evidence": "Computer-assisted written proof with exact certificates",
+  "proof": "studies/lonely-runner-spectrum-n5/README.md",
+  "problem": "https://arxiv.org/abs/2304.01462"
+}

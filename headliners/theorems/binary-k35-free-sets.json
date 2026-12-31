@@ -1,0 +1,8 @@
+{
+  "title": "Explicit binary sets of size 2^(2n/3) with no K₃,₅",
+  "tex": "A_m=\\{(x,y,x^3+xy^2+y^3):x,y\\in\\mathbb F_{2^m}\\},\\qquad |A_m|=2^{2n/3},\\ n=3m",
+  "text": "When m is coprime to 6, the sum graph of A_m contains no K₃,₅, whether its vertex labels are only distinct or also linearly independent over F₂. The earlier construction of Peng, Tesoro and Timmons excluded K₃,₇. The set does contain K₃,₄ at m = 5 and 7, and at m = 4, where the coprimality condition fails, it contains K₃,₉.",
+  "evidence": "Lean 4 for the degeneracy obstruction; written Bézout step with exact checks at m = 5 and 7",
+  "proof": "studies/binary-matroidal-kst-k35/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/495"
+}

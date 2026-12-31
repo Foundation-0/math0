@@ -1,0 +1,8 @@
+{
+  "title": "Which rows of a Walsh matrix round without error",
+  "tex": "S\\subseteq\\mathbb F_2^k\\ \\text{safe}\\iff S\\ \\text{is built by five rules}\\iff S\\ \\text{has no forbidden projection minor}",
+  "text": "A set of rows is safe if weights changed by any edit those rows cannot see can always be rounded without changing the rows. For every k, the safe sets are those built from the empty set by five explicit rules. Equivalently, they avoid one infinite family of patterns and five single types. Bernstein and Sullivant had classified the case of simplicial complexes.",
+  "evidence": "Lean 4 proof for every k; written proof that safe means unimodular",
+  "proof": "studies/abelian-walsh-unimodularity/README.md",
+  "problem": "https://arxiv.org/abs/1502.06131"
+}

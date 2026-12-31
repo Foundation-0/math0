@@ -1,0 +1,8 @@
+{
+  "title": "Hagihara’s Conjecture 3.3 proved in case (II-2)",
+  "tex": "f(n+3)=f(n+2)+P(n)f(n+1)+Q(n)f(n),\\quad P=-\\tfrac13+\\tfrac{p_1}{n}+O(n^{-2}),\\ p_1>0",
+  "text": "In this case a robustly ultimately positive solution exists exactly when Q lies above the threshold 1/27 − p₁/(3n) in the conjecture’s order. The paper left necessity open here, and an elementary argument now supplies it. This settles case (II-2) only: the remaining parts of cases (II-1) and (II-3) are not covered.",
+  "evidence": "One case of the conjecture · written proof and exact checks",
+  "proof": "studies/hagihara-conjecture-3-3-case-ii2/README.md",
+  "problem": "https://arxiv.org/abs/2611.10920v2"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "How heavy a union of k legal set families can be",
+  "tex": "\\max=k+\\frac{2}{\\binom n2}\\qquad(2\\le k\\le n-3)",
+  "text": "A family of subsets is legal if it omits the empty and full sets and has no members A, B, C with A strictly inside B and C incomparable to both. The study finds the exact maximum Lubell weight of a union of k legal families for every k ≥ 1 and n ≥ 4, including the boundary cases k ≥ n − 2 and one sporadic value, 4 + 1/10 at n = 6 and k = 4. The case k = 1 was already known.",
+  "evidence": "Lean 4 proof",
+  "proof": "studies/lubell-multicolour/README.md",
+  "problem": "https://arxiv.org/abs/2612.37543v1"
+}
