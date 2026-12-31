@@ -36,8 +36,7 @@ in the potential method. The original average-degree condition excludes
 strictly contracts for minimum degree four when there is a higher degree and
 every degree-five vertex has at most one higher-than-four neighbor. A
 separate reduction replaces low vertices by leaves and isolates. It gives a
-sufficient weighted inequality (*) for the original connected question.
-The note also gives two counterexamples to proposed intermediate bounds.
+formerly proposed sufficient weighted inequality (*) for the original connected question. The inequality is false in general; see the counterexample below. The note also gives two counterexamples to other proposed intermediate bounds.
 
 **[Weighted lower bound and connected case](WEIGHTED.md).** The connected
 comparison, including equality, holds if no degree-four vertex has a
@@ -66,7 +65,7 @@ degree-four centers.
 $\{4,5,6\}$, the potential bound holds if a set of at most $n_6/11$
 degree-five vertices meets every triangle among degree-five vertices.
 Here $n_6$ is the number of degree-six vertices. The general criterion
-also permits low vertices in unrestricted positions.
+also permits low vertices in unrestricted positions. The narrower $\{4,5,6\}$ example has since been superseded by [#361](https://github.com/Foundation-0/math0/pull/361), which proves the potential bound for every connected $\{4,5,6\}$ graph other than $K_6$.
 
 **[Allowing triangles](K4_FREE.md).** In the 4/5 band it is enough that
 the degree-five vertices induce a graph with no four-clique. The proof
@@ -85,14 +84,12 @@ The [pinned reductions](REDUCTIONS.md#what-the-pinned-hypotheses-imply)
 contain conditional algebraic statements. I could not derive an
 exhaustive reduction to bridgeless cores with degrees four through six
 from those statements. In particular, the displayed minimum-degree
-argument needs a premise that fails on $K_9$. The proof here uses a
-separate sufficient reduction with an explicit open lemma.
+argument needs a premise that fails on $K_9$. The proof here uses a separate sufficient reduction whose proposed universal inequality is now refuted.
 
 Take any nonempty connected simple graph $H$ with nonnegative integer
 leaf counts $l_v$ of positive sum and $c_v=d_H(v)+l_v-4\ge0$. Let
 $F_c(H)$ count sets $X$ with $d_X(v)\le c_v$ for every $v\in X$.
-It suffices to prove the following [strict inequality](REDUCTIONS.md#a-sufficient-remaining-inequality-including-deficient-vertices)
-outside the classes settled here.
+The following [strict inequality](REDUCTIONS.md#a-sufficient-remaining-inequality-including-deficient-vertices) was sufficient if universal, but is now known to fail in general.
 
 $$
  F_c(H)< t^{\sum_v(c_v+l_v)}
@@ -109,15 +106,12 @@ By [STARS.md](STARS.md) it must also have at least one of the following.
 
 Here the ball is in $H$ before adding the leaves. The [cost test](CREDITS.md)
 and [cut criterion](LEAVES.md#cutting-out-a-group-of-degree-five-vertices)
-must fail as well. These necessary conditions do not settle the lemma.
-For example, the estimate for general subquartic graphs with
-$l_v=4-d_H(v)$ remains open here. In the original connected problem
+must fail as well. These necessary conditions are compatible with actual failure. [Math0 #363](https://github.com/Foundation-0/math0/pull/363) gives a connected graph $G_{61}$ with degrees in $\{1,4\}$, 61 vertices, 119 edges, surplus $S=2m-4n=-6$, $D_4=16270169344$ and $i=46017455680$. Direct integer comparison gives $2^6D_4^4>i^4$, hence $\Phi>1$. Removing its two leaves gives $H$ with $c_v=0$ and $l_v=4-d_H(v)$, so it is a counterexample to (*) in the proposed subquartic class. The original inequality nevertheless holds for $G_{61}$. In the original connected problem
 a graph of maximum degree at most four is easy on its own. Its admissible
 complements are the independent sets on the degree-four vertices,
 and any lower-degree singleton gives strictness. The extra estimate
 in (*) would allow such a component to be used alongside surplus
-components after splitting. A failure of (*) alone would not refute
-the original comparison.
+components after splitting. A failure of (*) alone does not refute the original comparison. A viable continuation needs a stronger reduction using a restricted family of components where (*) can be proved, with a separate bound to handle excluded components including $G_{61}$, or a different leaf weighting whose global product still bounds $D_4/i$. Proving (*) universally is no longer a viable goal.
 
 ## Replay
 

@@ -5,8 +5,7 @@ $\{4,5,6\}$, write $n_6$ for the number of degree-six vertices. If
 the triangles among degree-five vertices can all be hit by a set of
 at most $n_6/11$ degree-five vertices, then $\Phi\le1$, strictly unless
 the graph is 4-regular. No separation of the degree classes is required.
-The theorem below also applies to connected graphs with low neighbors,
-including cases with $m\le 2n$.
+The merged companion [#361](https://github.com/Foundation-0/math0/pull/361) now proves the potential bound on the entire connected $\{4,5,6\}$ class except $K_6$, without this numerical condition. The theorem below retains its separate scope for connected graphs with low neighbors, including cases with $m\le 2n$.
 
 ## Statement
 

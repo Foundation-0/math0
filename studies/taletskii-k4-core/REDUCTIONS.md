@@ -89,15 +89,13 @@ $i=6\le9W$ with $W=1$.
 For a nonempty connected $H$ let $l_v$ be nonnegative integers interpreted as
 the numbers of leaves attached at its vertices. Suppose $L=\sum_v l_v>0$
 and $c_v=d_H(v)+l_v-4\ge0$ at every vertex. Put $C=\sum_v c_v$.
-The following **open inequality** would suffice for the entire original
-connected problem, including its equality characterization,
+The following **formerly proposed sufficient inequality** would suffice for the entire original connected problem, including its equality characterization, if it held universally. It is false in general, as described below.
 
 $$
  F_c(H)<t^{C+L}\sum_{I\text{ independent in }H}2^{-\sum_{v\in I}l_v}. \tag{*}
 $$
 
-There is no restriction on degrees or bridges of $H$. The leaf weights
-matter even for graphs with very high minimum degree.
+There is no restriction on degrees or bridges of $H$ in the proposed inequality. The leaf weights matter even for graphs with very high minimum degree.
 On the decorated graph, the three counts are $D_4=F_c(H)$, $i=2^L$ times
 the sum on the right, and $m=|E(H)|+L$. Substitution makes (*) precisely
 $\Phi<1$ on that graph.
@@ -123,8 +121,9 @@ An isolate has $\Phi=1$, and potentials multiply over components.
 
 If (*) holds then any graph here having a non-low vertex has $\Phi<1$.
 With only low vertices $D_4=1<i$ directly. Regular graphs of degree less
-than four satisfy the same strict comparison. Together with the 4-regular
-bijection, this would give the desired equality classification.
+than four satisfy the same strict comparison. Together with the 4-regular bijection, this conditional argument would give the desired equality classification.
+
+**Counterexample to the sufficient condition.** [Math0 #363](https://github.com/Foundation-0/math0/pull/363) supplies a degrees-$\{1,4\}$ graph with 61 vertices and 119 edges, $D_4=16270169344$ and $i=46017455680$. It has $S=-6$ and $2^6D_4^4>i^4$, so $\Phi>1$. Removing the two leaves gives exactly an admissible subquartic $H$ with $c_v=0$ throughout and $l_v=4-d_H(v)$. Thus (*) fails, while $D_4<i$ remains true. The reduction is a valid conditional statement, not a proof that the original connected conjecture reduces to a still-open universal inequality. Any continuation must handle excluded components separately or replace the leaf weighting.
 
 ## A false intermediate claim
 
