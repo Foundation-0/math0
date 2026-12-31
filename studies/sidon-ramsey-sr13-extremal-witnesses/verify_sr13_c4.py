@@ -67,6 +67,7 @@ print("shift 2 rejected", special, "of", special)
 require(good == [(153,10,11)])
 print("rejected", tests-len(good), "of", tests, "legal", good)
 
+# Arithmetic candidate caps only: this code does not prove the graph counting reduction.
 def cap(n,h,y):
     u,r,t,p,q,w = y
     return (u*h*(h-1)+r*h*(n-h)+p*h+q*(n-h))//(2*w)

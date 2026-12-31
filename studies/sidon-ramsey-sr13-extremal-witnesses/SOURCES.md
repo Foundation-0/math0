@@ -21,4 +21,4 @@ Prior-art values compared against in this study, with the revision each value wa
 
 ## Scope notes
 
-The published lower endpoints in any interval table are attributed to the sources above; only the upper endpoints and the SR(13) lower bound are new here. Benchmark values were fetched in December 2026. Later revisions of any source may absorb part of the reported gains, and publication priority worldwide is unconfirmed.
+The SR(13) lower endpoint is certified by the witness. Graph comparator values are as recorded from the listed sources, not independently rechecked in review. The proposed graph upper endpoints are unproved arithmetic candidates, not established gains. Benchmark values were fetched in December 2026, and publication priority worldwide is unconfirmed.

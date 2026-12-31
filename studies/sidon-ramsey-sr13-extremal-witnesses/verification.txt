@@ -13,7 +13,7 @@ SHA-256 of each mode's stdout:
 4fd6e84c7e86d836eda585e7553b55dc346168cca0ec13bee47d901fb81bb47f  mode2.out
 4fd6e84c7e86d836eda585e7553b55dc346168cca0ec13bee47d901fb81bb47f  mode3.out
 
-Stdout (identical in all three modes):
+Stdout (identical in all three modes; graph rows check arithmetic candidates only, not graph-theoretic bounds):
 
 points 179 pair sums 1324
 shift 2 rejected 179 of 179

@@ -1,6 +1,6 @@
-# Dual certificates for ex(n, C4) upper bounds.
+# Arithmetic certificates for candidate ex(n, C4) upper bounds; graph implication unproved.
 # Format: threshold k, then rows of (u, r, t, p, q, w).
-# Bound: m <= floor((u*h*(h-1) + r*h*(n-h) + p*h + q*(n-h)) / (2*w)),
+# Conditional cap if the counting reduction is proved: m <= floor((u*h*(h-1) + r*h*(n-h) + p*h + q*(n-h)) / (2*w)),
 # maximized over h in [0, n], minimized over certificate rows.
 k=8
 5 4 28 -88 125 17
