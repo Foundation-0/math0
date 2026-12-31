@@ -1,0 +1,46 @@
+{
+ "checks": 106,
+ "mutants": 204,
+ "runs": [
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "program": "verify_erdos36.py",
+   "stdout_sha256": "79c5af1ac46e9209c5c3f1df8aa223186b946086bd359aa343aaa0a5a8e378b8",
+   "summary": "VERIFIED: 106 checks, 0 failed"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "program": "verify_erdos36.py",
+   "stdout_sha256": "79c5af1ac46e9209c5c3f1df8aa223186b946086bd359aa343aaa0a5a8e378b8",
+   "summary": "VERIFIED: 106 checks, 0 failed"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "program": "verify_erdos36.py",
+   "stdout_sha256": "79c5af1ac46e9209c5c3f1df8aa223186b946086bd359aa343aaa0a5a8e378b8",
+   "summary": "VERIFIED: 106 checks, 0 failed"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "program": "mutate_erdos36.py",
+   "stdout_sha256": "8258d5e78b84ecadd8fbb6d8f7750f8c1d8ce5262df0b33ef627fb750b8975e4",
+   "summary": "204 killed, 0 survived, 0 misattributed, 0 exception-only, 0 invalid; 204 mutants"
+  }
+ ],
+ "sources": {
+  "MANUSCRIPT.md": "0988b809f6ed3aebdd96d237b81e75854ffce6667ce456cddc651de51f56d175",
+  "STUDY_REPORT.md": "c341af3695d6e0364c0482e39b2409f052b218447fe1c9185f2ed8a50a94fe71",
+  "erdos36_certificates.json": "84a6e2f584bb0e1ed5739ed8451238701512c8958b706076e2aa4be7a6f9a401",
+  "mutate_erdos36.py": "e8328a9462dd0d4ba718786ad345eaf3148966eeb247fe7836e9dbf0d6afe2c2",
+  "run_r4.py": "8625433d39afed50e54aae5cac45770542dd70e488e233d6e0cb48dd0df679fd",
+  "verify_erdos36.py": "74538730c0730c296026f5d8272886cc92cd25821316290fd04a9db34a99e656"
+ },
+ "status": "PASS",
+ "text_changes_refused": 522,
+ "text_numbers": 157,
+ "usage_tests": 32
+}
