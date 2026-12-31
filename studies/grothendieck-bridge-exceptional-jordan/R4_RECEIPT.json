@@ -1,0 +1,36 @@
+{
+  "ast": "PASS",
+  "clean_room": "PASS",
+  "execution": "CPU",
+  "files": {
+    "MANUSCRIPT.md": "c89affa32f870d1c0bb55e729c19f0e904fbe992a0c0afa80233b022c6d0ec94",
+    "STUDY_REPORT.md": "22bfc94e58def23d3f936a51ffc1a8e0a5a5169c5a736f7d0c4681b85c73a430",
+    "grothendieck_bridge_certificates.json": "e948cdc87ccf3553f9b14e8d87b7d9e7e5082b19752498ef4163ed5115d8d909",
+    "independent_checks.py": "3d4e33634cec8943b0e8c1d561093032a143a03e0ef2da6aaff2966fe3b39d14",
+    "mutate_grothendieck_bridge.py": "90ae1cb7b72f9ee7222a33a1d1460cc1f2df0f3192f924afec22f980b8b23da3",
+    "run_r4.py": "9605ce8e96df451bb691d2d2249cf2a91a7d8593f40967a3c10e3baa951aeadf",
+    "verify_grothendieck_bridge.py": "739789018fbed5c0260772ccae4f52a24b65dfc30427f24d1855ff69274db46a"
+  },
+  "invalid_usage": 7,
+  "modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "mutations": "mutants=212 killed=212 survivors=0 misattributions=0 exception_only=0",
+  "pycache": 0,
+  "reproduce_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -I -B run_r4.py --check --jobs 2",
+  "summary": "PASS four=33 albert=23 cone=12 local=23 integral=35 motives=15 text=2 total=143 independent=PASS"
+}
