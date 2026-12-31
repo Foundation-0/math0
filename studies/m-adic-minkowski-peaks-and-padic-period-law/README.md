@@ -1,4 +1,4 @@
-# m-adic Minkowski peaks and the odd-prime p-adic period law
+# Kernel-lattice bridge, independent m-adic peak formalization and odd-prime p-adic period law
 
 **Status:** Lean proofs checked by the Lean 4.36.0 kernel (`leanchecker`), Python oracle exact
 (integer arithmetic only); CI replays both on every change. Not peer reviewed; no external
@@ -12,7 +12,7 @@ development has two modules:
   \(D_q(C_n^R)\), its dual kernel-lattice functional \(\mu(n,R,k)\), and the K-method
   functional \(\lambda_K\). It proves the exact duality bridge between them, an infinite
   \(m\)-adic family attaining Minkowski equality, an all-rank isolated dyadic peak family, a
-  universal divisor ceiling, and the rank-two isolated ternary peak at \(n=27\).
+  universal divisor ceiling, and the rank-two isolated ternary peak at \(n=27\). The Davenport-constant peak statements independently re-formalize results now merged in #274.
 - **`PadicPeriodLaw.lean`** formalizes Fermat's little theorem and the exact cycle period of
   odd-prime \(p\)-adic polynomial maps
   \(F(x)=x+p(a_0+c(x-x^p)+pP(x))\) on every coset \(x+p\mathbb{Z}\) modulo \(p^k\), for every
@@ -376,25 +376,10 @@ using Taylor-style second-order expansions and the exact shift law rather than g
 ergodicity criteria. Fermat's little theorem is both the historical model and the
 formalized engine of the mod-\(p^2\) reduction in Part B.
 
-**N1 (scope of contribution).** The contribution of this directory is the explicit formal
-package and its independent certification: pure-`Init` Lean proofs of the all-parameter
-\(m\)-adic equality and peak theorem, the universal divisor ceiling and odd-modulus dip, the
-all-rank isolated dyadic peaks, the rank-two ternary isolated peak at \(n=27\), and the
-unconditional odd-prime period law including \(p\mid c\). The infimum of the \(m\)-adic
-argument is the classical pigeonhole/basis sandwich at Minkowski equality; the ternary peak
-requires the two finite kernel-checked certificates, and the period law's content is the
-absence of any \(p\nmid c\) hypothesis (the \(p\nmid a_0\) hypothesis is required). That
-hypothesis is relevant to Vandermonde-valuation questions as in open PR #262, which this
-directory does not depend on; no prior-work claim is made here for its removal.
+**N1 (scope of contribution).** The distinct work in this directory is the pure-`Init` formalization of the \(\mu\)/\(\lambda_K\) kernel-lattice bridge, the explicit \(\mu\) values (including the all-parameter \(m\)-adic equality and ternary triple \((8,9,8)\)), the universal divisor ceiling and odd-modulus dip, and Part B. The odd-prime period law allows all integer \(c\), including \(p\mid c\), while requiring \(p\nmid a_0\). The \(m\)-adic proof uses a pigeonhole/basis sandwich; the ternary \(\mu\) values use finite kernel-checked certificates. The distinction between the one-point period law and Vandermonde valuation remains relevant to [merged #262](https://github.com/Foundation-0/math0/pull/262). These are distinct contributions relative to the cited repository studies, not claims of worldwide priority.
 
-**Overlap with related open work.** PR #251 proves an isolated peak of the
-interval-weighted Davenport constant with the same weight convention at
-\(q=(m-1)m^{R-1}\). PR #274 proves the \(q=m^R\) peak for \(n\) from \(m^R\) to \(m^{R+1}\),
-the value \(R+2\) at \(n=m^{R+1}\), and the drop at \(n=m^{R+1}+1\) for all \(R\ge2\); that
-covers the \(m\)-adic endpoints and the dyadic dip proved here. This directory was developed
-independently, and its distinct parts are the \(\mu\)/\(\lambda_K\) kernel-lattice bridge, the
-odd-modulus dip, the rank-two ternary peak at \(n=27\) and Part B. Whichever of these PRs
-merges first, the overlapping statements here should be treated as duplicates, not new.
+**Overlap with merged work.** [#251](https://github.com/Foundation-0/math0/pull/251) proves an isolated peak at \(q=(m-1)m^{R-1}\). [#274](https://github.com/Foundation-0/math0/pull/274), now on main in [the cube-tiling study](https://github.com/Foundation-0/math0/tree/d401aac0ba25a0cf941c99a95cd0006e6c45bd8a/studies/davenport-cube-tiling-peak), proves the \(q=m^R\) peak for \(m^R\le n<m^{R+1}\), value \(R+2\) at \(n=m^{R+1}\), and drop at \(n=m^{R+1}+1\) for all \(R\ge2\). Thus the Davenport-constant forms of the m-adic endpoints, all-rank isolated dyadic peaks and rank-two ternary triple \(D_9(C_{26}^2)=3,D_9(C_{27}^2)=4,D_9(C_{28}^2)=3\) in this directory are independent re-formalizations of results already on main, not additional new results. The proofs are retained to support the kernel-lattice bridge and the separate \(\mu\) statements.
+
 No priority claim is made for individual classical ingredients, and the small-case tables
 verified by the Python oracle are finite computational evidence complementary to the Lean
 proofs. The formalization is deliberately self-contained in pure `Init`, so the proofs
@@ -406,7 +391,7 @@ choice, not an additional mathematical hypothesis beyond the displayed statement
 ## 6. References
 
 - C. Qureshi and S. I. R. Costa, *On Cube Tilings of Tori and Classification of Perfect Codes
-  in the Maximum Metric*, arXiv:1512.05908.
+  in the Maximum Metric*, [arXiv:1512.05908](https://arxiv.org/abs/1512.05908).
 - S. I. R. Costa and A. Campello (with coauthors), *Codes and lattices in the \(\ell_p\)
   metric*. (Bibliographic details beyond title and authors not verified here.)
 - V. S. Anashin, work on ergodic theory of compatible maps on \(\mathbb{Z}_p\) (see
