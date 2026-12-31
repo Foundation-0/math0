@@ -54,17 +54,16 @@ def read_all():
     data = Path(__file__).resolve().parent / 'data'
     folder = data / 'dujella'
     papers = data
-    files = [folder/(base+'.html') for base in ('icarm_curve_5641', 'tors', 'torsquad', 'rankhist')]
+    supplied = Path(os.environ.get('DUJELLA_SOURCE_DIR', folder))
+    files = [supplied/(base+'.html') for base in ('icarm_curve_5641', 'tors', 'torsquad', 'rankhist')]
     files += [folder/'torsquad_parsed.json']
-    for seq in ['5_8', '1_4']:
-        files.extend((papers/f'whypeel_{seq}').glob('WHY_PEEL_PAPERS_*.md'))
-    files.extend((papers/'dec25_tex').glob('*Comparison-to-Galois*.tex'))
-    files.extend((papers/'dec25_tex').glob('*for-elliptic-curves-over-Q*.tex'))
-    require(len(files) == 9, 'archive')
+    require(len(files) == 5, 'archive')
     hashes = {}
     for path in files:
         with path.open('rb') as handle:
             hashes[path.name] = hashlib.file_digest(handle, 'sha256').hexdigest()
+    pins = json.loads((data.parent/'DATA_SOURCES.json').read_text())
+    require(all(hashes[name]==pin['sha256'] for name,pin in pins.items()), 'source digest')
     return hashes, [p.read_text(encoding='utf-8') for p in files]
 
 
@@ -816,6 +815,7 @@ def supplement():
 def run():
     out = {"supplement": supplement()}
     out['inputs'], src = read_all()
+    out['external_paper_pins'] = json.loads((Path(__file__).resolve().parent/'PAPER_SOURCES.json').read_text())
     pts, curve = extract(src[0])
     k = curve['a'][-1]
     out['curve'] = curve

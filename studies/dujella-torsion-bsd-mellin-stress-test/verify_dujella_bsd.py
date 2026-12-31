@@ -47,17 +47,13 @@ def prime(p):
 
 
 def load_sources():
-    paths = [RAW / n for n in ("torsquad_parsed.json", "icarm_curve_5641.html",
-                               "torsquad.html", "tors.html", "rankhist.html")]
-    for i in ("1_4", "5_8"):
-        paths.append(MATH / ("whypeel_"+i) / ("WHY_PEEL_PAPERS_"+i+".md"))
-    for stem in ("Synthetic-arithmetic-cohomology-II-", "The-strong-Birch-"):
-        f, = (MATH / "dec25_tex").glob(stem+"*.tex")
-        paths.append(f)
+    folder = Path(os.environ.get("DUJELLA_SOURCE_DIR", RAW))
+    paths = [RAW / "torsquad_parsed.json"] + [folder / n for n in ("icarm_curve_5641.html", "torsquad.html", "tors.html", "rankhist.html")]
     data = {f.name: f.read_bytes() for f in paths}
+    pins = json.loads((HERE/"DATA_SOURCES.json").read_text())
+    for name,pin in pins.items():
+        check(hashlib.sha256(data[name]).hexdigest()==pin["sha256"], "source digest "+name)
     texts = [b.decode("utf-8") for b in data.values()]
-    check(all(w in t for w, t in zip(("plateau", "593303/4000000", "c:spanning",
-                                      "lem:additive-coefficient"), texts[5:])), "paper passages")
     return {f: hashlib.sha256(b).hexdigest() for f, b in data.items()}, texts
 
 
@@ -906,7 +902,7 @@ def main():
     witnesses = kummer(P)
     rows, gaps = records(texts)
     matrix = gram(P, sums)
-    output = dict(supplement=extra(), inputs=hashes, curve=c, local=loc, points=pts, pairs=pairs_list,
+    output = dict(supplement=extra(), inputs=hashes, external_paper_pins=json.loads((HERE/"PAPER_SOURCES.json").read_text()), curve=c, local=loc, points=pts, pairs=pairs_list,
                   square_classes=witnesses, cm=twist(P), bounds=stress(matrix, c),
                   records=rows, gaps=gaps, toys=examples(), descent=descent(),
                   rejected=controls(P, c, matrix))

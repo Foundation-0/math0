@@ -22,24 +22,26 @@ The harvest lacks numerical definitions for three field labels and matching poin
 
 - [Findings](FINDINGS.md) lists claims and ways to falsify them.
 
-- [Bundled inputs](data/) holds the nine source files both verifiers read.
+- [Bundled numerical extraction](data/) holds torsquad_parsed.json; [data source pins](DATA_SOURCES.json) identify the four external HTML inputs by URL and hash. [Paper source pins](PAPER_SOURCES.json) record the two external TeX files without redistributing them.
 
 ## Reproduce
 
-Use Python 3.11 or newer with the standard library. The tested interpreter was Python 3.14.8. No package installation, GPU or network connection is needed. Both scripts run in a single process. The distributed receipt pins the exact source files. All nine inputs are bundled under `data/` so the study runs standalone:
+Use Python 3.11 or newer with the standard library. The tested interpreter was Python 3.14.8. No package installation or GPU is needed. Obtain the four exact source HTML files privately from the pinned source URLs before the replay (the currently hosted versions may differ). No network is used by the verifiers. Both scripts run in a single process. The receipt pins all five numerical inputs; only the parsed numerical extraction is distributed. The four source pages must be supplied locally via DUJELLA_SOURCE_DIR; the arithmetic replays offline with these bytes. The optional paper-label test is not part of the arithmetic receipt.
 
 |Directory|Files|
 |---|---|
-|data/dujella|icarm_curve_5641.html, torsquad_parsed.json, torsquad.html, tors.html, rankhist.html|
-|data/whypeel_1_4|WHY_PEEL_PAPERS_1_4.md|
-|data/whypeel_5_8|WHY_PEEL_PAPERS_5_8.md|
-|data/dec25_tex|Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026.tex and The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026.tex|
+|data/dujella|torsquad_parsed.json|
+|DUJELLA_SOURCE_DIR (local, not tracked)|icarm_curve_5641.html, torsquad.html, tors.html, rankhist.html|
+
+
+Paper 3 and Paper 6 are pinned by URL and SHA-256 in PAPER_SOURCES.json (OpenAI, December 25 2026 release commit 5fb5af031f96140e0879663415a68e2969072960). If you have obtained those papers directly and saved them with the filenames in that manifest, run `python3 -I -B check_paper_sources.py LOCAL_TEX_DIRECTORY`. The optional test checks hashes and label presence only. The companion [Math0 #369 audit](https://github.com/Foundation-0/math0/pull/369) is referenced rather than copied; no claim of byte-identical versions. Source HTML is locally supplied, with ICARM and Dujella attribution and per-file source hashes.
 
 From this directory run the following Bash commands. A successful comparison prints no differences.
 
 ```bash
 set -eu
 export CUDA_VISIBLE_DEVICES=""
+export DUJELLA_SOURCE_DIR=/path/to/private/source-files
 sha256sum -c SHA256SUMS
 out=$(mktemp -d)
 for file in verify_dujella_bsd.py independent_crosscheck.py
@@ -53,7 +55,7 @@ do
 done
 ```
 
-All six runs emitted identical bytes, empty standard error and 13 rejected controls per run. The receipt SHA-256 is `be0f38a5ed426ec74aa5ca0c01aa015605cd4a84593aa5f06d8776a4f107c1ea`. The manifest covers all package files except itself.
+All six original runs emitted identical arithmetic output and 13 rejected controls per run; the updated receipt separates external paper pins from actual numerical inputs. The manifest covers all package files except itself. The original commit contains deleted source copies; use squash merge only to avoid importing those historical blobs into main.
 
 For optional kernel replay use Lean 4.37.1. This checks the arithmetic implication only.
 

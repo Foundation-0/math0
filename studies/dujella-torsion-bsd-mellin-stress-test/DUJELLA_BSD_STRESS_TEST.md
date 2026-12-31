@@ -595,7 +595,7 @@ Equal lengths alone cannot identify the embedded subgroups. At $p=2$ for 5641 th
 
 The receipt is an array-based certificate with exact rational strings and signed integer floors. The programs have no imported project modules or optimization-sensitive assertion statements. The first method gives rigorous intervals. The second recomputes the continuous quantities with Decimal and then uses exact rational matrix checks.
 
-Source pins detect byte changes on comparison with the saved receipt. They are distinct from semantic input checks.
+Actual numerical input hashes detect byte changes on comparison with the saved receipt. External manuscript hashes/URLs are recorded separately; optional label verification is available for locally supplied copies, and is distinct from semantic input checks. The companion study is referenced via Math0 #369 rather than duplicated.
 
 * `local` rows give prime, valuation of $k$, discriminant valuation, type, conductor exponent, Tamagawa number. `records` rows give type, order, exponent, two-rank, rational bound, quadratic bound, conditional bound, primary label and value, conditional label and value, then reference groups.
 
