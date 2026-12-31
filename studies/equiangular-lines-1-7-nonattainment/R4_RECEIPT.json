@@ -1,0 +1,41 @@
+{
+ "hygiene": {
+  "mutate_equiangular.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "run_r4.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "verify_equiangular.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  }
+ },
+ "json_sha256": "a9c1d46dbce36e8b2a5b94fd2b300db446f730417052885b55d5b51d71d997e9",
+ "modes": [
+  "-I -B",
+  "-I -O -B",
+  "-I -B -W error"
+ ],
+ "rejected_arguments": 15,
+ "sources": {
+  "mutate_equiangular.py": "0f1a7adccc66eabd254e3d93b4b318af6f5adbb47cf079864f0bd9cbc6a5fe4b",
+  "run_r4.py": "e0a27fae22b83e9c95e3245c6dd635f438b858b9b0b17784daaa388327297d7d",
+  "verify_equiangular.py": "624e56b84fd2f151320b4ad646e8bfb275364328f4f5d27d37261ac0d8d756b0"
+ },
+ "stdout_sha256": "b869a4dc7a623b4089529734496c1538332773ff5dcdaf2b129198aeaf974cdf"
+}
