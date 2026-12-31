@@ -4,6 +4,14 @@ The three examples in this study ask what a coarse invariant can miss. Relative 
 
 The bundle verifies exact witnesses and finite computations. The manuscript supplies proofs and identifies inputs from companion studies. The four-point SDP verdict at `(7,30,75)`, global determination of `Q_8^2`, and the existence of an Albert threefold with a smaller nef cone remain open.
 
+## Source map and relation to preceding results
+
+- Companion A: [Cubic norms, the Hodge index theorem and relative position](https://github.com/Foundation-0/math0/blob/a56f8f2c37e3de350450836a1ba0194efe8df92e/studies/hodge-motives-corpus-bridge/MANUSCRIPT.md), merged #531, Theorems 1, 4 and 5. V2.1 below restates the nef-arc obstruction already obtained in Theorem 4, Steps 4-5 and its closing scope paragraph; it is not a new geometric extension. The added material here includes exact checks of the stated arc and integral lattice conditions.
+- Companion B: [Sharp full-vector Glennie bounds and a reusable F4 reduction](https://github.com/Foundation-0/math0/blob/323051c19e1fa3bce2f65d9a3a5390bc61948aab/studies/j3o-f4-reduction-g8-vector/MANUSCRIPT.md), merged #530, Theorems 2 and 4.
+- Companion C: [Equiangular lines at cosine 1/7: the three-point optimum and a local parity bound](https://github.com/Foundation-0/math0/blob/81711211dc75327e9ce8eba89b2291479f3c5146/studies/equiangular-3pt-sdp-separation-d30/REPORT.md), merged #527, sections 5-6 and Theorem 3.
+- No companion D is used by a stated result. The original working labels E and F have no identified public source in the supplied bundle. The finite extension and unit-corner examples are independently specified in [vector1_positivity.py](vector1_positivity.py) and [vector1_unitcorner.py](vector1_unitcorner.py); those artifacts are evidence for their stated concrete checks, not a source for general theorems or priority. The canonical-height example attributed to E is not included as established evidence. Claims attributed to an unidentified source are not asserted as independently verified here.
+- [Lazic-Oguiso-Peternell, Proposition 2.2(ii)](https://arxiv.org/html/1601.01273v3) is the external semiampleness input: a nef Cartier divisor on a Calabi-Yau threefold which is not semiample has zero cube and zero second Chern pairing. It is used by contraposition, not certified by the finite verifier.
+
 ## Part 0 - Certified bedrock
 
 Every result below peels to these bare typed operators, with no vocabulary smuggling:
@@ -90,7 +98,7 @@ The bundle computes `|G_8|^2(p_0) = 24`. The normalized spin-1 maximum `8/81` is
 
 Representations `rho_1` vs `rho_u` (`u` in `{2,6,3/7}`) share all 585 word-traces; the generated subgroups mod 25 are equal as sets (12,500 elements); `Fix` is equal at valuation level (126 diagonal exponent triples in `[-3,3]^3`); yet `dim Hom(rho_1,rho_1) = 1` vs `dim Hom(rho_1,rho_u) = 0` (exact nullspace over `Q`).
 
-The closed image groups agree as well: for any 5-adic unit `u`, the closure of `<I + u E13>` is `I + Z_5 E13`, so the closed images agree and therefore so does `Fix(H)`. No-go: no functor of `(image, Fix, traces)` separates them (the unit-corner no-go theorem of companion study F).
+The closed image groups agree as well: for any 5-adic unit `u`, the closure of `<I + u E13>` is `I + Z_5 E13`, so the closed images agree and therefore so does `Fix(H)`. For these examples, the stated closed image, fixed sector and traces coincide, so any function only of those data agrees on them. The finite check is in [vector1_unitcorner.py](vector1_unitcorner.py); the original report F is not independently located.
 
 `zeta_u = u zeta_1` holds by construction and is guard-checked under 20 random diagonal gauges. The companion counts 17 substantive checks; toolkit guards (q-integrality, matrix invertibility) and by-construction identities are fail-closed but uncounted.
 
@@ -127,7 +135,7 @@ Assume the cubic on `N^1(X)` is a nonzero multiple of the Albert norm under the 
 
 - The pair `X_1 = D_1+D_2`, `X_2 = diag(1,1,0)+slot_3(1)` has determinant zero in both cases, with `X_1^# = D_3` and `X_2^# = 0`. The determinant therefore loses numerical dimension even in this slice.
 
-### V2.T3 - The nef arc threshold (Theorem V2.1)
+### V2.T3 - The nef arc threshold (Theorem V2.1; restatement of #531, Theorem 4)
 
 Let `X` be a smooth simply connected projective complex threefold with trivial canonical bundle and the Albert cubic as above. Let `f_1, w, q f_2` be three linearly independent classes in the Cartier divisor lattice `N^1(X)_Z`, with `q > 0` and `c_2(q f_2) > 0`.
 
@@ -217,7 +225,7 @@ Statement (three falsifiable clauses; exhaustiveness honestly OPEN). Let `C` be 
 
 - Clause 2, global geometric shadow: the obstruction comes from a global geometric or arithmetic invariant absent from the stated local or real tests. Non-vacuity: the clause must (i) name the invariant and (ii) exhibit a real/local-feasible violator.
 
-  Instances: `c_2.g = 24/r` (K3 fibre `e = 24`; violator `gamma = tr` with `c_2.f(m) = 12(1+m^2)`); a canonical-height example cited from companion study E.
+  Instances: `c_2.g = 24/r` (K3 fibre `e = 24`; violator `gamma = tr` with `c_2.f(m) = 12(1+m^2)`). The canonical-height example in the original notes has no identified source and is excluded from the evidence.
 
 - Clause 3, local-refinement shadow: the obstruction lives in a finer local invariant of the same object that coarser local data quotient out. Non-vacuity discipline (a)(b)(c): (a) name the coarser data and the finer invariant, where the coarser data is the certificate actually used; (b) exhibit an exact witness pair (coarser agree, finer differ); (c) state the provable no-go.
 
@@ -225,14 +233,14 @@ Statement (three falsifiable clauses; exhaustiveness honestly OPEN). Let `C` be 
 
 The clauses are flavors, not mutually exclusive categories: det-Gram invariance is simultaneously 1b and clause-3, and the d=30 kill is 1a with 1b data jointly.
 
-Complete placement table (all 11 known walls place; exhaustiveness OPEN):
+Placement table (ten supported examples and one unverified source lead; exhaustiveness OPEN):
 
 | # | wall | clause | status |
 |---|---|---|---|
 | 1 | RR lock `kappa = 0 (mod 6)`, `c_2` in `12 Lambda^v` | 1a | machine-verified |
 | 2 | Seidel mod-4/8 congruences behind `74 < 75` | 1a (+1b data jointly) | `t_i` formula certified exhaustively; killing mechanism precisely cited |
 | 3 | `c_2.g = 24/r` (K3 fibre cap) | 2 | violator machine-verified |
-| 4 | canonical heights | 2 | cited from companion study E |
+| 4 | canonical heights | 2 | source E unidentified; not established evidence |
 | 5 | Glennie `G_8` vs the 20 numbers | 1b / clause-3 identity | machine-verified |
 | 6 | signature-blindness of `pos` | 3 (definiteness) | W1 machine-verified |
 | 7 | unit-corner gauge blindness | 3 (gauge-unit) | 17 substantive checks |
@@ -241,7 +249,7 @@ Complete placement table (all 11 known walls place; exhaustiveness OPEN):
 | 10 | `Gram_4` class placement (3 det values by switching class) | 3 (Vector 3 instance) | machine-verified |
 | 11 | pair-disjointness spectrum on the primitive subspace | 3 (Vector 3 instance) | machine-verified |
 
-Exhaustiveness is OPEN with an honest tag: all known walls place, but no proof exists that no fourth shape exists.
+Exhaustiveness is OPEN with an honest tag: all ten supported examples place, but no proof exists that no fourth shape exists.
 
 Refuted braid hypotheses (full ledger in Part 5): the B3 equivalence (definiteness iff Weil purity) is refuted (one-directional bridge; W5/W6); the B2 interaction claim (`Stab(c_2)` vs `G_8`) is refuted as an interaction claim (the axes are orthogonal: both combinations occur), though they reinforce each other in the Albert CY3 context.
 
@@ -279,13 +287,13 @@ Refuted braid hypotheses (full ledger in Part 5): the B3 equivalence (definitene
 
 3. OPEN 3, smaller-nef-cone Albert CY3: existence or obstruction beyond the Thm V2.1 arc threshold; kill gate sharpened to `(D^3 = 6k det, c_2 = 12g != 0)`; first kill-gate candidate construction; sublattice RR locks.
 
-4. B1 clause-system exhaustiveness: all known walls place under {1a, 1b, 2, 3 + sub-types}; no proof that no fourth shape exists.
+4. B1 clause-system exhaustiveness: the ten supported examples place under {1a, 1b, 2, 3 + sub-types}; no proof that no fourth shape exists.
 
 5. Rank-1 and rank-2 stabilizer Lie types (dimensions confirmed exact; group types not established beyond `Stab(1) = F_4`).
 
 6. 27-dimensional Albert Sp witness (laboratory manifest open item).
 
-7. Cited-not-rederived items: the companion report C 32-spectrum enumeration and section-6 subset arguments; the semiampleness input in V2.1; companion study B Thm 2; companion study E/F readings; minuscule `27'` irreducibility (classical); cone-conjecture inputs.
+7. Cited-not-rederived items: the companion report C 32-spectrum enumeration and section-6 subset arguments; the semiampleness input in V2.1; companion study B Thm 2; unidentified E/F reports (not independently cited evidence); minuscule `27'` irreducibility (classical); cone-conjecture inputs.
 
 ## Part 7 - Certification record
 

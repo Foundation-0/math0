@@ -2722,19 +2722,20 @@ TEMPLATE = (
 
 
 SECTION_DIGESTS = {'MANUSCRIPT.md': {'': 'd196f64d81e3112adc67f5d238c532d95e51a50aec7bee3e2a057423ba48fec9',
+                   '## Source map and relation to preceding results': 'a48c063cd0cc95eb1054d4dc351ad81e7fc4a936261ffe811b501bef89564b44',
                    '## Part 0 - Certified bedrock': 'fffe3372a8582c68e80ac8991124393e29d221a3e57808f3170077ae9cd6b334',
-                   '## Part 1 - Vector 1: positivity and extension invariants': '2db821eb4fd099bab949147ee02b188f1a05f7cc45fdb116ff9ba59bc161025d',
-                   '## Part 2 - Vector 2: Albert CY3 beyond the full cone': '7450028d03acb64855022dfb9a6ee40e62dd6358a9834d50eea064f4e00d45d9',
+                   '## Part 1 - Vector 1: positivity and extension invariants': '8ddd6ecd03523f823238881d673539aa695d062f456fcaf4665f9a311be8d304',
+                   '## Part 2 - Vector 2: Albert CY3 beyond the full cone': 'cbdab5f085ae56f9bf546171aab543081a763d08d7596131a4c7f34c66e15a14',
                    '## Part 3 - Vector 3: degree-2 HR and the standard-conjecture axiom laboratory': 'd70a2200b36af058df9ea694a6dfb6e772151fb4db1a6de3d1cc9419f11f2dd8',
-                   '## Part 4 - The B1 shadow principle (cross-vector braid)': 'd9f43a1c568895a8b982b75c230b701faf31e1229f16de311c6ff26590b9d8a3',
+                   '## Part 4 - The B1 shadow principle (cross-vector braid)': '9cf3655fd420172bfa536514dbd61d2603db50a3c9595e11deec2870d1a3737c',
                    '## Part 5 - Falsified ledger (12 items; none may enter as verified)': 'bd12fe1794f5f5ce434ccf8950e8e950a13999c1ae53a23f8c3083b2c3c34c30',
-                   '## Part 6 - Open problems (7 items, recorded as open inside this study)': '513b5971499aa5e5a95baaa7173a704269b047847ab50eb036a64694b5b4fe7f',
+                   '## Part 6 - Open problems (7 items, recorded as open inside this study)': '5f13a39a6358cbc1c68cda46d5851e2b5c1092584b90ca9c390076ec42e8ae69',
                    '## Part 7 - Certification record': '83d0e410b58cb575aaa003c2da78e4d5fc360889583b45aa6a5f2808e985066c'},
  'STUDY_REPORT.md': {'': 'fdcc76b6ac5bae9c6642e56516f1ccbf59c2d103179512d5f1bd1ec9989e00ba',
                      '## Results': '036ecf170de81cf9e495161b3e159e3197eb1dcf454d80000d84d347d70de6c6',
-                     '## The nef arc threshold': 'ea9592dd51686971cb0277d0b5a5dfa22318f4c7b5c4cc295707ca26fc8ba44c',
+                     '## The nef arc threshold': '5449b89efdc92ac5a699820aa7239a149e982cb8d72f874de45c383ddab4ad03',
                      '## The finite algebra table': '73da6a801f73261ff96298cc0d010f0e551c5dc3214ec4dcbee8214fab73d628',
-                     '## Open questions': '550d01d477174d359880ab6867a068f6c7181dac57a1a1e28714f26e6aa7bb9b',
+                     '## Open questions': 'c26015d3b574421d8e79f49be5ad08928b5961ce0528fe0d25623c8de54aeec5',
                      '## Certification record': '008151cfc290dd3b6a4dc71bcdae7b5bc03aa88659e622f06651b2e8c80bdc05'}}
 
 

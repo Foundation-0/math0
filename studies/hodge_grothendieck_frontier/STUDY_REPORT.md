@@ -16,7 +16,7 @@ The study follows three ways a coarse invariant can lose information. Exact rati
 
 ## The nef arc threshold
 
-Theorem V2.1 assumes a smooth simply connected projective complex threefold with trivial canonical bundle and an Albert cubic. It also assumes three independent Cartier classes `f_1,w,q f_2`, with `q>0` and `c_2(q f_2)>0`. Its conclusion excludes rank-one nef classes `f(m)=f_1+m w+m^2 q f_2` for infinitely many integers `m`.
+Theorem V2.1 restates the nef-arc obstruction already present in [#531, Theorem 4, Steps 4-5](https://github.com/Foundation-0/math0/blob/a56f8f2c37e3de350450836a1ba0194efe8df92e/studies/hodge-motives-corpus-bridge/MANUSCRIPT.md) and its closing scope paragraph. It assumes a smooth simply connected projective complex threefold with trivial canonical bundle and an Albert cubic. It also assumes three independent Cartier classes `f_1,w,q f_2`, with `q>0` and `c_2(q f_2)>0`. Its conclusion excludes rank-one nef classes `f(m)=f_1+m w+m^2 q f_2` for infinitely many integers `m`.
 
 For large `|m|`, positivity of `c_2.f(m)` gives semiampleness by the cited geometric result. The general fibre is K3 because the abelian surface case would give zero. Write `f(m)=k_m g_m` with `g_m` primitive.
 
@@ -38,7 +38,7 @@ A separate calculation in GOOD gives an `L`-stable subalgebra `Q[L,h1*h2]` with 
 - Whether the full Strike-3 dataset determines `Q_8^2` globally. The exact parity identities settle symmetric pairs in the tested span. The finite companion search evaluates 278 distinct symmetric pairs; all 278 have equal datasets and equal squares.
 - Whether an Albert cubic can occur with a nef cone below the arc threshold.
 
-The manuscript records the cited spectrum enumeration and subset argument for the 75-line obstruction, the normalized spin-1 bound, and the geometric inputs to V2.1.
+The manuscript's source map distinguishes the merged antecedents A-C from unidentified working reports E/F and links the concrete in-bundle examples. The manuscript records the cited spectrum enumeration and subset argument for the 75-line obstruction, the normalized spin-1 bound, and the geometric inputs to V2.1.
 
 ## Certification record
 

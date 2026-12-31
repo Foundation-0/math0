@@ -2,6 +2,8 @@
 
 The [manuscript](MANUSCRIPT.md) gives the statements, proofs and cited inputs. The [study report](STUDY_REPORT.md) summarises the exact computations and open questions.
 
+Read the [source map](MANUSCRIPT.md#source-map-and-relation-to-preceding-results) before using the results. The nef-arc obstruction already appears in [#531](https://github.com/Foundation-0/math0/blob/a56f8f2c37e3de350450836a1ba0194efe8df92e/studies/hodge-motives-corpus-bridge/MANUSCRIPT.md); this bundle provides a restatement and finite checks, not a new geometric extension.
+
 Use Python 3 with the standard library. From this directory, run
 
 ```sh

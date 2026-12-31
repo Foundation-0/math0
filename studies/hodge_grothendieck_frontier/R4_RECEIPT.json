@@ -74,9 +74,9 @@
  ],
  "source_mutants": 12,
  "sources": {
-  "MANUSCRIPT.md": "21be60f0d21f811a6a32280ff5a8810a0ebb99844926bfa273d7feff76886182",
-  "README.md": "522f2592668d589e3a42a3934f92564780802c0d7130d1210649488693c4e89f",
-  "STUDY_REPORT.md": "204979ba49b1b67de1f06505d5300ea714f43bcad21ff57acd1be75ca1465a6d",
+  "MANUSCRIPT.md": "8d0afb78f34de00fd4ac38004f545f52ea2af28d09eb30b5256bd53871fc2ca7",
+  "README.md": "adb2242ea7c054604f38dcbe11a301e827282ecdba8409c7a74d6d0695afae6b",
+  "STUDY_REPORT.md": "fd0a64dd1fa6bd9e1e34dffc0e652f5b0879915566c5681ab3216ede9ec138b8",
   "compute_3a.py": "b8d5784e1600f3d67749692de829dddb4a8e9cabe144cd98382059e14b0bd9a8",
   "compute_3a_cubic.py": "4f1f359f3dba68dd5f52c70650946a0b809fe2b68714af2d4b6553616eaeb407",
   "compute_3a_cubic2.py": "c57e535cbd6f562c5294e43399d2b5022918abbdadaa05345c229c74d99bac35",
@@ -96,7 +96,7 @@
   "vector1_unitcorner.py": "b7c4d4c23f7d9b12abedb800ee07c1cbc25fac2210020643cc34bf0e0ab4e407",
   "vector2_part5.py": "d672c976fe88d60a234e62d3800c1b9bfa6286d0e2f9c1361fd7b944a6006936",
   "vector2_rr3.py": "441b0a5c8a4195399549a57fa47d79a41dc5b0d9f88a977b1ff25bedbcf8ed4d",
-  "verify_hg_frontier.py": "3e59802b97908778bf59af3a3a2074662509cefd9ffb9b7daf41344b9ec17d99",
+  "verify_hg_frontier.py": "d6bb3962dbd354a3b554e242a63c51dff12fb9a5c29c1cb9eef807d17c314a4b",
   "verify_vector3.py": "573decfd555575da7e3db0ea132406393b1a5016a190b13999b05dee4fe2c5a9"
  },
  "status": "PASS",
