@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "sealed_file_count": 9,
+  "manifest_entries": 8,
+  "arithmetic": "Exact standard-library integers",
+  "runs": {
+    "primary": {
+      "stdout_bytes": 3867,
+      "stdout_sha256": "7dcff2c79c2f804054afa5ad44037a4920dce02aa4f6fb52b4059228106ca431",
+      "stderr_bytes": 0
+    },
+    "oracle": {
+      "stdout_bytes": 125,
+      "stdout_sha256": "85ff66538699c6edd87d9dfc3a4494a733aea9f7243eae6afacb4013de4f9ee4",
+      "stderr_bytes": 0
+    },
+    "mutations": {
+      "stdout_bytes": 89,
+      "stdout_sha256": "8acaff6d2fbc1b2ca7ad5fd697b634becb9dfa2afc4eb91b264497e57bac8942",
+      "stderr_bytes": 0
+    }
+  },
+  "bundle_stdout_sha256": "7b36c638a4523a6b34d521ada2287520354a00e1dc588597bb28149895bd231c",
+  "counts": {
+    "ordinary_445_flip_pairs": [
+      [
+        57,
+        52
+      ],
+      [
+        59,
+        57
+      ],
+      [
+        59,
+        58
+      ],
+      [
+        60,
+        56
+      ]
+    ],
+    "integer_445_tensor_entries": 6400,
+    "integer_445_coefficient_abs_max": 2,
+    "orbit_445_vertices": 553190400,
+    "orbit_445_mod4_hits_and_integer_lifts": 127,
+    "closure_444_length_47": 1,
+    "closure_444_length_48": 4632876,
+    "family_555_vertices": 3037376633760,
+    "dual_weights_444_445_555": [
+      148,
+      181,
+      235
+    ],
+    "ternary_35_systems_adjustments_samples": [
+      82064,
+      7240,
+      42
+    ],
+    "ternary_45_systems_adjustments_samples": [
+      13053,
+      2087,
+      45
+    ],
+    "paired_semantic_mutants": 8,
+    "negative_control_crashes": 1,
+    "crash_as_kill": 0
+  },
+  "audit_closure": {
+    "P1-1": "run8 calls check_ternary_totals on the computed counts, including both (4,5) totals.",
+    "P2-1": "Key counts are guarded; supplementary histograms are pinned by the replay digest.",
+    "P2-2": "The two-term test builds the exact target and checks both carry memberships.",
+    "P2-3": "The 6486 pluses are included in the 12729 irreducible vertices.",
+    "P2-4": "Distance-four uniqueness is stated in the ordinary-flip graph.",
+    "P2-5": "The manuscript proves absorption and the replay constructs 87 adjusted mod-9 witnesses.",
+    "P2-6": "The ternary narrowing is conditional on the stated earlier exclusions and bounds.",
+    "P2-7": "The manuscript explains per-member checks and batch transport. The wrapper replays and checks all three output digests."
+  }
+}
