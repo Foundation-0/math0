@@ -1,0 +1,2923 @@
+=== P2 Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026.tex | 37905 lines | SHA256 4451ae992822dce548aab3df5862002a4883bafec0f4478838a4e368aac8f36f ===
+Full-file search (case insensitive) triangle|cycle|guard|\bdet\b|matching|three[- ]ax|three[- ]cut|three[- ]edge|Euler characteristic|triple slot|rrslot|feedback|width polynomial|int:forest
+387 matching lines, one-based
+98 109 190 204 354 398 432 531 542 779 808 813 814 817 839 861 862 863 864 865 866 909 910 913 1168 1356 1789 1819 2399 2492 2493 2495 2559 2561 2564 2569 2643 2846 2909 2918 3125 3135 3145 3216 3342 3343 3353 3357 3382 3393 3401 3407 3431 3441 3445 3480 4019 4046 4066 4077 4101 4536 4853 4859 5035 5475 5592 5774 5777 5795 5797 5803 5807 5821 6128 6263 6264 6277 6278 6280 6336 6344 6353 6359 6432 6433 6559 6564 6735 6844 6858 6926 7129 7140 7185 7186 7205 7212 7258 7266 7358 7384 7385 7526 7528 7627 7706 7872 7880 7881 7931 7939 7949 7966 7978 7998 8045 8206 8240 8245 8257 8259 8268 8337 8357 8417 8470 8561 8588 8593 8600 8641 8663 8828 8843 8850 8986 9178 9180 9182 9188 9190 9194 9199 9200 9202 9207 9212 9225 9227 9228 9229 9235 9240 9246 9262 9264 9337 9348 9362 9364 9382 9395 9427 9448 9454 9456 9459 9460 9477 9478 9481 9482 9485 9486 9492 9493 9499 9502 9503 9505 9512 9517 9539 9586 10146 10147 10157 10163 11205 11210 11222 11411 11525 11529 11811 11843 11949 13047 13700 13832 14138 14141 14165 14166 14330 14581 14588 14609 14888 15051 15061 15100 15173 15177 15340 15462 15488 15502 15509 15525 15536 15542 15574 15693 15734 16036 16037 16042 16060 16063 16086 16121 16340 16362 16370 16377 16380 16417 16436 16444 16447 16450 16543 16554 16563 16593 16676 16680 16727 16734 16737 16839 16855 16863 16873 16883 16909 17635 18437 18552 19368 19573 19585 19604 19621 20007 20023 21053 21999 22245 22256 22281 22342 22348 22538 22647 22667 22678 22716 22736 22777 22788 22789 22796 22806 22874 22895 22898 22899 22900 22956 22982 22988 22989 22990 22991 22995 22997 22998 23003 23005 23007 23017 23023 23032 23033 23048 23049 23050 23060 23061 23070 23101 23105 23107 23942 24143 24264 24999 25101 25108 25110 25123 25150 25152 25161 25162 25172 25656 25928 26054 26071 26077 26100 26114 26128 26140 26146 26210 26214 27797 27983 28015 28495 28511 30138 30388 30687 32993 32996 33016 33097 35921 35927 35931 35932 35961 35977 36010 36011 36396 36718 36719 37214 37333 37348 37353 37355 37356 37364 37376 37377 37390 37409 37424 37425 37426 37443 37445 37489 37495 37509 37614 37766 37855 37857
+
+=== P2 L819-L870 inclusive ===
+\begin{theorem}[Synthetic Riemann--Roch]
+\label{main:rr}
+There exists a system of arithmetic sections with the properties
+of \Cref{main:sections} and with divisor complexes $R\Gamma_{\mathrm{arith}}(D)$ on every finite
+nonempty set of $n$ axes. They are functorial for pointwise increases of
+$D$, with values in complexes in the ind-category of the section
+category.
+
+On every finite diagram of divisors and increases, they
+are modeled, up to natural quasi-isomorphisms of diagrams, by
+finite complexes in the section category. Thus $H^j_{\mathrm{arith}}(D)$ belongs
+to that category and $\ell(H^j_{\mathrm{arith}}(D))<\infty$ for its additive
+real length $\ell$. Moreover $H^j_{\mathrm{arith}}(D)=0$ unless $0\le j\le n$.
+
+On rectangles, $H^0_{\mathrm{arith}}$ is the tensor product of the one-axis
+sections. For two axes and a compactly supported $p\ge0$,
+$\Gamma_{\mathrm{arith}}((B_1,B_2)-p)$ is the joint kernel $Z(p)$.
+
+For every $D$ for which $\Gamma_D$ is a forest,
+\[
+                        \chi(D)=\det M_D .
+\]
+In particular, when the nonnull seams form a star,
+\begin{equation}\label{intro:rr}
+ \chi(D)
+    =\prod_i w_i-\sum_{i<j}\mathcal E(p_{ij})\prod_{k\ne i,j}w_k .
+\end{equation}
+Here $p_{ij}$ is the signed thickness on axes $i,j$.
+
+On two axes, for every signed seam $p$, the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For both widths sufficiently large, only $H^0_{\mathrm{arith}}$ can be
+nonzero, with length $w_1w_2-\mathcal E(p)$.
+\item If $w_1w_2\le0$, only $H^1_{\mathrm{arith}}$ can be nonzero, with length
+$\mathcal E(p)-w_1w_2$.
+\item For both widths sufficiently negative, only $H^2_{\mathrm{arith}}$
+can be nonzero, with length $w_1w_2-\mathcal E(p)$.
+\end{enumerate}
+\end{theorem}
+
+The restriction to forests concerns the determinant formula.
+The complexes exist with the stated degree bounds for every
+graph. For instance, on a triangle the determinant has two
+terms corresponding to the two orientations of the cycle.
+For a simple cycle with fixed seams we show that the difference
+between $\chi(D)$ and the sum over matchings is independent of
+the poles. We do not know its value even for a triangle
+(\Cref{sec:deletions-cycles}).
+
+On two axes, the thresholds in (i) and (iii) are independent
+of the distribution of a pole of given width. At a fixed level
+a sufficient bound is given by~\eqref{int:rrwidth}. For a null
+
+=== P2 L1810-L1859 inclusive ===
+\subsection{The zeros at a finite Galois level}\label{int:zero-level}
+
+Let $F/\mathbf Q$ be a finite Galois extension with group $G$,
+degree $d$ and discriminant $D_F$. For each irreducible complex
+type in $\widehat G$ choose a unitary model $\pi$ on $V_\pi$.
+For a place $w$
+above a rational prime $l$, let $I_w$ be inertia and let $\phi_w$
+lift arithmetic Frobenius in the decomposition group. For $\Re s>1$ put
+\[
+ L_\pi(s)=\prod_l\det(1-l^{-s}\pi(\phi_w)\mid V_\pi^{I_w})^{-1},
+ \qquad \Lambda_\pi(s)=Y_\pi(s)L_\pi(s),
+\]
+\[
+ Y_\pi(s)=N_\pi^{s/2}\Gamma_{\mathbf R}(s)^{d_+}
+                        \Gamma_{\mathbf R}(s+1)^{d_-},
+ \qquad \Gamma_{\mathbf R}(s)=\pi^{-s/2}\Gamma(s/2).
+\]
+Here $N_\pi$ is the Artin conductor and $d_\pm$ are the dimensions
+of the $+1$ and $-1$ eigenspaces of complex conjugation. They sum to
+$d_\pi=\dim V_\pi$.
+
+By Brauer induction~\cite{AnBrauer} and continuation of Hecke
+$L$-functions these completions continue meromorphically
+(\cite[\S2]{ArtinI}). We take \cite[Theorem~1.1]{ArtinI} as our
+input for all irreducible types. All zeros lie on $\Re s=1/2$
+and the nontrivial completions are entire.
+For the trivial type the completed zeta function has simple
+poles at $0,1$. For the zeros of $\zeta$ in the open strip
+see also~\cite[Theorem~1.1]{ERH}. The Euler product excludes zeros
+for $\Re s>1$. For nonvanishing on $\Re s=1$ we use the argument of
+Mertens recalled in \cite[proof of Lemma~2.1]{ArtinI}. Apply
+$3+4\cos x+\cos(2x)=2(1+\cos x)^2$ to the logarithm
+of the Euler product. Indeed for $\sigma>1$ this gives
+$\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\ge1$,
+which a zero at $1+it$, $t\ne0$, would contradict as
+$\sigma\downarrow1$. The functional
+equation gives the other side. At $1/2$ the alternating series
+for $(1-2^{1-s})\zeta(s)$ is positive, so there is no central zero.
+
+We write $s_u=1/2+iu$ and
+$\mathcal Z_\pi$ for the multiset of real $u$ with
+$\Lambda_\pi(s_u)=0$.
+
+\begin{lemma}[Uniform zero count]\label{int:count}
+For every $v\in\mathbf R$,
+\[
+ \sum_{\pi} d_\pi\#\{u\in\mathcal Z_\pi: |u-v|\le1\}
+       \ll \log|D_F|+d\log(2+|v|),
+\]
+with an absolute implied constant.
+
+=== P2 L1893-L1953 inclusive ===
+\subsection{Profiles, two masses and the spectral quadratic form}\label{ix:packet}
+
+Use $Z=\mathbf R\times G$ with group law
+$(t,g)(s,h)=(t+s,gh)$, $R(t,g)=e^t$ and measure
+$dz=dt\,dg$, where $dg$ is uniform probability.
+\begin{definition}[Fourier packet and quadratic form]\label{def:packet}
+For an integrable real test function $f$ on $Z$ write
+\[
+ f_\pi(u)=\int_Z f(t,g)e^{iut}\pi(g)^{-1}\,dt\,dg,
+ \qquad \mathcal P(f)_{\pi,u}=f_\pi(u)\quad(u\in\mathcal Z_\pi).
+\]
+We call $\mathcal P(f)$ the \emph{packet} of $f$ and put
+\[
+ Q(f)=\mathcal E_{\rm bal}(f)
+      =\frac12\sum_{\pi}\sum_{u\in\mathcal Z_\pi}
+                             \|f_\pi(u)\|_{\rm HS}^2 .
+\]
+The Hilbert--Schmidt norm uses ordinary trace. When $Q(f)$ and
+$Q(h)$ are finite we write
+$Q(f,h)$ for the real polarization, so $2Q(f,h)=Q(f+h)-Q(f)-Q(h)$.
+\end{definition}
+For compact support and bounded variation in each label,
+the transforms are $O_f((1+|u|)^{-1})$ by integration by parts.
+Thus the sum converges by \Cref{int:count}. Integration by
+parts also gives convergence under the following decay condition.
+
+\begin{definition}[Exponential decay]\label{def:decay}
+A smooth function $f$ has \emph{decay at rate $a$}, $a>0$,
+if for every $j\ge0$ the following quantity is finite.
+\[
+ \|f\|_{a,j}=\max_{0\le k\le j}\sup_{t,g}
+                   e^{a|t|}|\partial_t^k f(t,g)|.
+\]
+\end{definition}
+
+\begin{definition}[Profiles and seams]\label{int:seams}
+Write $z=(t,g)=(t_1-t_2,g_1g_2^{-1})$ for the relative
+coordinate of two labels $(t_i,g_i)$. A real \emph{profile}
+$p$ on $Z$ specifies a thickness $p(t,g)$ in the units of the
+first variable and $e^t p(t,g)$ in those of the second. Its
+\emph{balanced function} is $f=\sqrt R\,p$. We use the two
+masses and the energy
+\[
+ \mu(p)=\int_Z p\,dz,\qquad
+ \nu(p)=\int_Z R p\,dz,\qquad
+ \mathcal E(p)=Q(\sqrt R\,p).
+\]
+Its packet is $\mathcal P(f)$. A \emph{smooth seam} is a
+thickness for which $f$ is smooth of some decay rate $a>1/2$.
+A seam is \emph{effective} if $p\ge0$, and \emph{null} if
+its packet vanishes.
+\end{definition}
+
+Interchanging the variables replaces $p$ by $\check p$ with
+$\check p(z^{-1})=R(z)p(z)$. It exchanges the two masses and
+replaces $f(z)$ by $f(z^{-1})$. Each Fourier matrix then becomes
+its adjoint, so the energy is unchanged. Pulling $p$ back to
+a higher finite Galois level also preserves both masses and
+the energy. Averaging over the kernel of the quotient map
+annihilates the new irreducible types, and the inflated types
+have exactly their original $L$-functions.
+
+=== P2 L2023-L2032 inclusive ===
+\begin{proposition}[A lower bound independent of the Galois level]
+\label{int:packet-lower}
+On compact support the packet determines a real test of bounded
+variation in each label up to equality almost everywhere.
+In fact, for each $L>0$ there is a $c_L>0$ such that
+\begin{equation}\label{int:packet-injective}
+                        Q(f)\ge c_L\|f\|_{L^2(Z)}^2
+\end{equation}
+for every such test supported in a time interval of length $L$,
+at any finite Galois level.
+
+=== P2 L2152-L2190 inclusive ===
+\begin{definition}[Displacement measures]\label{int:displacements}
+Write $1_Z=(0,1_G)$. For a place $w$ of $F$ over a place $v$
+of $\mathbf Q$, put $\beta_w=[F_w:\mathbf Q_v]/d$. Define
+$\gamma_w$ on $Z\setminus\{1_Z\}$ by the following rules.
+\begin{itemize}
+\item At an infinite place the two labels $1_G$ and complex
+conjugation $c_w$ have respective densities in $t$
+\[
+       \frac1{2|1-e^{-t}|},\qquad \frac1{2(1+e^{-t})}.
+\]
+Add the densities if $c_w=1_G$.
+\item At $w\mid l$, $l$ a prime, put $P=\log l$. At each
+$t=jP$, $j\ge1$, give mass $P$ uniformly to $I_w\phi_w^j$.
+At $-jP$ give mass $l^{-j}P$ uniformly to the inverse coset.
+At time zero take
+\[
+       P\int_{-1}^\infty \operatorname{Haar}(I_w^r)\,dr
+                 \quad\text{on }G\setminus\{1_G\}.
+\]
+Here $I_w^r$ denotes the ramification group in upper numbering,
+with $I_w^r=I_w$ for $-1<r\le0$. Each Haar measure is a
+probability before restriction.
+\end{itemize}
+Set $\gamma=\sum_w\beta_w\gamma_w$. Thus the sum over places
+above any one rational place is an average.
+\end{definition}
+
+\begin{corollary}[Off-diagonal energy]\label{en:density}
+For disjoint nonnegative profiles $p,q$ of compact support
+and bounded variation in each label,
+\[
+ \mu(p)\nu(q)+\nu(p)\mu(q)-2Q(\sqrt R\,p,\sqrt R\,q)
+       =\int_Z\int R(x)p(x)q(xy)\,d\gamma(y)\,dx .
+\]
+Only finitely many places contribute. For a finite Galois
+extension $F'/\mathbf Q$ containing $F$ and $w'$ above $w$,
+the pushforward of $\gamma_{w'}$, restricted to
+$Z\setminus\{1_Z\}$, is $\gamma_w$.
+\end{corollary}
+
+=== P2 L2266-L2311 inclusive ===
+\subsection{Prescribing the packet on distant supports}
+
+If a signed seam has packet $D$, adding an effective seam
+with packet $-D$ makes the sum null. We want to carry this out
+away from any given bounded time interval, sometimes several
+times with disjoint supports. We must realize the prescribed
+Fourier matrices at all the zeros simultaneously. The possible closeness of
+distinct zeros is the reason for interpolating clusters.
+
+\begin{definition}[Room for interpolation]\label{def:room}
+Say that a closed set $E\subset\mathbf R$ has \emph{room at $T$}
+with constant $C$ if for every $L\ge1$ it contains an interval
+of length $L$ whose midpoint is within $CL$ of $T$.
+\end{definition}
+This is condition~(6.2) of \cite{ArtinI}. Either half-line with
+endpoint $T$ works with $C=1$.
+
+\begin{theorem}[Positive interpolation with prescribed support]
+\label{int:padding}
+Fix $0<\eta<1/2<B$ and $C\ge1$. Let $f$ be real and smooth
+of decay $\eta$, and suppose $E$ has room at $T$ with constant
+$C$. There is a nonnegative smooth $P$ supported on $E\times G$
+with $\mathcal P(P)=\mathcal P(f)$ and
+\[
+ \|P(T+\cdot,\cdot)\|_{B,j}\le
+        C_j e^{\eta|T|}\|f\|_{\eta,j+k}\quad(j\ge0).
+\]
+The integer $k$ and constants $C_j$ depend only on the fixed
+parameters and the Galois level. Given any nonnegative smooth
+$h$ of decay $B$ supported there, one may require $P\ge h$,
+with the estimate applied to $P-h$ and $f-h$.
+
+When free to choose the support sets for finitely many inputs,
+one may choose closed sets $E_i$ on individually prescribed sides
+of $T$, at pairwise distance at least one. They have room at $T$
+with a constant depending only on the number of inputs. For large
+$|T|$ they can also be taken at distance at least one from
+$[-|T|/2,|T|/2]$. For fixed inputs without lower bounds, the
+resulting seams $R^{-1/2}P_i$ satisfy
+\[
+ \mu(R^{-1/2}P_i)\longrightarrow 0 \quad (T\to+\infty),
+ \qquad \nu(R^{-1/2}P_i)\longrightarrow 0 \quad (T\to-\infty).
+\]
+Either chosen mass can subsequently be increased to any larger
+value while keeping the packet and the support in $E_i\times G$.
+\end{theorem}
+
+=== P2 L2372-L2397 inclusive ===
+There are two useful ways to apply \Cref{int:padding} to a
+compact smooth seam $p$. Taking $f=-\sqrt R\,p$ gives an
+effective seam $q=R^{-1/2}P$ with $\mathcal E(p+q)=0$
+and support disjoint from that of $p$. For $p\ne0$ such an exact
+correction must have unbounded time support. Indeed, on any fixed
+bounded interval $I$ containing both supports, disjointness and
+\eqref{int:packet-injective} would give
+\[
+ \mathcal E(p+q)\ge c_{|I|}\|\sqrt R\,p\|_2^2>0 .
+\]
+Thus even if the Galois level varies, disjoint corrections with
+residual energy tending to zero must extend beyond each fixed
+bounded time interval.
+
+To obtain compact corrections with small residual energy,
+multiply $q$ by smooth cutoffs with values in $[0,1]$,
+equal to one on $[-L,L]$
+and zero outside $[-L-1,L+1]$, with uniformly bounded
+first derivatives. As $L\to\infty$ both masses converge,
+and the packets converge in square norm. Indeed the
+balanced functions converge in $L^1$ with uniformly
+bounded variation, so \Cref{int:count} and integration by
+parts give dominated convergence in the spectral sum.
+Thus compact corrections suffice to make the residual
+energy arbitrarily small. We use both forms of the
+construction in \Cref{int:pair-criterion}.
+
+=== P2 L2423-L2474 inclusive ===
+A compact seam is one of compact support in time.
+\begin{definition}[Local charts for two disjoint prescriptions]\label{def:local-chart}
+Take ordered axes $i,j$ and disjoint effective prescriptions $P,Q$, each
+consisting of a compact effective seam and an effective pin divisor on $i$
+(\Cref{int:poles,int:seams}). Disjointness means that the pointwise
+minimum vanishes on both kinds of data. Call $P$ red and $Q$ blue,
+and write $a(t,g)$ for the sum of their seam thicknesses in the
+units of $i$. Fix a common totally imaginary Galois level $F$,
+a place $w$ on $j$, and a place $v$ over the same rational place
+on $i$. The \emph{chart} for $w,v$ consists of the labels $(t,g)$
+with $gw=v$ and the pin at $v$. The \emph{duration}
+$s$ is the sum of the pin coefficients at $v$ in $P$ and $Q$. A label is active when $a(t,g)>0$, and
+the pin is active when $s>0$. Each active point is red or blue.
+\end{definition}
+
+\subsection{Length and duration at a place}
+
+Two local quantities enter the calculation. The first will give
+the contribution at $w$ to the \emph{length} of
+$W(D)/(Z_D(P)+Z_D(Q))$.
+
+\begin{definition}[Local intersection number]\label{def:intersection-number}
+Write $P=(p,(h_v)_v)$ and $Q=(q,(k_v)_v)$,
+where $h_v,k_v$ are the pin coefficients. Let $xw$ denote the image of $w$ by the group coordinate
+of $x\in Z=\mathbf R\times G$. With the place masses $\beta_w$
+and measures $\gamma_w$ of \Cref{int:displacements}, put
+\begin{equation}\label{int:local-contact}
+ I_w(P,Q)=\beta_w\int_Z R(x)\left(
+     \int_{Z\setminus\{1_Z\}}p(x)q(xy)\,d\gamma_w(y)
+                      +p(x)k_{xw}+q(x)h_{xw}\right)dx .
+\end{equation}
+This definition also applies to disjoint compact profiles of bounded
+variation.
+\end{definition}
+
+The number $I_w(P,Q)$ is symmetric in $P,Q$ even at a single place. Indeed
+inversion sends $\gamma_w$ to $R^{-1}\gamma_w$ by its defining
+masses and densities, so $(x,y)\mapsto(xy,y^{-1})$ preserves the
+measure $R(x)\,dx\,d\gamma_w(y)$ in the seam term.
+
+Set $\mu P=\mu p+\sum_v\beta_v h_v$ and $\nu P=\nu p$,
+and likewise for $Q$. Then
+\begin{equation}\label{int:total-contact}
+ \sum_w I_w(P,Q)
+ =\mu P\,\nu Q+\nu P\,\mu Q
+       -\mathcal E(p+q)+\mathcal E(p)+\mathcal E(q).
+\end{equation}
+Indeed \Cref{en:density} gives the seam terms, and
+$w\mapsto xw$ permutes the places preserving their masses.
+Only finitely many places contribute. This is a numerical
+identity. To interpret any summand as the length of an arithmetic
+quotient requires a separate argument.
+
+=== P2 L2491-L2539 inclusive ===
+\begin{definition}[Local cost]\label{int:cost}
+A \emph{guard} is an effective pin divisor on $j$.
+The \emph{cost} at $w$, or required duration of the guard, is the supremum of the following tests over all
+charts at $w$ and all pairs of active points on opposite sides.
+An empty supremum is zero. A guard meets these costs if its
+duration at every $w$ is at least the corresponding supremum.
+\begin{enumerate}[label=(\roman*)]
+\item At infinity use coordinates $u=\pm e^{-t}$ for the two elements
+$g_+,g_-$ taking $w$ to $v$, and $u=0$ for the pin. There
+are exactly two such elements because $F$ is totally imaginary.
+For each red-blue pair take the infimum,
+over $z$ strictly between their coordinates, of
+\[
+ \frac{s}{|z|}+\frac12\sum_{\pm}\int_{\mathbf R}
+                         \frac{a(t,g_\pm)}{|\pm e^{-t}-z|}\,dt .
+\]
+Omit the first term when $s=0$.
+\item Over a prime $p$ put $l=\log p$. In this test $d=e(w/p)$
+denotes the ramification index. Write $x=(t_x,g_x)$
+for a label. Partition the labels into orbits by right
+multiplication by $(hl,\phi)$, where $h\in\mathbf Z$ and $\phi$
+runs through the coset of the $h$-th arithmetic Frobenius power
+modulo inertia at $w$. Include the pin in each orbit. Write
+$R_x=e^{t_x}$ on labels and $R_x=\infty$ at the pin. For distinct
+points in one orbit put
+\[
+ M(x,y)=\frac ld\min(R_x,R_y)
+ +\mathbf1_{t_x=t_y}\,l R_x\int_0^\infty
+               \Pr_{I_w^u}(g_x^{-1}g_y)\,du .
+\]
+The second term is defined to be zero unless both points are
+labels of the same time.
+Here $\Pr_H$ is the uniform mass function of a finite group $H$,
+extended by zero, and $I_w^u$ is the upper ramification group.
+For distinct labels in one orbit at times $-j\log p,-k\log p$,
+$j,k\in\mathbf Z$, this is the contact of the aligned slots
+$(\iota g_x^{-1},j)$ and $(\iota g_y^{-1},k)$ in
+\cite[\S6.2, (6.3), pp.~73--74]{Height}, where
+$\iota:F\hookrightarrow\mathbf C_p$ induces $w$.
+Set $M(x,x)=\infty$. Put $\operatorname{wt}(x)=a(x)$ for
+a label and $\operatorname{wt}(\mathrm{pin})=d\,s/l$.
+For a pair $x,y$ in the same orbit take
+\[
+      \sum_{z\ \mathrm{active\ in\ the\ orbit}}
+             \operatorname{wt}(z)\min\{M(x,y),M(x,z)\}.
+\]
+Pairs in different orbits require no test.
+\end{enumerate}
+\end{definition}
+
+=== P2 L2559-L2581 inclusive ===
+\begin{lemma}[Bounds and change of level]\label{int:guard-cost}
+Costs do not increase on raising the level or on decreasing either
+prescription. Two disjoint compact smooth seams admit a guard
+meeting all the costs. For a single compact smooth seam against
+a pin of duration $s$ over a rational
+place, a guard supported over that place with uniform duration
+$M_*s+C$ suffices, where $M_*=\sup_{\operatorname{supp} a}e^t$
+and $C$ is independent of $s$. Both constants may be taken zero
+for the zero seam.
+
+At a fixed level the total guard mass required for two seams
+is bounded by a polynomial in $N$ if $|t|=O(\log N)$ on their
+supports and $a,\partial_t a$ are polynomially bounded in $N$.
+For a fixed rational pin place the same growth bound applies to
+the constants $M_*,C$ in the seam and pin estimate.
+For two seam pieces without pins, at fixed level and with bounded
+thickness on a fixed bounded time interval, suppose the two sides
+at each Galois label are separated by gaps of length at least
+$\delta\in(0,1)$. Then the archimedean cost is $O(1+|\log\delta|)$ and
+each finite cost is bounded independently of $\delta$. No finite
+test is needed if the span is less than $\log p$ and the two sides
+never occur in the same inertia coset at equal times.
+\end{lemma}
+
+=== P2 L4802-L4812 inclusive ===
+\begin{definition}[Divisors and adjusted widths]\label{int:divisor}
+On $S$ a \emph{divisor} $D=B+P$ consists of unary poles $B$
+and a tuple $P$ with one signed seam on each
+pair of axes. Its width at $i$ is
+\[
+                 w_i(D)=\int B_i+a_i(P),
+\]
+where $a_i(P)$ sums the incident seam masses in $i$-units.
+Order divisors pointwise, component by component. A divisor is
+\emph{null} if the packet of each seam is zero.
+\end{definition}
+
+=== P2 L5623-L5866 inclusive ===
+\subsection{Widths and cohomological bounds}\label{ix:widths}
+
+Fix $n\ge1$ axes. We use the divisors of \Cref{int:divisor}.
+Thus $w_i(D)$ is the sum of the unary mass and all incident
+seam masses in $i$-units. Addition and order are pointwise
+at a common level.
+
+\begin{definition}[Cuts of a divisor]\label{int:divisor-cut}
+A divisor is
+effective if it is nonnegative. We call an effective divisor used
+to impose a condition a \emph{cut}. A \emph{unary cut} is
+supported on a single axis, a \emph{seam cut} on a single
+pair. \phantomsection\label{ix:edge}A compact seam cut is an \emph{edge}. Two cuts
+are \emph{disjoint} if, on each unary or seam component,
+they are nowhere simultaneously positive.
+\end{definition}
+
+A pin of uniform duration $s$ above one rational place has mass $s$.
+
+Use the controlled families of \Cref{def:controlled}, now allowing
+arbitrary seam packets, with a fixed number of enumerated axes.
+In family statements, specified axes are fixed positions in
+this enumeration.
+Write \emph{moderate} for a bound $\exp(O(u))$ at parameter $u\ge1$.
+For compact seams used as edges in a family require $|t|=O(u)$ on their supports.
+In families we read all inequalities pointwise and require
+all choices of auxiliary divisors to be controlled. We first
+quantify how much width suffices to change a packet. Two disjoint
+ways of making the change will let us take intersections.
+
+\begin{definition}[Allowances]\label{int:allowance}
+A \emph{switch pair} for a packet $\alpha$ consists of two disjoint effective
+seams $S_1,S_2$, each a sum of an effective seam with packet
+$\alpha$ and an effective seam with packet $-\alpha$. The pair of masses of
+$S_1+S_2$ is an \emph{allowance} for a seam of packet $\alpha$.
+
+A divisor is \emph{wide} if allowances can be chosen for all
+its seams so that at each axis the sum of the entries there is
+at most the width. It is \emph{null} if all its seam packets
+vanish. Two effective seams on the same pair of axes are
+\emph{separated} if they have disjoint effective null majorants.
+\end{definition}
+
+Each $S_a$ in a switch pair is null. Its increase can be factored
+so that the intermediate twist changes the packet by either
+$\alpha$ or $-\alpha$, according to which summand of $S_a$ is
+added first. The allowance records how much adding $S_1+S_2$
+increases the width at each endpoint.
+
+Allowances depend only on the packet and are unchanged by reversing
+its sign. The zero pair is an allowance for a null seam. For any
+fixed $C>0$ we can make either entry at most $e^{-Cu}$ with the
+other entry moderate. To see this, apply \Cref{int:padding} to
+the two packets, twice to each, on four disjoint supports. For
+the first entry use supports with room at $T>0$. Fix $0<\eta<1/2<B$
+in the interpolation theorem. The integral with weight
+$e^{-t/2}$ of each balanced representative is bounded by
+$\exp(O(u)-(1/2-\eta)T)$, by integrating the translated
+decay bound of exponent $B$. Thus $T$ a sufficiently large
+constant times $u$ makes each integral at most $e^{-Cu}/4$,
+and the opposite weight still gives a moderate integral.
+Reverse the roles of the endpoints for the other entry.
+Two disjoint edges are separated as well. Add effective
+representatives of their opposite packets beyond both supports,
+one on either side, using translations of size $O(u)$.
+Increasing unary widths preserves wideness.
+
+Let $R$ be a functor from the divisor poset to cochain complexes in
+an abelian category $\mathcal A$. Write $R(B)$ for its value at $B$
+and $R(\,\cdot+B)$ for its translate. Here $R$ denotes an
+arbitrary diagram. Our main example is the functor
+$D\mapsto R\Gamma_{\mathrm{arith}}(\mathfrak Z_I,D)$ on the set
+$I$ of axes. We work up to zigzags of natural
+quasi-isomorphisms, with the arrows of each diagram commuting strictly.
+
+\begin{definition}[Slot of a list of cuts]\label{ix:slot}
+For a list $\mathbf P=(P_1,\ldots,P_k)$ of cuts write
+\[
+ K_{\mathbf P}R(D)=
+ \operatorname{Tot}\left(
+   \bigoplus_{|J|=q} R\left(D-\sum_{j\in J}P_j\right)
+                           \right)_{-k\le -q\le0}.
+\]
+Here $J\subseteq\{1,\dots,k\}$, the outer degree is $-q$, and deletion
+of $j$ has sign $(-1)^{|\{h\in J:h<j\}|}$. In totalizing, multiply
+the internal differential by $(-1)^q$. This \emph{slot} is the
+iterated cone of the twist increases. Permutations give isomorphic
+complexes, with the signs of the induced permutations on the
+individual subsets. An empty list gives $R(D)$. We call
+$D-\sum_{j\in J}P_j$ the corner indexed by $J$.
+\end{definition}
+
+For two cuts $A,B$ in that order, the three outer terms are
+\[
+ R(D-A-B)\xrightarrow{(-1,1)} R(D-A)\oplus R(D-B)
+                \xrightarrow{(1,1)} R(D).
+\]
+Here each entry denotes the corresponding twist increase with
+the indicated sign. A relation in the middle gives a common
+image after negating its first entry.
+If these are objects in degree zero and the increases are monic,
+$H^0$ of the slot is the quotient by the sum of the images in
+$R(D)$. Its $H^{-1}$ is their intersection modulo the image
+of $R(D-A-B)$, and $H^{-2}$ vanishes. Thus the intersection
+identity is precisely what allows the quotient to represent
+the slot.
+
+\begin{definition}[Formal complex of twists]\label{int:formal-twists}
+A \emph{formal complex of twists} is a bounded
+complex of finite sums of symbols $[B]$, with matrices of integral
+multiples of increases as arrows. Composition uses the unique
+increase between comparable divisors. To evaluate the complex,
+replace $[B]$ by $R(\,\cdot+B)$ and totalize.
+\end{definition}
+
+Slots arise this way from the symbols $[-\sum_{j\in J}P_j]$.
+
+The width tests below use only the packets on pairs
+\emph{within} the set of axes being counted. This feature will
+let us omit a root and count leaves even at zero width.
+
+\begin{definition}[Inertia]\label{int:inertia}
+For each subset $U$ of the axes, choose allowances for the seams of
+$D$ with both ends in $U$. Let $a_i$ be their sum at $i\in U$.
+The \emph{inertia bounds}, required for every such choice, are
+\[
+ \begin{aligned}
+ w_i(D)\le -a_i\quad(i\in U)
+       &\quad\Longrightarrow\quad H^j_{\mathrm{arith}}(D)=0\quad(j<|U|),\\
+ w_i(D)\ge a_i\quad(i\in U)
+       &\quad\Longrightarrow\quad H^j_{\mathrm{arith}}(D)=0\quad(j>n-|U|).
+ \end{aligned}
+\]
+In a family $U$ is a fixed subset of the axis positions.
+\end{definition}
+
+Taking $U$ empty gives degrees $[0,n]$. On wide divisors only
+degree zero remains. For a null divisor, count nonpositive widths
+for the lower bound and nonnegative widths for the upper. This
+gives acyclicity if a width is zero and otherwise concentration
+in the degree equal to the number of negative widths. The same count applies to
+a family whose vector of signs is constant. On two axes,
+even with an arbitrary packet, $w_1(D)=0$ implies
+$H^j_{\mathrm{arith}}(D)=0$ for $j\ne1$. Indeed both tests apply to
+$U=\{1\}$ with no allowance needed. Counting both axes
+for the upper bound would require an allowance for their seam.
+
+In \Cref{int:cost} we tested a pin divisor by comparing its
+durations with local costs. Rule~3 below specifies the
+vanishing that this numerical test must imply.
+
+\begin{definition}[Contacts and guards for a diagram]\label{int:contact-guard}
+A \emph{contact} is a pair of unary cuts on distinct axes,
+a seam cut and a unary cut at an endpoint, or two separated
+seams on the same pair. A \emph{guard} for cuts $A,B$ in
+a diagram $R$ is an effective divisor $G$ such that the map
+$K_{A,B}R(D)\to K_{A,B}R(D+G)$ is zero on cohomology for
+every $D$.
+\end{definition}
+
+\begin{definition}[Frames]\label{int:frame-axioms}
+A \emph{frame} is a diagram $R$ satisfying inertia and the
+following rules at every twist.
+The prescribed propagation triples $(A,B,G)$ are those given
+by the local costs in Rule~3, together with any specified extra
+triples for contacts in which each cut is unary or an edge
+and $G$ is effective and supported on the two axes of the
+contact.
+\begin{enumerate}
+\item The double slot for disjoint unary cuts on the same axis is
+acyclic (the Chinese remainder rule).
+\item The cohomology of a single unary or seam slot is supported
+in $[0,n-1]$. For each contact in \Cref{int:contact-guard}
+the cohomology of the double slot is supported in $[0,n-2]$.
+\item A prescribed triple $(A,B,G)$ makes $G$ a guard for $A,B$.
+In either ordering $i,j$ of a pair of axes, take $A,B$ to be
+two disjoint edges on the pair or an edge and a pin on $i$.
+Prescribe every pin divisor $G$ on $j$ meeting the propagation costs
+of \Cref{int:cost} at some common level, fixed in a family.
+More generally, for an effective seam $A$ and a unary cut $B$
+at an endpoint, $G$ is a guard if $(A',B,G)$ is prescribed
+for every compact subcut $A'\le A$. For this last test in a
+family it suffices to check the compact subcuts at each index.
+\item For edges $A,B$ joining $i$ to $j,k$ respectively, with the
+three axes distinct, an edge $G$ joining $j$ to $k$ is a guard if
+its thickness is at least the sum of the other two thicknesses
+wherever both are positive, in common units. Test at arbitrary
+absolute labels $x_v=(t_v,g_v)$, using relative label $x_vx_w^{-1}$
+and multiplying thickness in $v$-units by $e^{t_v}$. One of
+the three vertices may be an auxiliary vertex of label $(0,1)$.
+An edge to it denotes an anchor cut, with depth as thickness in
+the units of the real endpoint.
+\end{enumerate}
+\end{definition}
+
+The forest bound uses inertia, Rules~1 and~2, and just the case of
+Rule~3 for an edge and a uniform pin. Thus we can use it in
+\Cref{int:descent} to verify the rest of the frame axioms, including
+the triangle rule on three axes of the divisor.
+
+\subsection{Recovery from wide twists}
+
+For a fixed finite diagram we can choose two pole increases
+on each axis, large enough that every term of its \v{C}ech
+complex is wide. This gives a model in the original abelian
+category. Letting the pole orders tend to infinity then gives
+a single diagram on which to define intersections and
+restriction maps at all twists.
+
+\begin{definition}[Finite \v{C}ech complex]\label{int:finite-cech}
+On each axis choose two disjoint unary increments $L_i,R_i$.
+For a diagram $X$ use the two-term operation
+\[
+ \big[X(D+L_i)\oplus X(D+R_i)
+               \longrightarrow X(D+L_i+R_i)\big]
+\]
+in degrees $0,1$, with differential the difference of the two
+increases. Call the total of these operations on any chosen axes
+the \emph{finite \v{C}ech complex}. On each axis the
+augmentation has components the two increases out of $X(D)$.
+\end{definition}
+
+\begin{lemma}[Finite \v{C}ech comparison]\label{int:lens}
+If $X$ satisfies the Chinese remainder rule, the augmentation is a
+natural quasi-isomorphism. This remains true after any finite list
+of cuts. If $X$ is concentrated in degree zero on wide divisors,
+any finite diagram of twists and slots can be computed by these
+complexes from $H^0X$ on wide divisors. The same statements hold
+on null divisors with null cuts.
+\end{lemma}
+\begin{proof}
+The cone of the augmentation on axis $i$ is $K_{L_i,R_i}X(D+L_i+R_i)[-1]$
+up to signs. Finite totalization preserves
+termwise quasi-isomorphisms by filtration in the outer degree.
+Iterate and apply this observation to the Koszul terms as well.
+Choose $L_i,R_i$ to be uniform pins at two distinct rational places,
+on every axis. For each Koszul corner choose allowances. On axis
+$i$ take both durations large enough to cover the difference
+between the allowance sum and the width at every corner.
+Each \v{C}ech term uses at least one of the two increases
+on every axis, so all its corners are wide. The choices are moderate in
+families. On the wide terms the natural good truncation in degrees
+$\le0$ maps by quasi-isomorphisms both to $X$ and to $H^0X$.
+\end{proof}
+
+=== P2 L6075-L6094 inclusive ===
+\begin{lemma}[Regularity and intersections]\label{int:regular-list}
+Under the hypotheses of \Cref{int:sheaf}, a list $\mathbf P$ is
+regular on $\mathcal O$ if and only if at all twists the slots
+for all sublists have no negative cohomology. In that case
+\[
+ K_{\mathbf P}R(D)\simeq \check C(\mathcal O/\mathbf P;D).
+\]
+If the pair $(A,B)$ is regular on a sheaf $Y$, one has
+$I_AY\cap I_BY=I_{A+B}Y$. In particular, the single-cut and
+contact bounds in \Cref{int:frame-axioms} give injectivity for
+all effective divisor increases on $\mathcal O$ and the intersection
+formula for contacts. Both conclusions pass to global sections.
+\end{lemma}
+\begin{proof}
+Suppose that every sublist $\mathbf Q$ gives a slot with no
+negative cohomology at every twist. On each chart the localized
+slot still has this property by exactness of filtered colimits.
+It is represented by $K_{\mathbf Q}\mathcal O$, a complex in
+nonpositive degrees with $H^0=\mathcal O/\mathbf Q$. Hence its
+augmentation to that quotient is a quasi-isomorphism. Take
+
+=== P2 L6130-L6160 inclusive ===
+\Needspace{6\baselineskip}\begin{proposition}[Incidence and restriction]\label{int:incidence}
+Under the hypotheses of \Cref{int:sheaf}, let $\mathbf P$ be
+regular on $\mathcal O$ and $G$ effective. The following conditions
+are equivalent.
+\begin{enumerate}
+\item Multiplication by $G$ on $K_{\mathbf P}R$ vanishes on
+cohomology at every twist.
+\item It vanishes on $H^0$ at all sufficiently high widths,
+for each fixed choice of the seams of the twist. In families the
+thresholds must be moderate.
+\item $I_G\mathcal O\subseteq\sum_j I_{P_j}\mathcal O$.
+\end{enumerate}
+Under these conditions the increase by $G$ remains zero in the
+derived category at each twist after further Koszul operations, including on
+lists that need not be regular. Each inclusion of sums of such
+images induces a restriction from the quotient by the smaller
+sum to the quotient by the larger one. These restrictions compose
+and give maps of the corresponding \v{C}ech complexes.
+\end{proposition}
+\begin{proof}
+The first condition implies the second. Localize the second on
+every chart, where the high widths are cofinal. By
+\Cref{int:regular-list} the localized map is multiplication on
+$\mathcal O/\mathbf P$. Translating the source by $-G$, its
+vanishing is precisely the inclusion
+in the third condition, by surjectivity of the quotient map.
+Conversely this inclusion makes multiplication literally zero
+on that sheaf. It stays zero termwise on any complex formed
+from its translates by the operations of \Cref{int:sheaf}.
+Applying $\check C$ and the natural comparison proves the first
+condition and the assertion about further cuts in the enlargement.
+
+=== P2 L6424-L6451 inclusive ===
+\begin{definition}[Forest of cuts]\label{def:cut-forest}
+A \emph{forest of cuts} on $n$ axes is a list $\mathbf P$
+of edges and unary cuts (\Cref{int:divisor-cut}). The edges,
+one per seam cut, must form a forest with at most one unary cut
+(a \emph{mark}) per component, including isolated vertices.
+\end{definition}
+
+The seams of $D$ are arbitrary. Its nonnull seams give
+$\Gamma_D$ in \Cref{int:matching}.
+\begin{theorem}[Forest bound]\label{int:forest}
+Suppose $R$ satisfies inertia, the Chinese remainder rule, the
+single-cut and contact bounds, and propagation for an edge
+and a uniform pin at either chart place, in the sense of
+\Cref{int:frame-axioms}. Let $\mathbf P$ be a forest of cuts
+and put $k=|\mathbf P|$. At every twist the list
+is regular on the chart sheaf $\mathcal O$ of \Cref{int:sheaf}
+and $H^j K_{\mathbf P}R(D)=0$ for $j\notin[0,n-k]$.
+Here $n-k$ is the number of unmarked components.
+
+Choose one root in each component, at the mark when present.
+Fix the seams of the twist and the widths at nonroots. If $s$
+specified unmarked roots have sufficiently negative width, the
+lower bound improves to $s$. If $s$ such roots have sufficiently
+positive width, the upper bound improves to $n-k-s$. The thresholds
+are independent of all root widths and of the distribution of
+unary mass in the twist, and can be chosen moderate for controlled
+families of fixed forest type.
+\end{theorem}
+
+=== P2 L7930-L8001 inclusive ===
+\noindent\emph{Three distinct vertices.}
+We reduce this triangle to three triangles with the
+auxiliary vertex. First restrict the common vertex to
+a small anchor cell. The two incident edges then give
+anchor conditions on the two leaves. Finally we detect
+sections by taking enough disjoint cells at the common
+vertex.
+
+Let $A,B$ join $i$ to $j,k$ respectively and let $G$ between $j,k$
+meet the triangle inequality. Mark $i$ by an anchor
+$H$ on one color and one short interval, of small
+positive depth. Partition the two leaf axes into time
+cells of small mesh, separating colors at a common
+level. At $j$ prescribe an anchor $J$ on each cell
+of depth the supremum, over active pairs through the
+center and leaf cells, of the $A$-thickness plus the
+$H$-depth converted to $j$-units. Use zero for an
+empty set. Define $K$ at $k$ using $B$. Only finitely
+many cells occur by compactness of the edges. The
+auxiliary-vertex triangles make $J,K$ kill the quotient
+$\mathcal O/(A,B,H)$, where $\mathcal O$ now denotes
+the chart sheaf of the test realization of $R$.
+
+Take a fixed smooth effective edge $F$ on $j,k$ strictly
+positive in every color throughout the compact relative
+time range of active leaf cells when all meshes and
+the center interval length are at most one. For any
+$\epsilon>0$, $G_\epsilon=G+\epsilon F$ covers $J,K$
+for sufficiently small mesh, center length and depth,
+uniformly in the center location. Indeed translate
+all times to put the center interval near zero, which
+rescales absolute units by a common factor. For any
+two active leaf cells approximate each defining
+supremum by a witnessing pair. Shift each pair in
+time to put its center at zero. They now have the
+same center label and unchanged edge thicknesses in
+their respective leaf units. The original triangle
+inequality applies there. Each shifted leaf time
+differs from any tested time in its cell by at most
+the mesh plus the center length. All times are bounded
+after the common translation. Uniform continuity of
+absolute thickness on this compact set, bounded
+conversion factors and the vanishing center depth
+therefore bound the possible deficit by a quantity
+tending uniformly to zero, taking also the supremum
+approximation errors to zero. The positive minimum of
+$\epsilon F$ in common units on this range absorbs it.
+
+By the triangle rule with two anchors, $G_\epsilon$
+kills $\mathcal O/(J,K)$. Since $J,K$ kill
+$\mathcal O/(A,B,H)$, the projection onto this quotient
+factors through $\mathcal O/(J,K)$. Hence $G_\epsilon$
+kills $\mathcal O/(A,B,H)$ as well. Put $Y=\mathcal O/(A,B)$.
+On global sections
+of $Y$, the $G_\epsilon$-increase therefore becomes
+zero after restriction at the target to $Y/H$ for
+every such $H$. These restrictions jointly detect
+sections. Indeed choose finitely many disjoint such
+cells of arbitrarily large total mass, using the full
+time line, and denote their sum by $H_*$. The quotient
+$Y/H_*$ is the direct sum of the separate quotients
+by the Chinese remainder rule on $Y$, since each
+mark acts injectively by forest regularity. For a
+fixed target twist $D'$, the kernel of restriction
+to this quotient is the image of sections of
+$Y(D'-H_*)$. As the mass grows, only the width at $i$
+changes, tending to $-\infty$. Take $i$ as the unmarked root
+of the component containing $A,B$. The seams and nonroot
+widths stay fixed, so \Cref{int:forest} with $s=1$ gives
+vanishing in degree zero. Hence the restrictions detect
+sections, and $G_\epsilon$ kills the double slot by
+\Cref{int:incidence}. Majorize $\epsilon F$ by
+
+=== P2 L8072-L8126 inclusive ===
+Recall the energy of a seam of thickness $p(t,g)$ on the first
+axis of an ordered pair. At a finite Galois level with group $G$
+it is
+\[
+ \mathcal E(p)=Q(e^{t/2}p)
+ =\frac12\sum_{\rho,\gamma}
+ \left\|\int_{\mathbf R\times G} e^{(1/2+i\gamma)t}
+                p(t,g)\rho(g)^{-1}\,dt\,dg\right\|_{\mathrm{HS}}^2 .
+\]
+Here $\rho$ runs over the irreducible types of $G$,
+and $\gamma$ over the multiset $\mathcal Z_\rho$ of zero ordinates
+for $\rho$ (\S\ref{int:zero-level}). We use probability measure on $G$.
+The balanced function $e^{t/2}p$ is smooth of decay strictly
+greater than $1/2$ as in \Cref{int:seams}. Exchanging the axes
+takes the matrices to their adjoints. In particular $\mathcal E$
+is independent of the ordering. A seam is null precisely when
+$\mathcal E=0$.
+
+\begin{theorem}[Synthetic Riemann--Roch for a star]\label{int:spectral}
+Let $R$ be a frame in the sense of \Cref{int:frame-axioms} on
+individual divisors with real widths on $n\ge1$ axes.
+Suppose its sections at wide twists belong to a full abelian
+subcategory with exact inclusion and length $\ell$.
+For a rectangle $B$ with all $n$ widths equal to $b>0$, put
+\[
+                    \lambda=\frac{\ell \Gamma_{\mathrm{arith}}(B)}{b^n}.
+\]
+This constant is independent of $B$ and $b$.
+
+Suppose all nonnull seams of $D$ meet a single axis. Write
+$w_i=w_i(D)$ for the widths including all seam masses. Then
+\begin{equation}\label{int:rrstar}
+ \chi(D):=\sum_{q=0}^n(-1)^q\ell H^q_{\mathrm{arith}}(D)
+ =\lambda\left(\prod_i w_i-
+       \sum_{i<j}\mathcal E(p_{ij})\prod_{k\ne i,j}w_k\right).
+\end{equation}
+Here $p_{ij}$ is the signed thickness on axes $i,j$.
+An empty product is one. For a thickness $p$ independent of the
+Galois label, only the trivial representation contributes, so
+\[
+ \mathcal E(p)=\frac12\sum_{\zeta(s)=0,\ 0<\Re s<1}
+             \left|\int_{\mathbf R} e^{st}p(t)\,dt\right|^2 ,
+\]
+counting multiplicities.
+\end{theorem}
+
+By \Cref{int:lens}, the cohomology of every twist and finite slot
+belongs up to isomorphism to the subcategory in the theorem.
+Indeed a finite complex of wide sections computes it, and the
+exact inclusion preserves kernels and cokernels. The formula remains
+valid if $\ell$ is allowed to vanish on nonzero objects. Its proof
+uses only finiteness, nonnegativity and additivity. In the projective
+construction of \Cref{int:scalar-frames}, use for $B$ the product
+of the reference rectangles. Then $\ell \Gamma_{\mathrm{arith}}(B)$ is the length
+of the realization of the free module of rank one.
+
+=== P2 L8240-L8254 inclusive ===
+\subsection{How the frame determines the Euler characteristic}
+
+For a function $h$ of a divisor write
+$\Delta_P h(D)=h(D+P)-h(D)$. For effective cuts $P_1,\ldots,P_k$,
+the cone sequences give
+\begin{equation}\label{int:rrslot}
+ \chi\big(K_{P_1,\ldots,P_k}R(D+\textstyle\sum_i P_i)\big)
+                       =\Delta_{P_1}\cdots\Delta_{P_k}\chi(D).
+\end{equation}
+On the left $\chi$ denotes alternating cohomology length in
+all degrees. For one cut the cone contributes
+$\chi(D+P)-\chi(D)$, and each further cone takes another
+difference. Once we know \eqref{int:rrstar}, it computes the
+right side whenever every corner satisfies the star hypothesis.
+To prove the formula we shall instead bound the left side.
+
+=== P2 L8485-L8660 inclusive ===
+Take effective compact increments $r,s$ in $p$ whose time
+supports have positive distance. Use a common totally imaginary
+Galois level $F$, with group $G$. For a place $v$ on the second
+axis $j$ above a rational place $u$ put
+$\beta_v=[F_v:\mathbf Q_u]/[F:\mathbf Q]$. For fixed $s$ we
+define a kernel $V_v(t,g)$ near the time support of $r$.
+Above infinity, with $h_+=1$ and $h_-$ complex conjugation at $v$,
+put
+\[
+ V_v(t,g)=\frac12\sum_{\sigma=\pm1}\int
+              \frac{s(y,gh_\sigma)}{|e^{-t}-\sigma e^{-y}|}\,dy .
+\]
+Above a prime $q$, write $l=\log q$, $I_v$ for inertia and
+$\phi_v$ for a lift of arithmetic Frobenius. Put
+\[
+ V_v(t,g)=l\sum_{m\in\mathbf Z\setminus\{0\}}
+  e^{\min(t,t+ml)}\frac1{|I_v|}\sum_{a\in I_v\phi_v^m}
+                           s(t+ml,ga).
+\]
+On a bounded neighborhood of the time support of $r$ at positive
+distance from that of $s$, a nonzero finite-place term requires
+$|m|\log q$ to be bounded by the span of the two time ranges.
+Thus only finitely many pairs $(q,m)$ occur. Each $V_v$ is
+continuous there.
+
+\begin{lemma}[Polarized explicit formula]\label{int:explicit-contacts}
+For smooth effective $r,s$ with compact time supports at
+positive distance and $V_v$ defined above using $s$, one has
+\[
+ \Delta_r\Delta_s(\mu\nu-\mathcal E)(p)
+     =\int r(t,g)\sum_v\beta_v V_v(t,g)\,dt\,dg .
+\]
+\end{lemma}
+
+\begin{proof}
+Both $\mu\nu$ and $\mathcal E$ are quadratic. Thus the left side
+is independent of $p$ and equals
+\[
+ \mu(r)\nu(s)+\mu(s)\nu(r)
+ -\mathcal E(r+s)+\mathcal E(r)+\mathcal E(s).
+\]
+By \eqref{int:total-contact} this is $\sum_v I_v(r,s)$, with no
+pins. To identify the kernel in \eqref{int:local-contact}, write
+$x=(t,g)$. We have
+\[
+                    V_v(x)=e^t\int s(xy)\,d\gamma_v(y)
+\]
+on the indicated neighborhood. Indeed at a finite place,
+separation in time removes every term of displacement zero,
+including the ramification terms. At displacement $ml\ne0$
+the measure in \Cref{en:density} gives mass
+$l\min(1,e^{ml})$ uniformly to $I_v\phi_v^m$.
+Multiplying by $e^t$ gives $l e^{\min(t,t+ml)}$.
+At infinity let $u$ denote the displacement. The two
+densities, multiplied by $e^t$, become
+\[
+      \frac{e^t}{2|1-\sigma e^{-u}|}
+         =\frac1{2|e^{-t}-\sigma e^{-(t+u)}|},
+                \qquad \sigma=\pm1 .
+\]
+These give the stated $V_v$ after changing the integration
+variable to $t+u$. Consequently the summand indexed by $v$
+is $I_v(r,s)$ in the notation of \eqref{int:local-contact}.
+\end{proof}
+
+\begin{lemma}[Comparison by propagation]\label{int:local-interaction}
+For any smooth signed seam $p$ and the two increments above,
+\[
+                  \Delta_r\Delta_s(c-\mathcal E)(p)\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P$ be any pin divisor on $j$ meeting the propagation
+costs of $r,s$ in \Cref{int:cost}.
+We first show that
+\begin{equation}\label{int:guard-interaction}
+       \Delta_r\Delta_s(\mu\nu-c)(p)
+                         \le\mu(r)\operatorname{mass}(P).
+\end{equation}
+Take a twist $D$ whose seam on this pair is $p+r+s$. Increase
+unary widths so that all corners obtained by subtracting subsets
+of $r,s,P$ are wide. Since $r,s$ are disjoint and compact
+they admit disjoint null majorants as explained after
+\Cref{int:allowance}. Both $(r,s)$ and $(r,P)$ are therefore
+contacts. The single slots and these double slots have no
+positive cohomology by totalization on wide corners and no
+negative cohomology by Rule~2 of \Cref{int:frame-axioms}. For $T=s,P$,
+the cone sequence gives
+\[
+ H^0 K_r R(D-T)\longrightarrow H^0 K_r R(D)
+                  \longrightarrow H^0 K_{r,T}R(D)\longrightarrow0 .
+\]
+The composite from $H^0K_rR(D-P)$ through $H^0K_rR(D)$ to
+$H^0K_{r,s}R(D)$ factors by naturality through
+\[
+ H^0K_{r,s}R(D-P)\longrightarrow H^0K_{r,s}R(D).
+\]
+Propagation makes this last arrow zero. Thus the quotient for
+$T=s$ is a quotient of the cokernel for $T=P$, giving a surjection
+\[
+                     H^0 K_{r,P}R(D)\longrightarrow H^0 K_{r,s}R(D).
+\]
+Hence the Euler characteristic of the slot for $r,s$ is at
+most that for $r,P$.
+
+Keep the two endpoint widths fixed in $D$ and set all other widths equal
+to $M$, sufficiently large. By \Cref{int:star}, the coefficient
+of $M^{n-2}$ in the Euler characteristic at each corner is
+$\lambda(w_o w_j-c)$ there. Every correction for another arm
+omits at least one factor $M$. Divide the double-slot length
+inequality by $\lambda M^{n-2}$ and let $M$ tend to infinity.
+For $r,s$ the resulting difference of $w_o w_j$ is that of
+$\mu\nu$. For $r,P$ the mixed difference of $c$ is zero
+since $P$ is unary, and that of $w_o w_j$ equals
+$\mu(r)\operatorname{mass}(P)$. This proves \eqref{int:guard-interaction}.
+
+The minimum duration of $P$ at a place is a supremum over pairs of
+points. We now reduce this supremum to a pointwise bound,
+so that summation will give an integral against $r$.
+To compare the pin cost with \Cref{int:explicit-contacts},
+split $r$ into a finite sum of nonnegative smooth pieces $r'$
+of one color, each of time diameter at most $\delta$ and
+height at most $\delta$. Use a partition of unity and then
+divide pieces into equal parts. We claim that for $r',s$ one can
+take durations at $v$ bounded by $V_v(t,g)+o(1)$, uniformly for
+$(t,g)$ in the support of $r'$, as $\delta\to0$. Only a fixed
+finite list of places needs any duration.
+
+Indeed, at $v$ the single color $g$ of $r'$ leaves only the chart
+with place $gv$ on $o$ to test in \Cref{int:cost}. Take the first
+point $(t,g)$ of an active pair from $r'$. At infinity orient its coordinate as
+$e^{-t}$. The coordinates of the other cut are uniformly away from
+it, by compactness and time separation. In the infimum of the
+cost take the point at distance $\sqrt\delta$ toward the second
+point. It is between the two points for all sufficiently small
+$\delta$. The coordinates of $r'$ lie within $O(\delta)$ of
+$e^{-t}$, so the denominators for that piece are bounded below by
+$\sqrt\delta/2$. Its integral has numerator of total mass
+$O(\delta^2)$, giving a contribution $O(\delta^{3/2})$. The cost from
+$s$ differs from $V_v(t,g)$ by $O(\sqrt\delta)$, since the
+denominators are bounded away from zero.
+
+At a finite place the orbit of the pair contains only one active
+point of $r'$ for $\delta<\log 2$. Every active point of $s$ there
+has time $t+ml$ for $m\ne0$, so the time span bounds $q$ and
+$|m|$. Its similarity to the first point is
+$l e^{\min(t,t+ml)}/|I_v|$, with no equal-time ramification
+term. The capped similarities in the cost are at most these
+values. Hence the contribution of $s$ is at most $V_v(t,g)$,
+and the cap on the first point gives a contribution $O(\delta)$.
+
+At each place take the supremum over the pairs, or zero if
+there is no active pair. Uniform continuity of the finitely many
+functions $V_v$ gives the claim on the whole support of each piece.
+Number the pieces $r_1,\ldots,r_N$ and apply
+\eqref{int:guard-interaction} to $r_i,s$ at
+$p+\sum_{h<i}r_h$. The left sides telescope. Integrating
+the duration bounds against $r_i$ and summing gives
+\[
+ \Delta_r\Delta_s(\mu\nu-c)(p)
+  \le \int r(t,g)\sum_v\beta_v V_v(t,g)\,dt\,dg
+         +o(1)\mu(r).
+\]
+Here $\sum_{v\mid u}\beta_v=1$ at each rational place $u$,
+and the uniform error is integrated against
+thicknesses summing to $r$. In the limit $\delta\to0$,
+\Cref{int:explicit-contacts} identifies the integral and gives
+\[
+ \Delta_r\Delta_s(\mu\nu-c)(p)
+ \le \Delta_r\Delta_s(\mu\nu-\mathcal E)(p).
+\]
+Cancel the common mass term. The minus sign on $c$ then gives
+$\Delta_r\Delta_s(c-\mathcal E)(p)\ge0$.
+\end{proof}
+
+
+=== P2 L8674-L8740 inclusive ===
+\begin{lemma}[An allowance bound in terms of the packet]
+\label{int:rrpacket}
+Fix the level and $0<\eta<1/2$. There are $C>0$ and an
+integer $k\ge0$ such that if a smooth real function $f$ of
+decay $\eta$ satisfies
+$\mathcal P(f)=\mathcal P(e^{t/2}p)$, then $p$ has an
+allowance $(a_1,a_2)$ with
+\begin{equation}\label{int:rrallow}
+                     \max(a_1,a_2)\le C\|f\|_{\eta,k}.
+\end{equation}
+For $n\ge2$ and $\lambda>0$, the difference $\Psi(p)=c(p)-\mathcal E(p)$
+satisfies, after increasing $C,k$ if necessary,
+\begin{equation}\label{int:packet-small}
+                 |\Psi(p)|\le C\|f\|_{\eta,k}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \Cref{int:padding} at center zero, first on
+$(-\infty,-1]$ and then on $[1,\infty)$. Both sets satisfy
+the interval condition at zero. On each set interpolate both
+$f$ and $-f$ with output decay one. Multiply the outputs by
+$e^{-t/2}$ to obtain effective seams. Adding the two seams
+on each set gives the required switch pair. Each mass of the
+four seams is bounded by a constant times $\|f\|_{\eta,k}$,
+since $e^{\pm t/2}e^{-|t|}$ is integrable. This proves
+\eqref{int:rrallow}. For the second assertion, \Cref{int:star} gives
+$0\le c(p)\le a_1a_2$. To bound $\mathcal E(p)$, use the
+packet of $f$. Two integrations by parts bound its matrices
+by $O_{G,\eta}((1+|\gamma|)^{-2}\|f\|_{\eta,2})$, using the
+direct integral for $|\gamma|\le1$. The sum of their squared
+norms converges by \Cref{int:count}. This proves
+\eqref{int:packet-small}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \Cref{int:spectral}]
+Assume first that $n\ge2$ and $\lambda>0$. Let $\Psi=c-\mathcal E$
+and fix $\eta$ and $C,k$ as in \Cref{int:rrpacket}.
+
+\emph{Vanishing of the mixed difference.}
+Fix $p,r,s$ as in \Cref{int:local-interaction}. Write
+$\alpha(a)=\mathcal P(e^{t/2}a)$ for the packet of a seam $a$.
+Choose effective seams $U,V,W$ whose packets are, respectively,
+\[
+            \alpha(p),\qquad -\alpha(p+r),\qquad -\alpha(s).
+\]
+Take $T$ at least one unit to the right of the time supports
+of $r,s$. Apply \Cref{int:padding} with all three support sets
+to the right of $T$. Their pairwise distances and their
+distances from the supports of $r,s$ are at least one.
+Append a subscript $L$ to denote multiplication by a smooth cutoff
+equal to one on $[-L,L]$, zero outside $[-L-1,L+1]$, with values
+in $[0,1]$ and derivatives bounded independently of $L$.
+The balanced functions of the discarded tails tend to zero
+in $\|\cdot\|_{\eta,k}$ by exponential decay.
+
+Start at $p-U_L$ in \Cref{fig:rr-telescope}. The first horizontal
+step brings us to $p$, so the shaded cell gives the mixed
+difference we seek. Summing over the six cells gives
+\[
+ 0\le\Delta_r\Delta_s \Psi(p)
+       \le\Delta_{U_L+r+V_L}\Delta_{s+W_L}\Psi(p-U_L).
+\]
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=3.2cm,y=1.04cm,font=\small,draw=linkink]
+
+=== P2 L8767-L8821 inclusive ===
+\end{figure}
+
+Telescope first in $U_L,r,V_L$ and then in $s,W_L$. The term
+for $r,s$ starts at $(p-U_L)+U_L=p$. Each of the other five
+terms uses time-separated compact increments and is nonnegative
+by \Cref{int:local-interaction}.
+
+To bound the sum, write $U^*=U-U_L$ and similarly for $V,W$.
+The packets at the bottom left and right corners are
+$\alpha(U^*)$ and $-\alpha(V^*)$, respectively. Moving up
+adds $\alpha(s+W_L)=-\alpha(W^*)$ at either end. Hence at
+each corner we can use the balanced function of a signed sum
+of tails in \eqref{int:packet-small}. All four bounds tend
+to zero. This argument needs no continuity of $c$ in the seam.
+This proves vanishing of the mixed difference, at every smooth
+base, for effective compact increments with mutually distant
+time supports.
+
+\emph{Determining the coefficient.}
+It remains to exclude a discrepancy with zero mixed
+differences. We use the quadratic bound
+\eqref{int:packet-small} on $m$ equal fractions of the
+packet. Let $m\ge2$ and choose $m$ effective seams $U_i$ of packet
+$-\alpha(p)/m$ with mutually distant time supports. Put
+$Y_L=p+\sum_i U_{i,L}$. The vanishing just proved makes the
+increment of $\Psi$ along each $U_{i,L}$ unchanged by adding any
+of the others. Hence
+\[
+              \Psi(p)=\sum_i \Psi(Y_L-U_{i,L})-(m-1)\Psi(Y_L).
+\]
+In fact the sum of the changes
+$\Psi(Y_L)-\Psi(Y_L-U_{i,L})$ equals the total change
+$\Psi(Y_L)-\Psi(p)$. For fixed $m$, $\Psi(Y_L)$ tends to zero by
+\eqref{int:packet-small}. The packet of $Y_L-U_{i,L}$ is
+represented by $e^{t/2}p/m$ minus the balanced tails with
+indices other than $i$. Taking upper limits in
+\eqref{int:packet-small} therefore gives
+\[
+ |\Psi(p)|\le\sum_{i=1}^m \limsup_{L\to\infty}|\Psi(Y_L-U_{i,L})|
+       \le m\cdot\frac{C}{m^2}\|e^{t/2}p\|_{\eta,k}^2 .
+\] The constant is that
+of \eqref{int:packet-small}, independent of the number,
+size and locations of the auxiliary seams. Sending $m$ to infinity
+proves $c(p)=\mathcal E(p)$ even for noncompact $p$. In particular
+the coefficient of this arm depends only on its packet.
+Applying the result to each arm gives \eqref{int:rrstar}
+by \Cref{int:star}. For $\lambda=0$ the allowance bound
+of the same proposition already gives \eqref{int:rrstar}.
+For $n=1$ the rectangle calculation gives the formula directly.
+For all $n$ that calculation in the proof of
+\Cref{int:cover-differences} shows independence of the
+normalization from the reference rectangle. The uncolored assertion follows by averaging
+$\rho(g)^{-1}$ over the group and using the critical-line
+location of the zeta zeros in \Cref{int:interpolation}.
+\end{proof}
+
+=== P2 L8825-L8860 inclusive ===
+\begin{corollary}[Length of the double slot]\label{cor:double-slot}
+Under the hypotheses of \Cref{int:spectral} on two axes,
+take disjoint effective prescriptions $P,Q$
+as in \Cref{int:guards}, each consisting of a smooth compact seam
+and pins on the first axis. With $I_v$ as in
+\eqref{int:local-contact}, at every twist $D$ we have
+\[
+               \ell H^0 K_{P,Q} R(D)=\lambda\sum_v I_v(P,Q),
+       \qquad H^j K_{P,Q} R(D)=0\quad(j\ne0).
+\]
+\end{corollary}
+
+\begin{proof}
+First take one elementary cut from each prescription. Disjoint
+pins give an acyclic double slot by the Chinese remainder rule.
+A seam and a pin, or two disjoint compact seams, form a contact,
+since disjoint edges admit disjoint null majorants. The contact
+bound on two axes leaves only degree zero. This concentration
+passes to sums of cuts in either variable by the triangle for
+the cone of a composite,
+\[
+ K_{A,Q} R(D-B)\longrightarrow K_{A+B,Q} R(D)
+       \longrightarrow K_{B,Q} R(D)
+       \longrightarrow K_{A,Q} R(D-B)[1].
+\]
+Apply \eqref{int:rrslot} at $D-P-Q$. Write $p,q$ for the seam
+parts of $P,Q$. Taking the mixed difference in \eqref{int:rrstar}
+gives
+\[
+ \lambda\big(\mu P\,\nu Q+\mu Q\,\nu P
+          -\mathcal E(p+q)+\mathcal E(p)+\mathcal E(q)\big)
+   =\lambda\sum_v I_v(P,Q)
+\]
+by \eqref{int:total-contact}, including the equal-time ramification
+terms.
+\end{proof}
+
+=== P2 L8894-L8951 inclusive ===
+\begin{corollary}[Isolating an Artin multiplicity]\label{cor:cardinal}
+Let $\pi$ be an irreducible unitary representation of the Galois
+group at a finite level. Suppose $\Lambda_\pi$ has a zero of order
+$m$ at $1/2+iv$. There is a smooth effective seam $p$ supported in
+either prescribed half-line of relative times, whose packet
+vanishes except at $(\pi,v)$ and $(\bar\pi,-v)$, and with
+$\mathcal E(p)=m$. For any two-axis frame of
+\Cref{int:spectral}, subtract this seam from a rectangle and
+choose the unary poles so that one adjusted width is zero. Then
+only degree one can occur and $\ell H^1_{\mathrm{arith}}(D)=\lambda m$.
+\end{corollary}
+
+\begin{proof}
+Following \cite[Example~6.14]{ArtinI}, we construct a real signed test first. Let $\Gamma$ be the set
+of distinct zero ordinates at the level, over all types. We require
+a scalar transform $B$ that is $1$ at $iv$ and zero at the other
+nodes. For $z$ in $|\Re z|\le 2$, take
+\[
+ B(z)=c\,e^{(z-iv)^2}
+       \prod_{\gamma\in\Gamma\setminus\{v\}}
+              \frac{(z-i\gamma)^2}{(z-i\gamma)^2-16}.
+\]
+On this strip each rational factor is holomorphic of modulus at most
+one, since $\Re((z-i\gamma)^2)\le4$. On compact subsets its
+difference from one is $O((1+|\gamma|)^{-2})$. This last bound
+is summable over $\gamma$ by \Cref{int:count}, so the product
+converges locally uniformly and is nonzero at $iv$. Choose $c$
+so that $B(iv)=1$. Take
+\[
+ h(t)=\frac{1}{2\pi i}\int_{\Re z=0} e^{-zt}B(z)\,dz .
+\]
+The Gaussian bounds $z^k B(z)$ by an integrable function of
+$\Im z$ on the strip for every $k$. We may therefore differentiate
+under the integral and shift to $\Re z=\pm1$. This gives decay at
+rate one for $h$ and all its derivatives, and Fourier inversion
+gives $\int e^{iyt}h(t)\,dt=B(iy)$.
+
+Put $d=\dim\pi$ and take
+\[
+                     f(t,g)=2\sqrt d\,\Re\big(h(t)\chi_\pi(g)\big),
+              \qquad \chi_\pi=\operatorname{tr}\pi .
+\]
+By Schur orthogonality the average of
+$\chi_\pi(g)\rho(g)^{-1}$ is $I_d/d$ for $\rho=\pi$ and zero
+for the other irreducible types. Thus $\sqrt d\,h(t)\chi_\pi(g)$
+contributes $I_d/\sqrt d$ at $(\pi,v)$ alone. Its conjugate
+contributes the same matrix at $(\bar\pi,-v)$ alone. Each matrix
+has squared Hilbert--Schmidt norm one, and complex conjugation
+identifies the two orders. If the coordinates coincide,
+the matrices add there. In this case divide $f$ by $\sqrt2$ to
+give the single matrix squared norm two. In both cases
+$Q(f)=m$.
+
+Use \Cref{int:padding}, based on \cite[Corollary~6.5]{ArtinI}, on the given half-line to replace $f$ by a
+nonnegative $P$ of decay greater than $1/2$ with the same packet,
+and set $p(t,g)=e^{-t/2}P(t,g)$. Changing the sign of the seam
+preserves its energy. Now apply \Cref{int:rrdegrees}.
+\end{proof}
+
+=== P2 L8960-L8979 inclusive ===
+When $\lambda>0$, lengths also detect the ordinate of a zero.
+
+\begin{example}[Translating a profile]\label{ex:rr-translate}
+Take the seam $p$ of \Cref{cor:cardinal} for a zeta zero of
+ordinate $\omega>0$ and multiplicity $m$. For $a\in\R$, add the
+translate $e^{-a/2}p(t-a,g)$ to $p$ and reset one adjusted width
+to zero.
+The two matrices in the packet acquire the factors $1+e^{\pm ia\omega}$,
+so the length of $H^1_{\mathrm{arith}}$ is
+\[
+                   4\lambda m\cos^2(a\omega/2).
+\]
+At $a=\pi/\omega$ the sum is a null seam. It has allowance $(0,0)$.
+By \Cref{int:rrdegrees} only degree one could contribute.
+But with one width zero, both widths are nonnegative or both
+are nonpositive. With zero allowances the same corollary rules
+out degree one in either case. Hence the complex is acyclic.
+\end{example}
+
+The preceding example depends on the chosen zero. Also, translating
+
+=== P2 L9188-L9520 inclusive ===
+\begin{definition}[Weighted matching polynomial]\label{def:matching}
+Let $\Gamma_D$ have the axes as vertices and an edge for each seam of
+nonzero packet. A matching $M$ is a set of pairwise vertex-disjoint
+edges. Write $V(M)$ for their endpoints. For an induced subgraph $\Gamma$
+put
+\[
+ {\mathfrak m}(\Gamma)=\sum_{M\text{ matching in }\Gamma}
+   \prod_{ij\in M}(-\mathcal E(p_{ij}))
+   \prod_{k\in V(\Gamma)\setminus V(M)} w_k(D).
+\]
+\end{definition}
+This is the \emph{complementary matching polynomial}
+of~\cite[Section~10]{ComplementaryMatching}, with edge weights
+$-\mathcal E(p_{ij})$. For the classical study of the zeros of
+matching polynomials see Heilmann and Lieb~\cite{MonomerDimer}.
+Use the original adjusted widths even when vertices have been
+deleted. In particular the width at each unmatched vertex includes
+the masses of its null seams.
+
+\begin{theorem}[Synthetic Riemann--Roch for a forest]\label{int:matching}
+Let $R$ be an $n$-axis frame, with length function and rectangle
+normalization $\lambda$ as in \Cref{int:spectral}. If $\Gamma_D$
+is a forest, then
+\[
+         \chi(D)=\lambda\,{\mathfrak m}(\Gamma_D)=\lambda\det M_D,
+         \qquad
+         (M_D)_{ij}=
+         \begin{cases}
+            w_i(D)&i=j,\\
+            \sqrt{\mathcal E(p_{ij})}&i\ne j.
+         \end{cases}
+\]
+If $\lambda>0$, the Euler polynomial obtained by varying the unary
+poles so that the widths increase at constant positive rates
+has only real roots.
+\end{theorem}
+
+Expand the real determinant by directed cycles as in
+Harary~\cite[Theorem~1, pp.~204--205, 208--209]{HararyDet}.
+For arc multiplicities compare Sachs~\cite[\S II.1, Satz~1, (1), pp.~120--121]{SachsCycles}.
+A cycle of length at least three in a nonzero term would give
+a cycle in the forest. A fixed point contributes
+one directed loop of weight $w_i(D)$. A transposition $(ij)$ contributes
+$-(M_D)_{ij}(M_D)_{ji}
+=-\mathcal E(p_{ij})$.
+For a diagonal matrix $H$ of positive rates, write
+\[
+ \det(M_D+tH)=\det H\cdot\det(H^{-1/2}M_DH^{-1/2}+tI).
+\]
+The eigenvalues of $H^{-1/2}M_DH^{-1/2}$ are real.
+Hence the determinant formula for $\chi$ implies real-rootedness.
+
+Suppose $i$ is a leaf with neighbor $j$. A matching either leaves
+$i$ unused or contains $ij$, so
+\[
+ {\mathfrak m}(\Gamma)=w_i\,{\mathfrak m}(\Gamma-i)
+                  -\mathcal E(p_{ij})\,{\mathfrak m}(\Gamma-i-j).
+\]
+For \Cref{int:matching} we realize the two terms by different operations on complexes.
+To measure the change from $w_i=0$ to the given width, take a pin
+slot at $i$. To compute the value at zero, fix both endpoints,
+leaving a diagram on the remaining axes. All the other seams at $j$
+are still present, with their contributions to the neighboring
+widths. Each operation reduces the number of axes on which we have
+a formula to prove. We will show that the calculation on a star
+still works after any number of these reductions, so that it fixes
+the normalization at every step.
+
+\begin{proof}
+We keep track of the normalization and the cohomological
+shift throughout the two reductions.
+Partition the axes into three sets $S,U,V$ of inactive axes
+and a set of $d$ active axes.
+At each of the $k$ vertices of $S$ impose an effective unary
+cut, and write $\mathbf P$ for this list. The matching recurrence
+uses uniform pin cuts. Allowing arbitrary unary cuts will also
+give a difference formula when the graph has cycles.
+The sets $U,V$ have equal size $q$. Each use of the second reduction adds a leaf to $U$
+and its neighbor to $V$. Require each vertex of $U$ to have
+width zero, with its incident nonnull seams ending only in $V$
+or $S$. Fix the unary parts on the inactive axes and all seams
+with at least one inactive endpoint. Arbitrary seams and unary
+parts are allowed on the active axes. Consider the diagram
+\[
+                Y(D)=\big(K_{\mathbf P} R(D)\big)[q]
+\]
+in these active variables. Always read active widths from the
+full divisor. They include the masses of seams going to inactive
+vertices. Write $\chi_Y$ for alternating cohomology length, with
+the sign $(-1)^q$ from the shift. There are $n=k+2q+d$ axes in that divisor.
+
+\paragraph{Degree bounds at the boundary.}
+We claim that $Y$ satisfies inertia on the active axes in
+the sense that the indicated cohomology objects have length
+zero. To count the $S$ vertices in an inertia test, we may
+need an arbitrarily small part of a neighboring width to fit
+an allowance. We first explain how to make room even at zero
+width.
+
+For any slot and fixed twist we can decrease a unary width
+strictly with arbitrarily small change in all cohomology lengths
+of the slot. For the slot for $\mathbf P$, take a depth-one
+anchor $A$ on a time cell of the axis in question and partition
+its interval into $N$ disjoint subintervals of positive length.
+Write $A_h$ for the corresponding anchors. By Chinese remainders
+\[
+             K_{\mathbf P,A}R(D)
+       \simeq \bigoplus_{h=1}^N K_{\mathbf P,A_h}R(D).
+\]
+Indeed on charts the single $A$-quotient is the sum of the
+$A_h$-quotients by the calculation following
+\Cref{int:regular-list}. Apply the further slots and chart
+comparison. For some $h$ the total cohomology length of its
+summand is at most $1/N$ of that on the left. This summand
+is the cone of the increase from $D-A_h$ to $D$, so the same
+bound holds for the change in each cohomology length. For
+increases, apply the decomposition at $D+A$. The $h$th slot
+at $D+A_h$ maps isomorphically in cohomology to the one at
+$D+A$, since $A-A_h$ is disjoint from $A_h$.
+
+Take a set $T$ of active vertices satisfying the lower inertia
+test with allowances from pairs within $T$. Make strict decreases
+on $U\cup T$ one vertex at a time, keeping the total change in
+cohomology lengths arbitrarily small. We can now count
+$S\cup U\cup T$ in lower inertia for $R$. Indeed all seams in
+$U\cup T$ touching $U$ are null, and allowances for pairs
+crossing to $S$ can be made small enough on $U\cup T$ to fit
+within the new margins. Lower each width on $S$ as far as needed
+to fit its allowances at every Koszul corner. Do this disjointly
+from its unary cut, so the slot is unchanged up to quasi-isomorphism.
+At each corner inertia gives lower bound $k+q+|T|$. Taking
+the slot subtracts at most $k$ from this bound and shifting by
+$[q]$ subtracts $q$, leaving $|T|$. Since the length error
+was arbitrary, the cohomology of $Y(D)$ below
+$|T|$ has length zero. In the upper inertia test, raise widths
+instead. This gives upper bound $n-k-q-|T|-q=d-|T|$ on degrees
+of positive length. In particular at wide active widths only
+degree zero can have positive length.
+
+\paragraph{The star calculation in the active variables.}
+On these diagrams we claim the full star formula
+\eqref{int:rrstar} in dimension $d$, with $\chi_Y$ and a constant
+$\lambda_Y\ge0$. We check why its proof applies. The Chinese
+remainder rule and invariance of slots on grids of distinct pins
+(\Cref{int:grid-invariance}) both permit further cuts, so they
+hold on $Y$. Together with numerical inertia these give
+\Cref{int:cover-differences,int:star}, including the allowance
+bound. Here an active rectangle means zero seams among active
+axes. In \Cref{int:width-signs} take the fixed incident masses as
+width offsets. Thus $\lambda_Y$ is the Euler characteristic on
+any active rectangle of full widths one. For $d=0$ this reads
+$\lambda_Y=\chi_Y$, nonnegative by inertia. If $d\le1$ or
+$\lambda_Y=0$, the rectangle calculation or the allowance bound
+already gives the formula.
+
+It remains to justify the length comparison used in
+\Cref{int:local-interaction}. The double slots there use two
+disjoint compact edges or a compact edge and a pin at an
+endpoint. Their slots on $Y$ are invariant under anchor increases
+on either endpoint. Indeed for two edges there is a killing pin
+divisor on either endpoint by \Cref{int:guard-cost}. For an edge and a pin there is one
+on the opposite endpoint. On the cone of an anchor increase a
+killing pin on that axis acts by zero in the derived category
+by \Cref{int:incidence}, which allows further cuts. It also acts
+by a quasi-isomorphism by disjointness. On the endpoint carrying
+a prescribed pin, anchor invariance is immediate by the Chinese
+remainder rule.
+
+Consequently at every twist these double slots on $Y$ have
+cohomology of length zero in negative degrees. To see this,
+decrease both endpoint widths by anchors until lower inertia
+can count both endpoints at all four corners, and totalize
+in outer degrees $[-2,0]$. At wide corners only degree zero
+can have positive length. The single slots also have length
+zero in positive degrees at wide corners. Every guard used
+in the comparison still kills cohomology by \Cref{int:incidence}.
+Thus in the proof of \eqref{int:guard-interaction} the maps
+from degree zero of the single slot to degree zero of either
+double slot have cokernels of length zero. The factorization
+through the image for the pin slot therefore gives the same
+Euler length inequality. Equivalently take these cohomology
+sequences in the Serre quotient by objects of length zero.
+All their terms belong to the length subcategory by
+\Cref{int:lens}. This proves the needed comparison. From there
+the local cost estimate and the interpolation proof eliminating
+the discrepancy are unchanged, giving the star formula on $Y$.
+
+\paragraph{Deletion of vertices.}
+We prove $\chi_Y=\lambda_Y{\mathfrak m}(\Gamma)$ by induction on
+$d$, where $\Gamma$ is the forest on the active vertices. With no
+edges this is the star formula just proved. Otherwise take
+a leaf $i$ of a nontrivial component and its neighbor $j$.
+
+First increase the width at $i$ by a uniform pin of mass $t$.
+The change in $\chi_Y$ is the Euler characteristic on the
+diagram $Y'$ obtained by moving $i$ to $S$, with this pin as
+cut and the increased twist at its top. To find $\lambda_{Y'}$,
+set all seams among the remaining active vertices to zero and
+give those vertices width one. The old active graph then has
+only the edge $ij$. Its star formula changes by $t\lambda_Y$
+under the increase. This is $\lambda_{Y'}$ by the rectangle
+case on the remaining vertices. Returning to the given seams,
+induction shows that the change in $\chi_Y$ is
+$t\lambda_Y{\mathfrak m}(\Gamma-i)$.
+
+Next set the width at $i$ to zero by a signed pin. Move $i$ to
+$U$ and $j$ to $V$. The adjacency condition on $U$ is preserved,
+so this gives another diagram $Y''$. Its Euler characteristic is
+minus the value of $\chi_Y$ at this width because the shift grew
+by one. To normalize it, again set the seams among the remaining
+active vertices to zero and use widths one there. Now the old
+active graph is a star centered at $j$. Since $w_i=0$, its only
+surviving term is $-\lambda_Y\mathcal E(p_{ij})$. Thus
+$\lambda_{Y''}=\lambda_Y\mathcal E(p_{ij})$. By induction the
+zero-width value of $\chi_Y$ for the given seams is
+$-\lambda_Y\mathcal E(p_{ij}){\mathfrak m}(\Gamma-i-j)$.
+
+For $w_i\ge0$ apply the first calculation from zero to $w_i$.
+For $w_i<0$ apply it from $w_i$ to zero and subtract. Adding
+the signed change to the zero-width value gives
+\[
+ \chi_Y=\lambda_Y\big(w_i{\mathfrak m}(\Gamma-i)
+              -\mathcal E(p_{ij}){\mathfrak m}(\Gamma-i-j)\big)
+       =\lambda_Y{\mathfrak m}(\Gamma).
+\]
+In the original diagram all vertices are active and
+$\lambda_Y=\lambda$.
+\end{proof}
+
+\paragraph{Recovering the forest from sections.}
+Suppose the axes are labeled and we know that $\Gamma_D$ is a
+forest. At a wide twist $D$ of positive section length,
+$1+n+\binom n2$ section lengths suffice to recover the labeled
+forest, the seam energies, the adjusted widths and $\lambda$.
+Take the length $L$ at $D$, the length $L_i$ after increasing
+by a uniform pin of mass one at each vertex $i$ separately,
+and the length $L_{ij}$ after both increases at distinct $i,j$.
+Increasing by uniform pins of mass $t\ge0$ at all vertices
+preserves wideness and induces an injection on sections by
+\Cref{int:regular-list}. Thus $\lambda\det(M_D+tI)\ge L>0$ for
+every such $t$. Hence $\lambda>0$. An eigenvalue $-t\le0$ of
+$M_D$ would make this determinant zero, so $M_D$ is positive
+definite. Write $N=M_D^{-1}$. Factoring out $M_D$ and expanding
+in the changed columns gives $L_i/L=1+N_{ii}$ and
+$L_{ij}/L=(1+N_{ii})(1+N_{jj})-N_{ij}^2$. Consequently
+\[
+           N_{ii}=\frac{L_i}{L}-1,\qquad
+           N_{ij}^2=\frac{L_iL_j-L L_{ij}}{L^2}\quad(i\ne j).
+\]
+These lengths determine the matrix $C=(|N_{ij}|)$. To interpret
+$C$, conjugate $M_D$ by the diagonal signs of a bipartition.
+The resulting matrix $B$ is positive definite with nonpositive
+off-diagonal entries. For $c$ larger than its largest eigenvalue,
+$I-B/c$ is entrywise nonnegative with operator norm less than
+one. Its geometric series shows that $B^{-1}$ is entrywise
+nonnegative. Since sign conjugation preserves absolute values,
+$C=B^{-1}$. Thus even without knowing the bipartition we can
+read the adjusted widths from the diagonal of $C^{-1}$ and the
+seam energies from the squares of its off-diagonal entries.
+This recovers the labeled forest as well as the normalization
+$\lambda=L\det C$.
+
+\paragraph{Cohomology for opposite signs of the widths.}
+In a forest with bipartition $U,V$, suppose all widths in $U$
+are nonpositive and those in $V$ nonnegative. Inertia confines
+cohomology to degree $|U|$. Each matched edge uses one vertex
+of $U$, so all nonzero terms of the matching polynomial have
+sign $(-1)^{|U|}$. Thus $\ell H^{|U|}_{\mathrm{arith}}$ is $\lambda$ times the
+matching sum with edge weights $\mathcal E(p_{ij})$ and
+vertex weights $|w_i(D)|$.
+
+\paragraph{What the deletions give on graphs with cycles.}
+\phantomsection\label{sec:deletions-cycles}
+First, the normalization $\lambda_{Y'}=t\lambda_Y$ for a unary
+cut of mass $t$ at $i$ does not require $i$ to be a leaf.
+Setting the seams among the other active vertices to zero
+leaves a star centered at $i$. Consequently, if deleting
+a set $S$ leaves a forest, signed unary increments $P_i$
+at the vertices of $S$ give
+\[
+    \Big(\prod_{i\in S}\Delta_{P_i}\Big)\chi(D)
+      =\lambda\Big(\prod_{i\in S}\operatorname{mass}(P_i)\Big)
+                      {\mathfrak m}(\Gamma_D-S).
+\]
+Indeed for effective increments move these vertices into $S$
+one at a time, imposing each increment as a cut. Then apply
+the forest formula. Signed differences are linear combinations
+of translated effective differences, with unchanged widths
+outside $S$. This extends \Cref{int:cover-differences} from a set
+meeting every nonnull edge to one meeting every cycle. If $\Gamma_D$ itself is
+a simple cycle, the difference between $\chi$ and
+$\lambda{\mathfrak m}(\Gamma_D)$ is therefore independent of
+all unary data. The recurrence does not compute that constant.
+For instance, take $\lambda>0$ and give the edges of a triangle the same
+energy $E>0$ and set all three widths to zero. Every matching
+leaves a vertex unused, so $\mathfrak m=0$. The determinant,
+however, has a term $E^{3/2}$ from each of the two oriented
+three-cycles. The unary differences alone thus leave open
+which value, if either, gives the normalized Euler characteristic.
+
+\leavevmode\phantomsection\label{ix:zero-leaf}Second, at a leaf $i$ of width zero the second deletion and
+its normalization need no hypothesis on the surviving graph.
+Hence if successive deletions of a zero-width leaf and its
+neighbor leave a forest, $\chi(D)=\lambda{\mathfrak m}(\Gamma_D)
+=\lambda\det M_D$ still holds. Indeed only the second term
+of the matching recurrence survives. In the determinant a
+permutation contributing a nonzero term must also pair
+the leaf with its neighbor.
+
+\phantomsection\label{ix:perfect-match}%
+In particular, suppose all widths are zero and $\Gamma_D$ is
+bipartite. If there is a unique perfect matching $M$, one can
+delete leaf pairs until no vertices remain. To see this, contract
+the matched pairs and orient the remaining edges from the first
+side of the bipartition toward the second. A directed cycle
+would give an alternating cycle and hence another perfect matching.
+At a sink the vertex from the first side is therefore a leaf.
+Deleting it and its partner leaves a unique perfect matching on
+the remaining vertices. Inertia on either side of the original
+bipartition leaves only degree $n/2$, with
+\[
+            \ell H^{n/2}_{\mathrm{arith}}(D)=\lambda\prod_{ij\in M}
+                                          \mathcal E(p_{ij}).
+\]
+If there is no perfect matching, Hall's theorem~\cite[Theorem~1]{HallRepresentatives}
+gives a subset $U$ of one side whose neighbor set $V$ has
+$|V|<|U|$. Every nonnull seam meeting $U$ ends in $V$, so
+\Cref{int:critical} makes $R(D)$ acyclic. These two cases
+exhaust the possibilities for a forest, since the symmetric
+difference of two distinct perfect matchings contains a cycle.
+
+The same degree bounds can also identify the cohomology objects.
+We give the criterion used in \Cref{cr:closure-section} to obtain
+
+=== P2 L16447-L16484 inclusive ===
+\section{Limiting ranks on the edges of a triangle}\label{edges:stable}
+
+Fix a first width \(v>\nu(p)\) and let the second width
+\(b\) grow. We shall measure how much of the triangle
+\(R_{v,b}(p)\) lies over a bounded-rank cut \(X_b\) on its
+second axis. We call
+\(R_{v,b}(p)\cap(T_v\otimes X_b)\) the \emph{edge} over \(X_b\).
+The quotients of \Cref{s:edges} give a simple rule if the cuts are
+preserved under duplication. The limiting edge rank is the
+limiting rank of \(X_b\) times \(\nu(p)\), independently of \(v\).
+
+\begin{definition}[Stable family]\label{edges:stable-family}
+A family \(X_b\subset T_b\) of compatible cuts, defined at all
+sufficiently large widths and of bounded rank, is \emph{stable}
+if the following holds. For all sufficiently large \(a,c\),
+duplication from \(b=a+c\) at the identity carries \(X_b\)
+into both the \(X_a\) and the \(X_c\) cylinders in normalized
+rank. That is, at fixed widths each directed rank error is
+\(o(m)\) along every sequence of thin interval pulses centered
+at the identity.
+\end{definition}
+
+Stability imposes no degree bound. Fixed-profile slots are
+stable by \Cref{seam:dup}. Finite sums and intersections
+preserve stability.
+
+\begin{proposition}[Edge ranks]\label{edges:rank}
+For a stable family \(X\), the limit \(r(X)=\lim_{b\to\infty}|X_b|\)
+exists. Its usual dimension formula for sums and intersections follows
+by taking limits. In addition, for stable \(X,Y,Z\) one has
+\begin{equation}\label{edges:subadd}
+             r\bigl(X\cap(Y+Z)\bigr)\le r(X\cap Y)+r(X\cap Z).
+\end{equation}
+If \(p\) is a profile as in Lemma~\ref{seam:excess}
+and \(v>\nu(p)\) is fixed, then
+\begin{equation}\label{edges:rule}
+        \lim_{b\to\infty}|R_{v,b}(p)\cap(T_v\otimes X_b)|
+                           =\nu(p)r(X).
+
+=== P2 L16814-L16823 inclusive ===
+\begin{theorem}[Affine cost]\label{edges:affine}
+For a nonnegative compactly supported profile \(p\) of
+bounded variation on each color, with the conventions
+of Section~\ref{s:seam}, one has
+\[
+               -\deg K_b(p)=(b-\mu(p))\nu(p)+E(p)
+                     \qquad (b>\mu(p)).
+\]
+Moreover \(x(p;d)=\mu(p)\) for every \(d>\nu(p)\).
+\end{theorem}
+
+=== P2 L22982-L23024 inclusive ===
+\subsection{Factoring middle cohomology along perfect matchings}
+
+For slots with a seam cut we used transfer of poles
+(\Cref{int:pole-transfer}). For the twist itself the relevant
+vanishing criterion at zero widths is \Cref{int:critical}.
+Take the path \(1,2,3,4\) with three nonnull seams and
+zero adjusted widths. Only a perfect matching can contribute
+to the sum in \Cref{int:matching}. The edges \(\{1,2\},\{3,4\}\) form
+the only such matching, so the middle seam drops out of the
+Euler characteristic. In the arithmetic frame even the
+cohomology object factors. The \(H^2_{\mathrm{arith}}\) on the four axes is
+isomorphic to the tensor product of the two \(H^1_{\mathrm{arith}}\) objects
+for \(\{1,2\}\) and \(\{3,4\}\). Which groups of axes give such factors
+when the graph has cycles?
+
+\begin{corollary}[Cohomology factors from perfect matchings]
+\label{cr:matching-factors}
+Take the frames of \Cref{cr:earlyrr} on the nonempty subsets
+of a set $S$ of $2k$ axes, $k\ge1$. Suppose the graph $\Gamma_D$ of nonnull
+seams of $D$ has an independent set $T$ of $k$ vertices of
+adjusted width zero. Then $R_S(D)$ has cohomology only in degree
+$k$. It is acyclic if $\Gamma_D$ has no perfect matching.
+
+If perfect matchings exist, let $\mathcal B$ be the connected
+components of the graph whose edges are those occurring in at
+least one perfect matching. For $C\in\mathcal B$, take $D_C$
+on $C$ with all seams of $D$ internal to $C$, including the
+null ones. Choose any unary poles giving each axis its original
+adjusted width in $D$. Each $C$ has even size and there is
+an isomorphism in the original tensor length category, using
+$R_S$ on the left and $R_C$ for the factor indexed by $C$ on the right,
+\[
+          H^k_{\mathrm{arith}}(D)\ \simeq\
+             \bigotimes_{C\in\mathcal B} H^{|C|/2}_{\mathrm{arith}}(D_C).
+\]
+In particular, a unique perfect matching gives a tensor
+product of the first cohomology objects for its edges.
+\end{corollary}
+
+\begin{proof}
+Both inertia tests count \(T\) with zero allowances, so the
+only possible degree is \(k\). Every perfect matching must
+pair \(T\) with \(S\setminus T\), since \(T\) is independent
+
+=== P2 L35880-L36020 inclusive ===
+$B$ there alone until the width exceeds $u$.
+This leaves all the remaining slots unchanged by \Cref{int:slots}.
+
+Let $T$ be the sections at the enlarged pole modulo the common
+kernel for these other slots. Their projections from $T$ are
+jointly monic. Each finite set $F$ of them gives an epimorphism
+onto $\bigoplus_{i\in F} J_i$, and $\ell T$ is the supremum
+of the lengths of these sums by \Cref{main:sections}.
+
+Given maps $A\to J_i$ to these same slots, impose agreement
+of the $F$-coordinates in $A\oplus T$. The resulting subobject
+maps onto $A$ by pullback, with kernel of length
+$\ell T-\sum_{i\in F}\ell J_i$. Intersect over $F$.
+By \Cref{def:complete} and the paragraph after it, the intersection
+has length $\ell A$.
+It projects injectively to $A$ by joint monicity, hence
+isomorphically. This is the graph of the unique map $A\to T$
+with the prescribed coordinates.
+
+Add back the first slot by direct sum. The product has length $u$.
+The rank formula gives cokernel length $(u-w(B)_+)_+$,
+which proves the assertion about evaluation.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{main:rr}]
+In \Cref{cr:earlyrr} take $W$ to be the wire $p\mapsto\Gamma_{\mathrm{arith}}(p)$ of \Cref{cr:joint}
+and $U_i=W$ on every axis. On each finite nonempty set $S$ of axes this gives a frame
+$D\mapsto R\Gamma_{\mathrm{arith}}(\mathfrak Z_S,D)$, compatible
+with refinement of the Galois level and with cohomology
+in degrees $0$ through $|S|$. Its chart complexes take
+values in $\operatorname{Ind}(\mathcal C)$, where
+$\mathcal C$ is the tensor category of the joint sections.
+For any finite diagram of twists and slots, the natural
+quasi-isomorphisms of \Cref{int:lens} compute the diagram
+by finite complexes. Their terms lie in $\mathcal C$ by
+\Cref{cr:earlyrr}. Since $\mathcal C$ is a full abelian
+subcategory of its ind-category with exact inclusion, the
+cohomology objects have the original length. In particular
+this holds for the arithmetic sections $\Gamma_{\mathrm{arith}}(D)$ at wide twists.
+
+By \Cref{cr:earlyrr} this frame satisfies the forest formula
+of \Cref{int:matching}. Its sections on a rectangle $B$ are
+naturally $\bigotimes_{i\in S}\Gamma_{\mathrm{arith}}(B_i)$. Taking $B_i=H$ on
+each axis gives section length one, so $\lambda=1$. Thus
+whenever $\Gamma_D$ is a forest,
+\[
+      \sum_{q=0}^{|S|}(-1)^q\ell H^q_{\mathrm{arith}}(D)
+                       ={\mathfrak m}(\Gamma_D)=\det M_D .
+\]
+The last equality is the determinant expansion preceding
+\Cref{main:rr}. Each unmatched vertex contributes its width in $D$, including
+the masses of null seams. For a star, the empty matching
+and the single-edge matchings give \eqref{intro:rr}.
+
+On two axes \Cref{cr:frame} identifies, for a compact
+effective seam $p$,
+\[
+                  \Gamma_{\mathrm{arith}}(B-p)=Z_B(p)\subseteq \Gamma_{\mathrm{arith}}(B),
+\]
+where $Z_B(p)$ is the intersection of the rectangle tests
+\eqref{int:rectangle-test}. The three two-axis cases for
+arbitrary seams follow from \Cref{int:rrdegrees}, with
+the sufficient width bound \eqref{int:rrwidth}.
+\end{proof}
+
+\paragraph{Products of Artin orders in middle degree.}
+Fix an irreducible unitary representation $\pi$ at a finite
+Galois level and a zero $s_0=1/2+iv$ of $\Lambda_\pi$. Take
+the effective seam $p$ of \Cref{cor:cardinal}. On two axes
+choose a rectangle $B$ so that $B-p$ has first adjusted width zero.
+Whatever the second width, only $H^1_{\mathrm{arith}}$ can occur, and
+\[
+  \ell H^1_{\mathrm{arith}}(B-p)=\mathcal E(p)=\operatorname{ord}_{s=s_0}\Lambda_\pi(s).
+\]
+
+\begin{example}[Four axes]\label{cr:four-axis-example}
+Impose two such conditions of energies $m_1,m_2$ on the
+solid edges $u_1v_1,u_2v_2$ below. Allow arbitrary seams on
+the dashed edges and null seams on the other two pairs.
+Give the shaded vertices $u_1,u_2$ adjusted width zero.
+If both dashed seams are nonnull, $u_1,v_1,v_2$ form a
+triangle, but $u_2$ is still a leaf.
+\begin{center}
+\begin{tikzpicture}[font=\small,
+    axis vertex/.style={circle,draw=linkink,minimum size=7mm,inner sep=0pt}]
+\node[axis vertex,fill=wash] (u1) at (0,1.35) {$u_1$};
+\node[axis vertex,fill=wash] (u2) at (2.6,1.35) {$u_2$};
+\node[axis vertex] (v1) at (0,0) {$v_1$};
+\node[axis vertex] (v2) at (2.6,0) {$v_2$};
+\draw[very thick,teal] (u1)--node[left] {$m_1$}(v1);
+\draw[very thick,teal] (u2)--node[right] {$m_2$}(v2);
+\draw[dashed,thick,linkink] (u1)--(v2);
+\draw[dashed,thick,linkink] (v1)--(v2);
+\end{tikzpicture}
+\end{center}
+\noindent
+Both inertia tests count $u_1,u_2$, leaving only degree two.
+The \hyperref[ix:zero-leaf]{zero-width leaf deletion} following \Cref{int:matching}
+removes $u_2,v_2$ with a factor $-m_2$, leaving a single
+edge with factor $-m_1$. Since $\lambda=1$ and degree two
+is even, $\ell H^2_{\mathrm{arith}}=m_1m_2$ for every choice of the dashed seams.
+\end{example}
+
+We can also identify the cohomology object.
+
+\begin{corollary}[Products in middle degree]\label{cr:middle-products}
+Take a divisor $D$ on $r\ge1$ pairs of axes $u_i,v_i$.
+Allow arbitrary seams among the $v_i$. Require that each
+nonnull seam incident to $u_i$ go to a $v_j$ with $j\ge i$.
+Write $p_i$ for the signed seam on $u_iv_i$. Set each
+$u_i$ to adjusted width zero and leave the $v$-widths
+unrestricted. On the pair $S_i=\{u_i,v_i\}$ fix a divisor
+$D_i$ with seam $p_i$ and both adjusted widths zero. Then
+only degree $r$ can occur on $S=\bigcup_i S_i$, and
+\[
+          H^r_{\mathrm{arith}}(D)\simeq\bigotimes_{i=1}^r H^1_{\mathrm{arith}}(D_i),
+          \qquad \ell H^r_{\mathrm{arith}}(D)=\prod_{i=1}^r\mathcal E(p_i).
+\]
+\end{corollary}
+
+\begin{proof}
+The $u_i$ form an independent set, so both inertia
+tests count all $r$ of them. If some $p_i$ is null, then
+$u_i,\ldots,u_r$ have neighbors only among
+$v_{i+1},\ldots,v_r$. The former set has one more vertex than
+the latter. Thus $R\Gamma_{\mathrm{arith}}(\mathfrak Z_S,D)$ is acyclic by \Cref{int:critical},
+and the $i$th tensor factor vanishes by \Cref{int:rrdegrees}.
+
+If every $p_i$ is nonnull, $u_r$ must be paired with $v_r$.
+Deleting the pair and proceeding in decreasing order of $i$
+shows that the diagonal edges form the unique perfect matching.
+By \Cref{cr:matching-factors} the claimed factorization
+holds with the $v_i$-pole in each $D_i$ adjusted to
+restore the width at $v_i$ in $D$. We can undo this
+adjustment without changing that tensor factor.
+Indeed $u_i$ has width zero, so \Cref{int:balanced}
+applies to changes at $v_i$, comparing through a common
+upper pole if needed. Each two-axis factor has length
+$\mathcal E(p_i)$, so multiplicativity gives the formula
+for $\ell H^r_{\mathrm{arith}}$.
+\end{proof}
+=== P8 Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026.tex | 18051 lines | SHA256 889a1afc9872aa783b6d3a0b364709e44f27f34dfe6f414ed85879bacedcd347 ===
+Full-file search (case insensitive) p\s*(?:[=<>]|\\(?:ne|neq|gt|ge))\s*2\b|\b2-adic|dyadic|\btwo\b|\$2\$|Kato|\bsign\w*|phase|parity|cyclotomic|glu(?:e|ing)|Smith form|Hadamard|Walsh|character table|equivariant|congruence
+964 matching lines, one-based
+16 86 123 126 127 135 136 167 214 244 252 313 353 355 356 357 359 360 366 376 378 379 382 395 540 541 542 588 626 648 651 653 658 660 662 664 665 670 673 714 720 731 774 775 805 826 830 837 838 839 844 888 901 957 966 1000 1051 1065 1095 1218 1225 1281 1383 1483 1484 1568 1603 1641 1695 1714 1730 1732 1739 1809 1839 1848 1903 1953 1958 1994 2000 2019 2036 2058 2063 2071 2072 2077 2091 2118 2124 2125 2129 2130 2167 2249 2269 2353 2383 2408 2417 2420 2421 2424 2439 2455 2498 2512 2525 2541 2554 2568 2571 2581 2586 2602 2650 2655 2733 2734 2738 2745 2746 2792 2796 2812 2913 2916 2935 3069 3070 3072 3102 3143 3158 3182 3256 3330 3392 3404 3418 3436 3461 3471 3487 3492 3520 3558 3629 3632 3640 3646 3766 3783 3792 3816 3864 3904 3946 3959 4007 4011 4013 4015 4057 4069 4070 4075 4088 4102 4125 4180 4206 4210 4251 4253 4264 4269 4277 4278 4324 4328 4350 4457 4462 4464 4503 4525 4604 4617 4629 4634 4638 4672 4755 4765 4784 4789 4796 4802 4814 4828 4885 4894 4944 4965 4981 5015 5031 5032 5040 5057 5142 5156 5157 5169 5188 5195 5196 5197 5202 5206 5207 5209 5210 5216 5224 5225 5227 5236 5247 5252 5254 5262 5277 5301 5316 5353 5354 5383 5421 5424 5452 5484 5587 5612 5623 5659 5666 5712 5735 5752 5789 5802 5830 5848 5859 5862 5903 5968 5975 5985 6039 6040 6093 6275 6303 6350 6352 6362 6377 6417 6590 6591 6601 6658 6682 6717 6727 6747 6828 6889 6894 6910 6926 6994 7033 7036 7037 7132 7346 7354 7420 7469 7473 7521 7522 7578 7605 7612 7652 7764 7812 7872 7985 8000 8006 8022 8052 8075 8080 8085 8098 8101 8137 8154 8169 8171 8172 8173 8179 8201 8204 8208 8214 8245 8257 8263 8290 8393 8398 8404 8435 8441 8469 8482 8520 8523 8525 8529 8593 8613 8622 8623 8624 8641 8651 8668 8671 8678 8679 8693 8698 8700 8701 8702 8703 8715 8717 8723 8728 8729 8732 8734 8740 8745 8752 8754 8756 8765 8769 8770 8771 8777 8778 8782 8786 8789 8793 8806 8812 8813 8817 8818 8844 8849 8856 8857 8860 8866 8867 8868 8869 8870 8874 8882 8887 8889 8890 8897 8923 8942 8943 8962 8964 8966 8967 8970 8971 8973 8974 8981 8985 8989 8992 8995 9005 9011 9012 9026 9031 9034 9037 9038 9043 9048 9050 9052 9053 9060 9062 9066 9073 9079 9082 9083 9086 9088 9090 9091 9092 9093 9094 9096 9098 9107 9109 9110 9111 9113 9118 9125 9134 9138 9140 9142 9148 9155 9172 9223 9225 9228 9235 9239 9261 9265 9273 9297 9303 9304 9312 9321 9333 9341 9345 9361 9362 9367 9370 9371 9372 9373 9374 9375 9377 9378 9379 9380 9385 9386 9387 9390 9401 9402 9410 9415 9417 9422 9436 9438 9439 9440 9445 9447 9449 9453 9463 9476 9477 9478 9482 9489 9496 9498 9505 9506 9507 9512 9513 9515 9517 9518 9525 9527 9530 9532 9535 9537 9568 9571 9576 9631 9652 9658 9677 9720 9740 9747 9759 9786 9813 9830 9836 9896 9931 9933 9952 9972 10008 10012 10034 10063 10069 10101 10112 10117 10120 10149 10176 10181 10225 10229 10240 10254 10255 10268 10289 10367 10372 10386 10390 10395 10400 10493 10496 10502 10526 10527 10540 10624 10652 10656 10730 10733 10748 10799 10801 10875 10991 10996 11003 11007 11013 11014 11056 11082 11092 11101 11110 11221 11315 11347 11366 11427 11428 11464 11507 11552 11563 11576 11580 11581 11680 11685 11724 11802 11815 11889 11930 11956 11982 11990 12030 12046 12066 12123 12125 12129 12130 12153 12158 12161 12162 12165 12170 12182 12278 12285 12298 12305 12306 12311 12327 12328 12355 12363 12379 12429 12449 12456 12458 12476 12480 12481 12552 12553 12554 12587 12588 12645 12648 12655 12656 12682 12692 12700 12704 12735 12747 12757 12760 12762 12785 12790 12841 12848 12891 12894 12896 12900 12904 12911 12924 12926 12932 12935 12941 12960 12971 13035 13159 13175 13178 13181 13226 13311 13317 13329 13439 13499 13518 13530 13534 13544 13564 13585 13682 13699 13713 13721 13734 13735 13756 13795 13803 13814 13859 13886 13891 13899 13903 13912 13915 13948 13980 13981 13991 13994 14016 14026 14037 14049 14053 14061 14068 14073 14074 14093 14144 14151 14160 14183 14278 14299 14307 14325 14361 14367 14373 14386 14390 14394 14397 14404 14408 14428 14431 14440 14442 14451 14482 14489 14521 14533 14539 14547 14551 14560 14575 14579 14596 14607 14622 14662 14672 14675 14708 14725 14727 14756 14783 14794 14803 14807 14809 14815 14836 14841 14847 14853 14859 14864 14872 14884 14889 14892 14911 14917 14947 14954 14956 14959 14970 14977 14988 15000 15006 15011 15017 15018 15019 15020 15022 15025 15033 15064 15166 15219 15276 15338 15342 15350 15354 15465 15484 15492 15494 15510 15541 15586 15588 15596 15608 15620 15622 15627 15629 15630 15711 15743 15799 15821 15849 15858 15864 15899 15906 15907 15961 15962 15965 15986 15990 15992 15999 16001 16009 16014 16017 16033 16036 16043 16045 16051 16053 16059 16067 16094 16104 16115 16127 16143 16158 16167 16168 16177 16184 16189 16190 16192 16194 16207 16210 16215 16216 16224 16240 16245 16255 16263 16287 16291 16322 16340 16362 16447 16495 16508 16509 16512 16590 16596 16598 16621 16692 16702 16704 16721 16734 16735 16739 16801 16807 16808 16817 16820 16822 16823 16827 16828 16829 16874 16877 16892 16895 16896 16897 16898 16902 16927 16939 16973 16987 17008 17018 17033 17035 17122 17222 17256 17264 17272 17273 17378 17503 17516 17524 17565 17591 17641 17644 17645 17651 17655 17659 17669 17671 17764 17872 17943 17952 17991 18009 18012
+
+=== P8 L118-L136 inclusive ===
+Let $A/K$ be an abelian variety and $F/K$ a finite Galois extension of
+number fields. For each irreducible complex representation $\tau$ of
+$\operatorname{Gal}(F/K)$, the order of $L(A/K,\tau,s)$ at $1$ equals the
+multiplicity of $\tau$ in $A(F)\otimes\C$. Determinants in synthetic
+arithmetic cohomology give the modulus of the leading coefficient.
+A general arithmetic formula for its phase remains open.
+For rational-valued characters, BSD invariants over intermediate fields
+give the coefficient itself. For a quintic trace kernel, height pairings
+and Gauss sums give the phases of four derivatives.
+These characterwise formulas leave the integral equivariant Tamagawa
+number conjecture open.
+
+For each prime $p$ we realize every finite abelian $p$-group as
+$\Sha(Z/\Q)[p^\infty]$ for some abelian variety $Z/\Q$. Fix finitely many abelian varieties over
+number fields and a sufficiently large prime $\ell$. For a positive density
+of primes $q\equiv1\bmod\ell$, all their twists by Dirichlet characters
+of conductor $q$ and $\ell$-power order have nonzero central values.
+We also prove Kato's cyclotomic main conjecture for elliptic curves
+over $\Q$ at every height-one prime not containing two.
+
+=== P8 L646-L674 inclusive ===
+At a prime $p$ of good ordinary reduction for $E/\Q$,
+the main conjecture of Mazur and Swinnerton-Dyer~\cite{MSD74}
+relates the Selmer group over the cyclotomic $\Z_p$-extension
+of $\Q$ to the $p$-adic $L$-function of $E$
+\cite[Conjecture~1.1.1]{BCS}. Under the hypotheses of~\cite[Theorem~1]{SU},
+Kato's Euler system gives one divisibility~\cite[Theorem~17.4]{KatoZeta}.
+Skinner and Urban proved the reverse divisibility by Eisenstein
+congruences. Their argument assumes that $E[p]$ is ramified
+at some prime of multiplicative reduction. For results without
+this hypothesis see Burungale, Castella and
+Skinner~\cite[Theorem~1.1.2]{BCS}.
+
+Kato's formulation compares two modules over the cyclotomic
+Iwasawa algebra, the quotient of first cohomology by his zeta
+classes and second cohomology~\cite[Conjecture~12.10]{KatoZeta}.
+For elliptic curves over $\Q$ we prove that their lengths agree
+at every height-one prime away from two. At two we obtain
+integral determinant generators separately on imposing either
+sign for complex conjugation. Whether they glue remains open
+(\Cref{cyclotomic:main}).
+
+Here we need both the higher values of \cite[Theorem~\inElliptic{theorem}{19.2}]{V}
+and the central coefficients of \cite[Theorem~\inBSD{theorem}{1.1}]{VII}.
+The former test the determinant coordinate at powers of the
+cyclotomic character of exponent at least two. These tests
+alone can miss a denominator. For instance $(p+U^2)/p$ takes
+unit values on $p\Z_p$, but has negative valuation at
+$U=\zeta_{p^j}-1$ for large $j$ (\Cref{cyclotomic:tests}).
+At such finite characters we use the central coefficients
+
+=== P8 L837-L841 inclusive ===
+\claim{Kato's main conjecture}
+  {\Cref{cyclotomic:main}}
+{Away from two, first cohomology modulo Kato's zeta
+   classes has the same length as second cohomology at
+   each height-one prime.}
+
+=== P8 L2792-L2813 inclusive ===
+induction (\Cref{cor:induced-phase}).
+
+\begin{remark}\label{rem:refined-bsd}
+Finiteness of $\Sha$ and \Cref{th:component} give parts (i)--(iii) of the refined
+equivariant conjecture of Burns and Macias Castillo
+\cite[Conjecture~3.3]{BurnsMacias}. Part~(i) is finiteness of
+$\Sha(A/F)$ \cite[Theorem~1.1]{VII}. For (ii) take $e=1$. A polarization over $K$
+identifies the rational point representations of $A$ and $A^\vee$.
+For (iii) take a finite set $S$ of places of $K$ as in \cite[(29)]{BurnsMacias}, containing all archimedean places,
+all places ramified in $F/K$ and all places of bad reduction. Write $L_S^*(\tau)$ for the leading term at $1$ after
+omitting the finite Euler factors in $S$. Each omitted factor is a unit for $\Re s>1/2$ by
+\cite[Lemma~3.3]{VII}. Conjugation of the Euler factors and
+analytic continuation give $L_S^*(\bar\tau)=\overline{L_S^*(\tau)}$.
+For a real-valued character the truncated function is real
+and nonzero on the ray $s>1$ and tends to one at infinity.
+Hence its leading coefficient is strictly positive.
+Thus $(L_S^*(\tau^\vee))_\tau$, indexed by irreducible $\tau$,
+has conjugation symmetry and positivity at symplectic characters.
+It is the reduced norm of a unique $x\in K_1(\R[G])$ by \cite[Remark~3.5]{BurnsMacias}.
+\par In the notation of \cite[preprint v3, pp.~28--31]{BurnsMacias}, part~(iv) predicts in $K_0(\Z[G],\R[G])$ the identity \[ \partial_G(x/\Omega_{\omega_\bullet})=\chi_G(\mathrm{SC}_{S,\omega_\bullet},h_{A,F})+\mu_S . \]
+The period $\Omega_{\omega_\bullet}$ compares cycles on $A^\vee$ with the dual of its space of invariant differentials. Start with a basis of this dual over $K$. Multiply it by a normal basis generator of $F/K$ and scale by a common integer to meet the local conditions of \cite[Section~2.5.2]{BurnsMacias}. The resulting $\mathcal O_K[G]$-lattice is free. An integral basis of $\mathcal O_K$ gives a $\Z[G]$-basis, and completion at each rational prime gives the direct sum of the completions at the places above it. In degree zero the Selmer complex includes the finite quotient $Q(\omega_\bullet)_S$ of lattices in this dual outside $S$ \cite[(26), (30)--(31)]{BurnsMacias}. The N\'eron--Tate pairing identifies the real cohomology of the complex in degree one with that in degree two. Here $\mu_S$ denotes the proposed Fontaine--Messing correction summed over $v\notin S$ \cite[(34)--(35)]{BurnsMacias}. This integral identity would impose congruences across characters \cite[Remark~3.8]{BurnsMacias}. The projected values in \Cref{cor:projected-leading} do not give this comparison.
+\end{remark}
+
+=== P8 L4251-L4281 inclusive ===
+The product over the orbit is arithmetic. The phase of
+any individual component $L$ is determined analytically by
+\begin{equation}\label{eq:component-phase}
+ \frac{L^*}{|L^*|}
+       =\exp\left(-i\int_1^\infty
+                        \operatorname{Im}\frac{L'}{L}(s)\,ds\right).
+\end{equation}
+Choose the continuous argument on the zero-free ray $s>1$
+which tends to zero at infinity. Its derivative is
+$\operatorname{Im}(L'/L)$, exponentially small at infinity
+by absolute convergence. At one the singular term of $L'/L$
+is $r/(s-1)$ with $r=\ord_{s=1}L$, so the derivative of the
+argument stays bounded. Since $(s-1)^r>0$ on the ray, the
+limiting argument gives the phase of $L^*$.
+
+If a completion $\Lambda$ by a factor regular and positive
+at one satisfies $\Lambda(s)=\epsilon\,
+\overline{\Lambda(2-\bar s)}$, comparison at one gives
+$L^*/\overline{L^*}=(-1)^r\epsilon$, including parity for a
+self-conjugate component. When the orbit consists of a
+conjugate pair, let $P$ be its product in
+\eqref{eq:component-orbit}. Then
+\begin{equation}\label{eq:component-pair}
+                (L^*)^2=(-1)^r\epsilon P .
+\end{equation}
+Thus classical arithmetic factors and the root number
+determine $L^*$ up to the sign fixed by
+\eqref{eq:component-phase}. For the elliptic phase identity
+see Dokchitser, Evans and Wiersema~\cite[proof of
+Theorem~24(L3)]{DEW}. Examples are cubic, quartic and
+sextic Dirichlet twists of elliptic curves over $\Q$.
+
+=== P8 L6037-L6042 inclusive ===
+of individual values (\Cref{sec:trace-selmer-presentation}).
+Finally, letting the conductor grow through powers of a fixed
+prime, we prove Kato's cyclotomic main conjecture for elliptic curves over $\Q$
+at height-one primes not containing two (\Cref{sec:cyclotomic}). That argument is independent
+of the density calculations.
+
+
+=== P8 L8515-L8529 inclusive ===
+\subsection{When the trace class generates the primary group}
+
+Set $e=\gcd(n,2)$. For degree $e$ we have $J_e=0$.
+Indeed for $e=1$ this is the rank-one calculation over $\Q$.
+If $e=2$, $J_2$ has augmentation zero, so its image at the
+sign character is divisible by two. By \eqref{eq:pres-control}
+the Selmer dual for the quadratic twist is nonzero and cyclic
+over $\Z_2$. If finite it would be dual to a nonzero cyclic
+two-primary Tate--Shafarevich group of an elliptic curve,
+impossible by the perfect alternating Cassels--Tate pairing.
+Thus the relation vanishes at the sign character too, and
+$Y_e$ is free over $\Z_2$ in this case. In particular
+\eqref{eq:selmer-norm-diagram} holds at \emph{every}
+eligible conductor in degree $pe$,
+including quartic fields when $p=2$.
+
+=== P8 L8613-L8626 inclusive ===
+At $p=2$ use inertia at $389$. Over the maximal unramified
+extension the curve is split multiplicative. By Tate uniformization
+\cite[Chapter~V]{SilvermanAdvanced}, its image on $E[n]$ is
+the full upper unitriangular group, since the Tate parameter
+has valuation one. Multiplying by a power of this parameter
+gives a unit representing $P$. Its square root belongs to
+the maximal unramified extension since $389$ is odd, giving
+a fixed point on the halves. Thus its fixed locus is a line.
+Take a conjugate subgroup with a different fixed direction
+modulo two. Primitive vectors in the two fixed directions over
+$\Z/n$ give a basis, since they are independent modulo two.
+In this basis the two groups give the upper and lower elementary
+matrices, hence generate $\mathrm{SL}_2(\Z/n)$. Their affine
+fixed lines on the halves meet in a single half. It is the
+
+=== P8 L8682-L9012 inclusive ===
+\begin{corollary}[Realizing an entire primary group]
+\label{cor:prescribed-primary-sha}
+For every prime $p$ and every finite abelian $p$-group $D$ there
+is an abelian variety $Z/\Q$ with $\Sha(Z/\Q)[p^\infty]\simeq D$
+that becomes a power of $F_1$ over a real cyclic field of prime
+conductor.
+\end{corollary}
+
+\begin{proof}
+For nontrivial $D$ of exponent $d$, take a conductor giving
+full contact order at degree $n=d$ for odd $p$, or $n=2d$
+for $p=2$. Passing to subfields, the theorem realizes each
+cyclic factor of $D$ as an entire primary group. Take the
+product of their trace kernels. For trivial $D$ take $F_1$.
+\end{proof}
+
+\section{Kato's cyclotomic main conjecture}\label{sec:cyclotomic}
+
+Kato's main conjecture \cite[Conjecture~12.10]{KatoZeta}
+compares two lengths at each height-one prime not containing
+two. For elliptic curves over $\Q$ we use two families of values.
+The higher values of \cite[Theorem~19.2]{V} give, by \Cref{cyclotomic:powers}, a unit test
+on each branch. For a power series with a power of $p$ in the
+denominator, such tests can miss a zero. We use the central
+coefficients of \cite[Theorem~1.1]{VII} to detect these zeros.
+
+Fix any prime $p$ and any elliptic curve $E/\Q$, with newform $f$.
+Write $\Lambda=\Z_p[[\Z_p^\times]]$.
+As in \cite[Section~17.3]{V}, fix a single rational modular
+identification. Transport both the Betti and the étale inputs,
+the Tate twist and the lattices by this identification. Scaling
+only one realization could change the valuation at $(p)$.
+
+\begin{definition}[Cyclotomic cohomology and zeta submodule]\label{def:kato-zeta}
+For a Galois-stable lattice $T\subset V_pE(-1)$ define
+the \emph{cyclotomic cohomology} by
+\[
+ \mathbf H^i(T)=\varprojlim_n H^i(\Z[\mu_{p^n},1/p],T),
+\]
+with corestriction maps. These are étale cohomology groups
+using ordinary direct image from the generic point at finite
+precision \cite[Sections~8.2 and~12.2]{KatoZeta}. In
+$\mathbf H^1(T)[1/p]$ take the \emph{zeta submodule}
+\[
+ Z(f,T)=\sum_{v\in T}\Lambda z_v^{(p)}
+\]
+generated over $\Lambda$ by Kato's classes
+\cite[Theorem~12.5(1),(4)]{KatoZeta}.
+\end{definition}
+
+\begin{definition}[Cyclotomic branch and determinant line]\label{def:branch}
+Let $S_f$ be a finite set of primes containing
+two, $p$ and the bad primes of $E$, and put
+$S=S_f\cup\{\infty\}$. Let $\Delta$ be the torsion subgroup of
+$\Z_p^\times$. Choose a topological generator $\gamma$ of the torsion-free
+factor. For a character $\tau$ of $\Delta$ take
+$R=\Z_p[[U]]$ with $\eta|_\Delta=\tau$ and $\eta(\gamma)=1+U$.
+Use $\mathbb T=T_pE\otimes R(\eta)$, with $\eta$ acting
+through the cyclotomic character $\kappa$. Write $C^+(\mathbb T)$
+for the fiber of restriction from global cochains on $G_{\Q,S}$
+to ordinary cochains at infinity, as in \cite[Section~17.1]{V}.
+
+On this branch put $\mathcal D_\tau=\det^{-1}C^+(\mathbb T)$.
+At $p=2$ we take the quotient with the specified action of $-1$.
+The \emph{real boundary} is the connecting map from real
+invariants to $H^1 C^+(\mathbb T)$.
+\end{definition}
+
+By \cite[Lemma~17.5]{V} this line specializes integrally with the
+coefficients. We construct a rational section $\mathfrak z_p$
+in \Cref{def:kato-section}.
+
+\begin{theorem}[Cyclotomic main conjecture]\label{cyclotomic:main}
+At every height-one prime $\mathfrak p$ of $\Lambda$, excluding
+those containing two, $\mathbf H^1(T)_{\mathfrak p}$ contains
+$Z(f,T)_{\mathfrak p}$ and
+\[
+ \operatorname{length}_{\Lambda_{\mathfrak p}}
+    \bigl(\mathbf H^1(T)_{\mathfrak p}/Z(f,T)_{\mathfrak p}\bigr)
+ =
+ \operatorname{length}_{\Lambda_{\mathfrak p}}
+    \bigl(\mathbf H^2(T)_{\mathfrak p}\bigr).
+\]
+On each cyclotomic branch, $\mathfrak z_p$ generates
+$\mathcal D_\tau$ over the integral branch ring $R$.
+\end{theorem}
+
+The length assertion proves Conjecture~12.10 of~\cite{KatoZeta}
+for these newforms. At two the determinant assertion includes
+the vertical prime on each parity quotient. To see the difference,
+write $c=[-1]$. The map
+\[
+ R[c]/(c^2-1)\longrightarrow R\times R,\qquad
+             a+bc\longmapsto(a+b,a-b)
+\]
+has image the pairs congruent modulo two. We leave open the
+corresponding gluing congruence for the generators in a common
+integral trivialization.
+
+Mazur's ordinary main conjecture compares a Selmer group with
+a $p$-adic $L$-function. Kato's formulation compares $H^2$
+of global cochains with the index of his zeta classes in $H^1$,
+and applies to all reduction types. At height-one primes
+away from $(p)$ his Euler system gives one inequality with a possible local
+correction \cite[Theorem~12.5(3)]{KatoZeta}. For the ordinary
+Selmer main conjecture, under additional residual and ramification
+hypotheses, Skinner and Urban obtained the reverse divisibility
+by Eisenstein congruences on unitary groups~\cite[Section~1.1]{SU}.
+For good ordinary
+$p>3$ and $E[p]$ irreducible over $\Q$, Burungale, Castella
+and Skinner~\cite[Theorem~1.1.2(a),(b)]{BCS} prove torsion
+of the ordinary Selmer dual over the cyclotomic $\Z_p$-extension
+and equality of ideals after inverting $p$. They prove integral
+equality if in addition some $\sigma\in G_{\Q(\mu_{p^\infty})}$
+has $T_pE/(\sigma-1)T_pE\simeq\Z_p$.
+Other results concern Eisenstein primes subject to a
+local character condition~\cite{CGS}, and zeta elements for
+elliptic curves under base change to suitable imaginary quadratic
+fields~\cite{BSTW}. At odd primes $p$ Fouquet and Wan treat
+families allowing arbitrary reduction at $p$ under residual
+hypotheses~\cite[Theorems~1.7--1.8]{FW}. For recent results at
+nonordinary primes in the Fontaine--Laffaille range see
+Castella, Liu and Wan~\cite[Theorem~A]{CLW}.
+
+In $R$ we distinguish two kinds of primes.
+The vertical prime is $(p)$. The other height-one primes
+are horizontal. A horizontal zero can escape detection at
+every positive Tate twist. For instance $(p+U^2)/p$ takes
+unit values throughout $p\Z_p$, but its value at
+$U=\zeta_{p^j}-1$ has negative valuation for large $j$
+(\Cref{cyclotomic:tests}). We therefore also test at primitive
+finite characters. For a fixed parity we collect them
+in a power of $E$ with a twisted Galois action. The
+Birch--Swinnerton-Dyer formula
+for this rank-zero abelian variety computes the valuation of
+a product of norms over all branches of that parity. After
+dealing with the local correction, Kato's inequality excludes
+horizontal poles. The norm calculation then forces the degree
+of every distinguished factor to be zero. One positive
+Tate value on each branch determines its vertical order.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=6.7cm,y=1.5cm,>=stealth,font=\small]
+  \fill[wash] (1,-1.12) rectangle (1.56,0.92);
+  \shade[left color=wash,right color=white] (1.56,-1.12) rectangle (1.76,0.92);
+  \draw[->,gray] (0,-1.1) -- (0,1.05)
+         node[above,text=black] {$v_5(F(U))$};
+  \draw[->,gray] (0,0) -- (1.82,0)
+         node[right,text=black] {$v_5(U)$};
+  \draw[->,densely dotted,linkink,thick] (0.5,0) -- (0.5,0.94);
+  \draw[->,linkink,very thick] (0,-1) -- (0.5,0) -- (1.78,0);
+  \foreach \xpos/\valueat in {0/0,0.5/{\tfrac12},1/1}
+        \node[below right,inner sep=2pt] at (\xpos,0) {$\valueat$};
+  \node[left] at (0,-1) {$-1$};
+  \foreach \xpos/\ypos in {0.05/-0.9,0.25/-0.5}
+        \fill[teal] (\xpos,\ypos) circle[radius=2pt];
+  \node[above] at (0.5,0.95) {possible cancellation};
+  \node at (1.35,0.35) {all Tate powers};
+  \node[text=teal,below right] at (0.25,-0.5)
+        {finite characters};
+\end{tikzpicture}
+\caption{Two tests on $F(U)=(5+U^2)/5$. From left to right
+the dots give the valuations at $U=\zeta_{25}-1$ and
+$U=\zeta_5-1$. Tate powers lie in the shaded range
+$v_5(U)\ge1$. At $v_5(U)=1/2$ cancellation can raise the
+valuation along the dotted ray. Both zeros occur there.}
+\label{cyclotomic:tests}
+\end{figure}
+
+\subsection{The determinant on a branch}
+
+We first construct the section on the branch of
+\Cref{def:branch}. The boundary from the real place provides
+one of the two vectors. The choice of the other vector is
+sensitive to the integral lattice, especially at two.
+
+Put $\delta=\tau(-1)$. In Betti homology take a primitive
+$y$ of sign $\delta$ and complete to a basis $(y,z)$ with
+$[y,z]=e$, the positive Betti generator of the Tate lattice.
+For complex conjugation $c$ put $x=(z-\delta cz)/2$.
+Since $[y,cz]=-\delta e$, we have $[y,x]=e$. In particular
+$y\wedge x=y\wedge z$ even if $x$ is half-integral.
+\ReserveHeading{10\baselineskip}
+\begin{definition}[Kato section]\label{def:kato-section}
+Use the class of \cite[Theorem~12.5(1)]{KatoZeta} for
+$T_0=T_pE(-1)$ and input $x_0=x\otimes e^{-1}$ of sign
+$\delta$. At $p=2$ this projection can introduce a denominator
+of two, so we make the construction in rational cohomology.
+The tower group acts inversely on the embedding
+labels in Shapiro's lemma. Thus, as in
+\cite[Section~17.3]{V}, substitute $\kappa^{-1}\eta^{-1}$
+on Kato's tower and multiply the class by
+\[
+            P(\eta)=\prod_{q\in S_f\setminus\{p\}}
+                       \mathcal P_{E,q}(\eta(q)/q),
+       \qquad L_q(E,s)^{-1}=\mathcal P_{E,q}(q^{-s}).
+\]
+Over the fraction field wedge the boundary of $y$ with
+any lift of the resulting class to the real fiber. Denote
+the resulting \emph{cyclotomic determinant section} of
+$\mathcal D_\tau$ by $\mathfrak z_p$, and its coordinate
+in an integral basis by $f_\tau$.
+\end{definition}
+
+For Kato's minimal support the generic global cohomology is
+a line in degree one. On this branch the tower character
+has sign $-\delta$, so the conjugation formula selects the
+input of sign $\delta$ \cite[Theorems~12.4(1)--(2) and~12.5(1)--(2)]{KatoZeta}.
+Its class spans the line. The support comparison below
+preserves this line. In the fiber the kernel of the map to
+it is the boundary line generated by $y$. Thus changing a lift
+adds a multiple of the first column and $\mathfrak z_p$ is
+well defined and nonzero.
+
+\begin{lemma}[From norms to branch generators]\label{cyclotomic:limits}
+Let $f_1,\ldots,f_b$ be nonzero elements of $\Z_p[[U]][1/p]$.
+Let $\zeta_j$ be a primitive $p^j$th root of unity. Suppose that
+\[
+                 \sum_{i=1}^b v_p(f_i(\zeta_j-1))=0
+\]
+for arbitrarily large $j$, and that each $f_i$ has a unit value
+at some point of $p\Z_p$. Then every $f_i$ is a unit of $\Z_p[[U]]$.
+\end{lemma}
+
+\begin{proof}
+By Weierstrass preparation $f_i=p^{\mu_i}h_i P_i$, with $\mu_i$
+an integer, $h_i$ a unit and $P_i$ distinguished of degree $d_i$.
+Put $e_j=(p-1)p^{j-1}$, so $v_p(\zeta_j-1)=1/e_j$.
+For $e_j>d_i$ the leading term of $P_i$ has valuation
+$d_i/e_j<1$ at this point. Every lower term has valuation
+at least one. Hence for arbitrarily large $j$,
+\[
+                  e_j \sum_i\mu_i + \sum_i d_i=0.
+\]
+The left side is affine in the unbounded variable $e_j$.
+Both sums vanish. Nonnegativity of the degrees gives $d_i=0$
+for every $i$, whereas the $\mu_i$ could still cancel. The unit
+value on each branch now gives $\mu_i=0$ individually.
+\end{proof}
+
+\begin{lemma}[Unit values at Tate powers]\label{cyclotomic:powers}
+At every $\kappa^n$, $n\ge2$, the coordinate on its branch is
+regular and its value is a unit.
+\end{lemma}
+
+\begin{proof}
+In \cite[Proposition~17.2]{V} take $E$ and $E_*:y^2=x^3-x$.
+Make the choices of \cite[Sections~87.1 and~91.1 and Proposition~87.1]{IV}
+for both curves before realization. Include the auxiliary rank-zero
+twists, the twist maps and their conjugates, the pairings and
+copairings. For the norm-one torus include the splitting, the
+marked circle fold at $P'$ and the integral tensor identification
+given by minus the tensor square of the splitting, with the
+operations and their inverses. Reserve all marks, Betti lifts
+and pushouts, including the modular marks at every $n\ge2$,
+in one matching over all coefficient prime powers.
+Fix the common support at the outset. Take the prime divisors
+$\Sigma$ of the neat full level $D$ to be exactly the finite
+part of $S_0$, including $S_f$, with $D$ divisible by $12$
+and both conductors. The two tame orders
+in \cite[Section~10.11]{KatoZeta} then have sum at least six.
+For $n\ge2$ the marks at every prime form a basis in degree one
+of the rational strict Selmer complex, with no other cohomology.
+Let $D_\infty(E,n)$ be their real period determinant in
+absolute value and $m_q(E,n)$ the valuation of the inverse
+determinant lattice at $q$ in this basis. The presence of
+$E_*$ forces $\rho(C)=0$, giving the first equality by
+\cite[Theorem~19.2]{V}. The second is the definition of
+the volume, with the same Euler factors omitted throughout.
+\[
+ L^\Sigma(E,1+n)=B_n^\Sigma(E)
+   =D_\infty(E,n)\prod_q q^{m_q(E,n)}.
+\]
+Thus $v_p(L^\Sigma(E,1+n)/D_\infty(E,n))=m_p(E,n)$.
+By \cite[Equation~(17.2) and Lemma~17.6]{V} the section
+of \cite[Equation~(17.1)]{V} specializes regularly with
+valuation zero.
+
+We compare with $\mathfrak z_p$ over the fraction field
+as in \cite[Equation~(17.5)]{V}. For any $p$, the two classes
+specialize in a line at all but finitely many characters of
+finite order by \cite[Theorem~12.4]{KatoZeta} and derived
+base change. By \cite[Equation~(16.4)]{V} at the chosen level
+and \cite[Theorem~12.5(1)]{KatoZeta} with the same omissions,
+their critical periods agree up to sign. At sufficiently
+ramified characters they are nonzero by Rohrlich's theorem
+\cite[Theorem~1, pp.~611--612]{RohrlichTowers} in the form of
+\cite[Theorem~13.5(2)]{KatoZeta}, so they detect the
+classes on the line. One sign occurs infinitely often.
+Clearing denominators and applying Weierstrass preparation
+gives equality with that sign. Wedging with the same real
+boundary identifies the sections up to sign without assuming
+integrality over the branch ring.
+
+It remains to remove the extra primes in $\Sigma$.
+An added prime is good. Hence the support triangle in
+\cite[Section~17.3]{V} multiplies the inverse determinant
+lattice by just the factor added to $P(\eta)$, preserving the
+coordinate up to a unit. The triangle also applies at two,
+since taking fibers at infinity does not change this cone.
+\end{proof}
+
+\subsection{Regularity at horizontal primes}\label{cyclotomic:horizontal}
+
+Away from $(p)$, the proof of \cite[Equation~(17.4)]{V}
+identifies the inverse determinant of unrestricted global cochains
+with Kato's minimal one multiplied by $P(\eta)$.
+This proof needs no exclusions after inverting $p$. Indeed the
+support triangle involves only rational inertia cohomology,
+and taking a parity summand is exact. Infinity contributes
+the free invariant line, with basis $y$. Consequently the
+only possible negative contribution to the horizontal order
+of $f_\tau$ in \cite[Theorem~12.5(3)]{KatoZeta} comes from
+local Iwasawa $H^2$ at $p$, in case (12.5.1) there.
+In fact, writing $\ell_{\mathfrak p}$ for length at a horizontal
+prime of the tower, the bound in those coordinates is
+\[
+ \ell_{\mathfrak p}(\mathbf H^1/Z(f))-
+ \ell_{\mathfrak p}(\mathbf H^2)
+ \ \ge -\ell_{\mathfrak p}(\mathbf H^2_{\rm loc})\ \ge -1 .
+\]
+The left side is the order of $f_\tau$ after the substitution
+of \Cref{def:kato-section}. In the tower variable $X=[\gamma]-1$ on the component
+$(\kappa^{-1}|_\Delta)\tau^{-1}$ the map
+$1+X\mapsto\gamma^{-1}(1+U)^{-1}$ is an isomorphism, with inverse
+given by interchanging $X,U$. The support factors cancel with
+their full orders. If the local term is nonzero, the
+tower character is $\kappa^{-2}$ times a finite character.
+This is the horizontal assertion, also for $p=2$ and bad
+reduction. \par For CM forms we explain the specialization in \cite[Proposition~15.17]{KatoZeta}. Unqualified references in this CM calculation are to \cite{KatoZeta}. We need the rational zeta submodule even when the CM character has conductor supported above $p$.
+
+=== P8 L9094-L9112 inclusive ===
+By Rohrlich's theorem \cite[Theorem~13.5(2)]{KatoZeta} these periods are nonzero for every sufficiently deep $\chi$ of either sign.
+\par If the tower contains $K$, test both images in the first summand of Section~15.14 on the subgroup fixing $K$.
+As $K$ is imaginary, $c$ complements it and each character extends with either sign.
+Otherwise test on the full group.
+After inverting $p$ the sign projections are exact even at two.
+Fix the torsion character and vary the order on the free factor.
+Inversion and the inverse Tate twist permute the components.
+Both images are generically nonzero on each.
+A nonzero annihilator in $\mathcal O_{L_\lambda}[[X]][1/p]$, with $X$ a parameter for the free factor, could vanish at only finitely many tests by Weierstrass preparation, since $L_\lambda$ is fixed.
+\par Over each generic point ray $H^1$ is free of rank one over the localized ray ring, a discrete valuation ring (Section~15.1 and (15.6.1)).
+By (15.13.2) the twisted unit survives reduction, hence generates by Nakayama.
+By (15.6.2), (15.6.4) and Rubin's inequality (Theorem~15.2(1), case~(a)), ray $H^2$ vanishes there.
+Now (15.13.1) gives the torsion assertion of Theorem~12.4, whence the rest by Section~13.8.
+Compare classes on the generic line, clearing denominators as in the proof of \Cref{cyclotomic:powers} of this paper.
+Equality at infinitely many finite characters forces equality by Weierstrass preparation.
+This identifies $w\otimes e^{-1}$ with $\varepsilon z_v^{(p)}$ for one sign $\varepsilon$ and its translate with $-\varepsilon z_{cv}^{(p)}$ (compare (15.16.1)).
+The minus sign comes from the inverse Tate twist. In the contained case Shapiro extends scalars from the subgroup fixing $K$ by the free basis $1,c$ \cite[Section~15.14]{KatoZeta}. Thus the two translates generate $Z(f,T)[1/p]$ after scalar extension, also on each character summand at two.
+\par In the proof on p.~265 we use Lemma~14.15 (pp.~243--244) in place of ``Lemma~14.12''. Localize above a horizontal prime. Let $(a)$ be the kernel in Lemma~15.13, $M$ ray $H^1$ modulo the twisted unit and $D$ ray $H^2$. Since the quotient ring is a domain, $(a)$ is the sole height-one prime over $a$. Thus the two generic calculations above give $M_{(a)}=D_{(a)}=0$. Weighting Rubin's inequality by the intersection lengths in Lemma~14.15 gives $\ell(D/aD)\le\ell(M/aM)-\ell(M[a])+\ell(D[a])$. \par By (15.13.1)--(15.13.2) specialized $H^2$ is $D/aD$ and specialized $H^1$ modulo the image is an extension of $D[a]$ by $M/aM$. We may therefore discard $-\ell(M[a])$. In the contained case argue over the subgroup first. Flat local extension multiplies both lengths by the length of the residue fiber.
+
+
+=== P8 L9144-L9153 inclusive ===
+no choice of a Gauss-sum basis on the de~Rham character lines.
+As in the proof of \cite[Equation~(17.5)]{V}, these nonzero periods detect the generic
+class, giving the identification also on wedging with the real
+boundary. This comparison uses an isomorphism of branch rings and
+the primitive integral cycles at infinity, also at two.
+
+It thus suffices to check the section of $E^\alpha$ at $\kappa$.
+For $a\ge1$ take $n=1+|\Delta|p^a$. These odd integers
+are at least three and tend to $1$ in $\Z_p$. Thus the
+weights $\kappa^n$ stay on the branch of $\kappa$.
+
+=== P8 L9234-L9243 inclusive ===
+The finite subspace is isotropic. On $u$ and lifts of $w$ the pairing thus has matrix
+$\bigl(\begin{smallmatrix}0&sI\\sI&*\end{smallmatrix}\bigr)$, $s=\pm1$. The signs agree
+by graded commutativity and alternation.
+
+The perfect pairing on $T$ gives $J(T)\simeq J(T)^\vee[-2]$
+by finite local duality modulo $p$ and Nakayama's lemma, also at two.
+The matrix has unit determinant, so the valuation of $\det J(T)$ in
+the basis $(u\wedge w)^\vee$ equals its negative and is zero.
+
+Write $D_S=\prod_{q\in S_f}L_q(A,1)^{-1}$ and similarly for $D_{S_p}$.
+
+=== P8 L9383-L9522 inclusive ===
+ (d^2-d\psi(d)\nu(d)^{-1}).
+\]
+Here for level $N$ of $f$ take $c,d>1$ prime to $6pA_\psi N$. In (8.1.1) take a sufficiently large $p$-power $M$ and $N'$ divisible by $MA_\psi N$ with the same prime support as $MN$. Then $M+N'\ge5$, every prime of $M$ divides $N'$, and $(c,6pM)=(d,6pN')=1$. For a prime $q\ne p$ in the trace calculation after \cite[Equation~(17.5)]{V}, quotient by a subgroup of order $q$ disjoint from the second marking and divide the image of the first marking by $q$. \par Write $[u,v]$ for diagonal pullback. It takes the trace label $a$ to $au/v$. In the Euler polynomial of \cite[Section~4.5]{KatoZeta} at $q\nmid pN$, the factor $[q^{-1},1]$ undoes the change $a\mapsto aq$ from $T'(q)$. The scalar $[q^{-1},q^{-1}]$ fixes $a$. Thus we can pass the polynomial through the trace before inversion. The second coefficient of the reciprocal is $(T'(q)[q^{-1},1])^2-q[q^{-1},q^{-1}]$, giving $(a_q^2-q)\nu(q)^2$ on the newform quotient. Removing $[q^{-1},1]^2$ gives $-q[q,q^{-1}]$ (label $aq^2$) in the recurrence for $T'$, in place of $+q[q^{-1},q]$ (label $a/q^2$) on pp.~129 and~147.
+In weight two the differences of local primitives give integration up to one sign on the cuspidal quotient \cite[Sections~4.10, 6.3 and~9.4]{KatoZeta}. The Tate comparison contributes $\pm\vartheta^{-1}$ and takes sign $\delta$ to $-\delta$.
+Thus $x\otimes e_\nu b$ has sign minus. Multiplying by $P(\nu)$ gives the stated omissions. Summing proves the formula with one sign on both $W$ and $W^\vee$. We used the projections only in characteristic zero, even at two.
+
+On the list $Z(b_i)$ the matrix $C$ of
+\Cref{specialization:rank-zero} is therefore, up to this one sign,
+the matrix of $\mathcal L$ from basis $(b_i)$ to basis $(b^i)$.
+These bases differ by a unimodular matrix. Thus
+\[
+                 \det C=\pm\det\mathcal L=\pm L^{S_p}(A,1).
+\]
+In particular, diagonalizing only to compute the determinant of an
+endomorphism introduces no discriminant. The lemma now applies.
+
+\paragraph{The valuation.}
+Over $\Z_p$ the lattice $W$ is a direct sum of one copy of
+$\mathcal O=\Z_p[\zeta_j]$ for each $\tau$ of parity $\delta$.
+At two there is just one such $\tau$.
+On this summand, base change as in \cite[Lemma~17.5]{V}
+identifies the integral determinant line with the specialization
+at $U=\zeta_j-1$. Change both lists of columns to a $\Z_p$-basis
+adapted to the summands. On each identify $1$ with an integral
+$\mathcal O$-generator $g$, using a generator of the inverse
+different under the trace pairing on the dual. For a $\Z_p$-basis
+$(t_i)$ of $\mathcal O$ use $t_i g$ in every term of the free
+model. The two specialized columns then expand as
+$j(y\otimes t_i g)$ and $Z(t_i g)$.
+To see the compatibility on determinants, the proof of
+\Cref{specialization:rank-zero} gives cohomology solely
+in degree one after rational specialization. Thus a maximal
+minor of the differential onto degree two in \cite[Lemma~17.5]{V}
+is invertible locally at this characteristic-zero point.
+Splitting it off leaves a free module in degree one. Kato's
+class and its lifts exist over $R[1/p]$, so the generic wedge
+specializes on this model.
+
+Measure the determinant from this summand using one $\Z_p$-basis
+of $\mathcal O$ throughout, on the two columns and in every term
+of a finite free model. A change of coordinate by a scalar
+over $\Q_p(\zeta_j)$ then changes the restricted determinant
+by the determinant of multiplication by that scalar. Thus
+the coordinate relative to the integral line is the norm
+of $f_\tau(\zeta_j-1)$ up to a unit.
+For $W^\vee$ we may identify each dual summand using a generator
+of the inverse different. The same calculation then takes $\tau$
+and $\zeta_j$ to their inverses, which permutes the summands and
+conjugates the wild evaluations. Thus the valuation of the entire wedge is
+$2[\Q_p(\zeta_j):\Q_p]$ times the sum in
+\eqref{specialization:norm}. It vanishes by
+\Cref{specialization:rank-zero}, proving the claim.
+
+\subsection{Proof of the cyclotomic main conjecture}\label{cyclotomic:proof}
+
+To prove \Cref{cyclotomic:main}, fix a parity and apply
+\Cref{cyclotomic:limits} to the $f_\tau$ of that parity.
+They belong to $R[1/p]$ by \Cref{cyclotomic:horizontal}.
+The norm hypothesis is \eqref{specialization:norm}.
+Each $\tau$ is a power of the tautological character on
+$\Delta$, so some $n\ge2$ gives $\kappa^n$ on this branch.
+Then $U=\gamma^n-1$ belongs to $p\Z_p$ and
+\Cref{cyclotomic:powers} gives the required unit value.
+This proves the determinant assertion, separately for the
+two parity quotients when $p=2$.
+
+To deduce Kato's stated conjecture, cancel the real boundary
+and the support factors. We have justified this cancellation away
+from $(p)$ for all $p$. At odd $p$ it also works at $(p)$,
+as we now check. The real boundary uses the primitive $y$,
+and $x_0$ generates the projected lattice of its sign.
+For omitted $q\ne p$ use again the difference triangle for
+ordinary and derived direct image. No torsion-freeness assumption
+on $H^1(I_q,T_pE)$ is needed for this triangle. At finite precision
+the cone uses just $H^1$ of inertia, and this commutes with reduction
+since inertia has $p$-cohomological dimension one. Pass to inverse limits of the finite-layer
+cohomology groups. At $(p)$ this cone vanishes. Indeed it is the
+Frobenius complex on
+$H^1(I_q,T_pE)\otimes_{\Z_p} R(\eta)$, shifted by $-1$.
+Modulo $p$, $\eta(q)$ is a nonconstant series since $q$ has
+nontorsion projection to the free cyclotomic factor.
+The determinant of $1-$Frobenius on the reduction is a
+polynomial in this series with constant term one and
+coefficients in $\mathbf F_p$. A nonconstant series is transcendental over the constant
+field, so the determinant is nonzero
+in the residue field $\mathbf F_p((U))$ of $R_{(p)}$.
+Nakayama's lemma gives surjectivity on the localized module,
+hence invertibility by Noetherianity, including on torsion.
+The same polynomial argument makes $P(\eta)$ a unit there.
+
+So the zeta submodule generates the inverse determinant of the
+minimal complex over each of the height-one localizations in
+the conjecture. Here $H^1$ is torsion-free of rank one and
+$H^2$ has finite length by \cite[Theorem~12.4(1)--(2)]{KatoZeta}.
+For concentration in these degrees use~\mbox{\cite[(12.2.1), p.~220]{KatoZeta}}.
+Even at two the layers are totally imaginary from $\Q(\mu_4)$ on. In generic coordinates, the
+lattice relative to $H^1$ therefore has valuation
+$\operatorname{length}H^2$. This gives both the containment and
+the length equality. The branch substitutions cover the tower,
+after inverting two for the conjecture at two.
+
+Finally this deduction for $T_0$ on every rational elliptic
+curve includes every stable lattice. First undo the Tate twist. After scaling, a stable lattice
+in $V_pE$ contains $T_pE$. Its quotient by $T_pE$ defines
+a finite Galois-stable subgroup of $V_pE/T_pE=E[p^\infty]$.
+Quotienting $E$ by it gives the curve with this Tate lattice.
+Kato's construction with the corresponding input vectors is
+unchanged under the induced rational modular identification.
+The identification respects the Tate twist and the common
+scaling.
+\qed
+
+\ReserveHeading{21\baselineskip}
+\begin{corollary}[Ordinary and signed main conjectures]\label{cyclotomic:selmer}
+At a good ordinary prime the Mazur--Greenberg main conjecture
+holds in the form of \cite[Conjecture~17.6]{KatoZeta}.
+This gives equality
+of the Selmer length and $p$-adic $L$-function order at all
+horizontal primes, and also at the vertical primes when $p$ is
+odd and the periods are normalized as there.
+
+At an odd good supersingular prime with $a_p=0$, both of
+Kobayashi's signed main conjectures hold. For all odd good
+supersingular primes, Sprung's signed main conjecture holds for
+each component and sign with nonzero signed $p$-adic $L$-function.
+\end{corollary}
+
+\begin{proof}
+In the ordinary case use the length identity at the end of
+Section~17.13 of~\cite{KatoZeta}. At a vertical prime with $p$ odd
+Kato there imposes his image condition to ensure that the
+localized $H^1$ contains the zeta submodule. This containment
+follows here from \Cref{cyclotomic:main}. His exact sequence
+(17.13.1) and local identification (Section~17.11) apply
+independently of the image condition. At two the sequence
+is exact up to factors of two, which disappear at the
+height-one primes under consideration. In the resulting
+four-term sequence the outer terms are the quotient by
+the zeta submodule and $H^2$, in the same twist. Their
+lengths agree, so the middle terms have equal lengths.
+
+=== P8 L14283-L14323 inclusive ===
+Let $A$ be an abelian variety over a number field $K$, and
+let $F/K$ be multiquadratic with Galois group $G$ of order
+$n=2^m$. Every character of $G$ takes values in $\{1,-1\}$.
+For $\chi\in\widehat G$ let $A^\chi$ be the twist via $[-1]$.
+
+\begin{definition}[Point lattice and character lattices]\label{def:point-lattice}
+Put
+\[
+ M=A(F)/A(F)_{\rm tors},\qquad
+ M_\chi=\{R\in M\mid gR=\chi(g)R\text{ for all }g\in G\},
+ \qquad E=\bigoplus_\chi M_\chi .
+\]
+We regard $E$ as a sublattice of $M$ by addition.
+\end{definition}
+
+Over $\Z[1/2]$ the character idempotents give equality.
+At two even a free group ring has a nontrivial index when
+$G\ne1$.
+
+\begin{theorem}\label{th:regular-points}
+Suppose $A$ has a symmetric ample line bundle over $K$ inducing
+a polarization of odd degree, $A(K)[2]=0$, and
+$\dim_{\mathbf F_2}\operatorname{Sel}_2(A/K)=1$. Assume that
+\begin{enumerate}
+\item all infinite and dyadic places and all places of bad
+reduction split completely in $F$, and
+\item $A(K_v)[2]=0$ at every place $v$ ramifying in $F$.
+\end{enumerate}
+Then $M$ is locally free of rank one over $\Z[G]$. The Kummer
+map identifies $M/2M$ with $\operatorname{Sel}_2(A/F)$ and
+$\Sha(A/F)[2^\infty]=0$. For every $\chi$ the twisting
+isomorphism over $F$ identifies $M_\chi$ with
+$A^\chi(K)/A^\chi(K)_{\rm tors}$, of rank one, and
+$\Sha(A^\chi/K)[2^\infty]=0$.
+The quotient as an abelian group and the index are
+\begin{equation}\label{eq:point-index}
+    M/E\simeq \bigoplus_{j=1}^m (\Z/2^j\Z)^{\binom mj},
+        \qquad [M:E]^2=n^n.
+\end{equation}
+\end{theorem}
+
+
+=== P8 L14386-L14421 inclusive ===
+of $A(F)_{\rm tors}$ vanishes by coprimality. Inverting $2$ splits
+$M$ into its $n$ eigenlines by the character idempotents. Hence
+$M$ has rank $n$, and $M[1/2]\simeq\Z[1/2][G]$.
+
+It remains to determine $M$ at $2$.
+Since $M/2M$ has dimension $n$, both inclusions
+$M/2M\hookrightarrow S\hookrightarrow\mathbf F_2[G]$ are
+isomorphisms. The Kummer sequence now gives
+$\Sha(A/F)[2^\infty]=0$. Lifting a generator modulo $2$ gives
+an element whose orbit is a basis over $\Z_{(2)}$, since the
+determinant of the orbit vectors is odd. Together with the
+splitting away from two this proves local freeness.
+
+\leavevmode\phantomsection\label{par:smith-basis}%
+In this orbit basis the $\chi$-eigenline over $\Z_{(2)}$ has
+generator $(\chi(g))_{g\in G}$. The matrix with these columns is,
+after ordering, the $m$-fold tensor power of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+This two-by-two matrix has Smith form $\operatorname{diag}(1,2)$.
+Tensoring the unimodular row and column operations gives
+$2^j$ once for each choice of $j$ of the $m$ factors.
+This gives the cyclic factors in \eqref{eq:point-index}, since
+$E[1/2]=M[1/2]$. The character table $C$ satisfies
+$C^{\rm t}C=nI_n$, so $[M:E]^2=(\det C)^2=n^n$.
+\end{proof}
+
+We can also read off the quotient in \eqref{eq:point-index}
+directly from Selmer groups. Restrict classes to $F$ and
+transport by the twisting isomorphisms. Then
+\begin{equation}\label{eq:selmer-index}
+ \operatorname{coker}\left(\bigoplus_\chi
+       \operatorname{Sel}_n(A^\chi/K)\longrightarrow
+       \operatorname{Sel}_n(A/F)\right)\simeq M/E.
+\end{equation}
+Indeed, by the torsion and $\Sha$ conclusions all these Selmer
+groups identify with the corresponding point lattices modulo $n$.
+
+=== P8 L14446-L14568 inclusive ===
+
+Retain the hypotheses of \Cref{th:regular-points}. We can
+sometimes obtain the functional in \eqref{eq:selmer-orbit}
+from a single completion of $K$. Choose $P\in A(K)$ representing
+the nonzero class in $\operatorname{Sel}_2(A/K)$.
+Suppose there is a dyadic place $v$ and
+a continuous homomorphism
+$\lambda\colon A(K_v)\to\Z_2$ with $\lambda(P)$ odd. This asks
+exactly that $P$ be primitive in $A(K_v)$ modulo torsion, a
+finite free $\Z_2$-module by the formal logarithm. For example,
+it suffices that $P\notin 2A(K_v)$ and $A(K_v)[2]=0$.
+
+\begin{proposition}\label{prop:one-place}
+Under the hypotheses of \Cref{th:regular-points}, with $v$ and
+$\lambda$ as above, fix a $K$-embedding $F\hookrightarrow K_v$.
+Since $\lambda$ kills torsion, it induces a map on $M$, which
+we extend $\Z_2$-linearly. Then
+\[
+ \begin{aligned}
+  T\colon M\otimes\Z_2&\xrightarrow{\ \sim\ }\Z_2[G]\\
+       R&\longmapsto\sum_{g\in G}\lambda(g^{-1}R)g
+ \end{aligned}
+\]
+is an isomorphism of $\Z_2[G]$-modules. Choose a generator
+$Q_\chi$ of each $M_\chi$. Then $u_\chi=\lambda(Q_\chi)$ is odd.
+In $M\otimes\Q$ we have $E\subseteq M\subseteq n^{-1}E$, and
+for integers $a_\chi$,
+\begin{equation}\label{eq:point-membership}
+  \frac1n\sum_\chi a_\chi Q_\chi\in M
+  \quad\Longleftrightarrow\quad
+  \sum_\chi \chi(g)a_\chi u_\chi\equiv 0\pmod n
+                              \quad(g\in G).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Modulo $2$, $T$ is \eqref{eq:selmer-orbit} with
+$\ell=\lambda\bmod 2$. This works because the class of $P$
+spans the invariant line. Hence $T$ is an isomorphism. It takes
+$Q_\chi$ to $u_\chi N_\chi$ where $N_\chi=\sum_g\chi(g)g$.
+Since $M_\chi$ is saturated in $M$, the image of $Q_\chi$
+is primitive, so $u_\chi$ is odd. Now $N_\chi M
+\subseteq M_\chi$ and $\sum_\chi N_\chi=n$, giving $nM\subseteq E$.
+A member of $n^{-1}E$ is integral at every odd prime. At $2$ the
+coefficients of its image under $T$ give exactly the test
+\eqref{eq:point-membership}.
+\end{proof}
+
+Thus knowing the $Q_\chi$ and the residues $u_\chi\bmod n$
+recovers the full lattice. More generally, the same formula works
+with any $\Z_2[G]$-linear isomorphism $T$ as above, even without
+a local $\lambda$. Take $u_\chi$ defined by
+$T(Q_\chi)=u_\chi N_\chi$.
+
+\subsection{An integral normal basis}
+
+\begin{definition}[Integral normal basis]\label{def:normal-basis}
+A point $R\in M$ is a \emph{normal generator} if
+$(gR)_{g\in G}$ is a $\Z$-basis of $M$. We call this orbit
+an \emph{integral normal basis}.
+\end{definition}
+
+By local freeness, $M$ has a class in the Picard group of
+$\Z[G]$, the class group studied by Fr\"ohlich~\cite{FrohlichClass}.
+A normal generator gives an isomorphism $\Z[G]\to M$ by
+$1\mapsto R$. Thus a normal basis exists exactly when this
+class is trivial.
+
+For a quadratic extension $F/K$, Bartel and
+Morgan~\cite[v1, Lemmas~6.8--6.9]{BartelMorgan} consider a
+principally polarized $B$ with
+$B(K)[2^\infty]=B(F)[2^\infty]=B[2]$
+and rank one on both twists. A normal basis then forces some
+generator over $K$ to be a norm, a condition detected by the
+intersection of Kummer images. For an elliptic curve over $\Q$
+with full rational $2$-torsion, Morgan and
+Paterson~\cite[Theorem~1.7]{MPtwists} show that over a fixed
+quadratic extension the invariant and anti-invariant lattices span
+the whole lattice for a density-one set of twists.
+
+Under our Selmer criterion, deciding whether a normal basis
+exists comes down to testing a single rational candidate for
+membership.
+
+\begin{corollary}\label{cor:normal-point}
+Under the hypotheses of \Cref{th:regular-points}, take any
+$\Z_2[G]$-isomorphism $T\colon M\otimes\Z_2\to\Z_2[G]$.
+Choose generators $Q_\chi$ of $M_\chi$ with signs such that
+$T(Q_\chi)=u_\chi N_\chi$ with $u_\chi\equiv1\bmod 4$. Then $M$
+has a normal basis if and only if
+\[
+                    R_0=\frac1n\sum_\chi Q_\chi\ \in M .
+\]
+When this holds, all normal generators are signed conjugates
+of $R_0$. The condition is automatic for $n\le4$. For $n=8$
+it is equivalent to $\prod_\chi u_\chi\equiv1\bmod 8$.
+\end{corollary}
+
+\begin{proof}
+If $R_0\in M$, its orbit spans a lattice containing $E$ since
+$N_\chi R_0=Q_\chi$. The inclusion of $E$ in this lattice has
+the character table as matrix, hence the full index $[M:E]$.
+Thus the orbit is a normal basis.
+
+Conversely, if $R$ is a normal generator, then $N_\chi R$
+generates $M_\chi$. To settle its sign, write
+$b=T(R)=\sum_g b_g g$, a unit. Its augmentation $a=\sum_g b_g$
+is odd. Let $h$ be the product of the $g$ for which $b_g$
+is odd. Then
+\[
+        \chi(b)=a-2\sum_{\chi(g)=-1}b_g
+                       \equiv a\chi(h)\pmod 4.
+\]
+Replacing $R$ and $b$ by $\pm hR$ and $\pm hb$ with a common
+choice of sign thus makes all $\chi(b)$ congruent to one modulo four. As
+$T(N_\chi R)=\chi(b)N_\chi$, this forces $N_\chi R=Q_\chi$
+for all $\chi$, hence $R=R_0$ after this replacement.
+
+For $n\le4$, the test \eqref{eq:point-membership} succeeds by
+character orthogonality. For $n=8$, write $u_\chi=1+4d_\chi$.
+The test at every $g$ reduces to $\sum_\chi d_\chi\equiv0\bmod2$,
+as does the product condition.
+\end{proof}
+
+=== P8 L14601-L14636 inclusive ===
+\leavevmode\phantomsection\label{ix:tower-units}In any such tower $L/K$ one can choose trace-compatible normal
+bases over $\Z_{(2)}$. Indeed, in the regular module the trace of a
+generator is a generator of the subgroup invariants over the
+lower group ring. These invariants are the localized point
+lattice of the lower layer, since the torsion has odd order.
+In each group ring over $\Z_{(2)}$, a unit is detected by
+its augmentation modulo $2$. Indeed, modulo $2$ the augmentation
+ideal is generated by the commuting square-zero elements $g-1$,
+and invertibility of the multiplication matrix lifts over $\Z_{(2)}$.
+Thus every unit of the lower group ring lifts to a unit of the
+upper one. We can adjust the upper generator by such a unit to
+obtain any prescribed trace generator below. Proceed along a
+countable exhaustion and take traces to the other finite layers.
+
+Use such generators to define isomorphisms $T$ with $\Z_2[G]$ by
+sending each generator to $1$. If $v$ and $\lambda$ are
+available, one can also take for $T$ the maps in
+\Cref{prop:one-place} with a fixed embedding of the tower.
+In either case trace corresponds to summing coefficients over
+cosets, and inclusion to repeating coefficients on each coset.
+It follows that $u_\chi$ for a given $Q_\chi$ is independent of
+the layer. Thus signs can be chosen coherently, and even the
+rational candidates $R_0$ are trace-compatible, by character
+orthogonality.
+
+There is also a cohomological form of trace compatibility.
+Kummer identifies $\operatorname{Sel}_{2^a}(A/F)$ with
+$M/2^a M$, taking corestriction to trace. Thus the same choice
+of $T$ gives
+\begin{equation}\label{eq:tower-selmer}
+   \varprojlim_{F,a}\operatorname{Sel}_{2^a}(A/F)
+       \simeq \Z_2[[\operatorname{Gal}(L/K)]]
+\end{equation}
+as modules over the completed group ring. Here $F$ ranges over
+the finite layers, and the transition from $a+1$ to $a$ uses
+$[2]\colon A[2^{a+1}]\to A[2^a]$.
+
+=== P8 L14860-L14896 inclusive ===
+Thus the norm-one unit classes form a plane over \(\mathbf F_2\).
+We shall cut it down to a line using just the Kummer condition at \(2\).
+
+\Needspace{8\baselineskip}
+\begin{definition}[A test on dyadic unit classes]\label{def:quintic-bits}
+Let \(t\in\mathbf F_{32}\) be the reduction of \(\theta\).
+For a unit \(u\) of \(L_{\Q_2}\) put
+\[
+      b(u)=\frac{u^{31}-1}{2}\bmod 2\ \in\mathbf F_{32}.
+\]
+\end{definition}
+
+Indeed \(u^{31}\equiv1\bmod 2\). Multiplying two such powers
+modulo \(4\) gives \(b(uv)=b(u)+b(v)\), so \(b\) factors
+through unit square classes.
+Reducing powers modulo \(4\) and \(f(\theta)\) gives
+\begin{equation}\label{eq:quintic-bits}
+\begin{array}{c|c|l}
+ u & b(u) & \text{source of the class}\\ \hline
+ -\theta   & t+t^2       & \text{global unit and class of }P\\
+ 1+\theta  & 1+t+t^2+t^3 & \text{global unit}\\
+ -3-\theta & t^2+t^4     & \text{class of a local point }W
+\end{array}
+\end{equation}
+Here the first two units have norm one by \(f(0)=1,\ f(-1)=-1\).
+For the third row take \(W=[(-3,\sqrt{-263})-\infty]\), since
+\(f(-3)=-263\equiv1\bmod 8\).
+
+The three values of \(b\) are independent over \(\mathbf F_2\).
+Thus the first two rows generate the global plane and localization
+is injective on it. Since a five-cycle fixes no nonzero even subset
+of the roots, \(J(\Q_2)[2]=0\). The pro-\(2\) completion of
+\(J(\Q_2)\) is therefore free of rank two over \(\Z_2\), by the
+local Lie group structure. Hence the first and third rows span
+the local Kummer image. The localized global plane thus meets
+the local Kummer plane along the line generated by the class of
+\(P\). Since \(P\) satisfies all local conditions, this one
+
+=== P8 L15502-L15510 inclusive ===
+of $M$ equals one. Indeed, for any subgroup $H$
+the determinant on $M^H$, with pairing $h_F/|H|$, is
+$R_{F^H}(J)=\prod_{\chi|_H=1}h_\chi$. The exponent of $h_\chi$
+is precisely the multiplicity of $\chi$ in the permutation
+character of $G/H$. Hence a relation among these characters
+makes every exponent zero in the corresponding product of
+determinants on integral bases. The
+individual index calculation retains more information,
+including the quotient group and its membership test at two.
+
+=== P8 L15611-L15623 inclusive ===
+At the split primes in $S$ the local factors of $Z_g$ are one.
+Thus given the base derivative, we can obtain the leading
+terms of the products for \emph{any} subsets of characters
+without counting at completely split primes. Such a product
+has order the size of the subset. For example, on the subtower
+of \Cref{cor:integral-subtower}, take the new characters at
+a quadratic step. The new factor has order equal to the size
+of the single orbit giving a basis of trace-zero points.
+If there are $m$ new characters, the upper degree is $2m$.
+With the coherent signs in the proof of \Cref{cor:integral-subtower}, the orbit generator is the average of the new $Q_\chi$, whose
+squared lengths over the upper field are $2mh_\chi$. The orbit
+matrix in these orthogonal coordinates is a character table
+divided by $m$, so its Gram matrix has eigenvalues $2h_\chi$.
+
+=== P8 L16821-L16823 inclusive ===
+\ixsubterm{determinant line on a branch}{\ixpage{def:branch}}
+\ixsubterm{generators at two and gluing}{\ixpage{cyclotomic:main}}
+\ixsubterm{Kato section}{\ixpage{def:kato-section}}
+
+=== P8 L16986-L16988 inclusive ===
+\ixsubterm{sharp dimension bounds}{\ixpage{prop:sharp-twist}}
+\ixterm{Smith form of the character table}{\ixpair{par:smith-basis}{eq:point-index}}
+\ixterm{Smit's question on a single twist}{\ixpage{cor:smit}}

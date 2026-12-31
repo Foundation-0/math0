@@ -1,0 +1,256 @@
+{
+  "checks": {
+    "Euler on subspaces": 4096,
+    "H8 butterfly": 6561,
+    "H8 inverse": 6561,
+    "Koszul versus Mayer-Vietoris": 4096,
+    "Smith membership": 70420,
+    "TeX digest": 1,
+    "U squared truncation": 1,
+    "affine sign criterion": 65814,
+    "background cancellation": 625,
+    "before rounding": 2,
+    "binary correlation": 512,
+    "binary disjoint contact": 32,
+    "binary local kernel with diagonal": 512,
+    "changed yet still gluable": 1,
+    "coboundary zero": 278,
+    "cocycle identity": 278,
+    "contact change of variables": 361,
+    "correlation masses": 361,
+    "deletion rank mod two": 1,
+    "dense integer blocks": 2,
+    "distinct controls": 1,
+    "distinguishable cosets": 7,
+    "even but nonaffine": 1,
+    "exact syntax": 1,
+    "external guard": 1536,
+    "finite Walsh kernel": 7,
+    "full defect": 61440,
+    "guard certificate": 1,
+    "incompatible with inverse composite": 13608,
+    "internal guard incompatibility": 512,
+    "matrix order observable": 1,
+    "mixed corner audit": 1,
+    "negative rectangle": 486,
+    "nonabelian order": 361,
+    "normalized eight channels": 256,
+    "normalized four channels": 16,
+    "one binary check": 12,
+    "opposite orientations": 21,
+    "paired scalar interval": 125,
+    "permutation determinant": 32768,
+    "pin replaces last cut": 4096,
+    "pointwise sign product": 256,
+    "positive rectangle": 486,
+    "rational masses": 64,
+    "rounded DC numerator": 2,
+    "rounded spectrum loses lift": 2,
+    "same masses roots supports": 1,
+    "sharp bit dimension": 5,
+    "sharp scalar witnesses": 1,
+    "subspace count": 1,
+    "support closure": 1536,
+    "third cut squeeze": 243,
+    "trace bound": 531441,
+    "triangle slot": 61440,
+    "two filtered increases": 16200,
+    "two mass monomials": 4096,
+    "unique signed spike": 62,
+    "unit count": 9,
+    "unit fiber size": 67689
+  },
+  "p2": {
+    "binary": {
+      "same_support": {
+        "(1, 2)": "1/4",
+        "(2, 1)": "-1/4"
+      },
+      "signs": {
+        "-1": 108,
+        "0": 296,
+        "1": 108
+      }
+    },
+    "corners": 61440,
+    "guard_labels": {
+      "(0, 0)": 32,
+      "(1, 0)": 429,
+      "(1, 1)": 51
+    },
+    "packets": {
+      "paired_scalar_defects": [
+        "-16/5",
+        "-18/5",
+        "-2",
+        "-2/25",
+        "-2/5",
+        "-36/25",
+        "-4",
+        "-4/5",
+        "-64/25",
+        "-98/25",
+        "0"
+      ],
+      "real_matrix_triples": 531441,
+      "reversed_products_detected": 193
+    },
+    "subspaces": {
+      "(0, 0)": 2779,
+      "(0, 1)": 546,
+      "(1, 0)": 679,
+      "(1, 1)": 42,
+      "(2, 0)": 49,
+      "(3, 0)": 1
+    }
+  },
+  "p8": {
+    "H8_vectors": 6561,
+    "signs": {
+      "1": {
+        "independent_bits": 0,
+        "lifts": 2,
+        "total": 2
+      },
+      "16": {
+        "independent_bits": 11,
+        "lifts": 32,
+        "total": 65536
+      },
+      "2": {
+        "independent_bits": 0,
+        "lifts": 4,
+        "total": 4
+      },
+      "4": {
+        "independent_bits": 1,
+        "lifts": 8,
+        "total": 16
+      },
+      "8": {
+        "independent_bits": 4,
+        "lifts": 16,
+        "total": 256
+      }
+    },
+    "smith_image_index": {
+      "N2_mod16": [
+        128,
+        2
+      ],
+      "N2_mod2": [
+        2,
+        2
+      ],
+      "N4_mod2": [
+        2,
+        8
+      ],
+      "N4_mod4": [
+        16,
+        16
+      ],
+      "N4_mod8": [
+        256,
+        16
+      ],
+      "N8_mod2": [
+        2,
+        128
+      ],
+      "N8_mod4": [
+        32,
+        2048
+      ]
+    },
+    "unit_lift_total_fiber": {
+      "m1_d1": [
+        1,
+        1,
+        2
+      ],
+      "m1_d2": [
+        2,
+        4,
+        4
+      ],
+      "m1_d3": [
+        4,
+        16,
+        8
+      ],
+      "m2_d1": [
+        4,
+        4,
+        2
+      ],
+      "m2_d2": [
+        32,
+        64,
+        4
+      ],
+      "m2_d3": [
+        256,
+        1024,
+        8
+      ],
+      "m3_d1": [
+        16,
+        16,
+        2
+      ],
+      "m3_d2": [
+        512,
+        1024,
+        4
+      ],
+      "m3_d3": [
+        16384,
+        65536,
+        8
+      ]
+    }
+  },
+  "source_lines_sha256": "adcee508f5eff2d26c993ec44d49284d67159d9ff3e6680f07d4ed69a4c8cd32",
+  "status": "PASS",
+  "tampered_rejected": [
+    "altered source",
+    "round and rescale H64",
+    "round and rescale H256",
+    "corrupt corner (0, 0, 0)",
+    "corrupt corner (0, 0, 1)",
+    "corrupt corner (0, 1, 0)",
+    "corrupt corner (0, 1, 1)",
+    "corrupt corner (1, 0, 0)",
+    "corrupt corner (1, 0, 1)",
+    "corrupt corner (1, 1, 0)",
+    "corrupt corner (1, 1, 1)",
+    "weaken guard at active label",
+    "omit directed cycles",
+    "one orientation",
+    "wrong determinant sign",
+    "omit second mass",
+    "swap endpoint masses",
+    "acyclic means no mass correction",
+    "identify slot and twist",
+    "ignore length scale",
+    "reverse third-difference sign",
+    "drop negative homology of three lines",
+    "one filtered increase is zero",
+    "same root norms fix phase",
+    "branch units suffice",
+    "unique truncated inverse",
+    "only constant parity matters",
+    "half at every truncation",
+    "one bit at eight channels",
+    "nonpower",
+    "boolean input",
+    "empty",
+    "wrong pair",
+    "pairwise only",
+    "mod four only",
+    "one flipped W8 bit",
+    "one global product"
+  ],
+  "total": 959306
+}

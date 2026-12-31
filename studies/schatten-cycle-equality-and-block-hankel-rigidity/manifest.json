@@ -1,0 +1,87 @@
+{
+  "study": "schatten-cycle-equality-and-block-hankel-rigidity",
+  "title": "Equality in dyadic Schatten power locks and block Hankel kernels",
+  "lean": {
+    "version": "4.36.0",
+    "imports": [
+      "Init"
+    ],
+    "flags": [
+      "-DwarningAsError=true"
+    ],
+    "modules": [
+      "Algebra",
+      "DyadicRigidity",
+      "KrylovHankel",
+      "Witnesses",
+      "CheckAxioms"
+    ],
+    "theorems": 122,
+    "theorems_by_module": {
+      "Algebra": 47,
+      "DyadicRigidity": 22,
+      "KrylovHankel": 28,
+      "Witnesses": 25
+    },
+    "axiom_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_absent": [
+      "sorry",
+      "axiom",
+      "partial",
+      "native_decide"
+    ],
+    "kernel_replay": [
+      "verbose",
+      "fresh"
+    ]
+  },
+  "main_theorems": {
+    "power_lock": "tr(A^q) <= tr((A^T A)^(q/2)) for q = 2^(m+1)",
+    "power_equality": "equality iff A^T A = A A^T and A^(q/2) symmetric",
+    "power_gap": "strict inequality iff one of the two conditions fails",
+    "equality_monotone": "equality at q implies equality at 2q",
+    "pair_lock": "2 tr((YW)^(q/2)) <= tr(Y^q) + tr(W^q) for symmetric Y, W",
+    "pair_equality": "for Gram Y, W equality iff Y = W",
+    "gram_root": "Gram U, V with U^2 = V^2 are equal",
+    "dyadic_root": "Gram U, V with equal 2^m-th powers are equal",
+    "hankel_psd": "block Hankel of a symmetric realisation is positive semidefinite",
+    "kernel_law": "H_d v = 0 iff the Krylov vector of v vanishes",
+    "recursively_generated": "kernel arrays of H_d shift into kernel arrays of H_(d+1)",
+    "stieltjes_shift": "for Y = X^T X the shifted sequence is realised by X X^T and X B",
+    "flat_obstruction": "moments 1,0,0,0,1 have no symmetric realisation although H_2 is PSD"
+  },
+  "witnesses": {
+    "J_gap": "nilpotent J: symmetric dyadic powers, gap 1 at every depth",
+    "R_depth": "R = [[1,-1],[1,1]]: equality iff q >= 8",
+    "signed_pair_depth": "diag(1,-1) and swap: pair equality iff q >= 8",
+    "sign_realized": "(1,-1,1) realised by (-1) but not by a Gram matrix",
+    "quarter_turn_indefinite": "non-symmetric quarter turn gives an indefinite Hankel form"
+  },
+  "python": {
+    "file": "verify.py",
+    "arithmetic": "int and fractions.Fraction only",
+    "checks": 1302712,
+    "negative_controls": 32,
+    "modes": [
+      "python3 -I -B",
+      "python3 -I -O -B",
+      "python3 -I -B -W error"
+    ],
+    "parity": "byte-identical stdout"
+  },
+  "sha256": {
+    "Algebra.lean": "1f493966551aa83c99e7ec932b494cdc19e64f0371e433f014bb42569d0ab8cd",
+    "DyadicRigidity.lean": "23134afea8b9bf6510098b5953113a5f9362924586f1c493d896b28b8a560705",
+    "KrylovHankel.lean": "dd3aaba92a8285c86598ee0f0cb2e39da232e2c446aa59dc4aeb6c421d1d773d",
+    "Witnesses.lean": "2960b93a6b6e9ffa99efa4b59b37ec1ea76eb4cc3c6d17070eba16639637fa4d",
+    "CheckAxioms.lean": "99030f134611334a3d728fe0fa0eca7835af5c41b129efda895086430dcf181e",
+    "README.md": "b141aac37ce2545b16626159a9a21b1ebb7e1eb0202ccd47a6c7f03a0efbe4bf",
+    "verify.py": "dd8c7e95c6dfa40bac047159c2966b337f3a5ed4fa3f567b4128b998d82cb508",
+    "verify.sh": "2604376420a3373d3673d21682a152763d43d8476cb19712f12e319f196a3dd7",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  }
+}

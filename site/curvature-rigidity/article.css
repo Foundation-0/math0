@@ -70,7 +70,7 @@ body.article #nav .links a.on { color: var(--ink); border-color: var(--faint); b
 .pills .mod { font-size: 13px; }
 
 /* ------------------------------------------------------------------ figure 1: explorer */
-.explorer { margin: 22px auto 0; max-width: 1080px; text-align: left; border: 1px solid var(--faint); background: rgba(10, 9, 22, 0.82); padding: clamp(12px, 2vw, 20px); }
+.explorer { margin: 22px auto; max-width: 1080px; text-align: left; border: 1px solid var(--faint); background: rgba(10, 9, 22, 0.82); padding: clamp(12px, 2vw, 20px); }
 .ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
 .fig-title { margin: 0; font: 400 clamp(19px, 2.2vw, 23px)/1.3 var(--serif); font-style: italic; }
 .fig-no { display: inline-block; font: normal 11px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--new); margin-right: 10px; vertical-align: 0.2em; }
@@ -158,6 +158,9 @@ body.article .prose section { width: auto; margin: 0; padding: 14px 0 30px; scro
 .prose h2 { font-style: normal; font-size: clamp(27px, 3.6vw, 38px); line-height: 1.15; margin: 18px 0 10px; text-align: left; }
 .prose h2::before { content: ""; display: block; width: 44px; height: 2px; margin-bottom: 16px; background: linear-gradient(90deg, var(--new), var(--misformal)); }
 .prose h3 { font-weight: 400; font-size: 21px; line-height: 1.35; margin: 28px 0 8px; }
+.prose h3.fig-title { margin: 0; font-style: italic; }
+.prose .inline-interactive-figure { scroll-margin-top: 72px; }
+.prose .explorer .ex-lede { margin: 8px 0 12px; }
 .prose h3 .pill { margin-right: 6px; }
 .prose p { margin: 0 0 1em; }
 .prose .lead { font-size: 1.1em; color: #fff8e6; }
@@ -212,6 +215,9 @@ body.article .katex { font-size: 1.08em; }
 .fig-help { font-size: 14.5px; color: var(--dim); margin: 6px 0 8px; }
 .spine-svg-wrap { width: 100%; }
 #spine-svg { display: block; width: 100%; height: auto; font-family: var(--serif); overflow: visible; }
+#spine-svg:not([viewBox]) { aspect-ratio: 360 / 790; }
+.spine-svg-wrap { container-type: inline-size; }
+@container (min-width: 540px) { #spine-svg:not([viewBox]) { aspect-ratio: 800 / 204; } }
 #spine-svg .node { cursor: pointer; outline: none; }
 #spine-svg .node rect.box { fill: rgba(14, 13, 28, 0.95); stroke: rgba(245, 241, 232, 0.25); stroke-width: 1.2; transition: stroke 0.2s, fill 0.2s; }
 #spine-svg .node:hover rect.box, #spine-svg .node:focus-visible rect.box { stroke: var(--c); }

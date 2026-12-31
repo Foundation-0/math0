@@ -1,0 +1,37 @@
+4 spherical LP <= 127787/4995 floor 25 balanced optimum 6
+4 binary cap 0.42252506 model_LB 1.00000000
+4 ternary cap 0.14933340 model_LB 0.27508645
+4 midrise4 cap 0.00172893 model_LB 0.01320146
+4 balanced_signs cap 0.76351696 model_LB 2.00000000
+4 integer7 cap 0.00205359 model_LB 0.01469128
+4 int4_twos_complement cap 0.00172895 model_LB 0.01469128
+4 minimal_shell cap 0.32663035 model_LB 0.58578643
+8 spherical LP <= 240 floor 240 balanced optimum 14
+8 binary cap 0.36970848 model_LB 1.29289321
+8 ternary cap 0.14296524 model_LB 0.37648012
+8 midrise4 cap 0.00306930 model_LB 0.03040350
+8 balanced_signs cap 0.54465524 model_LB 2.00000000
+8 integer7 cap 0.00355735 model_LB 0.03255782
+8 int4_twos_complement cap 0.00306930 model_LB 0.03255782
+8 minimal_shell cap 0.37685860 model_LB 0.58578643
+16 spherical LP <= 20784452021811/2499987500 floor 8313 balanced optimum 30
+16 binary cap 0.32904667 model_LB 1.50000000
+16 ternary cap 0.13349502 model_LB 0.46190815
+16 midrise4 cap 0.00366509 model_LB 0.06350832
+16 balanced_signs cap 0.41572283 model_LB 2.00000000
+16 integer7 cap 0.00420651 model_LB 0.06350832
+16 int4_twos_complement cap 0.00366509 model_LB 0.06350832
+24 spherical LP <= 196560 floor 196560 balanced optimum 46
+24 binary cap 0.31261175 model_LB 1.59175170
+24 ternary cap 0.12891368 model_LB 0.50603641
+24 midrise4 cap 0.00381694 model_LB 0.09499809
+24 balanced_signs cap 0.37115159 model_LB 2.00000000
+24 integer7 cap 0.00436777 model_LB 0.08952471
+24 int4_twos_complement cap 0.00381694 model_LB 0.08952471
+24 minimal_shell cap 0.47743724 model_LB 0.77525512
+64 binary cap 0.28841814 model_LB 1.75000000
+64 ternary cap 0.12145729 model_LB 0.59881867
+64 midrise4 cap 0.00393749 model_LB 0.23223304
+64 balanced_signs cap 0.31221939 model_LB 2.00000000
+64 integer7 cap 0.00448976 model_LB 0.17712434
+64 int4_twos_complement cap 0.00393749 model_LB 0.17712434

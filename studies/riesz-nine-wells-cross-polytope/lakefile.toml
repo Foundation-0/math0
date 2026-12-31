@@ -1,0 +1,6 @@
+name = "RieszNineWellsCrossPolytope"
+version = "0.1.0"
+defaultTargets = ["RieszNineWellsCrossPolytope"]
+
+[[lean_lib]]
+name = "RieszNineWellsCrossPolytope"

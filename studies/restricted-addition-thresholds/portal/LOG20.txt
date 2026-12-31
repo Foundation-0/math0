@@ -1,0 +1,91 @@
+commit 5b4563d39f1938839d44b79bfbc80c0679dbee07
+Date 2026-12-20
+Verify the fast Johnson-Lindenstrauss boosting core in Lean
+
+ CONTENTS.md                                        |   2 +-
+ HISTORY.md                                         |   4 +
+ README.md                                          |   2 +-
+ docs/lean-status-written.md                        |   1 -
+ docs/lean-status.md                                |   1 +
+ lean/Conjectures.lean                              |   1 +
+ lean/Conjectures/FastJohnsonLindenstrauss.lean     |   3 +
+ .../FastJohnsonLindenstrauss/ExponentBoost.lean    | 364 +++++++++
+ .../FastJohnsonLindenstrauss/SubmatrixWall.lean    | 220 ++++++
+ .../FastJohnsonLindenstrauss/WalshOrthogonal.lean  | 840 +++++++++++++++++++++
+ .../fast-johnson-lindenstrauss/FORMALIZATION.md    |  57 ++
+ results/fast-johnson-lindenstrauss/README.md       |   4 +-
+ scripts/verify_lean.sh                             |   4 +
+ 13 files changed, 1498 insertions(+), 5 deletions(-)
+commit 3794f408cb58f35ddc2767a5c7a2f2fc6562272e
+Date 2026-12-19
+Merge pull request #2659 from 1337isnot1337/review/lean-dec19-followup
+commit 0b8ebc260ef1dbe3d06e7709a0dd38c0c623ee26
+Date 2026-12-19
+Integrate 18 Lean contributions with the revised catalogue and replay registrations
+commit f38d0b8ca3b8221adc145b9fd180cb578f050cd3
+Date 2026-12-19
+Correct audit references and clarify the scope of the Lean results
+
+ HISTORY.md                                                        | 2 +-
+ docs/lean-status.md                                               | 2 +-
+ lean/Conjectures/Erdos609ShortOddCycles/Main.lean                 | 2 +-
+ results/abreu-brondani-adjacency-nordhaus-gaddum/FORMALIZATION.md | 4 ++--
+ results/efx-additive-goods/FORMALIZATION.md                       | 2 +-
+ results/erdos-361/FORMALIZATION.md                                | 2 +-
+ results/erdos-361/REVIEW.md                                       | 2 +-
+ results/erdos-425-even-products/FORMALIZATION.md                  | 4 ++--
+ results/erdos-609-short-odd-cycles/FORMALIZATION.md               | 2 +-
+ results/erdos-789-simultaneous-congruences/FORMALIZATION.md       | 6 +++---
+ results/hhp-restricted-sumset-gaps/FORMALIZATION.md               | 2 +-
+ results/normalized-nordhaus-gaddum/AUDIT.md                       | 2 +-
+ results/plagne-exact-order/FORMALIZATION.md                       | 2 +-
+ results/xie-xu-matroid-quotients/FORMALIZATION.md                 | 2 +-
+ 14 files changed, 18 insertions(+), 18 deletions(-)
+commit f37fc5f3cbdc9265170ad6fb4453f6ab04523874
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2656
+commit 4525be79b2b0367b791e599e8678562b55587c19
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2655
+commit 5bf2f8957849cd3495d20025eefc621727067873
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2654
+commit 492bccc621b6b6fea9450b6dc82e7ad9760ce134
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2653
+commit 2b171b11103358fa290a71271084ddcf95a1c316
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2651
+commit 9778fd84ceab3ecf8afaedbc36620ef8264127f3
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2650
+commit e1927b11ace54d9e350521f6d5bfffa9d912206d
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2649
+commit 602d5539d42e7c68ed71e0b9f5c32a1e641c895e
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2648
+commit a211fe6f9ac2e0871badfa493702da39ef45028b
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2647
+commit e38d93fe908cd4e408ee36251f02dfbb37881341
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2646
+commit 1837e8ad1425baaa0580a537dc123e81e3e3d7a4
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2645
+commit 6128040ee76b0a836dca04d6a9e41160b141dd52
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2644
+commit 8c3a23b456b360f6de443ed8af8a67228464791b
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2643
+commit 821a50402deab17396ee13adee0e8eeca17a3103
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2642
+commit 077e94d8070556e8983fb5e236970afaf60079eb
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2641
+commit 27b44165ba6ace93c0b8fa83ad64caefc7ea6194
+Date 2026-12-19
+Integrate the Lean registration and catalogue changes from #2640

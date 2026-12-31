@@ -1,0 +1,1 @@
+{"D":2,"K":32769,"d":3,"id":"q21_32769_3_lp_all","k":"na","kind":"lp","mode":"all","n":21,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,0,0,0,0,0],"dual":{"D0":-336,"D1":-2,"D2":-13,"H1":851994,"H2":32769}},"scope":"general_quantum","statement":"for 21 qubits at distance at least 3, dimension <= 32768"}

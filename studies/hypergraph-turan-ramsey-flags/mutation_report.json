@@ -1,0 +1,2199 @@
+{
+ "baseline": {
+  "G01_mantel_n4.json": "pass",
+  "G02_turan_K4_n5.json": "pass",
+  "G03_goodman_n3.json": "pass",
+  "G04_C5_in_triangle_free_n5.json": "pass",
+  "G05_ramsey_K4_n6.json": "pass",
+  "G06_ramsey_K4_n7.json": "pass",
+  "H01_F5_n6.json": "pass",
+  "H02_K4_n5.json": "pass",
+  "H03_K4_n6.json": "pass",
+  "H04_K4minus_n5.json": "pass",
+  "H05_K4minus_n6.json": "pass",
+  "H06_C5tight_n6.json": "pass",
+  "H07_C5minus_n6.json": "pass",
+  "H08_K4minus_F32_n6.json": "pass",
+  "I01_induced_K4minus_n6.json": "pass",
+  "I02_induced_K4minus_in_K4free_n6.json": "pass"
+ },
+ "baseline_all_pass": true,
+ "crash_list": [],
+ "crashes": 0,
+ "kill_rate": "259/259",
+ "killed": 259,
+ "mutants": 259,
+ "mutants_detail": [
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "8388bbfa3d371d4e9afb71d579bc425093b66eae30d384f77a18740effd4ec59",
+   "mutation": "bound_minus_minslack",
+   "reason": "negative slack at 3 model(s); worst -1/10000000000000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "774c22db2bf4ada95f45c786204d4efb7753aa5e40a81df4f7f97895006db277",
+   "mutation": "bound_minus_minslack",
+   "reason": "negative slack at 1 model(s); worst -1/10000000000000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "d35f8041221f8d962cc3c81e509baae4d1657dc85ebe426707541a342e047146",
+   "mutation": "bound_minus_minslack",
+   "reason": "negative slack at 1 model(s); worst -1/10000000000000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "3e01a80edcda6d94cf7bcde23f71510382321bc3fcdadedfb01eeafcc38b5ce3",
+   "mutation": "bound_minus_tiny",
+   "reason": "negative slack at 1 model(s); worst -1/1000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "b66c5fd67b6b8243f84aacd0ca95d06ed3217a77a20027f9dad438df0c5a4876",
+   "mutation": "bound_minus_tiny",
+   "reason": "negative slack at 1 model(s); worst -1/1000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "f8ac415b1a7d5a39c98fd4bfa0ed1f1208df974d702080e76b5ce3d80a3ff648",
+   "mutation": "bound_minus_tiny",
+   "reason": "negative slack at 5 model(s); worst -1/1000000000000000000000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "e2f0e989c660d8589cf9319534c3837c5fc2dc2a72915c4c7bb43befa6871f7e",
+   "mutation": "bound_plus",
+   "reason": "published statement mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "38f8ba6d0021371a778ae585f5235df9c870c388a47bdc69a76267b9b594f72c",
+   "mutation": "bound_plus",
+   "reason": "published statement mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "ab84b8284af737ebd697a38d6d64b752165e0406084dc33fca3f806f15054fde",
+   "mutation": "bound_plus",
+   "reason": "published statement mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "5099758a81f33a6a80472ad66b809399c6322cee274bf2615a905f7b0bf5d111",
+   "mutation": "bound_to_construction",
+   "reason": "negative slack at 1044 model(s); worst -762523953293/680400000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "dae05dd05f2a7d1ccdd0aec031b622aeff6e73a460facff378413a181c5d987d",
+   "mutation": "bound_to_construction",
+   "reason": "negative slack at 131 model(s); worst -10998189869/1800000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "17049d0193c2b2cac2c84e812be32ef638754c0dd0b15f4addc341f1f470f3b2",
+   "mutation": "bound_to_construction",
+   "reason": "negative slack at 210 model(s); worst -8008079551/135000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "c0041f5b8138c2a554ffd75e915c74e1ad4d3b18665ec4be4c20a50e0088ded9",
+   "mutation": "bound_beyond_construction",
+   "reason": "negative slack at 67 model(s); worst -3384750201/1000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "9a3433c8d915b88559af1310be1453a056b0a519b1b585f50b5073558ccccc0f",
+   "mutation": "bound_beyond_construction",
+   "reason": "negative slack at 5 model(s); worst -1/1000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "fb55a89ff827adb3e87221244be1d99d9b90570e02a7392720870aaf694bff3c",
+   "mutation": "bound_beyond_construction",
+   "reason": "negative slack at 4 model(s); worst -1/1000000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "7b255d7bf3610028a33d5868f893f934b76d8935594cf1e4313c975d8410b6ae",
+   "mutation": "bound_nonlowest",
+   "reason": "bound is not in lowest terms: '48/1250'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "0d49596ecf582ac9f93962f0881442185a0542109f920aeb7287737fa057e32b",
+   "mutation": "bound_nonlowest",
+   "reason": "bound is not in lowest terms: '11233313222/20000000000'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "58fb0c2f069e6fc2bddae2d5fd0268aaa35ff334acc532fbe5f988232a186404",
+   "mutation": "bound_nonlowest",
+   "reason": "bound is not in lowest terms: '2962962994/10000000000'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "4cd440123ab0eca82f591c901e288fb4c818f58ae0530683b281b9c69c692d45",
+   "mutation": "bound_plus_sign",
+   "reason": "bound is not a canonical rational: '+1488975167/5000000000'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "4dc4dccf5574e997e4288120b5a1dd06c33981792b062562bd06f227b7fa654a",
+   "mutation": "bound_plus_sign",
+   "reason": "bound is not a canonical rational: '+16/27'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "fafe118246d0f2a91c964220a78b968efb1a173efe69e8e2c5887835b42e53de",
+   "mutation": "bound_plus_sign",
+   "reason": "bound is not a canonical rational: '+35938641/1250000000'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "1cc319156a4b5a7d12e89f6c50a54db11d560fe1e073d2ac6c6c03a472bf6b2b",
+   "mutation": "bound_float_json",
+   "reason": "float literal in JSON: 0.5",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "285670fdb7932a65b1a9a0ebb1772eb621fcab58828b7481acde858c8fb4d720",
+   "mutation": "bound_float_json",
+   "reason": "float literal in JSON: 0.5",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "c6ef43d518c79e125f56a7c4d14d7dc32f39e4681ee90689150e2a9e1510ca75",
+   "mutation": "bound_float_json",
+   "reason": "float literal in JSON: 0.5",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "156d25a0a21e743457f526590af4eca3385abfb5bdb81ddc03b3faa61b9608b9",
+   "mutation": "bound_int_json",
+   "reason": "bound must be a rational string",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "5af53802d8b895dac42204180050a8cfdaa3527b2c742ea383bbc71d5dffe235",
+   "mutation": "bound_int_json",
+   "reason": "bound must be a rational string",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "9859f73383db8b7ae4bb3896b2160e53da4f6a8321d08b142dfb04897564268b",
+   "mutation": "bound_int_json",
+   "reason": "bound must be a rational string",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "706fd73b3cacd4b136cde431975bdc4956f6136a4cae25bc00848c4777640e17",
+   "mutation": "bound_decimal_string",
+   "reason": "bound is not a canonical rational: '0.5'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "a5c5f60eebad8cf2da24e064e7f82e6d8f5094c92b6810eb3e2928a1e2428935",
+   "mutation": "bound_decimal_string",
+   "reason": "bound is not a canonical rational: '0.5'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "9a1edabea4ad3217dceb0ec7c923422e901e458b331f485a1e483a3e894002de",
+   "mutation": "bound_decimal_string",
+   "reason": "bound is not a canonical rational: '0.5'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "21a0c0b0a96e715da6c9092017ca09a829476329c4f0315b5c84d7b13933eaac",
+   "mutation": "sense_flip",
+   "reason": "negative slack at 13 model(s); worst -4/9",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "36e977ff66ea9e2b6510565084dcdd03b1be429e8ce0fa650be3c636ba4851a6",
+   "mutation": "sense_flip",
+   "reason": "negative slack at 476 model(s); worst -9365744803/10000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "201912f4935de0976359b9f0ff8840b69a03dcd665924cabef35244f0642caf1",
+   "mutation": "sense_flip",
+   "reason": "negative slack at 4 model(s); worst -1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "5062adb98e81badfe7798843522197ce3f9e959401db5eb320cea755fb1cb449",
+   "mutation": "gram_diag_negative",
+   "reason": "blocks[2].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "d7cd76074aff958bf33455308b1bbef7d49c399ca4dfc24d0b612f70e4f59c47",
+   "mutation": "gram_diag_negative",
+   "reason": "blocks[0].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "1f1a30992aa21d7834d29003cb95c672305ae0216fdcb20a1800dff888082543",
+   "mutation": "gram_diag_negative",
+   "reason": "blocks[1].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "d9104447a6711a5e4776ef33c01f9d51da90c8feda799c799f82e08a39e56020",
+   "mutation": "gram_offdiag_huge",
+   "reason": "blocks[1].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "5847c21aa34d534d4a0a6690c34496f0bc61bc711c4c2b54bd824f56685ee078",
+   "mutation": "gram_offdiag_huge",
+   "reason": "blocks[1].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "03e0707a1aa7ce44fbe434e0bf226792611d68873136e80c1d79187cd60f62d0",
+   "mutation": "gram_offdiag_huge",
+   "reason": "blocks[2].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "fdc1d3f0cc6d6f53e987fde07f77d2dd91a080a4eaef3fd357d0a33292f22209",
+   "mutation": "gram_negate",
+   "reason": "blocks[2].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "8bb821ebdab23b535abde8d0742bf2d488177a85b600e641dcefd52d1fdb3d63",
+   "mutation": "gram_negate",
+   "reason": "blocks[1].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "a52a46935f06b0c1a025195fda99bf82427f93d5b92cee7a8d95466d9352608b",
+   "mutation": "gram_negate",
+   "reason": "blocks[1].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "4a7ee9179839e9118b4808a11a3cf636fd4ef3cec47d1c37568318357ee1f1ce",
+   "mutation": "gram_zero_block",
+   "reason": "negative slack at 2 model(s); worst -1/4",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "af0f4994bdb43b84fb133aee7e9dfcc2df071b5bd72e97bf694e2e33525fb1c6",
+   "mutation": "gram_zero_block",
+   "reason": "negative slack at 4 model(s); worst -542507009/2500000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "d9f1d27d818ed5838751ec69ad1451c3a19d9413369bcb522a0f2dcaa8638d62",
+   "mutation": "gram_zero_block",
+   "reason": "negative slack at 47 model(s); worst -9004473495193/1800000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "be9dfaf215a385e54e49bc779407e84733d76256233c2a4dc64c5cc60d964a28",
+   "mutation": "gram_diag_bump",
+   "reason": "slack digest mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "ff88748c15a6908bb3cb2dd2eb082ed96eb4a9b3aac4e0bca5cc02bb37307240",
+   "mutation": "gram_diag_bump",
+   "reason": "claimed min slack mismatch (computed 7/450000000000)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "420cfc932c02b09c7dc53034e300df82218880ae9f2026870df4e030c53262e3",
+   "mutation": "gram_diag_bump",
+   "reason": "negative slack at 1 model(s); worst -1/22817318662891208363333353796206620000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "fd2e6e886f7c407eabe298b2d8b51822f7b52ae1381065c09caf4af05859739d",
+   "mutation": "gram_den_plus",
+   "reason": "negative slack at 1 model(s); worst -60727/166667000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "d3cba1df610b160d9ecc05ab681598b5d5b65181b0e418dcedbeaa35365c6bab",
+   "mutation": "gram_den_plus",
+   "reason": "claimed min slack mismatch (computed 2100839139289/36000000003600000000000)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "ca3050cdedd92a986f576cc161756f84f3ab5a1550a6fb0eb8a69caee618dd78",
+   "mutation": "gram_den_plus",
+   "reason": "claimed tight model count 1 != 0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "4d8bf083af6c9d8aec1173dffcf0967103f0ac4a578bb985c9fcc4e546891618",
+   "mutation": "gram_den_double_nonlowest",
+   "reason": "blocks[1].Q is not in lowest terms",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "845347920cf33a412baa5ed03a49a2abd617feb528426fdc71a18f9217d8e682",
+   "mutation": "gram_den_double_nonlowest",
+   "reason": "blocks[2].Q is not in lowest terms",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "db8c392944fea3d2f421252c090437c847b3576019bfa5ff50c794616bd2a980",
+   "mutation": "gram_den_double_nonlowest",
+   "reason": "blocks[1].Q is not in lowest terms",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "0c7aeb064283f48dbb71012540b1a825ca0e0022a46d92abc33e0a7137c5807f",
+   "mutation": "gram_den_zero",
+   "reason": "blocks[0].Q.denominator must be an integer >= 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "d4e7a7649c7fb3a27529135326883d0dc6e6c985ca3b543f9dece258e5309634",
+   "mutation": "gram_den_zero",
+   "reason": "blocks[0].Q.denominator must be an integer >= 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "bb4e7e7e8000b66d63432df23a69d01dc2ed049452a93439e244b659939baec2",
+   "mutation": "gram_den_zero",
+   "reason": "blocks[0].Q.denominator must be an integer >= 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "38b6bf9455da3e733be19b7e5975f4b050a428484d2f0e2ebaa87e918f14476a",
+   "mutation": "gram_row_short",
+   "reason": "blocks[1].Q.upper row length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "5a1bf5f4d6971117ec6194bff0b0cb20d9d7e568cfa2eca89b47ae430e36102c",
+   "mutation": "gram_row_short",
+   "reason": "blocks[2].Q.upper row length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "ac676c4ab6a5bd0db60968311b970fc2a01d0495324879d01373b1c9e3e219cf",
+   "mutation": "gram_row_short",
+   "reason": "blocks[2].Q.upper row length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "88c822df5b911eff428aeef47e4d89346e711b051732bbe49338224384b83b5b",
+   "mutation": "gram_row_missing",
+   "reason": "blocks[2].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "7da1d4dc71f00ee2b93129dc17c77f040ee7ab6b1471f2cda52dca25fb3572fb",
+   "mutation": "gram_row_missing",
+   "reason": "blocks[1].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "ea3b688c0a2c8f5ea59c907de2d54b930ebaff25674fc26067d22667dd891086",
+   "mutation": "gram_row_missing",
+   "reason": "blocks[2].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "0480380d355161ba26521754f76c2a91171b74fca00dcafd4a7a4e33f03086ce",
+   "mutation": "gram_entry_string",
+   "reason": "blocks[1].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "2a149ca59acf6d31226d7582b74fed647c36cd3040957b74610a9913055f9694",
+   "mutation": "gram_entry_string",
+   "reason": "blocks[2].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "276528333b047ac832ae1269004d98b6dbdcda78a4a9537f5956a434f785cc48",
+   "mutation": "gram_entry_string",
+   "reason": "blocks[2].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "643b4c320ef003648b4ed1ef4b3c165dbbf54d6ab76cb634f3d66987c6a2d9a7",
+   "mutation": "gram_entry_bool",
+   "reason": "blocks[2].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "9bb3692641526418943b695058dc32755f18fd25539731297f5641d8353ab255",
+   "mutation": "gram_entry_bool",
+   "reason": "blocks[2].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "bd018e0eaadb1c6a4da0dd8958d1f0beb5b3047f1e22be601fecd9919e868e9e",
+   "mutation": "gram_entry_bool",
+   "reason": "blocks[1].Q entries must be integers",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "a3179281d6dd9f255089702655c9a8895e986e091e1dc3b3d00d27a39d565ab1",
+   "mutation": "gram_entry_float",
+   "reason": "float literal in JSON: 1.0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "4570f570b10af312dc481dee289edfeb1239bcd00c1fe73abb7b7eca9a8e8dad",
+   "mutation": "gram_entry_float",
+   "reason": "float literal in JSON: 1.0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "9bebdf7b001abd3fef4b699572fa84e476f21ac7995c809853e68ffd44d08152",
+   "mutation": "gram_entry_float",
+   "reason": "float literal in JSON: 1.0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "713eba76cb8f8076bd0c241bd45129cecb6eb946935943cc72fbeae628bfc791",
+   "mutation": "gram_rank1_indefinite",
+   "reason": "blocks[2].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "a6e56ab5d26cc6f7eb574244a7631704dd8f44b21e2147fe501cc29da34b85c9",
+   "mutation": "gram_rank1_indefinite",
+   "reason": "blocks[2].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "b23094e7f1e780b0ca10ff31e929e3edccfac576fc09c810504dae85d4d6da19",
+   "mutation": "gram_rank1_indefinite",
+   "reason": "blocks[0].Q is not positive semidefinite",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "964dc0fb77d3f25a2e61a54af2dcf07e70b89c7df3d303e13998e13c57a95aca",
+   "mutation": "gram_permuted",
+   "reason": "negative slack at 2 model(s); worst -5064172833182762695959809/31074287786504548686000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "314bc40ae2e1cc7babac29375632b85eb5be4a920fa1a26ee93ef9ac80f21526",
+   "mutation": "gram_permuted",
+   "reason": "negative slack at 48 model(s); worst -37371655157/60000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "b48d81b540c30a78154d6fdd072612af3728114745d06bf90538db3d552d1f97",
+   "mutation": "gram_permuted",
+   "reason": "negative slack at 3 model(s); worst -927769269/1250000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "a42ee96a090f60b1a14252f40dc3297f0ff5cc5187a8d0236c4a7ef9bcf8395c",
+   "mutation": "gram_scale_all",
+   "reason": "blocks[6].Q is not in lowest terms",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "9935b2453e3c9cd60103d75ea9c94c5d9789ae28d8cef0d21da89a2149afd0e8",
+   "mutation": "gram_scale_all",
+   "reason": "negative slack at 95 model(s); worst -218055305347/1800000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "8c725fd3049f4c52a95c0384c8fab06ee4a1d502b448e11e75555dd3200d8682",
+   "mutation": "gram_scale_all",
+   "reason": "negative slack at 1 model(s); worst -1/9",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "a4ea68eeaaad481816ec7494f889a6f444aa6dfc39997e329e6f50f7fd571663",
+   "mutation": "flag_swap",
+   "reason": "negative slack at 5 model(s); worst -6271474743/10000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "9cb93935db371e467c72db408ae7a9d1313b6cff72a36e52bad76309e496402b",
+   "mutation": "flag_swap",
+   "reason": "negative slack at 6 model(s); worst -41926663/156250000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "7ba8f813ace8e939a8c7b673d95647b3bb4538959315cf84384f743c08e249f5",
+   "mutation": "flag_duplicate",
+   "reason": "blocks[1]: repeated flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "fcbb14493e4a7c0da6286010fd5b5eeec74bd01e5213b5a1995a1b9766d1c9bc",
+   "mutation": "flag_duplicate",
+   "reason": "blocks[1]: repeated flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "c5c5f6faf95974a37442b96ff0bbbbc2fd98676326afb1788626275ee9752caf",
+   "mutation": "flag_duplicate",
+   "reason": "blocks[2]: repeated flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "e266e2ace8b434da5cf0b856e0c2425ac291998031bbbce8eeecb661ee0db791",
+   "mutation": "flag_drop",
+   "reason": "blocks[2].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "6e64872f433d5c9b952e09932d33a8ce7dcf8cd02cc67f51b6b7cef0ec27116c",
+   "mutation": "flag_drop",
+   "reason": "blocks[1].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "8019c31788e525bc2c805a19c79843ec087ae1d49b08c1b29cb1201a28554b15",
+   "mutation": "flag_drop",
+   "reason": "blocks[1].Q.upper must have one row per flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "2a90abf253aef39c16a0210a935af46e5ccc08958cebdf7668813d9e809de8f6",
+   "mutation": "flag_drop_type_edge",
+   "reason": "blocks[2]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "a3d3f2fa752c266cca03a8a681120e40faa51e4e1f024021563e76602bf41d07",
+   "mutation": "flag_drop_type_edge",
+   "reason": "blocks[3]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "fa4296f01fe7443d0b9407555084793f17b1bdd71b805d4a9031ddc494db6c3f",
+   "mutation": "flag_add_type_edge",
+   "reason": "blocks[1]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "031158c42882ff07365ac0db22f675ce295b477fe7939b1a508877c92ddc7689",
+   "mutation": "flag_add_type_edge",
+   "reason": "blocks[2]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "a07fb71af65cfd5611deb79605122d2af26d279d8fd7ea2ad99d6ec8d30dd3c8",
+   "mutation": "flag_add_type_edge",
+   "reason": "blocks[1]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "95161f6022bd7318de074488a3bc950213be16499075090b40938f32700f0ce2",
+   "mutation": "flag_complete_extension",
+   "reason": "blocks[1]: repeated flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "5163c29904cf063868963b4ee193a61faee65123bc2c5d953ddb536ff86885fd",
+   "mutation": "flag_complete_extension",
+   "reason": "blocks[1]: repeated flag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "71afaf0e46b14f262d6555f4a80912bfd9a91b05c912ee7dbedf99dac6145208",
+   "mutation": "flag_complete_extension",
+   "reason": "blocks[2]: flag 0 is inadmissible",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "1b9f0619566da155b5f4e4a431cb55f944a712b43aab92724d5d1cd4e5f4825f",
+   "mutation": "flag_noncanonical",
+   "reason": "blocks[0]: flag 1 is not in canonical form",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "9a769525d659584c7d1dd9e6ab66cd6f969684b66b9c55d936823c3cb19949ae",
+   "mutation": "flag_unsorted_edges",
+   "reason": "blocks[2].flags[3]: edges must be listed in colex order",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "9743ed69e86b8f8af49cd28a08076cab669679d7605f399aa7f8cfa15a43e49f",
+   "mutation": "flag_unsorted_edges",
+   "reason": "blocks[1].flags[3]: edges must be listed in colex order",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "c6252218c63e64438da3be56d45b0399ed7f16e5870001bd66bafc417bce7d00",
+   "mutation": "flag_unsorted_edges",
+   "reason": "blocks[2].flags[3]: edges must be listed in colex order",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "a20132b9975a1ece888baaa74263dd27f2f9e1c6ec53ca8be91b0a9656551f6f",
+   "mutation": "flag_vertex_out_of_range",
+   "reason": "blocks[1].flags[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "207fa5057eee9f189e79aa8e485f3a07478d40178ce1278f110f21d54d55151e",
+   "mutation": "flag_vertex_out_of_range",
+   "reason": "blocks[2].flags[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "d9ab05dcae25bdce78da95e4b460ff443a99c53dc834ea6bf5c59c704f0da887",
+   "mutation": "flag_vertex_out_of_range",
+   "reason": "blocks[2].flags[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "d5e260550f38cfe87ae39b91d1b7c872b72887a94d81e60ecb06af49d264a8a3",
+   "mutation": "type_add_edge",
+   "reason": "blocks[2]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "e525c08d915a51feb25e00c55538bb9510a5914fafefff64a0186284c6a29db3",
+   "mutation": "type_add_edge",
+   "reason": "blocks[1]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "b34881e4533f9d15330d82c616d244cfbd8163979b500741cae6771de242f4bf",
+   "mutation": "type_add_edge",
+   "reason": "blocks[2]: flag 0 does not extend the type",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "2a4449d7e7b20fdd8b969cc9cd5f6560dfc9eaa2cd481479c5669c6198c3ddd2",
+   "mutation": "type_vertices",
+   "reason": "blocks[1]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "81c31266ff591c0abcef53fe72fc997b74534e62f9f5eb5bbe1afd5002e79030",
+   "mutation": "type_vertices",
+   "reason": "blocks[2]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "1c5f769026f85b859f9d7e61a1942e6877d14c8d3b9afc72bbf9eaf5365a8a25",
+   "mutation": "type_vertices",
+   "reason": "blocks[2]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "f56335048cb8df337bb648d5b9d42dd27dfa9a4c66a29d16966f8163048923a7",
+   "mutation": "flag_vertices",
+   "reason": "blocks[2]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "8134e5c4511cc1be36e42773dc1aa9aa49907673b561b2110ca647165d6ec836",
+   "mutation": "flag_vertices",
+   "reason": "blocks[2]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "b6a72963c60fe8fb27a6289d733880ba2c046bf23bf9652617579d057e7b7fa7",
+   "mutation": "flag_vertices",
+   "reason": "blocks[1]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "314cf395877051356cca940669bcb586483cb270dd006143b9a7cd3cb360ec3b",
+   "mutation": "block_remove",
+   "reason": "negative slack at 1 model(s); worst -7799931847/312007500000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "d842b3e4d366ea21171d250aaac20f9a0acf655db11e5308a78aa5d8d272a502",
+   "mutation": "block_remove",
+   "reason": "negative slack at 2 model(s); worst -102734366729/17591748750000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "9f9c1e6d816be1ca53d09b637fc8d80367c88cb2aa34da11e4560398e5c48cb8",
+   "mutation": "block_remove",
+   "reason": "negative slack at 107 model(s); worst -101638858853/450000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "93075187717c52caaa82634be9c2005c4e5d758d8b519d7160d2b7dc8c8f676b",
+   "mutation": "block_duplicate",
+   "reason": "negative slack at 90 model(s); worst -2217209663/6000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "4c8391628f6e9d1c09650f9bc35c6145f6b2a0dc54d30ea4b32b3937bece9796",
+   "mutation": "block_duplicate",
+   "reason": "negative slack at 9 model(s); worst -8437417259/25000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "3821f77eae87addad7513c8c8a1a27b624dad4557ddc11e210ec04e86de1efcf",
+   "mutation": "block_duplicate",
+   "reason": "negative slack at 2 model(s); worst -3/4",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "9a56a978d9990ef61cbfc68982986af5ab72a6257fde0157c15e48816792cd8d",
+   "mutation": "blocks_empty",
+   "reason": "negative slack at 20 model(s); worst -28/135",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "593bb5099508ebcfe4b92969586cb7d12cd2fe9e53d1578af5acc8c18268686b",
+   "mutation": "blocks_empty",
+   "reason": "negative slack at 84 model(s); worst -35938641/1250000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "0c5b25b7694477c27a2d2759953cf1f244a4ddeb02c5332d2480cbad4f31e248",
+   "mutation": "blocks_empty",
+   "reason": "negative slack at 4 model(s); worst -833333323/5000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "3ad3d5aa408a3d54e413dc7a2a0e234b70c37adf72bf430725840f9f39a4c2e1",
+   "mutation": "objective_weight",
+   "reason": "negative slack at 52 model(s); worst -2/5",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "556650de8ff151d901ed04638227080aac68456b8bf347ac0017602f287e9c38",
+   "mutation": "objective_weight",
+   "reason": "negative slack at 820 model(s); worst -389999994907/600000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "f7515c3406a05db18942b1404d8f7b89a767b1d51e0f051036a1ea8d35c98bd0",
+   "mutation": "objective_weight",
+   "reason": "negative slack at 5 model(s); worst -2/3",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "f7dc58e681b3b7ec2f5cb0b6dfd4686044b61edfbbd3d7c7d19c18021f04a7e9",
+   "mutation": "objective_weight_zero",
+   "reason": "zero objective weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "b093c103b91f82ee8e06be0ef50fb17799cbc54338efb06f77d538d5e0dbc3ea",
+   "mutation": "objective_weight_zero",
+   "reason": "zero objective weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "6467b801904b8e0583a7ea9d001e2dbb8a11c1c8b136689beb708467246c14c4",
+   "mutation": "objective_weight_zero",
+   "reason": "zero objective weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "81daf380d2a0dc277ede4c9576ff293e2da344f2c2010a305743ac21814843a3",
+   "mutation": "objective_drop_edge",
+   "reason": "negative slack at 13 model(s); worst -999999997/1000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "33f196b149bb71c6418733384d9e43325ad4738c232eaf1035e760463ab3ae2c",
+   "mutation": "objective_drop_edge",
+   "reason": "negative slack at 4 model(s); worst -1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "54088237f94330e4463fb6deaf2d6abc59aa742e3bb080e41e0d047095a631f6",
+   "mutation": "objective_drop_edge",
+   "reason": "negative slack at 550 model(s); worst -27562775003/30000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "5683c86a9de0c6d8a0790c25ae1263bf1362b9c1621946935dfb1406d3e508d0",
+   "mutation": "objective_add_term",
+   "reason": "negative slack at 123 model(s); worst -9999977/10000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "dc3a50fb23a92225a2efbf4330cb043b70667fc845d339b83052fe2a0894effc",
+   "mutation": "objective_add_term",
+   "reason": "negative slack at 3 model(s); worst -1/1000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "ee7ca99180d277a7e9de468bf3af47cfc7905f6427ea6a543b68a7eeb85128ab",
+   "mutation": "objective_add_term",
+   "reason": "construction density mismatch: computed 478901/15552000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "d36eb42f68092f10750274a0305a02dbce340442508b56ef61fb4acd0339100c",
+   "mutation": "objective_empty",
+   "reason": "objective must be a non-empty list",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "ad16e18db0a6512b4fb291bec9c39a73d306baacd92f7736856d4fe9e1147b9f",
+   "mutation": "objective_empty",
+   "reason": "objective must be a non-empty list",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "9217e5b911a8580a073c3e3b13617c9ca1601ba982ae18a8964ae6feb7950cd5",
+   "mutation": "objective_empty",
+   "reason": "objective must be a non-empty list",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "148a623c5553af146b5081c4abf368ecf91bbcaad432137e3d600aed238711db",
+   "mutation": "objective_edge_unsorted",
+   "reason": "objective[0].graph: edge must be strictly increasing",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "21f911c4e71a05d752e9c124fed9f1689b359c6d3f144e74fc9d4482b2b0388f",
+   "mutation": "objective_edge_unsorted",
+   "reason": "objective[0].graph: edge must be strictly increasing",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "a5297b682c3e85b31aba64f3049dc4f6680bdfffe8d95daa94a7998a7c962be5",
+   "mutation": "objective_edge_unsorted",
+   "reason": "objective[0].graph: edge must be strictly increasing",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "e5ee43b54eb785e6c522971c9d4d0e4ec5699729a9a4af03f8466c144fbdb043",
+   "mutation": "objective_edge_repeat",
+   "reason": "objective[0].graph: repeated edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "51fe226e0871b88c4f6ec4fefe329ece3d4f1f113284e80499eb56b8e27cc9cc",
+   "mutation": "objective_edge_repeat",
+   "reason": "objective[0].graph: repeated edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "92dee0c1334307ce421ccdfc088b34cb81272ca061c1cfd4d7cc32fae6d14a01",
+   "mutation": "objective_edge_repeat",
+   "reason": "objective[0].graph: repeated edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "03da5ff94e07ec0aea0c70b10195aa167c3ecfc00ccb065a05ef9d7124f7e433",
+   "mutation": "forbidden_remove",
+   "reason": "negative slack at 1937 model(s); worst -251732342567/150000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "4822aa2672ff61a3531336b20afcd83bc94a65891c18c898907cae8a7a4e0505",
+   "mutation": "forbidden_remove",
+   "reason": "negative slack at 4 model(s); worst -317819/500000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "9fb343fd071545056437d4321f51da48b75362f3f6fa29d7b5fc3df9f57eb420",
+   "mutation": "forbidden_remove",
+   "reason": "negative slack at 713 model(s); worst -5365325263/10000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "ee8aaa54c3ab73f540f2600f326682691d259e43b1089bf1a40478169ea9c4d8",
+   "mutation": "forbidden_add",
+   "reason": "objective graph is not admissible",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "0e50a4d6a6f4eea3195ad1722c6097f7aa001219db0010085599bdf7ed9bcfe6",
+   "mutation": "forbidden_add",
+   "reason": "objective graph is not admissible",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "2aba28b0f3e741eacbfb9c0c7fb7e1233c36a7d9345bab2148c9a64de0347184",
+   "mutation": "forbidden_add",
+   "reason": "blocks[1]: flag 2 is inadmissible",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "ae8b37a1e10d08e6ccab4c9fc153b64e6b5ca4b43454da4c8810a0d7ae72831b",
+   "mutation": "forbidden_edge_oob",
+   "reason": "forbidden[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "1be2435047a4358cc5e1439625f567b2ed33427616a9f4f0692e0ae717ba3625",
+   "mutation": "forbidden_edge_oob",
+   "reason": "forbidden[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "b934bddb11fd77101c29dddd28463765cb04ab7abe3d94207aa3f40c43ed1d7a",
+   "mutation": "forbidden_edge_oob",
+   "reason": "forbidden[0]: edge vertex out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "0f92ce2c2b0127b4fa638b2950db796f0b72998685af2fca8ffae8af04c06130",
+   "mutation": "n_minus",
+   "reason": "blocks[0]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "99b400d4eeba8ea18d9de9e94db8a1a150113aa0b62259ef523a8ca5186addd5",
+   "mutation": "n_minus",
+   "reason": "blocks[0]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "745a4036fee68f22532e7d554be0bb3d672679e86cb3982f89259e22d45b7402",
+   "mutation": "n_minus",
+   "reason": "blocks[0]: need k < m and 2m-k <= n",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "9133350ea5d3110b87e42fbd3da3016f3a28794878d608b4945cc00549f5196a",
+   "mutation": "n_plus",
+   "reason": "published statement mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "9a594facd941a06e347136b9049ad600b5299bc4bf37794a02ac1acb49e6cdd1",
+   "mutation": "n_plus",
+   "reason": "model enumeration too large (31588352 candidates)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "3b67f8c2b62f2e990928d79df4efe66d2971d1e300b6d8f184fc18338565b049",
+   "mutation": "n_plus",
+   "reason": "published statement mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "0e8218a8eef4357a56f95bcb6a03905f6abee5c32300b41fee94bec20ddc28e2",
+   "mutation": "n_bool",
+   "reason": "n out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "ab71f6f7b65b27fa9f29f2168f638a3c91d13c5d7e3c1a3c5333b825a6b7c4ca",
+   "mutation": "n_bool",
+   "reason": "n out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "652dac62f8dacfab3d53f47f50c7693816978e0d578b4dd554a319303a4015e8",
+   "mutation": "n_bool",
+   "reason": "n out of range",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "d0f790b875e144c94e7772c47d3a08375641254488ecd2cab0533f3e3a08afd9",
+   "mutation": "uniformity_swap",
+   "reason": "forbidden[0]: malformed edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "40810a2f2f90496605a5aace496b94384c2306ff489b4668ce8eb57023f13c3b",
+   "mutation": "uniformity_swap",
+   "reason": "forbidden[0]: malformed edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "b040b9ccfe31253d6fa9f42160108c253e975f58359fb483c4ef38bbfad9e0fe",
+   "mutation": "uniformity_swap",
+   "reason": "forbidden[0]: malformed edge",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "58605d5d4a8dad2be5288eb6b648a1b9b4ed25e5ed02f58310116de5df687848",
+   "mutation": "claim_models",
+   "reason": "claimed model count 965 != 964",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "689a8000c59c6a8887790c9b8f3a809f390c54c351cc36848fc30fdcdf1d6dfa",
+   "mutation": "claim_models",
+   "reason": "claimed model count 92 != 91",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "364a7887c8e2354f99a9e9909f6cb81b9f5a7effc61c2659c434d808e3900153",
+   "mutation": "claim_models",
+   "reason": "claimed model count 5 != 4",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "55a43d9b533ea1454aecfdcb6bd74377618adf8e517d666e7d8094d21367254a",
+   "mutation": "claim_labelled",
+   "reason": "claimed labelled model count mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "24eca553e2e468987593355df32a40bda531f79e4266bfb2b7be062db909f03f",
+   "mutation": "claim_labelled",
+   "reason": "claimed labelled model count mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "481f65cb512767826a57066095a4af72941c5bc52e9e15509762ddb33a62d8ad",
+   "mutation": "claim_labelled",
+   "reason": "claimed labelled model count mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "c732c4b6a1eb19d53e8367d9c1f2e267dca2441244687db884147d1820642cd0",
+   "mutation": "claim_tight",
+   "reason": "claimed tight model count 5 != 4",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "8a25b2b79f39a7d2f33f27304395c4d77f8a4e27ac1311fb63595264691dc28e",
+   "mutation": "claim_tight",
+   "reason": "claimed tight model count 2 != 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "9367628c2abef58d9a37450a42d02e78db402212961d48cf5d9cce22ee8cd347",
+   "mutation": "claim_tight",
+   "reason": "claimed tight model count 4 != 3",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "70713c41dfa69022dcee71ad596fc058039ebae5ccb0ffbca1a75f4c53a8edbd",
+   "mutation": "claim_min_slack",
+   "reason": "claimed min slack mismatch (computed 0)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "15feaf003ff60a015a7caa40b27b31ed1880e32f289e5ed7c6b7e63fd4c04e20",
+   "mutation": "claim_min_slack",
+   "reason": "claimed min slack mismatch (computed 0)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "4edd19fcaf8d6cc02c78954ce66c95e1baa063342323d1e3c51aae72d757079a",
+   "mutation": "claim_min_slack",
+   "reason": "claimed min slack mismatch (computed 0)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "87a112f1b2af0f41a62dabfd8a0bff607cdddd196541c2fd0a11084e69faae3a",
+   "mutation": "claim_ranks",
+   "reason": "claimed PSD ranks mismatch (computed ['4/4', '20/20', '20/20', '16/16', '16/16', '16/16', '16/16', '16/16', '16/16', '16",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "94387ddc74b80f6cc1cbf4142bd72c4894f7936c93ca80bc422a880fc7907590",
+   "mutation": "claim_ranks",
+   "reason": "claimed PSD ranks mismatch (computed ['2/2', '7/7', '4/4'])",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "6df71e4fb8adf805e84de64476ec5ee9e59201f7887bd81f6559ff223d649673",
+   "mutation": "claim_ranks",
+   "reason": "claimed PSD ranks mismatch (computed ['2/2', '12/12', '64/64', '64/64', '64/64', '64/64', '64/64'])",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "9880c2c7fb813c3433fe3324f6e2e4505919cf2b49221ff0312ce4e9600452f5",
+   "mutation": "claim_digest",
+   "reason": "slack digest mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "2e20213219a725a907db9d78f6a3664e8d52f5d041710b28633a17fa63d79112",
+   "mutation": "claim_digest",
+   "reason": "slack digest mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "4deafae83a49150c05e672b5d7d8f78ef0898326d5639f3e86f53c551db25c2d",
+   "mutation": "claim_digest",
+   "reason": "slack digest mismatch",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "6abf0f44b7480f88c0431e38380e8996da1ae03fccc9b3bccbfab238b33d24ad",
+   "mutation": "claim_models_string",
+   "reason": "claimed model count '4' != 4",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "69f363294c19cf0173b1876ea57b75faa9d62a19bc8dc20cdec7ec90cf20ac95",
+   "mutation": "claim_models_string",
+   "reason": "claimed model count '23' != 23",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "1a66f2f91b1c9cf6db96908da8833ae92e25293a670831253e64332157df687c",
+   "mutation": "claim_models_string",
+   "reason": "claimed model count '145' != 145",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "c21bac0a6fa064c6efc18b2f9c0a5d7e9678e007a7c7d924cf45a8e771bc8216",
+   "mutation": "construction_weight_shift",
+   "reason": "construction density mismatch: computed 2499982/8749991",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "1d2d337167834ea47b88be88929b2590967b30f12ebc136bd33a84c9b67fba63",
+   "mutation": "construction_weight_shift",
+   "reason": "construction density mismatch: computed 3999982026973/6750000000000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "685fc5cff0cb86524940c635ef309cea44b50d6702d78419ea737916f4d847ca",
+   "mutation": "construction_weight_shift",
+   "reason": "construction density mismatch: computed 119997/3125000",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "9bbdc75ff70424f5bcfb46af41bf5de91d5582e800bfb6b6a9fc94ba06996040",
+   "mutation": "construction_weight_sum",
+   "reason": "construction weights must sum to 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "d694db5b504a1838b69a5342ea6fda0c01e75e2b87cf60b2c45fa62d2b91350b",
+   "mutation": "construction_weight_sum",
+   "reason": "construction weights must sum to 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "d71f3cae38ee445846af6b486fe4d9b1e8288162760f6416b7be4fed7fa8ed5c",
+   "mutation": "construction_weight_sum",
+   "reason": "construction weights must sum to 1",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "1ca7bb94280f115f39836de00512319cae378ae6b11dee8a3c5c703e78cdbdee",
+   "mutation": "construction_weight_negative",
+   "reason": "negative construction weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "87067328d265a819101e6ecc3990366387149b7db8712402fdd01b322c9679a1",
+   "mutation": "construction_weight_negative",
+   "reason": "negative construction weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "c528768fa75088fb12ac88265836b98125d052b02bffb67d4d6ef2d061334af1",
+   "mutation": "construction_weight_negative",
+   "reason": "negative construction weight",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "a6c9ffa738d78d87d258de48af1647aac080a02d0d43941dbb0b40731598b6a1",
+   "mutation": "construction_claimed_density",
+   "reason": "construction density mismatch: computed 16/27",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "d4f753774e99c16809c8944d955af56ca6a8f20c250b54ab6fbf452a87545af1",
+   "mutation": "construction_claimed_density",
+   "reason": "construction density mismatch: computed 24/625",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "d1005be7e989691be6d5c2fdc40b241e2d5206f20543fe53110456086e6d414d",
+   "mutation": "construction_claimed_density",
+   "reason": "construction density mismatch: computed 5/9",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "1c6c3372290a9cd49a26d397042c0e3d1cb4ca7bce939e5e0defa990f37f2ff5",
+   "mutation": "construction_drop_edge",
+   "reason": "construction density mismatch: computed 104206855/3439853568",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "a3e134c5310e954264e3888f49e49654692a502edec25050f0c7551e6d27cd1e",
+   "mutation": "construction_drop_edge",
+   "reason": "construction density mismatch: computed 9/35",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "59954832eee4c97f4bb2b67268eec7004038284aaa7edcd125b5457732ae062f",
+   "mutation": "construction_drop_edge",
+   "reason": "construction density mismatch: computed 32/81",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "c360baa0afdf40c65cf063ca40e1bf02329626264ae0b22245971da215155173",
+   "mutation": "construction_add_clique_part",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "8a1031fa454c0e067706223037111ca74c7b02850f63ad3be5270ce56d979a6e",
+   "mutation": "construction_add_clique_part",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "bbcef43d4b0c793fd346ff7982d81c9b33444ddb528bbe0380756f3a064e89b4",
+   "mutation": "construction_add_clique_part",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "d43d6243b0883a415da7618ef1aaf14211689581b04b54ca6741e32df61df99f",
+   "mutation": "construction_complete_pattern",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "02fcd696790609a22d8e61c7efb551b06c8ae3925bc8d269a92755c946febc43",
+   "mutation": "construction_complete_pattern",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "89a74fd7ae50b93aa5c1d12371392810b57cb46c5e8d4517e5aad6046600a707",
+   "mutation": "construction_complete_pattern",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "69c2dbe3dac968a537f3e8dabef8bfd8b1cf28f05745f7cf0826ff41739c752d",
+   "mutation": "construction_recursive_toggle",
+   "reason": "construction density mismatch: computed 60/211",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "cc90230a1cba284e4b05c58b27a8b24a26c00b168bd96094f587b95e387009a6",
+   "mutation": "construction_recursive_toggle",
+   "reason": "construction contains a forbidden configuration",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "388f8750290bc5fd91f0abf197a5ee215a16e8bef314dad8cda8da5e245b40b6",
+   "mutation": "construction_recursive_toggle",
+   "reason": "iterated constructions require the edge-density objective",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "d0df88562afd9108fb00f525ba0c8a74c7ffc08debe270870e59612ef337f9a3",
+   "mutation": "construction_parts_mismatch",
+   "reason": "construction weights length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "f95434f29b211137acc09b4e533b91160d180ab0e435fb4bdc4d06034b5e8f29",
+   "mutation": "construction_parts_mismatch",
+   "reason": "construction weights length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "cc37a01fe646846919ff3f103abd22db2584fb9d929c05036579b01e7ef1f85a",
+   "mutation": "construction_parts_mismatch",
+   "reason": "construction weights length",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "6ee69df309244c61f210583ae74bdb0cd6caf24ad330c49b3594519beac85b83",
+   "mutation": "construction_unsorted_edge",
+   "reason": "pattern edge must be a sorted multiset",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "2e3d01f87948e9342a991e5cd5c6897f7af47966258d1a43d5877b81961d7464",
+   "mutation": "construction_unsorted_edge",
+   "reason": "pattern edge must be a sorted multiset",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "04a261bcad240a9d5152575489b17c574da1b50bf4a81426e66b8933c6798c68",
+   "mutation": "construction_kind",
+   "reason": "construction kind",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "4d2968874c862d6933ce3a5b2a65adca2534883c2714fb58694f56162181c82e",
+   "mutation": "construction_kind",
+   "reason": "construction kind",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "3e53a60addc75b5fe97e7075837e579552ce245d170bbbd55232bd12c855be66",
+   "mutation": "construction_kind",
+   "reason": "construction kind",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "692facd2ea26f03fac8feb63822cefa0d114a7d58497fdcb558e442f73eb0389",
+   "mutation": "schema_tag",
+   "reason": "schema tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "62f61504e9990667b8832b83af96102061f91b9af3fc21820ca6514c7b92580c",
+   "mutation": "schema_tag",
+   "reason": "schema tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "b3419b8e64246261e0a6436be2dfbd798e3b47c17255f00699c4f94dec33d0d6",
+   "mutation": "schema_tag",
+   "reason": "schema tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "21e646d56b2a99b4d581737e819593853cef4820ab4384b71a49695d22639ca2",
+   "mutation": "novelty_tag",
+   "reason": "novelty tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "06a8ea569f5d9c6f9363bff9a7ec6dc21ce75ecdc35f2bc0a6fe4ac29d799413",
+   "mutation": "novelty_tag",
+   "reason": "novelty tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "6729969036f8189d2ed72cde1bb059c7e8ba5d641f3c93ed516c4e459ed12b73",
+   "mutation": "novelty_tag",
+   "reason": "novelty tag",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "4625622c078024421d0fa8dbe24976f97a3054ec1cea25f76b9b1c994e99f96a",
+   "mutation": "extra_key",
+   "reason": "certificate has unknown keys ['extra']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "831f55c8bd2443de33c1a53622a10ee256449ace509258578e43e1c27574f32c",
+   "mutation": "extra_key",
+   "reason": "certificate has unknown keys ['extra']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "c8910b26b8f2f40edfdefaadbd70f1a98b02e3f488a0acc37fb2ddad70b49812",
+   "mutation": "extra_key",
+   "reason": "certificate has unknown keys ['extra']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "cd5564da59baf5b817ce69f768718d6172a48d70ef9652e550ce8bae4f5286ca",
+   "mutation": "missing_key",
+   "reason": "certificate missing keys ['claims']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "2a79d4f46137affc465331f6654195662e05d09ce1d229e6592f3aad952a40cf",
+   "mutation": "missing_key",
+   "reason": "certificate missing keys ['claims']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "936c72501b1f1ffe65810b9e10270f049d7942c0e5ef76584aeedbf40e194eae",
+   "mutation": "missing_key",
+   "reason": "certificate missing keys ['claims']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G03_goodman_n3.json",
+   "mutant_sha256": "c2c41d3b10360907871788dee1a72470c4ecdf8a0430ee7a5df14a8bafd3362a",
+   "mutation": "block_extra_key",
+   "reason": "blocks[0] has unknown keys ['note']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "ec18cf6706a48e2ecf7f25c762c003a33b7bd0a75b75c6404320d034b2b22673",
+   "mutation": "block_extra_key",
+   "reason": "blocks[0] has unknown keys ['note']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "a1be2f99522fad2ff5f398090f7babf3f11a3f39d52185404daa40ed0a8fd93a",
+   "mutation": "block_extra_key",
+   "reason": "blocks[0] has unknown keys ['note']",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H04_K4minus_n5.json",
+   "mutant_sha256": "b6af61b2faa4a9de1a0a7b39a0dd08e27e6aae089c8d15e0eb6dd12d6a016541",
+   "mutation": "id_bad",
+   "reason": "id",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "3547974892c61e8d9ef6882b655005353201a17ac1b5b69f614ee3d80fcd1519",
+   "mutation": "id_bad",
+   "reason": "id",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "02a680f9ced36cc925e6ec1380483ebaef09e7538d4d68075f81150b1da57338",
+   "mutation": "id_bad",
+   "reason": "id",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G01_mantel_n4.json",
+   "mutant_sha256": "4fd706b57ea40b62001ee2de61d9a1c423b2eef1886097bf92f3854206108799",
+   "mutation": "raw_duplicate_key",
+   "reason": "duplicate JSON key 'n'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "5726d8f926f7fcc73e830cd56245d69ffec411dcd228ad386d4a907ca07ebd8a",
+   "mutation": "raw_duplicate_key",
+   "reason": "duplicate JSON key 'n'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "ca8ac8049ad35ab1972f094a4282bf210a3cea6f85a91b1a770de3b8db7089d8",
+   "mutation": "raw_duplicate_key",
+   "reason": "duplicate JSON key 'n'",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H02_K4_n5.json",
+   "mutant_sha256": "92fc5ea58ae1e9648844defa0e1497b9eb87e42e04228fe5d026704ee1d04274",
+   "mutation": "raw_nan",
+   "reason": "non-finite constant in JSON: NaN",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "c3b02b3ac1d6e77bd61cc72af8758ccb0df8153fd409f38fa7fe40086bb3c3e4",
+   "mutation": "raw_nan",
+   "reason": "non-finite constant in JSON: NaN",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "a294c8088bf6ece18f90f0442ead99a072fc8d6a54fc6c9e4633029ef6224e88",
+   "mutation": "raw_nan",
+   "reason": "non-finite constant in JSON: NaN",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I01_induced_K4minus_n6.json",
+   "mutant_sha256": "62e4ca915b3dafdc19b29ec29f737a691376da8a818951a168f5f58342dcb7cc",
+   "mutation": "raw_bom",
+   "reason": "BOM not allowed",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "d8e0e9ac90256af7b0787067cdfa4129ef7aef5aed864032f9d6ca8e68ac7abd",
+   "mutation": "raw_bom",
+   "reason": "BOM not allowed",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "2c3027d60c6a7b0cb5db3cccd8a206816d48432fea47eded490f124552e43800",
+   "mutation": "raw_bom",
+   "reason": "BOM not allowed",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G06_ramsey_K4_n7.json",
+   "mutant_sha256": "4ed3be428a175424c5223c2fd5118b7f16980a5b7707f9d3080550d060bde380",
+   "mutation": "raw_bad_utf8",
+   "reason": "certificate is not valid UTF-8",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "1183274b998dac4c3f4f4563ce11dcd72e81e652fd129d7408e0cb2ab48a8e76",
+   "mutation": "raw_bad_utf8",
+   "reason": "certificate is not valid UTF-8",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "d9b0f59aa37aee5b41853c628b9464519ece6afbd9fbede75cd50ccafd74fdfc",
+   "mutation": "raw_bad_utf8",
+   "reason": "certificate is not valid UTF-8",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H07_C5minus_n6.json",
+   "mutant_sha256": "820ca5f638b79e5f3b2b3cee30e2da9d1adce89968e9a63fcf4f8e106707b30d",
+   "mutation": "raw_trailing_garbage",
+   "reason": "malformed JSON: Extra data: line 1 column 45896 (char 45895)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "235e5567c1c7c35954128136aa0d136266497030eaa2e29311e1deb85a3c41a1",
+   "mutation": "raw_trailing_garbage",
+   "reason": "malformed JSON: Extra data: line 1 column 3778 (char 3777)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "722784044b10731b07497e63e9faf01ca6cc8141c966a0d464a7540f9d2be287",
+   "mutation": "raw_trailing_garbage",
+   "reason": "malformed JSON: Extra data: line 1 column 17091 (char 17090)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G04_C5_in_triangle_free_n5.json",
+   "mutant_sha256": "21fa4406f338c81c9fde3455cd71810be70f2469f4105b6dcbb2646a54045d0a",
+   "mutation": "raw_truncated",
+   "reason": "malformed JSON: Expecting value: line 1 column 2689 (char 2688)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H03_K4_n6.json",
+   "mutant_sha256": "47d2f790110adfcc682474f2cc8f82e3b157e71a09ba0b5ae6c65bf7dae88990",
+   "mutation": "raw_truncated",
+   "reason": "malformed JSON: Expecting ',' delimiter: line 1 column 39582 (char 39581)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H08_K4minus_F32_n6.json",
+   "mutant_sha256": "ef24644c0d46819b2a070fa136836987612f8c3e41d9a1897c3eba3a5b53cce0",
+   "mutation": "raw_truncated",
+   "reason": "malformed JSON: Expecting value: line 1 column 9497 (char 9496)",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H05_K4minus_n6.json",
+   "mutant_sha256": "c3ed82cf0afda019c7089746faf584f00fe79f4bfc2080d5ceb57887bd2c5536",
+   "mutation": "raw_top_level_list",
+   "reason": "certificate must be an object",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "I02_induced_K4minus_in_K4free_n6.json",
+   "mutant_sha256": "be158a630e64bd9d1f65c8189f1218deec36373708d76d32610a3f68290b873b",
+   "mutation": "raw_top_level_list",
+   "reason": "certificate must be an object",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G05_ramsey_K4_n6.json",
+   "mutant_sha256": "1de3618be6f7c96af49b47a9fce9f6211e9eb6e4a6744f1ec9535c23ac035f64",
+   "mutation": "raw_top_level_list",
+   "reason": "certificate must be an object",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "G02_turan_K4_n5.json",
+   "mutant_sha256": "310f50275940d37bff0866c346c246926e4d53c49e1fafb2de4352e098dcfbe6",
+   "mutation": "raw_exponent_number",
+   "reason": "float literal in JSON: 6e0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H01_F5_n6.json",
+   "mutant_sha256": "2c37fde76b5d8d222ce591836045e506f20210f96f8ed6f6aa4b971e26f6b222",
+   "mutation": "raw_exponent_number",
+   "reason": "float literal in JSON: 6e0",
+   "verdict": "killed"
+  },
+  {
+   "certificate": "H06_C5tight_n6.json",
+   "mutant_sha256": "992519dcca4d45513e42d6043f96b5b88f8f42fbe1e1a2f43832b1e6384cd813",
+   "mutation": "raw_exponent_number",
+   "reason": "float literal in JSON: 6e0",
+   "verdict": "killed"
+  }
+ ],
+ "mutation_kinds": 88,
+ "per_kind": {
+  "block_duplicate": {
+   "applied": 3,
+   "killed": 3
+  },
+  "block_extra_key": {
+   "applied": 3,
+   "killed": 3
+  },
+  "block_remove": {
+   "applied": 3,
+   "killed": 3
+  },
+  "blocks_empty": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_beyond_construction": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_decimal_string": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_float_json": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_int_json": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_minus_minslack": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_minus_tiny": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_nonlowest": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_plus": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_plus_sign": {
+   "applied": 3,
+   "killed": 3
+  },
+  "bound_to_construction": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_digest": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_labelled": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_min_slack": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_models": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_models_string": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_ranks": {
+   "applied": 3,
+   "killed": 3
+  },
+  "claim_tight": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_add_clique_part": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_claimed_density": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_complete_pattern": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_drop_edge": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_kind": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_parts_mismatch": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_recursive_toggle": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_unsorted_edge": {
+   "applied": 2,
+   "killed": 2
+  },
+  "construction_weight_negative": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_weight_shift": {
+   "applied": 3,
+   "killed": 3
+  },
+  "construction_weight_sum": {
+   "applied": 3,
+   "killed": 3
+  },
+  "extra_key": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_add_type_edge": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_complete_extension": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_drop": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_drop_type_edge": {
+   "applied": 2,
+   "killed": 2
+  },
+  "flag_duplicate": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_noncanonical": {
+   "applied": 1,
+   "killed": 1
+  },
+  "flag_swap": {
+   "applied": 2,
+   "killed": 2
+  },
+  "flag_unsorted_edges": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_vertex_out_of_range": {
+   "applied": 3,
+   "killed": 3
+  },
+  "flag_vertices": {
+   "applied": 3,
+   "killed": 3
+  },
+  "forbidden_add": {
+   "applied": 3,
+   "killed": 3
+  },
+  "forbidden_edge_oob": {
+   "applied": 3,
+   "killed": 3
+  },
+  "forbidden_remove": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_den_double_nonlowest": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_den_plus": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_den_zero": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_diag_bump": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_diag_negative": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_entry_bool": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_entry_float": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_entry_string": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_negate": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_offdiag_huge": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_permuted": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_rank1_indefinite": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_row_missing": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_row_short": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_scale_all": {
+   "applied": 3,
+   "killed": 3
+  },
+  "gram_zero_block": {
+   "applied": 3,
+   "killed": 3
+  },
+  "id_bad": {
+   "applied": 3,
+   "killed": 3
+  },
+  "missing_key": {
+   "applied": 3,
+   "killed": 3
+  },
+  "n_bool": {
+   "applied": 3,
+   "killed": 3
+  },
+  "n_minus": {
+   "applied": 3,
+   "killed": 3
+  },
+  "n_plus": {
+   "applied": 3,
+   "killed": 3
+  },
+  "novelty_tag": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_add_term": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_drop_edge": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_edge_repeat": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_edge_unsorted": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_empty": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_weight": {
+   "applied": 3,
+   "killed": 3
+  },
+  "objective_weight_zero": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_bad_utf8": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_bom": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_duplicate_key": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_exponent_number": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_nan": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_top_level_list": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_trailing_garbage": {
+   "applied": 3,
+   "killed": 3
+  },
+  "raw_truncated": {
+   "applied": 3,
+   "killed": 3
+  },
+  "schema_tag": {
+   "applied": 3,
+   "killed": 3
+  },
+  "sense_flip": {
+   "applied": 3,
+   "killed": 3
+  },
+  "type_add_edge": {
+   "applied": 3,
+   "killed": 3
+  },
+  "type_vertices": {
+   "applied": 3,
+   "killed": 3
+  },
+  "uniformity_swap": {
+   "applied": 3,
+   "killed": 3
+  }
+ },
+ "suite": "mutate_hypergraph_flags.py",
+ "survivor_list": [],
+ "survivors": 0
+}

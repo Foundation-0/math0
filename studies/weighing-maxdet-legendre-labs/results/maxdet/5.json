@@ -1,0 +1,15 @@
+{
+  "kind": "maxdet",
+  "n": 5,
+  "matrix": [
+    "-++++",
+    "+-+++",
+    "++-++",
+    "+++-+",
+    "++++-"
+  ],
+  "det": 48,
+  "best": 48,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-5-lower-48.yml",
+  "verdict": "N0"
+}

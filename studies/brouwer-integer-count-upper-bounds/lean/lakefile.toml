@@ -1,0 +1,4 @@
+name = "IntegerBounds"
+defaultTargets = ["Records"]
+[[lean_lib]]
+name = "Records"

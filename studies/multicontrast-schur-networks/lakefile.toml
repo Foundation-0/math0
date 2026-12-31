@@ -1,0 +1,6 @@
+name = "MultiContrastSchur"
+version = "0.1.0"
+defaultTargets = ["MultiContrastSchur"]
+
+[[lean_lib]]
+name = "MultiContrastSchur"

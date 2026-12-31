@@ -1,0 +1,1 @@
+{"D":2,"K":4,"d":5,"id":"q13_4_5_lp_all","k":"na","kind":"lp","mode":"all","n":13,"novelty":"N0","proof":{"below":[3,0,0,0,0,0,134,606,1089,1510,2010,1818,860,162],"dual":{"D0":-27,"D1":-12,"D2":-7,"D3":-2,"D4":-1,"H0":48,"H1":48,"H2":8,"H3":8}},"scope":"general_quantum","statement":"for 13 qubits at distance at least 5, dimension <= 3"}

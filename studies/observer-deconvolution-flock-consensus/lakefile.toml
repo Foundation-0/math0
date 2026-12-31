@@ -1,0 +1,6 @@
+name = "ObserverFlockOperators"
+version = "0.1.0"
+defaultTargets = ["ObserverFlockOperators"]
+
+[[lean_lib]]
+name = "ObserverFlockOperators"

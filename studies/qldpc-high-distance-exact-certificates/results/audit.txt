@@ -1,0 +1,16 @@
+113-10-9 PASS CSS gain 2 pooled gain -5
+118-10-11 PASS CSS gain 2 pooled gain 1
+120-2-13 PASS CSS gain 2 pooled gain 0
+122-6-9 PASS CSS gain 2 pooled gain 2
+128-32-8 PASS CSS gain 2 pooled gain 2
+132-2-14 PASS CSS gain 2 pooled gain 1
+136-14-11 PASS CSS gain 2 pooled gain 2
+140-20-9 PASS CSS gain 4 pooled gain 0
+144-18-10 PASS CSS gain 6 pooled gain -2
+150-30-11-b PASS CSS gain 6 pooled gain -9
+160-32-10-c PASS CSS gain 10 pooled gain 10
+63-13-8 PASS CSS gain 1 pooled gain -4
+78-2-10 PASS CSS gain 2 pooled gain 0
+79-17-7 PASS CSS gain 1 pooled gain 1
+90-2-11 PASS CSS gain 2 pooled gain 0
+PASS. 15 codes, 30 exhaustive side bounds, 240 rejected mutations, 15 official receipts, all inventory comparisons.

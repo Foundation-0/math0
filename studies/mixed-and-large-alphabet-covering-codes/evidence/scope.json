@@ -1,0 +1,13 @@
+{
+  "excluded_uniform_triples": 116,
+  "exclusion_digest_sha256": "337c0c48bbe9118d7a610411d3e8416054341cdae7c319e284d86b9f4ef0d2cf",
+  "digest_format": "ASCII header q, n, R separated by tabs. Triples in increasing lexicographic order. LF after every row.",
+  "selected_uniform": 11,
+  "shared_uniform": 0,
+  "selected_mixed": 53,
+  "mixed_domain": "Every mixed entry has at least one ternary and one binary coordinate. These are disjoint from all uniform entries.",
+  "leaps_table_cells": 211,
+  "leaps_omitted_by_exclusion": 1,
+  "leaps_stored_after_exclusion": 210,
+  "selected_from_leaps": 0
+}

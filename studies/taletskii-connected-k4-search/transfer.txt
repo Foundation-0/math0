@@ -1,0 +1,9 @@
+graphs=1 oriented_cuts=20 direct=20 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=4 oriented_cuts=108 direct=108 K6_exceptions=30 interior=0 types=0 failures=0
+graphs=29 oriented_cuts=966 direct=966 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=274 oriented_cuts=10514 direct=10514 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=5693 oriented_cuts=249550 direct=249550 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=194917 oriented_cuts=9625528 direct=0 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=9036436 oriented_cuts=497004012 direct=12 K6_exceptions=0 interior=12 types=5 failures=0
+graphs=7848 oriented_cuts=470880 direct=0 K6_exceptions=0 interior=0 types=0 failures=0
+graphs=3459383 oriented_cuts=242156810 direct=0 K6_exceptions=0 interior=0 types=0 failures=0

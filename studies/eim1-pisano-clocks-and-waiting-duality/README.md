@@ -2,7 +2,7 @@
 
 In December 2026 the developer of the experimental model EIM-1 published *A Sonnet for Another Machine*, a report on a group of AI agents that wrote poems, clocks, puzzles and codes. This folder extracts the mathematics from those artifacts, proves it, and checks it by exact computation. It also tests which likenesses between the pieces are more than chance.
 
-It holds two Lean 4 files, two Python programs that use only the standard library, the written proofs, and three files of data taken from the report. The story behind it is in the [blog post](../../content/blog/05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md).
+It holds three Lean 4 files, two Python programs that use only the standard library, the written proofs, and three files of data taken from the report. The story behind it is in the [blog post](../../content/blog/05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md).
 
 **Status:** all Lean and Python checks pass as recorded below. The proofs have not been reviewed by a person, and none of the results is claimed as new.
 
@@ -59,8 +59,10 @@ The 13 Lean theorems on sparse bitfields, queues, unequal costs and batching are
 | `PROOFS.md` | Statements, proofs, limits and earlier work |
 | `PisanoClocksWaitingDuality.lean` | 21 theorems about single pieces |
 | `Eim1DeepSynthesis.lean` | 18 theorems that join the pieces, and 5 helpers |
+| `Eim1BlitzTheorems.lean` | 44 theorems on the copy spectrogram, golden-angle three-distance recurrence, shifted-key induction horizon, quadratic unit rigidity, Galois discriminants, dual-cone $C_5$ chords and cube counts |
 | `verify_pisano_waiting.py` | 37 exact checks |
 | `verify_deep_interweaving.py` | 81 exact checks |
+| `verify_eim1_continuum.py` | 9 exact algebraic, integral-homology, MacWilliams and 16-test matched-null checks (standard library only) |
 | `eim1_data.json` | Transcribed from the report: the raster, the quoted lines and times, the two clock letters, log entry 31, the initials of the vow, the numbers in the text |
 | `eim1_page_payload_extract.json` | Taken from the report's page: posts per half hour, dated excerpts, the ring table, the 926 page names |
 | `eim1_timed_messages_extract.json` | Taken from the same page: more dated excerpts, and counts of phrases in the fable |
@@ -73,15 +75,18 @@ From this folder:
 ```bash
 lean PisanoClocksWaitingDuality.lean
 lean Eim1DeepSynthesis.lean
-for f in verify_pisano_waiting.py verify_deep_interweaving.py; do
+lean Eim1BlitzTheorems.lean
+for f in verify_pisano_waiting.py verify_deep_interweaving.py verify_eim1_continuum.py; do
   python3 -I -B "$f" && python3 -I -O -B "$f" && python3 -I -B -W error "$f"
 done
 sha256sum -c SHA256SUMS
 ```
 
-- **Lean 4.37.1:** both files exit with 0, in about 25 seconds and 2 seconds. Neither imports anything beyond Lean's own `Init`, contains `sorry`, declares an axiom or uses `native_decide`. The theorems use at most `propext`, `Classical.choice` and `Quot.sound`, Lean's standard axioms.
+- **Lean 4.37.1:** all three files exit with 0 with no warnings. None imports anything beyond Lean's own `Init`, contains `sorry`, declares an axiom or uses `native_decide`. The theorems use at most `propext`, `Classical.choice` and `Quot.sound`, Lean's standard axioms.
 
-- **Python 3:** each program exits with 0 in all three modes and gives the same output byte for byte, in one to three seconds. The first prints `37/37 checks passed`, with SHA-256 `ac2e9ad2e0a0ac7c335fbfbb259415111ad687c6fa57bba24c7d87ad5ae3deb3`. The second prints `81/81 checks passed`, with `5cd68cb91abc8ee9b37a2d4b807b4425468a43b35108db127e7be5fbdc89c97c`.
+- **Python 3:** each program exits with 0 in all three modes and gives the same output byte for byte. The first prints `37/37 checks passed`, with SHA-256 `ac2e9ad2e0a0ac7c335fbfbb259415111ad687c6fa57bba24c7d87ad5ae3deb3`. The second prints `81/81 checks passed`, with `5cd68cb91abc8ee9b37a2d4b807b4425468a43b35108db127e7be5fbdc89c97c`.
+
+- The third program (`verify_eim1_continuum.py`) prints `9/9 checks passed`, with SHA-256 `e15ced731cc9ce69bc5238fc481cf29ac7be1d276166f0a90c5a26a430bd0d6d`, verifying Galois degree 48, zero-torsion integral homology, 65-term MacWilliams duality and 16 matched-null tests at $B = 5{,}000$.
 
 - Neither program has `assert` statements, so `-O` skips nothing, and both decide every check with whole numbers or fractions. The second also refuses input files that differ from the ones it was written for.
 

@@ -1,0 +1,405 @@
+{
+  "access_date": "2026-12-27",
+  "scope": "Full ordered product of two independent symmetric 3 by 3 matrices. Original coordinates, shared two-input gates, no divisions or unpaid basis conversions. The comparison is against fixed published maps. No priority or unrestricted additive lower bound follows from this source audit.",
+  "comparison": {
+    "Khoruzhii, Gelß and Pokutta": {
+      "title": "Faster Algorithms for Structured Matrix Multiplication via Flip Graph Search",
+      "citation": "arXiv:2511.10786v2, Table 3, ss row at n = 3. The nnz column counts tensor entries, not factor weights.",
+      "rank_upper": {
+        "F2": 15,
+        "F3": 14,
+        "Z": 15,
+        "Q": 14
+      },
+      "paper": {
+        "url": "https://arxiv.org/pdf/2511.10786",
+        "sha256": "3baf7ffd1975e242499a74af33d4f3d30b8c352fa099dd4d6f46e3aa69da988b"
+      },
+      "version_listing": {
+        "url": "https://arxiv.org/abs/2511.10786",
+        "sha256": "286fe434a245b275197697c87b13e66853d32ac27ee7025d46a98aa56e9768b4"
+      },
+      "factor_list": {
+        "url": "https://api.github.com/repos/khoruzhii/flip-cpd/git/trees/main?recursive=1",
+        "sha256": "55be63b49ff084cc66d7f69b64793f5c78ecafeca8bf35d101b27d23211035cd"
+      },
+      "file": {
+        "url": "https://raw.githubusercontent.com/khoruzhii/flip-cpd/9eeb17f487f14103d7128cf290ae61535d8983b1/data/schemes_paper/ss-333-rank15-rec-0-0-0-z.txt",
+        "sha256": "da11783d2c771b274a1cc77a73c686f39dc243dfe2fdf077943115371134c46a"
+      },
+      "license": {
+        "url": "https://raw.githubusercontent.com/khoruzhii/flip-cpd/main/LICENSE",
+        "sha256": "77c054e901d012d441ca217a22cbca1ed9b2c13cb8287c2438454419857a522c"
+      },
+      "factor_weight": [
+        30,
+        45,
+        33
+      ],
+      "separate_additions": 69,
+      "shared_additions": [
+        12,
+        15,
+        21
+      ],
+      "attribution": "We derived 48 for these fixed factors over Z and F2. The article lists ranks. The original text and its license are in data/. The new schedule in published.txt attains the bound."
+    },
+    "Dustin Reed": {
+      "title": "Exact Tensor Rank and Border Rank of 3 × 3 Symmetric Matrix Multiplication Across All Fields and a General Lower Bound in Arbitrary Dimension",
+      "citation": "DOI 10.5281/zenodo.25469924, v2.0.1, Theorem 1.3 on p. 3, Corollary 1.7 and Remark 1.8 on p. 4.",
+      "landing": {
+        "url": "https://zenodo.org/records/25469924",
+        "sha256": "f3ca9132250059bf4f2e56ef8a4c41b82fc4dae9c9f2bb99a12b0f3ef85066cd"
+      },
+      "latest_record": {
+        "url": "https://zenodo.org/api/records/25469924",
+        "sha256": "d928e2a85efd4beae896307ee4bcd983a68188b5426c2f72e8c162ca04575b64"
+      },
+      "paper": {
+        "url": "https://zenodo.org/records/25469924/files/pub_sym3_exact_rank14_wave5_2026_v2_0_1-manuscript.pdf",
+        "sha256": "3d6753b8acf5dd9c44df0b522fd77a58c160c1d9b0a099ce5d4fe905bfa02c88"
+      },
+      "rank": {
+        "F2": 15,
+        "Z": 15
+      },
+      "attribution": "The preprint credits the rank-15 upper bound to the preceding file. This is one shared baseline. The lower bound is cited, not replayed here."
+    },
+    "this study": {
+      "integer": {
+        "rank_upper": 15,
+        "additions": [
+          13,
+          13,
+          21
+        ],
+        "weight": [
+          37,
+          37,
+          41
+        ],
+        "saves": 1
+      },
+      "binary": {
+        "rank_upper": 15,
+        "additions": [
+          12,
+          12,
+          20
+        ],
+        "weight": [
+          37,
+          36,
+          49
+        ],
+        "saves": 4
+      }
+    }
+  },
+  "general_multiplication": {
+    "scope": "Different tensors with unrestricted inputs. No symmetric pair of size three was identified in these comparison tables. Counts are those of the named source or algorithm. Null indicates an omitted row.",
+    "format_order": [
+      "2x3x3",
+      "2x3x4",
+      "2x4x4",
+      "3x3x3",
+      "3x3x4",
+      "3x4x4"
+    ],
+    "Sedoglavic": {
+      "source": {
+        "url": "https://fmm.univ-lille.fr/",
+        "sha256": "9cfa357e2d950285c24540e8dce6f9f1b325156af1280ed7a41f3691dc4e297b"
+      },
+      "bibliography": {
+        "url": "https://fmm.univ-lille.fr/biblio.html",
+        "sha256": "2ef21c358f8a8ff66f9ac7145cce498980945cc4ee41298dc3daa45ccb4a7523"
+      },
+      "version": "310e308547a55f7a353e3b294162f22e95ea7fa3",
+      "citation": "Dataset, fast tensor rank column. Main table has no shared-addition column.",
+      "ranks": [
+        15,
+        20,
+        26,
+        23,
+        29,
+        38
+      ],
+      "credits": [
+        "Hopcroft and Kerr 1971",
+        "Hopcroft and Kerr 1971",
+        "Hopcroft and Kerr 1971",
+        "Laderman 1976",
+        "Smirnov 2013",
+        "Smirnov 2013"
+      ]
+    },
+    "Smirnov": {
+      "citation": "The bilinear complexity and practical algorithms for matrix multiplication, Comput. Math. Math. Phys. 53, 1781–1795 (2013), DOI 10.1134/S0965542513120129.",
+      "metadata": {
+        "url": "https://api.crossref.org/works/10.1134/S0965542513120129",
+        "sha256": "12a81751340074a738e57dd5532e76bc2fa329c6868d755f4d733a24dfdaa039"
+      },
+      "3x3x4_rank29": {
+        "url": "https://fmm.univ-lille.fr/3x3x4_tensor.mpl.bz2",
+        "sha256": "162a2b215c1dd75100030c30073fd6669905274864c8b95c116a95a4faee62b8"
+      },
+      "3x4x4_rank38": {
+        "url": "https://fmm.univ-lille.fr/3x4x4_tensor.mpl.bz2",
+        "sha256": "4d3e99b62e91a60702983922917f6aa0edd71993884426f6bcb53183cdae7711"
+      },
+      "scope": "Checked catalogue attribution and counted 29 and 38 triads in the respective tensor files. Publisher article unavailable. No additive count inferred."
+    },
+    "Kauers and Moosbauer": {
+      "paper": {
+        "url": "https://arxiv.org/pdf/2212.01175",
+        "sha256": "4964ffd10a9940da3888d444e15b11c27ca1f0b1bbaeaa3857de424e19c09914"
+      },
+      "citation": "Flip Graphs for Matrix Multiplication, arXiv:2212.01175v1, Table 1, ranks found.",
+      "ranks": [
+        15,
+        20,
+        26,
+        23,
+        29,
+        38
+      ]
+    },
+    "Moosbauer and Poole": {
+      "paper": {
+        "url": "https://arxiv.org/pdf/2502.04514",
+        "sha256": "5fc3f1d97bb18c2e9f73a93051f86ee552a3d656609ceaf4fd988e9456f0e6f6"
+      },
+      "citation": "Flip Graphs with Symmetry and New Matrix Multiplication Schemes, arXiv:2502.04514v1, abstract and final results.",
+      "general_rank_upper": {
+        "5x5x5": 93,
+        "6x6x6": 153
+      }
+    },
+    "Fawzi et al.": {
+      "citation": "Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022), DOI 10.1038/s41586-022-05172-4. AlphaTensor algorithm archives, final factor dimension in each indexed entry.",
+      "index": {
+        "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/main/README.md",
+        "sha256": "bfdcfb91b5e82aec13f3d0117246b92bedbc0b342543ef072e8a48d16bfb6c1d"
+      },
+      "F2": {
+        "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/main/algorithms/factorizations_f2.npz",
+        "sha256": "70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da"
+      },
+      "standard": {
+        "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/main/algorithms/factorizations_r.npz",
+        "sha256": "4d59571a2537a9472e8229176d5ebe2925f3e041ad403c095b41853026caec33"
+      },
+      "ranks_in_both": [
+        15,
+        20,
+        26,
+        23,
+        29,
+        38
+      ]
+    },
+    "Novikov et al.": {
+      "paper": {
+        "url": "https://arxiv.org/pdf/2506.13131",
+        "sha256": "eae1f3c56d13ebc4966e4efc57d40ee27cbb4af55329770c113dedf14460970b"
+      },
+      "citation": "AlphaEvolve, arXiv:2506.13131v1, Appendix Table 3, achieved ranks. The table also includes complex schemes for other sizes.",
+      "ranks": [
+        15,
+        20,
+        26,
+        23,
+        29,
+        38
+      ]
+    },
+    "Mårtensson and Stankovski Wagner": {
+      "citation": "The Number of the Beast, ePrint 2024/2063, Tables 2–4. On Why and How to Minimize the Arithmetic Complexity of Fast Matrix Multiplication Algorithms, ePrint 2026/849, Tables 3.2–3.6. Greedy Potential, standard coordinates.",
+      "records": [
+        {
+          "url": "https://eprint.iacr.org/2024/2063",
+          "sha256": "f97e255e2815a4e57cc258c8970e69ff2ac2446f32a1ad0d76abf666cc520624"
+        },
+        {
+          "url": "https://eprint.iacr.org/2026/849",
+          "sha256": "879234bf3fc2e336a21f225c49a6264ff5af9d595c95326d580c642e194d8b01"
+        }
+      ],
+      "full_text_mirrors": [
+        {
+          "url": "https://opencryptology.org/2024/2063.pdf",
+          "sha256": "e8e44a12e061acbdbc56115650ae402bd4f8d6e09a11ba194e2ceec41e2d9767"
+        },
+        {
+          "url": "https://opencryptology.org/2026/849.pdf",
+          "sha256": "c095482d4bc6a410171092bc6b37ef4e2a1d07808c076149f0f183704fbff3d6"
+        }
+      ],
+      "code_indexes": [
+        {
+          "url": "https://raw.githubusercontent.com/ErikMaartensson/fmm_add_reduction/main/README.md",
+          "sha256": "66b845afbceac9a21c0ff5f4875b7e30983d330a1b77ee7a2125ad39399bef28"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/werekorren/fmm_add_reduction/main/README.md",
+          "sha256": "37b319e0a3cb960cb612d56e1b53ac61bdfcdd673a0cd9ebafd9599cc055e842"
+        }
+      ],
+      "Moosbauer_Z_tables_3_and_3.4": [
+        48,
+        99,
+        173,
+        null,
+        105,
+        198
+      ],
+      "Moosbauer_binary_tables_4_and_3.5": [
+        48,
+        76,
+        113,
+        null,
+        104,
+        166
+      ],
+      "table_3.3_ternary_AlphaTensor_then_AlphaEvolve_at_333": [
+        46,
+        60,
+        94,
+        64,
+        null,
+        null
+      ],
+      "table_3.6_AlphaTensor_binary": [
+        44,
+        57,
+        87,
+        67,
+        96,
+        124
+      ],
+      "note": "The alternative basis column gives 42 for 233, excluding conversions. It is a different cost model. Orders are kept as printed because exchanging the output and an input can change the addition count.",
+      "table_3.1": {
+        "Laderman_333": 62,
+        "Smirnov_333": 68
+      },
+      "table_3.2": {
+        "Hopcroft_Kerr_323": 43,
+        "Grey_423_best_shown": 52,
+        "Grey_234": 62,
+        "Smirnov_343": 95
+      }
+    },
+    "Mårtensson, Stankovski Wagner and Stapleton": {
+      "paper": {
+        "url": "https://arxiv.org/pdf/2601.05272",
+        "sha256": "af31209511b9ad60032a1002dfb35b2df377cfd292b235bd1043c9989509912b"
+      },
+      "citation": "arXiv:2601.05272v1, Table 2, general 3x3, 23 products and 59 additions."
+    },
+    "Perminov": {
+      "table": {
+        "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/master/docs/additions.md",
+        "sha256": "4ae15d74ee61457731a72f822db45cd5c313db594ddff5bb02cb6f2ccc7dd4ee"
+      },
+      "citation": "FastMatrixMultiplication, docs/additions.md, Reduced additions, ZT rows in the stated order. These are catalogue upper bounds.",
+      "rank": [
+        15,
+        20,
+        26,
+        23,
+        29,
+        38
+      ],
+      "additions": [
+        43,
+        54,
+        81,
+        55,
+        87,
+        122
+      ],
+      "stages": [
+        [
+          10,
+          13,
+          20
+        ],
+        [
+          12,
+          16,
+          26
+        ],
+        [
+          18,
+          27,
+          36
+        ],
+        [
+          13,
+          14,
+          28
+        ],
+        [
+          21,
+          24,
+          42
+        ],
+        [
+          32,
+          34,
+          56
+        ]
+      ],
+      "earlier_result": {
+        "url": "https://arxiv.org/pdf/2512.21980",
+        "sha256": "8187c1ffd0abcb8f729cac3e21b2bca6eb79f371738a4eaf578ea2aab5a33b89"
+      },
+      "prior_additions_333": 58
+    },
+    "Sidebottom": {
+      "standard": {
+        "url": "https://arxiv.org/pdf/2610.27451",
+        "sha256": "e344c904638570c2355cc034ccfcd86ca0c1e4bab5362ce0ed159a68c8421b54"
+      },
+      "citation": "arXiv:2610.27451v1, abstract, 23 products and 55 additions (13 + 14 + 28). Sections 4 and 5 explain closure and transposition.",
+      "alternative": {
+        "url": "https://arxiv.org/pdf/2611.12907",
+        "sha256": "b62f2efe34d88f9da7b638304e75a0a0b0baf9b4b8fe7e261310757cea920515"
+      },
+      "alternative_note": "arXiv:2611.12907v1, 51 per recursive step excludes conversion cost."
+    },
+    "Tomar, Rousseau and Rudich": {
+      "paper": {
+        "url": "https://arxiv.org/pdf/2612.19539",
+        "sha256": "c0ed668e0bdc6fd1e447c1f76432aa459e613df8611fbea97d51657390a2b50f"
+      },
+      "citation": "Optimal 3 × 3 Matrix Multiplication over Z, arXiv:2612.19539v1, abstract and Section 6. Rank 23 over F2 and Z. At 23 products, 139 minimum weight and 50 to 55 additions with reuse."
+    }
+  },
+  "additional_checks": {
+    "zenodo_queries": [
+      {
+        "url": "https://zenodo.org/api/records?q=%22symmetric%20matrix%20multiplication%22&size=20",
+        "sha256": "af0b839d4424dffec0e0a196d7dfac190610c27067effd0f55a45a3567e76125"
+      },
+      {
+        "url": "https://zenodo.org/api/records?q=%22symmetric%20matrices%22%20AND%20%22bilinear%22%20AND%20%22multiplication%22&size=20&sort=mostrecent",
+        "sha256": "953098c7d86cdfe5fea2dbacf5b44f4bcfff9791b9b28b922462b01a709b0b27"
+      },
+      {
+        "url": "https://zenodo.org/api/records?q=%22ss3%22%20AND%20%22rank%22%20AND%20%22matrix%22&size=20",
+        "sha256": "c0e3a9b5ef6f16be65d12c3c078afac83b2d4eb3a303d6eb58d4316b0679dae5"
+      },
+      {
+        "url": "https://zenodo.org/api/records?q=%22additions%22%20AND%20%22matrix%20multiplication%22&size=20&sort=mostrecent",
+        "sha256": "c1a8efef7028c527e8373740bfa9a128922cfa1ed0da5a44c883578c63f6de22"
+      }
+    ],
+    "related_records": {
+      "10.5281/zenodo.25370572": "Reed, larger dimensions and other input structures.",
+      "10.5281/zenodo.25416458": "Reed, general dimension construction with 6 invertible. This does not supply a rank-14 integer or binary formula."
+    },
+    "other_structured_rows": "Table 3 of arXiv:2511.10786 lists 4x4 kk at 21 over F2 and 20 over F3, 5x5 kk at 45 over F2 and 48 over Z, 3x3 sg at 18 and 4x4 uu at 19 over Z. These are source-specific upper bounds, not priority claims."
+  }
+}

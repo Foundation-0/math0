@@ -1,0 +1,67 @@
+test                                                       expect  outcome
+baseline detect09                                          accept  ACCEPTED
+baseline detect11                                          accept  ACCEPTED
+baseline detect13                                          accept  ACCEPTED
+baseline detect15                                          accept  ACCEPTED
+baseline detect17                                          accept  ACCEPTED
+baseline detect19                                          accept  ACCEPTED
+baseline detect21                                          accept  ACCEPTED
+baseline detect23                                          accept  ACCEPTED
+baseline detect25                                          accept  ACCEPTED
+baseline code05                                            accept  ACCEPTED
+baseline code10                                            accept  ACCEPTED
+baseline ame04                                             accept  ACCEPTED
+baseline ame08                                             accept  ACCEPTED
+baseline ame12                                             accept  ACCEPTED
+invalid UTF-8 byte                                         reject  rejected(Invalid: malformed JSON: UnicodeDecodeError)
+UTF-8 BOM prefix                                           reject  rejected(Invalid: malformed JSON: JSONDecodeError)
+trailing garbage                                           reject  rejected(Invalid: malformed JSON: JSONDecodeError)
+empty input                                                reject  rejected(Invalid: malformed JSON: JSONDecodeError)
+top-level array                                            reject  rejected(Invalid: schema)
+top-level number                                           reject  rejected(Invalid: schema)
+deep nesting 100000                                        reject  rejected(Invalid: malformed JSON: RecursionError)
+oversize 262145 bytes                                      reject  rejected(Invalid: target or size)
+non-bytes input (str)                                      reject  rejected(Invalid: target or size)
+unknown target name                                        reject  rejected(Invalid: target or size)
+5000-digit integer in U                                    reject  rejected(Invalid: malformed JSON: ValueError)
+4000-digit numerator in dual budget                        reject  rejected(Invalid: no strict contradiction)
+float token                                                reject  rejected(Invalid: noninteger JSON number)
+exponent token                                             reject  rejected(Invalid: noninteger JSON number)
+NaN token                                                  reject  rejected(Invalid: noninteger JSON number)
+unicode-escaped duplicate key \u0055                       reject  rejected(Invalid: duplicate JSON key)
+negative zero denominator                                  reject  rejected(Invalid: noncanonical rational)
+-0 numerator in price8 (equals 0)                          accept  ACCEPTED
+spin != gamma                                              reject  rejected(Invalid: spin multiplier)
+price1 below f^2/(C-f) (indefinite block)                  reject  rejected(Invalid: negative pivot)
+price1 above minimum (PSD, residual shrinks)               reject  rejected(Invalid: residual norm)
+root u with u^2 > A                                        reject  rejected(Invalid: lower square root)
+r > p                                                      reject  rejected(Invalid: Young weights)
+budget mu too small                                        reject  rejected(Invalid: budget multiplier)
+lambda = 0                                                 reject  rejected(Invalid: Young weights)
+tangent L0 = 0                                             reject  rejected(Invalid: no strict contradiction)
+rho = 0                                                    reject  rejected(Invalid: residual norm)
+cubic tangent v = 0                                        reject  rejected(Invalid: tangent scales)
+shell row C = 1                                            reject  rejected(Invalid: even energy)
+LP shadow multiplier eta = 0                               reject  rejected(Invalid: negative pivot)
+LP reverse2 = 0                                            reject  rejected(Invalid: no strict contradiction)
+AME weight = 0                                             reject  rejected(Invalid: swap weight)
+header K lowered to 108                                    reject  rejected(Invalid: header K)
+U tightened to 107                                         reject  rejected(Invalid: conclusion)
+gap overstated                                             reject  rejected(Invalid: gap mismatch)
+shell(): h < 1 (n=9,K=129)                                 reject  rejected(Invalid: density)
+shell(): h > 6/5 (n=9,K=100)                               reject  rejected(Invalid: density)
+shell(): even n=10                                         reject  rejected(Invalid: detection parameters)
+shell(): n=7 < 9                                           reject  rejected(Invalid: detection parameters)
+shell(): d=3                                               reject  rejected(Invalid: detection parameters)
+swap(): K=2                                                reject  rejected(Invalid: AME parameters)
+swap(): non-AME d                                          reject  rejected(Invalid: AME parameters)
+linear(): q=3                                              reject  rejected(Invalid: spin alphabet)
+linear(): K=6 (a real code exists)                         reject  rejected(Invalid: no strict contradiction)
+psd(): [[0,1],[1,0]]                                       reject  rejected(Invalid: null pivot with coupling)
+psd(): 3x3 indefinite with zero leading pivot              reject  rejected(Invalid: negative pivot)
+psd(): 3x3 PSD singular                                    accept  ACCEPTED
+psd(): empty                                               reject  rejected(Invalid: square)
+
+portfolio digest now   : 64223806cd629bc147486d1e95a753b708e0f2fa158a0b56958ea0bf2a2eda7d
+portfolio digest logged: 64223806cd629bc147486d1e95a753b708e0f2fa158a0b56958ea0bf2a2eda7d (match)
+TESTS 62  unexpected 0  uncontrolled-rejections 0  stale-log False

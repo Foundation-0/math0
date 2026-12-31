@@ -326,8 +326,8 @@ def read_figure(tok, number: int) -> tuple[dict | None, list[str]]:
 def figure_html(fig: dict, caption: str) -> str:
     """js/heroes.js fills the canvas, the line under it and the row of controls."""
     n, params = fig["number"], json.dumps(fig["params"], ensure_ascii=False)
-    return f"""<figure class="blog-inline-figure" id="figure-{n}" data-visual="{esc(fig["visual"])}" data-params="{esc(params)}">
-<div class="fig-frame"><canvas role="img" aria-label="{esc(fig["alt"])}"></canvas></div>
+    return f"""<figure class="blog-inline-figure inline-interactive-figure" id="figure-{n}" data-visual="{esc(fig["visual"])}" data-params="{esc(params)}">
+<div class="fig-frame"><canvas width="1" height="1" role="img" aria-label="{esc(fig["alt"])}"></canvas></div>
 <p class="fig-read"></p>
 <div class="fig-bar" role="group" aria-label="Controls of figure {n}"></div>
 <figcaption><a class="fig-num" href="#figure-{n}">Figure {n}.</a> {caption}</figcaption>

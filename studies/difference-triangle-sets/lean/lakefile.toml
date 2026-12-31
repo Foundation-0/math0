@@ -1,0 +1,6 @@
+name = "triangles"
+version = "1.0.0"
+defaultTargets = ["Triangles"]
+
+[[lean_lib]]
+name = "Triangles"

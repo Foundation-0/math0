@@ -1,0 +1,16 @@
+{
+"484-44-12": {"w": 5, "period": 22, "source": "154-14-8", "coords": [2, 15, 21, 4], "seed": 25, "draw": 3153, "passed": 2959, "fixed_first": false, "limit": 0},
+"506-46-12": {"w": 5, "period": 23, "source": "154-14-8", "coords": [4, 18, 16, 2], "seed": 32, "draw": 595, "passed": 582, "fixed_first": false, "limit": 0},
+"528-48-12": {"w": 5, "period": 24, "source": "154-14-8", "coords": [6, 21, 7, 12], "seed": 32, "draw": 722, "passed": 715, "fixed_first": false, "limit": 0},
+"572-52-12": {"w": 5, "period": 26, "source": "154-14-8", "coords": [1, 14, 5, 23], "seed": 688, "draw": 142, "passed": 142, "fixed_first": false, "limit": 0},
+"590-118-16": {"w": 7, "period": 59, "source": "210-42-11", "coords": [1, 39, 14, 20], "seed": 65, "draw": 6846, "passed": 131, "fixed_first": true, "limit": 304},
+"608-156-18": {"w": 8, "period": 76, "source": "472-122-16", "coords": [61, 58, 74, 51, 42, 71], "seed": 62, "draw": 5486, "passed": 49, "fixed_first": false, "limit": 83},
+"610-122-16": {"w": 7, "period": 61, "source": "210-42-11", "coords": [1, 12, 14, 5], "seed": 416, "draw": 11125, "passed": 148, "fixed_first": true, "limit": 300},
+"612-68-18": {"w": 6, "period": 34, "source": "468-52-16", "coords": [25, 21, 6], "seed": 32, "draw": 1590, "passed": 876, "fixed_first": false, "limit": 0},
+"616-158-18": {"w": 8, "period": 77, "source": "472-122-16", "coords": [38, 14, 12, 33, 32, 31], "seed": 42, "draw": 2029, "passed": 11, "fixed_first": false, "limit": 82},
+"616-56-12": {"w": 5, "period": 28, "source": "154-14-8", "coords": [22, 1, 22, 7], "seed": 437, "draw": 63, "passed": 63, "fixed_first": false, "limit": 0},
+"620-124-16": {"w": 7, "period": 62, "source": "210-42-11", "coords": [1, 59, 26, 7], "seed": 358, "draw": 5349, "passed": 65, "fixed_first": true, "limit": 300},
+"630-126-16": {"w": 7, "period": 63, "source": "210-42-11", "coords": [1, 42, 34, 57], "seed": 28, "draw": 299, "passed": 10, "fixed_first": true, "limit": 296},
+"640-128-17": {"w": 7, "period": 64, "source": "210-42-11", "coords": [1, 27, 32, 13], "seed": 80, "draw": 15256, "passed": 122, "fixed_first": true, "limit": 292},
+"720-60-13": {"w": 5, "period": 30, "source": "984-82-13", "coords": [10, 26, 25, 23], "seed": 392, "draw": 3210, "passed": 3149, "fixed_first": false, "limit": 0}
+}

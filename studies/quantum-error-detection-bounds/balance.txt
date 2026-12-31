@@ -1,0 +1,9 @@
+9 shadow and moment rows balanced, floor(1000000 G) 17418
+11 shadow rows balanced
+13 shadow and moment rows balanced, floor(1000000 G) 706042
+15 shadow and moment rows balanced, floor(1000000 G) 153300
+17 shadow and moment rows balanced, floor(1000000 G) 4011
+19 shadow and moment rows balanced, floor(1000000 G) 17254
+21 shadow and moment rows balanced, floor(1000000 G) 6685
+23 shadow and moment rows balanced, floor(1000000 G) 1286
+25 shadow and moment rows balanced, floor(1000000 G) 633

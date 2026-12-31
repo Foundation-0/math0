@@ -1,0 +1,282 @@
+{
+  "index": {
+    "url": "https://aeb.win.tue.nl/codes/",
+    "final_url": "https://aeb.win.tue.nl/codes/",
+    "utc": "2026-12-27T21:12:07.814240+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:08 GMT",
+    "last_modified": null,
+    "size": 6274,
+    "sha256": "babacfc7597ab8cada5e9c6997509e9d8f0c5672e6e31467d347e208bc29586c"
+  },
+  "Andw.html": {
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "final_url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:08 GMT",
+    "last_modified": "Sun, 27 Dec 2026 17:55:02 GMT",
+    "size": 134062,
+    "sha256": "46334a0c8d9c17beb9a6aa587c0fefa4d794090b2bb1becccc5122ca12eeee71"
+  },
+  "Andw3.html": {
+    "url": "https://aeb.win.tue.nl/codes/Andw3.html",
+    "final_url": "https://aeb.win.tue.nl/codes/Andw3.html",
+    "utc": "2026-12-27T21:12:09.252107+00:00",
+    "http": 404,
+    "date_header": "Sun, 27 Dec 2026 21:12:09 GMT",
+    "last_modified": "Wed, 31 Jul 2024 08:51:49 GMT",
+    "size": 808,
+    "sha256": "b9347f234dc3c8d56e015e86d88a1400415db8f7a5ad91f02b6a2323c10a4187"
+  },
+  "ternary-1.html": {
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "final_url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:10 GMT",
+    "last_modified": "Sat, 26 Dec 2026 23:44:45 GMT",
+    "size": 10532,
+    "sha256": "4a31b71f3e4c784fc735d736cdeab5e43c033e1bd3d23082a9c15082642b61d5"
+  },
+  "quaternary-1.html": {
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "final_url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:10 GMT",
+    "last_modified": "Fri, 04 Dec 2026 09:06:15 GMT",
+    "size": 6162,
+    "sha256": "0f458d588012e0e3ff7df3ac1d65d1620fdc2fdbd3b9bd5fcf56140334fa80b4"
+  },
+  "binary-1.html": {
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "final_url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:11 GMT",
+    "last_modified": "Mon, 21 Dec 2026 19:00:49 GMT",
+    "size": 13453,
+    "sha256": "21dda8ab39fc20d696c77e1aa1c1cef94a7f1f6c4d45edd779c2d902404c678c"
+  },
+  "cwc": {
+    "url": "https://aeb.win.tue.nl/codes/cwc/",
+    "final_url": "https://aeb.win.tue.nl/codes/cwc/",
+    "utc": "2026-12-27T21:12:21.537462+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:21 GMT",
+    "last_modified": null,
+    "size": 2400,
+    "sha256": "23e20e3a016fbe5f6631dfe478b56600ed1478e7498cf02073e8bbe9966cbbd8"
+  },
+  "23codes.html": {
+    "url": "https://aeb.win.tue.nl/codes/23codes.html",
+    "final_url": "https://aeb.win.tue.nl/codes/23codes.html",
+    "utc": "2026-12-27T21:12:22.069771+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:22 GMT",
+    "last_modified": "Sat, 26 Dec 2026 23:35:53 GMT",
+    "size": 52520,
+    "sha256": "8ba38c15dcb81222ab5fc52d4d34f2666d627f2f1ce692bdb597f54b03b59e98"
+  },
+  "5ary-1.html": {
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "final_url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:12:23 GMT",
+    "last_modified": "Wed, 25 Nov 2026 20:03:11 GMT",
+    "size": 5772,
+    "sha256": "36c35b0e601cbe3b8bff58178cae511001c64f2df7647c5ca5e811e61e9d3e4e"
+  },
+  "tseng.pdf": {
+    "url": "https://arxiv.org/pdf/2612.18146",
+    "final_url": "https://arxiv.org/pdf/2612.18146",
+    "utc": "2026-12-27T21:21:44.977367+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:21:45 GMT",
+    "last_modified": "Thu, 24 Dec 2026 03:10:33 GMT",
+    "size": 298729,
+    "sha256": "1c3fb90911ce61b63226d2255e455c8374d9d236b6423459dcb296e42e2c2a53"
+  },
+  "polak.pdf": {
+    "url": "https://arxiv.org/pdf/1703.05171",
+    "final_url": "https://arxiv.org/pdf/1703.05171",
+    "utc": "2026-12-27T21:21:45.108256+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:21:45 GMT",
+    "last_modified": "Sat, 21 Jan 2023 10:46:01 GMT",
+    "size": 581746,
+    "sha256": "0f0e0cdeab21cfebb28cd0389a485e01ce947ec8227ee232d346ae7137632465"
+  },
+  "litjens.pdf": {
+    "url": "https://arxiv.org/pdf/1602.02531",
+    "final_url": "https://arxiv.org/pdf/1602.02531",
+    "utc": "2026-12-27T21:21:45.220407+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:21:45 GMT",
+    "last_modified": "Sat, 21 Jan 2023 00:48:55 GMT",
+    "size": 202417,
+    "sha256": "84cbf95323ccd6d5b4ee9ab7fd662e180b27234afe9e6823282cfcaef55fd519"
+  },
+  "nonbinary": {
+    "url": "https://thebenchmarque.com/articles/2026-12-25-22-upper-bounds-nonbinary-error-correcting-codes",
+    "final_url": "https://thebenchmarque.com/articles/2026-12-25-22-upper-bounds-nonbinary-error-correcting-codes",
+    "utc": "2026-12-27T21:21:45.344250+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:21:45 GMT",
+    "last_modified": null,
+    "size": 86719,
+    "sha256": "1c9570824c0c67972cd4df9cb2f946b3819ca43a75762da9bb13804778c45594"
+  },
+  "kang.pdf": {
+    "url": "https://arxiv.org/pdf/1108.5104",
+    "final_url": "https://arxiv.org/pdf/1108.5104",
+    "utc": "2026-12-27T21:21:45.623909+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:21:45 GMT",
+    "last_modified": "Thu, 19 Jan 2023 06:46:51 GMT",
+    "size": 138614,
+    "sha256": "d4ae1c4b6bd94b3778af3eb9ea0ee73b0e149485c37b8e5cdf2818ec5868a043"
+  },
+  "vg": {
+    "url": "https://zenodo.org/api/records/25506338",
+    "final_url": "https://zenodo.org/api/records/25506338",
+    "utc": "2026-12-27T21:24:11.151755+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:12 GMT",
+    "last_modified": null,
+    "size": 23699,
+    "sha256": "59daeea5f223093f32b49b6687af8def10b22bc3694dc0c93c37419958612f11"
+  },
+  "hashimoto": {
+    "url": "https://zenodo.org/api/records/24912280",
+    "final_url": "https://zenodo.org/api/records/24912280",
+    "utc": "2026-12-27T21:24:12.343441+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:14 GMT",
+    "last_modified": null,
+    "size": 5786,
+    "sha256": "bda52a79e269b25bec704dbd5de7bd6f353109c2b70b4b168f61da5594d36f80"
+  },
+  "karma": {
+    "url": "https://zenodo.org/api/records/25627414",
+    "final_url": "https://zenodo.org/api/records/25627414",
+    "utc": "2026-12-27T21:24:14.165530+00:00",
+    "http": 500,
+    "date_header": "Sun, 27 Dec 2026 21:24:14 GMT",
+    "last_modified": null,
+    "size": 228,
+    "sha256": "33182a8fbc59a9ccee33815382e65263f5d07880cd5642e72651063c0082aeeb"
+  },
+  "GST.pdf": {
+    "url": "https://ir.cwi.nl/pub/13374/13374D.pdf",
+    "final_url": "https://ir.cwi.nl/pub/13374/13374D.pdf",
+    "utc": "2026-12-27T21:24:14.644346+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:15 GMT",
+    "last_modified": "Mon, 30 Jan 2023 10:34:58 GMT",
+    "size": 1244393,
+    "sha256": "f37d28891bf6307efae84851415b28c221312a9c6029826f25d71962741caa4a"
+  },
+  "vg1": {
+    "url": "https://zenodo.org/records/25506338/files/README_v1_1.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README_v1_1.md",
+    "utc": "2026-12-27T21:24:42.958410+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:44 GMT",
+    "last_modified": null,
+    "size": 17988,
+    "sha256": "aa1de6dc44e8644da6340b98fdbb0beee41c033b576fb9a0f8a11e38cd28b5ed"
+  },
+  "vg3": {
+    "url": "https://zenodo.org/records/25506338/files/README_v1_3.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README_v1_3.md",
+    "utc": "2026-12-27T21:24:44.901682+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:45 GMT",
+    "last_modified": null,
+    "size": 37396,
+    "sha256": "d955e206aa3f129eb830dc9ac4fc72be94b46ec09d9af17e8923355743349ee9"
+  },
+  "vg8": {
+    "url": "https://zenodo.org/records/25506338/files/README_v1_8.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README_v1_8.md",
+    "utc": "2026-12-27T21:24:46.139117+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:46 GMT",
+    "last_modified": null,
+    "size": 15546,
+    "sha256": "2308b9e2192a9bf7da7a5a10f44740b1beb6e72ca6d19adcadca4e3ca96f7240"
+  },
+  "karma2": {
+    "url": "https://zenodo.org/records/25627414",
+    "final_url": "https://zenodo.org/records/25627414",
+    "utc": "2026-12-27T21:24:46.717560+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:24:47 GMT",
+    "last_modified": null,
+    "size": 84034,
+    "sha256": "bbe33cc0e5cca97e9ae6861bda671b10e11fc11a7d91c5278bc695135324cbfd"
+  },
+  "vg0": {
+    "url": "https://zenodo.org/records/25506338/files/README_v1.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README_v1.md",
+    "utc": "2026-12-27T21:25:12.824657+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:25:13 GMT",
+    "last_modified": null,
+    "size": 22679,
+    "sha256": "ad02f46bdb15d4093bf67e5ac7877f8d52df708e9d9cb133dae0816bc68151c0"
+  },
+  "vgbase": {
+    "url": "https://zenodo.org/records/25506338/files/README.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README.md",
+    "utc": "2026-12-27T21:25:14.156370+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:25:15 GMT",
+    "last_modified": null,
+    "size": 6030,
+    "sha256": "aed3558f534ac2c6f0fd8659b9d2ebcc36a0733875e3f075af35edbc65725ad1"
+  },
+  "vg2": {
+    "url": "https://zenodo.org/records/25506338/files/README_v1_2.md",
+    "final_url": "https://zenodo.org/records/25506338/files/README_v1_2.md",
+    "utc": "2026-12-27T21:25:15.398722+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:25:16 GMT",
+    "last_modified": null,
+    "size": 28545,
+    "sha256": "ec4b62f1c64323e9689da19532c79d06248b4fb2e545a23e8462e65927c8e7ea"
+  },
+  "karmazip": {
+    "url": "https://zenodo.org/records/25627414/files/codetables-nonbinary-v1.zip",
+    "final_url": "https://zenodo.org/records/25627414/files/codetables-nonbinary-v1.zip",
+    "utc": "2026-12-27T21:25:17.209670+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:25:17 GMT",
+    "last_modified": null,
+    "size": 2690964,
+    "sha256": "4f4449a23047853451bc27bb32d5e7504685826701623b3c77e83a823bc907a4"
+  },
+  "chang.pdf": {
+    "url": "https://arxiv.org/pdf/2611.00173",
+    "final_url": "https://arxiv.org/pdf/2611.00173",
+    "utc": "2026-12-27T21:28:55.271178+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:28:55 GMT",
+    "last_modified": "Fri, 11 Dec 2026 17:02:52 GMT",
+    "size": 383588,
+    "sha256": "7b3e239dd9780a318c90c6bd34bcb99d94e2495794df53a56a72747276050c8b"
+  },
+  "history": {
+    "url": "https://aeb.win.tue.nl/codes/andw.html",
+    "final_url": "https://aeb.win.tue.nl/codes/andw.html",
+    "utc": "2026-12-27T21:28:55.400752+00:00",
+    "http": 200,
+    "date_header": "Sun, 27 Dec 2026 21:28:55 GMT",
+    "last_modified": "Mon, 29 Mar 2010 23:23:34 GMT",
+    "size": 16770,
+    "sha256": "7d5225f78fc853047fec2a60340e1fa8620067455d2d662425c463a620d85a8b"
+  }
+}

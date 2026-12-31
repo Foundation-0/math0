@@ -1,0 +1,62 @@
+{
+  "sites": [
+    288,
+    576,
+    864
+  ],
+  "columns": [
+    864,
+    864
+  ],
+  "projected": [
+    360,
+    360
+  ],
+  "ticks": [
+    {
+      "tick": 0,
+      "events": 576,
+      "sha256": "36aec7c9cc376cd256e7c8ee7cf620493765fd2cbbcf397b2bf415cf97fb231d"
+    },
+    {
+      "tick": 1,
+      "events": 1512,
+      "sha256": "15904ba54698daf89c95f2b7e86121ab869ca5fa8d971667360e251a2ddf63e8"
+    },
+    {
+      "tick": 2,
+      "events": 2160,
+      "sha256": "bdb4785ff704737bf2f8de169185fc33d25d93237e8ef3ad75bbe9fa4a4c92f5"
+    },
+    {
+      "tick": 3,
+      "events": 2160,
+      "sha256": "d8308c20051b90e9184508537a69ee264bdc0af6cb8ddc237707fc70511f545c"
+    },
+    {
+      "tick": 4,
+      "events": 2160,
+      "sha256": "93c51ecd7e20a36669c437c6e15893cf4599bd6a6e54c20dd068fbd3bcefda3c"
+    },
+    {
+      "tick": 5,
+      "events": 2160,
+      "sha256": "6d525b0ae98ee0ac79ed56c30fd404fb2363cdef7e54eed180efc4e1b86fd4af"
+    },
+    {
+      "tick": 6,
+      "events": 2160,
+      "sha256": "916ac54763c6e0cf3a6ceb57b9b104c156e0f16cf6eda249617fe613a3275c53"
+    },
+    {
+      "tick": 7,
+      "events": 1512,
+      "sha256": "2b7eea65e6bb013387f508150f3c776c3a8fd517671806411c923a6dfec84b67"
+    },
+    {
+      "tick": 8,
+      "events": 576,
+      "sha256": "45ca5e5ed957fe8ca9c02d8bf7374e95867bfdc8daf9733564f3d2fb972ba0a3"
+    }
+  ]
+}

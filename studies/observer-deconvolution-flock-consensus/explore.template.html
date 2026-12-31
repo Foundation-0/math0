@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer-flock measurement explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1150px;font:16px/1.5 system-ui;color:#102d39;background:#f6f7f4}
+main{padding:clamp(14px,3.5vw,46px);background:white;border:1px solid #dce2de;margin:25px 0}
+h1,h2{letter-spacing:-.035em;line-height:1.1}h1{font:700 clamp(32px,5vw,56px)/1.05 Georgia;max-width:860px;margin:.35em 0}h2{margin-top:0}
+p{max-width:76ch;color:#425864}small{font-weight:650;letter-spacing:.12em;color:#146f66}
+label{display:inline-flex;flex-direction:column;font-size:13px;color:#435766;margin:0 12px 8px 0}
+select{background:white;border:1px solid #afbcc3;color:#143944;font:inherit;font-size:16px;padding:7px 13px;border-radius:4px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #e1e8e4}th{font-size:13px}
+th:first-child,td:first-child{text-align:left}svg{width:100%;display:block;margin:16px 0}
+section{overflow-x:auto}a{color:#086e6d}i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:9px}
+</style>
+<small>OBSERVER-FLOCK &nbsp; / &nbsp; CPU MEASUREMENTS</small>
+<h1>Signal recovery and consensus</h1>
+<p>Explore all 12 stream conditions and 12 graph instances. Each line uses the color of its row in the table. The <a href="REPORT.md">report</a> gives the fixed gate decisions and assumptions.</p>
+<main>
+<h2>Residual stream across 32 layers</h2>
+<label>Weight spectrum<select id="family"><option value="smol">SmolLM2 spectrum</option><option value="iid">Gaussian</option></select></label>
+<label>Precision<select id="bits"><option value="4">INT4</option><option value="8">INT8</option></select></label>
+<label>Width<select id="width"><option>1024</option><option>512</option><option>256</option></select></label>
+<label>Vertical axis<select id="metric"><option>SNR (dB)</option><option>Cosine</option><option>Pair phase cosine</option></select></label>
+<div id="chart1"></div>
+<p>Layer 32 means over five seeds. Higher is better except KL in nats. Agreement uses the clean random readout as the reference. RMS and raw angular curves coincide.</p>
+<section id="tab1"></section>
+</main>
+<main>
+<h2>How long does a local turn take to settle?</h2>
+<label>Graph<select id="network"><option value="grid">Periodic grid</option><option value="regular">Random regular</option><option value="dense">Uniform attention</option></select></label>
+<label>Agents<select id="size"><option>4096</option><option>1024</option><option>256</option><option>64</option></select></label>
+<div id="chart2"></div>
+<p>Log₁₀ relative error against round number. The dashed line marks 10⁻⁴. Traces extend to the tail check. Exact zeros display at −6. Latency is the median of five replays to the settling round.</p>
+<section id="tab2"></section>
+</main>
+<script>
+const stream=__STREAM__,graphs=__GRAPH__;
+const el=id=>document.getElementById(id),value=id=>el(id).value;
+const colors=['#017c70','#ad4835','#284476','#9971aa','#b97809','#667378'];
+const labels={observer:'Observer',blind_pair:'Blind pair',raw:'Raw',rms:'RMSNorm',shuffle:'Shuffled',blind_diag:'Blind diagonal',diffusion:'Diffusion',critical:'Critical',under:'Under',over:'Over'};
+function plot(id,series,start,fixed){
+ const len=Math.max(...series.map(a=>a.length)),vals=series.flat(),low=fixed?-6:Math.min(...vals),high=fixed?0:Math.max(...vals);
+ const X=i=>72+810*i/(len-1),Y=v=>26+262*(high-v)/(high-low);
+ let s='<svg role="img" aria-label="'+(fixed?'Log error per round':'Mean metric by layer')+'" viewBox="0 0 916 335">';
+ for(let i=0;i<=4;i++){let y=26+262*i/4; s+='<path stroke="#dee6e6" d="M72 '+y+'h810"/><text x="61" y="'+(y+5)+'" text-anchor="end">'+(high-i*(high-low)/4).toFixed(fixed?1:2)+'</text>'}
+ for(let i=0;i<6;i++){let j=Math.round((len-1)*i/5);s+='<text x="'+X(j)+'" y="318" text-anchor="middle">'+(j+start)+'</text>'}
+ if(fixed)s+='<path stroke="#1e3541" stroke-dasharray="6 5" d="M72 '+Y(-4)+'h810"/>';
+ series.forEach((a,i)=>{s+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.6" points="'+a.map((v,j)=>X(j)+','+Y(v)).join(' ')+'"/>'});
+ el(id).innerHTML=s+'</svg>';
+}
+function table(id,keys,head,rows){
+ el(id).innerHTML='<table><thead><tr><th>Method</th>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+keys.map((m,i)=>'<tr><td><i style="background:'+colors[i]+'"></i>'+labels[m]+'</td>'+rows[i].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function render(){
+ const d=stream[[value('family'),value('bits'),value('width')].join('/')],g=graphs[[value('network'),value('size')].join('/')];
+ plot('chart1',Object.values(d).map(a=>a.map(row=>row[el('metric').selectedIndex])),1,false);
+ table('tab1',Object.keys(d),['SNR, dB','Cosine','Phase','KL','Agreement'],Object.values(d).map(a=>a[31].map((v,i)=>i===4?(100*v).toFixed(2)+'%':v.toFixed(4))));
+ plot('chart2',Object.values(g).map(a=>a.slice(4).map(y=>Math.log10(Math.max(y,1e-6)))),0,true);
+ table('tab2',Object.keys(g),['First hit','Settled','FLOPs','Latency, µs'],Object.values(g).map(a=>[a[3],a[0],a[1].toLocaleString('en-US'),(a[2]/1000).toFixed(2)]));
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));render();
+</script></html>

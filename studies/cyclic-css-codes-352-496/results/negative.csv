@@ -1,0 +1,137 @@
+code,case,cpp,python
+352-32-11,dimension,dimension,dimension
+352-32-11,commutation-X,translation,commutation
+352-32-11,duplicate-X,duplicate,support
+352-32-11,range-X,input range,range
+352-32-11,length-X,witness,witness
+352-32-11,commutation-Z,commutation,commutation
+352-32-11,duplicate-Z,duplicate,support
+352-32-11,range-Z,input range,range
+352-32-11,length-Z,witness,witness
+352-32-11,nonminimum,shorter logical,shorter logical
+390-78-14,dimension,dimension,dimension
+390-78-14,commutation-X,translation,commutation
+390-78-14,duplicate-X,duplicate,support
+390-78-14,range-X,input range,range
+390-78-14,length-X,witness,witness
+390-78-14,commutation-Z,commutation,commutation
+390-78-14,duplicate-Z,duplicate,support
+390-78-14,range-Z,input range,range
+390-78-14,length-Z,witness,witness
+396-36-11,dimension,dimension,dimension
+396-36-11,commutation-X,translation,commutation
+396-36-11,duplicate-X,duplicate,support
+396-36-11,range-X,input range,range
+396-36-11,length-X,witness,witness
+396-36-11,commutation-Z,commutation,commutation
+396-36-11,duplicate-Z,duplicate,support
+396-36-11,range-Z,input range,range
+396-36-11,length-Z,witness,witness
+410-82-14,dimension,dimension,dimension
+410-82-14,commutation-X,translation,commutation
+410-82-14,duplicate-X,duplicate,support
+410-82-14,range-X,input range,range
+410-82-14,length-X,witness,witness
+410-82-14,commutation-Z,commutation,commutation
+410-82-14,duplicate-Z,duplicate,support
+410-82-14,range-Z,input range,range
+410-82-14,length-Z,witness,witness
+432-48-16,dimension,dimension,dimension
+432-48-16,commutation-X,translation,commutation
+432-48-16,duplicate-X,duplicate,support
+432-48-16,range-X,input range,range
+432-48-16,length-X,witness,witness
+432-48-16,commutation-Z,commutation,commutation
+432-48-16,duplicate-Z,duplicate,support
+432-48-16,range-Z,input range,range
+432-48-16,length-Z,witness,witness
+440-88-14,dimension,dimension,dimension
+440-88-14,commutation-X,translation,commutation
+440-88-14,duplicate-X,duplicate,support
+440-88-14,range-X,input range,range
+440-88-14,length-X,witness,witness
+440-88-14,commutation-Z,commutation,commutation
+440-88-14,duplicate-Z,duplicate,support
+440-88-14,range-Z,input range,range
+440-88-14,length-Z,witness,witness
+448-56-15,dimension,dimension,dimension
+448-56-15,commutation-X,translation,commutation
+448-56-15,duplicate-X,duplicate,support
+448-56-15,range-X,input range,range
+448-56-15,length-X,witness,witness
+448-56-15,commutation-Z,commutation,commutation
+448-56-15,duplicate-Z,duplicate,support
+448-56-15,range-Z,input range,range
+448-56-15,length-Z,witness,witness
+456-118-16,dimension,dimension,dimension
+456-118-16,commutation-X,translation,commutation
+456-118-16,duplicate-X,duplicate,support
+456-118-16,range-X,input range,range
+456-118-16,length-X,witness,witness
+456-118-16,commutation-Z,commutation,commutation
+456-118-16,duplicate-Z,duplicate,support
+456-118-16,range-Z,input range,range
+456-118-16,length-Z,witness,witness
+464-120-16,dimension,dimension,dimension
+464-120-16,commutation-X,translation,commutation
+464-120-16,duplicate-X,duplicate,support
+464-120-16,range-X,input range,range
+464-120-16,length-X,witness,witness
+464-120-16,commutation-Z,commutation,commutation
+464-120-16,duplicate-Z,duplicate,support
+464-120-16,range-Z,input range,range
+464-120-16,length-Z,witness,witness
+464-58-15,dimension,dimension,dimension
+464-58-15,commutation-X,translation,commutation
+464-58-15,duplicate-X,duplicate,support
+464-58-15,range-X,input range,range
+464-58-15,length-X,witness,witness
+464-58-15,commutation-Z,commutation,commutation
+464-58-15,duplicate-Z,duplicate,support
+464-58-15,range-Z,input range,range
+464-58-15,length-Z,witness,witness
+470-94-15,dimension,dimension,dimension
+470-94-15,commutation-X,translation,commutation
+470-94-15,duplicate-X,duplicate,support
+470-94-15,range-X,input range,range
+470-94-15,length-X,witness,witness
+470-94-15,commutation-Z,commutation,commutation
+470-94-15,duplicate-Z,duplicate,support
+470-94-15,range-Z,input range,range
+470-94-15,length-Z,witness,witness
+480-60-15,dimension,dimension,dimension
+480-60-15,commutation-X,translation,commutation
+480-60-15,duplicate-X,duplicate,support
+480-60-15,range-X,input range,range
+480-60-15,length-X,witness,witness
+480-60-15,commutation-Z,commutation,commutation
+480-60-15,duplicate-Z,duplicate,support
+480-60-15,range-Z,input range,range
+480-60-15,length-Z,witness,witness
+480-96-14,dimension,dimension,dimension
+480-96-14,commutation-X,translation,commutation
+480-96-14,duplicate-X,duplicate,support
+480-96-14,range-X,input range,range
+480-96-14,length-X,witness,witness
+480-96-14,commutation-Z,commutation,commutation
+480-96-14,duplicate-Z,duplicate,support
+480-96-14,range-Z,input range,range
+480-96-14,length-Z,witness,witness
+486-54-16,dimension,dimension,dimension
+486-54-16,commutation-X,translation,commutation
+486-54-16,duplicate-X,duplicate,support
+486-54-16,range-X,input range,range
+486-54-16,length-X,witness,witness
+486-54-16,commutation-Z,commutation,commutation
+486-54-16,duplicate-Z,duplicate,support
+486-54-16,range-Z,input range,range
+486-54-16,length-Z,witness,witness
+496-62-15,dimension,dimension,dimension
+496-62-15,commutation-X,translation,commutation
+496-62-15,duplicate-X,duplicate,support
+496-62-15,range-X,input range,range
+496-62-15,length-X,witness,witness
+496-62-15,commutation-Z,commutation,commutation
+496-62-15,duplicate-Z,duplicate,support
+496-62-15,range-Z,input range,range
+496-62-15,length-Z,witness,witness

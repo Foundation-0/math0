@@ -113,6 +113,28 @@ $$
 
 The final estimates attain this bound, and the paths prove optimality state by state. The verifier rebuilds the edges, checks feasibility, finds tight paths, and checks flow conservation and cost. The Lean theorem `OneSidedEstimation.lossGap` concerns squared prediction error, a separate objective.
 
+## Other namespaces carried by this module
+
+These are separate results, not steps of the permanent or overlap proof. Their primary sources in this package are the named Lean namespaces and exact verifier, not external priority claims. No original upstream attribution for these additional namespaces is recorded in the supplied module; any external provenance should be added when established.
+
+### One-sided estimation
+
+For the plug-in estimator of a fixed quadratic risk, `OneSidedEstimation.plugInLoss` identifies the excess risk with a scalar multiple of `tax D x = (x/(D-2x))^2`, provided the denominators are positive. The quadratic majorant in `majorant` touches at $b$ and has double contact at $-a$; `cappedTax` bounds its expectation for a mean-zero finite distribution with upper endpoint $b$, and a variance cap $ab$ (or zero variance price). The two-point distribution attains the bound under the stated assumptions. `oneSided` gives the lower-endpoint bias penalty $V+(V/(u-m))^2$ for a distribution bounded in $[l,u]$ with mean $m<u$. `lossGap` is an exact squared-loss primal/dual identity using flow balance, not the linear routing objective above. See `verify_tax` and `verify_quotient` in the bundled verifier for finite examples, including the specific two-versus-three sample comparison; it is not a universal sample-complexity result.
+
+### Prime and spectral inequalities
+
+`PrimeSpectralBounds.prime_step` proves the local quadratic bound for three successively increasing primes $3<a<p<q$, and `prime_tail` telescopes it on an arbitrary strictly increasing prime sequence. Its lower coefficient is 7 with the explicit boundary payment. The same namespace proves identities for flipping the sign at the origin of a finite additive group: `switch_moment` gives an exact convolution moment, and `switch_main` proves nonzero visibility of real sign characters when the cardinality exceeds two, with the stated character hypotheses. These are distinct from the verifier's `verify_b` exact finite pivot and tail comparisons (including the prime-indexed form, eight-dimensional cyclic probe census, and particular Jacobi gap). They are not claims that every continuum spectral limit or prime infimum has been formalized. Source: the named definitions and the recurrences in `verify_b`, including its explicit prime indices and Jacobi coefficients.
+
+### Walsh peak and exchange bounds
+
+`WalshPeak.Exchange` proves a rational trace exchange identity with an exact sum-of-Frobenius-squares remainder, and derives finite moment bounds under the specified symmetric-matrix, sign-flip and permutation hypotheses. `WalshPeak` proves finite layer sums and polynomial upper/lower indicators for integer hit counts, rational Parseval under column orthogonality, diagonal/operator moment inequalities under bounded level and multiplicity hypotheses, and an affine-plane obstruction for four oriented sign rows and an orthogonal fifth. `verify_c` recomputes finite examples for unnormalized Walsh eigenvalues of Boolean Cayley convolution; `verify_b` and `verify_d` also check finite Boolean function censuses and repairs. These are finite identities, bounds and explicitly enumerated fixtures, not a claim of a global best peak constant. Source: the Lean namespaces and `verify_b/c/d`.
+
+### Mark (1,3) rational detector model
+
+`Mark13` is a separate, conditional ingredient of the simple-or-double zeta-zero detector research. It defines a finite two-variable quadratic score (variables $t,z$), with the ordinary response projection, marked-row identity for every positive degree, residual norm $4426027/619934515200$, and response residual $-41t/7372800$. Completing squares in `score_gap` proves the exact maximum $128987643609263/132052724446327$ (about 97.678896176%) in `score_max`, attained at the specified pair. Its comparator $4061265542324/4157771773255$ is the finite baseline computed by `verify_d` using the index set [0,1,3,14]; it is not the full challenge leaderboard or a world-record claim. The second Mark13 section evaluates the polynomial marked integrals explicitly.
+
+The ordinary-response study [Math0 #319](https://github.com/Foundation-0/math0/pull/319) establishes the separate RH-conditioned challenge fraction $1821503/1864813$. The later [Math0 #349](https://github.com/Foundation-0/math0/pull/349) uses 24 detectors and gives the stronger 97.678944493980% under the challenge RH foundation. Mark13 is only an intermediate finite algebra model: the module's own header says its matrix and response formulas are input definitions and the theorems assert no analytic limits. The verifier separately recomputes the 24-detector 576-entry Gram matrix from its stated kernel formulas and checks an enlarged 17-mark model with a least sufficient ordinary cutoff. The latter is a finite rational calculation, not a new Lean-verified challenge submission, a proof of RH, or a theorem about zeta zeros without the analytic bridge. Sources: the `Mark13` definitions and `verify_d`, with the two linked challenge studies for comparison.
+
 ## Why-Peel
 
 | Test | Effect | Boundary |

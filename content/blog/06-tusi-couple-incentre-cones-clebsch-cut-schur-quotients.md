@@ -45,7 +45,7 @@ Follow the rim point with two arms of length $b$. The first turns by $\theta$. T
 
 $$b(\cos\theta,\ \sin\theta)+b(\cos\theta,\ -\sin\theta)=(2b\cos\theta,\ 0).$$
 
-The heights cancel at every moment, so the point never leaves the diameter. Pull a strip of paper past it at a steady speed and it writes a cosine wave. That strip is the scroll of the title, and [Figure 1](#figure-1) draws it beside the circles.
+The heights cancel at every moment, so the point never leaves the diameter. Pull a strip of paper past it at a steady speed and it writes a cosine wave. That strip is the scroll of the title. Move *Phase* in [Figure 1](#figure-1) to follow the same point on the diameter and on the scroll.
 
 :::figure 1 tusi-coupler phase=40
 alt: >-

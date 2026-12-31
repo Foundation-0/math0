@@ -1,0 +1,27 @@
+{
+  "date_utc": "2026-12-27",
+  "index": {
+    "url": "https://qecchallenge.com/data/index-boardrows.json",
+    "sha256": "b5f18d87aa78c1acb1379ef873a8311f448fe5c86a8299a1a13a23c78e75b140",
+    "css": 8910,
+    "exact": 6356,
+    "upper_bound": 2554,
+    "max_n": 1000,
+    "csv_sha256": "d3f9d6ecfebcae257fddf626f5abd1d0e1901ddf8e0cbdb401c42ee4cd63b4ed"
+  },
+  "schema": {
+    "url": "https://raw.githubusercontent.com/unitaryfoundation/qldpc-challenge/main/schema/code.schema.json",
+    "sha256": "66c3106cd46811239776ff64ce1e20031f447a86f11ada94b9995af5afa31306",
+    "version": "0.8",
+    "ordinary_max_n": 700,
+    "extended_max_n": 1000,
+    "extended_max_w": 8,
+    "extended_max_d": 40
+  },
+  "earlier_codes": {
+    "batches": [9, 35, 48, 15, 14],
+    "rows": 121,
+    "csv_sha256": "e5124eb4e53b6be427307dccdc4b8df94737e4b4fc402759b85b787fd5603956"
+  },
+  "template_url": "https://qecchallenge.com/codes/{key}.json"
+}

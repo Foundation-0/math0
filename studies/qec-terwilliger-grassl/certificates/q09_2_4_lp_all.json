@@ -1,0 +1,1 @@
+{"D":2,"K":2,"d":4,"id":"q09_2_4_lp_all","k":"na","kind":"lp","mode":"all","n":9,"novelty":"N0","proof":{"below":[1,0,0,0,42,0,168,192,45,64],"dual":{"D0":-4,"D1":-4,"D2":-1,"D3":-1,"H0":16,"H2":4}},"scope":"general_quantum","statement":"for 9 qubits at distance at least 4, dimension <= 1"}

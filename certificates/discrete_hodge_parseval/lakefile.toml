@@ -1,0 +1,7 @@
+name = "discrete_hodge_parseval"
+version = "0.1.0"
+defaultTargets = ["HodgeParseval"]
+
+[[lean_lib]]
+name = "HodgeParseval"
+globs = ["HodgeParseval", "HodgeParseval.*"]
