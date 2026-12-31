@@ -1,7 +1,6 @@
 {
   "ramsey_target": "R(6, 6; 5)",
   "lower_bound_proven": 87,
-  "previous_2026_sota_lb": 84,
   "n": 86,
   "t": 5,
   "ks": [

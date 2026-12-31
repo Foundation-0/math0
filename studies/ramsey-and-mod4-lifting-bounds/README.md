@@ -8,6 +8,8 @@ This package holds exact computations and Init-only Lean 4.37.1 proofs in two tr
   - `R(4,4,4;3) >= 102`: a 3-colouring of the 3-subsets of 101 points, group order 147, 4082925 4-subsets checked, 0 monochromatic.
   - `R(6,6;5) >= 87`: a 2-colouring of the 5-subsets of 86 points, group order 6806, 470155077 6-subsets checked, 0 monochromatic.
 
+The two witness files were introduced in the [commit that added this study](https://github.com/Foundation-0/math0/commit/8b60d55797f797edbf02351f75a25c568641b512). Their JSON metadata reports 32-thread PAWS-ProbSAT for the 101-point colouring and 32-thread Warmstart ProbSAT for the 86-point colouring; the producer/search code is not shipped here. The JSON-to-text conversion (`trackA/to_txt.py`) and exhaustive checker are shipped, so the colourings can be verified independently without the search. No dated literature comparator is established here; the bounds are existence results, not claims of a new record. See [witness provenance and terms](trackA/witnesses/NOTICE).
+
 - `trackA/hsym.cpp` probes extra symmetries of both witnesses (`hsym.log`).
 
 - `trackA/groups.py` builds all groups of the listed orders (`groups.json`, `groups.txt`).
@@ -22,7 +24,7 @@ Let `D` be a mod-2 rank-R decomposition of an integer tensor `T`. The parity def
 
 Dual criterion: let `lambda` be in the left kernel of `J_D` with `<lambda, b> = 1`. If `p^T flatten_i(lambda) = 0`, then no element of `b + im J_D` has mode-i flattening `p (x) Q`. Ruling out every nonzero `p` this way proves `mu_i >= 2`.
 
-- `trackB/mu.cpp` runs the exhaustive rank-1 exclusion. `trackB/verify_mu.py` is an independent Python checker.
+- `trackB/mu.cpp` runs the exhaustive rank-1 exclusion. `trackB/verify_mu.py` is an independent Python checker. The computed seed bounds are not instantiated in Lean; Lean proves the general obstruction and the toy 2x2x2 instance.
 
 - `trackB/logs/mu_exhaustive.log` has the lower bounds, `logs/ub.log` the upper-bound witnesses, and `logs/echeck_all.log` the independent mod-4 integer recheck of every witness.
 
