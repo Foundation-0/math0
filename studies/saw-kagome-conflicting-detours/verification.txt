@@ -1,0 +1,12 @@
+honeycomb upper 748243567/400000000 1.870608917500 k 28 states 553991 moves 913739
+  joint row classes 433787 contacts 0/1/2 677603 205116 31020
+  minimum slack 237270335000 strict True
+  tightest row ratio 3920013443/2095581501 row 288028 <= 1.870608917444
+  exact bracket 739103626009/400000000000 < sqrt(2+sqrt(2)) < 9238795325113/5000000000000
+  path sums match known answers and the geometric enumeration through n = 12
+kagome upper 16033823/6250000 2.565411680000 k 28 states 553991 moves 913739
+  moment 12 weighted upper 18253858122229/10000000000000 minimum slack 11105900350000000000000 strict True
+  tightest weighted ratio 4945950549/2709537083 row 536702 <= 1.825385812223
+  strictly below g(h), improvement above 0.00203482
+  path sums match known answers and the geometric enumeration through n = 12
+PASS

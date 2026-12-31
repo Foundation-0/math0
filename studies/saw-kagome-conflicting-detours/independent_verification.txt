@@ -1,0 +1,32 @@
+PARAMETERS
+  sha256 bounds.json ee559a2d0634a4fba7286435a5f43b55fad2f7906ec67928a31f69642ff53488 bytes 447
+HONEYCOMB / KAGOME SPINE
+  L1 = graph distance on ball of 1396 vertices; colour flip ok
+  sha256 honeycomb.v eb5ecb53b76861087a941dabbd41c40e96d8bb6cb1c9275287cf4527deeaa041 bytes 3323946
+  sha256 kagome.v c00c22e47cfef0278149e6e1ec19ba2fb187d9f388dfbec41e858aef6dbdfc50 bytes 3323946
+  rows checked 1107982 (two vectors) moves 913739 contacts 0/1/2 677603 205116 31020 joint row classes 433787
+  honeycomb min residual 237270335000 strict True
+  kagome    min residual 11105900350000000000000 strict True
+  honeycomb claimed  748243567/400000000  tightest 3920013443/2095581501 row 288028
+            tightest <= 1.870608917443388
+  weighted  claimed  18253858122229/10000000000000  tightest 4945950549/2709537083 row 536702
+            tightest <= 1.825385812222892
+  brute honeycomb c_n 1 3 6 12 24 48 90 174 336 648 1218 2328 4416 8388 15780 29892 56268
+  (A^n 1)_0 to n=32   1 3 6 12 24 48 90 174 336 648 1218 2328 4416 8388 15780 29892 56268 106200 199350 375504 704304 1323996 2479692 4654464 8710212 16328220 30526374 57161568 106794084 199788408 373776420 699360648 1308492060
+  spine audit through m = 18 : D matches definition, internal contacts form a matching
+  max(D-C) by m       0 0 0 0 0 1 1 1 1 2 2 2 3 3 2 3 4 4 3
+  first m with D-C = c: 0:0 1:5 2:9 3:12 4:16
+KAGOME
+  brute kagome c_n 1 4 12 32 88 240 652 1744 4616 12208 32328 85408
+  spines 3414 max m 10 injective lift ok, per-spine polynomial bound ok, equalities 6484
+  coefficient bound  1 4 16 48 132 360 984 2664 7104 18792 49728 131664
+  h bracket 739103626009/400000000000 < sqrt(2+sqrt2) < 9238795325113/5000000000000 ok
+  y^12 h^11 P/Q <= 0.999999994849766 < 1;  a^12 <= 0.374120727737682  b/B = 0.374120728218900
+  strictly below g(h): lambda^2/(lambda+1) <= 1.845884200357033
+  Hoelder and tilted-sum inequalities ok for m <= 18
+  sum_{n<=11} c_n x^n = 25.452807 <= bound partial sum 1835.985921
+  tightest mu(Kagome) from same w, b, r, H/J <= 2.565411679140130  claimed-tightest >= 0.000000000859870
+TOTAL ROW INEQUALITIES 1107982
+COMPARISONS
+   honeycomb automaton bound exceeds the exact h (N0 sanity check)
+ALL INDEPENDENT CHECKS PASSED
