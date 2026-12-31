@@ -1,0 +1,76 @@
+{
+  "full_text_verdict": "UNREACHABLE",
+  "metadata_verdict": "N0",
+  "requests": {
+    "pdf": {
+      "method": "GET",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.12.724527v2.full.pdf",
+      "num_retries": 0,
+      "num_redirects": 0,
+      "exitcode": 28,
+      "errormsg": "Operation timed out after 45001 milliseconds with 0 bytes received",
+      "http_status": null,
+      "date": null,
+      "content_type": null,
+      "redirect_url": null,
+      "body_bytes": 0,
+      "body_sha256": null
+    },
+    "api": {
+      "method": "GET",
+      "url": "https://api.biorxiv.org/details/biorxiv/10.64898/2026.05.12.724527",
+      "num_retries": 0,
+      "num_redirects": 0,
+      "exitcode": 0,
+      "errormsg": null,
+      "http_status": 200,
+      "date": "Tue, 29 Dec 2026 20:09:59 GMT",
+      "content_type": "application/json",
+      "redirect_url": null,
+      "body_bytes": 3720,
+      "body_sha256": "7809e7dfbd1a27f9334e1c77b6af458e6740f87ee80dc670e75293f891f68525"
+    },
+    "jats": {
+      "method": "GET",
+      "url": "https://www.biorxiv.org/content/early/2026/12/24/2026.05.12.724527.source.xml",
+      "num_retries": 0,
+      "num_redirects": 0,
+      "exitcode": 0,
+      "errormsg": null,
+      "http_status": 301,
+      "date": "Tue, 29 Dec 2026 20:11:21 GMT",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_url": "https://www.biorxiv.org/content/biorxiv/early/2026/12/24/2026.05.12.724527.source.xml",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "xml": {
+      "method": "GET",
+      "url": "https://www.biorxiv.org/content/biorxiv/early/2026/12/24/2026.05.12.724527.source.xml",
+      "num_retries": 0,
+      "num_redirects": 0,
+      "exitcode": 0,
+      "errormsg": null,
+      "http_status": 200,
+      "date": "Tue, 29 Dec 2026 20:12:07 GMT",
+      "content_type": "application/xml",
+      "redirect_url": null,
+      "body_bytes": 11985,
+      "body_sha256": "d98871a05cca1e094fcb20560a423bc52a9566f8aec06612dd0d60294c67fce5"
+    }
+  },
+  "metadata": {
+    "server": "bioRxiv",
+    "doi": "10.64898/2026.05.12.724527",
+    "version": "2",
+    "date": "2026-12-24",
+    "title": "Explainable universal approximation through networks of manifolds",
+    "category": "neuroscience",
+    "license": "cc_by_nc",
+    "abstract_utf8_sha256": "439cbcc38ae27b2ed9306ad2281a57b11b7d5f3f1042132fb04bac3f51a00624",
+    "jats_article_children": [
+      "front"
+    ],
+    "jats_abstract_equals_api": true
+  }
+}

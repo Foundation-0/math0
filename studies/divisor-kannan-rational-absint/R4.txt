@@ -1,0 +1,38 @@
+N0 R4 CPU only, CUDA_VISIBLE_DEVICES empty, Python 3.14.8
+N0 4 Python ASTs, 0 bare asserts, 0 float/complex literals or constructors
+N0 Lean 4.37.1 verified, Init only, lake build RC=0, leanchecker --fresh RC=0, 53 theorems, 0 sorry, 0 axiom
+N0 harness rejected 7 mutations
+
+N0 PASS python3 -I -B verify_divisor_kannan_exact.py exit=0 stderr=empty
+N0 PASS python3 -I -O -B verify_divisor_kannan_exact.py exit=0 stderr=empty
+N0 PASS python3 -I -B -W error verify_divisor_kannan_exact.py exit=0 stderr=empty
+N0 stdout identical, sha256 2bf171d7d9c1b7f77d838a2deb00dfab9c5be78d51931af6e1e36b8ee1d20efd
+N0 repo replay GF16 in two presentations, T2 fibers 12/12, AS roots 2,2,4, Thm1 levels 7, Thm2 10 fields x 8 levels, epsilon cases 4
+N1 full split ratio < 34/3, T2 multiplier 3 -> 2, F16 tower roots 16 vs +1 null 0 on 256 pairs, rejected mutations 10
+N0 ToC 2.6/3.7: 165 dyadic cases, 4.1 K>=2 all four branches; OBSTRUCTION K=1; N1 GF16 [65,3,60] 4095 forms, matched null 7 vs 5; mutations 9
+N1 tower 346 cases, residue enumerations 77 rejected 11
+N1 q=16 i=2 d=273 N=4097 g=3960 k=4 ratio 273/241 Griesmer cap 4369 principal cap 4097. OBSTRUCTION uniform f<=1
+N1 scaled counting: continuous n cutoffs 98 -> 42, original 256; two-input reachable counts [2, 6, 14, 14, 16] first hard at s=3: 0110; rejected mutations 12
+
+N0 PASS python3 -I -B tensor_continuum_absint.py exit=0 stderr=empty
+N0 PASS python3 -I -O -B tensor_continuum_absint.py exit=0 stderr=empty
+N0 PASS python3 -I -B -W error tensor_continuum_absint.py exit=0 stderr=empty
+N0 stdout identical, sha256 9356bbd5b96a6ee883aaf9f2be23c595ac189cddb7474cc88fc3be9a8ae425da
+N0 adjunction 32 sets x 17 domains, monotone pairs 10609 interval cases 1225 affine witnesses 6561 rejected 10
+N1 IR reflection mass+energy, upwind [1,2], squared centered gain 1/3, rejected 15
+N1 LLG S2 grid 122 J_F^2 < 4/9, cap L<=2/3; S3 L=1; rejected 4
+OBSTRUCTION antipodal fixed poles rule out global strict LLG contraction
+N1 BAOAB shared-noise gain W=diag(15/16,1) L1=1 L2<= 943/1000 fails at 471/500 bounded-noise box [-17/10,17/10] [-19/8,19/8] rejected 8
+N1 metric horizon brackets (rounded out) [26794919243/200000000000,16746824527/125000000000] [233253175473/125000000000,373205080757/200000000000] exterior f [1/225,33/64] K [1351/131072,2134900736/2562890625] rejected 4
+N1 transport u_t+u_r=0 boundary balance; unsplit [0,2] split flux [1,2] rejected 1
+
+N0 PASS python3 -I -B verify_biorxiv_audit.py exit=0 stderr=empty
+N0 PASS python3 -I -O -B verify_biorxiv_audit.py exit=0 stderr=empty
+N0 PASS python3 -I -B -W error verify_biorxiv_audit.py exit=0 stderr=empty
+N0 stdout identical, sha256 4fb602ab81c9056cc99302f83fe76f9db120e5925e0825f4cfc64a45faa17f93
+UNREACHABLE PDF curl=28 status=null bytes=0 retries=0
+N0 v2 API=200 JATS=301->200 front only, local files checked=0
+N1 synthetic delay minimax [[0,1/3],[1/3,0]] binary labelings=256 counts=4,12,12,228
+N0 rejected mutations=11
+
+N0 R4 PASS 9/9 child runs

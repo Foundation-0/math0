@@ -1,0 +1,40 @@
+{
+  "verdict": "N0",
+  "repo": "https://github.com/kolinhuang0427/open-math-results",
+  "commit": "a33debc2ff7e6f86ec239e41ce8499b16edfd7e2",
+  "target_md_count": 1854,
+  "mentions_v009a005": [
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/TARGET.md"
+  ],
+  "toc2013_targets": {
+    "targets/alon-lovett-toc2013.v009a015-x-uniform-joint/TARGET.md": "ee03e3c8f0d95da450ecce6a5a0e5d2cf846bccf9e40521376ee49cb112e2257",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/TARGET.md": "749c048c90eaa4755b347c8acb8eb1004f86fd62d52d652a9750be80cb4dde37",
+    "targets/levi-ron-rubinfeld-toc2013.v009a008-clusterability-sampling/TARGET.md": "872129d668d8049a56c782e938f497e45df48240a298d1fd67fa79acd4572f64"
+  },
+  "target_files": {
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/AUDIT.md": "530b61b364e807440b33cf6370e72951a85d869105d5c2c82fd722035350601c",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/COUNTEREXAMPLE.md": "862d0519c3941be462d24f8241abb3bc05dc898163e0b1be344713ab0232dd67",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/TARGET.md": "749c048c90eaa4755b347c8acb8eb1004f86fd62d52d652a9750be80cb4dde37",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/notes/novelty-gate2-watch-2.md": "1db086fa75f1eecfe7f15075c139eb4d6da0721d9cf25487d788c7eafaad038d",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/notes/novelty-gate3-watch-3.md": "c352ef8a60d703738486d6bfb0be0f3eae51323b3289c8a5dfebcd17bd007f0b",
+    "targets/ben-aroya-ta-shma-toc2013.v009a005-high-dim-divisor-bound/verify.py": "0904afc4cb64a71479a9ffa8496d2ab951eafac0d59fd34a6cc47e1cc038e8f3"
+  },
+  "toc": {
+    "url": "https://theoryofcomputing.org/articles/v009a005/v009a005.pdf",
+    "http": "HTTP/1.1 200 OK",
+    "date": "Date: Tue, 29 Dec 2026 20:09:46 GMT",
+    "size": 269093,
+    "sha256": "a27ded46b6a7b2ca198a938c3140144363897e5bbd866b6ac7193a24bc4ad08c",
+    "pdftotext_layout_sha256": "f1dca29fcb06f1c212d68dba4a48e6c62c8bdabc76be12484819e4ccec9f2925",
+    "pages": 20
+  },
+  "scaled-kannan": {
+    "url": "https://math.hawaii.edu/~bjoern/scaled-kannan.pdf",
+    "http": "HTTP/1.1 200 OK",
+    "date": "Date: Tue, 29 Dec 2026 20:09:05 GMT",
+    "size": 226827,
+    "sha256": "9a722a44bda9e2394ebf8bad954cd6225e8523a9f6eb03890f66505246250c97",
+    "pdftotext_layout_sha256": "316e897c300c25299d267ca121a35fad3436c9d94c8f04b64932c685ce972cf9",
+    "pages": 3
+  }
+}
