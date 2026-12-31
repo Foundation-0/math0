@@ -1,6 +1,6 @@
 # Round 2 Lean proofs and independent checks
 
-Lean and Mathlib v4.33.1. All 4 modules build cleanly with zero `sorry`. The 17 public theorems use only standard axioms: `[propext, Classical.choice, Quot.sound]` (16 theorems) and `[propext, Quot.sound]` (`BinaryCertificate.checks`). See [AXIOM_AUDIT.txt](lean4/AXIOM_AUDIT.txt). `leanchecker --fresh` exited status 0 on all 4 modules. `GenerateBinary.py` is deterministic: `python3 -I -B -W error GenerateBinary.py | cmp - BinaryCertificate.lean` exits 0.
+Lean and Mathlib v4.33.1. The original author receipts report all 4 modules building cleanly with zero `sorry`. The 17 public theorems use only standard axioms: `[propext, Classical.choice, Quot.sound]` (16 theorems) and `[propext, Quot.sound]` (`BinaryCertificate.checks`). See [AXIOM_AUDIT.txt](lean4/AXIOM_AUDIT.txt). `leanchecker --fresh` exited status 0 on all 4 modules. `GenerateBinary.py` is deterministic: `python3 -I -B -W error GenerateBinary.py | cmp - BinaryCertificate.lean` exits 0.
 
 ## Continuants (Formal Conjectures #12502, MathOverflow 487169)
 
@@ -10,7 +10,9 @@ Let c be integral, N>0, a₀=0, a₁=1, aᵢ₊₁=ci aᵢ+aᵢ₋₁ for i≥1 
 - For c=1, `mathoverflow_487169` gives A∈{N,2N}. `even_period` gives E=N/2 if 8 divides N and N otherwise. `mathoverflow_487169.variants.even_indices` gives E=N for odd N.
 - For c=1 and 8 dividing N, `full_period_of_eight_dvd` gives period N of aᵢ and `even_indices_dvd_half_of_eight_dvd` gives period N/2 of a₂ᵢ.
 
-## FranelValuations and BinaryCertificate (Formal Conjectures #12529)
+## FranelValuations and BinaryCertificate (related to Formal Conjectures #12529, not a statement-identical formalization)
+
+Prior art for the fixed-threshold refutation and odd-prime result: [lefttosolve MO 496222](https://lefttosolve.com/p/mo-496222) and [open-math-agents #249530](https://github.com/lefttosolve2/open-math-agents/pull/249530). No priority claim. The upstream notation bridge is not formalized in this package.
 
 Write Fₙ(r)=Σₖ₌₀ⁿ C(n,k)ʳ, Bᵢ=(−1)ⁱ C(n,i). Indices and exponents are natural numbers.
 
@@ -31,9 +33,10 @@ For Pⱼ(x)=x+(j−2)x(x−1)/2, consider sums Pₘ(z)+Pⱼ(x)+Pₖ(y), z integr
 
 ```bash
 export CUDA_VISIBLE_DEVICES="" LEAN_NUM_THREADS=4
-bash round2/parity.sh
+python3 -I -B lean4/verify_round2.py
+python3 -I -B lean4/verify_conjecture_results.py
 bash lean4/verify.sh
 sha256sum -c SHA256SUMS
 ```
 
-The verifier checks dependencies without rebuilding, runs `lake --wfail build`, compares `lake env lean --stdin < PrintAxioms.in` with the audit and runs `lake env leanchecker --fresh "$module"` for every module. Python oracles in `round2/` produced identical bytes across `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error`.
+The verifier fetches cached Mathlib when needed, runs `lake --wfail build`, compares `lake env lean --stdin < PrintAxioms.in` with the audit and runs `lake env leanchecker --fresh "$module"` for every module. The retained Python oracles produced identical bytes across `python3 -I -B`, `python3 -I -O -B` and `python3 -I -B -W error`.
