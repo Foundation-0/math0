@@ -1,0 +1,82 @@
+[
+  {
+    "repository": "dronperminov/FastMatrixMultiplication",
+    "commit": "28f5876c6f31eef50c03b5f72991104df2bd1dbb",
+    "retrieved_utc": "2026-12-29T21:04:19Z",
+    "files": [
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/docs/ranks.md",
+        "sha256": "d9f5a5fb51406e25a6e5815d98a7263e524ef629d8ac9e6bb0f6944ba5527346"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/docs/additions.md",
+        "sha256": "4ae15d74ee61457731a72f822db45cd5c313db594ddff5bb02cb6f2ccc7dd4ee"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/status.json",
+        "sha256": "0ce8180ae0d34ef9e8d2e44ae61e8db976b0bf62798b0d0f07a6bd18924f82d9"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/reduced_known.json",
+        "sha256": "ef67c13792b0e770578de4ff01438178ce4e6ac4efd60a3580f3131e31907a5d"
+      }
+    ]
+  },
+  {
+    "repository": "heht24-cyber/fmm-oblique-records",
+    "commit": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+    "retrieved_utc": "2026-12-29T21:04:19Z",
+    "files": [
+      {
+        "url": "https://github.com/heht24-cyber/fmm-oblique-records/blob/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/RESULTS_TABLE.md",
+        "sha256": "1f2cf6865a124ff3794075848471760f4fdd2d15ca732545e7c7156346621b8b"
+      },
+      {
+        "url": "https://github.com/heht24-cyber/fmm-oblique-records/blob/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/results_summary.json",
+        "sha256": "40396e5b30e154c0e26faa85d9195570a185ee5ac4a2a51dbb247e664483eb7b"
+      },
+      {
+        "url": "https://github.com/heht24-cyber/fmm-oblique-records/blob/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/schemes_classic_le16/9x11x11_m702_dyadic.json.gz",
+        "sha256": "abed0240e225054b80938f372a24928a52e68aac8582605b9a0cd69f1eae22d2"
+      }
+    ]
+  },
+  {
+    "repository": "sedoglavic/fmm_digest",
+    "commit": "292ac448da19ffbcaa4df8a9a425dc78834e2d5a",
+    "retrieved_utc": "2026-12-29T21:04:54Z",
+    "files": [
+      {
+        "url": "https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json",
+        "sha256": "64312c7db688ea084b446eade64a13953d83494409d58bef0a34955343730e46"
+      }
+    ]
+  },
+  {
+    "repository": "dronperminov/FastMatrixMultiplication",
+    "commit": "dc788845d7384238c2f03d6ffcb6ee8c6f3be502",
+    "retrieved_utc": "2026-12-29T21:05:55Z",
+    "files": [
+      {
+        "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/git/blobs/f40c688bb478da12af549a7a00e35a58787a0727",
+        "sha256": "8c66e33f4689286a777fd451dc2a5e2c004b3637e02d13364296de29cc4f1735"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/dc788845d7384238c2f03d6ffcb6ee8c6f3be502/schemes/known/jakobmoosbauer_flips/445-60-mod2.exp",
+        "sha256": "3b134ae7c85225084185dc02d98c3889b11038b796bd37b85f7913472b0e15b7"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/dc788845d7384238c2f03d6ffcb6ee8c6f3be502/schemes/known/Yamato-Arai_adap/455_73.m",
+        "sha256": "cbb0fbf1be1cda95113abe2a6ec0e59cfc7b071b316e4463981100751512dc26"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/dc788845d7384238c2f03d6ffcb6ee8c6f3be502/schemes/results/Z2/4x5x6_m89_Z2.json",
+        "sha256": "00cf84e2b5e72ff059cadca5755fd6418a6af4831d33cbf07552a16b7e8ce8e6"
+      },
+      {
+        "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/dc788845d7384238c2f03d6ffcb6ee8c6f3be502/schemes/status.json",
+        "sha256": "42f7e33cdb33ba7477bc623cd6857897f86a015fc9dffb883bd192f21b3dd322"
+      }
+    ]
+  }
+]

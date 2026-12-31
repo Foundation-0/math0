@@ -1,0 +1,466 @@
+[
+  {
+    "format": "9x11x11",
+    "rank": 702,
+    "ring": "Z[1/2]",
+    "source": "schemes_classic_le16/9x11x11_m702_dyadic.json.gz",
+    "Lille": 702,
+    "Q": 702
+  },
+  {
+    "format": "9x11x15",
+    "rank": 949,
+    "ring": "Z[1/2]",
+    "source": "schemes_classic_le16/9x11x15_m949_dyadic.json.gz",
+    "Lille": 949,
+    "Q": 948
+  },
+  {
+    "format": "9x17x24",
+    "rank": 2097,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/9x17x24_m2097_dyadic.json.gz",
+    "Lille": 2151,
+    "Q": null
+  },
+  {
+    "format": "9x17x30",
+    "rank": 2648,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/9x17x30_m2648_dyadic.json.gz",
+    "Lille": 2711,
+    "Q": null
+  },
+  {
+    "format": "9x18x23",
+    "rank": 2133,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/9x18x23_m2133_dyadic.json.gz",
+    "Lille": 2140,
+    "Q": null
+  },
+  {
+    "format": "9x18x29",
+    "rank": 2690,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/9x18x29_m2690_dyadic.json.gz",
+    "Lille": 2700,
+    "Q": null
+  },
+  {
+    "format": "11x11x16",
+    "rank": 1224,
+    "ring": "Z[1/2]",
+    "source": "schemes_classic_le16/11x11x16_m1224_dyadic.json.gz",
+    "Lille": 1224,
+    "Q": 1224
+  },
+  {
+    "format": "11x17x18",
+    "rank": 2043,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/11x17x18_m2043_dyadic.json.gz",
+    "Lille": 2049,
+    "Q": null
+  },
+  {
+    "format": "11x18x21",
+    "rank": 2443,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/11x18x21_m2443_dyadic.json.gz",
+    "Lille": 2499,
+    "Q": null
+  },
+  {
+    "format": "12x13x13",
+    "rank": 1270,
+    "ring": "Z[1/2,1/3,1/13]",
+    "source": "schemes_classic_le16/12x13x13_m1270_Q.json.gz",
+    "Lille": 1270,
+    "Q": 1265
+  },
+  {
+    "format": "12x17x17",
+    "rank": 2058,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/12x17x17_m2058_dyadic.json.gz",
+    "Lille": 2057,
+    "Q": null
+  },
+  {
+    "format": "12x17x18",
+    "rank": 2106,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/12x17x18_m2106_dyadic.json.gz",
+    "Lille": 2148,
+    "Q": null
+  },
+  {
+    "format": "13x14x15",
+    "rank": 1644,
+    "ring": "Z[1/2,1/5,1/17]",
+    "source": "schemes_classic_le16/13x14x15_m1644_Q.json.gz",
+    "Lille": 1643,
+    "Q": 1644
+  },
+  {
+    "format": "13x17x17",
+    "rank": 2306,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/13x17x17_m2306_Q.json.gz",
+    "Lille": 2312,
+    "Q": null
+  },
+  {
+    "format": "14x14x15",
+    "rank": 1709,
+    "ring": "Z[1/2,1/5,1/17]",
+    "source": "schemes_classic_le16/14x14x15_m1709_Q.json.gz",
+    "Lille": 1709,
+    "Q": 1709
+  },
+  {
+    "format": "14x15x15",
+    "rank": 1836,
+    "ring": "Z[1/2,1/5,1/17]",
+    "source": "schemes_classic_le16/14x15x15_m1836_Q.json.gz",
+    "Lille": 1836,
+    "Q": 1836
+  },
+  {
+    "format": "14x16x16",
+    "rank": 2110,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_classic_le16/14x16x16_m2110_Q.json.gz",
+    "Lille": 2110,
+    "Q": 2110
+  },
+  {
+    "format": "14x16x17",
+    "rank": 2246,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/14x16x17_m2246_Q.json.gz",
+    "Lille": 2278,
+    "Q": null
+  },
+  {
+    "format": "14x17x17",
+    "rank": 2400,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/14x17x17_m2400_Q.json.gz",
+    "Lille": 2435,
+    "Q": null
+  },
+  {
+    "format": "14x17x18",
+    "rank": 2558,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/14x17x18_m2558_dyadic.json.gz",
+    "Lille": 2596,
+    "Q": null
+  },
+  {
+    "format": "14x18x18",
+    "rank": 2630,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/14x18x18_m2630_dyadic.json.gz",
+    "Lille": 2644,
+    "Q": null
+  },
+  {
+    "format": "15x15x16",
+    "rank": 2105,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_classic_le16/15x15x16_m2105_Q.json.gz",
+    "Lille": 2105,
+    "Q": 2105
+  },
+  {
+    "format": "15x15x17",
+    "rank": 2248,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/15x15x17_m2248_Q.json.gz",
+    "Lille": 2305,
+    "Q": null
+  },
+  {
+    "format": "15x16x16",
+    "rank": 2173,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_classic_le16/15x16x16_m2173_Q.json.gz",
+    "Lille": 2173,
+    "Q": 2173
+  },
+  {
+    "format": "15x16x17",
+    "rank": 2310,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/15x16x17_m2310_Q.json.gz",
+    "Lille": 2334,
+    "Q": null
+  },
+  {
+    "format": "15x17x17",
+    "rank": 2463,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/15x17x17_m2463_Q.json.gz",
+    "Lille": 2490,
+    "Q": null
+  },
+  {
+    "format": "15x17x18",
+    "rank": 2648,
+    "ring": "Z[1/2]",
+    "source": "schemes_large/15x17x18_m2648_dyadic.json.gz",
+    "Lille": 2705,
+    "Q": null
+  },
+  {
+    "format": "16x16x17",
+    "rank": 2385,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/16x16x17_m2385_Q.json.gz",
+    "Lille": 2392,
+    "Q": null
+  },
+  {
+    "format": "16x17x17",
+    "rank": 2546,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/16x17x17_m2546_Q.json.gz",
+    "Lille": 2553,
+    "Q": null
+  },
+  {
+    "format": "16x17x18",
+    "rank": 2830,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/16x17x18_m2830_Q.json.gz",
+    "Lille": 2790,
+    "Q": null
+  },
+  {
+    "format": "16x18x18",
+    "rank": 2891,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/16x18x18_m2891_Q.json.gz",
+    "Lille": 2916,
+    "Q": null
+  },
+  {
+    "format": "16x19x19",
+    "rank": 3256,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/16x19x19_m3256_Q.json.gz",
+    "Lille": 3397,
+    "Q": null
+  },
+  {
+    "format": "17x17x18",
+    "rank": 2905,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/17x17x18_m2905_Q.json.gz",
+    "Lille": 2985,
+    "Q": null
+  },
+  {
+    "format": "17x18x18",
+    "rank": 2963,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/17x18x18_m2963_Q.json.gz",
+    "Lille": 3022,
+    "Q": null
+  },
+  {
+    "format": "17x18x19",
+    "rank": 3133,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/17x18x19_m3133_Q.json.gz",
+    "Lille": 3328,
+    "Q": null
+  },
+  {
+    "format": "17x19x19",
+    "rank": 3323,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/17x19x19_m3323_Q.json.gz",
+    "Lille": 3633,
+    "Q": null
+  },
+  {
+    "format": "17x20x20",
+    "rank": 3779,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/17x20x20_m3779_Q.json.gz",
+    "Lille": 3964,
+    "Q": null
+  },
+  {
+    "format": "18x18x19",
+    "rank": 3217,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/18x18x19_m3217_Q.json.gz",
+    "Lille": 3346,
+    "Q": null
+  },
+  {
+    "format": "18x19x19",
+    "rank": 3416,
+    "ring": "Z[1/2,1/3,1/5,1/7]",
+    "source": "schemes_large/18x19x19_m3416_Q.json.gz",
+    "Lille": 3633,
+    "Q": null
+  },
+  {
+    "format": "18x19x20",
+    "rank": 3772,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/18x19x20_m3772_Q.json.gz",
+    "Lille": 3856,
+    "Q": null
+  },
+  {
+    "format": "18x20x20",
+    "rank": 3838,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/18x20x20_m3838_Q.json.gz",
+    "Lille": 3964,
+    "Q": null
+  },
+  {
+    "format": "18x21x21",
+    "rank": 4274,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/18x21x21_m4274_Q.json.gz",
+    "Lille": 4440,
+    "Q": null
+  },
+  {
+    "format": "19x19x20",
+    "rank": 3854,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/19x19x20_m3854_Q.json.gz",
+    "Lille": 3964,
+    "Q": null
+  },
+  {
+    "format": "19x20x20",
+    "rank": 3918,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/19x20x20_m3918_Q.json.gz",
+    "Lille": 3964,
+    "Q": null
+  },
+  {
+    "format": "19x20x21",
+    "rank": 4141,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/19x20x21_m4141_Q.json.gz",
+    "Lille": 4344,
+    "Q": null
+  },
+  {
+    "format": "19x21x21",
+    "rank": 4378,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/19x21x21_m4378_Q.json.gz",
+    "Lille": 4702,
+    "Q": null
+  },
+  {
+    "format": "19x22x22",
+    "rank": 4905,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/19x22x22_m4905_Q.json.gz",
+    "Lille": 5108,
+    "Q": null
+  },
+  {
+    "format": "20x20x21",
+    "rank": 4221,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/20x20x21_m4221_Q.json.gz",
+    "Lille": 4384,
+    "Q": null
+  },
+  {
+    "format": "20x21x21",
+    "rank": 4462,
+    "ring": "Z[1/2,1/7,1/29]",
+    "source": "schemes_large/20x21x21_m4462_Q.json.gz",
+    "Lille": 4702,
+    "Q": null
+  },
+  {
+    "format": "20x21x22",
+    "rank": 4897,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/20x21x22_m4897_Q.json.gz",
+    "Lille": 5004,
+    "Q": null
+  },
+  {
+    "format": "20x22x22",
+    "rank": 4970,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/20x22x22_m4970_Q.json.gz",
+    "Lille": 5108,
+    "Q": null
+  },
+  {
+    "format": "20x23x23",
+    "rank": 5495,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/20x23x23_m5495_Q.json.gz",
+    "Lille": 5893,
+    "Q": null
+  },
+  {
+    "format": "21x21x22",
+    "rank": 4991,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/21x21x22_m4991_Q.json.gz",
+    "Lille": 5108,
+    "Q": null
+  },
+  {
+    "format": "21x22x22",
+    "rank": 5060,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/21x22x22_m5060_Q.json.gz",
+    "Lille": 5108,
+    "Q": null
+  },
+  {
+    "format": "21x22x23",
+    "rank": 5333,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/21x22x23_m5333_Q.json.gz",
+    "Lille": 5570,
+    "Q": null
+  },
+  {
+    "format": "21x23x23",
+    "rank": 5608,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/21x23x23_m5608_Q.json.gz",
+    "Lille": 6009,
+    "Q": null
+  },
+  {
+    "format": "22x22x23",
+    "rank": 5413,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/22x22x23_m5413_Q.json.gz",
+    "Lille": 5614,
+    "Q": null
+  },
+  {
+    "format": "22x23x23",
+    "rank": 5700,
+    "ring": "Z[1/2,1/3,1/11]",
+    "source": "schemes_large/22x23x23_m5700_Q.json.gz",
+    "Lille": 6009,
+    "Q": null
+  }
+]

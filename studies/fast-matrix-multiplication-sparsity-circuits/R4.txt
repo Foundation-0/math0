@@ -1,0 +1,7 @@
+Exact verification PASS
+schemes 196 coordinates 4303356 walks 55 power_intervals 50
+fields {"F2": 21, "F3": 17, "Q": 17, "Z": 1, "ZT": 140}
+complex_brackets 35 closed 9 strict_comparisons 20 proof_data_matches 3
+rejected {"cycle": 126414, "drop": 12367, "full_reference": 195, "full_sign": 525, "full_support": 588, "negative_insert": 1022650, "rank": 392, "sign": 184890, "support": 1270419, "tensor_drop": 196, "tensor_entry": 588, "wrong_map": 588}
+total_rejected 2619812 accepted_mutations 0
+scheme_set_sha256 0d4bcb6c092713f3920cc865a0746f3978e3d36d93475cee83ca0ee8c56c9221

@@ -1,0 +1,16 @@
+file,before,after,lift,nodes
+MM222.f2,36,36,exact,3
+MM335.f2,259,259,exact,107
+MM345.f2,386,386,exact,13
+MM346.f2,488,488,exact,3
+MM355.f2,482,482,exact,20
+MM444.f2,450,450,inconsistent_mod4,3
+MM444Z.f2,432,432,exact,3
+MM445.f2,628,628,inconsistent_mod4,335
+MM445Z.f2,594,594,exact,31
+MM446.f2,690,690,exact,354
+MM455.f2,985,985,inconsistent_mod4,367
+MM455Z.f2,700,700,exact,128
+MM456.f2,1158,1158,inconsistent_mod4,1982
+MM456Z.f2,906,906,exact,412
+MM555.f2,967,967,exact,474
