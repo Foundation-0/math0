@@ -1,0 +1,309 @@
+{
+  "elapsed_ns": 62041791734,
+  "engine_ns": {
+    "independent_oracle.py": {
+      "optimized_ns": 11640327527,
+      "standard_ns": 11429585694
+    },
+    "verify_butson_nonabelian.py": {
+      "optimized_ns": 11493504777,
+      "standard_ns": 11685007654
+    }
+  },
+  "mutation_ns": {
+    "optimized_ns": 46259592643,
+    "standard_ns": 46143811891
+  },
+  "observed": {
+    "cases": [
+      {
+        "automorphisms": 2,
+        "candidate_pairs": 4,
+        "hits": 4,
+        "moduli": [
+          3
+        ],
+        "normalized_halves": 26,
+        "order": 7,
+        "ordered_halves": 78
+      },
+      {
+        "automorphisms": 2,
+        "candidate_pairs": 0,
+        "hits": 0,
+        "moduli": [
+          7
+        ],
+        "normalized_halves": 40320,
+        "order": 15,
+        "ordered_halves": 282240
+      },
+      {
+        "automorphisms": 4,
+        "candidate_pairs": 624,
+        "hits": 0,
+        "moduli": [
+          8
+        ],
+        "normalized_halves": 336952,
+        "order": 17,
+        "ordered_halves": 2657032
+      },
+      {
+        "automorphisms": 6,
+        "candidate_pairs": 832,
+        "hits": 0,
+        "moduli": [
+          4,
+          2
+        ],
+        "normalized_halves": 336952,
+        "order": 17,
+        "ordered_halves": 2657032
+      },
+      {
+        "automorphisms": 22,
+        "candidate_pairs": 2688,
+        "hits": 0,
+        "moduli": [
+          2,
+          2,
+          2
+        ],
+        "normalized_halves": 336952,
+        "order": 17,
+        "ordered_halves": 2657032
+      }
+    ],
+    "certificate_sha256": "73c70eca9051da965208cc0a71efeec1d15f1215c51592348966a7ba3aad5f7d",
+    "controls": {
+      "ast_negative": 107,
+      "hygiene": 6,
+      "json": 5,
+      "manifest": 5,
+      "path_negative": 23,
+      "source_files": 4,
+      "timeout_negative": 1
+    },
+    "engines": [
+      {
+        "certificate_kills": 17,
+        "crash_as_kill": 0,
+        "crashes": [
+          [
+            "math",
+            "OSError"
+          ],
+          [
+            "math",
+            "ValueError"
+          ],
+          [
+            "math",
+            "TypeError"
+          ],
+          [
+            "math",
+            "KeyError"
+          ],
+          [
+            "math",
+            "IndexError"
+          ],
+          [
+            "math",
+            "RuntimeError"
+          ],
+          [
+            "math",
+            "SyntaxError"
+          ],
+          [
+            "math",
+            "AttributeError"
+          ],
+          [
+            "math",
+            "NameError"
+          ],
+          [
+            "math",
+            "AssertionError"
+          ],
+          [
+            "math",
+            "ArithmeticError"
+          ],
+          [
+            "math",
+            "MemoryError"
+          ],
+          [
+            "certificate",
+            "OSError"
+          ],
+          [
+            "certificate",
+            "ValueError"
+          ],
+          [
+            "certificate",
+            "TypeError"
+          ],
+          [
+            "certificate",
+            "KeyError"
+          ],
+          [
+            "certificate",
+            "IndexError"
+          ],
+          [
+            "certificate",
+            "RuntimeError"
+          ],
+          [
+            "certificate",
+            "SyntaxError"
+          ],
+          [
+            "certificate",
+            "AttributeError"
+          ],
+          [
+            "certificate",
+            "NameError"
+          ],
+          [
+            "certificate",
+            "AssertionError"
+          ],
+          [
+            "certificate",
+            "ArithmeticError"
+          ],
+          [
+            "certificate",
+            "MemoryError"
+          ]
+        ],
+        "engine": "verify_butson_nonabelian.py",
+        "math_kills": 20,
+        "scoring_self_check": 2
+      },
+      {
+        "certificate_kills": 17,
+        "crash_as_kill": 0,
+        "crashes": [
+          [
+            "math",
+            "OSError"
+          ],
+          [
+            "math",
+            "ValueError"
+          ],
+          [
+            "math",
+            "TypeError"
+          ],
+          [
+            "math",
+            "KeyError"
+          ],
+          [
+            "math",
+            "IndexError"
+          ],
+          [
+            "math",
+            "RuntimeError"
+          ],
+          [
+            "math",
+            "SyntaxError"
+          ],
+          [
+            "math",
+            "AttributeError"
+          ],
+          [
+            "math",
+            "NameError"
+          ],
+          [
+            "math",
+            "AssertionError"
+          ],
+          [
+            "math",
+            "ArithmeticError"
+          ],
+          [
+            "math",
+            "MemoryError"
+          ],
+          [
+            "certificate",
+            "OSError"
+          ],
+          [
+            "certificate",
+            "ValueError"
+          ],
+          [
+            "certificate",
+            "TypeError"
+          ],
+          [
+            "certificate",
+            "KeyError"
+          ],
+          [
+            "certificate",
+            "IndexError"
+          ],
+          [
+            "certificate",
+            "RuntimeError"
+          ],
+          [
+            "certificate",
+            "SyntaxError"
+          ],
+          [
+            "certificate",
+            "AttributeError"
+          ],
+          [
+            "certificate",
+            "NameError"
+          ],
+          [
+            "certificate",
+            "AssertionError"
+          ],
+          [
+            "certificate",
+            "ArithmeticError"
+          ],
+          [
+            "certificate",
+            "MemoryError"
+          ]
+        ],
+        "engine": "independent_oracle.py",
+        "math_kills": 20,
+        "scoring_self_check": 2
+      }
+    ],
+    "extension_triples": 148,
+    "groups_by_order": {
+      "14": 2,
+      "16": 14,
+      "6": 2
+    },
+    "manifest_entries": 8,
+    "witness_entries": 49
+  }
+}
