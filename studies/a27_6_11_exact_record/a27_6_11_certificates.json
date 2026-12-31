@@ -1,0 +1,165 @@
+{
+ "checks": [
+  "source_lint",
+  "target_parameters",
+  "johnson_basics",
+  "orthogonality",
+  "target_psd",
+  "eigenidentity_small",
+  "dual_feasibility",
+  "counting_small",
+  "expansion_identities",
+  "multiplier",
+  "variance_floor",
+  "exclusion",
+  "prior_bound",
+  "nearby_scan",
+  "claims"
+ ],
+ "constants": {
+  "C(19,8)": 75582,
+  "C(27,11)": 13037895,
+  "C(27,8)": 2220075,
+  "mean_numerator": 165
+ },
+ "distance_distribution": {
+  "v_s": [
+   1,
+   176,
+   6600,
+   92400,
+   600600,
+   2018016,
+   3699696,
+   3775200,
+   2123550,
+   629200,
+   88088,
+   4368
+  ]
+ },
+ "dual_vector": {
+  "lp_ceiling": 66079,
+  "row_coefficients": [
+   "66078",
+   "10165",
+   "5080/3",
+   "-1",
+   "-1",
+   "-1",
+   "-1",
+   "-1",
+   "-1",
+   "-1",
+   "-1",
+   "-1"
+  ],
+  "sum": 66078,
+  "y_j": [
+   "0",
+   "1768/95",
+   "15232/95",
+   "16016/19",
+   "56875/19",
+   "141960/19",
+   "248768/19",
+   "289432/19",
+   "180895/19",
+   "0",
+   "0",
+   "16744"
+  ]
+ },
+ "exclusion": {
+  "boundary_size": 65719,
+  "deficit": "531063658125/1156",
+  "deficit_fully_reduced": true,
+  "first_excluded_size": 65720,
+  "gap_at_boundary": "-180924915600/289",
+  "min_positive_gap": "531063658125/1156",
+  "min_positive_gap_at": 65720,
+  "size_count": 360,
+  "sizes_checked": [
+   65720,
+   66079
+  ]
+ },
+ "expansion": {
+  "P_s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   20,
+   150,
+   642,
+   2057,
+   5481,
+   12825,
+   27225
+  ],
+  "f_j": [
+   "11/897",
+   "256/1311",
+   "8064/5681",
+   "137984/22287",
+   "398125/22287",
+   "262080/7429",
+   "45760/969",
+   "38720/969",
+   "5445/323"
+  ],
+  "g_j": [
+   "11/897",
+   "-2048/24909",
+   "25088/107939",
+   "-7727104/21596103",
+   "13934375/43192206",
+   "-407680/2399567",
+   "45760/938961",
+   "-77440/12206493",
+   "605/2712554"
+  ]
+ },
+ "johnson_psd": {
+  "kernel_square_identities": 144
+ },
+ "multiplier": {
+  "H": "800/86411",
+  "H_at_t0": "160/15249",
+  "slope_j1": "-1280/289731",
+  "slope_j2": "140/96577",
+  "t": "19/68",
+  "tie_j": [
+   1,
+   2
+  ],
+  "unique_global_minimizer": true
+ },
+ "nearby_scan": {
+  "best": 65719,
+  "scanned": 7807,
+  "ties": 48,
+  "worst": 65798,
+  "worst_multiplier": "1"
+ },
+ "parameters": {
+  "d": 6,
+  "min_johnson_distance": 3,
+  "n": 27,
+  "test_set_size": 8,
+  "w": 11
+ },
+ "prior_bound": {
+  "H": "160/15249",
+  "bound": 65756,
+  "boundary_size": 65756,
+  "first_excluded_size": 65757,
+  "gap_at_boundary": "-1137549600",
+  "size_count": 323,
+  "t": "0"
+ },
+ "record": 65719,
+ "theorem": "A(27,6,11) <= 65719"
+}

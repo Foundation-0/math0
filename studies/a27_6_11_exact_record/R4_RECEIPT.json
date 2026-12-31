@@ -1,0 +1,81 @@
+{
+ "certificates_sha256": "b0a7e21aaeb67c4eb3ba1e0e137046b646baa801d7bed3b64b50d24e7fbf7861",
+ "files": {
+  "A27_6_11.lean": "709b745477f4dfbed757cef4868c532f8717c5ea9179e66524450f0d38d10d21",
+  "MANUSCRIPT.md": "77cf3fef1162223df10393be8b5aed9a3ad47b787e7aa0ed867bbe4eddae3a67",
+  "README.md": "b4cadf1e29094e28c8241b12dd744d8d1dc3bdd5f6214a641989b2eb6a0a1d16",
+  "a27_6_11_certificates.json": "b0a7e21aaeb67c4eb3ba1e0e137046b646baa801d7bed3b64b50d24e7fbf7861",
+  "independent_checks.py": "6e5886580a6c2109ae23e22c712e68bc4dcf01fd1957997dffc82e947402b3c4",
+  "mutate_a27_6_11.py": "3cd708a2b9ae6560f555b77c0fb17b01667612ebe35aad4b150cef2993460bfd",
+  "probe_release.py": "fb0a213207289c4bcada6c8f2c70f674ffee30f6ed14a6f1c903f5f18e17dccb",
+  "run_r4.py": "54fe8eca93f6fabda05a49eedb97b0061764b1c779216838c77c5e01207eaeeb",
+  "verify_a27_6_11.py": "d989a474aafa09ec6054961a97dc08100191b4d63019e715068ef9048d5a7af1"
+ },
+ "hygiene": {
+  "independent_checks.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "mutate_a27_6_11.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "probe_release.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "run_r4.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  },
+  "verify_a27_6_11.py": {
+   "bare_assert": 0,
+   "forbidden_import": 0,
+   "forbidden_name": 0,
+   "inexact_literal": 0,
+   "true_division": 0,
+   "unsafe_power": 0
+  }
+ },
+ "modes": [
+  "-I -B",
+  "-I -O -B",
+  "-I -B -W error"
+ ],
+ "pycache": 0,
+ "rejected_arguments": 12,
+ "release_text_refusals": 37,
+ "scripts": {
+  "independent_checks.py": {
+   "exit": 0,
+   "stderr_empty": true,
+   "stdout_sha256": "35565a310e9bf1605c4e2593ca399c7fb86c087a1a277fcd82be802b889b7a47"
+  },
+  "mutate_a27_6_11.py": {
+   "exit": 0,
+   "stderr_empty": true,
+   "stdout_sha256": "20b9f210d434b731277df6457d7d539c6499470fa608f3d1c6c90d1b23edae5c"
+  },
+  "verify_a27_6_11.py": {
+   "exit": 0,
+   "stderr_empty": true,
+   "stdout_sha256": "6a87129092436e2b4aba4469ecb6919a43aed740667dc52586864662b3bc06bb"
+  }
+ }
+}
