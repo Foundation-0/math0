@@ -1,0 +1,6 @@
+name = "ThreeDirectionLatticePiercing"
+version = "0.1.0"
+defaultTargets = ["ThreeDirectionLatticePiercing"]
+
+[[lean_lib]]
+name = "ThreeDirectionLatticePiercing"
