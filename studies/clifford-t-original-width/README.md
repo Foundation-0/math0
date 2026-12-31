@@ -2,7 +2,7 @@
 
 This package ships Clifford+T circuits for 13 benchmarks from [meamy/feynman](https://github.com/meamy/feynman/tree/cbf70f6ba1dd743c929f838cf1482f83407ee170/benchmarks), each on its original wire count with no added qubits, resets, measurements or postselection. Eight circuits beat the lowest comparable public count we located, led by `adder_8` at 79 T against 153.
 
-Two independent verifiers check each circuit against the pinned reference unitary exactly, including global phase and arbitrary work-register inputs. Algebraic certificates prove matching lower bounds for seven of them. Everything runs on CPU with the Python standard library alone.
+Two independent verifiers check each circuit against the pinned reference unitary exactly, including global phase and arbitrary work-register inputs. Algebraic certificates give matching bounds for six circuits within a fixed formal phase signature (and, for some rows, restricted parity supports). The modular adder qcla_mod_7 remains open at 185–187 even under the restricted-support model. These are not general T-count lower bounds for the implemented unitaries. Everything runs on CPU with the Python standard library alone.
 
 [REPORT.md](REPORT.md) gives the full results table, the synthesis derivations and the lower-bound proofs. [PRIOR_ART.md](PRIOR_ART.md) compares every public count we found, with sources, commits and incompatible variants. [ARTIFACTS.md](ARTIFACTS.md) lists every gate file with its T, T†, CX and H counts and SHA-256 digests.
 
@@ -40,7 +40,7 @@ python3 -I -B -W error verify_tcount.py
 sha256sum --check SHA256SUMS
 ```
 
-`./run_r4.sh` runs the three interpreter modes and saves the receipts under `receipts/`. All three must end in `ALL EXACT CHECKS PASS`, and the receipt bodies must be byte-identical.
+`./run_r4.sh` runs the three interpreter modes and saves the receipts under `receipts/`. All three must end in `ALL EXACT CHECKS PASS`, and the receipt bodies must be byte-identical after the two mode-specific header lines (invocation and interpreter flags/version).
 
 The main verifier rebuilds every gate listing in temporary storage, compares bytes against the saved files, and runs 12 adversarial mutations that must all be rejected. No network connection is needed.
 
