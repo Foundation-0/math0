@@ -10,7 +10,8 @@ associative evaluation recover a sign on the same three directions.
 
 Vector 1 is PARTIAL. The passing spectrum has undecided realizability
 here. Feasibility of the degree-three moment test for the excluded
-formal spectrum is also undecided in this bundle.
+formal spectrum is not certified in this bundle; an independent numerical
+check of the full test using #543 moments is described below.
 
 The common question is what information a specified test retains. Full
 second-moment saturation forces Seidel signs for a real symmetric matrix
@@ -101,8 +102,12 @@ feasible moments would have to go beyond evaluation at one matrix.
 The passing spectrum is a separate realizability question. The open
 moment test concerns the excluded spectrum and asks only for moments.
 
+**Companion computation.** The [seven-label study #543](https://github.com/Foundation-0/math0/blob/34f02f1cf3fc7df0b4e2b5caf654d1aad7a01738/studies/witt_carry_minimality_and_separation/README.md) covers the linear cubic conditions but not these full moment matrices and localizers. The [independent review](https://github.com/Foundation-0/math0/pull/544#pullrequestreview-6575977854) separately tested this full system using its rational moments: linear conditions held exactly, the boundary-empty Johnson block was checked exactly, and all other PSD blocks passed double-precision eigenvalue checks. This is numerical evidence, not an exact PSD certificate; no higher-degree conclusion or realization of the excluded spectrum follows. The code and moment table are supplied in that review, not in this bundle.
+
+The [companion #540](https://github.com/Foundation-0/math0/blob/052df9f22cec0054aa62daf3bf3917925bd0c2bf/studies/hodge_grothendieck_frontier/MANUSCRIPT.md) addresses related Hodge positivity and extension invariants, integral Albert lattice constraints and the conditional nef-arc obstruction from #531. The present study treats the specified Seidel spectrum, framed examples and numerical Coxeter geometry rather than extending that geometric obstruction.
+
 The Gram determinant rows use all sign assignments on three or four
-chosen vertices. The other denominator inputs are $18033911$, $45395707$
+chosen vertices. Three separately declared integer inputs (not identified as denominators of particular moments in this bundle) are $18033911$, $45395707$
 and $226978535$. All contain $7^5$. The last two are divisible by the
 local triangle count $\binom{74}{2}=2701$. The first is $7^5\cdot29\cdot37$.
 
@@ -157,7 +162,7 @@ obeys $\Phi^TG\Phi=qG$. Its determinant is negative in all three examples.
 The certificate stores $(\Phi,G,q,Q,C_F)$ under
 `independently_computed.2.rank_two.examples`.
 
-**Erratum A.** The smallest possible absolute value of a negative integer
+**Determinant versus entry-size minimum.** The smallest possible absolute value of a negative integer
 determinant is one and a nonscalar example attains it. Ordering the
 Gram matrices first by maximum absolute entry gives a different
 minimum. The certificate includes a witness for each ordering and checks
@@ -232,7 +237,7 @@ restriction. They are windows for that algebraic test. For the actual
 quadratic form, use the symmetric part, implemented as
 $b(M'+(M')^T)+2D^\pm$. The resulting positivity windows are also given.
 
-**Erratum B.** For $bI$, the first count in each obstruction pair covers
+**Obstruction count conventions.** For $bI$, the first count in each obstruction pair covers
 all failed gap polynomials constant in $b$. The second counts only
 failures involving exclusively off-diagonal entries, including both
 minors and log-concavity gaps. Each table has such an obstruction.
@@ -345,7 +350,7 @@ reading $-4\psi$ separates the two signs when $t\ne0$.
 The framed reading $-4\sum_{j\in\{2,4,6\}}\phi(e_1,e_d,e_j)$ gives the
 same slopes for $d=3,5,7$. Both conclusions refer to this family.
 
-### Erratum C. Cubic conventions and the chart table
+### Cubic conventions and the chart table
 
 Use a Hermitian octonion matrix $X$ with upper slots $x_0=X_{12}$,
 $x_1=X_{02}$, $x_2=X_{01}$ and diagonal $d_0,d_1,d_2$.

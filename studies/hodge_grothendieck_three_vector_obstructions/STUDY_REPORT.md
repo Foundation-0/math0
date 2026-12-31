@@ -3,7 +3,7 @@
 The bundle contains exact certificates for three mathematical
 investigations. Vector 1 is PARTIAL. The passing Seidel spectrum has
 undecided realizability here. The moment test for the excluded spectrum
-is also undecided in this bundle.
+is not certified in this bundle; its [independent review](https://github.com/Foundation-0/math0/pull/544#pullrequestreview-6575977854) records exact linear checks and numerical PSD checks using #543 moments. No exact full PSD certificate is claimed.
 
 ## Live mathematics
 

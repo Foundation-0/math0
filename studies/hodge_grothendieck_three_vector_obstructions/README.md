@@ -7,7 +7,7 @@ of each claim.
 
 | Investigation | Status |
 |---|---|
-| Vector 1, Seidel spectra | PARTIAL. One spectrum is excluded by a trace congruence. Realizability of the passing spectrum and feasibility of the stated moment test for the excluded spectrum are undecided here. |
+| Vector 1, Seidel spectra | PARTIAL. One spectrum is excluded by a trace congruence. Realizability of the passing spectrum remains open here. An independent numerical test of the full moment system using #543 moments passed, but no exact PSD certificate is provided; see the [review](https://github.com/Foundation-0/math0/pull/544#pullrequestreview-6575977854). |
 | Vector 2, framed extensions and positivity | Exact framed recovery, a rank-two counterexample and background-dependent separation windows. |
 | Vector 3, Coxeter cone and Albert algebra | Constructed facet normals, a sign test on a specified family and explicit skew forms. The full facet count uses the classical classification. |
 
