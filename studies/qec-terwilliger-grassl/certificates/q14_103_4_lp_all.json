@@ -1,0 +1,1 @@
+{"D":2,"K":103,"d":4,"id":"q14_103_4_lp_all","k":"na","kind":"lp","mode":"all","n":14,"novelty":"N0","proof":{"below":[102,0,0,0,0,0,0,0,0,49,13881,42,0,21,2289],"dual":{"D0":-1239,"D1":-147,"D2":-85,"D3":-14,"H2":2060}},"scope":"general_quantum","statement":"for 14 qubits at distance at least 4, dimension <= 102"}

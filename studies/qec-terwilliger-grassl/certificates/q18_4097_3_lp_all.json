@@ -1,0 +1,1 @@
+{"D":2,"K":4097,"d":3,"id":"q18_4097_3_lp_all","k":"na","kind":"lp","mode":"all","n":18,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,0,0,0,0,0,0,1,24,30,8,0,0,0],"dual":{"D0":-21,"D1":-1,"D2":-1,"H1":8194}},"scope":"general_quantum","statement":"for 18 qubits at distance at least 3, dimension <= 4096"}

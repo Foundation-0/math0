@@ -1,0 +1,1 @@
+{"D":2,"K":7169,"d":4,"id":"q21_7169_4_lp_all","k":"na","kind":"lp","mode":"all","n":21,"novelty":"N0","proof":{"below":[7,0,0,0,0,0,0,0,0,0,0,0,0,0,240,896,693,0,0,0,84,128],"dual":{"D0":-490,"D1":-90,"D2":-23,"D3":-3,"H0":1003660,"H1":286760,"H2":43014}},"scope":"general_quantum","statement":"for 21 qubits at distance at least 4, dimension <= 7168"}

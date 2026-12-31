@@ -1,0 +1,1 @@
+{"D":2,"K":396129,"d":3,"id":"q25_396129_3_lp_all","k":"na","kind":"lp","mode":"all","n":25,"novelty":"N0","proof":{"below":[24758,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,538850,1048575,484968,0,0,0,0,0],"dual":{"D0":-34,"D1":-2,"D2":-1,"H0":1584516}},"scope":"general_quantum","statement":"for 25 qubits at distance at least 3, dimension <= 396128"}

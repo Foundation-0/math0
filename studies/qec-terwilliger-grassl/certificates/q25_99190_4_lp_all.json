@@ -1,0 +1,1 @@
+{"D":2,"K":99190,"d":4,"id":"q25_99190_4_lp_all","k":"na","kind":"lp","mode":"all","n":25,"novelty":"N0","proof":{"below":[694323,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,178542500,29755320,0,0,0,0,22318905,3569976],"dual":{"D0":-9450,"D1":-774,"D2":-297,"D3":-39,"H2":3471650}},"scope":"general_quantum","statement":"for 25 qubits at distance at least 4, dimension <= 99189"}
