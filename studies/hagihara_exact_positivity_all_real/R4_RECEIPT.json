@@ -1,0 +1,80 @@
+{
+  "files": [
+    "MANUSCRIPT.md",
+    "R4_RECEIPT.json",
+    "README.md",
+    "independent_oracle.py",
+    "mutate_hagihara_positivity.py",
+    "positivity_certificate.json",
+    "run_r4.py",
+    "verify_hagihara_positivity.py"
+  ],
+  "mutations": {
+    "certificate_mutants": 12,
+    "crash_as_kill": 0,
+    "crash_controls": 12,
+    "crashes": 0,
+    "oracle_certificate_refused": 12,
+    "oracle_killed": 28,
+    "paired_source_mutants": 28,
+    "primary_certificate_refused": 12,
+    "primary_killed": 28,
+    "semantic_mutants": 28,
+    "survived": 0,
+    "unexpected_rejections": 0
+  },
+  "runs": {
+    "independent_oracle.py": {
+      "-I -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "6ed8a9066de64ed2f45a0e21829773a3f22c9ebccd11c56634c9a7339c97d79c"
+      },
+      "-I -B -W error": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "6ed8a9066de64ed2f45a0e21829773a3f22c9ebccd11c56634c9a7339c97d79c"
+      },
+      "-I -O -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "6ed8a9066de64ed2f45a0e21829773a3f22c9ebccd11c56634c9a7339c97d79c"
+      }
+    },
+    "mutate_hagihara_positivity.py": {
+      "-I -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "89cadeff37aec95171c5c5fccac60e501f9f545febfc521624b4ad91d5b31992"
+      },
+      "-I -B -W error": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "89cadeff37aec95171c5c5fccac60e501f9f545febfc521624b4ad91d5b31992"
+      },
+      "-I -O -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "89cadeff37aec95171c5c5fccac60e501f9f545febfc521624b4ad91d5b31992"
+      }
+    },
+    "verify_hagihara_positivity.py": {
+      "-I -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a9d4dda8cccf60a810fe610e5bf1ab6d9e6db5a40178f2ee695622584789a849"
+      },
+      "-I -B -W error": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a9d4dda8cccf60a810fe610e5bf1ab6d9e6db5a40178f2ee695622584789a849"
+      },
+      "-I -O -B": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a9d4dda8cccf60a810fe610e5bf1ab6d9e6db5a40178f2ee695622584789a849"
+      }
+    }
+  },
+  "schema": 1
+}
