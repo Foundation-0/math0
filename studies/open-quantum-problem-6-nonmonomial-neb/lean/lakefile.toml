@@ -1,0 +1,6 @@
+name = "OQP6"
+version = "1.0.0"
+defaultTargets = ["OQP6"]
+
+[[lean_lib]]
+name = "OQP6"
