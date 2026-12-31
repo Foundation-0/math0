@@ -1,0 +1,690 @@
+{
+ "study": "J3(O): mutually unbiased Jordan frames, Glennie's identities, coordinate-free Q8",
+ "n_expected": 113,
+ "n_checks": 113,
+ "n_pass": 113,
+ "manifest_exact": true,
+ "all_pass": true,
+ "partial_run": false,
+ "full_certificate": true,
+ "checks": [
+  {
+   "check": "H.no_bare_asserts_no_true_division_no_nonexact_literals",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "H.no_banned_names",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "H.stdlib_imports_only",
+   "pass": true,
+   "n": 1,
+   "detail": "['argparse', 'ast', 'fractions', 'io', 'itertools', 'json', 'multiprocessing', 'sys', 'tokenize']"
+  },
+  {
+   "check": "H.registry_of_parts_matches_the_table",
+   "pass": true,
+   "n": 20,
+   "detail": ""
+  },
+  {
+   "check": "H.completeness_gate_rejects_every_single_tampering",
+   "pass": true,
+   "n": 113,
+   "detail": "omit, repeat, rename, shorten, fail, swap: applied to each entry of the table and reported as such"
+  },
+  {
+   "check": "A.octonion_norm_multiplicative_symbolic",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "A.Jordan_table_equals_octonion_matrix_anticommutator",
+   "pass": true,
+   "n": 729,
+   "detail": "all pairs of basis elements"
+  },
+  {
+   "check": "A.trace_form_associative",
+   "pass": true,
+   "n": 19683,
+   "detail": "all 19683 index triples (i,j,k) evaluated and satisfying the identity"
+  },
+  {
+   "check": "A.Q8_definition_and_antisymmetry_on_dense_integer_triples",
+   "pass": true,
+   "n": 3,
+   "detail": ""
+  },
+  {
+   "check": "R.slot_map_phi_u_preserves_the_cubic_form",
+   "pass": true,
+   "n": 512,
+   "detail": "Re((u x)(y u))(u* z u*) = |u|^4 Re(xy)z, symbolic in u, all basis x,y,z; so phi_u is an automorphism for |u| = 1"
+  },
+  {
+   "check": "R.plane_rotation_is_an_automorphism",
+   "pass": true,
+   "n": 729,
+   "detail": "rotation by the angle 2 arg(a+ic), scaled, symbolic in a, c"
+  },
+  {
+   "check": "R.cyclic_permutation_and_sign_changes_are_automorphisms",
+   "pass": true,
+   "n": 6561,
+   "detail": ""
+  },
+  {
+   "check": "R.step_2b_makes_slot_2_real_and_keeps_slot_1",
+   "pass": true,
+   "n": 343,
+   "detail": "unit w, imaginary unit b with <b,w> = 0, a = -bw"
+  },
+  {
+   "check": "R.Aut(O)_is_transitive_on_S6_with_SU(3)_stabiliser",
+   "pass": true,
+   "n": 21,
+   "detail": "derivations: dim 14, orbit of e1 has dim 6 (open and compact in S^6), stabiliser of dim 8 = su(3) on the colour space"
+  },
+  {
+   "check": "R.discriminant_identity",
+   "pass": true,
+   "n": 1,
+   "detail": "trace 0 and tr X^2 = 2 give Delta^2 = 4 - 27 det^2 <= 4"
+  },
+  {
+   "check": "R.AM-GM_certificate",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "R.Hadamard_inequality_with_remainder",
+   "pass": true,
+   "n": 1,
+   "detail": "|det M|^2 <= |z1|^2 |z2|^2 |z3|^2, symbolic in 18 variables"
+  },
+  {
+   "check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "pass": true,
+   "n": 27,
+   "detail": "over Q(sqrt3,i)"
+  },
+  {
+   "check": "M.Z3^3_grading_with_explicit_phases",
+   "pass": true,
+   "n": 729,
+   "detail": "-2 u_g o u_h = w^k u_{g+h}, k = (g1 h2 - g2 h1)(h3 - g3), for independent g, h (phases 1, w, w^2: 336, 144, 144); u_g o u_h = u_{g+h} for dependent ones"
+  },
+  {
+   "check": "M.homogeneous_elements_orthogonal_norm_3",
+   "pass": true,
+   "n": 729,
+   "detail": "hence a basis"
+  },
+  {
+   "check": "M.13_points_of_PG(2,3)",
+   "pass": true,
+   "n": 13,
+   "detail": "literal list"
+  },
+  {
+   "check": "M.13_exact_Jordan_frames_over_Q(sqrt3)",
+   "pass": true,
+   "n": 39,
+   "detail": "real primitive orthogonal idempotents"
+  },
+  {
+   "check": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED",
+   "pass": true,
+   "n": 702,
+   "detail": "all 78 distinct frame pairs x 9 overlaps equal 1/3"
+  },
+  {
+   "check": "M.traceless_planes_fill_J3(O)_0",
+   "pass": true,
+   "n": 26,
+   "detail": "13 x 2 = 26 = dim J3(O)_0: with orthogonality of MUB planes, M_max <= 13, so M_max = 13"
+  },
+  {
+   "check": "M.canonical_maximal_triple_is_three_of_the_13",
+   "pass": true,
+   "n": 3,
+   "detail": ""
+  },
+  {
+   "check": "M.canonical_triple_has_Phi8=1/54",
+   "pass": true,
+   "n": 1,
+   "detail": "54 Phi8 = 1"
+  },
+  {
+   "check": "M.H2(O)_has_9_MUB_frames",
+   "pass": true,
+   "n": 9,
+   "detail": "9 = dim H2(O)_0 orthogonal lines, so 9 is the maximum"
+  },
+  {
+   "check": "T.index_set_is_all_286_triples",
+   "pass": true,
+   "n": 286,
+   "detail": "compared with an independent enumeration of a literal point list"
+  },
+  {
+   "check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "pass": true,
+   "n": 286,
+   "detail": "collinear (value 0): 52; value +1: 108; value -1: 126; all 286 distinct triples evaluated"
+  },
+  {
+   "check": "T.exactly_4_points_give_four_maximal_triples",
+   "pass": true,
+   "n": 4,
+   "detail": "D = [1:+-1:+-1]"
+  },
+  {
+   "check": "T.no_two_of_them_can_coexist_without_a_vanishing_triple",
+   "pass": true,
+   "n": 6,
+   "detail": "so no 5 frames with all 10 triples maximal"
+  },
+  {
+   "check": "T.PG(2,3)_has_234_four-arcs_and_no_five-arc",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "T.rigidity_combinatorics_h+k=-g_iff_h=k=g",
+   "pass": true,
+   "n": 512,
+   "detail": "so u^2 = conj u on the 8 mixed degrees gives z_g^2 = conj z_g; with sum |z_g|^2 = 1 one z_g survives"
+  },
+  {
+   "check": "T.colour_part_M3(C)=span_of_degrees_with_nonzero_B-exponent",
+   "pass": true,
+   "n": 27,
+   "detail": "the 9 degrees with B-exponent 0 span H3(C)"
+  },
+  {
+   "check": "S.canonical_triple_generates_J3(O)",
+   "pass": true,
+   "n": 27,
+   "detail": "an automorphism fixing all 9 labelled idempotents fixes A, B, C, hence everything: stabiliser of order 1"
+  },
+  {
+   "check": "S.27_characters_are_automorphisms_fixing_every_frame_setwise",
+   "pass": true,
+   "n": 27,
+   "detail": "u_g -> chi(g) u_g; each cyclically permutes the idempotents inside the 13 frames"
+  },
+  {
+   "check": "S.labelled_frames_unlabelled_idempotents_order_108",
+   "pass": true,
+   "n": 108,
+   "detail": "of the 6^3 = 216 permutations of idempotents inside A, B, C exactly the 108 with product of signs +1 extend; all 27 distinct phase tuples evaluated"
+  },
+  {
+   "check": "S.unordered_triple_of_frames_order_648",
+   "pass": true,
+   "n": 648,
+   "detail": "648 of the 1296 = 6 * 216 candidates extend"
+  },
+  {
+   "check": "S.cyclic_automorphism_(A,B,C)->(B,C,A)_exists",
+   "pass": true,
+   "n": 729,
+   "detail": "checked on all products, phases included"
+  },
+  {
+   "check": "S.the_four_extensions_form_one_orbit_with_isotropy_27",
+   "pass": true,
+   "n": 4,
+   "detail": "orbit of [1:1:1] under the group of order 108; isotropy = the 27 characters"
+  },
+  {
+   "check": "S.tangent_characters_at_[1:1:1]",
+   "pass": true,
+   "n": 26,
+   "detail": "weights {+-e_i, +-(e_i-e_j)}; (fixed-space codimension, number of characters) = ((6, 8), (8, 6), (10, 12)): no nontrivial one acts trivially"
+  },
+  {
+   "check": "V.orbit_directions_span_f4",
+   "pass": true,
+   "n": 52,
+   "detail": ""
+  },
+  {
+   "check": "V.all_grading_frames_outside_the_base_are_visited",
+   "pass": true,
+   "n": 10,
+   "detail": "4 mixed points and 6 side points"
+  },
+  {
+   "check": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]",
+   "pass": true,
+   "n": 4,
+   "detail": "frame orbit of dimension 24, 12 independent equations; all 10 distinct grading frames evaluated"
+  },
+  {
+   "check": "V.rank_drops_to_10_at_the_six_side_points",
+   "pass": true,
+   "n": 6,
+   "detail": "tangent space of dimension 14; smoothness not claimed"
+  },
+  {
+   "check": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)",
+   "pass": true,
+   "n": 3,
+   "detail": "54 Phi8(ABD, ACD, BCD) = 0, 1, -1; witness excluded from all 13 grading frames (up to sign and permutation), nonzero grading components exactly on (2,2,0), (2,2,1), (2,2,2)"
+  },
+  {
+   "check": "V.reversing_that_frame_negates_the_values",
+   "pass": true,
+   "n": 3,
+   "detail": "conjugate frame: 0, -1, 1"
+  },
+  {
+   "check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "pass": true,
+   "n": 1,
+   "detail": "so they vanish identically on EVERY special Jordan algebra, incl. H_n(R), H_n(C), H_n(H)"
+  },
+  {
+   "check": "G.H8_and_H9_are_the_expected_associative_words",
+   "pass": true,
+   "n": 1,
+   "detail": "H8 = xyzyxzxy + reversal, H9 = xzxxzyyzy + reversal: nonzero, symmetric in x <-> y"
+  },
+  {
+   "check": "G.G8=G9=0_but_H9!=0_on_special_integer_instances",
+   "pass": true,
+   "n": 8,
+   "detail": "H3(R), H3(R), H3(C), H3(C), H3(H), H3(H), H4(H), H4(H)"
+  },
+  {
+   "check": "G.G9_nonzero_on_J3(O)",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.pairings_domain_is_the_whole_39-variable_slice",
+   "pass": true,
+   "n": 39,
+   "detail": ""
+  },
+  {
+   "check": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice",
+   "pass": true,
+   "n": 576,
+   "detail": "39-variable polynomial identity; no diagonal entry of A or B and no H3(C)-part of B occurs"
+  },
+  {
+   "check": "R.Q8_is_alternating_in_all_three_arguments",
+   "pass": true,
+   "n": 2,
+   "detail": "symbolic on the slice"
+  },
+  {
+   "check": "R.Q8_is_invariant_under_scalar_shifts",
+   "pass": true,
+   "n": 9,
+   "detail": "d/dt of C + tI vanishes and the diagonals of A, B do not occur; all 9 distinct directions evaluated"
+  },
+  {
+   "check": "G.<G9,I>=6_Q8",
+   "pass": true,
+   "n": 1,
+   "detail": "39-variable identity on the slice, hence on J3(O)^3"
+  },
+  {
+   "check": "G.<G9,A>=4_tr(A)_Q8",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.<G9,B>=4_tr(B)_Q8",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.<G9,C>=0",
+   "pass": true,
+   "n": 1,
+   "detail": "so on traceless triples only <G9,I> survives"
+  },
+  {
+   "check": "G.gradient_domain_is_the_whole_39-variable_slice",
+   "pass": true,
+   "n": 39,
+   "detail": ""
+  },
+  {
+   "check": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.G8=2_grad_C_Q8",
+   "pass": true,
+   "n": 27,
+   "detail": "all 27 distinct component pairs on the slice"
+  },
+  {
+   "check": "G.structure_domain_is_the_whole_39-variable_slice",
+   "pass": true,
+   "n": 39,
+   "detail": ""
+  },
+  {
+   "check": "G.G9=A.G8(B,C,A)+B.G8(C,A,B)-C.G8(A,B,C)",
+   "pass": true,
+   "n": 27,
+   "detail": "= 2 (A o grad_A + B o grad_B - C o grad_C) Q8, all components on the slice"
+  },
+  {
+   "check": "G.gradient_formula_oracle_in_every_coordinate",
+   "pass": true,
+   "n": 27,
+   "detail": "p(C+H) - p(C-H) - 2p(H) = 2<grad p(C),H> off the slice, all 27 distinct directions E(k) evaluated"
+  },
+  {
+   "check": "G.identities_and_all_four_pairings_on_dense_off-slice_triples",
+   "pass": true,
+   "n": 5,
+   "detail": "integer and rational, nonzero traces; independent of the reduction to the slice"
+  },
+  {
+   "check": "G.sup<G9,I>=8/9_attained_at_the_Q8_maximiser",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.|G8|^2=32/81_at_the_Q8_maximiser",
+   "pass": true,
+   "n": 1,
+   "detail": "equals the polarisation bound 4 (3 (4/27) 2 2^(-3/2))^2"
+  },
+  {
+   "check": "G.polarisation_bound_arithmetic",
+   "pass": true,
+   "n": 1,
+   "detail": "|G8|^2 <= 4|grad|^2 = 32/81 (sharp); |G9|^2 <= (2*3*|grad|)^2 = 32/9 (crude)"
+  },
+  {
+   "check": "G.|G9|^2=160/243_at_the_Q8_maximiser",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "G.G9=(4/9)(A^2+B^2-C^2)_at_the_Q8_maximiser",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "N.family_consists_of_trace0_det0_elements",
+   "pass": true,
+   "n": 1,
+   "detail": "tr X = tr X^3 = 0, so tr X^2 = 2 makes X spin-1"
+  },
+  {
+   "check": "N.Q8=4_s1_s2_s3_det(R)",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "N.diag_G9=Q8(1,4,1)",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "N.|G9|^2_formula_in_terms_of_s_and_the_Gram_matrix_RR^T",
+   "pass": true,
+   "n": 429,
+   "detail": "monomials in 12 variables"
+  },
+  {
+   "check": "N.symmetric_subfamily_formula",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "N.reduced_polynomial_is_the_full_formal_substitution",
+   "pass": true,
+   "n": 11,
+   "detail": "40 monomials in (y,b,w,z)"
+  },
+  {
+   "check": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)",
+   "pass": true,
+   "n": 4,
+   "detail": "y = b = (123 - sqrt2329)/192, a root of 288 y^2 - 369 y + 100; the polynomial is compared again where it is used"
+  },
+  {
+   "check": "N.critical_value_minimal_polynomial",
+   "pass": true,
+   "n": 1,
+   "detail": "v = 50053/6718464 + 95489/6718464 sqrt2329"
+  },
+  {
+   "check": "N.the_square_roots_in_the_witness_are_real",
+   "pass": true,
+   "n": 4,
+   "detail": "exact signs of the radicands"
+  },
+  {
+   "check": "N.witness_elements_are_spin-1",
+   "pass": true,
+   "n": 3,
+   "detail": "tr X = 0, tr X^2 = 2, tr X^3 = 0, X^3 = X"
+  },
+  {
+   "check": "N.|G9|^2=v_at_the_explicit_Hermitian_witness",
+   "pass": true,
+   "n": 1,
+   "detail": "direct evaluation of McCrimmon's G9"
+  },
+  {
+   "check": "N.witness_frames_are_not_unbiased",
+   "pass": true,
+   "n": 1,
+   "detail": "<(A^2)_0,(C^2)_0> = y - 1/3 != 0"
+  },
+  {
+   "check": "N.sup|G9|^2>=v>160/243_so_the_Q8_maximiser_is_not_a_G9_norm_maximiser",
+   "pass": true,
+   "n": 1,
+   "detail": "v > 160/243 exactly and 0.69336 < v < 0.69337 on the checked family: the supremum is bounded below by v, so the Q8-maximiser orbit (value 160/243) is not a G9-norm maximiser; uniqueness of the maximising orbit is NOT established here and remains conjectural"
+  },
+  {
+   "check": "U.counterexample_without_degree_restriction",
+   "pass": true,
+   "n": 1,
+   "detail": "A = (0|1,1,e1), B = (0|e2,e4,e6), C = diag(1,0,-1): Q8 = 0 but Q8(A,[L_A,L_C]B,C) = -1/4, so f != beta(A,C) Q8"
+  },
+  {
+   "check": "U.counterexample_multidegree_(6,3,6)_exact_homogeneity",
+   "pass": true,
+   "n": 3,
+   "detail": "exact rational homogeneity: f(2A,B,C) = 2^6 f = -16, f(A,2B,C) = 2^3 f = -2, f(A,B,2C) = 2^6 f = -16 with f(A,B,C) = -1/4 != 0, confirming multidegree (6,3,6)"
+  },
+  {
+   "check": "U.counterexample_vanishes_on_quaternionic_triples",
+   "pass": true,
+   "n": 4,
+   "detail": "[L_A,L_C] preserves H3(H), where Q8 = 0"
+  },
+  {
+   "check": "U.step1_SU(3)-invariants_of_degree_0..3_are_1,Gram,det",
+   "pass": true,
+   "n": 4,
+   "detail": "dimensions 1, 0, 9, 2 = constants; none; 9 real Gram entries; Re det, Im det"
+  },
+  {
+   "check": "U.step2_rank_one_colour_matrices_span_the_Gram_terms",
+   "pass": true,
+   "n": 9,
+   "detail": "B with z_k in C e2 lies in H3(1,e1,e2,e3), where the invariant vanishes"
+  },
+  {
+   "check": "U.step3_real_A_and_C_with_B=(0|e2,e4,e6)_quaternionic_det_M=1",
+   "pass": true,
+   "n": 1,
+   "detail": "kills the Re det coefficient for real A"
+  },
+  {
+   "check": "U.step4_reversal_of_e1_conjugates_M_and_A",
+   "pass": true,
+   "n": 1,
+   "detail": "kills the Im det coefficient for real A; makes the Re det coefficient even and the Im det coefficient odd in v"
+  },
+  {
+   "check": "U.step5_divisibility_by_stv_diagonal_phases_preserve_det_M_and_a1a2a3",
+   "pass": true,
+   "n": 1,
+   "detail": "phi_u with u in C, symbolic; if one slot of A is 0 the other two can be made real, so p and q are divisible by stv"
+  },
+  {
+   "check": "U.step6_divisibility_by_Delta(C)_coincident_eigenvalues",
+   "pass": true,
+   "n": 12,
+   "detail": "the cubics in c vanishing on all three coincidence hyperplanes c_i = c_j form the one-dimensional Delta(C) line"
+  },
+  {
+   "check": "U.step7_degree_(3,3,3)_multiplier_space_is_const",
+   "pass": true,
+   "n": 84,
+   "detail": "multiples of s t v Delta(C): at multidegree (3,3,3) the multiplier is a constant"
+  },
+  {
+   "check": "U.step8_degree_(4,3,3)_multiplier_space_is_tr(A)",
+   "pass": true,
+   "n": 210,
+   "detail": "stv Delta(C) times a linear form in d1, d2, d3; sign symmetry removes s, t, u, v and the cyclic permutation (which preserves det M_B, Im(a1a2a3) and Delta(C)) forces beta1 = beta2 = beta3, leaving tr(A) Q8"
+  },
+  {
+   "check": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)",
+   "pass": true,
+   "n": 80,
+   "detail": "rank = dim Inv at every multidegree on all 260 points (130 Albert + 130 quaternionic); e.g. 77 at (3,3,3), 126 at (4,3,3)"
+  },
+  {
+   "check": "U.restriction_to_H3(H)_loses_exactly_one_dimension,_at_(3,3,3)",
+   "pass": true,
+   "n": 80,
+   "detail": "kernel dimensions on traceless triples: {(3, 3, 3): 1}; hence span(Q8) at (3,3,3), span(tr(A) Q8) at (4,3,3) on J3(O)^3"
+  },
+  {
+   "check": "C.Jordan_formula_domain_is_the_whole_39-variable_slice",
+   "pass": true,
+   "n": 39,
+   "detail": "arbitrary traces"
+  },
+  {
+   "check": "C.Q8=2_Alt<(aob)o(b'oc),c'oa'>+(3/4)_Alt<a,b><b',c><c',a'>",
+   "pass": true,
+   "n": 576,
+   "detail": "polynomial identity in 39 variables; a = A0, a' = (A0^2)_0, Alt = signed sum over a<->a', b<->b', c<->c'"
+  },
+  {
+   "check": "C.Freudenthal_formula_domain_is_the_whole_39-variable_slice",
+   "pass": true,
+   "n": 39,
+   "detail": "arbitrary traces"
+  },
+  {
+   "check": "C.Q8=(1/8)_Alt_N(axb,b'xc,c'xa')+(1/2)_Alt<a,b><b',c><c',a'>",
+   "pass": true,
+   "n": 576,
+   "detail": "polynomial identity in 39 variables; N(X,Y,Z) = <X cross Y, Z>"
+  },
+  {
+   "check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "pass": true,
+   "n": 5,
+   "detail": "integer and rational"
+  },
+  {
+   "check": "C.the_two_invariants_are_independent",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "C.on_H3(C)_T=-6D!=0,_so_Q8_is_the_only_s-identity_in_the_span",
+   "pass": true,
+   "n": 1,
+   "detail": ""
+  },
+  {
+   "check": "C.[L_A,L_A^2]=0_so_A^A^2_has_no_52-component",
+   "pass": true,
+   "n": 27,
+   "detail": "symbolic in all 27 coordinates of A, on every basis element"
+  },
+  {
+   "check": "F.Weyl_group_order_1152",
+   "pass": true,
+   "n": 1152,
+   "detail": ""
+  },
+  {
+   "check": "F.one_quadratic_and_one_cubic_invariant_on_26",
+   "pass": true,
+   "n": 2,
+   "detail": "dim S^3(26) = 3276"
+  },
+  {
+   "check": "F.rho_is_half_the_sum_of_the_24_positive_roots",
+   "pass": true,
+   "n": 24,
+   "detail": "doubled coordinates"
+  },
+  {
+   "check": "F.Lambda^2(26)=52+273_as_characters",
+   "pass": true,
+   "n": 3,
+   "detail": ""
+  },
+  {
+   "check": "F.26,_52_and_273_are_irreducible",
+   "pass": true,
+   "n": 3,
+   "detail": "dim End = 1 for each"
+  },
+  {
+   "check": "F.dim_Inv(S3xS3xS3)=77_and_dim_Inv(Lambda^3_S^3(26))=8",
+   "pass": true,
+   "n": 3,
+   "detail": "(all, alternating, symmetric) = (77, 8, 23)"
+  },
+  {
+   "check": "F.dim_Inv(273^3)=2,_both_alternating",
+   "pass": true,
+   "n": 3,
+   "detail": "A0 ^ (A0^2)_0 lies in 273: the two forms in C span it"
+  },
+  {
+   "check": "F.table_of_invariant_dimensions_up_to_degree_(4,3,3)",
+   "pass": true,
+   "n": 30,
+   "detail": "dim (S^a x S^b x S^c)^F4 on 26, a >= b >= c; all 30 distinct multidegrees evaluated"
+  }
+ ]
+}

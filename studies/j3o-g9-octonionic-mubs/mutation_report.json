@@ -1,0 +1,1495 @@
+{
+ "baseline_passes": true,
+ "n_mutants": 182,
+ "counts": {
+  "killed": 182,
+  "survived": 0,
+  "misattributed": 0,
+  "crashed": 0,
+  "invalid": 0
+ },
+ "all_killed": true,
+ "checks_with_assigned_mutant": 113,
+ "n_checks": 113,
+ "sweeps": [
+  {
+   "sweep": "omit_each_of_the_286_triples",
+   "part": "triples",
+   "assigned_check": "T.index_set_is_all_286_triples",
+   "n": 286,
+   "killed": 286
+  },
+  {
+   "sweep": "zero_each_of_the_39_slice_coordinates",
+   "part": "free_jordan",
+   "assigned_check": "C.Jordan_formula_domain_is_the_whole_39-variable_slice",
+   "n": 39,
+   "killed": 39
+  },
+  {
+   "sweep": "omit_each_of_the_10_moduli_points",
+   "part": "moduli",
+   "assigned_check": "V.all_grading_frames_outside_the_base_are_visited",
+   "n": 10,
+   "killed": 10
+  }
+ ],
+ "mutants": [
+  {
+   "name": "oct.cayley_dickson_sign",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.octonion_norm_multiplicative_symbolic",
+   "status": "killed",
+   "first_failure": "A.octonion_norm_multiplicative_symbolic"
+  },
+  {
+   "name": "oct.missing_conjugation",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.octonion_norm_multiplicative_symbolic",
+   "status": "killed",
+   "first_failure": "A.octonion_norm_multiplicative_symbolic"
+  },
+  {
+   "name": "oct.conjugation_trivial",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.Jordan_table_equals_octonion_matrix_anticommutator",
+   "status": "killed",
+   "first_failure": "A.Jordan_table_equals_octonion_matrix_anticommutator"
+  },
+  {
+   "name": "jordan.triality_conjugation_dropped",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.Jordan_table_equals_octonion_matrix_anticommutator",
+   "status": "killed",
+   "first_failure": "A.Jordan_table_equals_octonion_matrix_anticommutator"
+  },
+  {
+   "name": "jordan.diagonal_part_of_the_square",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.Jordan_table_equals_octonion_matrix_anticommutator",
+   "status": "killed",
+   "first_failure": "A.Jordan_table_equals_octonion_matrix_anticommutator"
+  },
+  {
+   "name": "jordan.euclidean_metric_for_trace_form",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.trace_form_associative",
+   "status": "killed",
+   "first_failure": "A.trace_form_associative"
+  },
+  {
+   "name": "Q8.commutator_to_anticommutator",
+   "kind": "math",
+   "part": "algebra",
+   "assigned_check": "A.Q8_definition_and_antisymmetry_on_dense_integer_triples",
+   "status": "killed",
+   "first_failure": "A.Q8_definition_and_antisymmetry_on_dense_integer_triples"
+  },
+  {
+   "name": "U.square_term_sign",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "U.linearised_sign",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "reduction.slot_map_third_factor",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.slot_map_phi_u_preserves_the_cubic_form",
+   "status": "killed",
+   "first_failure": "R.slot_map_phi_u_preserves_the_cubic_form"
+  },
+  {
+   "name": "reduction.rotation_not_orthogonal",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.plane_rotation_is_an_automorphism",
+   "status": "killed",
+   "first_failure": "R.plane_rotation_is_an_automorphism"
+  },
+  {
+   "name": "reduction.permutation_without_slot_move",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.cyclic_permutation_and_sign_changes_are_automorphisms",
+   "status": "killed",
+   "first_failure": "R.cyclic_permutation_and_sign_changes_are_automorphisms"
+  },
+  {
+   "name": "reduction.sign_changes_not_a_coboundary",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.cyclic_permutation_and_sign_changes_are_automorphisms",
+   "status": "killed",
+   "first_failure": "R.cyclic_permutation_and_sign_changes_are_automorphisms"
+  },
+  {
+   "name": "reduction.step2b_wrong_unit",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.step_2b_makes_slot_2_real_and_keeps_slot_1",
+   "status": "killed",
+   "first_failure": "R.step_2b_makes_slot_2_real_and_keeps_slot_1"
+  },
+  {
+   "name": "reduction.derivation_associator_sign",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.Aut(O)_is_transitive_on_S6_with_SU(3)_stabiliser",
+   "status": "killed",
+   "first_failure": "R.Aut(O)_is_transitive_on_S6_with_SU(3)_stabiliser"
+  },
+  {
+   "name": "reduction.hadamard_cofactor",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.Hadamard_inequality_with_remainder",
+   "status": "killed",
+   "first_failure": "R.Hadamard_inequality_with_remainder"
+  },
+  {
+   "name": "reduction.colour_orientation_of_e7",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice",
+   "status": "killed",
+   "first_failure": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice"
+  },
+  {
+   "name": "reduction.Q8_argument_order",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice",
+   "status": "killed",
+   "first_failure": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice"
+  },
+  {
+   "name": "G8.H8_missing_factor",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G8.symmetrised",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G9.symmetrised",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G9.y2_replaced_by_xy",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G9.first_factor_swapped",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G9.second_term_order",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G8_and_G9_vanish_in_the_free_associative_algebra",
+   "status": "killed",
+   "first_failure": "G.G8_and_G9_vanish_in_the_free_associative_algebra"
+  },
+  {
+   "name": "G9.A_pairing_trace_vs_entry",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "G.<G9,A>=4_tr(A)_Q8",
+   "status": "killed",
+   "first_failure": "G.<G9,A>=4_tr(A)_Q8"
+  },
+  {
+   "name": "G9.B_pairing_uses_tr(A)",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "G.<G9,B>=4_tr(B)_Q8",
+   "status": "killed",
+   "first_failure": "G.<G9,B>=4_tr(B)_Q8"
+  },
+  {
+   "name": "G9.C_pairing_with_C^2",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "G.<G9,C>=0",
+   "status": "killed",
+   "first_failure": "G.<G9,C>=0"
+  },
+  {
+   "name": "G9.structure_sign_of_C_term_on_slice",
+   "kind": "math",
+   "part": "g9_from_g8",
+   "assigned_check": "G.G9=A.G8(B,C,A)+B.G8(C,A,B)-C.G8(A,B,C)",
+   "status": "killed",
+   "first_failure": "G.G9=A.G8(B,C,A)+B.G8(C,A,B)-C.G8(A,B,C)"
+  },
+  {
+   "name": "G9.structure_argument_order",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.identities_and_all_four_pairings_on_dense_off-slice_triples",
+   "status": "killed",
+   "first_failure": "G.identities_and_all_four_pairings_on_dense_off-slice_triples"
+  },
+  {
+   "name": "G8.gradient_in_the_wrong_slot",
+   "kind": "math",
+   "part": "g9_structure",
+   "assigned_check": "G.G8=2_grad_C_Q8",
+   "status": "killed",
+   "first_failure": "G.G8=2_grad_C_Q8"
+  },
+  {
+   "name": "Q8.gradient_term",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.gradient_formula_oracle_in_every_coordinate",
+   "status": "killed",
+   "first_failure": "G.gradient_formula_oracle_in_every_coordinate"
+  },
+  {
+   "name": "bound.maximiser_orientation",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.sup<G9,I>=8/9_attained_at_the_Q8_maximiser",
+   "status": "killed",
+   "first_failure": "G.sup<G9,I>=8/9_attained_at_the_Q8_maximiser"
+  },
+  {
+   "name": "bound.homogeneity_degree_in_C",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.polarisation_bound_arithmetic",
+   "status": "killed",
+   "first_failure": "G.polarisation_bound_arithmetic"
+  },
+  {
+   "name": "bound.G9_norm_in_wrong_metric",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.|G9|^2=160/243_at_the_Q8_maximiser",
+   "status": "killed",
+   "first_failure": "G.|G9|^2=160/243_at_the_Q8_maximiser"
+  },
+  {
+   "name": "bound.G9_at_maximiser_sign_of_C^2",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.G9=(4/9)(A^2+B^2-C^2)_at_the_Q8_maximiser",
+   "status": "killed",
+   "first_failure": "G.G9=(4/9)(A^2+B^2-C^2)_at_the_Q8_maximiser"
+  },
+  {
+   "name": "field.sqrt3_i_structure",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "status": "killed",
+   "first_failure": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)"
+  },
+  {
+   "name": "field.sixth_root_for_cube_root",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "status": "killed",
+   "first_failure": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)"
+  },
+  {
+   "name": "witness.A_real_product",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "status": "killed",
+   "first_failure": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)"
+  },
+  {
+   "name": "witness.B_quaternionic",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "status": "killed",
+   "first_failure": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)"
+  },
+  {
+   "name": "witness.B_orientation",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.Z3^3_grading_with_explicit_phases",
+   "status": "killed",
+   "first_failure": "M.Z3^3_grading_with_explicit_phases"
+  },
+  {
+   "name": "grading.normalisation_sign",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)",
+   "status": "killed",
+   "first_failure": "M.27_homogeneous_elements_u_g^2=u_-g_and_u_-g=conj(u_g)"
+  },
+  {
+   "name": "grading.phase_rule_symmetrised",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.Z3^3_grading_with_explicit_phases",
+   "status": "killed",
+   "first_failure": "M.Z3^3_grading_with_explicit_phases"
+  },
+  {
+   "name": "grading.phase_rule_dropped",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.Z3^3_grading_with_explicit_phases",
+   "status": "killed",
+   "first_failure": "M.Z3^3_grading_with_explicit_phases"
+  },
+  {
+   "name": "mub.repeated_cube_root",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.13_exact_Jordan_frames_over_Q(sqrt3)",
+   "status": "killed",
+   "first_failure": "M.13_exact_Jordan_frames_over_Q(sqrt3)"
+  },
+  {
+   "name": "mub.frame_against_itself",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED",
+   "status": "killed",
+   "first_failure": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED"
+  },
+  {
+   "name": "mub.spin_factor_product",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.H2(O)_has_9_MUB_frames",
+   "status": "killed",
+   "first_failure": "M.H2(O)_has_9_MUB_frames"
+  },
+  {
+   "name": "phi.permanent_for_determinant",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "phi.spin_element_from_neighbours",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "rigidity.degree_condition",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.rigidity_combinatorics_h+k=-g_iff_h=k=g",
+   "status": "killed",
+   "first_failure": "T.rigidity_combinatorics_h+k=-g_iff_h=k=g"
+  },
+  {
+   "name": "rigidity.colour_part_by_A-exponent",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.colour_part_M3(C)=span_of_degrees_with_nonzero_B-exponent",
+   "status": "killed",
+   "first_failure": "T.colour_part_M3(C)=span_of_degrees_with_nonzero_B-exponent"
+  },
+  {
+   "name": "stab.conjugation_phase",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.27_characters_are_automorphisms_fixing_every_frame_setwise",
+   "status": "killed",
+   "first_failure": "S.27_characters_are_automorphisms_fixing_every_frame_setwise"
+  },
+  {
+   "name": "stab.structure_constants_ignored",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.labelled_frames_unlabelled_idempotents_order_108",
+   "status": "killed",
+   "first_failure": "S.labelled_frames_unlabelled_idempotents_order_108"
+  },
+  {
+   "name": "stab.oriented_frames_only",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.labelled_frames_unlabelled_idempotents_order_108",
+   "status": "killed",
+   "first_failure": "S.labelled_frames_unlabelled_idempotents_order_108"
+  },
+  {
+   "name": "stab.cyclic_map_with_wrong_phase",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.cyclic_automorphism_(A,B,C)->(B,C,A)_exists",
+   "status": "killed",
+   "first_failure": "S.cyclic_automorphism_(A,B,C)->(B,C,A)_exists"
+  },
+  {
+   "name": "stab.isotropy_of_a_side_point",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.the_four_extensions_form_one_orbit_with_isotropy_27",
+   "status": "killed",
+   "first_failure": "S.the_four_extensions_form_one_orbit_with_isotropy_27"
+  },
+  {
+   "name": "stab.tangent_weights_sums",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.tangent_characters_at_[1:1:1]",
+   "status": "killed",
+   "first_failure": "S.tangent_characters_at_[1:1:1]"
+  },
+  {
+   "name": "moduli.conjugate_equations_dropped",
+   "kind": "math",
+   "part": "moduli",
+   "assigned_check": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]",
+   "status": "killed",
+   "first_failure": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]"
+  },
+  {
+   "name": "moduli.derivation_sign",
+   "kind": "math",
+   "part": "moduli",
+   "assigned_check": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]",
+   "status": "killed",
+   "first_failure": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]"
+  },
+  {
+   "name": "moduli.explicit_frame_orientation",
+   "kind": "math",
+   "part": "moduli",
+   "assigned_check": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)",
+   "status": "killed",
+   "first_failure": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)"
+  },
+  {
+   "name": "norm.offdiagonal_vector_sign",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.|G9|^2_formula_in_terms_of_s_and_the_Gram_matrix_RR^T",
+   "status": "killed",
+   "first_failure": "N.|G9|^2_formula_in_terms_of_s_and_the_Gram_matrix_RR^T"
+  },
+  {
+   "name": "norm.determinant_term_weight",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.|G9|^2_formula_in_terms_of_s_and_the_Gram_matrix_RR^T",
+   "status": "killed",
+   "first_failure": "N.|G9|^2_formula_in_terms_of_s_and_the_Gram_matrix_RR^T"
+  },
+  {
+   "name": "norm.conjugate_root_y",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)",
+   "status": "killed",
+   "first_failure": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)"
+  },
+  {
+   "name": "norm.conjugate_root_w",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)",
+   "status": "killed",
+   "first_failure": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)"
+  },
+  {
+   "name": "norm.field_multiplication",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)",
+   "status": "killed",
+   "first_failure": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)"
+  },
+  {
+   "name": "norm.exact_sign_rule",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.the_square_roots_in_the_witness_are_real",
+   "status": "killed",
+   "first_failure": "N.the_square_roots_in_the_witness_are_real"
+  },
+  {
+   "name": "norm.witness_factor_not_lower_triangular_gram",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.witness_elements_are_spin-1",
+   "status": "killed",
+   "first_failure": "N.witness_elements_are_spin-1"
+  },
+  {
+   "name": "norm.witness_sign_of_S23",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.|G9|^2=v_at_the_explicit_Hermitian_witness",
+   "status": "killed",
+   "first_failure": "N.|G9|^2=v_at_the_explicit_Hermitian_witness"
+  },
+  {
+   "name": "norm.colour_orientation_in_family",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.Q8=4_s1_s2_s3_det(R)",
+   "status": "killed",
+   "first_failure": "N.Q8=4_s1_s2_s3_det(R)"
+  },
+  {
+   "name": "norm.family_with_nonzero_cubic_trace",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.family_consists_of_trace0_det0_elements",
+   "status": "killed",
+   "first_failure": "N.family_consists_of_trace0_det0_elements"
+  },
+  {
+   "name": "unique.counterexample_without_bracket",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.counterexample_without_degree_restriction",
+   "status": "killed",
+   "first_failure": "U.counterexample_without_degree_restriction"
+  },
+  {
+   "name": "unique.counterexample_not_an_s-identity",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.counterexample_vanishes_on_quaternionic_triples",
+   "status": "killed",
+   "first_failure": "U.counterexample_vanishes_on_quaternionic_triples"
+  },
+  {
+   "name": "unique.weyl_alternation",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step1_SU(3)-invariants_of_degree_0..3_are_1,Gram,det",
+   "status": "killed",
+   "first_failure": "U.step1_SU(3)-invariants_of_degree_0..3_are_1,Gram,det"
+  },
+  {
+   "name": "unique.real_rank_one_matrices_only",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step2_rank_one_colour_matrices_span_the_Gram_terms",
+   "status": "killed",
+   "first_failure": "U.step2_rank_one_colour_matrices_span_the_Gram_terms"
+  },
+  {
+   "name": "unique.counterexample_with_wrong_directions",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.counterexample_without_degree_restriction",
+   "status": "killed",
+   "first_failure": "U.counterexample_without_degree_restriction"
+  },
+  {
+   "name": "unique.colour_matrix_rows_reversed",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step3_real_A_and_C_with_B=(0|e2,e4,e6)_quaternionic_det_M=1",
+   "status": "killed",
+   "first_failure": "U.step3_real_A_and_C_with_B=(0|e2,e4,e6)_quaternionic_det_M=1"
+  },
+  {
+   "name": "unique.reversal_not_multiplicative",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step4_reversal_of_e1_conjugates_M_and_A",
+   "status": "killed",
+   "first_failure": "U.step4_reversal_of_e1_conjugates_M_and_A"
+  },
+  {
+   "name": "unique.phase_map_without_conjugate",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step5_divisibility_by_stv_diagonal_phases_preserve_det_M_and_a1a2a3",
+   "status": "killed",
+   "first_failure": "U.step5_divisibility_by_stv_diagonal_phases_preserve_det_M_and_a1a2a3"
+  },
+  {
+   "name": "unique.one_coincidence_condition_missing",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step6_divisibility_by_Delta(C)_coincident_eigenvalues",
+   "status": "killed",
+   "first_failure": "U.step6_divisibility_by_Delta(C)_coincident_eigenvalues"
+  },
+  {
+   "name": "unique.sign_symmetry_missing",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step8_degree_(4,3,3)_multiplier_space_is_tr(A)",
+   "status": "killed",
+   "first_failure": "U.step8_degree_(4,3,3)_multiplier_space_is_tr(A)"
+  },
+  {
+   "name": "unique.degree_3_case_skipped",
+   "kind": "guard",
+   "part": "unique_proof",
+   "assigned_check": "U.step7_degree_(3,3,3)_multiplier_space_is_const",
+   "status": "killed",
+   "first_failure": "U.step7_degree_(3,3,3)_multiplier_space_is_const"
+  },
+  {
+   "name": "unique.special_algebra_H3(C)_instead_of_H3(H)",
+   "kind": "math",
+   "part": "unique_rank",
+   "assigned_check": "U.restriction_to_H3(H)_loses_exactly_one_dimension,_at_(3,3,3)",
+   "status": "killed",
+   "first_failure": "U.restriction_to_H3(H)_loses_exactly_one_dimension,_at_(3,3,3)"
+  },
+  {
+   "name": "unique.only_connected_trace_polynomials",
+   "kind": "math",
+   "part": "unique_rank",
+   "assigned_check": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "free.alternation_sign",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.wrong_partner_of_c",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.D_term_loses_a_factor",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.square_not_made_traceless",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.trace_not_removed",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.cross_product_trace_term",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces",
+   "status": "killed",
+   "first_failure": "C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces"
+  },
+  {
+   "name": "free.association_order_on_slice",
+   "kind": "math",
+   "part": "free_jordan",
+   "assigned_check": "C.Q8=2_Alt<(aob)o(b'oc),c'oa'>+(3/4)_Alt<a,b><b',c><c',a'>",
+   "status": "killed",
+   "first_failure": "C.Q8=2_Alt<(aob)o(b'oc),c'oa'>+(3/4)_Alt<a,b><b',c><c',a'>"
+  },
+  {
+   "name": "free.Freudenthal_product_replaced_by_Jordan",
+   "kind": "math",
+   "part": "free_freudenthal",
+   "assigned_check": "C.Q8=(1/8)_Alt_N(axb,b'xc,c'xa')+(1/2)_Alt<a,b><b',c><c',a'>",
+   "status": "killed",
+   "first_failure": "C.Q8=(1/8)_Alt_N(axb,b'xc,c'xa')+(1/2)_Alt<a,b><b',c><c',a'>"
+  },
+  {
+   "name": "wedge.anticommutator",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.[L_A,L_A^2]=0_so_A^A^2_has_no_52-component",
+   "status": "killed",
+   "first_failure": "C.[L_A,L_A^2]=0_so_A^A^2_has_no_52-component"
+  },
+  {
+   "name": "f4.weyl_vector",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.Weyl_group_order_1152",
+   "status": "killed",
+   "first_failure": "F.Weyl_group_order_1152"
+  },
+  {
+   "name": "f4.simple_root_repeated",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.Weyl_group_order_1152",
+   "status": "killed",
+   "first_failure": "F.Weyl_group_order_1152"
+  },
+  {
+   "name": "f4.weyl_signs_dropped",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.one_quadratic_and_one_cubic_invariant_on_26",
+   "status": "killed",
+   "first_failure": "F.one_quadratic_and_one_cubic_invariant_on_26"
+  },
+  {
+   "name": "f4.zero_weight_multiplicity",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.one_quadratic_and_one_cubic_invariant_on_26",
+   "status": "killed",
+   "first_failure": "F.one_quadratic_and_one_cubic_invariant_on_26"
+  },
+  {
+   "name": "f4.alternating_projection",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.dim_Inv(S3xS3xS3)=77_and_dim_Inv(Lambda^3_S^3(26))=8",
+   "status": "killed",
+   "first_failure": "F.dim_Inv(S3xS3xS3)=77_and_dim_Inv(Lambda^3_S^3(26))=8"
+  },
+  {
+   "name": "f4.symmetric_square_for_exterior",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.Lambda^2(26)=52+273_as_characters",
+   "status": "killed",
+   "first_failure": "F.Lambda^2(26)=52+273_as_characters"
+  },
+  {
+   "name": "f4.weyl_signs_dropped_in_table",
+   "kind": "math",
+   "part": "inv_dims",
+   "assigned_check": "F.table_of_invariant_dimensions_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "F.table_of_invariant_dimensions_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "hygiene.true_division",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.no_bare_asserts_no_true_division_no_nonexact_literals",
+   "status": "killed",
+   "first_failure": "H.no_bare_asserts_no_true_division_no_nonexact_literals"
+  },
+  {
+   "name": "hygiene.inexact_conversion",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.no_banned_names",
+   "status": "killed",
+   "first_failure": "H.no_banned_names"
+  },
+  {
+   "name": "hygiene.foreign_import",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.stdlib_imports_only",
+   "status": "killed",
+   "first_failure": "H.stdlib_imports_only"
+  },
+  {
+   "name": "reduction.vandermonde_factor",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.discriminant_identity",
+   "status": "killed",
+   "first_failure": "R.discriminant_identity"
+  },
+  {
+   "name": "reduction.am-gm_remainder",
+   "kind": "math",
+   "part": "reduction",
+   "assigned_check": "R.AM-GM_certificate",
+   "status": "killed",
+   "first_failure": "R.AM-GM_certificate"
+  },
+  {
+   "name": "reduction.cyclic_order_for_transposed",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8_is_alternating_in_all_three_arguments",
+   "status": "killed",
+   "first_failure": "R.Q8_is_alternating_in_all_three_arguments"
+  },
+  {
+   "name": "reduction.shift_direction",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8_is_invariant_under_scalar_shifts",
+   "status": "killed",
+   "first_failure": "R.Q8_is_invariant_under_scalar_shifts"
+  },
+  {
+   "name": "grading.bilinear_for_hermitian_form",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.homogeneous_elements_orthogonal_norm_3",
+   "status": "killed",
+   "first_failure": "M.homogeneous_elements_orthogonal_norm_3"
+  },
+  {
+   "name": "mub.other_projective_representatives",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.13_points_of_PG(2,3)",
+   "status": "killed",
+   "first_failure": "M.13_points_of_PG(2,3)"
+  },
+  {
+   "name": "mub.one_vector_per_plane",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.traceless_planes_fill_J3(O)_0",
+   "status": "killed",
+   "first_failure": "M.traceless_planes_fill_J3(O)_0"
+  },
+  {
+   "name": "mub.base_frames_permuted",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.canonical_maximal_triple_is_three_of_the_13",
+   "status": "killed",
+   "first_failure": "M.canonical_maximal_triple_is_three_of_the_13"
+  },
+  {
+   "name": "phi.collinear_triple_for_the_base",
+   "kind": "math",
+   "part": "mub_frames",
+   "assigned_check": "M.canonical_triple_has_Phi8=1/54",
+   "status": "killed",
+   "first_failure": "M.canonical_triple_has_Phi8=1/54"
+  },
+  {
+   "name": "rigidity.only_two_base_points",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.exactly_4_points_give_four_maximal_triples",
+   "status": "killed",
+   "first_failure": "T.exactly_4_points_give_four_maximal_triples"
+  },
+  {
+   "name": "rigidity.lines_through_two_base_points_only",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.no_two_of_them_can_coexist_without_a_vanishing_triple",
+   "status": "killed",
+   "first_failure": "T.no_two_of_them_can_coexist_without_a_vanishing_triple"
+  },
+  {
+   "name": "rigidity.some_triple_for_every_triple",
+   "kind": "math",
+   "part": "triples",
+   "assigned_check": "T.PG(2,3)_has_234_four-arcs_and_no_five-arc",
+   "status": "killed",
+   "first_failure": "T.PG(2,3)_has_234_four-arcs_and_no_five-arc"
+  },
+  {
+   "name": "stab.two_elements_do_not_generate",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.canonical_triple_generates_J3(O)",
+   "status": "killed",
+   "first_failure": "S.canonical_triple_generates_J3(O)"
+  },
+  {
+   "name": "stab.cyclic_permutations_only",
+   "kind": "math",
+   "part": "stabilisers",
+   "assigned_check": "S.unordered_triple_of_frames_order_648",
+   "status": "killed",
+   "first_failure": "S.unordered_triple_of_frames_order_648"
+  },
+  {
+   "name": "moduli.derivations_missing",
+   "kind": "math",
+   "part": "moduli",
+   "assigned_check": "V.orbit_directions_span_f4",
+   "status": "killed",
+   "first_failure": "V.orbit_directions_span_f4"
+  },
+  {
+   "name": "moduli.side_rank_claimed_for_mixed_points",
+   "kind": "math",
+   "part": "moduli",
+   "assigned_check": "V.rank_drops_to_10_at_the_six_side_points",
+   "status": "killed",
+   "first_failure": "V.rank_drops_to_10_at_the_six_side_points"
+  },
+  {
+   "name": "G8.words_of_G8_for_H8",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.H8_and_H9_are_the_expected_associative_words",
+   "status": "killed",
+   "first_failure": "G.H8_and_H9_are_the_expected_associative_words"
+  },
+  {
+   "name": "G9.degenerate_triple",
+   "kind": "math",
+   "part": "special",
+   "assigned_check": "G.G9_nonzero_on_J3(O)",
+   "status": "killed",
+   "first_failure": "G.G9_nonzero_on_J3(O)"
+  },
+  {
+   "name": "G9.trace_replaced_by_one_entry",
+   "kind": "math",
+   "part": "g9_pairings",
+   "assigned_check": "G.<G9,I>=6_Q8",
+   "status": "killed",
+   "first_failure": "G.<G9,I>=6_Q8"
+  },
+  {
+   "name": "G8.pairing_with_C^2",
+   "kind": "math",
+   "part": "g9_structure",
+   "assigned_check": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0",
+   "status": "killed",
+   "first_failure": "G.<G8,C>=6_Q8_and_<G8,A>=<G8,B>=<G8,I>=0"
+  },
+  {
+   "name": "bound.G8_paired_with_G9",
+   "kind": "math",
+   "part": "g9_generic",
+   "assigned_check": "G.|G8|^2=32/81_at_the_Q8_maximiser",
+   "status": "killed",
+   "first_failure": "G.|G8|^2=32/81_at_the_Q8_maximiser"
+  },
+  {
+   "name": "norm.diagonal_positions",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.diag_G9=Q8(1,4,1)",
+   "status": "killed",
+   "first_failure": "N.diag_G9=Q8(1,4,1)"
+  },
+  {
+   "name": "norm.gram_sign_in_subfamily",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.symmetric_subfamily_formula",
+   "status": "killed",
+   "first_failure": "N.symmetric_subfamily_formula"
+  },
+  {
+   "name": "norm.value_off_the_critical_point",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.critical_value_minimal_polynomial",
+   "status": "killed",
+   "first_failure": "N.critical_value_minimal_polynomial"
+  },
+  {
+   "name": "norm.overlap_with_C_instead_of_C^2",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.witness_frames_are_not_unbiased",
+   "status": "killed",
+   "first_failure": "N.witness_frames_are_not_unbiased"
+  },
+  {
+   "name": "norm.comparison_reversed",
+   "kind": "math",
+   "part": "g9_norm",
+   "assigned_check": "N.sup|G9|^2>=v>160/243_so_the_Q8_maximiser_is_not_a_G9_norm_maximiser",
+   "status": "killed",
+   "first_failure": "N.sup|G9|^2>=v>160/243_so_the_Q8_maximiser_is_not_a_G9_norm_maximiser"
+  },
+  {
+   "name": "unique.transposition_for_cyclic",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.step8_degree_(4,3,3)_multiplier_space_is_tr(A)",
+   "status": "killed",
+   "first_failure": "U.step8_degree_(4,3,3)_multiplier_space_is_tr(A)"
+  },
+  {
+   "name": "free.independence_from_one_triple",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.the_two_invariants_are_independent",
+   "status": "killed",
+   "first_failure": "C.the_two_invariants_are_independent"
+  },
+  {
+   "name": "free.octonionic_triple_for_H3(C)",
+   "kind": "math",
+   "part": "free_generic",
+   "assigned_check": "C.on_H3(C)_T=-6D!=0,_so_Q8_is_the_only_s-identity_in_the_span",
+   "status": "killed",
+   "first_failure": "C.on_H3(C)_T=-6D!=0,_so_Q8_is_the_only_s-identity_in_the_span"
+  },
+  {
+   "name": "f4.zero_weight_counted_as_root",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.rho_is_half_the_sum_of_the_24_positive_roots",
+   "status": "killed",
+   "first_failure": "F.rho_is_half_the_sum_of_the_24_positive_roots"
+  },
+  {
+   "name": "f4.reducible_module",
+   "kind": "math",
+   "part": "characters",
+   "assigned_check": "F.26,_52_and_273_are_irreducible",
+   "status": "killed",
+   "first_failure": "F.26,_52_and_273_are_irreducible"
+  },
+  {
+   "name": "guard.audit1_omit_the_first_triple",
+   "kind": "guard",
+   "part": "triples",
+   "assigned_check": "T.index_set_is_all_286_triples",
+   "status": "killed",
+   "first_failure": "T.index_set_is_all_286_triples"
+  },
+  {
+   "name": "guard.audit1b_omit_it_in_the_evaluation_loop",
+   "kind": "guard",
+   "part": "triples",
+   "assigned_check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "guard.audit2_B_diagonal_zero_in_pairings",
+   "kind": "guard",
+   "part": "g9_pairings",
+   "assigned_check": "G.pairings_domain_is_the_whole_39-variable_slice",
+   "status": "killed",
+   "first_failure": "G.pairings_domain_is_the_whole_39-variable_slice"
+  },
+  {
+   "name": "guard.audit2_B_diagonal_zero_in_gradient",
+   "kind": "guard",
+   "part": "g9_structure",
+   "assigned_check": "G.gradient_domain_is_the_whole_39-variable_slice",
+   "status": "killed",
+   "first_failure": "G.gradient_domain_is_the_whole_39-variable_slice"
+  },
+  {
+   "name": "guard.audit2_B_diagonal_zero_in_structure",
+   "kind": "guard",
+   "part": "g9_from_g8",
+   "assigned_check": "G.structure_domain_is_the_whole_39-variable_slice",
+   "status": "killed",
+   "first_failure": "G.structure_domain_is_the_whole_39-variable_slice"
+  },
+  {
+   "name": "guard.audit3_omit_a_maximal_moduli_point",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "V.all_grading_frames_outside_the_base_are_visited",
+   "status": "killed",
+   "first_failure": "V.all_grading_frames_outside_the_base_are_visited"
+  },
+  {
+   "name": "guard.audit3b_omit_it_in_the_loop",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]",
+   "status": "killed",
+   "first_failure": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]"
+  },
+  {
+   "name": "guard.audit4_omit_an_off-diagonal_coordinate_Jordan",
+   "kind": "guard",
+   "part": "free_jordan",
+   "assigned_check": "C.Jordan_formula_domain_is_the_whole_39-variable_slice",
+   "status": "killed",
+   "first_failure": "C.Jordan_formula_domain_is_the_whole_39-variable_slice"
+  },
+  {
+   "name": "guard.audit4_omit_an_off-diagonal_coordinate_Freudenthal",
+   "kind": "guard",
+   "part": "free_freudenthal",
+   "assigned_check": "C.Freudenthal_formula_domain_is_the_whole_39-variable_slice",
+   "status": "killed",
+   "first_failure": "C.Freudenthal_formula_domain_is_the_whole_39-variable_slice"
+  },
+  {
+   "name": "guard.audit5_conjugate_the_explicit_frame",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)",
+   "status": "killed",
+   "first_failure": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)"
+  },
+  {
+   "name": "guard.audit6_spurious_polynomial",
+   "kind": "guard",
+   "part": "g9_norm",
+   "assigned_check": "N.reduced_polynomial_is_the_full_formal_substitution",
+   "status": "killed",
+   "first_failure": "N.reduced_polynomial_is_the_full_formal_substitution"
+  },
+  {
+   "name": "guard.audit6b_the_same_after_the_substitution_check",
+   "kind": "guard",
+   "part": "g9_norm",
+   "assigned_check": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)",
+   "status": "killed",
+   "first_failure": "N.critical_equations_vanish_exactly_in_Q(sqrt2329)"
+  },
+  {
+   "name": "guard.audit7_characters_replaced_by_another_part",
+   "kind": "guard",
+   "part": "characters",
+   "assigned_check": "MANIFEST missing F.Weyl_group_order_1152",
+   "status": "killed",
+   "first_failure": "MANIFEST missing F.Weyl_group_order_1152"
+  },
+  {
+   "name": "guard.audit7b_same_edit_seen_by_the_registry",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.registry_of_parts_matches_the_table",
+   "status": "killed",
+   "first_failure": "H.registry_of_parts_matches_the_table"
+  },
+  {
+   "name": "guard.part_removed_from_the_registry",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.registry_of_parts_matches_the_table",
+   "status": "killed",
+   "first_failure": "H.registry_of_parts_matches_the_table"
+  },
+  {
+   "name": "guard.gate_ignores_missing_checks",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.completeness_gate_rejects_every_single_tampering",
+   "status": "killed",
+   "first_failure": "H.completeness_gate_rejects_every_single_tampering"
+  },
+  {
+   "name": "guard.gate_ignores_counts",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.completeness_gate_rejects_every_single_tampering",
+   "status": "killed",
+   "first_failure": "H.completeness_gate_rejects_every_single_tampering"
+  },
+  {
+   "name": "guard.gate_ignores_order",
+   "kind": "guard",
+   "part": "hygiene",
+   "assigned_check": "H.completeness_gate_rejects_every_single_tampering",
+   "status": "killed",
+   "first_failure": "H.completeness_gate_rejects_every_single_tampering"
+  },
+  {
+   "name": "guard.table_entry_deleted",
+   "kind": "guard",
+   "part": "inv_dims",
+   "assigned_check": "MANIFEST unexpected F.table_of_invariant_dimensions_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "MANIFEST unexpected F.table_of_invariant_dimensions_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "guard.character_check_skipped",
+   "kind": "guard",
+   "part": "characters",
+   "assigned_check": "MANIFEST missing F.dim_Inv(273^3)=2,_both_alternating",
+   "status": "killed",
+   "first_failure": "MANIFEST missing F.dim_Inv(273^3)=2,_both_alternating"
+  },
+  {
+   "name": "guard.sign_conjugation_check_skipped",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "MANIFEST missing V.reversing_that_frame_negates_the_values",
+   "status": "killed",
+   "first_failure": "MANIFEST missing V.reversing_that_frame_negates_the_values"
+  },
+  {
+   "name": "guard.determinant_law_skipped",
+   "kind": "guard",
+   "part": "triples",
+   "assigned_check": "MANIFEST missing T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "MANIFEST missing T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "guard.check_recorded_twice",
+   "kind": "guard",
+   "part": "inv_dims",
+   "assigned_check": "MANIFEST repeated F.table_of_invariant_dimensions_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "MANIFEST repeated F.table_of_invariant_dimensions_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "guard.one_pair_of_frames_skipped",
+   "kind": "guard",
+   "part": "mub_frames",
+   "assigned_check": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED",
+   "status": "killed",
+   "first_failure": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED"
+  },
+  {
+   "name": "guard.gradient_oracle_on_four_coordinates",
+   "kind": "guard",
+   "part": "g9_generic",
+   "assigned_check": "G.gradient_formula_oracle_in_every_coordinate",
+   "status": "killed",
+   "first_failure": "G.gradient_formula_oracle_in_every_coordinate"
+  },
+  {
+   "name": "guard.quaternionic_instances_skipped",
+   "kind": "guard",
+   "part": "special",
+   "assigned_check": "MANIFEST count of G.G8=G9=0_but_H9!=0_on_special_integer_instances is 6, not 8",
+   "status": "killed",
+   "first_failure": "MANIFEST count of G.G8=G9=0_but_H9!=0_on_special_integer_instances is 6, not 8"
+  },
+  {
+   "name": "guard.rational_triples_skipped",
+   "kind": "guard",
+   "part": "free_generic",
+   "assigned_check": "MANIFEST count of C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces is 3, not 5",
+   "status": "killed",
+   "first_failure": "MANIFEST count of C.both_formulas_on_dense_off-slice_triples_with_nonzero_traces is 3, not 5"
+  },
+  {
+   "name": "guard.wedge_on_diagonal_directions_only",
+   "kind": "guard",
+   "part": "free_generic",
+   "assigned_check": "MANIFEST count of C.[L_A,L_A^2]=0_so_A^A^2_has_no_52-component is 3, not 27",
+   "status": "killed",
+   "first_failure": "MANIFEST count of C.[L_A,L_A^2]=0_so_A^A^2_has_no_52-component is 3, not 27"
+  },
+  {
+   "name": "guard.multidegree_(4,3,3)_skipped",
+   "kind": "guard",
+   "part": "unique_rank",
+   "assigned_check": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "guard.reaudit_omit_q8_sixth_on_index2",
+   "kind": "guard",
+   "part": "triples",
+   "assigned_check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "guard.reaudit_substitute_triple_index3",
+   "kind": "guard",
+   "part": "triples",
+   "assigned_check": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3",
+   "status": "killed",
+   "first_failure": "T.54_Phi8(g,h,k)=det(g,h,k)_mod_3"
+  },
+  {
+   "name": "guard.reaudit_empty_trace_assoc_domain",
+   "kind": "guard",
+   "part": "algebra",
+   "assigned_check": "A.trace_form_associative",
+   "status": "killed",
+   "first_failure": "A.trace_form_associative"
+  },
+  {
+   "name": "guard.reaudit_repeat_one_frame_pair",
+   "kind": "guard",
+   "part": "mub_frames",
+   "assigned_check": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED",
+   "status": "killed",
+   "first_failure": "M.13_frames_PAIRWISE_MUTUALLY_UNBIASED"
+  },
+  {
+   "name": "guard.reaudit_repeat_zero_phase_tuple",
+   "kind": "guard",
+   "part": "stabilisers",
+   "assigned_check": "S.labelled_frames_unlabelled_idempotents_order_108",
+   "status": "killed",
+   "first_failure": "S.labelled_frames_unlabelled_idempotents_order_108"
+  },
+  {
+   "name": "guard.reaudit_reuse_one_tangent",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]",
+   "status": "killed",
+   "first_failure": "V.solution_space_smooth_of_dimension_12_at_[1:+-1:+-1]"
+  },
+  {
+   "name": "guard.reaudit_grading_imposter_frame",
+   "kind": "guard",
+   "part": "moduli",
+   "assigned_check": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)",
+   "status": "killed",
+   "first_failure": "V.explicit_non_grading_4th_frame_signed_values_(0,1,-1)"
+  },
+  {
+   "name": "guard.reaudit_zero_B_diagonal_post_check",
+   "kind": "guard",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice",
+   "status": "killed",
+   "first_failure": "R.Q8=2_Delta(C)_Im(a1a2a3)_Im_det_M_B_on_the_slice"
+  },
+  {
+   "name": "guard.reaudit_zero_B_slot_post_check_jordan",
+   "kind": "guard",
+   "part": "free_jordan",
+   "assigned_check": "C.Q8=2_Alt<(aob)o(b'oc),c'oa'>+(3/4)_Alt<a,b><b',c><c',a'>",
+   "status": "killed",
+   "first_failure": "C.Q8=2_Alt<(aob)o(b'oc),c'oa'>+(3/4)_Alt<a,b><b',c><c',a'>"
+  },
+  {
+   "name": "guard.reaudit_zero_B_slot_post_check_freudenthal",
+   "kind": "guard",
+   "part": "free_freudenthal",
+   "assigned_check": "C.Q8=(1/8)_Alt_N(axb,b'xc,c'xa')+(1/2)_Alt<a,b><b',c><c',a'>",
+   "status": "killed",
+   "first_failure": "C.Q8=(1/8)_Alt_N(axb,b'xc,c'xa')+(1/2)_Alt<a,b><b',c><c',a'>"
+  },
+  {
+   "name": "guard.reaudit_repeat_E0_direction",
+   "kind": "guard",
+   "part": "g9_generic",
+   "assigned_check": "G.gradient_formula_oracle_in_every_coordinate",
+   "status": "killed",
+   "first_failure": "G.gradient_formula_oracle_in_every_coordinate"
+  },
+  {
+   "name": "guard.reaudit_repeat_first_gradient_component",
+   "kind": "guard",
+   "part": "g9_structure",
+   "assigned_check": "G.G8=2_grad_C_Q8",
+   "status": "killed",
+   "first_failure": "G.G8=2_grad_C_Q8"
+  },
+  {
+   "name": "guard.reaudit_shorten_rank_points_127",
+   "kind": "guard",
+   "part": "unique_rank",
+   "assigned_check": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "U.trace_polynomials_span_all_invariants_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "guard.reaudit_repeat_trivial_multidegree",
+   "kind": "guard",
+   "part": "inv_dims",
+   "assigned_check": "F.table_of_invariant_dimensions_up_to_degree_(4,3,3)",
+   "status": "killed",
+   "first_failure": "F.table_of_invariant_dimensions_up_to_degree_(4,3,3)"
+  },
+  {
+   "name": "guard.reaudit_shorten_shift_derivatives",
+   "kind": "guard",
+   "part": "g9_pairings",
+   "assigned_check": "R.Q8_is_invariant_under_scalar_shifts",
+   "status": "killed",
+   "first_failure": "R.Q8_is_invariant_under_scalar_shifts"
+  },
+  {
+   "name": "unique.homogeneity_wrong_scaling_factor",
+   "kind": "math",
+   "part": "unique_proof",
+   "assigned_check": "U.counterexample_multidegree_(6,3,6)_exact_homogeneity",
+   "status": "killed",
+   "first_failure": "U.counterexample_multidegree_(6,3,6)_exact_homogeneity"
+  },
+  {
+   "name": "guard.cli_unknown_flag_bogus",
+   "kind": "cli",
+   "part": "-",
+   "assigned_check": "exit code 2",
+   "status": "killed",
+   "first_failure": "exit code 2"
+  },
+  {
+   "name": "guard.cli_repeated_conflicting_only",
+   "kind": "cli",
+   "part": "-",
+   "assigned_check": "exit code 2",
+   "status": "killed",
+   "first_failure": "exit code 2"
+  },
+  {
+   "name": "guard.cli_unknown_section_name",
+   "kind": "cli",
+   "part": "-",
+   "assigned_check": "exit code 2",
+   "status": "killed",
+   "first_failure": "exit code 2"
+  },
+  {
+   "name": "guard.cli_missing_jobs_value",
+   "kind": "cli",
+   "part": "-",
+   "assigned_check": "exit code 2",
+   "status": "killed",
+   "first_failure": "exit code 2"
+  },
+  {
+   "name": "guard.cli_ignored_input_flag",
+   "kind": "cli",
+   "part": "-",
+   "assigned_check": "exit code 2",
+   "status": "killed",
+   "first_failure": "exit code 2"
+  }
+ ]
+}
