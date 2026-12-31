@@ -1,8 +1,8 @@
-# Taletskii k = 4: connected potential bound refuted
+# A counterexample to the proposed connected potential bound for the k = 4 Taletskii problem
 
-Taletskii's conjecture says a graph potential Phi stays at or below 1. This package proves the bound false for connected graphs at k = 4. The smallest counterexample has 61 vertices, each of degree 1 or 4. An infinite family pushes Phi above any bound.
+Taletskii's original conjecture is the comparison D_k <= i for graphs with average degree at most k. This package refutes the stronger auxiliary potential inequality Phi <= 1 used as a proof route in [Math0 #354](https://github.com/Foundation-0/math0/pull/354), even for connected graphs at k = 4. It does not refute the connected case of the original comparison. The smallest counterexample to the auxiliary bound found here (not proved least) has 61 vertices, each of degree 1 or 4. An infinite family pushes Phi above any bound.
 
-Whether the stronger connected inequality D4 <= i holds at surplus S <= 0 is still open. No connected counterexample is known; none exists for n <= 9.
+Whether the original connected inequality D4 <= i holds at surplus S <= 0 is still open. The separate n <= 9 search is outside this verifier and manifest; [Math0 #355](https://github.com/Foundation-0/math0/pull/355) reports a search through n <= 13 with no connected counterexample. The exhibited 61-vertex graph also refutes the sufficient leaf-weighted inequality (*) proposed in [#356](https://github.com/Foundation-0/math0/pull/356), while D4 < i remains true on it.
 
 ## Reproduce
 
