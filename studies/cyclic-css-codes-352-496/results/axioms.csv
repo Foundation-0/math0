@@ -1,0 +1,255 @@
+theorem,axioms
+CyclicChecks.N352K32D11.allX,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.bases,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.orthogonal,propext Classical.choice
+CyclicChecks.N352K32D11.proofX,propext Classical.choice
+CyclicChecks.N352K32D11.proofZ,propext Classical.choice
+CyclicChecks.N352K32D11.ranks,propext Classical.choice
+CyclicChecks.N352K32D11.ratio,none
+CyclicChecks.N352K32D11.rotates,propext Classical.choice
+CyclicChecks.N352K32D11.weights,propext Classical.choice
+CyclicChecks.N352K32D11.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N352K32D11.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.allX,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.bases,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.orthogonal,propext Classical.choice
+CyclicChecks.N390K78D14.proofX,propext Classical.choice
+CyclicChecks.N390K78D14.proofZ,propext Classical.choice
+CyclicChecks.N390K78D14.ranks,propext Classical.choice
+CyclicChecks.N390K78D14.ratio,none
+CyclicChecks.N390K78D14.rotates,propext Classical.choice
+CyclicChecks.N390K78D14.weights,propext Classical.choice
+CyclicChecks.N390K78D14.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N390K78D14.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.allX,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.bases,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.orthogonal,propext Classical.choice
+CyclicChecks.N396K36D11.proofX,propext Classical.choice
+CyclicChecks.N396K36D11.proofZ,propext Classical.choice
+CyclicChecks.N396K36D11.ranks,propext Classical.choice
+CyclicChecks.N396K36D11.ratio,none
+CyclicChecks.N396K36D11.rotates,propext Classical.choice
+CyclicChecks.N396K36D11.weights,propext Classical.choice
+CyclicChecks.N396K36D11.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N396K36D11.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.allX,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.bases,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.orthogonal,propext Classical.choice
+CyclicChecks.N410K82D14.proofX,propext Classical.choice
+CyclicChecks.N410K82D14.proofZ,propext Classical.choice
+CyclicChecks.N410K82D14.ranks,propext Classical.choice
+CyclicChecks.N410K82D14.ratio,none
+CyclicChecks.N410K82D14.rotates,propext Classical.choice
+CyclicChecks.N410K82D14.weights,propext Classical.choice
+CyclicChecks.N410K82D14.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N410K82D14.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.allX,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.bases,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.orthogonal,propext Classical.choice
+CyclicChecks.N432K48D16.proofX,propext Classical.choice
+CyclicChecks.N432K48D16.proofZ,propext Classical.choice
+CyclicChecks.N432K48D16.ranks,propext Classical.choice
+CyclicChecks.N432K48D16.ratio,none
+CyclicChecks.N432K48D16.rotates,propext Classical.choice
+CyclicChecks.N432K48D16.weights,propext Classical.choice
+CyclicChecks.N432K48D16.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N432K48D16.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.allX,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.bases,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.orthogonal,propext Classical.choice
+CyclicChecks.N440K88D14.proofX,propext Classical.choice
+CyclicChecks.N440K88D14.proofZ,propext Classical.choice
+CyclicChecks.N440K88D14.ranks,propext Classical.choice
+CyclicChecks.N440K88D14.ratio,none
+CyclicChecks.N440K88D14.rotates,propext Classical.choice
+CyclicChecks.N440K88D14.weights,propext Classical.choice
+CyclicChecks.N440K88D14.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N440K88D14.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.allX,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.bases,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.orthogonal,propext Classical.choice
+CyclicChecks.N448K56D15.proofX,propext Classical.choice
+CyclicChecks.N448K56D15.proofZ,propext Classical.choice
+CyclicChecks.N448K56D15.ranks,propext Classical.choice
+CyclicChecks.N448K56D15.ratio,none
+CyclicChecks.N448K56D15.rotates,propext Classical.choice
+CyclicChecks.N448K56D15.weights,propext Classical.choice
+CyclicChecks.N448K56D15.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N448K56D15.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.allX,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.bases,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.orthogonal,propext Classical.choice
+CyclicChecks.N456K118D16.proofX,propext Classical.choice
+CyclicChecks.N456K118D16.proofZ,propext Classical.choice
+CyclicChecks.N456K118D16.ranks,propext Classical.choice
+CyclicChecks.N456K118D16.ratio,none
+CyclicChecks.N456K118D16.rotates,propext Classical.choice
+CyclicChecks.N456K118D16.weights,propext Classical.choice
+CyclicChecks.N456K118D16.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N456K118D16.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.allX,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.bases,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.orthogonal,propext Classical.choice
+CyclicChecks.N464K120D16.proofX,propext Classical.choice
+CyclicChecks.N464K120D16.proofZ,propext Classical.choice
+CyclicChecks.N464K120D16.ranks,propext Classical.choice
+CyclicChecks.N464K120D16.ratio,none
+CyclicChecks.N464K120D16.rotates,propext Classical.choice
+CyclicChecks.N464K120D16.weights,propext Classical.choice
+CyclicChecks.N464K120D16.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N464K120D16.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.allX,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.bases,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.orthogonal,propext Classical.choice
+CyclicChecks.N464K58D15.proofX,propext Classical.choice
+CyclicChecks.N464K58D15.proofZ,propext Classical.choice
+CyclicChecks.N464K58D15.ranks,propext Classical.choice
+CyclicChecks.N464K58D15.ratio,none
+CyclicChecks.N464K58D15.rotates,propext Classical.choice
+CyclicChecks.N464K58D15.weights,propext Classical.choice
+CyclicChecks.N464K58D15.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N464K58D15.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.allX,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.bases,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.orthogonal,propext Classical.choice
+CyclicChecks.N470K94D15.proofX,propext Classical.choice
+CyclicChecks.N470K94D15.proofZ,propext Classical.choice
+CyclicChecks.N470K94D15.ranks,propext Classical.choice
+CyclicChecks.N470K94D15.ratio,none
+CyclicChecks.N470K94D15.rotates,propext Classical.choice
+CyclicChecks.N470K94D15.weights,propext Classical.choice
+CyclicChecks.N470K94D15.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N470K94D15.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.allX,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.bases,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.orthogonal,propext Classical.choice
+CyclicChecks.N480K60D15.proofX,propext Classical.choice
+CyclicChecks.N480K60D15.proofZ,propext Classical.choice
+CyclicChecks.N480K60D15.ranks,propext Classical.choice
+CyclicChecks.N480K60D15.ratio,none
+CyclicChecks.N480K60D15.rotates,propext Classical.choice
+CyclicChecks.N480K60D15.weights,propext Classical.choice
+CyclicChecks.N480K60D15.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N480K60D15.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.allX,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.bases,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.orthogonal,propext Classical.choice
+CyclicChecks.N480K96D14.proofX,propext Classical.choice
+CyclicChecks.N480K96D14.proofZ,propext Classical.choice
+CyclicChecks.N480K96D14.ranks,propext Classical.choice
+CyclicChecks.N480K96D14.ratio,none
+CyclicChecks.N480K96D14.rotates,propext Classical.choice
+CyclicChecks.N480K96D14.weights,propext Classical.choice
+CyclicChecks.N480K96D14.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N480K96D14.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.allX,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.bases,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.orthogonal,propext Classical.choice
+CyclicChecks.N486K54D16.proofX,propext Classical.choice
+CyclicChecks.N486K54D16.proofZ,propext Classical.choice
+CyclicChecks.N486K54D16.ranks,propext Classical.choice
+CyclicChecks.N486K54D16.ratio,none
+CyclicChecks.N486K54D16.rotates,propext Classical.choice
+CyclicChecks.N486K54D16.weights,propext Classical.choice
+CyclicChecks.N486K54D16.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N486K54D16.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.allX,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.allZ,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.bases,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.invariantX,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.invariantZ,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.nontrivial,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.orthogonal,propext Classical.choice
+CyclicChecks.N496K62D15.proofX,propext Classical.choice
+CyclicChecks.N496K62D15.proofZ,propext Classical.choice
+CyclicChecks.N496K62D15.ranks,propext Classical.choice
+CyclicChecks.N496K62D15.ratio,none
+CyclicChecks.N496K62D15.rotates,propext Classical.choice
+CyclicChecks.N496K62D15.weights,propext Classical.choice
+CyclicChecks.N496K62D15.witnessX,propext Classical.choice Quot.sound
+CyclicChecks.N496K62D15.witnessZ,propext Classical.choice Quot.sound
+CyclicChecks.Search.branch,propext Classical.choice Quot.sound
+CyclicChecks.Search.forced,propext Classical.choice Quot.sound
+CyclicChecks.Search.oddCut,propext Classical.choice Quot.sound
+CyclicChecks.Search.packed,propext Classical.choice Quot.sound
+CyclicChecks.Search.packingCut,propext Classical.choice Quot.sound
+CyclicChecks.Search.permTotal,propext Classical.choice Quot.sound
+CyclicChecks.Search.rootBound,propext Classical.choice Quot.sound
+CyclicChecks.Search.stabiliserCut,propext Classical.choice Quot.sound
+CyclicChecks.basisSpan,propext Classical.choice Quot.sound
+CyclicChecks.cancel,propext Classical.choice Quot.sound
+CyclicChecks.clearPivots,propext Classical.choice Quot.sound
+CyclicChecks.combine,propext Classical.choice
+CyclicChecks.flip,propext Classical.choice Quot.sound
+CyclicChecks.insertPreserves,propext Classical.choice Quot.sound
+CyclicChecks.normalZero,propext Classical.choice Quot.sound
+CyclicChecks.orbitSound,propext Classical.choice Quot.sound
+CyclicChecks.outside,propext Classical.choice Quot.sound
+CyclicChecks.pushRows,propext Classical.choice Quot.sound
+CyclicChecks.rankCertificate,propext Classical.choice Quot.sound
+CyclicChecks.reducePreserves,propext Classical.choice Quot.sound
+CyclicChecks.reverseSpan,propext Classical.choice
+CyclicChecks.shiftNormal,propext Classical.choice Quot.sound
+CyclicChecks.sound,propext Classical.choice Quot.sound
+CyclicChecks.spinLinear,propext Classical.choice Quot.sound
+CyclicChecks.spinPreserves,propext Classical.choice Quot.sound
+CyclicChecks.swapLast,propext Classical.choice Quot.sound
+CyclicChecks.turnsSub,propext
+CyclicChecks.walkSound,propext Classical.choice Quot.sound
+CyclicChecks.zeroSpan,propext Classical.choice

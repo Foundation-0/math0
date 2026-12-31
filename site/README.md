@@ -1,10 +1,39 @@
 # math0 website
 
-A static GitHub Pages site for Math0. The homepage showcases original theorems and settled
-questions; the full interactive catalogue lives at `catalog.html`. The mathematics can be read
-and re-checked on GitHub.
+A static GitHub Pages site for Math0. The homepage shows the headline results on one screen. The
+full interactive catalogue, with every theorem and settled problem, lives at `catalog.html`. The
+mathematics can be read and re-checked on GitHub. Every page links to the same four places:
+Headliners (the homepage), Catalogue, Blog and Repo.
 
 - `index.html`, `style.css`, `js/`: the page. No build step and no framework; KaTeX comes from a CDN.
+- `js/plain.js` and `plain.css`: the menu button that turns the moving background off and makes the page plain
+  black. The choice is saved in the reader's browser and applies on every page.
+- `js/background.js`: the five shader worlds behind the pages. The canvas is drawn at the screen's own
+  pixel density, up to 2 per CSS pixel. Each world starts at 1 and steps up while frames stay fast;
+  the first slow stretch steps it back down and it keeps that size.
+- `blog/`: built from the Markdown files in [`content/blog/`](../content/blog/) by
+  `scripts/build_blog.py` (packages in `scripts/requirements-site.txt`, page layout in
+  `scripts/blog_templates/`, styles in `blog/blog.css`). To publish a writeup, add a file with the
+  same frontmatter as the others. `status: draft` shows a "draft" tag, `status: published` removes
+  it. `INDEX.md` is an editorial note and is not published. To link another post, write its file
+  name: `[text](01-name.md#heading)`. The homepage lists the first four posts.
+- `js/heroes.js`, `js/heroes/`: the figures inside the posts. A post places one with a block on its own
+  lines, and links it at least once in the text as `[Figure 2](#figure-2)`:
+
+  ```
+  :::figure 2 split-class where=opposite s=3
+  alt: >-
+    What the drawing shows, in words, for a reader who cannot see it.
+  caption: >-
+    One line of Markdown, with $maths$ and links.
+  :::
+  ```
+
+  The number counts up from 1, the name is a file `js/heroes/NAME.js`, and each `key=value` starts one
+  of its controls at that value. The build stops on a wrong number, an unknown figure or a figure the
+  text never links. `node scripts/test_heroes.js` runs every figure and every control, checks the
+  settings the posts use, and recomputes what the figures claim, such as edge counts and smallest
+  cuts; add a check there for a new one.
 - `data.json` (public page) and `repo.json` (Repo page): generated, not committed. `scripts/build_site.py` writes it from `catalog.json`,
   `packages/`, `certs/`, `studies/`, `projects/`, `dec12_engines/` and `statements_only/`, plus
   the folders that **open pull requests** add, which are tagged "in review".
@@ -35,10 +64,22 @@ and re-checked on GitHub.
   Guide view gives the rules. To
   override a box, add the label `verified:math`, `verified:repro` or `verified:lean` to the PR, or
   `unverified:<same>` to clear it. To show "final fixes" publicly, add `held:polish` (see above).
-- `records.json` is the hand-written data file. Its `headliners` object holds two uncapped
-  shelves: `theorems` for results developed here, and `solves` for stated problems. Use a proof,
+- `records.json` is the hand-written data file. Its `featured` list fills the homepage's §0, a
+  wheel built to fit one desktop screen. It holds at most twelve results, and the builder stops on
+  more. Keep it to results that settle something well known, such as an Erdős problem, a named
+  conjecture or a record in a public table. Each entry has a short `name`, a `kind` (`solved`,
+  `refuted`, `progress`, `record` or `theorem`), a `figure` that `js/figures.js` draws, and the text
+  of its panel: `headline`, `claim` (TeX), `breakthrough`, `before`, `method`, `proof`, `links`
+  and `prs`. A blank line inside a field starts a new paragraph. A new figure needs a drawing function in `js/figures.js` and its name in the
+  builder's `FEATURED_FIGURES`. A pick from an open PR shows "in review" until the PR merges, and
+  a pick whose PRs were all closed unmerged drops off at the next build. Each result opens at its
+  own link, such as `#hl-erdos-212`.
+  The `headliners` object holds two uncapped shelves, shown in the catalogue: `theorems` for
+  results developed here, and `solves` for stated problems. Use a proof,
   a counterexample, or an exactly settled case (name its scope and what remains open), not a
-  tighter bound, an open PR or a conjectural claim. Each card links its research record or
+  tighter bound, an open PR or a conjectural claim. New reviewed cards can opt in through
+  [`headliners/`](../headliners/README.md); this adds them to the catalogue, not the homepage wheel.
+  Each card links its research record or
   original question, and its proof or certificate. The same file
   supplies the catalogue’s **Hall of Records** (§0). It lists the
   records (previous best, new result, how it is checked, where the proof is, and a "since improved"
@@ -60,6 +101,7 @@ New entries need no page changes when they land in one of those folders. Unprove
 ```sh
 python scripts/build_site.py            # reads open PRs through the GitHub API (GITHUB_TOKEN optional)
 python scripts/build_site.py --no-prs   # offline: the checked-out tree only
+pip install -r scripts/requirements-site.txt && python scripts/build_blog.py   # the blog pages
 python -m http.server -d site 8000      # then open http://localhost:8000 and /repo/
 ```
 

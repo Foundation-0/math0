@@ -1,0 +1,10 @@
+name = "fastjl"
+version = "0.1.0"
+defaultTargets = ["FastJL"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "FastJL"

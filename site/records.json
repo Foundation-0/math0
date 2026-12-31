@@ -4,6 +4,274 @@
     "https://github.com/Foundation-0/math0/issues/173",
     "https://github.com/Foundation-0/math0/issues/54"
   ],
+  "featured": [
+    {
+      "id": "erdos-212",
+      "name": "The Erdős–Ulam problem",
+      "tag": "Erdős #212",
+      "kind": "refuted",
+      "figure": "ulam",
+      "headline": "No dense set of points in the plane has all of its pairwise distances rational.",
+      "claim": "\\begin{gathered}\\text{no dense }S\\subseteq\\mathbb{R}^2\\text{ has}\\\\ |x-y|\\in\\mathbb{Q}\\ \\text{ for all }x,y\\in S\\end{gathered}",
+      "breakthrough": "The Erdős–Ulam problem asks whether the plane contains a dense set of points whose pairwise distances are all rational. It does not: every such set lies on a real algebraic curve, and a curve is nowhere dense. The planar consequence was derived from uniform Bombieri–Lang in an 8 December 2026 preprint; Math0 #253 is a Lean formalization of it by a different construction.",
+      "before": "Tao (2014) and Shaffaf (2018) gave conditional reductions of the problem to the Bombieri–Lang conjecture. The 8 December 2026 preprint derives bounded-degree containment in every dimension from uniform Bombieri–Lang.",
+      "method": "A rigid motion puts three points of the set in a standard position. Then every point, and its distances to five fixed points of the set, lie in one quadratic field. Those values are rational points on the double cover $w^2=\\prod_{j=0}^{4}(x-u_j)\\prod_{j=0}^{4}(y-v_j)$, which dominates a surface of general type.\n\nA uniform Bombieri–Lang theorem puts all such points on a hypersurface, and eliminating $w$ leaves a nonzero real polynomial in two variables that vanishes on the whole set.",
+      "proof": "Lean 4.36.0 formalizes the planar consequence against the exact statement in Google DeepMind's Formal Conjectures, with only the axioms propext, Classical.choice and Quot.sound. It uses the imported upstream uniform Bombieri–Lang theorem from the abc-lean library in a different construction. An exact rational oracle checks the controls, such as infinite rational-distance sets on a line and on a circle.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/19892621c57bc94b89d9d68b26828bcf31d78a17/studies/erdos-324-212-208-sidon-ulam-squarefree"
+        },
+        {
+          "label": "Preprint",
+          "url": "https://hexagonmath.org/pdf/2612.00825v3"
+        },
+        {
+          "label": "Problem",
+          "url": "https://www.erdosproblems.com/212"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 253,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "erdos-782",
+      "name": "Hilbert cubes in squares",
+      "tag": "Erdős #782",
+      "kind": "refuted",
+      "figure": "cube",
+      "headline": "The squares contain neither arbitrarily long quasi-progressions of fixed diameter nor Hilbert cubes of every dimension.",
+      "claim": "\\begin{gathered}k\\le\\mathrm{ack}(9,6)\\,(C+1)^4+4\\\\ d\\le2\\,\\mathrm{ack}(9,6)+7\\end{gathered}",
+      "breakthrough": "Erdős #782 asks two things about the squares. Do they contain, for some fixed $C$, quasi-progressions of every length, with steps that vary by at most $C$? Do they contain Hilbert cubes $a_0+\\{\\sum_{i\\in I}b_i\\}$ of every dimension? Both answers are no, with explicit bounds on the length $k$ and the dimension $d$.",
+      "before": "The problem goes back to Brown, Erdős and Freedman (1990), with later work by Solymosi and by Cilleruelo and Granville (2007). Both parts were open.",
+      "method": "Both parts reduce to one fact. For five fixed shifts $s_0<\\dots<s_4$, at most $\\mathrm{ack}(9,6)$ integers $x$ make every $x+s_i$ a square, because each such $x$ is a rational point on the genus 2 curve $y^2=\\prod(X+s_i)$, and a uniform bound for such curves caps the count. Pigeonholing the steps of a long quasi-progression, or the partial sums of a cube's generators, produces five shifts with too many solutions.",
+      "proof": "Lean 4.36.0 with Mathlib proves both parts on top of the abc-lean library, in a study of 34 theorems that also treats #373, #939 and #52. An exact rational oracle runs the finite checks.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/993f678cfab2e61ac954bc3c4e92fe7ed59324aa/studies/erdos-782-373-939-52-superelliptic"
+        },
+        {
+          "label": "Problem",
+          "url": "https://www.erdosproblems.com/782"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 224,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "erdos-324",
+      "name": "A Sidon polynomial",
+      "tag": "Erdős #324",
+      "kind": "solved",
+      "figure": "sidon",
+      "headline": "Some integer polynomial has all of its pairwise sums distinct: $(px+1)^7$ works for a suitable $p$.",
+      "claim": "\\begin{gathered}f(a)+f(b)=f(c)+f(d)\\\\ \\Rightarrow\\ \\{a,b\\}=\\{c,d\\}\\quad\\text{for }f(x)=(px+1)^7\\end{gathered}",
+      "breakthrough": "Erdős and Graham asked whether some polynomial $f$ with integer coefficients makes the sums $f(a)+f(b)$ with $a<b$ all distinct. Yes. The polynomial $(px+1)^7$ does for a suitable positive integer $p$, and so does $(px+1)^N$ for every $N\\ge9$.",
+      "before": "Erdős and Graham asked this in 1980. Small powers fail: $x^2$, $x^3$ and $x^4$ all repeat a sum, first at 65, 1729 and 635318657.",
+      "method": "A repeated sum for $f=(px+1)^N$ is a rational point on the Fermat surface $x_0^N+x_1^N=x_2^N+x_3^N$ off its trivial lines. For these degrees there are only finitely many such points, and each one forces a numerator divisible by $p$. Taking $p$ larger than every numerator in that finite set leaves no repeated sums.",
+      "proof": "Lean 4.36.0 proves the exact Formal Conjectures statement with only the standard axioms, using the finiteness theorem for Fermat surfaces from the abc-lean library. Degrees 5, 6 and 8 are not covered.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/19892621c57bc94b89d9d68b26828bcf31d78a17/studies/erdos-324-212-208-sidon-ulam-squarefree"
+        },
+        {
+          "label": "Problem",
+          "url": "https://www.erdosproblems.com/324"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 253,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "erdos-208",
+      "name": "Squarefree gaps",
+      "tag": "Erdős #208, part I",
+      "kind": "progress",
+      "figure": "squarefree",
+      "headline": "Consecutive squarefree numbers are close: the gap after $s_n$ is $O_\\varepsilon(s_n^{\\varepsilon})$ for every $\\varepsilon>0$.",
+      "claim": "\\begin{gathered}s_{n+1}-s_n=O_\\varepsilon\\!\\left(s_n^{\\varepsilon}\\right)\\\\ \\text{for every }\\varepsilon>0\\end{gathered}",
+      "breakthrough": "Let $1=s_0<s_1<\\dots$ be the squarefree numbers. Part I of Erdős #208 asks whether the gaps $s_{n+1}-s_n$ grow more slowly than every power $s_n^{\\varepsilon}$. They do. Part II of the problem remains open.",
+      "before": "Erdős asked in 1979. Granville's 1998 sieve argument showed how a radical bound of abc type would give the result.",
+      "method": "Suppose a stretch of length $L$ above $N$ has no squarefree number. A progression inside it then has every term divisible by the square of a large prime, so a block of consecutive terms has a product whose radical is far smaller than the product. A Vojta-type radical bound for products of distinct linear factors forbids that unless $L\\ll N^{3/(2m)}$, and a long enough block $m$ gives every exponent $\\varepsilon$.",
+      "proof": "Lean 4.36.0 proves the exact Formal Conjectures statement of part I with only the standard axioms, applying the truncated Vojta theorem from the abc-lean library on the projective line.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/19892621c57bc94b89d9d68b26828bcf31d78a17/studies/erdos-324-212-208-sidon-ulam-squarefree"
+        },
+        {
+          "label": "Problem",
+          "url": "https://www.erdosproblems.com/208"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 253,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "erdos-364",
+      "name": "Powerful-number spacing",
+      "tag": "Erdős #364",
+      "kind": "progress",
+      "figure": "powerful",
+      "headline": "Powerful numbers two places apart differ by more than a fixed power of the smaller one.",
+      "claim": "\\begin{gathered}u_{k+2}-u_k>u_k^{\\,c}\\ \\text{ for every }k\\\\ \\text{with an absolute constant }c>0\\end{gathered}",
+      "breakthrough": "A number is powerful if every prime dividing it divides it at least twice. With $u_k$ the $k$th powerful number, the spacing conjecture in Erdős #364 asks for an absolute $c>0$ with $u_{k+2}-u_k>u_k^{c}$ for every $k$. This holds, and more generally $b>n^{c}$ whenever $n(n+a)(n+b)$ is powerful with $0<a<b$. Whether three consecutive integers can all be powerful stays open.",
+      "before": "Erdős asked in 1976. An earlier spacing argument proved the bound only under a hypothesis.",
+      "method": "The main step is a radical estimate uniform in both gaps, $\\tfrac{15}{8}\\log n\\le\\log\\operatorname{rad}(n(n+a)(n+b))+K\\log b$.\n\nWriting $x=n/a$ and $y=b/a$, the reciprocals $1/x$, $1/(x+1)$ and $1/(x+y)$ form a projective point whose height controls that of $x^2$, and a logarithmic Jacobian estimate bounds that height. For a powerful product the squared radical divides the product, which turns the estimate into the spacing bound.",
+      "proof": "Lean 4.36.0 with Mathlib proves the result with only the standard axioms, importing the logarithmic Jacobian bound from the abc-lean library. An exact check covers the powerful numbers up to 100,000.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/c07df55725c672b7fe96b4b8aa8f8576a317cb11/studies/erdos-open-solves-wave3"
+        },
+        {
+          "label": "Problem",
+          "url": "https://www.erdosproblems.com/364"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 254,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "towell-4",
+      "name": "Towell's fourth conjecture",
+      "tag": "Rado numbers",
+      "kind": "solved",
+      "figure": "rado",
+      "headline": "The two-colour Rado numbers of $x+y=z+kw$ with distinct variables are now known exactly for every $k\\ge1$.",
+      "claim": "R_2^{\\neq}(k)=\\frac{k^2+4k+7}{4}\\quad(k\\text{ odd},\\ k\\ge9)",
+      "breakthrough": "Let $R_2^{\\neq}(k)$ be the least $N$ such that every two-colouring of $1,\\dots,N$ has four distinct numbers of one colour with $x+y=z+kw$. Its exact value is now proved for every $k\\ge1$. For odd $k\\ge9$ it is $(k^2+4k+7)/4$. For even $k$ it is $4t^2+5t+2$ when $k=4t$ with $t\\ge2$, and $4t^2+9t+6$ when $k=4t+2$ with $t\\ge3$, and the small cases are settled one by one.",
+      "before": "Towell posed the conjecture in March 2026, asking for these exact thresholds.",
+      "method": "Each threshold is pinned from both sides. Below it, an explicit two-colouring avoids every monochromatic solution with distinct variables: typically a short initial interval and the multiples $k$ and $2k$ are red, and the rest blue.\n\nAt the threshold one more integer brings a new equation into range. It joins a fixed family of 66 equations whose entries are polynomials in $t$, and a finite case split shows that no two-colouring avoids them all, for every $t$.",
+      "proof": "Lean 4.36.0 proves the three families using only the core library and the standard axioms, and independent exact integer oracles check the small cases. The result combines three studies, one each for $k\\equiv1$ and $k\\equiv3\\pmod 4$ and one for even $k$.",
+      "links": [
+        {
+          "label": "Even k",
+          "url": "https://github.com/Foundation-0/math0/tree/ca39c3a1690ba20067f1b85c9b57db9564f36ff2/studies/towell-distinct-rado-even-k"
+        },
+        {
+          "label": "k ≡ 1 mod 4",
+          "url": "https://github.com/Foundation-0/math0/tree/9e0ffc54728edcb784924a129aed8510f23eaf72/studies/towell-distinct-rado-4t-plus-1"
+        },
+        {
+          "label": "k ≡ 3 mod 4",
+          "url": "https://github.com/Foundation-0/math0/tree/d1eb6f398e468efeb1287cbe880ea441f436aea3/studies/towell-distinct-rado-4t-minus-1"
+        },
+        {
+          "label": "Conjecture",
+          "url": "https://doi.org/10.5281/zenodo.19154852"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 213,
+          "state": "open"
+        },
+        {
+          "repo": "Foundation-0/math0",
+          "number": 222,
+          "state": "open"
+        },
+        {
+          "repo": "Foundation-0/math0",
+          "number": 230,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "ramsey-k7",
+      "name": "Ramsey multiplicity of K₇",
+      "tag": "Provisional lower bound",
+      "kind": "record",
+      "figure": "ramsey",
+      "headline": "A provisional lower-bound candidate for the Ramsey multiplicity constant of $K_7$ is $1.0336\\times10^{-8}$, 32.93% above the cited catalogue entry.",
+      "claim": "C_{89d}\\ \\ge\\ \\frac{323}{31\\,250\\,000\\,000}\\approx1.0336\\times10^{-8}",
+      "breakthrough": "Colour the edges of a large complete graph red and blue. The Ramsey multiplicity constant of $K_7$ is the least possible share of 7-vertex sets whose 21 edges all have one colour. A provisional lower-bound candidate raises it from $7.7755207\\times10^{-9}$ in the cited catalogue entry to $323/31{,}250{,}000{,}000$, an increase of 32.93%. The new value is an upstream submission, not yet an accepted entry in Tao's table.",
+      "before": "The best lower bound in Tao's table of optimization constants was $7.7755207\\times10^{-9}$, by M. Gupta, building on work of Tirmizi, Pinho and Eriksson.",
+      "method": "In the common neighbourhood of two vertices, a red six-clique extends to a red seven-clique through the first vertex and a blue one through the second. That turns six-clique counts into a weight on a marked vertex, which says how to reweight the sampling of vertices.\n\nIf the degree bias is large, an order-seven flag inequality already gives the bound. If it is small, the six-clique bound and the reweighting raise any current bound by a fixed margin, and repeating this reaches the target.",
+      "proof": "Lean 4.36.0 proves the reduction for finite rational kernels, taking Eriksson's order-seven flag inequality and Pinho's six-clique inequality as inputs. Exact integer recounts over 1,044 and 12,346 graph classes check those two flag certificates, and the averaging and limit steps are written proofs. This is a provisional lower-bound candidate; the value is an upstream submission and not yet an accepted Tao-table record.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/ebc6ae8b710acc1f0665a167e711ea7d4c4781bb/studies/extremal-optimization-records-wave2"
+        },
+        {
+          "label": "Upstream submission",
+          "url": "https://github.com/teorth/optimizationproblems/pull/1307"
+        },
+        {
+          "label": "Tao's table",
+          "url": "https://github.com/teorth/optimizationproblems/blob/4d32733ba08a705586ffdb36f1e308fc08c9a052/constants/89d.md"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 239,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "curvature-rigidity",
+      "name": "Curvature–rigidity law",
+      "tag": "New theorem",
+      "kind": "theorem",
+      "figure": "cone",
+      "headline": "One identity gives the squared distance between two digit profiles after an information shift, and it vanishes exactly when the shifted points coincide.",
+      "claim": "\\begin{aligned}d\\big(\\zeta_b,\\ \\zeta_c\\dotplus t\\,\\mathcal I(Z)\\big)^2&=\\|b-c\\|^2_{\\mathrm{Haar}}\\\\&\\quad-2t\\,\\Delta M+t^2H(Z)\\end{aligned}",
+      "breakthrough": "For two arithmetic digit profiles $b$ and $c$ under one full-norm envelope, the squared cone distance between $\\zeta_b$ and the shifted point $\\zeta_c\\dotplus t\\,\\mathcal I(Z)$ is given by the identity above for every $t\\ge0$. It is never negative, and it is zero exactly when the two cone points coincide. No basis, coordinates or Gram inverse enter. This is the cone theorem, not a claim to solve abc or RH.",
+      "before": "The surrounding Lean library, abc-lean with over 500 modules, checks these pieces one step at a time. The law states their shared core as a single identity.",
+      "method": "For any test point $z$ in the cone, the defect $D(x,y,z)=\\langle x,y\\dotplus z\\rangle-\\langle x,y\\rangle-\\langle x,z\\rangle$ is nonnegative by the cone axioms, and polarisation gives a dual form with $d(x,y\\dotplus z)^2+2D$ on the left.\n\nFor the information point $\\mathcal I(Z)$, three facts finish the proof: its pairing with $\\zeta_b$ is the mass $M(b)$, its squared norm is the entropy $H(Z)$, and it splits the pair so that $D=0$.",
+      "proof": "Five Lean 4.36.0 modules compile against abc-lean, and all 96 axiom reports list only propext, Classical.choice and Quot.sound. A CI workflow repeats the run.",
+      "links": [
+        {
+          "label": "Proof and files",
+          "url": "https://github.com/Foundation-0/math0/tree/b56aa33e5e28923e05b657d18fb3a74ed3ab3abb/studies/abc-curvature-rigidity"
+        },
+        {
+          "label": "Interactive article",
+          "url": "curvature-rigidity/"
+        }
+      ],
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 191,
+          "state": "merged"
+        }
+      ]
+    }
+  ],
   "groups": {
     "erdos": {
       "title": "Erdős problems",
@@ -362,7 +630,7 @@
           "url": "https://teorth.github.io/optimizationproblems/constants/1a.html"
         }
       ],
-      "since": "Peter Seelman lowered it to 1.502664611473647731 on 18 December 2026."
+      "since": "Peter Seelman lowered it to 1.502664611473647731 on 18 December 2026, and Nakul Tiruviluamala to 1.502664611463058270 on 19 December 2026."
     },
     {
       "id": "c1b",
@@ -394,7 +662,7 @@
           "url": "https://teorth.github.io/optimizationproblems/constants/1b.html"
         }
       ],
-      "since": "Devin Wright and Nakul Tiruviluamala raised the lower bound and Devin Wright and Peter Seelman lowered the upper bound, all on 18 December 2026."
+      "since": "Devin Wright and Nakul Tiruviluamala raised the lower bound to 0.38068352, and Devin Wright, Peter Seelman and Nakul Tiruviluamala lowered the upper bound to 0.380854886788634440, by 19 December 2026."
     },
     {
       "id": "c95a",
@@ -548,7 +816,7 @@
           "url": "https://teorth.github.io/optimizationproblems/constants/98a.html"
         }
       ],
-      "since": "Thomas Prellberg, starting from this bound, raised it to 1.568118214279455 on 18 December 2026."
+      "since": "Thomas Prellberg, starting from this bound, raised it to 1.568118214279455 on 18 December 2026. The best in the table is now 1.568320049862615, also by Prellberg, on 19 December 2026."
     }
   ],
   "headliners": {

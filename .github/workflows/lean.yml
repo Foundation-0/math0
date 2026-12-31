@@ -47,6 +47,11 @@ jobs:
         run: |
           if [ -n "$BASE" ]; then python3 scripts/check_freeze.py --base "$BASE" $ORDER
           else python3 scripts/check_freeze.py; fi
+      - name: Every tracked module is imported from a root, so the build below reaches it
+        if: matrix.shard == 1
+        run: |
+          python3 scripts/test_lean_closure.py
+          python3 scripts/lean_closure.py --allow Mathlib,FormalConjectures,Lean,Std,Init,Batteries --tracked Math0
       - name: Install Lean and fetch Mathlib's prebuilt cache
         uses: leanprover/lean-action@v1
         with:

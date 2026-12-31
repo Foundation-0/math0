@@ -1,0 +1,565 @@
+{
+  "capacity P14": {
+    "bare_storage_sign_changes": [],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.022,
+          0.023
+        ]
+      ],
+      "exact_observed_ties": [
+        0.001
+      ],
+      "separated_lower_grid_points": [
+        0.005,
+        0.007,
+        0.01,
+        0.011,
+        0.012,
+        0.013,
+        0.014,
+        0.015,
+        0.016,
+        0.017,
+        0.018,
+        0.019,
+        0.02
+      ]
+    },
+    "S9": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [
+        0.001,
+        0.002
+      ],
+      "separated_lower_grid_points": []
+    }
+  },
+  "compact P14": {
+    "bare_storage_sign_changes": [
+      [
+        0.003,
+        0.0035
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.005,
+          0.006
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S9": {
+      "per_physical_sign_changes": [
+        [
+          0.01,
+          0.015
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "protected P14": {
+    "bare_storage_sign_changes": [
+      [
+        0.003,
+        0.0035
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.004,
+          0.0045
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.0045,
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S9": {
+      "per_physical_sign_changes": [
+        [
+          0.01,
+          0.015
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "capacity P17": {
+    "bare_storage_sign_changes": [],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.027,
+          0.028
+        ]
+      ],
+      "exact_observed_ties": [
+        0.001
+      ],
+      "separated_lower_grid_points": [
+        0.005,
+        0.007,
+        0.01,
+        0.011,
+        0.012,
+        0.013,
+        0.014,
+        0.015,
+        0.016,
+        0.017,
+        0.018,
+        0.019,
+        0.02,
+        0.021,
+        0.022,
+        0.023,
+        0.024,
+        0.025,
+        0.026
+      ]
+    },
+    "S10": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [
+        0.001,
+        0.002,
+        0.005
+      ],
+      "separated_lower_grid_points": []
+    }
+  },
+  "compact P17": {
+    "bare_storage_sign_changes": [
+      [
+        0.003,
+        0.0035
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.0045,
+          0.005
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S10": {
+      "per_physical_sign_changes": [
+        [
+          0.01,
+          0.015
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "protected P17": {
+    "bare_storage_sign_changes": [
+      [
+        0.00175,
+        0.002
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.003,
+          0.0035
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.0035,
+        0.004,
+        0.0045,
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S10": {
+      "per_physical_sign_changes": [
+        [
+          0.007,
+          0.01
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "capacity P24": {
+    "bare_storage_sign_changes": [],
+    "Gross": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [
+        0.001,
+        0.036
+      ],
+      "separated_lower_grid_points": [
+        0.005,
+        0.007,
+        0.01,
+        0.011,
+        0.012,
+        0.013,
+        0.014,
+        0.015,
+        0.016,
+        0.017,
+        0.018,
+        0.019,
+        0.02,
+        0.021,
+        0.022,
+        0.023,
+        0.024,
+        0.025,
+        0.026,
+        0.027,
+        0.028,
+        0.029,
+        0.03,
+        0.032,
+        0.034
+      ]
+    },
+    "S11": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [
+        0.001,
+        0.002,
+        0.003,
+        0.005,
+        0.007
+      ],
+      "separated_lower_grid_points": []
+    }
+  },
+  "compact P24": {
+    "bare_storage_sign_changes": [
+      [
+        0.003,
+        0.0035
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.004,
+          0.0045
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.0045,
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S11": {
+      "per_physical_sign_changes": [
+        [
+          0.01,
+          0.015
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "protected P24": {
+    "bare_storage_sign_changes": [
+      [
+        0.002,
+        0.0025
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.003,
+          0.0035
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.0035,
+        0.004,
+        0.0045,
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S11": {
+      "per_physical_sign_changes": [
+        [
+          0.006,
+          0.007
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "capacity Q20": {
+    "bare_storage_sign_changes": [],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.013,
+          0.014
+        ]
+      ],
+      "exact_observed_ties": [
+        0.001
+      ],
+      "separated_lower_grid_points": [
+        0.005,
+        0.007,
+        0.01,
+        0.011,
+        0.012
+      ]
+    },
+    "S10": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [
+        0.001,
+        0.002,
+        0.003
+      ],
+      "separated_lower_grid_points": []
+    }
+  },
+  "compact Q20": {
+    "bare_storage_sign_changes": [
+      [
+        0.002,
+        0.0025
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": []
+    },
+    "S10": {
+      "per_physical_sign_changes": [
+        [
+          0.015,
+          0.02
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "protected Q20": {
+    "bare_storage_sign_changes": [
+      [
+        0.001,
+        0.00125
+      ]
+    ],
+    "Gross": {
+      "per_physical_sign_changes": [
+        [
+          0.003,
+          0.0035
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.0035,
+        0.004,
+        0.0045,
+        0.005,
+        0.006,
+        0.007,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    },
+    "S10": {
+      "per_physical_sign_changes": [
+        [
+          0.006,
+          0.007
+        ]
+      ],
+      "exact_observed_ties": [],
+      "separated_lower_grid_points": [
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ]
+    }
+  },
+  "capacity Gross": {
+    "bare_storage_sign_changes": []
+  },
+  "compact Gross": {
+    "bare_storage_sign_changes": [
+      [
+        0.003,
+        0.0035
+      ]
+    ]
+  },
+  "capacity S9": {
+    "bare_storage_sign_changes": []
+  },
+  "compact S9": {
+    "bare_storage_sign_changes": [
+      [
+        0.0045,
+        0.005
+      ]
+    ]
+  },
+  "capacity S10": {
+    "bare_storage_sign_changes": []
+  },
+  "compact S10": {
+    "bare_storage_sign_changes": [
+      [
+        0.0045,
+        0.005
+      ]
+    ]
+  },
+  "capacity S11": {
+    "bare_storage_sign_changes": []
+  },
+  "compact S11": {
+    "bare_storage_sign_changes": [
+      [
+        0.0045,
+        0.005
+      ]
+    ]
+  },
+  "capacity S12": {
+    "bare_storage_sign_changes": []
+  },
+  "compact S12": {
+    "bare_storage_sign_changes": [
+      [
+        0.005,
+        0.006
+      ]
+    ]
+  }
+}

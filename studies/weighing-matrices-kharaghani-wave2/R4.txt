@@ -1,0 +1,23 @@
+-I -B 1204c00e69b9315356ed2cb0437c913575d5d6feea4a81c8173c51e90d220ab1
+-I -O -B 1204c00e69b9315356ed2cb0437c913575d5d6feea4a81c8173c51e90d220ab1
+-I -B -W error 1204c00e69b9315356ed2cb0437c913575d5d6feea4a81c8173c51e90d220ab1
+Three identical receipts. No bare assertions.
+Table 3 checked 1830 = 1243 + 307 + 280
+Catalog SHA256 dab5401f21f04f589c5d7134388571d19e8a7cddd9c99848afadec9eec607aeb
+Verified {"BH": 3, "GS": 59, "K": 99, "LP": 2, "N0": 6, "N1": 11, "complex entries": 5100, "derived": 59, "real entries": 7635952, "unrated": 87}
+Rejected 22753076 {"PAF preserving block rotation": 99, "bad exponent": 3, "bad generator symbol": 158, "bad generator weight": 158, "bad pair symbol": 2, "changed record": 163, "false eight-block premise": 1, "invalid entry": 7635952, "noncommuting block": 158, "pair change": 684, "phase alphabet": 5100, "phase shift": 45900, "sign flip": 6212280, "support change": 8818344, "wrong weight": 34074}
+PASS
+Padding checked 27 T-sequences, 20 base sequences, 59 deductions
+PASS 3 full Grams and reflection exclusion at (90,82)
+Common signed multipliers excluded at 164/159, 172/167 and 188/183
+Odd prime factors of common multiplier order excluded at 164/160, 172/168 and 188/184
+{'order11_cases': 15, 'order7_partners': 720, 'primes': [2, 3, 11, 13, 19, 59, 79, 109, 569, 659, 811, 1709, 3191, 52289, 985471, 1301879], 'flat': 6, 'symmetric': 6, 'prime_square': 2, 'lifted': 16, 'evaluations': 232501244}
+Butson screen ?=27 D=54 E=227 P=251 U=13 X=3 Z=1
+Sign projections checked for lengths 7, 11, 13
+Border sums and fixed-row equations checked
+Prime and sixth-root search restrictions checked
+Three tenth-root search controls checked by full row products
+Order 7 excluded by disjoint sets of 10050 PAF triples
+Order 5 excluded after 241334 block choices and all relative alignments
+Order 5 excluded at size 17 after 4224 pairs and all relative alignments
+All nonidentity common multipliers excluded at size 55 in one-border cyclic blocks

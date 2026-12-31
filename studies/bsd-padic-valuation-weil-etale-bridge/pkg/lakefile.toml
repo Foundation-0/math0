@@ -1,0 +1,12 @@
+name = "BsdValuationBridge"
+version = "0.1.0"
+defaultTargets = ["BsdValuationBridge"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "BsdValuationBridge"
+srcDir = "."
+roots = ["PadicValuation", "CasselsTate", "KodairaTamagawa", "MazurTorsion", "WeilEtale", "IsogenyTwist", "HeightDeterminants"]

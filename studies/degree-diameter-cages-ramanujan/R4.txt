@@ -1,0 +1,93 @@
+Interconnect and cage CPU-only parity, CUDA_VISIBLE_DEVICES empty
+python -I -B verify_interconnects_cages_exact.py   exit 0   stdout SHA256 77c6e2c346d16c52994067257e1082e6b510f447e42d78db44f7d787ff1c90ff
+python -I -O -B verify_interconnects_cages_exact.py   exit 0   stdout SHA256 77c6e2c346d16c52994067257e1082e6b510f447e42d78db44f7d787ff1c90ff
+python -I -B -W error verify_interconnects_cages_exact.py   exit 0   stdout SHA256 77c6e2c346d16c52994067257e1082e6b510f447e42d78db44f7d787ff1c90ff
+Byte-identical stdout, empty stderr. Common transcript follows.
+
+source audit: 14 Python files, 0 bare asserts, 0 float literals. Lean tokens clean, kernel build recorded in README
+search hit 64 32 {'degree': 3, 'diameter': 4, 'girth': 4} [200, 63]
+search hit 72 43 {'degree': 3, 'diameter': 4, 'girth': 3} [232, 71]
+search hit 72 40 {'degree': 4, 'diameter': 3, 'girth': 2} [190, 71]
+search hit 351 12 {'degree': 3, 'diameter': 6, 'girth': 5} [1693, 350]
+search hit 360 120 {'degree': 3, 'diameter': 6, 'girth': 5} [1716, 359]
+search hit 360 129 {'degree': 3, 'diameter': 6, 'girth': 6} [1718, 359]
+search hit 40 3 {'degree': 7, 'diameter': 3, 'girth': 4} [184, 79]
+search hit 40 11 {'degree': 7, 'diameter': 3, 'girth': 4} [184, 79]
+N0 general_10_2 91 10 2 3 cut bounds 109 164 tails -
+N0 general_10_3 650 10 3 4 cut bounds 404 968 tails -
+N0 general_11_2 108 11 2 3 cut bounds 178 202 tails [0, 0]
+N0 general_11_3 744 11 3 3 cut bounds 432 1098 tails -
+N0 general_12_3 880 12 3 3 cut bounds 502 1291 tails -
+N0 general_13_3 1032 13 3 3 cut bounds 583 1479 tails -
+N0 general_15_2 190 15 2 3 cut bounds 312 523 tails -
+N0 general_16_2 216 16 2 3 cut bounds 640 648 tails [1, 0]
+N0 general_3_5 70 3 5 9 cut bounds 17 17 tails [0, 0]
+N0 general_3_6 132 3 6 6 cut bounds 16 28 tails [1, 0]
+N0 general_4_4 104 4 4 6 cut bounds 26 40 tails [1, 0]
+N0 general_4_5 364 4 5 6 cut bounds 92 132 tails [0, 0]
+N0 general_4_6 760 4 6 7 cut bounds 74 266 tails -
+N0 general_5_4 252 5 4 3 cut bounds 78 108 tails [0, 0]
+N0 general_5_5 660 5 5 5 cut bounds 69 346 tails -
+N0 general_6_3 126 6 3 3 cut bounds 72 102 tails [1, 0]
+N0 general_6_4 441 6 4 3 cut bounds 204 268 tails [1, 0]
+N0 general_7_3 184 7 3 3 cut bounds 112 148 tails [0, 0]
+N0 general_8_3 262 8 3 3 cut bounds 262 272 tails [0, 0]
+N0 general_9_3 585 9 3 5 cut bounds 410 814 tails -
+N0 haar_11_3 190 11 3 4 cut bounds 327 361 tails [0, 0]
+N0 haar_7_3 80 7 3 4 cut bounds 80 80 tails [0, 0]
+N0 kautz_3_4 108 3 4 2 cut bounds 42 66 tails -
+N0 kautz_3_5 324 3 5 2 cut bounds 96 158 tails -
+N0 kautz_3_6 972 3 6 2 cut bounds 236 420 tails -
+N0 kautz_4_3 80 4 3 2 cut bounds 58 76 tails -
+N0 kautz_4_4 320 4 4 2 cut bounds 164 248 tails -
+N0 kautz_5_3 150 5 3 2 cut bounds 132 176 tails -
+N0 loz_8_4 1100 8 4 5 cut bounds 926 1100 tails [0, 0]
+N0 mms_13_2 162 13 2 3 cut bounds 369 369 tails [0, 0]
+N0 polarity_11 133 12 2 3 cut bounds 290 298 tails [0, 0]
+N0 polarity_13 183 14 2 3 cut bounds 476 488 tails [0, 0]
+N0 polarity_16 274 17 2 3 cut bounds 811 913 tails [0, 0]
+N0 polarity_17 307 18 2 3 cut bounds 1066 1088 tails [0, 0]
+N0 polarity_19 381 20 2 3 cut bounds 1490 1518 tails [0, 0]
+N0 slim_13 338 19 2 3 cut bounds 1105 1105 tails [0, 0]
+N0 slim_5 50 7 2 5 cut bounds 65 65 tails [0, 0]
+N1 vt_directed_3_4 72 3 4 3 cut bounds 52 52 tails [0, 0]
+N1 vt_directed_3_6 360 3 6 5 cut bounds 166 232 tails [0, 0]
+N1 vt_directed_4_3 72 4 3 2 cut bounds 68 68 tails [4, 0]
+N0 cage_k10_g5 124 10 3 5 cut bounds 196 218 tails [0, 0]
+N0 cage_k11_g5 154 11 4 5 cut bounds 275 297 tails [0, 0]
+N0 cage_k11_g6 240 11 4 6 cut bounds 462 478 tails [0, 0]
+N0 cage_k12_g5 203 12 3 5 cut bounds 406 436 tails [0, 0]
+N0 cage_k13_g5 226 13 3 5 cut bounds 501 539 tails [1, 0]
+N0 cage_k13_g6 336 13 4 6 cut bounds 790 816 tails [0, 0]
+N0 cage_k14_g5 280 14 4 5 cut bounds 660 718 tails [1, 0]
+N0 cage_k15_g5 308 15 3 5 cut bounds 40 856 tails -
+N0 cage_k15_g6 456 15 5 6 cut bounds 1208 1300 tails [0, 0]
+N0 cage_k16_g5 336 16 3 5 cut bounds 40 996 tails -
+N0 cage_k16_g6 496 16 4 6 cut bounds 1488 1530 tails [0, 0]
+N0 cage_k3_g13 272 3 8 13 cut bounds 30 56 tails [2, 0]
+N0 cage_k4_g10 320 4 7 10 cut bounds 74 116 tails [0, 0]
+N0 cage_k4_g11 712 4 9 11 cut bounds 2 254 tails -
+N0 cage_k4_g12 728 4 6 12 cut bounds 182 254 tails [0, 0]
+N0 cage_k4_g7 67 4 5 7 cut bounds 28 28 tails [0, 0]
+N0 cage_k4_g8 80 4 4 8 cut bounds 36 36 tails [0, 0]
+N0 cage_k4_g9 270 4 6 9 cut bounds 64 100 tails [2, 0]
+N0 cage_k5_g7 152 5 6 7 cut bounds 72 92 tails [1, 0]
+N0 cage_k5_g9 1056 5 6 9 cut bounds 38 580 tails -
+N0 cage_k6_g7 288 6 6 7 cut bounds 184 224 tails [1, 0]
+N0 cage_k7_g6 90 7 4 6 cut bounds 99 103 tails [0, 0]
+N0 cage_k7_g7 546 7 6 7 cut bounds 3 527 tails -
+N0 cage_k8_g5 80 8 3 5 cut bounds 80 80 tails [0, 0]
+N0 cage_k8_g7 755 8 6 7 cut bounds 2 870 tails -
+N0 cage_k9_g5 96 9 3 5 cut bounds 144 144 tails [0, 0]
+N0 cage_k9_g7 1104 9 6 7 cut bounds 1234 1530 tails [1, 0]
+N0 qc_3_4_g10 259 4 8 10 cut bounds 1 69 tails -
+N0 qc_3_4_g8 63 4 5 8 cut bounds 2 21 tails -
+N0 lps_5_13 2184 6 7 8 cut bounds 956 1402 tails [0, 0]
+N0 morgenstern_4 60 3 5 9 cut bounds 16 16 tails [0, 0]
+N0 mss_k44 16 4 4 4 cut bounds 8 8 tails [0, 0]
+N0 slim_17 578 25 2 3 cut bounds 2465 2465 tails [0, 0]
+N0 walsh_128 2560 10 6 4 cut bounds 2560 2560 tails [0, 0]
+negative mutations rejected 34 loop, C loop, duplicate, C duplicate, out of range, C out of range, reversed, boolean vertex, missing edge, degree, diameter, girth, voltage, switched labels, order, wiki_order, group generator, stopping minimum, factor coefficient, factor exponent, Walsh block, Sturm signs, tail count, threshold, endpoint, gap, Hashimoto, Ramanujan flag, trace disagreement, cut upper, cut lower, cut minimum_proved, cut side, repeated polynomial
+OBSTRUCTION split cyclic extension and opposite-center smoothing replays passed
+PASS 74 graphs 51 spectra 38 Ramanujan 15 minimum bisections 15 exact expansion constants
+summary SHA256 2a755b296c8ef9516d02089d366eaa090755945e418ac475d37ca4d8ac7199d1

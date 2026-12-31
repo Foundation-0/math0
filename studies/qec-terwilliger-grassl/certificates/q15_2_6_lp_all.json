@@ -1,0 +1,1 @@
+{"D":2,"K":2,"d":6,"id":"q15_2_6_lp_all","k":"na","kind":"lp","mode":"all","n":15,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,105,540,1305,2800,5418,7560,7350,5040,2205,444],"dual":{"D0":-21,"D1":-21,"D2":-6,"D3":-6,"D4":-1,"D5":-1,"H0":84,"H2":24,"H4":4}},"scope":"general_quantum","statement":"for 15 qubits at distance at least 6, dimension <= 1"}

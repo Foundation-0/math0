@@ -15,3 +15,6 @@ packages/*/.lake/
 __pycache__/
 site/data.json
 site/repo.json
+# Blog pages built from content/blog/ by scripts/build_blog.py
+site/blog/*
+!site/blog/blog.css

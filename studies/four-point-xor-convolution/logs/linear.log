@@ -1,0 +1,5 @@
+three_of_four targets_beyond_inputs=4 min_extras=2 min_adds=6 exclusion_nodes=17
+H4 targets_beyond_inputs=4 min_extras=4 min_adds=8 exclusion_nodes=11237
+all_signs4 targets_beyond_inputs=8 min_extras=4 min_adds=12 exclusion_nodes=11765
+trits4 targets_beyond_inputs=36 min_extras=0 min_adds=36 exclusion_nodes=0
+trits4_after_H4 targets_beyond_inputs=40 min_extras=4 min_adds=44 exclusion_nodes=26493

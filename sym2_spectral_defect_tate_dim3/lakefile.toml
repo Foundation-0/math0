@@ -1,0 +1,12 @@
+name = "Sym2TateBridge"
+version = "0.1.0"
+defaultTargets = ["Sym2TateBridge"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Sym2TateBridge"
+srcDir = "."
+roots = ["NeronSeveri", "PrimitiveKey", "SpectralDefect", "Sym2Frobenius", "MomentTomography", "CurveCounts"]

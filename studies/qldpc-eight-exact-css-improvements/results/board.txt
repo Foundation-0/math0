@@ -1,0 +1,8 @@
+116 8 11 6 242/29 best 6 ['96-6-11', '97-6-11', '98-6-12', '98-6-12-b'] sums 6 next_n 117 same_tuple []
+118 10 10 6 500/59 best 8 ['90-8-10', '108-8-10', '117-8-11'] sums 8 next_n 119 same_tuple []
+120 12 11 7 121/10 best 10 ['119-10-11', '120-10-11'] sums 10 next_n 121 same_tuple []
+138 12 11 6 242/23 best 10 ['122-10-11', '123-10-11', '124-10-12'] sums 10 next_n 140 same_tuple []
+152 16 11 7 242/19 best 14 ['140-14-11'] sums 14 next_n 160 same_tuple []
+158 44 9 8 1782/79 best 34 ['150-34-9'] sums 34 next_n 160 same_tuple []
+94 26 7 8 637/47 best 24 ['88-24-7-b'] sums 24 next_n 96 same_tuple []
+96 16 9 8 27/2 best 14 ['82-14-9', '83-14-9', '84-14-10'] sums 14 next_n 100 same_tuple []

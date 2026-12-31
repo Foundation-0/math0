@@ -1,0 +1,22 @@
+oracle_a.py three identical runs
+445 312 44148
+455 409 69088
+3344 201 33266
+3444 330 81015
+33334 197 44786
+33344 311 104005
+33444 427 181263
+34444 1086 1078398
+total 1635969
+oracle_b.py three identical runs
+445 312 44148 pair_tests 4808
+455 409 69088 pair_tests 7613
+3344 201 33266 pair_tests 2011
+3444 330 81015 pair_tests 5109
+33334 197 44786 pair_tests 1720
+33344 311 104005 pair_tests 4272
+33444 427 181263 pair_tests 6970
+34444 1086 1078398 pair_tests 46398
+total 1635969 pair_tests 78901
+8 packed words matched, two identical replays per word
+Each oracle rejected 34 APs, 8 short files and 8 bad digits

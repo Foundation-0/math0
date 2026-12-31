@@ -1,0 +1,6 @@
+name = "skew"
+version = "1.0.0"
+defaultTargets = ["Skew"]
+
+[[lean_lib]]
+name = "Skew"

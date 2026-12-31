@@ -1,0 +1,22 @@
+# OBSTRUCTION | No distance ten at depth six for the 144-qubit candidate
+
+**Theorem.** For the supplied `[[144,18,10]]` matrices, every commutation-safe six-tick CNOT schedule with one ancilla per supplied row and exactly one gate per incidence has $\min(d_{\rm circ}^X,d_{\rm circ}^Z)\le9$ under the stated single-cycle fault model. The schedule may break every translation symmetry. This bound does not address a seventh tick, additional checks or flags, or the existence of a schedule attaining nine.
+
+## Two necessary conditions
+
+Call an ordered pair $(a,b)$ in a row $i$ dangerous if both sites occur in an exhibited weight-ten logical $F$ of the row's Pauli type. The [support list](results/obstruction/logicals.json) contains 560 witnesses in each sector. Verification checks each support's syndrome and nonmembership in the stabilizer span. Completeness of the list is unnecessary.
+
+Every row has six gates. Consider its first two sites $a,b$. A fault of the propagating Pauli type on ancilla $i$ after its second gate creates the remaining four data errors at their respective interactions. Its data action modulo row $i$ equals errors on $a,b$ at their respective gates. Its readout effect equals that of the two-site prefix as well. In fact the difference is propagation from a Pauli on the ancilla before the first gate, which adds exactly the stabilizer and flips no readout by the schedule's commutation invariant. For the **last** two sites let $a$ be last and $b$ penultimate. An ancilla fault after the fourth gate creates this suffix directly.
+
+Use that single hook together with eight single-site faults on $F\setminus\{a,b\}$. For a prefix place the eight faults at the start of the cycle, for a suffix at the end. Both boundaries have noisy data idles. The final syndrome vanishes, and the data action is logical. All readouts would be zero if every site of $F$ were present from the start (prefix) or introduced at the end (suffix). Only one readout can differ. At $a$ no opposite-type gate precedes the first gate or follows the last. At $b$ only the adjacent boundary tick can matter.
+
+1. For distance at least ten, an opposite-type row $j$ must use $b$ at the boundary tick. Otherwise the nine faults are already undetectable.
+2. If $q\in(F\cap j)\setminus\{a,b\}$, some other row $k$ of the type of $j$ must use $q$ earlier than $j$ for a prefix, later for a suffix. Otherwise move the single fault on $q$ to immediately after its gate with $j$ for the prefix, or immediately before that gate for the suffix. This toggles exactly the one discrepant readout. A data Pauli immediately before a gate can be implemented on the preceding location. All two-wire Paulis are available at a CNOT. Coincident Pauli faults can be multiplied at a shared location, costing at most one fault there.
+
+The argument applies to X and Z alike. A data error of the chosen type can flip only opposite-type ancilla measurements, without propagating through those ancillas to additional data. Both conditions are necessary for every dangerous boundary pair. If $q$ itself is second or penultimate in $j$ on the same end, condition 2 forces $k$ at the boundary. In particular $(b,q)$ cannot be dangerous in $j$, since condition 1 there would force an incompatible gate at $q$.
+
+## Exhaustive contradiction
+
+The [independent checker](check_obstruction.py) constructs 184,624 clauses on 6,288 variables. It assigns one indicator to each incidence and time, exactly one time per incidence and one site per row per time. Data collisions are excluded. Additional variables record the strict order of each pair of rows sharing each site. Each overlapping X/Z pair shares two sites and must have identical order on them. The remaining clauses enforce conditions 1 and 2, including the two implied restrictions when $q$ lies on the inner tick in $j$. Thus any schedule preserving ten would satisfy the formula.
+
+The [positive-hint proof](results/obstruction/depth6.lrat) derives the empty clause in 15,992 steps. Base clause numbers count from one in lexicographic order on sorted, deduplicated clauses. For each derived clause the checker assumes every literal false, follows earlier clause numbers as unit implications, and requires a conflict. This reverse unit propagation argument uses only integer arithmetic and needs no solver on replay. The contradiction excludes full distance preservation even when an optimizer can select all 768 gate times independently.

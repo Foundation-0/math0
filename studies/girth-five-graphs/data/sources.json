@@ -1,0 +1,255 @@
+{
+  "accessed": "2026-12-27",
+  "notation": "ex(n,{C3,C4}), number of edges, lower bound",
+  "sources": {
+    "bong": {
+      "title": "Some new upper bounds of ex(n;{C3,C4})",
+      "author": "N. H. Bong",
+      "url": "https://doi.org/10.1016/j.akcej.2017.03.006",
+      "locator": "Table 1, page 259, lower endpoints, tens row plus units column",
+      "year": 2017
+    },
+    "gjje": {
+      "title": "Improved lower bounds on the maximum size of graphs with girth 5",
+      "authors": "J. Goedgebeur, J. Jooken, G. Joret and T. Van den Eede",
+      "url": "https://arxiv.org/pdf/2508.05562v2#page=4",
+      "doi": "10.1080/10586458.2026.2731953",
+      "version": "2026-09-22",
+      "locator": "Table 1, New column",
+      "sha256": "5f589cf67f954bf97816eba7d09e18d6ec75de76f748477f1081d3be2e42919d"
+    },
+    "pullagurla": {
+      "title": "New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design",
+      "author": "Aditya Reddy Pullagurla",
+      "url": "https://doi.org/10.5281/zenodo.25607898",
+      "version": "3, 2026-12-24",
+      "locator": "Table 10 and section 5.7. Supplement, results/girth5/README.md, all entries here include the additional class B rows.",
+      "archive_sha256": "c99a2c56fac502607c59bcbe452f422906537c6128fc99b91af5f8b264b4ccfe",
+      "entries": {
+        "124": 630,
+        "132": 684,
+        "134": 695,
+        "136": 706,
+        "137": 712,
+        "187": 1095,
+        "188": 1102,
+        "189": 1108,
+        "190": 1115,
+        "191": 1122,
+        "192": 1130,
+        "193": 1137,
+        "194": 1144,
+        "195": 1152,
+        "196": 1160,
+        "197": 1168,
+        "198": 1177,
+        "199": 1185,
+        "200": 1193,
+        "201": 1200,
+        "202": 1207
+      }
+    },
+    "notebook": {
+      "title": "Extremal girth 5 problem",
+      "url": "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/extremal_girth_5/verification.ipynb",
+      "locator": "Opening table and data cell, all seven orders",
+      "sha256": "3a3ed2a82b62332804ccaf77d76a818cfc6a1a89a13d6838cfc911a9c7962df0",
+      "entries": {
+        "73": 280,
+        "85": 356,
+        "101": 462,
+        "145": 784,
+        "163": 949,
+        "197": 1195,
+        "203": 1257
+      }
+    }
+  },
+  "table_columns": [
+    "vertices",
+    "bong",
+    "gjje"
+  ],
+  "table": [
+    [
+      136,
+      700,
+      705
+    ],
+    [
+      137,
+      708,
+      711
+    ],
+    [
+      138,
+      717,
+      719
+    ],
+    [
+      139,
+      725,
+      727
+    ],
+    [
+      140,
+      734,
+      735
+    ],
+    [
+      141,
+      743,
+      743
+    ],
+    [
+      142,
+      752,
+      752
+    ],
+    [
+      143,
+      761,
+      760
+    ],
+    [
+      144,
+      770,
+      769
+    ],
+    [
+      145,
+      779,
+      777
+    ],
+    [
+      146,
+      788,
+      786
+    ],
+    [
+      147,
+      797,
+      795
+    ],
+    [
+      148,
+      806,
+      804
+    ],
+    [
+      149,
+      815,
+      813
+    ],
+    [
+      150,
+      825,
+      822
+    ],
+    [
+      151,
+      834,
+      831
+    ],
+    [
+      152,
+      843,
+      841
+    ],
+    [
+      153,
+      853,
+      850
+    ],
+    [
+      154,
+      863,
+      860
+    ],
+    [
+      155,
+      872,
+      869
+    ],
+    [
+      156,
+      882,
+      879
+    ],
+    [
+      157,
+      892,
+      889
+    ],
+    [
+      158,
+      902,
+      899
+    ],
+    [
+      159,
+      912,
+      909
+    ],
+    [
+      160,
+      923,
+      920
+    ],
+    [
+      161,
+      934,
+      924
+    ],
+    [
+      162,
+      945,
+      929
+    ],
+    [
+      163,
+      948,
+      934
+    ],
+    [
+      164,
+      951,
+      940
+    ],
+    [
+      165,
+      954,
+      946
+    ],
+    [
+      166,
+      957,
+      953
+    ],
+    [
+      167,
+      961,
+      958
+    ],
+    [
+      168,
+      964,
+      965
+    ],
+    [
+      169,
+      968,
+      971
+    ],
+    [
+      170,
+      972,
+      978
+    ],
+    [
+      171,
+      975,
+      984
+    ]
+  ]
+}

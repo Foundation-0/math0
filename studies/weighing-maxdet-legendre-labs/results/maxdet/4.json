@@ -1,0 +1,14 @@
+{
+  "kind": "maxdet",
+  "n": 4,
+  "matrix": [
+    "++++",
+    "-+-+",
+    "-++-",
+    "--++"
+  ],
+  "det": 16,
+  "best": 16,
+  "source": "https://arxiv.org/abs/2104.06756",
+  "verdict": "N0"
+}

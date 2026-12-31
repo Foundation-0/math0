@@ -1,0 +1,5 @@
+name = "InferenceGrandBraid"
+defaultTargets = ["InferenceGrandBraid"]
+
+[[lean_lib]]
+name = "InferenceGrandBraid"

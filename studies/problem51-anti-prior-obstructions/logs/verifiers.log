@@ -1,0 +1,11 @@
+control34.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+near12.txt n=12 spans=1 directions=23 odd=3 7x1 8x2 9x1 10x18 11x1
+hit1.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit2.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit3.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit4.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit5.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit6.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit7.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+hit8.txt n=34 spans=1 directions=145 odd=0 10x1 16x1 20x1 22x2 24x2 26x2 28x6 30x46 32x84
+negative.txt n=32 spans=1 directions=144 odd=49 10x1 16x1 18x1 21x2 23x2 25x2 26x4 27x2 28x32 29x14 30x56 31x27

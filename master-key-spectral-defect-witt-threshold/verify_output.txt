@@ -1,0 +1,63 @@
+{
+ "key": {
+  "gap_sharp": 104,
+  "square_completion": 4752
+ },
+ "sparse": {
+  "S3": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   3
+  ],
+  "collapse_cases": 13,
+  "cyclic_density": {
+   "1": "1",
+   "10": "1/10",
+   "11": "1/11",
+   "12": "1/12",
+   "2": "1/2",
+   "3": "1/3",
+   "4": "1/4",
+   "5": "1/5",
+   "6": "1/6",
+   "7": "1/7",
+   "8": "1/8",
+   "9": "1/9"
+  },
+  "split_sample": [
+   37,
+   77
+  ]
+ },
+ "spectral": {
+  "d4_missing1": "3/20",
+  "diag_tight": 20,
+  "double_count": 3,
+  "perturbed": 5040,
+  "tight": 1680
+ },
+ "weighted": {
+  "cauchy_cases": 180,
+  "coefficient": "4",
+  "retained": 480,
+  "unpaired": "9/8"
+ },
+ "witt": {
+  "equal_thresholds": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   7,
+   10
+  ],
+  "exhaustive_lower_g_le": 6,
+  "independent_caps": 860,
+  "thresholds_checked_through": 50
+ }
+}
+sha256(report) = 8b9de4ad70a2acf4be2073587f9752bee0a641789f4f0f1d0fba42ea82a3c98d

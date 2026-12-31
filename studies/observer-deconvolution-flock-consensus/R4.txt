@@ -1,0 +1,46 @@
+Observer-flock study | preregistration 5ef28b859d1ba04667acef810cd59871b23cbcd31cec6207e81519dee0a489b0
+EXACT | 17 polynomial identities | 256 sign outcomes | risk 133/120 vs 71/64 | ratio 1064/1065
+EXACT | inverse wall 1/12 | Wiener identity gain at 1/4 | both innovation orders
+EXACT | cycles, product tori, Walsh k=6,7 and bottlenecks | energy | quantization floors
+EXACT | identical marginals, distinct gains | minimax excess 1/100
+EVIDENCE | 11520 stream rows | 60 final coefficient sets | 48 graph runs
+Gate 1 KILL 6/12 | PASS iff in all 12 cells the observer beats both raw and RMS by >=0.5 dB SNR, strictly improves cosine and phase, and uses <=1% extra dense-dot FLOPs with zero extra dense matmuls.
+Gate 2 KILL 0/12 | PASS iff in all 12 cells the observer beats each of blind_pair, blind_diag and shuffle by >=0.1 dB SNR and >=2% lower KL, with strictly higher top-1 agreement.
+Gate 3 PASS 2/2 | PASS iff on each grid at N=1024 and 4096 critical uses at most half the diffusion settling rounds and strictly fewer FLOPs, and all graph methods settle across the sweep.
+Gate 4 KILL 0/4 | PASS iff at every size the random regular gap is >=1 and critical on that graph has strictly lower median latency than diffusion there, both damping controls there and dense uniform attention diffusion.
+REJECTED | cascade order
+REJECTED | transported noise
+REJECTED | Wiener normal equation
+REJECTED | Schur risk
+REJECTED | raw risk
+REJECTED | risk ratio
+REJECTED | inverse wall
+REJECTED | Wiener tie
+REJECTED | critical discriminant
+REJECTED | fast ringing
+REJECTED | Polyak endpoints
+REJECTED | rate order
+REJECTED | energy domain
+REJECTED | centered dynamics
+REJECTED | energy drop
+REJECTED | generator set
+REJECTED | spectrum
+REJECTED | same marginal
+REJECTED | conditional mean
+REJECTED | coupling ambiguity
+REJECTED | noncanonical rational
+REJECTED | witness schema
+REJECTED | rational type
+REJECTED | witness schema
+REJECTED | Laplacian symmetry
+REJECTED | Laplacian degree
+REJECTED | control binding
+REJECTED | shuffled assignment
+REJECTED | FLOP total
+REJECTED | time median
+REJECTED | duplicate key
+REJECTED | noninteger JSON number
+REJECTED | metric format
+REJECTED | natural
+MUTATIONS | 34 rejected | 0 survived
+PASS | certificate and recorded evidence agree | empirical metrics remain sampled

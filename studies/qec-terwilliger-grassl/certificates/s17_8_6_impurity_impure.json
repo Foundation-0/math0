@@ -1,0 +1,1 @@
+{"D":2,"K":8,"d":6,"id":"s17_8_6_impurity_impure","k":3,"kind":"impurity","mode":"impure","n":17,"novelty":"N0","proof":{"D0":-116,"D1":-60,"D2":-25,"D3":-11,"D4":-3,"D5":-1,"H0":704,"H1":256,"H2":144,"H3":32,"H4":16,"I":1179648},"scope":"stabilizer","statement":"exclude impure [[17,3,6]] at distance at least 6"}

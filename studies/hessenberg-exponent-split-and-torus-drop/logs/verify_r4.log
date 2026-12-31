@@ -1,0 +1,2 @@
+verify_independent.py: float_literals=0 float_calls=0 bare_asserts=0
+R4 parity OK a11974cc62f6547345bb72fb6644c35c642c833189a8397d548a7c482a2e73b8

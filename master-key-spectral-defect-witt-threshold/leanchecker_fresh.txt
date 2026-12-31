@@ -1,0 +1,6 @@
+== leanchecker --fresh SpectralDefectKey
+RC=0 (45s)
+== leanchecker --fresh WittPoleCapJump
+RC=0 (83s)
+== leanchecker --fresh SparseRationalityAndWeighted
+RC=0 (52s)

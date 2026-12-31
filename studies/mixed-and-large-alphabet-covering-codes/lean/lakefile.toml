@@ -1,0 +1,6 @@
+name = "coveringBounds"
+version = "1.0.0"
+defaultTargets = ["Covering"]
+
+[[lean_lib]]
+name = "Covering"

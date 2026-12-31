@@ -1,0 +1,5 @@
+✔ [2/8] Built ExplicitFormulaSeparation (749ms)
+✔ [4/8] Built GramCovolume (1.4s)
+✔ [6/8] Built BsdQuotientIsogeny (1.3s)
+Build completed successfully (8 jobs).
+RC=0

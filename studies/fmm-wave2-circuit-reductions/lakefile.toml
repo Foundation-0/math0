@@ -1,0 +1,5 @@
+name = "wave2"
+defaultTargets = ["Wave2"]
+
+[[lean_lib]]
+name = "Wave2"

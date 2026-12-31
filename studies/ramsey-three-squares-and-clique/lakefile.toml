@@ -1,0 +1,6 @@
+name = "squareclique"
+version = "1.0.0"
+defaultTargets = ["SquareClique"]
+
+[[lean_lib]]
+name = "SquareClique"

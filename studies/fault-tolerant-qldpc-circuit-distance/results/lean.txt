@@ -1,0 +1,4 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+60ed8e46e28eff9857eb3d8c1210e78598a6ed4a44d0355a25f14970eb98de3e  lean/FaultTolerantCircuit.lean
+lean -DwarningAsError=true lean/FaultTolerantCircuit.lean
+PASS

@@ -1,0 +1,6 @@
+name = "fault-tolerant-qldpc-circuit-distance"
+version = "1.0.0"
+defaultTargets = ["FaultTolerantCircuit"]
+
+[[lean_lib]]
+name = "FaultTolerantCircuit"

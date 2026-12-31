@@ -1,0 +1,7 @@
+'affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'onGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

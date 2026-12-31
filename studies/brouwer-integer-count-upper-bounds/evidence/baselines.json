@@ -1,0 +1,6582 @@
+[
+  {
+    "q": 2,
+    "n": 16,
+    "d": 6,
+    "w": 7,
+    "lower": 109,
+    "upper": 122,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 16,
+    "d": 6,
+    "w": 8,
+    "lower": 120,
+    "upper": 138,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 17,
+    "d": 4,
+    "w": 0,
+    "lower": 3072,
+    "upper": 3276,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 17,
+    "d": 6,
+    "w": 0,
+    "lower": 260,
+    "upper": 340,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 17,
+    "d": 6,
+    "w": 6,
+    "lower": 113,
+    "upper": 124,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 17,
+    "d": 6,
+    "w": 7,
+    "lower": 166,
+    "upper": 206,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 17,
+    "d": 6,
+    "w": 8,
+    "lower": 184,
+    "upper": 259,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 4,
+    "w": 0,
+    "lower": 6144,
+    "upper": 6551,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 0,
+    "lower": 512,
+    "upper": 673,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 5,
+    "lower": 69,
+    "upper": 72,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 6,
+    "lower": 133,
+    "upper": 183,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 7,
+    "lower": 243,
+    "upper": 309,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 8,
+    "lower": 260,
+    "upper": 427,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 6,
+    "w": 9,
+    "lower": 320,
+    "upper": 424,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 8,
+    "w": 8,
+    "lower": 46,
+    "upper": 49,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 18,
+    "d": 8,
+    "w": 9,
+    "lower": 48,
+    "upper": 58,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 4,
+    "w": 0,
+    "lower": 12288,
+    "upper": 13102,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 0,
+    "lower": 1024,
+    "upper": 1237,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 5,
+    "lower": 76,
+    "upper": 83,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 6,
+    "lower": 172,
+    "upper": 228,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 7,
+    "lower": 338,
+    "upper": 460,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 8,
+    "lower": 408,
+    "upper": 667,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 6,
+    "w": 9,
+    "lower": 504,
+    "upper": 789,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 19,
+    "d": 8,
+    "w": 9,
+    "lower": 88,
+    "upper": 103,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 4,
+    "w": 0,
+    "lower": 24576,
+    "upper": 26168,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 0,
+    "lower": 2048,
+    "upper": 2279,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 5,
+    "lower": 90,
+    "upper": 100,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 6,
+    "lower": 232,
+    "upper": 276,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 7,
+    "lower": 462,
+    "upper": 651,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 8,
+    "lower": 597,
+    "upper": 1084,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 9,
+    "lower": 832,
+    "upper": 1363,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 6,
+    "w": 10,
+    "lower": 944,
+    "upper": 1420,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 8,
+    "w": 9,
+    "lower": 160,
+    "upper": 173,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 20,
+    "d": 8,
+    "w": 10,
+    "lower": 176,
+    "upper": 206,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 4,
+    "w": 0,
+    "lower": 40960,
+    "upper": 43688,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 0,
+    "lower": 3072,
+    "upper": 4096,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 5,
+    "lower": 110,
+    "upper": 126,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 6,
+    "lower": 273,
+    "upper": 350,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 7,
+    "lower": 571,
+    "upper": 828,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 8,
+    "lower": 791,
+    "upper": 1665,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 9,
+    "lower": 1186,
+    "upper": 2328,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 6,
+    "w": 10,
+    "lower": 1478,
+    "upper": 2685,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 8,
+    "w": 9,
+    "lower": 280,
+    "upper": 294,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 8,
+    "w": 10,
+    "lower": 336,
+    "upper": 363,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 10,
+    "w": 0,
+    "lower": 42,
+    "upper": 47,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 10,
+    "w": 9,
+    "lower": 27,
+    "upper": 35,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 21,
+    "d": 10,
+    "w": 10,
+    "lower": 38,
+    "upper": 42,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 4,
+    "w": 0,
+    "lower": 81920,
+    "upper": 87333,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 0,
+    "lower": 4096,
+    "upper": 6941,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 5,
+    "lower": 132,
+    "upper": 136,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 6,
+    "lower": 343,
+    "upper": 462,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 7,
+    "lower": 759,
+    "upper": 1100,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 8,
+    "lower": 1145,
+    "upper": 2277,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 9,
+    "lower": 1829,
+    "upper": 3736,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 10,
+    "lower": 2188,
+    "upper": 4415,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 6,
+    "w": 11,
+    "lower": 2668,
+    "upper": 5033,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 8,
+    "w": 9,
+    "lower": 292,
+    "upper": 440,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 10,
+    "w": 0,
+    "lower": 64,
+    "upper": 84,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 10,
+    "w": 8,
+    "lower": 25,
+    "upper": 33,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 10,
+    "w": 9,
+    "lower": 36,
+    "upper": 51,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 10,
+    "w": 10,
+    "lower": 46,
+    "upper": 71,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 22,
+    "d": 10,
+    "w": 11,
+    "lower": 48,
+    "upper": 79,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 4,
+    "w": 0,
+    "lower": 163840,
+    "upper": 172361,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 0,
+    "lower": 8192,
+    "upper": 13674,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 5,
+    "lower": 147,
+    "upper": 170,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 6,
+    "lower": 399,
+    "upper": 521,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 7,
+    "lower": 969,
+    "upper": 1518,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 8,
+    "lower": 1458,
+    "upper": 3162,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 9,
+    "lower": 2331,
+    "upper": 5819,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 10,
+    "lower": 3008,
+    "upper": 7521,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 6,
+    "w": 11,
+    "lower": 3650,
+    "upper": 7953,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 8,
+    "w": 6,
+    "lower": 77,
+    "upper": 80,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 8,
+    "w": 9,
+    "lower": 412,
+    "upper": 662,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 8,
+    "w": 10,
+    "lower": 648,
+    "upper": 1012,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 10,
+    "w": 0,
+    "lower": 96,
+    "upper": 150,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 10,
+    "w": 8,
+    "lower": 33,
+    "upper": 46,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 10,
+    "w": 9,
+    "lower": 45,
+    "upper": 78,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 10,
+    "w": 10,
+    "lower": 56,
+    "upper": 116,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 23,
+    "d": 10,
+    "w": 11,
+    "lower": 66,
+    "upper": 135,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 4,
+    "w": 0,
+    "lower": 327680,
+    "upper": 344308,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 0,
+    "lower": 16384,
+    "upper": 24106,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 5,
+    "lower": 168,
+    "upper": 192,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 6,
+    "lower": 532,
+    "upper": 680,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 7,
+    "lower": 1368,
+    "upper": 1786,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 8,
+    "lower": 1925,
+    "upper": 4554,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 9,
+    "lower": 3080,
+    "upper": 8432,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 10,
+    "lower": 4301,
+    "upper": 12186,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 11,
+    "lower": 5376,
+    "upper": 14682,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 6,
+    "w": 12,
+    "lower": 5716,
+    "upper": 15906,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 8,
+    "w": 6,
+    "lower": 78,
+    "upper": 92,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 8,
+    "w": 7,
+    "lower": 253,
+    "upper": 274,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 8,
+    "w": 9,
+    "lower": 656,
+    "upper": 968,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 8,
+    "w": 10,
+    "lower": 960,
+    "upper": 1551,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 8,
+    "w": 11,
+    "lower": 1378,
+    "upper": 2142,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 0,
+    "lower": 136,
+    "upper": 268,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 8,
+    "lower": 41,
+    "upper": 60,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 9,
+    "lower": 60,
+    "upper": 116,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 10,
+    "lower": 78,
+    "upper": 170,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 11,
+    "lower": 95,
+    "upper": 222,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 24,
+    "d": 10,
+    "w": 12,
+    "lower": 123,
+    "upper": 246,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 4,
+    "w": 0,
+    "lower": 524288,
+    "upper": 599184,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 0,
+    "lower": 20480,
+    "upper": 47538,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 6,
+    "lower": 700,
+    "upper": 800,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 7,
+    "lower": 1900,
+    "upper": 2428,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 8,
+    "lower": 2649,
+    "upper": 5581,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 9,
+    "lower": 4303,
+    "upper": 12620,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 10,
+    "lower": 6600,
+    "upper": 19037,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 11,
+    "lower": 8847,
+    "upper": 24630,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 6,
+    "w": 12,
+    "lower": 9915,
+    "upper": 30587,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 0,
+    "lower": 4096,
+    "upper": 5421,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 7,
+    "lower": 255,
+    "upper": 328,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 8,
+    "lower": 759,
+    "upper": 850,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 9,
+    "lower": 837,
+    "upper": 1366,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 10,
+    "lower": 1248,
+    "upper": 2333,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 11,
+    "lower": 1722,
+    "upper": 3422,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 8,
+    "w": 12,
+    "lower": 2610,
+    "upper": 4087,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 0,
+    "lower": 196,
+    "upper": 466,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 7,
+    "lower": 28,
+    "upper": 32,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 8,
+    "lower": 51,
+    "upper": 75,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 9,
+    "lower": 75,
+    "upper": 157,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 10,
+    "lower": 101,
+    "upper": 262,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 11,
+    "lower": 126,
+    "upper": 379,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 10,
+    "w": 12,
+    "lower": 157,
+    "upper": 433,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 12,
+    "w": 0,
+    "lower": 52,
+    "upper": 55,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 12,
+    "w": 10,
+    "lower": 28,
+    "upper": 36,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 25,
+    "d": 12,
+    "w": 11,
+    "lower": 36,
+    "upper": 42,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 4,
+    "w": 0,
+    "lower": 1048576,
+    "upper": 1198368,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 0,
+    "lower": 40960,
+    "upper": 84260,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 7,
+    "lower": 2600,
+    "upper": 2971,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 8,
+    "lower": 3604,
+    "upper": 7891,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 9,
+    "lower": 5998,
+    "upper": 16122,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 10,
+    "lower": 9025,
+    "upper": 28893,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 11,
+    "lower": 13926,
+    "upper": 42017,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 12,
+    "lower": 15754,
+    "upper": 50169,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 6,
+    "w": 13,
+    "lower": 16378,
+    "upper": 61174,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 0,
+    "lower": 4224,
+    "upper": 9275,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 8,
+    "lower": 763,
+    "upper": 1066,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 9,
+    "lower": 891,
+    "upper": 1901,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 10,
+    "lower": 1520,
+    "upper": 3496,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 11,
+    "lower": 2049,
+    "upper": 5208,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 12,
+    "lower": 3140,
+    "upper": 6741,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 8,
+    "w": 13,
+    "lower": 3588,
+    "upper": 7080,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 0,
+    "lower": 384,
+    "upper": 836,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 7,
+    "lower": 30,
+    "upper": 36,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 8,
+    "lower": 68,
+    "upper": 104,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 9,
+    "lower": 91,
+    "upper": 213,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 10,
+    "lower": 136,
+    "upper": 397,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 11,
+    "lower": 171,
+    "upper": 565,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 12,
+    "lower": 214,
+    "upper": 691,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 10,
+    "w": 13,
+    "lower": 234,
+    "upper": 754,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 12,
+    "w": 0,
+    "lower": 65,
+    "upper": 96,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 12,
+    "w": 10,
+    "lower": 33,
+    "upper": 37,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 12,
+    "w": 11,
+    "lower": 42,
+    "upper": 66,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 12,
+    "w": 12,
+    "lower": 54,
+    "upper": 83,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 26,
+    "d": 12,
+    "w": 13,
+    "lower": 58,
+    "upper": 91,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 4,
+    "w": 0,
+    "lower": 2097152,
+    "upper": 2396736,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 0,
+    "lower": 81920,
+    "upper": 157285,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 5,
+    "lower": 262,
+    "upper": 280,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 8,
+    "lower": 4831,
+    "upper": 10027,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 9,
+    "lower": 8326,
+    "upper": 23673,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 10,
+    "lower": 13338,
+    "upper": 43529,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 11,
+    "lower": 19344,
+    "upper": 66078,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 12,
+    "lower": 24921,
+    "upper": 84573,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 6,
+    "w": 13,
+    "lower": 28134,
+    "upper": 91079,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 0,
+    "lower": 8192,
+    "upper": 17099,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 5,
+    "lower": 31,
+    "upper": 32,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 6,
+    "lower": 130,
+    "upper": 135,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 7,
+    "lower": 303,
+    "upper": 499,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 9,
+    "lower": 1054,
+    "upper": 2616,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 10,
+    "lower": 1765,
+    "upper": 4986,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 11,
+    "lower": 2515,
+    "upper": 7754,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 12,
+    "lower": 3519,
+    "upper": 10460,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 8,
+    "w": 13,
+    "lower": 4094,
+    "upper": 11897,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 0,
+    "lower": 576,
+    "upper": 1585,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 7,
+    "lower": 36,
+    "upper": 48,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 8,
+    "lower": 76,
+    "upper": 121,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 9,
+    "lower": 118,
+    "upper": 291,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 10,
+    "lower": 169,
+    "upper": 555,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 11,
+    "lower": 243,
+    "upper": 871,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 12,
+    "lower": 351,
+    "upper": 1190,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 10,
+    "w": 13,
+    "lower": 427,
+    "upper": 1406,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 12,
+    "w": 0,
+    "lower": 128,
+    "upper": 169,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 12,
+    "w": 10,
+    "lower": 39,
+    "upper": 58,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 12,
+    "w": 11,
+    "lower": 58,
+    "upper": 90,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 12,
+    "w": 12,
+    "lower": 82,
+    "upper": 139,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 27,
+    "d": 12,
+    "w": 13,
+    "lower": 87,
+    "upper": 155,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 4,
+    "w": 0,
+    "lower": 4194304,
+    "upper": 4792950,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 0,
+    "lower": 139264,
+    "upper": 291269,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 5,
+    "lower": 282,
+    "upper": 302,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 6,
+    "lower": 1174,
+    "upper": 1306,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 8,
+    "lower": 6360,
+    "upper": 12285,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 9,
+    "lower": 11388,
+    "upper": 31195,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 10,
+    "lower": 19227,
+    "upper": 63756,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 11,
+    "lower": 29484,
+    "upper": 104230,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 12,
+    "lower": 40237,
+    "upper": 142117,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 13,
+    "lower": 49510,
+    "upper": 164219,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 6,
+    "w": 14,
+    "lower": 53046,
+    "upper": 169739,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 0,
+    "lower": 16384,
+    "upper": 32151,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 6,
+    "lower": 132,
+    "upper": 149,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 7,
+    "lower": 321,
+    "upper": 540,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 8,
+    "lower": 1057,
+    "upper": 1746,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 9,
+    "lower": 1428,
+    "upper": 3855,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 10,
+    "lower": 2177,
+    "upper": 7016,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 11,
+    "lower": 3888,
+    "upper": 11896,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 12,
+    "lower": 4968,
+    "upper": 17008,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 13,
+    "lower": 6848,
+    "upper": 21148,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 8,
+    "w": 14,
+    "lower": 6398,
+    "upper": 22710,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 0,
+    "lower": 1024,
+    "upper": 2817,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 7,
+    "lower": 40,
+    "upper": 56,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 8,
+    "lower": 85,
+    "upper": 168,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 9,
+    "lower": 140,
+    "upper": 376,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 10,
+    "lower": 225,
+    "upper": 785,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 11,
+    "lower": 308,
+    "upper": 1351,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 12,
+    "lower": 392,
+    "upper": 1977,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 13,
+    "lower": 756,
+    "upper": 2438,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 10,
+    "w": 14,
+    "lower": 828,
+    "upper": 2628,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 0,
+    "lower": 192,
+    "upper": 288,
+    "url": "https://aeb.win.tue.nl/codes/binary-1.html",
+    "utc": "2026-12-27T21:12:10.677873+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 9,
+    "lower": 39,
+    "upper": 45,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 10,
+    "lower": 56,
+    "upper": 87,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 11,
+    "lower": 71,
+    "upper": 147,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 12,
+    "lower": 119,
+    "upper": 198,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 13,
+    "lower": 113,
+    "upper": 244,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 28,
+    "d": 12,
+    "w": 14,
+    "lower": 172,
+    "upper": 264,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 6,
+    "w": 5,
+    "lower": 336,
+    "upper": 364,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 6,
+    "w": 6,
+    "lower": 1207,
+    "upper": 1459,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 6,
+    "w": 7,
+    "lower": 4689,
+    "upper": 5410,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 8,
+    "w": 5,
+    "lower": 36,
+    "upper": 39,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 8,
+    "w": 6,
+    "lower": 137,
+    "upper": 159,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 8,
+    "w": 7,
+    "lower": 374,
+    "upper": 617,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 7,
+    "lower": 45,
+    "upper": 66,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 8,
+    "lower": 98,
+    "upper": 203,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 9,
+    "lower": 168,
+    "upper": 523,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 10,
+    "lower": 276,
+    "upper": 1090,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 13,
+    "lower": 795,
+    "upper": 4282,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 10,
+    "w": 14,
+    "lower": 1458,
+    "upper": 4927,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 8,
+    "lower": 22,
+    "upper": 26,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 9,
+    "lower": 42,
+    "upper": 59,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 10,
+    "lower": 70,
+    "upper": 126,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 11,
+    "lower": 88,
+    "upper": 197,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 12,
+    "lower": 129,
+    "upper": 298,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 13,
+    "lower": 157,
+    "upper": 441,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 12,
+    "w": 14,
+    "lower": 176,
+    "upper": 492,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 14,
+    "w": 12,
+    "lower": 31,
+    "upper": 47,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 29,
+    "d": 14,
+    "w": 13,
+    "lower": 38,
+    "upper": 50,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 6,
+    "w": 5,
+    "lower": 345,
+    "upper": 390,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 6,
+    "w": 6,
+    "lower": 1321,
+    "upper": 1820,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 8,
+    "w": 5,
+    "lower": 41,
+    "upper": 42,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 8,
+    "w": 6,
+    "lower": 157,
+    "upper": 195,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 8,
+    "w": 7,
+    "lower": 414,
+    "upper": 681,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 7,
+    "lower": 52,
+    "upper": 85,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 8,
+    "lower": 108,
+    "upper": 247,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 9,
+    "lower": 203,
+    "upper": 657,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 10,
+    "lower": 377,
+    "upper": 1569,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 13,
+    "lower": 972,
+    "upper": 6724,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 14,
+    "lower": 1467,
+    "upper": 8146,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 10,
+    "w": 15,
+    "lower": 1523,
+    "upper": 8948,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 9,
+    "lower": 45,
+    "upper": 74,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 10,
+    "lower": 101,
+    "upper": 159,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 11,
+    "lower": 120,
+    "upper": 268,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 12,
+    "lower": 190,
+    "upper": 492,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 13,
+    "lower": 240,
+    "upper": 642,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 14,
+    "lower": 290,
+    "upper": 801,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 12,
+    "w": 15,
+    "lower": 309,
+    "upper": 894,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 14,
+    "w": 12,
+    "lower": 36,
+    "upper": 62,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 14,
+    "w": 13,
+    "lower": 49,
+    "upper": 78,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 14,
+    "w": 14,
+    "lower": 62,
+    "upper": 95,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 30,
+    "d": 14,
+    "w": 15,
+    "lower": 62,
+    "upper": 104,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 6,
+    "w": 5,
+    "lower": 377,
+    "upper": 415,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 6,
+    "w": 6,
+    "lower": 1457,
+    "upper": 2015,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 8,
+    "w": 6,
+    "lower": 165,
+    "upper": 217,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 8,
+    "w": 7,
+    "lower": 480,
+    "upper": 863,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 8,
+    "lower": 124,
+    "upper": 322,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 9,
+    "lower": 248,
+    "upper": 822,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 10,
+    "lower": 465,
+    "upper": 2036,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 13,
+    "lower": 1395,
+    "upper": 10530,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 14,
+    "lower": 1916,
+    "upper": 13519,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 10,
+    "w": 15,
+    "lower": 1922,
+    "upper": 15031,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 9,
+    "lower": 51,
+    "upper": 94,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 10,
+    "lower": 109,
+    "upper": 197,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 11,
+    "lower": 186,
+    "upper": 380,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 12,
+    "lower": 310,
+    "upper": 679,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 13,
+    "lower": 400,
+    "upper": 958,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 14,
+    "lower": 510,
+    "upper": 1238,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 12,
+    "w": 15,
+    "lower": 572,
+    "upper": 1435,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 14,
+    "w": 11,
+    "lower": 35,
+    "upper": 46,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 14,
+    "w": 12,
+    "lower": 46,
+    "upper": 77,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 14,
+    "w": 13,
+    "lower": 60,
+    "upper": 129,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 14,
+    "w": 14,
+    "lower": 75,
+    "upper": 167,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 31,
+    "d": 14,
+    "w": 15,
+    "lower": 80,
+    "upper": 183,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 6,
+    "w": 5,
+    "lower": 416,
+    "upper": 486,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 6,
+    "w": 6,
+    "lower": 1643,
+    "upper": 2213,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 8,
+    "w": 6,
+    "lower": 192,
+    "upper": 229,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 8,
+    "w": 7,
+    "lower": 515,
+    "upper": 992,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 7,
+    "lower": 64,
+    "upper": 124,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 8,
+    "lower": 145,
+    "upper": 402,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 9,
+    "lower": 320,
+    "upper": 1143,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 10,
+    "lower": 558,
+    "upper": 2630,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 13,
+    "lower": 1984,
+    "upper": 16755,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 14,
+    "lower": 2325,
+    "upper": 22213,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 15,
+    "lower": 2690,
+    "upper": 26361,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 10,
+    "w": 16,
+    "lower": 3038,
+    "upper": 27429,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 9,
+    "lower": 60,
+    "upper": 110,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 10,
+    "lower": 123,
+    "upper": 245,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 11,
+    "lower": 217,
+    "upper": 573,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 13,
+    "lower": 441,
+    "upper": 1497,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 14,
+    "lower": 900,
+    "upper": 2140,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 15,
+    "lower": 646,
+    "upper": 2511,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 12,
+    "w": 16,
+    "lower": 1144,
+    "upper": 2652,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 14,
+    "w": 11,
+    "lower": 40,
+    "upper": 68,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 14,
+    "w": 12,
+    "lower": 60,
+    "upper": 118,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 14,
+    "w": 13,
+    "lower": 72,
+    "upper": 183,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 14,
+    "w": 15,
+    "lower": 96,
+    "upper": 277,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 14,
+    "w": 16,
+    "lower": 122,
+    "upper": 295,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 32,
+    "d": 16,
+    "w": 13,
+    "lower": 25,
+    "upper": 26,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 6,
+    "w": 5,
+    "lower": 462,
+    "upper": 528,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 6,
+    "w": 6,
+    "lower": 1870,
+    "upper": 2673,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 8,
+    "w": 5,
+    "lower": 48,
+    "upper": 51,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 8,
+    "w": 6,
+    "lower": 196,
+    "upper": 242,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 8,
+    "w": 7,
+    "lower": 565,
+    "upper": 1079,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 10,
+    "w": 6,
+    "lower": 31,
+    "upper": 32,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 10,
+    "w": 8,
+    "lower": 166,
+    "upper": 511,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 33,
+    "d": 12,
+    "w": 8,
+    "lower": 36,
+    "upper": 41,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 6,
+    "w": 5,
+    "lower": 528,
+    "upper": 557,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 6,
+    "w": 6,
+    "lower": 2068,
+    "upper": 2992,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 8,
+    "w": 5,
+    "lower": 52,
+    "upper": 54,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 8,
+    "w": 6,
+    "lower": 238,
+    "upper": 289,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 8,
+    "w": 7,
+    "lower": 627,
+    "upper": 1175,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 10,
+    "w": 7,
+    "lower": 86,
+    "upper": 155,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 34,
+    "d": 12,
+    "w": 8,
+    "lower": 40,
+    "upper": 46,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 6,
+    "w": 5,
+    "lower": 592,
+    "upper": 644,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 6,
+    "w": 6,
+    "lower": 2348,
+    "upper": 3249,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 8,
+    "w": 6,
+    "lower": 240,
+    "upper": 315,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 8,
+    "w": 7,
+    "lower": 693,
+    "upper": 1445,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 10,
+    "w": 7,
+    "lower": 102,
+    "upper": 170,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 10,
+    "w": 8,
+    "lower": 211,
+    "upper": 678,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 35,
+    "d": 12,
+    "w": 8,
+    "lower": 44,
+    "upper": 52,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 6,
+    "w": 5,
+    "lower": 631,
+    "upper": 691,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 6,
+    "w": 6,
+    "lower": 2674,
+    "upper": 3864,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 8,
+    "w": 6,
+    "lower": 276,
+    "upper": 336,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 8,
+    "w": 7,
+    "lower": 797,
+    "upper": 1620,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 10,
+    "w": 7,
+    "lower": 118,
+    "upper": 180,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 10,
+    "w": 8,
+    "lower": 245,
+    "upper": 765,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 36,
+    "d": 12,
+    "w": 8,
+    "lower": 52,
+    "upper": 66,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 6,
+    "w": 5,
+    "lower": 690,
+    "upper": 732,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 6,
+    "w": 6,
+    "lower": 3108,
+    "upper": 4261,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 8,
+    "w": 6,
+    "lower": 287,
+    "upper": 351,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 10,
+    "w": 6,
+    "lower": 38,
+    "upper": 43,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 10,
+    "w": 7,
+    "lower": 136,
+    "upper": 195,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 37,
+    "d": 12,
+    "w": 8,
+    "lower": 54,
+    "upper": 74,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 6,
+    "w": 5,
+    "lower": 740,
+    "upper": 842,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 6,
+    "w": 6,
+    "lower": 3363,
+    "upper": 4636,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 8,
+    "w": 5,
+    "lower": 66,
+    "upper": 68,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 8,
+    "w": 6,
+    "lower": 325,
+    "upper": 411,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 10,
+    "w": 7,
+    "lower": 152,
+    "upper": 233,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 10,
+    "w": 8,
+    "lower": 296,
+    "upper": 926,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 38,
+    "d": 12,
+    "w": 8,
+    "lower": 60,
+    "upper": 80,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 6,
+    "w": 6,
+    "lower": 4094,
+    "upper": 5473,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 8,
+    "w": 6,
+    "lower": 357,
+    "upper": 442,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 10,
+    "w": 6,
+    "lower": 44,
+    "upper": 45,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 10,
+    "w": 7,
+    "lower": 170,
+    "upper": 245,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 10,
+    "w": 8,
+    "lower": 325,
+    "upper": 1135,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 12,
+    "w": 7,
+    "lower": 21,
+    "upper": 22,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 39,
+    "d": 12,
+    "w": 8,
+    "lower": 69,
+    "upper": 92,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 40,
+    "d": 6,
+    "w": 5,
+    "lower": 880,
+    "upper": 936,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 40,
+    "d": 8,
+    "w": 6,
+    "lower": 420,
+    "upper": 466,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 40,
+    "d": 10,
+    "w": 7,
+    "lower": 189,
+    "upper": 257,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 40,
+    "d": 10,
+    "w": 8,
+    "lower": 365,
+    "upper": 1225,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 40,
+    "d": 12,
+    "w": 8,
+    "lower": 86,
+    "upper": 110,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 6,
+    "w": 5,
+    "lower": 943,
+    "upper": 1066,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 6,
+    "w": 6,
+    "lower": 4680,
+    "upper": 6396,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 10,
+    "w": 6,
+    "lower": 49,
+    "upper": 53,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 10,
+    "w": 7,
+    "lower": 212,
+    "upper": 269,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 10,
+    "w": 8,
+    "lower": 410,
+    "upper": 1317,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 12,
+    "w": 7,
+    "lower": 26,
+    "upper": 29,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 41,
+    "d": 12,
+    "w": 8,
+    "lower": 86,
+    "upper": 128,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 6,
+    "w": 5,
+    "lower": 1030,
+    "upper": 1117,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 6,
+    "w": 6,
+    "lower": 5161,
+    "upper": 7462,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 10,
+    "w": 6,
+    "lower": 55,
+    "upper": 56,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 10,
+    "w": 7,
+    "lower": 233,
+    "upper": 318,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 10,
+    "w": 8,
+    "lower": 462,
+    "upper": 1412,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 12,
+    "w": 7,
+    "lower": 30,
+    "upper": 34,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 42,
+    "d": 12,
+    "w": 8,
+    "lower": 105,
+    "upper": 152,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 6,
+    "w": 5,
+    "lower": 1150,
+    "upper": 1169,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 6,
+    "w": 6,
+    "lower": 5719,
+    "upper": 8005,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 8,
+    "w": 6,
+    "lower": 574,
+    "upper": 602,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 10,
+    "w": 6,
+    "lower": 55,
+    "upper": 57,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 10,
+    "w": 7,
+    "lower": 250,
+    "upper": 344,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 10,
+    "w": 8,
+    "lower": 489,
+    "upper": 1709,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 12,
+    "w": 7,
+    "lower": 32,
+    "upper": 38,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 43,
+    "d": 12,
+    "w": 8,
+    "lower": 111,
+    "upper": 182,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 6,
+    "w": 5,
+    "lower": 1274,
+    "upper": 1311,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 6,
+    "w": 6,
+    "lower": 6020,
+    "upper": 8572,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 8,
+    "w": 6,
+    "lower": 578,
+    "upper": 630,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 10,
+    "w": 7,
+    "lower": 273,
+    "upper": 358,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 10,
+    "w": 8,
+    "lower": 550,
+    "upper": 1892,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 12,
+    "w": 7,
+    "lower": 38,
+    "upper": 44,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 44,
+    "d": 12,
+    "w": 8,
+    "lower": 124,
+    "upper": 209,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 6,
+    "w": 5,
+    "lower": 1296,
+    "upper": 1386,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 6,
+    "w": 6,
+    "lower": 6855,
+    "upper": 9832,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 8,
+    "w": 6,
+    "lower": 594,
+    "upper": 660,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 10,
+    "w": 7,
+    "lower": 293,
+    "upper": 372,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 10,
+    "w": 8,
+    "lower": 630,
+    "upper": 2013,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 45,
+    "d": 12,
+    "w": 8,
+    "lower": 144,
+    "upper": 247,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 6,
+    "w": 5,
+    "lower": 1351,
+    "upper": 1444,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 6,
+    "w": 6,
+    "lower": 7602,
+    "upper": 10626,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 8,
+    "w": 6,
+    "lower": 615,
+    "upper": 759,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 10,
+    "w": 6,
+    "lower": 61,
+    "upper": 67,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 10,
+    "w": 7,
+    "lower": 316,
+    "upper": 394,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 10,
+    "w": 8,
+    "lower": 759,
+    "upper": 2139,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 12,
+    "w": 7,
+    "lower": 45,
+    "upper": 46,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 46,
+    "d": 12,
+    "w": 8,
+    "lower": 171,
+    "upper": 258,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 6,
+    "w": 5,
+    "lower": 1394,
+    "upper": 1607,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 6,
+    "w": 6,
+    "lower": 8648,
+    "upper": 11311,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 8,
+    "w": 6,
+    "lower": 637,
+    "upper": 791,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 10,
+    "w": 6,
+    "lower": 63,
+    "upper": 70,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 10,
+    "w": 7,
+    "lower": 334,
+    "upper": 449,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 10,
+    "w": 8,
+    "lower": 798,
+    "upper": 2314,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 12,
+    "w": 7,
+    "lower": 45,
+    "upper": 47,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 47,
+    "d": 12,
+    "w": 8,
+    "lower": 205,
+    "upper": 270,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 6,
+    "w": 5,
+    "lower": 1536,
+    "upper": 1689,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 6,
+    "w": 6,
+    "lower": 9729,
+    "upper": 12856,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 8,
+    "w": 6,
+    "lower": 722,
+    "upper": 824,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 8,
+    "w": 7,
+    "lower": 3052,
+    "upper": 5424,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 10,
+    "w": 7,
+    "lower": 350,
+    "upper": 480,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 10,
+    "w": 8,
+    "lower": 915,
+    "upper": 2694,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 48,
+    "d": 12,
+    "w": 8,
+    "lower": 246,
+    "upper": 282,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 6,
+    "w": 5,
+    "lower": 1617,
+    "upper": 1764,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 6,
+    "w": 6,
+    "lower": 10138,
+    "upper": 13793,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 8,
+    "w": 6,
+    "lower": 741,
+    "upper": 857,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 8,
+    "w": 7,
+    "lower": 3535,
+    "upper": 5768,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 10,
+    "w": 7,
+    "lower": 385,
+    "upper": 504,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 49,
+    "d": 10,
+    "w": 8,
+    "lower": 1049,
+    "upper": 2940,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 6,
+    "w": 5,
+    "lower": 1760,
+    "upper": 1960,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 6,
+    "w": 6,
+    "lower": 11158,
+    "upper": 14700,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 8,
+    "w": 6,
+    "lower": 769,
+    "upper": 966,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 8,
+    "w": 7,
+    "lower": 3675,
+    "upper": 6121,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 10,
+    "w": 6,
+    "lower": 73,
+    "upper": 75,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 10,
+    "w": 7,
+    "lower": 403,
+    "upper": 521,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 10,
+    "w": 8,
+    "lower": 1208,
+    "upper": 3150,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 50,
+    "d": 12,
+    "w": 7,
+    "lower": 56,
+    "upper": 57,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 6,
+    "w": 5,
+    "lower": 1887,
+    "upper": 2040,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 6,
+    "w": 6,
+    "lower": 11865,
+    "upper": 16660,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 8,
+    "w": 6,
+    "lower": 810,
+    "upper": 1020,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 8,
+    "w": 7,
+    "lower": 3826,
+    "upper": 7038,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 10,
+    "w": 6,
+    "lower": 79,
+    "upper": 85,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 10,
+    "w": 7,
+    "lower": 431,
+    "upper": 546,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 10,
+    "w": 8,
+    "lower": 1389,
+    "upper": 3321,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 12,
+    "w": 7,
+    "lower": 56,
+    "upper": 58,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 51,
+    "d": 12,
+    "w": 8,
+    "lower": 350,
+    "upper": 363,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 6,
+    "w": 5,
+    "lower": 1976,
+    "upper": 2121,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 6,
+    "w": 6,
+    "lower": 12713,
+    "upper": 17680,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 8,
+    "w": 6,
+    "lower": 884,
+    "upper": 1057,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 10,
+    "w": 6,
+    "lower": 82,
+    "upper": 86,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 10,
+    "w": 7,
+    "lower": 490,
+    "upper": 630,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 10,
+    "w": 8,
+    "lower": 1603,
+    "upper": 3549,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 12,
+    "w": 7,
+    "lower": 57,
+    "upper": 59,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 12,
+    "w": 8,
+    "lower": 350,
+    "upper": 377,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 52,
+    "d": 14,
+    "w": 8,
+    "lower": 27,
+    "upper": 28,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 6,
+    "w": 5,
+    "lower": 2145,
+    "upper": 2341,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 6,
+    "w": 6,
+    "lower": 13780,
+    "upper": 18735,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 8,
+    "w": 5,
+    "lower": 133,
+    "upper": 136,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 8,
+    "w": 6,
+    "lower": 895,
+    "upper": 1095,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 10,
+    "w": 6,
+    "lower": 84,
+    "upper": 88,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 10,
+    "w": 7,
+    "lower": 501,
+    "upper": 651,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 10,
+    "w": 8,
+    "lower": 1840,
+    "upper": 4173,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 12,
+    "w": 7,
+    "lower": 58,
+    "upper": 60,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 12,
+    "w": 8,
+    "lower": 351,
+    "upper": 390,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 53,
+    "d": 14,
+    "w": 8,
+    "lower": 31,
+    "upper": 32,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 6,
+    "w": 5,
+    "lower": 2277,
+    "upper": 2430,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 6,
+    "w": 6,
+    "lower": 14723,
+    "upper": 21069,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 8,
+    "w": 6,
+    "lower": 1001,
+    "upper": 1224,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 8,
+    "w": 7,
+    "lower": 4777,
+    "upper": 8447,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 10,
+    "w": 6,
+    "lower": 87,
+    "upper": 90,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 10,
+    "w": 7,
+    "lower": 510,
+    "upper": 678,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 10,
+    "w": 8,
+    "lower": 2123,
+    "upper": 4394,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 12,
+    "w": 7,
+    "lower": 60,
+    "upper": 61,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 54,
+    "d": 12,
+    "w": 8,
+    "lower": 352,
+    "upper": 405,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 6,
+    "w": 5,
+    "lower": 2431,
+    "upper": 2519,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 6,
+    "w": 6,
+    "lower": 16116,
+    "upper": 22275,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 8,
+    "w": 6,
+    "lower": 1117,
+    "upper": 1283,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 10,
+    "w": 8,
+    "lower": 2452,
+    "upper": 4661,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 12,
+    "w": 7,
+    "lower": 63,
+    "upper": 69,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 55,
+    "d": 12,
+    "w": 8,
+    "lower": 355,
+    "upper": 419,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 6,
+    "w": 5,
+    "lower": 2502,
+    "upper": 2755,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 6,
+    "w": 6,
+    "lower": 18046,
+    "upper": 23510,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 8,
+    "w": 6,
+    "lower": 1167,
+    "upper": 1334,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 8,
+    "w": 7,
+    "lower": 5923,
+    "upper": 10264,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 10,
+    "w": 6,
+    "lower": 93,
+    "upper": 101,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 10,
+    "w": 7,
+    "lower": 589,
+    "upper": 728,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 12,
+    "w": 7,
+    "lower": 71,
+    "upper": 72,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 56,
+    "d": 12,
+    "w": 8,
+    "lower": 371,
+    "upper": 483,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 6,
+    "w": 5,
+    "lower": 2709,
+    "upper": 2872,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 6,
+    "w": 6,
+    "lower": 20167,
+    "upper": 26172,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 8,
+    "w": 6,
+    "lower": 1199,
+    "upper": 1377,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 8,
+    "w": 7,
+    "lower": 6239,
+    "upper": 10862,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 10,
+    "w": 6,
+    "lower": 96,
+    "upper": 104,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 10,
+    "w": 7,
+    "lower": 605,
+    "upper": 822,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 12,
+    "w": 7,
+    "lower": 71,
+    "upper": 73,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 57,
+    "d": 12,
+    "w": 8,
+    "lower": 375,
+    "upper": 513,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 6,
+    "w": 5,
+    "lower": 2736,
+    "upper": 2969,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 6,
+    "w": 6,
+    "lower": 22493,
+    "upper": 27762,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 8,
+    "w": 6,
+    "lower": 1236,
+    "upper": 1527,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 8,
+    "w": 7,
+    "lower": 6592,
+    "upper": 11409,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 10,
+    "w": 6,
+    "lower": 99,
+    "upper": 106,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 10,
+    "w": 7,
+    "lower": 617,
+    "upper": 861,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 10,
+    "w": 8,
+    "lower": 2990,
+    "upper": 5959,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 12,
+    "w": 7,
+    "lower": 73,
+    "upper": 74,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 58,
+    "d": 12,
+    "w": 8,
+    "lower": 401,
+    "upper": 529,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 6,
+    "w": 5,
+    "lower": 2900,
+    "upper": 3233,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 6,
+    "w": 6,
+    "lower": 25039,
+    "upper": 29195,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 8,
+    "w": 5,
+    "lower": 164,
+    "upper": 165,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 8,
+    "w": 6,
+    "lower": 1272,
+    "upper": 1593,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 8,
+    "w": 7,
+    "lower": 6827,
+    "upper": 12870,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 10,
+    "w": 6,
+    "lower": 100,
+    "upper": 108,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 10,
+    "w": 7,
+    "lower": 638,
+    "upper": 893,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 10,
+    "w": 8,
+    "lower": 3073,
+    "upper": 6349,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 12,
+    "w": 7,
+    "lower": 73,
+    "upper": 75,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 12,
+    "w": 8,
+    "lower": 425,
+    "upper": 545,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 59,
+    "d": 14,
+    "w": 8,
+    "lower": 57,
+    "upper": 59,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 6,
+    "w": 5,
+    "lower": 3108,
+    "upper": 3360,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 6,
+    "w": 6,
+    "lower": 27821,
+    "upper": 32330,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 8,
+    "w": 6,
+    "lower": 1320,
+    "upper": 1650,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 8,
+    "w": 7,
+    "lower": 7206,
+    "upper": 13654,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 10,
+    "w": 7,
+    "lower": 642,
+    "upper": 925,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 12,
+    "w": 7,
+    "lower": 76,
+    "upper": 77,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 12,
+    "w": 8,
+    "lower": 450,
+    "upper": 562,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 60,
+    "d": 14,
+    "w": 8,
+    "lower": 57,
+    "upper": 60,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 6,
+    "w": 5,
+    "lower": 3306,
+    "upper": 3477,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 6,
+    "w": 6,
+    "lower": 30856,
+    "upper": 34160,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 8,
+    "w": 6,
+    "lower": 1464,
+    "upper": 1708,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 8,
+    "w": 7,
+    "lower": 8140,
+    "upper": 14378,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 10,
+    "w": 6,
+    "lower": 111,
+    "upper": 122,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 10,
+    "w": 7,
+    "lower": 679,
+    "upper": 958,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 10,
+    "w": 8,
+    "lower": 3354,
+    "upper": 7053,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 12,
+    "w": 7,
+    "lower": 80,
+    "upper": 86,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 12,
+    "w": 8,
+    "lower": 474,
+    "upper": 587,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 61,
+    "d": 14,
+    "w": 8,
+    "lower": 57,
+    "upper": 61,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 6,
+    "w": 5,
+    "lower": 3596,
+    "upper": 3782,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 6,
+    "w": 6,
+    "lower": 34162,
+    "upper": 35929,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 8,
+    "w": 6,
+    "lower": 1550,
+    "upper": 1891,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 8,
+    "w": 7,
+    "lower": 9176,
+    "upper": 15128,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 10,
+    "w": 6,
+    "lower": 115,
+    "upper": 124,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 10,
+    "w": 7,
+    "lower": 755,
+    "upper": 1079,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 10,
+    "w": 8,
+    "lower": 3794,
+    "upper": 7424,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 12,
+    "w": 7,
+    "lower": 81,
+    "upper": 88,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 12,
+    "w": 8,
+    "lower": 506,
+    "upper": 666,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 62,
+    "d": 14,
+    "w": 8,
+    "lower": 58,
+    "upper": 62,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 6,
+    "w": 6,
+    "lower": 37758,
+    "upper": 39711,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 8,
+    "w": 6,
+    "lower": 1601,
+    "upper": 1953,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 8,
+    "w": 7,
+    "lower": 10323,
+    "upper": 17019,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 10,
+    "w": 7,
+    "lower": 841,
+    "upper": 1116,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 10,
+    "w": 8,
+    "lower": 4299,
+    "upper": 8497,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 12,
+    "w": 7,
+    "lower": 88,
+    "upper": 90,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 63,
+    "d": 12,
+    "w": 8,
+    "lower": 539,
+    "upper": 693,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 64,
+    "d": 8,
+    "w": 7,
+    "lower": 10515,
+    "upper": 17856,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 64,
+    "d": 10,
+    "w": 8,
+    "lower": 4904,
+    "upper": 8928,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 64,
+    "d": 12,
+    "w": 7,
+    "lower": 88,
+    "upper": 91,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 64,
+    "d": 12,
+    "w": 8,
+    "lower": 616,
+    "upper": 720,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 65,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 73,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 66,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 74,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 67,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 75,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 68,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 76,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 70,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 78,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 71,
+    "d": 14,
+    "w": 8,
+    "lower": 80,
+    "upper": 87,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 72,
+    "d": 14,
+    "w": 8,
+    "lower": 89,
+    "upper": 90,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 73,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 91,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 74,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 92,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 75,
+    "d": 14,
+    "w": 8,
+    "lower": 90,
+    "upper": 93,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 2,
+    "n": 76,
+    "d": 14,
+    "w": 8,
+    "lower": null,
+    "upper": 95,
+    "url": "https://aeb.win.tue.nl/codes/Andw.html",
+    "utc": "2026-12-27T21:12:08.402802+00:00"
+  },
+  {
+    "q": 3,
+    "n": 7,
+    "d": 3,
+    "w": 0,
+    "lower": 99,
+    "upper": 111,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 8,
+    "d": 3,
+    "w": 0,
+    "lower": 252,
+    "upper": 333,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 9,
+    "d": 3,
+    "w": 0,
+    "lower": 729,
+    "upper": 937,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 9,
+    "d": 4,
+    "w": 0,
+    "lower": 243,
+    "upper": 297,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 10,
+    "d": 3,
+    "w": 0,
+    "lower": 2187,
+    "upper": 2808,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 10,
+    "d": 4,
+    "w": 0,
+    "lower": 729,
+    "upper": 891,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 11,
+    "d": 3,
+    "w": 0,
+    "lower": 6561,
+    "upper": 7029,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 11,
+    "d": 4,
+    "w": 0,
+    "lower": 1458,
+    "upper": 2561,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 12,
+    "d": 4,
+    "w": 0,
+    "lower": 4374,
+    "upper": 6839,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 12,
+    "d": 5,
+    "w": 0,
+    "lower": 756,
+    "upper": 1557,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 12,
+    "d": 7,
+    "w": 0,
+    "lower": 60,
+    "upper": 108,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 13,
+    "d": 4,
+    "w": 0,
+    "lower": 13122,
+    "upper": 19270,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 13,
+    "d": 5,
+    "w": 0,
+    "lower": 2187,
+    "upper": 4078,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 13,
+    "d": 6,
+    "w": 0,
+    "lower": 729,
+    "upper": 1449,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 13,
+    "d": 7,
+    "w": 0,
+    "lower": 162,
+    "upper": 324,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 13,
+    "d": 8,
+    "w": 0,
+    "lower": 54,
+    "upper": 95,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 3,
+    "w": 0,
+    "lower": 118098,
+    "upper": 153527,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 4,
+    "w": 0,
+    "lower": 27702,
+    "upper": 54774,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 5,
+    "w": 0,
+    "lower": 6561,
+    "upper": 10624,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 6,
+    "w": 0,
+    "lower": 2187,
+    "upper": 3660,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 7,
+    "w": 0,
+    "lower": 243,
+    "upper": 805,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 8,
+    "w": 0,
+    "lower": 123,
+    "upper": 237,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 14,
+    "d": 9,
+    "w": 0,
+    "lower": 36,
+    "upper": 62,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 3,
+    "w": 0,
+    "lower": 354294,
+    "upper": 434815,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 4,
+    "w": 0,
+    "lower": 83106,
+    "upper": 149585,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 5,
+    "w": 0,
+    "lower": 10206,
+    "upper": 29213,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 6,
+    "w": 0,
+    "lower": 3321,
+    "upper": 9904,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 7,
+    "w": 0,
+    "lower": 729,
+    "upper": 2204,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 8,
+    "w": 0,
+    "lower": 243,
+    "upper": 685,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 9,
+    "w": 0,
+    "lower": 81,
+    "upper": 165,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 15,
+    "d": 10,
+    "w": 0,
+    "lower": 31,
+    "upper": 39,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 3,
+    "w": 0,
+    "lower": 1062882,
+    "upper": 1240029,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 4,
+    "w": 0,
+    "lower": 216513,
+    "upper": 424001,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 5,
+    "w": 0,
+    "lower": 24057,
+    "upper": 77217,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 6,
+    "w": 0,
+    "lower": 6561,
+    "upper": 27356,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 7,
+    "w": 0,
+    "lower": 1458,
+    "upper": 6235,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 8,
+    "w": 0,
+    "lower": 486,
+    "upper": 1923,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 9,
+    "w": 0,
+    "lower": 243,
+    "upper": 451,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 3,
+    "n": 16,
+    "d": 10,
+    "w": 0,
+    "lower": 54,
+    "upper": 114,
+    "url": "https://aeb.win.tue.nl/codes/ternary-1.html",
+    "utc": "2026-12-27T21:12:09.694025+00:00"
+  },
+  {
+    "q": 4,
+    "n": 6,
+    "d": 3,
+    "w": 0,
+    "lower": 164,
+    "upper": 176,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 7,
+    "d": 3,
+    "w": 0,
+    "lower": 512,
+    "upper": 596,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 7,
+    "d": 4,
+    "w": 0,
+    "lower": 128,
+    "upper": 155,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 8,
+    "d": 3,
+    "w": 0,
+    "lower": 2048,
+    "upper": 2340,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 8,
+    "d": 4,
+    "w": 0,
+    "lower": 352,
+    "upper": 596,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 8,
+    "d": 5,
+    "w": 0,
+    "lower": 76,
+    "upper": 128,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 9,
+    "d": 3,
+    "w": 0,
+    "lower": 8192,
+    "upper": 9344,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 9,
+    "d": 4,
+    "w": 0,
+    "lower": 1152,
+    "upper": 2314,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 9,
+    "d": 5,
+    "w": 0,
+    "lower": 256,
+    "upper": 512,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 9,
+    "d": 6,
+    "w": 0,
+    "lower": 76,
+    "upper": 120,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 10,
+    "d": 3,
+    "w": 0,
+    "lower": 24576,
+    "upper": 30427,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 10,
+    "d": 4,
+    "w": 0,
+    "lower": 4192,
+    "upper": 8951,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 10,
+    "d": 5,
+    "w": 0,
+    "lower": 1024,
+    "upper": 2045,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 10,
+    "d": 6,
+    "w": 0,
+    "lower": 256,
+    "upper": 480,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 10,
+    "d": 7,
+    "w": 0,
+    "lower": 48,
+    "upper": 80,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 3,
+    "w": 0,
+    "lower": 77056,
+    "upper": 109226,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 4,
+    "w": 0,
+    "lower": 16384,
+    "upper": 30427,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 5,
+    "w": 0,
+    "lower": 4096,
+    "upper": 6241,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 6,
+    "w": 0,
+    "lower": 1024,
+    "upper": 1780,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 7,
+    "w": 0,
+    "lower": 145,
+    "upper": 320,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 11,
+    "d": 8,
+    "w": 0,
+    "lower": 48,
+    "upper": 60,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 3,
+    "w": 0,
+    "lower": 262144,
+    "upper": 419430,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 4,
+    "w": 0,
+    "lower": 65536,
+    "upper": 109226,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 5,
+    "w": 0,
+    "lower": 8192,
+    "upper": 20852,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 6,
+    "w": 0,
+    "lower": 4096,
+    "upper": 5864,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 7,
+    "w": 0,
+    "lower": 384,
+    "upper": 1167,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 4,
+    "n": 12,
+    "d": 8,
+    "w": 0,
+    "lower": 145,
+    "upper": 240,
+    "url": "https://aeb.win.tue.nl/codes/quaternary-1.html",
+    "utc": "2026-12-27T21:12:10.146526+00:00"
+  },
+  {
+    "q": 5,
+    "n": 7,
+    "d": 3,
+    "w": 0,
+    "lower": 1601,
+    "upper": 2291,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 7,
+    "d": 4,
+    "w": 0,
+    "lower": 263,
+    "upper": 489,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 7,
+    "d": 5,
+    "w": 0,
+    "lower": 57,
+    "upper": 87,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 8,
+    "d": 3,
+    "w": 0,
+    "lower": 7985,
+    "upper": 9672,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 8,
+    "d": 4,
+    "w": 0,
+    "lower": 1225,
+    "upper": 2291,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 8,
+    "d": 5,
+    "w": 0,
+    "lower": 257,
+    "upper": 435,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 8,
+    "d": 6,
+    "w": 0,
+    "lower": 50,
+    "upper": 65,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 9,
+    "d": 3,
+    "w": 0,
+    "lower": 31040,
+    "upper": 44642,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 9,
+    "d": 4,
+    "w": 0,
+    "lower": 4500,
+    "upper": 9672,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 9,
+    "d": 5,
+    "w": 0,
+    "lower": 905,
+    "upper": 2152,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 9,
+    "d": 6,
+    "w": 0,
+    "lower": 166,
+    "upper": 325,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 10,
+    "d": 3,
+    "w": 0,
+    "lower": 125000,
+    "upper": 217013,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 10,
+    "d": 4,
+    "w": 0,
+    "lower": 18750,
+    "upper": 44642,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 10,
+    "d": 5,
+    "w": 0,
+    "lower": 3125,
+    "upper": 9559,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 10,
+    "d": 6,
+    "w": 0,
+    "lower": 625,
+    "upper": 1625,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 10,
+    "d": 7,
+    "w": 0,
+    "lower": 125,
+    "upper": 250,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 3,
+    "w": 0,
+    "lower": 468750,
+    "upper": 1085053,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 4,
+    "w": 0,
+    "lower": 78125,
+    "upper": 217013,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 5,
+    "w": 0,
+    "lower": 15625,
+    "upper": 44379,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 6,
+    "w": 0,
+    "lower": 3125,
+    "upper": 8125,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 7,
+    "w": 0,
+    "lower": 625,
+    "upper": 1250,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 8,
+    "w": 0,
+    "lower": 125,
+    "upper": 250,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  },
+  {
+    "q": 5,
+    "n": 11,
+    "d": 9,
+    "w": 0,
+    "lower": 25,
+    "upper": 35,
+    "url": "https://aeb.win.tue.nl/codes/5ary-1.html",
+    "utc": "2026-12-27T21:12:22.810944+00:00"
+  }
+]

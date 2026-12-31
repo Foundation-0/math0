@@ -1,0 +1,5 @@
+base matches receipt.json with empty stderr
+optimized matches receipt.json with empty stderr
+warnings matches receipt.json with empty stderr
+012d01c704a58ba3984b00bbb50cfb7b0e4555aa51b1cc83baffc474f92b6743  receipt.json
+Both full TeX digests and every extract match

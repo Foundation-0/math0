@@ -1,0 +1,1 @@
+{"D":2,"K":2146,"d":3,"id":"q17_2146_3_lp_all","k":"na","kind":"lp","mode":"all","n":17,"novelty":"N0","proof":{"below":[2145,0,0,0,0,0,0,0,0,0,0,22,34115,65514,29276,0,0,0],"dual":{"D0":-22,"D1":-2,"D2":-1,"H0":8584}},"scope":"general_quantum","statement":"for 17 qubits at distance at least 3, dimension <= 2145"}

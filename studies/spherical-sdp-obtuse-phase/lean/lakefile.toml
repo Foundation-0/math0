@@ -1,0 +1,13 @@
+name = "SphericalSDPPhase"
+version = "0.1.0"
+defaultTargets = ["SphericalSDPPhase", "VerifyAxioms", "CheckSignatures"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SphericalSDPPhase"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "CheckSignatures"
