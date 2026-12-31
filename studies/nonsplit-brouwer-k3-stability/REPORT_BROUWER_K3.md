@@ -12,7 +12,7 @@ Note gap_0(G) = e(G). Brouwer's conjecture is gap_k(G) >= 0. For symmetric M, S_
 
 G is split iff V(G) is a clique K plus an independent set; equivalently G has no induced 2K_2, C_4, C_5. Adding isolated vertices preserves splitness, non-splitness, and gap_k.
 
-**Answer in brief.** c_3 <= 2 - sqrt 2 is proved. Neither c_3 = 2 - sqrt 2 nor c_3 > 0 is proved. What is new since Round 1: every limit configuration at k = 3 is controlled by c_2 (Peer 1), and a sharp one-hub inequality with an explicit error is proved (Round 2). The error has order D^(-2) when the boundary is bounded and D + 1 - nu_k stays bounded away from 0.
+**Answer in brief.** c_3 <= 2 - sqrt 2 is proved. The merged companion [Math0 #306, pinned at a6218d2](https://github.com/Foundation-0/math0/blob/a6218d2a022f5d57f7b86bc587f6975ffab880f5/studies/nonsplit-brouwer-k2-sharp-gap/README.md) establishes c_2 = 2 - sqrt 2 with nonattainment (computer assisted). Neither c_3 = 2 - sqrt 2 nor unconditional c_3 > 0 is established in this study. The later [Math0 #310, pinned at 36b709b](https://github.com/Foundation-0/math0/blob/36b709bacebdfe5634e572cdfaefcd686d6fd2ec/studies/nonsplit-brouwer-k3-r3-multihub/README.md) lower bound of 1/200 is conditional on unshipped hypotheses, not relied upon here. What is new since Round 1: every limit configuration at k = 3 is controlled by c_2 (Peer 1), and a sharp one-hub inequality with an explicit error is proved (Round 2). The error has order D^(-2) when the boundary is bounded and D + 1 - nu_k stays bounded away from 0.
 
 A bounded boundary alone is not enough (Remark 12d). If c_3 < 2 - sqrt 2, then c_3 is attained by a finite graph (Corollary 10b).
 
@@ -41,7 +41,8 @@ Origin: R1 = Round 1, P1 = Peer 1, R2 = Round 2. "HMT" means two results of Haem
 | Bounded boundary without spectral separation: the loss can be of order 1/D (Remark 12d) | R2 | proved, explicit family |
 | Vertex-deletion descent, 1 <= k <= n-1 (Section 13) | R2 | proved |
 | No non-split G with gap_2 <= 2 - sqrt 2 for 11 <= n <= 16, or gap_3 <= 2 - sqrt 2 for n = 11, 12 (Section 13) | R2 | **floating-point evidence, not a certificate** |
-| c_2 = 2 - sqrt 2; c_3 = 2 - sqrt 2; c_3 > 0 | | **open** (Section 14) |
+| c_2 = 2 - sqrt 2 (infimum not attained) | #306 | established in merged companion study (computer assisted) |
+| c_3 = 2 - sqrt 2; unconditional c_3 > 0 | | **not established here**; #310 proposes a conditional positive lower bound (Section 14) |
 
 ## 1. Exact identities
 
@@ -200,7 +201,7 @@ So A, B > 0 and AB >= 1 at x_0, hence there is no root beyond x_0, and gap_1(H) 
 
 Proof. c_2 <= 2 - sqrt 2 by Section 4. At k = 2 every configuration has l <= 1, so its value is at least 2 - sqrt 2 by Theorem 7. If c_2 is smaller, Theorem 6c leaves only a finite graph. QED.
 
-In the first case nothing is claimed about whether a finite graph attains c_2. For k = 3, a value of c_3 below 2 - sqrt 2 must come from a finite graph or from a configuration with exactly one hub and l = 2; Section 10 treats the latter. If gap_k(G) < 2 - sqrt 2 - eps for infinitely many non-split G without isolated vertices, then some configuration with 1 <= t <= k-2 has Phi(C) < 2 - sqrt 2.
+The merged companion [Math0 #306, pinned at a6218d2](https://github.com/Foundation-0/math0/blob/a6218d2a022f5d57f7b86bc587f6975ffab880f5/studies/nonsplit-brouwer-k2-sharp-gap/README.md) establishes the first alternative and nonattainment. For k = 3, Section 10 treats the one-hub configurations with l = 2; together with this companion result it rules out any limit configuration below 2 - sqrt 2. If gap_k(G) < 2 - sqrt 2 - eps for infinitely many non-split G without isolated vertices, then some configuration with 1 <= t <= k-2 has Phi(C) < 2 - sqrt 2.
 
 ## 8. Exact finite certificate (Round 1)
 
@@ -417,7 +418,7 @@ In particular c_3 > 0 iff gap_3(G) > 0 for every finite non-split G.
 
 Proof. c_3 <= c_2 <= 2 - sqrt 2. At k = 3 every configuration has l <= 2, so its value is at least c_2 by Theorem 7 and Corollary 10a. If c_3 < c_2, Theorem 6c leaves only a finite graph. If c_3 = c_2 < 2 - sqrt 2, then c_2 = gap_2(G) for a finite non-split G by Section 7, and K_1 join G attains c_3 by the cone identity (2 <= |G| - 1). QED.
 
-If c_2 = 2 - sqrt 2, then every limit configuration at k = 3 has value at least 2 - sqrt 2. In the first case nothing is claimed about whether a finite graph attains c_3. Configurations with l = 3 first matter for k = 4; no theorem about them was obtained, only the exact computation for |H| <= 10 in Section 8.
+By the merged companion [Math0 #306, pinned at a6218d2](https://github.com/Foundation-0/math0/blob/a6218d2a022f5d57f7b86bc587f6975ffab880f5/studies/nonsplit-brouwer-k2-sharp-gap/README.md), c_2 = 2 - sqrt 2, so every limit configuration at k = 3 has value at least 2 - sqrt 2. In the first case nothing is claimed about whether a finite graph attains c_3. Configurations with l = 3 first matter for k = 4; no theorem about them was obtained, only the exact computation for |H| <= 10 in Section 8.
 
 ## 11. Two infinite families (Peer 1)
 
@@ -532,11 +533,11 @@ These runs are not exact arithmetic and are not used in any theorem here. Making
 
 Conjecture: c_k = 2 - sqrt 2 for every k >= 2. The upper bound is Section 4. For the lower bound:
 
-1. **k = 2.** By Theorem 7 all limits are at least 2 - sqrt 2, so c_2 = 2 - sqrt 2 is equivalent to gap_2(G) >= 2 - sqrt 2 for all finite non-split G. This is exact for n <= 10 (Section 8) and has floating-point support only for 11 <= n <= 16.
+1. **k = 2 (settled in a companion study).** The merged [Math0 #306, pinned at a6218d2](https://github.com/Foundation-0/math0/blob/a6218d2a022f5d57f7b86bc587f6975ffab880f5/studies/nonsplit-brouwer-k2-sharp-gap/README.md) gives a complete computer-assisted proof of gap_2(G) > 2 - sqrt 2 for all finite non-split G, with infimum 2 - sqrt 2 not attained. The computations of the present study remain independent and finite in scope.
 
-2. **k = 3.** By Corollary 10b, c_3 = 2 - sqrt 2 is equivalent to gap_3(G) >= 2 - sqrt 2 for all finite non-split G. This is exact for n <= 10 (Section 8) and has floating-point support only for n = 11, 12. Item 2 implies item 1, because c_3 <= c_2.
+2. **k = 3.** By Corollary 10b, c_3 = 2 - sqrt 2 is equivalent to gap_3(G) >= 2 - sqrt 2 for all finite non-split G. This is exact for n <= 10 (Section 8) and has floating-point support only for n = 11, 12.
 
-3. **c_3 > 0** is equivalent, by Corollary 10b, to gap_3(G) > 0 for every finite non-split G, that is, to strict Brouwer at k = 3 for all non-split graphs. The best unconditional universal bound here is c_3 >= -3 sqrt 3.
+3. **c_3 > 0** is equivalent, by Corollary 10b, to gap_3(G) > 0 for every finite non-split G, that is, to strict Brouwer at k = 3 for all non-split graphs. The best unconditional universal bound in this study is c_3 >= -3 sqrt 3. The companion [Math0 #310, pinned at 36b709b](https://github.com/Foundation-0/math0/blob/36b709bacebdfe5634e572cdfaefcd686d6fd2ec/studies/nonsplit-brouwer-k3-r3-multihub/README.md) derives c_3 >= 1/200 conditional on unshipped hypotheses, which its README explicitly identifies as missing prerequisites. We do not use this conditional result as an unconditional theorem.
 
 What is missing is a finite reduction that decides the exact value. The degree cut leaves up to three vertices of unbounded degree. Theorem 12 controls one of them, at rate D^(-2) only under uniform spectral separation, and it subtracts an error. So it closes the case only where Phi_(k-1)(R, Delta) is bounded away from 2 - sqrt 2.
 

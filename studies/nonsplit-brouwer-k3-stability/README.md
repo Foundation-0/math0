@@ -18,7 +18,7 @@ Brouwer's conjecture says that for every graph, the sum of the k largest Laplaci
 
 ## What is open
 
-c_3 > 0 is open. c_3 = 2 - sqrt 2 is open. So is c_2 = 2 - sqrt 2. The unconditional universal bound here is c_3 >= -3 sqrt 3.
+The merged companion [Math0 #306, pinned at a6218d2](https://github.com/Foundation-0/math0/blob/a6218d2a022f5d57f7b86bc587f6975ffab880f5/studies/nonsplit-brouwer-k2-sharp-gap/README.md) establishes c_2 = 2 - sqrt 2 with nonattainment, by a computer-assisted proof. This supplies the sharp k = 2 input. The exact value c_3 = 2 - sqrt 2 and unconditional positivity are not established here. [Math0 #310, pinned at 36b709b](https://github.com/Foundation-0/math0/blob/36b709bacebdfe5634e572cdfaefcd686d6fd2ec/studies/nonsplit-brouwer-k3-r3-multihub/README.md) proposes c_3 >= 1/200 conditional on unshipped prerequisites, and explicitly says its proof is not self-contained; we do not rely on that result. The unconditional universal bound proved in this study is c_3 >= -3 sqrt 3.
 
 The runs for N = 11 to 16 (k = 2) and N = 11, 12 (k = 3) are floating-point evidence and are not used in any theorem.
 
