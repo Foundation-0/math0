@@ -1,6 +1,6 @@
 # Exact positive-ray dichotomy for Hagihara's recurrence
 
-When the threshold in Hagihara's Conjecture 3.3 fails strictly, the eventual sign of the last recurrence coefficient decides whether a positive tail exists. We prove that the positive tails, when they exist, come from a single open ray. The proof identifies the line by excluding a rotating pair and then recovers its sign from the determinant of the recurrence.
+When the threshold in Hagihara's Conjecture 3.3 fails strictly, the eventual sign of the last recurrence coefficient decides whether a positive tail exists. Building on the earlier necessity arguments, we strengthen “at most one line” to the existence and orientation of exactly one avoiding line in bounded strict failure: the positive tails, when they exist, come from a single open ray. The proof identifies the line by excluding a rotating pair and then recovers its sign from the determinant of the recurrence.
 
 ## 1. Hypotheses and statement
 
@@ -46,9 +46,11 @@ The cases above transcribe its \(R_P\) and \(d\), using \(2t^3/27=2(1+9p_2)^{3/2
 
 The earlier case study treats necessity for \(p_0=-1/3,\ p_1>0\). [Case study](https://github.com/Foundation-0/math0/tree/e5aa115811e09d27d8585e586d18ea8a10f5d8b7/studies/hagihara-conjecture-3-3-case-ii2)
 
-The complete necessity study develops the reduction to a dominant conjugate pair. The proof here counts the positive rays and determines their orientation using the determinant of the recurrence. [Complete necessity study](https://github.com/Foundation-0/math0/tree/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete)
+The earlier [#515 necessity study, pinned manuscript](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md) is open and unmerged at the time of this revision. Its Theorem A already establishes dimension at most one under strict failure, and its Sections 3–8 give the reductions and cone argument restated in Sections 2–6 below. Merged [#512](https://github.com/Foundation-0/math0/pull/512) (Corollary 2) already excludes ultimately positive solutions for eventual negative Q in its covered cases; [#511](https://github.com/Foundation-0/math0/pull/511) addresses the related Example 3.7. The incremental contribution relative to these corpus works is the existence of an avoiding line for bounded failure by compactness, its orientation via the determinant (Section 3), and the observation estimate on that line in the double-root cases (Section 7). This gives exactly one positive ray for eventual positive Q and no positive solution for eventual negative Q throughout the stated regime. The reused arguments below are included for self-contained exposition, not claimed as new. No external priority is asserted.
 
 ## 2. Unbounded negative \(Q\)
+
+Restated from #515 §4 (Lemma Q∞); no new claim for this unbounded case.
 
 Fix \(L_0>3\). On a sufficiently late tail \(P\le1,\ Q\le-L_0\). Suppose a nonzero solution is weakly nonnegative there and reindex six consecutive terms as \(f_0,\ldots,f_5\). For \(j=0,1,2\) we have \(f_{j+3}\le f_{j+2}+f_{j+1}-L_0 f_j\). The coefficients of the terms to be substituted are \(+1\).
 
@@ -61,6 +63,8 @@ $$
 The strict inequality uses invertibility, which ensures the initial triple of the block is nonzero. Applying the same comparison to \(-f\) excludes weakly nonpositive tails. With indexing from zero, \(f_5\) is the sixth term. For example, at \(P=1,\ Q=-4\) and initial data \((10,0,0)\), direct substitution gives \(f_6=40\).
 
 ## 3. The separating line for a dominant pair
+
+Cone entry, rotation, uniqueness and approach to the real coordinate are restated from #515 §3 (Dominant-Pair Lemma). The compactness existence and determinant orientation arguments are the incremental steps here.
 
 Suppose a real invertible three-dimensional recurrence has coordinates \((r,w)\in\mathbb R\times\mathbb C\). Write its update as
 
@@ -118,11 +122,13 @@ $$
 \end{pmatrix}.
 $$
 
-Its determinant is \(\ell\det T\), by subtracting \(\ell_1/\ell\) and \(\ell_2/\ell\) times the first row after the initial change of basis. The plane block differs from multiplication by \(\lambda\) by \(O(\epsilon)\), since \(|\ell_1/\ell|,|\ell_2/\ell|\le1\). After division by \(L\) it is a rotation plus \(o(1)\), since \(\epsilon=o(\delta)\) and \(\delta\le L\). Its determinant is positive eventually.
+The cleared plane block has determinant \(\ell\det T\), by subtracting \(\ell_1/\ell\) and \(\ell_2/\ell\) times the first row after the initial change of basis. The uncleared plane block (the displayed matrix divided by \(\ell\)) differs from multiplication by \(\lambda\) by \(O(\epsilon)\), since \(|\ell_1/\ell|,|\ell_2/\ell|\le1\). After division by \(L\) it is a rotation plus \(o(1)\), since \(\epsilon=o(\delta)\) and \(\delta\le L\). Its determinant is positive eventually.
 
 The basis changes below have constant orientation on a sufficiently late tail. Each is a product of fixed real isomorphisms, positive rescalings and maps tending to the identity. Thus \(\det T\) has the sign of \(Q(n)\). The scalar multiplier \(\ell=r'/r\) has that same sign, even when the limiting real multiplier vanishes.
 
 ## 4. Bounded failure with \(e=0\)
+
+Restated from #515 §5 (Lemma P).
 
 The limiting characteristic polynomial is \(\chi(Z)=Z^3-Z^2-p_0Z-q_0\), with \(q_0<r_0\). Here \(r_0=a^3-a^2-p_0a\) also applies to \(p_0=-1/3\), where \(s=0,\ a=1/3\). The critical points are \((1\pm s)/3\), with the larger one giving the local minimum when \(s>0\).
 
@@ -141,6 +147,8 @@ The eigenvector of the limiting companion matrix for a root \(\xi\) is \((1,\xi,
 The observation is \(f_n=r+2\operatorname{Re}w\). On the avoiding line \(f_n/r\to1\), including the case \(q_0=0,\ z=0\). Only the finite-index companion matrices need be invertible.
 
 ## 5. Triple-root reductions
+
+Restates the cube-root and indicial reductions of #515 §§6–7.
 
 For \(p_0=-1/3,\ e<0\), the limit \(q_0=1/27\) gives a triple root at \(1/3\). Put \(g_n=3^nf_n\) and \(\Delta g_n=g_{n+1}-g_n\). Substitution into the recurrence gives
 
@@ -195,6 +203,8 @@ For strict failure, \(F(\tau)=(\tau-t)^2(\tau+2t)-(C+2t^3)>0\) when \(\tau\ge-2t
 In that basis, take \(\rho=1+(1+\tau_r)/n\) and \(\lambda=1+(1-\tau_r/2+i\upsilon)/n\). The error is \(O(n^{-2})\), the gap is \(-3\tau_r/(2n)+O(n^{-2})\) and the angle is \(\upsilon/n+O(n^{-2})\). The required sums diverge. Again \(g=r+2\operatorname{Re}w\).
 
 ## 6. Double-root reductions
+
+Restates #515 §8, including the refined change of variables and both scalings; Section 7 below addresses the additional observation estimate.
 
 For \(p_0>-1/3\) and negative \(e\), \(q_0=r_0\) and the only cases are \(e=-1,-2\). Set \(k=3-1/a=s/a\), so \(0<k\le2\). The limiting cubic factors as \((Z-a)^2(Z-(1-2a))\), using \(p_0=3a^2-2a,\ r_0=a^2(1-2a)\).
 
@@ -354,29 +364,3 @@ The six trajectories below start with strictly positive triples. The certificate
 | Double, \(a=1\) | \(1-3/y\) | \(-1+5/(2y)\) | \(-1\) | \(-1/2\) | \(-\) | 3 |
 
 The first triple-root example uses initial data \((1,1/3,1/9)\). The other five use \((1,2,1)\). These finite witnesses show the loss of positivity in each sample. Sections 2–7 prove the infinite-tail statements.
-
-## 9. Errata to the earlier necessity study
-
-The first two quotations come from the pre-release manuscript *Hagihara's Conjecture 3.3 (arXiv:2611.10920v2): a complete proof of the necessity direction*, SHA-256 `7384d457db1bdec5299ab0979c92ff84669f4ea1a67deb8088bafe98c73030a1`. The links point to the corrected release.
-
-### Erratum 1. The indicial cubic has two discriminant boundaries
-
-Section 7 originally states “Hagihara's (II-3) constant is therefore *exactly* the root-reality threshold of the indicial cubic.” [Corrected Section 7](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md#L344-L351)
-
-Three real roots counted with multiplicity require \(-2t^3\le C\le2t^3\). At \(t=C=0\) they coincide. Hagihara's threshold gives the lower boundary. Strict failure is still \(C<-2t^3\), which gives the dominant conjugate pair used in Section 5.
-
-### Erratum 2. The refined coupling product has two orders
-
-Section 8.2 originally states “After refinement the product is \(O(n^{-3})\), which a power scaling of the fast coordinate can split evenly.” [Corrected Section 8.2](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md#L415-L419)
-
-After the slow rescalings, the product of cross-block norms is \(O(n^{-3})\) in the Euler case and \(O(n^{-5/2})\) in the square-root case. The example in Section 6 attains the latter order. The individual bounds from those rescalings give the small errors needed in the separating-line proof.
-
-### Erratum 3. The failure order must have integer type
-
-The pre-release `verify_conj33_complete.py`, SHA-256 `86d24f8e55058100085975971fa46b6e52f4cb37c56dc7a0e73e3ccf58e7be32`, line 1251, originally tests the failure order as follows. [Corrected verifier](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/verify_conj33_complete.py#L1250-L1251)
-
-```python
-need(verdict == "fails" and w["order"] == order, "%s: computed failure order %s" % (where, order))
-```
-
-Python treats `False == 0` as true. Require integer type before comparing the order, excluding booleans. Both verifiers reject a boolean in the order-zero witness. This repairs the certificate's encoding of the failure exponent. The mathematical criterion is the same.
