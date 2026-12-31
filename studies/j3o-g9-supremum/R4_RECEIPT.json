@@ -1,0 +1,76 @@
+{
+ "files_sha256": {
+  "MANUSCRIPT.md": "2bd060b0906b141ebb37da2dcee564aa56c391d27f58f15ba74db7ccd306b1c6",
+  "README.md": "713235bbf383d3f670c1f0a2e87bac3a18c9cef72bd0fc2ebd78afa6a17c3607",
+  "mutate_j3o_g9_supremum.py": "bd3c8cd2c424dc30029e54c894e158c4c1d5f0a55b000e6351757f347e53b3f1",
+  "run_r4.py": "9f792a068701f03e874a911ccd04b6e002103cd3b3e425952ff4551f151368f9",
+  "verify_j3o_g9_supremum.py": "e64e83f29c4b549dc0b7ddbade2773e551d0287f92b381d7476661ebaecb8881"
+ },
+ "harness": "R4 three-mode parity",
+ "lint": {
+  "mutate_j3o_g9_supremum.py": {
+   "assert": 0,
+   "float_or_complex_literal": 0,
+   "true_division": 0
+  },
+  "run_r4.py": {
+   "assert": 0,
+   "float_or_complex_literal": 0,
+   "true_division": 0
+  },
+  "verify_j3o_g9_supremum.py": {
+   "assert": 0,
+   "float_or_complex_literal": 0,
+   "true_division": 0
+  }
+ },
+ "parity": true,
+ "runs": {
+  "mutate_j3o_g9_supremum.py": {
+   "exit_codes": [
+    0,
+    0,
+    0
+   ],
+   "modes": [
+    "-I -B",
+    "-I -O -B",
+    "-I -B -W error"
+   ],
+   "stderr_bytes": [
+    0,
+    0,
+    0
+   ],
+   "stdout_sha256": [
+    "bbe1691161b128df50da1d9145e80d9ae48f7958cc5aad8b9117458dcb84c070",
+    "bbe1691161b128df50da1d9145e80d9ae48f7958cc5aad8b9117458dcb84c070",
+    "bbe1691161b128df50da1d9145e80d9ae48f7958cc5aad8b9117458dcb84c070"
+   ],
+   "summary": "mutants: 107  killed: 107  survivors: 0  misattributed: 0  baselines: 11  cli: 5  problems: 0"
+  },
+  "verify_j3o_g9_supremum.py": {
+   "exit_codes": [
+    0,
+    0,
+    0
+   ],
+   "modes": [
+    "-I -B",
+    "-I -O -B",
+    "-I -B -W error"
+   ],
+   "stderr_bytes": [
+    0,
+    0,
+    0
+   ],
+   "stdout_sha256": [
+    "71a48ec4daf865725c2de4186c2bf694efc428c916e4ff8cf00f9953af44ca99",
+    "71a48ec4daf865725c2de4186c2bf694efc428c916e4ff8cf00f9953af44ca99",
+    "71a48ec4daf865725c2de4186c2bf694efc428c916e4ff8cf00f9953af44ca99"
+   ],
+   "summary": "checks: 84  items: 2875  failed: 0  FULL RUN"
+  }
+ }
+}
