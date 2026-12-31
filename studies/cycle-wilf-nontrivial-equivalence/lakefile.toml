@@ -1,0 +1,10 @@
+name = "cycle_wilf"
+version = "1.0.0"
+defaultTargets = ["CycleWilf"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "CycleWilf"

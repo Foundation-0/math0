@@ -1,0 +1,4 @@
+valid_grids 1 4 58 2326
+profiles decisions fits saved repairable 4845 82365 32179 2254 1671
+outcomes_sha256 903b68b3d60ff9cd2abbadd78f3ab4483205bf37d1a25a2c04ccf57a47181e32
+boundaries 1,2:3 2,2:3 3,5:5 12,20:8 cutoff_squared=3/4

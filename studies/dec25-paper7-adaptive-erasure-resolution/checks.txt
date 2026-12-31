@@ -1,0 +1,6 @@
+PASS Python source checks, no assertions, no float literals, standard library only
+python3 -I -B 38797da7e8db9f0d78a8700eef3a71fbd781d0f90a65be985692f7541626d33b PASS: exact receipt matches independent calculations, 4 mutations rejected
+python3 -I -O -B 38797da7e8db9f0d78a8700eef3a71fbd781d0f90a65be985692f7541626d33b PASS: exact receipt matches independent calculations, 4 mutations rejected
+python3 -I -B -W error 38797da7e8db9f0d78a8700eef3a71fbd781d0f90a65be985692f7541626d33b PASS: exact receipt matches independent calculations, 4 mutations rejected
+PASS independent checker rejects altered external receipt
+PASS exact numbered lines and reference table reproduced from TeX

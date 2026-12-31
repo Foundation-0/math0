@@ -1,0 +1,23 @@
+six 58 OK
+squareJ 25 OK
+triangleJ 30 OK
+squareFive 24 OK
+squareSix 30 OK
+7 matching output streams
+5 reconstructions, 13 masks and 14 connected colour graphs checked
+26 symmetric edge changes and 30 format errors per run
+392 expected rejections
+
+Clean build and fresh replay, exit status 0 for both.
+Timing lines give elapsed seconds and peak resident memory in KiB.
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+ℹ [3/5] Built Bounds (7.8s)
+info: Bounds.lean:587:0: 'six.ramsey_K6_J6' does not depend on any axioms
+info: Bounds.lean:656:0: 'squareJ.ramsey_C4_C4_J6' does not depend on any axioms
+info: Bounds.lean:859:0: 'triangleJ.ramsey_K3_K3_J5' does not depend on any axioms
+info: Bounds.lean:926:0: 'squareFive.ramsey_C4_C4_K5' does not depend on any axioms
+info: Bounds.lean:1005:0: 'squareSix.ramsey_C4_C4_K6' does not depend on any axioms
+Build completed successfully (5 jobs).
+7.95015791800688 459460
+replaying Bounds with --fresh
+48.67469902601442 632896

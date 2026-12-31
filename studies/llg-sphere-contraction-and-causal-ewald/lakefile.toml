@@ -1,0 +1,19 @@
+name = "LlgEwald"
+version = "0.1.0"
+defaultTargets = ["LlgEwald"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Same toolchain and Mathlib pin as math0's main Lean project (lean/lakefile.toml).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "LlgEwald"
+globs = ["LlgEwald", "LlgEwald.+"]
+moreLeanArgs = ["-DwarningAsError=true"]

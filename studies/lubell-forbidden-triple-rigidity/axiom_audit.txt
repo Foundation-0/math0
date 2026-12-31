@@ -1,0 +1,186 @@
+'LubellRigidity.lin_add' does not depend on any axioms
+'LubellRigidity.lin_slack' does not depend on any axioms
+'LubellRigidity.eq_sub' depends on axioms: [propext]
+'LubellRigidity.fact_pos' does not depend on any axioms
+'LubellRigidity.choose_eq_zero' does not depend on any axioms
+'LubellRigidity.choose_self' does not depend on any axioms
+'LubellRigidity.choose_mul_fact' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.choose_pos' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.fact_split' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.layer_step' depends on axioms: [propext]
+'LubellRigidity.fact_succ' does not depend on any axioms
+'LubellRigidity.layer_width' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.layer_raise' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.layer_inner' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.layer_inner_two' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.layer_bottom' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_le' does not depend on any axioms
+'LubellRigidity.tot_congr' does not depend on any axioms
+'LubellRigidity.tot_mul' does not depend on any axioms
+'LubellRigidity.tot_add' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_zero' does not depend on any axioms
+'LubellRigidity.tot_const' does not depend on any axioms
+'LubellRigidity.tot_append' does not depend on any axioms
+'LubellRigidity.tot_map' does not depend on any axioms
+'LubellRigidity.tot_filter' depends on axioms: [propext]
+'LubellRigidity.tot_split' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_comm' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_eq_zero' does not depend on any axioms
+'LubellRigidity.le_tot' depends on axioms: [propext]
+'LubellRigidity.tot_point' depends on axioms: [propext]
+'LubellRigidity.tot_remove' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.mem_remove' depends on axioms: [propext]
+'LubellRigidity.tot_eq_of_mem' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Le.refl' does not depend on any axioms
+'LubellRigidity.Le.trans' does not depend on any axioms
+'LubellRigidity.Le.antisymm' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Le.lt_of_ne' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Lt.ne' does not depend on any axioms
+'LubellRigidity.Lt.trans_le' does not depend on any axioms
+'LubellRigidity.Le.trans_lt' does not depend on any axioms
+'LubellRigidity.empty_le' does not depend on any axioms
+'LubellRigidity.le_full' does not depend on any axioms
+'LubellRigidity.diff_le' depends on axioms: [propext]
+'LubellRigidity.mem_diff' does not depend on any axioms
+'LubellRigidity.countP_eq_tot' depends on axioms: [propext]
+'LubellRigidity.card_eq_tot' depends on axioms: [propext]
+'LubellRigidity.card_add' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_diff' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_compl' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_le' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_pos' depends on axioms: [propext]
+'LubellRigidity.eq_empty_of_card' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_empty' depends on axioms: [propext]
+'LubellRigidity.card_full' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Lt.card_lt' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.exists_mem_of_card' depends on axioms: [propext]
+'LubellRigidity.ne_empty_iff' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.ne_full_iff' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.single_self' does not depend on any axioms
+'LubellRigidity.eq_of_single' does not depend on any axioms
+'LubellRigidity.single_le' does not depend on any axioms
+'LubellRigidity.tot_single' depends on axioms: [propext]
+'LubellRigidity.card_single' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.eq_single_of_card' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_erase' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.lym' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_compl' depends on axioms: [Quot.sound]
+'LubellRigidity.wt_pos' does not depend on any axioms
+'LubellRigidity.wt_mul_choose' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.loc_pos' does not depend on any axioms
+'LubellRigidity.layer_cost' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.num_one' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.num_two' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.num_three' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.num_four' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.excess_le_unit' depends on axioms: [propext]
+'LubellRigidity.two_excess_le_unit' depends on axioms: [propext]
+'LubellRigidity.unit_pos' does not depend on any axioms
+'LubellRigidity.excess_pos' does not depend on any axioms
+'LubellRigidity.fact_eq_unit' depends on axioms: [propext]
+'LubellRigidity.interval' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.cost_one' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.cost_two' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.cost_three' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.cost_four' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.diff_empty' depends on axioms: [Quot.sound]
+'LubellRigidity.wt_le_unit' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_le_excess' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.noTriple_of' does not depend on any axioms
+'LubellRigidity.Legal.noTriple' does not depend on any axioms
+'LubellRigidity.Legal.good' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Good.legal' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Good.filter' depends on axioms: [propext]
+'LubellRigidity.le_union' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.union_le' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.inter_le' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.le_inter' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.union_nil' does not depend on any axioms
+'LubellRigidity.exists_card_max' depends on axioms: [propext]
+'LubellRigidity.isTop_true' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.exists_of_all_false' does not depend on any axioms
+'LubellRigidity.isTop_false' does not depend on any axioms
+'LubellRigidity.peel' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.remove_top' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.open_top_step' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.bound' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Good.bound' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.compl_compl' depends on axioms: [Quot.sound]
+'LubellRigidity.compl_le' does not depend on any axioms
+'LubellRigidity.mem_famM' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.bottom_layer' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.top_layer' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.bottom_family' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.two_le_compl_of_lt_lt' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.antichain_bound' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.small_bound' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.rigidity' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.Frac.Rep.add' depends on axioms: [propext]
+'LubellRigidity.Frac.rep_nat' does not depend on any axioms
+'LubellRigidity.Frac.rep_one' does not depend on any axioms
+'LubellRigidity.Frac.rep_inv' does not depend on any axioms
+'LubellRigidity.Frac.rep_cross' depends on axioms: [propext]
+'LubellRigidity.Frac.rep_le' depends on axioms: [propext]
+'LubellRigidity.Frac.rep_lt' depends on axioms: [propext]
+'LubellRigidity.Frac.rep_equiv' depends on axioms: [propext]
+'LubellRigidity.lubell_rep' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_initial' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_cosingle' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_single' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_cosingle' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_filter' depends on axioms: [propext]
+'LubellRigidity.tot_famM' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.single_inj' does not depend on any axioms
+'LubellRigidity.famM_good' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_same' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.rep_choose' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_eq' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_le_n' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.lubell_gt_one_iff' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.lubell_famM' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.famM_injective' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_le_max' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.rep_max' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.strong_lubell' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_le_triple' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.triple_lt_excess' depends on axioms: [propext]
+'LubellRigidity.wt_pair_or' does not depend on any axioms
+'LubellRigidity.wt_of_pair' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.lubell_eq_max_iff' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.second_value' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.lubell_le_one_of_le_three' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.mem_subsOf' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.supp_subsOf' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.card_insert' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.nodup_subsOf' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_subsOf' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.mem_allSubs' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_allSubs' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_colour' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.nodup_properSubs' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.mem_properSubs' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_empty' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.wt_full' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.full_ne_empty' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.tot_properSubs' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.ramsey_upper' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.ramsey_lower' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.ramsey_number' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.noTriple_iff_weak_order' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.choose_one' does not depend on any axioms
+'LubellRigidity.add_two_le_choose_two' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.weak_lubell' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.cons_noTriple' depends on axioms: [propext]
+'LubellRigidity.whole_lattice' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.not_tighter' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.not_attained_at_three' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.triple_condition_needed' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.threshold_exact' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.example_not_legal' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.example_extremal' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity_rejects' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity0' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity1' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity2' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity3' depends on axioms: [propext, Quot.sound]
+'LubellRigidity.parity' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,59 @@
+name: Posdiff small n and Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/posdiff-small-n-and-lean/**"
+      - ".github/workflows/posdiff-small-n-and-lean-ci.yml"
+  pull_request:
+    paths:
+      - "studies/posdiff-small-n-and-lean/**"
+      - ".github/workflows/posdiff-small-n-and-lean-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verifier in three interpreter modes
+        working-directory: studies/posdiff-small-n-and-lean
+        run: |
+          python3 -I -B verify_posdiff.py
+          python3 -I -O -B verify_posdiff.py
+          python3 -I -B -W error verify_posdiff.py
+
+      - name: Install Lean from the SHA-256 checked official release
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Compile the Lean file and forbid unfinished proofs
+        working-directory: studies/posdiff-small-n-and-lean
+        run: |
+          lean --version | grep -Fq "version 4.36.0"
+          if grep -nE 'sorry|native_decide' PosDiffBounds.lean; then exit 1; fi
+          lean PosDiffBounds.lean

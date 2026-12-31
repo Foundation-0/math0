@@ -1,0 +1,189 @@
+{
+  "counterfactual_verdict_graded": {
+    "all_gates_passed": true,
+    "final_score": "1.000000000000",
+    "harness_selftest_passed": true,
+    "harness_source": "Foundation-0/counterfactual-harness (vendored, digest-pinned)",
+    "verdict_sha256": "b7511bf2ed9a9d90d797ce946f47f8ed3c9915e0ec7f88f7805254f8c325c973"
+  },
+  "doc_and_ast_hygiene": {
+    "ast_clean": true,
+    "docs_verified": {
+      "README.md": 26,
+      "THEOREM_AND_PROOFS.md": 25
+    },
+    "pinned_files_verified": 14
+  },
+  "fault_suite": {
+    "clean_twins_passed": 24,
+    "distinct_error_kinds": 24,
+    "fault_tests_passed": 24,
+    "fault_tests_total": 24,
+    "kinds": [
+      "f01_witness_swap_pair_to_3pt:WITNESS_SWAP_PAIR_TO_3PT",
+      "f02_witness_swap_3pt_to_4pt:WITNESS_SWAP_3PT_TO_4PT",
+      "f03_k1_phantom_row:PHANTOM_ROW_K1",
+      "f04_r2_b4_envelope:R2_B4_BOUNDARY",
+      "f05_5_2_b4_envelope:D5K2_B4_FAIL",
+      "f06_triple_decoy_marginal_preserving:TRIPLE_DECOY_PSD_FAIL",
+      "f07_wrong_projected_dim:WRONG_PROJECTED_DIM",
+      "f08_broken_marginal:MARGINAL_MISMATCH",
+      "f09_gram_det_neg:GRAM_DET_NEG",
+      "f10_deg3_obstruction_no_gram:DEG3_SHELL_NEG",
+      "f11_m_point_neg_mass:M_POINT_NEG_MASS",
+      "f12_cf_decoy_fail:GATE_DECOY_FAIL",
+      "f13_cf_equiv_vacuous:GATE_EQUIV_VACUOUS",
+      "f14_cf_float_forbidden:FLOAT_FORBIDDEN",
+      "f15_vendor_digest_tamper:VENDOR_DIGEST_MISMATCH",
+      "f16_cf_hard_zero_enforced:GATE_HARD_ZERO_REQUIRED",
+      "f17_cf_equiv_drop_fail:GATE_EQUIV_DROP_FAIL",
+      "f18_cf_pos_control_fail:GATE_POS_CONTROL_FAIL",
+      "f19_cf_frame_parity_fail:GATE_FRAME_PARITY_FAIL",
+      "f20_doc_integrity_tamper:DOC_INTEGRITY_FAIL",
+      "f21_repeated_point_collision_mixture:REPEATED_POINT_COLLISION_FAIL",
+      "f22_planar_rank3_violation:PLANAR_RANK_EXCEEDED",
+      "f23_shipped_verdict_tamper:SHIPPED_VERDICT_MISMATCH",
+      "f24_shell_perm_sensitivity:EQUIV_SHELL_PERM_INSENSITIVE"
+    ]
+  },
+  "shipped_verdict_check": {
+    "shipped_grade_exact_match": true,
+    "shipped_verdict_byte_exact": true,
+    "verdict_sha256": "b7511bf2ed9a9d90d797ce946f47f8ed3c9915e0ec7f88f7805254f8c325c973"
+  },
+  "suite1_pair_lp": {
+    "nondivisible_positive_gap_pairs": 662,
+    "pairs_checked_d2_to_40": 819,
+    "thm6_3_2_exact_match": true
+  },
+  "suite2_positive_3pt": {
+    "b4_exact_checks": 5670,
+    "b8_chain_checks": 462,
+    "boundary_4_1_b8_at_neg_third": "1921/6561",
+    "boundary_4_2_b8_margin": "1033/8192",
+    "cleared_tail_polynomials": {
+      "k2_consts": {
+        "A": 105,
+        "B": 336,
+        "C": 11952
+      },
+      "k2_term_counts": {
+        "A": 6,
+        "B": 6,
+        "C": 11
+      },
+      "kge3_consts": {
+        "k4_A": 2856,
+        "k4_B": 13050,
+        "k8_C": 9611280
+      },
+      "kge3_term_counts": {
+        "k4_A": 26,
+        "k4_B": 27,
+        "k8_C": 87
+      },
+      "negative_coefficients_total": 0
+    },
+    "cross_polytope_endpoints_d2_to_60": 59,
+    "exceptional_5_2": {
+      "det_B6_lb": "51916/421875",
+      "det_M4": "448/3375",
+      "det_M5": "28672/30375"
+    },
+    "feasible_pairs_2k_le_d_d2_to_60": 900,
+    "nondivisible_feasible_pairs_2k_le_d_d2_to_60": 699
+  },
+  "suite3_rigidity_obstruction": {
+    "addition_identity_checks": 216,
+    "collision_necessity_T111_witnesses": {
+      "(3,1)": "10/9",
+      "(3,2)": "10/9",
+      "(4,2)": "9/8",
+      "(5,2)": "28/25",
+      "(7,2)": "54/49"
+    },
+    "d3_k2_gram_det": "-25/27",
+    "obstructed_pairs_d2_to_60": 870,
+    "planar_rank3_necessity_obj": "3"
+  },
+  "suite4_m_point_cutoff": {
+    "divisible_positive_controls": 157,
+    "highlights": [
+      {
+        "d": "3",
+        "forced_clique_mass": "3/4",
+        "gram_det": "-25/27",
+        "k": "2",
+        "m_cut": "3",
+        "mass_at_m_plus_1": "-3/8",
+        "r": "3/2"
+      },
+      {
+        "d": "4",
+        "forced_clique_mass": "4/9",
+        "gram_det": "-49/32",
+        "k": "3",
+        "m_cut": "3",
+        "mass_at_m_plus_1": "-8/27",
+        "r": "4/3"
+      },
+      {
+        "d": "5",
+        "forced_clique_mass": "15/8",
+        "gram_det": "-343/625",
+        "k": "2",
+        "m_cut": "4",
+        "mass_at_m_plus_1": "-15/16",
+        "r": "5/2"
+      },
+      {
+        "d": "5",
+        "forced_clique_mass": "10/9",
+        "gram_det": "-64/125",
+        "k": "3",
+        "m_cut": "3",
+        "mass_at_m_plus_1": "-10/27",
+        "r": "5/3"
+      },
+      {
+        "d": "7",
+        "forced_clique_mass": "105/16",
+        "gram_det": "-6561/16807",
+        "k": "2",
+        "m_cut": "5",
+        "mass_at_m_plus_1": "-105/32",
+        "r": "7/2"
+      },
+      {
+        "d": "7",
+        "forced_clique_mass": "28/27",
+        "gram_det": "-2000/2401",
+        "k": "3",
+        "m_cut": "4",
+        "mass_at_m_plus_1": "-56/81",
+        "r": "7/3"
+      },
+      {
+        "d": "8",
+        "forced_clique_mass": "80/27",
+        "gram_det": "-1331/4096",
+        "k": "3",
+        "m_cut": "4",
+        "mass_at_m_plus_1": "-80/81",
+        "r": "8/3"
+      },
+      {
+        "d": "10",
+        "forced_clique_mass": "280/81",
+        "gram_det": "-28561/50000",
+        "k": "3",
+        "m_cut": "5",
+        "mass_at_m_plus_1": "-560/243",
+        "r": "10/3"
+      }
+    ],
+    "nondivisible_pairs_d2_to_40": 662
+  },
+  "track": "F0-A_spherical_sdp_phase",
+  "vendored_harness_files_pinned": 11
+}

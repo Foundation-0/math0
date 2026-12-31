@@ -1,0 +1,27 @@
+name = "coverings"
+version = "1.0.0"
+defaultTargets = ["Coverings", "Repairs", "Triples", "Quads", "Larger", "Sixes", "Sevens", "Tens"]
+
+[[lean_lib]]
+name = "Coverings"
+
+[[lean_lib]]
+name = "Repairs"
+
+[[lean_lib]]
+name = "Triples"
+
+[[lean_lib]]
+name = "Quads"
+
+[[lean_lib]]
+name = "Larger"
+
+[[lean_lib]]
+name = "Sixes"
+
+[[lean_lib]]
+name = "Sevens"
+
+[[lean_lib]]
+name = "Tens"

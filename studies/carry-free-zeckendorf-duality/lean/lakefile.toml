@@ -1,0 +1,6 @@
+name = "carryWindows"
+version = "1.0.0"
+defaultTargets = ["AntiPriorChartObstruction"]
+
+[[lean_lib]]
+name = "AntiPriorChartObstruction"

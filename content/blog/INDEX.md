@@ -1,30 +1,68 @@
-# math0 Blog Writeups (Staged Drafts)
+# Notes on the blog posts
 
-All drafts in this folder are ready to be copied into the `Foundation-0/math0` blog once the site rework lands. None of them touch the `math0` repository directly. Every file uses YAML frontmatter (`title`, `slug`, `date`, `category`, `tags`, `summary`, `status`), follows British English and clean technical prose, contains zero em or en dashes, zero local paths, zero internal tracking codes, and zero private repository references.
+This page is for the people who edit the blog. It isn't published. `scripts/build_blog.py` turns the numbered files in this folder into the pages under `site/blog/`.
 
-## Index
+## Posts
 
-| # | File | Category | Words | SHA-256 (first 12) | Summary |
+| # | File | Category | Reading time | Figures | What it shows |
 |---|---|---|---|---|---|
-| 1 | `01-odd-girth-bipartite-deletion-k3-k4-k5.md` | `solve` | 2,221 | `776d5a6499d6` | Exact rational certificates proving $D_2(G) \le N^2/(2k+1)^2$ for odd girth at least 7, 9, and 11 ($k = 3, 4, 5$), including why four colours fail at $k = 5$ and what a blinded cross-family audit caught. |
-| 2 | `02-sharp-extremal-bounds-union-closed-and-square-energy.md` | `solve` | 2,632 | `c309508f47bc` | Sharp union-closed frequency bounds ($27/55$ and $23/47$ for pairs of 3-sets) and negative square energy bounds ($s^- \ge n$ for non-dominating joins), with Python verifiers, Lean 4 proofs, and exact scope boundaries. |
-| 3 | `03-stripping-aco-and-bees-for-exact-proof-search.md` | `systems-and-methodology` | 2,636 | `20054d371080` | What actually survives when Ant Colony Optimisation and the Bees Algorithm are stripped down and benchmarked on `Foundation-0/verge` (PR #34, commit `21971f5`): exact algebra carries the gains, unverified trails hurt on block traps, and Lean 4 checks 128 theorems with empty axiom lists. |
-| 4 | `04-multi-family-math-routing-and-blinded-verification.md` | `methodology` | 2,002 | `a20626b84d9e` | Splitting frontier maths across model families, empirical boundary mapping across 98 logged runs, the open `ahrazzle/ant-router` policy router, and five-step blinded adversarial verification. |
+| 1 | `01-odd-girth-bipartite-deletion-k3-k4-k5.md` | `solve` | 11 min | 4 | A graph on $N$ vertices with odd girth at least $2k+1$ becomes bipartite after deleting at most $N^2/(2k+1)^2$ edges, for $k = 3, 4, 5$. The certificates are exact and rational. |
+| 2 | `02-sharp-extremal-bounds-union-closed-and-square-energy.md` | `solve` | 12 min | 5 | Two sharp bounds for union-closed families with a pair of 3-sets, $27/55$ and $23/47$, and $s^- \ge n$ for joins with no dominating vertex. |
+| 3 | `03-stripping-aco-and-bees-for-exact-proof-search.md` | `systems-and-methodology` | 12 min | 5 | Which parts of Ant Colony Optimisation and the Bees Algorithm still help a search whose results are checked exactly. |
+| 4 | `04-multi-family-math-routing-and-blinded-verification.md` | `methodology` | 9 min | 4 | How maths work is split across model families, and how each proof is checked by someone who can't see who wrote it. |
+| 5 | `05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md` | `solve` | 117 min | 39 | What the clock, the Braille picture, the fable, the vow and the other pieces of the EIM-1 archive compute, which of them are the same mathematics, and which likenesses are chance. The later sections give the fable's copies a length in time, read the rest of the archive, add the pipeline spectrogram, golden wheel and copy-circuit horizon, and close with the degree-48 Galois obstruction, dual-cone topology and 16-test matched-null sieve. |
+| 6 | `06-tusi-couple-incentre-cones-clebsch-cut-schur-quotients.md` | `exposition` | 19 min | 6 | One idea in six places: replace a large object by a smaller one that still answers some question exactly. It runs from al-Ṭūsī's rolling circles through a square of incentres, weighted graphs, the Clebsch graph and Schur complements to shortest routes. |
 
-## Verification & Pre-Publish Checklist
+All six have `status: draft`, so their pages carry a draft label.
 
-Every post was checked against its live primary code, certificates, Lean builds, and saved logs rather than copied from secondary summaries:
+## Figures
 
-1. **Post 1 (`01-odd-girth-bipartite-deletion-k3-k4-k5.md`):** Re-ran the `k = 5` certificate verifier (normal and `-O` modes, stdout hash bit-identical), the independent audit verifier (23 graphs, 6,248,249 tuples, 24,504 patterns matched), and the `k = 3, 4` verifier.
-   - *Before publishing:* The `k = 5` certificate and verifier are in open PR #311 (https://github.com/Foundation-0/math0/pull/311) on `Foundation-0/math0`, which also carries the Post 2 studies; the post links it and cites the certificate SHA-256. Post 1's `status` is now `draft` like the other three; its earlier verification note (computer-assisted, Lean for `k = 3` only, not peer reviewed) is covered in the post's limitations section.
-2. **Post 2 (`02-sharp-extremal-bounds-union-closed-and-square-energy.md`):** Re-ran both Python verifiers (1,490 union-closed checks with 15/15 tampers rejected; 35,576 square-energy checks with 12/12 tampers rejected) and recompiled both Lean files (`4.37.1` and `4.36.0`, exit code 0). Confirmed Zhang's Corollary 1.11 and Wojcik's `4/9` and `2/5` directly from the literature; fixed a prose slip in an earlier note on empty-set fibres.
-   - *Before publishing code links:* Strip internal header comments from the four underlying Python and Lean files before pushing them to a public repository.
-3. **Post 3 (`03-stripping-aco-and-bees-for-exact-proof-search.md`):** Re-ran all checks at live `Foundation-0/verge` PR #34 head (`21971f5032815b8e3c62d5e86549f393f66d34e9`): benchmark stdout SHA-256 `44d4bec8def9...` exact match, 1,671 search tests with 355/355 tampers rejected, `lake build` and `leanchecker --fresh` exit code 0, 128/128 theorems (87 public + 41 private) with empty axiom lists `[]`. Added clean single-variable credit-rule and decomposition ablations, plus honest comparisons against plain greedy (`80/80`, median `420` on `S4a`) and direct orbit enumeration.
-4. **Post 4 (`04-multi-family-math-routing-and-blinded-verification.md`):** Re-verified `n = 98` boundary stats (76 clean passes, 18 fallbacks, 4 hard stops; 29 cryptanalysis triggers across 22 sessions), exact green-fleet session logs (4 launches, 6 sessions, zero refusals/fallbacks), and snapshot blinding hashes.
+There are 63 figures. Each one stands in the section that explains it, and the text sends the reader to it. The post sets where a figure starts, and the reader can change it from there. The code is in `site/js/heroes/`, one file per name.
 
-## Companion Receipts
+| Post | Figures, in order |
+|---|---|
+| 1 | `blow-up`, `walk-triple`, `colour-reach`, `split-class` |
+| 2 | `fibre-weigh`, `tesseract`, `witness-limit`, `join-energy`, `deletion-cost` |
+| 3 | `port-weights`, `orbit-sweep`, `trap-block`, `traps`, `restart-cost` |
+| 4 | `sessions`, `silent-fallback`, `audit`, `wrong-weights` |
+| 5 | `golden-clock`, `letter-lens`, `return-grid`, `late-return`, `name-arcs`, `cost-tree`, `braille-raster`, `block-cost`, `batch-waves`, `gini-curve`, `waiting-carry`, `relay-map`, `queue-price`, `queue-fiber`, `glass-stage`, `who-waited`, `modular-doors`, `dial-states`, `vow-decoder`, `lear-cube`, `darwin-grid`, `lag-map`, `theme-flow`, `context-phase`, `null-sieve`, `dial-linearizer`, `buffer-knee`, `half-duplex`, `carry-avalanche`, `twin-summaries`, `bank-trap`, `draw-order`, `text-dial`, `halo-squares`, `seed-gap`, `pipeline-spectrogram`, `golden-wheel`, `induction-horizon`, `dual-cone-galois` |
+| 6 | `tusi-coupler`, `incentre-cone-defect`, `heptagon-join`, `clebsch-cut`, `woodbury-schur`, `quotient-lp-bridge` |
 
-- `RECEIPT_POST1.md`
-- `RECEIPT_POST2.md`
-- `RECEIPT_POST3.md`
-- `RECEIPT_POST4.md`
+A figure is a `:::figure` block with a number, a name, any starting values, a text description and a caption. The [site notes](../../site/README.md) show the format. The build stops if a number is out of order, a name is unknown or the text never links the figure.
+
+The old `hero:` field is no longer drawn. The build prints a warning if a post still has it, and none of the six does.
+
+## What was checked
+
+The checks on posts 1 to 4 were run when those posts were written, and the counts below are from those runs. The checks on posts 5 and 6 were run on 24 and 25 December 2026.
+
+**Post 1.** The verifier for $k = 5$ gave the same output in normal and optimised mode. A second verifier, written separately, matched 23 graphs, 6,248,249 tuples and 24,504 patterns. The verifier for $k = 3$ and $k = 4$ also passed.
+
+**Post 2.** The union-closed verifier made 1,490 checks and rejected all 15 damaged inputs. The square-energy verifier made 35,576 checks and rejected all 12. Both Lean files compiled. The earlier bounds the post quotes were read in the papers themselves.
+
+**Post 3.** At commit `21971f5` of Verge, the benchmark output matched its recorded hash. The search tests ran 1,671 checks and rejected all 355 damaged inputs. Lean accepted 128 theorems, none of which uses an axiom.
+
+**Post 4.** The 98 logged runs split into 76 clean passes, 18 fallbacks and 4 hard stops. These were counted again from the logs, as were the session counts.
+
+**Post 5.** All three Lean files in the [study](../../studies/eim1-pisano-clocks-and-waiting-duality/README.md) compile with no `sorry` and no added axiom. The three Python programs pass 37, 81 and 9 checks, in normal, optimised and strict-warning mode. Twelve damaged copies of the first two programs and their data were all rejected. The post now goes further than the study. `scripts/test_heroes.js` recomputes what its 24 newer figures claim. The measurements on the small language model were made twice, by two separate programs that are not in this repository.
+
+Figures 26 to 39 of post 5 were added on 26 December, and the same script recomputes what they claim (with `Eim1BlitzTheorems.lean` verifying 44 algebraic and combinatorial theorems behind Figures 36 to 39 in Lean 4.37.1, and `verify_eim1_continuum.py` verifying the exact integral homology, MacWilliams dual and 16-test matched-null sieve). No speed in those sections was measured on hardware.
+
+**Post 6.** The Python checkers of the studies it links passed again, with 1,315 checks for the incentre square, 5,933 and 295 for the lifted cones, 90,378 for the Schur determinants, 52 for the envelope and 30 for the measurements. Eight Lean files or projects compiled with no `sorry`. The conductances of the incentre square are derived in the post, and `scripts/test_heroes.js` rebuilds the first six networks exactly.
+
+## Before removing the draft label
+
+- **Post 1** rests on three pull requests in this repository that are still open: [309](https://github.com/Foundation-0/math0/pull/309), [310](https://github.com/Foundation-0/math0/pull/310) and [311](https://github.com/Foundation-0/math0/pull/311). The post says so, and that text needs changing when they merge. Posts 2 and 4 link code from the last of the three.
+- **Post 3** describes [an open pull request in Verge](https://github.com/Foundation-0/verge/pull/34) at one fixed commit. If the code changes before it merges, run the benchmark again and update the commit.
+- **Post 5** links the study on `main`, so those links only work once the study is merged. It also links [a pull request with the general versions](https://github.com/Foundation-0/math0/pull/325), which is still open. The program and the proofs behind the other newer results aren't published yet, and the post says so. The same goes for the Lean file on the time of a copy, and for the programs behind the counts of pages and strokes and the five tests against chance. [What has been checked](05-eim1-braille-rasters-pisano-clocks-and-waiting-duality.md#what-has-been-checked) lists them.
+- **Post 6** rests on eight pull requests that are still open: [the weighted graphs and the Clebsch cut](https://github.com/Foundation-0/math0/pull/314), [the incentre square](https://github.com/Foundation-0/incentre-lattices/pull/138), [the lifted cones](https://github.com/Foundation-0/definition/pull/13), [the envelope](https://github.com/Foundation-0/continuum/pull/96), [the Schur determinants](https://github.com/Foundation-0/continuum/pull/95), [the measurements](https://github.com/Foundation-0/exact-obstructions/pull/1), [the two loops](https://github.com/Foundation-0/quotient-lp-bounds/pull/22) and [the cubic of Sharaf al-Dīn al-Ṭūsī](https://github.com/Foundation-0/bayt-al-hikma/pull/35). Read the claims again when they merge.
+
+## After editing a post
+
+```sh
+python scripts/build_blog.py
+python scripts/test_build_blog.py
+node scripts/test_heroes.js
+```
+
+The build should print one line and no warnings.

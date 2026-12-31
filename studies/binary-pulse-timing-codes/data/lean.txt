@@ -1,0 +1,38 @@
+ℹ [3/5] Built Pulse (4.5s)
+info: Pulse.lean:65:0: 'Pulse.cyclicWindows' depends on axioms: [propext, Classical.choice]
+info: Pulse.lean:82:0: 'Pulse.witnesses' depends on axioms: [propext, Classical.choice]
+info: Pulse.lean:122:0: 'Pulse.rankInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:138:0: 'Pulse.layerOptimum' does not depend on any axioms
+info: Pulse.lean:151:0: 'Pulse.queueBudget' does not depend on any axioms
+info: Pulse.lean:158:0: 'Pulse.pellSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:166:0: 'Pulse.pellUnit' does not depend on any axioms
+info: Pulse.lean:171:0: 'Pulse.pellMatrix' does not depend on any axioms
+info: Pulse.lean:192:0: 'Pulse.binStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:200:0: 'Pulse.binCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:206:0: 'Pulse.costCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:221:0: 'Pulse.carryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:231:0: 'Pulse.carryStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:260:0: 'Pulse.wireDistance' depends on axioms: [propext, Classical.choice]
+info: Pulse.lean:271:0: 'Pulse.wireInverse' does not depend on any axioms
+info: Pulse.lean:281:0: 'Pulse.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:285:0: 'Pulse.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:289:0: 'Pulse.relativeClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:294:0: 'Pulse.burstLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:301:0: 'Pulse.jointBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:313:0: 'Pulse.productBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:330:0: 'Pulse.matchingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:347:0: 'Pulse.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:359:0: 'Pulse.centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:390:0: 'Pulse.unitCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:434:0: 'Pulse.cyclicCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:454:0: 'Pulse.splitInverse' depends on axioms: [propext, Classical.choice]
+info: Pulse.lean:459:0: 'Pulse.splitBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:465:0: 'Pulse.cellJitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:472:0: 'Pulse.splitCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:488:0: 'Pulse.periodPairs' depends on axioms: [propext]
+info: Pulse.lean:500:0: 'Pulse.evenWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:509:0: 'Pulse.goldenDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pulse.lean:531:0: 'Pulse.goldenSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+lake build --wfail, exit 0
+leanchecker --fresh Pulse, exit 0

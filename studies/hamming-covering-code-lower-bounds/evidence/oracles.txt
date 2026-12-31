@@ -1,0 +1,14 @@
+g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror
+C++ PASS  116 strict bounds, 8 masks, 151902 degree pairs, 5208 error supports
+python3 -I -B
+Python PASS  116 strict bounds. Counts by radius {2: 61, 3: 40, 4: 14, 5: 1}
+python3 -I -O -B
+Python PASS  116 strict bounds. Counts by radius {2: 61, 3: 40, 4: 14, 5: 1}
+python3 -I -B -W error
+Python PASS  116 strict bounds. Counts by radius {2: 61, 3: 40, 4: 14, 5: 1}
+Both checkers rejected lower
+Both checkers rejected D
+Both checkers rejected previous
+Both checkers rejected missing row
+Search reproduced 116 integer certificates.
+116 distinct Lean instances match bounds.tsv

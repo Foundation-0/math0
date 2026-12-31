@@ -1,0 +1,6 @@
+caps 5x4 h=5 margin=2 cutoff=34
+normalized=954368 groups=2158
+width_ok=79368 canonical=20291 over_budget=0 singleton_parity=0 lineparity=3260
+systems=17031 single_site=0 flat_box=15764 empty_box=0 consistent=0 solutions=0 cost_ok=0 horizontal=0 spanning=0
+free:
+hits:

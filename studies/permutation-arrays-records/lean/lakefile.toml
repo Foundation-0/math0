@@ -1,0 +1,5 @@
+name = "permutationArrays"
+defaultTargets = ["Records"]
+
+[[lean_lib]]
+name = "Records"

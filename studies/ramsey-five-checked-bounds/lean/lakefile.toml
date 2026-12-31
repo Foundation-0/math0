@@ -1,0 +1,6 @@
+name = "bounds"
+version = "1.0.0"
+defaultTargets = ["Bounds"]
+
+[[lean_lib]]
+name = "Bounds"

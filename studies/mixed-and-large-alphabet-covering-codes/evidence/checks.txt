@@ -1,0 +1,9 @@
+C++17 matched all 64 rows and rejected 15 corruptions.
+Python -I -B matched all 64 rows and rejected 15 corruptions.
+Python -I -O -B matched all 64 rows and rejected 15 corruptions.
+Python -I -B -W error matched all 64 rows and rejected 15 corruptions.
+SHA-256 of stdout 66816b80b271c3493c631dbcb5eabbc92c41542906f93ec26db2fb0806bc4c7d
+Matched 64 statements, 272 weight lists and 70 axiom queries.
+verify/replay.py 0 4.03 s 187236 KiB aggregate RSS, 165332 KiB max RSS
+All 260 mixed intervals agree with the PDF.
+All 11 uniform intervals agree with both PDFs.

@@ -1,0 +1,6 @@
+name = "blitz"
+version = "1.0.0"
+defaultTargets = ["Blitz"]
+
+[[lean_lib]]
+name = "Blitz"

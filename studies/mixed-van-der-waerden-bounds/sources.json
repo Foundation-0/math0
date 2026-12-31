@@ -1,0 +1,203 @@
+{
+  "fetch_date": "2026-12-27",
+  "scope": "Mixed interval numbers only. Best thresholds located in the sources below. No claim of global priority or of an upper bound.",
+  "notation": "Tuple digits give lengths in colour order. Table 3 reports W > strict_threshold. Both lower bounds here use >=.",
+  "baseline": {
+    "author": "Alexander Wagner",
+    "title": "Improved lower bounds for mixed van der Waerden numbers",
+    "locator": "Table 3, page 4. Preprint and earlier repository copy agree on all eight entries.",
+    "url": "https://hexagonmath.org/pdf/2612.09340v1",
+    "date_on_pdf": "2026-12-27",
+    "sha256": "fd285be98d794a319dd09497ac0abc7de05f83968a32a8d15e65dd62a2bf5c75",
+    "repository_url": "https://zenodo.org/records/25149105",
+    "doi": "10.5281/zenodo.25149105",
+    "repository_pdf_sha256": "abd3726437f2159220927fe92a38379c4505323c305ffd554a39ccc72c095eb6"
+  },
+  "comparisons": {
+    "445": {
+      "row": "derived",
+      "strict_threshold": 293,
+      "published_lower": 294,
+      "certified_lower": 313,
+      "gain": 19,
+      "ap_tests": 44148
+    },
+    "455": {
+      "row": "derived",
+      "strict_threshold": 294,
+      "published_lower": 295,
+      "certified_lower": 410,
+      "gain": 115,
+      "ap_tests": 69088
+    },
+    "3344": {
+      "row": "starred",
+      "strict_threshold": 166,
+      "published_lower": 167,
+      "certified_lower": 202,
+      "gain": 35,
+      "ap_tests": 33266
+    },
+    "3444": {
+      "row": "derived",
+      "strict_threshold": 294,
+      "published_lower": 295,
+      "certified_lower": 331,
+      "gain": 36,
+      "ap_tests": 81015
+    },
+    "33334": {
+      "row": "starred",
+      "strict_threshold": 196,
+      "published_lower": 197,
+      "certified_lower": 198,
+      "gain": 1,
+      "ap_tests": 44786
+    },
+    "33344": {
+      "row": "starred",
+      "strict_threshold": 252,
+      "published_lower": 253,
+      "certified_lower": 312,
+      "gain": 59,
+      "ap_tests": 104005
+    },
+    "33444": {
+      "row": "derived",
+      "strict_threshold": 296,
+      "published_lower": 297,
+      "certified_lower": 428,
+      "gain": 131,
+      "ap_tests": 181263
+    },
+    "34444": {
+      "row": "derived",
+      "strict_threshold": 1050,
+      "published_lower": 1051,
+      "certified_lower": 1087,
+      "gain": 36,
+      "ap_tests": 1078398
+    }
+  },
+  "cross_checks": [
+    {
+      "source": "Kullmann, Exact Ramsey theory: Green-Tao numbers and SAT",
+      "url": "https://arxiv.org/pdf/1004.0653",
+      "doi": "10.48550/arXiv.1004.0653",
+      "observation": "Section 3 gives the earlier exact core tables, including W(3,4,4) = 89."
+    },
+    {
+      "source": "Ahmed, Some More Van der Waerden Numbers",
+      "url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Ahmed/ahmed2.pdf",
+      "doi": null,
+      "observation": "Table 4 concerns extensions by lengths two. The article also gives W(5,7) = 260."
+    },
+    {
+      "source": "Ahmed, Kullmann and Snevily",
+      "url": "https://arxiv.org/pdf/1102.5433",
+      "doi": "10.1016/j.dam.2014.05.007",
+      "observation": "Two-colour (3,t) search. These parameters differ from all eight tuples."
+    },
+    {
+      "source": "Herwig, Heule, van Lambalgen and van Maaren",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v14i1r6/pdf",
+      "doi": "10.37236/925",
+      "observation": "Diagonal 4-term constructions, including period 349 for four colours."
+    },
+    {
+      "source": "Rabung and Lotts",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i2p35/pdf",
+      "doi": "10.37236/2363",
+      "observation": "The diagonal table gives W(4,4,4) > 292 and W(4,4,4,4) > 1048."
+    },
+    {
+      "source": "Van der Waerden number",
+      "url": "https://en.wikipedia.org/wiki/Van_der_Waerden_number",
+      "doi": null,
+      "observation": "Tables distinguish diagonal and mixed notation. The exact entries include W(4,4,4) = 293 and W(3,3,6) = 107."
+    },
+    {
+      "source": "MathWorld, van der Waerden Number",
+      "url": "https://mathworld.wolfram.com/vanderWaerdenNumber.html",
+      "doi": null,
+      "observation": "Checked diagonal and two-colour updates separately from mixed tuples."
+    },
+    {
+      "source": "OEIS A005346",
+      "url": "https://oeis.org/A005346/internal",
+      "doi": null,
+      "observation": "Two colours, equal lengths."
+    },
+    {
+      "source": "OEIS A135415",
+      "url": "https://oeis.org/A135415/internal",
+      "doi": null,
+      "observation": "Equal lengths three, variable colour count."
+    },
+    {
+      "source": "OEIS A003002",
+      "url": "https://oeis.org/A003002/internal",
+      "doi": null,
+      "observation": "Extremal size for length three."
+    },
+    {
+      "source": "OEIS A005837",
+      "url": "https://oeis.org/A005837/internal",
+      "doi": null,
+      "observation": "Greedy sequence excluding length four."
+    },
+    {
+      "source": "OEIS A005838",
+      "url": "https://oeis.org/A005838/internal",
+      "doi": null,
+      "observation": "Greedy sequence excluding length six."
+    },
+    {
+      "source": "Cao",
+      "url": "https://arxiv.org/pdf/2609.31798",
+      "doi": "10.48550/arXiv.2609.31798",
+      "observation": "Asymptotic two-colour bounds for (3,k)."
+    },
+    {
+      "source": "Mouhib",
+      "url": "https://arxiv.org/pdf/2611.22205",
+      "doi": "10.48550/arXiv.2611.22205",
+      "observation": "Version 2 discusses diagonal constructions and superseded certificates."
+    },
+    {
+      "source": "Roland (repository abstract)",
+      "url": "https://zenodo.org/records/25171800",
+      "doi": "10.5281/zenodo.25171800",
+      "observation": "Separate two-colour, diagonal and length-two cases."
+    },
+    {
+      "source": "Bentley (repository abstract)",
+      "url": "https://zenodo.org/records/25670266",
+      "doi": "10.5281/zenodo.25670266",
+      "observation": "Extensions with length two and Green-Tao numbers."
+    },
+    {
+      "source": "Matsumoto (repository abstract)",
+      "url": "https://zenodo.org/records/25655790",
+      "doi": "10.5281/zenodo.25655790",
+      "observation": "Restricted search for (3,4,5)."
+    },
+    {
+      "source": "MathRecords (repository abstract)",
+      "url": "https://zenodo.org/records/22801469",
+      "doi": "10.5281/zenodo.22801469",
+      "observation": "Tuples with two long lengths and single-use colours."
+    },
+    {
+      "source": "Mouhib (repository abstract)",
+      "url": "https://zenodo.org/records/25431414",
+      "doi": "10.5281/zenodo.25431414",
+      "observation": "Diagonal, cyclic, palindromic and single-use colour cases."
+    }
+  ],
+  "search_notes": [
+    "Checked mixed and off-diagonal keywords and tuple spellings in scholarly and general web results, including recent SAT work. Screened 50 titles in the repository search for van der Waerden. The third and fourth pages were empty.",
+    "No higher threshold for these eight tuples was located. A null DOI means no DOI was used. Five rows are listed in italics as consequences of earlier values."
+  ],
+  "repository_search": "https://zenodo.org/api/records?q=title%3A%22van%20der%20Waerden%22&sort=mostrecent&size=25"
+}

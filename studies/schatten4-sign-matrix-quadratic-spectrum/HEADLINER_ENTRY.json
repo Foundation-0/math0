@@ -1,0 +1,7 @@
+{
+  "title": "Exact quadratic-range Schatten-4 spectrum of rectangular sign matrices",
+  "tex": "\\|A\\|_{S_4}^4=2bn^2+8b(b-1)+8x,\\quad x\\bmod4\\in\\{0,1\\},\\quad 0\\le x\\le b^2+4b-4",
+  "text": "For 2b rows and n=2^{k+1}+2 columns with 2b<=2^k and b>=2, every permitted excess in the stated interval is attained. The nonnegativity and residue obstruction hold universally for n congruent to 2 modulo 4.",
+  "evidence": "Init-only Lean 4.36.0 formalisation of 14 theorems compiled with warnings as errors. The axiom audit found dependencies only on propext, Classical.choice and Quot.sound. Ordinary and fresh kernel replay passed. The exact Python oracle passed three execution modes with identical output, each checking 2,401 constructions and all 32,768 normalised 4-by-6 sign matrices.",
+  "problem": "Determine the attainable fourth-moment spectrum above the minimum for rectangular sign matrices. The quadratic-range realisation is a candidate original refinement. Literature priority remains unverified."
+}

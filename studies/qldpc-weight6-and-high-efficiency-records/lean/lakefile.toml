@@ -1,0 +1,6 @@
+name = "frontier"
+version = "1.0.0"
+defaultTargets = ["Frontier"]
+
+[[lean_lib]]
+name = "Frontier"

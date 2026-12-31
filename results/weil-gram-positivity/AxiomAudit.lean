@@ -1,0 +1,70 @@
+import WeilGramPositivity
+
+#print axioms WeilGramPositivity.Weil.elliptic_counts
+#print axioms WeilGramPositivity.Weil.elliptic_identity
+#print axioms WeilGramPositivity.Weil.hasse_of_psd
+#print axioms WeilGramPositivity.Weil.schur_certificate
+#print axioms WeilGramPositivity.Weil.elimination
+#print axioms WeilGramPositivity.Weil.leading_positive
+#print axioms WeilGramPositivity.Weil.squared_frobenius
+#print axioms WeilGramPositivity.Weil.rank_two_form
+#print axioms WeilGramPositivity.Weil.accepted
+#print axioms WeilGramPositivity.Weil.principal_minors
+
+#print axioms WeilGramPositivity.Moments.initial_zero
+#print axioms WeilGramPositivity.Moments.middle
+#print axioms WeilGramPositivity.Moments.first_difference
+#print axioms WeilGramPositivity.Moments.reciprocal
+#print axioms WeilGramPositivity.Moments.negative_value
+#print axioms WeilGramPositivity.Moments.diagonal
+#print axioms WeilGramPositivity.Moments.positive_diagonal
+#print axioms WeilGramPositivity.Moments.indistinguishable
+#print axioms WeilGramPositivity.Moments.norm_power
+#print axioms WeilGramPositivity.Moments.pure_zero
+#print axioms WeilGramPositivity.Moments.real_power
+#print axioms WeilGramPositivity.Moments.escaping_root
+#print axioms WeilGramPositivity.Moments.impure_large
+#print axioms WeilGramPositivity.Moments.no_fixed_cutoff_of_radicals
+#print axioms WeilGramPositivity.Moments.radicals_of_complete
+#print axioms WeilGramPositivity.Moments.no_fixed_cutoff
+#print axioms WeilGramPositivity.Moments.sign_bracket
+#print axioms WeilGramPositivity.Moments.minor_formula
+#print axioms WeilGramPositivity.Moments.minor_flip
+
+#print axioms WeilGramPositivity.Circle.mem_points
+#print axioms WeilGramPositivity.Circle.points_nd
+#print axioms WeilGramPositivity.Circle.projection_count
+#print axioms WeilGramPositivity.Circle.at_most_two
+#print axioms WeilGramPositivity.Circle.quarter_turn
+#print axioms WeilGramPositivity.Circle.chi_period
+#print axioms WeilGramPositivity.Circle.odd_count
+#print axioms WeilGramPositivity.Circle.even_count
+#print axioms WeilGramPositivity.Circle.prime_two
+#print axioms WeilGramPositivity.Circle.binary
+#print axioms WeilGramPositivity.Circle.odd_prime
+#print axioms WeilGramPositivity.Circle.prime_count
+#print axioms WeilGramPositivity.Circle.split_count
+#print axioms WeilGramPositivity.Circle.inert_count
+#print axioms WeilGramPositivity.Circle.chi_mul
+#print axioms WeilGramPositivity.Circle.chi_pow
+#print axioms WeilGramPositivity.Circle.extension_count
+#print axioms WeilGramPositivity.Circle.local_factor
+#print axioms WeilGramPositivity.Circle.local_zeta
+
+#print axioms WeilGramPositivity.Multiplicity.slack
+#print axioms WeilGramPositivity.Multiplicity.integer_slack
+#print axioms WeilGramPositivity.Multiplicity.lone_double
+#print axioms WeilGramPositivity.Multiplicity.moment_bound
+#print axioms WeilGramPositivity.Multiplicity.sharp_bound
+#print axioms WeilGramPositivity.Multiplicity.sharp_witness
+
+#print axioms WeilGramPositivity.Padic.inverse_changes
+#print axioms WeilGramPositivity.Padic.diagonal
+#print axioms WeilGramPositivity.Padic.unit_two
+#print axioms WeilGramPositivity.Padic.image_criterion
+#print axioms WeilGramPositivity.Padic.depth_one
+#print axioms WeilGramPositivity.Padic.depth_two
+#print axioms WeilGramPositivity.Padic.nonadditive
+#print axioms WeilGramPositivity.Padic.same_label
+#print axioms WeilGramPositivity.Padic.label_range
+#print axioms WeilGramPositivity.Padic.separated

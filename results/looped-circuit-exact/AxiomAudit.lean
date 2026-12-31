@@ -1,0 +1,18 @@
+import LoopedCircuitExact
+
+#print axioms LoopedCircuitExact.bipartite_mod3_min_modulus
+#print axioms LoopedCircuitExact.tau_gate_quarter_margin
+#print axioms LoopedCircuitExact.maze_monotone_absorbing_2D
+#print axioms LoopedCircuitExact.parabolic_binary24_ulp_collapse
+#print axioms LoopedCircuitExact.prefix_avg_blelloch_equiv
+#print axioms LoopedCircuitExact.cross_scan_transpose_adjoint
+
+#print axioms LoopedCircuitExact.ramp_witness
+#print axioms LoopedCircuitExact.diagonal
+#print axioms LoopedCircuitExact.tight_grid_bound
+#print axioms LoopedCircuitExact.Binary24.coefficient_bounds
+#print axioms LoopedCircuitExact.Binary24.ideal_distance
+#print axioms LoopedCircuitExact.Binary24.exact_small
+#print axioms LoopedCircuitExact.Binary24.unit_onset
+#print axioms LoopedCircuitExact.signed_example
+#print axioms LoopedCircuitExact.wrong_stride_example
