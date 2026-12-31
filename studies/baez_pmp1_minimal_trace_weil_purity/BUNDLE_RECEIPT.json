@@ -1,0 +1,17 @@
+{
+  "certificate_refusals": 28,
+  "certificate_sha256": "c7b14b4f9e6d34b119da6ef0ea63c9ea642d9d370bb6aa3f6671d93aaa14d0e8",
+  "certificate_tamper_cases": 14,
+  "crash_as_kill": 0,
+  "crash_controls": 24,
+  "exactness_controls": 38,
+  "files": 9,
+  "guard_controls": 48,
+  "manifest_entries": 8,
+  "math_mutation_kills": 30,
+  "math_sha256": "4f8928185091d84251d957709fce998a359bb41b2e86b28649aec5754c9b4ed1",
+  "paired_mutations": 15,
+  "python_cache_entries": 0,
+  "replay_stdout_sha256": "65c0247b48b37ffc47fb53cc17c1c8aa61769453160c3f7c252b25afaccd5352",
+  "schema": 1
+}
