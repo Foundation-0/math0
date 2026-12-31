@@ -79,6 +79,8 @@ On the `Z_I` side, deleting `v` drops the polynomial by at least `1 + lam * (1 +
 
 ## 4. Matching upper bound and exact phase law `lim k^2 * lam_c(k) = 2`
 
+Define the uniform critical fugacity as the supremum of all positive $L$ such that the uniform-demand inequality holds for every eligible graph and every $0<\lambda\le L$. Define the varying-demand critical fugacity analogously over every eligible graph and every demand vector with entries between zero and $k$. Both require an entire initial interval; no monotonicity of the valid-fugacity set is assumed.
+
 ### Theorem 4 (`GeneralTaletskii.hc_upper_bound_counterexample`)
 
 For every `k >= 4`, let `G_k* = k K_{k+2} U (k + 2) K_1`, which has `n = (k + 1)(k + 2)` vertices and exact average degree `2|E| / n = k`. At `lam = 2 / ((k - 1)(k - 2))`:

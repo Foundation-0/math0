@@ -4,7 +4,7 @@ This study extends Taletskii's inequality between `k`-dominating sets and indepe
 
 ## Plain-language summary
 
-In a finite simple graph `G = (V, E)`, an independent set contains no two adjacent vertices, and a `k`-dominating set `D` forces every vertex outside `D` to have at least `k` neighbors inside `D`. Weighting every set `S` by `lam^{|S|}` turns the unweighted counts `i(G)` and `D_k(G)` into the hard-core independence polynomial `Z_I(G; lam)` and the `k`-domination polynomial `Z_D(G, k; lam)`.
+In a finite simple graph `G = (V, E)`, an independent set contains no two adjacent vertices, and a `k`-dominating set `D` forces every vertex outside `D` to have at least `k` neighbors inside `D`. Weighting independent sets `A` by `lam^{|A|}` and dominating sets `D` by `lam^{|V \ D|}` turns the unweighted counts `i(G)` and `D_k(G)` into the hard-core independence polynomial `Z_I(G; lam)` and the `k`-domination polynomial `Z_D(G, k; lam)`.
 
 At `lam = 1`, `D_k(G) <= i(G)` holds for all graphs with average degree at most `k` when `k <= 3` and fails for all `k >= 4`. Lowering `lam` restores the inequality for every `k >= 1`, and the critical fugacity `lam_c(k)` drops at the exact quadratic rate `2 / k^2`.
 
@@ -20,7 +20,7 @@ At `lam = 1`, `D_k(G) <= i(G)` holds for all graphs with average degree at most 
 
 - **Connected counterexample for `k = 5` (exact Python brute force):** Joining a 2-block 6-regular ring `Ring(2*(K_7 - e))` to a pendant star `K_{1,4}` gives a connected 19-vertex graph with `47` edges (`2|E| = 94 < 95`), `D_5 = 1,359`, and `i = 1,245`, verified over all `2^19 = 524,288` subsets.
 
-- **Connected `k = 4` remains open:** Disconnected counterexamples exist strictly below average degree `4`, such as `5 K_6 U 8 K_1` (`38` vertices, average degree `75/19`, `D_4 = 5,153,632 > 4,302,592 = i`). Wiring `K_6` blocks into a connected 5-regular ring or bridged pair drops the per-surplus domination gain below the connected deficit cost of `K_{1,4}`, leaving connected `k = 4` open.
+- **Connected `k = 4` remains open:** Disconnected counterexamples exist strictly below average degree `4`, such as `5 K_6 U 8 K_1` (`38` vertices, average degree `75/19`, `D_4 = 5,153,632 > 4,302,592 = i`). Wiring `K_6` blocks into a connected 5-regular ring or bridged pair drops the per-surplus domination gain below the connected deficit cost of `K_{1,4}`, leaving connected `k = 4` open. The companion [Math0 #361](https://github.com/Foundation-0/math0/pull/361) proves the potential bound for connected `{4,5,6}`-degree graphs other than `K_6`, while [#363](https://github.com/Foundation-0/math0/pull/363) refutes that potential bound on all connected graphs (a degree-`{1,4}` example); neither closes the original connected inequality. See [the conditional Lean obstructions](connected_k4_lean/CONNECTED_K4_LEAN_FINDINGS.md).
 
 ## Files
 
