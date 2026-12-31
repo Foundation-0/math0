@@ -72,7 +72,6 @@ CPU only, Intel i9-11900H, GCC 16.2.1 and Python 3.14.8. No GPU or Lean executio
 | Same 24 grids, wall after compilation | 257.793390720 | [grids](logs/grids.txt) |
 | Labelled backtracking through 8, wall | 10.129956779 | [backtrack](logs/backtrack.txt) |
 | Separate regeneration of backtracking and 24 grids, wall | 248.025158747 | [replay](logs/replay.txt) |
-| Ten-family search, wall including build | 38.262760149 | [hunt](hunt/hunt.log) |
 | Additional C15 screen and search, wall | 40.200323099 | [C15](logs/extra15.txt) |
 
 The first integer and CRT computations sum to 824.924539 CPU seconds. The separate replay matched all C11 grids and backtracking output byte for byte. [R4.txt](R4.txt) is the common standard output of three isolated modes. All 20 semantic mutations were rejected. [R4 timings and hashes](logs/r4.txt) describe how to repeat the checks.
