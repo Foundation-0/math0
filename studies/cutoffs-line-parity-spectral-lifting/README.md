@@ -36,7 +36,7 @@ The wrapper builds an object in a temporary directory, treats warnings as errors
 
 ## Full finite geometry replay
 
-Use a C++20 GCC toolchain with libstdc++ on an x86 CPU supporting POPCNT. The full sequential search needs several minutes and several hundred MB. It uses temporary binaries. The original search sources from the supplied line study have been instrumented to export the consistent cap masks and final cube layers.
+Use a C++20 GCC toolchain with libstdc++ on an x86 CPU supporting POPCNT. The full sequential search needs several minutes and several hundred MB. It uses temporary binaries. The local copies of `census/box.cpp`, `census/layers.cpp` and `census/control34.txt` come from [Math0 #374](https://github.com/Foundation-0/math0/pull/374), pinned at `9b5fa6fe327cac76ad271c146eab0a3f9ab074a3`, directory `studies/problem51-anti-prior-obstructions/`. The control file is byte-identical (Git blob `51a66da8e535b45ea4d074d7a47d8025d58e003b`); the programs are instrumented copies exporting consistent cap masks and final cube layers. They are retained for standalone replay, not a second discovery. The 34-point source and copied-cap bound are also reported in [#375](https://github.com/Foundation-0/math0/pull/375); the trace and affine-sign inputs come from [#373](https://github.com/Foundation-0/math0/pull/373). This PR should follow those source studies.
 
 ```sh
 ./census/replay.sh
