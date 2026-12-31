@@ -1,0 +1,40 @@
+{
+  "exactness_probes": 15,
+  "file_count": 8,
+  "hygiene_probes": 13,
+  "modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "mutations": {
+    "certificate_tamper_refusals": {
+      "oracle": 8,
+      "primary": 8
+    },
+    "crash_as_kill": 0,
+    "injected_crash_controls": 12,
+    "source_logic_kills": {
+      "oracle": 38,
+      "primary": 38
+    }
+  },
+  "program_stdout_sha256": {
+    "independent_oracle.py": "fa90c3ef39220d10d6dce69b0f7525f2815a22deca76761d8017f2b3cb402526",
+    "mutate_conj33_dichotomy.py": "70ff6bb68f978225aea1e2c4ce2fe402f9a266b6a65ffd7d2f11a14a9888f780",
+    "verify_conj33_dichotomy.py": "f6bfb96af07d4e6a4e9651dc72638181d5587bd3f79475ec0d55e6718e7cb7ec"
+  },
+  "refusal_probes": 16
+}
