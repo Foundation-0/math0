@@ -34,4 +34,4 @@ The formal module proves the algebra, the orthogonality, the row and column weig
 
 The record also reports a decoder experiment in which the older distance-7 code had fewer logical failures on uniformly random weight-4 errors (52164 against 57897 out of 10009125 supports). The distance improvement is exact, but a stochastic decoder advantage is not claimed, and no threshold claim is made.
 
-Prior-art coverage is limited to the snapshots named in the discovery record. The code does not beat [[128, 20, 12]] at k*d^2/n = 22.5, and worldwide novelty is not established.
+Prior-art coverage is limited to the board snapshot cited and checksummed in [README.md](README.md#qualification), with the exact comparison rows in [data/board-comparison.csv](data/board-comparison.csv). No unspecified discovery-record literature index is relied upon. The code does not beat [[128, 20, 12]] at k*d^2/n = 22.5, and worldwide novelty is not established.
