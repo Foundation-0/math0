@@ -7,33 +7,54 @@ over the Grassmannian of 2-dimensional subspaces.
 
 ## What the code does
 
-The Lean package `PrimeModP2Lifting` proves that if a rank-R binary scheme
-D agrees with the matrix multiplication tensor T modulo a prime p, then any
-lift of D to a rank decomposition modulo p-squared needs at least mu extra
-rank-one terms, where mu is the flattening rank of the defect tensor over the
-coset of the tangent space. The proof works for every prime p, with p = 2 and
-p = 3 as special cases.
+For a base decomposition D, let β be its defect and J its first-order
+lifting space modulo p. Define μ_i as the minimum mode-i flattening rank
+of any tensor in the affine coset β + im J. Over F2 the sign of β does not
+matter. An exclusion of every rank at most 1 in the coset gives μ_i ≥ 2;
+a rank-2 tensor in the coset gives μ_i ≤ 2. Neither condition alone proves
+equality. This is a flattening-rank bound, not an explicit integer lift.
 
-The C++ tool `grcover` searches for 2-dimensional subspaces that certify
-mu = 2 for a given scheme and mode. It uses an exact cover of the Grassmannian
-Gr(2, 16) built from GF(256) graph items and line items, plus a round-based
-random cover with exact leftover enumeration.
+The Lean package `PrimeModP2Lifting` proves the general conditional
+obstructions for every prime p, including p = 2 and p = 3. The
+`grassmann_dual_cover_*` theorems assume the dual-cover, annihilation and
+defect-pairing conditions. In particular, `no_mod_p2_lift_of_dual_cover`
+assumes a mode-1 dual cover of every span of at most two vectors and rules
+out lifts with at most two extra integer rank-one terms. These hypotheses
+are not instantiated in Lean for any of the seeds shipped here.
 
-The Python script `verify_witnesses.py` independently replays every witness
-file. It parses the seed tensors from scratch, rebuilds the defect and the
-tangent space with its own Gaussian elimination, and checks that each witness
-has flattening rank at most 2 and satisfies the affine perturbation equation.
-It shares no code with the C++ tool.
+The C++ tool `grcover` searches for dual covers and candidate affine
+witnesses, including an exact Grassmannian enumeration method using
+GF(256) graph items and line items and a round-based search with leftover
+enumeration. A successful complete dual cover would certify a lower bound;
+no completed cover output is included here. The rank-1 dual spectrum probe
+in `results/spectrum1.log` reports zero rank-1 duals in the 15 tested cells.
+That observation is not an exclusion of rank-1 tensors from the affine
+coset and does not alone establish μ_i ≥ 2.
+
+The Python script `verify_witnesses.py` independently replays each shipped
+witness over F2. It rebuilds the defect and tangent space and checks the
+flattening rank and affine perturbation equation. It shares no code with
+the C++ tool. It does not construct or recheck an R+2-term integer
+mod-4 decomposition.
 
 ## Results
 
-All 15 cells of the 4x4x4 scheme table resolve to mu = 2. Four cells that were
-previously open (f444 mode 3, path47 mode 2, atgl mode 3, c3 mode 1) each have
-an explicit weight-2 witness in `results/`. The rank-1 dual spectrum probe
-finds zero rank-1 dual tensors for every scheme and mode, which means the
-mu = 2 witnesses must come from weight-2 perturbations rather than weight-1.
+Seven witnesses in `results/` give μ_i ≤ 2 for four seed/mode cells:
 
-The f445 and optf445 seeds (4x4x5, rank 60) remain open. The round-based cover
+| Seed | Mode | Rank-2 F2 witnesses |
+|---|---:|---|
+| f444 | 3 | `f444_mode3_witness.txt` |
+| path47 | 2 | `path47_mode2_witness_132_8320.txt`, `path47_mode2_witness_768_183.txt` |
+| atgl | 3 | `atgl_mode3_witness_8224_32779.txt` |
+| c3 | 1 | `c3_mode1_witness_3590_57504.txt`, `c3_mode1_witness_3598_57512.txt`, `c3_mode1_witness_3654_57568.txt` |
+
+The witness replay confirms rank exactly 2 for the displayed tensors, not
+that the coset minimum equals 2. The other eleven cells have no upper-bound
+witness in this package. No all-15-cell equality or integer-lift claim is
+made. Related [#424](https://github.com/Foundation-0/math0/pull/424) studies
+mod-4 integer checks separately; its evidence is not part of this package.
+
+The f445 and optf445 seeds (4x4x5, rank 60) remain open here. The round-based cover
 was started for f445 mode 1 but did not finish within the time budget.
 
 ## Layout
