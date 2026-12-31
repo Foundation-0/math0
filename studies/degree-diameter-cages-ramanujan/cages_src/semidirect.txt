@@ -1,0 +1,9 @@
+k=8 sessions=35 truncated=0 nodes=753513 found=0
+k=9 sessions=35 truncated=1 nodes=3301680 found=0
+k=10 sessions=97 truncated=11 nodes=9679776 found=0
+k=11 sessions=128 truncated=16 nodes=17076956 found=0
+k=12 sessions=294 truncated=44 nodes=55962697 found=0
+k=13 sessions=293 truncated=65 nodes=82697308 found=0
+k=14 sessions=504 truncated=187 nodes=206729519 found=0
+k=15 sessions=483 truncated=229 nodes=226847758 found=0
+k=16 sessions=497 truncated=288 nodes=268433730 found=0
