@@ -1,0 +1,49 @@
+{
+  "files": {
+    "MANUSCRIPT.md": "27e1ae2179e5384cce76ab8f76ba10543db4e27886f7416f54f423e16b5e9aea",
+    "README.md": "bda476d68cdd37c6acff98a31836fce461d69dd1ff280197712b89280dd3c507",
+    "STUDY_REPORT.md": "977c8449d7ba956e856cb8355725a054779c4447a99f4f2dd273e867d8cc5185",
+    "hg_r4_certificates.json": "9f259626a8fb8945a31a3e48cdbbcc9e9f8ab863e1a793f08b9974ec82c88161",
+    "independent_checks.py": "a7cc9a16b261a0647b8bdb66c7b606aa5fd3fc126a56fbfe064721398ff0570d",
+    "mutate_hg_r4.py": "10181117743d180a74d44d699a51913c21cfc3a510ce38e9a577c9dea5005506",
+    "run_r4.py": "2b62a6c4abd81a8d3929ac391d728d2567527a9ecfe82be946526492e1255060",
+    "verify_hg_r4.py": "ae67957a7dd5a2af1202d79bb4cc337f6351285e764f933a38bf10cf184f8651"
+  },
+  "hygiene": {
+    "assertions": 0,
+    "dynamic_execution": 0,
+    "inexact_numbers": 0,
+    "text_hits": 0,
+    "true_division": 0
+  },
+  "independent_checks": "passed",
+  "mutation": {
+    "control_failures": 0,
+    "crash_as_kill": 0,
+    "crash_controls": 3,
+    "exception_only": 0,
+    "expected_refusals": 36,
+    "falsification_probes": 57,
+    "fresh_write": 5,
+    "json_value": 8,
+    "misattributed": 0,
+    "operational_controls": 1,
+    "prose_math": 2,
+    "scanner": 13,
+    "seal_integrity": 18,
+    "semantic_kills": 21,
+    "source_logic": 11,
+    "survivors": 0
+  },
+  "parity": {
+    "bundle_check": "read-only",
+    "generator": "passed",
+    "independent": "passed",
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ]
+  },
+  "scheme": "hg-r4-receipt-v2"
+}
