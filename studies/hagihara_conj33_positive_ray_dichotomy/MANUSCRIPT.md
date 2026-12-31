@@ -46,7 +46,7 @@ The cases above transcribe its \(R_P\) and \(d\), using \(2t^3/27=2(1+9p_2)^{3/2
 
 The earlier case study treats necessity for \(p_0=-1/3,\ p_1>0\). [Case study](https://github.com/Foundation-0/math0/tree/e5aa115811e09d27d8585e586d18ea8a10f5d8b7/studies/hagihara-conjecture-3-3-case-ii2)
 
-The earlier [#515 necessity study, pinned manuscript](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md) is open and unmerged at the time of this revision. Its Theorem A already establishes dimension at most one under strict failure, and its Sections 3–8 give the reductions and cone argument restated in Sections 2–6 below. Merged [#512](https://github.com/Foundation-0/math0/pull/512) (Corollary 2) already excludes ultimately positive solutions for eventual negative Q in its covered cases; [#511](https://github.com/Foundation-0/math0/pull/511) addresses the related Example 3.7. The incremental contribution relative to these corpus works is the existence of an avoiding line for bounded failure by compactness, its orientation via the determinant (Section 3), and the observation estimate on that line in the double-root cases (Section 7). This gives exactly one positive ray for eventual positive Q and no positive solution for eventual negative Q throughout the stated regime. The reused arguments below are included for self-contained exposition, not claimed as new. No external priority is asserted.
+The earlier [#515 necessity study, pinned manuscript](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md) is open and unmerged at the time of this revision. Its Theorem A already establishes dimension at most one under strict failure, and its Sections 3–8 give the reductions and cone argument restated in Sections 2–6 below. Merged [#512](https://github.com/Foundation-0/math0/pull/512) (Corollary 2) already excludes ultimately positive solutions for eventual negative Q in its covered cases; [#511](https://github.com/Foundation-0/math0/pull/511) addresses the related Example 3.7. The incremental contribution relative to these corpus works is the existence of an avoiding line for bounded failure by compactness, the approach to the real coordinate on that line and its orientation via the determinant (Section 3), and the observation estimate on that line in the double-root cases (Section 7). This gives exactly one positive ray for eventual positive Q and no positive solution for eventual negative Q throughout the stated regime. The reused arguments below are included for self-contained exposition, not claimed as new. No external priority is asserted.
 
 ## 2. Unbounded negative \(Q\)
 
@@ -64,7 +64,7 @@ The strict inequality uses invertibility, which ensures the initial triple of th
 
 ## 3. The separating line for a dominant pair
 
-Cone entry, rotation, uniqueness and approach to the real coordinate are restated from #515 §3 (Dominant-Pair Lemma). The compactness existence and determinant orientation arguments are the incremental steps here.
+Cone entry, rotation and uniqueness are restated from #515 §3 (Dominant-Pair Lemma). The approach to the complex coordinate inside the cone is also there; the compactness existence, approach to the real coordinate on the avoiding line, and determinant orientation arguments are the incremental steps here.
 
 Suppose a real invertible three-dimensional recurrence has coordinates \((r,w)\in\mathbb R\times\mathbb C\). Write its update as
 
@@ -306,7 +306,7 @@ The gap coefficient is \(-p_1/4-\alpha_1/8>0\). Thus the gap and angle give dive
 
 The coupling example from the necessity study has \(P=1/(n+1)\), \(Q=-4/27-1/(n+1)\), \(k=3/2\), \(\beta_1=9/4,\ \alpha_1=-9/8\). The coefficients of \(x\) in \(N_{02}\) and \(N_{21}\) are \(8/9\) and \(15/4\). In the square-root slow scaling, \(N_{02}\) leads the column into the slow plane and \(hN_{21}\) leads the row into the real coordinate. Their norms have product of order \(x^{5/2}\).
 
-The scaling of the real variable cancels in this product up to factors tending to one. Bounded changes of slow basis with bounded inverses preserve the order. This corrects the universal \(O(x^3)\) product estimate. The individual cross-entry estimates above hold also for this example.
+The scaling of the real variable cancels in this product up to factors tending to one. Bounded changes of slow basis with bounded inverses preserve the order. This example rules out an \(O(x^3)\) estimate covering both regimes. Its coefficients are witness W8 in the [pinned #515 claims specification](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/CLAIMS_SPEC.md). The public #515 §8.2 already gives the distinct Euler and square-root orders; this is an illustration, not an erratum. The individual cross-entry estimates above hold also for this example.
 
 ## 7. Observing the avoiding line in the double-root cases
 
