@@ -41,7 +41,11 @@ exited 0.
 ## Scope of the claims
 
 H(9,13) <= 134 and H(2,24) <= 427 rest only on the witnessed mark
-lists. The lower bound 131 for H(9,13) and the value H(8,13) = 128 are
-previously reported results, not re-derived here. H(2,24) = 427 rests
-on the established optimal 24-mark span of 425, taken as an explicit
-input. Exact optimality at 134 remains open.
+lists. The value 134 improves the upper bound 135 reported in [Baoxin Xiu, Changjun Fan and Meilian Liang, *On Disjoint Golomb Rulers*, arXiv:1405.4535v1 (2014), Table II](https://arxiv.org/pdf/1405.4535v1#page=6);
+this comparison does not establish world priority. No stronger lower
+bound than the basic count 117 or exact H(8,13) value is asserted.
+The lemma `step` has an unused conditional 8-ruler hypothesis and adds
+nothing to `bound`. H(2,24) = 427 rests on the optimal span 425
+reported by [distributed.net, OGR-24 completion announcement, 1 November 2004](https://blogs.distributed.net/2004/11/), taken as an explicit input. The witness pair
+is a translated optimal ruler and its reflection, not a new search
+result. Exact optimality at 134 remains open.
