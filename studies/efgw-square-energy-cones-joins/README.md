@@ -1,19 +1,19 @@
-# Square energy of cones and joins: s⁻ ≥ n for joins with no dominating vertex
+# Square energy of cones and joins: conditional s⁻ ≥ n for joins with no dominating vertex
 
 Let G be a graph on n vertices with adjacency matrix A. Write A = P − N, where P and N are positive semidefinite and PN = 0. The *square energies* are s⁺ = ‖P‖² and s⁻ = ‖N‖² (Frobenius norm). They are the sums of the squares of the positive and of the negative eigenvalues. The conjecture of Elphick, Farber, Goldberg and Wocjan says that min(s⁺, s⁻) ≥ n − 1 for every connected graph.
 
 A *join* G₁ ∨ G₂ joins two non-empty graphs by adding every edge between them. A *cone* is a join where one side is a single vertex, and a *dominating vertex* is one adjacent to all others.
 
-This study proves lower bounds for s⁻ on cones and joins. The conjecture for all connected graphs is not addressed.
+This study develops lower-bound arguments for s⁻ on cones and joins. The new join results B, C and D are conditional on cograph theorems from an unavailable earlier report. The conjecture for all connected graphs is not addressed.
 
 ## Results
 
 | Result | Statement | Status |
 |---|---|---|
 | Theorem A | s⁻ ≥ n − 1 for every cone, with equality iff the graph is a star or Kₙ | Zhang 2024, Corollary 1.11 (already known) |
-| Theorem B | s⁻ ≥ n − 1 for every join, with equality iff star or Kₙ | the bound follows from the 2026 preprint below if that is correct; the equality statement was not found in the sources I read |
-| **Theorem C** | **s⁻ ≥ n for every join with n ≥ 2 and no dominating vertex.** C₄ attains equality, and the inequality is strict unless G is a cograph | not found in the sources I read |
-| Corollary D | min(s⁺, s⁻) ≥ n − k if V(G) splits into k cones and any number of joins as in Theorem C | short consequence of the above |
+| Theorem B | s⁻ ≥ n − 1 for every join, with equality iff star or Kₙ | conditional on Theorems 5 and 6 of the earlier report; the equality statement was not found in the sources I read |
+| **Theorem C** | **s⁻ ≥ n for every join with n ≥ 2 and no dominating vertex.** C₄ attains equality, and the inequality is strict unless G is a cograph | conditional on Theorems 5 and 6 of the earlier report; not found in the sources I read |
+| Corollary D | min(s⁺, s⁻) ≥ n − k if V(G) splits into k cones and any number of joins as in Theorem C | conditional on B, C and Theorem 1 of the earlier report |
 
 The hypothesis of Theorem C is needed: K₄ minus an edge is a join with a dominating vertex and s⁻ ≈ 3.44 < 4.
 
@@ -64,13 +64,13 @@ Deleting a non-support never isolates a vertex of H.
 
 ## Cones and joins: s⁻ ≥ n − 1
 
-**Theorems A and B.** If G = G₁ ∨ G₂ with both sides non-empty, then s⁻(G) ≥ n − 1, with equality iff G is a star or Kₙ.
+**Theorems A (known for cones) and B (conditional for joins).** If G = G₁ ∨ G₂ with both sides non-empty, then s⁻(G) ≥ n − 1, with equality iff G is a star or Kₙ.
 
 *Proof.* Induct on n. If a side has an induced P₃, delete the vertex given by Lemma 1. The side stays non-empty, so s⁻(G) > (n − 2) + 1. Otherwise both sides are disjoint unions of cliques and G is a connected cograph, so Theorem 5 of the earlier report (see "Dependencies") applies. Cones are the case |V₁| = 1. Equality fails if a side has an induced P₃. Theorem C excludes graphs with no dominating vertex. For cones the equality cases are Zhang's Corollary 1.11. ∎
 
 ## Joins with no dominating vertex: s⁻ ≥ n
 
-**Theorem C.** If G is a join with n ≥ 2 and no dominating vertex, then s⁻(G) ≥ n. C₄ attains equality. If G is not a cograph the inequality is strict.
+**Theorem C (conditional on the earlier cograph theorems).** If G is a join with n ≥ 2 and no dominating vertex, then s⁻(G) ≥ n. C₄ attains equality. If G is not a cograph the inequality is strict.
 
 *Proof.* Let H₁, H₂ be the complements of the sides. "No dominating vertex" means neither has an isolated vertex. Induct on n.
 
@@ -82,7 +82,7 @@ Deleting a non-support never isolates a vertex of H.
      * If V₁ is not W, then G − W is a join, and Theorem B gives s⁻(G) > (n − 3) + 4 = n + 1.
      * If V₁ = W, then G − W = G₂ has n − 2 vertices. Its vertex z (a leaf of H₂) is adjacent to all others except u. So G₂ − u is a cone and s⁻(G₂) ≥ s⁻(G₂ − u) ≥ n − 4. Hence s⁻(G) > (n − 4) + 4 = n. ∎
 
-**Corollary D.** If V(G) has a partition into k sets inducing cones (single vertices allowed) and any number of sets inducing joins with no dominating vertex, then min(s⁺, s⁻) ≥ n − k. With k = 0 this gives min(s⁺, s⁻) ≥ n for connected or disconnected G.
+**Corollary D (conditional on B, C and the earlier report).** If V(G) has a partition into k sets inducing cones (single vertices allowed) and any number of sets inducing joins with no dominating vertex, then min(s⁺, s⁻) ≥ n − k. With k = 0 this gives min(s⁺, s⁻) ≥ n for connected or disconnected G.
 
 *Proof.* Superadditivity, Theorems B and C, and Theorem 1 of the earlier report (s⁺ ≥ n when both sides have at least 2 vertices). With k = γ(G) and only cones this is Zhang's bound. ∎
 
@@ -90,7 +90,7 @@ Deleting a non-support never isolates a vertex of H.
 
 * C₄: s⁻ = n = 4 exactly. Stars and Kₙ: s⁻ = n − 1 exactly.
 * For **all** joins with no dominating vertex and n ≤ 8, the verifier certifies exactly that C₄ is the only equality case. For 5 ≤ n ≤ 8 the least value is attained by 2K₁ ∨ (K₁ + K_{n−3}), with s⁻ − n about 0.741, 1.196, 1.512 and 1.747.
-* That this family stays extremal, or that C₄ is the only equality case for all n, is not proved. By Theorem C any other equality case is a cograph.
+* That this family stays extremal, or that C₄ is the only equality case for all n, is not proved. Conditional on Theorem C, any other equality case is a cograph.
 * The approach s⁻ − (n − 1) → 0 for a star joined to a triangle (from the earlier report) does not conflict with Theorem C, because that graph is not a join.
 
 ## Checks
@@ -112,7 +112,7 @@ Eigenvalue sums are rational enclosures. Equality cases are certified by charact
 
 **Lean 4.36.0 with Mathlib** (`SquareEnergyConesJoins.lean`, no `sorry`, no `native_decide`): compiles with exit code 0. It proves over the reals the scalar form of Lemma 1, the Cauchy-Schwarz step, the scalar form of Lemma 2 and the induction arithmetic. Each of `p3_poly`, `p3_heavy_row`, `block_cs`, `heavy_block`, `pair_cost` and `red_bound` depends only on `propext`, `Classical.choice` and `Quot.sound`. I compiled it against a prebuilt Mathlib for 4.36.0. The `math0` toolchain pin is 4.33.1 and I did not test that version.
 
-It does **not** formalise graphs, spectral theory, inequality (1), Lemma 3 or the cited theorems. Theorem C is a paper proof with a machine-checked scalar core, not a machine-checked theorem.
+It does **not** formalise graphs, spectral theory, inequality (1), Lemma 3 or the cited theorems. Theorem C is a conditional paper argument with a machine-checked scalar core, not a machine-checked theorem.
 
 | Item | SHA-256 |
 |---|---|
@@ -120,7 +120,7 @@ It does **not** formalise graphs, spectral theory, inequality (1), Lemma 3 or th
 
 ## Dependencies
 
-* Theorems B and C use Theorems 5 and 6 of an earlier report on square energy (cographs), and Corollary D uses its Theorem 1. Those are paper proofs. That report is not part of this study, so the cograph cases are taken as given here.
+* Theorems B and C use Theorems 5 and 6 of an earlier report on square energy (cographs), and Corollary D uses its Theorem 1. Those are paper proofs. That report is not part of this study and its proofs cannot be checked here. Accordingly B, C and D are conditional on those statements, not established unconditionally by this study.
 * The equality case of Theorem A uses Zhang's paper.
 
 ## Still open
