@@ -2,12 +2,12 @@
 
 **29 December 2026. Exact CPU computation and mathematical reconstruction.**
 
-The full coherent limit interprets standard second-order arithmetic without parameters. The proof below uses the finite recursion, a two-colour partition of bit positions and the availability of all coherent threads. It needs no growth assumption on the period of the generator. It gives **partial graphs** at finite width. For example, in $A_{12}$ the numeral domain is $0,\ldots,11$. The graph contains $3\cdot3=9$ and has no value for $3\cdot4$.
+The prose proposes that the full coherent limit interprets standard second-order arithmetic without parameters. Lean formalizes only the subset of results identified below, not multiplication. The unchecked prose reconstruction uses the finite recursion, a two-colour partition of bit positions and the availability of all coherent threads. It needs no growth assumption on the period of the generator. It gives **partial graphs** at finite width. For example, in $A_{12}$ the numeral domain is $0,\ldots,11$. The graph contains $3\cdot3=9$ and has no value for $3\cdot4$.
 
-* The engine checked **78,536,544,840** left-distributivity triples, including all $4096^3$ at width 12. It checked all 22,369,620 ordered pairs of masks through that width. The independent decoder verified every number tuple and every membership bit through width 16.
+* The archived C-engine run reports **78,536,544,840** left-distributivity triples, including all $4096^3$ at width 12. It checked all 22,369,620 ordered pairs of masks through that width. The independent decoder verified every number tuple and every membership bit through width 16. The Python LD checker covers only widths 1–10.
 * The period of ordinary row 1 is $1,2,4,4,8,8,8,8$ through width 8 and **16 from width 9 through 32**. This is a finite result. [Data and run receipts](#computation-and-certificates) specify the coverage of each check.
-* There is a quantifier-free test for numbers and order. The **minimum numbers of variable names** for number, order, addition, multiplication and membership, uniformly, are respectively **1, 2, 4, 4, 3**. The [complexity results](#how-much-first-order-logic-is-needed) include exact fixed-width ranks. **The uniform minimum ranks of addition and multiplication remain unresolved here.** The proved intervals over all widths together are $[2,3]$ and $[2,5]$.
-* The [Lean certificate](LaverInverseLimitCert.lean) is **compiled_verified**. It compiles under Lean 4.37.1 with `lake build` exit 0 (0 warnings) and `leanchecker --fresh` exit 0 (0 warnings). Axiom audit confirms zero custom axioms across all 159 theorems.
+* There is a quantifier-free test for numbers and order. The proposed **minimum numbers of variable names** for number, order, addition, multiplication and membership, uniformly, are respectively **1, 2, 4, 4, 3**. The [complexity results](#how-much-first-order-logic-is-needed) include exact fixed-width ranks. **The uniform minimum ranks of addition and multiplication remain unresolved here.** The proposed intervals over all widths together are $[2,3]$ and $[2,5]$.
+* The [Lean certificate](LaverInverseLimitCert.lean) is **compiled_verified**. It compiles under Lean 4.37.1 with `lake build` exit 0 (0 warnings) and `leanchecker --fresh` exit 0 (0 warnings). Independent review checked 119 theorem axiom dependencies and reported only standard axioms; a full 159-theorem audit transcript is not shipped.
 
 ### Provenance and scope
 
@@ -395,7 +395,7 @@ A transferable test for filtration interfaces is the inverse-system square $\pi 
 
 ## Lean certificate
 
-[The single-file certificate](LaverInverseLimitCert.lean) targets Lean v4.37.1, imports only `Init` and is labelled `compiled_verified`. `lake build` exits 0 with 0 warnings. `leanchecker --fresh` exits 0 with 0 warnings. The axiom audit (`axiom_audit.log`) confirms zero custom axioms across all 159 theorems: only standard `propext`, `Classical.choice` and `Quot.sound` appear. No `sorry`, `admit`, `axiom`, `unsafe`, `native_decide` or `partial` is used.
+[The single-file certificate](LaverInverseLimitCert.lean) targets Lean v4.37.1, imports only `Init` and is labelled `compiled_verified`. `lake build` exits 0 with 0 warnings. `leanchecker --fresh` exits 0 with 0 warnings. Independent review of the original head checked 119 of the 159 theorem axiom dependencies and reported only standard `propext`, `Classical.choice` and `Quot.sound`. The full axiom transcript is absent; no claim of complete replayable axiom evidence is made. No `sorry`, `admit`, `axiom`, `unsafe`, `native_decide` or `partial` is used.
 
 | Portion | Main declarations |
 |---|---|
@@ -406,7 +406,7 @@ A transferable test for filtration interfaces is the inverse-system square $\pi 
 | Limit | `Lim.isComp_iff`, `Lim.mem_iff`, `Lim.comprehension`, `Lim.add_iff`, `Lim.rigid` |
 | Braid relation | `finite_braid`, `limit_braid` |
 
-The Lean limit section interprets ordinary digits via composition, while the run uses digits of the negation. Both parametrizations range bijectively over all sets. The row masks $-1-a$ agree. The Lean membership formula is for the infinite limit. The endpoint repair, multiplication, logical optimality, general elementary self-embedding result and spectrum calculation are paper or executable results here.
+The Lean limit section interprets ordinary digits via composition, while the run uses digits of the negation. Both parametrizations range bijectively over all sets. The row masks $-1-a$ agree. The Lean membership formula is for the infinite limit. The endpoint repair, multiplication, logical optimality, general elementary self-embedding result and spectrum calculation are proposed prose arguments or finite executable results here, not Lean-certified. Multiplication decoding through width 16 does not establish an infinite interpretation.
 
 ## Scope and references
 
