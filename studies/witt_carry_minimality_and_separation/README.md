@@ -2,6 +2,8 @@
 
 This bundle proves bounds on the first nonzero Witt carry and gives exact checks for the finite parts of the proofs. A carry is the divided sum of integer lifts of a cancelling list of pure tensors. The [manuscript](MANUSCRIPT.md) defines the class and gives the proofs.
 
+The preceding [#538 manuscript](https://github.com/Foundation-0/math0/blob/e9d68fe8855f989f49c9b3bfa38a4bd2e040a4b6/studies/allprime_witt_carry_obstruction/MANUSCRIPT.md) already gives the Fano 28-term witness, odd-prime family, dimension-two vanishing and the length-seven floor. This work raises the binary floor from 8 to 13 and adds the dimension-three minimum, fixed-length separation, prime-field equivalence and seven-label test.
+
 | Question | Result |
 |---|---|
 | First binary length with nonzero carry | $13 \le L_2^* \le 28$. The lower bound uses 38,813 simultaneous lift checks. Lengths 13 through 27 remain open. |

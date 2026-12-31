@@ -14,8 +14,8 @@
     "untested_mutants": 0
   },
   "payload_sha256": {
-    "MANUSCRIPT.md": "90ba0e89817e49d4f4a24790a37e9c27d4a68d867eae5261fb5995a03d9cb0e5",
-    "README.md": "0ed944db881456123d78ba6f3b42fb9a25d4200c86b68465d8cd196cf331a245",
+    "MANUSCRIPT.md": "bd8adfd7b72ee7dfa84d96256a4ba65b19454a851067428e6a843b20a278df11",
+    "README.md": "223beb770340938c5a20e9323411658b94868a7db161ec080a20ab68e265e51e",
     "independent_checks.py": "7fbc11faa3027a1c0d7d6103d07c40d9b26eba4e356795faebaae06b2c6cff0a",
     "mutate_witt_minimality.py": "c713e4a67fff3c3333f9fc9deea157a86797d0e27856e5e9e208536ebbcc16c4",
     "run_r4.py": "f008eae051c5f8b5e3f4f5b855f790c90202cc2524e1d8d283699e49bd49ada5",

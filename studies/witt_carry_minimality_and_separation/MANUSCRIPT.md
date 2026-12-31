@@ -2,6 +2,10 @@
 
 A cancelling list of pure tensors can lift differently over the integers modulo $p^2$ and over the dual numbers. The difference is a tensor class. This paper bounds its first binary occurrence, constructs opposite witnesses for the two global unions, and proves a separation criterion over every prime field. A final section gives a finite seven-label extension of a projector test.
 
+## Relation to preceding work
+
+[Merged #538, All-Prime Witt Carry Obstruction](https://github.com/Foundation-0/math0/blob/e9d68fe8855f989f49c9b3bfa38a4bd2e040a4b6/studies/allprime_witt_carry_obstruction/MANUSCRIPT.md) establishes the fixed-tuple obstruction, the 28-term Fano witness (including its tangent rank and representative), the odd-prime family (including the ternary input used below), vanishing when a factor span has dimension at most two, and vanishing through length seven. Those results give $8\le L_2^*\le28$. This study reuses these inputs. Its additions relative to #538 are the lower bound 13, the dimension-three minimum 28, two-way fixed-length union separation, the prime-field equivalence and the finite seven-label test. The seven-label test does not establish feasibility of the full moment matrix and localizers of [#544](https://github.com/Foundation-0/math0/pull/544).
+
 ## Carry and tangent space
 
 Let $U=((x_i,y_i,z_i))_{i=1}^L$ be a tuple in $A\times B\times C$ over $\mathbb F_p$ with $\sum_i x_i\otimes y_i\otimes z_i=0$. Let $X,Y,Z$ be the spans of its factors and $W_X=\langle y_i\otimes z_i\rangle$, with $W_Y,W_Z$ defined cyclically. In the usual order of tensor factors put
