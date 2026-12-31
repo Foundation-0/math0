@@ -1,0 +1,5 @@
+Rows 45 tags {'N1 D': 25, 'N0': 3, 'N0 conditional': 2, 'N1 T': 15}
+Surviving pairs 50
+Previous pairs strictly dominated 13
+Strict count gains over earlier outputs 7
+Depth gains without count increase over best measured file by count then depth 38 of 41

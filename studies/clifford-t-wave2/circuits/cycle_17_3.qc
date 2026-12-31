@@ -1,0 +1,9240 @@
+.v a b c d e f g h i j k l m n o p q r s t 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+.i a b c d e f g h i j k l m n o p q r s t 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+BEGIN
+CNOT h 8
+H 7
+CNOT 7 8
+T 7
+T* 8
+CNOT 7 8
+CNOT 7 i
+CNOT i 8
+T* i
+T 8
+CNOT i 8
+CNOT 7 i
+H 7
+H 6
+CNOT 6 7
+T 6
+T* 7
+CNOT 6 7
+CNOT 6 j
+CNOT j 7
+T* j
+T 7
+CNOT j 7
+CNOT 6 j
+H 6
+H 5
+CNOT 5 6
+T 5
+T* 6
+CNOT 5 6
+CNOT 5 k
+CNOT k 6
+T* k
+T 6
+CNOT k 6
+CNOT 5 k
+H 5
+H 4
+CNOT 4 5
+T 4
+T* 5
+CNOT 4 5
+CNOT 4 l
+CNOT l 5
+T* l
+T 5
+CNOT l 5
+CNOT 4 l
+H 4
+H 3
+CNOT 3 4
+T 3
+T* 4
+CNOT 3 4
+CNOT 3 m
+CNOT m 4
+T* m
+T 4
+CNOT m 4
+CNOT 3 m
+H 3
+H 2
+CNOT 2 3
+T 2
+T* 3
+CNOT 2 3
+CNOT 2 n
+CNOT n 3
+T* n
+T 3
+CNOT n 3
+CNOT 2 n
+H 2
+H 1
+CNOT 1 2
+T 1
+T* 2
+CNOT 1 2
+CNOT 1 o
+CNOT o 2
+T* o
+T 2
+CNOT o 2
+CNOT 1 o
+H 1
+H 0
+CNOT 0 1
+T 0
+T* 1
+CNOT 0 1
+CNOT 0 p
+CNOT p 1
+T* p
+T 1
+CNOT p 1
+CNOT 0 p
+H 0
+T 0
+H q
+CNOT 0 q
+CNOT t 0
+CNOT q t
+T* q
+T* 0
+T t
+CNOT q t
+CNOT t 0
+CNOT 0 q
+H 0
+CNOT 0 p
+CNOT 1 0
+CNOT p 1
+T p
+T 0
+T* 1
+CNOT p 1
+CNOT 1 0
+CNOT 0 p
+H 1
+CNOT 1 o
+CNOT 2 o
+CNOT 2 1
+T 1
+T* o
+CNOT 2 1
+CNOT 2 o
+CNOT 1 o
+H 2
+CNOT 2 n
+CNOT 3 n
+CNOT 3 2
+T 2
+T* n
+CNOT 3 2
+CNOT 3 n
+CNOT 2 n
+H 3
+CNOT 3 m
+CNOT 4 m
+CNOT 4 3
+T 3
+T* m
+CNOT 4 3
+CNOT 4 m
+H 4
+CNOT 4 l
+CNOT 0 o
+CNOT 5 4
+CNOT l 5
+T* o
+T m
+T l
+T 4
+T* 5
+CNOT l 5
+CNOT 5 4
+CNOT 0 o
+CNOT 3 m
+CNOT 4 l
+H 5
+CNOT 4 k
+CNOT 5 4
+CNOT 6 4
+CNOT 6 5
+CNOT k 4
+T* k
+T 5
+T* 4
+CNOT k 4
+CNOT 6 5
+CNOT 6 4
+CNOT 5 4
+CNOT 4 k
+H 6
+CNOT 6 i
+CNOT 6 j
+CNOT 7 j
+CNOT 1 n
+CNOT 7 6
+T* n
+T* i
+T 6
+T* j
+CNOT 7 6
+CNOT 1 n
+CNOT 7 j
+CNOT 6 j
+CNOT 6 i
+H 7
+CNOT 7 g
+CNOT 8 g
+CNOT 7 i
+CNOT 5 k
+CNOT i 8
+T k
+T i
+T g
+T* 8
+CNOT i 8
+CNOT 5 k
+CNOT 7 i
+CNOT 8 g
+CNOT 7 g
+CNOT h g
+CNOT 7 g
+CNOT 8 g
+CNOT 7 h
+CNOT 8 7
+T* h
+T 7
+T* g
+CNOT 8 7
+CNOT 7 h
+CNOT 8 g
+CNOT 7 g
+CNOT h g
+CNOT 7 i
+CNOT 8 7
+CNOT 8 7
+CNOT 7 i
+CNOT h 8
+CNOT g 8
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+H 7
+CNOT 6 i
+CNOT 7 i
+CNOT 6 j
+CNOT 3 l
+CNOT 2 n
+CNOT 7 6
+T n
+T* l
+T j
+T* 6
+T i
+CNOT 7 6
+CNOT 2 n
+CNOT 6 j
+CNOT 7 i
+CNOT 6 i
+H 6
+CNOT 5 j
+CNOT 2 m
+CNOT 6 5
+CNOT j 6
+T* m
+T* j
+T* 5
+T 6
+CNOT j 6
+CNOT 6 5
+CNOT 5 j
+H 5
+CNOT 4 k
+CNOT 5 k
+CNOT 5 4
+T* 4
+T k
+CNOT 5 4
+CNOT 5 k
+CNOT 4 k
+H 4
+CNOT 4 l
+CNOT 1 o
+CNOT 4 3
+T o
+T* 3
+T l
+CNOT 4 3
+CNOT 1 o
+CNOT 4 l
+CNOT 3 l
+H 3
+CNOT 3 m
+CNOT 3 2
+T* 2
+T m
+CNOT 3 2
+CNOT 3 m
+CNOT 2 m
+H 2
+CNOT 1 n
+CNOT 2 n
+CNOT 2 1
+T* 1
+T n
+CNOT 2 1
+CNOT 2 n
+CNOT 1 n
+H 1
+CNOT 0 o
+CNOT 1 o
+CNOT 1 0
+T* 0
+T o
+CNOT 1 0
+CNOT 1 o
+CNOT 0 o
+H 0
+CNOT 0 q
+CNOT q t
+T q
+T* t
+CNOT q t
+CNOT 0 q
+H p
+CNOT q p
+CNOT 0 p
+CNOT p t
+T* p
+T t
+CNOT p t
+CNOT 0 p
+CNOT q p
+CNOT 0 q
+CNOT 0 q
+CNOT q p
+CNOT 0 p
+CNOT 0 p
+H 0
+CNOT 0 o
+CNOT 1 o
+CNOT 1 0
+T 0
+T* o
+CNOT 1 0
+CNOT 1 o
+CNOT 0 o
+H 1
+CNOT 1 n
+CNOT 2 n
+CNOT 2 1
+T 1
+T* n
+CNOT 2 1
+CNOT 2 n
+H 2
+CNOT 2 m
+CNOT 3 m
+CNOT 3 2
+T n
+T 2
+T* m
+CNOT 3 2
+CNOT 1 n
+CNOT 3 m
+CNOT 2 m
+H 3
+CNOT 2 l
+CNOT 3 2
+CNOT 4 2
+CNOT 4 3
+CNOT l 2
+T* l
+T 3
+T* 2
+CNOT l 2
+CNOT 4 3
+CNOT 4 2
+CNOT 3 2
+CNOT 2 l
+H 4
+CNOT 4 j
+CNOT 4 k
+CNOT 5 k
+CNOT 0 n
+CNOT 5 4
+T* n
+T* j
+T 4
+T* k
+CNOT 5 4
+CNOT 0 n
+CNOT 5 k
+CNOT 4 k
+CNOT 4 j
+H 5
+CNOT 5 j
+CNOT 6 j
+CNOT 3 l
+CNOT 2 m
+CNOT 6 5
+T m
+T l
+T 5
+T* j
+CNOT 6 5
+CNOT 2 m
+CNOT 3 l
+CNOT 6 j
+H 6
+CNOT 6 i
+CNOT 7 i
+CNOT 3 k
+CNOT 7 6
+T* k
+T 6
+T* i
+CNOT 7 6
+CNOT 3 k
+CNOT 7 i
+CNOT 6 i
+H 7
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 7 g
+CNOT 8 7
+T j
+T* g
+T 7
+T* f
+CNOT 8 7
+CNOT 5 j
+CNOT 7 g
+CNOT 8 f
+CNOT 7 f
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 6 h
+CNOT 7 6
+CNOT 6 8
+CNOT h 8
+CNOT h 6
+T* h
+T 6
+T f
+T* 8
+CNOT h 6
+CNOT h 8
+CNOT 6 8
+CNOT 7 6
+CNOT 6 h
+CNOT 8 f
+CNOT 7 f
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+CNOT g 8
+CNOT f 8
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+H 7
+CNOT 6 h
+CNOT 7 h
+CNOT 6 i
+CNOT 7 6
+T i
+T* 6
+T h
+CNOT 7 6
+CNOT 6 i
+CNOT 7 h
+CNOT 6 h
+H 6
+CNOT 5 i
+CNOT 6 5
+CNOT i 6
+T* i
+T* 5
+T 6
+CNOT i 6
+CNOT 6 5
+CNOT 5 i
+H 5
+CNOT 4 j
+CNOT 5 j
+CNOT 4 k
+CNOT 5 4
+T k
+T* 4
+T j
+CNOT 5 4
+CNOT 4 k
+CNOT 5 j
+CNOT 4 j
+H 4
+CNOT 3 k
+CNOT 4 k
+CNOT 1 m
+CNOT 4 3
+T* m
+T* 3
+T k
+CNOT 4 3
+CNOT 4 k
+CNOT 3 k
+H 3
+CNOT 2 l
+CNOT 3 l
+CNOT 0 o
+CNOT 3 2
+T o
+T* 2
+T l
+CNOT 3 2
+CNOT 0 o
+CNOT 3 l
+CNOT 2 l
+H 2
+CNOT 2 m
+CNOT 2 1
+T* 1
+T m
+CNOT 2 1
+CNOT 2 m
+CNOT 1 m
+H 1
+CNOT 0 n
+CNOT 1 n
+CNOT 1 0
+T* 0
+T n
+CNOT 1 0
+CNOT 1 n
+CNOT 0 n
+H 0
+CNOT 0 p
+T p
+CNOT 0 p
+H o
+CNOT p o
+CNOT 0 o
+CNOT t p
+CNOT 0 p
+CNOT o t
+T* o
+T* p
+T t
+CNOT o t
+CNOT 0 p
+CNOT t p
+CNOT 0 o
+CNOT p o
+CNOT 0 p
+CNOT 0 p
+CNOT q p
+CNOT p o
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+H 0
+CNOT 0 n
+CNOT 1 n
+CNOT 1 0
+T 0
+T* n
+CNOT 1 0
+CNOT 1 n
+CNOT 0 n
+H 1
+CNOT 1 m
+CNOT 2 m
+CNOT 2 1
+T 1
+T* m
+CNOT 2 1
+CNOT 2 m
+CNOT 1 m
+H 2
+CNOT 2 l
+CNOT 3 l
+CNOT 3 2
+T 2
+T* l
+CNOT 3 2
+CNOT 3 l
+CNOT 2 l
+H 3
+CNOT 3 k
+CNOT 4 k
+CNOT 4 3
+T 3
+T* k
+CNOT 4 3
+CNOT 4 k
+CNOT 3 k
+H 4
+CNOT 4 j
+CNOT 5 j
+CNOT 5 4
+T 4
+T* j
+CNOT 5 4
+CNOT 5 j
+CNOT 4 j
+H 5
+CNOT 5 i
+CNOT 6 i
+CNOT 2 k
+CNOT 6 5
+T* k
+T 5
+T* i
+CNOT 6 5
+CNOT 2 k
+CNOT 6 i
+CNOT 5 i
+H 6
+CNOT 6 h
+CNOT 7 h
+CNOT 3 k
+CNOT 7 6
+T k
+T 6
+T* h
+CNOT 7 6
+CNOT 3 k
+CNOT 7 h
+CNOT 6 h
+H 7
+CNOT f e
+CNOT 7 e
+CNOT 8 e
+CNOT 7 f
+CNOT 0 m
+CNOT 8 7
+T* m
+T* f
+T 7
+T* e
+CNOT 8 7
+CNOT 0 m
+CNOT 7 f
+CNOT 8 e
+CNOT 7 e
+CNOT f e
+CNOT 7 e
+CNOT 8 e
+CNOT 7 g
+CNOT 4 i
+CNOT g 8
+T* i
+T g
+T e
+T* 8
+CNOT g 8
+CNOT 4 i
+CNOT 7 g
+CNOT 8 e
+CNOT 7 e
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+CNOT f 8
+CNOT e 8
+CNOT 7 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+H 7
+CNOT 6 g
+CNOT 5 h
+CNOT 4 j
+CNOT 6 5
+CNOT 7 6
+CNOT h 5
+CNOT g 7
+T j
+T* h
+T* g
+T 5
+T* 6
+T 7
+CNOT g 7
+CNOT h 5
+CNOT 7 6
+CNOT 6 5
+CNOT 4 j
+CNOT 6 g
+H 6
+CNOT 6 h
+CNOT 5 i
+CNOT 6 5
+T i
+T* 5
+T h
+CNOT 6 5
+CNOT 5 i
+CNOT 6 h
+CNOT 5 h
+H 5
+CNOT 4 i
+CNOT 5 i
+CNOT 3 j
+CNOT 1 l
+CNOT 1 m
+CNOT 5 4
+T* l
+T m
+T* j
+T* 4
+T i
+CNOT 5 4
+CNOT 1 m
+CNOT 1 l
+CNOT 5 i
+CNOT 4 i
+H 4
+CNOT 4 j
+CNOT 2 l
+CNOT 0 n
+CNOT 4 3
+T n
+T l
+T* 3
+T j
+CNOT 4 3
+CNOT 0 n
+CNOT 2 l
+CNOT 4 j
+CNOT 3 j
+H 3
+CNOT 2 k
+CNOT 3 k
+CNOT 3 2
+T* 2
+T k
+CNOT 3 2
+CNOT 3 k
+CNOT 2 k
+H 2
+CNOT 1 l
+CNOT 2 l
+CNOT 2 1
+T* 1
+T l
+CNOT 2 1
+CNOT 2 l
+CNOT 1 l
+H 1
+CNOT 0 m
+CNOT 1 m
+CNOT 1 0
+T* 0
+T m
+CNOT 1 0
+CNOT 1 m
+CNOT 0 m
+H 0
+CNOT t o
+CNOT 0 o
+T* o
+CNOT 0 o
+CNOT t o
+CNOT q o
+H n
+CNOT o n
+CNOT q n
+CNOT 0 n
+CNOT q o
+CNOT 0 o
+CNOT n t
+T o
+T* n
+T t
+CNOT n t
+CNOT 0 o
+CNOT q o
+CNOT 0 n
+CNOT q n
+CNOT o n
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+CNOT q o
+CNOT p o
+CNOT o n
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+H 0
+CNOT 0 m
+CNOT 1 m
+CNOT 1 0
+T 0
+T* m
+CNOT 1 0
+CNOT 1 m
+H 1
+CNOT 1 l
+CNOT 2 l
+CNOT 2 1
+T 1
+T* l
+CNOT 2 1
+CNOT 2 l
+CNOT 1 l
+H 2
+CNOT 2 k
+CNOT 3 k
+CNOT 3 2
+T 2
+T* k
+CNOT 3 2
+CNOT 3 k
+CNOT 2 k
+H 3
+CNOT 2 j
+CNOT 3 2
+CNOT 4 2
+CNOT 4 3
+CNOT j 2
+T* j
+T 3
+T* 2
+CNOT j 2
+CNOT 4 3
+CNOT 4 2
+CNOT 3 2
+CNOT 2 j
+H 4
+CNOT 4 i
+CNOT 5 i
+CNOT 5 4
+T 4
+T* i
+CNOT 5 4
+CNOT 5 i
+CNOT 4 i
+H 5
+CNOT 5 h
+CNOT 6 h
+CNOT 3 j
+CNOT 6 5
+T m
+T j
+T 5
+T* h
+CNOT 6 5
+CNOT 0 m
+CNOT 3 j
+CNOT 6 h
+CNOT 5 h
+H 6
+CNOT 5 g
+CNOT 1 k
+CNOT 6 5
+CNOT 7 5
+CNOT 7 6
+CNOT g 5
+T* k
+T* g
+T 6
+T* 5
+CNOT g 5
+CNOT 7 6
+CNOT 7 5
+CNOT 6 5
+CNOT 1 k
+CNOT 5 g
+H 7
+CNOT 7 f
+CNOT 8 f
+CNOT 4 h
+CNOT 8 7
+T* h
+T 7
+T* f
+CNOT 8 7
+CNOT 4 h
+CNOT 8 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+CNOT e 8
+H 8
+CNOT 8 d
+CNOT 6 g
+T g
+T* 8
+T d
+CNOT 6 g
+CNOT 8 d
+CNOT 8 c
+CNOT 7 e
+CNOT c d
+T* e
+T c
+T* d
+CNOT c d
+CNOT 8 c
+H 8
+CNOT 8 e
+CNOT 6 f
+CNOT 3 i
+CNOT 0 l
+CNOT 4 3
+CNOT 7 6
+CNOT 8 7
+CNOT i 3
+CNOT f 6
+T* l
+T* i
+T 3
+T* f
+T 6
+T* 7
+T e
+CNOT f 6
+CNOT i 3
+CNOT 8 7
+CNOT 7 6
+CNOT 4 3
+CNOT 0 l
+CNOT 8 e
+CNOT 7 e
+H 7
+CNOT 7 f
+CNOT 5 h
+CNOT 7 6
+T h
+T* 6
+T f
+CNOT 7 6
+CNOT 5 h
+CNOT 7 f
+CNOT 6 f
+H 6
+CNOT 5 g
+CNOT 6 g
+CNOT 6 5
+T* 5
+T g
+CNOT 6 5
+CNOT 6 g
+CNOT 5 g
+H 5
+CNOT 4 h
+CNOT 5 h
+CNOT 1 l
+CNOT 5 4
+T l
+T* 4
+T h
+CNOT 5 4
+CNOT 1 l
+CNOT 5 h
+CNOT 4 h
+H 4
+CNOT 4 i
+CNOT 4 3
+T* 3
+T i
+CNOT 4 3
+CNOT 4 i
+CNOT 3 i
+H 3
+CNOT 2 j
+CNOT 3 j
+CNOT 2 k
+CNOT 3 2
+T k
+T* 2
+T j
+CNOT 3 2
+CNOT 2 k
+CNOT 3 j
+CNOT 2 j
+H 2
+CNOT 1 k
+CNOT 2 k
+CNOT 2 1
+T* 1
+T k
+CNOT 2 1
+CNOT 2 k
+CNOT 1 k
+H 1
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T* 0
+T l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 0
+CNOT q n
+CNOT 0 n
+CNOT n t
+T n
+T* t
+CNOT n t
+CNOT 0 n
+CNOT q n
+CNOT p n
+H m
+CNOT n m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT m t
+T* m
+T t
+CNOT m t
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT n m
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+CNOT p n
+CNOT o n
+CNOT n m
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+H 0
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T 0
+T* l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 1
+CNOT 1 k
+CNOT 2 k
+CNOT 2 1
+T 1
+T* k
+CNOT 2 1
+CNOT 2 k
+CNOT 1 k
+H 2
+CNOT 2 j
+CNOT 3 j
+CNOT 0 k
+CNOT 0 l
+CNOT 3 2
+T* k
+T l
+T 2
+T* j
+CNOT 3 2
+CNOT 0 l
+CNOT 0 k
+CNOT 3 j
+H 3
+CNOT 3 i
+CNOT 4 i
+CNOT 4 3
+T 3
+T* i
+CNOT 4 3
+CNOT 4 i
+H 4
+CNOT 4 h
+CNOT 5 h
+CNOT 5 4
+T j
+T i
+T 4
+T* h
+CNOT 5 4
+CNOT 2 j
+CNOT 3 i
+CNOT 5 h
+CNOT 4 h
+H 5
+CNOT 5 f
+CNOT 5 g
+CNOT 6 g
+CNOT 1 k
+CNOT 6 5
+T k
+T* f
+T 5
+T* g
+CNOT 6 5
+CNOT 1 k
+CNOT 6 g
+CNOT 5 g
+CNOT 5 f
+H 6
+CNOT 6 f
+CNOT 3 h
+CNOT 7 6
+CNOT f 7
+T* h
+T f
+T 6
+T* 7
+CNOT f 7
+CNOT 7 6
+CNOT 3 h
+CNOT 6 f
+H 7
+CNOT 7 e
+CNOT 8 e
+CNOT 4 h
+CNOT 7 8
+T h
+T* 7
+T 8
+T* e
+CNOT 7 8
+CNOT 4 h
+CNOT 8 e
+CNOT 7 e
+H 8
+CNOT 7 c
+CNOT 8 c
+CNOT 7 e
+CNOT c d
+T e
+T* c
+T d
+CNOT c d
+CNOT 7 e
+CNOT 8 c
+CNOT 7 c
+CNOT 7 d
+CNOT 8 d
+CNOT 8 7
+T 7
+T* d
+CNOT 8 7
+CNOT 8 d
+CNOT 7 d
+H 7
+CNOT 6 e
+CNOT 5 g
+CNOT 7 6
+CNOT e 7
+T g
+T* e
+T* 6
+T 7
+CNOT e 7
+CNOT 7 6
+CNOT 5 g
+CNOT 6 e
+H 6
+CNOT 5 f
+CNOT 6 f
+CNOT 6 5
+T* 5
+T f
+CNOT 6 5
+CNOT 6 f
+CNOT 5 f
+H 5
+CNOT 4 g
+CNOT 2 i
+CNOT 5 4
+CNOT g 5
+T* i
+T* g
+T* 4
+T 5
+CNOT g 5
+CNOT 5 4
+CNOT 4 g
+H 4
+CNOT 3 h
+CNOT 4 h
+CNOT 4 3
+T* 3
+T h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 3
+CNOT 3 i
+CNOT 3 2
+T* 2
+T i
+CNOT 3 2
+CNOT 3 i
+CNOT 2 i
+H 2
+CNOT 1 j
+CNOT 2 1
+CNOT j 2
+T* j
+T* 1
+T 2
+CNOT j 2
+CNOT 2 1
+CNOT 1 j
+H 1
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T* 0
+T k
+CNOT 1 0
+CNOT 1 k
+CNOT 0 k
+H 0
+CNOT p m
+CNOT q m
+CNOT 0 m
+T m
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+H l
+CNOT m l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT t m
+CNOT 0 m
+CNOT l t
+T* l
+T* m
+T t
+CNOT l t
+CNOT 0 m
+CNOT t m
+CNOT q m
+CNOT p m
+CNOT o m
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT m l
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+CNOT n m
+CNOT m l
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+H 0
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T 0
+T* k
+CNOT 1 0
+CNOT 1 k
+H 1
+CNOT 1 j
+CNOT 2 j
+CNOT 2 1
+T 1
+T* j
+CNOT 2 1
+CNOT 2 j
+CNOT 1 j
+H 2
+CNOT 2 i
+CNOT 3 i
+CNOT 3 2
+T 2
+T* i
+CNOT 3 2
+CNOT 3 i
+CNOT 2 i
+H 3
+CNOT 3 h
+CNOT 4 h
+CNOT 4 3
+T 3
+T* h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 4
+CNOT 4 g
+CNOT 2 h
+CNOT 5 4
+CNOT g 5
+T* h
+T g
+T 4
+T* 5
+CNOT g 5
+CNOT 5 4
+CNOT 2 h
+CNOT 4 g
+H 5
+CNOT 5 f
+CNOT 6 f
+CNOT 3 h
+CNOT 1 i
+CNOT 2 1
+CNOT 6 5
+CNOT i 1
+T* i
+T 1
+T h
+T 5
+T* f
+CNOT i 1
+CNOT 6 5
+CNOT 2 1
+CNOT 3 h
+CNOT 6 f
+H 6
+CNOT 6 e
+CNOT 7 e
+CNOT 6 7
+T f
+T* 6
+T 7
+T* e
+CNOT 6 7
+CNOT 5 f
+CNOT 7 e
+CNOT 6 e
+H 7
+CNOT 6 d
+CNOT 7 d
+CNOT 5 e
+CNOT 7 6
+T* e
+T* 6
+T d
+CNOT 7 6
+CNOT 5 e
+CNOT 7 d
+CNOT 6 d
+CNOT 6 c
+CNOT 7 c
+CNOT 6 e
+CNOT c d
+T e
+T c
+T* d
+CNOT c d
+CNOT 6 e
+CNOT 7 c
+CNOT 6 c
+H 6
+CNOT 5 e
+CNOT 6 e
+CNOT 6 5
+T k
+T* 5
+T e
+CNOT 6 5
+CNOT 0 k
+CNOT 6 e
+CNOT 5 e
+H 5
+CNOT 4 f
+CNOT 5 4
+CNOT f 5
+T* f
+T* 4
+T 5
+CNOT f 5
+CNOT 5 4
+CNOT 4 f
+H 4
+CNOT 3 g
+CNOT 4 3
+CNOT g 4
+T* g
+T* 3
+T 4
+CNOT g 4
+CNOT 4 3
+CNOT 3 g
+H 3
+CNOT 2 h
+CNOT 3 h
+CNOT 3 2
+T* 2
+T h
+CNOT 3 2
+CNOT 3 h
+CNOT 2 h
+H 2
+CNOT 2 i
+CNOT 0 j
+CNOT 1 0
+CNOT 2 1
+CNOT j 0
+T* j
+T 0
+T* 1
+T i
+CNOT j 0
+CNOT 2 1
+CNOT 1 0
+CNOT 2 i
+CNOT 1 i
+H 1
+CNOT 1 j
+CNOT 1 0
+T* 0
+T j
+CNOT 1 0
+CNOT 1 j
+CNOT 0 j
+H 0
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+T l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+H k
+CNOT l k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT t l
+CNOT 0 l
+CNOT k t
+T* k
+T* l
+T t
+CNOT k t
+CNOT 0 l
+CNOT t l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT l k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT m l
+CNOT l k
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+H 0
+CNOT 0 j
+CNOT 1 j
+CNOT 1 0
+T 0
+T* j
+CNOT 1 0
+CNOT 1 j
+H 1
+CNOT 1 i
+CNOT 2 i
+CNOT 2 1
+T 1
+T* i
+CNOT 2 1
+CNOT 2 i
+CNOT 1 i
+H 2
+CNOT 2 g
+CNOT 1 h
+CNOT 2 1
+CNOT 3 1
+CNOT 3 2
+CNOT h 1
+T* h
+T* g
+T 2
+T* 1
+CNOT h 1
+CNOT 3 2
+CNOT 3 1
+CNOT 2 1
+CNOT 1 h
+CNOT 2 g
+H 3
+CNOT 3 g
+CNOT 4 g
+CNOT 2 h
+CNOT 4 3
+T h
+T 3
+T* g
+CNOT 4 3
+CNOT 2 h
+CNOT 4 g
+H 4
+CNOT 4 f
+CNOT 5 f
+CNOT 5 4
+T 4
+T* f
+CNOT 5 4
+CNOT 5 f
+H 5
+CNOT 5 e
+CNOT 6 e
+CNOT 5 6
+T t
+T j
+T* 5
+T 6
+T* e
+CNOT 5 6
+CNOT 0 j
+CNOT 6 e
+CNOT 5 e
+H 6
+CNOT 5 d
+CNOT 6 d
+CNOT 6 5
+T g
+T f
+T 5
+T* d
+CNOT 6 5
+CNOT 3 g
+CNOT 4 f
+CNOT 6 d
+CNOT 5 d
+CNOT 5 c
+CNOT 6 c
+CNOT 4 e
+CNOT 5 4
+CNOT e 4
+CNOT c d
+T* e
+T 4
+T* c
+T d
+CNOT c d
+CNOT e 4
+CNOT 5 4
+CNOT 6 c
+CNOT 5 c
+H 5
+CNOT 5 e
+CNOT 3 f
+CNOT 0 i
+CNOT 5 4
+T* i
+T* f
+T* 4
+T e
+CNOT 5 4
+CNOT 0 i
+CNOT 5 e
+CNOT 4 e
+H 4
+CNOT 4 f
+CNOT 1 i
+CNOT 4 3
+T i
+T* 3
+T f
+CNOT 4 3
+CNOT 1 i
+CNOT 4 f
+CNOT 3 f
+H 3
+CNOT 2 g
+CNOT 3 g
+CNOT 3 2
+T* 2
+T g
+CNOT 3 2
+CNOT 3 g
+CNOT 2 g
+H 2
+CNOT 1 h
+CNOT 2 h
+CNOT 2 1
+T* 1
+T h
+CNOT 2 1
+CNOT 2 h
+CNOT 1 h
+H 1
+CNOT 0 i
+CNOT 1 i
+CNOT 1 0
+T* 0
+T i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 0
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT t k
+CNOT 0 k
+T* k
+CNOT 0 k
+CNOT t k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+H j
+CNOT k j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT j t
+T k
+T* j
+T t
+CNOT j t
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT k j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT l k
+CNOT k j
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+H 0
+CNOT 0 i
+CNOT 1 i
+CNOT 1 0
+T 0
+T* i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 1
+CNOT 1 h
+CNOT 2 h
+CNOT 2 1
+T 1
+T* h
+CNOT 2 1
+CNOT 2 h
+CNOT 1 h
+H 2
+CNOT 2 g
+CNOT 3 g
+CNOT 3 2
+T 2
+T* g
+CNOT 3 2
+CNOT 3 g
+H 3
+CNOT 3 f
+CNOT 4 f
+CNOT 4 3
+T g
+T 3
+T* f
+CNOT 4 3
+CNOT 2 g
+CNOT 4 f
+H 4
+CNOT 4 e
+CNOT 5 e
+CNOT 4 5
+T* 4
+T 5
+T* e
+CNOT 4 5
+CNOT 5 e
+CNOT 4 e
+H 5
+CNOT 4 d
+CNOT 5 d
+CNOT 1 g
+CNOT 5 4
+T* g
+T f
+T* 4
+T d
+CNOT 5 4
+CNOT 3 f
+CNOT 5 d
+CNOT 4 d
+CNOT 4 c
+CNOT 5 c
+CNOT 3 e
+CNOT 4 3
+CNOT e 3
+CNOT c d
+T* e
+T 3
+T c
+T* d
+CNOT c d
+CNOT e 3
+CNOT 4 3
+CNOT 5 c
+CNOT 4 c
+H 4
+CNOT 4 e
+CNOT 2 f
+CNOT 4 3
+T* f
+T* 3
+T e
+CNOT 4 3
+CNOT 4 e
+CNOT 3 e
+H 3
+CNOT 3 f
+CNOT 0 h
+CNOT 3 2
+T* h
+T* 2
+T f
+CNOT 3 2
+CNOT 0 h
+CNOT 3 f
+CNOT 2 f
+H 2
+CNOT 2 g
+CNOT 1 h
+CNOT 2 1
+T h
+T* 1
+T g
+CNOT 2 1
+CNOT 1 h
+CNOT 2 g
+CNOT 1 g
+H 1
+CNOT 0 h
+CNOT 1 h
+CNOT 0 i
+CNOT 1 0
+T i
+T* 0
+T h
+CNOT 1 0
+CNOT 0 i
+CNOT 1 h
+CNOT 0 h
+H 0
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT j t
+T j
+T* t
+CNOT j t
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+H i
+CNOT j i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT i t
+T* i
+T t
+CNOT i t
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT j i
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+CNOT k j
+CNOT j i
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+H 0
+CNOT 0 h
+CNOT 1 h
+CNOT 1 0
+T 0
+T* h
+CNOT 1 0
+CNOT 1 h
+CNOT 0 h
+H 1
+CNOT 0 g
+CNOT 1 0
+CNOT 2 0
+CNOT 2 1
+CNOT g 0
+T* g
+T 1
+T* 0
+CNOT g 0
+CNOT 2 1
+CNOT 2 0
+CNOT 1 0
+CNOT 0 g
+H 2
+CNOT 2 e
+CNOT 1 f
+CNOT 2 1
+CNOT 3 1
+CNOT 3 2
+CNOT f 1
+T* f
+T* e
+T 2
+T* 1
+CNOT f 1
+CNOT 3 2
+CNOT 3 1
+CNOT 2 1
+CNOT 1 f
+CNOT 2 e
+H 3
+CNOT 3 e
+CNOT 2 f
+CNOT 1 g
+CNOT 4 3
+CNOT e 4
+T g
+T f
+T e
+T 3
+T* 4
+CNOT e 4
+CNOT 4 3
+CNOT 1 g
+CNOT 2 f
+CNOT 3 e
+H 4
+CNOT 3 c
+CNOT 4 c
+CNOT c d
+T* 3
+T* c
+T d
+CNOT c d
+CNOT 4 c
+CNOT 3 c
+CNOT 3 d
+CNOT 4 d
+CNOT 4 3
+T 3
+T* d
+CNOT 4 3
+CNOT 4 d
+CNOT 3 d
+H 3
+CNOT 2 e
+CNOT 3 e
+CNOT 3 2
+T* 2
+T e
+CNOT 3 2
+CNOT 3 e
+CNOT 2 e
+H 2
+CNOT 1 f
+CNOT 2 f
+CNOT 2 1
+T* 1
+T f
+CNOT 2 1
+CNOT 2 f
+CNOT 1 f
+H 1
+CNOT 0 g
+CNOT 1 g
+CNOT 0 h
+CNOT 1 0
+T h
+T* 0
+T g
+CNOT 1 0
+CNOT 0 h
+CNOT 1 g
+CNOT 0 g
+H 0
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT i t
+T i
+T* t
+CNOT i t
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+H h
+CNOT i h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT h t
+T* h
+T t
+CNOT h t
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT i h
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+CNOT j i
+CNOT i h
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+H 0
+CNOT 0 g
+CNOT 1 0
+CNOT g 1
+T g
+T 0
+T* 1
+CNOT g 1
+CNOT 1 0
+CNOT 0 g
+H 1
+CNOT 1 f
+CNOT 2 f
+CNOT 2 1
+T 1
+T* f
+CNOT 2 1
+CNOT 2 f
+H 2
+CNOT 2 e
+CNOT 3 e
+CNOT 2 3
+T f
+T* 2
+T 3
+T* e
+CNOT 2 3
+CNOT 1 f
+CNOT 3 e
+CNOT 2 e
+H 3
+CNOT 2 d
+CNOT 3 d
+CNOT 1 e
+CNOT 3 2
+T* e
+T* 2
+T d
+CNOT 3 2
+CNOT 1 e
+CNOT 3 d
+CNOT 2 d
+CNOT 2 c
+CNOT 3 c
+CNOT 2 e
+CNOT c d
+T e
+T c
+T* d
+CNOT c d
+CNOT 2 e
+CNOT 3 c
+CNOT 2 c
+H 2
+CNOT 1 e
+CNOT 2 e
+CNOT 2 1
+T* 1
+T e
+CNOT 2 1
+CNOT 2 e
+CNOT 1 e
+H 1
+CNOT 0 f
+CNOT 1 0
+CNOT f 1
+T* f
+T* 0
+T 1
+CNOT f 1
+CNOT 1 0
+CNOT 0 f
+H 0
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+T h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+H g
+CNOT h g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT t h
+CNOT 0 h
+CNOT g t
+T* g
+T* h
+T t
+CNOT g t
+CNOT 0 h
+CNOT t h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT h g
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+CNOT i h
+CNOT h g
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+H 0
+CNOT 0 f
+CNOT 1 f
+CNOT 1 0
+T 0
+T* f
+CNOT 1 0
+CNOT 1 f
+CNOT 0 f
+H 1
+CNOT 0 e
+CNOT 1 0
+CNOT 2 1
+CNOT 0 2
+CNOT e 2
+CNOT e 0
+T* e
+T 0
+T 1
+T* 2
+CNOT e 0
+CNOT e 2
+CNOT 0 2
+CNOT 2 1
+CNOT 1 0
+H 2
+CNOT 1 c
+CNOT 2 c
+CNOT c d
+T* 1
+T* c
+T d
+CNOT c d
+CNOT 2 c
+CNOT 1 c
+CNOT 1 d
+CNOT 2 d
+CNOT 2 1
+T 1
+T* d
+CNOT 2 1
+CNOT 2 d
+CNOT 1 d
+H 1
+CNOT 1 e
+CNOT 0 f
+CNOT 1 0
+T f
+T* 0
+T e
+CNOT 1 0
+CNOT 0 f
+CNOT 1 e
+CNOT 0 e
+H 0
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+T g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+H f
+CNOT g f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT t g
+CNOT 0 g
+CNOT f t
+T* f
+T* g
+T t
+CNOT f t
+CNOT 0 g
+CNOT t g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT g f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT h g
+CNOT g f
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+H 0
+CNOT 0 e
+CNOT 1 e
+CNOT 1 0
+T 0
+T* e
+CNOT 1 0
+CNOT 1 e
+CNOT 0 e
+H 1
+CNOT 0 d
+CNOT 1 d
+CNOT 0 1
+T* 0
+T* 1
+T d
+CNOT 0 1
+CNOT 1 d
+CNOT 0 d
+CNOT 0 c
+CNOT 1 c
+CNOT 0 e
+CNOT c d
+T e
+T c
+T* d
+CNOT c d
+CNOT 0 e
+CNOT 1 c
+CNOT 0 c
+H 0
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT f t
+T f
+T* t
+CNOT f t
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+H e
+CNOT e c
+CNOT f c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT t c
+CNOT f e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT e t
+T* c
+T* e
+T t
+CNOT e t
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT f e
+CNOT t c
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT f c
+CNOT e c
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+CNOT g f
+CNOT f e
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+H 0
+CNOT d c
+CNOT 0 c
+CNOT 0 d
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT d e
+CNOT c e
+T e
+T* d
+T c
+CNOT c e
+CNOT d e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+CNOT f e
+CNOT 0 d
+CNOT 0 c
+CNOT d c
+H d
+CNOT e d
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT d t
+T d
+T* t
+CNOT d t
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+CNOT e d
+CNOT d c
+CNOT e c
+CNOT f c
+CNOT g c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT c t
+T* c
+T t
+CNOT c t
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT g c
+CNOT f c
+CNOT e c
+CNOT d c
+H d
+H e
+H f
+T 0
+H g
+H h
+H i
+H j
+H k
+H l
+H m
+H n
+H o
+H p
+H q
+CNOT 0 c
+T* c
+CNOT 0 c
+H 0
+H 1
+H 2
+H 3
+H 4
+H 5
+H 6
+H 7
+H 8
+CNOT t c
+CNOT h 8
+H 7
+CNOT 7 8
+T 7
+T* 8
+CNOT 7 8
+CNOT 7 i
+CNOT i 8
+T* i
+T 8
+CNOT i 8
+CNOT 7 i
+H 7
+H 6
+CNOT 6 7
+T 6
+T* 7
+CNOT 6 7
+CNOT 6 j
+CNOT j 7
+T* j
+T 7
+CNOT j 7
+CNOT 6 j
+H 6
+H 5
+CNOT 5 6
+T 5
+T* 6
+CNOT 5 6
+CNOT 5 k
+CNOT k 6
+T* k
+T 6
+CNOT k 6
+CNOT 5 k
+H 5
+H 4
+CNOT 4 5
+T 4
+T* 5
+CNOT 4 5
+CNOT 4 l
+CNOT l 5
+T* l
+T 5
+CNOT l 5
+CNOT 4 l
+H 4
+H 3
+CNOT 3 4
+T 3
+T* 4
+CNOT 3 4
+CNOT 3 m
+CNOT m 4
+T* m
+T 4
+CNOT m 4
+CNOT 3 m
+H 3
+H 2
+CNOT 2 3
+T 2
+T* 3
+CNOT 2 3
+CNOT 2 n
+CNOT n 3
+T* n
+T 3
+CNOT n 3
+CNOT 2 n
+H 2
+H 1
+CNOT 1 2
+T 1
+T* 2
+CNOT 1 2
+CNOT 1 o
+CNOT o 2
+T* o
+T 2
+CNOT o 2
+CNOT 1 o
+H 1
+H 0
+CNOT 0 1
+T 0
+T* 1
+CNOT 0 1
+CNOT 0 p
+CNOT p 1
+T* p
+T 1
+CNOT p 1
+CNOT 0 p
+H 0
+CNOT 0 s
+T 0
+T* s
+CNOT 0 s
+H q
+CNOT 0 q
+CNOT q s
+T* q
+T s
+CNOT q s
+CNOT 0 q
+H 0
+CNOT 0 p
+CNOT 1 p
+CNOT 1 0
+T 0
+T* p
+CNOT 1 0
+CNOT 1 p
+CNOT 0 p
+H 1
+CNOT 1 o
+CNOT 2 o
+CNOT 2 1
+T 1
+T* o
+CNOT 2 1
+CNOT 2 o
+CNOT 1 o
+H 2
+CNOT 2 n
+CNOT 3 n
+CNOT 0 o
+CNOT 3 2
+T* o
+T 2
+T* n
+CNOT 3 2
+CNOT 0 o
+CNOT 3 n
+H 3
+CNOT 3 m
+CNOT 4 m
+CNOT 4 3
+T 3
+T* m
+CNOT 4 3
+CNOT 4 m
+H 4
+CNOT 4 l
+CNOT 5 l
+CNOT 5 4
+T 4
+T* l
+CNOT 5 4
+CNOT 5 l
+CNOT 4 l
+H 5
+CNOT 5 k
+CNOT 6 k
+CNOT 0 p
+CNOT 6 5
+T p
+T n
+T 5
+T* k
+CNOT 6 5
+CNOT 0 p
+CNOT 2 n
+CNOT 6 k
+H 6
+CNOT 6 j
+CNOT 7 6
+CNOT j 7
+T j
+T 6
+T* 7
+CNOT j 7
+CNOT 7 6
+CNOT 6 j
+H 7
+CNOT h g
+CNOT 7 g
+CNOT 8 g
+CNOT 7 h
+CNOT 8 7
+T m
+T* h
+T 7
+T* g
+CNOT 8 7
+CNOT 3 m
+CNOT 7 h
+CNOT 8 g
+CNOT 7 g
+CNOT h g
+CNOT 7 g
+CNOT 8 g
+CNOT 7 i
+CNOT i 8
+T k
+T i
+T g
+T* 8
+CNOT i 8
+CNOT 5 k
+CNOT 7 i
+CNOT 8 g
+CNOT 7 g
+CNOT 7 i
+CNOT 8 7
+CNOT 8 7
+CNOT 7 i
+CNOT h 8
+CNOT g 8
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+H 7
+CNOT 6 i
+CNOT 4 k
+CNOT 3 l
+CNOT 4 3
+CNOT 7 6
+CNOT l 3
+CNOT i 7
+T* l
+T* k
+T 3
+T* i
+T* 6
+T 7
+CNOT i 7
+CNOT l 3
+CNOT 7 6
+CNOT 4 3
+CNOT 6 i
+H 6
+CNOT 5 j
+CNOT 6 5
+CNOT j 6
+T* j
+T* 5
+T 6
+CNOT j 6
+CNOT 6 5
+CNOT 5 j
+H 5
+CNOT 5 k
+CNOT 5 4
+T* 4
+T k
+CNOT 5 4
+CNOT 5 k
+CNOT 4 k
+H 4
+CNOT 4 l
+CNOT 2 m
+CNOT 1 o
+CNOT 4 3
+T o
+T* m
+T* 3
+T l
+CNOT 4 3
+CNOT 1 o
+CNOT 4 l
+CNOT 3 l
+H 3
+CNOT 3 m
+CNOT 3 2
+T* 2
+T m
+CNOT 3 2
+CNOT 3 m
+CNOT 2 m
+H 2
+CNOT 1 n
+CNOT 2 1
+CNOT n 2
+T* n
+T* 1
+T 2
+CNOT n 2
+CNOT 2 1
+CNOT 1 n
+H 1
+CNOT 0 o
+CNOT 1 o
+CNOT 1 0
+T* 0
+T o
+CNOT 1 0
+CNOT 1 o
+CNOT 0 o
+H 0
+CNOT s q
+CNOT 0 q
+T* q
+CNOT 0 q
+CNOT s q
+H p
+CNOT q p
+CNOT 0 p
+CNOT 0 q
+CNOT p s
+T q
+T* p
+T s
+CNOT p s
+CNOT 0 q
+CNOT 0 p
+CNOT q p
+CNOT 0 q
+CNOT 0 q
+CNOT q p
+CNOT 0 p
+CNOT 0 p
+H 0
+CNOT 0 o
+CNOT 1 o
+CNOT 1 0
+T 0
+T* o
+CNOT 1 0
+CNOT 1 o
+H 1
+CNOT 1 n
+CNOT 2 n
+CNOT 2 1
+T 1
+T* n
+CNOT 2 1
+CNOT 2 n
+CNOT 1 n
+H 2
+CNOT 2 m
+CNOT 3 2
+CNOT m 3
+T o
+T m
+T 2
+T* 3
+CNOT m 3
+CNOT 3 2
+CNOT 0 o
+CNOT 2 m
+H 3
+CNOT 3 l
+CNOT 4 l
+CNOT 4 3
+T 3
+T* l
+CNOT 4 3
+CNOT 4 l
+CNOT 3 l
+H 4
+CNOT 4 j
+CNOT 4 k
+CNOT 5 k
+CNOT 0 n
+CNOT 5 4
+T* n
+T* j
+T 4
+T* k
+CNOT 5 4
+CNOT 0 n
+CNOT 5 k
+CNOT 4 k
+CNOT 4 j
+H 5
+CNOT 5 j
+CNOT 6 5
+CNOT j 6
+T j
+T 5
+T* 6
+CNOT j 6
+CNOT 6 5
+CNOT 5 j
+H 6
+CNOT 6 i
+CNOT 7 i
+CNOT 1 n
+CNOT 7 6
+T n
+T 6
+T* i
+CNOT 7 6
+CNOT 1 n
+CNOT 7 i
+CNOT 6 i
+H 7
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 7 g
+CNOT 5 i
+CNOT 8 7
+T* i
+T* g
+T 7
+T* f
+CNOT 8 7
+CNOT 5 i
+CNOT 7 g
+CNOT 8 f
+CNOT 7 f
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 7 h
+CNOT 6 i
+CNOT h 8
+T i
+T h
+T f
+T* 8
+CNOT h 8
+CNOT 6 i
+CNOT 7 h
+CNOT 8 f
+CNOT 7 f
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+CNOT g 8
+CNOT f 8
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+H 7
+CNOT 6 h
+CNOT 2 l
+CNOT 7 6
+CNOT h 7
+T* l
+T* h
+T* 6
+T 7
+CNOT h 7
+CNOT 7 6
+CNOT 2 l
+CNOT 6 h
+H 6
+CNOT 5 i
+CNOT 6 i
+CNOT 3 k
+CNOT 1 m
+CNOT 4 3
+CNOT 6 5
+CNOT k 3
+T* m
+T* k
+T 3
+T* 5
+T i
+CNOT k 3
+CNOT 6 5
+CNOT 4 3
+CNOT 6 i
+CNOT 5 i
+H 5
+CNOT 4 j
+CNOT 5 j
+CNOT 5 4
+T* 4
+T j
+CNOT 5 4
+CNOT 5 j
+CNOT 4 j
+H 4
+CNOT 4 k
+CNOT 3 l
+CNOT 4 3
+T l
+T* 3
+T k
+CNOT 4 3
+CNOT 3 l
+CNOT 4 k
+CNOT 3 k
+H 3
+CNOT 2 l
+CNOT 3 l
+CNOT 3 2
+T* 2
+T l
+CNOT 3 2
+CNOT 3 l
+CNOT 2 l
+H 2
+CNOT 2 m
+CNOT 2 1
+T* 1
+T m
+CNOT 2 1
+CNOT 2 m
+CNOT 1 m
+H 1
+CNOT 0 n
+CNOT 1 n
+CNOT 1 0
+T* 0
+T n
+CNOT 1 0
+CNOT 1 n
+CNOT 0 n
+H 0
+CNOT 0 p
+CNOT p s
+T p
+T* s
+CNOT p s
+CNOT 0 p
+H o
+CNOT p o
+CNOT 0 o
+CNOT o s
+T* o
+T s
+CNOT o s
+CNOT 0 o
+CNOT p o
+CNOT 0 p
+CNOT 0 p
+CNOT q p
+CNOT p o
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+H 0
+CNOT 0 n
+CNOT 1 n
+CNOT 1 0
+T 0
+T* n
+CNOT 1 0
+CNOT 1 n
+H 1
+CNOT 1 m
+CNOT 2 1
+CNOT m 2
+T m
+T 1
+T* 2
+CNOT m 2
+CNOT 2 1
+CNOT 1 m
+H 2
+CNOT 2 l
+CNOT 3 2
+CNOT l 3
+T l
+T 2
+T* 3
+CNOT l 3
+CNOT 3 2
+CNOT 2 l
+H 3
+CNOT 3 k
+CNOT 4 k
+CNOT 1 l
+CNOT 4 3
+T* l
+T 3
+T* k
+CNOT 4 3
+CNOT 4 k
+H 4
+CNOT 4 j
+CNOT 5 j
+CNOT 5 4
+T 4
+T* j
+CNOT 5 4
+CNOT 5 j
+CNOT 4 j
+H 5
+CNOT 5 i
+CNOT 6 i
+CNOT 6 5
+T 5
+T* i
+CNOT 6 5
+CNOT 6 i
+CNOT 5 i
+H 6
+CNOT 6 h
+CNOT 4 i
+CNOT 7 6
+CNOT h 7
+T* i
+T h
+T 6
+T* 7
+CNOT h 7
+CNOT 7 6
+CNOT 4 i
+CNOT 6 h
+H 7
+CNOT f e
+CNOT 7 e
+CNOT 8 e
+CNOT 7 f
+CNOT 5 h
+CNOT 8 7
+T* h
+T* f
+T 7
+T* e
+CNOT 8 7
+CNOT 5 h
+CNOT 7 f
+CNOT 8 e
+CNOT 7 e
+CNOT f e
+CNOT 7 e
+CNOT 8 e
+CNOT 7 g
+CNOT 5 i
+CNOT g 8
+T i
+T g
+T e
+T* 8
+CNOT g 8
+CNOT 5 i
+CNOT 7 g
+CNOT 8 e
+CNOT 7 e
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+CNOT f 8
+CNOT e 8
+CNOT 7 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+H 7
+CNOT 6 g
+CNOT 7 6
+CNOT g 7
+T k
+T* g
+T* 6
+T 7
+CNOT g 7
+CNOT 7 6
+CNOT 3 k
+CNOT 6 g
+H 6
+CNOT 5 h
+CNOT 6 h
+CNOT 6 5
+T n
+T* 5
+T h
+CNOT 6 5
+CNOT 0 n
+CNOT 6 h
+CNOT 5 h
+H 5
+CNOT 4 i
+CNOT 5 i
+CNOT 3 j
+CNOT 2 k
+CNOT 0 m
+CNOT 4 3
+CNOT 5 4
+CNOT j 3
+T* m
+T* k
+T* j
+T 3
+T* 4
+T i
+CNOT j 3
+CNOT 5 4
+CNOT 4 3
+CNOT 5 i
+CNOT 4 i
+H 4
+CNOT 4 j
+CNOT 4 3
+T* 3
+T j
+CNOT 4 3
+CNOT 4 j
+CNOT 3 j
+H 3
+CNOT 3 k
+CNOT 3 2
+T* 2
+T k
+CNOT 3 2
+CNOT 3 k
+CNOT 2 k
+H 2
+CNOT 2 l
+CNOT 2 1
+T* 1
+T l
+CNOT 2 1
+CNOT 2 l
+CNOT 1 l
+H 1
+CNOT 1 m
+CNOT 1 0
+T* 0
+T m
+CNOT 1 0
+CNOT 1 m
+CNOT 0 m
+H 0
+CNOT 0 o
+CNOT o s
+T o
+T* s
+CNOT o s
+CNOT 0 o
+CNOT q o
+H n
+CNOT o n
+CNOT q n
+CNOT 0 n
+CNOT n s
+T* n
+T s
+CNOT n s
+CNOT 0 n
+CNOT q n
+CNOT o n
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+CNOT q o
+CNOT p o
+CNOT o n
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+H 0
+CNOT 0 m
+CNOT 1 m
+CNOT 1 0
+T 0
+T* m
+CNOT 1 0
+CNOT 1 m
+CNOT 0 m
+H 1
+CNOT 1 l
+CNOT 2 l
+CNOT 2 1
+T 1
+T* l
+CNOT 2 1
+CNOT 2 l
+H 2
+CNOT 2 k
+CNOT 3 2
+CNOT k 3
+T l
+T k
+T 2
+T* 3
+CNOT k 3
+CNOT 3 2
+CNOT 1 l
+CNOT 2 k
+H 3
+CNOT 3 j
+CNOT 4 j
+CNOT 4 3
+T 3
+T* j
+CNOT 4 3
+CNOT 4 j
+CNOT 3 j
+H 4
+CNOT 4 i
+CNOT 5 i
+CNOT 5 4
+T 4
+T* i
+CNOT 5 4
+CNOT 5 i
+H 5
+CNOT 5 h
+CNOT 6 h
+CNOT 6 5
+T 5
+T* h
+CNOT 6 5
+CNOT 6 h
+CNOT 5 h
+H 6
+CNOT 6 g
+CNOT 0 l
+CNOT 7 6
+CNOT g 7
+T* l
+T g
+T 6
+T* 7
+CNOT g 7
+CNOT 7 6
+CNOT 0 l
+CNOT 6 g
+H 7
+CNOT e d
+CNOT 7 d
+CNOT 8 d
+CNOT 7 e
+CNOT 1 k
+CNOT 8 7
+T* k
+T i
+T* e
+T 7
+T* d
+CNOT 8 7
+CNOT 4 i
+CNOT 7 e
+CNOT 8 d
+CNOT 7 d
+CNOT e d
+CNOT 7 d
+CNOT 8 d
+CNOT 7 f
+CNOT 4 h
+CNOT 5 4
+CNOT h 4
+CNOT f 8
+T* h
+T 4
+T f
+T d
+T* 8
+CNOT f 8
+CNOT h 4
+CNOT 5 4
+CNOT 7 f
+CNOT 8 d
+CNOT 7 d
+CNOT 7 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+CNOT e 8
+CNOT d 8
+CNOT 7 e
+CNOT 8 7
+CNOT 8 7
+CNOT 7 e
+H 7
+CNOT 6 f
+CNOT 3 i
+CNOT 7 6
+CNOT f 7
+T* i
+T* f
+T* 6
+T 7
+CNOT f 7
+CNOT 7 6
+CNOT 3 i
+CNOT 6 f
+H 6
+CNOT 5 g
+CNOT 3 j
+CNOT 6 5
+CNOT g 6
+T j
+T* g
+T* 5
+T 6
+CNOT g 6
+CNOT 6 5
+CNOT 3 j
+CNOT 5 g
+H 5
+CNOT 5 h
+CNOT 0 m
+CNOT 5 4
+T m
+T* 4
+T h
+CNOT 5 4
+CNOT 0 m
+CNOT 5 h
+CNOT 4 h
+H 4
+CNOT 3 i
+CNOT 4 i
+CNOT 2 j
+CNOT 4 3
+T* j
+T* 3
+T i
+CNOT 4 3
+CNOT 4 i
+CNOT 3 i
+H 3
+CNOT 3 j
+CNOT 3 2
+T* 2
+T j
+CNOT 3 2
+CNOT 3 j
+CNOT 2 j
+H 2
+CNOT 2 k
+CNOT 2 1
+T* 1
+T k
+CNOT 2 1
+CNOT 2 k
+CNOT 1 k
+H 1
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T* 0
+T l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 0
+CNOT q n
+CNOT s n
+CNOT 0 n
+T* n
+CNOT 0 n
+CNOT s n
+CNOT q n
+CNOT p n
+H m
+CNOT n m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT m s
+T n
+T* m
+T s
+CNOT m s
+CNOT 0 n
+CNOT q n
+CNOT p n
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT n m
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+CNOT p n
+CNOT o n
+CNOT n m
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+H 0
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T 0
+T* l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 1
+CNOT 0 k
+CNOT 1 0
+CNOT 2 0
+CNOT 2 1
+CNOT k 0
+T* k
+T 1
+T* 0
+CNOT k 0
+CNOT 2 1
+CNOT 2 0
+CNOT 1 0
+CNOT 0 k
+H 2
+CNOT 2 j
+CNOT 1 k
+CNOT 3 2
+CNOT j 3
+T k
+T j
+T 2
+T* 3
+CNOT j 3
+CNOT 3 2
+CNOT 1 k
+CNOT 2 j
+H 3
+CNOT 3 i
+CNOT 4 i
+CNOT 4 3
+T 3
+T* i
+CNOT 4 3
+CNOT 4 i
+CNOT 3 i
+H 4
+CNOT 4 g
+CNOT 4 h
+CNOT 5 4
+CNOT h 5
+T* g
+T h
+T 4
+T* 5
+CNOT h 5
+CNOT 5 4
+CNOT 4 h
+CNOT 4 g
+H 5
+CNOT 5 g
+CNOT 2 i
+CNOT 6 5
+CNOT g 6
+T* i
+T g
+T 5
+T* 6
+CNOT g 6
+CNOT 6 5
+CNOT 2 i
+CNOT 5 g
+H 6
+CNOT 6 f
+CNOT 7 6
+CNOT f 7
+T f
+T 6
+T* 7
+CNOT f 7
+CNOT 7 6
+CNOT 6 f
+H 7
+CNOT 7 e
+CNOT 8 e
+CNOT 5 f
+CNOT 8 7
+T* f
+T 7
+T* e
+CNOT 8 7
+CNOT 8 e
+CNOT 8 7
+CNOT 8 7
+CNOT 7 e
+CNOT d 8
+H 8
+CNOT 8 c
+T* 8
+T c
+CNOT 8 c
+CNOT 8 b
+CNOT b c
+T b
+T* c
+CNOT b c
+CNOT 8 b
+H 8
+CNOT 7 d
+CNOT 6 e
+CNOT 7 6
+CNOT 8 7
+CNOT e 6
+CNOT d 8
+T* e
+T* d
+T 6
+T* 7
+T 8
+CNOT d 8
+CNOT e 6
+CNOT 8 7
+CNOT 7 6
+CNOT 7 d
+H 7
+CNOT 7 e
+CNOT 3 h
+CNOT 0 l
+CNOT 7 6
+T l
+T* h
+T* 6
+T e
+CNOT 7 6
+CNOT 0 l
+CNOT 3 h
+CNOT 7 e
+CNOT 6 e
+H 6
+CNOT 6 f
+CNOT 1 j
+CNOT 6 5
+T* j
+T* 5
+T f
+CNOT 6 5
+CNOT 6 f
+CNOT 5 f
+H 5
+CNOT 4 g
+CNOT 5 g
+CNOT 3 i
+CNOT 5 4
+T i
+T* 4
+T g
+CNOT 5 4
+CNOT 3 i
+CNOT 5 g
+CNOT 4 g
+H 4
+CNOT 3 h
+CNOT 4 h
+CNOT 4 3
+T* 3
+T h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 3
+CNOT 2 i
+CNOT 3 i
+CNOT 3 2
+T* 2
+T i
+CNOT 3 2
+CNOT 3 i
+CNOT 2 i
+H 2
+CNOT 2 j
+CNOT 2 1
+T* 1
+T j
+CNOT 2 1
+CNOT 2 j
+CNOT 1 j
+H 1
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T* 0
+T k
+CNOT 1 0
+CNOT 1 k
+CNOT 0 k
+H 0
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT m s
+T m
+T* s
+CNOT m s
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+H l
+CNOT m l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT l s
+T* l
+T s
+CNOT l s
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT m l
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+CNOT n m
+CNOT m l
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+H 0
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T 0
+T* k
+CNOT 1 0
+CNOT 1 k
+H 1
+CNOT 1 j
+CNOT 2 j
+CNOT 2 1
+T 1
+T* j
+CNOT 2 1
+CNOT 2 j
+H 2
+CNOT 2 i
+CNOT 3 i
+CNOT 3 2
+T j
+T 2
+T* i
+CNOT 3 2
+CNOT 1 j
+CNOT 3 i
+CNOT 2 i
+H 3
+CNOT 3 h
+CNOT 4 h
+CNOT 4 3
+T 3
+T* h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 4
+CNOT 4 g
+CNOT 5 g
+CNOT 2 h
+CNOT 5 4
+T* h
+T 4
+T* g
+CNOT 5 4
+CNOT 2 h
+CNOT 5 g
+CNOT 4 g
+H 5
+CNOT 5 f
+CNOT 6 f
+CNOT 6 5
+T 5
+T* f
+CNOT 6 5
+CNOT 6 f
+CNOT 5 f
+H 6
+CNOT 6 e
+CNOT 7 6
+CNOT e 7
+T e
+T 6
+T* 7
+CNOT e 7
+CNOT 7 6
+CNOT 6 e
+H 7
+CNOT 7 d
+CNOT 8 d
+CNOT 4 f
+CNOT 1 i
+CNOT 7 8
+T* i
+T* f
+T* 7
+T 8
+T* d
+CNOT 7 8
+CNOT 1 i
+CNOT 4 f
+CNOT 8 d
+CNOT 7 d
+H 8
+CNOT 7 c
+CNOT 8 c
+CNOT 5 f
+CNOT 8 7
+T k
+T f
+T 7
+T* c
+CNOT 8 7
+CNOT 0 k
+CNOT 5 f
+CNOT 8 c
+CNOT 7 c
+CNOT 7 b
+CNOT 8 b
+CNOT 7 d
+CNOT 3 h
+CNOT b c
+T h
+T d
+T* b
+T c
+CNOT b c
+CNOT 3 h
+CNOT 7 d
+CNOT 8 b
+CNOT 7 b
+H 7
+CNOT 6 d
+CNOT 7 6
+CNOT d 7
+T* d
+T* 6
+T 7
+CNOT d 7
+CNOT 7 6
+CNOT 6 d
+H 6
+CNOT 5 e
+CNOT 6 5
+CNOT e 6
+T* e
+T* 5
+T 6
+CNOT e 6
+CNOT 6 5
+CNOT 5 e
+H 5
+CNOT 4 f
+CNOT 5 f
+CNOT 4 g
+CNOT 5 4
+T g
+T* 4
+T f
+CNOT 5 4
+CNOT 4 g
+CNOT 5 f
+CNOT 4 f
+H 4
+CNOT 3 g
+CNOT 4 3
+CNOT g 4
+T* g
+T* 3
+T 4
+CNOT g 4
+CNOT 4 3
+CNOT 3 g
+H 3
+CNOT 2 h
+CNOT 3 h
+CNOT 2 i
+CNOT 3 2
+T i
+T* 2
+T h
+CNOT 3 2
+CNOT 2 i
+CNOT 3 h
+CNOT 2 h
+H 2
+CNOT 1 i
+CNOT 2 i
+CNOT 2 1
+T* 1
+T i
+CNOT 2 1
+CNOT 2 i
+CNOT 1 i
+H 1
+CNOT 0 j
+CNOT 1 0
+CNOT j 1
+T* j
+T* 0
+T 1
+CNOT j 1
+CNOT 1 0
+CNOT 0 j
+H 0
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+T l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+H k
+CNOT l k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT s l
+CNOT 0 l
+CNOT k s
+T* k
+T* l
+T s
+CNOT k s
+CNOT 0 l
+CNOT s l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT l k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT m l
+CNOT l k
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+H 0
+CNOT 0 j
+CNOT 1 0
+CNOT j 1
+T j
+T 0
+T* 1
+CNOT j 1
+CNOT 1 0
+CNOT 0 j
+H 1
+CNOT 1 i
+CNOT 2 1
+CNOT i 2
+T i
+T 1
+T* 2
+CNOT i 2
+CNOT 2 1
+CNOT 1 i
+H 2
+CNOT 2 h
+CNOT 3 h
+CNOT 3 2
+T 2
+T* h
+CNOT 3 2
+CNOT 3 h
+CNOT 2 h
+H 3
+CNOT 3 g
+CNOT 4 g
+CNOT 4 3
+T 3
+T* g
+CNOT 4 3
+CNOT 4 g
+CNOT 3 g
+H 4
+CNOT 4 f
+CNOT 5 f
+CNOT 5 4
+T 4
+T* f
+CNOT 5 4
+CNOT 5 f
+CNOT 4 f
+H 5
+CNOT 4 e
+CNOT 5 4
+CNOT 6 4
+CNOT 6 5
+CNOT e 4
+T* e
+T 5
+T* 4
+CNOT e 4
+CNOT 6 5
+CNOT 6 4
+CNOT 5 4
+CNOT 4 e
+H 6
+CNOT 5 d
+CNOT 6 5
+CNOT 7 6
+CNOT 5 7
+CNOT d 7
+CNOT d 5
+T* d
+T 5
+T 6
+T* 7
+CNOT d 5
+CNOT d 7
+CNOT 5 7
+CNOT 7 6
+CNOT 6 5
+CNOT 5 d
+H 7
+CNOT 6 b
+CNOT 7 b
+CNOT 3 f
+CNOT b c
+T* f
+T* 6
+T b
+T* c
+CNOT b c
+CNOT 3 f
+CNOT 7 b
+CNOT 6 b
+CNOT 6 c
+CNOT 7 c
+CNOT 5 e
+CNOT 7 6
+T e
+T* 6
+T c
+CNOT 7 6
+CNOT 5 e
+CNOT 7 c
+CNOT 6 c
+H 6
+CNOT 5 d
+CNOT 6 d
+CNOT 1 h
+CNOT 0 i
+CNOT 6 5
+T* i
+T* h
+T* 5
+T d
+CNOT 6 5
+CNOT 1 h
+CNOT 6 d
+CNOT 5 d
+H 5
+CNOT 4 e
+CNOT 5 e
+CNOT 4 f
+CNOT 5 4
+T f
+T* 4
+T e
+CNOT 5 4
+CNOT 4 f
+CNOT 5 e
+CNOT 4 e
+H 4
+CNOT 3 f
+CNOT 4 f
+CNOT 2 g
+CNOT 3 2
+CNOT 4 3
+CNOT g 2
+T* g
+T 2
+T* 3
+T f
+CNOT g 2
+CNOT 4 3
+CNOT 3 2
+CNOT 4 f
+CNOT 3 f
+H 3
+CNOT 3 g
+CNOT 2 h
+CNOT 3 2
+T h
+T* 2
+T g
+CNOT 3 2
+CNOT 2 h
+CNOT 3 g
+CNOT 2 g
+H 2
+CNOT 1 h
+CNOT 2 h
+CNOT 2 1
+T* 1
+T h
+CNOT 2 1
+CNOT 2 h
+CNOT 1 h
+H 1
+CNOT 1 i
+CNOT 1 0
+T* 0
+T i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 0
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+T k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+H j
+CNOT k j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT s k
+CNOT 0 k
+CNOT j s
+T* j
+T* k
+T s
+CNOT j s
+CNOT 0 k
+CNOT s k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT k j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT l k
+CNOT k j
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+H 0
+CNOT 0 i
+CNOT 1 i
+CNOT 1 0
+T 0
+T* i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 1
+CNOT 0 h
+CNOT 1 0
+CNOT 2 0
+CNOT 2 1
+CNOT h 0
+T* h
+T 1
+T* 0
+CNOT h 0
+CNOT 2 1
+CNOT 2 0
+CNOT 1 0
+CNOT 0 h
+H 2
+CNOT 2 f
+CNOT 2 g
+CNOT 3 g
+CNOT 3 2
+T* f
+T 2
+T* g
+CNOT 3 2
+CNOT 3 g
+CNOT 2 g
+CNOT 2 f
+H 3
+CNOT 3 f
+CNOT 4 3
+CNOT f 4
+T f
+T 3
+T* 4
+CNOT f 4
+CNOT 4 3
+CNOT 3 f
+H 4
+CNOT 4 e
+CNOT 5 e
+CNOT 5 4
+T 4
+T* e
+CNOT 5 4
+CNOT 5 e
+CNOT 4 e
+H 5
+CNOT 5 d
+CNOT 6 d
+CNOT 0 i
+CNOT 6 5
+T i
+T 5
+T* d
+CNOT 6 5
+CNOT 0 i
+CNOT 6 d
+CNOT 5 d
+H 6
+CNOT 5 c
+CNOT 6 c
+CNOT 3 e
+CNOT 5 6
+T* e
+T* 5
+T 6
+T* c
+CNOT 5 6
+CNOT 3 e
+CNOT 6 c
+CNOT 5 c
+CNOT 5 b
+CNOT 6 b
+CNOT 5 d
+CNOT 4 e
+CNOT b c
+T e
+T d
+T* b
+T c
+CNOT b c
+CNOT 4 e
+CNOT 5 d
+CNOT 6 b
+CNOT 5 b
+H 5
+CNOT 4 d
+CNOT 5 4
+CNOT d 5
+T* d
+T* 4
+T 5
+CNOT d 5
+CNOT 5 4
+CNOT 4 d
+H 4
+CNOT 3 e
+CNOT 4 e
+CNOT 2 g
+CNOT 4 3
+T g
+T* 3
+T e
+CNOT 4 3
+CNOT 2 g
+CNOT 4 e
+CNOT 3 e
+H 3
+CNOT 2 f
+CNOT 3 f
+CNOT 3 2
+T* 2
+T f
+CNOT 3 2
+CNOT 3 f
+CNOT 2 f
+H 2
+CNOT 1 g
+CNOT 1 h
+CNOT 2 1
+CNOT g 2
+T* g
+T h
+T* 1
+T 2
+CNOT g 2
+CNOT 2 1
+CNOT 1 h
+CNOT 1 g
+H 1
+CNOT 0 h
+CNOT 1 h
+CNOT 1 0
+T* 0
+T h
+CNOT 1 0
+CNOT 1 h
+CNOT 0 h
+H 0
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT j s
+T j
+T* s
+CNOT j s
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+H i
+CNOT j i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT i s
+T* i
+T s
+CNOT i s
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT j i
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+CNOT k j
+CNOT j i
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+H 0
+CNOT 0 h
+CNOT 1 h
+CNOT 1 0
+T 0
+T* h
+CNOT 1 0
+CNOT 1 h
+H 1
+CNOT 1 g
+CNOT 2 g
+CNOT 2 1
+T h
+T 1
+T* g
+CNOT 2 1
+CNOT 0 h
+CNOT 2 g
+H 2
+CNOT 2 f
+CNOT 3 f
+CNOT 3 2
+T 2
+T* f
+CNOT 3 2
+CNOT 3 f
+CNOT 2 f
+H 3
+CNOT 3 e
+CNOT 4 e
+CNOT 4 3
+T g
+T 3
+T* e
+CNOT 4 3
+CNOT 1 g
+CNOT 4 e
+CNOT 3 e
+H 4
+CNOT 3 d
+CNOT 3 e
+CNOT 0 g
+CNOT 4 3
+CNOT 5 3
+CNOT 4 5
+CNOT d 3
+T* g
+T* d
+T e
+T* 4
+T 5
+T* 3
+CNOT d 3
+CNOT 4 5
+CNOT 5 3
+CNOT 4 3
+CNOT 3 e
+CNOT 3 d
+H 5
+CNOT 4 b
+CNOT 5 b
+CNOT 4 d
+CNOT b c
+T d
+T b
+T* c
+CNOT b c
+CNOT 4 d
+CNOT 5 b
+CNOT 4 b
+CNOT 4 c
+CNOT 5 c
+CNOT 5 4
+T* 4
+T c
+CNOT 5 4
+CNOT 5 c
+CNOT 4 c
+H 4
+CNOT 3 d
+CNOT 4 d
+CNOT 1 f
+CNOT 4 3
+T s
+T* f
+T* 3
+T d
+CNOT 4 3
+CNOT 1 f
+CNOT 4 d
+CNOT 3 d
+H 3
+CNOT 2 e
+CNOT 2 f
+CNOT 3 2
+CNOT e 3
+T* e
+T f
+T* 2
+T 3
+CNOT e 3
+CNOT 3 2
+CNOT 2 f
+CNOT 2 e
+H 2
+CNOT 1 f
+CNOT 2 f
+CNOT 2 1
+T* 1
+T f
+CNOT 2 1
+CNOT 2 f
+CNOT 1 f
+H 1
+CNOT 1 g
+CNOT 1 0
+T* 0
+T g
+CNOT 1 0
+CNOT 1 g
+CNOT 0 g
+H 0
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT s i
+CNOT 0 i
+T* i
+CNOT 0 i
+CNOT s i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+H h
+CNOT i h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT h s
+T i
+T* h
+T s
+CNOT h s
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT i h
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+CNOT j i
+CNOT i h
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+H 0
+CNOT 0 g
+CNOT 1 g
+CNOT 1 0
+T 0
+T* g
+CNOT 1 0
+CNOT 1 g
+CNOT 0 g
+H 1
+CNOT 1 f
+CNOT 2 f
+CNOT 2 1
+T 1
+T* f
+CNOT 2 1
+CNOT 2 f
+H 2
+CNOT 2 d
+CNOT 2 e
+CNOT 3 e
+CNOT 3 2
+T f
+T* d
+T 2
+T* e
+CNOT 3 2
+CNOT 1 f
+CNOT 3 e
+CNOT 2 e
+CNOT 2 d
+H 3
+CNOT 3 d
+CNOT 4 d
+CNOT 0 f
+CNOT 4 3
+T* f
+T 3
+T* d
+CNOT 4 3
+CNOT 0 f
+CNOT 4 d
+CNOT 3 d
+H 4
+CNOT 3 b
+CNOT 4 b
+CNOT 3 d
+CNOT 2 e
+CNOT b c
+T e
+T d
+T* b
+T c
+CNOT b c
+CNOT 2 e
+CNOT 3 d
+CNOT 4 b
+CNOT 3 b
+CNOT 3 c
+CNOT 4 c
+CNOT 3 4
+T* 3
+T 4
+T* c
+CNOT 3 4
+CNOT 4 c
+CNOT 3 c
+H 3
+CNOT 2 d
+CNOT 3 d
+CNOT 3 2
+T* 2
+T d
+CNOT 3 2
+CNOT 3 d
+CNOT 2 d
+H 2
+CNOT 1 e
+CNOT 0 g
+CNOT 2 1
+CNOT e 2
+T g
+T* e
+T* 1
+T 2
+CNOT e 2
+CNOT 2 1
+CNOT 0 g
+CNOT 1 e
+H 1
+CNOT 0 f
+CNOT 1 f
+CNOT 1 0
+T* 0
+T f
+CNOT 1 0
+CNOT 1 f
+CNOT 0 f
+H 0
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT s h
+CNOT 0 h
+T* h
+CNOT 0 h
+CNOT s h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+H g
+CNOT h g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT g s
+T h
+T* g
+T s
+CNOT g s
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT h g
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+CNOT i h
+CNOT h g
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+H 0
+CNOT 0 e
+CNOT 0 f
+CNOT 1 f
+CNOT 1 0
+T* e
+T 0
+T* f
+CNOT 1 0
+CNOT 1 f
+CNOT 0 f
+CNOT 0 e
+H 1
+CNOT 1 e
+CNOT 2 e
+CNOT 2 1
+T 1
+T* e
+CNOT 2 1
+CNOT 2 e
+CNOT 1 e
+H 2
+CNOT 1 d
+CNOT 2 1
+CNOT 3 1
+CNOT 3 2
+CNOT d 1
+T* d
+T 2
+T* 1
+CNOT d 1
+CNOT 3 2
+CNOT 3 1
+CNOT 2 1
+CNOT 1 d
+H 3
+CNOT 2 c
+CNOT 3 c
+CNOT 2 3
+T* 2
+T* 3
+T c
+CNOT 2 3
+CNOT 3 c
+CNOT 2 c
+CNOT 2 b
+CNOT 3 b
+CNOT 2 d
+CNOT b c
+T d
+T b
+T* c
+CNOT b c
+CNOT 2 d
+CNOT 3 b
+CNOT 2 b
+H 2
+CNOT 1 d
+CNOT 2 d
+CNOT 1 e
+CNOT 0 f
+CNOT 2 1
+T f
+T e
+T* 1
+T d
+CNOT 2 1
+CNOT 0 f
+CNOT 1 e
+CNOT 2 d
+CNOT 1 d
+H 1
+CNOT 0 e
+CNOT 1 e
+CNOT 1 0
+T* 0
+T e
+CNOT 1 0
+CNOT 1 e
+CNOT 0 e
+H 0
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+T g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+H f
+CNOT g f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT s g
+CNOT 0 g
+CNOT f s
+T* f
+T* g
+T s
+CNOT f s
+CNOT 0 g
+CNOT s g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT g f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT h g
+CNOT g f
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+H 0
+CNOT 0 e
+CNOT 1 e
+CNOT 1 0
+T 0
+T* e
+CNOT 1 0
+CNOT 1 e
+CNOT 0 e
+H 1
+CNOT 1 d
+CNOT 2 d
+CNOT 2 1
+T 1
+T* d
+CNOT 2 1
+CNOT 2 d
+CNOT 1 d
+H 2
+CNOT 1 c
+CNOT 2 c
+CNOT 1 2
+T* 1
+T 2
+T* c
+CNOT 1 2
+CNOT 2 c
+CNOT 1 c
+CNOT 1 b
+CNOT 2 b
+CNOT 1 d
+CNOT b c
+T d
+T* b
+T c
+CNOT b c
+CNOT 1 d
+CNOT 2 b
+CNOT 1 b
+H 1
+CNOT 0 d
+CNOT 0 e
+CNOT 1 0
+CNOT d 1
+T* d
+T e
+T* 0
+T 1
+CNOT d 1
+CNOT 1 0
+CNOT 0 e
+CNOT 0 d
+H 0
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+T f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+H e
+CNOT f e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT s f
+CNOT 0 f
+CNOT e s
+T* e
+T* f
+T s
+CNOT e s
+CNOT 0 f
+CNOT s f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT f e
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+CNOT g f
+CNOT f e
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+H 0
+CNOT 0 d
+CNOT 1 0
+CNOT d 1
+T d
+T 0
+T* 1
+CNOT d 1
+CNOT 1 0
+CNOT 0 d
+H 1
+CNOT 0 b
+CNOT 1 b
+CNOT b c
+T* 0
+T b
+T* c
+CNOT b c
+CNOT 1 b
+CNOT 0 b
+CNOT 0 c
+CNOT 1 c
+CNOT 1 0
+T* 0
+T c
+CNOT 1 0
+CNOT 1 c
+CNOT 0 c
+H 0
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT s e
+CNOT 0 e
+T* e
+CNOT 0 e
+CNOT s e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+H d
+CNOT d b
+CNOT e b
+CNOT g b
+CNOT h b
+CNOT i b
+CNOT j b
+CNOT k b
+CNOT l b
+CNOT m b
+CNOT n b
+CNOT o b
+CNOT p b
+CNOT q b
+CNOT e d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT d s
+T b
+T e
+T* d
+T s
+CNOT d s
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT e d
+CNOT q b
+CNOT p b
+CNOT o b
+CNOT n b
+CNOT m b
+CNOT l b
+CNOT k b
+CNOT j b
+CNOT i b
+CNOT h b
+CNOT g b
+CNOT e b
+CNOT d b
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+CNOT f e
+CNOT e d
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+CNOT e d
+H 0
+CNOT c b
+CNOT 0 b
+CNOT 0 c
+T* c
+T b
+CNOT 0 c
+CNOT 0 b
+CNOT c b
+H c
+CNOT d b
+CNOT e b
+CNOT f b
+CNOT g b
+CNOT h b
+CNOT i b
+CNOT j b
+CNOT k b
+CNOT l b
+CNOT m b
+CNOT n b
+CNOT o b
+CNOT p b
+CNOT q b
+CNOT s b
+CNOT e d
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT c d
+CNOT b c
+T d
+T* b
+T c
+CNOT b c
+CNOT c d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+CNOT e d
+CNOT s b
+CNOT q b
+CNOT p b
+CNOT o b
+CNOT n b
+CNOT m b
+CNOT l b
+CNOT k b
+CNOT j b
+CNOT i b
+CNOT h b
+CNOT g b
+CNOT f b
+CNOT e b
+CNOT d b
+CNOT c b
+CNOT d b
+CNOT e b
+CNOT f b
+CNOT g b
+CNOT h b
+CNOT i b
+CNOT j b
+CNOT k b
+CNOT l b
+CNOT m b
+CNOT n b
+CNOT o b
+CNOT p b
+CNOT q b
+CNOT d c
+CNOT e c
+CNOT f c
+CNOT g c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT s c
+T* b
+T* c
+CNOT s c
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT g c
+CNOT f c
+CNOT e c
+CNOT d c
+CNOT q b
+CNOT p b
+CNOT o b
+CNOT n b
+CNOT m b
+CNOT l b
+CNOT k b
+CNOT j b
+CNOT i b
+CNOT h b
+CNOT g b
+CNOT f b
+CNOT e b
+CNOT d b
+CNOT c b
+H c
+H d
+H e
+H f
+H g
+H h
+H i
+H j
+H k
+H l
+H m
+H n
+T 0
+H o
+CNOT 0 b
+T* b
+CNOT 0 b
+H p
+H q
+H 0
+H 1
+H 2
+H 3
+H 4
+H 5
+H 6
+H 7
+H 8
+CNOT s b
+CNOT h 8
+H 7
+CNOT 7 8
+T 7
+T* 8
+CNOT 7 8
+CNOT 7 i
+CNOT i 8
+T* i
+T 8
+CNOT i 8
+CNOT 7 i
+H 7
+H 6
+CNOT 6 7
+T 6
+T* 7
+CNOT 6 7
+CNOT 6 j
+CNOT j 7
+T* j
+T 7
+CNOT j 7
+CNOT 6 j
+H 6
+H 5
+CNOT 5 6
+T 5
+T* 6
+CNOT 5 6
+CNOT 5 k
+CNOT k 6
+T* k
+T 6
+CNOT k 6
+CNOT 5 k
+H 5
+H 4
+CNOT 4 5
+T 4
+T* 5
+CNOT 4 5
+CNOT 4 l
+CNOT l 5
+T* l
+T 5
+CNOT l 5
+CNOT 4 l
+H 4
+H 3
+CNOT 3 4
+T 3
+T* 4
+CNOT 3 4
+CNOT 3 m
+CNOT m 4
+T* m
+T 4
+CNOT m 4
+CNOT 3 m
+H 3
+H 2
+CNOT 2 3
+T 2
+T* 3
+CNOT 2 3
+CNOT 2 n
+CNOT n 3
+T* n
+T 3
+CNOT n 3
+CNOT 2 n
+H 2
+H 1
+CNOT 1 2
+T 1
+T* 2
+CNOT 1 2
+CNOT 1 o
+CNOT o 2
+T* o
+T 2
+CNOT o 2
+CNOT 1 o
+H 1
+H 0
+CNOT 0 1
+T 0
+T* 1
+CNOT 0 1
+CNOT 0 p
+CNOT p 1
+T* p
+T 1
+CNOT p 1
+CNOT 0 p
+H 0
+T 0
+H q
+CNOT 0 q
+CNOT r 0
+CNOT q r
+T* q
+T* 0
+T r
+CNOT q r
+CNOT r 0
+CNOT 0 q
+H 0
+CNOT 0 o
+CNOT 0 p
+CNOT 1 p
+CNOT 1 0
+T* o
+T 0
+T* p
+CNOT 1 0
+CNOT 1 p
+CNOT 0 p
+CNOT 0 o
+H 1
+CNOT 1 o
+CNOT 2 o
+CNOT 2 1
+T 1
+T* o
+CNOT 2 1
+CNOT 2 o
+CNOT 1 o
+H 2
+CNOT 2 n
+CNOT 3 n
+CNOT 3 2
+T 2
+T* n
+CNOT 3 2
+CNOT 3 n
+CNOT 2 n
+H 3
+CNOT 3 m
+CNOT 4 m
+CNOT 4 3
+T 3
+T* m
+CNOT 4 3
+CNOT 4 m
+CNOT 3 m
+H 4
+CNOT 4 l
+CNOT 5 4
+CNOT l 5
+T l
+T 4
+T* 5
+CNOT l 5
+CNOT 5 4
+CNOT 4 l
+H 5
+CNOT 5 k
+CNOT 6 k
+CNOT 3 l
+CNOT 3 m
+CNOT 6 5
+T* l
+T m
+T 5
+T* k
+CNOT 6 5
+CNOT 3 m
+CNOT 6 k
+CNOT 5 k
+H 6
+CNOT 6 j
+CNOT 7 j
+CNOT 4 k
+CNOT 7 6
+T* k
+T 6
+T* j
+CNOT 7 6
+CNOT 4 k
+CNOT 7 j
+CNOT 6 j
+H 7
+CNOT h g
+CNOT 7 g
+CNOT 8 g
+CNOT 7 h
+CNOT 6 i
+CNOT 8 7
+T* i
+T* h
+T 7
+T* g
+CNOT 8 7
+CNOT 6 i
+CNOT 7 h
+CNOT 8 g
+CNOT 7 g
+CNOT h g
+CNOT 7 g
+CNOT 8 g
+CNOT 7 i
+CNOT 6 j
+CNOT i 8
+T j
+T i
+T g
+T* 8
+CNOT i 8
+CNOT 6 j
+CNOT 7 i
+CNOT 8 g
+CNOT 7 g
+CNOT 7 i
+CNOT 8 7
+CNOT 8 7
+CNOT 7 i
+CNOT h 8
+CNOT g 8
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+H 7
+CNOT 6 i
+CNOT 7 i
+CNOT 1 n
+CNOT 7 6
+T* n
+T* 6
+T i
+CNOT 7 6
+CNOT 1 n
+CNOT 7 i
+CNOT 6 i
+H 6
+CNOT 5 j
+CNOT 5 k
+CNOT 2 m
+CNOT 6 5
+CNOT j 6
+T* m
+T* j
+T k
+T* 5
+T 6
+CNOT j 6
+CNOT 6 5
+CNOT 2 m
+CNOT 5 k
+CNOT 5 j
+H 5
+CNOT 4 k
+CNOT 5 k
+CNOT 1 o
+CNOT 5 4
+T o
+T* 4
+T k
+CNOT 5 4
+CNOT 1 o
+CNOT 5 k
+CNOT 4 k
+H 4
+CNOT 4 l
+CNOT 2 n
+CNOT 4 3
+T n
+T* 3
+T l
+CNOT 4 3
+CNOT 2 n
+CNOT 4 l
+CNOT 3 l
+H 3
+CNOT 2 m
+CNOT 3 m
+CNOT 3 2
+T* 2
+T m
+CNOT 3 2
+CNOT 3 m
+CNOT 2 m
+H 2
+CNOT 1 n
+CNOT 2 n
+CNOT 2 1
+T* 1
+T n
+CNOT 2 1
+CNOT 2 n
+CNOT 1 n
+H 1
+CNOT 0 o
+CNOT 1 o
+CNOT 0 p
+CNOT 1 0
+T p
+T* 0
+T o
+CNOT 1 0
+CNOT 0 p
+CNOT 1 o
+CNOT 0 o
+H 0
+CNOT r q
+CNOT 0 q
+T* q
+CNOT 0 q
+CNOT r q
+H p
+CNOT q p
+CNOT 0 p
+CNOT 0 q
+CNOT p r
+T q
+T* p
+T r
+CNOT p r
+CNOT 0 q
+CNOT 0 p
+CNOT q p
+CNOT 0 q
+CNOT 0 q
+CNOT q p
+CNOT 0 p
+CNOT 0 p
+H 0
+CNOT 0 o
+CNOT 1 o
+CNOT 1 0
+T 0
+T* o
+CNOT 1 0
+CNOT 1 o
+H 1
+CNOT 1 n
+CNOT 2 1
+CNOT n 2
+T n
+T 1
+T* 2
+CNOT n 2
+CNOT 2 1
+CNOT 1 n
+H 2
+CNOT 2 m
+CNOT 3 m
+CNOT 3 2
+T o
+T 2
+T* m
+CNOT 3 2
+CNOT 0 o
+CNOT 3 m
+CNOT 2 m
+H 3
+CNOT 3 l
+CNOT 4 l
+CNOT 4 3
+T 3
+T* l
+CNOT 4 3
+CNOT 4 l
+CNOT 3 l
+H 4
+CNOT 3 k
+CNOT 2 l
+CNOT 4 3
+CNOT 5 3
+CNOT 5 4
+CNOT k 3
+T* l
+T* k
+T 4
+T* 3
+CNOT k 3
+CNOT 5 4
+CNOT 5 3
+CNOT 4 3
+CNOT 2 l
+CNOT 3 k
+H 5
+CNOT 5 j
+CNOT 6 j
+CNOT 2 m
+CNOT 6 5
+T m
+T 5
+T* j
+CNOT 6 5
+CNOT 2 m
+CNOT 6 j
+CNOT 5 j
+H 6
+CNOT 6 i
+CNOT 7 i
+CNOT 7 6
+T 6
+T* i
+CNOT 7 6
+CNOT 7 i
+CNOT 6 i
+H 7
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 7 g
+CNOT 6 h
+CNOT 4 j
+CNOT 8 7
+T* j
+T* h
+T* g
+T 7
+T* f
+CNOT 8 7
+CNOT 4 j
+CNOT 6 h
+CNOT 7 g
+CNOT 8 f
+CNOT 7 f
+CNOT g f
+CNOT 7 f
+CNOT 8 f
+CNOT 7 h
+CNOT 6 i
+CNOT 5 j
+CNOT h 8
+T j
+T i
+T h
+T f
+T* 8
+CNOT h 8
+CNOT 5 j
+CNOT 6 i
+CNOT 7 h
+CNOT 8 f
+CNOT 7 f
+CNOT 7 h
+CNOT 8 7
+CNOT 8 7
+CNOT 7 h
+CNOT g 8
+CNOT f 8
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+H 7
+CNOT 6 h
+CNOT 7 h
+CNOT 5 i
+CNOT 0 n
+CNOT 7 6
+T* n
+T* i
+T* 6
+T h
+CNOT 7 6
+CNOT 7 h
+CNOT 6 h
+H 6
+CNOT 6 i
+CNOT 4 k
+CNOT 6 5
+T k
+T* 5
+T i
+CNOT 6 5
+CNOT 4 k
+CNOT 6 i
+CNOT 5 i
+H 5
+CNOT 4 j
+CNOT 5 j
+CNOT 1 m
+CNOT 5 4
+T* m
+T* 4
+T j
+CNOT 5 4
+CNOT 5 j
+CNOT 4 j
+H 4
+CNOT 3 k
+CNOT 4 k
+CNOT 3 l
+CNOT 4 3
+T l
+T* 3
+T k
+CNOT 4 3
+CNOT 3 l
+CNOT 4 k
+CNOT 3 k
+H 3
+CNOT 2 l
+CNOT 3 l
+CNOT 3 2
+T* 2
+T l
+CNOT 3 2
+CNOT 3 l
+CNOT 2 l
+H 2
+CNOT 2 m
+CNOT 2 1
+T* 1
+T m
+CNOT 2 1
+CNOT 2 m
+CNOT 1 m
+H 1
+CNOT 1 n
+CNOT 1 0
+T* 0
+T n
+CNOT 1 0
+CNOT 1 n
+CNOT 0 n
+H 0
+CNOT 0 p
+CNOT p r
+T p
+T* r
+CNOT p r
+CNOT 0 p
+H o
+CNOT p o
+CNOT 0 o
+CNOT o r
+T* o
+T r
+CNOT o r
+CNOT 0 o
+CNOT p o
+CNOT 0 p
+CNOT 0 p
+CNOT q p
+CNOT p o
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+H 0
+CNOT 0 n
+CNOT 1 n
+CNOT 1 0
+T 0
+T* n
+CNOT 1 0
+CNOT 1 n
+H 1
+CNOT 1 m
+CNOT 2 m
+CNOT 2 1
+T 1
+T* m
+CNOT 2 1
+CNOT 2 m
+CNOT 1 m
+H 2
+CNOT 2 l
+CNOT 3 l
+CNOT 3 2
+T 2
+T* l
+CNOT 3 2
+CNOT 3 l
+CNOT 2 l
+H 3
+CNOT 2 k
+CNOT 3 2
+CNOT 4 2
+CNOT 4 3
+CNOT k 2
+T* k
+T 3
+T* 2
+CNOT k 2
+CNOT 4 3
+CNOT 4 2
+CNOT 3 2
+CNOT 2 k
+H 4
+CNOT 4 j
+CNOT 5 j
+CNOT 5 4
+T 4
+T* j
+CNOT 5 4
+CNOT 5 j
+H 5
+CNOT 5 i
+CNOT 6 i
+CNOT 2 l
+CNOT 6 5
+T l
+T j
+T 5
+T* i
+CNOT 6 5
+CNOT 2 l
+CNOT 4 j
+CNOT 6 i
+CNOT 5 i
+H 6
+CNOT 6 g
+CNOT 5 h
+CNOT 3 j
+CNOT 3 k
+CNOT 6 5
+CNOT 7 6
+CNOT 5 7
+CNOT h 7
+CNOT h 5
+T* j
+T k
+T* h
+T* g
+T 5
+T 6
+T* 7
+CNOT h 5
+CNOT h 7
+CNOT 5 7
+CNOT 7 6
+CNOT 6 5
+CNOT 3 k
+CNOT 5 h
+CNOT 6 g
+H 7
+CNOT 7 e
+CNOT 8 e
+CNOT 7 g
+CNOT 5 i
+CNOT g 8
+T i
+T g
+T e
+T* 8
+CNOT g 8
+CNOT 5 i
+CNOT 7 g
+CNOT 8 e
+CNOT 7 e
+CNOT f e
+CNOT 7 e
+CNOT 8 e
+CNOT 7 f
+CNOT 8 7
+T* f
+T 7
+T* e
+CNOT 8 7
+CNOT 7 f
+CNOT 8 e
+CNOT 7 e
+CNOT f e
+CNOT 7 g
+CNOT 8 7
+CNOT 8 7
+CNOT 7 g
+CNOT f 8
+CNOT e 8
+CNOT 7 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+H 7
+CNOT 6 g
+CNOT 7 g
+CNOT 7 6
+T* 6
+T g
+CNOT 7 6
+CNOT 7 g
+CNOT 6 g
+H 6
+CNOT 5 h
+CNOT 6 h
+CNOT 6 5
+T* 5
+T h
+CNOT 6 5
+CNOT 6 h
+CNOT 5 h
+H 5
+CNOT 4 i
+CNOT 5 4
+CNOT i 5
+T* i
+T* 4
+T 5
+CNOT i 5
+CNOT 5 4
+CNOT 4 i
+H 4
+CNOT 4 j
+CNOT 1 l
+CNOT 1 m
+CNOT 4 3
+T* l
+T m
+T* 3
+T j
+CNOT 4 3
+CNOT 1 m
+CNOT 4 j
+CNOT 3 j
+H 3
+CNOT 2 k
+CNOT 3 k
+CNOT 3 2
+T n
+T* 2
+T k
+CNOT 3 2
+CNOT 0 n
+CNOT 3 k
+CNOT 2 k
+H 2
+CNOT 2 l
+CNOT 0 m
+CNOT 2 1
+T* m
+T* 1
+T l
+CNOT 2 1
+CNOT 2 l
+CNOT 1 l
+H 1
+CNOT 1 m
+CNOT 1 0
+T* 0
+T m
+CNOT 1 0
+CNOT 1 m
+CNOT 0 m
+H 0
+CNOT 0 o
+T o
+CNOT 0 o
+CNOT q o
+H n
+CNOT o n
+CNOT q n
+CNOT 0 n
+CNOT q o
+CNOT r o
+CNOT 0 o
+CNOT n r
+T* n
+T* o
+T r
+CNOT n r
+CNOT 0 o
+CNOT r o
+CNOT q o
+CNOT 0 n
+CNOT q n
+CNOT o n
+CNOT q o
+CNOT 0 o
+CNOT 0 o
+CNOT q o
+CNOT p o
+CNOT o n
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+H 0
+CNOT 0 m
+CNOT 1 m
+CNOT 1 0
+T 0
+T* m
+CNOT 1 0
+CNOT 1 m
+CNOT 0 m
+H 1
+CNOT 1 k
+CNOT 1 l
+CNOT 2 l
+CNOT 2 1
+T* k
+T 1
+T* l
+CNOT 2 1
+CNOT 2 l
+CNOT 1 l
+CNOT 1 k
+H 2
+CNOT 2 k
+CNOT 3 k
+CNOT 3 2
+T 2
+T* k
+CNOT 3 2
+CNOT 3 k
+CNOT 2 k
+H 3
+CNOT 3 j
+CNOT 4 j
+CNOT 0 l
+CNOT 4 3
+T* l
+T 3
+T* j
+CNOT 4 3
+CNOT 0 l
+CNOT 4 j
+CNOT 3 j
+H 4
+CNOT 4 i
+CNOT 5 i
+CNOT 5 4
+T 4
+T* i
+CNOT 5 4
+CNOT 5 i
+CNOT 4 i
+H 5
+CNOT 5 h
+CNOT 6 h
+CNOT 6 5
+T 5
+T* h
+CNOT 6 5
+CNOT 6 h
+CNOT 5 h
+H 6
+CNOT 5 g
+CNOT 1 l
+CNOT 0 m
+CNOT 6 5
+CNOT 7 5
+CNOT 7 6
+CNOT g 5
+T m
+T l
+T* g
+T 6
+T* 5
+CNOT g 5
+CNOT 7 6
+CNOT 7 5
+CNOT 6 5
+CNOT 0 m
+CNOT 1 l
+CNOT 5 g
+H 7
+CNOT e d
+CNOT 7 d
+CNOT 8 d
+CNOT 7 e
+CNOT 6 f
+CNOT 2 j
+CNOT 8 7
+T* j
+T* f
+T* e
+T 7
+T* d
+CNOT 8 7
+CNOT 2 j
+CNOT 6 f
+CNOT 7 e
+CNOT 8 d
+CNOT 7 d
+CNOT e d
+CNOT 7 d
+CNOT 8 d
+CNOT 7 f
+CNOT 6 g
+CNOT 4 h
+CNOT f 8
+T* h
+T g
+T f
+T d
+T* 8
+CNOT f 8
+CNOT 4 h
+CNOT 6 g
+CNOT 7 f
+CNOT 8 d
+CNOT 7 d
+CNOT 7 f
+CNOT 8 7
+CNOT 8 7
+CNOT 7 f
+CNOT e 8
+CNOT d 8
+CNOT 7 e
+CNOT 8 7
+CNOT 8 7
+CNOT 7 e
+H 7
+CNOT 6 f
+CNOT 7 f
+CNOT 3 i
+CNOT 4 3
+CNOT 7 6
+CNOT i 3
+T* i
+T 3
+T* 6
+T f
+CNOT i 3
+CNOT 7 6
+CNOT 4 3
+CNOT 3 i
+CNOT 7 f
+CNOT 6 f
+H 6
+CNOT 5 g
+CNOT 6 g
+CNOT 5 h
+CNOT 3 j
+CNOT 6 5
+T j
+T h
+T* 5
+T g
+CNOT 6 5
+CNOT 3 j
+CNOT 5 h
+CNOT 6 g
+CNOT 5 g
+H 5
+CNOT 4 h
+CNOT 5 h
+CNOT 5 4
+T* 4
+T h
+CNOT 5 4
+CNOT 5 h
+CNOT 4 h
+H 4
+CNOT 3 i
+CNOT 4 i
+CNOT 4 3
+T* 3
+T i
+CNOT 4 3
+CNOT 4 i
+CNOT 3 i
+H 3
+CNOT 2 j
+CNOT 3 j
+CNOT 2 k
+CNOT 3 2
+T k
+T* 2
+T j
+CNOT 3 2
+CNOT 2 k
+CNOT 3 j
+CNOT 2 j
+H 2
+CNOT 1 k
+CNOT 2 k
+CNOT 2 1
+T* 1
+T k
+CNOT 2 1
+CNOT 2 k
+CNOT 1 k
+H 1
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T* 0
+T l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 0
+CNOT q n
+CNOT r n
+CNOT 0 n
+T* n
+CNOT 0 n
+CNOT r n
+CNOT q n
+CNOT p n
+H m
+CNOT n m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT m r
+T n
+T* m
+T r
+CNOT m r
+CNOT 0 n
+CNOT q n
+CNOT p n
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT n m
+CNOT p n
+CNOT q n
+CNOT 0 n
+CNOT 0 n
+CNOT q n
+CNOT p n
+CNOT o n
+CNOT n m
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+H 0
+CNOT 0 l
+CNOT 1 l
+CNOT 1 0
+T 0
+T* l
+CNOT 1 0
+CNOT 1 l
+CNOT 0 l
+H 1
+CNOT 1 k
+CNOT 2 k
+CNOT 2 1
+T 1
+T* k
+CNOT 2 1
+CNOT 2 k
+CNOT 1 k
+H 2
+CNOT 2 j
+CNOT 3 j
+CNOT 3 2
+T 2
+T* j
+CNOT 3 2
+CNOT 3 j
+CNOT 2 j
+H 3
+CNOT 3 i
+CNOT 4 i
+CNOT 0 k
+CNOT 4 3
+T* k
+T 3
+T* i
+CNOT 4 3
+CNOT 0 k
+CNOT 4 i
+H 4
+CNOT 4 h
+CNOT 5 h
+CNOT 5 4
+T 4
+T* h
+CNOT 5 4
+CNOT 5 h
+CNOT 4 h
+H 5
+CNOT 5 g
+CNOT 6 g
+CNOT 0 l
+CNOT 6 5
+T l
+T 5
+T* g
+CNOT 6 5
+CNOT 0 l
+CNOT 6 g
+H 6
+CNOT 6 f
+CNOT 7 f
+CNOT 7 6
+T i
+T 6
+T* f
+CNOT 7 6
+CNOT 3 i
+CNOT 7 f
+H 7
+CNOT 7 c
+CNOT 8 c
+CNOT 7 e
+CNOT 1 j
+CNOT e 8
+T* j
+T g
+T f
+T e
+T c
+T* 8
+CNOT e 8
+CNOT 1 j
+CNOT 5 g
+CNOT 6 f
+CNOT 7 e
+CNOT 8 c
+CNOT 7 c
+CNOT d c
+CNOT 7 c
+CNOT 8 c
+CNOT 7 d
+CNOT 6 e
+CNOT 1 k
+CNOT 8 7
+T k
+T* e
+T* d
+T 7
+T* c
+CNOT 8 7
+CNOT 1 k
+CNOT 6 e
+CNOT 7 d
+CNOT 8 c
+CNOT 7 c
+CNOT d c
+CNOT 7 e
+CNOT 8 7
+CNOT 8 7
+CNOT 7 e
+CNOT d 8
+CNOT c 8
+CNOT 7 d
+CNOT 8 7
+CNOT 8 7
+CNOT 7 d
+H 7
+CNOT 6 e
+CNOT 7 e
+CNOT 5 f
+CNOT 4 g
+CNOT 4 h
+CNOT 7 6
+T* g
+T h
+T* f
+T* 6
+T e
+CNOT 7 6
+CNOT 4 h
+CNOT 7 e
+CNOT 6 e
+H 6
+CNOT 6 f
+CNOT 2 i
+CNOT 2 j
+CNOT 6 5
+T* i
+T j
+T* 5
+T f
+CNOT 6 5
+CNOT 2 j
+CNOT 6 f
+CNOT 5 f
+H 5
+CNOT 5 g
+CNOT 3 h
+CNOT 5 4
+T* h
+T* 4
+T g
+CNOT 5 4
+CNOT 5 g
+CNOT 4 g
+H 4
+CNOT 4 h
+CNOT 4 3
+T* 3
+T h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 3
+CNOT 3 i
+CNOT 3 2
+T r
+T* 2
+T i
+CNOT 3 2
+CNOT 3 i
+CNOT 2 i
+H 2
+CNOT 1 j
+CNOT 2 j
+CNOT 2 1
+T* 1
+T j
+CNOT 2 1
+CNOT 2 j
+CNOT 1 j
+H 1
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T* 0
+T k
+CNOT 1 0
+CNOT 1 k
+CNOT 0 k
+H 0
+CNOT p m
+CNOT q m
+CNOT r m
+CNOT 0 m
+T* m
+CNOT 0 m
+CNOT r m
+CNOT q m
+CNOT p m
+CNOT o m
+H l
+CNOT m l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT l r
+T m
+T* l
+T r
+CNOT l r
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT m l
+CNOT o m
+CNOT p m
+CNOT q m
+CNOT 0 m
+CNOT 0 m
+CNOT q m
+CNOT p m
+CNOT o m
+CNOT n m
+CNOT m l
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+H 0
+CNOT 0 k
+CNOT 1 k
+CNOT 1 0
+T 0
+T* k
+CNOT 1 0
+CNOT 1 k
+CNOT 0 k
+H 1
+CNOT 1 j
+CNOT 2 j
+CNOT 2 1
+T 1
+T* j
+CNOT 2 1
+CNOT 2 j
+CNOT 1 j
+H 2
+CNOT 1 i
+CNOT 0 j
+CNOT 2 1
+CNOT 3 1
+CNOT 3 2
+CNOT i 1
+T* j
+T* i
+T 2
+T* 1
+CNOT i 1
+CNOT 3 2
+CNOT 3 1
+CNOT 2 1
+CNOT 0 j
+CNOT 1 i
+H 3
+CNOT 3 h
+CNOT 4 h
+CNOT 4 3
+T 3
+T* h
+CNOT 4 3
+CNOT 4 h
+CNOT 3 h
+H 4
+CNOT 4 g
+CNOT 5 g
+CNOT 5 4
+T 4
+T* g
+CNOT 5 4
+CNOT 5 g
+CNOT 4 g
+H 5
+CNOT 4 f
+CNOT 2 h
+CNOT 2 i
+CNOT 5 4
+CNOT 6 4
+CNOT 6 5
+CNOT f 4
+T* h
+T i
+T* f
+T 5
+T* 4
+CNOT f 4
+CNOT 6 5
+CNOT 6 4
+CNOT 5 4
+CNOT 2 i
+CNOT 2 h
+CNOT 4 f
+H 6
+CNOT 6 e
+CNOT 7 e
+CNOT 7 6
+T 6
+T* e
+CNOT 7 6
+CNOT 7 e
+CNOT 6 e
+H 7
+CNOT 6 d
+CNOT 5 e
+CNOT 0 k
+CNOT 7 6
+CNOT 8 7
+CNOT 6 8
+CNOT d 8
+CNOT d 6
+T k
+T* e
+T* d
+T 6
+T 7
+T* 8
+CNOT d 6
+CNOT d 8
+CNOT 6 8
+CNOT 8 7
+CNOT 7 6
+CNOT 0 k
+CNOT 5 e
+CNOT 6 d
+CNOT 7 d
+CNOT 8 7
+CNOT 8 7
+CNOT 7 d
+CNOT c 8
+H 8
+CNOT 8 a
+CNOT 7 c
+CNOT a b
+T* c
+T a
+T* b
+CNOT a b
+CNOT 8 a
+CNOT 8 b
+T* 8
+T b
+CNOT 8 b
+H 8
+CNOT 8 c
+CNOT 5 f
+CNOT 8 7
+T f
+T* 7
+T c
+CNOT 8 7
+CNOT 5 f
+CNOT 8 c
+CNOT 7 c
+H 7
+CNOT 6 d
+CNOT 7 d
+CNOT 6 e
+CNOT 3 g
+CNOT 3 h
+CNOT 7 6
+T* g
+T h
+T e
+T* 6
+T d
+CNOT 7 6
+CNOT 3 h
+CNOT 3 g
+CNOT 6 e
+CNOT 7 d
+CNOT 6 d
+H 6
+CNOT 5 e
+CNOT 6 e
+CNOT 4 g
+CNOT 6 5
+T g
+T* 5
+T e
+CNOT 6 5
+CNOT 4 g
+CNOT 6 e
+CNOT 5 e
+H 5
+CNOT 4 f
+CNOT 5 f
+CNOT 5 4
+T* 4
+T f
+CNOT 5 4
+CNOT 5 f
+CNOT 4 f
+H 4
+CNOT 3 g
+CNOT 4 g
+CNOT 1 j
+CNOT 4 3
+T j
+T* 3
+T g
+CNOT 4 3
+CNOT 1 j
+CNOT 4 g
+CNOT 3 g
+H 3
+CNOT 2 h
+CNOT 3 h
+CNOT 3 2
+T* 2
+T h
+CNOT 3 2
+CNOT 3 h
+CNOT 2 h
+H 2
+CNOT 1 i
+CNOT 2 i
+CNOT 2 1
+T* 1
+T i
+CNOT 2 1
+CNOT 2 i
+CNOT 1 i
+H 1
+CNOT 0 j
+CNOT 1 j
+CNOT 1 0
+T* 0
+T j
+CNOT 1 0
+CNOT 1 j
+CNOT 0 j
+H 0
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT r l
+CNOT 0 l
+T* l
+CNOT 0 l
+CNOT r l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+H k
+CNOT l k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT k r
+T l
+T* k
+T r
+CNOT k r
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT l k
+CNOT n l
+CNOT o l
+CNOT p l
+CNOT q l
+CNOT 0 l
+CNOT 0 l
+CNOT q l
+CNOT p l
+CNOT o l
+CNOT n l
+CNOT m l
+CNOT l k
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+H 0
+CNOT 0 j
+CNOT 1 0
+CNOT j 1
+T j
+T 0
+T* 1
+CNOT j 1
+CNOT 1 0
+CNOT 0 j
+H 1
+CNOT 1 i
+CNOT 2 i
+CNOT 2 1
+T 1
+T* i
+CNOT 2 1
+CNOT 2 i
+H 2
+CNOT 2 h
+CNOT 3 h
+CNOT 3 2
+T 2
+T* h
+CNOT 3 2
+CNOT 3 h
+CNOT 2 h
+H 3
+CNOT 3 g
+CNOT 4 g
+CNOT 4 3
+T i
+T 3
+T* g
+CNOT 4 3
+CNOT 1 i
+CNOT 4 g
+CNOT 3 g
+H 4
+CNOT 4 e
+CNOT 3 f
+CNOT 4 3
+CNOT 5 4
+CNOT 3 5
+CNOT f 5
+CNOT f 3
+T* f
+T* e
+T 3
+T 4
+T* 5
+CNOT f 3
+CNOT f 5
+CNOT 3 5
+CNOT 5 4
+CNOT 4 3
+CNOT 3 f
+CNOT 4 e
+H 5
+CNOT 5 e
+CNOT 6 e
+CNOT 1 h
+CNOT 6 5
+T* h
+T 5
+T* e
+CNOT 6 5
+CNOT 1 h
+CNOT 6 e
+H 6
+CNOT 6 d
+CNOT 7 d
+CNOT 2 h
+CNOT 0 i
+CNOT 7 6
+T* i
+T h
+T 6
+T* d
+CNOT 7 6
+CNOT 2 h
+CNOT 7 d
+CNOT 6 d
+H 7
+CNOT 6 c
+CNOT 6 d
+CNOT 7 6
+CNOT 8 6
+CNOT 8 7
+CNOT c 6
+T* c
+T d
+T 7
+T* 6
+CNOT c 6
+CNOT 8 7
+CNOT 8 6
+CNOT 7 6
+CNOT 6 d
+CNOT 6 c
+H 8
+CNOT 7 a
+CNOT 8 a
+CNOT 7 c
+CNOT 2 g
+CNOT a b
+T* g
+T e
+T c
+T* a
+T b
+CNOT a b
+CNOT 2 g
+CNOT 5 e
+CNOT 7 c
+CNOT 8 a
+CNOT 7 a
+CNOT 7 b
+CNOT 8 b
+CNOT 5 d
+CNOT 7 8
+T* d
+T* 7
+T 8
+T* b
+CNOT 7 8
+CNOT 8 b
+CNOT 7 b
+H 7
+CNOT 6 c
+CNOT 7 c
+CNOT 3 g
+CNOT 7 6
+T g
+T* 6
+T c
+CNOT 7 6
+CNOT 3 g
+CNOT 7 c
+CNOT 6 c
+H 6
+CNOT 6 d
+CNOT 6 5
+T* 5
+T d
+CNOT 6 5
+CNOT 6 d
+CNOT 5 d
+H 5
+CNOT 4 e
+CNOT 5 e
+CNOT 5 4
+T* 4
+T e
+CNOT 5 4
+CNOT 5 e
+CNOT 4 e
+H 4
+CNOT 3 f
+CNOT 4 f
+CNOT 4 3
+T* 3
+T f
+CNOT 4 3
+CNOT 4 f
+CNOT 3 f
+H 3
+CNOT 2 g
+CNOT 3 g
+CNOT 3 2
+T* 2
+T g
+CNOT 3 2
+CNOT 3 g
+CNOT 2 g
+H 2
+CNOT 1 h
+CNOT 2 h
+CNOT 2 1
+T* 1
+T h
+CNOT 2 1
+CNOT 2 h
+CNOT 1 h
+H 1
+CNOT 1 i
+CNOT 1 0
+T* 0
+T i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 0
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+T k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+H j
+CNOT k j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT r k
+CNOT 0 k
+CNOT j r
+T* j
+T* k
+T r
+CNOT j r
+CNOT 0 k
+CNOT r k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT k j
+CNOT m k
+CNOT n k
+CNOT o k
+CNOT p k
+CNOT q k
+CNOT 0 k
+CNOT 0 k
+CNOT q k
+CNOT p k
+CNOT o k
+CNOT n k
+CNOT m k
+CNOT l k
+CNOT k j
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+H 0
+CNOT 0 i
+CNOT 1 i
+CNOT 1 0
+T 0
+T* i
+CNOT 1 0
+CNOT 1 i
+CNOT 0 i
+H 1
+CNOT 1 h
+CNOT 2 h
+CNOT 2 1
+T 1
+T* h
+CNOT 2 1
+CNOT 2 h
+CNOT 1 h
+H 2
+CNOT 2 f
+CNOT 2 g
+CNOT 3 g
+CNOT 3 2
+T* f
+T 2
+T* g
+CNOT 3 2
+CNOT 3 g
+CNOT 2 g
+CNOT 2 f
+H 3
+CNOT 3 f
+CNOT 4 f
+CNOT 4 3
+T 3
+T* f
+CNOT 4 3
+CNOT 4 f
+H 4
+CNOT 4 e
+CNOT 5 e
+CNOT 1 g
+CNOT 5 4
+T* g
+T 4
+T* e
+CNOT 5 4
+CNOT 1 g
+CNOT 5 e
+CNOT 4 e
+H 5
+CNOT 5 d
+CNOT 6 5
+CNOT d 6
+T d
+T 5
+T* 6
+CNOT d 6
+CNOT 6 5
+CNOT 5 d
+H 6
+CNOT 5 c
+CNOT 4 d
+CNOT 6 5
+CNOT 7 5
+CNOT 7 6
+CNOT c 5
+T f
+T* d
+T* c
+T 6
+T* 5
+CNOT c 5
+CNOT 7 6
+CNOT 7 5
+CNOT 6 5
+CNOT 3 f
+CNOT 5 c
+H 7
+CNOT 6 a
+CNOT 7 a
+CNOT 6 c
+CNOT 0 h
+CNOT a b
+T* h
+T c
+T a
+T* b
+CNOT a b
+CNOT 0 h
+CNOT 6 c
+CNOT 7 a
+CNOT 6 a
+CNOT 6 b
+CNOT 7 b
+CNOT 6 7
+T* 6
+T* 7
+T b
+CNOT 6 7
+CNOT 7 b
+CNOT 6 b
+H 6
+CNOT 5 c
+CNOT 6 c
+CNOT 0 i
+CNOT 6 5
+T i
+T* 5
+T c
+CNOT 6 5
+CNOT 0 i
+CNOT 6 c
+CNOT 5 c
+H 5
+CNOT 5 d
+CNOT 4 e
+CNOT 5 4
+T e
+T* 4
+T d
+CNOT 5 4
+CNOT 4 e
+CNOT 5 d
+CNOT 4 d
+H 4
+CNOT 3 e
+CNOT 4 3
+CNOT e 4
+T* e
+T* 3
+T 4
+CNOT e 4
+CNOT 4 3
+CNOT 3 e
+H 3
+CNOT 2 f
+CNOT 3 f
+CNOT 2 g
+CNOT 1 h
+CNOT 3 2
+T h
+T g
+T* 2
+T f
+CNOT 3 2
+CNOT 1 h
+CNOT 2 g
+CNOT 3 f
+CNOT 2 f
+H 2
+CNOT 1 g
+CNOT 2 g
+CNOT 2 1
+T* 1
+T g
+CNOT 2 1
+CNOT 2 g
+CNOT 1 g
+H 1
+CNOT 0 h
+CNOT 1 h
+CNOT 1 0
+T* 0
+T h
+CNOT 1 0
+CNOT 1 h
+CNOT 0 h
+H 0
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+T j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+H i
+CNOT j i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT r j
+CNOT 0 j
+CNOT i r
+T* i
+T* j
+T r
+CNOT i r
+CNOT 0 j
+CNOT r j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT j i
+CNOT l j
+CNOT m j
+CNOT n j
+CNOT o j
+CNOT p j
+CNOT q j
+CNOT 0 j
+CNOT 0 j
+CNOT q j
+CNOT p j
+CNOT o j
+CNOT n j
+CNOT m j
+CNOT l j
+CNOT k j
+CNOT j i
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+H 0
+CNOT 0 h
+CNOT 1 h
+CNOT 1 0
+T 0
+T* h
+CNOT 1 0
+CNOT 1 h
+CNOT 0 h
+H 1
+CNOT 1 g
+CNOT 2 g
+CNOT 2 1
+T 1
+T* g
+CNOT 2 1
+CNOT 2 g
+CNOT 1 g
+H 2
+CNOT 2 f
+CNOT 3 f
+CNOT 3 2
+T 2
+T* f
+CNOT 3 2
+CNOT 3 f
+CNOT 2 f
+H 3
+CNOT 3 e
+CNOT 4 3
+CNOT e 4
+T e
+T 3
+T* 4
+CNOT e 4
+CNOT 4 3
+CNOT 3 e
+H 4
+CNOT 4 d
+CNOT 5 d
+CNOT 2 e
+CNOT 5 4
+T* e
+T 4
+T* d
+CNOT 5 4
+CNOT 2 e
+CNOT 5 d
+CNOT 4 d
+H 5
+CNOT 5 c
+CNOT 6 5
+CNOT c 6
+T c
+T 5
+T* 6
+CNOT c 6
+CNOT 6 5
+CNOT 5 c
+H 6
+CNOT 5 a
+CNOT 6 a
+CNOT 4 c
+CNOT 0 g
+CNOT a b
+T* g
+T* c
+T* 5
+T* a
+T b
+CNOT a b
+CNOT 0 g
+CNOT 4 c
+CNOT 6 a
+CNOT 5 a
+CNOT 5 b
+CNOT 6 b
+CNOT 3 d
+CNOT 4 3
+CNOT 6 5
+CNOT d 3
+T* d
+T 3
+T 5
+T* b
+CNOT d 3
+CNOT 6 5
+CNOT 4 3
+CNOT 6 b
+CNOT 5 b
+H 5
+CNOT 4 c
+CNOT 5 c
+CNOT 2 f
+CNOT 5 4
+T f
+T* 4
+T c
+CNOT 5 4
+CNOT 2 f
+CNOT 5 c
+CNOT 4 c
+H 4
+CNOT 4 d
+CNOT 1 f
+CNOT 1 g
+CNOT 4 3
+T* f
+T g
+T* 3
+T d
+CNOT 4 3
+CNOT 1 g
+CNOT 4 d
+CNOT 3 d
+H 3
+CNOT 2 e
+CNOT 3 e
+CNOT 0 h
+CNOT 3 2
+T h
+T* 2
+T e
+CNOT 3 2
+CNOT 0 h
+CNOT 3 e
+CNOT 2 e
+H 2
+CNOT 2 f
+CNOT 2 1
+T* 1
+T f
+CNOT 2 1
+CNOT 2 f
+CNOT 1 f
+H 1
+CNOT 0 g
+CNOT 1 g
+CNOT 1 0
+T* 0
+T g
+CNOT 1 0
+CNOT 1 g
+CNOT 0 g
+H 0
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT r i
+CNOT 0 i
+T* i
+CNOT 0 i
+CNOT r i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+H h
+CNOT i h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT h r
+T i
+T* h
+T r
+CNOT h r
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT i h
+CNOT k i
+CNOT l i
+CNOT m i
+CNOT n i
+CNOT o i
+CNOT p i
+CNOT q i
+CNOT 0 i
+CNOT 0 i
+CNOT q i
+CNOT p i
+CNOT o i
+CNOT n i
+CNOT m i
+CNOT l i
+CNOT k i
+CNOT j i
+CNOT i h
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+H 0
+CNOT 0 g
+CNOT 1 g
+CNOT 1 0
+T 0
+T* g
+CNOT 1 0
+CNOT 1 g
+CNOT 0 g
+H 1
+CNOT 1 f
+CNOT 2 f
+CNOT 2 1
+T 1
+T* f
+CNOT 2 1
+CNOT 2 f
+H 2
+CNOT 2 e
+CNOT 3 2
+CNOT e 3
+T e
+T 2
+T* 3
+CNOT e 3
+CNOT 3 2
+CNOT 2 e
+H 3
+CNOT 3 d
+CNOT 4 d
+CNOT 4 3
+T 3
+T* d
+CNOT 4 3
+CNOT 4 d
+CNOT 3 d
+H 4
+CNOT 3 c
+CNOT 4 3
+CNOT 5 4
+CNOT 3 5
+CNOT c 5
+CNOT c 3
+T* c
+T 3
+T 4
+T* 5
+CNOT c 3
+CNOT c 5
+CNOT 3 5
+CNOT 5 4
+CNOT 4 3
+CNOT 3 c
+H 5
+CNOT 4 b
+CNOT 5 b
+CNOT 3 d
+CNOT 5 4
+T f
+T d
+T* 4
+T b
+CNOT 5 4
+CNOT 1 f
+CNOT 3 d
+CNOT 5 b
+CNOT 4 b
+CNOT 4 a
+CNOT 5 a
+CNOT 2 d
+CNOT a b
+T* d
+T* 4
+T a
+T* b
+CNOT a b
+CNOT 5 a
+CNOT 4 a
+H 4
+CNOT 3 c
+CNOT 4 c
+CNOT 1 e
+CNOT 4 3
+T* e
+T* 3
+T c
+CNOT 4 3
+CNOT 4 c
+CNOT 3 c
+H 3
+CNOT 3 d
+CNOT 3 2
+T* 2
+T d
+CNOT 3 2
+CNOT 3 d
+CNOT 2 d
+H 2
+CNOT 2 e
+CNOT 2 1
+T* 1
+T e
+CNOT 2 1
+CNOT 2 e
+CNOT 1 e
+H 1
+CNOT 0 f
+CNOT 0 g
+CNOT 1 0
+CNOT f 1
+T* f
+T g
+T* 0
+T 1
+CNOT f 1
+CNOT 1 0
+CNOT 0 g
+CNOT 0 f
+H 0
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT h r
+T h
+T* r
+CNOT h r
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+H g
+CNOT h g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT g r
+T* g
+T r
+CNOT g r
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT h g
+CNOT j h
+CNOT k h
+CNOT l h
+CNOT m h
+CNOT n h
+CNOT o h
+CNOT p h
+CNOT q h
+CNOT 0 h
+CNOT 0 h
+CNOT q h
+CNOT p h
+CNOT o h
+CNOT n h
+CNOT m h
+CNOT l h
+CNOT k h
+CNOT j h
+CNOT i h
+CNOT h g
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+H 0
+CNOT 0 f
+CNOT 1 f
+CNOT 1 0
+T 0
+T* f
+CNOT 1 0
+CNOT 1 f
+CNOT 0 f
+H 1
+CNOT 1 d
+CNOT 1 e
+CNOT 2 e
+CNOT 2 1
+T* d
+T 1
+T* e
+CNOT 2 1
+CNOT 2 e
+CNOT 1 e
+CNOT 1 d
+H 2
+CNOT 2 d
+CNOT 3 d
+CNOT 3 2
+T 2
+T* d
+CNOT 3 2
+CNOT 3 d
+CNOT 2 d
+H 3
+CNOT 2 c
+CNOT 3 2
+CNOT 4 2
+CNOT 3 4
+CNOT c 2
+T* c
+T* 3
+T 4
+T* 2
+CNOT c 2
+CNOT 3 4
+CNOT 4 2
+CNOT 3 2
+CNOT 2 c
+H 4
+CNOT 3 b
+CNOT 4 b
+CNOT 1 e
+CNOT 4 3
+T e
+T 3
+T* b
+CNOT 4 3
+CNOT 1 e
+CNOT 4 b
+CNOT 3 b
+CNOT 3 a
+CNOT 4 a
+CNOT 3 c
+CNOT a b
+T c
+T* a
+T b
+CNOT a b
+CNOT 3 c
+CNOT 4 a
+CNOT 3 a
+H 3
+CNOT 2 c
+CNOT 3 c
+CNOT 2 d
+CNOT 0 e
+CNOT 3 2
+T* e
+T d
+T* 2
+T c
+CNOT 3 2
+CNOT 2 d
+CNOT 3 c
+CNOT 2 c
+H 2
+CNOT 1 d
+CNOT 2 d
+CNOT 2 1
+T* 1
+T d
+CNOT 2 1
+CNOT 2 d
+CNOT 1 d
+H 1
+CNOT 1 e
+CNOT 0 f
+CNOT 1 0
+T f
+T* 0
+T e
+CNOT 1 0
+CNOT 0 f
+CNOT 1 e
+CNOT 0 e
+H 0
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT r g
+CNOT 0 g
+T* g
+CNOT 0 g
+CNOT r g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+H f
+CNOT g f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT f r
+T g
+T* f
+T r
+CNOT f r
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT g f
+CNOT i g
+CNOT j g
+CNOT k g
+CNOT l g
+CNOT m g
+CNOT n g
+CNOT o g
+CNOT p g
+CNOT q g
+CNOT 0 g
+CNOT 0 g
+CNOT q g
+CNOT p g
+CNOT o g
+CNOT n g
+CNOT m g
+CNOT l g
+CNOT k g
+CNOT j g
+CNOT i g
+CNOT h g
+CNOT g f
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+H 0
+CNOT 0 e
+CNOT 1 e
+CNOT 1 0
+T 0
+T* e
+CNOT 1 0
+CNOT 1 e
+H 1
+CNOT 1 c
+CNOT 1 d
+CNOT 2 d
+CNOT 2 1
+T* c
+T 1
+T* d
+CNOT 2 1
+CNOT 2 d
+CNOT 1 d
+CNOT 1 c
+H 2
+CNOT 2 c
+CNOT 3 c
+CNOT 1 d
+CNOT 2 3
+T e
+T d
+T* 2
+T 3
+T* c
+CNOT 2 3
+CNOT 0 e
+CNOT 1 d
+CNOT 3 c
+CNOT 2 c
+H 3
+CNOT 2 a
+CNOT 3 a
+CNOT 2 c
+CNOT a b
+T c
+T a
+T* b
+CNOT a b
+CNOT 2 c
+CNOT 3 a
+CNOT 2 a
+CNOT 2 b
+CNOT 3 b
+CNOT 3 2
+T* 2
+T b
+CNOT 3 2
+CNOT 3 b
+CNOT 2 b
+H 2
+CNOT 1 c
+CNOT 2 c
+CNOT 2 1
+T* 1
+T c
+CNOT 2 1
+CNOT 2 c
+CNOT 1 c
+H 1
+CNOT 0 d
+CNOT 1 0
+CNOT d 1
+T* d
+T* 0
+T 1
+CNOT d 1
+CNOT 1 0
+CNOT 0 d
+H 0
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT r f
+CNOT 0 f
+T* f
+CNOT 0 f
+CNOT r f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+H e
+CNOT f e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT e r
+T f
+T* e
+T r
+CNOT e r
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT f e
+CNOT h f
+CNOT i f
+CNOT j f
+CNOT k f
+CNOT l f
+CNOT m f
+CNOT n f
+CNOT o f
+CNOT p f
+CNOT q f
+CNOT 0 f
+CNOT 0 f
+CNOT q f
+CNOT p f
+CNOT o f
+CNOT n f
+CNOT m f
+CNOT l f
+CNOT k f
+CNOT j f
+CNOT i f
+CNOT h f
+CNOT g f
+CNOT f e
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+H 0
+CNOT 0 d
+CNOT 1 0
+CNOT d 1
+T d
+T 0
+T* 1
+CNOT d 1
+CNOT 1 0
+CNOT 0 d
+H 1
+CNOT 0 c
+CNOT 1 0
+CNOT 2 0
+CNOT 1 2
+CNOT c 0
+T* c
+T* 1
+T 2
+T* 0
+CNOT c 0
+CNOT 1 2
+CNOT 2 0
+CNOT 1 0
+CNOT 0 c
+H 2
+CNOT 1 a
+CNOT 2 a
+CNOT 1 c
+CNOT a b
+T c
+T* a
+T b
+CNOT a b
+CNOT 1 c
+CNOT 2 a
+CNOT 1 a
+CNOT 1 b
+CNOT 2 b
+CNOT 2 1
+T 1
+T* b
+CNOT 2 1
+CNOT 2 b
+CNOT 1 b
+H 1
+CNOT 0 c
+CNOT 1 c
+CNOT 1 0
+T* 0
+T c
+CNOT 1 0
+CNOT 1 c
+CNOT 0 c
+H 0
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT r e
+CNOT 0 e
+T* e
+CNOT 0 e
+CNOT r e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+H d
+CNOT e d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT d r
+T e
+T* d
+T r
+CNOT d r
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT e d
+CNOT g e
+CNOT h e
+CNOT i e
+CNOT j e
+CNOT k e
+CNOT l e
+CNOT m e
+CNOT n e
+CNOT o e
+CNOT p e
+CNOT q e
+CNOT 0 e
+CNOT 0 e
+CNOT q e
+CNOT p e
+CNOT o e
+CNOT n e
+CNOT m e
+CNOT l e
+CNOT k e
+CNOT j e
+CNOT i e
+CNOT h e
+CNOT g e
+CNOT f e
+CNOT e d
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+H 0
+CNOT 0 c
+CNOT 1 0
+CNOT c 1
+T c
+T 0
+T* 1
+CNOT c 1
+CNOT 1 0
+CNOT 0 c
+H 1
+CNOT 0 a
+CNOT 1 a
+CNOT a b
+T* 0
+T a
+T* b
+CNOT a b
+CNOT 1 a
+CNOT 0 a
+CNOT 0 b
+CNOT 1 b
+CNOT 1 0
+T* 0
+T b
+CNOT 1 0
+CNOT 1 b
+CNOT 0 b
+H 0
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+T d
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+H c
+CNOT c a
+CNOT d a
+CNOT f a
+CNOT g a
+CNOT h a
+CNOT i a
+CNOT j a
+CNOT k a
+CNOT l a
+CNOT m a
+CNOT n a
+CNOT o a
+CNOT p a
+CNOT q a
+CNOT r a
+CNOT d c
+CNOT f c
+CNOT g c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT 0 c
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT r d
+CNOT 0 d
+CNOT c r
+T* a
+T* c
+T* d
+T r
+CNOT c r
+CNOT 0 d
+CNOT r d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+CNOT 0 c
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT g c
+CNOT f c
+CNOT d c
+CNOT r a
+CNOT q a
+CNOT p a
+CNOT o a
+CNOT n a
+CNOT m a
+CNOT l a
+CNOT k a
+CNOT j a
+CNOT i a
+CNOT h a
+CNOT g a
+CNOT f a
+CNOT d a
+CNOT c a
+CNOT f d
+CNOT g d
+CNOT h d
+CNOT i d
+CNOT j d
+CNOT k d
+CNOT l d
+CNOT m d
+CNOT n d
+CNOT o d
+CNOT p d
+CNOT q d
+CNOT 0 d
+CNOT 0 d
+CNOT q d
+CNOT p d
+CNOT o d
+CNOT n d
+CNOT m d
+CNOT l d
+CNOT k d
+CNOT j d
+CNOT i d
+CNOT h d
+CNOT g d
+CNOT f d
+CNOT e d
+CNOT d c
+CNOT e c
+CNOT f c
+CNOT g c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT 0 c
+CNOT 0 c
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT g c
+CNOT f c
+CNOT e c
+H 0
+CNOT b a
+CNOT 0 a
+CNOT 0 b
+CNOT e c
+CNOT f c
+CNOT g c
+CNOT h c
+CNOT i c
+CNOT j c
+CNOT k c
+CNOT l c
+CNOT m c
+CNOT n c
+CNOT o c
+CNOT p c
+CNOT q c
+CNOT b c
+CNOT a c
+T c
+T* b
+T a
+CNOT a c
+CNOT b c
+CNOT q c
+CNOT p c
+CNOT o c
+CNOT n c
+CNOT m c
+CNOT l c
+CNOT k c
+CNOT j c
+CNOT i c
+CNOT h c
+CNOT g c
+CNOT f c
+CNOT e c
+CNOT d c
+CNOT 0 b
+CNOT 0 a
+CNOT b a
+H b
+CNOT c b
+CNOT d b
+CNOT e b
+CNOT f b
+CNOT g b
+CNOT h b
+CNOT i b
+CNOT j b
+CNOT k b
+CNOT l b
+CNOT m b
+CNOT n b
+CNOT o b
+CNOT p b
+CNOT q b
+CNOT b r
+T b
+T* r
+CNOT b r
+CNOT q b
+CNOT p b
+CNOT o b
+CNOT n b
+CNOT m b
+CNOT l b
+CNOT k b
+CNOT j b
+CNOT i b
+CNOT h b
+CNOT g b
+CNOT f b
+CNOT e b
+CNOT d b
+CNOT c b
+CNOT b a
+CNOT c a
+CNOT d a
+CNOT e a
+CNOT f a
+CNOT g a
+CNOT h a
+CNOT i a
+CNOT j a
+CNOT k a
+CNOT l a
+CNOT m a
+CNOT n a
+CNOT o a
+CNOT p a
+CNOT q a
+CNOT a r
+T* a
+T r
+CNOT a r
+CNOT q a
+CNOT p a
+CNOT o a
+CNOT n a
+CNOT m a
+CNOT l a
+CNOT k a
+CNOT j a
+CNOT i a
+CNOT h a
+CNOT g a
+CNOT f a
+CNOT e a
+CNOT d a
+CNOT c a
+CNOT b a
+H b
+H c
+H d
+H e
+H f
+H g
+H h
+H i
+CNOT 0 a
+T 0
+T* a
+CNOT 0 a
+H j
+H k
+H l
+H m
+H n
+H o
+H p
+H q
+H 0
+H 1
+H 2
+H 3
+H 4
+H 5
+H 6
+H 7
+H 8
+CNOT r a
+END
