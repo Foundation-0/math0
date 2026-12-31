@@ -1,0 +1,21 @@
+Verification output:
+
+```text
+catalytic_ring.py  modes=3 stderr=0 stdout_sha256=d1da5e7bbe73f4258b6a74c70b07f7cc90cbbcff6f77c1dd426a51e3393abead
+{"differences": 2695, "inverses": 237, "products": 13912}
+williams_blocks.py  modes=3 stderr=0 stdout_sha256=c29a2d32e96159eac6851062180b29cc892bfeb9eb16d90161494b3f20c7009c
+{"catalytic": false, "readbacks": 6144, "reversed_scan": [1, 4], "revisit": [2, 0], "solution": [2, 1], "traces": 390, "trials": 8076}
+catalytic_sqrt_space.py  modes=3 stderr=0 stdout_sha256=fc5e3ec57be9c963b48098ba56d81e25feb447fd1216720928486ce7c16463e9
+{"arithmetic":{"line_returns":5079,"roots":5979,"scalar_returns":53568,"truncated":[2,3]},"blocks":{"catalytic":true,"readbacks":6144,"reversed_scan":[1,4],"revisit":[2,0],"solution":[2,1],"traces":390,"trials":8076},"budgets":{"balanced_10000":[3116,88,29],"fixed":{"cover":[65536,8556,2889,1592,1176,991,899,847,821,808,800,794,792],"first":793,"opt":[792,21,5],"permanent":793},"fixed_10000":[3129,92,6],"multilinear_10000":[4689,31],"partitions":{"cover":[16384,4058,1904,1270,1026,911,857,828,809,800,794,792],"first":793,"opt":[792,21,9],"permanent":793},"tree_14":[[243,3],239],"tree_15":[[263,4],271]}}
+catalytic_graph_inference.py  modes=3 stderr=0 stdout_sha256=6c918deae30793a4d8561529ec0f0500fda4141226d7b6c2222fb90f62e07bcc
+{"balanced_calls":6545,"balanced_shape":[1,3,3],"cliff_6_8":[[0,0,0,0,0,0,1],[192,32,240,8,252,2,0]],"cliff_checks":140,"direct_cases":128,"endpoint":0,"frontier":[[3,7],[4,6]],"online_bits_2_1_2":4,"permanent_slots":6,"returns_by_depth":[1,16,384,6144],"scrambled":1,"shared_calls":43,"shared_shape":[2,3,1],"uniform_min_bits":[395,5726405987062109366788187455299181461720743889801647,13,8],"uniform_min_work":[593,131071,0,0],"uniform_points":14}
+audit_catalytic.py  modes=3 stderr=0 stdout_sha256=24c804bd72a3548c23384bfe1e93cdab46ffddd114f84e0b0eacd9042f7a15f9
+{"interval_checks":265236,"one_hop_queries":512,"precision_pairs":80,"returns":{"0":724,"1":4728,"2":41968},"roots":84,"tables":9,"tape_trials":128}
+independent_replay.py  modes=3 stderr=0 stdout_sha256=8d0d824b42f196148b1cada09a57eedc80bd1d5a0f57883b4d2692c72fbbbd41
+Independent field, tree, external translations, nulls and pebbling checks 5567
+implicit_endpoints.py  modes=3 stderr=0 stdout_sha256=9c6277fea67b178c973431fc9b440c07647cc7fcb5051dba32449e48d58019c8
+{"direct_cases":126,"endpoint":0,"padding_cases":4,"returns":[1,24,384,6144],"selector_cases":4,"shape":[1,3,3]}
+packed_budget.py  modes=3 stderr=0 stdout_sha256=83303e114054b0f5be259b89898e282dc7d1e412453627b6511dd83d3b85e592
+{"balanced":{"aligned":[736,733,23,8],"at_10000":[3090,87,29],"cover":[16384,4031,1880,1234,987,866,809,776,759,746,745],"first":[734,733,23,8],"permanent":746},"fixed":{"aligned":[736,733,23,6],"at_10000":[3096,92,6],"cover":[16384,4032,1882,1243,1000,878,818,784,770,759,746],"first":[734,733,23,6],"permanent":747}}
+All three modes matched byte for byte. No bytecode caches.
+```
