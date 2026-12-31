@@ -1,0 +1,65 @@
+{
+  "PYCACHE": 0,
+  "ast_folded": "PASS",
+  "byte_parity": true,
+  "certificate_sha256": "84b3afd02cf22dbfe01b8016937b6ea55f9f80668005172ad38fb5cb77499ec6",
+  "classification": {
+    "computed_count": 55,
+    "inputs_or_proof_constants": [
+      "average.parameters",
+      "chart.h",
+      "chart.keep",
+      "chart.linear",
+      "chart.quad",
+      "extension.evaluation",
+      "extension.link",
+      "frames.asks",
+      "orders.facets",
+      "orders.tests",
+      "period.signs"
+    ],
+    "specification_count": 11
+  },
+  "documents": 2,
+  "field_count": 66,
+  "fields": {
+    "average": 10,
+    "cartan": 2,
+    "chart": 16,
+    "extension": 8,
+    "flags": 5,
+    "frames": 6,
+    "orders": 12,
+    "period": 7
+  },
+  "manifest_entries": 8,
+  "modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-O"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "mutations": {
+    "exception_only": 0,
+    "fresh_write_refusal_probes": 42,
+    "json_value_mutants": 66,
+    "killed": 108,
+    "math_code_mutants": 16,
+    "misattributed": 0,
+    "prose_mutants": 26,
+    "survivors": 0,
+    "total": 108
+  },
+  "status": "PASS"
+}
