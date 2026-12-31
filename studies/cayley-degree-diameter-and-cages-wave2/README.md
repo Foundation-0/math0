@@ -6,9 +6,9 @@ This study reports explicit vertex-transitive graphs that beat published degree-
 
 ## Results
 
-Four directed orders strictly exceed every comparison checked for their cells. AGL(2,3) gives 432 vertices at degree 3, diameter 6, up from 360. PSL(2,31) x C3 gives 44,640 at degree 4, diameter 9, up from 42,504. The other gains are 12,600 at (3,10) and 1,440 at (4,6). Ten undirected Cayley graphs improve their table cells, five general undirected graphs do the same, and the cage witness qualifies in the unrestricted cage table. The comparison index has 25 strict rows covering 21 distinct witnesses.
+Four directed orders strictly exceed every comparison checked for their cells. AGL(2,3) gives 432 vertices at degree 3, diameter 6, up from the 360-vertex sibling result in [#471](https://github.com/Foundation-0/math0/pull/471), which this witness supersedes. PSL(2,31) x C3 gives 44,640 at degree 4, diameter 9, up from 42,504. The other gains are 12,600 at (3,10) and 1,440 at (4,6). Ten undirected Cayley graphs improve their table cells, five general undirected graphs do the same, and the cage witness qualifies in the unrestricted cage table. The comparison index has 25 strict rows covering 21 distinct witnesses. These improvements are against the recorded comparison sources, not a claim of global priority or optimality.
 
-The cage graph has 14,204 vertices, diameter 6 and girth 7. Its vertices have different distance distributions, so no transitive graph achieves this order. That makes it an unrestricted cage result only.
+The cage graph has 14,204 vertices, diameter 6 and girth 7. Its vertices have different distance distributions, so this particular graph is not vertex-transitive. This does not exclude other transitive graphs of the same order. That makes it an unrestricted cage result only.
 
 ## Layout
 
