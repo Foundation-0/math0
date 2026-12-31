@@ -15,7 +15,7 @@ clean="$root/spec:$rt/interface:$base"
 module_dir=${MODULE_DIR:-single}
 test "$module_dir" = proof || test "$module_dir" = single
 linked="$rt/foundation:$root/$module_dir:$root/spec:$base"
-read -ra primitives < ../sources/required-targets.txt
+read -ra primitives < ../../full-basis/sources/required-targets.txt
 targets=(riemannHypothesis candidate_strict_improvement candidate_critical_line_bound candidate_critical_line_bound_cumulative)
 run_lean() {
   local location=$1 path=$2
@@ -29,7 +29,7 @@ run_lean() {
 case ${1-} in
 spec|common)
   mkdir -p spec/ChallengeDeps ref proof/Solution
-  cp ../sources/Multiplicity.lean spec/
+  cp ../../full-basis/sources/Multiplicity.lean spec/
   cp ../sources/CandidateSpec.lean spec/ChallengeDeps/
   cp ../sources/Low.lean ref/Reference.lean
   ln -sf "$rt/deps/zeta/ChallengeDeps.olean" spec/ChallengeDeps.olean

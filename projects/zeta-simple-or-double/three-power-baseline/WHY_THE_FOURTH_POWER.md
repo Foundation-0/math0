@@ -1,6 +1,6 @@
 # Why the fourth power helps and the third drops out
 
-A double zero counts twice. The question is how many of all the zero occurrences can be accounted for by singles and doubles. The proof uses a triangular weight to compare nearby zeros. Each polynomial test, called a detector, reads a different part of that comparison.
+This note explains the historical three-power baseline; [the merged 24-detector proof](../full-basis/README.md) supersedes its numerical bound. A double zero counts twice. The question is how many of all the zero occurrences can be accounted for by singles and doubles. The proof uses a triangular weight to compare nearby zeros. Each polynomial test, called a detector, reads a different part of that comparison.
 
 With just $x$ and $x^2$, the best result in this family is $130144/133253$. Adding $x^3$ helps. Adding $x^4$ then brings the bound to $1821503/1864813$, and the best weight for $x^3$ becomes zero. The cubic still measures something different. What it measures beyond the other three tests contributes nothing to this particular bound.
 
@@ -89,7 +89,7 @@ A marked test gives an extra weight to one factor in the detector. It has a diff
 
 The rational integral calculation gives $a=-11/7680$ and $b=31/114688$. Subtracting the projection on the three ordinary tests leaves $s=4459409/624269721600$ and $r=-41t/7372800$. This would add $247107t^2/57080435200$ to the quadratic. Its vertex gives $4061265542324/4157771773255$ at $t=1484876171184/831554354651$.
 
-That calculation needs Lean proofs connecting both integrals to the marked response in the harness. Using all 24 rows gives a still higher numerical value. Neither calculation sets a ceiling for all marked detectors.
+At the historical baseline stage, that calculation needed Lean proofs connecting both integrals to the marked response in the harness; those proofs are now in [#349](../full-basis/README.md). Using all 24 rows gives a still higher numerical value. Neither calculation sets a ceiling for all marked detectors.
 
 ## 4. What information does each bound lose?
 
@@ -131,7 +131,7 @@ is $200704/387420489$ for $A$ and $262144/43046721$ for $B$. No function of the 
 
 | Test | Evidence | Scope |
 |---|---|---|
-| T1. Could rounding or a bug explain the gain? | Exact rational solves check positive pivots and residuals. Lean uses an explicit inverse and integrates the polynomial pieces. The verifier rejects three invalid dual certificates. | The numerical marked extension needs a separate analytic check. |
+| T1. Could rounding or a bug explain the gain? | Exact rational solves check positive pivots and residuals. Lean uses an explicit inverse and integrates the polynomial pieces. The verifier rejects three invalid dual certificates. | The numerical marked extension was subsequently given an analytic check in #349. |
 | T2. Does the explanation survive a change of representation? | Projecting out lower powers and comparing denominators both give $w_3=0$ and $w_4=t/32$. The cleared equation holds at every positive index. | The fixed window and weight enter the response formula. |
 | T3. Can an adversary keep the inputs and change the answer? | Singles and triples attain the moment floor. The finite pair vanishes from the constant test. Two feasible distance tables retain identical moments and different oscillations. | Each obstruction applies only to the statistics retained in that experiment. |
 | T4. Which boundary is certified? | The square identity and positive integral fix the ordinary polynomial ceiling. The [replay guide](AGENT_CONTEXT.md) separates arithmetic, interval proofs and publication status. | A new window, different weight or verified marked response can change the optimisation. The unrestricted best asymptotic proportion remains open. |

@@ -1,6 +1,6 @@
 # Replaying the bound
 
-The proof extends the earlier certificate from two powers to four. The [verification receipt](verification.json) separates the local checks from the live board. The old fraction in the harness stays fixed so the strict comparison can be reproduced after the board changes.
+The proof extends the earlier certificate from two powers to four. The [verification receipt](verification.json) separates the local checks from the live board. The old fraction in the harness stays fixed so the historical strict comparison can be reproduced after the board changes. This baseline is superseded by [the full-basis proof](../full-basis/README.md); the historical receipt does not certify live admission.
 
 ## Inputs
 
@@ -53,4 +53,4 @@ The scripts use exact rationals. Each runs in isolated mode, with optimisation a
 
 ## Attribution
 
-The generated source retains the Apache-2.0 notices of ajp88, Yi Liu and Kristian Muri Knausgård. The table excerpt comes from that source. The [repository licence](../../LICENSE) includes the Apache terms. The challenge utilities and templates carry the [upstream MIT licence](sources/LICENSE-MIT.txt).
+The generated source retains the Apache-2.0 notices of ajp88, Yi Liu and Kristian Muri Knausgård. The table excerpt comes from that source. The [repository licence](../../../LICENSE) includes the Apache terms. The challenge utilities and templates carry the [upstream MIT licence](../full-basis/sources/LICENSE-MIT.txt).

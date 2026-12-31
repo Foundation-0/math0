@@ -42,7 +42,7 @@ fetch "$base/$rev/boat/compact/nanoda.py" .build/nanoda.py d19b997e43dc747eadc5c
 fetch "$base/$rev/boat/compact/nanoda-release.json" .build/nanoda-release.json d56d8f00f0828a348690fde0607bee558ff5f8a4160d4c888e62da5e83d13bad
 if ! test -d .build/runtime; then
     tmp=$(mktemp -d "$PWD/.build/install.XXXXXXXX")
-    TMPDIR="$tmp" bash .build/install-runtime.sh "$tmp/runtime" "$PWD/sources/compact-runtime.json"
+    TMPDIR="$tmp" bash .build/install-runtime.sh "$tmp/runtime" "$PWD/../full-basis/sources/compact-runtime.json"
     mv "$tmp/runtime" .build/runtime
     rmdir "$tmp"
 fi
