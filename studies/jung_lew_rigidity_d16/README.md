@@ -6,6 +6,10 @@ Jung and Lew posed the multipartite rigidity question in §7 of their work on gr
 
 Bolker and Roth studied stresses in complete bipartite graphs. Whiteley's coning theorem supplies the singleton reduction. Kalai's work on the lower bound theorem and Whiteley's rigidity-matroid survey give the broader rank and stress background. [Study report and references](STUDY_REPORT.md#references)
 
+## Relation to the preceding studies
+
+The classification in dimensions 2–16 independently reproduces the already merged [Theorem 3 of #520](https://github.com/Foundation-0/math0/blob/b1a3955/studies/multipartite-d-rigidity/MANUSCRIPT.md), not a new classification. Its exception counts and digests agree in every dimension. That study's Theorem 1 already settles the case with a part of size at least d+1; the genuinely additional scope here is the three-part proof for all reduced dimensions, including all parts of size at most d when d ≥ 17, and the subset-maximum deficiency formula for arbitrary part counts. See also [#518](https://github.com/Foundation-0/math0/pull/518). The first member of the displayed flexible family passing the other three tests is (26,6,6,6) at d = 16 (j = 3); (17,8,6,5) is a different previously known exception. No external priority is claimed.
+
 ```sh
 python3 -I -B verify_bundle.py --check
 sha256sum -c SHA256SUMS.txt

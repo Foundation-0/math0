@@ -8,6 +8,10 @@ Jung and Lew state the bipartite criterion in Theorem 1.3 and ask in §7 which c
 
 The stress calculation builds on the bipartite work of Bolker and Roth, and the singleton reduction is Whiteley's coning construction in reverse. Kalai's lower bound theorem paper and Whiteley's survey give the wider rigidity-matroid background, where sets of edges are independent when their rigidity rows are independent.
 
+## Relation to the preceding studies
+
+The classification in dimensions 2–16 independently reproduces the already merged [Theorem 3 of #520](https://github.com/Foundation-0/math0/blob/b1a3955/studies/multipartite-d-rigidity/MANUSCRIPT.md), not a new classification. Its exception counts and digests agree in every dimension. That study's Theorem 1 already settles the case with a part of size at least d+1; the genuinely additional scope here is the three-part proof for all reduced dimensions, including all parts of size at most d when d ≥ 17, and the subset-maximum deficiency formula for arbitrary part counts. See also [#518](https://github.com/Foundation-0/math0/pull/518). The first member of the displayed flexible family passing the other three tests is (26,6,6,6) at d = 16 (j = 3); (17,8,6,5) is a different previously known exception. No external priority is claimed.
+
 ## The four inequalities
 
 Write $z_{ij}=(a_i+a_j-m)_+$ and $t_{ijk}=(a_i+a_j+a_k-2m)_+$, where the subscript $+$ takes the maximum with zero.
