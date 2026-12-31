@@ -28,7 +28,7 @@ For families containing the full ground set and excluding the empty set, let f_m
 | 3 | 2 | 3/4 | 8 |
 | 4 | 1 | 8/15 | 2271 |
 | 4 | 2 | 7/11 | 378 |
-| 4 | 3 | 3/4 | 16 |
+| 4 | 3 | 4/5 | 16 |
 | 5 | 3 | 11/16 | 4945 |
 | 5 | 4 | 5/6 | 32 |
 
@@ -50,6 +50,8 @@ Known thresholds FC(k,m), the least number of distinct k-sets on m points that a
 See [Morris](https://arxiv.org/abs/math/0702348), [Maric, Zivkovic and Vuckovic](https://arxiv.org/abs/1207.3604), [Pulaj](https://arxiv.org/abs/1903.02317), [the six-point classification](https://arxiv.org/abs/1902.08765) and [Pulaj and Wood](https://arxiv.org/abs/2301.01331). [Brinkmann and Deklerck](https://arxiv.org/abs/1701.03751) enumerated union-closed families up to isomorphism through seven points.
 
 The Lean certificates establish upper-layer frequencies and the listed FC instances. Universal FC thresholds, optimality of the upper layer beyond the enumerated cases and completeness of the eight-point equality list are outside the verified scope. The study establishes no new universal frequency bound.
+
+Related independent studies in [Math0 #311](https://github.com/Foundation-0/math0/pull/311) give the pair-frequency bounds 27/55 and 23/47, and [Math0 #314](https://github.com/Foundation-0/math0/pull/314) concerns the classification of three 3-sets. They overlap with the certificate method but are not prerequisites for the six FC certificates or the enumerations in this study.
 
 ## Reproduction
 
