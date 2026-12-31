@@ -94,8 +94,16 @@ def cut_floor(edges,flags):
 
 
 def four():
-    old=runpy.run_path(str(HERE/"data"/"five_colour_certificate_check.py"))
+    # Reused control from #311, commit 456ee7ba9ab3411edb572b4bbbc64ac3e8d3fdec.
+    checker=HERE/"data"/"five_colour_certificate_check.py"
     raw=(HERE/"data"/"five_colour_odd_girth_11_certificate.json").read_bytes()
+    check(sha256(raw).hexdigest()=="9486070a64a341defddc8e3dd96d457e83449d86e7f29a1ad37bd7678309179a",
+          "pinned #311 certificate")
+    original=checker.read_bytes().replace(b"five_colour_odd_girth_11_certificate.json",b"ERDOS23_K5_CERT.json").replace(
+        b"The soundness lemma is stated in the docstring above.",b"The soundness lemma is in README.md.")
+    check(sha256(original).hexdigest()=="1be1d97e41640d656e652af84871602dadfe98955ea162bbad1db07b16c5a075",
+          "pinned #311 checker")
+    old=runpy.run_path(str(checker))
     tb,count,tight,cyc,F=old['verify'](json.loads(raw))
     check((count,tight,cyc,tb['pivots'],F)==(1359,190,190,234,Q(1,121)), "input")
     old['rules'].__globals__['NCOL']=4

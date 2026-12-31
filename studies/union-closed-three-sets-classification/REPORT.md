@@ -4,10 +4,10 @@
 
 Let L be a system of 3-sets with union U0, and let v*(L) be the largest constant such that every finite union-closed family containing L has a point **of U0** in at least v* of its members.
 
-1. All 12 isomorphism types of three distinct 3-sets are solved exactly. **Seven have v* = 1/2. Five are below 1/2:** 278/559, 27/55, 23/47, 233/469, 4/9.
+1. Several FC triples overlap the independent certificates in [Math0 #304](https://github.com/Foundation-0/math0/pull/304). All 12 isomorphism types of three distinct 3-sets are solved exactly. **Seven have v* = 1/2. Five are below 1/2:** 278/559, 27/55, 23/47, 233/469, 4/9.
 2. Each value below 1/2 is sharp (families approach it) and strict (no finite family attains it).
 3. All 66 types of four 3-sets are classified too: 56 have value 1/2 and 10 are below. The two new connected values are 2171/4345 and 1093/2189.
-4. The two pair controls 27/55 (system 123,124) and 23/47 (system 123,145) are reproduced from 3 priced fibres each, out of 2,216 and 808,154 in total.
+4. The two pair controls (reproduced from [Math0 #311](https://github.com/Foundation-0/math0/pull/311)) 27/55 (system 123,124) and 23/47 (system 123,145) are reproduced from 3 priced fibres each, out of 2,216 and 808,154 in total.
 5. Lean 4 proves nine lower bounds: both pair controls, six of the seven winning triples, and 278/559.
 
 **Novelty.** The seven winners are known (N0). The exact constants below 1/2 for triples and quadruples are N1 candidates: a short search did not find them, which is weak evidence of novelty.
