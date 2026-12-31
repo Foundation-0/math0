@@ -2,11 +2,11 @@
 
 Ahraz Arifuddin
 
-**Status.** Formally verified by the Lean 4.36.0 kernel (`import Init` only; build, `leanchecker` replay, axiom audit and the exact-integer verifier are re-run in [CI](../../.github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml)). The Lean statements have not been independently read against this prose against this prose, and the result has not been peer reviewed. The Python verifier is a finite cross-check, not a proof.
+**Status.** Formally verified by the Lean 4.36.0 kernel (`import Init` only; build, `leanchecker` replay, axiom audit and the exact-integer verifier are re-run in [CI](../../.github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml)). The Lean statements have not been independently read against this prose, and the result has not been peer reviewed. The Python verifier is a finite cross-check, not a proof.
 
 ## Lineage, overlap and references
 
-* **Overlap with open PR #263** (`studies/davenport-support4-and-3d-box-spectrum/`). The modules `DavenportSupport4And3DBox.lean`, `Box3DDavenportSpectrum.lean` and `Box3DSupport5Collapse.lean` here are byte-identical copies of the three modules in #263 (147 of the 197 theorems here). This study is a *superset*: it adds `Box3DSecondOrderGap`, `Box3DSupport5GapClosure` and `Box3DCubeLaw`, which close the rank-3 support-5 gap $C_3-1$ that #263 leaves open and prove the cube sandwich. Intended landing order: #263 first, after which this study should be rebased to depend on it (or the three shared modules removed here); if this PR lands first, #263 becomes redundant and should be closed. Until a maintainer decides, both copies must not be merged unmodified.
+* **Dependency on merged #263** ([study on main](https://github.com/Foundation-0/math0/tree/1bc81286a459d82d3b78cfe226e2b0b0784c8f6f/studies/davenport-support4-and-3d-box-spectrum)). The three previously duplicated modules (`DavenportSupport4And3DBox`, `Box3DDavenportSpectrum`, `Box3DSupport5Collapse`, 147 named theorems) are now imported from that study using a local Lake path dependency. The new modules here add 50 named theorems (15 second-order gap, 26 support-5 gap closure, 9 cube law). Existing #263 results are not additional new contributions.
 * **Related work in this repository.** The two-dimensional centered-rectangle result of PR #208 (`studies/rectangular-davenport-spectrum/`) is the 2D counterpart; `exact_davenport_four_support_rect` here is a support-4 statement in that setting.
 * **Prior literature.** Girard and Plagne, [arXiv:2610.16562](https://arxiv.org/abs/2610.16562), determine the square 2D extremum $D^{(3)}([-m,m]^2)$; this study concerns the three-dimensional analogue and higher supports and does not reproduce that paper. No other external references are cited; a literature search for prior three-dimensional box results has not been done, so priority of the statements below is unreviewed.
 
@@ -32,7 +32,7 @@ constant $D^{(k)}(B)$ is the maximum length over minimal zero-sum sequences of s
 ## Theorem statements formalised in Lean
 
 All statements below are proved in Pure-`Init` Lean 4.36.0 with no Mathlib, no `sorry`, no
-`native_decide` and no custom axioms. Across the seven modules there are 197 named theorems.
+`native_decide` and no custom axioms. The six proof modules contain 197 named theorems in the combined build, of which 50 are contributed here and 147 are imported from #263. The seventh module audits axioms.
 `CheckAxioms.lean` queries 55 public statements; every one depends only on a subset of
 `[propext, Classical.choice, Quot.sound]`.
 
@@ -103,8 +103,8 @@ theorems, are:
 3. Support-five gap: 10 928 $(\text{tetrahedron},w)$ configurations, none of length
    $\ge C_3-1$; maxima $C_3-2$ on three sample boxes.
 4. Cube families certified for $m=2,\dots,40$ (cofactors equal coefficients, Bézout identity 1).
-5. Recorded rank-3 four-point maxima for $m=2,\dots,13$ agree with
-   $C_3-(2m-1)^2$ (odd $m$) and $C_3-2m(2m-1)$ (even $m$) are only a comparison of a hard-coded
+5. The hard-coded values for $m=2,\dots,13$ agree with
+   $C_3-(2m-1)^2$ (odd $m$) and $C_3-2m(2m-1)$ (even $m$). This is only a comparison of a hard-coded
    table with the closed form of the explicit families (and with the proved bound $\le C_3-2$);
    they are not independent search results. The only exhaustive search is rank-3 support-4 on
    $[-2,2]^3$ ($m=2$), which gives maximum 79 (matching the even-$m$ family value).
@@ -137,11 +137,11 @@ and runs `leanchecker -v` and `leanchecker --fresh` on every module. Committed l
 
 ## Files
 
-* `DavenportSupport4And3DBox.lean`: Bézout and cone lemmas, 2D support-4 Davenport theorem,
+* Imported `../davenport-support4-and-3d-box-spectrum/DavenportSupport4And3DBox.lean`: Bézout and cone lemmas, 2D support-4 Davenport theorem,
   base 3D definitions and support-5 collapse.
-* `Box3DDavenportSpectrum.lean`: 3D support-4 ceiling, attainment criterion, cube obstruction,
+* Imported `../davenport-support4-and-3d-box-spectrum/Box3DDavenportSpectrum.lean`: 3D support-4 ceiling, attainment criterion, cube obstruction,
   sharp consecutive families.
-* `Box3DSupport5Collapse.lean`: rank-3 support-5 wall at $C_3-1$, chiral rigidity, $C_3-2$
+* Imported `../davenport-support4-and-3d-box-spectrum/Box3DSupport5Collapse.lean`: rank-3 support-5 wall at $C_3-1$, chiral rigidity, $C_3-2$
   contraction witness.
 * `Box3DSecondOrderGap.lean`: support-4 second-order gap and lower-rank bounds.
 * `Box3DSupport5GapClosure.lean`: closure of the $C_3-1$ support-5 gap.

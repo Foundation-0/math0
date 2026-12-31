@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "studies/davenport-3d-support5-gap-and-cube-law/**"
+      - "studies/davenport-support4-and-3d-box-spectrum/**"
       - ".github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml"
   pull_request:
     paths:
       - "studies/davenport-3d-support5-gap-and-cube-law/**"
+      - "studies/davenport-support4-and-3d-box-spectrum/**"
       - ".github/workflows/davenport-3d-support5-gap-and-cube-law-ci.yml"
   workflow_dispatch:
 
@@ -100,7 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           cd studies/davenport-3d-support5-gap-and-cube-law
-          if grep -nE '\b(sorry|native_decide|unsafe|partial|opaque)\b|\badmit *(;|$)|^axiom ' ./*.lean | grep -v 'custom axioms' ; then
+          if grep -nE '\b(sorry|native_decide|unsafe|partial|opaque)\b|\badmit *(;|$)|^axiom ' ./*.lean ../davenport-support4-and-3d-box-spectrum/*.lean | grep -v 'custom axioms' ; then
             echo "forbidden construct found"; exit 1
           fi
 
@@ -111,7 +113,9 @@ jobs:
           lake build
           for m in DavenportSupport4And3DBox Box3DDavenportSpectrum Box3DSupport5Collapse \
                    Box3DSecondOrderGap Box3DSupport5GapClosure Box3DCubeLaw; do
-            lake env lean -DwarningAsError=true "$m.lean"
+            source="$m.lean"
+            if [ ! -f "$source" ]; then source="../davenport-support4-and-3d-box-spectrum/$m.lean"; fi
+            lake env lean -DwarningAsError=true "$source"
           done
           lake env lean CheckAxioms.lean | tee "$RUNNER_TEMP/axioms.txt"
           if grep -E 'sorryAx|ofReduceBool|Lean\.trustCompiler' "$RUNNER_TEMP/axioms.txt"; then

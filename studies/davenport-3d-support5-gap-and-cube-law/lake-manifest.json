@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "DavenportSupport4And3DBox",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../davenport-support4-and-3d-box-spectrum",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "Davenport3DSupport5GapAndCubeLaw",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

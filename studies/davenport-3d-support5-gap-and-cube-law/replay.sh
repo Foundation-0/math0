@@ -43,7 +43,9 @@ echo "== Lean build =="
 lake build
 for m in DavenportSupport4And3DBox Box3DDavenportSpectrum Box3DSupport5Collapse \
          Box3DSecondOrderGap Box3DSupport5GapClosure Box3DCubeLaw; do
-    lake env lean -DwarningAsError=true "$m.lean"
+    source="$m.lean"
+    if [ ! -f "$source" ]; then source="../davenport-support4-and-3d-box-spectrum/$m.lean"; fi
+    lake env lean -DwarningAsError=true "$source"
     echo "WARNING_FREE=$m"
 done
 

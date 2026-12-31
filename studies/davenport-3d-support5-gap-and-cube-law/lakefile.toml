@@ -1,15 +1,10 @@
 name = "Davenport3DSupport5GapAndCubeLaw"
 version = "0.1.0"
-defaultTargets = ["DavenportSupport4And3DBox", "Box3DDavenportSpectrum", "Box3DSupport5Collapse", "Box3DSecondOrderGap", "Box3DSupport5GapClosure", "Box3DCubeLaw", "CheckAxioms"]
+defaultTargets = [ "Box3DSecondOrderGap", "Box3DSupport5GapClosure", "Box3DCubeLaw", "CheckAxioms"]
 
-[[lean_lib]]
+[[require]]
 name = "DavenportSupport4And3DBox"
-
-[[lean_lib]]
-name = "Box3DDavenportSpectrum"
-
-[[lean_lib]]
-name = "Box3DSupport5Collapse"
+path = "../davenport-support4-and-3d-box-spectrum"
 
 [[lean_lib]]
 name = "Box3DSecondOrderGap"
