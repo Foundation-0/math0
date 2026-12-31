@@ -1,0 +1,65 @@
+{
+  "audit": {
+    "certificate_mutants": 14,
+    "certificate_rejections": 28,
+    "certificate_roundtrip_accepts": 2,
+    "crash_as_kill": 0,
+    "crash_controls": 12,
+    "scanner_controls": 44,
+    "semantic_mutants": 32,
+    "semantic_pairs": 16
+  },
+  "files": 9,
+  "format": 1,
+  "mathematics": {
+    "bound": [
+      7,
+      64
+    ],
+    "canonical_models": 456,
+    "circular_hits": 14,
+    "circular_words": 128,
+    "contrast": [
+      18,
+      125
+    ],
+    "contrast_remainder_rank": 8,
+    "four_subsets": 35,
+    "labeled_models": 2097152,
+    "matrix_denominator": 518400000000,
+    "matrix_ranks": [
+      8,
+      46,
+      46,
+      23,
+      32,
+      32,
+      32,
+      23,
+      32,
+      32,
+      32,
+      23,
+      32,
+      32,
+      23
+    ],
+    "minimizers": [
+      34961
+    ],
+    "minimum": [
+      66534694309,
+      829440000000
+    ],
+    "orders_per_model_per_engine": 5040,
+    "products_sha256": "720b319228a00a836fe328dca92061f73f6ef49c62657366f8d87ffe37ee9710",
+    "target": 99328,
+    "tight": 10,
+    "witness": [
+      34961,
+      1,
+      4,
+      1532959356879360
+    ]
+  }
+}
