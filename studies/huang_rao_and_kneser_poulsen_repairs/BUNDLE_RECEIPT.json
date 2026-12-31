@@ -1,0 +1,30 @@
+{
+  "certificate_mutants": 16,
+  "certificate_rejections": 32,
+  "certificate_sha256": "16d930ff3d11b8bcf6223d31b7c8576a3bdd8d3947c9aec366576fb1a0e1c34b",
+  "crash_as_kill": 0,
+  "crash_classes": 6,
+  "crash_controls": 12,
+  "cyclic_nonzero_terms": 6,
+  "exactness_controls": 36,
+  "exhaustive_families": {
+    "3": 2,
+    "4": 16,
+    "5": 1024,
+    "6": 59049,
+    "7": 1278686
+  },
+  "files": 9,
+  "five_high_feasible": {
+    "7": true,
+    "8": false
+  },
+  "hashed_files": 8,
+  "math_engines": 2,
+  "mathematical_output_sha256": "29dd5609edd60541a8c9605ac6291779c681acc12d4b29d1ad3f3d5e916e9f3f",
+  "minimum_residual_dimension": 3,
+  "semantic_mutants": 32,
+  "semantic_pairs": 16,
+  "strict_expansion_pairs": 10,
+  "wall_atom_mass": 1
+}
