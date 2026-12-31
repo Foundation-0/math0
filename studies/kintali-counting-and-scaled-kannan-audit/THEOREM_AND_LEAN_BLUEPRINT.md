@@ -1,6 +1,6 @@
-# Finite identities and the scaled Kannan theorem
+# Finite identities, scaled Kannan argument and unchecked formal sketch
 
-This document gives independent proofs of the matching and table identities, checks the three-page counting argument, and specifies Lean 4 targets. The finite identities can be used without assuming either circuit separation.
+This document presents prose derivations of the matching and table identities, analyzes the three-page counting argument, and specifies unchecked Lean 4 targets. The finite identities can be used without assuming either circuit separation.
 
 ## A. Coloured matchings
 
@@ -196,15 +196,15 @@ Since $n\le 2^\ell$ and $\log n\le\ell$, $n^{\log n}\le n^\ell\le 2^{\ell^2}$. F
 
   Thus Ext belongs to $\Sigma_2^p$, and the very same language is unconditionally in $\mathrm{QP}^{\Sigma_2^p}$ with the same almost-everywhere gate bound. No unconditional deterministic QP upper bound follows here.
 
-## D. Lean 4 targets and checked fragments
+## D. Unchecked Lean 4 sketch
 
-The following single block elaborates with Lean 4.36.0 and the matching Mathlib. It defines a binary-branching machine with one two-way tape. A branch that runs out of fuel yields none, and a timeout on either branch propagates.
+The following sketch targets Lean 4.36.0 and matching Mathlib; no buildable package or verification receipt is included. Its elaboration has not been verified from this PR. It defines a binary-branching machine with one two-way tape. A branch that runs out of fuel yields none, and a timeout on either branch propagates.
 
 This enforces an all-branch bound. A fixed multitape computation can be simulated on one tape with polynomial overhead, which preserves the P, NP and quasi-polynomial classes used here.
 
 Gate indices are zero-based and counted gates append one wire. The predicate Small validates each predecessor and the designated output. The unary fields have explicit delimiters where a further field follows. Word zero is the first table entry. The family parameter in fills is the largest face size, equal to the dimension bound plus one. Repeated members of a cover can be reduced to one representative.
 
-Six proofs have independent axiom checks at the end of the block. These cover length_sq, fits, count_gap, count_strict, log_budget and common_omission. The 15 declarations ending in a Lean placeholder are targets. The final implication and its almost-everywhere consequence use these targets. They are not completed formal proofs.
+Six axiom-check commands are written at the end of the block; there is no recorded output, so their success is not asserted. These cover length_sq, fits, count_gap, count_strict, log_budget and common_omission. The 15 declarations ending in a Lean placeholder are targets. The final implication and its almost-everywhere consequence use these targets. They are not completed formal proofs.
 
 The suggested order is to prove padding and enumeration, identify tables with functions by binary addressing, then formalise restriction and the search invariant. For matchings, use the empty-face grading before proving the marginal equations. For tables, prove the interval sum once, apply it to the leaf and ranked identities, then reindex correction by the surviving split.
 

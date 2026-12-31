@@ -1,6 +1,6 @@
 # Audit of Kintali’s counting argument
 
-I found no fatal obstruction in the four steps reviewed. The claimed time saving survives the full list recursion, including the cost of checking a proposed transcript. The two circuit separations remain outside the scope of the Lean proofs here.
+The original prose review found no error in the specific passages it examined. Finite checks support selected identities and examples, but they do not verify the claimed asymptotic time saving, the two circuit separations, or a complete proof.
 
 ## What keeps the transcript short
 
@@ -20,6 +20,6 @@ The threshold must hold at every larger length. A separate program can time the 
 
 ## The scaled Kannan argument
 
-Assuming P equals NP, one language in deterministic quasi-polynomial time exceeds the stated circuit bound at every length from 256 onward. The general circuit description must include input addresses. The extension to other size bounds needs an integer table arity.
+The note proposes that, assuming P equals NP, one language in deterministic quasi-polynomial time exceeds the stated circuit bound at every length from 256 onward. The general circuit description must include input addresses. The extension to other size bounds needs an integer table arity.
 
-Lean checked the numerical inequalities and the common omitted coordinate. The blueprint marks the remaining formal proof obligations explicitly.
+The blueprint contains an unchecked Lean sketch with 15 placeholders, not a build target. No Lean proof or axiom transcript is shipped or claimed verified. See README for source links and exact input PDF hashes.

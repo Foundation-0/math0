@@ -1,23 +1,26 @@
 # Audit of the counting algorithm and its two transfers
 
-I found no fatal obstruction in the four requested seams. The list recursion charges one publication per completed call. The indicator expansion costs local computation. Neither cost consumes the saving from the private block length. The second transfer needs a computable threshold valid on a whole tail, and a slow clock can use that threshold without computing it anew at each length.
+In the original prose reading, no error was reported in the four selected passages. This is not a complete proof validation. The list recursion charges one publication per completed call. The indicator expansion costs local computation. Neither cost consumes the saving from the private block length. The second transfer needs a computable threshold valid on a whole tail, and a slow clock can use that threshold without computing it anew at each length.
 
 The verdicts concern the supplied arguments. A finite test can refute a universal claim. Passing these tests cannot certify either separation. This is a mathematical audit with executable checks, without a formal verification of the separations or a timed implementation of the SAT machine.
 
 | Seam | Source in NEXP.tex | Verdict | Decisive check |
 |:--|:--|:--|:--|
-| 1 | 382–836 | VERIFIED | Section products have independent residues. The determinant is visible before column operations. |
-| 2 | 838–1062, 3054–3089 | VERIFIED | Zero constraints on every miss, including absent monomials, survive all merges. |
-| 3 | 1064–1413, 1987–2167, 3025–3179 | VERIFIED | A bad field element spoils at most one projected index at a fixed point. Expanded terms need no board space. |
-| 4 | 1677–1983, 2002–2167, 2618–2729, 2955–3447 | VERIFIED | Sorted batches preserve the output exponent. Both cutoffs can be used uniformly. |
-| Supporting algebra | 1422–1665 | VERIFIED | The two missing colours contribute equal lower marginals. |
-| Scaled Kannan | PDF pp. 1–3 | REPAIRABLE_GAP | The general encoding estimate and the rounding in Remark 6 need qualifications. The stated threshold and implication survive. |
+| 1 | 382–836 | Prose reading; finite checks pass | Section products have independent residues. The determinant is visible before column operations. |
+| 2 | 838–1062, 3054–3089 | Prose reading; finite checks pass | Zero constraints on every miss, including absent monomials, survive all merges. |
+| 3 | 1064–1413, 1987–2167, 3025–3179 | Prose reading; finite checks pass | A bad field element spoils at most one projected index at a fixed point. Expanded terms need no board space. |
+| 4 | 1677–1983, 2002–2167, 2618–2729, 2955–3447 | Prose reading; finite checks pass | Sorted batches preserve the output exponent. Both cutoffs can be used uniformly. |
+| Supporting algebra | 1422–1665 | Prose reading; finite checks pass | The two missing colours contribute equal lower marginals. |
+| Scaled Kannan | PDF pp. 1–3 | Local proposed repairs; not proof verification | The general encoding estimate and the rounding in Remark 6 need qualifications. Their effect on the stated implication is discussed in the prose, not formally verified. |
 
-VERIFIED means that the deductions go through with the conventions specified below. REPAIRABLE_GAP marks a statement needing a local correction. FATAL_OBSTRUCTION would require a failure of the argument after the natural repairs. No test produced such a failure. The negative controls below target specific weakened variants.
+The table means only that no error was reported in the reading of the selected line ranges and finite tests passed. It does not certify the deductions at arbitrary sizes. Proposed repairs are prose arguments. Negative controls target specific weakened variants.
 
 ## Evidence and notation
 
-The 3,669-line NEXP.tex matches the archived source of Kintali’s hexagon:2612.08020v1 byte for byte. The local PDF has 44 pages. The raw PDF hashes agree with the harvest manifest. The three SHA-256 digests in order are for the TeX, its PDF and the three-page scaled Kannan PDF.
+- Shiva Kintali, [NEXP not contained in nonuniform TC⁰; NSUBEXP not contained in nonuniform NC¹](https://shivakintali.github.io/papers/NEXP.pdf), 25 December 2026, 44 pages (the audited source is identified in the original notes as hexagon:2612.08020v1).
+- [If P = NP then SUBEXP is not contained in P/poly: A scaled-down Kannan argument (proof sketch)](https://math.hawaii.edu/~bjoern/scaled-kannan.pdf), December 2026, 3 pages; hosted on Bjørn Kjos-Hanssen’s university site. The PDF names no author, so authorship is not asserted.
+
+Both PDFs were downloaded during the review correction and matched their originally recorded SHA-256 hashes exactly. The TeX digest and line ranges are historical records; the source TeX was not reacquired or verified in this correction. The three recorded hashes below are for the TeX, its PDF and the scaled Kannan PDF.
 
 ~~~
 70fc7bdab87e4edd83dd318e198966c9aa8d964d63152f72c6586536d5688f33
