@@ -1,0 +1,75 @@
+{
+  "ast_checked": [
+    "search_lonely_runner_spectrum.py",
+    "verify_lonely_runner_spectrum.py",
+    "mutate_lonely_runner_spectrum.py",
+    "run_r4.py"
+  ],
+  "inputs": {
+    "MANUSCRIPT.md": "c84c539b0948becdef6a6ee35c42a283c7226425bbabded9505b29fa6f5e62da",
+    "REPORT.md": "3436cc5ea9981cdddd0f406d2a86431f5c8add2becb3ab9c0b1ca5b7cb653b6a",
+    "mutate_lonely_runner_spectrum.py": "bd50a2dc2d073527125d044b0dcae12c75ebb74f8543c0a50710163a4d969493",
+    "run_r4.py": "0109f40eb857ea41500e848f29578be9b521e4005495aaeb799ef42fef56aa7f",
+    "search_lonely_runner_spectrum.py": "7ef1fadb951dd6d861a7243ebdb80d9601d9b24d2138b68b50a92d100ee4acd8",
+    "sources/PRIOR_ART_SURVEY.md": "71a3d3f36dc1ab1a17d8280cd75e8c349d23cdea85047621a8ed38d4203eff18",
+    "sources/PROVENANCE.md": "492459500a71ca4dfd389578298341d75b5ee2aa495f9521ccb545a556b43c9a",
+    "verify_lonely_runner_spectrum.py": "6aeaf2b85f1dc9db3e60df3bc697dfb6744115923c656ecb182668307876c681",
+    "witnesses.txt": "56d8240a47affdcdb954d0690611a61994e755c112fda483a5042ca27fcbc23d"
+  },
+  "modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "mutations": {
+    "misattributed": 0,
+    "survivors": 0,
+    "tested": {
+      "binding": 1,
+      "cli": 15,
+      "expected": 68,
+      "expression": 68,
+      "geometry": 11,
+      "ledger": 6,
+      "omission": 68,
+      "result": 68,
+      "source": 17
+    },
+    "total": 322
+  },
+  "output_hashes": [
+    "860b7b3e7afc3217bb13f2b5296f6614c51be8e76eeb6b77d472768d2f1f4763",
+    "70083c1334416c378764858a1899abfee5bde19e0c1f70c2be9299e039174fbc"
+  ],
+  "verification": {
+    "box": {
+      "covers": 797767,
+      "extras": 24,
+      "intervals": 67878,
+      "lines": 1745,
+      "planes": 25038,
+      "values": 78
+    },
+    "flags": {
+      "graph": 136,
+      "grid": 344575,
+      "improper": 15678,
+      "parents": 3276,
+      "point": 78910,
+      "support": 53494
+    },
+    "transcript": "88bfd0fcfefa5aefbfbaf95b544f29ef2129cb27b9391ab287732a6199b7f21b"
+  }
+}
