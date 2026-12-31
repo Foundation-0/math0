@@ -8,7 +8,9 @@ A related computation for powers of the golden ratio gives the exact change in r
 
 ## Scope and attribution
 
-Rényi and Parry established the theory of greedy $\beta$-expansions. Schmidt (1980) characterized purely periodic expansions for Pisot numbers through the natural extension and gave rational orbit results for the family $\beta^2=m\beta+1$ considered here. Ito and Rao (2005) proved the purely periodic criterion for Pisot unit bases.
+Section 1 revisits the periodic domain, residue bijection and Smith-factor count already established in [Math0 #549](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/eim1_metallic_clock_smith_factors/MANUSCRIPT.md) and [golden-return-grids](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/golden-return-grids/FINDINGS.md). It supplies an alternative uniqueness argument. The increment relative to that work is the norm +1 counterexample and the conductor-order formula in Section 2; the broader finite grid is a replication, not a new general result.
+
+Rényi and Parry established the theory of greedy $\beta$-expansions. Schmidt (1980) studied periodic expansions for Pisot numbers; as reported in Math0 #549 via Masáková and Pelantová (2024), his rational orbit result covers the family $\beta^2=m\beta+1$ considered here. Ito and Rao (2005) proved the purely periodic criterion for Pisot unit bases.
 
 The two-coordinate description uses the natural-extension viewpoint developed in work by Ito and Takahashi, Rauzy, Thurston, and Praggastis. Within this classical frame, the residue bijection and the Smith count are elementary consequences. [References](#references).
 

@@ -1,6 +1,8 @@
 # Periodic states of quadratic beta-maps
 
-This study gives two exact counts for readers of number theory and dynamics. For the metallic quadratic units $\beta^2=m\beta+1$ with $m\ge1$, it classifies periodic points of the greedy map and computes how much longer a golden-ratio unit takes to return when the congruence is tested in a smaller order.
+This study derives an exact conductor return formula and recapitulates the metallic-clock classification. For the metallic quadratic units $\beta^2=m\beta+1$ with $m\ge1$, it classifies periodic points of the greedy map and computes how much longer a golden-ratio unit takes to return when the congruence is tested in a smaller order.
+
+Section 1 revisits the periodic domain, residue bijection and Smith-factor count already established in [Math0 #549](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/eim1_metallic_clock_smith_factors/MANUSCRIPT.md) and [golden-return-grids](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/golden-return-grids/FINDINGS.md). It supplies an alternative uniqueness argument. The increment relative to that work is the norm +1 counterexample and the conductor-order formula in Section 2; the broader finite grid is a replication, not a new general result.
 
 ## Results
 
@@ -14,7 +16,7 @@ For $m=1$, $n=4$, and $q=5$, the Smith factors are $1$ and $5$. The fourth itera
 
 ## Classical foundations
 
-Rényi (1957) and Parry (1960) established the framework for greedy $\beta$-expansions. Schmidt (1980) studied periodicity for Pisot numbers and gave rational orbit results for the quadratic units $\beta^2=m\beta+1$. [Rényi](https://doi.org/10.1007/BF02020331), [Parry](https://doi.org/10.1007/BF02020954), [Schmidt](https://doi.org/10.1112/blms/12.4.269).
+Rényi (1957) and Parry (1960) established the framework for greedy $\beta$-expansions. Schmidt (1980) studied periodicity for Pisot numbers; as reported in Math0 #549 via Masáková and Pelantová (2024), his rational orbit result covers the quadratic units $\beta^2=m\beta+1$. [Rényi](https://doi.org/10.1007/BF02020331), [Parry](https://doi.org/10.1007/BF02020954), [Schmidt](https://doi.org/10.1112/blms/12.4.269).
 
 Ito and Rao (2005) proved the purely periodic criterion for $\beta$-expansions with a Pisot unit base. [Ito and Rao](https://doi.org/10.1090/S0002-9939-04-07794-9).
 
