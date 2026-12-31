@@ -1,8 +1,8 @@
-# Bilayer qLDPC Circuit Co-Design: Exact Witnesses and Formal Proofs
+# Bilayer qLDPC Circuit Co-Design: Archived Witnesses and Generic Formal Lemmas
 
 ## Summary
 
-This study presents exact circuit-level distance witnesses for 13 bilayer qLDPC codes, together with a zero-axiom Lean 4.37.1 formalization of the underlying algebraic and geometric principles. All witnesses are verified by an independent integer-arithmetic checker with no dependency on the search code that produced them.
+This study archives candidate circuit-level distance and memory witnesses for 13 bilayer qLDPC codes, together with a Lean 4.37.1 formalization of generic algebraic and geometric principles using no additional axioms beyond standard Lean foundations. An independent integer-arithmetic checker checks the structure of the records without replaying the search. It does not verify the propagation of listed faults, their detector syndromes or the exhaustive lower bounds.
 
 ## Code Family
 
@@ -24,27 +24,27 @@ Thirteen CSS codes from the bilayer (two-block) construction, with parameters `[
 | 180-12-12 | 180 | 12 | 12 | 6 | 7 |
 | 180-12-12-b | 180 | 12 | 12 | 6 | 7 |
 
-The flagship result is `[[180, 4, 14]]` with a weight-5 depth-5 circuit: the circuit-level distance equals the code distance 14, achieved with only 5 CNOT layers.
+The flagship archived search claim is circuit distance 14 for `[[180, 4, 14]]` with a weight-5 depth-5 circuit. The shipped checker does not establish this equality. For the X sector, the archived projected minimum is 12, not 14, and the matching exhaustive lower-bound search is not independently replayed.
 
-## Exact Circuit-Level Distance Witnesses
+## Archived Circuit-Level Distance Witnesses
 
 For each code and each CSS sector (X and Z), the saved witnesses in `results/distances/` record:
 
 - **logical**: an explicit weight-`d` data support with zero opposite syndrome and nontrivial stabilizer coset
-- **projected_min**: the minimum number of projected detector columns in any silent logical dependency
-- **interval**: the exact `[w, w]` circuit-level distance interval
-- **faults**: an explicit physical fault list of weight `w` realizing the circuit distance
+- **projected_min**: the archived candidate minimum number of projected detector columns in a silent logical dependency
+- **interval**: the interval `[w, w]` claimed by the archived search, not a verified equality
+- **faults**: a list of `w` candidate physical faults; its structure is checked but its propagation to a silent logical error is not replayed
 
-The circuit-level distance can be strictly less than the code distance `d`. For example, `[[132, 2, 14]]` has code distance 14 but circuit-level distance 12 (X sector) under its depth-6 schedule.
+The archived search reports circuit-level distance 12 in the X sector of `[[132, 2, 14]]` under its depth-6 schedule. In general, each valid silent logical fault list would establish an upper bound equal to its weight, but the shipped verifier establishes only the structural prerequisites; neither propagation nor minimality is independently verified. Likewise a weight-`d` data logical support does not establish code-distance minimality.
 
 ## Memory (Repeated-Round) Witnesses
 
-The saved witnesses in `results/memory/` record exact repeated-round distance witnesses. For each sector:
+The saved records in `results/memory/` contain candidate repeated-round distance witnesses and reported search bounds. For each sector:
 
-- **distance**: the exact memory distance over arbitrary numbers of rounds
-- **rounds**: one or two explicit fault rounds realizing the memory distance
+- **distance**: the archived claimed memory distance over arbitrary numbers of rounds
+- **rounds**: one or two candidate fault rounds with the reported cost
 
-When the memory distance equals the one-round witness weight, a single round suffices and clean-round padding extends the witness to all horizons. When the memory distance is strictly smaller, a two-round witness is exhibited and all shorter histories are excluded by the independent memory checker.
+The generic Lean lemmas concern projected lower bounds and padding under their stated assumptions. The shipped checker checks round structure and cost accounting but does not replay concrete fault propagation or exclude shorter histories for these codes.
 
 ## Planar Routing Certificates
 
@@ -75,7 +75,7 @@ The formalization proves:
 
 - **Repeated-round bounds**: `Memory.repeatedLower`, `Memory.repeatedExact` prove the all-round projected lower bound and padding
 
-Axiom audit: all theorems depend only on standard Lean foundations (`propext`, `Quot.sound`, `Classical.choice`). No additional axioms.
+Archived axiom audit: theorems depend at most on standard Lean foundations (`propext`, `Quot.sound`, `Classical.choice`). No additional axioms. These generic lemmas do not establish distance equalities for any of the 13 concrete codes.
 
 ## Verification
 
@@ -91,8 +91,8 @@ Axiom audit: all theorems depend only on standard Lean foundations (`propext`, `
 | 4 | Code structure | CSS orthogonality, rank/k, support validity, degree profiles |
 | 5 | Schedule validity | Depth, collision-freedom, incidence, cross-transfer, tableau |
 | 6 | DEM consistency | Tick count, event counts, SHA256 digest format |
-| 7 | Distance witnesses | Interval exactness, logical weight and coset, fault uniqueness |
-| 8 | Memory witnesses | Distance bounds, round structure, cost accounting |
+| 7 | Distance witnesses | Recorded interval matching list length, logical weight and coset, fault uniqueness; no fault propagation or lower-bound replay |
+| 8 | Memory witnesses | Internal distance-bound consistency, round structure, cost accounting; no concrete propagation or minimality replay |
 | 9 | Planar certificates | Euler characteristic, genus, edge coverage, layer totals |
 | 10 | Profile digests | SHA256 of codes/schedules/planar inputs |
 | 11 | Metacyclic group | 45-element action closure and commutation for 180-12-12-b |
@@ -110,7 +110,7 @@ All three produce byte-identical stdout (SHA256: `30ddfb48a03c02a3269045bdf4dca8
 
 ### Pre-computed Search Leaves
 
-The `leaves/` directory contains 26 files of symmetry-reduced search leaves from the exhaustive lower-bound enumeration. These were computed once and verified byte-identical across three independent mode runs during the original search. They are included as exact witnesses of the enumeration results.
+The `leaves/` directory contains 26 files of symmetry-reduced search leaves from the exhaustive lower-bound enumeration. These were computed once and verified byte-identical across three independent mode runs during the original search. They are archived search artifacts. The shipped checker counts and parses the files and checks hashes, but does not establish a correspondence with a code or recompute the enumeration result. The matching lower bounds remain unverified search claims.
 
 ## File Manifest
 
@@ -124,8 +124,8 @@ The `leaves/` directory contains 26 files of symmetry-reduced search leaves from
 | `results/codes/` | 13 code definitions (CSS matrices) |
 | `results/schedules/` | 13 gate schedules |
 | `results/dem/` | 13 detector error model summaries |
-| `results/distances/` | 13 exact distance witnesses (X and Z sectors) |
-| `results/memory/` | 13 exact memory witnesses |
+| `results/distances/` | 13 candidate distance witness records (X and Z sectors) |
+| `results/memory/` | 13 candidate memory witness records |
 | `results/planar/` | 13 planar rotation systems (+ 2 SVG drawings) |
 | `results/profiles.json` | Degree profiles and input digests |
 | `results/lean.txt` | Lean build and axiom receipt |
