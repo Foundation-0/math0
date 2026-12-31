@@ -1,0 +1,247 @@
+import Equality
+import TowerClasses
+import Lifting
+
+-- Density
+#print axioms Higher.shift_sum
+#print axioms Higher.sum_constI
+#print axioms Higher.one_residue
+#print axioms Higher.strings_const
+#print axioms Higher.strings_add
+#print axioms Higher.safe_congr
+#print axioms Higher.safe_respects
+#print axioms Higher.safe_iff
+#print axioms Higher.quotient_step
+#print axioms Higher.quotient_uniform
+#print axioms Higher.root_removed
+#print axioms Higher.delete_residue
+#print axioms Higher.avoid_exact
+#print axioms Higher.saturated
+#print axioms Higher.translate_constant
+#print axioms Higher.slope_count
+#print axioms Higher.density
+#print axioms Higher.large_density
+#print axioms Higher.sum_head
+#print axioms Higher.pascal
+#print axioms Higher.inclusion_exclusion
+#print axioms Higher.density_formula
+
+-- DyadicCycles
+#print axioms Cycle.mul_assoc
+#print axioms Cycle.trans_mul
+#print axioms Cycle.gram_sym
+#print axioms Cycle.square_step
+#print axioms Cycle.square_sym
+#print axioms Cycle.trace_rotate
+#print axioms Cycle.moment_flip
+#print axioms Cycle.moment_zero
+#print axioms Cycle.moment_gram
+#print axioms Cycle.moment_nn
+#print axioms Cycle.product_moment
+#print axioms Cycle.pow_mono
+#print axioms Cycle.sq_strict
+#print axioms Cycle.dyadic_reflect
+#print axioms Cycle.mass_nn
+#print axioms Cycle.alternating_product
+#print axioms Cycle.alternating_mass
+#print axioms Cycle.contract_product
+#print axioms Cycle.twins_data
+#print axioms Cycle.double_power
+#print axioms Cycle.even_nn
+#print axioms Cycle.pair_step
+#print axioms Cycle.contract_bound
+#print axioms Cycle.two_edges
+#print axioms Cycle.holder
+#print axioms Cycle.schatten_product
+#print axioms Cycle.dyadic_cycle
+#print axioms Cycle.sum_zero_iff
+#print axioms Cycle.aligned_iff
+#print axioms Cycle.reflect_eq
+#print axioms Cycle.factor_eq
+#print axioms Cycle.contract_eq
+#print axioms Cycle.cycle_equality
+
+-- Equality
+#print axioms Cycle.eq_factors
+#print axioms Cycle.equal_step
+#print axioms Cycle.amgm_equality
+#print axioms Cycle.weighted_equality
+#print axioms Cycle.nonnegative_product
+#print axioms Cycle.nonnegative_trace
+#print axioms Cycle.signed_gram
+
+-- Frobenius
+#print axioms Higher.value_zero
+#print axioms Higher.value_succ
+#print axioms Higher.Mod.refl
+#print axioms Higher.Mod.trans
+#print axioms Higher.Mod.add
+#print axioms Higher.Mod.mul
+#print axioms Higher.Mod.pow
+#print axioms Higher.Mod.dvd
+#print axioms Higher.Mod.eval_poly
+#print axioms Higher.derivative_iff
+#print axioms Higher.skip_terms
+#print axioms Higher.block_step
+#print axioms Higher.reduce_value
+#print axioms Higher.residue
+#print axioms Higher.classification
+#print axioms Higher.sum_constraint
+#print axioms Higher.sum_insufficient
+#print axioms Higher.below_order
+#print axioms Higher.top_difference
+#print axioms Higher.determinant_exact
+#print axioms Higher.determinant_val
+#print axioms Higher.perturbed_determinant
+#print axioms Higher.perturbed_val_iff
+
+-- IntegerPolynomials
+#print axioms Higher.prime_pos
+#print axioms Higher.prime_two_or_odd
+#print axioms Higher.bezout_nat
+#print axioms Higher.gcd_eq_one_of_prime_not_dvd
+#print axioms Higher.dvd_nat_of_int_dvd_nat
+#print axioms Higher.int_dvd_natAbs_iff
+#print axioms Higher.mod_inv_of_prime_not_dvd
+#print axioms Higher.prime_dvd_mul_int
+#print axioms Higher.prime_not_dvd_mul
+#print axioms Higher.prime_not_dvd_one
+#print axioms Higher.pow_cancel_dvd
+#print axioms Higher.pValDiv_iff_unit
+#print axioms Higher.pValDiv_mul
+#print axioms Higher.succ_mul_binom_succ
+#print axioms Higher.prime_dvd_binom
+#print axioms Higher.binom_eq_zero_of_lt
+#print axioms Higher.binom_self
+#print axioms Higher.binomSum_succ_eq
+#print axioms Higher.pow_add_one_sub_prime
+#print axioms Higher.fermat_little_int
+#print axioms Higher.eval_const
+#print axioms Higher.eval_polyX
+#print axioms Higher.eval_add
+#print axioms Higher.eval_neg
+#print axioms Higher.eval_sub
+#print axioms Higher.eval_scale
+#print axioms Higher.eval_polyPowX
+#print axioms Higher.eval_divDiffPoly
+#print axioms Higher.divDiffPoly_add
+#print axioms Higher.divDiffPoly_scale
+#print axioms Higher.divDiffPoly_len_le
+#print axioms Higher.divDiff_nil
+#print axioms Higher.divDiff_of_len_le
+#print axioms Higher.divDiff_congr
+#print axioms Higher.divDiff_add
+#print axioms Higher.divDiff_scale
+#print axioms Higher.divDiff_neg
+#print axioms Higher.divDiff_sub
+#print axioms Higher.divDiff_polyPowX_eq
+#print axioms Higher.sumI_congr
+#print axioms Higher.sumI_zero_fn
+#print axioms Higher.sumI_add
+#print axioms Higher.sumI_mul_left
+#print axioms Higher.signPow_succ
+#print axioms Higher.det_congr
+#print axioms Higher.det_scaleRow
+#print axioms Higher.deleteRow0Col_updateCol_eq
+#print axioms Higher.deleteRow0Col_updateCol_lt
+#print axioms Higher.deleteRow0Col_updateCol_gt
+#print axioms Higher.det_updateCol_lin
+#print axioms Higher.det_equalAdjCols
+#print axioms Higher.det_swapAdjCols
+#print axioms Higher.det_equalCols
+#print axioms Higher.det_addColMul
+#print axioms Higher.prodI_congr
+#print axioms Higher.prodI_mul
+#print axioms Higher.prodI_const
+#print axioms Higher.vandermonde_divDiff_identity
+
+-- Lifting
+#print axioms Higher.polynomial_law
+#print axioms Higher.tree_law
+#print axioms Higher.isometry
+#print axioms Higher.inverse_fermat
+#print axioms Higher.digit_spec
+#print axioms Higher.lift_correct
+#print axioms Higher.cancel_unit
+#print axioms Higher.unique_hit
+#print axioms Higher.hensel
+#print axioms Higher.tree_hensel
+#print axioms Higher.lift_witness
+
+-- MomentBounds
+#print axioms Cycle.count_pos
+#print axioms Cycle.fold_nn
+#print axioms Cycle.split_scale
+#print axioms Cycle.amgm
+#print axioms Cycle.fold_weighted
+#print axioms Cycle.abs_even
+#print axioms Cycle.weighted_cycle
+#print axioms Cycle.unit_product
+#print axioms Cycle.cycle_amgm
+#print axioms Cycle.factor_fold
+#print axioms Cycle.symmetric_factorised
+#print axioms Cycle.alternating_sharp
+#print axioms Cycle.eye_inner
+#print axioms Cycle.trace_step
+#print axioms Cycle.trace_floor
+#print axioms Cycle.centred_moment_floor
+#print axioms Cycle.balanced_split
+#print axioms Cycle.octagon_boundary
+
+-- TowerClasses
+#print axioms Higher.recover
+#print axioms Higher.list_value
+#print axioms Higher.expanded_iff
+#print axioms Higher.strings_last
+#print axioms Higher.pad_zero
+#print axioms Higher.full_degree_count
+#print axioms Higher.small_densities
+#print axioms Higher.top_boundary
+
+-- Trace
+#print axioms Cycle.sum_zero
+#print axioms Cycle.sum_succ
+#print axioms Cycle.sum_congr
+#print axioms Cycle.sum_const_zero
+#print axioms Cycle.sum_const
+#print axioms Cycle.sum_add
+#print axioms Cycle.sum_sub
+#print axioms Cycle.sum_neg
+#print axioms Cycle.sum_mul_left
+#print axioms Cycle.sum_mul_right
+#print axioms Cycle.sum_swap
+#print axioms Cycle.sum_le_sum
+#print axioms Cycle.sum_nonneg
+#print axioms Cycle.sq_nonneg
+#print axioms Cycle.sum_sq_nonneg
+#print axioms Cycle.frobNormSq_nonneg
+#print axioms Cycle.lagrange
+#print axioms Cycle.frob_cauchy_schwarz
+#print axioms Cycle.trace_mul_eq_frobInner_trans
+#print axioms Cycle.trace_mul_comm
+#print axioms Cycle.frobInner_trans
+
+-- TreeLaw
+#print axioms Higher.eval_mul
+#print axioms Higher.eval_comp
+#print axioms Higher.eval_deriv_add
+#print axioms Higher.eval_deriv_scale
+#print axioms Higher.eval_deriv_polyPowX
+#print axioms Higher.eval_taylor2
+#print axioms Higher.eval_taylor1
+#print axioms Higher.eval_iterPoly_zero
+#print axioms Higher.eval_iterPoly_succ
+#print axioms Higher.eval_iterPoly_add
+#print axioms Higher.eval_iterPoly_mul
+#print axioms Higher.choose2_zero
+#print axioms Higher.choose2_succ
+#print axioms Higher.choose2_odd_dvd
+#print axioms Higher.iterPoly_taylor_exact
+#print axioms Higher.iterPoly_prime_step
+#print axioms Higher.iterPoly_exact_form
+#print axioms Higher.derivative_remainder
+#print axioms Higher.data_last
+#print axioms Higher.weight_pos
+#print axioms Higher.unit_good
+#print axioms Higher.rightmost_law
+#print axioms Higher.tree_determinant_iff

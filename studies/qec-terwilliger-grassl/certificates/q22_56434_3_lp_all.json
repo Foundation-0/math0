@@ -1,0 +1,1 @@
+{"D":2,"K":56434,"d":3,"id":"q22_56434_3_lp_all","k":"na","kind":"lp","mode":"all","n":22,"novelty":"N0","proof":{"below":[56433,0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,1589199,2097096,451520,0,0,0,0],"dual":{"D0":-31,"D1":-3,"D2":-1,"H0":225736}},"scope":"general_quantum","statement":"for 22 qubits at distance at least 3, dimension <= 56433"}

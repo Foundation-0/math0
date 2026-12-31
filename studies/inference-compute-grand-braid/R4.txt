@@ -1,0 +1,35 @@
+Exact operator verification
+All three isolated runs returned status 0 and passed byte comparisons.
+All inputs are local. Each run used one pinned CPU, one numerical thread,
+hidden accelerators and disabled bytecode writes.
+
+Mode               Output           Peak KiB     Status
+-I -B              replay.txt       27336       PASS
+-I -O -B           optimized.txt    27348       PASS
+-I -B -W error     warnings.txt     27356       PASS
+
+Each output has SHA-256
+60abc76aceb04989741d1d304ff1edc7d2514b2716a79227bfbbd40cc580c243
+
+Seven input circuits and one derived circuit
+Four ordered block products, with both first addition crossovers checked
+32 switch settings, 128 representative executions
+26 joint margin tests and 26 joint overload tests
+576 graph queries and 2304 equiprobable control outcomes
+362963 rejections per run, including three wiring identity checks on equal transfers
+Zero bare assert statements in the verifier source
+
+Formal verification
+Release 4.37.1, pinned by lean-toolchain
+Only Init imported; 19 theorem declarations
+No sorry, admit, axiom, native_decide or unsafe in the source
+Command: lake build && lake env leanchecker --fresh InferenceGrandBraid
+Run under the host resource guard: pool lean, minimum 10 GiB available
+memory, 900 s timeout. Build completed successfully (5 jobs) and
+leanchecker exited 0. Peak 624916 KiB.
+Source SHA-256
+39844b8105115645483c2103e2968a665bd322b23a4aca4b037cff057c3991be
+
+Peak figures are operating-system high-water marks for the individual
+commands including waited-for child peaks. They are separate from the
+modeled performance.

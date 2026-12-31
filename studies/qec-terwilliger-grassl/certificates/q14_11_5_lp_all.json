@@ -1,0 +1,1 @@
+{"D":2,"K":11,"d":5,"id":"q14_11_5_lp_all","k":"na","kind":"lp","mode":"all","n":14,"novelty":"N0","proof":{"below":[1535,35,0,0,0,0,0,40788,270963,489335,397628,474180,585270,253134,2076],"dual":{"D0":-6309,"D1":-1914,"D2":-1318,"D3":-279,"D4":-161,"H2":3256,"H4":968}},"scope":"general_quantum","statement":"for 14 qubits at distance at least 5, dimension <= 10"}

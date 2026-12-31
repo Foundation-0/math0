@@ -1,0 +1,1 @@
+{"D":2,"K":513,"d":4,"id":"q17_513_4_lp_all","k":"na","kind":"lp","mode":"all","n":17,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,0,0,0,0,0,32,108,80,0,0,19,16],"dual":{"D0":-816,"D1":-96,"D2":-41,"D3":-9,"H2":5130}},"scope":"general_quantum","statement":"for 17 qubits at distance at least 4, dimension <= 512"}

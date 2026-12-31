@@ -1,0 +1,7 @@
+name = "polar_subspace_and_quintic"
+version = "0.1.0"
+defaultTargets = ["PolarSubspace"]
+
+[[lean_lib]]
+name = "PolarSubspace"
+globs = ["PolarSubspace", "PolarSubspace.*"]

@@ -1,0 +1,8 @@
+'Theta.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theta.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theta.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theta.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theta.kill' depends on axioms: [propext, Quot.sound]
+'Theta.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theta.splitAt' depends on axioms: [propext]
+'Theta.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+name = "MixedPathListColoring"
+version = "0.1.0"
+defaultTargets = ["MixedPathListColoring"]
+
+[[lean_lib]]
+name = "MixedPathListColoring"

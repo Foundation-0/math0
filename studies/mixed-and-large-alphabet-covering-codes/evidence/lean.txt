@@ -1,0 +1,82 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build --wfail
+ℹ [3/5] Built Covering (20s)
+info: Covering.lean:921:0: 'Mixed.excess' does not depend on any axioms
+info: Covering.lean:922:0: 'Mixed.lower' does not depend on any axioms
+info: Covering.lean:926:0: 'Mixed.mixed_1_11_3' does not depend on any axioms
+info: Covering.lean:930:0: 'Mixed.mixed_2_12_4' does not depend on any axioms
+info: Covering.lean:934:0: 'Mixed.mixed_3_11_2' does not depend on any axioms
+info: Covering.lean:938:0: 'Mixed.mixed_3_11_3' does not depend on any axioms
+info: Covering.lean:942:0: 'Mixed.mixed_4_9_2' does not depend on any axioms
+info: Covering.lean:946:0: 'Mixed.mixed_4_9_3' does not depend on any axioms
+info: Covering.lean:950:0: 'Mixed.mixed_4_9_4' does not depend on any axioms
+info: Covering.lean:954:0: 'Mixed.mixed_4_10_4' does not depend on any axioms
+info: Covering.lean:958:0: 'Mixed.mixed_5_4_2' does not depend on any axioms
+info: Covering.lean:962:0: 'Mixed.mixed_5_7_4' does not depend on any axioms
+info: Covering.lean:966:0: 'Mixed.mixed_5_9_3' does not depend on any axioms
+info: Covering.lean:970:0: 'Mixed.mixed_6_6_4' does not depend on any axioms
+info: Covering.lean:974:0: 'Mixed.mixed_6_7_3' does not depend on any axioms
+info: Covering.lean:978:0: 'Mixed.mixed_6_7_4' does not depend on any axioms
+info: Covering.lean:982:0: 'Mixed.mixed_6_8_2' does not depend on any axioms
+info: Covering.lean:986:0: 'Mixed.mixed_6_8_4' does not depend on any axioms
+info: Covering.lean:990:0: 'Mixed.mixed_7_5_3' does not depend on any axioms
+info: Covering.lean:994:0: 'Mixed.mixed_7_6_2' does not depend on any axioms
+info: Covering.lean:998:0: 'Mixed.mixed_7_6_4' does not depend on any axioms
+info: Covering.lean:1002:0: 'Mixed.mixed_8_1_2' does not depend on any axioms
+info: Covering.lean:1006:0: 'Mixed.mixed_8_2_2' does not depend on any axioms
+info: Covering.lean:1010:0: 'Mixed.mixed_8_3_3' does not depend on any axioms
+info: Covering.lean:1014:0: 'Mixed.mixed_8_4_2' does not depend on any axioms
+info: Covering.lean:1018:0: 'Mixed.mixed_8_4_3' does not depend on any axioms
+info: Covering.lean:1022:0: 'Mixed.mixed_8_6_3' does not depend on any axioms
+info: Covering.lean:1026:0: 'Mixed.mixed_8_6_4' does not depend on any axioms
+info: Covering.lean:1030:0: 'Mixed.mixed_9_2_2' does not depend on any axioms
+info: Covering.lean:1034:0: 'Mixed.mixed_9_2_3' does not depend on any axioms
+info: Covering.lean:1038:0: 'Mixed.mixed_9_4_3' does not depend on any axioms
+info: Covering.lean:1042:0: 'Mixed.mixed_9_5_2' does not depend on any axioms
+info: Covering.lean:1046:0: 'Mixed.mixed_9_5_3' does not depend on any axioms
+info: Covering.lean:1050:0: 'Mixed.mixed_9_5_4' does not depend on any axioms
+info: Covering.lean:1054:0: 'Mixed.mixed_10_1_2' does not depend on any axioms
+info: Covering.lean:1058:0: 'Mixed.mixed_10_3_2' does not depend on any axioms
+info: Covering.lean:1062:0: 'Mixed.mixed_10_3_3' does not depend on any axioms
+info: Covering.lean:1066:0: 'Mixed.mixed_10_3_4' does not depend on any axioms
+info: Covering.lean:1070:0: 'Mixed.mixed_10_4_2' does not depend on any axioms
+info: Covering.lean:1074:0: 'Mixed.mixed_10_4_3' does not depend on any axioms
+info: Covering.lean:1078:0: 'Mixed.mixed_10_4_4' does not depend on any axioms
+info: Covering.lean:1082:0: 'Mixed.mixed_11_1_2' does not depend on any axioms
+info: Covering.lean:1086:0: 'Mixed.mixed_11_1_3' does not depend on any axioms
+info: Covering.lean:1090:0: 'Mixed.mixed_11_2_2' does not depend on any axioms
+info: Covering.lean:1094:0: 'Mixed.mixed_11_2_3' does not depend on any axioms
+info: Covering.lean:1098:0: 'Mixed.mixed_11_2_4' does not depend on any axioms
+info: Covering.lean:1102:0: 'Mixed.mixed_11_3_3' does not depend on any axioms
+info: Covering.lean:1106:0: 'Mixed.mixed_11_3_4' does not depend on any axioms
+info: Covering.lean:1110:0: 'Mixed.mixed_12_1_3' does not depend on any axioms
+info: Covering.lean:1114:0: 'Mixed.mixed_12_1_4' does not depend on any axioms
+info: Covering.lean:1118:0: 'Mixed.mixed_12_2_2' does not depend on any axioms
+info: Covering.lean:1122:0: 'Mixed.mixed_12_2_3' does not depend on any axioms
+info: Covering.lean:1126:0: 'Mixed.mixed_12_2_4' does not depend on any axioms
+info: Covering.lean:1130:0: 'Mixed.mixed_13_1_2' does not depend on any axioms
+info: Covering.lean:1134:0: 'Mixed.mixed_13_1_3' does not depend on any axioms
+info: Covering.lean:1781:0: 'Uniform.branch' does not depend on any axioms
+info: Covering.lean:1782:0: 'Uniform.push' does not depend on any axioms
+info: Covering.lean:1783:0: 'Uniform.three' does not depend on any axioms
+info: Covering.lean:1784:0: 'Uniform.finalBound' does not depend on any axioms
+info: Covering.lean:1886:0: 'Uniform.uniform_7_9_4' does not depend on any axioms
+info: Covering.lean:1937:0: 'Uniform.uniform_8_7_3' does not depend on any axioms
+info: Covering.lean:2171:0: 'Uniform.uniform_8_10_5' does not depend on any axioms
+info: Covering.lean:2516:0: 'Uniform.uniform_9_10_5' does not depend on any axioms
+info: Covering.lean:2584:0: 'Uniform.uniform_10_7_3' does not depend on any axioms
+info: Covering.lean:2821:0: 'Uniform.uniform_11_8_4' does not depend on any axioms
+info: Covering.lean:3102:0: 'Uniform.uniform_12_8_4' does not depend on any axioms
+info: Covering.lean:3438:0: 'Uniform.uniform_13_8_4' does not depend on any axioms
+info: Covering.lean:3803:0: 'Uniform.uniform_14_8_4' does not depend on any axioms
+info: Covering.lean:4221:0: 'Uniform.uniform_15_8_4' does not depend on any axioms
+info: Covering.lean:4704:0: 'Uniform.uniform_16_8_4' does not depend on any axioms
+Build completed successfully (5 jobs).
+Build exit status 0
+lake env "$HOME/.local/bin/leanchecker" --fresh -v Covering
+replaying Covering with --fresh
+Fresh replay exit status 0
+Resource measurements from the build and fresh replay
+--wfail 0 20.78 s 896680 KiB aggregate RSS, 776392 KiB max RSS
+Covering 0 74.99 s 753476 KiB aggregate RSS, 636980 KiB max RSS
+Sampled aggregate RSS every 0.1 seconds. The maximum individual RSS comes from child resource usage.

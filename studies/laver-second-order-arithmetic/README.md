@@ -1,12 +1,12 @@
-# Second-order arithmetic from one binary operation
+# Paper reconstruction of second-order arithmetic, assuming Drápal's threshold
 
-The Laver table A_m is the set 1..2^m with one operation * satisfying a*(b*c) = (a*b)*(a*c) and a*1 = a+1. The inverse limit of these tables is the 2-adic integers carrying a single binary operation, and this study shows that the operation alone interprets second-order arithmetic. The number i is coded by the thread −2^i, and every element doubles as a set code, the mask of its binary digits.
+The Laver table A_m is the set 1..2^m with one operation * satisfying a*(b*c) = (a*b)*(a*c) and a*1 = a+1. The inverse limit of these tables is the 2-adic integers carrying a single binary operation, and the written reconstruction argues that the operation alone interprets second-order arithmetic, conditional on the cited threshold. The number i is coded by the thread −2^i, and every element doubles as a set code, the mask of its binary digits.
 
 Parameter-free first-order formulas in the language {*} define zero, one, order, addition, multiplication and membership. Addition is ordinary binary addition with an explicit carry set. Multiplication rests on divisibility. No large cardinal and no unbounded-period hypothesis is used anywhere.
 
-## What is proved
+## Argued on paper and checked finitely
 
-The main theorem gives explicit formulas and proves them correct; see [RECONSTRUCTION.md](RECONSTRUCTION.md). The same formulas, unchanged, are exact in every finite A_m, truncated to numbers below m.
+The written theorem gives explicit formulas and argues their correctness under the listed inputs; see [RECONSTRUCTION.md](RECONSTRUCTION.md). The same formulas, unchanged, are exact in every finite A_m, truncated to numbers below m.
 
 Consequences include rigidity (every elementary self-embedding of the limit is the identity), separation from the countable subalgebra of finite masks, and many-one equivalence of the theory of the limit with true second-order arithmetic, so that theory is not definable in second-order arithmetic itself.
 
@@ -18,9 +18,13 @@ It says the scaling map x ↦ 2^c x is a homomorphism from A_s into A_{c+s} exac
 
 A self-contained proof remains open; Lemma 5 in the reconstruction reduces it to the case c = 2^a.
 
-## Lean blueprint
+## Companion to the compiled development
 
-[LaverSecondOrderBlueprint.lean](LaverSecondOrderBlueprint.lean) is uncompiled: it has never been run through Lean, and it is a blueprint, not a formalization. It contains no sorry. Every unproved statement is an explicit axiom, tagged lit_* for imported published results and ob_* for obligations proved on paper in the reconstruction. A finished formalization must replace every axiom with a theorem.
+The [merged study #427](../laver-inverse-limit-second-order-arithmetic/README.md) contains compiled Init-only proofs for left distributivity, reduction maps, coding of naturals and sets, order, membership, addition and rigidity (see its scope table). Those results are not new claims here. The present companion supplies the paper multiplication reconstruction using Drápal's threshold, finite exhaustive checks of the formulas and threshold, and a text-only sketch of remaining formal obligations. It does not supply an additional kernel-checked proof of the full interpretation.
+
+## Uncompiled blueprint text
+
+[LaverSecondOrderBlueprint.lean.txt](LaverSecondOrderBlueprint.lean.txt) is uncompiled: it has never been run through Lean, and it is a blueprint, not a formalization. It is retained as text to avoid suggesting kernel verification. It declares 28 custom axioms, including table existence and uniqueness; consistency and elaboration have not been checked. Every unproved statement is an explicit axiom, tagged lit_* for imported published results and ob_* for obligations proved on paper in the reconstruction. A finished formalization must replace every axiom with a theorem.
 
 ## Verification
 

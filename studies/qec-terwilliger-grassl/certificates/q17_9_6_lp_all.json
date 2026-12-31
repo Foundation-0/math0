@@ -1,0 +1,1 @@
+{"D":2,"K":9,"d":6,"id":"q17_9_6_lp_all","k":"na","kind":"lp","mode":"all","n":17,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,0,2,130,670,1216,1652,2968,4060,3200,1642,677,166],"dual":{"D0":-116,"D1":-60,"D2":-25,"D3":-11,"D4":-3,"D5":-1,"H0":792,"H1":288,"H2":162,"H3":36,"H4":18}},"scope":"general_quantum","statement":"for 17 qubits at distance at least 6, dimension <= 8"}

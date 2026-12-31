@@ -1,0 +1,6 @@
+name = "coverings"
+version = "1.0.0"
+defaultTargets = ["Coverings"]
+
+[[lean_lib]]
+name = "Coverings"

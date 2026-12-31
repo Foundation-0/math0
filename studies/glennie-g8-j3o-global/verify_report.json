@@ -1,0 +1,518 @@
+{
+ "theorem": "sup |Q| over all spin-1 triples of J3(O) = 4/27",
+ "complete": true,
+ "expected_count": 102,
+ "n_checks": 102,
+ "checks": [
+  {
+   "check": "S0.no_bare_asserts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.no_true_division",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.only_int_str_bool_none_literals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.no_inexact_or_dynamic_names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.math_used_only_for_isqrt_and_lcm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.stdlib_imports_only",
+   "pass": true,
+   "detail": "ast, fractions, json, math, sys"
+  },
+  {
+   "check": "S0.completeness_guard_rejects_tampering",
+   "pass": true,
+   "detail": "dropped, empty, repeated, substituted, reordered, unknown, miscounted, empty suite, repeated manifest ID"
+  },
+  {
+   "check": "S0.check_gate_refuses_non_True_and_unlisted_IDs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S0.counted_loops_reject_vacuity",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S1.octonion_table_equals_independent_Fano_table",
+   "pass": true,
+   "detail": "Cayley-Dickson recursion against seven oriented lines"
+  },
+  {
+   "check": "S1.norm_multiplicative_symbolic_|xy|^2=|x|^2|y|^2",
+   "pass": true,
+   "detail": "16-variable polynomial identity"
+  },
+  {
+   "check": "S1.alternative_symbolic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S1.linearised_norm_laws_symbolic",
+   "pass": true,
+   "detail": "x(y*z)+y(x*z) = 2<x,y>z = (zy*)x+(zx*)y, 24 variables"
+  },
+  {
+   "check": "S1.nonassociative_e1_e2_e4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S1.Jordan_table_equals_octonion_matrix_product",
+   "pass": true,
+   "detail": "all 27x27 basis pairs, matrices over the independent Fano table"
+  },
+  {
+   "check": "S1.trace_form_associative_<XoY,Z>=<X,YoZ>",
+   "pass": true,
+   "detail": "all 27^3 basis triples"
+  },
+  {
+   "check": "S1.trace_of_multiplication_operator_is_9_tr",
+   "pass": true,
+   "detail": "Tr L_X = 9 tr X, so automorphisms preserve tr and the positive definite trace form"
+  },
+  {
+   "check": "S1.Q_agrees_with_independent_oracle_off_slice",
+   "pass": true,
+   "detail": "4 dense integer triples, all Q nonzero"
+  },
+  {
+   "check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice",
+   "pass": true,
+   "detail": "4 dense integer triples, all 108 coordinates nonzero"
+  },
+  {
+   "check": "S1.<G8,C>=3Q_off_slice",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S1.G8_vanishes_on_dense_H3(H)_triples",
+   "pass": true,
+   "detail": "H3(H) is special; the same code gives nonzero vectors on J3(O)"
+  },
+  {
+   "check": "S4.MASTER_IDENTITY_Q=-2V(c)Im(x1x2x3)[z1(z2z3)]_e1",
+   "pass": true,
+   "detail": "polynomial identity in 39 variables, 576 monomials in 128Q"
+  },
+  {
+   "check": "S4.every_monomial_has_multidegree_(3,3,3)",
+   "pass": true,
+   "detail": "so every exponent is <= 3 and the 3-bit packing cannot carry"
+  },
+  {
+   "check": "S4.shift_invariance_and_no_diagonal_dependence",
+   "pass": true,
+   "detail": "no diagonal entry of A or B occurs; V(c) is shift-invariant"
+  },
+  {
+   "check": "S4.[z1(z2z3)]_e1=-Im_det_M",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S4.det[A,C]=2i_V(c)_Im(x1x2x3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S4.BEDROCK_Q=Im_det[A,C]*Im_det_M_B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S4.antisymmetry_all_transpositions_on_slice",
+   "pass": true,
+   "detail": "+ Aut-invariance + reduction => total S3-antisymmetry on all of J3(O)"
+  },
+  {
+   "check": "S4.nonzero_commutator_with_Q=0",
+   "pass": true,
+   "detail": "A real: [A,C] is nonzero but singular; the same B gives Q nonzero for x3 = e1"
+  },
+  {
+   "check": "S4.independent_transverse_rows_with_Q=0",
+   "pass": true,
+   "detail": "B = (0|1+e2,1+e4,1+e6)/sqrt6 is spin-1 with det M_B real and nonzero"
+  },
+  {
+   "check": "S6.Q(A*,B*,C*)=4/27_exactly",
+   "pass": true,
+   "detail": "in Q(sqrt2,sqrt3)"
+  },
+  {
+   "check": "S6.A*,B*,C*_spin1_X^3=X_trX=0_trX^2=2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S6.maximiser_frames_pairwise_mutually_unbiased",
+   "pass": true,
+   "detail": "all 27 overlaps <p_i,q_j> = 1/3"
+  },
+  {
+   "check": "S6.rescaled_witness_lies_in_Z[sqrt2]",
+   "pass": true,
+   "detail": "A'=sqrt3 A*, B'=sqrt2 B*, C'=sqrt6 C*, Q'=216 Q"
+  },
+  {
+   "check": "S6.canonical_slice_maximisers_signed_values",
+   "pass": true,
+   "detail": "A=(0|1,1,e1)/sqrt3, B=(0|e2,e4,e7)/sqrt3, C=diag(1,0,-1): Q = -4/27, and Q(A,-B,C) = +4/27"
+  },
+  {
+   "check": "S3.phi_u_is_automorphism_for_all_|u|=1",
+   "pass": true,
+   "detail": "symbolic in u, 378 basis pairs (Moufang)"
+  },
+  {
+   "check": "S3.real_plane_rotation_is_automorphism",
+   "pass": true,
+   "detail": "symbolic in (c,s) mod c^2+s^2=1, 378 pairs"
+  },
+  {
+   "check": "S3.cyclic_permutation_is_automorphism",
+   "pass": true,
+   "detail": "x-slots are permuted cyclically with no conjugation, so phi_u may be used in any slot order"
+  },
+  {
+   "check": "S3.jacobi_step_preserves_|x1|^2+|x2|^2",
+   "pass": true,
+   "detail": "with tr X^2 invariant: killing x3 raises sum d_i^2 by exactly 2|x3|^2"
+  },
+  {
+   "check": "S3.step2b_real_x1_is_fixed",
+   "pass": true,
+   "detail": "a*(b* 1 b*)a* = |a|^2|b|^2 for all imaginary a, b; symbolic"
+  },
+  {
+   "check": "S3.step2b_x2_becomes_real",
+   "pass": true,
+   "detail": "b orthogonal to w: a = -(bw) is imaginary and a(bw) = |b|^2|w|^2; symbolic"
+  },
+  {
+   "check": "S3.fixer_of_both_unit_slot_vectors_has_dim_14",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S3.fixer_acts_on_Im_x3_with_orbit_dim_6",
+   "pass": true,
+   "detail": "rank 6 = dim S^6; it fixes the unit"
+  },
+  {
+   "check": "S3.step1_jacobi_executed_all_slots_incl_equal_diagonal",
+   "pass": true,
+   "detail": "3 slots x gaps 7,-7,0: slot is killed and sum d_i^2 rises by exactly 2|x|^2 = 288"
+  },
+  {
+   "check": "S3.step2c_every_imaginary_unit_moves_to_e1_by_Aut(O)",
+   "pass": true,
+   "detail": "10 dense rational units and all 14 units +-e_k, including p = e1 and p = -e1"
+  },
+  {
+   "check": "S3.step2_normal_form_reached",
+   "pass": true,
+   "detail": "all 8 zero-slot masks, 4 further dense triples, 9 hand-made boundary cases; x1,x2 >= 0, x3 in R + R>=0 e1"
+  },
+  {
+   "check": "S3.step2_composite_is_automorphism",
+   "pass": true,
+   "detail": "378 basis pairs each"
+  },
+  {
+   "check": "S3.step2_composite_fixes_the_diagonal_frame_and_C",
+   "pass": true,
+   "detail": "C with distinct, repeated and zero entries"
+  },
+  {
+   "check": "S3.step2_vanishing_slots_are_skipped",
+   "pass": true,
+   "detail": "executed steps = nonvanishing data, for every case"
+  },
+  {
+   "check": "S3.step2_Q_invariant_and_equal_to_master_formula",
+   "pass": true,
+   "detail": "dense B; Q(A,B,C) = Im det[A',C] Im det M_B' after reduction, 5 values nonzero"
+  },
+  {
+   "check": "S5.AMGM_certificate",
+   "pass": true,
+   "detail": "2((p+q+r)^3-27pqr) = manifestly >=0 for p,q,r>=0, zero only for p=q=r"
+  },
+  {
+   "check": "S5.trX^2=sum_d^2+2sum|x_i|^2",
+   "pass": true,
+   "detail": "tr X^2 = 2 => sum |x_i|^2 <= 1, equality iff the diagonal vanishes"
+  },
+  {
+   "check": "S5.projection_|z|<=|x|",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S5.V^2=t2^3/2-27det^2_for_trace_0",
+   "pass": true,
+   "detail": "=> V(c)^2 <= 4 when tr C=0, tr C^2=2, equality iff spin-1"
+  },
+  {
+   "check": "S5.slot_product_A_|x1|^2|x2|^2|x3|^2-Im^2=Re^2",
+   "pass": true,
+   "detail": "6 variables"
+  },
+  {
+   "check": "S5.slot_product_B_|z1|^2|z2|^2|z3|^2-h^2=sum_of_squares",
+   "pass": true,
+   "detail": "18 variables"
+  },
+  {
+   "check": "S5.bound_chain_Q^2<=(4/27)^2_link_by_link",
+   "pass": true,
+   "detail": "Q^2 <= 4V^2 prod|x_i|^2 prod|z_i|^2 <= 4V^2 (sum/3)^3(sum/3)^3 <= ... <= (4/27)^2 prod (tr X^2/2)^3; 40 dense slice points"
+  },
+  {
+   "check": "S5.frame_constant_V(1,0,-1)=2_and_(4/27)/2^3=1/54",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S5.frame_factorisation_Q=Phi*V(a)V(b)V(c)_symbolic",
+   "pass": true,
+   "detail": "3 triples of dense rational frames, symbolic in all 9 eigenvalues; Phi = Q(1,0,-1 | same frames)/8, |Phi| <= 1/54"
+  },
+  {
+   "check": "S8.hadamard_|z1|^2|z2|^2|z3|^2-|det|^2=sum_of_squares",
+   "pass": true,
+   "detail": "remainder contains |z1|^2 |<z2,z3>|^2; equality with nonzero rows forces orthogonal rows"
+  },
+  {
+   "check": "S8.left_multiplication_by_C_is_complex_scalar_multiplication",
+   "pass": true,
+   "detail": "symbolic"
+  },
+  {
+   "check": "S8.C-part_of_xy_is_hermitian",
+   "pass": true,
+   "detail": "symbolic: U(3)-invariant"
+  },
+  {
+   "check": "S8.C-part_of_x(yz)_is_-det",
+   "pass": true,
+   "detail": "symbolic: SL(3,C)-invariant, and it determines the C^3-part of yz"
+  },
+  {
+   "check": "S8.SU(3)_moves_any_optimal_B_to_any_other_of_equal_sign",
+   "pass": true,
+   "detail": "6 random pairs of Gaussian-rational unitary matrices for each determinant +i, -i"
+  },
+  {
+   "check": "S8.U(3)_elements_of_determinant_i_do_not_extend",
+   "pass": true,
+   "detail": "negative control: determinant +i and -i are not exchanged this way"
+  },
+  {
+   "check": "S8.signed_permutations_are_automorphisms_and_preserve_Q",
+   "pass": true,
+   "detail": "24 elements, 6 orders of the spectrum; only the 4 diagonal sign changes fix C0"
+  },
+  {
+   "check": "S8.argument_permutations_change_Q_by_the_sign_character",
+   "pass": true,
+   "detail": "Q is Aut-invariant, so {Q=+4/27} and {Q=-4/27} are different orbits, exchanged by B -> -B"
+  },
+  {
+   "check": "S8.scrambled_maximisers_reduce_to_the_canonical_triple",
+   "pass": true,
+   "detail": "12 dense maximisers, both signs, all 6 orders of the spectrum; Steps 1, 2 and SU(3) executed exactly"
+  },
+  {
+   "check": "S8.Lie_stabiliser_of_(C,A)_has_dim_8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S8.Lie_stabiliser_of_(A,B,C)_is_0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S8.canonical_triples_generate_J3O",
+   "pass": true,
+   "detail": "so an automorphism fixing A, B, C is the identity: the full stabiliser has order 1 (A, C alone generate only H3(C))"
+  },
+  {
+   "check": "S8.witness_(A*,B*,C*)_generates_J3O",
+   "pass": true,
+   "detail": "over Q(sqrt2)"
+  },
+  {
+   "check": "S8.e1_e2_e4_generate_O",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S8.finite_subgroup_enumeration_stabiliser_order_1",
+   "pass": true,
+   "detail": "among 1344 x 4 signed-permutation automorphisms fixing the frame, 96 fix (C,A), all of complex determinant 1; only the identity fixes (A,B,C)"
+  },
+  {
+   "check": "S9.universal_bound_on_dense_J3O_triples",
+   "pass": true,
+   "detail": "|Q| <= (4/27) prod (tr X0^2 / 2)^(3/2), 40 triples, Q nonzero"
+  },
+  {
+   "check": "S9.frame_bound_on_dense_J3O_triples",
+   "pass": true,
+   "detail": "|Q| <= |V(A)V(B)V(C)| / 54"
+  },
+  {
+   "check": "S9.frame_bound_is_attained_for_non_spin1_spectra",
+   "pass": true,
+   "detail": "8 dense triples with the maximising frames and other spectra: |Q| = |V V V| / 54 exactly"
+  },
+  {
+   "check": "S9.exact_field_laws_and_signs_in_Q(sqrt2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S2.basis_size_24+28=52",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S2.every_D_k_is_a_derivation",
+   "pass": true,
+   "detail": "Leibniz rule: 52 x 378 basis pairs over Z"
+  },
+  {
+   "check": "S2.dim_span_D_1..D_52_is_52",
+   "pass": true,
+   "detail": "rank 52 over Q"
+  },
+  {
+   "check": "S2.all_351_inner_derivations_in_span",
+   "pass": true,
+   "detail": "rank stays 52"
+  },
+  {
+   "check": "S2.derivation_equations_hold_for_all_52_D_k",
+   "pass": true,
+   "detail": "the linear system whose rank is used next is the right one"
+  },
+  {
+   "check": "S2.dim_Der_J3O_at_most_52",
+   "pass": true,
+   "detail": "full rank mod 2^61-1 of the derivation equations is 677 => rank over Q >= 677; hence Der = span"
+  },
+  {
+   "check": "S2.orbit_tangent_at_C0_dim_24",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S2.24_Peirce_derivations_span_tangent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S2.stabiliser_is_the_28_dim_so8",
+   "pass": true,
+   "detail": "kills E1,E2,E3; 52-24=28"
+  },
+  {
+   "check": "S7.gradient_formula_at_a_non_stationary_point",
+   "pass": true,
+   "detail": "all 81 partial derivatives of Q by dual numbers at a dense integer triple; every one is nonzero"
+  },
+  {
+   "check": "S7.scaled_value_Q'=32",
+   "pass": true,
+   "detail": "32/216 = 4/27"
+  },
+  {
+   "check": "S7.euler_<grad_s,X_s>=3Q'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S7.gradient_zero_on_all_of_f4^3",
+   "pass": true,
+   "detail": "3 x 52 exact components"
+  },
+  {
+   "check": "S7.each_orbit_tangent_dim_24",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S7.hessian_form_equals_second_order_Taylor_coefficient",
+   "pass": true,
+   "detail": "Q along 3 dense curves (exp(tD)A, exp(tD')B, exp(tD'')C) modulo t^3"
+  },
+  {
+   "check": "S7.hessian_72x72_symmetric",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S7.hessian_inertia_(0,20,52)",
+   "pass": true,
+   "detail": "(n+,n-,n0) = (0,20,52)"
+  },
+  {
+   "check": "S7.hessian_48x48_fixing_C_inertia_(0,20,28)",
+   "pass": true,
+   "detail": "nullity 28 = dim so(8); (0, 20, 28)"
+  },
+  {
+   "check": "S7.diagonal_f4_in_tangent_coordinates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S7.diagonal_f4_orbit_dim_52",
+   "pass": true,
+   "detail": "infinitesimal stabiliser of the triple is 0"
+  },
+  {
+   "check": "S7.hessian_kills_diagonal_f4",
+   "pass": true,
+   "detail": "nullspace = diagonal f4 exactly (52 = 52): no extra flat directions"
+  },
+  {
+   "check": "S7.exact_hessian_spectrum",
+   "pass": true,
+   "detail": "-4/3 (x1); -10/9 (x3); -8/9 (x6); -2/3 (x7); -4/9 (x3); 0 (x52)"
+  },
+  {
+   "check": "S4.Q_direct_equals_adjoint_form_symbolic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "S4.<G8(A,B,C),C>=3Q_symbolic_on_slice",
+   "pass": true,
+   "detail": "39-variable polynomial identity"
+  }
+ ]
+}

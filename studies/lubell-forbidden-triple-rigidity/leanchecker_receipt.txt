@@ -1,0 +1,20 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+leanchecker --fresh, one run per module
+LubellRigidity.Arith rc=0 no output 43s
+LubellRigidity rc=0 no output 58s
+LubellRigidity.Cost rc=0 no output 43s
+LubellRigidity.Layers rc=0 no output 43s
+LubellRigidity.LYM rc=0 no output 43s
+LubellRigidity.Main rc=0 no output 44s
+LubellRigidity.ParityCheck rc=0 no output 43s
+LubellRigidity.Parity rc=0 no output 59s
+LubellRigidity.ParityData rc=0 no output 44s
+LubellRigidity.Parity.Part0 rc=0 no output 49s
+LubellRigidity.Parity.Part1 rc=0 no output 43s
+LubellRigidity.Parity.Part2 rc=0 no output 43s
+LubellRigidity.Parity.Part3 rc=0 no output 45s
+LubellRigidity.Ramsey rc=0 no output 40s
+LubellRigidity.Rigidity rc=0 no output 42s
+LubellRigidity.Sets rc=0 no output 42s
+LubellRigidity.Variants rc=0 no output 40s
+all rc=0

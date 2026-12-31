@@ -1,0 +1,5 @@
+k=7 g=6 presentations=8 truncated=0 nodes=188426 no hit
+k=11 g=6 presentations=77 truncated=77 nodes=3850077 no hit
+k=13 g=6 presentations=119 truncated=119 nodes=5950119 no hit
+k=15 g=6 presentations=200 truncated=200 nodes=10000200 no hit
+k=16 g=6 presentations=54 truncated=54 nodes=2700054 no hit

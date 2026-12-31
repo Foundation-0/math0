@@ -1,0 +1,1 @@
+{"D":2,"K":3,"d":5,"id":"q11_3_5_lp_all","k":"na","kind":"lp","mode":"all","n":11,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,198,0,495,0,330,0],"dual":{"D0":-330,"D1":-400,"D2":-64,"D3":-72,"D4":-19,"H1":120,"H4":60}},"scope":"general_quantum","statement":"for 11 qubits at distance at least 5, dimension <= 2"}

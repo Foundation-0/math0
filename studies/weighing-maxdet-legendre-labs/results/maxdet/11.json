@@ -1,0 +1,21 @@
+{
+  "kind": "maxdet",
+  "n": 11,
+  "matrix": [
+    "++++--++---",
+    "++++-+--+--",
+    "+++-+------",
+    "++-++----++",
+    "--++-----++",
+    "-+-----+++-",
+    "+------++-+",
+    "+----++--+-",
+    "-+---++---+",
+    "---+++-+---",
+    "---++-+-+--"
+  ],
+  "det": 327680,
+  "best": 327680,
+  "source": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/certificates/hadamard-maxdet/hadamard-maxdet-11-lower-327680.yml",
+  "verdict": "N0"
+}

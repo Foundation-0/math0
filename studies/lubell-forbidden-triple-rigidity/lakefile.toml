@@ -1,0 +1,10 @@
+name = "lubell_rigidity"
+version = "1.0.0"
+defaultTargets = ["LubellRigidity"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "LubellRigidity"

@@ -1,0 +1,11 @@
+name = "LineEvenStudy"
+version = "1.0.0"
+defaultTargets = ["LineEven34"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "LineEven34"

@@ -1,0 +1,624 @@
+{
+ "baseline_passes": true,
+ "n_mutants": 101,
+ "kinds": {
+  "math": 73,
+  "guard": 28
+ },
+ "counts": {
+  "killed": 101,
+  "survived": 0,
+  "misattributed": 0,
+  "crashed": 0,
+  "invalid": 0
+ },
+ "all_killed": true,
+ "mutants": [
+  {
+   "name": "oct.cayley_dickson_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.octonion_table_equals_independent_Fano_table"
+  },
+  {
+   "name": "oct.missing_conjugation",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.octonion_table_equals_independent_Fano_table"
+  },
+  {
+   "name": "oct.swapped_factor_order",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.octonion_table_equals_independent_Fano_table"
+  },
+  {
+   "name": "oct.conjugation_trivial",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.linearised_norm_laws_symbolic"
+  },
+  {
+   "name": "oracle.fano_line_reversed",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.octonion_table_equals_independent_Fano_table"
+  },
+  {
+   "name": "oracle.triple_product_term_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "jordan.triality_conjugation_dropped",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Jordan_table_equals_octonion_matrix_product"
+  },
+  {
+   "name": "jordan.wrong_peirce_adjacency",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Jordan_table_equals_octonion_matrix_product"
+  },
+  {
+   "name": "jordan.norm_coefficient",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Jordan_table_equals_octonion_matrix_product"
+  },
+  {
+   "name": "jordan.trace_metric",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.trace_form_associative_<XoY,Z>=<X,YoZ>"
+  },
+  {
+   "name": "jordan.symbolic_product_table_weight",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.MASTER_IDENTITY_Q=-2V(c)Im(x1x2x3)[z1(z2z3)]_e1"
+  },
+  {
+   "name": "U.sign_of_square_term",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Q_agrees_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "U.leading_coefficient",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Q_agrees_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "Q.commutator_to_anticommutator",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Q_agrees_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "Q.adjoint_order_swapped",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.Q_agrees_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "G8.H8_antisymmetrisation",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "G8.triple_product_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "G8.H8_coefficient",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "G8.projected_to_diagonal",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "G8.one_offdiagonal_coordinate_lost",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S1.G8_all_27_coordinates_agree_with_independent_oracle_off_slice"
+  },
+  {
+   "name": "f4.commutator_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.fixer_of_both_unit_slot_vectors_has_dim_14"
+  },
+  {
+   "name": "f4.duplicate_peirce_block",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S2.dim_span_D_1..D_52_is_52"
+  },
+  {
+   "name": "f4.so8_block_wrong_slot",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.fixer_of_both_unit_slot_vectors_has_dim_14"
+  },
+  {
+   "name": "f4.leibniz_equation_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S2.derivation_equations_hold_for_all_52_D_k"
+  },
+  {
+   "name": "triality.slot_s_plus_2_not_conjugated",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.phi_u_is_automorphism_for_all_|u|=1"
+  },
+  {
+   "name": "triality.slot_s_plus_1_wrong_side",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.phi_u_is_automorphism_for_all_|u|=1"
+  },
+  {
+   "name": "triality.slot_roles_exchanged",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.phi_u_is_automorphism_for_all_|u|=1"
+  },
+  {
+   "name": "rotation.right_factor_not_transposed",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.real_plane_rotation_is_automorphism"
+  },
+  {
+   "name": "step1.wrong_eigenvector",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step1_jacobi_executed_all_slots_incl_equal_diagonal"
+  },
+  {
+   "name": "step1.phase_not_removed",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step1_jacobi_executed_all_slots_incl_equal_diagonal"
+  },
+  {
+   "name": "step2.symbolic_order_of_a_and_b",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2b_real_x1_is_fixed"
+  },
+  {
+   "name": "step2a.conjugate_dropped",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2a.negative_real_x1_ignored",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2b.sign_of_a",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2b.order_of_the_two_factors",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2b.wrong_slot_role",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2b.b_not_orthogonal",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2b.skipped_when_x1_vanishes",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2c.inverse_forgotten",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2c.skipped_when_x1_x2_vanish",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2c.negative_e1_ignored",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "step2c.second_mirror_omitted",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2c_every_imaginary_unit_moves_to_e1_by_Aut(O)"
+  },
+  {
+   "name": "step2c.e7_image_wrong_order",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.step2c_every_imaginary_unit_moves_to_e1_by_Aut(O)"
+  },
+  {
+   "name": "G2.fixer_of_one_slot_only",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S3.fixer_of_both_unit_slot_vectors_has_dim_14"
+  },
+  {
+   "name": "identity.vandermonde",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.MASTER_IDENTITY_Q=-2V(c)Im(x1x2x3)[z1(z2z3)]_e1"
+  },
+  {
+   "name": "identity.C3_complex_structure",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.[z1(z2z3)]_e1=-Im_det_M"
+  },
+  {
+   "name": "identity.im_det_permutation_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.[z1(z2z3)]_e1=-Im_det_M"
+  },
+  {
+   "name": "identity.det_commutator",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.det[A,C]=2i_V(c)_Im(x1x2x3)"
+  },
+  {
+   "name": "identity.transverse_part_of_wrong_argument",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.MASTER_IDENTITY_Q=-2V(c)Im(x1x2x3)[z1(z2z3)]_e1"
+  },
+  {
+   "name": "mechanism.real_part_instead_of_imaginary_part",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S4.[z1(z2z3)]_e1=-Im_det_M"
+  },
+  {
+   "name": "bound.spectral_discriminant",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S9.frame_bound_is_attained_for_non_spin1_spectra"
+  },
+  {
+   "name": "bound.chain_loses_a_transverse_coordinate",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S5.bound_chain_Q^2<=(4/27)^2_link_by_link"
+  },
+  {
+   "name": "frame.vandermonde_factor",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S5.frame_factorisation_Q=Phi*V(a)V(b)V(c)_symbolic"
+  },
+  {
+   "name": "witness.A_entry",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S6.Q(A*,B*,C*)=4/27_exactly"
+  },
+  {
+   "name": "witness.C_direction",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S6.Q(A*,B*,C*)=4/27_exactly"
+  },
+  {
+   "name": "witness.scaled_C",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S6.rescaled_witness_lies_in_Z[sqrt2]"
+  },
+  {
+   "name": "canonical.degenerate_third_direction",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S6.canonical_slice_maximisers_signed_values"
+  },
+  {
+   "name": "field.sqrt6_structure",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S6.Q(A*,B*,C*)=4/27_exactly"
+  },
+  {
+   "name": "field.sqrt2_square",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "GUARD.elimination_stalled"
+  },
+  {
+   "name": "field.sign_rule",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S9.exact_field_laws_and_signs_in_Q(sqrt2)"
+  },
+  {
+   "name": "su3.conjugate_transpose_without_conjugation",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.SU(3)_moves_any_optimal_B_to_any_other_of_equal_sign"
+  },
+  {
+   "name": "su3.determinant_ignores_odd_permutations",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.hadamard_|z1|^2|z2|^2|z3|^2-|det|^2=sum_of_squares"
+  },
+  {
+   "name": "su3.inverse_coordinates_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.left_multiplication_by_C_is_complex_scalar_multiplication"
+  },
+  {
+   "name": "equality.minor_index",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.hadamard_|z1|^2|z2|^2|z3|^2-|det|^2=sum_of_squares"
+  },
+  {
+   "name": "equality.generation_from_A_and_C_only",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.canonical_triples_generate_J3O"
+  },
+  {
+   "name": "equality.enumeration_drops_orthogonality",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.finite_subgroup_enumeration_stabiliser_order_1"
+  },
+  {
+   "name": "equality.stabiliser_ignores_B",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S8.finite_subgroup_enumeration_stabiliser_order_1"
+  },
+  {
+   "name": "variation.gradient_term",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.gradient_formula_at_a_non_stationary_point"
+  },
+  {
+   "name": "variation.second_order_curve_term",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.hessian_form_equals_second_order_Taylor_coefficient"
+  },
+  {
+   "name": "variation.taylor_product",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.hessian_form_equals_second_order_Taylor_coefficient"
+  },
+  {
+   "name": "hessian.metric_scaling",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.exact_hessian_spectrum"
+  },
+  {
+   "name": "hessian.diagonal_action",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.diagonal_f4_orbit_dim_52"
+  },
+  {
+   "name": "hessian.pivot_sign",
+   "kind": "math",
+   "status": "killed",
+   "failing_check": "S7.hessian_inertia_(0,20,52)"
+  },
+  {
+   "name": "guard.section_omitted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.manifest_incomplete"
+  },
+  {
+   "name": "guard.all_sections_omitted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.manifest_incomplete"
+  },
+  {
+   "name": "guard.section_and_manifest_entry_both_removed",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.manifest_incomplete"
+  },
+  {
+   "name": "guard.section_results_counted_twice",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.section_incomplete"
+  },
+  {
+   "name": "guard.section_run_twice",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.unexpected_check_id"
+  },
+  {
+   "name": "guard.sections_reordered",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.unexpected_check_id"
+  },
+  {
+   "name": "guard.single_check_silently_dropped",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.unexpected_check_id"
+  },
+  {
+   "name": "guard.last_check_of_a_section_dropped",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.section_incomplete"
+  },
+  {
+   "name": "guard.manifest_entry_removed",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "GUARD.unexpected_check_id"
+  },
+  {
+   "name": "guard.gate_accepts_truthy_values",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.check_gate_refuses_non_True_and_unlisted_IDs"
+  },
+  {
+   "name": "guard.gate_accepts_any_ID",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.check_gate_refuses_non_True_and_unlisted_IDs"
+  },
+  {
+   "name": "guard.counted_loop_ignores_count",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.counted_loops_reject_vacuity"
+  },
+  {
+   "name": "guard.counted_loop_accepts_nonzero_count",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.counted_loops_reject_vacuity"
+  },
+  {
+   "name": "guard.completeness_ignores_order",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.completeness_guard_rejects_tampering"
+  },
+  {
+   "name": "guard.completeness_accepts_empty_suite",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.completeness_guard_rejects_tampering"
+  },
+  {
+   "name": "guard.completeness_accepts_repeated_ID",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.completeness_guard_rejects_tampering"
+  },
+  {
+   "name": "guard.all_random_test_points_removed",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S9.universal_bound_on_dense_J3O_triples"
+  },
+  {
+   "name": "guard.fewer_test_points",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S5.frame_factorisation_Q=Phi*V(a)V(b)V(c)_symbolic"
+  },
+  {
+   "name": "guard.degenerate_masks_removed",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "guard.bare_assert_inserted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.no_bare_asserts"
+  },
+  {
+   "name": "guard.inexact_literal_inserted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.only_int_str_bool_none_literals"
+  },
+  {
+   "name": "guard.true_division_inserted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.no_true_division"
+  },
+  {
+   "name": "guard.unlisted_import_inserted",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S0.stdlib_imports_only"
+  },
+  {
+   "name": "guard.b1_mask_labels_collapsed",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "guard.b1_generated_mask_mismatch",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S3.step2_normal_form_reached"
+  },
+  {
+   "name": "guard.b2_single_determinant_phase",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S8.SU(3)_moves_any_optimal_B_to_any_other_of_equal_sign"
+  },
+  {
+   "name": "guard.b2_three_spectral_orders_only",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S8.scrambled_maximisers_reduce_to_the_canonical_triple"
+  },
+  {
+   "name": "guard.b2_single_witness_sign",
+   "kind": "guard",
+   "status": "killed",
+   "failing_check": "S8.scrambled_maximisers_reduce_to_the_canonical_triple"
+  }
+ ]
+}

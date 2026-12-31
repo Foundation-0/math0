@@ -1,0 +1,26 @@
+Recorded verification, 27 December 2026
+Lean 4.37.1, Init only
+The memory figures sample resident memory across each process tree.
+ℹ [3/5] Built Bicliques (32s)
+info: Bicliques.lean:371:0: 'Bicliques.ramsey_K3_8' does not depend on any axioms
+info: Bicliques.lean:377:0: 'Bicliques.ramsey_K4_5' does not depend on any axioms
+info: Bicliques.lean:392:0: 'Bicliques.ramsey_K4_6' does not depend on any axioms
+info: Bicliques.lean:399:0: 'Bicliques.ramsey_K4_7' does not depend on any axioms
+Build completed successfully (5 jobs).
+rc 0 RSS high sample (KiB) 901184 elapsed 32.7
+replaying Bicliques with --fresh
+rc 0 RSS high sample (KiB) 1054292 elapsed 84.79
+49 construction, matrix, proof bits and reflection agree
+61 construction, matrix, proof bits and reflection agree
+verify matched, 12/12 rejected
+python3 -I -B intersect.py matched, 12/12 rejected
+python3 -I -B incidences.py matched, 12/12 rejected
+python3 -I -O -B intersect.py matched, 12/12 rejected
+python3 -I -O -B incidences.py matched, 12/12 rejected
+python3 -I -B -W error intersect.py matched, 12/12 rejected
+python3 -I -B -W error incidences.py matched, 12/12 rejected
+7 matching outputs, 84 rejections
+rc 0 RSS high sample (KiB) 125040 elapsed 47.74
+maxima 7 4, choices 28
+maxima 7 5, choices 42
+whole set 106762, black K4 155328, 15 vertices 36, remaining 18

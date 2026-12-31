@@ -1,0 +1,5 @@
+name = "ExplicitZetaPolynomials"
+defaultTargets = ["ExplicitZetaPolynomials"]
+
+[[lean_lib]]
+name = "ExplicitZetaPolynomials"

@@ -1,0 +1,14 @@
+484-44-12 valid
+506-46-12 valid
+528-48-12 valid
+572-52-12 valid
+590-118-16 valid
+608-156-18 valid
+610-122-16 valid
+612-68-18 valid
+616-158-18 valid
+616-56-12 valid
+620-124-16 valid
+630-126-16 valid
+640-128-17 valid
+720-60-13 valid

@@ -1,0 +1,63 @@
+{
+  "checked_on": "2026-12-27",
+  "survey": {
+    "author": "Stanisław P. Radziszowski",
+    "title": "Small Ramsey Numbers",
+    "edition": "DS1 revision 18, 24 April 2026",
+    "url": "https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf",
+    "sha256": "9519a676ee381f02f03269c22e3f101162b2fdcc9d432e4103cb1192fdff91bc",
+    "pages": "Printed page numbers, equal to one-based PDF pages.",
+    "definition": "Section 1, p. 5. Complete host, non-induced copies. Jm denotes Km with one edge deleted."
+  },
+  "printed_cell": {
+    "target": "R(J6,K6)",
+    "file": "six.txt",
+    "location": "Section 3.1, Table IIIa, p. 16, row K6 and column K6 minus e. Credits on p. 17.",
+    "interval": [58, 104],
+    "certified_lower": 59,
+    "difference_from_print": 1,
+    "status": "Already implied by Section 2.1, Table Ia, p. 6, R(5,6) >= 59 and Section 3.1(b), p. 16. No priority claim."
+  },
+  "formula_comparisons": {
+    "location": "Section 6.7(h), p. 71. For connected F,G,H use (R(F,G)-1)(chi(H)-1)+min(R(F,G),s(H)).",
+    "interpretation": "The first two listed targets are F and G unless an order is specified. Each H has chromatic surplus one. These are substitutions, not numerical entries.",
+    "inputs": [
+      "Section 3.3.1, Table IVb, p. 22, R(C4,C4)=6.",
+      "Section 3.1, Table IIIa, p. 16, R(K3,J5)=11.",
+      "Section 6.1.2(b), p. 57, R(K3,K3,K4)=30.",
+      "Section 6.3.3(a), p. 64, R(C4,C4,K4) in [20,21].",
+      "Section 6.3.1, Table XII, p. 61, row 344, R(K3,C4,C4)=12."
+    ],
+    "cases": [
+      {"file":"squareJ.txt","target":"R(C4,C4,J6)","formula":"5*4+1","formula_lower":21,"comparison_lower":25,"certified_lower":26,"comparison":"J6 contains K5. Use the 24-vertex join below."},
+      {"file":"triangleJ.txt","target":"R(K3,K3,J5)","order":["K3","J5","K3"],"formula":"10*2+1","formula_lower":21,"comparison_lower":30,"certified_lower":31,"comparison":"J5 contains K4."},
+      {"file":"squareFive.txt","target":"R(C4,C4,K5)","formula":"5*4+1","formula_lower":21,"comparison_lower":25,"certified_lower":25,"comparison":"Join blocks of sizes 19 and 5 in the last colour."},
+      {"file":"squareSix.txt","target":"R(C4,C4,K6)","formula":"5*5+1","formula_lower":26,"comparison_lower":31,"certified_lower":31,"comparison":"Join blocks of sizes 19 and 11 in the last colour."}
+    ],
+    "individual_intervals_in_survey": null
+  },
+  "other_screened_locations": [
+    "Section 3.1, Tables IIIa and IIIb, pp. 16-17. A sole bottom entry is only an upper bound.",
+    "Section 3.3.1, Tables IVb and IVc, p. 22 and item (k), p. 23.",
+    "Section 4.2, Table Vb, p. 28. C4 against K9 and K10 is exact at 30 and 36. C5 against K7 and K8 is exact at 25 and 29.",
+    "Sections 5.3, 5.8 and 5.9, pp. 35-37 and 42-44. The book versus clique references on p. 44 give no numerical lower table for the cited cyclic range.",
+    "Sections 6.3.2 and 6.3.3, pp. 62-65 and Section 6.5(b-d), p. 68."
+  ],
+  "graph_source": {
+    "record": "https://www.ramseygraphs.org/graph/5-6-58-1",
+    "download": "https://www.ramseygraphs.org/download/5-6.g6",
+    "graph6_record_with_LF_sha256": "20698952d2e93b99815fd20ad86aa5e7aa042074f3de437156013f89e483cb3f",
+    "orientation": "The repository credits Geoffrey Exoo. Digit 1 is its 757-edge K5-free graph. Digit 0 is its complement.",
+    "paper": "https://arxiv.org/abs/2310.17099"
+  },
+  "literature": [
+    {"url":"https://arxiv.org/abs/2107.04460","authors":"Goedgebeur and Van Overberghe","scope":"Tables 1 and 2. Missing-edge pairs, block constructions and small bicliques."},
+    {"url":"https://www.cs.rit.edu/~spr/PUBL/paper56.pdf","authors":"Xu, Shao and Radziszowski","scope":"Table 1 and Theorems 1 and 2. Products involving squares and cliques, including a special extension."},
+    {"url":"https://arxiv.org/abs/2407.07285","authors":"Lidický, McKinley, Pfender and Van Overberghe","scope":"Table 1 and Lemma 1 on books, wheels and other Ramsey parameters."},
+    {"url":"https://arxiv.org/abs/2410.03625","authors":"Wesley","scope":"Theorem 3, Tables 1 to 3. Two-colour book pairs."},
+    {"url":"https://arxiv.org/abs/2509.03784","authors":"Wesley","scope":"Theorems 1 and 2 concern (K4,J4,J4) and (K3,K4,C4,C4)."},
+    {"url":"https://arxiv.org/abs/2601.15183","authors":"Campos and Pohoata","scope":"Abstract. Asymptotic multicolour clique lower bounds."},
+    {"url":"https://arxiv.org/abs/2604.13850","authors":"Zhang and Chen","scope":"Theorem 7 and the surrounding discussion address wheels versus cliques."}
+  ],
+  "search_limits": "Indexed searches included C4 C4 K5, quadrilateral and clique, C4 C4 K6-e, R(3,3,J5), K3 K3 K5-e, R(5,6), K6-e, missing edge, books and wheels with 2024 to 2026 updates. The comparison values are reproducible benchmarks. The search cannot establish priority or exclude consequences of other results."
+}

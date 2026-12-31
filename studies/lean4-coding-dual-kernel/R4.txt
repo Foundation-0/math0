@@ -1,0 +1,38 @@
+Static audit CodingDualKernel.lean declarations tagged theorem=133
+Static audit NewOptimalCodesCert.lean declarations tagged theorem=290
+Identical kernel block, ten maximum statements and pinned sources PASS
+Four alphabets, scalar cancellation and line weights PASS
+Four residual LP leaves and ternary 43 -> 7 chain PASS
+GF(3) [57,7,35] cubic gap 32688, extension LP 76626/37
+GF(3) [99,8,62] cubic gap 115614, extension LP 124173/23
+GF(3) [108,8,68] cubic gap 136872, extension LP 5451
+GF(3) [111,8,70] cubic gap 13122, extension LP -
+GF(2) [125,111,6] shifted branches 21, gap 159104
+GF(2) [124,111,5] excluded by parity extension to length 125
+GF(4) [59,52,5] shifted branches 8, gap 101376
+GF(4) [119,111,5] shifted branches 9, gap 118272
+GF(4) [81,6,58] split cosets 696 sorted tuples, gap 5376
+GF(5) [59,6,44] split cosets 604 sorted tuples, gap 315500
+Walsh GF(2) n=125 bias >= 1748 in selected direction, ratios=[1, 2, 4, 8]
+Walsh GF(4) n=59 bias >= 2321 in selected direction, ratios=[2, 4]
+Walsh GF(4) n=119 bias >= 1249 in selected direction, ratios=[2, 4, 8, 16, 32]
+Generator q=3 n=57 k=6 words=729 minimum=36 multiplicity=616
+Generator q=3 n=99 k=7 words=2187 minimum=62 multiplicity=616
+Generator q=3 n=108 k=7 words=2187 minimum=69 multiplicity=1368
+Generator q=3 n=111 k=7 words=2187 minimum=71 multiplicity=1032
+Generator q=4 n=81 k=5 words=1024 minimum=58 multiplicity=342
+Generator q=5 n=59 k=5 words=3125 minimum=44 multiplicity=1060
+Walsh witness q=2 n=124 characters=16384 bias=-128 signed pair sum=68096
+Parity q=2 n=124 k=110 rank=14 scaled_pairs=7626 normalized=7751 dual=16384
+Walsh witness q=2 n=125 characters=32768 bias=-256 signed pair sum=138240
+Parity q=2 n=125 k=110 rank=15 scaled_pairs=7750 normalized=7876 dual=32768
+Walsh witness q=4 n=59 characters=65536 bias=1024 signed pair sum=162816
+Parity q=4 n=59 k=51 rank=8 scaled_pairs=15399 normalized=5193 dual=65536
+Walsh witness q=4 n=119 characters=262144 bias=-512 signed pair sum=-16896
+Parity q=4 n=119 k=110 rank=9 scaled_pairs=63189 normalized=21183 dual=262144
+Recovered GF(2) [124,110,5] multiplicity=14308
+Recovered GF(2) [125,110,6] multiplicity=297838
+Recovered GF(4) [59,51,5] multiplicity=7941
+Recovered GF(4) [119,110,5] multiplicity=173100
+All ten full MacWilliams inversions PASS
+Coding kernel exact Python replay PASS.

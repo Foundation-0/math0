@@ -1,0 +1,78 @@
+27 December 2026
+CPU verification with two OpenMP threads and no visible GPU
+C++17 search replay and exhaustive validation, then both isolated Python checks
+Modes for each program
+python3 -I -B
+python3 -I -O -B
+python3 -I -B -W error
+
+Reproduced n6k6.txt
+Reproduced n7k6.txt
+Reproduced n8k6.txt
+Reproduced n9k6.txt
+Reproduced n10k6.txt
+Reproduced n11k6.txt
+Reproduced n13k6.txt
+Reproduced n9k7.txt
+Reproduced n10k7.txt
+Reproduced n11k7.txt
+Reproduced n13k7.txt
+Reproduced n14k7.txt
+n6k6.txt  144 > 143  126 distinct distances
+n7k6.txt  170 > 169  147 distinct distances
+n8k6.txt  196 > 194  168 distinct distances
+n9k6.txt  221 > 219  189 distinct distances
+n10k6.txt  247 > 245  210 distinct distances
+n11k6.txt  273 > 271  231 distinct distances
+n13k6.txt  322 > 320  273 distinct distances
+n9k7.txt  317 > 316  252 distinct distances
+n10k7.txt  351 > 350  280 distinct distances
+n11k7.txt  391 > 389  308 distinct distances
+n13k7.txt  461 > 460  364 distinct distances
+n14k7.txt  498 > 497  392 distinct distances
+C++ verified 2940 distances
+n6k6.txt  144 > 143  126 distinct distances
+n7k6.txt  170 > 169  147 distinct distances
+n8k6.txt  196 > 194  168 distinct distances
+n9k6.txt  221 > 219  189 distinct distances
+n10k6.txt  247 > 245  210 distinct distances
+n11k6.txt  273 > 271  231 distinct distances
+n13k6.txt  322 > 320  273 distinct distances
+n9k7.txt  317 > 316  252 distinct distances
+n10k7.txt  351 > 350  280 distinct distances
+n11k7.txt  391 > 389  308 distinct distances
+n13k7.txt  461 > 460  364 distinct distances
+n14k7.txt  498 > 497  392 distinct distances
+C++ verified 2940 distances
+Pairs passed for 12 cells and 2940 distances
+Pairs passed for 12 cells and 2940 distances
+Pairs passed for 12 cells and 2940 distances
+Shift audit passed for 12 cells and 2940 lags in use
+Shift audit passed for 12 cells and 2940 lags in use
+Shift audit passed for 12 cells and 2940 lags in use
+Matched 12 literal families, comparisons and formal statements
+Rejected 156 altered inputs in 1092 tests
+
+replay.sh exited 0
+
+Lean 4.37.1 with import Init
+ℹ [3/5] Built Triangles (3.9s)
+info: Triangles.lean:140:0: 'Triangles.shapeOf' does not depend on any axioms
+info: Triangles.lean:141:0: 'Triangles.positions' does not depend on any axioms
+info: Triangles.lean:142:0: 'Triangles.certify' does not depend on any axioms
+info: Triangles.lean:158:0: 'Triangles.bound_n6k6' does not depend on any axioms
+info: Triangles.lean:175:0: 'Triangles.bound_n7k6' does not depend on any axioms
+info: Triangles.lean:193:0: 'Triangles.bound_n8k6' does not depend on any axioms
+info: Triangles.lean:212:0: 'Triangles.bound_n9k6' does not depend on any axioms
+info: Triangles.lean:232:0: 'Triangles.bound_n10k6' does not depend on any axioms
+info: Triangles.lean:253:0: 'Triangles.bound_n11k6' does not depend on any axioms
+info: Triangles.lean:276:0: 'Triangles.bound_n13k6' does not depend on any axioms
+info: Triangles.lean:295:0: 'Triangles.bound_n9k7' does not depend on any axioms
+info: Triangles.lean:315:0: 'Triangles.bound_n10k7' does not depend on any axioms
+info: Triangles.lean:336:0: 'Triangles.bound_n11k7' does not depend on any axioms
+info: Triangles.lean:359:0: 'Triangles.bound_n13k7' does not depend on any axioms
+info: Triangles.lean:383:0: 'Triangles.bound_n14k7' does not depend on any axioms
+Build completed successfully (5 jobs).
+lake build --wfail exited 0
+Fresh check of Triangles exited 0
+All fifteen printed dependencies are empty.

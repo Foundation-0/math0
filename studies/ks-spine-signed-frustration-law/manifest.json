@@ -1,0 +1,50 @@
+{
+  "title": "Exact frustration of signed complete tripartite spines",
+  "branch": "feat/ks-spine-signed-frustration-law",
+  "study_path": "studies/ks-spine-signed-frustration-law",
+  "lean_version": "4.36.0",
+  "lean_imports": ["Init"],
+  "lean_flags": "-DwarningAsError=true",
+  "theorem_count": 12,
+  "theorems": [
+    "mass",
+    "localCount",
+    "diagonal",
+    "order4",
+    "bounds",
+    "upper",
+    "step",
+    "residue",
+    "lower",
+    "allTriples",
+    "reduceCost",
+    "tripartite"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "axiom_audit": "Every public theorem depends on a subset of [propext, Classical.choice, Quot.sound].",
+  "lean_compile": {
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "leanchecker": {
+    "v_exit_code": 0,
+    "fresh_exit_code": 0
+  },
+  "python_verification": {
+    "engine": "exact integer arithmetic",
+    "float_nodes": 0,
+    "assert_nodes": 0,
+    "runs": [
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B",
+      "PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error"
+    ],
+    "stdout_byte_identical": true,
+    "stdout": "55 lines (m=0..54)"
+  },
+  "files": {
+    "KsSpineFrustration.lean": "88ba823a2bb4f84c1894acd02f4db87c0656d22d8947e72d6f8d563d00161559",
+    "verify_ks_spine_frustration.py": "0b06250e947e43cd431ba32ffbdabb65fc1c2ea6be4003f90582d1dad77d7a21",
+    "README.md": "a95710b598d5e562f045e58c9fb09041b76ce981e26e2e3bca8f99cae0ecbd89"
+  }
+}

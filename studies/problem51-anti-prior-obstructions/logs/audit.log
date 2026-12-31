@@ -1,0 +1,5 @@
+Cap logs balanced. All 5 representatives are affine copies of the control.
+Also checked the fixed and wide runs. Extracted 8 hits in total.
+Four-height solvers agree. All three cube logs report zero spanning hits.
+Independent intercept enumeration: 4095 mirrored caps, 9992 solutions, 2 hits of size 34
+Independent intercept enumeration: 3969 ordered cap pairs, 16 solutions, 0 hits

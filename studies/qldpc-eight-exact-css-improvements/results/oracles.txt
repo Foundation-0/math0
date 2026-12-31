@@ -1,0 +1,6 @@
+python3 -I -B src/exhaust.py RC=0 8 codes, 16 sectors, identical output
+python3 -I -B src/join.py RC=0 8 codes, 16 sectors, identical output
+python3 -I -O -B src/exhaust.py RC=0 8 codes, 16 sectors, identical output
+python3 -I -O -B src/join.py RC=0 8 codes, 16 sectors, identical output
+python3 -I -B -W error src/exhaust.py RC=0 8 codes, 16 sectors, identical output
+python3 -I -B -W error src/join.py RC=0 8 codes, 16 sectors, identical output

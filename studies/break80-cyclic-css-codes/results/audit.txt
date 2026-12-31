@@ -1,0 +1,10 @@
+codes 14 sectors 28 rejected mutations 174
+cpp 888090200
+discovery 1026019231
+python 222333356
+witness translates 1298
+ceiling assignments 7074620
+ceiling representatives 598536
+hardware assignments 1226035
+hardware representatives 158863
+theorems 268 axiom-free 14

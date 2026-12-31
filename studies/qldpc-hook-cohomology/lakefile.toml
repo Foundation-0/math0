@@ -1,0 +1,11 @@
+name = "qldpc_hook"
+version = "1.0.0"
+defaultTargets = ["QldpcHook"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+linter.unusedSectionVars = false
+
+[[lean_lib]]
+name = "QldpcHook"

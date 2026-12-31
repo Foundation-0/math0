@@ -1,0 +1,33 @@
+ℹ [3/5] Built Records (22s)
+info: Records.lean:143:0: 'PA.packRows' does not depend on any axioms
+info: Records.lean:217:0: 'PA.leftInvariant' does not depend on any axioms
+info: Records.lean:218:0: 'PA.cosetUnion' does not depend on any axioms
+info: Records.lean:400:0: 'PA.meet' does not depend on any axioms
+info: Records.lean:401:0: 'PA.basePerm' does not depend on any axioms
+info: Records.lean:452:0: 'PA.noRepeat' does not depend on any axioms
+info: Records.lean:453:0: 'PA.valDir' does not depend on any axioms
+info: Records.lean:454:0: 'PA.center' does not depend on any axioms
+info: Records.lean:455:0: 'PA.lineCenter' does not depend on any axioms
+info: Records.lean:456:0: 'PA.baseParallel' does not depend on any axioms
+info: Records.lean:457:0: 'PA.baseCross' does not depend on any axioms
+info: Records.lean:458:0: 'PA.posDir' does not depend on any axioms
+info: Records.lean:552:0: 'PA.movePerm' does not depend on any axioms
+info: Records.lean:553:0: 'PA.agree' does not depend on any axioms
+info: Records.lean:639:0: 'PA.construction' does not depend on any axioms
+info: Records.lean:686:0: 'PA.square' does not depend on any axioms
+info: Records.lean:721:0: 'PA.law7' does not depend on any axioms
+info: Records.lean:759:0: 'PA.law11' does not depend on any axioms
+info: Records.lean:799:0: 'PA.law13' does not depend on any axioms
+info: Records.lean:843:0: 'PA.law17' does not depend on any axioms
+info: Records.lean:847:0: 'PA.bound52' does not depend on any axioms
+info: Records.lean:851:0: 'PA.bound123' does not depend on any axioms
+info: Records.lean:855:0: 'PA.bound124' does not depend on any axioms
+info: Records.lean:859:0: 'PA.bound171' does not depend on any axioms
+info: Records.lean:863:0: 'PA.bound172' does not depend on any axioms
+info: Records.lean:867:0: 'PA.bound175' does not depend on any axioms
+info: Records.lean:871:0: 'PA.bound291' does not depend on any axioms
+info: Records.lean:875:0: 'PA.bound292' does not depend on any axioms
+info: Records.lean:879:0: 'PA.bound295' does not depend on any axioms
+info: Records.lean:883:0: 'PA.bound296' does not depend on any axioms
+info: Records.lean:887:0: 'PA.bound297' does not depend on any axioms
+Build completed successfully (5 jobs).

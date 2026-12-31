@@ -1,0 +1,199 @@
+Reproduction from the study directory
+27 December 2026
+
+The checks below use one process at a time. They require no network access
+once the specified proof toolchain and its matching checker are installed.
+
+1. File integrity, replay and independent tests
+
+    export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 LEAN_NUM_THREADS=1
+    sha256sum -c SHA256SUMS
+    python3 -I -B checks/test.py
+
+The driver compiles check.cpp and replay.cpp separately with g++ -O3
+-std=c++17. Each data file is a rectangle of decimal integers in ASCII,
+with single spaces, no leading zeroes and one LF after each ruler.
+The parameter triple comes from bounds.tsv. The verifier accepts groups
+of four arguments, n k scope filename. A successful line gives n, k,
+scope, total length, distance count and every unused positive integer
+in increasing order. An invalid input prints INVALID and sets status 1.
+
+check.cpp visits each earlier mark directly and assigns distances to owners.
+sums.py accumulates sums of adjacent gaps. bits.py intersects shifted bit
+masks of marks. They share neither parsers nor distance routines.
+
+The driver runs each Python program with all of these options.
+
+    -I -B
+    -I -O -B
+    -I -B -W error
+
+All seven runs must agree byte for byte. The driver checks 20 mutations
+per family. These include strict rows with a single displaced mark that
+passes the within-row test and creates a collision across rows. It also
+matches the numerical inputs of every theorem and counts cyclic overlaps
+directly for length 2M+1. The latter is a separate finite computation.
+
+2. Formal statements
+
+    cd lean
+    lake build --wfail
+    lake env "$HOME/.local/bin/leanchecker" --fresh -v Rulers
+    cd ..
+
+Rulers.lean imports only Init. DTS n k m states existence of exactly n
+strictly increasing rows of length k+1 starting at zero. All marks are at
+most m and m occurs. The list of all within-row differences has no repeated
+entry. Each row contributes all later marks minus each earlier mark.
+
+Each hexadecimal certificate encodes positions in ten-bit fields. For
+each occurrence of a distance d the kernel checks that field d equals
+its one-based list position. Two equal distances would force the same
+position. The lemma ranked_ok proves this implication for any function
+from distances to positions. No correctness assumption about the encoding
+or the code that found the marks enters the theorem.
+
+3. Optional search reproduction
+
+    g++ -O3 -std=c++17 -march=native construction/search.cpp -o search
+    python3 -I -B construction/research.py ./search
+    g++ -O3 -std=c++17 construction/lift_search.cpp -o lift_search
+    echo '11 91' | ./lift_search | cmp - data/n11k9.txt
+    echo '12 91' | ./lift_search | cmp - data/n12k9.txt
+    echo '13 73' | ./lift_search | cmp - data/n13k8.txt
+    echo '12 80' | ./lift_search | cmp - data/n12k8.txt
+
+For the row search, parameters.json lists the strategy, seed, inner node
+budget, iterations, restarts, final row count and allowance above 2n
+for the short outer gaps. The input starts with n k scope. The bp mode
+prices distances using sampled demand. The advance mode uses more samples
+and rounds. The shuffle mode permutes interior positions before listing
+completions. The opt mode scores the remaining available positions.
+
+The heuristic uses floating point scores and compiler support for 128-bit
+integers. Different builds may take different search paths. The short
+integer replay in step 1 does not require those scores or that extension.
+It reconstructs each file without reading the target. The partial recipes
+keep the four exterior marks of three rows and all marks of the other rows.
+The modular recipes use only the base, coefficient, prime and slopes.
+
+The modular search tries units and translations of the tabulated base,
+normalizes the first two slopes to 0 and 1, and assigns distinct remaining
+slopes recursively. A new point cannot enlarge the largest empty arc.
+That observation prunes any branch with too few short rows remaining.
+These restricted searches give no proof of minimum scope.
+
+4. Recorded checks
+
+Lean 4.37.1, Init only. All 34 existence theorems and six supporting
+lemmas have empty axiom reports. The build and fresh replay each exited 0.
+The local checks used two logical CPUs at most. Memory below is sampled
+resident size for each process tree. The maximum observed for these checks
+was below 2 GiB. The two search logs for the row method cover 28 and two
+families respectively. The modular search accounts for four more.
+
+Independent verification
+34 families reproduced byte for byte and matched to theorem inputs
+539 rulers, 12556 positive distances
+34 cyclic codes passed direct shift counts
+7 runs agreed on all totals and missing distances
+20 damage classes, 680 distinct damaged files, 4760 rejections, 0 accepted
+elapsed 2.415 s, sampled tree RSS 154084 KiB, max process 135572 KiB, rc 0
+
+Proof build
+ℹ [3/5] Built Rulers (8.2s)
+info: Rulers.lean:98:0: '_private.Rulers.0.Rulers.splitAnd' does not depend on any axioms
+info: Rulers.lean:99:0: '_private.Rulers.0.Rulers.fromEvery' does not depend on any axioms
+info: Rulers.lean:100:0: '_private.Rulers.0.Rulers.increasing_ok' does not depend on any axioms
+info: Rulers.lean:101:0: '_private.Rulers.0.Rulers.shape_ok' does not depend on any axioms
+info: Rulers.lean:102:0: '_private.Rulers.0.Rulers.ranked_ok' does not depend on any axioms
+info: Rulers.lean:103:0: '_private.Rulers.0.Rulers.certify' does not depend on any axioms
+info: Rulers.lean:124:0: 'Rulers.n11k6' does not depend on any axioms
+info: Rulers.lean:147:0: 'Rulers.n13k6' does not depend on any axioms
+info: Rulers.lean:163:0: 'Rulers.n6k7' does not depend on any axioms
+info: Rulers.lean:181:0: 'Rulers.n8k7' does not depend on any axioms
+info: Rulers.lean:203:0: 'Rulers.n12k7' does not depend on any axioms
+info: Rulers.lean:227:0: 'Rulers.n14k7' does not depend on any axioms
+info: Rulers.lean:245:0: 'Rulers.n8k8' does not depend on any axioms
+info: Rulers.lean:264:0: 'Rulers.n9k8' does not depend on any axioms
+info: Rulers.lean:284:0: 'Rulers.n10k8' does not depend on any axioms
+info: Rulers.lean:306:0: 'Rulers.n12k8' does not depend on any axioms
+info: Rulers.lean:329:0: 'Rulers.n13k8' does not depend on any axioms
+info: Rulers.lean:354:0: 'Rulers.n15k8' does not depend on any axioms
+info: Rulers.lean:375:0: 'Rulers.n11k9' does not depend on any axioms
+info: Rulers.lean:397:0: 'Rulers.n12k9' does not depend on any axioms
+info: Rulers.lean:423:0: 'Rulers.n16k5' does not depend on any axioms
+info: Rulers.lean:450:0: 'Rulers.n17k5' does not depend on any axioms
+info: Rulers.lean:478:0: 'Rulers.n18k5' does not depend on any axioms
+info: Rulers.lean:507:0: 'Rulers.n19k5' does not depend on any axioms
+info: Rulers.lean:537:0: 'Rulers.n20k5' does not depend on any axioms
+info: Rulers.lean:568:0: 'Rulers.n21k5' does not depend on any axioms
+info: Rulers.lean:600:0: 'Rulers.n22k5' does not depend on any axioms
+info: Rulers.lean:633:0: 'Rulers.n23k5' does not depend on any axioms
+info: Rulers.lean:667:0: 'Rulers.n24k5' does not depend on any axioms
+info: Rulers.lean:702:0: 'Rulers.n25k5' does not depend on any axioms
+info: Rulers.lean:728:0: 'Rulers.n16k6' does not depend on any axioms
+info: Rulers.lean:755:0: 'Rulers.n17k6' does not depend on any axioms
+info: Rulers.lean:783:0: 'Rulers.n18k6' does not depend on any axioms
+info: Rulers.lean:812:0: 'Rulers.n19k6' does not depend on any axioms
+info: Rulers.lean:842:0: 'Rulers.n20k6' does not depend on any axioms
+info: Rulers.lean:868:0: 'Rulers.n16k7' does not depend on any axioms
+info: Rulers.lean:895:0: 'Rulers.n17k7' does not depend on any axioms
+info: Rulers.lean:923:0: 'Rulers.n18k7' does not depend on any axioms
+info: Rulers.lean:952:0: 'Rulers.n19k7' does not depend on any axioms
+info: Rulers.lean:982:0: 'Rulers.n20k7' does not depend on any axioms
+Build completed successfully (5 jobs).
+elapsed 8.370 s, sampled tree RSS 611184 KiB, max process 491944 KiB, rc 0
+
+Fresh check
+replaying Rulers with --fresh
+elapsed 50.626 s, sampled tree RSS 745088 KiB, max process 628100 KiB, rc 0
+
+Row search
+Matched n11k6
+Matched n13k6
+Matched n8k7
+Matched n14k7
+Matched n8k8
+Matched n9k8
+Matched n10k8
+Matched n15k8
+Matched n16k5
+Matched n17k5
+Matched n18k5
+Matched n19k5
+Matched n20k5
+Matched n21k5
+Matched n22k5
+Matched n23k5
+Matched n24k5
+Matched n25k5
+Matched n16k6
+Matched n17k6
+Matched n18k6
+Matched n19k6
+Matched n20k6
+Matched n16k7
+Matched n17k7
+Matched n18k7
+Matched n19k7
+Matched n20k7
+elapsed 59.506 s, sampled tree RSS 29060 KiB, max process 16616 KiB, rc 0
+Matched n6k7
+Matched n12k7
+elapsed 39.075 s, sampled tree RSS 24780 KiB, max process 13052 KiB, rc 0
+
+Modular search
+Matched n11k9
+Matched n12k9
+Matched n13k8
+Matched n12k8
+elapsed 26.116 s, sampled tree RSS 144488 KiB, max process 137036 KiB, rc 0
+
+Prose checks
+PASS README.md
+summary: 0 failure(s), 0 warning(s)
+PASS FINDINGS.md
+summary: 0 failure(s), 0 warning(s)
+PASS WHY_PEEL.md
+summary: 0 failure(s), 0 warning(s)

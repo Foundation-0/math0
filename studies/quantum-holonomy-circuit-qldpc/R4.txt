@@ -1,0 +1,39 @@
+product 672 12 12 6 components [12, 12] images 2353 2353 B distance 12 minor 26 -3457596217334169600000
+product 840 12 14 6 components [14, 70] images 2941 2941 B distance 14 minor 30 49626836076371308168347648
+product 1092 16 13 6 components [13, 13] images 3823 3823 B distance 16 minor 31 -220814534320927794473275712
+product 1638 16 13 5 components [13, 819] images 4915 4915 B distance 26 minor 63 12269645622783573986766319850786127872
+product 882 18 12 7 components [21, 21] images 3088 3088 B distance 12 minor 21 28587274272000
+copy tree gates depth locations events flagged benign-large 20 14 252 976 198 52
+boundary 132-2-14 4620 183920 784
+boundary 144-18-10 6288 184624 15992
+depth 113 3946 45219 332714 20316774
+memory 113-10-9 6 7 2 593 5 5 6 6
+memory 118-10-11 7 7 3 735 7 7 8 8
+memory 120-2-13 5 5 2 600 10 10 11 11
+memory 122-6-9 5 5 2 572 7 7 8 7
+memory 128-32-8 7 7 2 672 6 6 6 6
+samples 132-2-14 [264, 264, 660] [0, 0, 0, 1] fallback [5331, 4980] X Z both 1 0 0
+memory 132-2-14 5 5 2 660 10 10 12 12
+memory 136-14-11 7 7 3 846 7 7 8 8
+memory 140-20-9 6 6 2 720 6 6 7 7
+samples 144-12-12 [288, 576, 864] [1, 1, 5, 106] fallback [2013, 1971] X Z both 52 54 0
+memory 144-12-12 6 7 2 864 9 8 10 10
+samples 144-18-10 [256, 384, 768] [0, 7, 31, 351] fallback [7691, 7749] X Z both 181 176 6
+memory 144-18-10 6 6 2 768 7 7 8 8
+samples 150-30-11 [240, 540, 960] [1, 19, 161, 2678] fallback [7316, 7124] X Z both 1427 1376 125
+memory 150-30-11 8 8 3 960 8 8 9 9
+samples 160-32-10 [256, 544, 896] [1, 17, 151, 1797] fallback [12051, 11485] X Z both 898 954 55
+memory 160-32-10 7 7 2 896 6 7 8 8
+rectangles 63-13-8 [[], [((2, 2, 1), 41), ((2, 3, 1), 1), ((3, 2, 1), 8)]]
+memory 63-13-8 8 8 3 396 5 3 5 4
+memory 78-2-10 5 5 2 390 8 8 8 8
+rectangles 79-17-7 [[((2, 2, 1), 12)], []]
+memory 79-17-7 7 7 2 430 4 4 5 5
+memory 90-2-11 5 5 2 450 7 7 9 9
+block ratio 106 equivalent ratio bracket 963113970281/54495779166 6741797791968/381470454161
+PASS 32 sector minima, 5 products, 172 cost rows, rejected 248
+-I -B 10a34783de5083d8ce4b9d93557a21a6f3a46e51d62b261cc9ec3d81a84820a0
+-I -O -B 10a34783de5083d8ce4b9d93557a21a6f3a46e51d62b261cc9ec3d81a84820a0
+-I -B -W error 10a34783de5083d8ce4b9d93557a21a6f3a46e51d62b261cc9ec3d81a84820a0
+PASS three identical byte streams and empty diagnostic streams
+Maximum child RSS in KiB 641352
