@@ -1,0 +1,8 @@
+{
+  "title": "The inverse limit of the Laver tables defines second-order arithmetic",
+  "tex": "\\varprojlim A_m\\ \\text{ defines }\\ (\\mathbb N,\\mathcal P(\\mathbb N);\\in,<,+,\\times)",
+  "text": "Formulas using only the binary operation, with no parameters, define the natural numbers, all sets of naturals, membership, order, addition and multiplication. No large cardinal is assumed. The formula for multiplication and the translation back into second-order arithmetic are proved on paper only.",
+  "evidence": "Lean 4 for sets, order and addition; written proof for multiplication",
+  "proof": "studies/laver-inverse-limit-second-order-arithmetic/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/427"
+}

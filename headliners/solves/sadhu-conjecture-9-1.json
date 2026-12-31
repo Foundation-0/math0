@@ -1,0 +1,8 @@
+{
+  "title": "Sadhu’s Conjecture 9.1 on Zarankiewicz numbers refuted",
+  "tex": "z(10,61+36j;\\,3,6+3j)=301+180j",
+  "text": "At j = 0 the conjecture predicts 302 ones in a 10 × 61 binary matrix with no all-one 3 × 6 submatrix; the true maximum is 301. The formula holds for every j ≥ 0 and always falls one short of the prediction. The hypotheses are met with a simple 3-(10,4,5) design. A companion study shows that the shortfall can grow quadratically in the number of rows.",
+  "evidence": "Counterexample family · Lean 4 and exact checks",
+  "proof": "studies/zarankiewicz-sadhu-conj91-disproof/README.md",
+  "problem": "https://arxiv.org/abs/2608.07607v2"
+}

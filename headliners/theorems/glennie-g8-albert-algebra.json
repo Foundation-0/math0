@@ -1,0 +1,8 @@
+{
+  "title": "Sharp bounds for Glennie’s degree-eight identity on the Albert algebra",
+  "tex": "\\sup\\|G_8\\|^2=\\frac{8}{81},\\qquad \\sup|Q_8|=\\frac{4}{27}",
+  "text": "Both suprema are over triples of elements of J₃(O) with spectrum {1, 0, −1}, and both are attained. The vector bound is attained on exactly two F₄-orbits, where the scalar invariant Q₈ equals ±4/27. The proof reduces F₄-invariant functions of a triple from 81 real parameters to 29, with sharp determinant bounds for arbitrary triples.",
+  "evidence": "Written proof and exact checks, not formalised",
+  "proof": "studies/j3o-f4-reduction-g8-vector/README.md",
+  "problem": "https://github.com/Foundation-0/math0/issues/523"
+}

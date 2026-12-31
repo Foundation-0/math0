@@ -1,0 +1,8 @@
+{
+  "title": "When the three-point bound for obtuse spherical codes meets the Welch value",
+  "tex": "F_3(d,k)=\\frac{(d+k)^2}{d}\\iff 2k\\le d\\ \\text{or}\\ k=d",
+  "text": "The relaxation concerns d + k unit vectors in dimension d with no positive inner products, 1 ≤ k ≤ d. The two-point bound always equals the Welch value. The three-point bound, with the usual collision and rank conditions, equals it exactly in the cases shown, and then the optimal triple measure is unique. Whether the higher-order relaxations stay feasible below the proved cutoff is open.",
+  "evidence": "Lean 4 for the core algebra, written proof and exact checks",
+  "proof": "studies/spherical-sdp-obtuse-phase/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/365"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Bases whose distinct-sum order grows doubly exponentially",
+  "tex": "k(5+m)\\ge K_m\\ge2\\cdot13^{2^m}",
+  "text": "For each m ≥ 0 there is a set of positive integers for which sums of 5 + m terms, repetition allowed, eventually cover everything, while sums of distinct terms need exactly K_m terms. The first case needs 35. This improves the explicit lower bounds for a maximum studied by Hegyvári, Hennecart and Plagne. The maximum over all bases remains unknown.",
+  "evidence": "Lean 4 proof and exact checks",
+  "proof": "studies/restricted-addition-thresholds/README.md",
+  "problem": "https://www.cmls.polytechnique.fr/perso/plagne/Erdos-Burr.pdf"
+}

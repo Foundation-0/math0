@@ -1,0 +1,8 @@
+{
+  "title": "The seven-vertex pivot tournament has inducibility exactly 7/64",
+  "tex": "I(G_3)=\\frac{7}{64}",
+  "text": "Sikora and Kuc gave the lower bound 7/64 for their pivot tournament on seven vertices and did not claim equality; the best earlier upper bound was 7/32. An exact rational flag-algebra certificate over all 456 seven-vertex tournaments closes the gap. Every asymptotically extremal sequence converges to the carousel limit. Only this member of the pivot family is settled.",
+  "evidence": "Exact rational certificate and independent checker; written uniqueness argument, not formalised",
+  "proof": "studies/tournament-flag-algebra-certificates/README.md",
+  "problem": "https://arxiv.org/abs/2612.14000v3"
+}

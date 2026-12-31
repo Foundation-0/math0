@@ -1,0 +1,8 @@
+{
+  "title": "Infinitely many dimensions where the relative bound for equiangular lines fails",
+  "tex": "N_{1/a}\\!\\left(\\tfrac{6a^2-a+1}{9}\\right)\\le(2a+1)(a-1)-1,\\qquad a\\equiv7\\ (\\mathrm{mod}\\ 18)",
+  "text": "For lines meeting pairwise at the angle with cosine 1/a, the integer part of the relative bound is never attained in this infinite family of dimensions. At cosine 1/7 the study also lowers the relative bound by one in fifteen dimensions, twelve of them reachable by published methods, and finds the exact value 18 in dimension 14.",
+  "evidence": "Written proof and exact checks",
+  "proof": "studies/equiangular-lines-1-7-nonattainment/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/524"
+}

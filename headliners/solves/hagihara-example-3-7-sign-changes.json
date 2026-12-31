@@ -1,0 +1,8 @@
+{
+  "title": "Hagihara’s Example 3.7: every parameter below the threshold fails",
+  "tex": "f(n,t)=\\sum_k t^k\\binom{2n-k}{n+k}\\binom nk,\\qquad \\alpha^3-24\\alpha^2+3\\alpha+1=0,\\ \\alpha<0",
+  "text": "For every real t below α ≈ −0.15064, the sum f(n,t) is negative for infinitely many n and positive for infinitely many n. This closes the range left open in the paper and the gap that remained in a later public partial answer. With the paper’s positivity proof at t = α, it makes α the exact lower threshold. Values of t between α and 0 are not addressed.",
+  "evidence": "Written proof and exact algebra checks",
+  "proof": "studies/hagihara-example-3-7-sign-changes/README.md",
+  "problem": "https://github.com/1337isnot1337/solved-conjectures/issues/3904"
+}

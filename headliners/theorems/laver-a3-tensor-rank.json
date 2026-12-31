@@ -1,0 +1,8 @@
+{
+  "title": "The width-three Laver table has tensor rank 13 over every field",
+  "tex": "\\operatorname{rank}_K(T_{A_3})=13\\quad\\text{for every field }K",
+  "text": "The multiplication tensor of the eight-element Laver table A₃ is a sum of thirteen products of linear forms with integer coefficients, and no field allows twelve. The lower bound is a four-stage substitution argument. Larger Laver tables are not covered.",
+  "evidence": "Lean 4 proof of both bounds and exact checks",
+  "proof": "studies/laver-a3-tensor-rank-bounds/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/493"
+}

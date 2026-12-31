@@ -1,0 +1,8 @@
+{
+  "title": "The exact spin-1 supremum of Glennie’s degree-nine identity",
+  "tex": "\\sup\\|G_9\\|^2=\\frac{50053+95489\\sqrt{2329}}{6718464}\\approx0.69336",
+  "text": "The supremum is over triples of elements of J₃(O) with spectrum {1, 0, −1}. It is attained, and the maximisers are exactly two F₄-orbits. For general traceless triples of the same norm, the study proves only that the supremum lies between this value and three times it.",
+  "evidence": "Written proof and exact checks, not formalised",
+  "proof": "studies/j3o-g9-supremum/README.md",
+  "problem": "https://github.com/Foundation-0/math0/pull/521"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Which complete multipartite graphs are rigid in dimensions 2 to 16",
+  "tex": "n_1,\\,N-n_1\\ge d+1:\\quad K_{n_1,\\ldots,n_k}\\text{ is }d\\text{-rigid}\\iff W\\le n_1",
+  "text": "For every dimension d from 2 to 16, three families of exact inequalities decide generic rigidity for every number of parts and every part size. In all dimensions there is also an exact rank formula when one part and the rest of the graph each have at least d + 1 vertices; W is an explicit sum over the other parts. For d ≥ 17 the case with every part of size at most d stays open.",
+  "evidence": "Written proof with exact computer-checked cases",
+  "proof": "studies/multipartite-d-rigidity/README.md",
+  "problem": "https://github.com/1337isnot1337/solved-conjectures/issues/3657"
+}

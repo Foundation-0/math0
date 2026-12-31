@@ -1,0 +1,8 @@
+{
+  "title": "Taletskii’s domination conjecture settled at k = 3",
+  "tex": "2|E|\\le 3n\\ \\Longrightarrow\\ D_3(G)\\le i(G)",
+  "text": "Write D₃(G) for the number of vertex sets D in which every vertex outside D has at least three neighbours in D, and i(G) for the number of independent sets. In graphs of average degree at most three, D₃(G) ≤ i(G), with equality exactly for cubic graphs. Taletskii proved k = 1 and 2, and Jalil disproved every k ≥ 4. This was the remaining integer case.",
+  "evidence": "Lean 4 proof with Mathlib and exact checks",
+  "proof": "studies/taletskii-k3-domination-threshold/README.md",
+  "problem": "https://arxiv.org/abs/2305.01577"
+}

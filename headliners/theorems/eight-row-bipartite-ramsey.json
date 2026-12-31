@@ -1,0 +1,8 @@
+{
+  "title": "Exact bipartite Ramsey multiplicity for eight rows",
+  "tex": "M_8(n,t)=56\\tbinom qt+4r\\tbinom q{t-1}+4\\tbinom{q-1}{t-2}\\mathbf 1_{n\\equiv5\\,(14)}+4\\tbinom q{t-2}\\mathbf 1_{n\\equiv9\\,(14)}",
+  "text": "M₈(n,t) is the fewest single-coloured copies of K₂,ₜ, with the pair on the eight-vertex side, in a two-colouring of the edges of K₈,ₙ. Writing 3n = 14q + r with 0 ≤ r < 14, the formula holds for every n ≥ 8 and t ≥ 2. The smaller values are listed in the study.",
+  "evidence": "Lean 4 proof and exact checks",
+  "proof": "studies/eight-row-bipartite-ramsey-multiplicity/README.md",
+  "problem": "https://arxiv.org/abs/2611.19635"
+}

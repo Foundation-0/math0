@@ -1,5 +1,5 @@
 {
-  "asof": "19 December 2026",
+  "asof": "19 December 2026, with the new bounds added on 31 December 2026",
   "sources": [
     "https://github.com/Foundation-0/math0/issues/173",
     "https://github.com/Foundation-0/math0/issues/54"
@@ -35,7 +35,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 253,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -95,7 +95,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 253,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -125,7 +125,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 253,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -155,7 +155,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 254,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -193,12 +193,12 @@
         {
           "repo": "Foundation-0/math0",
           "number": 213,
-          "state": "open"
+          "state": "merged"
         },
         {
           "repo": "Foundation-0/math0",
           "number": 222,
-          "state": "open"
+          "state": "merged"
         },
         {
           "repo": "Foundation-0/math0",
@@ -237,7 +237,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 239,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -280,6 +280,10 @@
     "constants": {
       "title": "Optimization constants",
       "lede": "Bounds accepted into Terence Tao's table of optimization constants. The table marks an entry with an asterisk while its verification is still minimal, and each of these was listed with one."
+    },
+    "bounds": {
+      "title": "New bounds, December 2026",
+      "lede": "Improved bounds from studies merged by 31 December 2026, each compared with the best earlier value its study located on the date of its search. None is an exact answer, none has been peer reviewed, and priority is provisional."
     }
   },
   "records": [
@@ -817,6 +821,304 @@
         }
       ],
       "since": "Thomas Prellberg, starting from this bound, raised it to 1.568118214279455 on 18 December 2026. The best in the table is now 1.568320049862615, also by Prellberg, on 19 December 2026."
+    },
+    {
+      "id": "kg3-upper",
+      "group": "bounds",
+      "badge": "K_G(3)",
+      "title": "Grothendieck’s constant of order three",
+      "claim": "K_G(3)<1.4451166451",
+      "was": "1.445117453523",
+      "was_by": "N. Abdul-Hadi, December 2026 preprint",
+      "text": "An upper bound, not the exact value. Equivalently, the two-qubit Werner state has a local model for projective measurements up to visibility $0.69198566317$. A second verifier that shares no code certifies the displayed value. The first gives the slightly weaker $K_G(3)<1.4451168815$ from the same certificate. The literature search ended on 30 December 2026.",
+      "evidence": "exact certificate, two verifiers",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/grothendieck-kg3-werner-threshold",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 506,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "prior bounds",
+          "url": "https://github.com/Foundation-0/math0/blob/main/studies/grothendieck-kg3-werner-threshold/PRIOR_ART_KG3.md"
+        }
+      ]
+    },
+    {
+      "id": "kg-finite-lower",
+      "group": "bounds",
+      "badge": "K_G(d)",
+      "title": "Grothendieck’s constants of orders four to ten",
+      "claim": "\\begin{aligned}K_G(4)&>1.506178,&K_G(5)&>1.552402\\\\K_G(6)&>1.586313,&K_G(7)&>1.611161\\\\K_G(8)&>1.630132,&K_G(9)&>1.645078\\\\K_G(10)&>1.657152\\end{aligned}",
+      "was": "1.505844,\\ \\ldots,\\ 1.652675",
+      "was_by": "best located, orders 4 to 10",
+      "text": "Lower bounds for the real constants, from finite integer games in orders 4 to 8 and a companion study in orders 9 and 10. The earlier values, in order and truncated, were $1.505844$, $1.547252$, $1.581281$, $1.606274$, $1.625390$, $1.640474$ and $1.652675$. The companion’s complex-order and global values do not improve on the literature and are not listed.",
+      "evidence": "exact rational certificates",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/grothendieck-kg-4-to-8-exact-bounds",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 502,
+          "state": "merged"
+        },
+        {
+          "repo": "Foundation-0/math0",
+          "number": 504,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "orders 9 and 10",
+          "url": "https://github.com/Foundation-0/math0/tree/main/studies/grothendieck-real-9-10-complex-radial"
+        }
+      ]
+    },
+    {
+      "id": "kagome-saw",
+      "group": "bounds",
+      "badge": "\\mu",
+      "title": "Self-avoiding walks on the Kagome lattice",
+      "claim": "\\mu\\le\\frac{16033823}{6250000}=2.56541168",
+      "was": "2.5674465",
+      "was_by": "from the exact honeycomb constant",
+      "text": "An upper bound for the connective constant, the growth rate of the number of self-avoiding walks. Two detours around neighbouring vertices of a walk’s honeycomb spine compete for the same edge, and a transfer matrix with 553,991 states counts the loss.",
+      "evidence": "exact certificate, two verifiers",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/saw-kagome-conflicting-detours",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 505,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "prior bounds",
+          "url": "https://github.com/Foundation-0/math0/blob/main/studies/saw-kagome-conflicting-detours/PRIOR_ART_SAW_CONNECTIVE.md"
+        }
+      ]
+    },
+    {
+      "id": "quantum-detection-odd",
+      "group": "bounds",
+      "badge": "K",
+      "title": "Quantum codes of distance two at odd lengths",
+      "claim": "\\begin{aligned}n=21&:\\ K\\le490511\\\\n=23&:\\ K\\le1973833\\\\n=25&:\\ K\\le7934974\\end{aligned}",
+      "was": "490771,\\ 1974718,\\ 7938031",
+      "was_by": "C. Xiang, December 2026",
+      "text": "Upper bounds on the dimension of every binary quantum code of distance two, nonadditive ones included. The study’s certificates at lengths 9 to 19 match or fall behind earlier public claims and are not records.",
+      "evidence": "exact rational certificates",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/quantum-error-detection-bounds",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 508,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "prior bounds",
+          "url": "https://github.com/Foundation-0/math0/blob/main/studies/quantum-error-detection-bounds/PRIOR_ART.md"
+        }
+      ]
+    },
+    {
+      "id": "fmm-rectangular",
+      "group": "bounds",
+      "badge": "\\langle9,13,16\\rangle",
+      "title": "Multiplying rectangular matrices",
+      "claim": "R_{\\mathbb Q}(9,13,16)\\le1143,\\qquad R_{\\mathbb Z}(9,13,16)\\le1164",
+      "was": "1167",
+      "was_by": "Lille table, 29 December 2026",
+      "text": "The largest saving over the rationals among 43 explicit formulas in 32 formats, together with the integer formula for the same shape. Each uses fewer products than the best formula published for its shape and field. These are upper bounds; no lower bound is claimed.",
+      "evidence": "explicit formulas, checked exactly",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/exact-fmm-records-q",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 457,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "published table",
+          "url": "https://fmm.univ-lille.fr/9x13x16.html"
+        }
+      ]
+    },
+    {
+      "id": "degree-diameter",
+      "group": "bounds",
+      "badge": "(d,D)",
+      "title": "Vertex-symmetric directed graphs and a girth-seven cage",
+      "claim": "\\begin{aligned}N(3,6)&\\ge432,&N(3,10)&\\ge12600\\\\N(4,6)&\\ge1440,&N(4,9)&\\ge44640\\\\n(20,7)&\\le14204\\end{aligned}",
+      "was": "360,\\ 12180,\\ 1378,\\ 42504,\\ 14232",
+      "was_by": "best located, in the same order",
+      "text": "The first four are orders of explicit vertex-symmetric directed graphs of out-degree $d$ and diameter $D$. The last is the order of a 20-regular graph of girth seven. The 360 was Math0’s own earlier value. None of these is claimed to be optimal.",
+      "evidence": "explicit graphs, checked exactly",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/cayley-degree-diameter-and-cages-wave2",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 478,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "comparison table",
+          "url": "https://github.com/Foundation-0/math0/blob/main/studies/cayley-degree-diameter-and-cages-wave2/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "landau-cosine",
+      "group": "bounds",
+      "badge": "W_*",
+      "title": "Landau’s constant for cosine polynomials",
+      "claim": "34.488120\\le W_*<34.488145977",
+      "was": "34.468305<W_*<34.488157",
+      "was_by": "Mossinghoff–Trudgian (lower), Kim (upper)",
+      "text": "The infimum of $(a_1+\\cdots+a_n)/(\\sqrt{a_1}-\\sqrt{a_0})^2$ over nonnegative cosine polynomials with nonnegative coefficients and $a_1>a_0$. The upper witness has degree 156 and the lower bound covers every degree. No improvement to the classical all-height zero-free region is claimed.",
+      "evidence": "exact certificate; Lean 4 for the framework",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/explicit-zeta-fejer-riesz-polynomials",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 473,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "earlier bounds",
+          "url": "https://arxiv.org/abs/1410.3926"
+        }
+      ]
+    },
+    {
+      "id": "covering-codes",
+      "group": "bounds",
+      "badge": "K_q(n,R)",
+      "title": "Lower bounds for covering codes",
+      "claim": "K_{21}(8,4)\\ge4212",
+      "was": "3288",
+      "was_by": "best located, 27 December 2026",
+      "text": "One of 116 lower bounds improved by a single counting argument with three free coordinates. They include every entry of Marosi’s Table 2. A second study raises 53 entries for words with both ternary and binary positions.",
+      "evidence": "Lean 4 proof",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/hamming-covering-code-lower-bounds",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 394,
+          "state": "merged"
+        },
+        {
+          "repo": "Foundation-0/math0",
+          "number": 402,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "mixed alphabets",
+          "url": "https://github.com/Foundation-0/math0/tree/main/studies/mixed-and-large-alphabet-covering-codes"
+        },
+        {
+          "label": "Marosi’s table",
+          "url": "https://arxiv.org/abs/2608.19872v3"
+        }
+      ]
+    },
+    {
+      "id": "ramsey-small",
+      "group": "bounds",
+      "badge": "R(G,H)",
+      "title": "Eleven lower bounds for small Ramsey numbers",
+      "claim": "\\begin{aligned}R(K_{3,8},K_{3,8})&\\ge50\\\\R(K_{4,7},K_{4,7})&\\ge62\\\\R(K_5-e,K_8)&\\ge71\\\\R(C_4,K_4,K_4)&\\ge53\\end{aligned}",
+      "was": "43,\\ 54,\\ 69,\\ 52",
+      "was_by": "Small Ramsey Numbers, revision 18, in the same order",
+      "text": "Explicit edge colourings raise eleven entries of the survey, four for complete bipartite graphs and seven for cliques, cliques missing an edge, and four-cycles. Four are shown.",
+      "evidence": "Lean 4 proof",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/biclique-ramsey-49-61",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 401,
+          "state": "merged"
+        },
+        {
+          "repo": "Foundation-0/math0",
+          "number": 407,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "the other seven",
+          "url": "https://github.com/Foundation-0/math0/tree/main/studies/ramsey-seven-lower-bounds"
+        },
+        {
+          "label": "survey",
+          "url": "https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mixed-vdw",
+      "group": "bounds",
+      "badge": "W",
+      "title": "Mixed van der Waerden numbers",
+      "claim": "W(3,3,4,4,4)\\ge428",
+      "was": "297",
+      "was_by": "A. Wagner, Table 3",
+      "text": "The largest of eight improvements to that table. The others are $W(4,4,5)\\ge313$, $W(4,5,5)\\ge410$, $W(3,3,4,4)\\ge202$, $W(3,4,4,4)\\ge331$, $W(3,3,3,3,4)\\ge198$, $W(3,3,3,4,4)\\ge312$ and $W(3,4,4,4,4)\\ge1087$.",
+      "evidence": "Lean 4 proof",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/mixed-van-der-waerden-bounds",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 414,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wagner’s table",
+          "url": "https://hexagonmath.org/pdf/2612.09340v1#page=4"
+        }
+      ]
+    },
+    {
+      "id": "constant-weight-codes",
+      "group": "bounds",
+      "badge": "A(n,d,w)",
+      "title": "Upper bounds for constant-weight codes",
+      "claim": "A(28,6,11)\\le102987",
+      "was": "104230",
+      "was_by": "Brouwer’s table, 27 December 2026",
+      "text": "The largest decrease among 32 upper bounds for binary codes of constant weight. The study’s other 35 bounds, for unrestricted codes, are matched or beaten by earlier work and are not records.",
+      "evidence": "Lean 4 proof",
+      "url": "https://github.com/Foundation-0/math0/tree/main/studies/brouwer-integer-count-upper-bounds",
+      "prs": [
+        {
+          "repo": "Foundation-0/math0",
+          "number": 411,
+          "state": "merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "Brouwer’s table",
+          "url": "https://aeb.win.tue.nl/codes/Andw.html"
+        }
+      ]
     }
   ],
   "headliners": {
@@ -983,12 +1285,12 @@
         "problem": "https://github.com/Foundation-0/math0/blob/bb4b7c4b5afc9d766dca0ba17d27ebd1a6000e70/studies/rectangular-davenport-spectrum/README.md"
       },
       {
-        "title": "Variance–influence bounds below 87 and 63",
-        "tex": "\\operatorname{Var}(f)^2\\le C B^2 M,\\qquad C<87,\\quad C_{\\rm binary}<63",
-        "text": "For heterogeneous finite product spaces and functions of Efron–Stein degree at most two, Hilbert-norm covering reduces the variance–influence constant below 87 and below 63 for binary alphabets. A companion general-dimension Krein calculus separates metric and signature-dependent curvature obstructions.",
-        "evidence": "115 Lean 4 theorems and exact checks",
-        "url": "https://github.com/Foundation-0/math0/pull/209",
-        "problem": "https://github.com/Foundation-0/math0/blob/7c0c7409371e2af58f61271cd4145262d98f77b3/studies/q2-sub-87-and-krein-hierarchy/README.md"
+        "title": "Variance–influence bounds below 62.02 and 56.84",
+        "tex": "\\operatorname{Var}(f)^2\\le C B^2 M,\\qquad C\\le62.01877504,\\quad C_{\\rm binary}\\le56.837",
+        "text": "For heterogeneous finite product spaces with rational marginals and functions of Efron–Stein degree at most two, the variance–influence constant is below 62.02, and below 56.84 for binary alphabets. This sharpens Math0’s own earlier constants, 86.92 and 62.2238. A companion formalisation shows that the curvature-smoothing step works in every Hilbert signature and fails in every indefinite one.",
+        "evidence": "251 Lean 4 theorems and exact checks",
+        "url": "https://github.com/Foundation-0/math0/pull/266",
+        "problem": "https://github.com/Foundation-0/math0/blob/main/studies/q2-sub63-nonhilbert-duality/README.md"
       },
       {
         "title": "The Belyi–syzygy master criterion",
@@ -1487,7 +1789,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 155,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1721,7 +2023,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 184,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1733,7 +2035,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 184,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1745,7 +2047,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 184,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1757,7 +2059,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 184,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1769,7 +2071,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 184,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1966,7 +2268,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 186,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -1978,7 +2280,7 @@
         {
           "repo": "Foundation-0/math0",
           "number": 186,
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
