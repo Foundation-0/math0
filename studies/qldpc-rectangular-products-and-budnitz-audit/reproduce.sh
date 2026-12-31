@@ -12,6 +12,15 @@ scratch=$(mktemp -d "$PWD/../replay.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 export TMPDIR="$scratch" XDG_CACHE_HOME="$scratch/cache"
 sha256sum --quiet -c SHA256SUMS
+# The four large product JSONs are generated in an isolated copy, not tracked.
+# Preserve their original content hashes as separate acceptance tests.
+if [[ "$mode" != formal ]]; then
+    cp -R . "$scratch/study"
+    cd "$scratch/study"
+    python3 -I -B src/python/products.py --write > "$scratch/products.jsonl"
+    diff -u results/products.jsonl "$scratch/products.jsonl"
+    sha256sum --quiet -c GENERATED_SHA256SUMS
+fi
 if [[ "$mode" == schema ]]; then
     python3 -B tests/schema.py > "$scratch/schema.txt"
     diff -u results/schema.txt "$scratch/schema.txt"
@@ -86,4 +95,5 @@ done
 check_output layers.txt "$scratch/layers"
 formal
 sha256sum --quiet -c SHA256SUMS
+sha256sum --quiet -c GENERATED_SHA256SUMS
 echo 'All exact and formal checks passed.'

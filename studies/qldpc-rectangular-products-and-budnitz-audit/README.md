@@ -6,7 +6,7 @@ Two presentations of **[[6660,740,25]]** at check weight six score 69.44444. At 
 |---|---|
 | Which changes raised the distances? | [Construction, proofs and table of 21 cases](QLDPC_RECTANGULAR_BREAKTHROUGH.md) |
 | What are the exact parameters and degrees? | [One row per file](results/codes.csv) |
-| What are the actual checks and logical operators? | [Sparse matrices and both witnesses](data/codes/) |
+| What are the actual checks and logical operators? | [17 stored sparse matrices and witnesses](data/codes/) plus four reproducibly generated product codes |
 | How did the original examples perform? | [Ranks, degrees and exact scores](results/replay.jsonl) and [distance searches](results/distance.txt) |
 | Which results from the archive were checked independently? | [Five audits and six applications](BUDNITZ_PORTAL_AUDIT.md) |
 | Where is each mathematical statement? | [Catalogue](data/portal/catalog.jsonl) and [public link ledger](data/portal/links.jsonl) |
@@ -17,7 +17,7 @@ The strongest connection to the code search comes from counting differences. Equ
 
 ## Replaying the calculations
 
-Run the [replay script](reproduce.sh) from this directory. It verifies the manifest first and uses a temporary directory beside the package. The calculations run on the CPU. No downloads are needed with the dependencies installed.
+Run the [replay script](reproduce.sh) from this directory. It verifies SHA256SUMS first and uses a temporary directory beside the package. For quick, schema and full modes, it copies the tracked package into scratch, regenerates the four large product JSON files from data/products.json and results/layers.txt, compares the regenerated transcript and verifies the original byte hashes in GENERATED_SHA256SUMS before running any consumers. Formal-only mode does not require regeneration. The tracked checkout is unchanged. The calculations run on the CPU. No downloads are needed with the dependencies installed.
 
 | Invocation | Work performed |
 |---|---|
@@ -36,4 +36,4 @@ The [formal proofs](lean/) import only `Init`. They establish the pairing theore
 
 The [published schema](data/code.schema.json) permits at most 1,000 qubits and 10,000 rows per sector. Only [the 990-qubit code](data/codes/990-110-22.json) validates against it. The other 20 files use the same version 0.8 fields and exceed the length limit. The four cyclic products also exceed the row limits.
 
-Each file gives zero-based supports in `checks.X` and `checks.Z` and a logical witness in each part of `distance`. The suffix `-b` marks the second period-185 presentation. The confidence field reports local calculations. No file was submitted. The [source schema](https://github.com/unitaryfoundation/qldpc-challenge/blob/main/schema/code.schema.json) and its [licence](data/schema-LICENSE) are included unchanged.
+The 21-file population consists of 17 tracked JSON files and four generated files. To expand in a disposable copy, run `python3 -I -B src/python/products.py --write` and `sha256sum -c GENERATED_SHA256SUMS`; the normal replay automatically does this in scratch. Each file gives zero-based supports in `checks.X` and `checks.Z` and a logical witness in each part of `distance`. The suffix `-b` marks the second period-185 presentation. The confidence field reports local calculations. No file was submitted. The [source schema](https://github.com/unitaryfoundation/qldpc-challenge/blob/main/schema/code.schema.json) and its [licence](data/schema-LICENSE) are included unchanged.
