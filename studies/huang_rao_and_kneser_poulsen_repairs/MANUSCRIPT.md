@@ -4,6 +4,15 @@ An intersecting family of triples can have five degrees above \(n-2\) on seven p
 
 For expanding ball centres, a joint affine rank bound allows more residual dimensions when the initial affine hull is small. A separate example shows how a wall acquires a radial point mass. A cyclic identity for power differences holds even when the triangle used to interpret its terms degenerates.
 
+## Attribution and contribution scope
+
+Both preceding studies are open and unmerged at the pinned heads. These are sources of reuse, not externally accepted results or proof of worldwide priority. No identified source document for the false hypotheses is available; we state them as hypotheses tested here, not as errors attributed to named authors.
+
+- [Math0 #514, pinned report](https://github.com/Foundation-0/math0/blob/0a58096492a5f303c17a8a7a744bff1446c8490f/studies/hr3519-all-ranks/HR3519_ALL_RANKS_REPORT.md): Appendix A contains the tetrahedron, minimal empty-intersection argument and pair-cover lemma; the main theorem at k=3 and Sections 2 and 9 give the sharp degree threshold including n=8 and the seven-point example. This paper restates those results. Its additions relative to the pinned head are fuller written rank-three arguments and the size-10 link-count table.
+- [Math0 #516, pinned report](https://github.com/Foundation-0/math0/blob/29f3b405ce5790e1a055c1a6915881dd1300c627/studies/kp599-wall-local-criteria/KNESER_POULSEN_599_REPORT.md): Proposition C1 gives the residual criterion and linear-section proof (N0, citing Bezdek-Connelly Remark 1); Lemma 3.4 already includes the zero-dimensional point mass; Lemma B2 gives the cyclic identity, degenerate validity and noncollinear barycentric formula (likely classical). This paper restates those results. Its additions relative to that head are explicit five-point and two-ball counterexamples and collinear ownership examples.
+
+This is a comparison against the two pinned studies, not a literature priority search.
+
 ## I. Intersecting families of triples
 
 Write \([n]=\{1,\ldots,n\}\). A triple is a three-element subset, and a family is intersecting if any two members meet. A cover meets every member, and \(\tau\) is the smallest cover size. The empty family has \(\tau=0\). Each member of a nonempty intersecting family is itself a cover, so \(\tau\le3\).
@@ -12,7 +21,7 @@ The degree \(d(v)\) counts the members through \(v\). A vertex is high when \(d(
 
 ### The failed inference
 
-The inference under repair, stated in full: an intersecting family of triples in which every three members share a common point must have a common point overall, so its covering number is one. The draft under repair opens with this Helly-type step, and it is false.
+The inference under repair, stated in full: an intersecting family of triples in which every three members share a common point must have a common point overall, so its covering number is one. This is an explicitly stated false hypothesis tested here; no original draft author, URL or hash is available, and we do not attribute the mistake to #514 or an external author. The Helly-type step is false.
 
 The counterexample is the tetrahedron. All four triples of \(\binom{[4]}3\) omit distinct points. Any three omit three points in total and share the fourth. All four together have empty intersection, so there is no singleton cover. Every pair meets every triple, because a pair and a triple cannot be disjoint on four points. The covering number is two.
 
@@ -151,7 +160,7 @@ Both boundary searches find a family on seven points and rule one out on eight. 
 
 For paired configurations \(p_i,q_i\in\mathbb R^d\), the joint rank \(j\) is the affine dimension of the points \((p_i,q_i)\), and \(r\) is the affine dimension of the initial points. The equivalence under repair, stated in full: when every pairwise distance strictly increases, some affine map \(A\) has all residuals \(q_i-A(p_i)\) in a fixed two-dimensional linear space if and only if \(j\le d+2\).
 
-The draft proof under repair asserts this equivalence. One direction holds in general: if for an affine map \(A\) the vectors \(q_i-A(p_i)\) lie in a fixed two-dimensional linear space, then \(j\le r+2\le d+2\). The converse with bound \(d+2\) can fail even when every distance strictly grows.
+This is a false hypothesis tested here, not a claim attributed to #516 or another identified draft. One direction holds in general: if for an affine map \(A\) the vectors \(q_i-A(p_i)\) lie in a fixed two-dimensional linear space, then \(j\le r+2\le d+2\). The converse with bound \(d+2\) can fail even when every distance strictly grows.
 
 Take \(d=3\), \(p_i=(i,0,0)\) for \(0\le i\le4\), and
 
@@ -229,7 +238,7 @@ Let \(L\) be the span of centre differences. Here \(L=\mathbb R e_1\) and the ra
 
 The volume lemma under repair, stated in full: in the wall decomposition the radial pushforward \(\mu=(Y\mapsto\|Y\|^2)_*(\mathbf 1_Q\,dY)\) always has a density with respect to one-dimensional Lebesgue measure, so the wall volume is the convolution of the disk kernel with an absolutely continuous radial measure.
 
-For \(a=\dim L_0>0\) the asserted density is the polar formula \(h(s)=\tfrac12 s^{a/2-1}\sigma_{a-1}\{\theta:\|\theta\|=1,\ \sqrt{s}\theta\in Q\}\) for \(s>0\). The draft proof under repair relies on this density, and it fails when the projected dimension is zero.
+For \(a=\dim L_0>0\) the asserted density is the polar formula \(h(s)=\tfrac12 s^{a/2-1}\sigma_{a-1}\{\theta:\|\theta\|=1,\ \sqrt{s}\theta\in Q\}\) for \(s>0\). The universal density hypothesis tested here fails when the projected dimension is zero; no identified external draft is asserted to make this claim.
 
 Zero-dimensional Lebesgue measure gives the singleton mass one. Its pushforward by \(Y\mapsto\|Y\|^2\) is \(\delta_0\), the unit point mass at zero, since the map is constant on \(Q\).
 
