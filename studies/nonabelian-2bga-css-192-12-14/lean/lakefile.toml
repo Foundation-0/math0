@@ -1,0 +1,16 @@
+name = "nonabelian_2bga_certs"
+version = "0.1.0"
+defaultTargets = ["Main"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+maxHeartbeats = 0
+
+[[lean_lib]]
+name = "Nonabelian2BGACerts"
+roots = [
+  "LibPart", "CssData", "CssParity", "CssOrthWeight",
+  "CssEchX", "CssEchZ", "CssBackX", "CssBackZ",
+  "CssBiorthogonal", "CssLogical", "CssDistance", "CssCerts", "Main",
+]
