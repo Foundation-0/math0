@@ -4,9 +4,9 @@ import ThresholdCMI.ExactKLBudget
 /-!
 # Private-Tag CMI Sharpening
 
-Exact algebraic formalization of the private-tag threshold-learner CMI budget.
-Proves the `< 21` nats written baseline, the `300` nats Lean baseline,
-and the strictly sharper constant `C*` discovered by exact rational optimization.
+Checks comparisons of precomputed rational candidate budget values.
+The learner proof, transcendental enclosures and derivation of these values
+from CMI are not formalized here. No improved CMI theorem is stated.
 
 Budget formula (from the written proof, eq 16 and Part II):
   C_I     = ln2 + L²·CS·node·(1+transport)/(4·A²·omh)

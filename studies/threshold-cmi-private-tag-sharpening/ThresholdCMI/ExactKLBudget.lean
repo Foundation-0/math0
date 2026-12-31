@@ -3,8 +3,8 @@ import Init
 /-!
 # Exact Rational KL Budget
 
-Pure-`Init` formalization of exact rational enclosures for the transcendental
-constants appearing in the Steinke–Zakynthinou threshold CMI budget.
+Pure-`Init` checks on literal rational candidate enclosures used in a proposed
+CMI budget. The transcendental quantities themselves are not defined.
 
 All bounds are explicit `mkRat` values; every inequality is proved by
 `rw [Rat.lt_iff]; decide` (reduces to `Int` arithmetic).
@@ -15,9 +15,9 @@ namespace ThresholdCMI.ExactKLBudget
 
 /-! ## Fundamental constant enclosures
 
-Each pair `(lo, hi)` satisfies `lo < true_value < hi`.
-The proofs of correctness (integrals, series, algebraic numbers)
-are certified by the companion Python verifier and the written proof.
+The intended transcendental enclosure inequalities are external assumptions,
+not proved here. The following theorems compare the rational endpoints
+and check algebraic relations only.
 -/
 
 def ln2_lo : Rat := mkRat 2 3  -- 2/3 < ln 2  (midpoint rule on ∫₁² dt/t)
@@ -51,7 +51,7 @@ def eta_loose_lo : Rat := mkRat 1 8  -- η > 1/8
 def omh_loose_lo : Rat := mkRat 1 4  -- 1-2^{-1/2} > 1/4
 def ln1ps2_loose_hi : Rat := mkRat 3 2  -- ln(1+√2) < 3/2
 
-/-! ## Enclosure validity (all by `decide`) -/
+/-! ## Rational endpoint comparisons (all by `decide`) -/
 
 theorem ln2_lo_lt_hi : mkRat 2 3 < mkRat 3 4 := by
   rw [Rat.lt_iff]
