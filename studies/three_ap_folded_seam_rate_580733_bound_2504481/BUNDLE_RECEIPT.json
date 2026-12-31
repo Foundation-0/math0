@@ -1,0 +1,98 @@
+{
+  "certificate_sha256": "7e046522c66aed1a51121b9db13530168973b58f20354b24e9519034aaadb1c2",
+  "manifest_entries": 8,
+  "mutation": {
+    "result": {
+      "crash_as_kill": 0,
+      "crash_controls": 36,
+      "distinct_mutants": 18,
+      "semantic_baselines": 36,
+      "semantic_mutants": 36,
+      "wrong_scorer_crash_as_kill": 36
+    },
+    "stderr_bytes": 0,
+    "stdout_bytes": 140,
+    "stdout_sha256": "cea12eab6e684b7ac29167612c41d0871b8b4777a07df2db7e4f1527897f288b"
+  },
+  "oracle": {
+    "result": {
+      "base_depths": 3,
+      "cells": 1168,
+      "enlarged_margin_floor_1e12": 1178009,
+      "folded_polygons": 28,
+      "integer_power": [
+        33443,
+        42654
+      ],
+      "memory_traces": [
+        [
+          2,
+          0,
+          1,
+          "-3770243/135000000",
+          "875993/67500000"
+        ],
+        [
+          2,
+          1,
+          1,
+          "-3770243/135000000",
+          "875993/67500000"
+        ],
+        [
+          2,
+          0,
+          -2,
+          "-3770243/135000000",
+          "-875993/33750000"
+        ],
+        [
+          2,
+          1,
+          -2,
+          "-3770243/135000000",
+          "-875993/33750000"
+        ]
+      ],
+      "ordinary_margin_floor_1e12": 179388,
+      "terminal_rejections": 4
+    },
+    "stderr_bytes": 0,
+    "stdout_bytes": 389,
+    "stdout_sha256": "ac6d98eb584562bf007ff0582330913083a1d9b8302a7a0afb7d2774e2d953a8"
+  },
+  "primary": {
+    "result": {
+      "cells": 1168,
+      "enlarged_margin_floor_1e12": 1178009,
+      "finite": [
+        [
+          130321,
+          1290,
+          9030,
+          1,
+          497
+        ],
+        [
+          5764801,
+          572,
+          62,
+          5,
+          514
+        ]
+      ],
+      "ordinary_margin_floor_1e12": 179388,
+      "rate": "580733/1000000",
+      "strip_rows": 9
+    },
+    "stderr_bytes": 0,
+    "stdout_bytes": 186,
+    "stdout_sha256": "4bc73c9d870c34e446a574b02d29689fafd262b148d39a5c15cbb516ad7846d3"
+  },
+  "reaper": {
+    "group_pids_dead": 3,
+    "sigterm_ignored_dead": 1,
+    "timeouts": 1
+  },
+  "sealed_file_count": 9
+}
