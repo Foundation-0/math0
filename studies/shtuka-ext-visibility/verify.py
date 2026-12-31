@@ -100,7 +100,7 @@ print(summary_text, flush=True)
 
 
 def replay(module):
-    args = ['lake','env',str(Path.home() / '.local/bin/leanchecker'),'--fresh',module]
+    args = ['lake','env',os.environ.get('LEANCHECKER', 'leanchecker'),'--fresh',module]
     proc = run(args, stdout=PIPE, stderr=STDOUT, text=True)
     line = f'{module}\t{proc.returncode}'
     print(line, proc.stdout, flush=True)
