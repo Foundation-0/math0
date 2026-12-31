@@ -8,7 +8,7 @@ Study: [`erdos23-odd-girth-9-and-stability`](../studies/erdos23-odd-girth-9-and-
 
 | Statement | Status |
 |---|---|
-| `k = 3`: odd girth at least 7 gives `D_2 <= N^2/49` | Lean kernel-checked in earlier work; second certificate exact rational Python-verified |
+| `k = 3`: odd girth at least 7 gives `D_2 <= N^2/49` | Lean kernel-checked in [#309](https://github.com/Foundation-0/math0/pull/309); second certificate exact rational Python-verified |
 | `k = 4`: odd girth at least 9 gives `D_2 <= N^2/81` | exact rational Python-verified plus paper proof |
 | Stability, `O(eps^{1/3} N^2)` edit distance form | paper proof from the certificates; the sharp edit-distance form is open |
 | Equality only on balanced `C_7` and `C_9` blow-ups | exact rational Python-verified plus paper proof |
@@ -22,15 +22,15 @@ Study: [`nonsplit-brouwer-k3-r3-multihub`](../studies/nonsplit-brouwer-k3-r3-mul
 
 | Statement | Status |
 |---|---|
-| `gap_3 >= 1/200` for non-split graphs | paper proof with exact rational finite cases |
-| `gap_3 >= 1/6` for maximum degree `D >= 39` | paper proof with exact rational finite cases |
+| `gap_3 >= 1/200` for non-split graphs | conditional on unshipped earlier note; exact rational finite cases only |
+| `gap_3 >= 1/6` for maximum degree `D >= 39` | conditional on unshipped earlier note; exact rational finite cases only |
 | Sharp infimum `2 - sqrt(2)` | open |
 
 Unlock: peeling all high-degree hubs at once keeps the loss of order `1/D`, where peeling one hub at a time loses order 1.
 
 ## Positive-part differences
 
-Study: [`posdiff-small-n-exact-r2`](../studies/posdiff-small-n-exact-r2/README.md).
+Study: [`posdiff-small-n-exact-r2`](../studies/posdiff-small-n-exact-r2/README.md), extending the small-n study in [#307](https://github.com/Foundation-0/math0/pull/307).
 
 | Statement | Status |
 |---|---|

@@ -18,3 +18,5 @@ Each exits 0, takes about 9 s, with identical standard output (1758 bytes, SHA-2
 | File | SHA-256 |
 |---|---|
 | `verify_posdiff_why_peel.py` | `c6437f06fe237e164f8cf6542b3c2f47b1a462b05639183daf6c23092dd06a39` |
+
+This extends the small-n results in [Math0 #307](https://github.com/Foundation-0/math0/pull/307).

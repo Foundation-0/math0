@@ -2,14 +2,16 @@
 
 ## Verdict and dependencies
 
-For finite simple non-split graphs the argument below gives **gap_3 >= 1/200**. The simultaneous estimate alone gives **gap_3 >= 1/6 when maximum degree is at least 39**. The stronger coverage in degree comes from a separate induction with a finite certificate. Neither argument establishes the sharp infimum 2 - sqrt(2).
+Conditional on the earlier results listed below, for finite simple non-split graphs the argument gives **gap_3 >= 1/200**. The simultaneous estimate alone gives **gap_3 >= 1/6 when maximum degree is at least 39**. The stronger coverage in degree comes from a separate induction with a finite certificate. Neither argument establishes the sharp infimum 2 - sqrt(2).
 
-These are paper deductions with exact computational cases, without Lean verification or independent review.
+These are conditional deductions with exact computational cases, without Lean verification or a self-contained proof of the prerequisites. They must not be treated as established unconditional bounds.
 
 Write S_j for the top j eigenvalue sum in descending order, c(j)=j(j+1)/2, and
 Phi_j(R,z)=e(R)+c(j)-S_j(L(R)-diag z), with gap_j=Phi_j(R,0). Empty sums vanish. Marks z are nonnegative integers. A covering clique leaves an independent complement. Call a marked pair obstructed if every covering clique meets the positive support, vacuously true for non-split R. Lowering marks decreases Phi weakly.
 
-Inputs from the earlier rank-three Brouwer note (not shipped here) are the universal SOS floor gap_3 >= -21/4, the rank-one facts in Sections 3 and 7, the projection argument in Section 10.1 and HMT's gap_2 >= 0. For split graphs with covering clique size p, Grone-Merris gives S_j <= sum min(j,d_v) <= jp + e - binom(p,2) <= e+c(j), counting outside degrees exactly before truncation.
+Required assumptions from the earlier rank-three Brouwer note (not shipped here) are the universal SOS floor gap_3 >= -21/4, the rank-one facts in Sections 3 and 7, the projection argument in Section 10.1 and HMT's gap_2 >= 0. For split graphs with covering clique size p, Grone-Merris gives S_j <= sum min(j,d_v) <= jp + e - binom(p,2) <= e+c(j), counting outside degrees exactly before truncation.
+
+The related [Math0 #308](https://github.com/Foundation-0/math0/pull/308) reports the different floor -3 sqrt(3) and does not supply the exact dependency chain cited above. Until the original note or equivalent proofs are included, the implications in this report remain conditional. Finite rational checks do not establish the missing hypotheses.
 
 Thus split remainders have nonnegative gap independently of the induction. The marked rank-two proof below avoids relying on the longer Section 10 case analysis.
 

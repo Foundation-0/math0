@@ -15,12 +15,12 @@ python3 -I -B -W error probe_erdos23_neighbors.py --check-only
 python3 -I -B probe_erdos23_neighbors.py --self-test
 ```
 
-All modes exit 0 with empty standard error. Standard output SHA-256: `--check-only` `97ccdf32524aa3f4fc6e4da4074aadb71d8df63be3ab07f1f36e1d3c2db47780`, `--self-test` `ffb841b414dcc09179a3e1e89e653a5e7d85a56a7e8ed05fe3900c2d61f14c13`.
+All modes exit 0 with empty standard error. Standard output SHA-256: `--check-only` `4a7cd7bcad099e838bba178ae1ed84e27f9ca468d9c21a9058c7feda0e150531`, `--self-test` `c42abd0edcde0cb33155152d4a0ecdfd1c9c4a2b47c608a529c03a5bb32a4c75`.
 
 | File | SHA-256 |
 |---|---|
-| `probe_erdos23_neighbors.py` | `57a2a3248fde1badacff264c737bc87629f71e1047ab5812ba54eba9c4cc26cb` |
-| `ERDOS23_NEIGHBORS_CERT.json` | `d7747cd7af2bbb2198a492fc02cbab7af8b53675c21b28e880f3c62658b27ed1` |
+| `probe_erdos23_neighbors.py` | `bd969f16f62327684c96e929b52b91279c248867257eff58fd6aa32e03af01db` |
+| `ERDOS23_NEIGHBORS_CERT.json` | `f9c071eb5f8baacfbff3a9734a401fd57ef956f83948a254e85d8a53372cc947` |
 
 Status: exact Python verified, plus a written argument. Not Lean kernel-checked beyond the earlier odd girth 7 development.
 
