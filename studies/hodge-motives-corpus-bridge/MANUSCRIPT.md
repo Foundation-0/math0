@@ -9,9 +9,9 @@ J = J₃(𝕆) is the 27-dimensional Albert algebra with product X∘Y = ½(XY+Y
 | **Theorem 1.** The Jordan product is the cup product corrected by the inverse Lefschetz map | PROVED_EXACT_BRIDGE | KNOWN_SYNTHESIS (N0), explicit formula |
 | **Theorem 2.** Real Albert algebras: Hodge index at the unit ⇔ f₅ ≠ 0 | PROVED_EXACT_BRIDGE | KNOWN_SYNTHESIS (N0) |
 | **Theorem 3.** A smooth projective threefold with the cubic form of J₃(K) has nef canonical class, and ν(K_X) is a Jordan rank | PROVED_EXACT_BRIDGE | NEW_EXACT_BRIDGE (N1_prov) |
-| **Theorem 4.** No smooth complex projective threefold with K_X ≡ 0 has the cubic form of J₃(𝕆) and nef cone equal to the full cone Ω̄ | CERTIFIED_OBSTRUCTION | NEW_EXACT_BRIDGE (N1_prov) |
-| **Theorem 5.** Self-adjoint endomorphisms of a polarised motive satisfy Glennie's identity; the 20 intersection numbers of 1, A, B, C cannot see its failure; the sharp Glennie bound holds uniformly over all polarisations | bridge and obstruction; (c) conditional on an imported inequality | (a) N0, (b) witness and (c) comparison N1_prov |
-| **Theorem 6.** The Hodge index inequality on Eᵈ is the relative bound for equiangular lines, and equals the optimum of the sign-symmetrised three-point programme in all degrees | PROVED_EXACT_BRIDGE | identification N1_prov; the bound itself is N0 |
+| **Theorem 4.** No smooth complex projective threefold with K_X ≡ 0 has the cubic form of J₃(𝕆) and nef cone equal to the full cone Ω̄ | OBSTRUCTION conditional on cited geometric results | N1_prov |
+| **Theorem 5.** Self-adjoint endomorphisms of a polarised motive satisfy Glennie's identity; the 20 intersection numbers of 1, A, B, C cannot see its failure; the sharp Glennie bound holds for every E in the positive cone of the algebraic Albert model | bridge and obstruction; (c) conditional on an imported inequality | (a) N0, (b) witness and (c) comparison N1_prov |
+| **Theorem 6.** The Hodge index inequality on Eᵈ is the relative bound for equiangular lines, and equals the optimum of the sign-symmetrised three-point programme in all degrees | PROVED_EXACT_BRIDGE | model comparison; classical bound and prior SDP equality report, priority not established |
 | **Theorem A.** Upper bounds at cosine 1/7 in dimensions 14 to 40, below ⌊R⌋ in 16 of them | PROVED, self-contained | known methods and corpus arguments, credited in Appendix A |
 | **Theorem 7.** `pos` and Hodge numbers: one matrix, and what it loses | bridge and obstruction | N0; comparison (d) N1_prov |
 | **Theorem 8.** On the E₇ domain `pos` gives the correct Hodge numbers and is blind to whether the fixed form ±S polarises | bridge and obstruction | N0; the comparison with `pos` N1_prov |
@@ -23,7 +23,7 @@ N1_prov means: not found in a short, non-systematic literature search. No priori
 
 | Item | Exact statement used | Where used | Status |
 |---|---|---|---|
-| Unit Glennie inequality for J₃(𝕆) | ‖G₈(A,B,C)‖² ≤ det Γ₂·(det Γ₃)²/2592 for all A, B, C, with Γ₂, Γ₃ the Gram matrices of the traceless parts | Theorem 5(c) only | **Imported, not reproved here.** Theorem 4 of the study `math0#530` (issue `math0#523`). Two blinded reviews of that study failed on other statements and confirmed the constants; the repaired text then passed a third review with no open findings. It is not refereed. Theorem 5(c) is conditional on it |
+| Unit Glennie inequality for J₃(𝕆) | ‖G₈(A,B,C)‖² ≤ det Γ₂·(det Γ₃)²/2592 for all A, B, C, with Γ₂, Γ₃ the Gram matrices of the traceless parts | Theorem 5(c) only | **Imported, not reproved here.** [Theorem 4 of the merged study #530](https://github.com/Foundation-0/math0/blob/323051c19e1fa3bce2f65d9a3a5390bc61948aab/studies/j3o-f4-reduction-g8-vector/MANUSCRIPT.md) (issue `math0#523`). Not independently reproved here or refereed. Theorem 5(c) is conditional on it |
 | Upper bounds for equiangular lines at cosine 1/7, and the three-point optimum | Theorem 6(c), Theorem A | Theorem 6(c), (d) | **Internal.** Proved here in full. Earlier versions of the arguments are in `math0#524` and `math0#527` |
 | Classification of `ShtukaCondition` (door 5, Theorem 4.1) | none | – | **Not used.** Theorem 7(d) is proved from the definition, which is quoted there (`constantterm/gln@9924a35`, `Results/Clauses/Shtukas/Defs.lean`) |
 | Sharpness or attainment of the F₄-reduced bounds for G₈ and Q₈ | none | – | **Not used.** Equality in Theorem 5(c) is an explicit triple, checked here |
@@ -40,7 +40,7 @@ From the literature we use the results cited by name in the proofs.
 | Peirce rank 1, 2, 3 | numerical dimension of K_X; boundary types of the E₇ domain | rank of X ↦ E·X | PROVED_EXACT_BRIDGE, Thm 3, 8 | N1_prov / N0 |
 | J₃(𝕆) as a Néron–Severi algebra | abelian threefolds; Calabi–Yau threefolds with full nef cone | ρ ≤ b₂ = 15; classes f₁+mw+m²qf₂ | CERTIFIED_OBSTRUCTION, Thm 4, 5 | N1_prov |
 | Glennie G₈ ≠ 0 | Rosati-symmetric correspondences | composition is associative, so the symmetrised product is special | CERTIFIED_OBSTRUCTION, Thm 5(a) | N0 |
-| Bound ‖G₈‖² ≤ det Γ₂(det Γ₃)²/2592 | Hodge–Riemann form on primitive classes | Γ = minus the form, for every polarisation | PROVED_EXACT_BRIDGE, Thm 5(c), conditional on the unit inequality | N1_prov |
+| Bound ‖G₈‖² ≤ det Γ₂(det Γ₃)²/2592 | Hodge–Riemann form on primitive classes | Γ = minus the form, for E in the positive cone of the algebraic model | PROVED_EXACT_BRIDGE, Thm 5(c), conditional on the unit inequality | N1_prov |
 | Q₈ of a triple | triple intersection numbers | equal numbers, Q₈ = −4 and 0 | CERTIFIED_OBSTRUCTION, Thm 5(b) | N1_prov |
 | Three-point optimum R = d(a²−1)/(a²−d) (`math0#527`) | Hodge index on NS(Eᵈ) | L, F = Σxᵢxᵢᵗ | PROVED_EXACT_BRIDGE, Thm 6 | N1_prov |
 | N_{1/7}(30) ≤ 74 | the same index inequality | gives 75; the proof of 74 uses congruences of the Seidel matrix | CERTIFIED_OBSTRUCTION, Thm 6(d), A | N1_prov |
@@ -94,9 +94,9 @@ Its rank is 2+a, 2+2a, 3+3a for E of rank 1, 2, 3. Its inertia is (1, 2+3a) on �
 
 *Proof.* By Theorem 2(a) every nonzero E has a form of rank at least a+2 ≥ 3, so Lemma 1 applies. An ample class has E³ > 0 and index (1,ρ−1) by the Hodge index theorem, so it lies in Ω by Theorem 2(a). Hence nef classes lie in Ω̄. For E ∈ Ω̄, E² ≡ 0 means E^# = 0, that is rank ≤ 1, and E³ = 0 means rank ≤ 2. The last sentence is abundance for threefolds (Miyaoka, Kawamata). ∎ [minimal]
 
-*Remarks.* (1) The number 3 is sharp: (ℙ¹)³ has D³ = 6xyz, minimal rank 2, and K not nef. (2) The theorem is not empty. For an elliptic curve E one has NS(E³)_ℝ = J₃(K) with D³ = 6N, where K = End(E)⊗ℝ = ℝ, ℂ, or ℍ (supersingular, characteristic p), with ρ = 6, 9, 15. The fourth case would need ρ = 27 > b₂ = 15. (3) "Rank" in Lemma 1 is the rank of the bilinear form of e. In Theorem 3 it is at least a+2, while ν(K_X) is the Jordan rank of K_X. (4) Low-rank points of cubic forms and exceptional divisors are studied by Cascini–Tasin and by Bisi–Cascini–Tasin. The conclusion "no class of rank ≤ 2 implies K nef" was not found in the parts of these two papers that were consulted.
+*Remarks.* (1) The number 3 is sharp: (ℙ¹)³ has D³ = 6xyz, minimal rank 2, and K not nef. (2) The theorem is not empty. For an elliptic curve E one has NS(E³)_ℝ = J₃(K) with D³ = 6N, where K = End(E)⊗ℝ = ℝ, ℂ, or ℍ (supersingular, characteristic p), with ρ = 6, 9, 15. These examples all have K_X ≡ 0 and do not exhibit ν = 1, 2 or 3. The fourth case would need ρ = 27 > b₂ = 15. (3) "Rank" in Lemma 1 is the rank of the bilinear form of e. In Theorem 3 it is at least a+2, while ν(K_X) is the Jordan rank of K_X. (4) Low-rank points of cubic forms and exceptional divisors are studied by Cascini–Tasin and by Bisi–Cascini–Tasin. The conclusion "no class of rank ≤ 2 implies K nef" was not found in the parts of these two papers that were consulted.
 
-**Theorem 4.** There is no smooth complex projective threefold X with K_X ≡ 0, with the cubic form of J₃(𝕆), and with nef cone equal to Ω̄.
+**Theorem 4 (using the cited semiampleness result).** There is no smooth complex projective threefold X with K_X ≡ 0, with the cubic form of J₃(𝕆), and with nef cone equal to Ω̄.
 
 *Proof.* Suppose X exists.
 
@@ -116,7 +116,7 @@ Then f(m)² ≡ 2m²q f₁f₂ + m²w² ≡ 0. In the coordinates above f(m) is 
 
 *Step 5: contradiction.* Write b(D) = c₂(X̃)·π\*D. For every m > 0 we have b(f(m)) + b(f(−m)) = 2b(f₁) + 2m²q b(f₂) with b(f₁) ≥ 0. Let σ = σ(m) be the sign with the larger value. Then b(f(σm)) ≥ m²q b(f₂) > 0. Only these selected divisors are used from now on.
 
-By Lazić–Oguiso–Peternell, Proposition 2.2(ii), a nef Cartier divisor L on X̃ that is *not* semiample has L³ = 0 and L·c₂(X̃) = 0. So L = π\*f(σm) is semiample. As L² ≡ 0 and L is not 0, a multiple defines a fibration X̃ → B onto a curve with connected fibres. A general fibre F is smooth with K_F = 0 and trivial normal bundle, so c₂(X̃)·F = e(F) is 24 (K3 surface) or 0 (abelian surface). L is numerically a positive multiple of F and b(f(σm)) > 0, hence F is a K3 surface and c₂(X̃)·F = 24.
+By Lazić–Oguiso–Peternell, [arXiv:1601.01273v3](https://arxiv.org/html/1601.01273v3), Proposition 2.2(ii) (an external geometric input, not a finite check here), a nef Cartier divisor L on X̃ that is *not* semiample has L³ = 0 and L·c₂(X̃) = 0. So L = π\*f(σm) is semiample. As L² ≡ 0 and L is not 0, a multiple defines a fibration X̃ → B onto a curve with connected fibres. A general fibre F is smooth with K_F = 0 and trivial normal bundle, so c₂(X̃)·F = e(F) is 24 (K3 surface) or 0 (abelian surface). L is numerically a positive multiple of F and b(f(σm)) > 0, hence F is a K3 surface and c₂(X̃)·F = 24.
 
 Let g be the primitive generator of the ray of F in the lattice N¹(X̃)_ℤ of integral divisor classes modulo numerical equivalence. Then F = r g and L = κ g with positive integers r, κ, and c₂(X̃)·g = 24/r ≤ 24. So b(f(σm)) = 24κ/r ≤ 24κ. The classes π\*f₁, π\*f₂, π\*w are linearly independent. Choose one integral linear form ℓ on N¹(X̃)_ℤ, independent of m, with ℓ(π\*f₁) ≠ 0 and ℓ(π\*f₂) = ℓ(π\*w) = 0. Then κ divides ℓ(L) = ℓ(π\*f₁). Therefore
 
@@ -148,7 +148,7 @@ They are the identities of degree 8 and 9 of Glennie (Pacific J. Math. 16, 1966)
 
 All 20 numbers V_iV_jV_k with V = (1,A,B,C), i ≤ j ≤ k, agree. The nonzero ones are 1³ = 6 and 1AA = 1BB = −6, 1CC = −2. Hence no function of these 20 numbers equals Q₈, |Q₈| or ‖G₈‖, or decides whether G₈ = 0. In particular no Hodge–Riemann, Lorentzian or mixed-volume inequality on the span of the four classes separates the two triples.
 
-(c) *The sharp bound holds for every polarisation, conditional on the unit case.* Assume the unit Glennie inequality of §1. For E ∈ Ω and classes X₁,…,X_r let
+(c) *The sharp bound holds for every positive E in the algebraic Albert model, conditional on the unit case.* No smooth projective variety with the Albert cubic form is constructed here. Assume the unit Glennie inequality of §1. For E ∈ Ω and classes X₁,…,X_r let
 
 > Γ^E_ij = (2/3)t(Xᵢ)t(Xⱼ) − 6(E·Xᵢ·Xⱼ)/E³, t(X) = 3(E²X)/E³.
 
@@ -243,7 +243,7 @@ with k = 6 for B_∞. The result is a polynomial in x and z with integer coeffic
 
 This proves (c). The two-point tests need no separate treatment, since a kernel independent of z is admissible. As a check, the program also verifies them directly: 1+½m(P_k^d(1/a)+P_k^d(−1/a)) and the corresponding bound for k ≥ 6 have polynomials with 8, 0, 30, 42, 63 and 97 terms, all with positive coefficients. The kernel K_z(x,y) = (f_xL_z^{d−1})(f_yL_z^{d−1}) − (f_xf_yL_z^{d−2})(L_zᵈ) is a polynomial, it is equivariant, and it is positive semidefinite by the index theorem for the ample class L_z. So it is admissible. ∎
 
-The bounds in (a) and (b) are classical (Lemmens–Seidel, Gerzon). New here, as far as we know, is the identification with the index theorem on Eᵈ together with (c): in this range the programme P(d,a) adds nothing to the Hodge index theorem. The improvements in (d) use congruences. We do not claim that only congruences can improve the bound: (c) is a statement about one relaxation. The first Hodge–Riemann relation not covered by (c) is the one in degree 2. By the last displayed formula it is a four-point condition.
+The bounds in (a) and (b) are classical (Lemmens–Seidel, Gerzon). The relationship with the three-point SDP has prior art. Barg–Yu, [arXiv:1311.3219](https://arxiv.org/html/1311.3219), §2 and Remark 3.3, apply the SDP and identify the relative bound with the LP; the SDP is at least as strong. Yu, [arXiv:1609.01036](https://arxiv.org/html/1609.01036), Theorems 1.1 and 2.6, proves the plateau upper bound (a²−2)(a²−1)/2 for a²−2 ≤ d ≤ 3a²−16 (our inverse-angle notation). At d = a²−2 it equals R by substitution. De Laat–Machado–de Oliveira Filho–Vallentin, [arXiv:1812.06045v2](https://arxiv.org/html/1812.06045v2), §5.1.2, following their Theorem 5.5, already explicitly report that the SDP gives the relative bound for d ≤ a²−2; §5.2 discusses the three-point and higher-point numerical comparisons. This is prior reporting of the equality, not a new numerical observation here. We have not established whether a separate all-parameter proof for exactly the continuous all-degree sign-symmetrised formulation P(d,a) is implicit in their work. The contribution asserted in (c) is a self-contained certificate for the specified P(d,a) and its interpretation in terms of Hodge index on Eᵈ, not priority for the SDP equality or the relative bound. The improvements in (d) use congruences. We do not claim that only congruences can improve the bound: (c) is a statement about one relaxation. The first Hodge–Riemann relation not covered by (c) is the one in degree 2. By the last displayed formula it is a four-point condition.
 
 ## 7. Relative position and Hodge numbers
 
@@ -336,12 +336,13 @@ Positivity in degree one is a statement about one real component of {N ≠ 0}, a
 - Looijenga, Lunts, *A Lie algebra attached to a projective variety*, alg-geom/9604014 (Jordan–Lefschetz modules; the case (E₇,E₆); the Calabi–Yau question in (4.10), p. 29).
 - Günaydin, Kidambi, *Octonionic magical supergravity, Niemeier lattices, and exceptional and Hilbert modular forms*, arXiv:2209.05004, §13 (ample cone equal to the positive cone).
 - Garibaldi, Petersson, Racine, *Albert algebras over ℤ and other rings*, Forum Math. Sigma 11 (2023), Remark 12.5 (reducedness over global fields).
-- Lazić, Oguiso, Peternell, *Nef line bundles on Calabi–Yau threefolds, I*, arXiv:1601.01273, Propositions 2.1 and 2.2(ii). Oguiso, *On algebraic fiber space structures on a Calabi–Yau 3-fold*, Int. J. Math. 4 (1993); cited through the former and not read directly.
+- Lazić, Oguiso, Peternell, *Nef line bundles on Calabi–Yau threefolds, I*, arXiv:1601.01273v3, Propositions 2.1 and 2.2(ii). Oguiso, *On algebraic fiber space structures on a Calabi–Yau 3-fold*, Int. J. Math. 4 (1993); cited through the former and not read directly.
 - Mori, *Threefolds whose canonical bundles are not numerically effective*, 1982. Kollár, *Extremal rays on smooth threefolds*, Ann. Sci. ENS 24 (1991), Main Theorem 1.1 (all characteristics).
 - Cascini, Tasin, *On the Chern numbers of a smooth threefold*, arXiv:1412.1686. Bisi, Cascini, Tasin, *Forms and complex manifolds*, arXiv:2511.06484. Wilson, *The topology of Calabi–Yau threefolds with Picard number three*, arXiv:2202.05202. All read in part.
 - Glennie, *Some identities valid in special Jordan algebras but not valid in all Jordan algebras*, Pacific J. Math. 16 (1966).
 - Bachoc, Vallentin, *New upper bounds for kissing numbers from semidefinite programming*, math/0608426, §3. Kuryatnikova, Vera, *Generalizations of Schoenberg's theorem on positive definite kernels*, arXiv:1904.02538, Theorem 2.
 - NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov, formula 18.10.4 (integral representation of Gegenbauer polynomials).
+- Barg and Yu, *New bounds for equiangular lines*, arXiv:1311.3219; Yu, *New bounds for equiangular lines and spherical two-distance sets*, arXiv:1609.01036; de Laat, Machado, de Oliveira Filho and Vallentin, *k-point semidefinite programming bounds for equiangular lines*, arXiv:1812.06045v2.
 - Lemmens, Seidel, *Equiangular lines*, J. Algebra 24 (1973). Greaves, Koolen, Munemasa, Szöllősi, *Equiangular lines in Euclidean spaces*, arXiv:1403.2155. Greaves, *Equiangular line systems and switching classes containing regular graphs*, arXiv:1612.03644. Greaves, Syatriadi, Yatsyna, *Equiangular lines in low dimensional Euclidean spaces*, arXiv:2002.08085. Djaljapayan, Liao, Yu, *Extremal equiangular lines in fixed dimension and at a prescribed angle*, arXiv:2611.34855.
 - Nikolenko, Semenov, Zainoulline, *Motivic decomposition of anisotropic varieties of type F₄ into generalized Rost motives*, math/0502382, Theorem 1.1.
 - Friedman, Laza, *Semi-algebraic horizontal subvarieties of Calabi–Yau type*, arXiv:1109.5632.
