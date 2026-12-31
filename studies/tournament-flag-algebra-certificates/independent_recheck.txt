@@ -1,0 +1,92 @@
+SELF-AUDIT OK  float_literals=0 true_div=0 pow_op=0 assert=0 math_attrs<= comb,factorial,gcd,prod
+STUDY_DIR .
+ENUM tournament n=1 classes=1 sum_N!/Aut=1 =2^0
+ENUM tournament n=2 classes=1 sum_N!/Aut=2 =2^1
+ENUM tournament n=3 classes=2 sum_N!/Aut=8 =2^3
+ENUM tournament n=4 classes=4 sum_N!/Aut=64 =2^6
+ENUM tournament n=5 classes=12 sum_N!/Aut=1024 =2^10
+ENUM tournament n=6 classes=56 sum_N!/Aut=32768 =2^15
+ENUM tournament n=7 classes=456 sum_N!/Aut=2097152 =2^21
+ENUM graph n=3 classes=4 labelled=8
+ENUM graph n=4 classes=11 labelled=64
+ENUM graph n=5 classes=34 labelled=1024
+ENUM graph n=6 classes=156 labelled=32768
+ENUM 3graph n=3 classes=2 labelled=2
+ENUM 3graph n=4 classes=5 labelled=16
+ENUM 3graph n=5 classes=34 labelled=1024
+ENUM triangle-free graph n=3 classes=3 labelled=7
+TARGETS |E5|=2 |E7|=12 regular7=3 LT7=10
+MASKS G3=99328 P7=238754 carousel=232512 cone=8 other7=232706 sandwich=9 twotop=2 E5=[9, 200] E7=[32834, 32859, 32899, 32900, 35908, 35970, 36097, 36102, 39040, 232512, 232706, 238754]
+G3 scores=[2, 2, 2, 3, 4, 4, 4] self_converse=True blue_first_iso=False converse_iso=True pivot_beats_blue_iso=False same_backward_iso=False
+G3 SK-5.5 cross-check: H_(RB)^3 = the certified G3; H_(BR)^3 = carousel R7 (SK Prop 5.10(a)) OK
+CERT G3 sha256=4346c0b227d4ebf6370ef0f1abdfedd22bcf9476b177bbd305917008929757e3 family=tournament N=7 models=456 U=7/64 min_slack=0 tight=10 rank/dim=8/12,46/64,46/64,23/32,32/32,32/32,32/32,23/32,32/32,32/32,32/32,23/32,32/32,32/32,23/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT E7 sha256=0e6ff360eb31d2dcc8e36130373371336881fc6bc290e0719f49f31cad132ce5 family=tournament N=7 models=456 U=29677956948497/1008000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT P7 sha256=df5656c5e5b1ec767d7838e2957fc9dba6fbfd7f37990c23c0c3f42f127e4aff family=tournament N=7 models=456 U=30844564081627/5040000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT other7 sha256=a8fb53202d33622e950e66d8c8c2224acb4c68b78217debb6ac554dc370646b1 family=tournament N=7 models=456 U=3710977427979/560000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT E5 sha256=2f7652e27b340ca663b3574e10a31c655bb9bb8ad0137f26365d7bb010a5a184 family=tournament N=7 models=456 U=493500608922449/5040000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT sandwich sha256=be577a8c804c605c2cfdbe96cbc08cea5d838f8ac12272d98b9658d5e2a4b85a family=tournament N=7 models=456 U=92820251231759/1008000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT twotop sha256=764e0ca8cc5ab5bc0ed370a7c0b6e1a8721a8718f0dc2fec411541f180f431c6 family=tournament N=7 models=456 U=652060840317319/5040000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT cone sha256=3a44aa06772c58215e0e178a22f0cef17b30287c97318fb283d099619ba71fc5 family=tournament N=7 models=456 U=1037171102205593/5040000000000000 min_slack=1/5040000000000000 tight=0 rank/dim=12/12,64/64,64/64,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32,32/32 types=1:0,3:0,3:2,5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT Reg7 sha256=408f2f948ed89bad9118251afc699e8c03ba2c8c83629db2cf3969043ac2db2f family=tournament N=7 models=456 U=1/64 min_slack=0 tight=26 rank/dim=23/32,32/32,29/32,32/32,23/32,29/32,29/32,32/32,23/32,32/32,29/32,23/32 types=5:0,5:2,5:8,5:9,5:64,5:65,5:66,5:67,5:72,5:80,5:81,5:200
+CERT C3 sha256=8540b13e9a63ba2afd0159f9816d240ab7747d064b0bcfff1543f3198bcd8234 family=tournament N=3 models=2 U=1/4 min_slack=0 tight=2 rank/dim=1/2 types=1:0
+CERT Mantel sha256=5f1d9960ca8ef430a5a46e1f4c0fca2f4fe6b8eebcdf12795a1d7579e5e3508c family=graph N=3 models=3 U=1/2 min_slack=0 tight=2 rank/dim=1/2 types=1:0
+CERT two_triples sha256=5036f9346a1753b5a68a855e6d8097a5176d84712387c1a3c80a03d82c399616 family=3graph N=4 models=5 U=3/4 min_slack=0 tight=3 rank/dim=1/2 types=2:0
+G3-STABILITY w=(3 if root outdeg in {0,3} else -1) rank(1000Z-Dww^T)=8/12 PSD=yes tight=locally_transitive (10/10) min_nonLT_slack=66534694309/7257600000000 >= 1/125 slack>=d_diamond/125:True contrast=12(p-1/2)^2 coefficient 144/1000
+CAROUSEL support7=10 (=LT classes) words(G3)=14 words(regular)=2 d(C3)=1/4 d(R4)=1/2
+
+TABLE name | exact L | exact U | tight | L<=U | independent | report_match
+ROW G3 | 7/64 | 7/64 | 10 | True | PASS | MATCH
+ROW E7 | 56108202426326324953064665589091669/3200000000000000000000000000000000000 | 29677956948497/1008000000000000 | 0 | True | PASS | MATCH
+ROW P7 | 5/817 | 30844564081627/5040000000000000 | 0 | True | PASS | MATCH
+ROW other7 | 5/817 | 3710977427979/560000000000000 | 0 | True | PASS | MATCH
+ROW E5 | 12529952703340036510511/128000000000000000000000 | 493500608922449/5040000000000000 | 0 | True | PASS | MATCH
+ROW sandwich | 11781140603512632422150921/128000000000000000000000000 | 92820251231759/1008000000000000 | 0 | True | PASS | MATCH
+ROW twotop | 369040361812831384245/2852440135683721049728 | 652060840317319/5040000000000000 | 0 | True | PASS | MATCH
+ROW cone | 32010290058005404885595/156250067313584594045762 | 1037171102205593/5040000000000000 | 0 | True | PASS | MATCH
+ROW Reg7 | 1/64 | 1/64 | 26 | True | PASS | MATCH
+ROW C3 | 1/4 | 1/4 | 2 | True | PASS | MATCH
+ROW Mantel | 1/2 | 1/2 | 2 | True | PASS | MATCH
+ROW two_triples | 3/4 | 3/4 | 3 | True | PASS | MATCH
+SHARP (L==U): G3,Reg7,C3,Mantel,two_triples
+CMP G3: 7/32 - U == 7/64                                           OK
+CMP E7: C7 - U > 0.02232008                                        OK
+CMP E5: C5 - U > 0.06817091                                        OK
+CMP sandwich: C5 - U > 0.07400412                                  OK
+CMP E5: 1.5668/16 - U == 41391077551/5040000000000000              OK
+CMP E5: 1.5668/16 - U > 0.00000821                                 OK
+CMP E5: 16U == 493500608922449/315000000000000 < 1.5668            OK
+CMP E5: L5 > 717435971/(16*458066416)                              OK
+CMP E7: L7 > 71/4096                                               OK
+CMP P7: 120/2801/7 == 120/19607                                    OK
+CMP P7: 120/19607 - U == 4376007362773/14117040000000000000        OK
+CMP P7: 120/19607 - U > 3.099e-7                                   OK
+CMP P7: U - L == 8854689259/4117680000000000000                    OK
+CMP P7: U - L < 2.151e-9                                           OK
+CMP P7/other7: 64U < 1                                             OK
+CMP other7: 1/64 - U == 5039022572021/560000000000000              OK
+CMP twotop: 5B/2 - U > 0.26437451                                  OK
+CMP cone: 5B/2 - U > 0.18796375                                    OK
+CMP B in BLPP interval (0.157500667,0.157500672)                   OK
+CMP P7/other7 L == 5/817 == 7!/(7^7-7)                             OK
+CMP L_D closed form 5x(1-x)^4/(2(1-x^5))                           OK
+CMP C5 in [0.166087705387, 0.166087705387]  C7 in [0.051762500207, 0.051762500207] (12 d.p.)
+CMP 5B/2 in [0.393751667621, 0.393751667622]
+DEC G3           U_up9=0.109375000 report=0.109375000 OK
+DEC E7           U_up9=0.029442418 report=0.029442418 OK
+DEC P7           U_up9=0.006119954 report=0.006119954 OK
+DEC other7       U_up9=0.006626746 report=0.006626746 OK
+DEC E5           U_up9=0.097916788 report=0.097916788 OK
+DEC sandwich     U_up9=0.092083583 report=0.092083583 OK
+DEC twotop       U_up9=0.129377151 report=0.129377151 OK
+DEC cone         U_up9=0.205787918 report=0.205787918 OK
+DEC Reg7         U_up9=0.015625000 report=0.015625000 OK
+DEC C3           U_up9=0.250000000 report=0.250000000 OK
+DEC Mantel       U_up9=0.500000000 report=0.500000000 OK
+DEC two_triples  U_up9=0.750000000 report=0.750000000 OK
+DEC L_E5         0.097890255495 report=0.097890255495 OK
+DEC L_E7         0.017533813258 report=0.017533813258 OK
+DEC L_cone       0.204865768114 report=0.204865768114 OK
+DEC L_sandwich   0.092040160965 report=0.092040160965 OK
+DEC L_twotop     0.129377075156 report=0.129377075156 OK
+
+INDEPENDENT RECHECK PASS 12/12 certificates

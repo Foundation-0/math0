@@ -1,0 +1,14 @@
+AST OK  floats=0 true_div=0 assert=0 imports=stdlib
+Mantel killed 47 survivors 0
+C3 killed 47 survivors 0
+two_triples killed 46 survivors 0
+E5 killed 159 survivors 0
+E7 killed 159 survivors 0
+G3 killed 159 survivors 0
+P7 killed 159 survivors 0
+other7 killed 159 survivors 0
+sandwich killed 159 survivors 0
+twotop killed 159 survivors 0
+cone killed 159 survivors 0
+Reg7 killed 135 survivors 0
+PASS killed 1547 survivors 0 rate 100%
