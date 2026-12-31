@@ -2,6 +2,8 @@
 
 This study proves exact bounds for two problems. The first counts sums of labelled families of Fibonacci words. The second bounds the loss `L(V) = sum_j c_n(M v_j) - sum_i h_i`, the excess of truncated column content over the Smith baseline, for a matrix over a discrete valuation ring. The proofs and finite checks are intended for readers who want to reproduce the calculations.
 
+The two-family size region, corner deficit and prefix maximum are already established in [carry-free-zeckendorf-duality](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/carry-free-zeckendorf-duality/FINDINGS.md). Part 1 generalizes that argument to three or more labelled families; Part 2 is a separate application of Smith normal form and valuation bookkeeping. Neither part asserts global priority.
+
 ## Results
 
 - **Fibonacci words.** The interval `[0, F_(n+2))` has `n` usable positions and a block budget of `n+1`. A tuple of positive family sizes is realizable with no carries precisely when there are nonnegative budgets `a_i` adding to `n+1` and each size is at most `F_(a_i+1)`.

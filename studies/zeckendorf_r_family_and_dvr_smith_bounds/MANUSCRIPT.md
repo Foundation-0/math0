@@ -2,6 +2,8 @@
 
 The first theorem characterizes which sizes can occur simultaneously in labelled families of Fibonacci words whose sums require no carries. It also gives the largest sumset in a range of prefix windows. The second theorem gives the greatest change in truncated matrix content at a prescribed determinant valuation in any rank.
 
+The two-family size region, corner deficit and prefix maximum are already established in [carry-free-zeckendorf-duality](https://github.com/Foundation-0/math0/blob/b1356b24424d1c9a3067aa07065c48a114ce1ded/studies/carry-free-zeckendorf-duality/FINDINGS.md). Part 1 generalizes that argument to three or more labelled families; Part 2 is a separate application of Smith normal form and valuation bookkeeping. Neither part asserts global priority.
+
 ## 1. Carry-free Fibonacci words
 
 Use `F_0=0`, `F_1=1`, and `F_(j+2)=F_(j+1)+F_j`. A legal word uses each Fibonacci number from `F_2` onward at most once, and its support contains no consecutive indices. Zeckendorf's theorem gives each nonnegative integer a unique legal word, with the empty word for zero.
