@@ -1,0 +1,16 @@
+SELFTEST PASS macwilliams-involution shadow-bruteforce(n<=5) ame-subsets(n<=8) ldl locality
+PASS detect09 route=moment n=9 K0=109 d=2 q=2 U=108 blocks=15 G>0 floor(1e9*G)=17418487 G_digits=48/49 cert_sha256=eabbaada84ce0edd
+PASS detect11 route=shell n=11 K0=450 d=2 q=2 U=449 blocks=10 G>0 floor(1e9*G)=251259259 G_digits=3/4 cert_sha256=a1c43476799331fa
+PASS detect13 route=moment n=13 K0=1836 d=2 q=2 U=1835 blocks=19 G>0 floor(1e9*G)=706042883 G_digits=42/42 cert_sha256=f39bf1cdf9469b14
+PASS detect15 route=moment n=15 K0=7454 d=2 q=2 U=7453 blocks=21 G>0 floor(1e9*G)=153300961 G_digits=84/84 cert_sha256=66a6f12cee1f703d
+PASS detect17 route=moment n=17 K0=30160 d=2 q=2 U=30159 blocks=23 G>0 floor(1e9*G)=4011747 G_digits=85/88 cert_sha256=06957220a6f51471
+PASS detect19 route=moment n=19 K0=121738 d=2 q=2 U=121737 blocks=25 G>0 floor(1e9*G)=17254981 G_digits=99/100 cert_sha256=4aca6b96f960f03f
+PASS detect21 route=moment n=21 K0=490512 d=2 q=2 U=490511 blocks=27 G>0 floor(1e9*G)=6685940 G_digits=90/92 cert_sha256=86c23643abf3b376
+PASS detect23 route=moment n=23 K0=1973834 d=2 q=2 U=1973833 blocks=29 G>0 floor(1e9*G)=1286867 G_digits=103/106 cert_sha256=564e9fe3acc13831
+PASS detect25 route=moment n=25 K0=7934975 d=2 q=2 U=7934974 blocks=31 G>0 floor(1e9*G)=633965 G_digits=102/105 cert_sha256=5ad8a12af57a1792
+PASS code05 route=lp n=5 K0=7 d=2 q=2 U=6 blocks=1 G>0 floor(1e9*G)=1000000000 G_digits=1/1 cert_sha256=fa3a039f31d23db0
+PASS code10 route=lp n=10 K0=25 d=3 q=2 U=24 blocks=1 G>0 floor(1e9*G)=1000000000 G_digits=1/1 cert_sha256=38b12b7d08149805
+PASS ame04 route=two-copy n=4 K0=1 d=3 q=2 U=0 blocks=1 G>0 floor(1e9*G)=500000000 G_digits=1/1 cert_sha256=06db8753b971a16e
+PASS ame08 route=two-copy n=8 K0=1 d=5 q=3 U=0 blocks=3 G>0 floor(1e9*G)=395061728 G_digits=2/2 cert_sha256=03389deaffb3c523
+PASS ame12 route=two-copy n=12 K0=1 d=7 q=4 U=0 blocks=6 G>0 floor(1e9*G)=79101562 G_digits=2/4 cert_sha256=2cb7e5d11a4cdc02
+SUMMARY 14/14 certificates independently verified
