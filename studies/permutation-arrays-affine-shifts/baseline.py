@@ -1,5 +1,6 @@
 """Apply Supplement Theorem C prime and the December table at every target."""
 import json
+import sys
 from math import gcd, isqrt
 from pathlib import Path
 
@@ -71,7 +72,7 @@ def sweep(data):
                    previous=previous, size=candidate, gain=candidate-previous)
 
 
-def check():
+def check(arrays):
     data = json.loads(Path("sources.json").read_text(encoding="utf8"))
     rows = list(sweep(data))
     cells = [x for x in rows if x["gain"] > 0]
@@ -82,7 +83,7 @@ def check():
     if actual != [(x["n"], x["d"], x["size"], x["size"]*(x["size"]-1)//2)
                   for x in cells]:
         raise ValueError("array counts")
-    if {f.name for f in Path("arrays").iterdir()} != {str(x["n"])+".pa" for x in cells}:
+    if {f.name for f in Path(arrays).iterdir()} != {str(x["n"])+".pa" for x in cells}:
         raise ValueError("unexpected witness list")
     for x in rows:
         print(x["n"], x["table"], x["mols"], x["kronecker"], x["ipc"],
@@ -90,4 +91,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    check(sys.argv[1])

@@ -28,10 +28,10 @@ def damage(raw):
     yield "trailing", raw+b"\0\0"
 
 
-def main(binary):
+def main(binary, arrays):
     trials = 0
     with TemporaryDirectory() as folder:
-        for pa in sorted(Path("arrays").glob("*.pa")):
+        for pa in sorted(Path(arrays).glob("*.pa")):
             test = Path(folder)/pa.name
             good = run([binary, "--check", str(pa)], capture_output=True)
             if good.returncode or not good.stdout.startswith(pa.stem.encode()+b" "):
@@ -55,4 +55,4 @@ def main(binary):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

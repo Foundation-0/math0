@@ -1,6 +1,6 @@
 # How to check the arrays
 
-The 21 files contain 171,098 rows and 831,036,714 unordered pairs within arrays. In `counts.txt` the columns give length, measured minimum distance, rows and pairs.
+The 21 reproducibly generated (not tracked) files contain 171,098 rows and 831,036,714 unordered pairs within arrays. In `counts.txt` the columns give length, measured minimum distance, rows and pairs.
 
 ## Three distance checks
 
