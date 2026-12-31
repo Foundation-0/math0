@@ -61,6 +61,15 @@ def cases():
         z['extras']['seven'][key]=value
         yield title,[z,q]
     z=deepcopy(w)
+    z['extras']['seven']=['0123','01234567',[0,1,2,4,8]]
+    yield 'seven-eight-vertex',[z,q]
+    z=deepcopy(w)
+    z['panels']['C4']=deepcopy(z['panels']['C5'])
+    yield 'panel-C4-as-C5',[z,q]
+    z=deepcopy(w)
+    z['long']['AAA'],z['long']['EEEEE']=z['long']['EEEEE'],z['long']['AAA']
+    yield 'long-AAA-EEEEE-swap',[z,q]
+    z=deepcopy(w)
     z['base']['m']=True
     yield 'boolean',[z,q]
     z=deepcopy(w)

@@ -39,7 +39,7 @@
       "pass": true,
       "stderr_bytes": 0,
       "stdout_bytes": 101,
-      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+      "stdout_sha256": "5f68233109359ebfd690f97c7999543f0ee2d3e4c4275267b9bf989580aa7696"
     },
     {
       "argv": [
@@ -81,7 +81,7 @@
       "pass": true,
       "stderr_bytes": 0,
       "stdout_bytes": 101,
-      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+      "stdout_sha256": "5f68233109359ebfd690f97c7999543f0ee2d3e4c4275267b9bf989580aa7696"
     },
     {
       "argv": [
@@ -126,7 +126,7 @@
       "pass": true,
       "stderr_bytes": 0,
       "stdout_bytes": 101,
-      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+      "stdout_sha256": "5f68233109359ebfd690f97c7999543f0ee2d3e4c4275267b9bf989580aa7696"
     }
   ],
   "total": 9

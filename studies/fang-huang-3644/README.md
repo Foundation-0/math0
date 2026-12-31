@@ -15,7 +15,7 @@ Further results are exact spanning optima at n = h, a four-extra-coordinate uppe
 | PRIOR_ART.md | Source record and priority boundary |
 | verify_fh3644.py | First exact-arithmetic checker |
 | independent_recheck.py | Second checker, shares no code with the first |
-| mutate_fh3644.py | Mutation harness, 185 mutants per checker |
+| mutate_fh3644.py | Mutation harness, 188 mutants per checker |
 | explore_fh3644.py | Discovery code, regenerates survey.json |
 | run_r4.py | Three-mode parity runner, writes R4.json |
 | survey.json | Host catalogue for the bounded census |
@@ -35,7 +35,7 @@ python3 -I -B run_r4.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-All arithmetic uses int and Fraction. There are no floats and no bare asserts. The two checkers share no code, and mutation testing kills 185 of 185 mutants in each.
+All arithmetic uses int and Fraction. There are no floats and no bare asserts. The two checkers share no code, and mutation testing kills 188 of 188 mutants in each.
 
 ## Priority
 
