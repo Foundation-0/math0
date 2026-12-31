@@ -1,0 +1,227 @@
+PASS  T1 m>=0 & |pos|=n  F2 n=2 L=2
+PASS  T2 antisymmetry pos(B,A)=-pos(A,B)  F2 n=2 L=2
+PASS  T2 pos(A,A)=0^n  F2 n=2 L=2
+PASS  T2 pos(A,B)=0^n => A=B  F2 n=2 L=2
+PASS  T3 typeDeg pos(A,B)=c(B)-c(A)  F2 n=2 L=2
+PASS  T4a max pos(A,C) <= max pos(A,B)+max pos(B,C)  F2 n=2 L=2
+PASS  T4b min pos(A,C) >= min pos(A,B)+min pos(B,C)  F2 n=2 L=2
+PASS  T4c Ky-Fan dominance pos(A,C) <= pos(A,B)+pos(B,C)  F2 n=2 L=2
+PASS  T4d dominance attained with equality and strictly  F2 n=2 L=2
+PASS  T4e naive entrywise sharpening FAILS (counterexample found) F2 n=2
+PASS  T1 m>=0 & |pos|=n  F2 n=3 L=2
+PASS  T2 antisymmetry pos(B,A)=-pos(A,B)  F2 n=3 L=2
+PASS  T2 pos(A,A)=0^n  F2 n=3 L=2
+PASS  T2 pos(A,B)=0^n => A=B  F2 n=3 L=2
+PASS  T3 typeDeg pos(A,B)=c(B)-c(A)  F2 n=3 L=2
+PASS  T4a max pos(A,C) <= max pos(A,B)+max pos(B,C)  F2 n=3 L=2
+PASS  T4b min pos(A,C) >= min pos(A,B)+min pos(B,C)  F2 n=3 L=2
+PASS  T4c Ky-Fan dominance pos(A,C) <= pos(A,B)+pos(B,C)  F2 n=3 L=2
+PASS  T4d dominance attained with equality and strictly  F2 n=3 L=2
+PASS  T1 m>=0 & |pos|=n  F2 n=4 L=1
+PASS  T2 antisymmetry pos(B,A)=-pos(A,B)  F2 n=4 L=1
+PASS  T2 pos(A,A)=0^n  F2 n=4 L=1
+PASS  T2 pos(A,B)=0^n => A=B  F2 n=4 L=1
+PASS  T3 typeDeg pos(A,B)=c(B)-c(A)  F2 n=4 L=1
+PASS  T4a max pos(A,C) <= max pos(A,B)+max pos(B,C)  F2 n=4 L=1
+PASS  T4b min pos(A,C) >= min pos(A,B)+min pos(B,C)  F2 n=4 L=1
+PASS  T4c Ky-Fan dominance pos(A,C) <= pos(A,B)+pos(B,C)  F2 n=4 L=1
+PASS  T4d dominance attained with equality and strictly  F2 n=4 L=1
+PASS  T1 m>=0 & |pos|=n  F2 n=4 L=2
+PASS  T2 antisymmetry pos(B,A)=-pos(A,B)  F2 n=4 L=2
+PASS  T2 pos(A,A)=0^n  F2 n=4 L=2
+PASS  T2 pos(A,B)=0^n => A=B  F2 n=4 L=2
+PASS  T3 typeDeg pos(A,B)=c(B)-c(A)  F2 n=4 L=2
+PASS  T4a max pos(A,C) <= max pos(A,B)+max pos(B,C)  F2 n=4 L=2
+PASS  T4b min pos(A,C) >= min pos(A,B)+min pos(B,C)  F2 n=4 L=2
+PASS  T4c Ky-Fan dominance pos(A,C) <= pos(A,B)+pos(B,C)  F2 n=4 L=2
+PASS  T4d dominance attained with equality and strictly  F2 n=4 L=2
+PASS  T1 m>=0 (Q n=2)
+PASS  T2 antisymmetry (Q n=2)
+PASS  T3 degree identity (Q n=2)
+PASS  T4c dominance (Q n=2)
+PASS  T0 GL-invariance of pos (Q n=2)
+PASS  T1 m>=0 (Q n=3)
+PASS  T2 antisymmetry (Q n=3)
+PASS  T3 degree identity (Q n=3)
+PASS  T4c dominance (Q n=3)
+PASS  T0 GL-invariance of pos (Q n=3)
+PASS  T1 m>=0 (Q n=4)
+PASS  T2 antisymmetry (Q n=4)
+PASS  T3 degree identity (Q n=4)
+PASS  T4c dominance (Q n=4)
+PASS  T0 GL-invariance of pos (Q n=4)
+PASS  T1 m>=0 (F3 n=2)
+PASS  T2 antisymmetry (F3 n=2)
+PASS  T3 degree identity (F3 n=2)
+PASS  T4c dominance (F3 n=2)
+PASS  T0 GL-invariance of pos (F3 n=2)
+PASS  T1 m>=0 (F3 n=3)
+PASS  T2 antisymmetry (F3 n=3)
+PASS  T3 degree identity (F3 n=3)
+PASS  T4c dominance (F3 n=3)
+PASS  T0 GL-invariance of pos (F3 n=3)
+PASS  T1 m>=0 (F3 n=4)
+PASS  T2 antisymmetry (F3 n=4)
+PASS  T3 degree identity (F3 n=4)
+PASS  T4c dominance (F3 n=4)
+PASS  T0 GL-invariance of pos (F3 n=4)
+PASS  T1 m>=0 (F5 n=2)
+PASS  T2 antisymmetry (F5 n=2)
+PASS  T3 degree identity (F5 n=2)
+PASS  T4c dominance (F5 n=2)
+PASS  T0 GL-invariance of pos (F5 n=2)
+PASS  T1 m>=0 (F5 n=3)
+PASS  T2 antisymmetry (F5 n=3)
+PASS  T3 degree identity (F5 n=3)
+PASS  T4c dominance (F5 n=3)
+PASS  T0 GL-invariance of pos (F5 n=3)
+PASS  T1 m>=0 (F5 n=4)
+PASS  T2 antisymmetry (F5 n=4)
+PASS  T3 degree identity (F5 n=4)
+PASS  T4c dominance (F5 n=4)
+PASS  T0 GL-invariance of pos (F5 n=4)
+PASS  T5 pos = IsInv exponents of Rees lattices (Q n=2)
+PASS  T5 pos = IsInv exponents of Rees lattices (Q n=3)
+PASS  T5 pos = IsInv exponents of Rees lattices (Q n=4)
+PASS  T5 pos = IsInv exponents of Rees lattices (F3 n=2)
+PASS  T5 pos = IsInv exponents of Rees lattices (F3 n=3)
+PASS  T5 pos = IsInv exponents of Rees lattices (F3 n=4)
+PASS  E1 no one-leg ShtukaCondition (n=2)
+PASS  E2 two legs: l2=-l1, l1>=0, l1!=0 (n=2)
+PASS  E2 two legs: every nonneg nonzero type occurs (n=2 L=2)
+PASS  E3 leg balance sum typeDeg = 0 on all 3-leg chains (n=2)
+PASS  E4 leg-fusion dominance pos(V0,V2) <= l1 + l2 (n=2)
+PASS  E5 minimal 3-leg L1-weight is 4 (n=2)
+PASS  E5 weight-4 3-leg configurations are exactly the 5 padded rank-2 ones (n=2)
+PASS  E1 no one-leg ShtukaCondition (n=3)
+PASS  E2 two legs: l2=-l1, l1>=0, l1!=0 (n=3)
+PASS  E2 two legs: every nonneg nonzero type occurs (n=3 L=2)
+PASS  E3 leg balance sum typeDeg = 0 on all 3-leg chains (n=3)
+PASS  E4 leg-fusion dominance pos(V0,V2) <= l1 + l2 (n=3)
+PASS  E5 minimal 3-leg L1-weight is 4 (n=3)
+PASS  E5 weight-4 3-leg configurations are exactly the 5 padded rank-2 ones (n=3)
+PASS  E1 no one-leg ShtukaCondition (n=4)
+PASS  E2 two legs: l2=-l1, l1>=0, l1!=0 (n=4)
+PASS  E2 two legs: every nonneg nonzero type occurs (n=4 L=2)
+PASS  E3 leg balance sum typeDeg = 0 on all 3-leg chains (n=4)
+PASS  E4 leg-fusion dominance pos(V0,V2) <= l1 + l2 (n=4)
+PASS  E5 minimal 3-leg L1-weight is 4 (n=4)
+PASS  E5 weight-4 3-leg configurations are exactly the 5 padded rank-2 ones (n=4)
+PASS  R1 sandwich cN Z^2 <= L <= cZ^2 for all stable L, N=2
+PASS  R1 content-1 stable lattices have index | N^2, max index attained (N=2)
+PASS  R1 sandwich cN Z^2 <= L <= cZ^2 for all stable L, N=3
+PASS  R1 content-1 stable lattices have index | N^2, max index attained (N=3)
+PASS  R1 sandwich cN Z^2 <= L <= cZ^2 for all stable L, N=4
+PASS  R1 content-1 stable lattices have index | N^2, max index attained (N=4)
+PASS  R1 sandwich cN Z^2 <= L <= cZ^2 for all stable L, N=6
+PASS  R1 content-1 stable lattices have index | N^2, max index attained (N=6)
+PASS  R2 Axiom-1-weakened: n=1 lattices cZ (c=1..50) all stable, index [Z:cZ]=c unbounded
+PASS  R3 n=1 height alone pins the lattice (covol cZ = c injective)
+PASS  R4 Axiom-5-weakened: E11-stable covol-36 lattices bZ+(36/b)Z distinct, index b unbounded
+PASS  R4b full shortness (N=2 generators) kills that family: only some b survive
+PASS  G1 disc(R_N) = -N^2 (N=2)
+PASS  G2 |R^vee/R| = |disc R| = N^2 (N=2)
+PASS  G3 every order R<=O<=R^vee has [O:R]^2 | disc R (N=2)
+PASS  G4 max index [O:R] = N attained (N=2)
+PASS  G5 prime N=2: exactly 2 maximal orders, [O1:O1 cap O2] = N
+PASS  G1 disc(R_N) = -N^2 (N=3)
+PASS  G2 |R^vee/R| = |disc R| = N^2 (N=3)
+PASS  G3 every order R<=O<=R^vee has [O:R]^2 | disc R (N=3)
+PASS  G4 max index [O:R] = N attained (N=3)
+PASS  G5 prime N=3: exactly 2 maximal orders, [O1:O1 cap O2] = N
+PASS  G1 disc(R_N) = -N^2 (N=4)
+PASS  G2 |R^vee/R| = |disc R| = N^2 (N=4)
+PASS  G3 every order R<=O<=R^vee has [O:R]^2 | disc R (N=4)
+PASS  G4 max index [O:R] = N attained (N=4)
+PASS  G1 disc(R_N) = -N^2 (N=5)
+PASS  G2 |R^vee/R| = |disc R| = N^2 (N=5)
+PASS  G3 every order R<=O<=R^vee has [O:R]^2 | disc R (N=5)
+PASS  G4 max index [O:R] = N attained (N=5)
+PASS  G5 prime N=5: exactly 2 maximal orders, [O1:O1 cap O2] = N
+PASS  G1 disc(R_N) = -N^2 (N=6)
+PASS  G2 |R^vee/R| = |disc R| = N^2 (N=6)
+PASS  G3 every order R<=O<=R^vee has [O:R]^2 | disc R (N=6)
+PASS  G4 max index [O:R] = N attained (N=6)
+PASS  G6 disc M_2(Z) = -1 => order containing E11,E12,E21 is unique
+PASS  S3a d=1: no antilinear alpha with alpha^2=-1 (box search)
+PASS  S3b d=2: A conj(A) = -I solvable (e.g. [[0,-1],[1,0]])
+PASS  S3c det(A conj A) = |det A|^2 >= 0 (d=1..4)  => alpha^2=-1 forces even dim
+PASS  S3d normalization dichotomy: k even misses all H-slopes; k odd makes the bar quaternionic
+PASS  S3e Alpoge bar type (1,0,..,0) never parity-liftable (n=1..6)
+PASS  S3g gr forgets legs: B=A, B'!=A same type (0,1) but pos(A,B)=(0,0), pos(A,B')=(-1,1)
+PASS  S3f R_{>0} torsion-free: 2x=0 => x=0 over Q (sampled)
+PASS  H1 submultiplicativity ||XY|| <= ||X||.||Y|| and ||X(x)Y|| = ||X||.||Y|| exactly
+PASS  H2 sharp: all-ones J has ||J^2|| = ||J||^2 = 4
+PASS  H3 naive sharpening ||XY|| <= max(||X||,||Y||) FAILS (J: 4 > 2)
+PASS  M adversarial mutations rejected: 36/36
+count E2_two_leg_types_n2 = 5
+count E2_two_leg_types_n3 = 9
+count E2_two_leg_types_n4 = 14
+count E3_three_leg_type_triples_n2 = 29
+count E3_three_leg_type_triples_n3 = 136
+count E3_three_leg_type_triples_n4 = 443
+count E5_min3_configs_n2 = 5
+count E5_min3_configs_n3 = 5
+count E5_min3_configs_n4 = 5
+count E5_min3_list_n2 = [((0, 1), (-1, 1), (-1, 0)), ((0, 1), (0, 1), (-2, 0)), ((0, 1), (0, 1), (-1, -1)), ((0, 2), (-1, 0), (-1, 0)), ((1, 1), (-1, 0), (-1, 0))]
+count E5_min3_list_n3 = [((0, 0, 1), (-1, 0, 1), (-1, 0, 0)), ((0, 0, 1), (0, 0, 1), (-2, 0, 0)), ((0, 0, 1), (0, 0, 1), (-1, -1, 0)), ((0, 0, 2), (-1, 0, 0), (-1, 0, 0)), ((0, 1, 1), (-1, 0, 0), (-1, 0, 0))]
+count E5_min3_list_n4 = [((0, 0, 0, 1), (-1, 0, 0, 1), (-1, 0, 0, 0)), ((0, 0, 0, 1), (0, 0, 0, 1), (-2, 0, 0, 0)), ((0, 0, 0, 1), (0, 0, 0, 1), (-1, -1, 0, 0)), ((0, 0, 0, 2), (-1, 0, 0, 0), (-1, 0, 0, 0)), ((0, 0, 1, 1), (-1, 0, 0, 0), (-1, 0, 0, 0))]
+count E5_min3_weight_n2 = 4
+count E5_min3_weight_n3 = 4
+count E5_min3_weight_n4 = 4
+count G_maximal_orders_over_R_N2 = 2
+count G_maximal_orders_over_R_N3 = 2
+count G_maximal_orders_over_R_N4 = 3
+count G_maximal_orders_over_R_N5 = 2
+count G_maximal_orders_over_R_N6 = 4
+count G_orders_over_R_N2 = 3
+count G_orders_over_R_N3 = 3
+count G_orders_over_R_N4 = 6
+count G_orders_over_R_N5 = 3
+count G_orders_over_R_N6 = 9
+count R1_content1_maxindex_N2 = 2
+count R1_content1_maxindex_N3 = 3
+count R1_content1_maxindex_N4 = 4
+count R1_content1_maxindex_N6 = 6
+count R1_content1_stable_N2 = 4
+count R1_content1_stable_N3 = 5
+count R1_content1_stable_N4 = 10
+count R1_content1_stable_N6 = 20
+count R1_stable_covol_16_N4 = 7
+count R1_stable_covol_36_N6 = 1
+count R1_stable_covol_4_N2 = 1
+count R1_stable_covol_9_N3 = 1
+count S3_d2_box_solutions = 20
+count S3_d2_solutions = 20
+count S3_liftable_types_rank1 = 2
+count S3_liftable_types_rank2 = 5
+count S3_liftable_types_rank3 = 8
+count S3_liftable_types_rank4 = 14
+count S3_types_rank1 = 4
+count S3_types_rank2 = 10
+count S3_types_rank3 = 20
+count S3_types_rank4 = 35
+count T4_equal_n2_L2 = 378
+count T4_equal_n3_L2 = 5076
+count T4_equal_n4_L1 = 1227
+count T4_equal_n4_L2 = 78133
+count T4_strict_n2_L2 = 486
+count T4_strict_n3_L2 = 38484
+count T4_strict_n4_L1 = 21218
+count T4_strict_n4_L2 = 3869402
+count T4e_cex_pos_AB_BC_AC = ((0, 1), (-1, 0), (0, 0))
+count f2_filtrations_n2_L2 = 12
+count f2_filtrations_n3_L2 = 66
+count f2_filtrations_n4_L1 = 67
+count f2_filtrations_n4_L2 = 513
+count f2_orbit_reps_n2_L2 = 6
+count f2_orbit_reps_n3_L2 = 10
+count f2_orbit_reps_n4_L1 = 5
+count f2_orbit_reps_n4_L2 = 15
+count f2_pos_pairs = 272158
+count f2_triples = 4014404
+count general_samples = 315
+count mutations_rejected = 36
+count mutations_total = 36
+count rees_pairs = 150
+SUMMARY checks=156 pass=156 fail=0

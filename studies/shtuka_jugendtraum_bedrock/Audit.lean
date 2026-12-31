@@ -1,0 +1,36 @@
+import ShtukaJugendtraumBedrock
+open ShtukaJugendtraumBedrock
+#print axioms pos_antisymm
+#print axioms pos_deg
+#print axioms pos_zero_iff
+#print axioms pos_self
+#print axioms first_leg_nonneg
+#print axioms two_legs
+#print axioms telescope
+#print axioms leg_balance
+#print axioms balance_blind_to_twist
+#print axioms no_one_leg
+#print axioms max_triangle
+#print axioms min_triangle
+#print axioms top_nminus1
+#print axioms dominance_rank3
+#print axioms naive_entrywise_fails
+#print axioms eich_mul
+#print axioms eich_one
+#print axioms RN_in_both
+#print axioms Oprime_not_integral
+#print axioms index_sq_le
+#print axioms unique_of_unit_disc
+#print axioms drop_height_family
+#print axioms drop_short_family
+#print axioms full_short_rejects
+#print axioms norm_real
+#print axioms sq_nonneg'
+#print axioms no_quaternionic_line
+#print axioms quaternionic_plane
+#print axioms normalization_even
+#print axioms normalization_odd
+#print axioms bar_grade_one_dim
+#print axioms torsion_free
+#print axioms bar_rank3_legs
+#print axioms three_leg_example

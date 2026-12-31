@@ -1,0 +1,7 @@
+name = "shtuka_jugendtraum_bedrock"
+version = "0.1.0"
+defaultTargets = ["ShtukaJugendtraumBedrock"]
+
+[[lean_lib]]
+name = "ShtukaJugendtraumBedrock"
+roots = ["ShtukaJugendtraumBedrock"]
