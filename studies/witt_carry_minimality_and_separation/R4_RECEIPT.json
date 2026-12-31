@@ -1,0 +1,48 @@
+{
+  "file_inventory_count": 8,
+  "mutations": {
+    "baseline_failures": 0,
+    "crash_as_kill": 0,
+    "independent_kills": 36,
+    "injected_classification_failures": 0,
+    "injected_crash_controls": 12,
+    "mutant_crashes": 0,
+    "mutation_ids_sha256": "7119a4d1c83421cc1febef942bdab598a69b31dde4de20a6e127dc20df4829d2",
+    "primary_kills": 36,
+    "semantic_mutations": 36,
+    "survivors": 0,
+    "untested_mutants": 0
+  },
+  "payload_sha256": {
+    "MANUSCRIPT.md": "90ba0e89817e49d4f4a24790a37e9c27d4a68d867eae5261fb5995a03d9cb0e5",
+    "README.md": "0ed944db881456123d78ba6f3b42fb9a25d4200c86b68465d8cd196cf331a245",
+    "independent_checks.py": "7fbc11faa3027a1c0d7d6103d07c40d9b26eba4e356795faebaae06b2c6cff0a",
+    "mutate_witt_minimality.py": "c713e4a67fff3c3333f9fc9deea157a86797d0e27856e5e9e208536ebbcc16c4",
+    "run_r4.py": "f008eae051c5f8b5e3f4f5b855f790c90202cc2524e1d8d283699e49bd49ada5",
+    "verify_witt_minimality.py": "5c8f3caea0bc11466d2c583555238b7b15e6ee31126a40f01a58ca761125aec8",
+    "witt_minimality_certificates.json": "184d34f5b8372ab77a22255e8ca5d5a99c98d6b928622885b5ec78c1290542b8"
+  },
+  "python_modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "schema": 1,
+  "stdout_sha256": {
+    "independent_checks.py": "26e4e84eca2e36b6899d7325610633adf685251fe90dc4417f94238a5ad036d2",
+    "mutate_witt_minimality.py": "29ad294a5484e1a8056a8fd9375122e9571d0a2890734e0ac6689f1d5edf770f",
+    "verify_witt_minimality.py": "32b399589bfafcc7debbd5879a7d42a5197cd9e4dd5b47b268d10b20c18d40ed"
+  }
+}
