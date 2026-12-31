@@ -1,0 +1,203 @@
+# Robust blowup in unforced 3D Navier-Stokes, Papers I-V: statements, scales, cruxes, dependencies
+
+Read from the LaTeX sources (`preprints/Robust-blowup-…/build/main.tex`) at commit `a2bbc6fd`. `L` numbers are line numbers in those files.
+The five sources total 141,554 lines. Theorem statements, introductions and the parameter sections were read; the long estimates were **not** independently re-derived. "The paper proves" below means "the paper states and gives an argument for".
+
+## 0. Dependency graph, with two corrections
+
+```
+ I  Vorticity preparation            II  Harmonic fields
+   Thm 1.1, 1.2/39.2, 28.1             Thm 1.1, 1.2, 1.3/27.1
+   |            \                       /          |
+   |             v                     v           |
+   |           III  Pressure feedback  (Thm 1.1-1.3, 27.x)
+   |                        |                      |
+   +----------+-------------+----------------------+
+              v
+        IV  Stability of the cascade  (Thm 1.1; 3.2, 7.1, 17.1, 20.1, 21.1)
+              |                                   |
+              v                                   v
+   Clay (C) with f = 0  =>  not (A)          V  Returning profiles, control
+              |                                 across viscosities (Thm 1.1-1.8)
+              v   [Lean only: Periodization]
+   Clay (D) with f = 0  =>  not (B)
+```
+
+1. **Paper V is not a link to the Clay statements.** It uses IV and strengthens it. Paper IV derives (C) from its own Theorem 1.1 (L115-131). The Lean import closure agrees: no `ViscosityControl` module and one auxiliary `ReturningProfiles` module are reached from the Clay theorems.
+
+2. **(B) and (D) are not claimed in any of the five papers.** Only Paper IV mentions Fefferman's statements, and only (C) and (A). The torus versions exist only in Lean, by placing a compactly supported whole-space datum on a large torus (4R ≤ L) and rescaling.
+
+The implication from Paper IV to (C) has a real step. Clay's formulation allows any smooth solution with bounded energy, with no bounds on derivatives. Paper IV quotes Tao's localisation result to put such a solution in L^∞_t H¹ ∩ L²_t H² on compact time intervals, where uniqueness identifies it with the strong solution that breaks down.
+
+---
+
+## 1. Paper I: vorticity preparation by potential flows
+
+**Theorem 1.1 (L224).** Let B ⋐ B⁺ be concentric balls. There is a 15-dimensional space of smooth solenoidal fields supported in B⁺ that equal, on B, gradients of harmonic polynomials of degree ≤ 3. (15 = 3 + 5 + 7.) Fix K ⊂ U ⋐ B, m ≥ 3, l, J ≥ 0, M > 0 and 0 < ν₋ ≤ ν₊ < ∞.
+
+For all ε, d > 0 and every small T there are a closed motion of excursion < d with velocity h in that space, and a finite-rank linear L : Z → C_c^∞(U) with div Lp = 0 and ‖L‖_{Z→H^l} < ε, such that the solution of
+
+  ∂ₜω = curl((u+h) × ω) + νΔω, u(0) = Lp,
+
+satisfies sup over ν ∈ [ν₋,ν₊], ‖p‖ ≤ M, j ≤ J of ‖D_p^j(A_ν(p) − ℙp)‖ < ε in G_{m,ρ,σ}. The motion and L do not depend on ν.
+
+**Theorem 1.2 (L392), the form used later.** A schedule of harmonic pulses prepares a prescribed vortex layer at viscosity V^{-2}. Initial induced velocity ≤ V^{-4/3}, initial vorticity ≤ V^{-2/3}; the viscous output differs from the Euler output by ≤ V^{-c}. Theorem 28.1 gives arithmetic (split, multiply, recombine) on amplitudes stored in packets.
+
+### Crux: why retracing plus diffusion gives net vorticity
+
+- Displace transversally by F_±(y,z) = y ± r(cos kz, sin kz). Pull back a small one-form λ a(y,z)·dy. The new dz coefficient has phase average
+
+  (λk/2π) ∮_{∂B_r(y)} a·dη = (λk/2π) ∫_{B_r(y)} ψ dη → ½ψ when λkr² = 1, ψ = curl a (Stokes).
+
+- **Both signs wind the same way**, since y → −y is a rotation by π in the plane. Outward and return trips each contribute ½ψ dz.
+
+- Immediate reversal nevertheless cancels exactly: Q_{F⁻¹} Q_F = I. What carries the cancellation is a *fast oscillation* e^{±ikz}, small in amplitude, which the return pullback turns into −ψ dz, the whole of the gain.
+
+- A pause of length t_k erases that oscillation and keeps the mean and the slow seed. What remains is ½ψ dz + ½ψ dz = ψ dz.
+
+- Scales (Prop. 2.2): r = k^{-1/4}, λ = 1/(kr²) = k^{-1/2} → 0, t_k = k^{-7/4}, with k^{-1} ≪ √t ≪ (kr)^{-1}. The two inequalities balance: (k√t)^{-1} = kr√t = k^{-1/8}. The error is O(k^{-1/8}).
+
+**Sharpened reading.** Diffusion does not add vorticity. It removes the term that would have undone what the stretching did. The amplification is by *signed area per unit height*, a second-order (commutator, holonomy) effect, and its price is the strain: ∫ sup|strain| dt ≥ log(‖u(T)‖₂/‖u(0)‖₂). The gain is unbounded only because λ → 0 with output fixed.
+
+**Limits.** h is a *prescribed* drift, realised by a force in the exterior shell. Paper I alone gives nothing unforced. Uniformity is over a compact interval of ν > 0; ν = 0 is excluded, as it must be, because the gain vanishes there.
+
+---
+
+## 2. Paper II: harmonic fields generated by vortex layers
+
+**Theorem 1.1 (L82).** Let K₁,…,K_m be disjoint closed balls and h_i(t,x) smooth in t ∈ [0,1] and harmonic near K_i. For every k and ε there are smooth u, π, f with ∂ₜu + (u·∇)u + ∇π = f, div u = 0, **u = ∇h_i exactly on K_i**, finite energy, curl u and f supported in a compact set off the balls, and max_{j≤k} sup_t ‖∂ₜ^j f‖_{H^k} < ε.
+
+**Theorem 1.2 (L159).** One moving toroidal layer emits any smooth path of d-jets p(t) to accuracy n^{-A} in C^k_t, with a force ≤ n^{-A} and all size bounds n^{C_k}, where C_k does *not* depend on A or d. The path may itself grow like n^η.
+
+**Theorem 1.3 (L420) / 27.1.** Two-way transfer: with child units (length 1/n, time 1/n², speed n), one can solve H = D + 𝒯H, J_sing = E + 𝒮J_sing, matching all retained coefficients to n^{-A}.
+
+### Crux: how separated layers create a prescribed potential field
+
+- Outside the vorticity, Biot-Savart velocity is a harmonic gradient, so its finite jet is a finite list of *moments* of the vorticity.
+
+- Moments are slow, while a vortex layer naturally carries short waves. The product of two short waves has a slow part, 2cos θ cos(θ+z+φ) = cos(z+φ) + cos(2θ+z+φ). Quadratic self-interaction thus converts phase control of short waves into arbitrary long-wave moments.
+
+- Timing: streams launched at different times are phase-aligned at a target time, ∫ f(v) e^{-ikv(t−t*)} dv. The layer supports a bound state of the operator 1 − ∂ₓ² − 2sech²x. Sample scales are K = T^{.14}, A = T^{-.43}, TA²/K = 1.
+
+- Parameter order for the transfer: 1 ≫ e ≫ d₀ ≫ b ≫ g ≫ d_d > 0, T = n^β.
+
+**Limits.** The force in Theorem 1.1 cannot in general be zero: time-analyticity of Euler trajectories obstructs an arbitrary C^∞ motion. The result is an approximation theorem for Euler, not for unforced Navier-Stokes. "Exact on the balls" and "force small" hold together; "force zero" does not.
+
+---
+
+## 3. Paper III: pressure feedback in a viscous shear flow
+
+**Theorem 1.1 (L183).** In a chamber at viscosity ν = V^{-2}, V a power of n, perturb the incident field by α(h + j) and choose the initial vorticity ω_i + α f_β, with β ↦ f_β linear. For |α| ≤ α₀:
+
+  ‖α𝒯h + ΔB_in − αβ‖_pr ≤ n^{-b}|α|,  |ΔB_out(t)| ≤ C_n|α|,
+
+the second one outside pulse intervals of total length ≤ n^{-b-2}. The exponent of C_n is fixed *before* b. The dependence on the incident perturbation is causal.
+
+**Theorem 1.2 (L251).** Any finite number of independent linear readings of the velocity can be set exactly by varying the initial vorticity in a finite-dimensional affine space.
+**Theorem 1.3 (L317).** The same holds for prepared data up to V^{-a}: Ḃ_in = β − LP(𝒯h) + O(ε + V^{-a}), LP a short backward average.
+
+### Crux: how an unstable shear suppresses transmitted disturbances
+
+- Two vorticity transitions with coupling E_k = √(a₁a₂) e^{-k} have the linear generator
+
+  −i [[1−bk, −E_k],[E_k, −(1−bk)]], eigenvalues ±√(E_k² − (1−bk)²).
+
+  It is unstable exactly when |1−bk| < E_k. A small signal is amplified by e^Λ.
+
+- The incident disturbance h is first *read* by this amplifier. The amplified wave multiplies a reference wave, so a *signed, linear* stress results, with balance l²τ²e^Λ = 1. The pressure of that stress acts back on the packet and yields velocity −𝒯h.
+
+- The answer comes late by d. It suffices because |∫(a(t) − a(t−d)) dt| ≤ 2d‖a‖_∞: only **time integrals** of the velocity enter the transport of the next layer.
+
+**Sharpened reading.** The shear does not damp the disturbance. It is a high-gain amplifier inside a *feed-forward cancellation loop*, and instability provides the gain. The suppressed quantity is an integrated velocity; pointwise values are not suppressed, and a jump in h cannot be cancelled instantly.
+
+---
+
+## 4. Paper IV: stability of a self-sustaining cascade
+
+**Theorem 1.1 (L53).** For every ν > 0 and N ≥ 0 there exist a_* ∈ C_c^∞ solenoidal with vanishing moments up to order N, and open balls about a_* in **H³_σ and in L^∞_σ**, such that every a in either ball has finite lifespan T ∈ [m,M], exactly one singular site z, and |u(t,x)| ≤ C(1 + 1/(√(T−t) + |x−z|)). T and z are Hölder continuous in the uniform norm.
+
+The rate is Type I, ‖u(t)‖_∞ ≍ (T−t)^{-1/2}. There is also an L³_σ ball (Cor. 2.6). Cor. 1.2 gives the critical growth ‖u‖^q_{L^{3,q}} ≍ log(1/h).
+
+**What "open ball of smooth data" means.** The ball is open in H³, L^∞ or L³, not in the topology of C_c^∞ or of Schwartz space, and most of its members are neither smooth nor compactly supported. Smoothness, support and moments are asserted for the centre.
+
+The correct statement about smooth data is Paper IV's own: the Schwartz fields in the H³ ball form a set that is open *for the H³ topology*, contains a_*, and has positive probability under every fully supported measure on that space.
+
+### Scale bookkeeping (Def. 3.1, Thm 3.2)
+
+| Quantity | Law |
+|---|---|
+| length ratio | 1/(2n) ≤ ℓ_{q+1}/ℓ_q ≤ 2/n |
+| centres | |x_{q+1} − x_q| ≤ Pℓ_q |
+| speed on the i-th region | |u| ≤ P/ℓ_i |
+| gradient at an epoch | ‖∇u‖_∞ ≥ 1/(Pℓ_q²) |
+| remaining time | T − s_q ≍ ℓ_q² |
+| energy, dissipation per step | ℓ_q, νℓ_q: both summable |
+
+These give finite time by a geometric series, a unique site, and unbounded gradient. Finite energy is no obstacle because the problem is supercritical for energy: the cost of a scale tends to zero with the scale.
+
+Parameters at launch (Prop. 21.2): Λ = A log n, V = n^p, τ = V^{-k_τ}, with p from a finite list of requirements, then n large.
+
+### Crux: how the cascade closes on an open set
+
+1. **Linear obstruction.** Transmission from layer to layer has the form x_{i+1} = A x_i + f_{i+1} with a possibly expanding A. A fixed perturbation would grow with the number of scales.
+
+2. **Delayed cancellation.** The layer reads y_i = x_{i−1} and applies b_i = −A(A y_i + b_{i−1}). Then x_{i+1} = A f_i + f_{i+1}: **the memory is two steps long, whatever the size of A.** Paper III supplies the physical actuator, and Paper I stores and computes the scalars.
+
+3. **Finite observations control the whole field** (Thm 7.1). Small readings of the coefficients force smallness of the entire coupled response, with a bound independent of the last scale.
+
+4. **Renewal** (Thm 20.1, L18509). U_i ≤ e^{-2X} and R_i ≤ e^{-Y} imply U_{i+1} ≤ ½e^{-2X} and R_{i+1} ≤ ½e^{-Y}, X = o(Y). U is the error in the wide incoming region, R the much smaller error in a protected ball. The ball's backward return map contracts; the actual curl discrepancy is absorbed into the comparison before the unstable passage.
+
+5. **Quantifiers.** All lower bounds on n are "independent of the last generation and of the stopping phase". So one neighbourhood is fixed *before* the number of transfers. This is what turns arbitrarily long finite cascades into an infinite one and gives openness.
+
+6. **Every viscosity.** The construction is run at one ν₀ = V^{-2} (Thm 21.1). Then u ↦ (ν/ν₀) u(νt/ν₀, x) converts it to any ν. The ball for ν is the rescaled ball, so its radius scales with ν. *This does not produce one datum that works for all ν.*
+
+Time, site and rescaled motion may vary with the datum; asking for less is what makes the open set possible. The paper disclaims priority. It is independent of the route of Alpöge and Buckmaster, which it cites.
+
+---
+
+## 5. Paper V: returning profiles and control across viscosities
+
+- **Thm 1.1 (L101).** For k ≥ 4 and any continuous target w(c,b) ∈ H^k_σ on 0 ≤ c = 1/ν ≤ C with w(0,·) = 0, there is a compactly supported datum a_b, *independent of c*, with sup ‖u_{1/c}(δ; a_b) − w(c,b)‖_{H^k} < ε at a common short physical time δ.
+
+- **Prop. 1.2 (L141).** β_h(a) can be made arbitrarily small for h > 2. It cannot for h = 2.
+
+- **Thm 1.3 (L182).** For K compact and G closed, bounded away from zero, disjoint from K, one H³ ball of data has a singularity near (D(ν),Z(ν)) for ν ∈ K and is **globally regular for ν ∈ G**. At finitely many ν the time and site are exact.
+
+- **Cor. 1.4 (L212).** On a ray αf at viscosity one, regularity or blowup can be prescribed at finitely many amplitudes. Exact link: u₁(t; αf) = α u_{1/α}(αt; f).
+
+- **Thm 1.5 (L285).** Countably infinitely many moving returning classes, W(s+D) = R·W(s), with N₊ = 4, N = 8, transverse rank 4; each basin is open and nonempty in H³_σ, distinct basins are disjoint, and min‖Y‖₄ is unbounded along a sequence of classes.
+
+- **Thm 1.7 (L388).** The common basin over a compact viscosity set contains a ball iff the assignment is locally constant and every q = 0. **Thm 1.8 (L419):** it is then homotopy equivalent to ∏ C(K_j, P_j).
+
+### Crux (a): why infinitely many stable profiles
+
+In rescaled variables a shift of the site grows like 1/ℓ (three directions) and of the time like 1/ℓ² (one). These four expanding directions are unavoidable symmetries, and changes of phase and orientation give b = 4 neutral ones. Nothing else fails to decay when N₊ = 4 and N = 8, i.e. q = N − 4 − b = 0. The basin is then open; for q > 0 it is meagre.
+
+Thm 8.3 supplies a cascade in which two histories converge exponentially *in their own frames*, which gives both the exact return and the count. Varying the design gives infinitely many classes.
+
+### Crux (b): why one datum can switch with viscosity
+
+- A wave of high frequency N carrying amplitude d decays in time ≍ 1/(νN²) and leaves the mean stress response −(c/4) ℙ div(d² e⊗e) (Lemma 3.1), **proportional to c = 1/ν**.
+
+- Iterating produces odd powers, D → 2D + 1 (Lemma 4.3). A Weierstrass-type argument on [0,C] reaches every continuous w(c), with w(0) = 0 the only constraint.
+
+- Aim at a blowup datum for ν ∈ K and at a small datum for ν ∈ G. Openness (Paper IV) and small-data regularity absorb the errors.
+
+So switching is not a threshold in ν. It is an interpolation theorem in 1/ν, and the pattern of alternation is free, subject to continuity on compact sets.
+
+---
+
+## 6. Where the weight rests, and what was not checked
+
+| Link | Nature | Exposure |
+|---|---|---|
+| I, sign and scale of the gain | elementary | checked exactly here, in the frozen model (`verify_ns_ratchet_toy.py`, T5) |
+| I, nonlinear error O(√t)·O(kr) | parabolic estimates | read, not re-derived |
+| II, transfer to n^{-A} with exponents independent of A | long | not re-derived |
+| III, exponent of C_n fixed before b | **order of quantifiers** | critical for IV; statement read, proof not re-derived |
+| IV, constants independent of the generation (Thms 7.1, 20.1) | **order of quantifiers** | the most load-bearing point of the series |
+| IV ⇒ (C) | classical uniqueness | argument read; standard |
+| (D) | Lean only | static inspection |
+| V | downstream | does not affect the Clay claim |
+
+An informed referee should start with Theorems 7.1 and 20.1 of Paper IV: if any bound there loses uniformity in the generation, the open set closes up, and existence of even one blowup datum would need a separate limiting argument.
