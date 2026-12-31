@@ -1,0 +1,334 @@
+'Taletskii.sub_def' does not depend on any axioms
+'Taletskii.pow_zero' does not depend on any axioms
+'Taletskii.pow_succ' does not depend on any axioms
+'Taletskii.zero_add' does not depend on any axioms
+'Taletskii.one_mul' does not depend on any axioms
+'Taletskii.add_mul' does not depend on any axioms
+'Taletskii.add_left_comm' does not depend on any axioms
+'Taletskii.mul_left_comm' does not depend on any axioms
+'Taletskii.neg_add_self' does not depend on any axioms
+'Taletskii.add_left_cancel' does not depend on any axioms
+'Taletskii.mul_zero' does not depend on any axioms
+'Taletskii.zero_mul' does not depend on any axioms
+'Taletskii.eq_neg_of_add_eq_zero' does not depend on any axioms
+'Taletskii.neg_zero' does not depend on any axioms
+'Taletskii.neg_neg' does not depend on any axioms
+'Taletskii.neg_add' does not depend on any axioms
+'Taletskii.neg_mul' does not depend on any axioms
+'Taletskii.mul_neg' does not depend on any axioms
+'Taletskii.ofNat_zero' does not depend on any axioms
+'Taletskii.ofNat_one' does not depend on any axioms
+'Taletskii.ofNat_succ' does not depend on any axioms
+'Taletskii.ofNat_add' does not depend on any axioms
+'Taletskii.ofNat_mul' does not depend on any axioms
+'Taletskii.ofInt_natCast' does not depend on any axioms
+'Taletskii.ofInt_sub_nat' depends on axioms: [propext, Quot.sound]
+'Taletskii.int_split' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_add' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_neg' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_nat_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.pow_add' does not depend on any axioms
+'Taletskii.mul_pow' does not depend on any axioms
+'Taletskii.one_pow' does not depend on any axioms
+'Taletskii.monD_nil' does not depend on any axioms
+'Taletskii.monD_mul' does not depend on any axioms
+'Taletskii.monBeq_eq' depends on axioms: [propext]
+'Taletskii.monD_atom' does not depend on any axioms
+'Taletskii.addTerm_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.mpAdd_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.mpMulTerm_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.mpMul_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_one' does not depend on any axioms
+'Taletskii.mpPow_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_neg_one_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.norm_den' depends on axioms: [propext, Quot.sound]
+'Taletskii.sub_self' does not depend on any axioms
+'Taletskii.eq_of_sub_eq_zero' does not depend on any axioms
+'Taletskii.ring_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.div_def' does not depend on any axioms
+'Taletskii.le_rfl' does not depend on any axioms
+'Taletskii.le_of_eq' does not depend on any axioms
+'Taletskii.le_tr' does not depend on any axioms
+'Taletskii.le_of_lt' does not depend on any axioms
+'Taletskii.not_le_of_lt' does not depend on any axioms
+'Taletskii.lt_of_not_le' does not depend on any axioms
+'Taletskii.ne_of_gt' does not depend on any axioms
+'Taletskii.lt_of_lt_of_le' does not depend on any axioms
+'Taletskii.lt_of_le_of_lt' does not depend on any axioms
+'Taletskii.add_le_add' does not depend on any axioms
+'Taletskii.le_cert' depends on axioms: [propext, Quot.sound]
+'Taletskii.sub_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.le_of_sub_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_nn' does not depend on any axioms
+'Taletskii.add_nn' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_le_left' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_le_right' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_le_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.sq_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.zero_le_one' depends on axioms: [propext, Quot.sound]
+'Taletskii.zero_lt_one' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_lt' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofInt_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_eq_zero_left' depends on axioms: [propext, Quot.sound]
+'Taletskii.mul_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.add_pos_of_pos_of_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.le_of_mul_le_mul_left' depends on axioms: [propext, Quot.sound]
+'Taletskii.nonneg_of_mul_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.inv_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.div_le_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.le_div_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.pow_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.pow_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.one_le_pow' depends on axioms: [propext, Quot.sound]
+'Taletskii.pow_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.pow_le_pow_left' depends on axioms: [propext, Quot.sound]
+'Taletskii.forceZ_eq' does not depend on any axioms
+'Taletskii.forceP_eq' does not depend on any axioms
+'Taletskii.eval_nil' does not depend on any axioms
+'Taletskii.eval_padd' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_pscale' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_psub' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_pmul' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_one' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_ppow' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_pX' depends on axioms: [propext, Quot.sound]
+'Taletskii.length_pscale' depends on axioms: [propext]
+'Taletskii.length_padd' depends on axioms: [propext]
+'Taletskii.hval_pscale' depends on axioms: [propext, Quot.sound]
+'Taletskii.hval_padd' depends on axioms: [propext, Quot.sound]
+'Taletskii.hval_snoc_zero' depends on axioms: [propext, Quot.sound]
+'Taletskii.length_mulLin' depends on axioms: [propext]
+'Taletskii.hval_mulLin' depends on axioms: [propext, Quot.sound]
+'Taletskii.length_mobiusAux' depends on axioms: [propext, Quot.sound]
+'Taletskii.hval_mobiusAux' depends on axioms: [propext, Quot.sound]
+'Taletskii.hval_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.nonneg_of_hom' depends on axioms: [propext, Quot.sound]
+'Taletskii.evalPoly_nonneg_of_cleared' depends on axioms: [propext, Quot.sound]
+'Taletskii.evalPoly_nonneg_of_mobius' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_int' depends on axioms: [propext]
+'Taletskii.ofInt_int' depends on axioms: [propext]
+'Taletskii.nrm_padd' depends on axioms: [propext, Quot.sound]
+'Taletskii.nrm_pscale' depends on axioms: [propext]
+'Taletskii.nrm_snoc' depends on axioms: [propext]
+'Taletskii.nrm_mulLin' depends on axioms: [propext, Quot.sound]
+'Taletskii.nrm_mobiusAux' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_snoc' depends on axioms: [propext]
+'Taletskii.eval_mulLin' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_mobiusAux' depends on axioms: [propext, Quot.sound]
+'Taletskii.allNonneg_of_digits' depends on axioms: [propext, Quot.sound]
+'Taletskii.mobiusClear_of_fastCert' depends on axioms: [propext, Quot.sound]
+'Taletskii.esum_congr' does not depend on any axioms
+'Taletskii.esum_step' does not depend on any axioms
+'Taletskii.esum_zero' depends on axioms: [propext, Quot.sound]
+'Taletskii.rep_head' does not depend on any axioms
+'Taletskii.rep_tab' does not depend on any axioms
+'Taletskii.rep_pascal' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_esumT' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_esumP' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_indP' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_YP' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_const' does not depend on any axioms
+'Taletskii.allBelow_spec' depends on axioms: [propext, Quot.sound]
+'Taletskii.bothB_spec' depends on axioms: [propext]
+'Taletskii.cert_spec' depends on axioms: [propext, Quot.sound]
+'Taletskii.point_of_mem' depends on axioms: [propext, Quot.sound]
+'Taletskii.del_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.coarse_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.inv_pow_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.sum_eq' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_muP' depends on axioms: [propext, Quot.sound]
+'Taletskii.exists_sign' does not depend on any axioms
+'Taletskii.mu_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'Taletskii.refined_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.row_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.rows_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.clique_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.noexit_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_slackP' depends on axioms: [propext, Quot.sound]
+'Taletskii.exit_sound' depends on axioms: [propext, Quot.sound]
+'Taletskii.localScalars_of_checkAll' depends on axioms: [propext, Quot.sound]
+'Taletskii.sqrt_checks_two' does not depend on any axioms
+'Taletskii.sqrt_checks_three' does not depend on any axioms
+'Taletskii.sqrt_checks_rest' does not depend on any axioms
+'Taletskii.sqrt_checks' depends on axioms: [propext]
+'Taletskii.cube_checks_low' does not depend on any axioms
+'Taletskii.cube_checks_high' does not depend on any axioms
+'Taletskii.cube_clique_four' does not depend on any axioms
+'Taletskii.unit_checks' does not depend on any axioms
+'Taletskii.allRows_length' does not depend on any axioms
+'Taletskii.sqrt_refinedRows' does not depend on any axioms
+'Taletskii.cube_refinedRows' does not depend on any axioms
+'Taletskii.sqrt_restore_check' does not depend on any axioms
+'Taletskii.cube_restore_check' does not depend on any axioms
+'Taletskii.esum_four_two' depends on axioms: [propext, Quot.sound]
+'Taletskii.esum_four_one' depends on axioms: [propext, Quot.sound]
+'Taletskii.one_le_of_pow' depends on axioms: [propext, Quot.sound]
+'Taletskii.one_lt_one_add' depends on axioms: [propext, Quot.sound]
+'Taletskii.sqrt_upper' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_sqrtQ' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_sqrtL' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_cubeL' depends on axioms: [propext, Quot.sound]
+'Taletskii.ofNat_one_mul' does not depend on any axioms
+'Taletskii.sqrt_point' depends on axioms: [propext, Quot.sound]
+'Taletskii.sqrt_clique_four' depends on axioms: [propext, Quot.sound]
+'Taletskii.localScalars_sqrt' depends on axioms: [propext, Quot.sound]
+'Taletskii.restoreScalars_sqrt' depends on axioms: [propext, Quot.sound]
+'Taletskii.cube_upper' depends on axioms: [propext, Quot.sound]
+'Taletskii.cube_one_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.eval_oneP_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.cube_rel' depends on axioms: [propext, Quot.sound]
+'Taletskii.localScalars_cube' depends on axioms: [propext, Quot.sound]
+'Taletskii.restoreScalars_cube' depends on axioms: [propext, Quot.sound]
+'Taletskii.branch_crossover' does not depend on any axioms
+'Taletskii.unit_lower' depends on axioms: [propext, Quot.sound]
+'Taletskii.unit_upper' depends on axioms: [propext, Quot.sound]
+'Taletskii.localScalars_unit' depends on axioms: [propext, Quot.sound]
+'Taletskii.restoreScalars_unit' depends on axioms: [propext, Quot.sound]
+'Taletskii.sumList_append' depends on axioms: [propext]
+'Taletskii.sumList_sublists' depends on axioms: [propext]
+'Taletskii.wsum_eq' depends on axioms: [propext]
+'Taletskii.ssum_le' does not depend on any axioms
+'Taletskii.ssum_congr' does not depend on any axioms
+'Taletskii.ssum_lin' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_zero' depends on axioms: [propext]
+'Taletskii.ssum_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_nonneg' depends on axioms: [propext]
+'Taletskii.ssum_nonpos' depends on axioms: [propext]
+'Taletskii.ssum_append' does not depend on any axioms
+'Taletskii.ssum_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_filter' depends on axioms: [propext]
+'Taletskii.ssum_card' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_sublist' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_le_nil' depends on axioms: [propext, Quot.sound]
+'Taletskii.wt_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.wt_true' does not depend on any axioms
+'Taletskii.wt_false' does not depend on any axioms
+'Taletskii.exists_perm_cons' does not depend on any axioms
+'Taletskii.indep_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.admiss_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.compat_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.compat_one' depends on axioms: [propext]
+'Taletskii.mem_resid' depends on axioms: [propext, Quot.sound]
+'Taletskii.resid_sublist' depends on axioms: [propext]
+'Taletskii.filter_eq_nil' does not depend on any axioms
+'Taletskii.resid_nil' depends on axioms: [propext, Quot.sound]
+'Taletskii.resid_eq_self' depends on axioms: [propext, Quot.sound]
+'Taletskii.resid_append' depends on axioms: [propext]
+'Taletskii.indep_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.degIn_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.admiss_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.degIn_append' depends on axioms: [propext]
+'Taletskii.degIn_cons' depends on axioms: [propext]
+'Taletskii.degIn_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.degIn_full' depends on axioms: [propext, Quot.sound]
+'Taletskii.degIn_none' depends on axioms: [propext, Quot.sound]
+'Taletskii.degIn_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.admiss_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.indep_append' depends on axioms: [propext, Quot.sound]
+'Taletskii.indep_nil' does not depend on any axioms
+'Taletskii.indep_single' depends on axioms: [propext, Quot.sound]
+'Taletskii.capSum_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.capSum_append' depends on axioms: [propext]
+'Taletskii.capSum_cons' depends on axioms: [propext]
+'Taletskii.capSum_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_eq' depends on axioms: [propext]
+'Taletskii.admissPoly_eq' depends on axioms: [propext]
+'Taletskii.indepPoly_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.admissPoly_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.admissPoly_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.psi_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_append' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_cons' depends on axioms: [propext, Quot.sound]
+'Taletskii.admissPoly_cons' depends on axioms: [propext]
+'Taletskii.presentPart_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.presentPart_append' does not depend on any axioms
+'Taletskii.card_le_cap' depends on axioms: [propext, Quot.sound]
+'Taletskii.light_isolated' depends on axioms: [propext, Quot.sound]
+'Taletskii.phi_zero' depends on axioms: [propext, Quot.sound]
+'Taletskii.phi_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.admissPoly_component' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_component' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_cons_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.one_add_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.one_le_one_add' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_append_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepPoly_le_resid' depends on axioms: [propext, Quot.sound]
+'Taletskii.restoration' depends on axioms: [propext, Quot.sound]
+'Taletskii.exterior_ratio' depends on axioms: [propext, Quot.sound]
+'Taletskii.cap_zero_conditioning' depends on axioms: [propext, Quot.sound]
+'Taletskii.bound_perm' depends on axioms: [propext, Quot.sound]
+'Taletskii.LocalScalars.lam_nonneg' does not depend on any axioms
+'Taletskii.LocalScalars.t_pos' depends on axioms: [propext, Quot.sound]
+'Taletskii.LocalScalars.t_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.Yv_nonneg' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.indep_pivot' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_del' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_of_present' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.ihR' does not depend on any axioms
+'Taletskii.Pivot.resid_bound' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.phi_bound' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.coarse_bound' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_coarse' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_nonpos' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.present_eq_net' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.exists_adj_of_not_indep' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_refined' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.esum_two' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_clique' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_nil' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_single' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_two' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.net_sum' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.unit_capSum' depends on axioms: [propext]
+'Taletskii.Pivot.bound_noexit' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_exit' depends on axioms: [propext, Quot.sound]
+'Taletskii.exists_max' depends on axioms: [propext, Quot.sound]
+'Taletskii.exists_pivot' depends on axioms: [propext, Quot.sound]
+'Taletskii.Pivot.bound_row' depends on axioms: [propext, Quot.sound]
+'Taletskii.fixed_cap_step' depends on axioms: [propext, Quot.sound]
+'Taletskii.fixed_cap_bound' depends on axioms: [propext, Quot.sound]
+'Taletskii.demandOK_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.capSum_signed' depends on axioms: [propext, Quot.sound]
+'Taletskii.nonneg_cap_bound' depends on axioms: [propext, Quot.sound]
+'Taletskii.restore_one' depends on axioms: [propext, Quot.sound]
+'Taletskii.reduction_to_fixed_caps' depends on axioms: [propext, Quot.sound]
+'Taletskii.universal_potential_sqrt' depends on axioms: [propext, Quot.sound]
+'Taletskii.universal_potential_cube' depends on axioms: [propext, Quot.sound]
+'Taletskii.universal_potential' depends on axioms: [propext, Quot.sound]
+'Taletskii.ssum_countPoly' depends on axioms: [propext, Quot.sound]
+'Taletskii.demandPoly_of_count' depends on axioms: [propext, Quot.sound]
+'Taletskii.indepFull_of_count' depends on axioms: [propext, Quot.sound]
+'Taletskii.G8_caps' depends on axioms: [propext]
+'Taletskii.G8_demand' depends on axioms: [propext, Quot.sound]
+'Taletskii.G8_indep' depends on axioms: [propext, Quot.sound]
+'Taletskii.necessity_obstruction_K4_2K2' depends on axioms: [propext, Quot.sound]
+'Taletskii.necessity_of_universal' depends on axioms: [propext, Quot.sound]
+'Taletskii.fugacity_phase_boundary_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.critical_fugacity_bracket' does not depend on any axioms
+'Taletskii.bracket_meaning' depends on axioms: [propext, Quot.sound]
+'Taletskii.K1_caps' depends on axioms: [propext]
+'Taletskii.two_branch_necessity_half' depends on axioms: [propext, Quot.sound]
+'Taletskii.K4_caps' depends on axioms: [propext]
+'Taletskii.K2_caps' depends on axioms: [propext]
+'Taletskii.unit_exchange_interval_iff' depends on axioms: [propext, Quot.sound]
+'Taletskii.int_cancel' depends on axioms: [propext]
+'Taletskii.Rational.fadd_congr' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.fmul_congr' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.fneg_congr' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.num_pos_congr' depends on axioms: [propext]
+'Taletskii.Rational.num_neg_congr' depends on axioms: [propext]
+'Taletskii.Rational.finv_congr' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.finv_mul' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.fle_mono' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.fle_congr' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.mk_eq' depends on axioms: [propext, Quot.sound]
+'Taletskii.Rational.mk_le' depends on axioms: [propext, Quot.sound]
+'Taletskii.rational_unit_base' depends on axioms: [propext, Quot.sound]
+'Taletskii.rational_sqrt_instance' depends on axioms: [propext, Quot.sound]

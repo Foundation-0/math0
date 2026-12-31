@@ -1,0 +1,38 @@
+{
+ "checks": 2477,
+ "checks_by_section": {
+  "demodulation": 176,
+  "dissipation": 138,
+  "exact_flows": 108,
+  "isotropy": 1319,
+  "llg_identities": 270,
+  "meridian_trap": 88,
+  "negative_controls": 7,
+  "remainders": 210,
+  "stencils": 137,
+  "symbol": 24
+ },
+ "data_sha256": "50a861b834625fb1777a34fdae0a31036e0e75e9e8d0d1525e010214f82597d3",
+ "five_point_degree_four": [
+  "1/12",
+  "337/7500"
+ ],
+ "nine_point_weights": [
+  "2/3",
+  "1/6",
+  "-10/3"
+ ],
+ "periodic_kernel_dimensions": {
+  "3": [
+   1,
+   1
+  ],
+  "4": [
+   1,
+   2
+  ]
+ },
+ "schema": "laplacian-precession/1",
+ "seed": 20261225,
+ "status": "PASS"
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.14.8",
+  "env": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 LC_ALL=C",
+  "runs": [
+    {"script": "verify_wave2_exact.py", "mode": "-I -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "394cd095b3418966c2621a06ae73f4150592d5e62445335d9ad2c9749f0780cd", "identical_to_first_mode": true, "last_line": "ACCEPT (12 checks)"},
+    {"script": "verify_wave2_exact.py", "mode": "-I -O -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "394cd095b3418966c2621a06ae73f4150592d5e62445335d9ad2c9749f0780cd", "identical_to_first_mode": true, "last_line": "ACCEPT (12 checks)"},
+    {"script": "verify_wave2_exact.py", "mode": "-I -B -W error", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "394cd095b3418966c2621a06ae73f4150592d5e62445335d9ad2c9749f0780cd", "identical_to_first_mode": true, "last_line": "ACCEPT (12 checks)"},
+    {"script": "independent_recheck.py", "mode": "-I -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "7c886ca611a158ec88a670ed8b6f386405d051b6ed806dd8e14fd9e1a986745b", "identical_to_first_mode": true, "last_line": "ALL CHECKS PASS (103 checks)"},
+    {"script": "independent_recheck.py", "mode": "-I -O -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "7c886ca611a158ec88a670ed8b6f386405d051b6ed806dd8e14fd9e1a986745b", "identical_to_first_mode": true, "last_line": "ALL CHECKS PASS (103 checks)"},
+    {"script": "independent_recheck.py", "mode": "-I -B -W error", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "7c886ca611a158ec88a670ed8b6f386405d051b6ed806dd8e14fd9e1a986745b", "identical_to_first_mode": true, "last_line": "ALL CHECKS PASS (103 checks)"},
+    {"script": "mutate_wave2_exact.py", "mode": "-I -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "e8c67e2063400d2cb780c8cc59ae24428602a48a62c0a773cec8c8a5c3f6edef", "identical_to_first_mode": true, "last_line": "SUMMARY mutants=681 killed=681 survived=0 crashed=0 baseline=ACCEPT"},
+    {"script": "mutate_wave2_exact.py", "mode": "-I -O -B", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "e8c67e2063400d2cb780c8cc59ae24428602a48a62c0a773cec8c8a5c3f6edef", "identical_to_first_mode": true, "last_line": "SUMMARY mutants=681 killed=681 survived=0 crashed=0 baseline=ACCEPT"},
+    {"script": "mutate_wave2_exact.py", "mode": "-I -B -W error", "rc": 0, "stderr_bytes": 0, "stdout_sha256": "e8c67e2063400d2cb780c8cc59ae24428602a48a62c0a773cec8c8a5c3f6edef", "identical_to_first_mode": true, "last_line": "SUMMARY mutants=681 killed=681 survived=0 crashed=0 baseline=ACCEPT"}
+  ],
+  "all_rc0_no_stderr_identical": true
+}

@@ -1,0 +1,15 @@
+113-10-9 formula OK, C transcript OK, official certificate bounds 9 9
+118-10-11 formula OK, C transcript OK, official certificate bounds 11 11
+120-2-13 formula OK, C transcript OK, official certificate bounds 13 13
+122-6-9 formula OK, C transcript OK, official certificate bounds 9 9
+128-32-8 formula OK, C transcript OK, official certificate bounds 8 8
+132-2-14 formula OK, C transcript OK, official certificate bounds 14 14
+136-14-11 formula OK, C transcript OK, official certificate bounds 11 11
+140-20-9 formula OK, C transcript OK, official certificate bounds 9 9
+144-18-10 formula OK, C transcript OK, official certificate bounds 10 10
+150-30-11-b formula OK, C transcript OK, official certificate bounds 11 11
+160-32-10-c formula OK, C transcript OK, official certificate bounds 10 10
+63-13-8 formula OK, C transcript OK, official certificate bounds 8 8
+78-2-10 formula OK, C transcript OK, official certificate bounds 10 10
+79-17-7 formula OK, C transcript OK, official certificate bounds 7 7
+90-2-11 formula OK, C transcript OK, official certificate bounds 11 11

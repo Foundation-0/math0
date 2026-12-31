@@ -14,6 +14,12 @@ on:
       - "scripts/build_site.py"
       - "scripts/test_build_site_reviews.py"
       - "scripts/test_build_site_records.py"
+      - "content/blog/**"
+      - "scripts/build_blog.py"
+      - "scripts/test_build_blog.py"
+      - "scripts/blog_templates/**"
+      - "scripts/requirements-site.txt"
+      - "scripts/test_heroes.js"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "23 */2 * * *"
@@ -55,8 +61,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_site.py
 
+      - name: Build the blog from content/blog
+        run: |
+          python -m pip install -r scripts/requirements-site.txt
+          python scripts/test_build_blog.py
+          python scripts/build_blog.py
+
       - name: Check the page scripts parse
-        run: for f in site/js/*.js; do node --check "$f"; done
+        run: for f in site/js/*.js site/js/heroes/*.js; do node --check "$f"; done
+
+      - name: Check what the blog figures claim
+        run: node scripts/test_heroes.js
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

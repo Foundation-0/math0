@@ -1,0 +1,26 @@
+CWS PASS 5 6 2 nonidentity Pauli errors 15
+CWS PASS 10 24 3 nonidentity Pauli errors 435
+CWS PASS 9 100 2 nonidentity Pauli errors 27
+CWS PASS 11 416 2 nonidentity Pauli errors 33
+n lower prior-general new-general reduction
+9 100 109 108 1
+11 416 450 449 1
+13 1587 1837 1835 2
+15 6476 7461 7453 8
+17 26334 30184 30159 25
+19 106762 121815 121737 78
+21 431911 490771 490511 260
+23 1744436 1974718 1973833 885
+25 7036531 7938031 7934974 3057
+Scott-admissible shadow exclusions q 2 [4, 9, 11]
+Scott-admissible shadow exclusions q 3 [8, 12, 13, 14, 16, 17, 19, 21, 23]
+Scott-admissible shadow exclusions q 4 [12, 16, 20, 24, 25, 26, 28, 29, 30, 33, 37, 39]
+INCONCLUSIVE 9 108 pair lower bound nonpositive
+INCONCLUSIVE 11 449 floor(margin * 1000000) -523569
+INCONCLUSIVE 13 1835 floor(margin * 1000000) -642390
+INCONCLUSIVE 15 7453 floor(margin * 1000000) -156266
+INCONCLUSIVE 17 30159 floor(margin * 1000000) -91265
+INCONCLUSIVE 19 121737 floor(margin * 1000000) -13156
+INCONCLUSIVE 21 490511 floor(margin * 1000000) -2744
+INCONCLUSIVE 23 1973833 floor(margin * 1000000) -1593
+INCONCLUSIVE 25 7934974 floor(margin * 1000000) -230

@@ -1,0 +1,12 @@
+Source digest matches keri5
+Source digest matches keri6
+Source digest matches haas_et_al
+Source digest matches gijswijt_polak
+Source digest matches marosi
+Source digest matches comparison
+Source digest matches transcription
+Source digest matches post_keri
+Source digest matches formal_table
+116 Kéri PDF entries matched both transcriptions.
+116 baselines matched, including every row in Marosi Table 2.
+Leaps in Bounds K_5(9,3) lower bound 354

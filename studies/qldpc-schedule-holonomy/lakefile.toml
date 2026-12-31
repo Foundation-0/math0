@@ -1,0 +1,11 @@
+name = "qldpc_holonomy"
+version = "1.0.0"
+defaultTargets = ["QldpcHolonomy"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+linter.unusedSectionVars = false
+
+[[lean_lib]]
+name = "QldpcHolonomy"

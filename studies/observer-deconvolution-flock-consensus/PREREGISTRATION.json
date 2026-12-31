@@ -1,0 +1,42 @@
+{
+  "study": "Observer-in-medium deconvolution and flock consensus",
+  "status": "fixed before any spectrum extraction, model trials or graph trials",
+  "provenance": "The brief fixes axes and tolerance but supplies no numerical gates. These are investigator-selected conjunctive thresholds. No retuning or dropping seeds. Failed or absent required rows fail their gate.",
+  "resources": "CPU float64, CUDA_VISIBLE_DEVICES empty, one BLAS/OpenMP thread. Lean kernel compilation was verified separately after the trials and was not part of the preregistered protocol.",
+  "stream": {
+    "layers": 32,
+    "bits": [4, 8],
+    "widths": [256, 512, 1024],
+    "seeds": [6201, 6202, 6203, 6204, 6205],
+    "weights": ["iid", "smol"],
+    "calibration": 64,
+    "test": 128,
+    "logits": 128,
+    "source": "HuggingFaceTB/SmolLM2-360M f8027fd0eaeea54caa13c31d31b9fdc459c38b49, model.safetensors, BF16 model.layers.{0..31}.self_attn.o_proj.weight",
+    "source_sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+    "weights_rule": "iid standard Gaussian vs descending 960 singular values per layer linearly interpolated at d equally spaced endpoints, random permutations and orthonormal DCT bases with random signs. Both normalized to Frobenius sqrt(d). Shared across bit depths. This is a spectrum surrogate, no language data.",
+    "stack": "Paired standard normal tokens. Clean x'=RMS(x+0.12Wx), eps=1e-5. Observed y'=Q_b(G R RMS(y+0.12 Q_b(W)y)). Symmetric nearest rounding with max-abs per row of W or per token, signed levels +/-(2^(b-1)-1). Time-invariant pair phase increment signed uniform magnitude [0.012,0.028] radians and pair gain uniform [0.98,1.02]. Fixed iid Gaussian readout entries scaled by 1/sqrt(d).",
+    "estimators": "Causal observer at each depth, no feedback. Same 64 paired calibration probes per method, disjoint 128 test probes. Pairwise complex Wiener uses known accumulated drift, real forward gain fitted after derotation and residual variance, uncentered second moments. Blind complex least squares and blind real diagonal least squares each store d scalars like Wiener. Null circularly permutes complete Wiener coefficients by one pair. Raw and unit RMSNorm readouts. No refitting on test.",
+    "methods": ["raw", "rms", "observer", "shuffle", "blind_pair", "blind_diag"],
+    "metrics": "Each layer pooled signal/error power dB, mean token cosine, mean pair cosine (zero contribution on zero norm), final mean KL(clean||estimate) nats and top-1 agreement with clean. Store prefit raw diagnostics and state digest. Arithmetic counts exclude offline calibration, evaluation and shared stack. Each real add/sub/mul/div/sqrt costs one. Pair multiply 6. Compare overhead to dense dot flops d(2d-1) per layer.",
+    "aggregation": "Within each of 12 weight x bit x width cells take arithmetic means over five seeds at layer 32. Compare within cell, no pooling for gates."
+  },
+  "graph": {
+    "sizes": [64, 256, 1024, 4096],
+    "grid_axes": [[4,4,4], [4,8,8], [8,8,16], [16,16,16]],
+    "graphs": ["grid", "regular", "dense"],
+    "construction": "Unweighted degree-six periodic grid vs NetworkX random_regular_graph(6,N,seed=62000+N) fixed, no resampling. Record numerical gap; require lambda2>=1 on each random graph to label expander instances. Dense complete graph uses L=N(I-P), P=11^T/N computed as materialized uniform attention. Additional ungated linear-time mean reduction.",
+    "initial": "Single unit pulse at vertex 0, previous equal current. Consensus target 1/N. J=1. Relative L2 error in full state x vs target divided by initial disagreement norm. epsilon=1/10000.",
+    "methods": ["diffusion", "critical", "under", "over"],
+    "step": "m=lambda2, M=lambda_max. Optimized diffusion I-2L/(m+M). Centered damped recurrence (1+g)x_next=(2I-h^2 L)x-(1-g)x_prev, h=1/sqrt(M), g=gamma*h/2. gamma=2 sqrt(m) times 1, 1/2, 2 for critical, under, over. Critical refers to the continuous gap mode.",
+    "stop": "Earliest round after last relative error > epsilon. For diffusion stop at first hit by contraction. For inertia continue until the decreasing energy M||x-x_prev||^2 + <x-target,L(x_prev-target)> <= m epsilon^2 ||x0-target||^2/2, ensuring settling for the remaining tail in exact arithmetic. Maximum 100000 steps, fail on nonconvergence. Report first hit too.",
+    "measurement": "Single-thread CPU, perf_counter_ns, one warmup then median of five replays, fixed settled horizon without monitoring, allocation of per-step temporaries included, no graph construction/spectrum/setup. FLOPs count canonical length-k dot as 2k-1 real operations, plus actual scalar-vector operations in recurrence, excluding control and setup.",
+    "stress": "Ungated sequential asynchronous pairwise averaging with immediate updates, deterministic shuffled edge order seed 63000+N per sparse instance. Compare float vs quantize the signed pair difference to nearest multiple of 1/127 before splitting equally. Measure mean drift and relative error at 256 full sweeps. No network timing claims."
+  },
+  "gates": {
+    "Gate 1": "PASS iff in all 12 cells the observer beats both raw and RMS by >=0.5 dB SNR, strictly improves cosine and phase, and uses <=1% extra dense-dot FLOPs with zero extra dense matmuls.",
+    "Gate 2": "PASS iff in all 12 cells the observer beats each of blind_pair, blind_diag and shuffle by >=0.1 dB SNR and >=2% lower KL, with strictly higher top-1 agreement.",
+    "Gate 3": "PASS iff on each grid at N=1024 and 4096 critical uses at most half the diffusion settling rounds and strictly fewer FLOPs, and all graph methods settle across the sweep.",
+    "Gate 4": "PASS iff at every size the random regular gap is >=1 and critical on that graph has strictly lower median latency than diffusion there, both damping controls there and dense uniform attention diffusion."
+  }
+}

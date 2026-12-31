@@ -1,0 +1,20 @@
+5b4563d39 Verify the fast Johnson-Lindenstrauss boosting core in Lean
+f38d0b8ca Correct audit references and clarify the scope of the Lean results
+253850900 State results directly and describe the checks each proof received (#2657)
+50b1ebd87 Lean: Erdős 425 even-order distinct-products bound (partial)
+a958596d5 Lean: Xie–Xu quotient-chain inequality (partial)
+55d1b1c33 Lean: normalized Nordhaus–Gaddum gap (complete)
+cffc10d01 Lean: Plagne’s Conjecture 28 for h ≥ 48 (partial)
+92dbab8b0 Credit Hong Haomiao’s registered formalization of both Erdős 611 statements
+e0a987de3 Redirect the Ledger’s uppercase Erdős 1186 link and clarify the comparisons for 349 and 757
+8ee6386a7 Withhold the Erdős 197 ranking and reconcile external Lean evidence and prior work
+d76353a42 Prove the adjacency Nordhaus–Gaddum bound and the sharp Seidel spread in Lean
+7d1cfb92a Prove Matijasevick's odd-target conjecture in Lean from the sparse Freiman lemma
+9277884f2 Prove the Lê–Qiu order-ratio asymptotic in Lean, with the upper bound from Kneser's theorem
+7cc9bf89a Prove the harmonic-denominator gap theorem in Lean from Emsalem's hyperplane bound
+20d5f451b Prove the Niho parity test in Lean
+8f5b0718c Prove the simultaneous-congruence threshold for Erdős 789 in Lean
+1d21a93ff Prove the bounded-gap threshold construction in Lean, with the upper bound from explicit hypotheses
+bb1582a97 Prove the quadratic bound for short monochromatic odd cycles in Lean
+741d4398a Prove the EFX completion theorems for additive goods in Lean
+9ed7b30ea Keep the epsilon-net formula outside the Haussler–Welzl link

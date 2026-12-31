@@ -1,0 +1,12 @@
+name = "corecertv2"
+version = "0.2.0"
+defaultTargets = ["CoreCertKernelV2"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+maxHeartbeats = 400000
+
+[[lean_lib]]
+name = "CoreCertKernelV2"
+roots = ["CoreCertKernelV2"]

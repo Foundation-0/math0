@@ -1,0 +1,91 @@
+== Family 1: sphere invariance, energy, contraction (exact over Q)
+orthogonality, energy, Rodrigues = Cayley, step norm : 200 random rational cases, 0 defects
+Cayley transform of random skew matrices, n = 2..7   : 36 cases, ||C(A)s||^2 = ||s||^2
+||s'-n||^2 = rho(z) ||s-n||^2                        : 120 cases on S^2(Q), exact
+window 0 < h alpha |H| < 2 is sharp; -n and every c n are fixed points (obstructions 1, 2)
+step factor q^2 = ((1-x)^2+(x g)^2/4)/(1+(x g)^2/4), x = h alpha |H|, g = gamma/alpha:
+   g=0   x=1/4: 9/16 (Euler 9/16); x=1/2: 1/4 (Euler 1/4); x=1: 0 (Euler 0); x=3/2: 1/4 (Euler 1/4)
+   g=1   x=1/4: 37/65 (Euler 5/8); x=1/2: 5/17 (Euler 1/2); x=1: 1/5 (Euler 1); x=3/2: 13/25 (Euler 5/2)
+   g=4   x=1/4: 13/20 (Euler 25/16); x=1/2: 5/8 (Euler 17/4); x=1: 4/5 (Euler 16); x=3/2: 37/40 (Euler 145/4)
+   g=10  x=1/4: 34/41 (Euler 109/16); x=1/2: 26/29 (Euler 101/4); x=1: 25/26 (Euler 100); x=3/2: 226/229 (Euler 901/4)
+
+== Family 2: rounding stability (exact over Q)
+Q1.15 rounding error on [-1,1] <= 2^-15, attained at x = 1 (saturation)
+contracting affine maps of [-1,1]^3 in the sup metric, 160 iterates:
+   q=1/2      worst error 1.8019e-05   bound 2^-15/(1-q) = 6.1035e-05
+   q=7/8      worst error 2.8419e-05   bound 2^-15/(1-q) = 2.4414e-04
+   q=31/32    worst error 2.3768e-05   bound 2^-15/(1-q) = 9.7656e-04
+   q=127/128  worst error 2.6026e-05   bound 2^-15/(1-q) = 3.9062e-03
+   witness q=1/2    d_60 = delta (q^60-1)/(q-1) = 6.1035e-05
+   witness q=9/10   d_60 = delta (q^60-1)/(q-1) = 3.0462e-04
+   witness q=11/10  d_60 = delta (q^60-1)/(q-1) = 9.2615e-02
+   witness q=3/2    d_60 = delta (q^60-1)/(q-1) = 2.2441e+06
+   witness q=2      d_60 = delta (q^60-1)/(q-1) = 3.5184e+13
+   escape bound attained by the adversarial perturbation F~ = qx - delta (40 steps)
+   kick recovery: residual fraction = q^dk exactly for the affine map q = 4/5
+LLG-Cayley orbit, |H| = 1, h alpha = 1/2, gamma = alpha; defect = 1 - ||s||^2, dist to n:
+   truncate, no renormalisation  K=64: 1.03e-03, 5.18e-04 | K=1024: 1.03e-03, 5.18e-04 | K=4096: 1.03e-03, 5.18e-04
+   nearest,  no renormalisation  K=64: 1.01e-04, 5.57e-05 | K=1024: 1.01e-04, 5.57e-05 | K=4096: 1.01e-04, 5.57e-05
+   nearest  + renormalisation    K=64: <2^-60, 2.27e-05 | K=1024: <2^-60, 2.27e-05 | K=4096: <2^-60, 2.27e-05
+   theorem floor 2 sqrt(3) 2^-15/(1-q) = 3.24e-04 with q = qCap < 6.744e-01
+same step, field axis cycling through 3 rational poles (state never settles); 1 - ||s||^2:
+   truncate  no renormalisation  K=64: 2.70e-03 | K=512: 2.27e-02 | K=4096: 1.73e-01
+   nearest   no renormalisation  K=64: 4.57e-05 | K=512: 3.41e-05 | K=4096: 4.57e-05
+
+== Family 3: exponential-sum semigroup (exact over Q and Q(i))
+recurrence = convolution, and FIR + recurrence = hybrid, for t = 0..40, six modes
+   (lambda in {9/10, (3+4i)/5, (3-4i)/5, 0, -1, 1/2+i/3}, unimodular and zero included)
+Prony on 1/j, j <= 2M: annihilator is the shifted Legendre polynomial (M = 4, 8, 12), so the
+   exact Prony interpolant is the M-point Gauss-Legendre rule for int_0^1 lambda^(j-1)
+
+exponential-sum fits of j^-beta on W < j <= 4096; certified errors (truncated digits)
+construction    beta W   M   wt   l-infinity     l1             argmax runs   window with same l1
+minimax         1    0   4   abs  1.238164132e-03 2.358613498e+00 2      9/9    387
+minimax         1    0   8   abs  1.952828174e-05 4.912804277e-02 79     17/17  3900
+minimax         1    0   12  abs  1.920896261e-07 4.987585425e-04 4      25/25  4094
+minimax         1/2  0   4   abs  5.216995649e-03 1.256736199e+01 66     9/9    3332
+minimax         1/2  0   8   abs  5.803484939e-05 1.498891088e-01 3169   17/17  4087
+minimax         1/2  0   12  abs  5.007245217e-07 1.302731456e-03 4096   25/25  4096
+minimax         1    0   4   rel  1.147586380e-01 7.130491736e-01 1      9/9    2008
+minimax         1    0   8   rel  2.188376318e-03 1.397220352e-02 1      17/17  4040
+minimax         1    0   12  rel  2.645551336e-05 1.712325347e-04 1      25/25  4096
+minimax         1/2  0   4   rel  4.416809600e-02 3.539567278e+00 1      9/9    3873
+minimax         1/2  0   8   rel  5.854465429e-04 4.761631257e-02 1      17/17  4093
+minimax         1/2  0   12  rel  5.736363715e-06 4.682985145e-04 1      25/25  4096
+minimax         1    32  4   abs  3.621213901e-05 8.913204334e-02 1994   9/9    3747
+minimax         1    32  8   abs  8.623137480e-08 2.221592934e-04 128    17/17  4096
+minimax         1    32  12  abs  1.800091325e-10 4.651685566e-07 34     25/25  4096
+minimax         1/2  32  4   abs  2.278116171e-04 5.788735318e-01 2784   9/9    4060
+minimax         1/2  32  8   abs  3.891434593e-07 1.003977920e-03 3749   17/17  4096
+minimax         1/2  32  12  abs  6.705625265e-10 1.733378360e-06 4096   25/25  4096
+gauss_legendre  1    0   4   none 4.566259471e-02 3.483978473e+00 1      5/9    126
+gauss_legendre  1    0   8   none 3.816351918e-03 1.979237914e+00 4      5/17   566
+gauss_legendre  1    0   12  none 5.251566382e-04 4.484258748e-01 1      7/25   2616
+gauss_legendre  1/2  0   4   none 5.280055281e-02 6.212572648e+01 1      3/9    1085
+gauss_legendre  1/2  0   8   none 1.012827952e-02 1.377511235e+01 16     5/17   3262
+gauss_legendre  1/2  0   12  none 3.177891260e-03 4.888937704e+00 9      7/25   3790
+
+sliding-window truncation K(j) 1_{j<=W}: l-infinity = K(W+1), l1 = sum_{W<j<=4096} K(j)
+   beta=1    W=4: 2.000e-01, 6.811e+00 | W=8: 1.111e-01, 6.177e+00 | W=12: 7.692e-02, 5.791e+00 | W=24: 4.000e-02, 5.119e+00
+             W=44: 2.222e-02, 4.522e+00 | W=256: 3.891e-03, 2.770e+00 | W=1024: 9.756e-04, 1.385e+00 | W=2048: 4.880e-04, 6.930e-01
+   beta=1/2  W=4: 4.472e-01, 1.237e+02 | W=8: 3.333e-01, 1.221e+02 | W=12: 2.773e-01, 1.209e+02 | W=24: 2.000e-01, 1.181e+02
+             W=44: 1.490e-01, 1.146e+02 | W=256: 6.237e-02, 9.597e+01 | W=1024: 3.123e-02, 6.399e+01 | W=2048: 2.209e-02, 3.748e+01
+
+minimax fit against truncation at equal state (window W = M) and equal parameters (W = 2M):
+   beta=1    M=4   l1 fit 7.130e-01 | l1 window M 6.811e+00, 2M 6.177e+00 | ratio(2M) 8.66e+00
+   beta=1    M=8   l1 fit 1.397e-02 | l1 window M 6.177e+00, 2M 5.514e+00 | ratio(2M) 3.94e+02
+   beta=1    M=12  l1 fit 1.712e-04 | l1 window M 5.791e+00, 2M 5.119e+00 | ratio(2M) 2.98e+04
+   beta=1/2  M=4   l1 fit 3.539e+00 | l1 window M 1.237e+02, 2M 1.221e+02 | ratio(2M) 3.45e+01
+   beta=1/2  M=8   l1 fit 4.761e-02 | l1 window M 1.221e+02, 2M 1.198e+02 | ratio(2M) 2.51e+03
+   beta=1/2  M=12  l1 fit 4.682e-04 | l1 window M 1.209e+02, 2M 1.181e+02 | ratio(2M) 2.52e+05
+
+error transfer |(K*u)_t - (K'*u)_t| <= eps_1 B, exact over Q, beta = 1, M = 4, t = 48:
+   20 random inputs below the bound; the sign-matched input attains it with equality
+
+fixed-point cautions for the tail (M = 12, minimax, weight abs):
+   beta=1    1-lambda_max = 2.026e-04; state-rounding gain sum c/(1-lambda) = 1.005e+01
+             storing lambda itself in Q1.15 raises l-inf to 1.041e-05 and l1 to 2.978e-02
+   beta=1/2  1-lambda_max = 7.827e-05; state-rounding gain sum c/(1-lambda) = 3.144e+02
+             storing lambda itself in Q1.15 raises l-inf to 8.180e-04 and l1 to 2.113e+00
+
+PASS: 103414 exact checks, 395 negative controls rejected

@@ -1,0 +1,1 @@
+{"D":2,"K":72,"d":5,"id":"q17_72_5_lp_all","k":"na","kind":"lp","mode":"all","n":17,"novelty":"N0","proof":{"below":[71,0,0,0,0,0,0,0,0,0,14500,30676,13904,12420,34620,22396,2441,44],"dual":{"D0":-156,"D1":-48,"D2":-19,"D3":-4,"D4":-1,"H0":4032,"H1":576,"H2":288}},"scope":"general_quantum","statement":"for 17 qubits at distance at least 5, dimension <= 71"}

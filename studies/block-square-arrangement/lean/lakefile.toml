@@ -1,0 +1,7 @@
+name = "BlockSquare"
+version = "1.0.0"
+defaultTargets = ["BlockSquare"]
+moreLeanArgs = ["-j1", "-M480"]
+
+[[lean_lib]]
+name = "BlockSquare"

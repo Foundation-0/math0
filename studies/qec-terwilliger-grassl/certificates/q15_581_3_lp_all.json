@@ -1,0 +1,1 @@
+{"D":2,"K":581,"d":3,"id":"q15_581_3_lp_all","k":"na","kind":"lp","mode":"all","n":15,"novelty":"N0","proof":{"below":[278255,145,0,0,0,0,0,0,0,0,1278566,6877338,6303403,982741,0,0],"dual":{"D0":-17,"D1":-2,"D2":-1,"H0":1162,"H1":1162}},"scope":"general_quantum","statement":"for 15 qubits at distance at least 3, dimension <= 580"}

@@ -1,0 +1,57 @@
+'GramCovolume.M2.det_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.det_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.det_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.mul_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.gram_covolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.regulator_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.dual_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.det_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M2.correlation_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.det_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.det_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.det_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.gram_covolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.regulator_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.M3.dual_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.regulator_law_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramCovolume.small_multiple' depends on axioms: [propext, Quot.sound]
+'GramCovolume.hnf_coset_exists' depends on axioms: [propext, Quot.sound]
+'GramCovolume.hnf_coset_unique' depends on axioms: [propext, Quot.sound]
+'BsdQuotientIsogeny.mul_cancel_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.mul_self_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.reg_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.selmer_bookkeeping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.index_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.quotient_isogeny_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BsdQuotientIsogeny.class11a_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class37b_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class681b_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class777_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class65a_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class2454_invariant' does not depend on any axioms
+'BsdQuotientIsogeny.class11a_factors_jump' does not depend on any axioms
+'BsdQuotientIsogeny.class777_sha_jumps' does not depend on any axioms
+'BsdQuotientIsogeny.class65a_regsha_jumps' does not depend on any axioms
+'BsdQuotientIsogeny.class2454_regsha_jumps' does not depend on any axioms
+'BsdQuotientIsogeny.even_of_sq_even' depends on axioms: [propext, Quot.sound]
+'BsdQuotientIsogeny.sq_ne_two_mul_sq' depends on axioms: [propext, Quot.sound]
+'BsdQuotientIsogeny.sq_ne_odd_pow_two_mul_sq' depends on axioms: [propext, Quot.sound]
+'BsdQuotientIsogeny.reg_sha_not_invariant' depends on axioms: [propext, Quot.sound]
+'BsdQuotientIsogeny.weil_etale_index_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.mul_cancel_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.div_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.jet_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.riesz_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.slope_blind_to_leading_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExplicitFormulaSeparation.riesz_is_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.normalised_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.leading_from_power_sums₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.leading_from_power_sums₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.constant_curve_leading_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFormulaSeparation.constant_curve_regulator_pos' depends on axioms: [propext, Quot.sound]
+RC=0

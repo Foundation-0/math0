@@ -1,0 +1,6 @@
+name = "threshold"
+version = "1.0.0"
+defaultTargets = ["Threshold"]
+
+[[lean_lib]]
+name = "Threshold"

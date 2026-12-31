@@ -1,0 +1,27 @@
+tuple w q D projectedX projectedZ circuitX circuitZ thickness events rejected
+63-13-8 8 8 8 5 3 5 4 [2, 3] 6754 9
+78-2-10 5 5 5 8 8 8 8 2 6474 9
+79-17-7 7 7 7 4 4 5 5 2 7429 9
+90-2-11 5 5 5 7 7 9 9 2 7470 9
+113-10-9 6 6 7 5 5 6 6 2 10757 9
+118-10-11 7 7 7 7 7 8 8 [2, 3] 12285 9
+120-2-13 5 5 5 10 10 11 11 2 9960 9
+122-6-9 5 5 5 7 7 8 7 2 9682 9
+128-32-8 7 6 7 6 6 6 6 2 11712 9
+132-2-14 5 5 5 10 10 12 12 2 10956 9
+136-14-11 7 7 7 7 7 8 8 [2, 3] 14092 9
+140-20-9 6 6 6 6 6 7 7 2 12240 9
+144-12-12 6 6 7 9 8 10 10 2 14976 9
+144-18-10 6 6 6 7 7 8 8 2 12928 9
+150-30-11 8 7 8 8 8 9 9 [2, 3] 16260 9
+160-32-10 7 6 7 6 7 8 8 2 15328 9
+PASS 16 codes, 32 sector minima, 144/144 distinct mutations rejected
+Benchmark cells and shots (20, 2621440)
+Six-layer distance obstruction, clauses and lemmas (184624, 15992)
+Five-layer distance obstruction, clauses and lemmas (183920, 784)
+Six-layer depth obstruction, inputs, derivations and resolutions (45219, 332714, 20316774)
+python3 -I -B a058986407562e6678fb2a7dff0aedfded1c608a360afb35f70d01ec4661e539
+python3 -I -O -B a058986407562e6678fb2a7dff0aedfded1c608a360afb35f70d01ec4661e539
+python3 -I -B -W error a058986407562e6678fb2a7dff0aedfded1c608a360afb35f70d01ec4661e539
+PASS byte-identical stdout, empty stderr, zero bare assertions
+PASS Lean 4.37.1 source binding

@@ -1,0 +1,136 @@
+{
+  "implementation": "CPython",
+  "overall": "PASS 12/12",
+  "python": "3.14.8",
+  "receipt": "3x R4 parity (python3 -I -B | -I -O -B | -I -B -W error)",
+  "scripts": {
+    "independent_recheck.py": {
+      "last_line": "RECHECK: PASS",
+      "modes": {
+        "-I -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1293,
+          "stdout_sha256": "edf48501cc2b00307853ef7817498a2dc663f8d43bebe88de3ef30f8981c64bf",
+          "wall_ms": 7747
+        },
+        "-I -B -W error": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1293,
+          "stdout_sha256": "edf48501cc2b00307853ef7817498a2dc663f8d43bebe88de3ef30f8981c64bf",
+          "wall_ms": 7949
+        },
+        "-I -O -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1293,
+          "stdout_sha256": "edf48501cc2b00307853ef7817498a2dc663f8d43bebe88de3ef30f8981c64bf",
+          "wall_ms": 7733
+        }
+      },
+      "parity": "PASS",
+      "script_sha256": "fa5ca696d3642cff2fa6a870f5067e2766ade22fd97765b688c4913eb6f033af",
+      "stdout_byte_identical": true
+    },
+    "mutate_jung_lew_3657.py": {
+      "last_line": "MUTATION: PASS (100% kill)",
+      "modes": {
+        "-I -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1341,
+          "stdout_sha256": "5a2ba6f9eb39c391c6697e2a6653d914962116f348ce057233d92d37c8afa6e2",
+          "wall_ms": 41111
+        },
+        "-I -B -W error": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1341,
+          "stdout_sha256": "5a2ba6f9eb39c391c6697e2a6653d914962116f348ce057233d92d37c8afa6e2",
+          "wall_ms": 41166
+        },
+        "-I -O -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 1341,
+          "stdout_sha256": "5a2ba6f9eb39c391c6697e2a6653d914962116f348ce057233d92d37c8afa6e2",
+          "wall_ms": 41138
+        }
+      },
+      "parity": "PASS",
+      "script_sha256": "95f26bd914ab71c83d5193e8ce7f8732f89903d7e9d62c96e5a7b9ac99550422",
+      "stdout_byte_identical": true
+    },
+    "verify_extensions.py": {
+      "last_line": "RESULT: PASS",
+      "modes": {
+        "-I -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 913,
+          "stdout_sha256": "a08be4d99cecda8a74ec66e615363d3ab38e5445f48fe59dd4cd7b0620de0072",
+          "wall_ms": 1305
+        },
+        "-I -B -W error": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 913,
+          "stdout_sha256": "a08be4d99cecda8a74ec66e615363d3ab38e5445f48fe59dd4cd7b0620de0072",
+          "wall_ms": 1269
+        },
+        "-I -O -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 913,
+          "stdout_sha256": "a08be4d99cecda8a74ec66e615363d3ab38e5445f48fe59dd4cd7b0620de0072",
+          "wall_ms": 1312
+        }
+      },
+      "parity": "PASS",
+      "script_sha256": "0add241a00ab6016a2a7c7202ab79e463ce029916f3d10bc8e5452c2af449fde",
+      "stdout_byte_identical": true
+    },
+    "verify_jung_lew_3657.py": {
+      "last_line": "RESULT: PASS",
+      "modes": {
+        "-I -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 3870,
+          "stdout_sha256": "9fc7f2cae782ebba7b12037de255889548a7dd42328809908ef80ca85ba73bd6",
+          "wall_ms": 14382
+        },
+        "-I -B -W error": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 3870,
+          "stdout_sha256": "9fc7f2cae782ebba7b12037de255889548a7dd42328809908ef80ca85ba73bd6",
+          "wall_ms": 13942
+        },
+        "-I -O -B": {
+          "exit": 0,
+          "ok": true,
+          "stderr_bytes": 0,
+          "stdout_bytes": 3870,
+          "stdout_sha256": "9fc7f2cae782ebba7b12037de255889548a7dd42328809908ef80ca85ba73bd6",
+          "wall_ms": 14078
+        }
+      },
+      "parity": "PASS",
+      "script_sha256": "e325b7a7ce22deef781e022fe68d1eb67419817bbbf254f085cbacca350d329c",
+      "stdout_byte_identical": true
+    }
+  }
+}

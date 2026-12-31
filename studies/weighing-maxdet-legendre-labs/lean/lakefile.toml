@@ -1,0 +1,6 @@
+name = "weighing-maxdet-legendre-labs"
+version = "1.0.0"
+defaultTargets = ["OrthogonalDesigns"]
+
+[[lean_lib]]
+name = "OrthogonalDesigns"

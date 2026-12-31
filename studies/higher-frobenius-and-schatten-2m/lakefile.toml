@@ -1,0 +1,35 @@
+name = "higher-frobenius-and-schatten-2m"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "IntegerPolynomials"
+
+[[lean_lib]]
+name = "Trace"
+
+[[lean_lib]]
+name = "DyadicCycles"
+
+[[lean_lib]]
+name = "MomentBounds"
+
+[[lean_lib]]
+name = "Frobenius"
+
+[[lean_lib]]
+name = "Density"
+
+[[lean_lib]]
+name = "Lifting"
+
+[[lean_lib]]
+name = "TreeLaw"
+
+[[lean_lib]]
+name = "Equality"
+
+[[lean_lib]]
+name = "TowerClasses"
+
+[[lean_lib]]
+name = "CheckAxioms"

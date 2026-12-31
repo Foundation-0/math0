@@ -1,0 +1,6 @@
+name = "bicliques"
+version = "1.0.0"
+defaultTargets = ["Bicliques"]
+
+[[lean_lib]]
+name = "Bicliques"

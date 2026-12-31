@@ -1,0 +1,1 @@
+{"D":2,"K":2,"d":6,"id":"q12_2_6_lp_all","k":"na","kind":"lp","mode":"all","n":12,"novelty":"N0","proof":{"below":[1,0,0,0,0,0,396,0,1485,0,1980,0,234],"dual":{"D0":-108,"D1":-58,"D2":-28,"D3":-12,"D4":-4,"D5":-1,"H1":32}},"scope":"general_quantum","statement":"for 12 qubits at distance at least 6, dimension <= 1"}

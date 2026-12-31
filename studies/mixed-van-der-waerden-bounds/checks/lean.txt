@@ -1,0 +1,17 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+ℹ [3/5] Built Bounds (6.8s)
+info: Bounds.lean:164:0: 'Mixed.checkSound' does not depend on any axioms
+info: Bounds.lean:165:0: 'Mixed.join' does not depend on any axioms
+info: Bounds.lean:166:0: 'Mixed.lower' does not depend on any axioms
+info: Bounds.lean:202:0: 'Mixed.W445' does not depend on any axioms
+info: Bounds.lean:229:0: 'Mixed.W455' does not depend on any axioms
+info: Bounds.lean:248:0: 'Mixed.W3344' does not depend on any axioms
+info: Bounds.lean:271:0: 'Mixed.W3444' does not depend on any axioms
+info: Bounds.lean:290:0: 'Mixed.W33334' does not depend on any axioms
+info: Bounds.lean:313:0: 'Mixed.W33344' does not depend on any axioms
+info: Bounds.lean:340:0: 'Mixed.W33444' does not depend on any axioms
+info: Bounds.lean:485:0: 'Mixed.W34444' does not depend on any axioms
+Build completed successfully (5 jobs).
+exit 0 sec 6.85 KiB 391700
+replaying Bounds with --fresh
+exit 0 sec 53.089 KiB 635804

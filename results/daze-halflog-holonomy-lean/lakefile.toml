@@ -1,0 +1,6 @@
+name = "daze_hint"
+version = "0.1.0"
+defaultTargets = ["DazeHintOperators"]
+
+[[lean_lib]]
+name = "DazeHintOperators"

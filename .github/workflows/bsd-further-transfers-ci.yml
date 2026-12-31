@@ -45,7 +45,7 @@ jobs:
         run: |
           set -o pipefail
           lake build 2>&1 | tee "$RUNNER_TEMP/bridge.log"
-          grep -E "weak BSD bridge: statement and axiom[ ]checks passed" "$RUNNER_TEMP/bridge.log"
+          grep -F "weak BSD bridge: statement and axiom checks passed" "$RUNNER_TEMP/bridge.log"
       - name: Replay the bridge through the kernel
         working-directory: studies/bsd-further-transfers/bridge
         run: lake env leanchecker -v WeakBSDBridge
@@ -91,7 +91,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean 2>&1 | tee "$RUNNER_TEMP/check.log"
-          grep -E "Hasse–Weil over ℚ: axiom[ ]check passed" "$RUNNER_TEMP/check.log"
+          grep -F "Hasse–Weil over ℚ: axiom check passed" "$RUNNER_TEMP/check.log"
           tr -s '[:space:]' ' ' < "$RUNNER_TEMP/check.log" | grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]'
       - name: Check the functional equation, analytic parity, modularity, obstruction, zeros and real axis
         working-directory: studies/bsd-further-transfers/hasse-weil

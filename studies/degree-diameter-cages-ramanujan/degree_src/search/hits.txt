@@ -1,0 +1,23 @@
+D 4 n 64 id 32 miss 0 gens 1 7 52 trials 340
+D 4 n 72 id 43 miss 0 gens 2 9 48 trials 2642
+k 4 D 3 n 72 id 40 miss 0 gens 3 9 19 29 trials 101429
+D 6 n 351 id 12 miss 0 gens 5 82 205 trials 169055
+D 6 n 360 id 120 miss 0 gens 16 73 215 trials 131960
+D 6 n 360 id 129 miss 0 gens 10 101 301 trials 451903
+k 7 D 3 n 40 id 3 iter 0 miss 12 (6 6) gens 0 16 19 20 22 10 15
+k 7 D 3 n 40 id 3 iter 1 miss 8 (4 4) gens 0 16 19 24 22 10 15
+k 7 D 3 n 40 id 3 iter 2 miss 0 (0 0) gens 0 32 19 24 22 10 15
+k 7 D 3 n 40 id 11 iter 0 miss 12 (6 6) gens 0 5 22 29 38 4 1
+k 7 D 3 n 40 id 11 iter 1 miss 8 (4 4) gens 0 5 22 29 26 4 1
+k 7 D 3 n 40 id 11 iter 2 miss 6 (3 3) gens 0 5 22 29 26 21 1
+k 7 D 3 n 40 id 11 iter 11 miss 4 (2 2) gens 0 26 31 15 11 35 39
+k 7 D 3 n 40 id 11 iter 88 miss 0 (0 0) gens 0 35 7 9 39 28 20
+95 x 1 k 11 iter 0 miss 8 S 0 76 65 55 94 62 6 88 10 57 33
+95 x 1 k 11 iter 1 miss 7 S 0 76 65 55 94 62 6 74 10 57 33
+95 x 1 k 11 iter 2 miss 6 S 0 76 65 55 94 62 6 74 29 57 33
+95 x 1 k 11 iter 7 miss 5 S 0 76 65 16 94 62 39 74 26 90 33
+95 x 1 k 11 iter 14 miss 4 S 0 51 65 16 75 62 71 74 26 43 33
+95 x 1 k 11 iter 58 miss 3 S 0 4 53 6 41 34 66 21 90 52 44
+95 x 1 k 11 iter 202 miss 2 S 0 84 82 33 30 86 61 68 18 76 13
+95 x 1 k 11 iter 757 miss 1 S 0 52 42 37 39 92 69 83 59 87 58
+95 x 1 k 11 iter 26449 miss 0 S 0 23 57 16 53 79 31 29 43 78 34

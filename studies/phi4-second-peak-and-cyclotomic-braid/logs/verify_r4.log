@@ -1,0 +1,16 @@
+=== AST hygiene ===
+AST_HYGIENE PASS floats=0 math_imports=0 bare_asserts=0 float_calls=0
+=== R4 3-mode parity ===
+MODE_1 -I -B RC=0 stderr_bytes=0 stdout_bytes=404
+MODE_2 -I -O -B RC=0 stderr_bytes=0 stdout_bytes=404
+MODE_3 -I -B -W error RC=0 stderr_bytes=0 stdout_bytes=404
+BYTE_IDENTICAL PASS
+STDOUT_SHA256=04a80cb7208c83691240bd780795067eb8e1cab08750c9fb5738597934011533
+CHECKS_LINE=ALL PASS checks=12638
+=== verifier stdout ===
+PHI4 / ALL-RANK CRT / PHI6 / HENRIKSSON EXACT VERIFIER
+A generator m=2..30; exhaustive m=6 n=216..222 -> 216:36 217:32 218:34 219:34 220:35 221:35 222:36
+B R=3,m=2 table n=16..24 -> 16:8 17:7 18:6 19:7 20:8 21:7 22:8 23:8 24:8; dichotomy cases=100
+C m=1..2000 identities and gcd law; gcd=7 iff m=5 mod 7
+D discriminant identity; 12/12 inside samples on-circle; 8/8 outside rejected
+ALL PASS checks=12638

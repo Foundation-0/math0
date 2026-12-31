@@ -1,0 +1,6 @@
+name = "QuadraticOrbitHankel"
+version = "0.1.0"
+defaultTargets = ["QuadraticOrbitHankel"]
+
+[[lean_lib]]
+name = "QuadraticOrbitHankel"

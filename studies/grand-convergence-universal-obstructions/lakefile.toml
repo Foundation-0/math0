@@ -1,0 +1,8 @@
+name = "grand-convergence-universal-obstructions"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "ArtinSchreierPAdicTrees"
+
+[[lean_lib]]
+name = "CurvatureMomentObstruction"

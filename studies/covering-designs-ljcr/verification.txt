@@ -1,0 +1,55 @@
+19 7 5 654 11628 OK
+20 7 5 972 15504 OK
+20 8 6 1644 38760 OK
+21 8 6 2614 54264 OK
+43 5 3 1330 12341 OK
+44 5 3 1368 13244 OK
+45 5 3 1501 14190 OK
+46 5 3 1674 15180 OK
+47 5 3 1808 16215 OK
+Identical output in six runs
+Replay and rejection tests passed for 19_7_5_654.txt
+Replay and rejection tests passed for 20_7_5_972.txt
+Replay and rejection tests passed for 20_8_6_1644.txt
+Replay and rejection tests passed for 21_8_6_2614.txt
+Replay and rejection tests passed for 43_5_3_1330.txt
+Replay and rejection tests passed for 44_5_3_1368.txt
+Replay and rejection tests passed for 45_5_3_1501.txt
+Replay and rejection tests passed for 46_5_3_1674.txt
+Replay and rejection tests passed for 47_5_3_1808.txt
+216 tamper attempts rejected
+The Lean data and theorem text match the block files
+ℹ [3/5] Built Coverings (90s)
+info: Coverings.lean:72:0: 'certify' does not depend on any axioms
+info: Coverings.lean:86:0: 'stepScan' does not depend on any axioms
+info: Coverings.lean:96:0: 'extend' does not depend on any axioms
+info: Coverings.lean:122:0: 'D19_7_5.explicitCover' does not depend on any axioms
+info: Coverings.lean:123:0: 'D19_7_5.upper' does not depend on any axioms
+info: Coverings.lean:153:0: 'D20_7_5.explicitCover' does not depend on any axioms
+info: Coverings.lean:154:0: 'D20_7_5.upper' does not depend on any axioms
+info: Coverings.lean:190:0: 'D20_8_6.explicitCover' does not depend on any axioms
+info: Coverings.lean:191:0: 'D20_8_6.upper' does not depend on any axioms
+info: Coverings.lean:232:0: 'D21_8_6.explicitCover' does not depend on any axioms
+info: Coverings.lean:233:0: 'D21_8_6.upper' does not depend on any axioms
+info: Coverings.lean:278:0: 'D43_5_3.explicitCover' does not depend on any axioms
+info: Coverings.lean:279:0: 'D43_5_3.upper' does not depend on any axioms
+info: Coverings.lean:326:0: 'D44_5_3.explicitCover' does not depend on any axioms
+info: Coverings.lean:327:0: 'D44_5_3.upper' does not depend on any axioms
+info: Coverings.lean:376:0: 'D45_5_3.explicitCover' does not depend on any axioms
+info: Coverings.lean:377:0: 'D45_5_3.upper' does not depend on any axioms
+info: Coverings.lean:429:0: 'D46_5_3.explicitCover' does not depend on any axioms
+info: Coverings.lean:430:0: 'D46_5_3.upper' does not depend on any axioms
+info: Coverings.lean:484:0: 'D47_5_3.explicitCover' does not depend on any axioms
+info: Coverings.lean:485:0: 'D47_5_3.upper' does not depend on any axioms
+Build completed successfully (5 jobs).
+rc 0 seconds 90.660474342003 maxrss KiB 1277592
+replaying Coverings with --fresh
+rc 0 seconds 168.42645212000934 maxrss KiB 1308700
+PASS deliverable/FINDINGS.md
+summary: 0 failure(s), 0 warning(s)
+PASS deliverable/README.md
+summary: 0 failure(s), 0 warning(s)
+PASS deliverable/REPORT.md
+summary: 0 failure(s), 0 warning(s)
+PASS deliverable/WHY_PEEL.md
+summary: 0 failure(s), 0 warning(s)

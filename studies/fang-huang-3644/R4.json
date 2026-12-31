@@ -1,0 +1,133 @@
+{
+  "passed": 9,
+  "python": "3.14.8",
+  "runs": [
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "verify_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 139,
+      "stdout_sha256": "a03266f4b210458cff406669f40b7f62e16c847789b281777ec673885de7245e"
+    },
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "independent_recheck.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 133,
+      "stdout_sha256": "d986c532dea9a88a8324a768f7ec39aba229940c32fffbc5ca17146f54f04966"
+    },
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "mutate_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 101,
+      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+    },
+    {
+      "argv": [
+        "-I",
+        "-O",
+        "-B",
+        "verify_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 139,
+      "stdout_sha256": "a03266f4b210458cff406669f40b7f62e16c847789b281777ec673885de7245e"
+    },
+    {
+      "argv": [
+        "-I",
+        "-O",
+        "-B",
+        "independent_recheck.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 133,
+      "stdout_sha256": "d986c532dea9a88a8324a768f7ec39aba229940c32fffbc5ca17146f54f04966"
+    },
+    {
+      "argv": [
+        "-I",
+        "-O",
+        "-B",
+        "mutate_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 101,
+      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+    },
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "-W",
+        "error",
+        "verify_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 139,
+      "stdout_sha256": "a03266f4b210458cff406669f40b7f62e16c847789b281777ec673885de7245e"
+    },
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "-W",
+        "error",
+        "independent_recheck.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 133,
+      "stdout_sha256": "d986c532dea9a88a8324a768f7ec39aba229940c32fffbc5ca17146f54f04966"
+    },
+    {
+      "argv": [
+        "-I",
+        "-B",
+        "-W",
+        "error",
+        "mutate_fh3644.py"
+      ],
+      "exit": 0,
+      "identical": true,
+      "pass": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 101,
+      "stdout_sha256": "b69060592f9c79aecc13cbed4e76304d8ffe5c9ba57e89c09ea628386576a1af"
+    }
+  ],
+  "total": 9
+}

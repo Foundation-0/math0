@@ -1,0 +1,5 @@
+name = "defect"
+defaultTargets = ["Defect"]
+
+[[lean_lib]]
+name = "Defect"

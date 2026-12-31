@@ -1,0 +1,67 @@
+{
+  "CUDA_VISIBLE_DEVICES": "",
+  "networkx": "3.7",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "preregistration_sha256": "5ef28b859d1ba04667acef810cd59871b23cbcd31cec6207e81519dee0a489b0",
+  "python": "3.12.16",
+  "regular_spectra": {
+    "1024": {
+      "adjacency_eigenvalues_min_second_largest_max": [
+        -4.462388238094914,
+        4.459462460893654,
+        6.000000000000001
+      ],
+      "eigenpair_residual_norms": [
+        7.178999591523579e-15,
+        7.274720586338667e-15,
+        3.759113351304803e-15
+      ]
+    },
+    "256": {
+      "adjacency_eigenvalues_min_second_largest_max": [
+        -4.457930896684555,
+        4.507977616299004,
+        6.000000000000007
+      ],
+      "eigenpair_residual_norms": [
+        1.529797079627989e-14,
+        1.1401235966721277e-14,
+        7.907952684875606e-15
+      ]
+    },
+    "4096": {
+      "adjacency_eigenvalues_min_second_largest_max": [
+        -4.475257304841225,
+        4.461573325958817,
+        6.000000000000003
+      ],
+      "eigenpair_residual_norms": [
+        8.340497324852456e-15,
+        2.274352938543456e-14,
+        5.5475751585111735e-15
+      ]
+    },
+    "64": {
+      "adjacency_eigenvalues_min_second_largest_max": [
+        -4.27767583016577,
+        4.195492582097796,
+        6.000000000000009
+      ],
+      "eigenpair_residual_norms": [
+        8.600777887593053e-15,
+        3.7628544460716565e-15,
+        9.43232309491979e-15
+      ]
+    }
+  },
+  "scipy": "1.18.1",
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

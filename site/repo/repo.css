@@ -88,6 +88,10 @@ em { font-style: italic; }
 .built { font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
 .built a { color: var(--ink-2); text-decoration: none; }
 .built a:hover { color: var(--gold); }
+.site-links { display: flex; gap: 14px; }
+.site-links a { font-size: 15.5px; color: var(--dim); text-decoration: none; }
+.site-links a:hover { color: var(--ink); }
+@media (max-width: 1240px) { .built { display: none; } }
 .gh { font-size: 15.5px; text-decoration: none; padding: 4px 12px; border: 1px solid var(--faint); border-radius: 999px; }
 .gh:hover { border-color: rgba(255, 255, 255, 0.4); }
 @media (max-width: 960px) {

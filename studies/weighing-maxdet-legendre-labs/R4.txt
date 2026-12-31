@@ -1,0 +1,88 @@
+CPU only | Python sources 14 | bare asserts 0
+$ python3 -I -B verify_orthogonal_designs_exact.py
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+$ python3 -I -O -B verify_orthogonal_designs_exact.py
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+$ python3 -I -B -W error verify_orthogonal_designs_exact.py
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+PASS identical output in all three modes
+$ python3 -I -B verify_orthogonal_designs_exact.py --full
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+PASS search log generator sets 213
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+$ python3 -I -O -B verify_orthogonal_designs_exact.py --full
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+PASS search log generator sets 213
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+$ python3 -I -B -W error verify_orthogonal_designs_exact.py --full
+OBSTRUCTION eight symmetric cores, radii triples 165 max differences 21
+BH screen E=143 P=138 D=31 X=3 U=3 ?=6
+PASS search log generator sets 213
+BH N0 15
+W N0 66
+W N1 4
+labs N0 64
+legendre N0 6
+maxdet N0 45
+OBSTRUCTION LP restricted 30
+PASS witnesses 200 mutations 615 including equivalent-object digest controls
+PASS identical output in all three modes
+$ python3 -I -B designs/pair10.py
+22 10 10 100000 49586 0
+26 10 3 10000 4751 0
+30 10 2 10000 4465 0
+30 10 7 100000 16378 0
+$ python3 -I -O -B designs/pair10.py
+22 10 10 100000 49586 0
+26 10 3 10000 4751 0
+30 10 2 10000 4465 0
+30 10 7 100000 16378 0
+$ python3 -I -B -W error designs/pair10.py
+22 10 10 100000 49586 0
+26 10 3 10000 4751 0
+30 10 2 10000 4465 0
+30 10 7 100000 16378 0
+PASS identical output in all three modes

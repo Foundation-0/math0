@@ -137,8 +137,12 @@ remains open here.
 
 [`CheckFE.lean`](hasse-weil/CheckFE.lean) checks the seven headline declarations and enforces the
 exact axiom set `propext`, `Classical.choice` and `Quot.sound` for the principal and auxiliary
-theorems. CI builds all four follow-up modules, runs the axiom checks and replays each module
+theorems. CI builds all seven follow-up theorem modules and CheckFE, runs the axiom checks and replays each module
 through the kernel.
+
+### 2e. Zeros, real axis and conditional rank parity
+
+The [Hasse–Weil package README](hasse-weil/README.md) records three further modules now present on this branch: `HasseWeilZeros.lean` (nonvanishing outside the closed strip and trivial zeros), `HasseWeilRealAxis.lean` (symmetries, sign and bounded-height finiteness) and `HasseWeilGlobalParity.lean`. The last gives rank parity conditional on `WeakBSDEndpoint E`, with additional hypotheses on the rank and finite-points versions. These complement the analytic parity theorem rather than proving weak BSD or GRH. CheckFE checks 66 declarations in the combined follow-up package.
 
 ## 3. A check that every tracked Lean file is built
 
@@ -203,9 +207,13 @@ lake env leanchecker -v HasseWeilFE
 lake env leanchecker -v ModularityObstruction
 lake env leanchecker -v HasseWeilParity
 lake env leanchecker -v ModularityRat
+lake env leanchecker -v HasseWeilZeros
+lake env leanchecker -v HasseWeilRealAxis
+lake env leanchecker -v HasseWeilGlobalParity
+lake env leanchecker -v CheckFE
 ```
 
-The first two commands need only Python and git. The Hasse–Weil package build clones bsd-further and builds the 1,405-module closure and all four follow-up modules.
+The first two commands need only Python and git. The Hasse–Weil package build clones bsd-further and builds the 1,405-module closure and all seven follow-up theorem modules and CheckFE.
 
 ## Sources and credit
 
