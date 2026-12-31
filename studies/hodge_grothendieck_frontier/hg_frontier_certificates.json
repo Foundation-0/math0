@@ -1,0 +1,677 @@
+{
+ "certificates": {
+  "v1_polpos.inertia_a": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "V1 PolPos W1/W2: alternating J-compatible forms, fixed Hodge structure and Q_S inertias (2,2)/(4,0) and (1,1)/(2,0)"
+  },
+  "v1_polpos.inertia_b": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     4,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "V1 PolPos W1/W2: alternating J-compatible forms, fixed Hodge structure and Q_S inertias (2,2)/(4,0) and (1,1)/(2,0)"
+  },
+  "v1_polpos.inertia_w2a": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "V1 PolPos W1/W2: alternating J-compatible forms, fixed Hodge structure and Q_S inertias (2,2)/(4,0) and (1,1)/(2,0)"
+  },
+  "v1_polpos.inertia_w2b": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     2,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "V1 PolPos W1/W2: alternating J-compatible forms, fixed Hodge structure and Q_S inertias (2,2)/(4,0) and (1,1)/(2,0)"
+  },
+  "v1_purity.w3_eigenvalues": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "verified_by": "V1 purity bridge W3/W4/W5/W6: commutation, similitude q, charpoly two routes, corrected verdicts"
+  },
+  "v1_purity.w4_irreducible_factor": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     1,
+     1
+    ],
+    [
+     -12,
+     5
+    ],
+    [
+     86,
+     25
+    ],
+    [
+     -12,
+     5
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "verified_by": "V1 purity bridge W3/W4/W5/W6: commutation, similitude q, charpoly two routes, corrected verdicts"
+  },
+  "v1_stratum.c18_dir60": {
+   "recomputed_at_emit": true,
+   "value": [
+    -2,
+    1
+   ],
+   "verified_by": "V1 strike-3 stratum p0 RIGOROUS GRID: Q8=0, |G8|^2=24, Q8(p0+t*e_j)=slope*t and all 84 dataset deltas equal c_i*t^2 (degree<=3 grid), c_18=-2, dirs 60/70/80"
+  },
+  "v1_stratum.p0_norm_g8_sq": {
+   "recomputed_at_emit": true,
+   "value": [
+    24,
+    1
+   ],
+   "verified_by": "V1 strike-3 stratum p0 RIGOROUS GRID: Q8=0, |G8|^2=24, Q8(p0+t*e_j)=slope*t and all 84 dataset deltas equal c_i*t^2 (degree<=3 grid), c_18=-2, dirs 60/70/80"
+  },
+  "v1_stratum.p0_q8": {
+   "recomputed_at_emit": true,
+   "value": [
+    0,
+    1
+   ],
+   "verified_by": "V1 strike-3 stratum p0 RIGOROUS GRID: Q8=0, |G8|^2=24, Q8(p0+t*e_j)=slope*t and all 84 dataset deltas equal c_i*t^2 (degree<=3 grid), c_18=-2, dirs 60/70/80"
+  },
+  "v1_stratum.slopes": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     -4,
+     1
+    ]
+   ],
+   "verified_by": "V1 strike-3 stratum p0 RIGOROUS GRID: Q8=0, |G8|^2=24, Q8(p0+t*e_j)=slope*t and all 84 dataset deltas equal c_i*t^2 (degree<=3 grid), c_18=-2, dirs 60/70/80"
+  },
+  "v1_strike3.diff_count": {
+   "recomputed_at_emit": true,
+   "value": [
+    12,
+    1
+   ],
+   "verified_by": "V1 strike-3 separation: 20 numbers agree, 84-dataset has 12 diffs and zero-based entry 22 is -12 vs -8"
+  },
+  "v1_strike3.entry22_index": {
+   "recomputed_at_emit": true,
+   "value": [
+    22,
+    1
+   ],
+   "verified_by": "V1 strike-3 separation: 20 numbers agree, 84-dataset has 12 diffs and zero-based entry 22 is -12 vs -8"
+  },
+  "v1_strike3.entry22_pair": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     -12,
+     1
+    ],
+    [
+     -8,
+     1
+    ]
+   ],
+   "verified_by": "V1 strike-3 separation: 20 numbers agree, 84-dataset has 12 diffs and zero-based entry 22 is -12 vs -8"
+  },
+  "v1_t6.glennie_bound": {
+   "recomputed_at_emit": true,
+   "value": [
+    72,
+    1
+   ],
+   "verified_by": "V1 T6 Glennie obstruction: H8 word identity exact, G8=0 free ring, Q8=-4, T(G8,C)=-12, |G8|^2=72=bound extremal, Sym_3 controls"
+  },
+  "v1_t6.norm_g8_sq": {
+   "recomputed_at_emit": true,
+   "value": [
+    72,
+    1
+   ],
+   "verified_by": "V1 T6 Glennie obstruction: H8 word identity exact, G8=0 free ring, Q8=-4, T(G8,C)=-12, |G8|^2=72=bound extremal, Sym_3 controls"
+  },
+  "v1_t6.q8": {
+   "recomputed_at_emit": true,
+   "value": [
+    -4,
+    1
+   ],
+   "verified_by": "V1 T6 Glennie obstruction: H8 word identity exact, G8=0 free ring, Q8=-4, T(G8,C)=-12, |G8|^2=72=bound extremal, Sym_3 controls"
+  },
+  "v1_t6.t_g8_c": {
+   "recomputed_at_emit": true,
+   "value": [
+    -12,
+    1
+   ],
+   "verified_by": "V1 T6 Glennie obstruction: H8 word identity exact, G8=0 free ring, Q8=-4, T(G8,C)=-12, |G8|^2=72=bound extremal, Sym_3 controls"
+  },
+  "v2_rankdict.trace_form_gram_det": {
+   "recomputed_at_emit": true,
+   "value": [
+    262144,
+    1
+   ],
+   "verified_by": "V2 trace-form Gram det = 2^18 (rank-dictionary nondegeneracy)"
+  },
+  "v2_rrlock.admissible_kappa": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     6,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     24,
+     1
+    ]
+   ],
+   "verified_by": "V2 RR additivity: computed diagonal defect, CRT on sampled defects, scan through 30"
+  },
+  "v2_rrlock.gram_det_d8": {
+   "recomputed_at_emit": true,
+   "value": [
+    4,
+    1
+   ],
+   "verified_by": "V2 RR lock: 4 lattices exactly FANO-closed, unitality, Gram dets, index [D8*:E8]=2"
+  },
+  "v2_rrlock.gram_det_d8star": {
+   "recomputed_at_emit": true,
+   "value": [
+    1,
+    4
+   ],
+   "verified_by": "V2 RR lock: 4 lattices exactly FANO-closed, unitality, Gram dets, index [D8*:E8]=2"
+  },
+  "v2_rrlock.gram_det_e8": {
+   "recomputed_at_emit": true,
+   "value": [
+    1,
+    1
+   ],
+   "verified_by": "V2 RR lock: 4 lattices exactly FANO-closed, unitality, Gram dets, index [D8*:E8]=2"
+  },
+  "v2_stab.dims": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     78,
+     1
+    ],
+    [
+     52,
+     1
+    ],
+    [
+     61,
+     1
+    ],
+    [
+     52,
+     1
+    ]
+   ],
+   "verified_by": "V2 artifact: exact stabilizer dimensions and two modular ranks"
+  },
+  "v2_stab.orbits": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     26,
+     1
+    ],
+    [
+     17,
+     1
+    ],
+    [
+     26,
+     1
+    ]
+   ],
+   "verified_by": "V2 artifact: exact stabilizer dimensions and two modular ranks"
+  },
+  "v2_violator.c2_fm_at_m1": {
+   "recomputed_at_emit": true,
+   "value": [
+    24,
+    1
+   ],
+   "verified_by": "V2 trace witness: exact arc identities, sampled trace-square formula and unit Hessian inertia"
+  },
+  "v2_violator.hess_one_inertia": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     1,
+     1
+    ],
+    [
+     26,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "V2 trace witness: exact arc identities, sampled trace-square formula and unit Hessian inertia"
+  },
+  "v2_violator.tr_f": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "verified_by": "V2 trace witness: exact arc identities, sampled trace-square formula and unit Hessian inertia"
+  },
+  "v3_disjointness.spectrum_n7": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     [
+      -4,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      14,
+      1
+     ]
+    ]
+   ],
+   "verified_by": "V3 pair-disjointness spectrum {-(n-3), +1} on primitive subspace, n=4..7"
+  },
+  "v3_seidel.det_gram_values": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     2048,
+     2401
+    ],
+    [
+     2112,
+     2401
+    ],
+    [
+     2160,
+     2401
+    ]
+   ],
+   "verified_by": "V3 Target 3A: exactly 3 iso classes / 8 labeled at a=7, det Gram in {2048,2112,2160}/2401 one per class"
+  },
+  "v3_seidel.iso_classes": {
+   "recomputed_at_emit": true,
+   "value": [
+    3,
+    1
+   ],
+   "verified_by": "V3 Target 3A: exactly 3 iso classes / 8 labeled at a=7, det Gram in {2048,2112,2160}/2401 one per class"
+  },
+  "v3_seidel.labeled_classes": {
+   "recomputed_at_emit": true,
+   "value": [
+    8,
+    1
+   ],
+   "verified_by": "V3 Target 3A: exactly 3 iso classes / 8 labeled at a=7, det Gram in {2048,2112,2160}/2401 one per class"
+  },
+  "x_b1.norm_x1": {
+   "recomputed_at_emit": true,
+   "value": [
+    0,
+    1
+   ],
+   "verified_by": "X/B1 clause-3 rank-refinement witness pair: X1=D1+D2 and X2=diag(1,1,0)+slot3(1) both det=0 yet X1^#=D3!=0 vs X2^#=0"
+  },
+  "x_b1.norm_x2": {
+   "recomputed_at_emit": true,
+   "value": [
+    0,
+    1
+   ],
+   "verified_by": "X/B1 clause-3 rank-refinement witness pair: X1=D1+D2 and X2=diag(1,1,0)+slot3(1) both det=0 yet X1^#=D3!=0 vs X2^#=0"
+  },
+  "x_b1.sharp_x1": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "X/B1 clause-3 rank-refinement witness pair: X1=D1+D2 and X2=diag(1,1,0)+slot3(1) both det=0 yet X1^#=D3!=0 vs X2^#=0"
+  },
+  "x_b1.sharp_x2": {
+   "recomputed_at_emit": true,
+   "value": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "verified_by": "X/B1 clause-3 rank-refinement witness pair: X1=D1+D2 and X2=diag(1,1,0)+slot3(1) both det=0 yet X1^#=D3!=0 vs X2^#=0"
+  }
+ },
+ "emitted_by": "verify_hg_frontier.py full passing run",
+ "exact_values": "rationals as [numerator, denominator] integer pairs; zero floats",
+ "scheme": "hg-frontier-r4-certificates-v1"
+}
