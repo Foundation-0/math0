@@ -1,0 +1,187 @@
+{
+ "certificate_recomputed_identically": true,
+ "format_scan": {
+  "MANUSCRIPT.md": {
+   "dashes": 0,
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "R4_RECEIPT.json": {
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "STUDY_REPORT.md": {
+   "dashes": 0,
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "mutate_spin3_homology.py": {
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "run_r4.py": {
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "spin3_chirality_homology_certificates.json": {
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  },
+  "verify_spin3_homology.py": {
+   "email_address": 0,
+   "outside_ascii": 0,
+   "unix_home_path": 0,
+   "windows_home_path": 0
+  }
+ },
+ "fresh_writes_refused": {
+  "cases": 15,
+  "rejected": 15,
+  "status": "PASS"
+ },
+ "inputs": {
+  "MANUSCRIPT.md": "b28c170a97ca820bae478b7192ad85ae78f732d0c8a12d6a7d6d0a134eabc510",
+  "STUDY_REPORT.md": "637805efcda5dcf4be210d71c80a88d194b1343a5df09dbbd8ed540cc4b88bea",
+  "mutate_spin3_homology.py": "4576a17efaa550f022630f5a3ac90239f36348feba738a49821fa38c9ea7a846",
+  "run_r4.py": "6ddc8dc6428da1643b8c2b1f14070653c5ff8deecd04987016075058dd2c49a1",
+  "spin3_chirality_homology_certificates.json": "f5f1808aeda21bfcea5385d066a76e1560c7c88eb8cce113f351d7edb81a57dd",
+  "verify_spin3_homology.py": "b2d10ab83ac2bd21f6242b5f5058dd16fb0a8382f4b98b29e20f1eadf4cb9045"
+ },
+ "modes": {
+  "optimized": "-I -O -B",
+  "plain": "-I -B",
+  "warnings": "-I -B -W error"
+ },
+ "modes_agree": {
+  "mutate_json": true,
+  "verify_json": true,
+  "verify_text": true
+ },
+ "outputs": {
+  "mutate_json": "1c1b66540b37266904be5fcae7c468c0816e8334463ecf7420919b98dbbc16e2",
+  "verify_json": "6fd7885fa9bf62a73ab64d644ad7ac12fe5d21ff8ca1f74132a5bc28bfbe733b",
+  "verify_text": "0d5affea37e6d78a86000a895e5b634a52831cb0974eb7ffb8b1da005c3aac53"
+ },
+ "perturbations": {
+  "checks_without_perturbation": [],
+  "kinds": {
+   "data": 80,
+   "source": 63,
+   "text": 49
+  },
+  "perturbations": 192,
+  "status": "PASS",
+  "tally": {
+   "BAD_ANCHOR": 0,
+   "EXCEPTION": 0,
+   "MISATTRIBUTED": 0,
+   "REJECTED": 192,
+   "SURVIVED": 0
+  }
+ },
+ "problems": [],
+ "pycache": 0,
+ "status": "PASS",
+ "syntax_scan": {
+  "mutate_spin3_homology.py": {
+   "assert": 0,
+   "float_or_complex_constant": 0,
+   "float_or_complex_name": 0,
+   "foreign_import": 0,
+   "true_division": 0
+  },
+  "run_r4.py": {
+   "assert": 0,
+   "float_or_complex_constant": 0,
+   "float_or_complex_name": 0,
+   "foreign_import": 0,
+   "true_division": 0
+  },
+  "verify_spin3_homology.py": {
+   "assert": 0,
+   "float_or_complex_constant": 0,
+   "float_or_complex_name": 0,
+   "foreign_import": 0,
+   "true_division": 0
+  }
+ },
+ "tampering_tests": {
+  "certificate": "exit 1, RESULT FAIL, stderr 0",
+  "failing_baseline": "exit 1, BASELINE_FAIL at p1_jacobian, stderr 0",
+  "manuscript": "exit 1, RESULT FAIL, stderr 0",
+  "not_json": "exit 1, RESULT ERROR, stderr 0"
+ },
+ "usage_tests": {
+  "mutate_spin3_homology.py --bogus": "exit 2 with usage line",
+  "mutate_spin3_homology.py --jobs": "exit 2 with usage line",
+  "mutate_spin3_homology.py --jobs 0": "exit 2 with usage line",
+  "mutate_spin3_homology.py --json --json": "exit 2 with usage line",
+  "run_r4.py": "exit 2 with usage line",
+  "run_r4.py --bogus": "exit 2 with usage line",
+  "run_r4.py --check --jobs x": "exit 2 with usage line",
+  "run_r4.py --write --check": "exit 2 with usage line",
+  "verify_spin3_homology.py --bogus": "exit 2 with usage line",
+  "verify_spin3_homology.py --json --facts": "exit 2 with usage line",
+  "verify_spin3_homology.py -h": "exit 2 with usage line"
+ },
+ "verifier": {
+  "cases": 52993,
+  "checks": {
+   "certificate_canonical": 15,
+   "documents": 2027,
+   "p1_cg_completeness": 9,
+   "p1_cg_equivariance": 1069,
+   "p1_cg_racah": 1569,
+   "p1_chart_blowup": 21,
+   "p1_chart_series": 51,
+   "p1_degree_sharp": 170,
+   "p1_harmonic_basis": 130,
+   "p1_homomorphism": 1921,
+   "p1_integral_form": 45,
+   "p1_jacobian": 766,
+   "p1_orthogonality": 95,
+   "p1_polynomial_lift": 676,
+   "p1_rational_charts": 80,
+   "p1_square_class": 312,
+   "p2_antisymmetry": 63,
+   "p2_band_limit": 12,
+   "p2_closed_forms": 15,
+   "p2_controls": 34,
+   "p2_ladder": 26,
+   "p2_min_degree": 50,
+   "p2_parity": 308,
+   "p2_pseudoscalars": 17,
+   "p2_quartic": 12,
+   "p2_rotation": 110,
+   "p2_templates": 36,
+   "p2_vector_forms": 8,
+   "p3_complexes": 43,
+   "p3_disc": 56,
+   "p3_distance": 22,
+   "p3_equivalence": 42,
+   "p3_exhaustive": 22142,
+   "p3_logicals": 45,
+   "p3_restriction": 3463,
+   "p3_structured": 17318,
+   "p3_systole": 30,
+   "p3_unfolding": 54,
+   "p3_witness": 43,
+   "reviewed_text": 28,
+   "theorem_statements": 60
+  },
+  "facts": 164,
+  "status": "PASS"
+ }
+}
