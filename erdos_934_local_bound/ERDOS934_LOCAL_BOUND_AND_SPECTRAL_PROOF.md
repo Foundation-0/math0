@@ -21,9 +21,9 @@ Equality in (∗) holds for the odd graph O4 (d=4, t=3, m=70) and for odd cycles
 
 An earlier draft of this note overstated novelty. Several headline claims were already in the literature. This section corrects the record.
 
-**The global upper bound is not new.** The bound m ≤ |E(T_{t,d})| + (1/2)d(d−1)^{t−1} appears explicitly on page 9 of Cambie, Cames van Batenburg, Davies and Kang (CCJK22, arXiv:2103.11898), immediately after Proposition 13, which displays the weaker form m ≤ (3/2)|E(T_{t,d})|. Claim 14 of the same paper contains the normalised θ = 1 multiplicity inequality used in Lemma 1 below.
+**The global upper bound is not new.** The bound m ≤ |E(T_{t,d})| + (1/2)d(d−1)^{t−1} appears explicitly on page 9 of Cambie, Cames van Batenburg, de Joannis de Verclos and Kang (CCJK22, arXiv:2103.11898), immediately after Proposition 13, which displays the weaker form m ≤ (3/2)|E(T_{t,d})|. Claim 14 of the same paper contains the normalised θ = 1 multiplicity inequality used in Lemma 1 below.
 
-**The exact value h_3(4) = 71 is not new.** It follows by combining the CCJK22 page 9 bound with the lower bound from KMP26 (arXiv:2608.03965), which exhibits O4 with 70 edges. It was also independently formalised and verified in a Lean development by Bitter Lemma (github.com/bitterlemma/erdos-934, December 2026).
+**The exact value h_3(4) = 71 is not new.** It follows by combining the CCJK22 page 9 bound with the lower bound from Kumar, Mohar and Pragada (KMP26, arXiv:2607.02698, Lemma 3.1), which exhibits O4 with 70 edges. It was also independently formalised and verified in a Lean development by Bitter Lemma (github.com/bitterlemma/erdos-934, December 2026).
 
 **A strict asymptotic improvement below 3/2 is not new.** Cinna Davis gives an explicit quantitative proof (December 2026, itsdavis.com/solved-conjectures/results/erdos-934-line-diameter/gap/) that m ≤ 3d^t / (2(1 + 4^{-(t−1)}/400)), which implies limsup h_t(d)/d^t < 3/2 with a concrete gap.
 
