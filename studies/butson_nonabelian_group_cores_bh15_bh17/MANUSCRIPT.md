@@ -2,6 +2,8 @@
 
 A Butson Hadamard matrix $BH(N,12)$ has entries in the twelfth roots of unity and satisfies $HH^*=NI_N$, where the matrix star denotes conjugate transpose. There is no such matrix at $N=15$ or $17$ whose core inside a border of ones is developed over a group of order $N-1$. This study covers abelian and nonabelian groups alike at these orders. Existence outside the bordered group form is a separate question.
 
+The abelian exclusions at matrix orders 15 and 17 were already established in [Math0 #491, bordered abelian-core search](https://github.com/Foundation-0/math0/blob/40a10548c18cd642cb32278be8815a2fcca40434/studies/butson-bh12-abelian-cores/README.md). They are replicated here; the increment relative to that study is coverage of the dihedral group of order 14 and the nine nonabelian isomorphism classes of order 16. Neither study rules out all Butson matrices of these orders. Global priority is not asserted.
+
 The **primary verifier** ([source](verify_butson_nonabelian.py)) runs the exhaustive search with packed integers. The **independent oracle** ([source](independent_oracle.py)) uses four coefficients and reconstructs the same finite search with separate code. Both compute the counts, classify the groups, and verify the positive control by multiplying a full matrix by its conjugate transpose.
 
 ## 1. The bordered equation

@@ -2,6 +2,8 @@
 
 A Butson matrix $BH(N,12)$ has entries among the twelfth roots of unity. This study excludes bordered group cores over every group of order 14 or 16 at $N=15$ and $N=17$. A bordered group core fills the block inside a border of ones by reading a single row of roots of unity through the group law.
 
+The abelian exclusions at matrix orders 15 and 17 were already established in [Math0 #491, bordered abelian-core search](https://github.com/Foundation-0/math0/blob/40a10548c18cd642cb32278be8815a2fcca40434/studies/butson-bh12-abelian-cores/README.md). They are replicated here; the increment relative to that study is coverage of the dihedral group of order 14 and the nine nonabelian isomorphism classes of order 16. Neither study rules out all Butson matrices of these orders. Global priority is not asserted.
+
 The result concerns matrices with that form only; the general existence of $BH(15,12)$ and $BH(17,12)$ is untouched. See [the proof](MANUSCRIPT.md).
 
 The **primary verifier** ([source](verify_butson_nonabelian.py)) packs the four integer coefficients of a cyclotomic number into one integer. The **independent oracle** ([source](independent_oracle.py)) computes with four separate coefficients. Each reconstructs the search and the group census from scratch, shares no code or helper modules with the other, and checks the same certificate.
