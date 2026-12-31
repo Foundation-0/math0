@@ -1,0 +1,6 @@
+name = "astra"
+version = "1.0.0"
+defaultTargets = ["Astra"]
+
+[[lean_lib]]
+name = "Astra"

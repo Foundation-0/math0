@@ -1,0 +1,16 @@
+detect09 killed 266 survivors 0
+detect11 killed 192 survivors 0
+detect13 killed 318 survivors 0
+detect15 killed 344 survivors 0
+detect17 killed 370 survivors 0
+detect19 killed 396 survivors 0
+detect21 killed 422 survivors 0
+detect23 killed 448 survivors 0
+detect25 killed 474 survivors 0
+code05 killed 72 survivors 0
+code10 killed 75 survivors 0
+ame04 killed 66 survivors 0
+ame08 killed 86 survivors 0
+ame12 killed 116 survivors 0
+By category {"asymmetry": 212, "dual-bool": 261, "dual-den": 261, "duplicate": 56, "extra": 56, "extra-block": 14, "forged-psd": 212, "gap": 14, "gram-bool": 212, "gram-den": 212, "header": 168, "indefinite": 212, "index": 424, "method": 14, "missing": 98, "missing-block": 14, "negative": 212, "number": 70, "rational": 196, "schema": 14, "scope": 14, "shape": 212, "sign": 261, "tighten": 14, "zero-pivot": 212}
+TOTAL 3645 killed 3645 survivors 0 rate 100%

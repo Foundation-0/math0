@@ -1,0 +1,1 @@
+{"D":2,"K":90,"d":3,"id":"q12_90_3_lp_all","k":"na","kind":"lp","mode":"all","n":12,"novelty":"N0","proof":{"below":[89,0,0,0,0,0,0,6,579,2036,1380,6,0],"dual":{"D0":-14,"D1":-1,"D2":-1,"H0":360}},"scope":"general_quantum","statement":"for 12 qubits at distance at least 3, dimension <= 89"}

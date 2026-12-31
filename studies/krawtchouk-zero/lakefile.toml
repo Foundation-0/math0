@@ -1,0 +1,10 @@
+name = "KrawtchoukZero"
+version = "1.0.0"
+defaultTargets = ["KrawtchoukZero"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "KrawtchoukZero"

@@ -1,0 +1,11 @@
+'LineEven34.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineEven34.minimum_le_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LineEven34 with --fresh
+
+Lean 4.36.0, compiler commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Source SHA256 8fa378ed3602e83654550857a80bbd7e178c150d2fd25dbe45dfe27d1235a66d
+Local olean SHA256 289bd7e65b2ce6173682c8e3e18b8913c7fd0e9e9bd611e7a7e62357a5683d19
+Both processes exited 0. Commands with prebuilt dependency search paths configured
+lean -j2 -o .proofcheck/LineEven34.olean LineEven34.lean
+leanchecker --fresh -v LineEven34

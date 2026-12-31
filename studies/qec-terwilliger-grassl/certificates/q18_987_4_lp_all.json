@@ -1,0 +1,1 @@
+{"D":2,"K":987,"d":4,"id":"q18_987_4_lp_all","k":"na","kind":"lp","mode":"all","n":18,"novelty":"N0","proof":{"below":[4437,0,0,0,0,0,0,0,0,0,0,28,263147,516054,248865,0,0,73742,73375],"dual":{"D0":-364,"D1":-72,"D2":-20,"D3":-3,"H0":39480,"H1":19740}},"scope":"general_quantum","statement":"for 18 qubits at distance at least 4, dimension <= 986"}

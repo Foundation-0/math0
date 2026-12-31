@@ -1,0 +1,135 @@
+{
+  "ast": {
+    "check.py": {
+      "assertions": 0,
+      "float_literals": 0,
+      "true_divisions": 0
+    },
+    "verify.py": {
+      "assertions": 0,
+      "float_literals": 0,
+      "true_divisions": 0
+    }
+  },
+  "byte_identical": true,
+  "modes": {
+    "-I -B": {
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1811,
+      "stdout_sha256": "60823a68ada58c6e404a7f8253ff826524e171a084288e15cda0170267a7868b"
+    },
+    "-I -B -W error": {
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1811,
+      "stdout_sha256": "60823a68ada58c6e404a7f8253ff826524e171a084288e15cda0170267a7868b"
+    },
+    "-I -O -B": {
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1811,
+      "stdout_sha256": "60823a68ada58c6e404a7f8253ff826524e171a084288e15cda0170267a7868b"
+    }
+  },
+  "verification": {
+    "census": [
+      {
+        "colours": 1,
+        "integral": 1,
+        "rank": 0,
+        "raw": 1,
+        "words_per_colour": 1
+      },
+      {
+        "colours": 1,
+        "integral": 1,
+        "rank": 1,
+        "raw": 1,
+        "words_per_colour": 1
+      },
+      {
+        "colours": 2,
+        "integral": 16,
+        "rank": 2,
+        "raw": 16,
+        "words_per_colour": 8
+      },
+      {
+        "colours": 16,
+        "integral": 32768,
+        "rank": 3,
+        "raw": 65536,
+        "words_per_colour": 2048
+      }
+    ],
+    "checks": {
+      "attained_colours": 6,
+      "certified_perturbation": 2706,
+      "control_even": 1,
+      "control_reference": 1,
+      "control_sign": 1,
+      "control_strict": 6,
+      "control_top_face": 5,
+      "control_whole_product": 1,
+      "equal_fibres": 4,
+      "exact_palette": 4,
+      "fixed_half": 2066,
+      "join_dense": 84,
+      "join_representatives": 262,
+      "join_with_constant": 32786,
+      "next_bit": 420,
+      "normalisation": 179,
+      "product_criterion": 70240,
+      "rational_inverse": 179,
+      "raw_integral_count": 4,
+      "relative_criterion": 89500,
+      "separation": 2706,
+      "single_label_sharpness": 124,
+      "slot_count": 6,
+      "strict_all_labels": 5,
+      "uniform_injectivity": 65554,
+      "within_colour": 420
+    },
+    "palettes": [
+      {
+        "attained": 2,
+        "bits": 1,
+        "extra": 0,
+        "rank": 2
+      },
+      {
+        "attained": 16,
+        "bits": 4,
+        "extra": 0,
+        "rank": 3
+      },
+      {
+        "attained": 2048,
+        "bits": 11,
+        "extra": 0,
+        "rank": 4
+      },
+      {
+        "attained": 128,
+        "bits": 7,
+        "extra": 1,
+        "rank": 3
+      },
+      {
+        "attained": 256,
+        "bits": 8,
+        "extra": 2,
+        "rank": 3
+      },
+      {
+        "attained": 256,
+        "bits": 8,
+        "extra": 5,
+        "rank": 3
+      }
+    ],
+    "status": "pass",
+    "total": 267270
+  }
+}

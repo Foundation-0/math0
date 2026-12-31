@@ -1,0 +1,1 @@
+{"D":2,"K":220753,"d":3,"id":"q24_220753_3_lp_all","k":"na","kind":"lp","mode":"all","n":24,"novelty":"N0","proof":{"below":[13797,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,786442,248328,9,0,0,0,0],"dual":{"D0":-36,"D1":-3,"D2":-1}},"scope":"general_quantum","statement":"for 24 qubits at distance at least 3, dimension <= 220752"}

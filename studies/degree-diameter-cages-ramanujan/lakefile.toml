@@ -1,0 +1,6 @@
+name = "degree-diameter-cages-ramanujan"
+version = "1.0.0"
+defaultTargets = ["MooreBounds"]
+
+[[lean_lib]]
+name = "MooreBounds"

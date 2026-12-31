@@ -1,0 +1,97 @@
+{
+  "2312.16960v2.pdf": {
+    "bytes": 640808,
+    "sha256": "776b78db006a5078c770076fae6a5cfa682236a5d3db01dd0948131bcfba9f9e",
+    "url": "https://arxiv.org/pdf/2312.16960v2"
+  },
+  "2506.13131v1.pdf": {
+    "bytes": 3525996,
+    "sha256": "eae1f3c56d13ebc4966e4efc57d40ee27cbb4af55329770c113dedf14460970b",
+    "url": "https://arxiv.org/pdf/2506.13131v1"
+  },
+  "2511.20317v2.pdf": {
+    "bytes": 346570,
+    "sha256": "150d6111dde1c314fe6dcdeaab2ec715f2e5d380a0f3905f09a60d2d021f9215",
+    "url": "https://arxiv.org/pdf/2511.20317v2"
+  },
+  "2606.02480v2.pdf": {
+    "bytes": 832253,
+    "sha256": "a68a85ea35e138bd678cb7a2f3b1069bb28490d1eedf49b6fc440074f8b83a4f",
+    "url": "https://arxiv.org/pdf/2606.02480v2"
+  },
+  "2609.17533v2.pdf": {
+    "bytes": 458157,
+    "sha256": "4b6929e0cc72e199e76a48624dc3de55f19476bb87dbfcf182ba03b6d16e4f8c",
+    "url": "https://arxiv.org/pdf/2609.17533v2"
+  },
+  "455_73.m": {
+    "bytes": 17082,
+    "sha256": "cbb0fbf1be1cda95113abe2a6ec0e59cfc7b071b316e4463981100751512dc26",
+    "url": "https://raw.githubusercontent.com/Yamato-Arai/adap/fe7b20408a329815c0431115b5d1861f2b564a65/data/455_73.m"
+  },
+  "555_94.m": {
+    "bytes": 25004,
+    "sha256": "8f79ca798e801aea4f025657dcdcb009035fd6379401552143edffc10efc02a3",
+    "url": "https://raw.githubusercontent.com/Yamato-Arai/adap/fe7b20408a329815c0431115b5d1861f2b564a65/data/555_94.m"
+  },
+  "GROUPED.md": {
+    "bytes": 5693,
+    "sha256": "d5abc34f36942f895a8ed18a435e71054c30da47acafa0099fd658b19f6d0b7c",
+    "url": "https://raw.githubusercontent.com/compxed/fmm-4x4x6/bb89c263f8e9908cbdce665dfc9e29af4e238a76/GROUPED.md"
+  },
+  "alphaevolve.ipynb": {
+    "bytes": 1311048,
+    "sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "url": "https://raw.githubusercontent.com/google-deepmind/alphaevolve_results/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb"
+  },
+  "compxed-index.json": {
+    "bytes": 200700,
+    "sha256": "86bb5449b84f08ed0ec471baf62b585e54d6eef99d0547349f5f0857964a1d55",
+    "url": "https://raw.githubusercontent.com/compxed/fmm-4x4x6/bb89c263f8e9908cbdce665dfc9e29af4e238a76/matmulcatalog-index.json"
+  },
+  "factorizations_f2.npz": {
+    "bytes": 16021,
+    "sha256": "70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da",
+    "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz"
+  },
+  "factorizations_r.npz": {
+    "bytes": 746206,
+    "sha256": "4d59571a2537a9472e8229176d5ebe2925f3e041ad403c095b41853026caec33",
+    "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_r.npz"
+  },
+  "grouped_plan.json": {
+    "bytes": 3218,
+    "sha256": "e5968f57ec8efbfdaa01d52ba171491559dcbef0355b157052fbd38a2d1d7a3d",
+    "url": "https://raw.githubusercontent.com/compxed/fmm-4x4x6/bb89c263f8e9908cbdce665dfc9e29af4e238a76/construction/grouped_plan.json"
+  },
+  "grouped_reference.csv": {
+    "bytes": 169952,
+    "sha256": "d598f436c255e7977e7e91670f32272e8594ae33a7993e4022d6e1b29c0b458d",
+    "url": "https://raw.githubusercontent.com/compxed/fmm-4x4x6/bb89c263f8e9908cbdce665dfc9e29af4e238a76/catalogue/grouped_reference.csv"
+  },
+  "metaflip.json": {
+    "bytes": 4672,
+    "sha256": "fd41d362388999506e64c63755ad4c6f46559bfd73f21a0f5514103da77dbfd9",
+    "url": "https://raw.githubusercontent.com/tungsten-lang/metaflip-gf2/4c7404ca79fab43ea9176ea944e75ccab6023093/matmulcatalog-index.json"
+  },
+  "metaflip.tsv": {
+    "bytes": 4314,
+    "sha256": "3394a937844e2f2dead0dd53d6669688991b9b1fb8a4581a84f1a511e209b383",
+    "url": "https://raw.githubusercontent.com/tungsten-lang/metaflip-gf2/4c7404ca79fab43ea9176ea944e75ccab6023093/index.tsv"
+  },
+  "mkauers.tgz": {
+    "bytes": 6370903,
+    "sha256": "2c684b8a0543b5072af23c260576f69301b6e48ca587331fe99fe21cea20d82b",
+    "url": "https://codeload.github.com/mkauers/matrix-multiplication/tar.gz/12c26b29a5458e173813911fb4f2c2865fba841e"
+  },
+  "putumbaka.csv": {
+    "bytes": 530217,
+    "sha256": "35d60ed31951ea63e58c833730a14941744623b38af8f25c31af787306a1f336",
+    "url": "https://raw.githubusercontent.com/sriputumbaka/fmm-verified-table/30949b89f4a3ceae27c549c12119aa211441b551/table.csv"
+  },
+  "sota.py": {
+    "bytes": 5919,
+    "sha256": "82fd0be32bacd2ca75f7e70d7d7adfd29a86d9baf42d284d8e7998973e006bc8",
+    "url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/recombination/sota.py"
+  }
+}

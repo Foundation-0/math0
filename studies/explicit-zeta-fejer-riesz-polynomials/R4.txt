@@ -1,0 +1,12 @@
+degree 20 first floor 11950956708 Landau floor 34492475631 lower 34.492475
+degree 40 first floor 11736112680 Landau floor 34488450368 lower 34.48845
+degree 60 first floor 11693093564 Landau floor 34488228824 lower 34.48822
+degree 80 first floor 11677544356 Landau floor 34488191715 lower 34.48819
+degree 100 first floor 11670217738 Landau floor 34488181379 lower 34.48818
+degree 156 first floor 11662419929 Landau floor 34488145976 lower 34.488145
+Landau global 34.48812 <= inf < 34.488145977
+VK asymptotic (8.2) < 48.158308, analytic direction checks passed
+Semicircle, Poisson, exponential and short-interval receipts passed, caps 10 to 60
+Integer range 1 to 100000000, eight bins, Chebyshev, gaps and Mertens passed
+Semantic mutations rejected 225 of 225
+PASS

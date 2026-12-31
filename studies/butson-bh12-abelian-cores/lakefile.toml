@@ -1,0 +1,6 @@
+name = "butson_bh12"
+version = "1.0.0"
+defaultTargets = ["ButsonBH12AbelianCores"]
+
+[[lean_lib]]
+name = "ButsonBH12AbelianCores"

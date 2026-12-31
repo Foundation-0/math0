@@ -1,0 +1,17 @@
+{
+"352-32-11": {"w": 5, "period": 16, "source": "154-14-8", "coords": [8, 15, 11, 10], "screen": "sample", "seed": 2332, "draw": 2576, "passed": 2236},
+"390-78-14": {"w": 7, "period": 39, "source": "210-42-11", "coords": [4, 31, 16, 8], "screen": "sample", "seed": 1234, "draw": 2362, "passed": 1227},
+"396-36-11": {"w": 5, "period": 18, "source": "154-14-8", "coords": [3, 17, 2, 13], "screen": "sample", "seed": 8123, "draw": 214, "passed": 213},
+"410-82-14": {"w": 7, "period": 41, "source": "210-42-11", "coords": [31, 26, 30, 15], "screen": "sample", "seed": 8123, "draw": 352, "passed": 172},
+"432-48-16": {"w": 6, "period": 24, "source": "468-52-16", "coords": [21, 15, 8], "screen": "sample", "seed": 11, "draw": 357, "passed": 199},
+"440-88-14": {"w": 7, "period": 44, "source": "210-42-11", "coords": [17, 8, 29, 33], "screen": "sample", "seed": 8123, "draw": 95, "passed": 54},
+"448-56-15": {"w": 6, "period": 28, "source": "192-24-11", "coords": [11, 10, 4, 17], "screen": "sample", "seed": 235, "draw": 3974, "passed": 2540},
+"456-118-16": {"w": 8, "period": 57, "source": "472-122-16", "coords": [18, 10, 29, 3, 1, 2], "screen": "girth", "seed": 23, "draw": 34027, "passed": 365},
+"464-120-16": {"w": 8, "period": 58, "source": "472-122-16", "coords": [44, 36, 40, 10, 22, 19], "screen": "girth", "seed": 15, "draw": 5466, "passed": 71},
+"464-58-15": {"w": 6, "period": 29, "source": "192-24-11", "coords": [10, 1, 18, 7], "screen": "sample", "seed": 73234, "draw": 324, "passed": 225},
+"470-94-15": {"w": 7, "period": 47, "source": "210-42-11", "coords": [7, 1, 36, 13], "screen": "sample", "seed": 903, "draw": 3047, "passed": 1780},
+"480-60-15": {"w": 6, "period": 30, "source": "192-24-11", "coords": [14, 24, 28, 23], "screen": "sample", "seed": 666, "draw": 1593, "passed": 1072},
+"480-96-14": {"w": 7, "period": 48, "source": "210-42-11", "coords": [27, 8, 47, 15], "screen": "sample", "seed": 8123, "draw": 5, "passed": 4},
+"486-54-16": {"w": 6, "period": 27, "source": "468-52-16", "coords": [2, 6, 18], "screen": "sample", "seed": 11, "draw": 109, "passed": 73},
+"496-62-15": {"w": 6, "period": 31, "source": "192-24-11", "coords": [0, 29, 11, 30], "screen": "sample", "seed": 73423, "draw": 98, "passed": 68}
+}

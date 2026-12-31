@@ -1,0 +1,1 @@
+{"D":2,"K":10178,"d":5,"id":"q25_10178_5_lp_all","k":"na","kind":"lp","mode":"all","n":25,"novelty":"N0","proof":{"below":[10177,0,0,0,0,0,0,0,0,0,0,0,0,0,0,992,6859923,8826672,0,0,7789308,7949552,2117808,0,0,0],"dual":{"D0":-410,"D1":-72,"D2":-27,"D3":-4,"D4":-1,"H0":814240}},"scope":"general_quantum","statement":"for 25 qubits at distance at least 5, dimension <= 10177"}

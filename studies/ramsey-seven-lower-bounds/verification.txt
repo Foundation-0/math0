@@ -1,0 +1,76 @@
+Verification on 27 December 2026
+CPU affinity restricted to two logical CPUs. Device visibility disabled.
+OMP_NUM_THREADS=2 and LEAN_NUM_THREADS=1
+Resident memory sampled over the process tree at 35 ms intervals, in KiB.
+
+Lean 4.37.1, clean lake build --wfail
+ℹ [3/17] Built Search (557ms)
+info: Search.lean:315:0: 'Check.weaken' does not depend on any axioms
+ℹ [5/17] Built J58 (27s)
+info: J58.lean:147:0: 'J58.left' does not depend on any axioms
+info: J58.lean:283:0: 'J58.right' does not depend on any axioms
+ℹ [7/17] Built J67 (29s)
+info: J67.lean:147:0: 'J67.left' does not depend on any axioms
+info: J67.lean:283:0: 'J67.right' does not depend on any axioms
+ℹ [9/17] Built K8 (18s)
+info: K8.lean:155:0: 'K8.left' does not depend on any axioms
+info: K8.lean:287:0: 'K8.base' does not depend on any axioms
+info: K8.lean:431:0: 'K8.right' does not depend on any axioms
+ℹ [11/17] Built K9 (25s)
+info: K9.lean:165:0: 'K9.left' does not depend on any axioms
+info: K9.lean:297:0: 'K9.base' does not depend on any axioms
+info: K9.lean:451:0: 'K9.right' does not depend on any axioms
+ℹ [13/17] Built Three (392ms)
+info: Three.lean:101:0: 'Three.tripOK' does not depend on any axioms
+ℹ [15/17] Built Ramsey (70s)
+info: Ramsey.lean:257:0: 'ramsey_J5_J8' does not depend on any axioms
+info: Ramsey.lean:258:0: 'ramsey_J6_J7' does not depend on any axioms
+info: Ramsey.lean:259:0: 'ramsey_J5_K8' does not depend on any axioms
+info: Ramsey.lean:260:0: 'ramsey_J5_J9' does not depend on any axioms
+info: Ramsey.lean:261:0: 'ramsey_J5_K9' does not depend on any axioms
+info: Ramsey.lean:262:0: 'ramsey_C4_K4_K4' does not depend on any axioms
+info: Ramsey.lean:263:0: 'ramsey_three_K23' does not depend on any axioms
+info: Ramsey.lean:264:0: 'ramsey_three_K33' does not depend on any axioms
+info: Ramsey.lean:1012:0: 'ramsey_C4_C4_K4_K4' does not depend on any axioms
+Build completed successfully (17 jobs).
+rc 0 rss 812016 elapsed 172.29
+
+Fresh replay of Ramsey
+replaying Ramsey with --fresh
+rc 0 rss 999068 elapsed 341.97
+
+Independent C++17 and Python verification
+Run 1 uses C++17. Runs 2 to 4 use sets.py. Runs 5 to 7 use faces.py.
+For each script the flags are -I -B, -I -O -B, then -I -B -W error.
+Reconstruction and proof bits agree for 8 matrices.
+Run 1 matched and rejected 111 corruptions.
+Run 2 matched and rejected 111 corruptions.
+Run 3 matched and rejected 111 corruptions.
+Run 4 matched and rejected 111 corruptions.
+Run 5 matched and rejected 111 corruptions.
+Run 6 matched and rejected 111 corruptions.
+Run 7 matched and rejected 111 corruptions.
+Transcript SHA256 e52c454004730458acaa80b1a65b5316e2749d8fed1085de0c075caf6dc5b588
+63 distinct symmetric colourings and 48 malformed inputs.
+777 rejections in total.
+rc 0 rss 38520 elapsed 35.76
+
+Structural counts
+direction 4 sizes 16 16 private hits per vertex 16
+direction 16 sizes 16 16 private hits per vertex 16
+direction 20 sizes 16 16 private hits per vertex 16
+blue six-cliques 2304 blue triangles among eleven extras 6
+triangle counts by number of hits [(1, 48), (2, 18), (3, 2)]
+affine colour 0 maximum compatible set 3
+affine colour 1 maximum compatible set 3
+affine colour 2 maximum compatible set 3
+
+Public writing checks
+PASS README.md
+summary: 0 failure(s), 0 warning(s)
+PASS SOURCES.md
+summary: 0 failure(s), 0 warning(s)
+PASS SWEEP.md
+summary: 0 failure(s), 0 warning(s)
+PASS WHY_PEEL.md
+summary: 0 failure(s), 0 warning(s)

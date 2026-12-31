@@ -1,0 +1,175 @@
+code,case,cpp,python
+484-44-12,dimension,dimension,dimension
+484-44-12,overclaim,distance,distance
+484-44-12,stabiliser-X,witness,witness
+484-44-12,commutation-X,translation,commutation
+484-44-12,duplicate-X,duplicate,support
+484-44-12,range-X,input range,range
+484-44-12,length-X,witness,witness
+484-44-12,stabiliser-Z,witness,witness
+484-44-12,commutation-Z,commutation,commutation
+484-44-12,duplicate-Z,duplicate,support
+484-44-12,range-Z,input range,range
+484-44-12,length-Z,witness,witness
+484-44-12,nonminimum,shorter logical,shorter logical
+506-46-12,dimension,dimension,dimension
+506-46-12,overclaim,distance,distance
+506-46-12,stabiliser-X,witness,witness
+506-46-12,commutation-X,translation,commutation
+506-46-12,duplicate-X,duplicate,support
+506-46-12,range-X,input range,range
+506-46-12,length-X,witness,witness
+506-46-12,stabiliser-Z,witness,witness
+506-46-12,commutation-Z,commutation,commutation
+506-46-12,duplicate-Z,duplicate,support
+506-46-12,range-Z,input range,range
+506-46-12,length-Z,witness,witness
+506-46-12,nonminimum,shorter logical,shorter logical
+528-48-12,dimension,dimension,dimension
+528-48-12,overclaim,distance,distance
+528-48-12,stabiliser-X,witness,witness
+528-48-12,commutation-X,translation,commutation
+528-48-12,duplicate-X,duplicate,support
+528-48-12,range-X,input range,range
+528-48-12,length-X,witness,witness
+528-48-12,stabiliser-Z,witness,witness
+528-48-12,commutation-Z,commutation,commutation
+528-48-12,duplicate-Z,duplicate,support
+528-48-12,range-Z,input range,range
+528-48-12,length-Z,witness,witness
+528-48-12,nonminimum,shorter logical,shorter logical
+572-52-12,dimension,dimension,dimension
+572-52-12,overclaim,distance,distance
+572-52-12,stabiliser-X,witness,witness
+572-52-12,commutation-X,translation,commutation
+572-52-12,duplicate-X,duplicate,support
+572-52-12,range-X,input range,range
+572-52-12,length-X,witness,witness
+572-52-12,stabiliser-Z,witness,witness
+572-52-12,commutation-Z,commutation,commutation
+572-52-12,duplicate-Z,duplicate,support
+572-52-12,range-Z,input range,range
+572-52-12,length-Z,witness,witness
+572-52-12,nonminimum,shorter logical,shorter logical
+590-118-16,dimension,dimension,dimension
+590-118-16,overclaim,distance,distance
+590-118-16,stabiliser-X,witness,witness
+590-118-16,commutation-X,translation,commutation
+590-118-16,duplicate-X,duplicate,support
+590-118-16,range-X,input range,range
+590-118-16,length-X,witness,witness
+590-118-16,stabiliser-Z,witness,witness
+590-118-16,commutation-Z,commutation,commutation
+590-118-16,duplicate-Z,duplicate,support
+590-118-16,range-Z,input range,range
+590-118-16,length-Z,witness,witness
+608-156-18,dimension,dimension,dimension
+608-156-18,overclaim,distance,distance
+608-156-18,stabiliser-X,witness,witness
+608-156-18,commutation-X,translation,commutation
+608-156-18,duplicate-X,duplicate,support
+608-156-18,range-X,input range,range
+608-156-18,length-X,witness,witness
+608-156-18,stabiliser-Z,witness,witness
+608-156-18,commutation-Z,commutation,commutation
+608-156-18,duplicate-Z,duplicate,support
+608-156-18,range-Z,input range,range
+608-156-18,length-Z,witness,witness
+610-122-16,dimension,dimension,dimension
+610-122-16,overclaim,distance,distance
+610-122-16,stabiliser-X,witness,witness
+610-122-16,commutation-X,translation,commutation
+610-122-16,duplicate-X,duplicate,support
+610-122-16,range-X,input range,range
+610-122-16,length-X,witness,witness
+610-122-16,stabiliser-Z,witness,witness
+610-122-16,commutation-Z,commutation,commutation
+610-122-16,duplicate-Z,duplicate,support
+610-122-16,range-Z,input range,range
+610-122-16,length-Z,witness,witness
+612-68-18,dimension,dimension,dimension
+612-68-18,overclaim,distance,distance
+612-68-18,stabiliser-X,witness,witness
+612-68-18,commutation-X,translation,commutation
+612-68-18,duplicate-X,duplicate,support
+612-68-18,range-X,input range,range
+612-68-18,length-X,witness,witness
+612-68-18,stabiliser-Z,witness,witness
+612-68-18,commutation-Z,commutation,commutation
+612-68-18,duplicate-Z,duplicate,support
+612-68-18,range-Z,input range,range
+612-68-18,length-Z,witness,witness
+616-158-18,dimension,dimension,dimension
+616-158-18,overclaim,distance,distance
+616-158-18,stabiliser-X,witness,witness
+616-158-18,commutation-X,translation,commutation
+616-158-18,duplicate-X,duplicate,support
+616-158-18,range-X,input range,range
+616-158-18,length-X,witness,witness
+616-158-18,stabiliser-Z,witness,witness
+616-158-18,commutation-Z,commutation,commutation
+616-158-18,duplicate-Z,duplicate,support
+616-158-18,range-Z,input range,range
+616-158-18,length-Z,witness,witness
+616-56-12,dimension,dimension,dimension
+616-56-12,overclaim,distance,distance
+616-56-12,stabiliser-X,witness,witness
+616-56-12,commutation-X,translation,commutation
+616-56-12,duplicate-X,duplicate,support
+616-56-12,range-X,input range,range
+616-56-12,length-X,witness,witness
+616-56-12,stabiliser-Z,witness,witness
+616-56-12,commutation-Z,commutation,commutation
+616-56-12,duplicate-Z,duplicate,support
+616-56-12,range-Z,input range,range
+616-56-12,length-Z,witness,witness
+616-56-12,nonminimum,shorter logical,shorter logical
+620-124-16,dimension,dimension,dimension
+620-124-16,overclaim,distance,distance
+620-124-16,stabiliser-X,witness,witness
+620-124-16,commutation-X,translation,commutation
+620-124-16,duplicate-X,duplicate,support
+620-124-16,range-X,input range,range
+620-124-16,length-X,witness,witness
+620-124-16,stabiliser-Z,witness,witness
+620-124-16,commutation-Z,commutation,commutation
+620-124-16,duplicate-Z,duplicate,support
+620-124-16,range-Z,input range,range
+620-124-16,length-Z,witness,witness
+630-126-16,dimension,dimension,dimension
+630-126-16,overclaim,distance,distance
+630-126-16,stabiliser-X,witness,witness
+630-126-16,commutation-X,translation,commutation
+630-126-16,duplicate-X,duplicate,support
+630-126-16,range-X,input range,range
+630-126-16,length-X,witness,witness
+630-126-16,stabiliser-Z,witness,witness
+630-126-16,commutation-Z,commutation,commutation
+630-126-16,duplicate-Z,duplicate,support
+630-126-16,range-Z,input range,range
+630-126-16,length-Z,witness,witness
+640-128-17,dimension,dimension,dimension
+640-128-17,overclaim,distance,distance
+640-128-17,stabiliser-X,witness,witness
+640-128-17,commutation-X,translation,commutation
+640-128-17,duplicate-X,duplicate,support
+640-128-17,range-X,input range,range
+640-128-17,length-X,witness,witness
+640-128-17,stabiliser-Z,witness,witness
+640-128-17,commutation-Z,commutation,commutation
+640-128-17,duplicate-Z,duplicate,support
+640-128-17,range-Z,input range,range
+640-128-17,length-Z,witness,witness
+720-60-13,dimension,dimension,dimension
+720-60-13,overclaim,distance,distance
+720-60-13,stabiliser-X,witness,witness
+720-60-13,commutation-X,translation,commutation
+720-60-13,duplicate-X,duplicate,support
+720-60-13,range-X,input range,range
+720-60-13,length-X,witness,witness
+720-60-13,stabiliser-Z,witness,witness
+720-60-13,commutation-Z,commutation,commutation
+720-60-13,duplicate-Z,duplicate,support
+720-60-13,range-Z,input range,range
+720-60-13,length-Z,witness,witness
+720-60-13,nonminimum,shorter logical,shorter logical

@@ -1,0 +1,1 @@
+Stream audit PASS | 1920 state/calibration/test hashes each | 11520 scores | 360 final KL and top-1 pairs | 6 SVD cross-checks

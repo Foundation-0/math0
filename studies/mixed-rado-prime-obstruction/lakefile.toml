@@ -1,0 +1,6 @@
+name = "MixedRadoPrimeObstruction"
+version = "0.1.0"
+defaultTargets = ["MixedRadoPrimeObstruction"]
+
+[[lean_lib]]
+name = "MixedRadoPrimeObstruction"

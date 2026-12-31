@@ -1,0 +1,15 @@
+352-32-11 valid
+390-78-14 valid
+396-36-11 valid
+410-82-14 valid
+432-48-16 valid
+440-88-14 valid
+448-56-15 valid
+456-118-16 valid
+464-120-16 valid
+464-58-15 valid
+470-94-15 valid
+480-60-15 valid
+480-96-14 valid
+486-54-16 valid
+496-62-15 valid

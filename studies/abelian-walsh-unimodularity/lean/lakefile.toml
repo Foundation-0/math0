@@ -1,0 +1,7 @@
+name = "abelian_walsh"
+version = "0.1.0"
+defaultTargets = ["AbelianWalsh"]
+moreLeanArgs = ["-DwarningAsError=true", "-DautoImplicit=false"]
+
+[[lean_lib]]
+name = "AbelianWalsh"

@@ -1,0 +1,14 @@
+int32 tiles=1024 reps=2048 rounds=11 exact_checks_per_method=4096 checksum=22678980
+method median_ns/tile min max median_Mtiles/s
+direct 3.487 3.271 4.089 286.789
+Gauss2 2.782 2.597 2.865 359.516
+StrassenPair 3.523 3.312 4.044 283.866
+WalshDiv4 6.920 6.486 7.996 144.517
+lifted 2.715 2.554 3.782 368.278
+fp64 tiles=1024 reps=2048 rounds=11 exact_checks_per_method=4096 checksum=22678980
+method median_ns/tile min max median_Mtiles/s
+direct 2.180 2.018 3.720 458.652
+Gauss2 2.096 1.967 2.895 476.992
+StrassenPair 3.103 2.990 3.326 322.267
+WalshDiv4 2.466 2.332 2.681 405.497
+lifted 2.144 2.014 3.105 466.498

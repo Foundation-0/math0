@@ -1,0 +1,1 @@
+{"D":2,"K":21,"d":4,"id":"q12_21_4_lp_all","k":"na","kind":"lp","mode":"all","n":12,"novelty":"N0","proof":{"below":[5,0,0,0,0,0,0,24,525,80,264,24,102],"dual":{"D0":-52,"D1":-19,"D2":-6,"D3":-2,"H3":21}},"scope":"general_quantum","statement":"for 12 qubits at distance at least 4, dimension <= 20"}

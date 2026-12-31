@@ -1,0 +1,5 @@
+name = "KharaghaniWeighing"
+defaultTargets = ["KharaghaniWeighing"]
+
+[[lean_lib]]
+name = "KharaghaniWeighing"

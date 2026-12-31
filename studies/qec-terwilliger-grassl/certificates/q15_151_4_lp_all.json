@@ -1,0 +1,1 @@
+{"D":2,"K":151,"d":4,"id":"q15_151_4_lp_all","k":"na","kind":"lp","mode":"all","n":15,"novelty":"N0","proof":{"below":[1829775,18000,0,0,0,0,0,0,0,0,130383309,164042340,48251525,0,19395615,35799884],"dual":{"D0":-165,"D1":-38,"D2":-11,"D3":-2,"H0":8305,"H2":151}},"scope":"general_quantum","statement":"for 15 qubits at distance at least 4, dimension <= 150"}

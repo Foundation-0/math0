@@ -1,0 +1,8 @@
+{
+  "title": "The prime-endpoint obstruction makes the mixed Rado gap sharp infinitely often",
+  "tex": "\\ell\\ge 13,\\quad \\ell\\equiv 1\\pmod 2,\\quad 4\\ell+3\\in\\mathbb P\\implies F(4,\\ell)=4\\ell+4",
+  "text": "Eventual equality $F(k, \\ell) = k\\ell + k - 1$ for mixed linear--reciprocal Rado numbers with repetitions permitted fails already at fixed $k = 4$. Whenever $\\ell \\ge 13$ is odd and $p = 4\\ell + 3$ is prime, placing $p$ in the blue class triggers a modulo-$p$ denominator obstruction that blocks every blue reciprocal $\\ell$-sum, while the odd-arity identity $\\frac{(\\ell-1)/2}{4\\ell-4} + \\frac{(\\ell+1)/2}{4\\ell+4} = \\frac{1}{4}$ closes the matching upper bound at $4\\ell + 4$, forcing $F(4, \\ell) = 4\\ell + 4$ for infinitely many $\\ell$.",
+  "evidence": "Standalone Init-only Lean 4.36.0 formalisation (exact4) compiled with -DwarningAsError=true and replayed with leanchecker (-v and --fresh); all 9 public theorems depend strictly on [propext, Classical.choice, Quot.sound], with zero sorry, admit, custom axioms, native_decide, or unsafe. Independent exact rational Python verifier (0 asserts, 0 floats) passed byte-identically under -I -B, -I -O -B, and -I -B -W error across all 47 odd prime-endpoint cases in [13, 312] and 30 composite negative controls divisible by 7.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/mixed-rado-prime-obstruction",
+  "problem": "Determine whether mixed linear-reciprocal Rado numbers F(k, l) with repetitions eventually equal k*l + k - 1, or attain the upper endpoint k*l + k infinitely often for fixed k."
+}

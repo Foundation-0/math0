@@ -1,0 +1,190 @@
+116-8-11
+n 116 k 8 w 6 rankX 54 rankZ 54
+X sampled 11
+limit 1 visits 116 zero 0 excluded
+limit 2 visits 379 zero 0 excluded
+limit 3 visits 431 zero 0 excluded
+limit 4 visits 1281 zero 0 excluded
+limit 5 visits 2795 zero 5 excluded
+limit 6 visits 7876 zero 54 excluded
+limit 7 visits 21716 zero 54 excluded
+limit 8 visits 62851 zero 54 excluded
+limit 9 visits 188145 zero 101 excluded
+limit 10 visits 582097 zero 354 excluded
+limit 11 visits 8823 zero 1 logical 0 7 13 20 28 43 46 48 55 88 100
+Z sampled 11
+limit 1 visits 116 zero 0 excluded
+limit 2 visits 388 zero 0 excluded
+limit 3 visits 439 zero 0 excluded
+limit 4 visits 1273 zero 0 excluded
+limit 5 visits 2974 zero 5 excluded
+limit 6 visits 7787 zero 54 excluded
+limit 7 visits 21129 zero 54 excluded
+limit 8 visits 61925 zero 54 excluded
+limit 9 visits 188482 zero 101 excluded
+limit 10 visits 587533 zero 356 excluded
+limit 11 visits 613 zero 1 logical 0 7 12 20 44 59 75 88 93 105 115
+118-10-10
+n 118 k 10 w 6 rankX 54 rankZ 54
+X sampled 10
+limit 1 visits 118 zero 0 excluded
+limit 2 visits 383 zero 0 excluded
+limit 3 visits 454 zero 0 excluded
+limit 4 visits 1333 zero 1 excluded
+limit 5 visits 2996 zero 7 excluded
+limit 6 visits 7949 zero 54 excluded
+limit 7 visits 21071 zero 55 excluded
+limit 8 visits 61302 zero 61 excluded
+limit 9 visits 187604 zero 118 excluded
+limit 10 visits 10701 zero 3 logical 0 5 6 9 15 20 65 73 88 115
+Z sampled 10
+limit 1 visits 118 zero 0 excluded
+limit 2 visits 376 zero 0 excluded
+limit 3 visits 425 zero 0 excluded
+limit 4 visits 1168 zero 0 excluded
+limit 5 visits 2116 zero 9 excluded
+limit 6 visits 5886 zero 54 excluded
+limit 7 visits 14638 zero 54 excluded
+limit 8 visits 42095 zero 58 excluded
+limit 9 visits 125590 zero 132 excluded
+limit 10 visits 4781 zero 2 logical 0 22 44 59 63 64 79 87 97 103
+138-12-11
+n 138 k 12 w 6 rankX 63 rankZ 63
+X sampled 11
+limit 1 visits 138 zero 0 excluded
+limit 2 visits 400 zero 0 excluded
+limit 3 visits 431 zero 0 excluded
+limit 4 visits 1168 zero 0 excluded
+limit 5 visits 2100 zero 9 excluded
+limit 6 visits 6062 zero 63 excluded
+limit 7 visits 14770 zero 63 excluded
+limit 8 visits 43040 zero 66 excluded
+limit 9 visits 122369 zero 138 excluded
+limit 10 visits 380468 zero 404 excluded
+limit 11 visits 3521 zero 1 logical 0 3 5 10 24 32 35 38 44 57 60
+Z sampled 11
+limit 1 visits 138 zero 0 excluded
+limit 2 visits 389 zero 0 excluded
+limit 3 visits 411 zero 0 excluded
+limit 4 visits 1165 zero 0 excluded
+limit 5 visits 2054 zero 6 excluded
+limit 6 visits 5776 zero 63 excluded
+limit 7 visits 14083 zero 63 excluded
+limit 8 visits 41465 zero 66 excluded
+limit 9 visits 120258 zero 123 excluded
+limit 10 visits 370871 zero 408 excluded
+limit 11 visits 140 zero 1 logical 0 1 2 3 4 50 52 115 118 121 124
+120-12-11
+n 120 k 12 w 7 rankX 54 rankZ 54
+X sampled 11
+limit 1 visits 120 zero 0 excluded
+limit 2 visits 441 zero 0 excluded
+limit 3 visits 493 zero 0 excluded
+limit 4 visits 1754 zero 0 excluded
+limit 5 visits 3540 zero 0 excluded
+limit 6 visits 11091 zero 11 excluded
+limit 7 visits 31762 zero 54 excluded
+limit 8 visits 104381 zero 54 excluded
+limit 9 visits 354191 zero 54 excluded
+limit 10 visits 1239375 zero 60 excluded
+limit 11 visits 18276 zero 1 logical 0 2 3 11 17 31 40 62 72 109 118
+Z sampled 11
+limit 1 visits 120 zero 0 excluded
+limit 2 visits 386 zero 0 excluded
+limit 3 visits 412 zero 0 excluded
+limit 4 visits 1466 zero 0 excluded
+limit 5 visits 2765 zero 1 excluded
+limit 6 visits 8493 zero 9 excluded
+limit 7 visits 24088 zero 54 excluded
+limit 8 visits 76252 zero 54 excluded
+limit 9 visits 249302 zero 55 excluded
+limit 10 visits 851767 zero 69 excluded
+limit 11 visits 114359 zero 1 logical 0 16 17 30 35 43 53 57 89 95 97
+152-16-11
+n 152 k 16 w 7 rankX 68 rankZ 68
+X sampled 11
+limit 1 visits 152 zero 0 excluded
+limit 2 visits 606 zero 0 excluded
+limit 3 visits 778 zero 0 excluded
+limit 4 visits 2525 zero 0 excluded
+limit 5 visits 5672 zero 2 excluded
+limit 6 visits 17098 zero 12 excluded
+limit 7 visits 51809 zero 68 excluded
+limit 8 visits 163921 zero 68 excluded
+limit 9 visits 549799 zero 69 excluded
+limit 10 visits 1866711 zero 99 excluded
+limit 11 visits 9738 zero 4 logical 0 10 18 28 45 46 55 73 114 115 124
+Z sampled 11
+limit 1 visits 152 zero 0 excluded
+limit 2 visits 518 zero 0 excluded
+limit 3 visits 635 zero 0 excluded
+limit 4 visits 1946 zero 0 excluded
+limit 5 visits 3945 zero 2 excluded
+limit 6 visits 12136 zero 12 excluded
+limit 7 visits 36331 zero 68 excluded
+limit 8 visits 114240 zero 68 excluded
+limit 9 visits 373484 zero 70 excluded
+limit 10 visits 1264630 zero 98 excluded
+limit 11 visits 120637 zero 9 logical 0 28 29 37 55 63 64 73 75 84 105
+94-26-7
+n 94 k 26 w 8 rankX 34 rankZ 34
+X sampled 7
+limit 1 visits 94 zero 0 excluded
+limit 2 visits 432 zero 0 excluded
+limit 3 visits 557 zero 0 excluded
+limit 4 visits 2491 zero 0 excluded
+limit 5 visits 7650 zero 0 excluded
+limit 6 visits 35897 zero 0 excluded
+limit 7 visits 2943 zero 1 logical 0 24 27 32 38 51 59
+Z sampled 7
+limit 1 visits 94 zero 0 excluded
+limit 2 visits 392 zero 0 excluded
+limit 3 visits 502 zero 0 excluded
+limit 4 visits 2199 zero 0 excluded
+limit 5 visits 7035 zero 0 excluded
+limit 6 visits 34072 zero 0 excluded
+limit 7 visits 7927 zero 1 logical 0 15 58 77 85 87 92
+96-16-9
+n 96 k 16 w 8 rankX 40 rankZ 40
+X sampled 9
+limit 1 visits 96 zero 0 excluded
+limit 2 visits 431 zero 0 excluded
+limit 3 visits 652 zero 0 excluded
+limit 4 visits 2352 zero 0 excluded
+limit 5 visits 8734 zero 0 excluded
+limit 6 visits 33564 zero 0 excluded
+limit 7 visits 133963 zero 9 excluded
+limit 8 visits 563525 zero 40 excluded
+limit 9 visits 2686 zero 1 logical 0 5 14 18 20 24 55 72 74
+Z sampled 9
+limit 1 visits 96 zero 0 excluded
+limit 2 visits 344 zero 0 excluded
+limit 3 visits 562 zero 0 excluded
+limit 4 visits 1808 zero 0 excluded
+limit 5 visits 5194 zero 0 excluded
+limit 6 visits 19500 zero 0 excluded
+limit 7 visits 77486 zero 4 excluded
+limit 8 visits 316075 zero 44 excluded
+limit 9 visits 24857 zero 1 logical 0 8 13 18 30 53 62 69 83
+158-44-9
+n 158 k 44 w 8 rankX 57 rankZ 57
+X sampled 9
+limit 1 visits 158 zero 0 excluded
+limit 2 visits 704 zero 0 excluded
+limit 3 visits 793 zero 0 excluded
+limit 4 visits 3248 zero 0 excluded
+limit 5 visits 10647 zero 0 excluded
+limit 6 visits 38825 zero 0 excluded
+limit 7 visits 133434 zero 3 excluded
+limit 8 visits 583527 zero 57 excluded
+limit 9 visits 67639 zero 4 logical 0 9 35 48 62 90 107 132 154
+Z sampled 9
+limit 1 visits 158 zero 0 excluded
+limit 2 visits 704 zero 0 excluded
+limit 3 visits 801 zero 0 excluded
+limit 4 visits 3381 zero 0 excluded
+limit 5 visits 10975 zero 0 excluded
+limit 6 visits 45162 zero 0 excluded
+limit 7 visits 140136 zero 3 excluded
+limit 8 visits 600727 zero 57 excluded
+limit 9 visits 79521 zero 4 logical 0 32 48 52 77 88 120 137 138

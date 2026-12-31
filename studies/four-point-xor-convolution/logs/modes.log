@@ -1,0 +1,21 @@
+python3 -I -B src/oracle_int.py
+integer monomials=64 mismatches_Z=0 mismatches_F2=0
+flip endpoint entries=64 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient
+python3 -I -O -B src/oracle_int.py
+integer monomials=64 mismatches_Z=0 mismatches_F2=0
+flip endpoint entries=64 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient
+python3 -I -B -W error src/oracle_int.py
+integer monomials=64 mismatches_Z=0 mismatches_F2=0
+flip endpoint entries=64 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient
+python3 -I -B src/oracle_fraction.py
+fraction basis coefficients=64 mismatches_Q=0 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient
+python3 -I -O -B src/oracle_fraction.py
+fraction basis coefficients=64 mismatches_Q=0 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient
+python3 -I -B -W error src/oracle_fraction.py
+fraction basis coefficients=64 mismatches_Q=0 mismatches_F2=0
+RC=0 original, rejected corrupt coefficient

@@ -1,0 +1,6 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build --wfail RC=0
+fresh RC=0
+wall 529.4 peak rss KiB 2328660 max child KiB 2208584 rc 0
+replaying CyclicChecks with --fresh
+777ea842bb4bfdd281e35a5255194338b8041e874c2c2e1d06dd02b614781536  lean/CyclicChecks.lean

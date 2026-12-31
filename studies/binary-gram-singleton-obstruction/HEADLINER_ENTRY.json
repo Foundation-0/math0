@@ -1,0 +1,15 @@
+{
+  "title": "Exact binary Gram off-diagonal spectrum and sharp singleton obstruction",
+  "tex": "D = \\big([\\ell, h] \\cap (L(0) + 2\\mathbb{Z})\\big) \\setminus (E, O), \\qquad O - E \\le S",
+  "text": "For two binary rows partitioned into an even number of column blocks with common row-weight shifts $0 \\le x \\le t$ and $0 \\le y \\le u$ ($t, u \\ge 1$), a Hamming distance $d$ (equivalently Gram off-diagonal $N - 2d$) is realisable if and only if $d$ lies in the parity-compatible hull $[\\ell, h] \\cap (L(0) + 2\\mathbb{Z})$ outside the single open interval $(E, O)$, where $E = \\max(H(0), H(2))$ and $O = \\min(L(-1), L(1))$. Every nonsingleton block contributes nonpositive obstruction defect, whereas each width-$1$ block contributes at most $2$, forcing $O - E \\le S$ and at most $\\max(0, \\lfloor S/2 \\rfloor - 1)$ missing distances; an explicit infinite family attains equality for every singleton count $S$ and arbitrarily large nonsingleton parts.",
+  "evidence": "Pure-Init Lean 4.36.0 proofs (bounds, par, bridge, descend, classify, sharp) compiled with -DwarningAsError=true and replayed via leanchecker (-v and --fresh, standard axioms only), paired with an independent exact bit-enumeration Python oracle checking 64,951 multisets, 234 sharp-family instances, and 1,188 missing-distance negative controls across three strict Python modes.",
+  "url": "https://github.com/Foundation-0/math0/tree/main/studies/binary-gram-singleton-obstruction",
+  "problem": "Exact integer Gram off-diagonal spectrum of two binary rows under common block-weight shifts and sharp obstruction bound in terms of singleton block count",
+  "prs": [
+    {
+      "repo": "Foundation-0/math0",
+      "number": 0,
+      "state": "open"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Seven: 17 terms, zero syndrome, odd overlap on full columns 2 and 3
+Five: 13 and 20 terms, zero syndromes, six correlation terms
+Four-term path: odd projection and endpoints separated by B
+Five: ten unit pivots per side, final binomials and trinomials checked
+Seven: three unit pivots per side, both root conditions force order 63
+Period 3 representatives up to sign 1 largest witness 4
+Period 6 representatives up to sign 15 largest witness 5
+Period 9 representatives up to sign 81 largest witness 5
+Period 12 representatives up to sign 240 largest witness 7

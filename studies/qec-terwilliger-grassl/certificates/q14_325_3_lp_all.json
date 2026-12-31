@@ -1,0 +1,1 @@
+{"D":2,"K":325,"d":3,"id":"q14_325_3_lp_all","k":"na","kind":"lp","mode":"all","n":14,"novelty":"N0","proof":{"below":[81,0,0,0,0,0,0,0,0,2,1560,2046,407,0,0],"dual":{"D0":-19,"D1":-3,"D2":-1,"H0":1300}},"scope":"general_quantum","statement":"for 14 qubits at distance at least 3, dimension <= 324"}

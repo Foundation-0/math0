@@ -1,0 +1,21 @@
+3.14.8 (main, Oct  2 2026, 10:23:31) [GCC 16.2.1 20260810]
+CPU only
+Byte-identical regenerated certificates 14
+python3 -I -B verify_quantum_codes.py exit=0 stderr=0 stdout_sha256=891d27c400678666476840af77a71f032be85c4b70af94c51f0f1bd13334bdb0
+python3 -I -O -B verify_quantum_codes.py exit=0 stderr=0 stdout_sha256=891d27c400678666476840af77a71f032be85c4b70af94c51f0f1bd13334bdb0
+python3 -I -B -W error verify_quantum_codes.py exit=0 stderr=0 stdout_sha256=891d27c400678666476840af77a71f032be85c4b70af94c51f0f1bd13334bdb0
+python3 -I -B mutate_quantum_codes.py exit=0 stderr=0 stdout_sha256=d39c771830eb68e210b20174993440ae10058e1c60f504cb436ad9dddcd1629f
+python3 -I -O -B mutate_quantum_codes.py exit=0 stderr=0 stdout_sha256=d39c771830eb68e210b20174993440ae10058e1c60f504cb436ad9dddcd1629f
+python3 -I -B -W error mutate_quantum_codes.py exit=0 stderr=0 stdout_sha256=d39c771830eb68e210b20174993440ae10058e1c60f504cb436ad9dddcd1629f
+python3 -I -B audit_comparisons.py exit=0 stderr=0 stdout_sha256=1244cc2cd78ca52dc1243e0afe7cde45c9975dbe45182b712464cb4518bb72a5
+python3 -I -O -B audit_comparisons.py exit=0 stderr=0 stdout_sha256=1244cc2cd78ca52dc1243e0afe7cde45c9975dbe45182b712464cb4518bb72a5
+python3 -I -B -W error audit_comparisons.py exit=0 stderr=0 stdout_sha256=1244cc2cd78ca52dc1243e0afe7cde45c9975dbe45182b712464cb4518bb72a5
+python3 -I -B crosscheck_balance.py exit=0 stderr=0 stdout_sha256=13c757cf55fa449c7aa08db8aeb65eab210af88ae05f0c65257567e60653c56f
+python3 -I -O -B crosscheck_balance.py exit=0 stderr=0 stdout_sha256=13c757cf55fa449c7aa08db8aeb65eab210af88ae05f0c65257567e60653c56f
+python3 -I -B -W error crosscheck_balance.py exit=0 stderr=0 stdout_sha256=13c757cf55fa449c7aa08db8aeb65eab210af88ae05f0c65257567e60653c56f
+python3 -I -B independent_quantum_codes_recheck.py exit=0 stderr=0 stdout_sha256=a15bb087e657b2eae0ee8362d9df7324e0c712d5c0a9bac4e5160d4b95b2fff8
+python3 -I -O -B independent_quantum_codes_recheck.py exit=0 stderr=0 stdout_sha256=a15bb087e657b2eae0ee8362d9df7324e0c712d5c0a9bac4e5160d4b95b2fff8
+python3 -I -B -W error independent_quantum_codes_recheck.py exit=0 stderr=0 stdout_sha256=a15bb087e657b2eae0ee8362d9df7324e0c712d5c0a9bac4e5160d4b95b2fff8
+python3 -I -B check_boundaries.py exit=0 stderr=0 stdout_sha256=6b74f242827899636b2b40b8d4d46b31cb4148485c20ac53d8fa1e4fed63e4cf
+python3 -I -O -B check_boundaries.py exit=0 stderr=0 stdout_sha256=6b74f242827899636b2b40b8d4d46b31cb4148485c20ac53d8fa1e4fed63e4cf
+python3 -I -B -W error check_boundaries.py exit=0 stderr=0 stdout_sha256=6b74f242827899636b2b40b8d4d46b31cb4148485c20ac53d8fa1e4fed63e4cf

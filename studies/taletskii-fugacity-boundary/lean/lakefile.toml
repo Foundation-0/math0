@@ -1,0 +1,7 @@
+name = "TaletskiiFugacity"
+version = "0.1.0"
+defaultTargets = ["TaletskiiFugacity"]
+
+[[lean_lib]]
+name = "TaletskiiFugacity"
+moreLeanArgs = ["-DwarningAsError=true"]

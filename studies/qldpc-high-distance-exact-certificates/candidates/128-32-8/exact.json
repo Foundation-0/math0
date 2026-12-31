@@ -1,0 +1,170 @@
+{
+  "LX": [
+    0,
+    5,
+    17,
+    30,
+    32,
+    35,
+    67,
+    109
+  ],
+  "LZ": [
+    0,
+    1,
+    16,
+    28,
+    39,
+    49,
+    60,
+    119
+  ],
+  "X_cpu_seconds": 0.002292,
+  "X_search": [
+    {
+      "cap": 1,
+      "degree": 128,
+      "hit": false,
+      "packing": 0,
+      "stabilizer_leaves": 0,
+      "visits": 128
+    },
+    {
+      "cap": 2,
+      "degree": 0,
+      "hit": false,
+      "packing": 128,
+      "stabilizer_leaves": 0,
+      "visits": 128
+    },
+    {
+      "cap": 3,
+      "degree": 0,
+      "hit": false,
+      "packing": 320,
+      "stabilizer_leaves": 0,
+      "visits": 384
+    },
+    {
+      "cap": 4,
+      "degree": 223,
+      "hit": false,
+      "packing": 496,
+      "stabilizer_leaves": 0,
+      "visits": 936
+    },
+    {
+      "cap": 5,
+      "degree": 931,
+      "hit": false,
+      "packing": 1829,
+      "stabilizer_leaves": 0,
+      "visits": 3617
+    },
+    {
+      "cap": 6,
+      "degree": 2881,
+      "hit": false,
+      "packing": 6213,
+      "stabilizer_leaves": 0,
+      "visits": 11921
+    },
+    {
+      "cap": 7,
+      "degree": 9820,
+      "hit": false,
+      "packing": 23297,
+      "stabilizer_leaves": 48,
+      "visits": 43177
+    },
+    {
+      "cap": 8,
+      "degree": 2,
+      "hit": true,
+      "packing": 8,
+      "stabilizer_leaves": 0,
+      "visits": 20
+    }
+  ],
+  "Z_cpu_seconds": 0.001656,
+  "Z_search": [
+    {
+      "cap": 1,
+      "degree": 128,
+      "hit": false,
+      "packing": 0,
+      "stabilizer_leaves": 0,
+      "visits": 128
+    },
+    {
+      "cap": 2,
+      "degree": 0,
+      "hit": false,
+      "packing": 128,
+      "stabilizer_leaves": 0,
+      "visits": 128
+    },
+    {
+      "cap": 3,
+      "degree": 0,
+      "hit": false,
+      "packing": 144,
+      "stabilizer_leaves": 0,
+      "visits": 192
+    },
+    {
+      "cap": 4,
+      "degree": 124,
+      "hit": false,
+      "packing": 399,
+      "stabilizer_leaves": 0,
+      "visits": 731
+    },
+    {
+      "cap": 5,
+      "degree": 323,
+      "hit": false,
+      "packing": 1293,
+      "stabilizer_leaves": 0,
+      "visits": 2217
+    },
+    {
+      "cap": 6,
+      "degree": 1557,
+      "hit": false,
+      "packing": 4389,
+      "stabilizer_leaves": 0,
+      "visits": 8050
+    },
+    {
+      "cap": 7,
+      "degree": 6366,
+      "hit": false,
+      "packing": 16454,
+      "stabilizer_leaves": 48,
+      "visits": 30456
+    },
+    {
+      "cap": 8,
+      "degree": 41,
+      "hit": true,
+      "packing": 90,
+      "stabilizer_leaves": 0,
+      "visits": 168
+    }
+  ],
+  "checks_sha256": "ecd65dfc62366d420e827c44ca765d01cebd9d2bfe70763adfbe0abed4f993cd",
+  "d": 8,
+  "dx": 8,
+  "dz": 8,
+  "input": "cpm/128-32-8.json",
+  "k": 32,
+  "method": "Ascending exhaustive CSS syndrome branch and bound, one first-qubit root per column. See PROOF.md.",
+  "n": 128,
+  "q": 6,
+  "rank_x": 48,
+  "rank_z": 48,
+  "solver": "exact_css_dist.c sha256 c9c95f1380dc933dfa1513eb268c4377d6abbd072a40dbc099aaed64542b5365",
+  "solver_sha256": "c9c95f1380dc933dfa1513eb268c4377d6abbd072a40dbc099aaed64542b5365",
+  "w": 7
+}

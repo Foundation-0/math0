@@ -1,0 +1,6 @@
+name = "spherical"
+version = "1.0.0"
+defaultTargets = ["Spherical"]
+
+[[lean_lib]]
+name = "Spherical"
