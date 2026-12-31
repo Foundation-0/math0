@@ -1,0 +1,517 @@
+{
+  "counts": {
+    "both_even": 484,
+    "both_even_formula": 668,
+    "box_triples": 93665,
+    "box_zeros": 1184,
+    "counterexamples": 0,
+    "even_baseline": 3194,
+    "general_boundary_nonzeros": 590,
+    "general_boundary_zeros": 51,
+    "high_theorem": 8,
+    "negative_delta": 3040,
+    "normalized_terms": 67632,
+    "positive_delta": 528,
+    "power_boundary_nonzeros": 0,
+    "power_boundary_zeros": 63
+  },
+  "format": 1,
+  "witnesses": {
+    "both-even-delta-zero": {
+      "baseline": 2,
+      "coefficient": 4,
+      "delta": 0,
+      "excluded": [],
+      "input": [
+        2,
+        6,
+        2
+      ],
+      "term_prefix": [
+        0,
+        0,
+        0
+      ],
+      "valuation": 2
+    },
+    "both-even-delta-zero-wide": {
+      "baseline": 2,
+      "coefficient": 188,
+      "delta": 0,
+      "excluded": [],
+      "input": [
+        2,
+        22,
+        2
+      ],
+      "term_prefix": [
+        0,
+        0,
+        0
+      ],
+      "valuation": 2
+    },
+    "both-even-positive": {
+      "baseline": 1,
+      "coefficient": -2,
+      "delta": 1,
+      "excluded": [],
+      "input": [
+        2,
+        2,
+        2
+      ],
+      "term_prefix": [
+        0,
+        1,
+        1
+      ],
+      "valuation": 1
+    },
+    "both-even-rise": {
+      "baseline": 3,
+      "coefficient": 64,
+      "delta": -1,
+      "excluded": [
+        "both-even-negative"
+      ],
+      "input": [
+        2,
+        14,
+        2
+      ],
+      "term_prefix": [
+        0,
+        -1,
+        -1
+      ],
+      "valuation": 6
+    },
+    "both-even-zero": {
+      "baseline": 3,
+      "coefficient": 0,
+      "delta": -1,
+      "excluded": [
+        "both-even-negative"
+      ],
+      "input": [
+        2,
+        14,
+        6
+      ],
+      "term_prefix": [
+        0,
+        -1,
+        -1
+      ],
+      "valuation": null
+    },
+    "cutoff-rise": {
+      "baseline": 3,
+      "coefficient": 19344,
+      "delta": 2,
+      "excluded": [
+        "cutoff"
+      ],
+      "input": [
+        3,
+        31,
+        4
+      ],
+      "term_prefix": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "valuation": 4
+    },
+    "cutoff-zero": {
+      "baseline": 3,
+      "coefficient": 0,
+      "delta": 2,
+      "excluded": [
+        "cutoff"
+      ],
+      "input": [
+        3,
+        31,
+        12
+      ],
+      "term_prefix": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "valuation": null
+    },
+    "general-boundary-rise": {
+      "baseline": 1,
+      "coefficient": 4,
+      "delta": 0,
+      "excluded": [
+        "delta"
+      ],
+      "input": [
+        1,
+        5,
+        1
+      ],
+      "term_prefix": [
+        0,
+        0
+      ],
+      "valuation": 2
+    },
+    "general-boundary-zero": {
+      "baseline": 2,
+      "coefficient": 0,
+      "delta": 0,
+      "excluded": [
+        "delta"
+      ],
+      "input": [
+        1,
+        5,
+        3
+      ],
+      "term_prefix": [
+        0,
+        0
+      ],
+      "valuation": null
+    },
+    "high-128": {
+      "baseline": 2,
+      "coefficient": -244263468539790,
+      "delta": -1,
+      "excluded": [],
+      "input": [
+        63,
+        65,
+        96
+      ],
+      "term_prefix": [
+        0,
+        -1,
+        0,
+        1
+      ],
+      "valuation": 1
+    },
+    "high-256-mixed": {
+      "baseline": 2,
+      "coefficient": -738903460751140333341237387150,
+      "delta": -1,
+      "excluded": [],
+      "input": [
+        127,
+        129,
+        192
+      ],
+      "term_prefix": [
+        0,
+        -1,
+        0,
+        1
+      ],
+      "valuation": 1
+    },
+    "high-256-odd": {
+      "baseline": 8,
+      "coefficient": 254,
+      "delta": -7,
+      "excluded": [],
+      "input": [
+        255,
+        1,
+        255
+      ],
+      "term_prefix": [
+        0,
+        -7,
+        -5,
+        -5
+      ],
+      "valuation": 1
+    },
+    "high-384": {
+      "baseline": 0,
+      "coefficient": -31294331995849724450547548533663752249717836304366791621862821,
+      "delta": 2,
+      "excluded": [],
+      "input": [
+        95,
+        289,
+        256
+      ],
+      "term_prefix": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "valuation": 0
+    },
+    "high-512-end": {
+      "baseline": 0,
+      "coefficient": -1,
+      "delta": 1,
+      "excluded": [],
+      "input": [
+        511,
+        1,
+        512
+      ],
+      "term_prefix": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "valuation": 0
+    },
+    "high-512-middle": {
+      "baseline": 9,
+      "coefficient": 5768658823449206338089748357862286887740211701975162032608436567264518750790,
+      "delta": -8,
+      "excluded": [],
+      "input": [
+        255,
+        257,
+        257
+      ],
+      "term_prefix": [
+        0,
+        -8,
+        1,
+        1
+      ],
+      "valuation": 1
+    },
+    "high-512-mixed": {
+      "baseline": 2,
+      "coefficient": -9521902241232557543567577089119666221229790300027405105700750,
+      "delta": -1,
+      "excluded": [],
+      "input": [
+        257,
+        255,
+        384
+      ],
+      "term_prefix": [
+        0,
+        -1,
+        7,
+        8
+      ],
+      "valuation": 1
+    },
+    "high-512-odd": {
+      "baseline": 9,
+      "coefficient": 510,
+      "delta": -8,
+      "excluded": [],
+      "input": [
+        511,
+        1,
+        511
+      ],
+      "term_prefix": [
+        0,
+        -8,
+        -6,
+        -6
+      ],
+      "valuation": 1
+    },
+    "high-power-boundary": {
+      "baseline": 9,
+      "coefficient": 0,
+      "delta": 0,
+      "excluded": [
+        "delta"
+      ],
+      "input": [
+        256,
+        256,
+        257
+      ],
+      "term_prefix": [
+        0,
+        0,
+        8,
+        9
+      ],
+      "valuation": null
+    },
+    "negative-delta": {
+      "baseline": 3,
+      "coefficient": -6,
+      "delta": -2,
+      "excluded": [],
+      "input": [
+        3,
+        5,
+        3
+      ],
+      "term_prefix": [
+        0,
+        -2,
+        0,
+        0
+      ],
+      "valuation": 1
+    },
+    "offset-seven-even-index": {
+      "baseline": 3,
+      "coefficient": 0,
+      "delta": 2,
+      "excluded": [
+        "even-positive-n",
+        "cutoff"
+      ],
+      "input": [
+        2,
+        47,
+        21
+      ],
+      "term_prefix": [
+        0,
+        2,
+        0
+      ],
+      "valuation": null
+    },
+    "offset-seven-odd-index": {
+      "baseline": 2,
+      "coefficient": 0,
+      "delta": 1,
+      "excluded": [
+        "even-positive-n",
+        "cutoff"
+      ],
+      "input": [
+        3,
+        14,
+        5
+      ],
+      "term_prefix": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "valuation": null
+    },
+    "outside-support": {
+      "baseline": null,
+      "coefficient": 0,
+      "delta": -2,
+      "excluded": [
+        "ordered-range"
+      ],
+      "input": [
+        1,
+        7,
+        9
+      ],
+      "term_prefix": [],
+      "valuation": null
+    },
+    "positive-delta": {
+      "baseline": 0,
+      "coefficient": -1,
+      "delta": 1,
+      "excluded": [],
+      "input": [
+        7,
+        1,
+        8
+      ],
+      "term_prefix": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "valuation": 0
+    },
+    "power-boundary-degree": {
+      "baseline": 1,
+      "coefficient": 0,
+      "delta": 0,
+      "excluded": [
+        "delta"
+      ],
+      "input": [
+        3,
+        5,
+        4
+      ],
+      "term_prefix": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "valuation": null
+    },
+    "power-boundary-left": {
+      "baseline": 4,
+      "coefficient": 0,
+      "delta": 0,
+      "excluded": [
+        "delta"
+      ],
+      "input": [
+        8,
+        8,
+        9
+      ],
+      "term_prefix": [
+        0,
+        0,
+        3,
+        4
+      ],
+      "valuation": null
+    },
+    "reversed-order": {
+      "baseline": 3,
+      "coefficient": 2,
+      "delta": -2,
+      "excluded": [
+        "ordered-range"
+      ],
+      "input": [
+        3,
+        5,
+        1
+      ],
+      "term_prefix": [
+        0,
+        -2
+      ],
+      "valuation": 1
+    },
+    "zero-index": {
+      "baseline": 2,
+      "coefficient": 28,
+      "delta": null,
+      "excluded": [
+        "ordered-range"
+      ],
+      "input": [
+        0,
+        8,
+        2
+      ],
+      "term_prefix": [
+        0
+      ],
+      "valuation": 2
+    }
+  }
+}
