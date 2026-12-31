@@ -120,7 +120,9 @@ The bounds on $r$ give a uniform bound on the integrand in (1) for each fixed $n
 
 For each $\alpha\leq t<0$, push forward the probability measure $d\theta/(2\pi)$ by $\theta\mapsto L_t(\cos\theta)$. Its support lies in the compact positive interval $[L_t(-1),L_t(1)]$, and (1) shows all its moments are strictly positive. For $t\geq0$ the defining sum is nonnegative term by term and the $k=0$ term is positive.
 
-## Both signs below the threshold
+## Both signs below the threshold (restatement of #511)
+
+This section restates [Theorem A of merged #511](https://github.com/Foundation-0/math0/blob/cac8b85132a758511013aaea010268db429b8367/studies/hagihara-example-3-7-sign-changes/PROOF_REPORT.md) for self-containment, using its constant-term identity and analytic argument.
 
 Fix $t<\alpha$, and put $g(w)=w\phi'(w)-\phi(w)=(1+t)w^2+2tw^3-1$. Expansion gives
 
@@ -175,11 +177,7 @@ For sufficiently small $\varepsilon>0$ the Taylor series of the extension at $R$
 
 Regularity at $R$ excludes an eventually nonnegative tail of $F$. Applying the same reasoning to $-F$ excludes an eventually nonpositive tail. This proves recurrence of both strict signs for every $t<\alpha$.
 
-## Erratum 1. Ramification over zero
-
-Section 2, Lemma L5 (“Where the singularities can be”), in the archived draft made the following claim for $t<\alpha$.
-
-> Every singular point of any continuation of w or F lies in {1/λ₀, 1/λ₊, 1/λ₋}.
+## Remark: ramification over zero
 
 The Taylor germ is regular at zero. Other sheets can ramify there. The merged Lemma L5 restricts its statement about singularities to finite nonzero points. [Merged proof report, Section 2](https://github.com/Foundation-0/math0/blob/cac8b85132a758511013aaea010268db429b8367/studies/hagihara-example-3-7-sign-changes/PROOF_REPORT.md#L93)
 
@@ -211,11 +209,7 @@ A holomorphic function of $z$ at this point would give a constant plus $O(v^2)$ 
 
 The rational map $h(w)$ has finitely many critical values. In the $w$-sphere, take a path from near $0$ on the Taylor sheet to $\infty$. The path can avoid the preimages of the critical values, zero and infinity until the endpoint because these form a finite set. Along its image the local inverses of $h$ continue the germ to the $v$-chart.
 
-## Erratum 2. The unique modulus crossover
-
-Section 5, at the end of Theorem C in the archived draft, drew the following conclusion about the characteristic cubic.
-
-> Its discriminant 16p³ explains why the dominant characteristic roots are a non-real pair exactly for t < α.
+## Proposition: the unique modulus crossover
 
 For $t<\alpha$ the discriminant gives the root types. The merged report compares their moduli in the paper's range and gives an example of the reverse ordering. [Merged proof report, Section 5](https://github.com/Foundation-0/math0/blob/cac8b85132a758511013aaea010268db429b8367/studies/hagihara-example-3-7-sign-changes/PROOF_REPORT.md#L204)
 
@@ -264,7 +258,7 @@ $$
 
 For $-\alpha<s<s_0$, the nonreal pair has greater modulus. At $s=s_0$ the moduli agree. For $s>s_0$ the positive root has greater modulus. The discriminant gives the root types throughout this range, while $Q$ gives the modulus order.
 
-The positive real reciprocal $1/\lambda_0$ is regular for the germ from the positive ray, even where the real root has largest modulus. Indeed, a power series of finite radius has a singularity on its convergence circle.
+The following radius formula restates Theorem B of [merged #511](https://github.com/Foundation-0/math0/blob/cac8b85132a758511013aaea010268db429b8367/studies/hagihara-example-3-7-sign-changes/PROOF_REPORT.md). The positive real reciprocal $1/\lambda_0$ is regular for the germ from the positive ray, even where the real root has largest modulus. Indeed, a power series of finite radius has a singularity on its convergence circle.
 
 By the discriminant identity and regularity on the positive ray, for $F$ one of the nonreal reciprocals must be on the circle and singular. Reflection using the real coefficients makes the other one singular too, so $R=1/|\lambda_\pm|$. In particular $1/\lambda_0<R$ when $s>s_0$.
 
@@ -280,6 +274,4 @@ The certificate records the coefficients of $f_n$ through $n=24$ and the leading
 
 Hagihara introduces the sequence and its characteristic polynomial in Example 3.7 and treats the threshold value in Example 6.2. [Hagihara, arXiv:2611.10920v2](https://arxiv.org/abs/2611.10920v2)
 
-The earlier study proves the sign theorem below the threshold and gives an exact recurrence. Its radius formula follows from the regular positive branch. The contour argument here fills the interval $(\alpha,0)$ and also supplies an independent proof at $\alpha$.
-
-The archived draft quoted in the errata is identified by its SHA-256 digest `b83c5092313730ecf1b915614644616ea30e8d418823ecc504d098597ec02113`. The linked merged report contains the revised continuation statement.
+Merged #511 already proves the sign theorem below the threshold and gives the exact radius and recurrence; it also notes ramification at zero and the reversal of the root-modulus ordering. The additional results here are the positive moment representation throughout $[\alpha,0)$, an independent contour proof at the threshold (whose positivity is already treated by Hagihara), and the exact unique modulus crossover. No correction to the merged #511 report is claimed.

@@ -1,6 +1,6 @@
 # Hagihara's exact positivity range
 
-The sequence in Hagihara's Example 3.7 is strictly positive at every index exactly when $t\geq\alpha$, where $\alpha$ is the unique negative root of $(1+t)^3-27t^2$. The manuscript proves this for all real parameters and gives the two corrections to the earlier sign change study. [Proof and errata](MANUSCRIPT.md)
+The sequence in Hagihara's Example 3.7 is strictly positive at every index exactly when $t\geq\alpha$, where $\alpha$ is the unique negative root of $(1+t)^3-27t^2$. The manuscript combines the previously established sign-change side and radius formula from [merged #511, Theorems A and B](https://github.com/Foundation-0/math0/blob/cac8b85132a758511013aaea010268db429b8367/studies/hagihara-example-3-7-sign-changes/PROOF_REPORT.md) with a positive-moment representation on $[\alpha,0)$ and the exact root-modulus crossover. The positivity at the threshold was already shown in Hagihara’s Example 6.2; the contour gives an independent proof. The ramification observation restates the scope of the merged report. [Proof and scope](MANUSCRIPT.md)
 
 ## Reproduce
 
