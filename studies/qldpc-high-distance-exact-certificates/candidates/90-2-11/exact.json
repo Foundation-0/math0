@@ -1,0 +1,224 @@
+{
+  "LX": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    37,
+    38,
+    47,
+    53,
+    70,
+    77
+  ],
+  "LZ": [
+    0,
+    4,
+    15,
+    26,
+    34,
+    41,
+    71,
+    80,
+    81,
+    84,
+    85
+  ],
+  "X_cpu_seconds": 0.005678,
+  "X_search": [
+    {
+      "cap": 1,
+      "degree": 90,
+      "hit": false,
+      "packing": 0,
+      "stabilizer_leaves": 0,
+      "visits": 90
+    },
+    {
+      "cap": 2,
+      "degree": 0,
+      "hit": false,
+      "packing": 90,
+      "stabilizer_leaves": 0,
+      "visits": 90
+    },
+    {
+      "cap": 3,
+      "degree": 0,
+      "hit": false,
+      "packing": 183,
+      "stabilizer_leaves": 0,
+      "visits": 228
+    },
+    {
+      "cap": 4,
+      "degree": 0,
+      "hit": false,
+      "packing": 207,
+      "stabilizer_leaves": 0,
+      "visits": 274
+    },
+    {
+      "cap": 5,
+      "degree": 150,
+      "hit": false,
+      "packing": 402,
+      "stabilizer_leaves": 45,
+      "visits": 909
+    },
+    {
+      "cap": 6,
+      "degree": 108,
+      "hit": false,
+      "packing": 919,
+      "stabilizer_leaves": 45,
+      "visits": 1574
+    },
+    {
+      "cap": 7,
+      "degree": 82,
+      "hit": false,
+      "packing": 2182,
+      "stabilizer_leaves": 45,
+      "visits": 3435
+    },
+    {
+      "cap": 8,
+      "degree": 948,
+      "hit": false,
+      "packing": 5423,
+      "stabilizer_leaves": 225,
+      "visits": 9868
+    },
+    {
+      "cap": 9,
+      "degree": 1378,
+      "hit": false,
+      "packing": 15766,
+      "stabilizer_leaves": 225,
+      "visits": 25360
+    },
+    {
+      "cap": 10,
+      "degree": 4841,
+      "hit": false,
+      "packing": 41226,
+      "stabilizer_leaves": 377,
+      "visits": 67941
+    },
+    {
+      "cap": 11,
+      "degree": 108,
+      "hit": true,
+      "packing": 804,
+      "stabilizer_leaves": 1,
+      "visits": 1316
+    }
+  ],
+  "Z_cpu_seconds": 0.0045,
+  "Z_search": [
+    {
+      "cap": 1,
+      "degree": 90,
+      "hit": false,
+      "packing": 0,
+      "stabilizer_leaves": 0,
+      "visits": 90
+    },
+    {
+      "cap": 2,
+      "degree": 0,
+      "hit": false,
+      "packing": 90,
+      "stabilizer_leaves": 0,
+      "visits": 90
+    },
+    {
+      "cap": 3,
+      "degree": 0,
+      "hit": false,
+      "packing": 90,
+      "stabilizer_leaves": 0,
+      "visits": 93
+    },
+    {
+      "cap": 4,
+      "degree": 0,
+      "hit": false,
+      "packing": 169,
+      "stabilizer_leaves": 0,
+      "visits": 220
+    },
+    {
+      "cap": 5,
+      "degree": 114,
+      "hit": false,
+      "packing": 253,
+      "stabilizer_leaves": 45,
+      "visits": 668
+    },
+    {
+      "cap": 6,
+      "degree": 37,
+      "hit": false,
+      "packing": 730,
+      "stabilizer_leaves": 45,
+      "visits": 1275
+    },
+    {
+      "cap": 7,
+      "degree": 40,
+      "hit": false,
+      "packing": 1714,
+      "stabilizer_leaves": 45,
+      "visits": 2833
+    },
+    {
+      "cap": 8,
+      "degree": 434,
+      "hit": false,
+      "packing": 4379,
+      "stabilizer_leaves": 225,
+      "visits": 7969
+    },
+    {
+      "cap": 9,
+      "degree": 1217,
+      "hit": false,
+      "packing": 11206,
+      "stabilizer_leaves": 225,
+      "visits": 19400
+    },
+    {
+      "cap": 10,
+      "degree": 3464,
+      "hit": false,
+      "packing": 31194,
+      "stabilizer_leaves": 359,
+      "visits": 53205
+    },
+    {
+      "cap": 11,
+      "degree": 12,
+      "hit": true,
+      "packing": 161,
+      "stabilizer_leaves": 0,
+      "visits": 245
+    }
+  ],
+  "checks_sha256": "a0b033bbc7e685ca0cb738f7ec97197c23cd96b0701c3564d5f08088e0b54c91",
+  "d": 11,
+  "dx": 11,
+  "dz": 11,
+  "input": "lp/90-2-11.json",
+  "k": 2,
+  "method": "Ascending exhaustive CSS syndrome branch and bound, one first-qubit root per column. See PROOF.md.",
+  "n": 90,
+  "q": 5,
+  "rank_x": 44,
+  "rank_z": 44,
+  "solver": "exact_css_dist.c sha256 c9c95f1380dc933dfa1513eb268c4377d6abbd072a40dbc099aaed64542b5365",
+  "solver_sha256": "c9c95f1380dc933dfa1513eb268c4377d6abbd072a40dbc099aaed64542b5365",
+  "w": 5
+}

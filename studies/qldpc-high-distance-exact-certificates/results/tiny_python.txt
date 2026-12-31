@@ -1,0 +1,4 @@
+n=3 checked 21 ordered pairs of nonzero CSS spaces and both inflated bounds
+n=4 checked 315 ordered pairs of nonzero CSS spaces and both inflated bounds
+n=5 checked 4650 ordered pairs of nonzero CSS spaces and both inflated bounds
+350 further generated CSS pairs matched exhaustive distances

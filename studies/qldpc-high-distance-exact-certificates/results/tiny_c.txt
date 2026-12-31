@@ -1,0 +1,6 @@
+C literal test passed for 5899 ordered CSS pairs including empty sides, n <= 5
+Rejected: noncommuting CSS checks
+Rejected: repeated qubit
+Rejected: bad matrix input
+Rejected: trailing data
+Rejected: invalid logical dimension
