@@ -1,0 +1,37 @@
+{
+  "arithmetic_sources_scanned": 4,
+  "checks": {
+    "oracle": 9586,
+    "primary": 8531
+  },
+  "component_stdout_sha256": {
+    "independent_oracle.py": "9e97ab96c9be70594d37928df614e71fee018d29decc285678d8f035e7babce9",
+    "mutate_sharp_log_rate.py": "1b8362d5ed7a6ed542cde0001b68e224e414c518abdf0ea2bf90867c233c4609",
+    "verify_sharp_log_rate.py": "a66897197eb4ff4cb8af591bc4d7828edf327dea2f17c6f0dfa5e7c7af3a1948"
+  },
+  "files": [
+    "BUNDLE_RECEIPT.json",
+    "CERTIFICATES.json",
+    "MANUSCRIPT.md",
+    "README.md",
+    "SHA256SUMS.txt",
+    "independent_oracle.py",
+    "mutate_sharp_log_rate.py",
+    "verify_bundle.py",
+    "verify_sharp_log_rate.py"
+  ],
+  "format": 1,
+  "mutations": {
+    "certificate_mutants": 14,
+    "crash_as_kill": 0,
+    "crash_controls": 6,
+    "crash_processes": 12,
+    "oracle_math_mutants": 8,
+    "primary_math_mutants": 35
+  },
+  "python_modes": [
+    "-I -B",
+    "-I -O -B",
+    "-I -B -W error"
+  ]
+}
