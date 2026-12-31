@@ -1,0 +1,1 @@
+Graph audit PASS | 8 sparse spectra | 48 runs | 3075 trace rows | 16 stress rows | timing medians checked only
