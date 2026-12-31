@@ -1,6 +1,6 @@
 # Sharp logarithmic decay at a triple root
 
-We prove existence and a sharp decay rate for positive tails of a third-order recurrence. The rate describes the factor that remains after removing the geometric term $3^{-n}$.
+We prove existence and a sharp decay rate for positive tails of a third-order recurrence. The rate describes the factor that remains after removing the geometric term $3^{-n}$. The source problem is [Hagihara, arXiv:2611.10920v2, Conjecture 3.3](https://arxiv.org/abs/2611.10920v2). Our hypotheses, notation, and tail inequalities are those of [merged #512, Theorem 1 and Section 2](https://github.com/Foundation-0/math0/blob/e5aa115811e09d27d8585e586d18ea8a10f5d8b7/studies/hagihara-conjecture-3-3-case-ii2/CONJECTURE_3_3_CASE_II2_REPORT.md); we restate them here for self-containment. The contributions beyond that merged result are the closed-octant existence argument and the explicit logarithmic rate under the stated hypotheses.
 
 ## Statement
 
@@ -24,6 +24,8 @@ $$
 $$
 
 ## The change of coordinates
+
+The telescoping identity and the following sign and tail arguments restate the corresponding material of [merged #512, Theorem 1 and Section 2](https://github.com/Foundation-0/math0/blob/e5aa115811e09d27d8585e586d18ea8a10f5d8b7/studies/hagihara-conjecture-3-3-case-ii2/CONJECTURE_3_3_CASE_II2_REPORT.md) (Lemma B and Steps 1 and 2). The coordinate formulation will also be used for the existence and rate arguments below.
 
 Use the forward difference $\Delta g_n=g_{n+1}-g_n$. Setting $g_n=3^nf_n$ gives
 $$
@@ -114,6 +116,8 @@ Keeping the $k=n$ terms and the $k=n+1$ term of the second sum gives $27Q(n)x_n\
 
 ## Existence via the closed octant
 
+The existence conclusion is beyond merged #512, but overlaps [open #547](https://github.com/Foundation-0/math0/blob/131294d417f79f4607e4d1b2aeca3cdb1e96a4db/studies/hagihara_conj33_positive_ray_dichotomy/MANUSCRIPT.md), which is open and unmerged and proves existence on a strict-failure range containing these rational cases. We give the closed-octant argument here without claiming a new existence theorem relative to that companion work.
+
 Let $C=[0,\infty)^3$ and $S^2_+=C\cap\{u:\|u\|_2=1\}$, the unit representatives of the nonzero rays in $C$. Choose $N\ge1$ so that $a_n>0$, $a_n+b_n>0$ and $27Q(n)>0$ for $n\ge N$.
 
 The inverse step maps $C$ into $C$. Every nonzero input in $C$ has positive coordinate sum, so its preimage has $x>0$, then $y>0$ and $z>0$ by the inverse formulas.
@@ -132,6 +136,8 @@ Applying the inverse formula to $u_{n+1}$ gives $x_n>0$ at every $n\ge N$. The c
 The forward step maps $\mathsf F_n^{-1}C$ into $C$. Forward preservation on all of $C$ fails, since $(0,1,0)$ has first image coordinate $-1$.
 
 ## The logarithmic rate
+
+The explicit sharp rate is not stated as such in the cited companion studies. It also follows from the cube-root reduction in [open #515, Section 6](https://github.com/Foundation-0/math0/blob/709e2d541ed5607249ca1f0fb585a1067e695e09/studies/hagihara-conjecture-3-3-complete/HAGIHARA_CONJ33_COMPLETE_REPORT.md), open and unmerged, as used in #547: the successive ratio on the separating line is $1-h_n+o(h_n)$. The argument using $L_n$ below is a shorter independent route to that rate, not a claim that the rate is unreachable from prior work. This scope comparison concerns the cited repository studies; no priority claim or fresh literature audit is made.
 
 In the regime $q_0=1/27$, $a_n\to0$ since $b_n\to0$. Rationality and $a_n\ge K/n^2$ imply that the degree of its denominator exceeds that of its numerator by $j=1$ or $2$. The ratio of leading coefficients is $\kappa>0$ because $a_n>0$ eventually.
 
