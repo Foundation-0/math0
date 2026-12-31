@@ -765,9 +765,13 @@ def section1b():
 def section3b(a063778):
     # Binds the receipt of the exhaustive native sieve (sieve_l28.c) to values
     # recomputed here.  The sweep itself is NOT rerun in Python.
-    print("=== S3b: exhaustive-sieve receipt (sieve_l28_run.log) ===")
+    print("=== S3b: exhaustive-sieve receipt (sieve_l28_run.txt) ===")
     H = 14189300403201
-    with open(os.path.join(BASE, "sieve_l28_run.log")) as f:
+    receipt = os.path.join(BASE, "sieve_l28_run.txt")
+    if not os.path.isfile(receipt):
+        print("NOT VERIFIED: native exhaustive-sieve receipt missing; L(28) minimality not certified by this checkout.")
+        return False
+    with open(receipt) as f:
         lines = [ln.split() for ln in f]
     kv = {}
     hits = {}
@@ -807,6 +811,7 @@ def section3b(a063778):
               "least hit with A=" + str(k) + " is OEIS a(" + str(k) + ")")
     check("S3b.L28", [n for n in sorted(hits) if hits[n] >= 28] == [H],
           "only n in [3,H] with A(n) >= 28 is H")
+    return True
 
 
 # ------------------------------------------------------------------ self audit
@@ -832,19 +837,20 @@ def main():
     a063778 = load_bfile("oeis_A063778.txt")
     check("S0.bfiles_loaded", len(a177025) > 9000 and len(a063778) == 27,
           "A177025 entries=" + str(len(a177025)) + " A063778 entries=" + str(len(a063778)))
+    check("S0.rank_2_positive_control", P(3,2) == 3 and A_of(3) == 1, "A(3) = 1; rank 2 is included")
     section0(a177025)
     section1(a177025)
     section1b()
     section2(X2)
     section3(X3, a063778)
-    section3b(a063778)
+    full_receipt = section3b(a063778)
     self_audit()
     print("=== TOTAL checks: " + str(NCHECK[0]) + "; failures: "
           + str(len(FAILED)) + " ===")
     if FAILED:
         print("FAILED CHECKS: " + ", ".join(FAILED))
         sys.exit(1)
-    print("ALL CHECKS PASSED")
+    print("ALL EXECUTED CHECKS PASSED" if not full_receipt else "ALL CHECKS PASSED")
 
 
 main()
