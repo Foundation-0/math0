@@ -1,0 +1,48 @@
+{
+  "certificate_sha256": "2fd18f67b2a3047846998a5e2ccc9499300cd4dcdb2a5e6bb1b3e71d5b1debd4",
+  "format": "multipartite-rigidity-bundle-v1",
+  "math": {
+    "boundary_witnesses": 5,
+    "certificate_refusals": 10,
+    "crash_as_kill": 0,
+    "crash_controls": 9,
+    "dimension_16": {
+      "exceptions_sha256": "5d77f930f3d127180e7831dba7abd93ef616cc56fefb1a63fb06f9cb3af2369f",
+      "further_flexible": 432,
+      "maxwell_window": 49686252284,
+      "pair_failures": 13734
+    },
+    "dimensions": [
+      2,
+      16
+    ],
+    "oracle_semantic_kills": 10,
+    "primary_classifier_semantic_kills": 9,
+    "primary_semantic_kills": 39,
+    "semantic_kills": 49,
+    "source_mutant_crashes": 0
+  },
+  "python_modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "refusal_cases": 48,
+  "stdout_sha256": {
+    "independent_oracle.py": "7b67336ed1bd9af83f1159f712ee3291450a32505fef7ae2996366e848aec6c0",
+    "mutate_junglew_d16.py": "bfcea163655e39a84ba3b25e0becd1ec1f891de2b83e642d8bcc85f849e2431d",
+    "verify_junglew_d16.py": "3898c776822a43d69098df3c2a4a35d78482cf9ce4ad2004f3a2cc626355ecbe"
+  }
+}
