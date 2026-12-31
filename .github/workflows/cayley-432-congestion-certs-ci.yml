@@ -1,0 +1,44 @@
+name: Cayley-432 Congestion Certs CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/cayley-432-congestion-certs/**"
+      - ".github/workflows/cayley-432-congestion-certs-ci.yml"
+  pull_request:
+    paths:
+      - "studies/cayley-432-congestion-certs/**"
+      - ".github/workflows/cayley-432-congestion-certs-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cayley-432-congestion-certs:
+    name: 3x -I Python Parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify sealed hashes and replay the R4 battery
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/cayley-432-congestion-certs
+          sha256sum -c SHA256SUMS.txt
+          python3 -I -B run_r4.py --check
+          test -z "$(find . -name __pycache__ -print -quit)"

@@ -1,0 +1,40 @@
+{
+ "battery_sha256": "f50ed96fbbc078ed103a7821a418c9766cdd74163a28cfed781bba3cc0ea7fa4",
+ "files": {
+  "README.md": "25b7341bb45ce3b64dfc38620f0131a0f75f93519cc0001b67bb59909ac7a0d0",
+  "data/d_3_6.json": "565a4317a028102b2d608aba5ada544b2a2f57ea461c0119b6036c8d2a0088de",
+  "math_cert_results.json": "81b1e00d7efa029343d423a79da7564eedeafe681b2a634e5b85676303edf84f",
+  "math_certs.py": "67126fbf6f36753c4c1dfc20b66e138997a26b4d5ac15f7fdc2cb1ad79537f18",
+  "mutate_cayley_432_certs.py": "68f535909f41e1553c615e3fd1e036e39486b5a28f25b7228afc4b9f4492a0e2",
+  "run_r4.py": "833821edf40d6bc8c5178d9278ad414dfa1f582a7eef27600f26a170159b9cfb",
+  "topologies.py": "5d7118234e3b0033c690acac505a335c3fdaa500dcd22f1280a37a871d6226ac",
+  "verify_cayley_432_certs.py": "2de2e5b680615f6efae0def19b1cd6506656905d617fd3909952c97bf1e0a2c4"
+ },
+ "flag_combos": [
+  [
+   "-I",
+   "-B"
+  ],
+  [
+   "-I",
+   "-O",
+   "-B"
+  ],
+  [
+   "-I",
+   "-B",
+   "-W",
+   "error"
+  ]
+ ],
+ "lint_ok": true,
+ "mutate_ok": true,
+ "n_mutants": 21,
+ "n_mutants_killed": 21,
+ "n_verify_checks": 62,
+ "ok": true,
+ "probes_ok": true,
+ "python": "3.14.8",
+ "schema": "cayley-432-r4-receipt/1",
+ "verify_ok": true
+}
