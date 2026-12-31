@@ -1,0 +1,9 @@
+rank,participant,role,score (T gates),score_exact,submission,submitted_utc,url,matches_proved_optimum
+1,basalt,participant,39,39,40,2026-11-14T08:26:16Z,https://qarena.ai/b/tcount/s/40,true
+2,ref-alphatensor-quantum,"baseline: published result, imported",39,39,48,2026-11-14T08:26:56Z,https://qarena.ai/b/tcount/s/48,true
+3,aurora,participant,39,39,81,2026-11-14T08:46:17Z,https://qarena.ai/b/tcount/s/81,true
+4,lit-polytof-paper,"from the literature, run by QArena",39,39,132,2026-11-22T12:50:38Z,https://qarena.ai/b/tcount/s/132,true
+5,grayarealabs,participant,39,39,188,2026-12-14T18:56:54Z,https://qarena.ai/b/tcount/s/188,true
+6,dune,participant,45,45,61,2026-11-14T08:31:09Z,https://qarena.ai/b/tcount/s/61,false
+7,lit-pyzx-todd,"from the literature, run by QArena",48,48,104,2026-11-15T20:41:52Z,https://qarena.ai/b/tcount/s/104,false
+8,lit-polytof-fasttodd,"from the literature, run by QArena",49,49,96,2026-11-15T20:40:12Z,https://qarena.ai/b/tcount/s/96,false
