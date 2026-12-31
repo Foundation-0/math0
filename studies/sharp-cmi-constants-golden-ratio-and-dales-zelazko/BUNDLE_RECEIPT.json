@@ -1,0 +1,38 @@
+{
+  "arithmetic_sources_scanned": 4,
+  "checks": {
+    "oracle": 5020,
+    "primary": 4989
+  },
+  "component_stdout_sha256": {
+    "independent_oracle.py": "61927e05b692cd8a8940bed89b09975a94452d7954aa296c6b3104a6bc2dc8fd",
+    "mutate_cmi_dales_zelazko.py": "873dd7e61f3747bb04a2a5417ab9643e1828d39001c8edc8c8ede5834ea40d21",
+    "verify_cmi_dales_zelazko.py": "933852ebde053716c1d7e44aa2ded0b7deb2b7a12fd83f089b6f2fb8e4d03836"
+  },
+  "files": [
+    "BUNDLE_RECEIPT.json",
+    "CERTIFICATES.json",
+    "MANUSCRIPT.md",
+    "README.md",
+    "SHA256SUMS.txt",
+    "independent_oracle.py",
+    "mutate_cmi_dales_zelazko.py",
+    "verify_bundle.py",
+    "verify_cmi_dales_zelazko.py"
+  ],
+  "format": 1,
+  "mutations": {
+    "certificate_mutants": 15,
+    "crash_as_kill": 0,
+    "crash_controls": 6,
+    "crash_processes": 12,
+    "oracle_math_mutants": 17,
+    "primary_math_mutants": 32,
+    "wrong_scorer": 0
+  },
+  "python_modes": [
+    "-I -B",
+    "-I -O -B",
+    "-I -B -W error"
+  ]
+}
