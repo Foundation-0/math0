@@ -1,0 +1,57 @@
+{
+  "bundle": "welch_sic_d6_schmidt_and_tao_mod11_butson_obstructions",
+  "version": "1.0.0",
+  "status": "PASS",
+  "verification": {
+    "apros_gate": {
+      "command": "python3 -I -B verify_apros_gate.py --dupes --strict README.md MANUSCRIPT.md",
+      "failures": 0,
+      "warnings": 0
+    },
+    "sha256sums": {
+      "command": "sha256sum -c SHA256SUMS.txt",
+      "result": "8/8 OK"
+    },
+    "four_mode_parity": {
+      "modes": ["-I -B", "-I -O -B", "-I -B -W error", "-I -O -B -W error"],
+      "stdout_sha256": "db97ca492f292d3b2e02d7c6ffa92e21e4bb1aa9bb1f78749f60617b3d0acced",
+      "byte_identical": true,
+      "stderr_bytes": 0
+    },
+    "verifier": {
+      "file": "verify_welch_sic_butson.py",
+      "result": "PASS",
+      "arithmetic": "exact stdlib int and Fraction only",
+      "float_operations": 0,
+      "bare_asserts": 0
+    },
+    "independent_oracle": {
+      "file": "independent_oracle.py",
+      "result": "ORACLE PASS",
+      "shared_code_with_verifier": 0
+    },
+    "mutation_suite": {
+      "file": "mutate_welch_sic_butson.py",
+      "result": "MUTATION PASS",
+      "total_mutants": 15,
+      "killed": 10,
+      "survived": 5,
+      "crash_as_kill": 0,
+      "wrong_scorer": 0
+    },
+    "bundle_check": {
+      "files": 9,
+      "pycache": 0,
+      "leaks": 0
+    }
+  },
+  "certificates_verified": [
+    "d=6 SIC 35/35 nonidentity overlaps at 1/7",
+    "degree-24 minimal polynomial P(T^3) with non-cube certificate mod 79",
+    "Schmidt elimination rank 201, restricted rank 134, full rank 206/139",
+    "Tao mod-11: 90 candidates, 0 orthogonal pairs, histogram sum 4005",
+    "Butson: 1440 ordered dephased matrices, 12 row sets, 1 equivalence class",
+    "Zauner multiplicities for dimensions 2 through 15",
+    "Welch bounds at N=d^2 for d=2,3,4,5,6,12"
+  ]
+}
