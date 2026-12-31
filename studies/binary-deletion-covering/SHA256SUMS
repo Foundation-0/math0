@@ -1,0 +1,8 @@
+bd6c0a4a40c89a2592c895c8c011e45e5f6318967b4266b8528f20179054b8fb  ./c_search/anneal_n8.c
+02c7d7b7dcd66018b61e9919fbdddbbde1705a89d4180c8285d3faa5b40aaa38  ./c_search/exact_mn_fc.c
+cf5450f3386bf9b6b767ee53d9abdd91eda28dab1c90333ef0dff19ae340a952  ./lean/Axioms.lean
+1b7dc7edc4e81f64263e36f59f333e5ec3dc2e6519e94c6278a13dba76d0ac31  ./lean/DeletionCovering.lean
+300d8aa7d994cfa05ff4cd619e97998ef676774f884073527c4ad7a6c73236e3  ./lean/lakefile.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  ./lean/lean-toolchain
+ad7a6ca49fd266b5552ab5f2ea64370c5a445135bfccbcca50282ecfa90786f3  ./README.md
+11e1c63da5444473761fc66051865c685fc23faf2f4e8bc6abc5fce0e62e506d  ./verify_deletion_covering.py
