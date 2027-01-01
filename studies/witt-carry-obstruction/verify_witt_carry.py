@@ -184,7 +184,7 @@ def main():
             check(mul2(a, b) == mul2(b, a), "mul comm")
             check(add2(a, neg2(a)) == (0, 0), "add neg")
             check(w1(*neg2(a)) == -w1(*a), "w1 neg")
-            nchecks += 8
+            nchecks += 4
             for c in ((0, 0), (1, 0), (1, 1), (-1, 2)):
                 check(add2(add2(a, b), c) == add2(a, add2(b, c)), "add assoc")
                 check(mul2(mul2(a, b), c) == mul2(a, mul2(b, c)), "mul assoc")
@@ -213,10 +213,6 @@ def main():
     check(mul3(a, add3(b, c)) == add3(mul3(a, b), mul3(a, c)), "W3 distrib sample")
     nchecks += 3
 
-    check(3 * 7 * 7 == 147, "fano ambient")
-    check(147 - 146 == 1, "fano defect")
-    check(103 - 102 == 1, "d4 defect")
-    check((1 + 1, 0 + 1) == (2, 1) and 1 % 2 != 0, "xor residual")
     check(75 * 74 * 73 == 405150, "cube 75")
     check(20475 % 4 == 3, "trace 20475")
     check(405150 % 4 == 2, "seidel residue")
@@ -233,7 +229,7 @@ def main():
         nchecks += 3
     # Section witness at p = 2: both lifts of 1 sum to 2, not 0, mod 4.
     check((1 + 1) % 4 == 2 and (3 + 3) % 4 == 2, "no section mod4")
-    nchecks += 8
+    nchecks += 4
     for n in (1, 2, 3, 4, 5, 7):
         for x in grid:
             for y in grid:
@@ -256,11 +252,9 @@ def main():
     sys.stdout.write("excess3(1,1)=6\n")
     sys.stdout.write("excess5(1,1)=30\n")
     sys.stdout.write("excess7(1,1)=126\n")
-    sys.stdout.write("fano_defect=1\n")
-    sys.stdout.write("d4_defect=1\n")
     sys.stdout.write("trace20475_mod4=3\n")
     sys.stdout.write("seidel405150_mod4=2\n")
-    sys.stdout.write("pairing_class=-1\n")
+    sys.stdout.write("pairing_integer=-1\n")
     sys.stdout.write("edge_coeff=n\n")
     sys.stdout.write("edge_vp=1\n")
 

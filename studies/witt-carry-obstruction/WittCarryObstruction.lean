@@ -596,9 +596,6 @@ theorem carry_outside_tangent {ι : Type} (J : ι → Int) (Λ c : Int)
   have hk := hkill i
   grind
 
-theorem rank_defect_one (n r : Nat) (h : r + 1 = n) : n - r = 1 := by
-  omega
-
 theorem odd_p_length (p : Nat) : 8 * p + 2 * (p + 1) = 10 * p + 2 := by
   omega
 
@@ -625,28 +622,6 @@ theorem not_dvd_neg_one (p : Int) (hp : 2 ≤ p) : ¬ p ∣ (-1 : Int) := by
     have heq : -(p * (k + 1)) = p * (-(k + 1)) := by grind
     have hnonpos : p * (k + 1) ≤ 0 := by grind
     omega
-
-theorem carry_class_nonzero (p : Int) (hp : 2 ≤ p) : ¬ p ∣ (-1 : Int) :=
-  not_dvd_neg_one p hp
-
-theorem fano_ambient : 3 * 7 * 7 = 147 := by decide
-
-theorem fano_rank_defect : 147 - 146 = 1 := by decide
-
-theorem fano_defect_bound : 146 + 1 = 147 := by decide
-
-theorem d4_jacobian_defect : 103 - 102 = 1 := by decide
-
-theorem d4_defect_bound : 102 + 1 = 103 := by decide
-
-/-- Sum of the two D₄ certificate rows is the residual `(0, 1)` over `ℤ/2ℤ`. -/
-theorem d4_xor_residual :
-    ((1 : Int) + 1, (0 : Int) + 1) = (2, 1) ∧ ¬ (2 : Int) ∣ 1 := by
-  constructor
-  · grind
-  · intro h
-    obtain ⟨k, hk⟩ := h
-    grind
 
 theorem seidel_trace_mod4 (m T : Int) :
     4 ∣ (4 * m + 3) * (4 * m + 2) * (4 * m + 1) - 12 * T - 2 := by
