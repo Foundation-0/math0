@@ -1,0 +1,10 @@
+✔ [3/21] Built FactoringTrustExt.Model (422ms)
+✔ [5/21] Built FactoringTrustExt.DownLinear (276ms)
+✔ [7/21] Built FactoringTrustExt.Characterization (301ms)
+✔ [9/21] Built FactoringTrustExt.Coupled (265ms)
+✔ [11/21] Built FactoringTrustExt.Budget (419ms)
+✔ [13/21] Built FactoringTrustExt.Reflector (379ms)
+✔ [15/21] Built FactoringTrustExt.Rank (2.5s)
+✔ [17/21] Built FactoringTrustExt.Cube (754ms)
+✔ [19/21] Built FactoringTrustExt (962ms)
+Build completed successfully (21 jobs).

@@ -1,0 +1,11 @@
+name = "factoring_trust_ext"
+version = "0.1.0"
+defaultTargets = ["FactoringTrustExt"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "FactoringTrustExt"
