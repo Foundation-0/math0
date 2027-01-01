@@ -31,7 +31,7 @@ duality bundles:
      overload, plus rational `(3, 4, 5)` witness.
    - Exact quadratic-segment sum-of-squares identity, universal `List Nat`
      cubic power-mean inequality `M^2 * sum h_k^3 >= (sum h_k)^3`, exact
-     sawtooth chattering gap `J_bin(N) = 1/6 + 1/(24 * N^2)` for all `N >= 1`,
+     cleared-denominator arithmetic underlying the proposed sawtooth gap (Python checks N=1..30 only),
      and unconditional lower bound `>= 1/(24 * M^2)` for every `M`-piece
      binary control schedule on `[1, 2]`.
 -/
@@ -408,7 +408,7 @@ theorem prime_numerator_29_18_and_233_144_impossible_all_w_all_c :
     exact prime_factor_blocks_all_multipliers 233 tmin tmax w 233 144
       primeDivProp_233 (by omega) (Nat.dvd_refl 233) (by omega)
 
-/-- True two-sided `q | 144` grid-meshed witnesses: `5/3` in `[1, 6]^2` and `77/48` in `[1, 12]^2`. -/
+/-- Feasibility and denominator divisibility witnesses, not an optimality comparison: `5/3` in `[1, 6]^2` and `77/48` in `[1, 12]^2`. -/
 theorem grid144_true_optima_5_3_and_77_48 :
     FactorsInRange 1 6 2 5 ∧
       FactorsInRange 1 6 2 3 ∧
@@ -937,28 +937,26 @@ theorem list_cubic_power_mean (hs : List Nat) :
   rw [hassoc1, ← hassoc3]
   exact Nat.le_trans hstep1 (by rw [hassoc2]; exact hstep2)
 
-/-- Exact ternary optimal control on `[0, 2]` (`u = -1` on `[0, 1]`, singular `u = 0` on `[1, 2]`):
-`x(0) = 1`, `x(1) = 0`, `x(2) = 0`. Using the exact quadratic integral
-`int_a^b (1/2) x(t)^2 dt = (h/6)(x_a^2 + x_a x_b + x_b^2)`, the ternary cost is `1/6`,
-and any trajectory satisfying `x(1) >= 0` on `[0, 1]` with `x(0) = 1` has `[0, 1]` cost `>= 1/6`. -/
+/-- Arithmetic for the exhibited piecewise-linear trajectory with endpoints 1, 0, 0,
+whose computed cost is 1/6. Also bounds the quadratic numerator of one linear
+segment with a nonnegative integer endpoint. No general control constraint or
+all-trajectory optimality theorem is formalized. The declaration name is legacy. -/
 theorem ternary_optimal_cost_one_sixth (x1 : Int) (hx1 : 0 ≤ x1) :
-    -- Exact [0,1] + [1,2] numerator (scaled by 6) for optimal ternary (x0=1, x1=0, x2=0) is 1 (i.e. J* = 1/6)
+    -- Exact [0,1] + [1,2] numerator (scaled by 6) for the exhibited ternary (x0=1, x1=0, x2=0) is 1 (cost 1/6)
     (1 * 1 + 1 * 0 + 0 * 0 : Int) + (0 * 0 + 0 * 0 + 0 * 0) = 1 ∧
-      -- Any trajectory from x0=1 to x1 >= 0 has 6 * int_0^1 (1/2) x^2 dt >= 1
+      -- Single linear segment with nonnegative integer endpoint: numerator >= 1
       1 ≤ 1 * 1 + 1 * x1 + x1 * x1 := by
   have hsq : 0 ≤ x1 * x1 := int_mul_self_nonneg x1
   omega
 
-/-- Universal Exact Closed-Form Binary Chattering Law (all `N >= 1`):
-an `N`-cycle zero-touching binary sawtooth on `[1, 2]` (`2N` half-teeth of width `h = 1/(2N)`,
-each contributing `h^3 / 6 = 1 / (48 N^3)`) gives exact total cost
-`J_bin(N) = 1/6 + 2N * (1/(48 N^3)) = 1/6 + 1/(24 N^2) = (4 N^2 + 1) / (24 N^2)`,
-strictly exceeding `J* = 1/6` by exact rational gap `1 / (24 N^2) > 0`.
-(Stated cleanly in cleared integer denominator `48 * N^3` and `24 * N^2`.) -/
+/-- Cleared-denominator arithmetic underlying a proposed sawtooth formula.
+These facts quantify over a positive N, not a schedule or its cost;
+Python evaluates the exhibited schedules for N=1..30 only. The declaration
+name is legacy and does not establish an all-N schedule theorem. -/
 theorem binary_sawtooth_exact_chattering_gap (N : Nat) (hN : 1 ≤ N) :
     -- Cleared denominator 48 * N^3: (1/6) * 48*N^3 + 2N * 1 = 8*N^3 + 2*N = 2*N * (4*N^2 + 1)
     8 * (N * N * N) + 2 * N = (2 * N) * (4 * (N * N) + 1) ∧
-      -- Cleared denominator 24 * N^2: J_bin(N) - J* = (4*N^2 + 1) - 4*N^2 = 1 > 0
+      -- Cleared denominator 24 * N^2: candidate difference = (4*N^2 + 1) - 4*N^2 = 1 > 0
       4 * (N * N) + 1 - 4 * (N * N) = 1 ∧
       -- Strict positivity of denominator 24 * N^2
       0 < 24 * (N * N) := by
@@ -1025,7 +1023,7 @@ for EVERY `M`-piece binary schedule `u_k in {-1, +1}` with arbitrary rational st
 (including centered or unequal-width schedules!), the exact quadratic cost on `[1, 2]`
 obeys `24 * M^2 * (int_1^2 (1/2) x(t)^2 dt) >= 1` (cleared by `D^3`:
 `M^2 * scheduleScaledCost24 >= D^3 > 0`), proving a strict positive excess `>= 1 / (24 * M^2)`
-above the ternary singular optimum `J* = 1/6`. -/
+for the stated model on [1,2], not a global optimality theorem. -/
 theorem binary_arbitrary_M_piece_unconditional_floor
     (sched : List (Nat × Int)) (x0 : Int) (D : Nat)
     (hbin : AllBinary sched) (hsum : listSum (sched.map Prod.fst) = D) (hD : 0 < D) :
