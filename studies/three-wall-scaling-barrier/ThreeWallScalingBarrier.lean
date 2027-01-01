@@ -1,8 +1,10 @@
 import Init
 
 /-
-Exact three-wall dilation lattice, disjoint-support commutator elimination,
-and the modified-SQG smooth-weight Hardy threshold.
+Exact algebraic model of dilation exponent formulas, finite-grid disjoint
+support pairings and stencil commutators, and integer shell comparisons.
+No continuum operator, SQG equation, essential spectrum or Hardy inequality
+is established here.
 
 All quantities are integer or `RatPair` (numerator / positive denominator).
 `dilExp(d, α) = 1 - d/(4α) = (4α - d)/(4α)`.
@@ -137,21 +139,11 @@ private theorem add_d (a b : RatPair) : (add a b).d = a.d * b.d := by
 
 private theorem shuffle_left (x p q r : Int) :
     x * p * (q * r) = (x * q) * (p * r) := by
-  calc
-    x * p * (q * r) = x * (p * (q * r)) := by rw [Int.mul_assoc]
-    _ = x * (p * q * r) := by rw [Int.mul_assoc]
-    _ = x * (q * p * r) := by
-      rw [Int.mul_comm p q]
-    _ = x * (q * (p * r)) := by rw [← Int.mul_assoc]
-    _ = x * q * (p * r) := by rw [← Int.mul_assoc]
+  ac_rfl
 
 private theorem shuffle_right (x p q r : Int) :
     x * p * (q * r) = (x * r) * (p * q) := by
-  calc
-    x * p * (q * r) = x * (p * (q * r)) := by rw [Int.mul_assoc]
-    _ = x * ((p * q) * r) := by rw [← Int.mul_assoc]
-    _ = x * (r * (p * q)) := by rw [Int.mul_comm]
-    _ = x * r * (p * q) := by rw [← Int.mul_assoc]
+  ac_rfl
 
 /-- Addition preserves the cross-multiplication order. -/
 private theorem le_add (a b c d : RatPair) (hab : le a b) (hcd : le c d) :
@@ -623,14 +615,9 @@ theorem cross_zero_of_disjoint (n : Nat) (zone : Nat → Bool) (weight force v :
   unfold forcingPair dotN
   refine sumNat_zero ?_
   intro i hi
-  unfold zoneMul
   cases hz : zone i
-  · rw [hz]
-    change force i * 0 = 0
-    exact Int.mul_zero _
-  · rw [hz, h i hi hz]
-    change 0 * (weight i * v i) = 0
-    exact Int.zero_mul _
+  · simp [zoneMul, hz]
+  · simp [zoneMul, hz, h i hi hz]
 
 /-- On every interior edge with equal endpoint weights the stencil commutator is zero. -/
 theorem commutator_zero_on_constant_weight (n : Nat) (weight v : Nat → Int)
@@ -639,19 +626,19 @@ theorem commutator_zero_on_constant_weight (n : Nat) (weight v : Nat → Int)
   by_cases hi : i + 1 < n
   · have hL : localStep n v i = v i - v (i + 1) := by
       unfold localStep
-      rw [if_pos hi]
+      simp [hi]
     have hM : localStep n (mulDiag weight v) i =
         weight i * v i - weight (i + 1) * v (i + 1) := by
       unfold localStep mulDiag
-      rw [if_pos hi]
+      simp [hi]
     rw [commutatorAt, hL, hM, h i hi, Int.mul_sub]
     omega
   · have hL : localStep n v i = 0 := by
       unfold localStep
-      rw [if_neg hi]
+      simp [hi]
     have hM : localStep n (mulDiag weight v) i = 0 := by
       unfold localStep
-      rw [if_neg hi]
+      simp [hi]
     rw [commutatorAt, hL, hM]
     omega
 

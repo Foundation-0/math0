@@ -1,38 +1,36 @@
-# Three-Wall Scaling Barrier
+# Three-Wall Scaling Barrier: arithmetic model
 
-Pure-`Init` Lean 4.37.1 formalization of exact scaling exponents, disjoint-support commutator elimination, and the smooth-weight Hardy threshold for modified SQG models, paired with a deterministic Python verifier.
+This pure-`Init` Lean 4.37.1 study proves integer and rational-pair identities for proposed scaling formulas, finite-grid support and stencil identities, and integer shell comparisons motivated by modified SQG models. No continuum PDE, differential operator on a function space, essential spectrum, or Hardy inequality is formalized. The connection between these model identities and PDE behavior is unproved.
 
 ## Contents
 
-- `ThreeWallScalingBarrier.lean`: 690 lines, 65 public theorems, `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`.
-
-  - Encodes exact rational pairs (`RatPair`) for `dilExp(d, alpha) = 1 - d / (4 * alpha)`, energy exponent `E(d, alpha) = (d + 2) / (2 * alpha) - 2`, and essential spectral threshold `1 + (4 / 5) * w`.
-
-  - Proves sign characterizations (`dil_neg_iff`, `dil_zero_iff`, `dil_pos_iff`), disjoint-support commutator cancellation (`cross_zero_of_disjoint`, `overlap_commutator_one`), and smooth-weight Hardy comparisons (`smooth_gap_nonneg`, `singular_strictly_below_smooth`).
-
-  - Proves modified SQG exponent identities (`modSqg_scalar_square_power`, `modSqg_gradient_exponent`).
-
-- `verify_three_wall_pde.py`: 280 lines, standalone Python standard library verifier with zero bare `assert` statements and deterministic output.
-
-- `SHA256SUMS.txt`: Checksums for the verified files in this directory.
+- `ThreeWallScalingBarrier.lean`: 784 lines, 65 public theorems, `import Init` only. No `sorry`, `admit`, custom axioms or `native_decide`.
+  - Encodes `RatPair` formulas `dilExp(d, alpha) = 1 - d/(4*alpha)` and `E(d, alpha) = (d+2)/(2*alpha)-2` and proves their arithmetic relations.
+  - `lambdaEss` is a defined affine expression `1+(4/5)*w`; its sign threshold is a property of that expression, not an essential-spectrum theorem.
+  - `cross_zero_of_disjoint` concerns a finite sum with disjoint supports; the finite difference stencil commutator is separately defined and tested.
+  - `smooth_gap_nonneg` proves a product of squares and a nonnegative integer is nonnegative; `singular_strictly_below_smooth` compares two explicitly defined integer expressions. Neither proves a Hardy inequality.
+  - The modified-SQG exponent identities concern the specified rational formulas only.
+- `Audit.lean`: reproducible axiom printout for all 65 public theorems.
+- `verify_three_wall_pde.py`: standalone exact arithmetic checker, standard library only. It re-evaluates its own copies of formulas and finite examples and does not read the Lean source or verify Lean proofs.
+- `SHA256SUMS.txt`: checksums of the four study files other than the manifest.
 
 ## Verification
 
-Compiled and checked with Lean 4.37.1 and `leanchecker --fresh` (isolated directory, zero errors, zero warnings):
+Successfully replayed with Lean 4.37.1 (commit 6be762c4573d467cf3159beda61a8e74cc269a36) on Linux. The warning-as-error build and fresh checker both exit 0 with no output; the axiom audit reports 34 axiom-free theorems and 31 depending only on subsets of `Classical.choice`, `Quot.sound`, and `propext`.
 
-```bash
-lean --root=. -o ThreeWallScalingBarrier.olean ThreeWallScalingBarrier.lean
+```sh
+lean -DwarningAsError=true --root=. -o ThreeWallScalingBarrier.olean ThreeWallScalingBarrier.lean
 LEAN_PATH=. leanchecker --fresh ThreeWallScalingBarrier
+LEAN_PATH=. lean -DwarningAsError=true Audit.lean
 ```
 
-All 65 public theorems passed `#print axioms`: 34 depend on no axioms, and 31 depend only on `Classical.choice`, `Quot.sound`, and `propext`.
+The Python checker reports 547 checks and zero failures in each mode with byte-identical stdout and empty stderr.
 
-Python verifier run across all three isolated modes (byte-identical stdout, empty stderr):
-
-```bash
+```sh
 python3 -I -B verify_three_wall_pde.py
 python3 -I -O -B verify_three_wall_pde.py
 python3 -I -B -W error verify_three_wall_pde.py
+sha256sum -c SHA256SUMS.txt
 ```
 
-Output SHA-256 across all three modes: `873ee4c25813c9a4`.
+Output SHA-256: `873ee4c25813c9a48f614008e9570eb89fec6399ef044d30eb149a08527acd49`.
