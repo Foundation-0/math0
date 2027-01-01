@@ -1,0 +1,118 @@
+{
+  "Eim1Cert": {
+    "repo": "Foundation-0/math0",
+    "ref": "81d87427ad5e90657ff5e62c84e867b4bb136433",
+    "pr": 442,
+    "path": "studies/eim1-exact-certificates/lean/",
+    "manifest_blob": "fd9fc91206d151e575d0bc4400d3bc5dc4747430",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 32
+  },
+  "LubellRigidity": {
+    "repo": "Foundation-0/math0",
+    "ref": "f8dc5e401f850b96ea20ad095d327e1253dafb0a",
+    "pr": 439,
+    "path": "studies/lubell-forbidden-triple-rigidity/",
+    "manifest_blob": "73b7d15d559362ee601c5fee06f1069f8e2e1831",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 19
+  },
+  "FmmRigidity": {
+    "repo": "Foundation-0/math0",
+    "ref": "24b9b605a2740bb0c2dff4102c69b26176edb5b0",
+    "pr": 438,
+    "path": "studies/fmm-integrality-rigidity/lean/",
+    "manifest_blob": "4053c21cfbf1d28d829fc3314872de2dc5985a89",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 15
+  },
+  "TcoreRank": {
+    "repo": "Foundation-0/math0",
+    "ref": "deda5efc180ea680efd3a318e49721f5f31ef454",
+    "pr": 440,
+    "path": "studies/fmm-444-remainder-rank17/lean/",
+    "manifest_blob": "7576deeb80e8f867543b3a82dcf63de8e6276e8b",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 11
+  },
+  "QldpcKunneth": {
+    "repo": "Foundation-0/math0",
+    "ref": "12a8ae84283c6dfeb8534031da247165e6a980e5",
+    "pr": 441,
+    "path": "studies/qldpc-p127-and-product-scaling/lean/",
+    "manifest_blob": "73df64f10d4db215399eb85627a213afaea7aadc",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 15
+  },
+  "CycleWilf": {
+    "repo": "Foundation-0/math0",
+    "ref": "8b33276439e838b980582b93d6567fa4443dc2f3",
+    "pr": 445,
+    "path": "studies/cycle-wilf-nontrivial-equivalence/",
+    "manifest_blob": "3751e6a07c7ac9eb03f860f42546e7ad4105e6e9",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 9
+  },
+  "A380592Congruence": {
+    "repo": "Foundation-0/math0",
+    "ref": "bab596897bd97d54c18b2ee8ec940756e80d9abe",
+    "pr": 443,
+    "path": "studies/oeis-a380592-double-round-robin/lean/",
+    "manifest_blob": "99fe6ade2389ea0c809823deaf2e5a2a576e2b01",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 12
+  },
+  "SimplicialTopology": {
+    "repo": "Foundation-0/math0",
+    "ref": "01785d87c9b68912524b9ff4fa33749f4d071244",
+    "pr": 436,
+    "path": "studies/simplicial-topology-sperner-surfaces/lean/",
+    "manifest_blob": "6845632805b07f7f289e8a2823c8661d0f83972e",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 33
+  },
+  "OrderLatticeCombinatorics": {
+    "repo": "Foundation-0/definition",
+    "ref": "138690725e3385e35209d122731e450b7d27e407",
+    "pr": 65,
+    "path": "studies/order-lattices-dilworth-hall/",
+    "manifest_blob": "14dadc1cb7a3141fd2e6120b30059b2358b964ca",
+    "license": "unconfirmed",
+    "matched_files": 20
+  },
+  "FiniteGroupsSylow": {
+    "repo": "Foundation-0/math0",
+    "ref": "b69fbecf08c765816f50bf89875bf16a353dea48",
+    "pr": 437,
+    "path": "studies/finite-groups-sylow-a5-burnside/",
+    "manifest_blob": "35a58f427599f61710a52602238ffd4e0bbb267b",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "license": "Apache-2.0",
+    "matched_files": 30
+  },
+  "ExtremalRamsey": {
+    "repo": "Foundation-0/definition",
+    "ref": "1d7226af51febf0a9bdd528aee2b454197264325",
+    "pr": 66,
+    "path": "studies/extremal-ramsey-turan-ekr/",
+    "manifest_blob": "b6195d8eeba5b5a0f1c9a0b137de5c4ebed5ab70",
+    "license": "unconfirmed",
+    "matched_files": 27
+  },
+  "FiniteFieldsCyclotomy": {
+    "source": "local snapshot without an upstream manifest",
+    "license": "unconfirmed"
+  },
+  "DiscreteGeometryConvexity": {
+    "source": "sealed local contribution",
+    "license": "unconfirmed"
+  }
+}

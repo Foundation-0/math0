@@ -1,0 +1,2358 @@
+{
+  "A380592Congruence": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [],
+    "rc": 0,
+    "repaired": "e5d8390a26dfdd15d704d749f8952dea01fdb969a7b471cb4bff281688599471",
+    "rows": 0
+  },
+  "A380592Congruence.Block": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.val_iter_step",
+      "A380592.iter_step_period",
+      "A380592.iter_step_inj",
+      "A380592.iter_step_zero",
+      "A380592.iter_step_sub",
+      "A380592.sub_step",
+      "A380592.sub_self'",
+      "A380592.eq_of_sub_eq_zero",
+      "A380592.iter_step_sub_cancel",
+      "A380592.sub_sub_self'",
+      "A380592.iter_rot_same",
+      "A380592.iter_rot_period",
+      "A380592.rot_comm",
+      "A380592.rot_left",
+      "A380592.look_iter_act",
+      "A380592.act_period",
+      "A380592.act_comm",
+      "A380592.weight_le",
+      "A380592.inner_sum",
+      "A380592.look_build_same",
+      "A380592.look_build_other",
+      "A380592.score_build",
+      "A380592.equal_scores_iff",
+      "A380592.level_build",
+      "A380592.act_build",
+      "A380592.at_inner",
+      "A380592.fixed_eq_build",
+      "A380592.quotient_build",
+      "A380592.inner_build",
+      "A380592.card_fixed_eq"
+    ],
+    "rc": 0,
+    "repaired": "e2102345d56a7dacc1334db5ec93d8a8336840efab7599c9e6bdc0eac890edb0",
+    "rows": 138
+  },
+  "A380592Congruence.Finite": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.length_le_of_subset",
+      "A380592.perm_of_mem",
+      "A380592.card_le",
+      "A380592.card_congr",
+      "A380592.mem_finList",
+      "A380592.nodup_finList",
+      "A380592.length_finList",
+      "A380592.mem_pairs",
+      "A380592.nodup_pairs",
+      "A380592.length_pairs",
+      "A380592.mem_subs",
+      "A380592.nodup_subs",
+      "A380592.length_subs",
+      "A380592.mem_funs",
+      "A380592.nodup_funs",
+      "A380592.length_funs",
+      "A380592.card_fun",
+      "A380592.lsum_perm",
+      "A380592.lsum_map",
+      "A380592.lsum_append",
+      "A380592.lsum_add",
+      "A380592.lsum_mul",
+      "A380592.lsum_const",
+      "A380592.lsum_le",
+      "A380592.lsum_pairs",
+      "A380592.lsum_comm",
+      "A380592.lsum_single",
+      "A380592.sum_single",
+      "A380592.sum_reindex",
+      "A380592.sum_fin_succ",
+      "A380592.length_eq_sum_fibres",
+      "A380592.card_fibres",
+      "A380592.card_empty"
+    ],
+    "rc": 0,
+    "repaired": "171abef02915d4828a303358e1e33cd9ba73cc8047ad5321450c16e22354511c",
+    "rows": 142
+  },
+  "A380592Congruence.FourTeams": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.lsum_subs",
+      "A380592.sum_pick",
+      "A380592.score_eq_sum_gain",
+      "A380592.dsum_shift",
+      "A380592.dsum_append",
+      "A380592.dsum_merge",
+      "A380592.sum_dist",
+      "A380592.card_eq_sum",
+      "A380592.digit",
+      "A380592.flat_code",
+      "A380592.points_le",
+      "A380592.score_lt",
+      "A380592.code_sum",
+      "A380592.a_four_eq",
+      "A380592.a_four",
+      "A380592.fails_for_four"
+    ],
+    "rc": 0,
+    "repaired": "90b220c7576a58a2985e5024012da8682ca3be664f443e7ded0efba242e3991f",
+    "rows": 73
+  },
+  "A380592Congruence.Main": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.div_lt",
+      "A380592.a_mul",
+      "A380592.orbit_reduction",
+      "A380592.a_mul_cong_geom",
+      "A380592.dvd_a_mul",
+      "A380592.a_mul_mod",
+      "A380592.prime_congruence",
+      "A380592.two_prime",
+      "A380592.three_prime",
+      "A380592.two_not_dvd",
+      "A380592.three_dvd",
+      "A380592.parity",
+      "A380592.three_dvd_a",
+      "A380592.a_prime",
+      "A380592.fails_at_zero"
+    ],
+    "rc": 0,
+    "repaired": "18fe5d264539771478f47c194416d8b0c1c7a1f7671214c1d986dd4ac548a227",
+    "rows": 68
+  },
+  "A380592Congruence.Modular": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.dvd_of_dvd_small_mul",
+      "A380592.dvd_or_dvd",
+      "A380592.int_dvd_or_dvd",
+      "A380592.Cong.refl",
+      "A380592.Cong.trans",
+      "A380592.Cong.symm",
+      "A380592.Cong.add",
+      "A380592.Cong.mul_left",
+      "A380592.Cong.mul_right",
+      "A380592.Cong.mul",
+      "A380592.Cong.pow",
+      "A380592.Cong.self_zero",
+      "A380592.Cong.dvd",
+      "A380592.Cong.of_dvd",
+      "A380592.Cong.of_eq_add",
+      "A380592.Cong.nat_mod",
+      "A380592.fermat",
+      "A380592.fermat_neg_two",
+      "A380592.prime_dvd_choose",
+      "A380592.choose_cong",
+      "A380592.pattern_cong",
+      "A380592.geom_mul",
+      "A380592.geom_one",
+      "A380592.sum_cong_geom",
+      "A380592.geom_period"
+    ],
+    "rc": 0,
+    "repaired": "3eddc86e69519c6b600b7ee6aa605a81c801af77b3f1fb8968a0b041ac33852b",
+    "rows": 111
+  },
+  "A380592Congruence.Orbit": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.iter_add",
+      "A380592.iter_mul",
+      "A380592.iter_mod",
+      "A380592.iter_fixed",
+      "A380592.fixed_of_return",
+      "A380592.iter_ne",
+      "A380592.mem_orbit",
+      "A380592.nodup_orbit",
+      "A380592.moved_of_mem_orbit",
+      "A380592.length_filter_split",
+      "A380592.list_fixed_congr",
+      "A380592.fixed_congr",
+      "A380592.fixed_family",
+      "A380592.fixed_all"
+    ],
+    "rc": 0,
+    "repaired": "300788b52b6fd1c6556eb3390ed4282de9307de886444ef1975057fc7c8030df",
+    "rows": 72
+  },
+  "A380592Congruence.Pattern": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.choose_absorb",
+      "A380592.card_pattern_first",
+      "A380592.one_add_ne",
+      "A380592.one_add_iff",
+      "A380592.card_pattern",
+      "A380592.card_equal_weight",
+      "A380592.card_fixed"
+    ],
+    "rc": 0,
+    "repaired": "90f93266919ccb1496b8ae0b2d0236b6fc6df921889fb6aa1c06eff7bcd73191",
+    "rows": 31
+  },
+  "A380592Congruence.Table": {
+    "build_group": [
+      "A380592Congruence"
+    ],
+    "build_s": 20.354,
+    "names": [
+      "A380592.Outcome.home_add_away",
+      "A380592.Outcome.decisive_le",
+      "A380592.level_iff_exists",
+      "A380592.table_ext",
+      "A380592.points_eq",
+      "A380592.look_pull",
+      "A380592.points_pull",
+      "A380592.score_pull",
+      "A380592.level_pull",
+      "A380592.card_level_congr",
+      "A380592.sum_off_diagonal",
+      "A380592.total_points",
+      "A380592.decisiveCount_le",
+      "A380592.total_points_bounds",
+      "A380592.common_score_bounds"
+    ],
+    "rc": 0,
+    "repaired": "968f85049a10487a5e610b277d4073988d03397c4ac0953b97168459982ee161",
+    "rows": 71
+  },
+  "CycleWilf": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [],
+    "rc": 0,
+    "repaired": "86161a63c0afa8217f7d997362861aac58ad8d1f2e9a8f6ceca49f63a6ed5384",
+    "rows": 0
+  },
+  "CycleWilf.Bijection": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.mem_block",
+      "CycleWilf.sorted_block",
+      "CycleWilf.block_congr",
+      "CycleWilf.flip_opp",
+      "CycleWilf.flip_active",
+      "CycleWilf.flip_same",
+      "CycleWilf.flip_flip",
+      "CycleWilf.flip_lt",
+      "CycleWilf.flip_congr",
+      "CycleWilf.iter_phi",
+      "CycleWilf.same_phi",
+      "CycleWilf.phi_phi",
+      "CycleWilf.phi_inj",
+      "CycleWilf.rc_rc",
+      "CycleWilf.iter_rc",
+      "CycleWilf.OneCycle.rc",
+      "CycleWilf.contains_phi",
+      "CycleWilf.contains_phi_iff",
+      "CycleWilf.cav_plus_rc"
+    ],
+    "rc": 0,
+    "repaired": "e5f8148e9679c7d6ffe0fe3f5f1bd4111dd686695314e0f4f455b70c5943c09a",
+    "rows": 96
+  },
+  "CycleWilf.Count": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.IsCard.le",
+      "CycleWilf.mem_allMaps",
+      "CycleWilf.mem_dedup",
+      "CycleWilf.nodup_dedup",
+      "CycleWilf.mem_allPerms",
+      "CycleWilf.contains_iff",
+      "CycleWilf.isCard_cav"
+    ],
+    "rc": 0,
+    "repaired": "c2842d5c4a0baeb1df8aa34bd8e3620fd32976cd9d0926e9b348c7c13b79aa20",
+    "rows": 29
+  },
+  "CycleWilf.Defs": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.Perm.ext",
+      "CycleWilf.rev_rev",
+      "CycleWilf.rev_lt"
+    ],
+    "rc": 0,
+    "repaired": "4b76600a519d1dc4c9f4ffbac9a3f9a31eb20432f7bfe0aad249a7280996a70b",
+    "rows": 14
+  },
+  "CycleWilf.Main": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.plus_inj",
+      "CycleWilf.last_fixed",
+      "CycleWilf.unrelated_plus",
+      "CycleWilf.next_small",
+      "CycleWilf.next_a",
+      "CycleWilf.next_b",
+      "CycleWilf.next_c",
+      "CycleWilf.prev_small",
+      "CycleWilf.prev_a",
+      "CycleWilf.prev_b",
+      "CycleWilf.prev_c",
+      "CycleWilf.four_cases",
+      "CycleWilf.next_lt",
+      "CycleWilf.prev_lt",
+      "CycleWilf.prev_next",
+      "CycleWilf.next_prev",
+      "CycleWilf.from_zero",
+      "CycleWilf.oneCycle_loop",
+      "CycleWilf.rc_loop_one",
+      "CycleWilf.rc_loop_ne",
+      "CycleWilf.rc_loop_ne_inv",
+      "CycleWilf.loop_last",
+      "CycleWilf.nontrivial_pair",
+      "CycleWilf.nontrivial_equivalence_sets",
+      "CycleWilf.nontrivial_every_size",
+      "CycleWilf.contains_check"
+    ],
+    "rc": 0,
+    "repaired": "c5ee97261917066bcce559b511ab6aae0ab65fa609dbe28cecd15f26dd58c811",
+    "rows": 119
+  },
+  "CycleWilf.Mirror": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.nth_mem",
+      "CycleWilf.nth_lt",
+      "CycleWilf.nth_some",
+      "CycleWilf.mem_nth",
+      "CycleWilf.nth_mono",
+      "CycleWilf.nth_index",
+      "CycleWilf.Opp.mem",
+      "CycleWilf.sub_sub_succ",
+      "CycleWilf.Opp.symm",
+      "CycleWilf.Opp.unique",
+      "CycleWilf.Opp.lt",
+      "CycleWilf.Opp.exists",
+      "CycleWilf.pick_spec",
+      "CycleWilf.opp_mirror"
+    ],
+    "rc": 0,
+    "repaired": "bb0c4272fb91f8263c08b916494ea672b3e56192524df7acc8c922f5bdbe6f39",
+    "rows": 62
+  },
+  "CycleWilf.Orbit": {
+    "build_group": [
+      "CycleWilf"
+    ],
+    "build_s": 1.75,
+    "names": [
+      "CycleWilf.sorted_finList",
+      "CycleWilf.least_below",
+      "CycleWilf.least",
+      "CycleWilf.iter_add",
+      "CycleWilf.iter_inj",
+      "CycleWilf.mem_trail",
+      "CycleWilf.length_trail",
+      "CycleWilf.nodup_trail",
+      "CycleWilf.period",
+      "CycleWilf.reach_lt",
+      "CycleWilf.Same.trans",
+      "CycleWilf.Same.symm",
+      "CycleWilf.same_iff"
+    ],
+    "rc": 0,
+    "repaired": "21adc8bc57fec0f09a4094e7f062aa6884d0594ecd80f7af33b690465bfb82a7",
+    "rows": 57
+  },
+  "Eim1Cert": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [],
+    "rc": 0,
+    "repaired": "0268fe18baaf18868b5429cdceea6a003dae2e720b06cfc3324044b3ffbdd7c7",
+    "rows": 0
+  },
+  "Eim1Cert.Archive": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Archive.width_equation",
+      "Eim1.Archive.picture_entropy",
+      "Eim1.Archive.bin_top",
+      "Eim1.Archive.bin_half",
+      "Eim1.Archive.one_or_two"
+    ],
+    "rc": 0,
+    "repaired": "eb2f82dedfba8d94e6ba6471c22df7bfd4d3a7a935e1aa933d00ba50c1dfb293",
+    "rows": 22
+  },
+  "Eim1Cert.Arith": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.meq_eq",
+      "Eim1.ins_den",
+      "Eim1.minsert_den",
+      "Eim1.mmul_den",
+      "Eim1.axpy_den",
+      "Eim1.pmul_den",
+      "Eim1.ppow_den",
+      "Eim1.Ex.norm_den",
+      "Eim1.ring_sound",
+      "Eim1.split_den",
+      "Eim1.divAll_den",
+      "Eim1.round_step",
+      "Eim1.tightenBy_le",
+      "Eim1.comb_le",
+      "Eim1.Sat.app",
+      "Eim1.pairs_sat",
+      "Eim1.elim_sat",
+      "Eim1.bad_unsat",
+      "Eim1.refute_unsat",
+      "Eim1.All.app",
+      "Eim1.All.sat",
+      "Eim1.allRefuted_out"
+    ],
+    "rc": 0,
+    "repaired": "633f3958d9439c61c920eabab72e156801f820626349836593249c87fd3a6059",
+    "rows": 107
+  },
+  "Eim1Cert.Basic": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.strong",
+      "Eim1.gcd_both",
+      "Eim1.dvd_gcd_of",
+      "Eim1.cast_dvd",
+      "Eim1.dvd_abs",
+      "Eim1.dvd_int_gcd",
+      "Eim1.gcd_unique",
+      "Eim1.even_or_odd",
+      "Eim1.int_even_or_odd",
+      "Eim1.dvd_two",
+      "Eim1.sum_congr",
+      "Eim1.sum_add",
+      "Eim1.sum_mul",
+      "Eim1.sum_const",
+      "Eim1.sum_le",
+      "Eim1.sum_comm",
+      "Eim1.le_sum"
+    ],
+    "rc": 0,
+    "repaired": "49f96315949c36d1ea393ae6cdea86ac879948118047aa33b01353d57acf4112",
+    "rows": 68
+  },
+  "Eim1Cert.Burst": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Burst.slope",
+      "Eim1.Burst.tangent",
+      "Eim1.Burst.tangent_sum",
+      "Eim1.Burst.G_scale",
+      "Eim1.Burst.G'_scale",
+      "Eim1.Burst.price_lower"
+    ],
+    "rc": 0,
+    "repaired": "bbeed2cbcd1cd2c74a4c392bdd995ade1e08f61ec4be60d6fcbaced580918555",
+    "rows": 36
+  },
+  "Eim1Cert.BurstLogs": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Burst.step_inj",
+      "Eim1.Burst.joint_injective",
+      "Eim1.Burst.raised",
+      "Eim1.Burst.last_append",
+      "Eim1.Burst.log_append",
+      "Eim1.Burst.wrap",
+      "Eim1.Burst.fibre_busy",
+      "Eim1.Burst.fibre",
+      "Eim1.Burst.bursts_rep_zero",
+      "Eim1.Burst.bursts_rep_one",
+      "Eim1.Burst.fibre_bursts",
+      "Eim1.Burst.geometric",
+      "Eim1.Burst.beat_threshold",
+      "Eim1.Burst.log_mono",
+      "Eim1.Burst.beat_rate",
+      "Eim1.Burst.ones_busy",
+      "Eim1.Burst.late_story",
+      "Eim1.Burst.rep_cancel",
+      "Eim1.Burst.late_injective"
+    ],
+    "rc": 0,
+    "repaired": "e65ac5bc67161640aa906b1ade4c14913164965fad8b5ff98f5ef3b7c89103b0",
+    "rows": 98
+  },
+  "Eim1Cert.BurstMatrix": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Burst.allBelow_out",
+      "Eim1.Burst.agree_out",
+      "Eim1.Burst.eigen_shift",
+      "Eim1.Burst.last_sum",
+      "Eim1.Burst.eigen_last",
+      "Eim1.Burst.ev_padd",
+      "Eim1.Burst.ev_pscale",
+      "Eim1.Burst.ev_pmul",
+      "Eim1.Burst.ev_psum",
+      "Eim1.Burst.ev_pdet",
+      "Eim1.Burst.ev_zeros",
+      "Eim1.Burst.char_of",
+      "Eim1.Burst.value_of",
+      "Eim1.Burst.value_2",
+      "Eim1.Burst.largest_root_2",
+      "Eim1.Burst.value_3",
+      "Eim1.Burst.largest_root_3",
+      "Eim1.Burst.value_4",
+      "Eim1.Burst.largest_root_4",
+      "Eim1.Burst.value_5",
+      "Eim1.Burst.largest_root_5",
+      "Eim1.Burst.value_6",
+      "Eim1.Burst.largest_root_6"
+    ],
+    "rc": 0,
+    "repaired": "9b66f2e37209ee74aa9f472fa5d6dee88f3ff42057821d5b615c4e8e962934e9",
+    "rows": 97
+  },
+  "Eim1Cert.BurstRates": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Burst.Gn_cast",
+      "Eim1.Burst.Gn'_cast",
+      "Eim1.Burst.rate_above",
+      "Eim1.Burst.rate_of",
+      "Eim1.Burst.price_two"
+    ],
+    "rc": 0,
+    "repaired": "a5509886175dcbfae75586c3bd21a72de8255af9a3c3d38a5b22852751236fce",
+    "rows": 25
+  },
+  "Eim1Cert.Clock": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Clock.it_add",
+      "Eim1.Clock.later",
+      "Eim1.Clock.avoids_out",
+      "Eim1.Clock.never_back",
+      "Eim1.Clock.back_out",
+      "Eim1.Clock.allBack_out",
+      "Eim1.Clock.fails_26_27",
+      "Eim1.Clock.fails_27_28"
+    ],
+    "rc": 0,
+    "repaired": "573f366e77f0f92855b7c0d8e16d2100dc4096eee9a48f121abf5720b777d2be",
+    "rows": 40
+  },
+  "Eim1Cert.ClockSmall": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Clock.mem_of_has",
+      "Eim1.Clock.table",
+      "Eim1.Clock.small_denominators",
+      "Eim1.Clock.first_failure"
+    ],
+    "rc": 0,
+    "repaired": "5e730d185303041ea8c9cd53246562dc25a721147981746ca4aa93de379e9ffd",
+    "rows": 16
+  },
+  "Eim1Cert.ClockTableA": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [],
+    "rc": 0,
+    "repaired": "00899481644e409b448fbb4dc41cb07d9c610b5f0b7718a1bafcbef9cc8c49d0",
+    "rows": 0
+  },
+  "Eim1Cert.ClockTableB": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [],
+    "rc": 0,
+    "repaired": "720c062e1387b93c2947e5975767419f57cce63c621b8c06d4a05b73d1d14e48",
+    "rows": 0
+  },
+  "Eim1Cert.ClockTableC": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [],
+    "rc": 0,
+    "repaired": "53e56ab3dd1fc3a1499e611d960669a67542f3a4dd5ef2eec9ce44eeeb78f261",
+    "rows": 0
+  },
+  "Eim1Cert.ClockTableD": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [],
+    "rc": 0,
+    "repaired": "ee829da58a35378fa4437a42c96da88be0d36ce901c3e2b60c9de44a264bf257",
+    "rows": 0
+  },
+  "Eim1Cert.CodeTrees": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.CodeTrees.gap_identity",
+      "Eim1.CodeTrees.below_root",
+      "Eim1.CodeTrees.leaves_pos",
+      "Eim1.CodeTrees.tree_upper",
+      "Eim1.CodeTrees.best_fits",
+      "Eim1.CodeTrees.most_pos",
+      "Eim1.CodeTrees.most_upper",
+      "Eim1.CodeTrees.price_rule_misses",
+      "Eim1.CodeTrees.redundancy",
+      "Eim1.CodeTrees.equal_use_gap",
+      "Eim1.CodeTrees.bin_over",
+      "Eim1.CodeTrees.bin_full",
+      "Eim1.CodeTrees.bin_sym",
+      "Eim1.CodeTrees.runs_closed"
+    ],
+    "rc": 0,
+    "repaired": "f4f9790ccfd5441aec58511f063525a1b502d5c45370ef03a8840bb434897c1f",
+    "rows": 75
+  },
+  "Eim1Cert.Copying": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Copying.agree_self",
+      "Eim1.Copying.agree_le",
+      "Eim1.Copying.agree_ne",
+      "Eim1.Copying.match_wins",
+      "Eim1.Copying.dot_congr",
+      "Eim1.Copying.looks_back",
+      "Eim1.Copying.looks_here",
+      "Eim1.Copying.pointer_total",
+      "Eim1.Copying.order_blind",
+      "Eim1.Copying.pigeon",
+      "Eim1.Copying.summary_bound"
+    ],
+    "rc": 0,
+    "repaired": "87629d83b7108c1ba6201d0327d690453d62da7e765f45966e227f956047e54e",
+    "rows": 50
+  },
+  "Eim1Cert.Det": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.isum_congr",
+      "Eim1.isum_add",
+      "Eim1.isum_zero",
+      "Eim1.isum_mul",
+      "Eim1.isum_one",
+      "Eim1.isum_two",
+      "Eim1.skip_lt",
+      "Eim1.skip_ne",
+      "Eim1.skip_inj",
+      "Eim1.skip_surj",
+      "Eim1.det_congr",
+      "Eim1.det_congr_lt",
+      "Eim1.setRow_at",
+      "Eim1.setRow_ne",
+      "Eim1.minor_set_same",
+      "Eim1.minor_set_other",
+      "Eim1.det_row_add",
+      "Eim1.det_row_zero",
+      "Eim1.det_adjacent",
+      "Eim1.setRow_comm",
+      "Eim1.det_swap",
+      "Eim1.setRow_self",
+      "Eim1.det_equal",
+      "Eim1.det_add_row",
+      "Eim1.det_ident"
+    ],
+    "rc": 0,
+    "repaired": "825293056ee199d5100646c7d70502154c1224b0f42b065f0707e7521d0226aa",
+    "rows": 114
+  },
+  "Eim1Cert.Digits": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Digits.pow_two_mul",
+      "Eim1.Digits.pow_lt",
+      "Eim1.Digits.split_e",
+      "Eim1.Digits.lo_step",
+      "Eim1.Digits.hi_step",
+      "Eim1.Digits.runLo_ok",
+      "Eim1.Digits.runHi_ok",
+      "Eim1.Digits.above_of",
+      "Eim1.Digits.below_of",
+      "Eim1.Digits.and3",
+      "Eim1.Digits.above",
+      "Eim1.Digits.below",
+      "Eim1.Digits.log_three"
+    ],
+    "rc": 0,
+    "repaired": "db40e35360326d302d9ef5b42857d25a662671cfe494455c4d2a841f4ab4e4be",
+    "rows": 59
+  },
+  "Eim1Cert.Lear": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Lear.fin4",
+      "Eim1.Lear.par_congr",
+      "Eim1.Lear.par_xor",
+      "Eim1.Lear.par_and",
+      "Eim1.Lear.par_comm",
+      "Eim1.Lear.ext_up",
+      "Eim1.Lear.ext_even",
+      "Eim1.Lear.ext_of_even",
+      "Eim1.Lear.ext_congr",
+      "Eim1.Lear.ext_par",
+      "Eim1.Lear.encode_code",
+      "Eim1.Lear.free_encode",
+      "Eim1.Lear.encode_free",
+      "Eim1.Lear.code_iff_free",
+      "Eim1.Lear.code_xor",
+      "Eim1.Lear.pad_up",
+      "Eim1.Lear.dualFree_encode",
+      "Eim1.Lear.dualEncode_free",
+      "Eim1.Lear.dual_iff_free",
+      "Eim1.Lear.and_xor",
+      "Eim1.Lear.dot_dual",
+      "Eim1.Lear.dot_corner",
+      "Eim1.Lear.dual_iff",
+      "Eim1.Lear.par_one",
+      "Eim1.Lear.code_iff"
+    ],
+    "rc": 0,
+    "repaired": "7edd49fd2c577d32a74730a73f07e4c0ef0acc49798d70af456b8869c5059467",
+    "rows": 107
+  },
+  "Eim1Cert.LearDistance": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Lear.s4_congr",
+      "Eim1.Lear.le_s4",
+      "Eim1.Lear.two_le_s4",
+      "Eim1.Lear.partner",
+      "Eim1.Lear.w1_ge",
+      "Eim1.Lear.w2_ge",
+      "Eim1.Lear.code_distance",
+      "Eim1.Lear.s4_two",
+      "Eim1.Lear.w1_zero",
+      "Eim1.Lear.w2_zero",
+      "Eim1.Lear.two_equal",
+      "Eim1.Lear.pair_of",
+      "Eim1.Lear.plane_four",
+      "Eim1.Lear.minimum_words",
+      "Eim1.Lear.s4_mul",
+      "Eim1.Lear.box_code",
+      "Eim1.Lear.w1_all",
+      "Eim1.Lear.four_le",
+      "Eim1.Lear.w1_pos",
+      "Eim1.Lear.w1_none",
+      "Eim1.Lear.nat_all",
+      "Eim1.Lear.plane_dual",
+      "Eim1.Lear.dual_distance",
+      "Eim1.Lear.dual_distance_met",
+      "Eim1.Lear.parity_code",
+      "Eim1.Lear.parity_flip",
+      "Eim1.Lear.second_flip_visible",
+      "Eim1.Lear.tag_unique"
+    ],
+    "rc": 0,
+    "repaired": "ab4a623be925c2bcb23347a660de1c9c09a5f98523fbd133d3bc7c3eb14f7896",
+    "rows": 132
+  },
+  "Eim1Cert.Lift": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Lift.dist_edge",
+      "Eim1.Lift.dist_root",
+      "Eim1.Lift.move_feasible",
+      "Eim1.Lift.move_least",
+      "Eim1.Lift.moves_iff",
+      "Eim1.Lift.tight_iff",
+      "Eim1.Lift.release_iff"
+    ],
+    "rc": 0,
+    "repaired": "337e8711604e31600ed71ebd0d0e0dafeab3a3df74278abd34d6727b12075fa8",
+    "rows": 33
+  },
+  "Eim1Cert.Lucas": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Lucas.V_eq",
+      "Eim1.Lucas.V_neighbours",
+      "Eim1.Lucas.doubling",
+      "Eim1.Lucas.cassini",
+      "Eim1.Lucas.grid_even_odd",
+      "Eim1.Lucas.grid_even_even",
+      "Eim1.Lucas.grid_odd_dvd_two",
+      "Eim1.Lucas.parity_odd",
+      "Eim1.Lucas.parity_even",
+      "Eim1.Lucas.grid_one",
+      "Eim1.Lucas.grid_two",
+      "Eim1.Lucas.mod_three",
+      "Eim1.Lucas.grid_odd_three",
+      "Eim1.Lucas.grid_odd_other",
+      "Eim1.Lucas.grid_odd_even",
+      "Eim1.Lucas.return_grid",
+      "Eim1.Lucas.grid_24",
+      "Eim1.Lucas.grid_20",
+      "Eim1.Lucas.grid_silver_24",
+      "Eim1.Lucas.grid_negative",
+      "Eim1.Lucas.grid_zero",
+      "Eim1.Lucas.powB_eq",
+      "Eim1.Lucas.home_iff"
+    ],
+    "rc": 0,
+    "repaired": "a0b270f330d2b7763369080a83568dc4f408d85c67fd10696dfa4287ec779349",
+    "rows": 127
+  },
+  "Eim1Cert.Marionettes": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Marionettes.mx_le",
+      "Eim1.Marionettes.le_left",
+      "Eim1.Marionettes.le_right",
+      "Eim1.Marionettes.mx_or",
+      "Eim1.Marionettes.mx_add",
+      "Eim1.Marionettes.mx_left",
+      "Eim1.Marionettes.mx_right",
+      "Eim1.Marionettes.switch",
+      "Eim1.Marionettes.moved",
+      "Eim1.Marionettes.mx_swap",
+      "Eim1.Marionettes.mx_assoc",
+      "Eim1.Marionettes.C2_form",
+      "Eim1.Marionettes.C3_form",
+      "Eim1.Marionettes.acts_iff",
+      "Eim1.Marionettes.story_iff",
+      "Eim1.Marionettes.same_motion"
+    ],
+    "rc": 0,
+    "repaired": "80d363a06afb6753241b9e3d978a3f438c1e07d7401ff0d556d4432bb7e942b0",
+    "rows": 75
+  },
+  "Eim1Cert.Orders": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Orders.value_out",
+      "Eim1.Orders.mem_or",
+      "Eim1.Orders.value_exists",
+      "Eim1.Orders.xor_cancel",
+      "Eim1.Orders.same_difference",
+      "Eim1.Orders.order_cube",
+      "Eim1.Orders.cube_length",
+      "Eim1.Orders.mem_cube"
+    ],
+    "rc": 0,
+    "repaired": "4afeb08b7338384565c4af6b59ca1169331e0c20e62d5b26d5952fb1b0d6e355",
+    "rows": 32
+  },
+  "Eim1Cert.PeriodLaw": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Period.U_pos",
+      "Eim1.Period.form_shift",
+      "Eim1.Period.pos_shift",
+      "Eim1.Period.nonneg_shift",
+      "Eim1.Period.nonneg_form",
+      "Eim1.Period.pos_of_coeffs",
+      "Eim1.Period.trichotomy",
+      "Eim1.Period.pos_absurd",
+      "Eim1.Period.run_inside",
+      "Eim1.Period.digit_le",
+      "Eim1.Period.next",
+      "Eim1.Period.run_exists",
+      "Eim1.Period.digit_unique",
+      "Eim1.Period.run_unique",
+      "Eim1.Period.pos_more",
+      "Eim1.Period.run_twin",
+      "Eim1.Period.run_mod",
+      "Eim1.Period.home_of_whole",
+      "Eim1.Period.dvd_gcd_mul",
+      "Eim1.Period.cancel",
+      "Eim1.Period.home_of_divides",
+      "Eim1.Period.period_law",
+      "Eim1.Period.home_ends_letter",
+      "Eim1.Period.zero_follows",
+      "Eim1.Period.collision",
+      "Eim1.Period.slide",
+      "Eim1.Period.same_rest",
+      "Eim1.Period.two_digits",
+      "Eim1.Period.home_age",
+      "Eim1.Period.every_fraction_returns",
+      "Eim1.Period.golden_period",
+      "Eim1.Period.half_past_seven"
+    ],
+    "rc": 0,
+    "repaired": "86f57ce85c98f59aa9e7f7621465c0ab612b9539a2b17b99b734c28408fde209",
+    "rows": 181
+  },
+  "Eim1Cert.Relay": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Relay.big_cases",
+      "Eim1.Relay.big_le",
+      "Eim1.Relay.left_big",
+      "Eim1.Relay.right_big",
+      "Eim1.Relay.big_add",
+      "Eim1.Relay.serial",
+      "Eim1.Relay.parallel",
+      "Eim1.Relay.normal_form",
+      "Eim1.Relay.kernel",
+      "Eim1.Relay.meeting"
+    ],
+    "rc": 0,
+    "repaired": "0f1f894782f534af7efbd06e037f85e88fe1c57eb50f51292019997e11881505",
+    "rows": 43
+  },
+  "Eim1Cert.TagMenu": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.TagMenu.sumW_congr",
+      "Eim1.TagMenu.sumW_le",
+      "Eim1.TagMenu.sumW_add",
+      "Eim1.TagMenu.sumW_mul",
+      "Eim1.TagMenu.sumW_const",
+      "Eim1.TagMenu.sumW_sum",
+      "Eim1.TagMenu.sweep",
+      "Eim1.TagMenu.setAt_setAt",
+      "Eim1.TagMenu.setAt_digit",
+      "Eim1.TagMenu.digit_lt",
+      "Eim1.TagMenu.sum_split",
+      "Eim1.TagMenu.silent_eq",
+      "Eim1.TagMenu.line_setAt",
+      "Eim1.TagMenu.line_square",
+      "Eim1.TagMenu.parabola",
+      "Eim1.TagMenu.silent_lower",
+      "Eim1.TagMenu.shift_sum",
+      "Eim1.TagMenu.rotate",
+      "Eim1.TagMenu.digitSum_setAt",
+      "Eim1.TagMenu.sum_below",
+      "Eim1.TagMenu.sum_at",
+      "Eim1.TagMenu.choose",
+      "Eim1.TagMenu.line_below",
+      "Eim1.TagMenu.line_at",
+      "Eim1.TagMenu.count_of_line",
+      "Eim1.TagMenu.silent_met",
+      "Eim1.TagMenu.message_optimum"
+    ],
+    "rc": 0,
+    "repaired": "dfa619442e4f90b80885209932c4fbb942539f2bd7b9ad7ec2de4b2b07edce4d",
+    "rows": 126
+  },
+  "Eim1Cert.Trees": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Trees.edge_add",
+      "Eim1.Trees.redirect_det",
+      "Eim1.Trees.cycle_det",
+      "Eim1.Trees.past",
+      "Eim1.Trees.go_det",
+      "Eim1.Trees.not_reach_self",
+      "Eim1.Trees.reach_redirect",
+      "Eim1.Trees.reach_of_redirect",
+      "Eim1.Trees.go_iff",
+      "Eim1.Trees.valid_iff",
+      "Eim1.Trees.count_append",
+      "Eim1.Trees.count_flat",
+      "Eim1.Trees.det_row_sum",
+      "Eim1.Trees.lsum_congr",
+      "Eim1.Trees.mixed_count",
+      "Eim1.Trees.tree_count",
+      "Eim1.Trees.mem_policies",
+      "Eim1.Trees.count_all",
+      "Eim1.Trees.length_flat",
+      "Eim1.Trees.policies_length",
+      "Eim1.Trees.tree_count_acyclic"
+    ],
+    "rc": 0,
+    "repaired": "55d80905907f87915af17aac846a156b98fcab429dbf0998c50c0e287eda1e1b",
+    "rows": 102
+  },
+  "Eim1Cert.Waves": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Waves.up_zero",
+      "Eim1.Waves.up_layer",
+      "Eim1.Waves.robin_channel",
+      "Eim1.Waves.robin_wave",
+      "Eim1.Waves.plan_lower",
+      "Eim1.Waves.count_levels",
+      "Eim1.Waves.layers_total",
+      "Eim1.Waves.sum_zero",
+      "Eim1.Waves.low_le",
+      "Eim1.Waves.layer_count",
+      "Eim1.Waves.global_bound",
+      "Eim1.Waves.window_bound",
+      "Eim1.Waves.capped",
+      "Eim1.Waves.uncapped",
+      "Eim1.Waves.byte_bound"
+    ],
+    "rc": 0,
+    "repaired": "77a6c15161695038386d80f2b632be6dbce4804e07fe006ac1937a65f6a18fbb",
+    "rows": 81
+  },
+  "Eim1Cert.Windows": {
+    "build_group": [
+      "Eim1Cert"
+    ],
+    "build_s": 82.472,
+    "names": [
+      "Eim1.Windows.steady",
+      "Eim1.Windows.silence",
+      "Eim1.Windows.doubling",
+      "Eim1.Windows.one_more",
+      "Eim1.Windows.clump_switch",
+      "Eim1.Windows.rises_iff",
+      "Eim1.Windows.pull_step",
+      "Eim1.Windows.pull_falls",
+      "Eim1.Windows.pull_rises",
+      "Eim1.Windows.not_rises_up",
+      "Eim1.Windows.rises_down",
+      "Eim1.Windows.single_dip",
+      "Eim1.Windows.rare_switch"
+    ],
+    "rc": 0,
+    "repaired": "263aa4a171d61932a899efab6901abddac7b12a9b29be416771d7bfbfc84dc43",
+    "rows": 58
+  },
+  "FmmRigidity": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "ac0b00bc3141d38c4e35ee1a3878e883a71a93f0da13e2ffb7f81fe79a150696",
+    "rows": 0
+  },
+  "FmmRigidity.Bipartite": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.nsum_congr",
+      "FmmRigidity.nsum_le",
+      "FmmRigidity.nsum_add",
+      "FmmRigidity.mul_nsum",
+      "FmmRigidity.nsum_zero",
+      "FmmRigidity.nsum_comm",
+      "FmmRigidity.eq_zero_of_nsum_eq_zero",
+      "FmmRigidity.cnt_split",
+      "FmmRigidity.cnt_zero_iff",
+      "FmmRigidity.ind_mul_le",
+      "FmmRigidity.biregular_conflict_bound",
+      "FmmRigidity.two_mul_le_self",
+      "FmmRigidity.conflict_count_bound"
+    ],
+    "rc": 0,
+    "repaired": "21f1bc35298a8cd5c5701066762e9055f7eff8028dc00f082a64920489b9df64",
+    "rows": 63
+  },
+  "FmmRigidity.Content": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.int_cancel",
+      "FmmRigidity.egcd_bezout",
+      "FmmRigidity.egcd_dvd",
+      "FmmRigidity.bezout2",
+      "FmmRigidity.isum_eq_sumF",
+      "FmmRigidity.mul_isum",
+      "FmmRigidity.isum_congr",
+      "FmmRigidity.bezout_fin",
+      "FmmRigidity.bezout_mat",
+      "FmmRigidity.fin_choice",
+      "FmmRigidity.mat_choice",
+      "FmmRigidity.Q.exists_frac",
+      "FmmRigidity.Q.inv_split",
+      "FmmRigidity.Q.inv_split'",
+      "FmmRigidity.Q.rescale",
+      "FmmRigidity.Q.rescale'",
+      "FmmRigidity.Q.common_den_fin",
+      "FmmRigidity.Q.common_den",
+      "FmmRigidity.Q.exists_inv_int",
+      "FmmRigidity.Q.inv_mul_ofInt",
+      "FmmRigidity.Mat.unit_mul_apply",
+      "FmmRigidity.Mat.conj_unit_apply",
+      "FmmRigidity.mul4_swap",
+      "FmmRigidity.normalizer",
+      "FmmRigidity.normalizer_units",
+      "FmmRigidity.conj_int_of_scalarUnimodular"
+    ],
+    "rc": 0,
+    "repaired": "e66ab4988aaa16a6934d531fa9b6e301a41d24d76a30e731ac4f9bf38a2762fc",
+    "rows": 129
+  },
+  "FmmRigidity.Data336": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "329dee9993d16c158fec20a1fcb78cfee5429b4a3fadb531ebeca921fbac8b00",
+    "rows": 0
+  },
+  "FmmRigidity.Data444": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "933bba54096aeb460b875be6c9da17c021adf9cb43d23f5100dc519c3cb812a3",
+    "rows": 0
+  },
+  "FmmRigidity.Gauge": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.word_scalar",
+      "FmmRigidity.word_act",
+      "FmmRigidity.six_word_trace_gauge_invariant",
+      "FmmRigidity.single_act",
+      "FmmRigidity.single_trace_gauge_invariant",
+      "FmmRigidity.integral_pair_has_int_trace",
+      "FmmRigidity.integral_factors_has_int_trace",
+      "FmmRigidity.integral_single_has_int_trace"
+    ],
+    "rc": 0,
+    "repaired": "fb0d270f7419ad1f172d0f2942cd1f681a0b1a881e0fd46081b2992d126c4b34",
+    "rows": 33
+  },
+  "FmmRigidity.IntBridge": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.Q.ofInt_sumF",
+      "FmmRigidity.Mat.ofInt_mul",
+      "FmmRigidity.Mat.ofInt_smul",
+      "FmmRigidity.Mat.ofInt_one",
+      "FmmRigidity.Mat.ofInt_inj",
+      "FmmRigidity.Mat.trace_ofInt"
+    ],
+    "rc": 0,
+    "repaired": "0c2d41e704378d2d9f3a5aec6338a2445ed59fd9f68f2635734bb75f6ac95e9e",
+    "rows": 26
+  },
+  "FmmRigidity.Matrix": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.Mat.ext",
+      "FmmRigidity.Mat.mul_assoc",
+      "FmmRigidity.Mat.mul_one",
+      "FmmRigidity.Mat.one_mul",
+      "FmmRigidity.Mat.smul_mul",
+      "FmmRigidity.Mat.mul_smul",
+      "FmmRigidity.Mat.smul_smul",
+      "FmmRigidity.Mat.one_smul",
+      "FmmRigidity.Mat.trace_smul",
+      "FmmRigidity.Mat.trace_mul_comm",
+      "FmmRigidity.Mat.conj_lsum",
+      "FmmRigidity.GL.inv_mul_cancel_left",
+      "FmmRigidity.GL.conj_mul",
+      "FmmRigidity.GL.trace_conj"
+    ],
+    "rc": 0,
+    "repaired": "785add1e3c415b4be876d45e46237291b2ef9bec3e87f9dfffc93b64594f87b2",
+    "rows": 57
+  },
+  "FmmRigidity.Q336": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.q336_satisfies_brent",
+      "FmmRigidity.q336_single_trace",
+      "FmmRigidity.eight_quarter_half",
+      "FmmRigidity.q336_no_integral_term"
+    ],
+    "rc": 0,
+    "repaired": "d357229004099ac193501cc1343bb67fce6c5007cadc53b10621f8115c8b95d7",
+    "rows": 17
+  },
+  "FmmRigidity.Q444": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.two_mul_half_pow",
+      "FmmRigidity.q444_satisfies_brent",
+      "FmmRigidity.q444_word_trace",
+      "FmmRigidity.q444_conflict_edges_nonint",
+      "FmmRigidity.q444_independent",
+      "FmmRigidity.q444_integrality_rigidity_32",
+      "FmmRigidity.q444_integrality_rigidity_32_factors",
+      "FmmRigidity.Gauge.act_id",
+      "FmmRigidity.half_prod",
+      "FmmRigidity.q444_A_integral",
+      "FmmRigidity.q444_bound_attained"
+    ],
+    "rc": 0,
+    "repaired": "5464190736e31bb893eee32c85ccb605638d51950af42cbcd7c9355a1dda7323",
+    "rows": 52
+  },
+  "FmmRigidity.Rational": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.Frac.den_ne_zero",
+      "FmmRigidity.Frac.rel_trans",
+      "FmmRigidity.Q.add_resp",
+      "FmmRigidity.Q.mul_resp",
+      "FmmRigidity.Q.neg_resp",
+      "FmmRigidity.Q.ofInt_add",
+      "FmmRigidity.Q.ofInt_mul",
+      "FmmRigidity.Q.ofInt_inj",
+      "FmmRigidity.Q.ofInt_mul_inv",
+      "FmmRigidity.Q.not_isInt_of_mul",
+      "FmmRigidity.Q.not_isInt_of_mul_mod",
+      "FmmRigidity.Q.zero_ne_one"
+    ],
+    "rc": 0,
+    "repaired": "be53fb46e78e5b29434313dcb94158f4c00c70145422a217548346f84b7db413",
+    "rows": 51
+  },
+  "FmmRigidity.Ring": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.CRing.add_zero",
+      "FmmRigidity.CRing.add_left_comm",
+      "FmmRigidity.CRing.mul_one",
+      "FmmRigidity.CRing.mul_left_comm",
+      "FmmRigidity.CRing.add_mul",
+      "FmmRigidity.CRing.add_neg",
+      "FmmRigidity.CRing.add_left_cancel",
+      "FmmRigidity.CRing.mul_zero",
+      "FmmRigidity.CRing.zero_mul",
+      "FmmRigidity.CRing.neg_eq_of_add",
+      "FmmRigidity.CRing.neg_mul",
+      "FmmRigidity.CRing.mul_neg",
+      "FmmRigidity.CRing.neg_neg",
+      "FmmRigidity.CRing.neg_zero",
+      "FmmRigidity.CRing.neg_add_distrib",
+      "FmmRigidity.sumF_congr",
+      "FmmRigidity.sumF_add",
+      "FmmRigidity.mul_sumF",
+      "FmmRigidity.sumF_mul",
+      "FmmRigidity.sumF_const_zero",
+      "FmmRigidity.sumF_neg",
+      "FmmRigidity.sumF_comm",
+      "FmmRigidity.sumF_single",
+      "FmmRigidity.sumF_single'",
+      "FmmRigidity.SubSemiring.sum_mem"
+    ],
+    "rc": 0,
+    "repaired": "070d6b26daf7a97912f6f18c38b74d5ef9864218f3921adcd25193e3aba041bd",
+    "rows": 100
+  },
+  "FmmRigidity.Unimodular444": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "FmmRigidity.cycProd_act",
+      "FmmRigidity.cycProd_mem",
+      "FmmRigidity.cycProd_q444",
+      "FmmRigidity.wordProd_q444",
+      "FmmRigidity.unit_eq_lsum",
+      "FmmRigidity.q444_equality_unimodular",
+      "FmmRigidity.q444_rigidity_at_32"
+    ],
+    "rc": 0,
+    "repaired": "9f2987ccd2ad9245767323d2d6c5ea869bc5613a54be2dc6d5caa71b3d7d2a04",
+    "rows": 33
+  },
+  "LubellRigidity": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "b9209949a31cbf47091f714e30994416de145f1454cfdeb5701486b1d67b2aa5",
+    "rows": 0
+  },
+  "LubellRigidity.Arith": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.lin_slack",
+      "LubellRigidity.fact_pos",
+      "LubellRigidity.choose_eq_zero",
+      "LubellRigidity.choose_self",
+      "LubellRigidity.choose_mul_fact",
+      "LubellRigidity.choose_pos",
+      "LubellRigidity.fact_split",
+      "LubellRigidity.layer_step",
+      "LubellRigidity.layer_width",
+      "LubellRigidity.layer_raise",
+      "LubellRigidity.layer_inner",
+      "LubellRigidity.layer_inner_two",
+      "LubellRigidity.layer_bottom"
+    ],
+    "rc": 0,
+    "repaired": "cbcd57bf131d57358369707d4b11507d278ce1ed0bf5babc0293b76fe1ca6c01",
+    "rows": 74
+  },
+  "LubellRigidity.Cost": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.num_one",
+      "LubellRigidity.num_two",
+      "LubellRigidity.num_three",
+      "LubellRigidity.num_four",
+      "LubellRigidity.excess_le_unit",
+      "LubellRigidity.two_excess_le_unit",
+      "LubellRigidity.excess_pos",
+      "LubellRigidity.fact_eq_unit",
+      "LubellRigidity.interval",
+      "LubellRigidity.cost_one",
+      "LubellRigidity.cost_two",
+      "LubellRigidity.cost_three",
+      "LubellRigidity.cost_four",
+      "LubellRigidity.diff_empty",
+      "LubellRigidity.wt_le_unit",
+      "LubellRigidity.wt_le_excess"
+    ],
+    "rc": 0,
+    "repaired": "67f663ae20af95401ba2f6bfbbe8e3ace2b189a04060e96aa38c84abac6a52f5",
+    "rows": 80
+  },
+  "LubellRigidity.LYM": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.lym",
+      "LubellRigidity.wt_compl",
+      "LubellRigidity.wt_pos",
+      "LubellRigidity.wt_mul_choose",
+      "LubellRigidity.loc_pos",
+      "LubellRigidity.layer_cost"
+    ],
+    "rc": 0,
+    "repaired": "da6b1ed80ded75eaa3059bc3f6b939717670c26f77fd2e0d46377b64e1182589",
+    "rows": 32
+  },
+  "LubellRigidity.Layers": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.noTriple_of",
+      "LubellRigidity.Legal.good",
+      "LubellRigidity.Good.legal",
+      "LubellRigidity.Good.filter",
+      "LubellRigidity.union_le",
+      "LubellRigidity.exists_card_max",
+      "LubellRigidity.isTop_true",
+      "LubellRigidity.exists_of_all_false",
+      "LubellRigidity.isTop_false",
+      "LubellRigidity.peel",
+      "LubellRigidity.remove_top",
+      "LubellRigidity.open_top_step",
+      "LubellRigidity.bound",
+      "LubellRigidity.Good.bound"
+    ],
+    "rc": 0,
+    "repaired": "6305070306a32ea9c0ca949c7ca20ef6d1f1a7a2b6e4a53b9f9d6c18539b20d6",
+    "rows": 72
+  },
+  "LubellRigidity.Main": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.Frac.Rep.add",
+      "LubellRigidity.Frac.rep_inv",
+      "LubellRigidity.Frac.rep_cross",
+      "LubellRigidity.Frac.rep_le",
+      "LubellRigidity.Frac.rep_lt",
+      "LubellRigidity.Frac.rep_equiv",
+      "LubellRigidity.lubell_rep",
+      "LubellRigidity.card_initial",
+      "LubellRigidity.card_cosingle",
+      "LubellRigidity.wt_single",
+      "LubellRigidity.wt_cosingle",
+      "LubellRigidity.tot_famM",
+      "LubellRigidity.single_inj",
+      "LubellRigidity.famM_good",
+      "LubellRigidity.rep_choose",
+      "LubellRigidity.wt_eq",
+      "LubellRigidity.card_le_n",
+      "LubellRigidity.lubell_gt_one_iff",
+      "LubellRigidity.lubell_famM",
+      "LubellRigidity.famM_injective",
+      "LubellRigidity.tot_le_max",
+      "LubellRigidity.rep_max",
+      "LubellRigidity.strong_lubell",
+      "LubellRigidity.wt_le_triple",
+      "LubellRigidity.triple_lt_excess",
+      "LubellRigidity.wt_pair_or",
+      "LubellRigidity.wt_of_pair",
+      "LubellRigidity.lubell_eq_max_iff",
+      "LubellRigidity.second_value",
+      "LubellRigidity.lubell_le_one_of_le_three"
+    ],
+    "rc": 0,
+    "repaired": "05114b0896abd834cc7dc5848c5d0be5bce9dd74796a109d73669a0bf167a817",
+    "rows": 153
+  },
+  "LubellRigidity.Parity": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.parity"
+    ],
+    "rc": 0,
+    "repaired": "fd404fd81e2aa831ed0be5872672a84f5cbdb9c2afdf49d072bfc5a2c04eef2e",
+    "rows": 4
+  },
+  "LubellRigidity.Parity.Part0": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "e9c227a4d71abc74c8c6ac5b16dd5c0ac5e7fca2ae06ed4d7d1f25f25a28e131",
+    "rows": 0
+  },
+  "LubellRigidity.Parity.Part1": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "337c84ff824034650fa9b0a5dd5997ece4ddf2318b3d009ef918d06fef13a2eb",
+    "rows": 0
+  },
+  "LubellRigidity.Parity.Part2": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "cc697842a1860e2e632968997696bf00f281ca500898c2e062da27cfa1a0bd1f",
+    "rows": 0
+  },
+  "LubellRigidity.Parity.Part3": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "ce6840748989953b5b8d7601b293335f2c15f909bcf29e772aac034a54c42832",
+    "rows": 0
+  },
+  "LubellRigidity.ParityCheck": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "37986ddb6088e0daac23bba9ad987ae108b2c1fca4641118f9e573df899b8046",
+    "rows": 0
+  },
+  "LubellRigidity.ParityData": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [],
+    "rc": 0,
+    "repaired": "fcec8519e88ead5b4c83446a25be35a7e466d0f4b33c2d7d879f0d7cee167ded",
+    "rows": 0
+  },
+  "LubellRigidity.Ramsey": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.mem_subsOf",
+      "LubellRigidity.supp_subsOf",
+      "LubellRigidity.card_insert",
+      "LubellRigidity.nodup_subsOf",
+      "LubellRigidity.tot_subsOf",
+      "LubellRigidity.mem_allSubs",
+      "LubellRigidity.tot_allSubs",
+      "LubellRigidity.tot_colour",
+      "LubellRigidity.nodup_properSubs",
+      "LubellRigidity.mem_properSubs",
+      "LubellRigidity.wt_empty",
+      "LubellRigidity.wt_full",
+      "LubellRigidity.full_ne_empty",
+      "LubellRigidity.tot_properSubs",
+      "LubellRigidity.ramsey_upper",
+      "LubellRigidity.ramsey_lower",
+      "LubellRigidity.ramsey_number"
+    ],
+    "rc": 0,
+    "repaired": "5154c6f5b309b498e470b35cddb96887a4146e57af6bb867d223687d703a9d4c",
+    "rows": 98
+  },
+  "LubellRigidity.Rigidity": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.compl_compl",
+      "LubellRigidity.compl_le",
+      "LubellRigidity.mem_famM",
+      "LubellRigidity.bottom_layer",
+      "LubellRigidity.top_layer",
+      "LubellRigidity.bottom_family",
+      "LubellRigidity.two_le_compl_of_lt_lt",
+      "LubellRigidity.antichain_bound",
+      "LubellRigidity.small_bound",
+      "LubellRigidity.rigidity"
+    ],
+    "rc": 0,
+    "repaired": "0db071bcd77d7f94fd3401138d0c1181b21025756b9ca4d8810ef1bf9dac8057",
+    "rows": 88
+  },
+  "LubellRigidity.Sets": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.tot_le",
+      "LubellRigidity.tot_congr",
+      "LubellRigidity.tot_mul",
+      "LubellRigidity.tot_add",
+      "LubellRigidity.tot_zero",
+      "LubellRigidity.tot_const",
+      "LubellRigidity.tot_append",
+      "LubellRigidity.tot_map",
+      "LubellRigidity.tot_filter",
+      "LubellRigidity.tot_split",
+      "LubellRigidity.tot_comm",
+      "LubellRigidity.tot_eq_zero",
+      "LubellRigidity.le_tot",
+      "LubellRigidity.tot_point",
+      "LubellRigidity.tot_remove",
+      "LubellRigidity.mem_remove",
+      "LubellRigidity.tot_eq_of_mem",
+      "LubellRigidity.Le.antisymm",
+      "LubellRigidity.mem_diff",
+      "LubellRigidity.countP_eq_tot",
+      "LubellRigidity.card_add",
+      "LubellRigidity.card_diff",
+      "LubellRigidity.card_compl",
+      "LubellRigidity.card_le",
+      "LubellRigidity.card_pos",
+      "LubellRigidity.eq_empty_of_card",
+      "LubellRigidity.card_empty",
+      "LubellRigidity.card_full",
+      "LubellRigidity.Lt.card_lt",
+      "LubellRigidity.exists_mem_of_card",
+      "LubellRigidity.ne_empty_iff",
+      "LubellRigidity.ne_full_iff",
+      "LubellRigidity.single_le",
+      "LubellRigidity.tot_single",
+      "LubellRigidity.card_single",
+      "LubellRigidity.eq_single_of_card",
+      "LubellRigidity.card_erase"
+    ],
+    "rc": 0,
+    "repaired": "acdabf74ad326957b60724aace87bfa8fce7a1168826da2f9958e7d2bd5866da",
+    "rows": 149
+  },
+  "LubellRigidity.Variants": {
+    "build_group": [
+      "LubellRigidity"
+    ],
+    "build_s": 10.972,
+    "names": [
+      "LubellRigidity.noTriple_iff_weak_order",
+      "LubellRigidity.choose_one",
+      "LubellRigidity.add_two_le_choose_two",
+      "LubellRigidity.weak_lubell",
+      "LubellRigidity.cons_noTriple",
+      "LubellRigidity.whole_lattice",
+      "LubellRigidity.not_tighter",
+      "LubellRigidity.not_attained_at_three",
+      "LubellRigidity.triple_condition_needed",
+      "LubellRigidity.threshold_exact",
+      "LubellRigidity.example_not_legal",
+      "LubellRigidity.example_extremal"
+    ],
+    "rc": 0,
+    "repaired": "dd9d0532d4ff416f0a8c14dcc4c6c75f1b931f56b16d0881b9656e88afb1d98d",
+    "rows": 67
+  },
+  "QldpcKunneth": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [],
+    "rc": 0,
+    "repaired": "0add50c6144885b4b3a599c82240653c32f130f9373a6abeec291f67a793b445",
+    "rows": 0
+  },
+  "QldpcKunneth.Algebra": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.add_zero",
+      "QldpcKunneth.add_left_comm",
+      "QldpcKunneth.add_swap",
+      "QldpcKunneth.add_right_cancel_neg",
+      "QldpcKunneth.add_self_left",
+      "QldpcKunneth.add_self_right",
+      "QldpcKunneth.eq_of_add_eq_zero",
+      "QldpcKunneth.add_eq_zero_iff",
+      "QldpcKunneth.add_eq_iff",
+      "QldpcKunneth.star_zero",
+      "QldpcKunneth.star_one",
+      "QldpcKunneth.star_neg",
+      "QldpcKunneth.neg_eq",
+      "QldpcKunneth.IsAdd.of_add",
+      "QldpcKunneth.nodup_map",
+      "QldpcKunneth.nodup_append",
+      "QldpcKunneth.finList_nodup",
+      "QldpcKunneth.mem_pairs",
+      "QldpcKunneth.pairs_nodup",
+      "QldpcKunneth.length_pairs",
+      "QldpcKunneth.card_sum",
+      "QldpcKunneth.listSum_congr",
+      "QldpcKunneth.listSum_zero",
+      "QldpcKunneth.listSum_add",
+      "QldpcKunneth.listSum_map",
+      "QldpcKunneth.listSum_append",
+      "QldpcKunneth.listSum_list_map",
+      "QldpcKunneth.listSum_comm",
+      "QldpcKunneth.listSum_single",
+      "QldpcKunneth.sum_single",
+      "QldpcKunneth.sum_sumType",
+      "QldpcKunneth.listSum_pairs",
+      "QldpcKunneth.mul_sum",
+      "QldpcKunneth.sum_mul",
+      "QldpcKunneth.star_sum",
+      "QldpcKunneth.delta_comm",
+      "QldpcKunneth.star_delta",
+      "QldpcKunneth.sum_delta_mul",
+      "QldpcKunneth.sum_mul_delta",
+      "QldpcKunneth.mulVec_isAdd",
+      "QldpcKunneth.mulVec_mulVec",
+      "QldpcKunneth.adjoint_adjoint"
+    ],
+    "rc": 0,
+    "repaired": "9e3280e0cb98ddc58f647a3a3420cf5ddb86f8715787ca7df7d7b81961c35b0e",
+    "rows": 167
+  },
+  "QldpcKunneth.Bicycle": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.dvd_common_iff",
+      "QldpcKunneth.common_self",
+      "QldpcKunneth.common_ne_zero",
+      "QldpcKunneth.deg_common_le",
+      "QldpcKunneth.constant_term_of_dvd",
+      "QldpcKunneth.circ_add",
+      "QldpcKunneth.circ_mul",
+      "QldpcKunneth.circ_eq_iff",
+      "QldpcKunneth.circ_transpose",
+      "QldpcKunneth.antipode_antipode",
+      "QldpcKunneth.hasDim_ideal",
+      "QldpcKunneth.ofPoly_mul_eq_zero",
+      "QldpcKunneth.hasDim_annihilator",
+      "QldpcKunneth.hasDim_ker_circ",
+      "QldpcKunneth.rank_circ",
+      "QldpcKunneth.bicycle_orthogonal",
+      "QldpcKunneth.image_bicycleX",
+      "QldpcKunneth.rank_bicycleX",
+      "QldpcKunneth.hasDim_ker_transpose_bicycleZ",
+      "QldpcKunneth.rank_bicycleZ",
+      "QldpcKunneth.deg_common_antipode",
+      "QldpcKunneth.bicycle_dimension",
+      "QldpcKunneth.bicycle_homology"
+    ],
+    "rc": 0,
+    "repaired": "48d4e87ba8fc7d08aaa4fd23f83a90c5d9a657330350f008545d6b8383d21a7d",
+    "rows": 103
+  },
+  "QldpcKunneth.Cyclic": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.sub_rel",
+      "QldpcKunneth.no_wrap",
+      "QldpcKunneth.sub_unique",
+      "QldpcKunneth.prev_rel",
+      "QldpcKunneth.prev_sub",
+      "QldpcKunneth.sub_val_eq_zero",
+      "QldpcKunneth.opp_rel",
+      "QldpcKunneth.opp_unique",
+      "QldpcKunneth.opp_opp",
+      "QldpcKunneth.opp_sub",
+      "QldpcKunneth.Cyc.size_build",
+      "QldpcKunneth.Cyc.coeff_build",
+      "QldpcKunneth.Cyc.ext_of_size",
+      "QldpcKunneth.Cyc.toPoly_isAdd",
+      "QldpcKunneth.Cyc.toPoly_ofPoly",
+      "QldpcKunneth.Cyc.dvd_toPoly_ofPoly",
+      "QldpcKunneth.Cyc.ofPoly_eq",
+      "QldpcKunneth.Cyc.ofPoly_toPoly",
+      "QldpcKunneth.Cyc.ofPoly_eq_iff",
+      "QldpcKunneth.Cyc.ofPoly_add",
+      "QldpcKunneth.Cyc.ofPoly_isAdd",
+      "QldpcKunneth.Cyc.coeff_modulus",
+      "QldpcKunneth.Cyc.ofPoly_shift",
+      "QldpcKunneth.Cyc.one_mul_cyc",
+      "QldpcKunneth.Cyc.shift_mul_cyc",
+      "QldpcKunneth.Cyc.add_mul_cyc",
+      "QldpcKunneth.Cyc.zero_mul_cyc",
+      "QldpcKunneth.Cyc.ofPoly_one",
+      "QldpcKunneth.Cyc.ofPoly_mul",
+      "QldpcKunneth.Cyc.eq_of_zero",
+      "QldpcKunneth.Cyc.mul_comm_cyc",
+      "QldpcKunneth.Cyc.mul_assoc_cyc",
+      "QldpcKunneth.Cyc.circulant_transpose",
+      "QldpcKunneth.Cyc.circulant_mul",
+      "QldpcKunneth.Cyc.circulant_injective",
+      "QldpcKunneth.Cyc.flip_flip",
+      "QldpcKunneth.Cyc.flip_mul",
+      "QldpcKunneth.Cyc.star_unit_mul_unit",
+      "QldpcKunneth.Cyc.ofPoly_X_one",
+      "QldpcKunneth.Cyc.star_X_mul_X"
+    ],
+    "rc": 0,
+    "repaired": "c2b6d1ed7f446b197f21e5e1e8b3b40d20466d357b04757cb8794a751dc45190",
+    "rows": 193
+  },
+  "QldpcKunneth.Euclid": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.Poly.divMod_step",
+      "QldpcKunneth.Poly.quo_rem",
+      "QldpcKunneth.Poly.dvd_trans",
+      "QldpcKunneth.Poly.dvd_add",
+      "QldpcKunneth.Poly.dvd_mul_left",
+      "QldpcKunneth.Poly.dvd_mul_right",
+      "QldpcKunneth.Poly.ne_zero_of_dvd",
+      "QldpcKunneth.Poly.deg_le_of_dvd",
+      "QldpcKunneth.Poly.eq_zero_of_dvd_of_size_lt",
+      "QldpcKunneth.Poly.dvd_antisymm",
+      "QldpcKunneth.Poly.rem_eq_zero_iff",
+      "QldpcKunneth.Poly.rem_unique",
+      "QldpcKunneth.Poly.gcdAux_spec",
+      "QldpcKunneth.Poly.gcd_dvd_left",
+      "QldpcKunneth.Poly.gcd_dvd_right",
+      "QldpcKunneth.Poly.bezout",
+      "QldpcKunneth.Poly.dvd_gcd",
+      "QldpcKunneth.Poly.dvd_gcd_iff",
+      "QldpcKunneth.Poly.gcd_eq_of",
+      "QldpcKunneth.Poly.gcd_comm",
+      "QldpcKunneth.Poly.gcd_assoc",
+      "QldpcKunneth.Poly.gcd_eq_left",
+      "QldpcKunneth.Poly.hasDim_multiples"
+    ],
+    "rc": 0,
+    "repaired": "07d9f6ad021eefd2d5975b463ae253adb1cf401ce17d29d8e73dc1b5de5cd1f8",
+    "rows": 109
+  },
+  "QldpcKunneth.Hypergraph": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.hasDim_tensor",
+      "QldpcKunneth.hasDim_jointKer",
+      "QldpcKunneth.hypergraph_product_dimension",
+      "QldpcKunneth.hypergraph_product_square",
+      "QldpcKunneth.hypergraph_product_square_ranks"
+    ],
+    "rc": 0,
+    "repaired": "843d9350076b76bc1c83db9dd2ad2bd22edc4b49c52a457ebff3bcbeb324cc75",
+    "rows": 35
+  },
+  "QldpcKunneth.Instances": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.bicycle_127",
+      "QldpcKunneth.bicycle_127_ranks",
+      "QldpcKunneth.bicycle_63",
+      "QldpcKunneth.bicycle_63_ranks",
+      "QldpcKunneth.bicycle_12_ranks",
+      "QldpcKunneth.bicycle_even",
+      "QldpcKunneth.equal_kernels_zero_logical",
+      "QldpcKunneth.diagonal_eight_logical",
+      "QldpcKunneth.factor_kernel",
+      "QldpcKunneth.product_qubits",
+      "QldpcKunneth.product_six",
+      "QldpcKunneth.product_eight",
+      "QldpcKunneth.product_ranks",
+      "QldpcKunneth.lifted_factor",
+      "QldpcKunneth.lifted_factor_ranks",
+      "QldpcKunneth.rank_of_right_inverse",
+      "QldpcKunneth.mulMat_ofPoly",
+      "QldpcKunneth.ofPoly_of_rem",
+      "QldpcKunneth.coeff_delta",
+      "QldpcKunneth.right_inverse_of_check",
+      "QldpcKunneth.rank_rectX",
+      "QldpcKunneth.rank_rectZ",
+      "QldpcKunneth.star_shift",
+      "QldpcKunneth.star_entry",
+      "QldpcKunneth.shift_bound",
+      "QldpcKunneth.rect_orthogonal",
+      "QldpcKunneth.rect_dimension"
+    ],
+    "rc": 0,
+    "repaired": "25a0ec3ffe6ede4dea84a3ecd81cd6a28c67baeb1e534a1ebf60499ec2964b8f",
+    "rows": 107
+  },
+  "QldpcKunneth.Layered": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.hasDim_ker_of_cyclic",
+      "QldpcKunneth.hasDim_jointKer_of_cyclic",
+      "QldpcKunneth.prodTo_congr",
+      "QldpcKunneth.prodTo_front",
+      "QldpcKunneth.prodTo_reverse",
+      "QldpcKunneth.star_prodTo",
+      "QldpcKunneth.star_layeredDet",
+      "QldpcKunneth.adjoint_layered",
+      "QldpcKunneth.adjoint_transpose_layered",
+      "QldpcKunneth.solve_layers",
+      "QldpcKunneth.cyclicKernel_layered",
+      "QldpcKunneth.rev_rev",
+      "QldpcKunneth.next_rev",
+      "QldpcKunneth.cyclicKernel_transpose_layered",
+      "QldpcKunneth.hasDim_star_annihilator",
+      "QldpcKunneth.hasDim_ker_factor",
+      "QldpcKunneth.lifted_product_dimension_cyclic",
+      "QldpcKunneth.lifted_product_ranks_cyclic",
+      "QldpcKunneth.ofPoly_prodTo",
+      "QldpcKunneth.ofPoly_layeredDet",
+      "QldpcKunneth.cyclicPair_layer",
+      "QldpcKunneth.cyclicPair_transpose_layer",
+      "QldpcKunneth.layered_product_dimension",
+      "QldpcKunneth.two_K_law"
+    ],
+    "rc": 0,
+    "repaired": "18b4b3485518087ce04926fa6b488560bf54a16586b67f3755ce327b68911618",
+    "rows": 129
+  },
+  "QldpcKunneth.LiftedProduct": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.sum_left",
+      "QldpcKunneth.sum_right",
+      "QldpcKunneth.lifted_product_orthogonal",
+      "QldpcKunneth.sumType_vec_eq_zero",
+      "QldpcKunneth.ker_adjoint_lpZ",
+      "QldpcKunneth.ker_adjoint_lpX",
+      "QldpcKunneth.css_dimension",
+      "QldpcKunneth.logicalQubits_of_relations",
+      "QldpcKunneth.logicalQubits_of_square",
+      "QldpcKunneth.mulVec_expand",
+      "QldpcKunneth.transpose_expand",
+      "QldpcKunneth.mulMat_expand",
+      "QldpcKunneth.ker_expand",
+      "QldpcKunneth.hasDim_ker_expand",
+      "QldpcKunneth.lifted_product_binary_orthogonal",
+      "QldpcKunneth.lifted_product_dimension"
+    ],
+    "rc": 0,
+    "repaired": "26c5b3b1e4c7515f3112f12bb417eb2d7e7ea1dfd0964eca8f19f4eb17f6ae10",
+    "rows": 74
+  },
+  "QldpcKunneth.Linear": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.span_zero",
+      "QldpcKunneth.span_add",
+      "QldpcKunneth.span_head",
+      "QldpcKunneth.span_of_mem",
+      "QldpcKunneth.span_least",
+      "QldpcKunneth.span_mono",
+      "QldpcKunneth.span_append_right",
+      "QldpcKunneth.span_append_left",
+      "QldpcKunneth.span_append",
+      "QldpcKunneth.exchange",
+      "QldpcKunneth.steinitz",
+      "QldpcKunneth.indep_length_le",
+      "QldpcKunneth.HasDim.unique",
+      "QldpcKunneth.HasDim.congr",
+      "QldpcKunneth.HasDim.le",
+      "QldpcKunneth.HasDim.eq_of_le",
+      "QldpcKunneth.not_span_of_length",
+      "QldpcKunneth.quotDim_of_dims",
+      "QldpcKunneth.span_map",
+      "QldpcKunneth.HasDim.map",
+      "QldpcKunneth.hasDim_zero",
+      "QldpcKunneth.HasDim.prod",
+      "QldpcKunneth.inSpan_iff",
+      "QldpcKunneth.span_dec",
+      "QldpcKunneth.listRank_spec",
+      "QldpcKunneth.rank_nullity_list",
+      "QldpcKunneth.span_listMap",
+      "QldpcKunneth.span_columns",
+      "QldpcKunneth.rank_spec",
+      "QldpcKunneth.mulVec_unit",
+      "QldpcKunneth.indep_units",
+      "QldpcKunneth.hasDim_univ",
+      "QldpcKunneth.rank_nullity",
+      "QldpcKunneth.rank_add_of_ker",
+      "QldpcKunneth.ker_of_rank",
+      "QldpcKunneth.rows_of_columns",
+      "QldpcKunneth.rank_transpose_le",
+      "QldpcKunneth.rank_transpose"
+    ],
+    "rc": 0,
+    "repaired": "f0470938816c0caf0ddff9a6b106710683dbf5da6791a0bf40b64383bd31d3a6",
+    "rows": 176
+  },
+  "QldpcKunneth.Poly": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.Poly.cons_induction",
+      "QldpcKunneth.Poly.coeff_cons_zero",
+      "QldpcKunneth.Poly.coeff_cons_succ",
+      "QldpcKunneth.Poly.ext",
+      "QldpcKunneth.Poly.coeff_add",
+      "QldpcKunneth.Poly.cons_add",
+      "QldpcKunneth.Poly.cons_split",
+      "QldpcKunneth.Poly.smul_add",
+      "QldpcKunneth.Poly.add_smul",
+      "QldpcKunneth.Poly.cons_mul",
+      "QldpcKunneth.Poly.mul_zero'",
+      "QldpcKunneth.Poly.mul_add'",
+      "QldpcKunneth.Poly.mul_cons",
+      "QldpcKunneth.Poly.mul_comm'",
+      "QldpcKunneth.Poly.add_mul'",
+      "QldpcKunneth.Poly.shift_mul",
+      "QldpcKunneth.Poly.mul_assoc'",
+      "QldpcKunneth.Poly.size_cons",
+      "QldpcKunneth.Poly.size_cons_le",
+      "QldpcKunneth.Poly.size_eq_zero",
+      "QldpcKunneth.Poly.size_pos",
+      "QldpcKunneth.Poly.size_eq_deg_add_one",
+      "QldpcKunneth.Poly.size_le_iff",
+      "QldpcKunneth.Poly.coeff_of_size_le",
+      "QldpcKunneth.Poly.size_add_le",
+      "QldpcKunneth.Poly.coeff_deg",
+      "QldpcKunneth.Poly.size_add_lt",
+      "QldpcKunneth.Poly.size_add_eq",
+      "QldpcKunneth.Poly.size_mul_aux",
+      "QldpcKunneth.Poly.mul_ne_zero",
+      "QldpcKunneth.Poly.deg_mul",
+      "QldpcKunneth.Poly.mul_left_cancel",
+      "QldpcKunneth.Poly.X_add",
+      "QldpcKunneth.Poly.size_X",
+      "QldpcKunneth.Poly.X_ne_zero",
+      "QldpcKunneth.Poly.deg_X",
+      "QldpcKunneth.Poly.coeff_X",
+      "QldpcKunneth.Poly.size_modulus",
+      "QldpcKunneth.Poly.modulus_ne_zero",
+      "QldpcKunneth.Poly.deg_modulus"
+    ],
+    "rc": 0,
+    "repaired": "8e9a1b6719b7fa04d334f76804cc678e61dce495c982203acef36c9029b9d117",
+    "rows": 174
+  },
+  "QldpcKunneth.Smith": {
+    "build_group": [
+      "QldpcKunneth"
+    ],
+    "build_s": 25.355,
+    "names": [
+      "QldpcKunneth.Reach.trans",
+      "QldpcKunneth.rowAdd_ne",
+      "QldpcKunneth.rowAdd_eq",
+      "QldpcKunneth.colAdd_ne",
+      "QldpcKunneth.colAdd_eq",
+      "QldpcKunneth.Reach.adjoint",
+      "QldpcKunneth.rowAdd_rowAdd",
+      "QldpcKunneth.sum_rowAdd",
+      "QldpcKunneth.jointKer_rowAdd",
+      "QldpcKunneth.shear_isAdd",
+      "QldpcKunneth.shear_shear",
+      "QldpcKunneth.sum_shear",
+      "QldpcKunneth.jointKer_shear",
+      "QldpcKunneth.colAdd_colAdd",
+      "QldpcKunneth.hasDim_reach",
+      "QldpcKunneth.hasDim_reach_both",
+      "QldpcKunneth.sumTo_congr",
+      "QldpcKunneth.sumTo_add",
+      "QldpcKunneth.mulVec_diag",
+      "QldpcKunneth.hasDim_pi",
+      "QldpcKunneth.hasDim_jointKer_diag",
+      "QldpcKunneth.reach_swap_row",
+      "QldpcKunneth.reach_swap_col",
+      "QldpcKunneth.all_or_exists",
+      "QldpcKunneth.all_or_exists_fin",
+      "QldpcKunneth.clear_row",
+      "QldpcKunneth.clear_col",
+      "QldpcKunneth.clear_pivot",
+      "QldpcKunneth.clear_corner",
+      "QldpcKunneth.delta_succ",
+      "QldpcKunneth.reach_corner",
+      "QldpcKunneth.exists_diagonal",
+      "QldpcKunneth.ofPoly_delta",
+      "QldpcKunneth.Reach.reduce",
+      "QldpcKunneth.reduce_diag",
+      "QldpcKunneth.adjoint_diag",
+      "QldpcKunneth.lifted_product_dimension_diagonal",
+      "QldpcKunneth.kernel_dimension_diagonal",
+      "QldpcKunneth.lifted_product_dimension_exists"
+    ],
+    "rc": 0,
+    "repaired": "69aca41f7fee04d77d50aa3abf94b1c8d2b294ce7295ec1b9a64381ad6d10875",
+    "rows": 182
+  },
+  "TcoreRank": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "df5679e8dd53fca88e8abef0ec967161376a70849abcdc526667abdcaaa4fac0",
+    "rows": 0
+  },
+  "TcoreRank.Basic": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.add_add_add_comm'",
+      "TcoreRank.fsum_zero",
+      "TcoreRank.fsum_add",
+      "TcoreRank.mul_fsum",
+      "TcoreRank.fsum_mul",
+      "TcoreRank.fsum_comm",
+      "TcoreRank.castSucc_ne_last",
+      "TcoreRank.fsum_delta",
+      "TcoreRank.HasRank.succ",
+      "TcoreRank.HasRank.mono",
+      "TcoreRank.HasRank.of_le",
+      "TcoreRank.mul_rearr1",
+      "TcoreRank.mul_rearr2",
+      "TcoreRank.mul_rearr3",
+      "TcoreRank.contract1_sum",
+      "TcoreRank.contract2_sum",
+      "TcoreRank.contract3_sum",
+      "TcoreRank.contract_sum",
+      "TcoreRank.HasRank.contract",
+      "TcoreRank.contract_sel"
+    ],
+    "rc": 0,
+    "repaired": "75841c6dc8816457dd6fdc7d2f372766409e10603f9a9e59d3c71962dd8d9092",
+    "rows": 88
+  },
+  "TcoreRank.Data": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "56c75eeff546d2a9dac906b1a958b2d281cd76f111e5810bc447ec4898105d0c",
+    "rows": 0
+  },
+  "TcoreRank.Field": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.F2.intCast_neg'",
+      "TcoreRank.emod_two_cases",
+      "TcoreRank.mod2_eq",
+      "TcoreRank.IntHom.map_fsum",
+      "TcoreRank.mapT_contract",
+      "TcoreRank.HasRank.map"
+    ],
+    "rc": 0,
+    "repaired": "aaf58eb5040a5181dd99abdf713db4bea61beb314f5cbe1274d6f36bc49abf89",
+    "rows": 24
+  },
+  "TcoreRank.Lower": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.nat_add_add_add_comm",
+      "TcoreRank.nfsum_add",
+      "TcoreRank.nfsum_le",
+      "TcoreRank.f2_exists_or_all",
+      "TcoreRank.embv_lt",
+      "TcoreRank.emb_ne",
+      "TcoreRank.emb_inj",
+      "TcoreRank.delta_emb",
+      "TcoreRank.delta_emb_self",
+      "TcoreRank.idrank",
+      "TcoreRank.slice_rank_le_weight",
+      "TcoreRank.dot_add_left",
+      "TcoreRank.coreBin_eq",
+      "TcoreRank.coreBin_rank_ge_14",
+      "TcoreRank.tcore_f2_rank_ge_14",
+      "TcoreRank.tb_f2_rank_ge_14",
+      "TcoreRank.tb_int_rank_ge_14"
+    ],
+    "rc": 0,
+    "repaired": "d6aeeccbaebf9f1f34c47d2d1479e76aa32e665bfc8b9e82154356d8a6810d45",
+    "rows": 77
+  },
+  "TcoreRank.Model": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [],
+    "rc": 0,
+    "repaired": "abb505e22ecbb491f53a19bb90bca4eab0c769b5b318c0d209ad3c9e74999845",
+    "rows": 0
+  },
+  "TcoreRank.SNF": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.Tcore_eq_tab",
+      "TcoreRank.TB_eq_embed",
+      "TcoreRank.Tcore_eq_select",
+      "TcoreRank.snf_rank_equiv",
+      "TcoreRank.contract_scale",
+      "TcoreRank.snf_dyadic_equiv"
+    ],
+    "rc": 0,
+    "repaired": "8ff59812d515b40e8f7762905c0b0ad95cc23aaa2f93fb2e241fed99784aa3a2",
+    "rows": 28
+  },
+  "TcoreRank.Summary": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.summary"
+    ],
+    "rc": 0,
+    "repaired": "990bf9526deef516f3a4be6893ea5f74ab6b94cf990c3bf855766f082c6513f8",
+    "rows": 3
+  },
+  "TcoreRank.Witness": {
+    "build_group": [
+      "FmmRigidity",
+      "TcoreRank"
+    ],
+    "build_s": 300.527,
+    "names": [
+      "TcoreRank.tcore_int_rank_le_17",
+      "TcoreRank.tb_int_rank_le_17",
+      "TcoreRank.T444_split",
+      "TcoreRank.tcore_dyadic_rank_le_16",
+      "TcoreRank.tb_dyadic_rank_le_16"
+    ],
+    "rc": 0,
+    "repaired": "7ac321f4e0d57eed231a7fadcd3a44febcdda6dd9cbba9fbefa27ced7df59beb",
+    "rows": 20
+  }
+}
