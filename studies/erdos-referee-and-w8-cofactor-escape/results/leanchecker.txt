@@ -1,0 +1,9 @@
+## leanchecker --fresh -v CofactorEscape
+replaying CofactorEscape with --fresh
+exit 0
+## leanchecker --fresh -v CofactorEscape.ErdosSeed
+replaying CofactorEscape.ErdosSeed with --fresh
+exit 0
+## leanchecker --fresh -v CofactorEscape.Escape
+replaying CofactorEscape.Escape with --fresh
+exit 0
