@@ -1,0 +1,6 @@
+name = "ThresholdCMI"
+version = "0.1.0"
+defaultTargets = ["ThresholdCMI"]
+
+[[lean_lib]]
+name = "ThresholdCMI"
