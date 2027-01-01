@@ -3,9 +3,10 @@ Copyright (c) 2027 Foundation-0 / math0 contributors.
 Pure-Init Lean 4.37.1 formalization (zero Mathlib, zero Std, zero sorry,
 zero native_decide, zero ofReduceBool, zero set_option overrides).
 
+Antecedent names in this file are unpinned legacy references; no priority or reproduction claim.
 Four-pillar study:
   Pillar 1: Chromatic-7 Part VI Discrete Stokes, m=3 Color Barrier,
-            Odd-Winding A == 2 (mod 4) Parity Law, & Opposite-Spoke Involution Sharpness
+            Conditional midpoint A == 2 (mod 4) arithmetic, & Opposite-Spoke Involution Sharpness
   Pillar 2: Universal Odd-Degree (2n-3 >= 3) Matrix-Sign Weight-Duality Theorem,
             Exact Z[d] Proof of Budnitz Theorem 2, & k=3 (Odd Degree 5) Lebesgue Dominance
   Pillar 3: Atomless chi^(2) Two-Photon Full-Lindblad Splitting Ellipse 4*k1^2 + k2^2 < 16*g^2,
@@ -13,7 +14,7 @@ Four-pillar study:
             and MTPC Nonnegative CP-Rank Speculative Acceptance Ceiling
   Pillar 4: Universal Base-B (B == 1 mod 8) Digit-Sum-4 Obstruction,
             Unconditional s_10(n^5) != 4 & q=83 / q=1069 Single-Prime Torus Closures,
-            Global M=24 Minimality Witnesses, & Zero-Float Rational K_0(10)=7725 Certificate
+            Finite listed-prime witnesses and literal interval arithmetic
 -/
 
 namespace MatrixSignDualityChrom7Lindblad
@@ -359,7 +360,7 @@ def k4HasCancelingMask : Bool :=
 
 theorem four_color_all_64_orientations_fail : k4HasCancelingMask = false := by decide
 
-/-- Theorem 1.9: Discrete Borsuk-Ulam arithmetic core (Lemma 41.3):
+/-- Theorem 1.9: Conditional midpoint arithmetic (source reference Lemma 41.3 unpinned):
     an odd midpoint value q with 2*q = -A forces A % 4 = 2 (hence A != 0). -/
 theorem midpoint_odd_forces_two_mod_four_universal (q A : Int)
     (hodd : q % 2 = 1) (hmid : 2 * q = -A) :
@@ -630,7 +631,7 @@ theorem universal_equal_weight_no_equioscillation (r_pen r_last D_pen D_last C :
     have hmul : r_pen * D_pen ≤ r_last * D_pen := Int.mul_le_mul_of_nonneg_right hle (by omega)
     omega
 
-/-- Theorem 2.6: Universal Lawson/KKT Dual-Weight Equioscillation Restoration for EVERY n >= 3. -/
+/-- Theorem 2.6: Conditional equality of r_j and r_k from given product equations and W>0; no weight existence or KKT conditions proved. -/
 theorem universal_dual_weight_restores_equioscillation (p_j p_k r_j r_k D_j D_k C W : Int)
     (hW : 0 < W)
     (hj : p_j * r_j * D_j = C) (hk : p_k * r_k * D_k = C)
@@ -1167,7 +1168,7 @@ theorem mtpc_cp_holder_tightness_witnesses :
     ((1 : Int) ^ 4 * (32 ^ 3) = (8 ^ 4) * (2 ^ 3)) := by
   decide
 
-/-- Theorem 3.13: Exact BTree vs CP-2 separation on product language L = {(a,a,b,b) : a,b in {0,1}}. -/
+/-- Theorem 3.13: Single-component grid maximum and a two-component witness only; no CP-2 upper bound. -/
 def cpSingleCompCell (p1 q1 : Nat) : Nat :=
   min 2048 (p1 * p1 * q1 * q1) + min 2048 (p1 * p1 * (8 - q1) * (8 - q1)) +
   min 2048 ((8 - p1) * (8 - p1) * q1 * q1) + min 2048 ((8 - p1) * (8 - p1) * (8 - q1) * (8 - q1))
@@ -1201,7 +1202,7 @@ theorem mtpc_btree_vs_cp2_product_separation :
 -- ============================================================================
 -- PILLAR 4: Dr-Logvinovich 01/02/03 — Universal B == 1 (mod 8) Theorem,
 --           Unconditional s_10(n^5) != 4 & Single-Prime q=83/q=1069 Closures,
---           Global M=24 Minimality, & Zero-Float Rational K_0(10)=7725
+--           Finite listed-prime witnesses and literal interval arithmetic
 -- ============================================================================
 
 /-- Structurally recursive base-B digit sum (reduces directly under kernel `decide`!). -/
@@ -2199,9 +2200,7 @@ theorem four_survives_mod4_eq_three_prime_universal {p : Nat} (hp : IsPrime p) (
   have h2pm1 : 2 ^ (p - 1) = p * t + 1 := by omega
   rw [h2pm1, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
 
-/-- Theorem 4.19b: Global M = 24 minimality witnesses for k = 4 across ALL moduli M in 1..23.
-    M in {1..18, 20..22} are certified via exact Euler-criterion `survivesAllPrimesK4`;
-    M = 19 (R_19) and M = 23 (R_23) satisfy p % 4 = 3 with (0,0,0) -> 4 = 2^2, closed universally by Theorem 4.19a. -/
+/-- Finite witnesses for supplied prime lists and two repunit arithmetic identities; no primality, completeness or M=24 minimality theorem. -/
 def survivesAllPrimesK4 (a b c : Nat) (primes : List Nat) : Bool :=
   primes.all fun p =>
     let g := Nat.gcd 4 (p - 1)
@@ -2238,7 +2237,7 @@ theorem quartic_M_lt_24_global_minimality_witnesses :
           by decide, by decide, by decide, by decide, by decide,
           by decide, by decide, by decide⟩
 
-/-- Theorem 4.20: Exact zero-float rational interval certificate for Problem 03 Pillar III (K_0(10) = 7725). -/
+/-- Theorem 4.20: Integer comparisons on supplied interval constants; no log bounds, K_0 definition or 7725 statement. -/
 theorem p03_q7727_exact_rational_certificate :
     let S : Nat := 1000000000000
     let ln10_lo : Nat := 2302585092994
