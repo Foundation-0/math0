@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Exact stdlib-only rational and integer oracle for exceptional geometry and
-representation theory invariants (Serre II in E7, Kapovich-Millson E7 unique
-triple, AG(2,3) signed Sidon rigidity, E6/E7/E8 level-2 restricted Q-systems,
+representation theory invariants (Serre II in E7, E7 supplied triple lattice arithmetic, AG(2,3) signed Sidon rigidity, E6/E7/E8 level-2 restricted Q-systems,
 simplicial Hodge 1-Laplacian merge residual, and FugueMax causal posets).
 
 Zero external dependencies, zero bare asserts, zero float rounding in any exact
@@ -95,7 +94,7 @@ def suite_1_serre_ii_e7() -> Dict[str, object]:
     require((len(a1_roots), len(d6_roots), len(mixed64)) == (2, 60, 64), "adjoint root split mismatch")
     require(3 + 66 + 64 == 133, "adjoint dim != 133")
 
-    # Perpendicular root systems for 3 orthogonal roots in D6: 4 of type D4 (24) + 4 of type A1^4 (8)
+    # Perpendicular-set cardinalities for three orthogonal roots: four each of size 24 and 8; no type classification.
     def dot8(u: Tuple[int, ...], v: Tuple[int, ...]) -> int:
         return sum(a * b for a, b in zip(u, v))
 
@@ -113,7 +112,7 @@ def suite_1_serre_ii_e7() -> Dict[str, object]:
         perp_sizes[len(comp)] += 1
     require(dict(perp_sizes) == {8: 4, 24: 4}, "perpendicular systems != {8:4, 24:4}")
 
-    # Cartan det(D4) = 4 vs 4 orthogonal coroots det = 16 -> exact index-2 kernel mu_2^diag
+    # Cartan det(D4) = 4 vs diagonal Gram determinant 16; no central-kernel test.
     C_D4 = [
         [Q(2), Q(-1), Q(0), Q(0)],
         [Q(-1), Q(2), Q(-1), Q(-1)],
@@ -127,14 +126,6 @@ def suite_1_serre_ii_e7() -> Dict[str, object]:
 
     # Prop 2.3 exact Q[sqrt(e)] norm & J^2 = r across multiple rational conic solutions
     # Conic: xv^2 - r * yv^2 = 4 * r * t^2
-    prop23_cases = [
-        (Q(2), Q(1), Q(3), Q(4), Q(2)),        # 16 - 2*4 = 8 = 4*2*1
-        (Q(5), Q(1), Q(7), Q(5), Q(1)),        # 25 - 5*1 = 20 = 4*5*1
-        (Q(3), Q(2), Q(5), Q(12), Q(4)),       # 144 - 3*16 = 96? Wait: 4*3*4 = 48 -> xv=6, yv=2? No 36-12=24!
-    ]
-    # Replace 3rd case with exact conic solution: r=3, t=1 -> 4*3*1 = 12; xv=6, yv=2 -> 36 - 12 = 24; xv=4, yv=2? 16-12=4.
-    # Take r=5, t=2 -> 4*5*4 = 80: xv=10, yv=2 -> 100 - 20 = 80!
-    # Take r=13, t=1 -> 4*13*1 = 52: xv=8, yv=1? 64-13=51; xv=13, yv=3 -> 169-117 = 52!!
     prop23_cases = [
         (Q(2), Q(1), Q(3), Q(4), Q(2)),
         (Q(5), Q(1), Q(7), Q(5), Q(1)),
@@ -358,7 +349,7 @@ def suite_3_kns_level2_qsystems() -> Dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# Suite 4: Paper 05 — Kapovich-Millson Unique Indecomposable E7 Triple
+# Suite 4: Supplied E7 triple lattice arithmetic (no uniqueness or indecomposability check)
 # ---------------------------------------------------------------------------
 
 def suite_4_kapovich_millson_e7_triple() -> Dict[str, object]:
@@ -375,7 +366,7 @@ def suite_4_kapovich_millson_e7_triple() -> Dict[str, object]:
     det_e7 = det_exact(C_E7)
     require(det_e7 == Q(2), "det(C_E7) != 2")
 
-    # Example 1.2 unique indecomposable triple (q, m, m):
+    # Supplied candidate triple (q, m, m); upstream uniqueness is not verified:
     # q = 3*w2 + 3*w7, m = 2*w1 + w4 (compact 6-tuple [3, 3, 2, 1, 2, 1])
     q_w = [0, 3, 0, 0, 0, 0, 3]
     m_w = [2, 0, 0, 1, 0, 0, 0]
@@ -402,20 +393,13 @@ def suite_4_kapovich_millson_e7_triple() -> Dict[str, object]:
     cc_m = (m_w[1] + m_w[4] + m_w[6]) % 2
     require(cc_q == 0 and cc_m == 0, "central character parity != 0")
 
-    # Verify E7 enumeration manifest partition arithmetic
-    total_records = 33832326
-    boundary = 861319
-    decomp = 32971006
-    exc = 1
-    require(boundary + decomp + exc == total_records, "E7 manifest partition mismatch")
-
     return {
         "det_C_E7": q_str(det_e7),
-        "unique_triple_compact": [3, 3, 2, 1, 2, 1],
+        "candidate_triple_compact": [q_w[1], q_w[6], m_w[0], m_w[3], m_w[0], m_w[3]],
+        "uniqueness_checked": False,
         "sum_dynkin": s_w,
         "sum_root_coords_exact_int": [x.numerator for x in root_coords],
         "central_char_parities": [cc_q, cc_m],
-        "manifest_total": total_records,
     }
 
 

@@ -9,9 +9,9 @@ Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero
 1. Paper 08 (Serre's Conjecture II in Type `E_7`): `E_8(240) -> E_7(126) -> 56 = 24 + 32`
    (`Spin(12)` / `D_6` half-spin, dim `32`; upstream `verify.py` writes rank-6 `spin(6, p)`)
    & `133 = 3 + 66 + 64` branching, exact `4x4` `det C_{D_4} = 4`
-   vs `16` index-2 kernel `mu_2^{diag}`, `4 D_4 (24) + 4 A_1^4 (8)` sign-parity split,
-   universal Lemma 2.2 Witt & Amer-Brumer reflection identities, universal Prop. 2.3
-   quadratic norm `N_{KF/F}(beta + v) = rho * beta` & `J^2 = r`, and Prop. 4.2 3-step chain.
+   vs `16` determinant ratio, sign-mask parity counts, scalar polynomial
+   cancellations and conditional norm-coordinate identities, and Boolean XOR
+   bookkeeping. Root perpendicular-set sizes are Python checks only.
 2. Paper 07 (Fake Projective Planes, Pair 45): universal proof of char-3 `AG(2,3)`
    `(2,2)` signed Sidon impossibility (for all `a, b, c, d : Fin 3 × Fin 3`), explicit
    `(2,2)` witness in `F_5^2 × Z_2`, and exact 4-point cap count `54` in `AG(2,3)`.
@@ -20,7 +20,7 @@ Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero
    (`x_4 = 16 + 12*sqrt(2)`), `E_7` in `Z[phi, sqrt(2)]` (`x_4 = 6*phi + 3`), and
    `E_6` in `Z[t]/(t^3 - t^2 - 2t + 1)` (`x_4 = t^2 + 2t`).
 4. Simplicial Hodge 1-Laplacian (`Higher-Order-Model-Merge`) exact `3/8` harmonic residual
-   collapsing universally to `0` on a spanning tree, plus `FugueMax` Fig. 6/7 causal-poset
+   collapsing to `0` on one specified spanning tree (all eight checked in Python), plus `FugueMax` Fig. 6/7 causal-poset
    impossibility and unique linear-extension selection.
 -/
 
@@ -66,17 +66,17 @@ def det4 (r0 r1 r2 r3 : Int × Int × Int × Int) : Int :=
     a3 * det3 b0 b1 b2 c0 c1 c2 d0 d1 d2
 
 /-- Paper 08 Lemma 3.6: the `D_4` Cartan determinant is `4` whereas four
-perpendicular coroots have Gram determinant `16`, giving exact coroot-lattice
-index `2` (`2^2 = 16 / 4`) and central kernel `mu_2^{diag}`. -/
+the displayed diagonal Gram matrix has determinant `16`, giving determinant ratio 4.
+No lattice embedding or central kernel is formalized. -/
 theorem d4_cartan_det_and_coroot_index :
     let detD4 := det4 (2, -1, 0, 0) (-1, 2, -1, -1) (0, -1, 2, 0) (0, -1, 0, 2)
     let detOrth := det4 (2, 0, 0, 0) (0, 2, 0, 0) (0, 0, 2, 0) (0, 0, 0, 2)
     detD4 = 4 ∧ detOrth = 16 ∧ detOrth = 4 * detD4 := by
   decide
 
-/-- Paper 08 perpendicular root-system split over the 8 sign triples `(s0,s1,s2)`:
-4 odd-parity triples produce `D_4` (8 + 16 = 24 roots) and 4 even-parity triples
-produce `A_1^4` (8 roots). -/
+/-- Three-bit sign-mask popcount. The following theorem checks four masks of
+each parity and literal arithmetic; it contains no roots, orthogonality or
+root-system classification. Perpendicular-set sizes are computed separately in Python. -/
 def popcount3 (m : Nat) : Nat := (m % 2) + ((m / 2) % 2) + ((m / 4) % 2)
 
 theorem e7_perp_systems_4d4_4a14 :
@@ -91,10 +91,9 @@ theorem serre_ii_lemma22_pfister_identity (a u : Int) :
     (a - 1) * (u - 1) = a * u - a - u + 1 := by
   grind
 
-/-- Paper 08 Lemma 2.2 universal Amer-Brumer reflection preservation:
-given any quadratic form values `Qf, Qz` and bilinear pairing `Bfz` with `Qf = 0`,
-the reflected vector `f' = Qz * f - 2 * Bfz * z` has quadratic value
-`Q(f') = Qz^2 * Qf - 4 * Qz * Bfz^2 + 4 * Bfz^2 * Qz = 0`. -/
+/-- Scalar polynomial cancellation with hypothetical integer values `Qf, Qz, Bfz`
+and `Qf = 0`. The quadratic-form expansion of an Amer-Brumer reflected
+vector is not formalized; only the resulting scalar expression cancels. -/
 theorem serre_ii_amer_brumer_reflection (Qf Qz Bfz : Int) (hQf : Qf = 0) :
     Qz * Qz * Qf - 4 * Qz * Bfz * Bfz + 4 * Bfz * Bfz * Qz = 0 := by
   subst hQf
@@ -144,7 +143,7 @@ theorem serre_ii_prop23_witness :
   decide
 
 /-- Paper 08 Proposition 4.2 3-step `Br(k)[2]` transport chain (`Q -> S -> S' -> Q'`):
-working in `Br(k)[2]` (modeled coordinate-wise by `Bool.xor`), with `P' = P + Q + Q'`,
+Boolean XOR bookkeeping inspired by `Br(k)[2]`; no actual Brauer group or algebra is constructed; with `P' = P + Q + Q'`,
 all three step differences and complementary index-4 algebras satisfy the exact
 Brauer-group accounting identically. -/
 theorem serre_ii_prop42_three_step_chain (Q Q' P R dn dn' : Bool) :
@@ -510,14 +509,7 @@ cleared by `24`: `24 f = f_grad + f_curl + f_harm`, with `f_grad = B1^T p`, `f_c
 `f_harm = 3 h`, and pairwise exact orthogonality (`0` cross inner products) giving
 `||f_harm||^2 / ||24 f||^2 = 216 / 576 = 3/8`. -/
 theorem hodge_exact_orthogonal_split_3_8 :
-    -- 24*f = (0, 0, 24, 0, 0)
-    -- Choose potential p = (-2, -5, -8, 15) => B1^T p = (p1-p0, p2-p1, p3-p2, p0-p3, p2-p0) = (-3, -3, 23, -17, -6)?
-    -- Wait: check exact solution of B1^T p + B2 q + 3 h = 24 f!
-    -- Since B1(24f) = (0, 0, -24, 24) and B2^T(24f) = 0 => q = 0!
-    -- Solve B1 B1^T p = B1(24f) = (0, 0, -24, 24) with p0 = 0:
-    -- v0: 3p0 - p1 - p2 - p3 = 0; v1: -p0 + 2p1 - p2 = 0; v2: -p0 - p1 + 3p2 - p3 = -24; v3: -p0 - p2 + 2p3 = 24
-    -- Set p = (0, -3, -6, 9): v0: 3+6-9=0, v1: -6+6=0, v2: 3-18-9=-24, v3: 6+18=24! EXACT!!
-    -- Then f_grad = B1^T p = (-3, -3, 15, -9, -6), f_curl = (0,0,0,0,0), f_harm = 3*(1,1,3,3,2) = (3,3,9,9,6)!
+    -- Fixed decomposition with gradient potential (0, -3, -6, 9) and zero curl.
     let fg := (-3, -3, 15, -9, -6)
     let fh := (3, 3, 9, 9, 6)
     fg.1 + fh.1 = 0 ∧ fg.2.1 + fh.2.1 = 0 ∧ fg.2.2.1 + fh.2.2.1 = 24 ∧
