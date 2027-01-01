@@ -1,0 +1,42 @@
+import MetallicWittWallSunSunCore
+
+open MetallicWittWallSunSunCore
+
+#print axioms choose_absorption
+#print axioms prime_dvd_mul_nat
+#print axioms prime_dvd_mul_int
+#print axioms prime_sq_dvd_mul_of_coprime
+#print axioms prime_dvd_choose
+#print axioms prime_choose_pred_mod_p
+#print axioms int_add_pow_binom
+#print axioms prime_freshmans_dream
+#print axioms fermat_little_nat
+#print axioms fermat_little_odd_int
+#print axioms euler_legendre_sector
+#print axioms matM_cayley_hamilton
+#print axioms matM_pow_eq_lucas
+#print axioms lucasL_eq_U_sum
+#print axioms matM_pow_double_decomp
+#print axioms lucas_cassini_identity
+#print axioms lucas_neighbor_identities
+#print axioms qQuad_binom
+#print axioms qQuad_binet_relations
+#print axioms lucasL_odd_binomial_identity
+#print axioms witt_s1_integrality_and_harmonic_lucas_law
+#print axioms lucasU_prime_mod_p
+#print axioms metallic_clock_universal_witt_carry_and_wss_equiv
+#print axioms matPow_near_identity_mod_p2
+#print axioms pisano_period_lift_exact_equivalence
+#print axioms naive_M_minus_I_pow_p_universal_obstruction
+#print axioms naive_M1_minus_I_cube_witness
+#print axioms mersenne_mod4_eq_3
+#print axioms prime_mod4_eq3_gaussian_inert
+#print axioms mersenne_prime_never_gaussian_or_fermat_shift
+#print axioms fermat_shift_prime_has_pow2_root_and_mod4_eq1
+#print axioms matM_trace_eq_lucasL
+#print axioms powModNat_sound
+#print axioms matPowModNat_sound
+#print axioms lucasLModNat_sound
+#print axioms pell_wall_sun_sun_13_inert_and_31_split_witness
+#print axioms generalized_wall_sun_sun_witnesses_m4_to_12
+#print axioms fermat_shift_pow2_root_witnesses
