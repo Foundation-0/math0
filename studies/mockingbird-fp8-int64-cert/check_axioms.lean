@@ -1,0 +1,33 @@
+import MockingbirdCert
+
+#print axioms MockingbirdCert.a2_cleared_factor
+#print axioms MockingbirdCert.a2_fixed_point_one
+#print axioms MockingbirdCert.a2_fixed_point_zero
+#print axioms MockingbirdCert.a2_jet_at_one
+#print axioms MockingbirdCert.a2_quad_nonneg
+#print axioms MockingbirdCert.a2_quad_le_20
+#print axioms MockingbirdCert.a2_cubic_contraction_cleared
+#print axioms MockingbirdCert.cert8_step8_offsets
+#print axioms MockingbirdCert.cert8_step8_jet_at_one
+#print axioms MockingbirdCert.ortho_margin_binary64_gap
+#print axioms MockingbirdCert.ortho_margin_fp32_gap
+#print axioms MockingbirdCert.wrap64Add_comm
+#print axioms MockingbirdCert.wrap64Add_assoc
+#print axioms MockingbirdCert.wrap64Add_zero_left
+#print axioms MockingbirdCert.wrap64Add_zero_right
+#print axioms MockingbirdCert.foldWrap64_mod
+#print axioms MockingbirdCert.foldWrap64_append
+#print axioms MockingbirdCert.foldWrap64_swap
+#print axioms MockingbirdCert.foldWrap64_reverse
+#print axioms MockingbirdCert.treeEvalWrap64_eq_foldWrap64
+#print axioms MockingbirdCert.termMax40_val
+#print axioms MockingbirdCert.int64_nmax_flat_exact
+#print axioms MockingbirdCert.int64_nmax_shifted_and_caps
+#print axioms MockingbirdCert.ceilSum_sandwich
+#print axioms MockingbirdCert.allRangeB_sound
+#print axioms MockingbirdCert.two_slice_e4m3_unit_bound
+#print axioms MockingbirdCert.two_slice_e4m3_attained_529
+#print axioms MockingbirdCert.two_slice_vs_975e4_and_bf16
+#print axioms MockingbirdCert.two_slice_binade_scaling
+#print axioms MockingbirdCert.peak_binade_witness_529_256
+#print axioms MockingbirdCert.split_flags_band_exit_falsifiers
