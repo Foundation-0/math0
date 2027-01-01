@@ -1,0 +1,2 @@
+opposite=4211743 interior_patterns=63 symmetric_shells=283168906 quick_pass=1442266
+5x5 span=4 outer=4211743 pairs=4331065 canonical=50330 shells=881581528 centers=6 candidates=8 horizontal=0 all=0 spanning=0

@@ -1,0 +1,747 @@
+{
+  "binary": {
+    "cases": 316,
+    "departures": {
+      "free3": 3,
+      "free4": 15,
+      "free5": 255,
+      "path3": 1,
+      "path4": 1,
+      "path5": 3,
+      "path6": 7,
+      "path7": 31
+    },
+    "first_k": {
+      "3": [
+        8,
+        6
+      ],
+      "4": [
+        16,
+        14
+      ],
+      "5": [
+        32,
+        30
+      ],
+      "6": [
+        64,
+        62
+      ],
+      "7": [
+        128,
+        126
+      ],
+      "8": [
+        256,
+        254
+      ],
+      "9": [
+        512,
+        510
+      ],
+      "10": [
+        1024,
+        1022
+      ]
+    }
+  },
+  "box": {
+    "horizontal": {
+      "directions": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "distinct": 6859,
+      "minimal_supports": 5,
+      "minimum_tests": 5,
+      "rank": 18,
+      "singleton_constraints": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "nullities": [
+      [
+        "different",
+        1,
+        152
+      ],
+      [
+        "different",
+        3,
+        22
+      ],
+      [
+        "different",
+        4,
+        24
+      ],
+      [
+        "different",
+        5,
+        28
+      ],
+      [
+        "different",
+        6,
+        68
+      ],
+      [
+        "different",
+        7,
+        4
+      ],
+      [
+        "different",
+        8,
+        40
+      ],
+      [
+        "different",
+        9,
+        4
+      ],
+      [
+        "different",
+        11,
+        40
+      ],
+      [
+        "equal",
+        2,
+        10
+      ],
+      [
+        "equal",
+        3,
+        28
+      ],
+      [
+        "equal",
+        4,
+        20
+      ],
+      [
+        "equal",
+        5,
+        6
+      ],
+      [
+        "equal",
+        6,
+        8
+      ],
+      [
+        "equal",
+        8,
+        2
+      ],
+      [
+        "equal",
+        11,
+        4
+      ]
+    ],
+    "surviving_caps": [
+      [
+        2415,
+        2415,
+        4
+      ],
+      [
+        3945,
+        3945,
+        4
+      ]
+    ],
+    "totals": {
+      "different": 100832,
+      "equal": 9992
+    }
+  },
+  "bridge": true,
+  "cap_screen": [
+    221,
+    236405,
+    460
+  ],
+  "charts": {
+    "binary": {
+      "at32": [
+        32,
+        32
+      ],
+      "at4": [
+        4,
+        4
+      ],
+      "equal": 125,
+      "exceptions": []
+    },
+    "decimal": {
+      "at32": [
+        10,
+        340
+      ],
+      "at4": [
+        1,
+        16
+      ],
+      "equal": 0,
+      "exceptions": []
+    },
+    "gold": {
+      "at32": [
+        26,
+        26
+      ],
+      "at4": [
+        4,
+        4
+      ],
+      "equal": 125,
+      "exceptions": []
+    },
+    "lucas": {
+      "at32": [
+        26,
+        36
+      ],
+      "at4": [
+        2,
+        0
+      ],
+      "equal": 0,
+      "exceptions": []
+    },
+    "pell": {
+      "at32": [
+        30,
+        77
+      ],
+      "at4": [
+        4,
+        6
+      ],
+      "equal": 0,
+      "exceptions": []
+    },
+    "plastic": {
+      "at32": [
+        16,
+        20
+      ],
+      "at4": [
+        2,
+        0
+      ],
+      "equal": 5,
+      "exceptions": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "ternary": {
+      "at32": [
+        27,
+        144
+      ],
+      "at4": [
+        3,
+        9
+      ],
+      "equal": 0,
+      "exceptions": []
+    },
+    "tribonacci": {
+      "at32": [
+        66,
+        40
+      ],
+      "at4": [
+        4,
+        4
+      ],
+      "equal": 1,
+      "exceptions": [
+        4
+      ]
+    }
+  },
+  "checks": 1046902,
+  "cube": {
+    "span3": {
+      "directions": [
+        [
+          -4,
+          -2
+        ],
+        [
+          -4,
+          0
+        ],
+        [
+          -3,
+          4
+        ],
+        [
+          -2,
+          -4
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "distinct": 11786,
+      "minimal_supports": 77,
+      "minimum_tests": 22,
+      "rank": 57,
+      "singleton_constraints": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ]
+      ]
+    },
+    "span4": {
+      "directions": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "distinct": 4,
+      "minimal_supports": 3,
+      "minimum_tests": 3,
+      "rank": 4,
+      "singleton_constraints": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "geometry": {
+    "first_bad": [
+      1,
+      -4,
+      -1
+    ],
+    "group": [
+      [
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "projective_odd": 380,
+    "sphere_sizes": {
+      "1": 34,
+      "2": 50,
+      "3": 66,
+      "4": 82,
+      "5": 98,
+      "6": 114,
+      "cube": 82,
+      "oblique": 114
+    }
+  },
+  "gluing": [
+    32,
+    64,
+    4
+  ],
+  "gold": {
+    "dots": [
+      [
+        -2,
+        -1,
+        6
+      ],
+      [
+        0,
+        -1,
+        30
+      ],
+      [
+        0,
+        1,
+        30
+      ]
+    ],
+    "grids": [
+      144,
+      27720
+    ]
+  },
+  "laver": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "lean": 42,
+  "ostrowski": {
+    "at4": {
+      "constant_cf_1": [
+        4,
+        4
+      ],
+      "constant_cf_2": [
+        4,
+        6
+      ],
+      "constant_cf_3": [
+        3,
+        9
+      ],
+      "constant_cf_4": [
+        4,
+        6
+      ],
+      "constant_cf_5": [
+        3,
+        9
+      ],
+      "constant_cf_6": [
+        2,
+        12
+      ],
+      "constant_cf_7": [
+        1,
+        16
+      ],
+      "integer_radix_1": [
+        4,
+        4
+      ],
+      "integer_radix_2": [
+        3,
+        9
+      ],
+      "integer_radix_3": [
+        4,
+        6
+      ],
+      "integer_radix_4": [
+        3,
+        9
+      ],
+      "integer_radix_5": [
+        2,
+        12
+      ],
+      "integer_radix_6": [
+        1,
+        16
+      ],
+      "integer_radix_7": [
+        1,
+        16
+      ],
+      "metallic_1": [
+        4,
+        4
+      ],
+      "metallic_2": [
+        3,
+        9
+      ],
+      "metallic_3": [
+        4,
+        6
+      ],
+      "metallic_4": [
+        3,
+        9
+      ],
+      "metallic_5": [
+        2,
+        12
+      ],
+      "metallic_6": [
+        1,
+        16
+      ],
+      "metallic_7": [
+        1,
+        16
+      ]
+    },
+    "first": {
+      "14": 2,
+      "4": 702,
+      "6": 18,
+      "9": 6,
+      "None": 1
+    }
+  },
+  "pell_counts": [
+    2,
+    4,
+    12,
+    30,
+    80,
+    208,
+    546
+  ],
+  "rejections": [
+    "flipped sign 2",
+    "flipped sign 3",
+    "flipped sign 4",
+    "flipped sign 5",
+    "non-dyadic input",
+    "integer word disguised as signs",
+    "delete two",
+    "duplicate point",
+    "move one",
+    "central orbit",
+    "remove test span3",
+    "remove test span4",
+    "remove test horizontal",
+    "restore banned 3",
+    "restore banned 4",
+    "restore banned 5",
+    "restore banned 6",
+    "false closure count",
+    "mask 10",
+    "phase minus one",
+    "lost multiplicity",
+    "false gluing"
+  ],
+  "signs": {
+    "0": {
+      "lifts": 2,
+      "nearest_multiplicities": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rank": 0
+    },
+    "1": {
+      "lifts": 4,
+      "nearest_multiplicities": [
+        [
+          1,
+          4
+        ]
+      ],
+      "rank": 0
+    },
+    "2": {
+      "lifts": 8,
+      "nearest_multiplicities": [
+        [
+          1,
+          8
+        ],
+        [
+          16,
+          8
+        ]
+      ],
+      "rank": 1
+    },
+    "3": {
+      "lifts": 16,
+      "nearest_multiplicities": [
+        [
+          1,
+          144
+        ],
+        [
+          16,
+          112
+        ]
+      ],
+      "rank": 4
+    },
+    "4": {
+      "lifts": 32,
+      "nearest_multiplicities": [
+        [
+          1,
+          37536
+        ],
+        [
+          4,
+          26880
+        ],
+        [
+          16,
+          1120
+        ]
+      ],
+      "rank": 11
+    }
+  },
+  "triangle": {
+    "normalized_gaps": [
+      -4,
+      -2,
+      0,
+      "-16/5"
+    ],
+    "order_differences": 5168,
+    "phase_gauges": 4096
+  }
+}
