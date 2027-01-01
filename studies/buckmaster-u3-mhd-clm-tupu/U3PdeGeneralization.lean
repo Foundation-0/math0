@@ -1,10 +1,8 @@
 /-
-Zero-import Lean 4.37.1 formalization of the exact algebraic identities behind
-self-similar PDE blowup generalization across 3D Navier-Stokes, 3D MHD (viscous,
-ideal, Hall), 2D inviscid Boussinesq, 3D axisymmetric Euler with swirl, 1D
-De Gregorio / CLM, and polar quadratic grading x = 1 - u^2.
-
-Prelude only (no imports). All identities use exact Int / Nat arithmetic.
+Zero-import Lean arithmetic for self-similar scaling coefficients,
+generic symmetric forms, parity and polar polynomial identities.
+PDE-to-coefficient derivations, weighted estimates and profile existence
+are not formalised. All identities use exact Int / Nat arithmetic.
 -/
 
 /-! ## Section 1: Self-similar weighted origin drift and high-order compression -/
@@ -114,6 +112,7 @@ theorem gamma4_bouss2d_safe_vs_fail :
 
 /-! ## Section 2: 1D De Gregorio C^1 shrinking no-go and CLM exact CSS -/
 
+/-- Conditional arithmetic: the scaling law at a = alpha = 1 is an assumption. -/
 theorem degregorio_c1_nogo (mu c0 : Int) (h : 1 * (mu + 1 * c0) = c0 - 1) :
     mu = -1 := by
   omega
@@ -266,6 +265,7 @@ theorem mhd_viscous_highk_recovery (nu eta alpha sigma : Int)
     omega
   exact ⟨by omega, by omega⟩
 
+/-- Evaluates one supplied form (nu = eta = 0, alpha = -1, sigma = 2); not a theorem of ideal MHD. -/
 theorem mhd_ideal_indefinite_all_k (k2 : Int) :
     0 < mhdQuad 0 0 k2 (-1) 2 1 1 ∧ mhdQuad 0 0 k2 (-1) 2 1 (-1) < 0 := by
   simp only [mhdQuad]
@@ -419,8 +419,8 @@ theorem tupu_legendre_p3_eigenvalue (u : Int) :
       4 * (-12 * (2 - 12 * u ^ 2 + 15 * u ^ 4 - 5 * u ^ 6)) := by
   grind
 
-/-- Exact integer gain witness on the polar cell h = 10^-4 (delta = 10^-2):
-    SplineCells.Q radius^2 = (2h - h^2)/4 > 4999/10^8, while Tupu deg-3 remainder bound^2 < 20/10^24,
-    certifying ratio > 1.5 * 10^9 without floating point. -/
+/-- Arithmetic comparison of two supplied rational bounds. Lean does not
+    establish the spline-radius or polynomial-remainder bounds themselves.
+    The comparison is between a constant interval and a degree-3 polynomial. -/
 theorem tupu_polar_h1e4_gain_over_billion :
     (15 * 10 ^ 8 : Int) ^ 2 * 20 < 4999 * (10 ^ 16 : Int) := by decide
