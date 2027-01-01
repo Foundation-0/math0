@@ -1,0 +1,6 @@
+name = "lorentzianCausalReconstruction"
+defaultTargets = ["LorentzianCausalReconstruction"]
+
+[[lean_lib]]
+name = "LorentzianCausalReconstruction"
+moreLeanArgs = ["-DwarningAsError=true"]
