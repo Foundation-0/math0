@@ -1,0 +1,11 @@
+command: rm -rf .lake && lake build --wfail
+toolchain: Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36
+source scan of Hunt.lean: import Init only; 0 sorry, 0 admit, 0 axiom, 0 native_decide
+
+info: hunt: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+[3/5] Built Hunt
+info: Hunt.lean:124:0: 'Hunt.groupCSS' depends on axioms: [propext]
+info: Hunt.lean:125:0: 'Hunt.certificate' depends on axioms: [propext, Classical.choice]
+Build completed successfully (5 jobs).
+FRESH_BUILD_RC=0

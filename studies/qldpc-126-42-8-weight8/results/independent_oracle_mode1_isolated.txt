@@ -1,0 +1,31 @@
+independent CSS oracle: [[126, 42, 8]] from 16 exponents in C_21
+PASS  n = 126 physical qubits
+PASS  H_X and H_Z each have exactly 42 rows
+PASS  H_X H_Z^T = 0 (mod 2): all 1764 check pairs overlap evenly
+PASS  integer overlap histogram {0: 1302, 2: 462}, no odd overlaps
+PASS  rank_F2(H_X) = 42 (got 42)
+PASS  rank_F2(H_Z) = 42 (got 42)
+PASS  k = 126 - 42 - 42 = 42 logical qubits
+PASS  max row weights (w_X, w_Z) = (8, 8); every row has weight 8
+PASS  H_X: max column weight q = 3
+PASS  H_X: column weight distribution {3: 84, 2: 42}
+PASS  H_Z: max column weight q = 3
+PASS  H_Z: column weight distribution {3: 84, 2: 42}
+PASS  H_Z (certifies d_X): enumerated 333502 subsets of size <= 3
+PASS  H_Z (certifies d_X): all 333502 syndromes of size <= 3 distinct (injectivity)
+PASS  H_Z (certifies d_X): tested all 10009125 four-subsets, zero collisions with size <= 3
+PASS  H_Z (certifies d_X): no nonzero kernel word of weight <= 7 (d >= 8)
+PASS  H_X (certifies d_Z): enumerated 333502 subsets of size <= 3
+PASS  H_X (certifies d_Z): all 333502 syndromes of size <= 3 distinct (injectivity)
+PASS  H_X (certifies d_Z): tested all 10009125 four-subsets, zero collisions with size <= 3
+PASS  H_X (certifies d_Z): no nonzero kernel word of weight <= 7 (d >= 8)
+PASS  L_X has exact weight 8
+PASS  L_Z has exact weight 8
+PASS  H_Z L_X^T = 0: L_X commutes with every Z check
+PASS  H_X L_Z^T = 0: L_Z commutes with every X check
+PASS  rank([H_X; L_X]) = 43: L_X is not an X stabilizer
+PASS  rank([H_Z; L_Z]) = 43: L_Z is not a Z stabilizer
+PASS  L_X . L_Z = 1 (mod 2): the two logicals anticommute
+PASS  L_X intersect L_Z = {0}
+PASS  d_X = 8 and d_Z = 8 exactly (lower bound 8, witness 8)
+ORACLE VERDICT: EXACT_CERTIFIED [[126, 42, 8]] (d_X = d_Z = 8, w = 8, q = 3, k = 42)

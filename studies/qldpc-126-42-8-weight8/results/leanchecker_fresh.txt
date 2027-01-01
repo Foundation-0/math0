@@ -1,0 +1,9 @@
+command: lake env leanchecker --fresh   (run in the fresh-build directory, Lean 4.37.1)
+note: invoked via "lake env" so LEAN_PATH points at the built oleans;
+      a bare invocation without LEAN_PATH cannot locate the module oleans.
+
+run 1 (against the first fresh build):  exit code 0, output: LEANCHECKER_RC=0
+run 2 (against the second fresh build, after rm -rf .lake && lake build --wfail):
+      exit code 0, output: LEANCHECKER_FRESH_RC=0
+
+Both fresh-kernel replays of Hunt.lean returned RC=0.
