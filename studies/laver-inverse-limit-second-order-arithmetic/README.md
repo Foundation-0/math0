@@ -34,3 +34,7 @@ Run `sh reproduce.sh`. It needs Python 3 and the Lean toolchain named in
 - `py/verify_laver.py`: exact checks on the tables of width 1 to 8, and on partitions up to width 12.
 - `results/`: recorded output.
 - `SHA256SUMS`: hashes of all files.
+
+## Companion paper reconstruction
+
+[The Drápal-threshold companion](../laver-second-order-arithmetic/README.md) (#360) supplies a written multiplication argument, finite checks and a text-only uncompiled blueprint with custom axioms. The present package is the compiled implementation for the statements in its table above; no extra formal coverage is implied by the companion.
