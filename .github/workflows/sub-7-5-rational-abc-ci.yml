@@ -1,0 +1,35 @@
+name: Verify sub-7-5 rational abc package
+
+on:
+  pull_request:
+    paths:
+      - 'studies/sub-7-5-rational-abc-and-threshold-decoupling/**'
+      - '.github/workflows/sub-7-5-rational-abc-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/sub-7-5-rational-abc-and-threshold-decoupling/**'
+      - '.github/workflows/sub-7-5-rational-abc-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/sub-7-5-rational-abc-and-threshold-decoupling
+          use-github-cache: false
+          build: false
+      - name: Build, strict compile, kernel replay, axiom audit and exact-Q oracle
+        working-directory: studies/sub-7-5-rational-abc-and-threshold-decoupling
+        run: |
+          lake exe cache get
+          bash scripts/check-package.sh

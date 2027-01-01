@@ -1,0 +1,33 @@
+name = "Sub75RationalAbc"
+version = "0.1.0"
+allowNonModules = true
+
+[leanOptions]
+weak.linter.concreteInstances = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+# Stock upstream proof of the explicit rational abc conjecture (100% unmodified).
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16" # 6b1a33c
+
+# Pure-Init exact rational certificate (zero Mathlib or upstream imports).
+[[lean_lib]]
+name = "Sub75ExactCertificateInit"
+srcDir = "lean"
+roots = ["Sub75ExactCertificateInit"]
+
+# Full sub-7.375 projective abc engine, threshold decoupling, and Belyi-Syzygy fusion.
+[[lean_lib]]
+name = "Sub75ProjectiveAbc"
+srcDir = "lean"
+roots = [
+  "DiscreteGumbelProjective",
+  "Sub74ProjectiveAbc",
+  "BelyiSyzygyAbcFusion",
+]
