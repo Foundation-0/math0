@@ -1,0 +1,51 @@
+B depth 3 enumeration 760 plans, minimum 13
+B reference 11 4 optimized 13 3
+width 8 reference 34 6 optimized 38 5 norm 21
+width 12 reference 53 7 optimized 63 5 norm 28
+width 16 reference 72 7 optimized 80 6 norm 35
+width 24 reference 110 8 optimized 142 6 norm 49
+H reference 14 5 optimized 15 4
+width 8 reference 40 7 optimized 42 6 norm 48
+width 12 reference 62 8 optimized 69 6 norm 64
+width 16 reference 84 8 optimized 88 7 norm 80
+width 24 reference 128 9 optimized 154 7 norm 112
+constant 1441 binary 8 chosen 6 depth 6
+constant 3327 binary 18 chosen 6 depth 6
+constant 3329 binary 6 chosen 6 depth 4
+constant 20159 binary 20 chosen 6 depth 6
+constant 41978 binary 19 chosen 9 depth 8
+constant 8380417 binary 20 chosen 4 depth 4
+constant 58728449 binary 8 chosen 6 depth 6
+constant DAGs 389 binary/chosen 6398 3738
+Plonky3 B16 lift gates 63 depth 6 signed bits 61
+Plonky3 B24 lift gates 103 depth 7 signed bits 61
+Plonky3 G12 lift gates 45 depth 6 signed bits 127
+G12 fixed division gates 5 additions 33 32
+Plonky3 G16 lift gates 64 depth 6 signed bits 127
+G16 fixed division gates 9 additions 41 40
+Plonky3 G8 lift gates 27 depth 5 signed bits 127
+G8 fixed division gates 2 additions 23 22
+Plonky3 K16 lift gates 63 depth 6 signed bits 61
+Plonky3 K24 lift gates 103 depth 7 signed bits 61
+Plonky3 M16 lift gates 45 depth 6 signed bits 48
+Plonky3 M24 lift gates 69 depth 7 signed bits 54
+HorizenLabs B16 lift gates 333 depth 14 signed bits 61
+HorizenLabs B24 lift gates 487 depth 14 signed bits 61
+HorizenLabs G12 lift gates 526 depth 25 signed bits 127
+HorizenLabs G16 lift gates 694 depth 26 signed bits 127
+HorizenLabs G8 lift gates 346 depth 25 signed bits 127
+3329 rounded extrema -1664 1664 witnesses -31625 -31626
+8380417 rounded extrema -6283009 6283008 witnesses -2143289344 2143289343
+3329 radix-four groups 63
+3329 forward radius 16180
+3329 uniform resets 52 peaks 6656 13312 26624 14664 29328 32032 29600
+3329 specific resets 48 peaks 6656 13312 26624 14175 28296 29455 32039
+3329 wide resets 0 peaks 6656 13312 26624 53248 106496 212992 425984
+3329 basis entries 131072 edge vectors 14
+8380417 radix-four groups 127
+8380417 forward radius 42035253
+8380417 signature resets 0 peaks 16760832 33521664 67043328 134086656 268173312 536346624 1072693248 2145386496
+8380417 basis entries 131072 edge vectors 15
+circuits 22 gates 3053
+mutations rejected 18840
+PASS

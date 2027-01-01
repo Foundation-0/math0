@@ -1,0 +1,25 @@
+{
+  "release": "4.37.1",
+  "source": "CryptoCircuitSoundness.lean",
+  "source_sha256": "01e4ba2e1b02f2fff76f47f9742e79c7f7dfdfbd4738133507c0e99655fc1709",
+  "imports": [
+    "Init"
+  ],
+  "theorems": 44,
+  "arguments": [
+    "-j1",
+    "-M",
+    "1500",
+    "-DwarningAsError=true"
+  ],
+  "guard_pool": "lean",
+  "minimum_available_gib": 8,
+  "timeout_seconds": 600,
+  "exit_status": 0,
+  "diagnostics": [],
+  "cpu_affinity_count": 1,
+  "omp_threads": 1,
+  "gpu_visible": false,
+  "child_peak_rss_kib": 462744,
+  "aggregate_sample_peak_kib": 488240
+}
