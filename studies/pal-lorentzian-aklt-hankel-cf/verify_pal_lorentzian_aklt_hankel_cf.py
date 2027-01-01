@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-"""Independent exact-arithmetic verifier for the Pal_n Lorentzian, 3D Ising
-char-2 Hasse-Frobenius, AKLT finite-L / Marshall no-go, and Pickett-Coleman
-Tangent-Hankel Wallis study.
-
-Pure Python 3 standard library only; exact int/Fraction arithmetic only
-(zero floats, zero bare asserts); byte-identical across -I -B, -I -O -B,
-and -I -B -W error.
+"""Finite exact arithmetic replay, not general graph, Ising or spin-chain proofs.
+Legacy labels are identifiers; graph/series/rank/nullspace/determinant tests are finite.
 """
 
 from fractions import Fraction
