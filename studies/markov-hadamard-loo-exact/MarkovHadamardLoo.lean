@@ -1,8 +1,8 @@
 /-
 Zero-import Lean 4.37.1 formalization of:
-  Part I:   Markov mean-value-theorem (MVT) polynomial ball soundness,
-            sharp Legendre/Chebyshev Markov derivative bounds, Rump SPD
-            perturbation transfer, and Lehmann-Temple eigenvalue lower bounds;
+  Part I:   Ball arithmetic, conditional enclosure transfer, comparisons
+            of supplied Markov constants, algebraic perturbation transfer,
+            and rearrangement of an assumed spectral residual;
   Part II:  16-point Walsh-Hadamard butterfly (PAIR(1,2,4,8)) over Int^16:
             exact involution W(W(x)) = 16*x, inner-product preservation,
             and Parseval energy conservation;
@@ -51,8 +51,7 @@ theorem ball_scale_nonneg_sound (c : Int) (hc : 0 ≤ c) (b : Ball) (x : Int)
   have he2 : c * (b.mid + b.rad) = c * b.mid + c * b.rad := Int.mul_add c b.mid b.rad
   omega
 
-/-- Markov MVT ball enclosure soundness: if `|p(x) - p(m)| <= M * |x - m|` on `[m - r, m + r]`
-    with `M >= 0`, then `⟨p(m), M * r⟩` rigorously encloses `p(x)` for every `x` in `⟨m, r⟩`. -/
+/-- Conditional enclosure unfolding: the hypothesis hmvt already states the bound. No derivative or mean-value theorem is formalized. -/
 theorem markov_mvt_ball_sound (p : Int → Int) (m r M x : Int)
     (hM : 0 ≤ M) (hx : inBall ⟨m, r⟩ x)
     (hmvt : -(M * r) ≤ p x - p m ∧ p x - p m ≤ M * r) :
@@ -131,7 +130,7 @@ theorem rump_spd_perturbation (qA qE c eps norm2 : Int)
 
 /-- Exact cleared-denominator Lehmann-Temple lower bound:
     if spectral residual satisfies `q2 - (l1 + l2)*q1 + l1*l2*q0 >= 0` with `q1 < l2 * q0`,
-    then `l1 * (l2 * q0 - q1) >= l2 * q1 - q2` (i.e. Temple quotient `<= l1`). -/
+    then the stated rearrangement holds. Deriving the spectral residual from an operator and gap is outside this formalization. -/
 theorem lehmann_temple_lower_bound (l1 l2 q0 q1 q2 : Int)
     (hspec : 0 ≤ q2 - (l1 + l2) * q1 + l1 * l2 * q0) :
     l2 * q1 - q2 ≤ l1 * (l2 * q0 - q1) := by
