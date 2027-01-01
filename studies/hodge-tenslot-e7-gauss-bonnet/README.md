@@ -43,4 +43,12 @@ sha256sum -c SHA256SUMS.txt
 
 ## Attribution and limits
 
-Historical names and external project labels in the identifiers and archived output are retained for reproducibility only. The original external works and their versions were not independently established in this study, and their supposed statements are withdrawn as source claims; no novelty or priority is asserted. The formula self-check is intentionally reported as such, rather than an independently derived external theorem.
+The original verifier identified the following antecedents. Credit is retained here whether or not the source claims can be independently verified. The original author did not record source revisions, so none of these is presented as a pinned version used in this study.
+
+- Tavis Rudd, [elliptic-integral-hodge](https://github.com/tavisrudd/elliptic-integral-hodge), *The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves*: named for the principal-minor, Bruhat-Tits and ten-slot questions, including the original label prob:ten-slots. The current public README is accessible; the version used and the designated problem text are not established.
+- [Stratum Research Group / TensorSAT](https://github.com/Stratum-Research-Group/TensorSAT): named for the SWAP, butterfly and rank comparisons. Current public README accessible; original revision and source statements not independently checked.
+- [ContinuumCoder / Exceptional-Cases](https://github.com/ContinuumCoder/Exceptional-Cases): named for the root-subsystem, Toeplitz and F3² material. This repository identifier was recorded in the original verifier; its README was not accessible here, and the version used is unknown.
+- OpenAI Hadwiger–Nelson note, described as chrom7 in the original verifier: named for the degree-counting and triangle-list examples. Exact note, author list, URL and version are not identified.
+- Serre II, KNS Q-system and FPP: original labels associated with the third suite; exact works or paper versions have not been identified.
+
+The source statements themselves have not been independently checked against these antecedents. The preceding arithmetic scope is all that is certified; no novelty or priority is asserted. The formula self-check is intentionally reported as such, rather than an independently derived external theorem.

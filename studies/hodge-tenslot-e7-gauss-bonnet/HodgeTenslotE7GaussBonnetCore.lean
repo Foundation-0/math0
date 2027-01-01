@@ -403,11 +403,7 @@ theorem catalan_succ_ge_double (m : Nat) (hm : 1 ≤ m) :
     rw [hc0, Nat.mul_one] at hsum
     omega
 
-/-- **Theorem 1.1 (Exact `m = 5` Variety-Dimension Wall & Universal `m >= 5` Deficit).**
-    The projective dimension of the `(m+1)`-pin evaluation kernel `C_m - 2^(m-1) - 1`
-    stays at or below the abelian variety dimension `(m - 1)^2` for `m <= 4`
-    (deficit `-4` at `m = 4`), crosses sharply to `+9` (`25 > 16`) at `m = 5`,
-    and stays strictly positive for ALL `m >= 5`. -/
+/-- Theorem 1.1: comparisons of the stated Catalan formula with (m-1)^2, not a variety dimension theorem. -/
 theorem catalan_variety_deficit_phase_transition :
     (catalan 2 = 2 ∧ catalan 3 = 5 ∧ catalan 4 = 14 ∧ catalan 5 = 42 ∧ catalan 6 = 132 ∧ catalan 7 = 429) ∧
     (catalan 4 - 2 ^ 3 - 1 + 4 = (4 - 1) ^ 2) ∧
@@ -640,7 +636,7 @@ def checkM2BruhatTits : Bool :=
     -- Linearly independent mod 2 on words 0 and 1: P0=[0,1], gH2=[1,1]
     let trivIndep := (p0.getD 0 0 % 2 == 0) && (p0.getD 1 0 % 2 != 0) &&
                      (gH2.getD 0 0 % 2 != 0) && (gH2.getD 1 0 % 2 != 0)
-    -- Abelian surface Y: raw div by 4 (v2=2), alpha_Y=[1,0] mod 2 on words 0,1 -> closes H_2!
+    -- Explicit four-row Y: finite divisibility and rank data.
     let yExact := ws.all (fun w => evalAbelianSurfaceY slotsTriv w % 4 == 0)
     let yPrim := ws.map (fun w => evalAbelianSurfaceY slotsTriv w / 4)
     let yCloses := (yPrim.getD 0 0 % 2 != 0) && (yPrim.getD 1 0 % 2 == 0) &&
@@ -655,12 +651,7 @@ def checkM2BruhatTits : Bool :=
     p0Exact && pSameMod2 && p0HasOdd && trivIndep && yExact && yCloses && sDiv3 && sIndep
   | _ => false
 
-/-- **Theorem 1.4 (Exhaustive `m = 2` Bruhat-Tits Quotients: `p = 2` Trivalent & `p = 3` 4-Star).**
-    Exhaustively over all `16` words:
-    - On the `p = 2` trivalent tree, `P_2` has rank `1` mod `2` (`H_2 / P_2 = Z/2Z`) and the
-      explicit abelian surface `Y = [(1,1),(1,-1),(1,0),(0,1)]` closes `H_2` to rank `2/2`.
-    - On the `p = 3` 4-star, `P_3` has rank `1` mod `3` while `(P_0 + 2 P_1)/3` is integral
-      and lifts the mod-3 rank to `2/2` (`H_3 / P_3 = Z/3Z`). -/
+/-- Theorem 1.4: finite 16-word arithmetic and rank checks on the two stated configurations, not a geometric quotient theorem. -/
 theorem bruhat_tits_m2_trivalent_and_star4_quotients :
     (noncrossingMatchings 4).length = 2 ∧ checkM2BruhatTits = true := by
   decide
@@ -1801,7 +1792,7 @@ theorem exists_nonzero_fin {n : Nat} (f : Fin n → Int) :
     For ALL `R : Nat` and ANY nonzero integer `d`, NO `(R+1) x R` integer matrix `A` and
     `R x (R+1)` integer matrix `B` satisfy `A * B = d * I_{R+1}` (fraction-free inductive
     elimination). In particular, at `R = 16`, no rank-16 factorization can realize `d * I_{17}`
-    (`17`-token exact associative recall). -/
+    (the stated R=16 integer matrix example). -/
 theorem matrix_rank_factorization_wall :
     (∀ (R : Nat) (d : Int), d ≠ 0 →
       ∀ (A : Fin (R + 1) → Fin R → Int) (B : Fin R → Fin (R + 1) → Int),
@@ -3166,7 +3157,7 @@ theorem fpp_f3_plane_caps_and_signed_sidon_ceiling :
     - `p = 3` (`d V_d <= V_3`): `6 chi >= (2 d + 6) V_d`.
     - `p = 4` (`d V_d <= 2 V_4`): `chi >= V_d` (`V_d <= 2` on `S^2` for ALL `d`).
     - `p = 5` (`d V_d <= 2 V_5`): `12 chi >= (12 - d) V_d`, hitting exact flatness uniquely
-      at `d = 12`, with sharp `S^2` (`chi = 2`) ceilings `d = 10 -> V_10 <= 12, V <= 72` and
+      at `d = 12`, with conditional `S^2` (`chi = 2`) ceilings `d = 10 -> V_10 <= 12, V <= 72` and
       `d = 11 -> V_11 <= 24, V <= 156`. -/
 theorem combinatorial_gauss_bonnet_phase_transition :
     (∀ (V E F Vp Vd p d chi : Int),

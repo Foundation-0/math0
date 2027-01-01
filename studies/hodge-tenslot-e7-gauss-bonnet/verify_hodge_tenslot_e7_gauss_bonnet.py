@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Exact arithmetic and finite-data checks; not all checks are independent oracles.
 The exponent outputs are evaluations of the supplied formulas, not independently
-derived degrees. Historical labels in identifiers/JSON are retained for receipts;
-external source attribution and geometric interpretations are not verified.
+derived degrees. Original named antecedents: tavisrudd/elliptic-integral-hodge (prob:ten-slots),
+Stratum-Research-Group/TensorSAT, ContinuumCoder/Exceptional-Cases,
+and an unidentified OpenAI Hadwiger-Nelson chrom7 note. See README for
+source-credit and version limitations, including Serre II and KNS/FPP.
+Their claims and geometric interpretations are not independently verified.
 Zero floats, zero bare asserts, deterministic JSON.
 """
 
@@ -270,7 +273,7 @@ def p_index_of_sublattice(H_basis: list[list[int]], sub_gens: list[list[int]], p
 
 # =============================================================================
 # SUITE 1: finite ten-slot arithmetic (Principal Minors + Bruhat-Tits
-#          Catalan H/P + Direct Attack on Open Problem `prob:ten-slots`, m=5!)
+#          Catalan H/P + Finite arithmetic inspired by the question label `prob:ten-slots`, m=5!)
 # =============================================================================
 
 def noncrossing_matchings(n: int) -> list[list[tuple[int, int]]]:
@@ -418,7 +421,7 @@ def run_suite1() -> dict:
     check((rmod_triv, codim_triv) == (1, 1), f"ex:trivalent H/P mod 2 rank wrong: {(rmod_triv, codim_triv)}")
     # Also verify exact H/P index = 2 (on the two generators)
     # Express P_triv in H_triv over Q: det of 2x2 transition matrix!
-    # Check abelian surface Y with rows (1,1),(1,-1),(1,0),(0,1) lies in H_triv and completes H_triv!
+    # Check the four-row Y with rows (1,1),(1,-1),(1,0),(0,1) lies in H_triv and completes H_triv!
     v_triv = [[1, 1], [1, -1], [1, 0], [0, 1]]
     alpha_triv = make_primitive_p(eval_alpha_v_on_slots(v_triv, slots_triv, words4), 2)
     rmod_triv_plus, codim_triv_plus = p_index_of_sublattice(H_triv, P_triv + [alpha_triv], 2)
@@ -452,7 +455,7 @@ def run_suite1() -> dict:
     check(dim_table[2]["variety_deficit_ker_minus_ab"] == -4, "m=4 deficit should be 5 - 9 = -4")
     check(dim_table[3]["variety_deficit_ker_minus_ab"] == 9, "m=5 deficit should be 25 - 16 = +9")
 
-    # 1D: DIRECT ATTACK ON RUDD'S OPEN PROBLEM `prob:ten-slots` (m=5, 10 slots, C_5=42!)
+    # 1D: FINITE ARITHMETIC WITH QUESTION LABEL `prob:ten-slots` (m=5, 10 slots, C_5=42!)
     # Step 1D-i: Verify the 42 noncrossing matchings on 10 slots are linearly independent on the 252 weight-5 words!
     nc10 = noncrossing_matchings(10)
     check(len(nc10) == 42, f"C_5 != 42: {len(nc10)}")
