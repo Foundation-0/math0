@@ -1,0 +1,34 @@
+import TupuChartSchwarzian
+
+#print axioms mobius_diff_identity
+#print axioms psl2_cross_ratio_cleared
+#print axioms buckmaster_mobius_det
+#print axioms buckmaster_mobius_diff
+#print axioms buckmaster_mobius_cross_ratio
+#print axioms equant_dilation_cross_ratio
+#print axioms cayley_col0_norm
+#print axioms cayley_col1_norm
+#print axioms cayley_col2_norm
+#print axioms cayley_col01_orth
+#print axioms cayley_col02_orth
+#print axioms cayley_col12_orth
+#print axioms cayley_det_eq_norm_cube
+#print axioms hurwitz_shell_5_norms
+#print axioms euler_four_square_mul
+#print axioms tupu_breaks_cross_ratio_witness
+#print axioms no_mobius_equals_tupu
+#print axioms tupu_even_ramified
+#print axioms schwarzian_mobius_zero
+#print axioms schwarzian_tan_const_two
+#print axioms schwarzian_tupu_double_pole
+#print axioms schwarzian_sinh_bounded
+#print axioms mt_denom_sos_identity
+#print axioms mt_denom_ge_half
+#print axioms mt_denom_pos
+#print axioms mobius_pole_image_i
+#print axioms bernstein_rho_mobius_bounds
+#print axioms mt_fractional_fourth_power
+#print axioms polar_x_secant_blowup
+#print axioms polar_x_secant_step_in_unit
+#print axioms polar_u_secant_bounded
+#print axioms legendre_m2_sharper_than_markov
