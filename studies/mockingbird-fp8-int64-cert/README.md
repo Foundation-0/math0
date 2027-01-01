@@ -6,7 +6,7 @@ This study proves the exact `A_2` triple-critical contraction bound `0 <= 1 - f(
 
 ## Contents
 
-- `MockingbirdCert.lean`: 351 lines, 31 public theorems, `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, zero `maxHeartbeats` overrides.
+- `MockingbirdCert.lean`: 352 lines, 31 public theorems, `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, zero `maxHeartbeats` overrides.
 
   - Section 1 (Exact `A_2` contraction and `CERT8` jets): proves `a2_cleared_factor`, `a2_fixed_point_one`, `a2_fixed_point_zero`, `a2_jet_at_one`, `a2_quad_nonneg`, `a2_quad_le_20`, universal rational contraction (`a2_cubic_contraction_cleared`), `cert8_step8_offsets`, `cert8_step8_jet_at_one`, and exact binary64/fp32 `1.0125` margin gaps (`ortho_margin_binary64_gap`, `ortho_margin_fp32_gap`).
 

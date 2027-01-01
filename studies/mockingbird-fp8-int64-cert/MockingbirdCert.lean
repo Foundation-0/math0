@@ -1,21 +1,21 @@
 import Init
 
 /-!
-# Certified 2-Slice FP8 Newton-Schulz, Order-Independent int64 Ceiling Norm, and Binade-Exact Bounds
+# Exact A2 contraction, fixed-leaf wrapping sums and finite E4M3 checks
 
 Standalone `import Init` Lean 4.37.1 formalization covering three linked
 exactness certificates for low-precision polar iteration (`Mockingbird`):
 1. Exact quintic `A_2` triple-critical contraction `f(s) = (15/8)s - (10/8)s^3 + (3/8)s^5`
    over arbitrary rational inputs `p / q` in `[0, 1]`, exact `CERT8` step-8
    dyadic jet offsets, and binary64/fp32 `1.0125` margin-rounding gaps.
-2. Order-independent wrapping `int64` (`Z / 2^64 Z`) tree-reduction monoid
-   (`0` ULP span across every binary reduction tree), exact `B = 40` ceiling
+2. Wrapping `int64` (`Z / 2^64 Z`) reduction trees with identical ordered
+   leaf lists give identical sums; exact `B = 40` ceiling
    norm term bound `2^40 - 2^17 + 1`, sharp flat length `N_max = 2^23`,
    shifted/cap lengths, and universal ceiling-sum sandwich inequality.
-3. Sharp 2-slice E4M3FN error `1/1024` on `[1/2, 1]` attained at `529/1024`
-   (refuting `9.75e-4 = 39/40000`), `4x` peak-binade scaling to `1/256` at
-   `529/256` in `[2, 4)` (constant relative error `1/529 < 2^-9`), and exact
-   `split_flags` BAND-exit falsifiers.
+3. Sharp 2-slice E4M3FN error `1/1024` on 513 grid points `x/1024` in
+   `[1/2, 1]`, attained at `529/1024`; literal scaled arithmetic and
+   `split_flags` cap comparisons. Scaled quantizer witnesses are Python
+   point checks, not a universal peak-binade bound or scale-equivariance proof.
 -/
 
 namespace MockingbirdCert
@@ -118,7 +118,7 @@ theorem ortho_margin_binary64_gap :
 theorem ortho_margin_fp32_gap :
     80 * 4246733 - 81 * (2 ^ 22 : Int) = 16 ∧ 80 = 16 * 5 := by decide
 
-/-! ## Section 2: Order-Independent int64 Ceiling Norm Monoid & Sharp N_max -/
+/-! ## Section 2: Fixed-Leaf int64 Ceiling Norm Sums & Sharp N_max -/
 
 def mod64 : Nat := 2 ^ 64
 
@@ -189,8 +189,8 @@ def treeFlatten : SumTree → List Nat
   | SumTree.leaf x => [x]
   | SumTree.node l r => treeFlatten l ++ treeFlatten r
 
-/-- Every binary reduction tree evaluates to the exact same `Z / 2^64 Z`
-sum (0 ULP order dependence across all parenthesizations). -/
+/-- Each binary reduction tree evaluates to the wrapping sum of its ordered
+leaf list; hence parenthesization with fixed leaf order is immaterial. -/
 theorem treeEvalWrap64_eq_foldWrap64 (t : SumTree) :
     treeEvalWrap64 t = foldWrap64 (treeFlatten t) := by
   induction t with
@@ -248,7 +248,7 @@ theorem ceilSum_sandwich :
       simp only [listSum, List.length_cons]
       omega
 
-/-! ## Section 3: Exact 2-Slice E4M3 `[1/2, 1]` & 4x Peak-Binade `[2, 4)` Bounds -/
+/-! ## Section 3: Exact 2-Slice E4M3 Unit Grid and Scaled Literal Arithmetic -/
 
 /-- Exact E4M3FN round-ties-to-even on `[1/2, 1]` scaled by `2^10` (`x ∈ [512, 1024]`):
 codepoints are multiples of `64` (`1/16`); midpoints `64k + 32` tie to even `k`. -/
@@ -323,9 +323,8 @@ theorem two_slice_vs_975e4_and_bf16 :
       64 * 10000 = 640000 ∧
       1 * 512 < 1 * 1024 := by decide
 
-/-- Universal binade-scaling law for the 2-slice witness: scaling `529/1024`
-by `2^k` into `[2^{k-1}, 2^k]` scales the absolute error to `2^k / 1024`
-(`1/1024`, `1/512`, `1/256`, `1/128`) while preserving relative error `1/529 < 1/512`. -/
+/-- Scaled literal arithmetic: the difference between scaled integers
+529 and 528 is the scale itself. No quantizer or error bound is stated. -/
 theorem two_slice_binade_scaling (k : Nat) :
     2 ^ k * 529 - 2 ^ k * 528 = 2 ^ k ∧
       (2 ^ k) * 529 = 1 * (2 ^ k * 529) := by
@@ -334,6 +333,8 @@ theorem two_slice_binade_scaling (k : Nat) :
     omega
   · omega
 
+/-- Literal comparisons involving the scaled witness constants, not a
+quantizer evaluation or an upper bound on a binade. -/
 theorem peak_binade_witness_529_256 :
     529 * 1000 < 2089 * 256 ∧
       4 * 1 = 4 ∧
