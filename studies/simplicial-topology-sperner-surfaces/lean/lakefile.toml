@@ -1,0 +1,10 @@
+name = "simplicial_topology"
+version = "1.0.0"
+defaultTargets = ["SimplicialTopology"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "SimplicialTopology"
