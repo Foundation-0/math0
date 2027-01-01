@@ -1,0 +1,38 @@
+import ArnoldVassilievSonaE8Core
+
+open ArnoldVassilievSonaE8Core
+
+-- Pillar 1: Chokwe Sona x Vassiliev 4x Torus Law, Lagrangian Arf = 0, Mod-16 Kirchhoff, & 2x5 Theta_{1,5,5} (7)
+#print axioms ArnoldVassilievSonaE8Core.coprime_grid_v2_div_four_and_thirtytwo
+#print axioms ArnoldVassilievSonaE8Core.conway_arf_and_mod16_kirchhoff_universal
+#print axioms ArnoldVassilievSonaE8Core.bipartite_lagrangian_arf_zero_universal
+#print axioms ArnoldVassilievSonaE8Core.sona_2x3_is_lh_7_4_refutes_trefoil_folklore
+#print axioms ArnoldVassilievSonaE8Core.sona_bare_grid_pv_and_crt_certified_family
+#print axioms ArnoldVassilievSonaE8Core.sona_small_grid_exhaustive_arf_zero_trap
+#print axioms ArnoldVassilievSonaE8Core.sona_2x5_theta_155_minimal_arf1_obstruction
+
+-- Pillar 2: SDiff(T^2) Curvature Collapse, +17/468 Island, Zeitlin su(3) 5/6 Flips, & Fjortoft Triad (8)
+#print axioms ArnoldVassilievSonaE8Core.arnold_sdiff_algebraic_collapse_ring
+#print axioms ArnoldVassilievSonaE8Core.arnold_sdiff_two_mode_nonpositive_int
+#print axioms ArnoldVassilievSonaE8Core.arnold_sdiff_positive_curvature_island_17_468
+#print axioms ArnoldVassilievSonaE8Core.zeitlin_su3_jacobi_512_triples
+#print axioms ArnoldVassilievSonaE8Core.zeitlin_su3_cos4_iso_so3_plus_R
+#print axioms ArnoldVassilievSonaE8Core.zeitlin_su3_five_of_six_positive_curvature_flips
+#print axioms ArnoldVassilievSonaE8Core.triad_fjortoft_arnold_inertia_universal
+#print axioms ArnoldVassilievSonaE8Core.triad_energy_enstrophy_cauchy_schwarz_ring
+
+-- Pillar 3: Arnold Coxeter Boundary Foldings, H_8 Covering Radius, & Exact W_8/4 E_8 Isometry (6)
+#print axioms ArnoldVassilievSonaE8Core.arnold_eight_coxeter_boundary_foldings
+#print axioms ArnoldVassilievSonaE8Core.coxeter_monodromy_exact_orders_and_cayley_hamilton
+#print axioms ArnoldVassilievSonaE8Core.h8_hamming_code_and_covering_radius_256
+#print axioms ArnoldVassilievSonaE8Core.e8_and_d6_f2_quadratic_forms_distinct_from_h8
+#print axioms ArnoldVassilievSonaE8Core.walsh_hadamard_W8_orthogonality_universal_ring
+#print axioms ArnoldVassilievSonaE8Core.walsh_hadamard_W8_div4_isometry_D8plus_to_Lambda_H8
+
+-- Pillar 4: Khayyam {r_4=0} Stratum, Arnold A_{N-1} Cusp, & Vassiliev Legendre-Witt Drop (6)
+#print axioms ArnoldVassilievSonaE8Core.khayyam_resolvent_eq_ferrari_of_x_mul_f
+#print axioms ArnoldVassilievSonaE8Core.arnold_ANm1_cyclotomic_star_newton_blindness_universal
+#print axioms ArnoldVassilievSonaE8Core.arnold_ANm1_cusp_discriminant_sign_and_sylvester
+#print axioms ArnoldVassilievSonaE8Core.vassiliev_legendre_witt_identity_universal
+#print axioms ArnoldVassilievSonaE8Core.vassiliev_prime_power_sharpness_iff_universal
+#print axioms ArnoldVassilievSonaE8Core.vassiliev_composite_N6_strict_separation
