@@ -13,7 +13,8 @@ can raise the form. A positive Young payment strictly lowers the proved gap.
 
 Post-order elimination: the live peak along a child order is
 `max (W + Σ R(c), max_i (kept_i + P(c_i)))`. Ordering children by descending
-`P(c) − R(c)` does not raise that peak (exchange). With every port weight
+`P(c) − R(c)` does not raise the peak of the supplied child list (exchange). No universal
+permutation optimum or recursively optimized tree is proved. With every port weight
 zero, the peak is the heaviest root-to-node path of `W`. On the balanced
 unit tree of depth `d ≥ 1` that peak is `d + 1` and the full materialization
 is `2^(d+1) − 1`.
@@ -365,8 +366,8 @@ theorem certificate_gap_scales (s : Nat) (hs : 0 < s) :
 def forceRadius : Nat := 165
 def squareSide : Nat := 40960
 
-/-- Force is `1` strictly inside the radius and the exterior weight is `0` on
-the closed disk, so the product is identically zero. -/
+/-- Product of two stipulated indicator functions. Their supports are disjoint
+by definition; this identity is not evidence for a physical force or weight. -/
 def supportProduct (radius forceR : Nat) : Nat :=
   (if radius < forceR then 1 else 0) * (if radius ≤ forceR then 0 else 1)
 
@@ -1146,7 +1147,8 @@ theorem sortFuel_sorted (fuel : Nat) (jobs : List Job) (h : invCount jobs ≤ fu
       have hlt := bubble_inv_lt jobs hnz
       exact ih (bubbleOnce jobs) (by omega)
 
-/-- Descending `P − R` is a permutation and its streaming peak is minimal for that order. -/
+/-- Legacy name: descending `P − R` is a sorted permutation whose peak is no
+larger than the input list’s. No comparison with every permutation is asserted. -/
 theorem orderChildren_optimal (w : Nat) (jobs : List Job) :
     seqPeak w (orderChildren jobs) ≤ seqPeak w jobs ∧
       invCount (orderChildren jobs) = 0 ∧
