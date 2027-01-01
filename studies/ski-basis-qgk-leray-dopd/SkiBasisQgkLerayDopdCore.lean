@@ -2,7 +2,7 @@ import Init
 
 /-!
 # Size-3 `{S, F}` Basis Classification, `#W = 2` Universal `BCKW` Phase Transition,
-# QGK Cartan Stabilizer Collapse & Expressibility Refutations, and Leray/DOPD Obstructions
+# Finite Cartan Arithmetic and Supplied Rational Proxy, and Leray/DOPD Obstructions
 
 Pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero Std, zero `sorry`,
 zero `native_decide`, zero `ofReduceBool`, zero heartbeat or recursion overrides).
@@ -18,7 +18,7 @@ zero `native_decide`, zero `ofReduceBool`, zero heartbeat or recursion overrides
 - **Pillar 2 (`Pillar2_MagmaObstructionAndBCKW`):**
   - Exhaustive `0 / 733` order-2 and order-3 left-identity magma obstruction proving why no
     order-2 or order-3 magma separates `{S, B, I}` from `W` or `{S, C, W, T, I}` from `B`,
-    plus exact Laver table `A_1..A_3` left/right-distributivity and absence of `S`.
+    only 10 satisfy S,B,I and only 3 satisfy S,C,W,T,I (reviewer count); plus exact Laver table `A_1..A_3` left/right-distributivity and absence of `S`.
   - Exact three-regime `BCKW` phase transition by contraction budget `#W`:
     universal strong normalization (`Acc`) for `#W = 0` (`BCK`) and `#W ≤ 1`;
     universal `#W ≤ 2` reduction conservation paired with a 2-`W` loop and a universal
@@ -29,10 +29,9 @@ zero `native_decide`, zero `ofReduceBool`, zero heartbeat or recursion overrides
     stabilizer split `(2N - 2) + (N - 1)^2 = N^2 - 1`, universal `2N - 2` tangent basis and
     `(N - 1)^2` kernel count for all `N ≥ 2`, exact `ℚ`-ranks `2, 6, 14` and nullities
     `1, 9, 49` at `η = 1, 2, 3`, and universal positive VGG first-order nullity.
-  - Universal pure-algebraic empty-interval contradiction for Eq. `(35)` under `W ↦ s W`,
-    two-sided exact refutation of Theorem F.5 (`E_act = 0` at `K = I_2`, and universal
-    unbounded growth `∀ C, ∃ η, C < eActLB η` at `Γ = 1`), and universal classical
-    `2^η`-dimensional quadratic kernel cost dominance over QGK simulation.
+  - Arithmetic positive-scale inequality, integer cancellation and positivity,
+    and unboundedness of the locally defined rational proxy. No correspondence
+    to Eq. (35), F.5 or E_act is established. Supplied cost arithmetic only.
 - **Pillar 4 (`Pillar4_TadpoleLerayAndRedaptDopd`):**
   - Universal 3D Kolmogorov `k^(-5/3)` UV-enstrophy (`15 m^4 / (16 m^4 - 1) > 15/16`) vs.
     IR-energy (`3 / (4 m^2 - 1) ≤ 1/5`) split and universal 3D Helmholtz-Hodge Leray
@@ -40,8 +39,7 @@ zero `native_decide`, zero `ofReduceBool`, zero heartbeat or recursion overrides
     ceiling attained at diagonal modes.
   - Universal DOPD logit-gradient zero-sum conservation, off-support zero gradient, universal
     `SFT / DOPD` restoring-gradient suppression law (with `160x` exact witness at `b* = 1/1000`),
-    universal Theorem A.2 vacuity biconditional (`vacuous ↔ γ < τ`), and exact Table 9 /
-    Table 10a submodular Pass-1 collapse and super-additivity certificates.
+    rational sign biconditional and arithmetic on supplied table constants (source correspondence unverified).
 -/
 
 namespace SkiBasisQgkLerayDopd
@@ -1594,7 +1592,7 @@ theorem bckw_wCount_3_breaks_conservation :
 
 end Pillar2_MagmaObstructionAndBCKW
 
-/-! ## Pillar 3: Quantum Generator Kernels (`2602.00361v2`) — Cartan Collapse, F.5/Eq.35 Refutations & Classical Dominance -/
+/-! ## Pillar 3: Cartan arithmetic and local rational proxies (legacy paper labels unverified) -/
 
 namespace Pillar3_QgkCartanAndExpressibility
 open RatQ
@@ -1911,12 +1909,11 @@ theorem qgk_exact_Q_rank_eta2 :
 theorem qgk_exact_Q_rank_eta3 :
     intMatRank 63 (buildIntTangentRows 3) = 14 ∧ 63 - 14 = 49 := ⟨rfl, rfl⟩
 
-/-! ### Part 3B: Universal Empty-Interval Contradiction in Eq. `(35)` & Two-Sided Refutation of Theorem F.5 -/
+/-! ### Part 3B: Local arithmetic inequalities (no paper refutation) -/
 
-/-- **Universal Pure-Algebraic Empty-Interval Contradiction in Eq. `(35)`:**
-For ANY positive constants `c1, c2 : RatQ` and ANY positive `r, g, Γ : Nat`, there exists a
-positive rational scale `s` such that Eq. `(35)`'s claimed upper bound `c2 · Γ · s^2` is
-STRICTLY LESS than its claimed lower bound `c1 / (r · g)`. -/
+/-- For the stated positive rational constants and positive r,g, a positive
+rational s exists making the displayed quadratic expression less than the
+displayed rational denominator expression. No paper quantifiers are asserted. -/
 theorem eq35_empty_interval_contradiction
     (c1 c2 : RatQ) (hc1 : lt zero c1) (hc2 : lt zero c2)
     (r g Γ : Nat) (hr : 0 < r) (hg : 0 < g) :
@@ -1956,23 +1953,21 @@ theorem eq35_empty_interval_contradiction
     rw [hR_eq]
     omega
 
-/-- **Theorem F.5 Lower-Bound Counterexample:**
-Exact orthogonal single-qubit states `v1 = (1, 1)` (`|+⟩`) and `v2 = (1, -1)` (`-i|-⟩`) have
-zero fidelity overlap, yielding `K = I_2`, uniform eigenvalues `(1/2, 1/2)`, and `E_act(K) = 0`,
-strictly below ANY positive claimed lower bound `c1 / (r · g) > 0`. -/
+/-- Integer cancellation and positivity of a given rational expression.
+No kernel, eigenvalue, or E_act is defined or compared in this statement. -/
 theorem thmF5_lower_bound_counterexample (c1 : RatQ) (hc1 : lt zero c1) :
     let ip := (1 : Int) * 1 + 1 * (-1)
     ip = 0 ∧ lt zero (frac c1.num (c1.den * 6) (Nat.mul_pos c1.den_pos (by omega))) := by
   rw [pos_iff] at hc1
   exact ⟨rfl, (pos_iff _).mpr hc1⟩
 
-/-- Exact rational proof `e < 13701/5040` and `(13701/5040)^2 < 8` (certifying `ln 2 > 2/3`). -/
+/-- Exact finite rational comparison of the displayed Taylor expression with 8; no analytic e or log theorem is formalized. -/
 theorem exact_e_upper_sq_lt_8 :
     let eNum : Int := 5040 + 5040 + 2520 + 840 + 210 + 42 + 7 + 2
     let eDen : Int := 5040
     eNum = 13701 ∧ eNum * eNum < 8 * (eDen * eDen) := ⟨rfl, by decide⟩
 
-/-- Exact rational lower bound on `E_act(K_r(1/r^2))` at `Γ = 1` (`r = 4^η`):
+/-- Locally defined rational proxy (no proved link to E_act), with r=4^η:
 `eActLB(η) = (1 - (r - 1)/r^3) · (2(2η - 1)/3) - 2(r - 1)^2 / r^3`. -/
 def eActLB (η : Nat) : RatQ :=
   let r := 4 ^ η
@@ -2070,7 +2065,7 @@ theorem eActLB_ge_linear (η : Nat) (hη : 2 ≤ η) :
   rw [hL, hR]
   exact hmul
 
-/-- **Theorem F.5 Upper-Bound Refutation (`∀ C : RatQ, ∃ η, C < eActLB η`):**
+/-- Unboundedness of the locally defined rational proxy:
 At `Γ_η = 1` (`g = 4^η - 1`), `eActLB η` exceeds ANY given rational constant `C`. -/
 theorem thmF5_upper_bound_unbounded (C : RatQ) : ∃ η : Nat, lt C (eActLB η) := by
   let k : Nat := C.num.natAbs + 3
@@ -2417,7 +2412,7 @@ theorem leray_diagonal_mode_exact_one_third :
                      lerayQ 1 1 1 1 2 * lerayQ 1 1 1 1 2)
     3 * off2 = 2 * (n2 * n2) := rfl
 
-/-! ### Part 4B: ReDAPT (`2612.44397v1`) DOPD Logit-Gradient Suppression, Table 9 Submodularity & Theorem A.2 Vacuity -/
+/-! ### Part 4B: Supplied scalar identities and table arithmetic (source comparison unverified) -/
 
 /-- **Universal DOPD Zero-Sum Conservation (canonical simplex `v*, v_other, ⊥`):**
 If `b1 + b2 + b3 = D`, then `∑ b_i (D r_i - ∑ b_j r_j) = 0`. -/
@@ -2497,7 +2492,7 @@ theorem dopd_suppression_160x_witness :
     eqv gDopd (frac 999 160000 (by omega)) ∧
     eqv gSft (mul (ofInt 160) gDopd) := ⟨rfl, rfl⟩
 
-/-- **Universal Theorem A.2 Exact Simplification (`ε = 0`):**
+/-- Supplied rational simplification:
 `(1 - τ^2) - τ(γ^{-1} - τ) = 1 - τ/γ` for ALL `τ` and `γ > 0`. -/
 theorem thmA2_eps0_simplification (τ γ : RatQ) (hγ : lt zero γ) :
     let oneMinusTauSq := sub one (mul τ τ)
@@ -2523,8 +2518,8 @@ theorem thmA2_eps0_simplification (τ γ : RatQ) (hγ : lt zero γ) :
       b * c * (b * b * (b * (c * b))) - a * d * (b * b * (b * (c * b))) := Int.sub_mul _ _ _
   omega
 
-/-- **Universal Theorem A.2 Vacuity Biconditional (`∀ τ, γ > 0`):**
-`1 - τ/γ < 0` (making Theorem A.2 strictly negative / vacuous) if and only if `γ < τ`. -/
+/-- Rational sign biconditional:
+`1 - τ/γ < 0` if and only if `γ < τ`. -/
 theorem thmA2_vacuous_iff (τ γ : RatQ) (hγ : lt zero γ) :
     let γInv := inv γ ((pos_iff γ).mp hγ)
     let numClosed := sub one (mul τ γInv)
@@ -2544,8 +2539,8 @@ theorem thmA2_sharp_at_one (τ : RatQ) :
       Int.sub_mul, Int.sub_mul, Int.mul_comm (τ.den : Int) τ.num]
   omega
 
-/-- Exact Table 9 (`Qwen3-4B` & `Qwen3-8B`) submodular Pass-1 collapse (`4.65x` / `9.63x`),
-`λ_min > 89%` / `> 90%`, Pass 2-3 redundancy (`> 24%` / `> 27%`), and Table 10a super-additivity. -/
+/-- Arithmetic on supplied Table 9 values (source correspondence unverified) (`4.65x` / `9.63x`),
+`λ_min > 89%` / `> 90%`, Pass 2-3 redundancy (`> 24%` / `> 27%`), and comparison of supplied Table 10a values. -/
 theorem redapt_table9_table10a_exact :
     let L4_000 : Int := 20499; let L4_100 : Int := 19635
     let L4_010 : Int := 16535; let L4_001 : Int := 14736
