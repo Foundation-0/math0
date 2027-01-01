@@ -1,0 +1,16 @@
+Lean 4.37.1
+lake build --wfail    PASS
+lake env "$HOME/.local/bin/leanchecker" --fresh -v <Module>
+Module  Declarations  Fresh
+Pairs             50  PASS
+Twists            26  PASS
+Products          14  PASS
+Portal             5  PASS
+Total             95
+All sources import only Init. No custom axioms or placeholders.
+The count includes three private declarations and shared helper statements in separate namespaces.
+Standard dependencies reported by #print axioms: propext, Classical.choice, Quot.sound
+116999c15a4ac36f9deaef962662dc5a3956c44d1f8c9604a94465fb4b8539e8  lean/Pairs.lean
+8de7ece97b7daf16f19a301974ed7c4f8e5a3d21c956778311a641b52dfb8bfd  lean/Portal.lean
+392f4c3b2d57fd0d0c249968512b2409228311fc3c6c92362064c532719d9f74  lean/Products.lean
+7fe5fe340035dd047d93929f64cae2d6f80151876a4d6258db1e41a39a88a203  lean/Twists.lean

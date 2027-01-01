@@ -1,0 +1,7 @@
+Unit pivot in rows 0..6, columns (0, 1, 2, 3, 4, 6, 7)
+Eliminant y*(1+y+y^2)*(1+y+y^3+y^4+y^5), exceptional exponents (25, 23, 1, 18)
+All 11 augmented minors vanish in the order-31 field component
+period 31 normalised cases 1 logical weight 10
+period 62 normalised cases 15 logical weight 20
+period 93 normalised cases 40 up to sign, each logical weight at most 22
+period 124 normalised cases 240, each logical weight at most 22
