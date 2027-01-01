@@ -1,0 +1,538 @@
+FiniteGroupsSylow.Dih.mul_flip: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Dih.mul_rot: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Dih.size_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Dih.sum_eq: Quot.sound, propext
+FiniteGroupsSylow.Dih.twist_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Dih.twist_twist: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Elt.elems_map_val: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Elt.ext: no axioms
+FiniteGroupsSylow.Elt.lt: no axioms
+FiniteGroupsSylow.Elt.size_eq: Quot.sound, propext
+FiniteGroupsSylow.Elt.val_of: no axioms
+FiniteGroupsSylow.Fintype.complete: no axioms
+FiniteGroupsSylow.Fintype.nodup: no axioms
+FiniteGroupsSylow.Group.inv_mul: no axioms
+FiniteGroupsSylow.Group.mul_assoc: no axioms
+FiniteGroupsSylow.Group.one_mul: no axioms
+FiniteGroupsSylow.GroupAction.burnside: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.card_cls: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.card_fixed_mod: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.card_orbit: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.card_orbit_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.cls_eq: Quot.sound, propext
+FiniteGroupsSylow.GroupAction.fixed_iff_card: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.mul_smul: no axioms
+FiniteGroupsSylow.GroupAction.one_smul: no axioms
+FiniteGroupsSylow.GroupAction.orbit_stabilizer: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.size_eq_sum_orbits: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.GroupAction.smul_inj: no axioms
+FiniteGroupsSylow.GroupOk.assoc: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.inv_mul: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.length_t: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.length_v: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.lt_e: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.lt_t: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.lt_v: Classical.choice, propext
+FiniteGroupsSylow.GroupOk.one_mul: Classical.choice, propext
+FiniteGroupsSylow.HasClassSizes.sum_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Hom.eq_iff: propext
+FiniteGroupsSylow.Hom.injective_of_ker: propext
+FiniteGroupsSylow.Hom.map_commutator: propext
+FiniteGroupsSylow.Hom.map_inv: no axioms
+FiniteGroupsSylow.Hom.map_mul: no axioms
+FiniteGroupsSylow.Hom.map_one: no axioms
+FiniteGroupsSylow.Hom.map_pow: no axioms
+FiniteGroupsSylow.Hom.mem_image: no axioms
+FiniteGroupsSylow.Hom.mem_ker: no axioms
+FiniteGroupsSylow.Hom.normal_ker: propext
+FiniteGroupsSylow.Hom.order_ker_mul_image: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsCyclic.abelian: propext
+FiniteGroupsSylow.IsCyclic.iso: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.coprime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.dvd_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.dvd_of_dvd_pow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.dvd_pow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.eq_one_or_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.exists_split: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.one_lt: no axioms
+FiniteGroupsSylow.IsPrime.pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.pow_coprime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsPrime.split_unique: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.derived_eq_top: Quot.sound, propext
+FiniteGroupsSylow.IsSimple.dvd_factorial_index: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.dvd_factorial_sylowCount: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.not_solvable: Quot.sound, propext
+FiniteGroupsSylow.IsSimple.one_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.order_normal: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.prime_of_abelian: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSimple.sylowCount_ne_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSolvable.of_injective: Quot.sound, propext
+FiniteGroupsSylow.IsSolvable.of_surjective: Quot.sound, propext
+FiniteGroupsSylow.IsSylow.conj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsSylow.order_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.IsThreeCycle.mem_alternating: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Iso.injective: no axioms
+FiniteGroupsSylow.Iso.left_inv: no axioms
+FiniteGroupsSylow.Iso.map_mul: no axioms
+FiniteGroupsSylow.Iso.right_inv: no axioms
+FiniteGroupsSylow.Iso.size_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Isomorphic.order_spectrum: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Perm.apply_inv_self: Quot.sound
+FiniteGroupsSylow.Perm.ext: Quot.sound
+FiniteGroupsSylow.Perm.inj: no axioms
+FiniteGroupsSylow.Perm.inv_apply_self: Quot.sound
+FiniteGroupsSylow.Perm.left_inv: no axioms
+FiniteGroupsSylow.Perm.mul_apply: Quot.sound
+FiniteGroupsSylow.Perm.one_apply: Quot.sound
+FiniteGroupsSylow.Perm.right_inv: no axioms
+FiniteGroupsSylow.Perm.swapFun_swapFun: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Perm.swap_apply: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Q8.forall_iff: propext
+FiniteGroupsSylow.Q8.size_eq: propext
+FiniteGroupsSylow.Subgroup.Normal.comap: no axioms
+FiniteGroupsSylow.Subgroup.Normal.conj_mem: no axioms
+FiniteGroupsSylow.Subgroup.Normal.conj_mem': no axioms
+FiniteGroupsSylow.Subgroup.Normal.map: propext
+FiniteGroupsSylow.Subgroup.card_coset: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.card_union_cosets: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.closure_le: no axioms
+FiniteGroupsSylow.Subgroup.comap_map_proj: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.correspondence: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.correspondence_index: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.correspondence_normal: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.correspondence_unique: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.cos_eq: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.cos_surj: propext
+FiniteGroupsSylow.Subgroup.eq_bot_of_order: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.eq_of_order_le: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.eq_top_of_order: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.ext: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.index_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.index_eq_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.index_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.index_two_inv_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.inv_mem: no axioms
+FiniteGroupsSylow.Subgroup.inv_mem_iff: no axioms
+FiniteGroupsSylow.Subgroup.ker_proj: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.lagrange: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.le_antisymm: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.le_comap_proj: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.le_normalizer: propext
+FiniteGroupsSylow.Subgroup.map_comap_of_surj: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.map_le_iff: no axioms
+FiniteGroupsSylow.Subgroup.map_mono: no axioms
+FiniteGroupsSylow.Subgroup.mem_closure: no axioms
+FiniteGroupsSylow.Subgroup.mul_mem: no axioms
+FiniteGroupsSylow.Subgroup.mul_mem_iff: no axioms
+FiniteGroupsSylow.Subgroup.mul_mem_iff_left: no axioms
+FiniteGroupsSylow.Subgroup.normal_bot: propext
+FiniteGroupsSylow.Subgroup.normal_center: propext
+FiniteGroupsSylow.Subgroup.normal_of_abelian: propext
+FiniteGroupsSylow.Subgroup.normal_of_index_two: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.normal_of_le_center: propext
+FiniteGroupsSylow.Subgroup.normal_top: no axioms
+FiniteGroupsSylow.Subgroup.one_mem: no axioms
+FiniteGroupsSylow.Subgroup.order_bot: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_comap: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_conj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_dvd_of_le: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_map_of_inj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_mono: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.order_top: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.pow_mem: no axioms
+FiniteGroupsSylow.Subgroup.proj_eq_one: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.proj_surj: Quot.sound, propext
+FiniteGroupsSylow.Subgroup.size_eq_order: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Subgroup.sq_mem_of_index_two: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.UnitTuple.iter_rotate: propext
+FiniteGroupsSylow.UnitTuple.iter_val: propext
+FiniteGroupsSylow.Z.abelian: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Z.ext: no axioms
+FiniteGroupsSylow.Z.mul_val: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Z.of_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Z.orderOf_mul_gcd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Z.pow_val: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.Z.size_eq: Quot.sound, propext
+FiniteGroupsSylow.Z.sum_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.abelian_of_cyclic_quotient: Quot.sound, propext
+FiniteGroupsSylow.abelian_of_prime_sq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.abelian_of_size_le_five: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.abelian_of_size_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.accepted_rows_valid: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.allB_iff: Quot.sound, propext
+FiniteGroupsSylow.allLists_length: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.allLists_nodup: Quot.sound, propext
+FiniteGroupsSylow.allLt_iff: Quot.sound, propext
+FiniteGroupsSylow.allRows_length: no axioms
+FiniteGroupsSylow.altCode_injective: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.anyB_iff: Quot.sound, propext
+FiniteGroupsSylow.at0_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.at0_mem: Classical.choice, propext
+FiniteGroupsSylow.bool_mul: no axioms
+FiniteGroupsSylow.bool_one: no axioms
+FiniteGroupsSylow.bracelet_formula_even: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.bracelet_formula_odd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.bracelet_sum: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.bracelet_table: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_compl: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_congr: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_conjClass: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_conjClass_alt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_conjClass_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_empty: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_eq_count: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_eq_length: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_eq_of_bij: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_eq_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_eq_sum: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_erase: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_fibres: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_fixed_colourings: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_flips: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_image_codes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_image_eq_size: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_insert: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_le_length: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_le_of_inj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_le_of_rel: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_le_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_le_size: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_mem_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_mono: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_normal_classes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_or_disjoint: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_orderOf: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_orderOf_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_preimage: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_split: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_squares_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_symmetric: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.card_univ: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cauchy: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cayley: Quot.sound
+FiniteGroupsSylow.checkBurnside_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkClasses_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkGroup_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkLagrange_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkNecklace_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkNoSubgroup_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkNormal_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkOrder_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkQuotient_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkSimple_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkSpectrum_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkSylow_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.checkTower_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.check_sound: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.classSizes_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.classSizes_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.class_equation: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.code_eq_zero: no axioms
+FiniteGroupsSylow.code_injective: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.commutator_eq_one: propext
+FiniteGroupsSylow.commutator_mem: no axioms
+FiniteGroupsSylow.composite_below_60: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.conjClass_alt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.conjClass_refl: propext
+FiniteGroupsSylow.conjClass_symm: propext
+FiniteGroupsSylow.conjClass_trans: propext
+FiniteGroupsSylow.conj_eq_self: Quot.sound, propext
+FiniteGroupsSylow.conj_swap: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.conj_threeCycle: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.core_le: Quot.sound, propext
+FiniteGroupsSylow.cosetAction_cos: Quot.sound, propext
+FiniteGroupsSylow.countB_eq_card: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.count_order: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.counting_needed: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycle_iff: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_congr: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_involution: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_reflection: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_reflection_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_reflection_even: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_reflection_odd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_rotation: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.cycles_translation: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.derivedFrom_add: no axioms
+FiniteGroupsSylow.derivedFrom_bot: Quot.sound, propext
+FiniteGroupsSylow.derivedFrom_mono: no axioms
+FiniteGroupsSylow.derivedOf_le: no axioms
+FiniteGroupsSylow.derivedOf_le_self: no axioms
+FiniteGroupsSylow.derivedOf_mono: no axioms
+FiniteGroupsSylow.derivedSeries_eq_bot_of_tower: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.derived_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.derived_eq_bot: Quot.sound, propext
+FiniteGroupsSylow.divisors_below_12: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.double_count: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.dvd_order_center: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.dvd_two_primes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.ensure_ok: propext
+FiniteGroupsSylow.entry_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.eq_of_card_le: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.eq_replicate_of_append: no axioms
+FiniteGroupsSylow.exists_at0: Classical.choice, propext
+FiniteGroupsSylow.exists_class_representatives: Classical.choice, propext
+FiniteGroupsSylow.exists_fin_bij: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_larger: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_list: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_ne_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_normal_of_not_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_numbering: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_pow_eq_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_prime_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_subgroup_above: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.exists_sylow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.extend_injective: Quot.sound, propext
+FiniteGroupsSylow.factorial_pos: no axioms
+FiniteGroupsSylow.fault_codes: propext
+FiniteGroupsSylow.fermat_congruence: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.fermat_little: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.filter_length_one: Quot.sound, propext
+FiniteGroupsSylow.firstIso_cos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.first_isomorphism: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.first_isomorphism_of_ker: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.first_isomorphism_surjective: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.fixed_conjAction: Quot.sound, propext
+FiniteGroupsSylow.fixed_coset: Quot.sound, propext
+FiniteGroupsSylow.fixed_cyclicAction: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.flips_symm: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.generated_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.hasClassSizes_of_test: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.imp_iff: no axioms
+FiniteGroupsSylow.index_core_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.instNormalKer: propext
+FiniteGroupsSylow.inv_eq_of_mul: no axioms
+FiniteGroupsSylow.inv_injective: no axioms
+FiniteGroupsSylow.inv_inv: no axioms
+FiniteGroupsSylow.inv_mul: no axioms
+FiniteGroupsSylow.inv_mul_cancel_left: no axioms
+FiniteGroupsSylow.inv_one: no axioms
+FiniteGroupsSylow.isCyclic_of_orderOf: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.isCyclic_of_prime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.isLeast_least: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.isPrime_iff_bounded: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.isSylow_iff_index: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.iter_add: no axioms
+FiniteGroupsSylow.iter_fixed: no axioms
+FiniteGroupsSylow.iter_mod: propext
+FiniteGroupsSylow.iter_rot_append: propext
+FiniteGroupsSylow.iter_rot_length: propext
+FiniteGroupsSylow.lagrangeConverse_below_12: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.le_bot_iff: Quot.sound, propext
+FiniteGroupsSylow.le_conj_of_sylow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.le_core: Quot.sound, propext
+FiniteGroupsSylow.least_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.length_le_card: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_length_filter: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_sum_add: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_sum_comm: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_sum_congr: Quot.sound, propext
+FiniteGroupsSylow.list_sum_const: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_sum_eq_sum: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.list_sum_mono: no axioms
+FiniteGroupsSylow.list_sum_mul: propext
+FiniteGroupsSylow.look_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.map_derivedFrom: Quot.sound, propext
+FiniteGroupsSylow.map_derivedOf: Quot.sound, propext
+FiniteGroupsSylow.map_derivedSeries_le: Quot.sound, propext
+FiniteGroupsSylow.map_elems_injective: Quot.sound, propext
+FiniteGroupsSylow.mem_allLists: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_altList: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_alternating: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_dedup: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_normalizer_of_le: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_permList: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_powers: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mem_stabilizer_last: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.minimal_lagrangeConverse_failure: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.minimal_nonabelian: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.minimal_nonsolvable: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.minimal_simple_nonabelian: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mod_of_lt_two_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.mul_assoc: no axioms
+FiniteGroupsSylow.mul_eq_one_comm: no axioms
+FiniteGroupsSylow.mul_inv: no axioms
+FiniteGroupsSylow.mul_inv_cancel_left: no axioms
+FiniteGroupsSylow.mul_inv_rev: propext
+FiniteGroupsSylow.mul_left_cancel: no axioms
+FiniteGroupsSylow.mul_one: no axioms
+FiniteGroupsSylow.mul_right_cancel: no axioms
+FiniteGroupsSylow.necklace_formula: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.necklace_prime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.necklace_table: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.noDivisorSum_A5: propext
+FiniteGroupsSylow.no_half_of_squares: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.no_order_six_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.nodupB_iff: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.nodup_dedup: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.nodup_map_of_inj: Quot.sound, propext
+FiniteGroupsSylow.nodup_of_filter: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.nodup_of_map: Quot.sound, propext
+FiniteGroupsSylow.normal_V4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.normal_closure_threeCycles: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.normal_core: Quot.sound, propext
+FiniteGroupsSylow.normal_derived: Quot.sound, propext
+FiniteGroupsSylow.normal_derivedOf: Quot.sound, propext
+FiniteGroupsSylow.normal_iff_conj: Quot.sound, propext
+FiniteGroupsSylow.normal_mem_conj: propext
+FiniteGroupsSylow.not_abelian_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_abelian_D4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_abelian_Q8: propext
+FiniteGroupsSylow.not_abelian_S3: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_dvd_of_prime_ne: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_isomorphic_Q8_D4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_lagrangeConverse_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_below_60: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_of_no_candidate: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_of_normal: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_of_sylowTest: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_p2q: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_pow_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_pq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_pqr: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_simple_prime_pow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.not_solvable_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.one_lt_order_center: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.one_mul: no axioms
+FiniteGroupsSylow.one_pow: no axioms
+FiniteGroupsSylow.orderOf_dvd_order: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_dvd_size: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_eq_iff: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_eq_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_map_of_inj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_of_prime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.orderOf_spec: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_V4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_alternating: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_eq_length: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_normal_mem_subsums: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_normalizer_mod: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.order_powers: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity0: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity1: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity10: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity11: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity2: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity3: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity6: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity7: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity8: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.parity9: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.polya: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.powB_eq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_add: propext
+FiniteGroupsSylow.pow_comm: propext
+FiniteGroupsSylow.pow_eq_one_iff: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_inj_of_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_mod_orderOf: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_mul: propext
+FiniteGroupsSylow.pow_one: no axioms
+FiniteGroupsSylow.pow_orderOf: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_size: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.pow_succ: no axioms
+FiniteGroupsSylow.pow_two: no axioms
+FiniteGroupsSylow.pow_zero: no axioms
+FiniteGroupsSylow.powers_le: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.prime_order_iso: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.prod_append: propext
+FiniteGroupsSylow.prod_replicate: propext
+FiniteGroupsSylow.prod_rot: propext
+FiniteGroupsSylow.quotient_abelian_iff: Quot.sound, propext
+FiniteGroupsSylow.realizes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.rot_eq_self: no axioms
+FiniteGroupsSylow.rot_length: propext
+FiniteGroupsSylow.rot_replicate: propext
+FiniteGroupsSylow.second_isomorphism: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.setoid_ext: Quot.sound, propext
+FiniteGroupsSylow.sgn_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sgn_swap: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.simple_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.simple_below_60: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.simple_of_class_sizes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.simple_of_prime: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sixty_le_of_simple_nonabelian: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_A4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_A5: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_D4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_alt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_alt_small: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_bool: propext
+FiniteGroupsSylow.size_eq_of_bij: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_eq_one_iff: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_eq_pow_of_orders: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_fin: Quot.sound, propext
+FiniteGroupsSylow.size_fun: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_functions: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_le_of_inj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_of_transversal: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_orbits_regular: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_perm: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_perm_fin: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_subtype: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_tuple: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.size_unitTuple: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sizes_lt: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sizes_ok: propext
+FiniteGroupsSylow.smul_pow: no axioms
+FiniteGroupsSylow.solvable_below_60: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.solvable_iff_tower: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.solvable_of_abelian: Quot.sound, propext
+FiniteGroupsSylow.solvable_of_extension: Quot.sound, propext
+FiniteGroupsSylow.solvable_of_prime_pow: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.spectrum_D4: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.spectrum_Q8: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.stabilizer_conjAction: Quot.sound, propext
+FiniteGroupsSylow.sum_add: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_comm: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_congr: Quot.sound
+FiniteGroupsSylow.sum_const: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_fibres: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_ite_const: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_mod_congr: propext
+FiniteGroupsSylow.sum_mono: no axioms
+FiniteGroupsSylow.sum_mul: propext
+FiniteGroupsSylow.sum_one_eq_card: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_parity: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_single: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sum_two: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.surj_of_inj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_dvd_size: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_eq_index: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_eq_one_of_full: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_mul_normalizer: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_pos: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylowCount_pq: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_eq_of_normalizes: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_three_dvd: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_three_mod: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_three_unique: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_two_conjugate: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.sylow_two_containment: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.third_isomorphism: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.threeCycle_apply: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.val_conj: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.val_eq_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.val_inv: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.val_mul: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.val_one: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.withGroup_ok: Classical.choice, Quot.sound, propext
+FiniteGroupsSylow.withSubgroup_ok: Classical.choice, Quot.sound, propext
+public theorems: 531 (506 theorems, 25 proof fields)
+public theorems without axioms: 79
+further theorems generated by Lean: 750
+constants scanned: 1973
+constants with a forbidden axiom: 0
+axioms, unsafe or external declarations: 0
+compiled helpers added by Lean: 4
