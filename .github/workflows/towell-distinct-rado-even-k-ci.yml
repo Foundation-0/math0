@@ -1,0 +1,135 @@
+name: Towell Distinct Rado Even-k CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/towell-distinct-rado-even-k/**"
+      - ".github/workflows/towell-distinct-rado-even-k-ci.yml"
+  pull_request:
+    paths:
+      - "studies/towell-distinct-rado-even-k/**"
+      - ".github/workflows/towell-distinct-rado-even-k-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. Runs on main are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean 4.36.0 build, leanchecker replay and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "${TMP_ARCHIVE:?}" "${LEAN_TARBALL_URL:?}"
+          printf '%s  %s\n' "${LEAN_TARBALL_SHA256:?}" "${TMP_ARCHIVE:?}" | sha256sum -c -
+          mkdir -p "${LEAN_DIR:?}"
+          tar --zstd -xf "${TMP_ARCHIVE:?}" --strip-components=1 -C "${LEAN_DIR:?}"
+          rm -f "${TMP_ARCHIVE:?}"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "${LEAN_DIR:?}/bin" >> "$GITHUB_PATH"
+          "${LEAN_DIR:?}/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Build with warnings as errors, replay leanchecker, audit axioms
+        run: |
+          set -euo pipefail
+          cd studies/towell-distinct-rado-even-k
+          lean -DwarningAsError=true -o TowellDistinctRadoEven.olean TowellDistinctRadoEven.lean
+          export LEAN_PATH="$PWD"
+          leanchecker -v TowellDistinctRadoEven
+          leanchecker --fresh TowellDistinctRadoEven
+          THMS="less bounds neV valid addBit sound upper low small up1 up2 up3 up4 up5 up6 up7 even0 even2 k2 k4 k6 k8 k10 exact4t exact4tPlus2 exactEven k1"
+          AUDIT="$RUNNER_TEMP/audit_TowellDistinctRadoEven.lean"
+          cp TowellDistinctRadoEven.lean "$AUDIT"
+          for t in $THMS; do
+            echo "#print axioms $t" >> "$AUDIT"
+          done
+          lean "$AUDIT" > "$RUNNER_TEMP/axioms.txt"
+          python3 -I -B - "$RUNNER_TEMP/axioms.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          expected = "less bounds neV valid addBit sound upper low small up1 up2 up3 up4 up5 up6 up7 even0 even2 k2 k4 k6 k8 k10 exact4t exact4tPlus2 exactEven k1".split()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = {}
+          for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+              m = re.match(r"'(\w+)' depends on axioms: \[(.*)\]$", line)
+              if m:
+                  found[m.group(1)] = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                  continue
+              m = re.match(r"'(\w+)' does not depend on any axioms$", line)
+              if m:
+                  found[m.group(1)] = set()
+          missing = [t for t in expected if t not in found]
+          extra = [t for t in found if t not in expected]
+          if missing or extra:
+              raise SystemExit(f"axiom audit mismatch: missing={missing} extra={extra}")
+          bad = {t: sorted(a - allowed) for t, a in found.items() if a - allowed}
+          if bad:
+              raise SystemExit(f"disallowed axioms: {bad}")
+          print(f"AXIOM_AUDIT_PASS theorems={len(found)}")
+          PY
+
+  python:
+    name: Oracle in three isolated modes (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run oracle in three isolated modes with byte-identical output
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/towell-distinct-rado-even-k
+          python3 -I -B verify_towell_rado_even.py > "$RUNNER_TEMP/out1.txt"
+          python3 -I -O -B verify_towell_rado_even.py > "$RUNNER_TEMP/out2.txt"
+          python3 -I -B -W error verify_towell_rado_even.py > "$RUNNER_TEMP/out3.txt"
+          cmp "$RUNNER_TEMP/out1.txt" "$RUNNER_TEMP/out2.txt"
+          cmp "$RUNNER_TEMP/out1.txt" "$RUNNER_TEMP/out3.txt"
+          grep -Fx PASS "$RUNNER_TEMP/out1.txt"
+          test -z "$(find . \( -name __pycache__ -o -name '*.pyc' \) -print -quit)"
