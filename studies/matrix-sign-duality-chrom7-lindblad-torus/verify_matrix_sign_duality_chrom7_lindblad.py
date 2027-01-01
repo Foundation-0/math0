@@ -6,21 +6,21 @@ Pure Python 3 standard library using exact int and fractions.Fraction only:
   - zero bare assert statements
   - deterministic byte-identical JSON output across (-I -B), (-I -O -B), (-I -B -W error)
 
-Independently verifies all four pillars formalized in MatrixSignDualityChrom7LindbladCore.lean:
+Finite arithmetic cross-checks of four pillars, not universal proofs or independently verified upstream results:
   1. Chromatic-7 Part VI: 72/72 Z & F_2 Square Rule, quantized +-2 opposite-spoke defects,
-     0/64 m=4 color impossibility, odd-winding A == 2 (mod 4) vs m=2 even-winding A=4
+     0/64 m=4 color impossibility, conditional midpoint arithmetic A == 2 (mod 4) vs m=2 even-winding A=4
      counterexample, and Lemma 41.4 involution sharpness.
   2. Universal odd-degree (2n-3 >= 3) matrix-sign weight-duality obstruction and dual-weight
-     equioscillation restoration (n=3..6), exact Z[d] factorization of Budnitz Theorem 2,
+     conditional product-equation equality (n=3..6), exact Z[d] factorization of Budnitz Theorem 2,
      and exact k=3 (odd degree 5) continuous Lebesgue dominance on [-1,-d] U [d,1].
   3. Atomless chi^(2) two-photon full-Lindblad subspace invariance & splitting ellipse
      4*k1^2 + k2^2 < 16*g^2 (reproducing Safavi-Naeini figures & cooperativity separation);
      ICML 2026 McDiffuSE 3-slot confidence trap & PUCT Omega(1/c^2) thresholds;
-     ICML 2026 MTPC nonnegative CP-rank speculative acceptance ceiling & BTree separation.
+     ICML 2026 MTPC nonnegative CP-rank speculative acceptance ceiling & two-component grid comparison (step 1/8), not a continuous CP-2 bound.
   4. Universal Base-B (B == 1 mod 8) digit-sum-4 obstruction, Logvinovich Problem 02
-     155,565 ordered torus cells (k in {4,5,7,11,13,17}), global M=24 minimality across
+     155,565 ordered torus cells (k in {4,5,7,11,13,17}), finite Python search concerning M=24 across
      all M in 1..23, single-prime closures q=83 (p=4649) and q=1069 (p=62003), and
-     zero-float exact rational interval certification of K_0(10)=7725 at q=7727.
+     rational interval computation at q=7727; no Lean K_0 theorem.
 """
 
 from fractions import Fraction
