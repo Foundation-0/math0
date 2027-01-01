@@ -1,0 +1,32 @@
+{
+ "K": 10,
+ "best_known_lower": "9: [[6,2,3]]_3",
+ "claim": "no ((6,10,3))_3 quantum code exists",
+ "d": 3,
+ "id": "C_q3_n6_K10_d3_lp",
+ "implies": "K_max(n=6,d=3)_3 <= 9 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 10 contains a ((6,10,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-11/3",
+   "-17/5",
+   "-2",
+   "-2/3",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/81",
+   "KL1": "-1/243",
+   "KL2": "-1/1215"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 6,
+ "novelty": "N0",
+ "novelty_note": "qutrit QMDS control",
+ "payload_sha256": "1312643fb2c8412daa26fb12e03c1f5914b3267014d7ebde3a339b8d72674185",
+ "published_upper": "9 (Singleton; Huber-Grassl 2020 Table 2 lists [[6,2,3]]_3)",
+ "q": 3,
+ "regime": "C"
+}

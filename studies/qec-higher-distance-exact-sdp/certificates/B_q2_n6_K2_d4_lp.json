@@ -1,0 +1,33 @@
+{
+ "K": 2,
+ "best_known_lower": "1: hexacode state [[6,0,4]]",
+ "claim": "no ((6,2,4))_2 quantum code exists",
+ "d": 4,
+ "id": "B_q2_n6_K2_d4_lp",
+ "implies": "K_max(n=6,d=4)_2 <= 1 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 2 contains a ((6,2,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-9/16",
+   "-1/6",
+   "0",
+   "0",
+   "-1/48",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/64",
+   "KL1": "-3/512",
+   "KL2": "-1/384",
+   "KL3": "-1/1024"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 6,
+ "novelty": "N0",
+ "novelty_note": "classical control",
+ "payload_sha256": "f7cc7eb41f46a19a9c1f4254d9600b8d86a5c74c7c9b74cc5998abb39343afc8",
+ "published_upper": "1 (LP)",
+ "q": 2,
+ "regime": "B"
+}

@@ -1,0 +1,30 @@
+{
+ "K": 2,
+ "best_known_lower": "1: AME(4,3) [[4,0,3]]_3",
+ "claim": "no ((4,2,3))_3 quantum code exists",
+ "d": 3,
+ "id": "C_q3_n4_K2_d3_lp",
+ "implies": "K_max(n=4,d=3)_3 <= 1 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 2 contains a ((4,2,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-1/2",
+   "-1/6",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/81",
+   "KL1": "-1/162",
+   "KL2": "-1/486"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 4,
+ "novelty": "N0",
+ "novelty_note": "AME(4,3) control",
+ "payload_sha256": "285612b996e8702029a018801af3398f2ded8d21cc8fbea5e07bcd01e5f948b3",
+ "published_upper": "1 (Singleton)",
+ "q": 3,
+ "regime": "C"
+}

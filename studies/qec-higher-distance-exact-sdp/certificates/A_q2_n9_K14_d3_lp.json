@@ -1,0 +1,36 @@
+{
+ "K": 14,
+ "best_known_lower": "12: Yu-Chen-Lai-Oh ((9,12,3))",
+ "claim": "no ((9,14,3))_2 quantum code exists",
+ "d": 3,
+ "id": "A_q2_n9_K14_d3_lp",
+ "implies": "K_max(n=9,d=3)_2 <= 13 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 14 contains a ((9,14,3)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-47/4",
+   "-17/2",
+   "-7",
+   "-7/2",
+   "-7/4",
+   "0",
+   "0",
+   "0",
+   "-7/4"
+  ],
+  "multipliers": {
+   "KL0": "-5/128",
+   "KL1": "-1/128",
+   "KL2": "-1/256",
+   "SH0": "7/32"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 9,
+ "novelty": "N0",
+ "novelty_note": "((9,13,3))_2 not refuted by our Terwilliger SDP (float c*~0)",
+ "payload_sha256": "47eae6d0fa337447ca8c960bb6e32d2d23a9f83ca59caa25c185197cee0ec052",
+ "published_upper": "13 (LP)",
+ "q": 2,
+ "regime": "A"
+}

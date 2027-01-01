@@ -1,0 +1,43 @@
+{
+ "K": 3,
+ "best_known_lower": "2: [[12,1,5]] (codetables.de)",
+ "claim": "no ((12,3,5))_2 quantum code exists",
+ "d": 5,
+ "id": "B_q2_n12_K3_d5_lp",
+ "implies": "K_max(n=12,d=5)_2 <= 2 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 3 contains a ((12,3,5)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-11/6",
+   "-1",
+   "-1",
+   "-1/3",
+   "-1/4",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-13/8192",
+   "KL1": "-19/24576",
+   "KL2": "-3/8192",
+   "KL3": "-1/8192",
+   "KL4": "-1/24576",
+   "SH0": "3/1024",
+   "SH1": "1/2048",
+   "SH2": "1/2048"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 12,
+ "novelty": "N0",
+ "novelty_note": "d=5 control",
+ "payload_sha256": "10b0a1409394b817288beb5b28133a516f32754b13e1176590a636ce05f9d975",
+ "published_upper": "2 (LP)",
+ "q": 2,
+ "regime": "B"
+}

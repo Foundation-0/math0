@@ -1,0 +1,37 @@
+{
+ "K": 16,
+ "best_known_lower": "not established here",
+ "claim": "no ((9,16,4))_3 quantum code exists",
+ "d": 4,
+ "id": "C_q3_n9_K16_d4_lp",
+ "implies": "K_max(n=9,d=4)_3 <= 15 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 16 contains a ((9,16,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-187/18",
+   "-46/9",
+   "-29/6",
+   "-16/9",
+   "-8/9",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-5/6561",
+   "KL1": "-13/39366",
+   "KL2": "-2/19683",
+   "KL3": "-1/39366",
+   "SH0": "8/729"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 9,
+ "novelty": "N0",
+ "novelty_note": "Conservative N0. Huber-Grassl Table 2 covers QMDS families only.",
+ "payload_sha256": "97104e7939618a1812c54c00d4845ac883c8ef623ee1901df85f57ce272f3af8",
+ "published_upper": "<=15 by LP+shadow (Singleton gives 27)",
+ "q": 3,
+ "regime": "C"
+}

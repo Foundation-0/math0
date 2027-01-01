@@ -1,0 +1,34 @@
+{
+ "K": 2,
+ "best_known_lower": "none",
+ "claim": "no ((7,2,4))_2 quantum code exists",
+ "d": 4,
+ "id": "B_q2_n7_K2_d4_lp",
+ "implies": "K_max(n=7,d=4)_2 <= 1 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 2 contains a ((7,2,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-23/21",
+   "-8/21",
+   "-1/21",
+   "0",
+   "0",
+   "-1/21",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-7/384",
+   "KL1": "-13/2688",
+   "KL2": "-1/384",
+   "KL3": "-1/896"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 7,
+ "novelty": "N0",
+ "novelty_note": "LP refutes K=2 directly",
+ "payload_sha256": "2d864cabe88cec0e0ee6170198b6ca4444ebaaa3b8db9689ceae1d7fb1b98dfa",
+ "published_upper": "LP",
+ "q": 2,
+ "regime": "B"
+}

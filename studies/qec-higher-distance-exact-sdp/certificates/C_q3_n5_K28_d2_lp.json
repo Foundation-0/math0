@@ -1,0 +1,30 @@
+{
+ "K": 28,
+ "best_known_lower": "27: [[5,3,2]]_3",
+ "claim": "no ((5,28,2))_3 quantum code exists",
+ "d": 2,
+ "id": "C_q3_n5_K28_d2_lp",
+ "implies": "K_max(n=5,d=2)_3 <= 27 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 28 contains a ((5,28,2)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-17",
+   "-84/5",
+   "-56/5",
+   "-28/5",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/9",
+   "KL1": "-1/45"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 5,
+ "novelty": "N0",
+ "novelty_note": "odd length qutrit d=2: LP = Singleton",
+ "payload_sha256": "89b88e80e8136cc03ce2257efa928af658f20b0b178be38c1448c8aa84002289",
+ "published_upper": "27 (quantum Singleton)",
+ "q": 3,
+ "regime": "C"
+}

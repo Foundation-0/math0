@@ -1,0 +1,32 @@
+{
+ "K": 1,
+ "best_known_lower": "none (K_max(4,3)_2 = 0)",
+ "claim": "no ((4,1,3))_2 quantum code exists",
+ "d": 3,
+ "id": "A_q2_n4_K1_d3_lp",
+ "implies": "no pure 4-qudit state with all 2-body marginals maximally mixed (((n,1,d)) codes are pure by definition); says nothing about K >= 2",
+ "lp": {
+  "combination": [
+   "-1",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "1/8",
+   "KL1": "1/16",
+   "PU1": "1/2",
+   "PU2": "-1/2",
+   "SH0": "1/8"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 4,
+ "novelty": "N0",
+ "novelty_note": "pure ((4,1,3))_2 refuted by LP+shadow; MNH Ex.11 / footnote 10 state this is known",
+ "payload_sha256": "505a99b069b75607c7b2f286ebe682519cb27a9acb715a66d24d418fc31a0346",
+ "published_upper": "LP+shadow (Rains 1999); MNH Example 11",
+ "q": 2,
+ "regime": "A"
+}

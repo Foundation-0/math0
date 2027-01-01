@@ -1,0 +1,35 @@
+{
+ "K": 2,
+ "best_known_lower": "1 not established here",
+ "claim": "no ((7,2,4))_3 quantum code exists",
+ "d": 4,
+ "id": "C_q3_n7_K2_d4_lp",
+ "implies": "K_max(n=7,d=4)_3 <= 1 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 2 contains a ((7,2,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-3/4",
+   "-1/4",
+   "-1/8",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-1/2187",
+   "KL1": "-1/2916",
+   "KL2": "-1/8748",
+   "KL3": "-1/17496",
+   "SH0": "1/324"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 7,
+ "novelty": "N0",
+ "novelty_note": "Conservative N0. Huber-Grassl Table 2 covers QMDS families only.",
+ "payload_sha256": "63afa9323aa05f265a25aadff8b73fa6893479645655e96ec5800385d5ed625d",
+ "published_upper": "<=1 by LP+shadow (Singleton gives 3)",
+ "q": 3,
+ "regime": "C"
+}

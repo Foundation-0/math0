@@ -1,0 +1,41 @@
+{
+ "K": 8,
+ "best_known_lower": "4: [[11,2,4]]",
+ "claim": "no ((11,8,4))_2 quantum code exists",
+ "d": 4,
+ "id": "B_q2_n11_K8_d4_lp",
+ "implies": "K_max(n=11,d=4)_2 <= 7 (every K-dim subspace of a distance-d code satisfies Knill-Laflamme, so a code of dim > 8 contains a ((11,8,4)) subcode)",
+ "lp": {
+  "combination": [
+   "-1",
+   "-11",
+   "-5",
+   "-7",
+   "-2",
+   "-2",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "multipliers": {
+   "KL0": "-19/2048",
+   "KL1": "-9/2048",
+   "KL2": "-3/2048",
+   "KL3": "-1/2048",
+   "SH0": "7/128",
+   "SH1": "1/64",
+   "SH2": "1/128"
+  }
+ },
+ "method": "lp_farkas",
+ "n": 11,
+ "novelty": "N0",
+ "novelty_note": "((11,7,4))_2 not refuted by our Terwilliger SDP (float)",
+ "payload_sha256": "476d90da846f65e9cf64454e0dd69da6f3de9d24e4558f7209ed87a255b16a84",
+ "published_upper": "7 (Rigby-Olivier-Jarvis, PRA 100, 062303 (2019) [arXiv:1907.04537], Table III, verbatim row n=11: \"4-7\")",
+ "q": 2,
+ "regime": "B"
+}
