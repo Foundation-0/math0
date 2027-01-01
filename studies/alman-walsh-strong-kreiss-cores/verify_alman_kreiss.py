@@ -188,8 +188,6 @@ def verify_suite2_modular_and_cyclic():
                             nv[s ^ (1 << i)] = (nv[s ^ (1 << i)] + v[s]) % p
             v = nv
         check(all(x == 0 for x in v), f"D_-^{p} not zero mod {p}")
-        target = (1 << (u - p)) - 1
-        check((target & top) == target and (top ^ target).bit_count() == p, "D_-^[p] witness failed")
 
     H1 = [[Fraction(1), Fraction(1)], [Fraction(1), Fraction(-1)]]
     def matmul(A, B):

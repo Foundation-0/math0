@@ -9,10 +9,11 @@ import AlmanKreissCore
 #print axioms AlmanKreissCore.chebyshev_band_convex
 #print axioms AlmanKreissCore.bitThreePassCoeff_eq_delta
 #print axioms AlmanKreissCore.multiBitThreePass_eq_delta
-#print axioms AlmanKreissCore.projected_three_pass_a1
-#print axioms AlmanKreissCore.projected_three_pass_a2
-#print axioms AlmanKreissCore.projected_three_pass_a3
-#print axioms AlmanKreissCore.projected_three_pass_a4
+#print axioms AlmanKreissCore.unprojected_base_case_a1
+#print axioms AlmanKreissCore.unprojected_base_case_a2
+#print axioms AlmanKreissCore.unprojected_base_case_a3
+#print axioms AlmanKreissCore.unprojected_base_case_a4
+#print axioms AlmanKreissCore.projected_three_pass_a5
 #print axioms AlmanKreissCore.self_dvd_fact
 #print axioms AlmanKreissCore.byte_prime_cutoff_251
 #print axioms AlmanKreissCore.eq63_shear_exact

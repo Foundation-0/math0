@@ -129,7 +129,7 @@ private theorem sumNegTwoBinomAux_succ (k j : Nat) :
     rw [hch, hpow, ofNat_add_eq]
     grind
 
-/-- Universal integral Walsh factorization theorem (`∀ k : Nat`):
+/-- Scalar alternating-sum identity (`∀ k : Nat`):
     `∑_{S ⊆ I, |I| = k} (-2)^|S| = (-1)^k`, certifying `H_n = Z_⊆ diag((-2)^|S|) Z_⊆^T`
     over `ℤ` for all lengths `2^n` and all index pairs `(x, y)` with `|x ∩ y| = k`. -/
 theorem walsh_integral_factorization (k : Nat) :
@@ -196,8 +196,8 @@ def multiBitThreePass : List (Bool × Bool) → Int
   | [] => 1
   | (s, t) :: rest => bitThreePassCoeff s t * multiBitThreePass rest
 
-/-- Universal `a`-bit three-pass identity: `F E_+(U) Z E_+(D_-) E_-(U) = V` acts as `δ_{S, T}`
-    on all bitstrings of arbitrary width with integer coefficients in commuting involutions. -/
+/-- Product of scalar bit-contraction coefficients equals the equality indicator.
+    No operator composition or link to projectedEntry is formalized by this theorem. -/
 theorem multiBitThreePass_eq_delta (bits : List (Bool × Bool)) :
     multiBitThreePass bits = if bits.all (fun p => p.1 == p.2) then 1 else 0 := by
   induction bits with
@@ -207,7 +207,7 @@ theorem multiBitThreePass_eq_delta (bits : List (Bool × Bool)) :
     simp only [multiBitThreePass, bitThreePassCoeff_eq_delta, ih, List.all_cons]
     cases s <;> cases t <;> simp
 
-/-- Exact finite projected three-pass band check for `a = 1, 2, 3, 4`. -/
+/-- Finite Chebyshev-band membership predicate. -/
 def inBandBool (a s : Nat) : Bool :=
   let w := popcountFuel a s
   let diff : Int := 2 * (w : Int) - (a : Int)
@@ -250,10 +250,13 @@ def checkProjectedBand (a : Nat) : Bool :=
         else true
     else true
 
-theorem projected_three_pass_a1 : checkProjectedBand 1 = true := by decide
-theorem projected_three_pass_a2 : checkProjectedBand 2 = true := by decide
-theorem projected_three_pass_a3 : checkProjectedBand 3 = true := by decide
-theorem projected_three_pass_a4 : checkProjectedBand 4 = true := by decide
+theorem unprojected_base_case_a1 : checkProjectedBand 1 = true := by decide
+theorem unprojected_base_case_a2 : checkProjectedBand 2 = true := by decide
+theorem unprojected_base_case_a3 : checkProjectedBand 3 = true := by decide
+theorem unprojected_base_case_a4 : checkProjectedBand 4 = true := by decide
+
+/-- First nontrivial projected test: the band excludes weights 0 and 5. -/
+theorem projected_three_pass_a5 : checkProjectedBand 5 = true := by decide
 
 /-! ## Part II: Modular Degree-`p` Obstruction, Byte-Prime Cutoff, and Cyclic Invertibility -/
 
@@ -325,7 +328,7 @@ theorem cyclic_dft_mod9_obstruction :
   decide
 
 /-- Universal modular unit obstruction: if `m ∣ N`, then `N` has no multiplicative
-    inverse mod `m`, ruling out normalized length-`N` DFT inversion whenever `p ∣ N`. -/
+    inverse mod `m`, under the actual hypothesis `m ∣ N`; reduction modulo a prime factor is not formalized here. -/
 theorem no_unit_if_dvd_mod (m N : Nat) (hdvd : m ∣ N) :
     ∀ inv : Nat, (N * inv) % m ≠ 1 := by
   intro inv h
