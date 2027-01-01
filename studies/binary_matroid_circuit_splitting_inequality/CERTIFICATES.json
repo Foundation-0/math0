@@ -1,0 +1,1858 @@
+{
+  "balanced_four": [
+    [
+      2,
+      12,
+      4,
+      4,
+      4,
+      8,
+      455
+    ]
+  ],
+  "balanced_splits": {
+    "long_circuits": 20160,
+    "two_deletions": 201600
+  },
+  "chord_patterns": 1891,
+  "exhaustive": [
+    {
+      "configurations": 4,
+      "direct": 4,
+      "histogram": [
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "long_circuits": 0,
+      "orbits": 2,
+      "rank": 2,
+      "two_deletions": 0
+    },
+    {
+      "configurations": 92,
+      "direct": 92,
+      "histogram": [
+        [
+          3,
+          3,
+          6,
+          28
+        ],
+        [
+          4,
+          2,
+          4,
+          7
+        ],
+        [
+          4,
+          2,
+          5,
+          28
+        ],
+        [
+          5,
+          2,
+          4,
+          21
+        ],
+        [
+          6,
+          2,
+          3,
+          7
+        ],
+        [
+          7,
+          1,
+          3,
+          1
+        ]
+      ],
+      "long_circuits": 7,
+      "orbits": 6,
+      "rank": 3,
+      "two_deletions": 42
+    },
+    {
+      "configurations": 31232,
+      "direct": 36,
+      "histogram": [
+        [
+          4,
+          4,
+          12,
+          840
+        ],
+        [
+          5,
+          3,
+          9,
+          168
+        ],
+        [
+          5,
+          3,
+          10,
+          840
+        ],
+        [
+          5,
+          3,
+          11,
+          1680
+        ],
+        [
+          6,
+          2,
+          10,
+          280
+        ],
+        [
+          6,
+          3,
+          8,
+          420
+        ],
+        [
+          6,
+          3,
+          9,
+          1680
+        ],
+        [
+          6,
+          3,
+          10,
+          2520
+        ],
+        [
+          7,
+          3,
+          6,
+          120
+        ],
+        [
+          7,
+          3,
+          8,
+          2520
+        ],
+        [
+          7,
+          3,
+          9,
+          3780
+        ],
+        [
+          8,
+          2,
+          4,
+          15
+        ],
+        [
+          8,
+          2,
+          7,
+          420
+        ],
+        [
+          8,
+          2,
+          8,
+          120
+        ],
+        [
+          8,
+          3,
+          7,
+          840
+        ],
+        [
+          8,
+          3,
+          8,
+          5040
+        ],
+        [
+          9,
+          2,
+          7,
+          105
+        ],
+        [
+          9,
+          2,
+          8,
+          420
+        ],
+        [
+          9,
+          3,
+          8,
+          4480
+        ],
+        [
+          10,
+          2,
+          8,
+          1323
+        ],
+        [
+          10,
+          3,
+          8,
+          1680
+        ],
+        [
+          11,
+          2,
+          8,
+          945
+        ],
+        [
+          11,
+          3,
+          8,
+          420
+        ],
+        [
+          12,
+          2,
+          8,
+          455
+        ],
+        [
+          13,
+          2,
+          8,
+          105
+        ],
+        [
+          14,
+          2,
+          8,
+          15
+        ],
+        [
+          15,
+          1,
+          8,
+          1
+        ]
+      ],
+      "long_circuits": 74529,
+      "orbits": 36,
+      "rank": 4,
+      "two_deletions": 6120
+    }
+  ],
+  "nonbinary": {
+    "uniform-2-4": {
+      "b": [
+        4,
+        2
+      ],
+      "columns": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "field": 3,
+      "phi": 0,
+      "rhs": 0,
+      "s": 1,
+      "split_step": {
+        "chord": [
+          1,
+          2,
+          0
+        ],
+        "circuit": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "circuit_rank": 3,
+        "recombined": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "recombined_rank": 3,
+        "retained": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "uniform-2-6": {
+      "b": [
+        6,
+        2
+      ],
+      "columns": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "field": 7,
+      "phi": 0,
+      "rhs": 0,
+      "s": 1,
+      "split_step": {
+        "chord": [
+          1,
+          2,
+          0
+        ],
+        "circuit": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "circuit_rank": 3,
+        "recombined": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "recombined_rank": 3,
+        "retained": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "triples": [
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "schema": 1,
+  "witnesses": {
+    "Fano": {
+      "b": [
+        7,
+        3,
+        3
+      ],
+      "circuits": [
+        7,
+        7
+      ],
+      "flats": 16,
+      "long_circuits": 7,
+      "maximum_flat": [
+        1
+      ],
+      "phi": 3,
+      "phi_nullity": 1,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank": 3,
+      "rhs": 3,
+      "s": 1,
+      "size": 7,
+      "split_representatives": 1,
+      "two_deletions": 6
+    },
+    "affine-Reed-Muller-4": {
+      "b": [
+        8,
+        8,
+        4,
+        4
+      ],
+      "circuits": [
+        0,
+        14,
+        0
+      ],
+      "flats": 52,
+      "long_circuits": 0,
+      "maximum_flat": [
+        8,
+        9
+      ],
+      "phi": 4,
+      "phi_nullity": 0,
+      "points": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 4,
+      "rhs": 4,
+      "s": 2,
+      "size": 8,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "affine-Reed-Muller-5": {
+      "b": [
+        16,
+        16,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        0,
+        140,
+        0,
+        448
+      ],
+      "flats": 308,
+      "long_circuits": 448,
+      "maximum_flat": [
+        16,
+        17
+      ],
+      "phi": 10,
+      "phi_nullity": 12,
+      "points": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "rank": 5,
+      "rhs": 10,
+      "s": 2,
+      "size": 16,
+      "split_representatives": 1,
+      "two_deletions": 15
+    },
+    "affine-Reed-Muller-6": {
+      "b": [
+        32,
+        32,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        0,
+        1240,
+        0,
+        27776,
+        0
+      ],
+      "flats": 2452,
+      "long_circuits": 27776,
+      "maximum_flat": [
+        32,
+        33
+      ],
+      "phi": 18,
+      "phi_nullity": 60,
+      "points": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "rank": 6,
+      "rhs": 18,
+      "s": 2,
+      "size": 32,
+      "split_representatives": 1,
+      "two_deletions": 15
+    },
+    "basis-4": {
+      "b": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        0,
+        0,
+        0
+      ],
+      "flats": 16,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "phi": 12,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "rank": 4,
+      "rhs": -4,
+      "s": 4,
+      "size": 4,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "basis-5": {
+      "b": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flats": 32,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "phi": 20,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "rank": 5,
+      "rhs": -5,
+      "s": 5,
+      "size": 5,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "basis-6": {
+      "b": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flats": 64,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "phi": 30,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "rank": 6,
+      "rhs": -6,
+      "s": 6,
+      "size": 6,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "complete-graph-5": {
+      "b": [
+        10,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        10,
+        15,
+        12
+      ],
+      "flats": 52,
+      "long_circuits": 12,
+      "maximum_flat": [
+        1,
+        6
+      ],
+      "phi": 8,
+      "phi_nullity": 4,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12
+      ],
+      "rank": 4,
+      "rhs": 4,
+      "s": 2,
+      "size": 10,
+      "split_representatives": 12,
+      "two_deletions": 120
+    },
+    "complete-graph-6": {
+      "b": [
+        15,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        20,
+        45,
+        72,
+        60
+      ],
+      "flats": 203,
+      "long_circuits": 60,
+      "maximum_flat": [
+        1,
+        6,
+        24
+      ],
+      "phi": 15,
+      "phi_nullity": 15,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        16,
+        17,
+        18,
+        20,
+        24
+      ],
+      "rank": 5,
+      "rhs": 5,
+      "s": 3,
+      "size": 15,
+      "split_representatives": 60,
+      "two_deletions": 900
+    },
+    "complete-graph-7": {
+      "b": [
+        21,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        35,
+        105,
+        252,
+        420,
+        360
+      ],
+      "flats": 877,
+      "long_circuits": 780,
+      "maximum_flat": [
+        1,
+        6,
+        24
+      ],
+      "phi": 24,
+      "phi_nullity": 36,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        16,
+        17,
+        18,
+        20,
+        24,
+        32,
+        33,
+        34,
+        36,
+        40,
+        48
+      ],
+      "rank": 6,
+      "rhs": 12,
+      "s": 3,
+      "size": 21,
+      "split_representatives": 780,
+      "two_deletions": 13860
+    },
+    "dual-Fano": {
+      "b": [
+        7,
+        7,
+        4,
+        4
+      ],
+      "circuits": [
+        0,
+        7,
+        0
+      ],
+      "flats": 44,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4
+      ],
+      "phi": 6,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        11,
+        13,
+        14
+      ],
+      "rank": 4,
+      "rhs": 0,
+      "s": 3,
+      "size": 7,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "empty": {
+      "b": [],
+      "circuits": [],
+      "flats": 1,
+      "long_circuits": 0,
+      "maximum_flat": [],
+      "phi": 0,
+      "phi_nullity": 0,
+      "points": [],
+      "rank": 0,
+      "rhs": 0,
+      "s": 0,
+      "size": 0,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "projective-4": {
+      "b": [
+        15,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        35,
+        105,
+        168
+      ],
+      "flats": 67,
+      "long_circuits": 273,
+      "maximum_flat": [
+        1
+      ],
+      "phi": 8,
+      "phi_nullity": 14,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 4,
+      "rhs": 8,
+      "s": 1,
+      "size": 15,
+      "split_representatives": 2,
+      "two_deletions": 16
+    },
+    "projective-5": {
+      "b": [
+        31,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        155,
+        1085,
+        5208,
+        13888
+      ],
+      "flats": 374,
+      "long_circuits": 20181,
+      "maximum_flat": [
+        1
+      ],
+      "phi": 15,
+      "phi_nullity": 63,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "rank": 5,
+      "rhs": 15,
+      "s": 1,
+      "size": 31,
+      "split_representatives": 3,
+      "two_deletions": 31
+    },
+    "projective-6": {
+      "b": [
+        63,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        651,
+        9765,
+        109368,
+        874944,
+        3999744
+      ],
+      "flats": 2825,
+      "long_circuits": 4993821,
+      "maximum_flat": [
+        1
+      ],
+      "phi": 24,
+      "phi_nullity": 204,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "rank": 6,
+      "rhs": 24,
+      "s": 1,
+      "size": 63,
+      "split_representatives": 4,
+      "two_deletions": 52
+    },
+    "punctured-Reed-Muller-4": {
+      "b": [
+        7,
+        7,
+        4,
+        4
+      ],
+      "circuits": [
+        0,
+        7,
+        0
+      ],
+      "flats": 44,
+      "long_circuits": 0,
+      "maximum_flat": [
+        8,
+        10,
+        11
+      ],
+      "phi": 6,
+      "phi_nullity": 0,
+      "points": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 4,
+      "rhs": 0,
+      "s": 3,
+      "size": 7,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "punctured-Reed-Muller-5": {
+      "b": [
+        15,
+        15,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        0,
+        105,
+        0,
+        280
+      ],
+      "flats": 292,
+      "long_circuits": 280,
+      "maximum_flat": [
+        16,
+        17,
+        20
+      ],
+      "phi": 10,
+      "phi_nullity": 10,
+      "points": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "rank": 5,
+      "rhs": 5,
+      "s": 3,
+      "size": 15,
+      "split_representatives": 280,
+      "two_deletions": 4200
+    },
+    "punctured-Reed-Muller-6": {
+      "b": [
+        19,
+        19,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        0,
+        133,
+        0,
+        835,
+        0
+      ],
+      "flats": 1320,
+      "long_circuits": 0,
+      "maximum_flat": [
+        33,
+        34,
+        38,
+        58
+      ],
+      "phi": 18,
+      "phi_nullity": 21,
+      "points": [
+        33,
+        34,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        45,
+        46,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60
+      ],
+      "rank": 6,
+      "rhs": 6,
+      "s": 4,
+      "size": 19,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "seeded-balanced-4": {
+      "b": [
+        12,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        17,
+        38,
+        44
+      ],
+      "flats": 61,
+      "long_circuits": 44,
+      "maximum_flat": [
+        1,
+        7
+      ],
+      "phi": 8,
+      "phi_nullity": 8,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "rank": 4,
+      "rhs": 4,
+      "s": 2,
+      "size": 12,
+      "split_representatives": 44,
+      "two_deletions": 440
+    },
+    "seeded-balanced-5": {
+      "b": [
+        15,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        13,
+        48,
+        103,
+        106
+      ],
+      "flats": 247,
+      "long_circuits": 0,
+      "maximum_flat": [
+        2,
+        4,
+        14,
+        19
+      ],
+      "phi": 15,
+      "phi_nullity": 15,
+      "points": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        13,
+        14,
+        16,
+        18,
+        19,
+        20,
+        24,
+        28,
+        30
+      ],
+      "rank": 5,
+      "rhs": 0,
+      "s": 4,
+      "size": 15,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "seeded-balanced-6": {
+      "b": [
+        18,
+        7,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        13,
+        47,
+        136,
+        249,
+        244
+      ],
+      "flats": 967,
+      "long_circuits": 244,
+      "maximum_flat": [
+        11,
+        14,
+        17,
+        56
+      ],
+      "phi": 23,
+      "phi_nullity": 23,
+      "points": [
+        11,
+        14,
+        17,
+        18,
+        21,
+        22,
+        24,
+        25,
+        27,
+        35,
+        45,
+        46,
+        47,
+        48,
+        52,
+        56,
+        57,
+        63
+      ],
+      "rank": 6,
+      "rhs": 6,
+      "s": 4,
+      "size": 18,
+      "split_representatives": 244,
+      "two_deletions": 5124
+    },
+    "seeded-dense-4": {
+      "b": [
+        14,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        28,
+        77,
+        112
+      ],
+      "flats": 66,
+      "long_circuits": 112,
+      "maximum_flat": [
+        1,
+        3
+      ],
+      "phi": 8,
+      "phi_nullity": 12,
+      "points": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 4,
+      "rhs": 4,
+      "s": 2,
+      "size": 14,
+      "split_representatives": 112,
+      "two_deletions": 1120
+    },
+    "seeded-dense-5": {
+      "b": [
+        17,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        24,
+        83,
+        188,
+        226
+      ],
+      "flats": 263,
+      "long_circuits": 226,
+      "maximum_flat": [
+        1,
+        4,
+        7
+      ],
+      "phi": 15,
+      "phi_nullity": 21,
+      "points": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        27,
+        28,
+        29,
+        31
+      ],
+      "rank": 5,
+      "rhs": 5,
+      "s": 3,
+      "size": 17,
+      "split_representatives": 226,
+      "two_deletions": 3390
+    },
+    "seeded-dense-6": {
+      "b": [
+        20,
+        8,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        16,
+        84,
+        240,
+        528,
+        602
+      ],
+      "flats": 1223,
+      "long_circuits": 602,
+      "maximum_flat": [
+        2,
+        4,
+        41,
+        44
+      ],
+      "phi": 22,
+      "phi_nullity": 30,
+      "points": [
+        2,
+        4,
+        16,
+        22,
+        24,
+        26,
+        29,
+        31,
+        33,
+        37,
+        41,
+        44,
+        49,
+        50,
+        52,
+        56,
+        57,
+        59,
+        61,
+        62
+      ],
+      "rank": 6,
+      "rhs": 6,
+      "s": 4,
+      "size": 20,
+      "split_representatives": 602,
+      "two_deletions": 12642
+    },
+    "single-circuit-4": {
+      "b": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "circuits": [
+        0,
+        0,
+        1
+      ],
+      "flats": 27,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4
+      ],
+      "phi": 9,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        15
+      ],
+      "rank": 4,
+      "rhs": 0,
+      "s": 3,
+      "size": 5,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "single-circuit-5": {
+      "b": [
+        6,
+        6,
+        6,
+        6,
+        5
+      ],
+      "circuits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "flats": 58,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "phi": 16,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        31
+      ],
+      "rank": 5,
+      "rhs": 0,
+      "s": 4,
+      "size": 6,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "single-circuit-6": {
+      "b": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "circuits": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flats": 121,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "phi": 25,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        63
+      ],
+      "rank": 6,
+      "rhs": 0,
+      "s": 5,
+      "size": 7,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "single-point": {
+      "b": [
+        1
+      ],
+      "circuits": [],
+      "flats": 2,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1
+      ],
+      "phi": 0,
+      "phi_nullity": 0,
+      "points": [
+        1
+      ],
+      "rank": 1,
+      "rhs": -1,
+      "s": 1,
+      "size": 1,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "triangle-with-coloops-4": {
+      "b": [
+        5,
+        4,
+        4,
+        4
+      ],
+      "circuits": [
+        1,
+        0,
+        0
+      ],
+      "flats": 20,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        4,
+        8
+      ],
+      "phi": 11,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "rank": 4,
+      "rhs": 0,
+      "s": 3,
+      "size": 5,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "triangle-with-coloops-5": {
+      "b": [
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "circuits": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "flats": 40,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "phi": 19,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        16
+      ],
+      "rank": 5,
+      "rhs": 0,
+      "s": 4,
+      "size": 6,
+      "split_representatives": 0,
+      "two_deletions": 0
+    },
+    "triangle-with-coloops-6": {
+      "b": [
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "circuits": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flats": 80,
+      "long_circuits": 0,
+      "maximum_flat": [
+        1,
+        4,
+        8,
+        16,
+        32
+      ],
+      "phi": 29,
+      "phi_nullity": 0,
+      "points": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        16,
+        32
+      ],
+      "rank": 6,
+      "rhs": 0,
+      "s": 5,
+      "size": 7,
+      "split_representatives": 0,
+      "two_deletions": 0
+    }
+  }
+}

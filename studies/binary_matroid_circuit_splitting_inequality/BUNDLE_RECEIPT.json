@@ -1,0 +1,685 @@
+{
+  "guards": {
+    "cases": {
+      "ast": [
+        "JSON decoder variant",
+        "JSON load variant",
+        "aliased JSON reader",
+        "aliased math",
+        "assertion",
+        "blocked method",
+        "blocked parameter",
+        "chained path attribute",
+        "different hook names",
+        "environment chain escape",
+        "escape module object",
+        "fractional literal",
+        "global binding",
+        "identifier Float",
+        "identifier __builtins__",
+        "identifier __complex__",
+        "identifier __float__",
+        "identifier __import__",
+        "identifier builtins",
+        "identifier compile",
+        "identifier complex",
+        "identifier decimal",
+        "identifier delattr",
+        "identifier eval",
+        "identifier exec",
+        "identifier float",
+        "identifier format",
+        "identifier getattr",
+        "identifier globals",
+        "identifier hasattr",
+        "identifier importlib",
+        "identifier locals",
+        "identifier memoryview",
+        "identifier numpy",
+        "identifier pow",
+        "identifier scipy",
+        "identifier setattr",
+        "identifier statistics",
+        "identifier sympy",
+        "identifier vars",
+        "imaginary literal",
+        "inexact math symbol",
+        "inexact stat attribute",
+        "invalid source",
+        "keyword expansion",
+        "math star",
+        "math symbol alias",
+        "missing JSON hooks",
+        "missing constant hook",
+        "missing fraction hook",
+        "module builtins",
+        "module decimal",
+        "module importlib",
+        "module numpy",
+        "module scipy",
+        "module statistics",
+        "module sympy",
+        "negative exponent power",
+        "nonlocal binding",
+        "nonrejecting hooks",
+        "ordinary power function",
+        "overwrite module",
+        "plain math",
+        "plain power operator",
+        "re-exported module attribute",
+        "rebound hooks",
+        "reflective attribute",
+        "relative import",
+        "scientific literal",
+        "stdlib alias",
+        "stdout chain escape",
+        "true division",
+        "unknown library",
+        "unsafe JSON import",
+        "unsafe module attribute",
+        "wrong hook exception"
+      ],
+      "ast_in_release": [
+        "verify_matroid_splitting.py",
+        "independent_oracle.py",
+        "mutate_matroid_splitting.py",
+        "verify_bundle.py"
+      ],
+      "ast_positive": [
+        "allowed integer math and exact JSON"
+      ],
+      "manifest": [
+        "CRLF",
+        "digest",
+        "duplicate",
+        "extra",
+        "extra public file",
+        "malformed",
+        "missing",
+        "no terminal LF",
+        "stray CR"
+      ],
+      "optimization": [
+        "verify_matroid_splitting.py: plain output parity",
+        "verify_matroid_splitting.py: -O output parity",
+        "verify_matroid_splitting.py: -OO output parity",
+        "independent_oracle.py: plain output parity",
+        "independent_oracle.py: -O output parity",
+        "independent_oracle.py: -OO output parity"
+      ],
+      "path": [
+        "verify_matroid_splitting.py: symlinked root",
+        "verify_matroid_splitting.py: symlinked ancestor",
+        "verify_matroid_splitting.py: symlink before parent component",
+        "verify_matroid_splitting.py: symlinked public file",
+        "verify_matroid_splitting.py: symlinked entrypoint",
+        "verify_matroid_splitting.py: TMPDIR inside root",
+        "verify_matroid_splitting.py: TEMP inside root",
+        "verify_matroid_splitting.py: TMP inside root",
+        "verify_matroid_splitting.py: symlinked temporary directory",
+        "independent_oracle.py: symlinked root",
+        "independent_oracle.py: symlinked ancestor",
+        "independent_oracle.py: symlink before parent component",
+        "independent_oracle.py: symlinked public file",
+        "independent_oracle.py: symlinked entrypoint",
+        "independent_oracle.py: TMPDIR inside root",
+        "independent_oracle.py: TEMP inside root",
+        "independent_oracle.py: TMP inside root",
+        "independent_oracle.py: symlinked temporary directory",
+        "mutate_matroid_splitting.py: symlinked root",
+        "mutate_matroid_splitting.py: symlinked ancestor",
+        "mutate_matroid_splitting.py: symlink before parent component",
+        "mutate_matroid_splitting.py: symlinked public file",
+        "mutate_matroid_splitting.py: symlinked entrypoint",
+        "mutate_matroid_splitting.py: TMPDIR inside root",
+        "mutate_matroid_splitting.py: TEMP inside root",
+        "mutate_matroid_splitting.py: TMP inside root",
+        "mutate_matroid_splitting.py: symlinked temporary directory",
+        "verify_bundle.py: symlinked root",
+        "verify_bundle.py: symlinked ancestor",
+        "verify_bundle.py: symlink before parent component",
+        "verify_bundle.py: symlinked public file",
+        "verify_bundle.py: symlinked entrypoint",
+        "verify_bundle.py: TMPDIR inside root",
+        "verify_bundle.py: TEMP inside root",
+        "verify_bundle.py: TMP inside root",
+        "verify_bundle.py: symlinked temporary directory"
+      ]
+    },
+    "counts": {
+      "ast": 76,
+      "ast_in_release": 4,
+      "ast_positive": 1,
+      "manifest": 9,
+      "optimization": 6,
+      "path": 36
+    }
+  },
+  "manifest_entries": 8,
+  "mathematics": {
+    "balanced_four_long_circuits": 20160,
+    "balanced_four_two_deletions": 201600,
+    "balanced_rank_four": 455,
+    "concrete_by_rank": [
+      4,
+      92,
+      31232
+    ],
+    "direct_by_rank": [
+      4,
+      92,
+      36
+    ],
+    "exhaustive_long_circuits": [
+      0,
+      7,
+      74529
+    ],
+    "exhaustive_two_deletions": [
+      0,
+      42,
+      6120
+    ],
+    "named_at_least_three_times_rank": 15,
+    "named_by_rank": {
+      "0": 1,
+      "1": 1,
+      "3": 1,
+      "4": 10,
+      "5": 9,
+      "6": 9
+    },
+    "named_count": 31,
+    "named_long_circuits": 5044866,
+    "named_split_representatives": 2372,
+    "named_two_deletions": 41931,
+    "orbits_by_rank": [
+      2,
+      6,
+      36
+    ],
+    "other_fields": 2,
+    "prescribed_chord_patterns": 1891
+  },
+  "mutation_replay": {
+    "certificates": {
+      "balanced-count": {
+        "oracle": "CERTIFICATE_REJECT: balanced_four",
+        "primary": "CERTIFICATE_REJECT: balanced_four"
+      },
+      "certificate-crlf": {
+        "oracle": "CERTIFICATE_REJECT: noncanonical certificate bytes",
+        "primary": "CERTIFICATE_REJECT: noncanonical certificate bytes"
+      },
+      "dual-columns": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.dual-Fano.points",
+        "primary": "CERTIFICATE_REJECT: witnesses.dual-Fano.points"
+      },
+      "duplicate-key": {
+        "oracle": "CERTIFICATE_REJECT: noncanonical certificate bytes",
+        "primary": "CERTIFICATE_REJECT: noncanonical certificate bytes"
+      },
+      "filtration": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.Fano.b",
+        "primary": "CERTIFICATE_REJECT: witnesses.Fano.b"
+      },
+      "flat-size": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.Fano.s",
+        "primary": "CERTIFICATE_REJECT: witnesses.Fano.s"
+      },
+      "flat-witness": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.Fano.maximum_flat",
+        "primary": "CERTIFICATE_REJECT: witnesses.Fano.maximum_flat"
+      },
+      "fractional-number": {
+        "oracle": "CERTIFICATE_REJECT: noninteger JSON number",
+        "primary": "CERTIFICATE_REJECT: noninteger JSON number"
+      },
+      "inequality": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.Fano.phi",
+        "primary": "CERTIFICATE_REJECT: witnesses.Fano.phi"
+      },
+      "nonbinary-relation": {
+        "oracle": "CERTIFICATE_REJECT: nonbinary.uniform-2-4.triples",
+        "primary": "CERTIFICATE_REJECT: nonbinary.uniform-2-4.triples"
+      },
+      "nonbinary-score": {
+        "oracle": "CERTIFICATE_REJECT: nonbinary.uniform-2-6.phi",
+        "primary": "CERTIFICATE_REJECT: nonbinary.uniform-2-6.phi"
+      },
+      "nonfinite-number": {
+        "oracle": "CERTIFICATE_REJECT: noninteger JSON number",
+        "primary": "CERTIFICATE_REJECT: noninteger JSON number"
+      },
+      "orbit-size": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.projective-6.circuits",
+        "primary": "CERTIFICATE_REJECT: witnesses.projective-6.circuits"
+      },
+      "pattern-count": {
+        "oracle": "CERTIFICATE_REJECT: chord_patterns",
+        "primary": "CERTIFICATE_REJECT: chord_patterns"
+      },
+      "published": {
+        "oracle": "ACCEPT",
+        "primary": "ACCEPT"
+      },
+      "round-trip": {
+        "oracle": "ACCEPT",
+        "primary": "ACCEPT"
+      },
+      "schema": {
+        "oracle": "CERTIFICATE_REJECT: schema",
+        "primary": "CERTIFICATE_REJECT: schema"
+      },
+      "split-count": {
+        "oracle": "CERTIFICATE_REJECT: witnesses.seeded-balanced-6.two_deletions",
+        "primary": "CERTIFICATE_REJECT: witnesses.seeded-balanced-6.two_deletions"
+      },
+      "subset-count": {
+        "oracle": "CERTIFICATE_REJECT: exhaustive",
+        "primary": "CERTIFICATE_REJECT: exhaustive"
+      }
+    },
+    "counts": {
+      "certificate_acceptances": 4,
+      "certificate_cases": 17,
+      "certificate_crash_controls": 12,
+      "certificate_rejections": 34,
+      "certificate_stage_bypasses": 12,
+      "crash_as_kill": 0,
+      "math_crash_controls": 12,
+      "semantic_crashes": 0,
+      "semantic_kills": 48,
+      "semantic_mutants": 48,
+      "semantic_pairs": 24,
+      "semantic_survivors": 0
+    },
+    "crash_accounting": {
+      "suite_rejected": true,
+      "wrong_classifier_count": 1
+    },
+    "crashes": {
+      "oracle": {
+        "certificate-ImportError": {
+          "counted_as_kill": false,
+          "exception": "ImportError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-NameError": {
+          "counted_as_kill": false,
+          "exception": "NameError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-OSError": {
+          "counted_as_kill": false,
+          "exception": "OSError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-SyntaxError": {
+          "counted_as_kill": false,
+          "exception": "SyntaxError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-TypeError": {
+          "counted_as_kill": false,
+          "exception": "TypeError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-ZeroDivisionError": {
+          "counted_as_kill": false,
+          "exception": "ZeroDivisionError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "math-ImportError": {
+          "counted_as_kill": false,
+          "exception": "ImportError",
+          "status": 1
+        },
+        "math-NameError": {
+          "counted_as_kill": false,
+          "exception": "NameError",
+          "status": 1
+        },
+        "math-OSError": {
+          "counted_as_kill": false,
+          "exception": "OSError",
+          "status": 1
+        },
+        "math-SyntaxError": {
+          "counted_as_kill": false,
+          "exception": "SyntaxError",
+          "status": 1
+        },
+        "math-TypeError": {
+          "counted_as_kill": false,
+          "exception": "TypeError",
+          "status": 1
+        },
+        "math-ZeroDivisionError": {
+          "counted_as_kill": false,
+          "exception": "ZeroDivisionError",
+          "status": 1
+        }
+      },
+      "primary": {
+        "certificate-ImportError": {
+          "counted_as_kill": false,
+          "exception": "ImportError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-NameError": {
+          "counted_as_kill": false,
+          "exception": "NameError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-OSError": {
+          "counted_as_kill": false,
+          "exception": "OSError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-SyntaxError": {
+          "counted_as_kill": false,
+          "exception": "SyntaxError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-TypeError": {
+          "counted_as_kill": false,
+          "exception": "TypeError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "certificate-ZeroDivisionError": {
+          "counted_as_kill": false,
+          "exception": "ZeroDivisionError",
+          "pure_math_bypass": true,
+          "status": 1
+        },
+        "math-ImportError": {
+          "counted_as_kill": false,
+          "exception": "ImportError",
+          "status": 1
+        },
+        "math-NameError": {
+          "counted_as_kill": false,
+          "exception": "NameError",
+          "status": 1
+        },
+        "math-OSError": {
+          "counted_as_kill": false,
+          "exception": "OSError",
+          "status": 1
+        },
+        "math-SyntaxError": {
+          "counted_as_kill": false,
+          "exception": "SyntaxError",
+          "status": 1
+        },
+        "math-TypeError": {
+          "counted_as_kill": false,
+          "exception": "TypeError",
+          "status": 1
+        },
+        "math-ZeroDivisionError": {
+          "counted_as_kill": false,
+          "exception": "ZeroDivisionError",
+          "status": 1
+        }
+      }
+    },
+    "mutations": {
+      "affine circuit parity": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "integral count of geometric circuits"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "geometry circuit orbit size"
+        }
+      },
+      "affine short generators": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "all circuits span the kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "geometric short circuits generate the kernel"
+        }
+      },
+      "binary addition": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "dense matrix RREF"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "binary addition"
+        }
+      },
+      "complement in right circuit": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "only the chord cancels"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "binary circuit recombination"
+        }
+      },
+      "complete term enumeration": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "external point has a nontrivial expansion"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "full dependency span"
+        }
+      },
+      "even supports": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "all circuits span the kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "full dependency span"
+        }
+      },
+      "externality of chord": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "external point has a nontrivial expansion"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "chord support bounds"
+        }
+      },
+      "finite field dependency coefficients": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "finite-field triple satisfies the column relation"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "uniform fundamental triples"
+        }
+      },
+      "flat closure": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "explicit rank-2 probe"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "explicit rank-2 probe"
+        }
+      },
+      "flat independence": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "explicit rank-3 probe"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "explicit rank-2 probe"
+        }
+      },
+      "geometric basis extensions": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "integral count of geometric circuits"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "geometry circuit orbit size"
+        }
+      },
+      "invertible coordinate orbits": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "rank-two coordinate orbits"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "rank-two linear-coordinate orbits"
+        }
+      },
+      "last layer excluded": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "explicit rank-2 probe"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "explicit rank-2 probe"
+        }
+      },
+      "least flat at fixed dimension": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "least maximum flat and score at the Fano nullity"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "least maximum flat and Fano nullity threshold"
+        }
+      },
+      "maximum independent flat": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "closure contains an external point"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "external chord from nonflatness"
+        }
+      },
+      "maximum possible circuit size": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "all circuits span the kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "full dependency span"
+        }
+      },
+      "minimal dependent support": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "a six-letter union of triangles is reducible"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "a union of disjoint triangles is not a circuit"
+        }
+      },
+      "nullity cutoff": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "least maximum flat and score at the Fano nullity"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "least maximum flat and Fano nullity threshold"
+        }
+      },
+      "positive part of score": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "general threshold inequality"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "inequality at an arbitrary threshold"
+        }
+      },
+      "prescribed chord coordinates": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "chord pieces in explicit kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "prescribed chord recombination"
+        }
+      },
+      "span dimension versus relation count": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "all circuits span the kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "full dependency span"
+        }
+      },
+      "stored basis vector": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "explicit triangle kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "repeated non-unit row"
+        }
+      },
+      "support filtration index": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "all circuits span the kernel"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "full dependency span"
+        }
+      },
+      "two deletions": {
+        "oracle": {
+          "outcome": "killed",
+          "reason": "the two deletions separate from the span"
+        },
+        "primary": {
+          "outcome": "killed",
+          "reason": "omitted points outside span"
+        }
+      }
+    }
+  },
+  "python_cache_entries": 0,
+  "schema": 1,
+  "stdout_sha256": "a26f4445ac209617fadb558ccf94df19602e1e088961d2cf2a8f4ff2b7c08a86"
+}
