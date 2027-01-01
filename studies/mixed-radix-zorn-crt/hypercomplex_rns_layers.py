@@ -23,8 +23,11 @@ Algebras
 A square layer of logical width d stores n*d*d int8 coefficients. The
 matching dense real map on n*d coordinates stores n*n*d*d coefficients.
 The contraction length K is limited by a signed INT32 lane:
-  K_1 = 131056, S * K_max(S) = K_1 for S in {1, 2, 4, 8, 16},
-  and K_max(S) * S * 128 * 128 < 2^31.
+  K_1 = 131056 is the scalar length aligned to a multiple of 16.
+  The listed operational lengths satisfy S * K_op(S) = K_1 for
+  S in {1, 2, 4, 8, 16} and K_op(S) * S * 128 * 128 < 2^31.
+  The unrestricted scalar cutoff is 131071; these operational lengths
+  are not claimed maximal.
 The first length that reaches 2^31 at S = 1 and radius 128 is 131072.
 """
 

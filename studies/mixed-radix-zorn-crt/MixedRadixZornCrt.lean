@@ -3,7 +3,8 @@ import Init
 /-!
 Pure `Init` mixed-radix CRT for `2^k` with an odd modulus, the Hurwitz
 `D_4/(2)` nilpotent sandwich, Zorn composition and `Zorn(F_2)` simplicity,
-the Artin-Hensel square lift, and the sharp `K_BLOCK_MAX` cutoff.
+the Artin-Hensel square lift, and INT32 endpoint inequalities for a scalar
+block length aligned to 16 (not a general sharpness proof).
 -/
 
 set_option maxHeartbeats 8000000
@@ -1114,7 +1115,7 @@ theorem hensel_quadratic (e : Int) {k : Nat} (h : (2 : Int) ^ k ∣ e ^ 2 - e) :
     rw [hexp, hk]
   rw [hpow, Int.mul_assoc]
 
-/-! ## Sharp INT32 `K_BLOCK_MAX` and the dual conservation law -/
+/-! ## INT32 endpoint checks and aligned split-rank arithmetic identities -/
 
 theorem kBlock_scalar_lt : 131056 * 128 * 128 < 2 ^ 31 := by decide
 
@@ -1124,7 +1125,8 @@ theorem kBlock_pow_cut : 131072 = 2 ^ 17 ∧ 2 ^ 17 * 128 * 128 = 2 ^ 31 := by d
 
 def K1 : Nat := 131056
 
-/-- Split-rank inner dimension. `S = 1, 2, 4, 8, 16` are the scalar, `D_4`, Dirac, `Spin(6)`, and rank-16 cuts. -/
+/-- Example split-rank inner dimensions derived from the aligned scalar length;
+not a theorem of maximality. `S = 1, 2, 4, 8, 16` are the scalar, `D_4`, Dirac, `Spin(6)`, and rank-16 cuts. -/
 def splitKMax : Nat → Nat
   | 1 => 131056
   | 2 => 65528
@@ -1133,6 +1135,8 @@ def splitKMax : Nat → Nat
   | 16 => 8191
   | _ => 0
 
+/-- Arithmetic identity for the listed example dimensions; not a conservation
+law for an implemented algorithm or a sharp bound. -/
 theorem dualConservation (S : Nat)
     (hS : S = 1 ∨ S = 2 ∨ S = 4 ∨ S = 8 ∨ S = 16) :
     S * splitKMax S = K1 ∧ S * splitKMax S ≤ K1 := by
