@@ -7,7 +7,8 @@ Restricted `Q`-Systems), Simplicial Hodge Merge Obstruction, and `FugueMax` Pose
 Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero
 `sorry`, zero `admit`, zero `native_decide`, zero `maxHeartbeats`) covering:
 1. Paper 08 (Serre's Conjecture II in Type `E_7`): `E_8(240) -> E_7(126) -> 56 = 24 + 32`
-   (`Spin(6)` half-spin) & `133 = 3 + 66 + 64` branching, exact `4x4` `det C_{D_4} = 4`
+   (`Spin(12)` / `D_6` half-spin, dim `32`; upstream `verify.py` writes rank-6 `spin(6, p)`)
+   & `133 = 3 + 66 + 64` branching, exact `4x4` `det C_{D_4} = 4`
    vs `16` index-2 kernel `mu_2^{diag}`, `4 D_4 (24) + 4 A_1^4 (8)` sign-parity split,
    universal Lemma 2.2 Witt & Amer-Brumer reflection identities, universal Prop. 2.3
    quadratic norm `N_{KF/F}(beta + v) = rho * beta` & `J^2 = r`, and Prop. 4.2 3-step chain.
@@ -31,22 +32,23 @@ namespace ExceptionalCasesCore
 def popcount6 (m : Nat) : Nat :=
   (m % 2) + ((m / 2) % 2) + ((m / 4) % 2) + ((m / 8) % 2) + ((m / 16) % 2) + ((m / 32) % 2)
 
-def countSpin6 (parity : Nat) : Nat :=
+def countD6HalfSpin (parity : Nat) : Nat :=
   (List.range 64).foldl (fun acc m => if popcount6 m % 2 == parity then acc + 1 else acc) 0
 
-/-- Exact `E_8(240) -> E_7(126) -> 56 = 24 + 32` (`Spin(6)` half-spin) and
+/-- Exact `E_8(240) -> E_7(126) -> 56 = 24 + 32` (`Spin(12)` / `D_6` half-spin, dim `32`;
+upstream `verify.py` uses rank-6 notation `spin(6, p)`) and
 `133 = 3 + 66 + 64` adjoint branching counts. -/
-theorem e8_e7_spin6_branching_counts :
-    countSpin6 0 = 32 ∧
-      countSpin6 1 = 32 ∧
-      -- E_8 = D_8 (C(8,2)*4 = 112) + even spin(8,0) (128) = 240
+theorem e8_e7_d6_spin12_branching_counts :
+    countD6HalfSpin 0 = 32 ∧
+      countD6HalfSpin 1 = 32 ∧
+      -- E_8 = D_8 (C(8,2)*4 = 112) + even D_8/Spin(16) half-spin (128) = 240
       28 * 4 + 128 = 240 ∧
-      -- E_7 = A_1 (2) + D_6 (C(6,2)*4 = 60) + 2 * spin(6,1) (64) = 126
-      2 + 15 * 4 + 2 * countSpin6 1 = 126 ∧
-      -- Minuscule 56 = (2 x 12) + S_- (spin(6,0) = 32)
-      2 * 12 + countSpin6 0 = 56 ∧
+      -- E_7 = A_1 (2) + D_6 (C(6,2)*4 = 60) + 2 * odd D_6/Spin(12) half-spin (64) = 126
+      2 + 15 * 4 + 2 * countD6HalfSpin 1 = 126 ∧
+      -- Minuscule 56 = (2 x 12) + S_- (even D_6/Spin(12) half-spin = 32)
+      2 * 12 + countD6HalfSpin 0 = 56 ∧
       -- Adjoint 133 = sl_2 (3) + so_12 (66) + (2 x S_+ = 64)
-      3 + 66 + 2 * countSpin6 1 = 133 := by
+      3 + 66 + 2 * countD6HalfSpin 1 = 133 := by
   decide
 
 /-- Explicit `4x4` determinant over `Int` via cofactor expansion along row 0. -/

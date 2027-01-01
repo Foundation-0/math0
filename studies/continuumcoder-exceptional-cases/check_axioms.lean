@@ -2,7 +2,7 @@ import ExceptionalCasesCore
 
 open ExceptionalCasesCore
 
-#print axioms e8_e7_spin6_branching_counts
+#print axioms e8_e7_d6_spin12_branching_counts
 #print axioms d4_cartan_det_and_coroot_index
 #print axioms e7_perp_systems_4d4_4a14
 #print axioms serre_ii_lemma22_pfister_identity

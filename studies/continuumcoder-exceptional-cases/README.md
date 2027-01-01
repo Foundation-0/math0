@@ -1,6 +1,6 @@
 # Exceptional Geometry, Restricted Q-Systems, Simplicial Hodge Merge, and FugueMax Posets
 
-Standalone exact-arithmetic and pure-`Init` Lean 4.37.1 study certifying algebraic cores across four linked structures: `E_8 -> E_7 -> Spin(6)` branching and quadratic transfer in Serre's Conjecture II, characteristic-3 affine plane signed Sidon rigidity, level-2 restricted Q-systems in types `E_6`, `E_7`, and `E_8`, and discrete merge obstructions (simplicial Hodge 1-Laplacian and `FugueMax` causal posets).
+Standalone exact-arithmetic and pure-`Init` Lean 4.37.1 study certifying algebraic cores across four linked structures: `E_8 -> E_7 -> Spin(12)` (`D_6` half-spin, dim 32) branching and quadratic transfer in Serre's Conjecture II, char-3 affine plane signed Sidon rigidity, level-2 restricted Q-systems (`E_6`, `E_7`, `E_8`), and discrete merge obstructions (Hodge 1-Laplacian and `FugueMax` posets).
 
 ## Contents
 
@@ -36,7 +36,7 @@ sha256sum -c SHA256SUMS.txt
 
 | Family | Exact theorems & witnesses proved |
 |---|---|
-| `E_7` Serre Conjecture II algebraic core | `E_8(240) -> E_7(126) -> 56 = 24 + 32` (`Spin(6)` even half-spin) and `133 = 3 + 66 + 64` adjoint branching; `det(C_{D_4}) = 4` vs orthogonal 4-coroot Gram determinant `16` (exact index-2 kernel `mu_2^{diag}`); `4 D_4 (24) + 4 A_1^4 (8)` perpendicular subsystems; universal Amer-Brumer reflection and degree-drop identities; universal quadratic transfer norm `N_{KF/F}(beta + v) = rho * beta` and `J^2 = r`; `Br(k)[2]` 3-step chain `Q -> S -> S' -> Q'`. |
+| `E_7` Serre Conjecture II algebraic core | `E_8(240) -> E_7(126) -> 56 = 24 + 32` (`Spin(12)` / `D_6` even half-spin, dim `32`; upstream `verify.py` denotes these rank-6 sign vectors `spin(6, p)`) and `133 = 3 + 66 + 64` adjoint branching; `det(C_{D_4}) = 4` vs orthogonal 4-coroot Gram determinant `16` (exact index-2 kernel `mu_2^{diag}`); `4 D_4 (24) + 4 A_1^4 (8)` perpendicular subsystems; universal Amer-Brumer reflection and degree-drop identities; universal quadratic transfer norm `N_{KF/F}(beta + v) = rho * beta` and `J^2 = r`; `Br(k)[2]` 3-step chain `Q -> S -> S' -> Q'`. |
 | `AG(2,3)` signed Sidon rigidity (Fake Projective Planes) | Universal proof via `F_3` Cramer's rule that no `(2,2)` signed Sidon set exists in `F_3^2 x Z_2`; explicit `(2,2)` witness `{(0,0;0), (1,0;0), (0,1;1), (1,2;1)}` in `F_5^2 x Z_2` (`180` normalized sets at `p = 5` vs `0` at `p = 3`); exact `54` four-point caps and `432` size-4 `(3,1)/(1,3)` signed Sidon sets covering `F_3^2`. |
 | Level-2 restricted Q-systems (`E_6`, `E_7`, `E_8`) | Exact ring identities `x_i^2 = 1 + prod_{j ~ i} x_j` for all nodes simultaneously: `E_8` (`8/8`) in `Z[sqrt(2)]` (`x_4 = 16 + 12*sqrt(2)`, `x_4^2 = 544 + 384*sqrt(2)`), `E_7` (`7/7`) in `Z[phi, sqrt(2)]` (`x_4 = 3 + 6*phi`), and `E_6` (`6/6`) in `Z[t]/(t^3 - t^2 - 2t + 1)` (`t = 2*cos(pi/7)`, `x_4 = 2*t + t^2`). |
 | `E_7` Kapovich-Millson unique triple (`verify_exceptional_cases.py`) | `det(C_{E_7}) = 2`; unique off-regular-facet triple `(q, m, m)` with `q = 3*w_2 + 3*w_7`, `m = 2*w_1 + w_4` (compact `[3, 3, 2, 1, 2, 1]`) has exact positive integer root coordinates `[25, 35, 46, 67, 51, 35, 19]` in `Q(E_7)` and zero central-character parities. |

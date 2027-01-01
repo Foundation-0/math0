@@ -78,16 +78,17 @@ def suite_1_serre_ii_e7() -> Dict[str, object]:
     e7 = {r for r in e8 if r[6] + r[7] == 0}
     require(len(e7) == 126, "E7 root count != 126")
 
-    # Minuscule 56 = level-1 roots (r6 + r7 == 2): 24 (2x12) + 32 (Spin(6) even half-spin)
+    # Minuscule 56 = level-1 roots (r6 + r7 == 2): 24 (2x12) + 32 (Spin(12) / D_6 even half-spin;
+    # upstream verify.py denotes these rank-6 sign vectors spin(6, 0))
     lvl1 = {r for r in e8 if r[6] + r[7] == 2}
     vec24 = {r for r in lvl1 if abs(r[6]) == 2 or abs(r[7]) == 2}
     spin32 = {r for r in lvl1 if abs(r[6]) == 1 and abs(r[7]) == 1}
     require(len(lvl1) == 56 and len(vec24) == 24 and len(spin32) == 32, "56 branching mismatch")
-    # Verify Spin(6) even-parity on first 6 coordinates of spin32
+    # Verify D_6 = Spin(12) even-parity half-spin on first 6 coordinates of spin32
     for r in spin32:
-        require(r[:6].count(-1) % 2 == 0, "spin32 not even Spin(6) half-spin")
+        require(r[:6].count(-1) % 2 == 0, "spin32 not even D_6/Spin(12) half-spin")
 
-    # Adjoint E7 branching under A1 x D6: 126 roots = 2 (A1) + 60 (D6) + 64 (2 x odd Spin(6))
+    # Adjoint E7 branching under A1 x D6: 126 roots = 2 (A1) + 60 (D6) + 64 (2 x odd D_6/Spin(12) half-spin)
     a1_roots = {r for r in e7 if r[:6] == (0, 0, 0, 0, 0, 0)}
     d6_roots = {r for r in e7 if r[6] == 0 and r[7] == 0}
     mixed64 = e7 - a1_roots - d6_roots
