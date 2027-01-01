@@ -1,0 +1,11 @@
+Mask reconstruction, proof inputs and comparisons agree for 35 graphs.
+walks verified 35 and rejected 280.
+-I -B layers.py verified 35 and rejected 280.
+-I -O -B layers.py verified 35 and rejected 280.
+-I -B -W error layers.py verified 35 and rejected 280.
+-I -B paths.py verified 35 and rejected 280.
+-I -O -B paths.py verified 35 and rejected 280.
+-I -B -W error paths.py verified 35 and rejected 280.
+Edges 44042
+Pentagons 824928
+rc 0 seconds 17.21 peak KiB 133136
