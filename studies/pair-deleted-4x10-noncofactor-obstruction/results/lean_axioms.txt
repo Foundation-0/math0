@@ -1,0 +1,7 @@
+'Dist.not_in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dist.vsum_orth' does not depend on any axioms
+'Dist.P61.weights' depends on axioms: [propext, Classical.choice]
+'Dist.P61.css' does not depend on any axioms
+'Dist.P61.v_cycle' depends on axioms: [propext, Classical.choice]
+'Dist.P61.x_cycle' depends on axioms: [propext, Classical.choice]
+'Dist.P61.odd_overlap' does not depend on any axioms

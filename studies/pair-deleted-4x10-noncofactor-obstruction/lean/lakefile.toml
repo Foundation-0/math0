@@ -1,0 +1,5 @@
+name = "Dist"
+defaultTargets = ["Dist"]
+
+[[lean_lib]]
+name = "Dist"

@@ -1,0 +1,7 @@
+python3 -I -B build_codes.py exit 0 sha b91ef12b36b515d7
+python3 -I -B certify.py 61 exit 0 sha 599a798ac0ea14b7
+python3 -I -O -B build_codes.py exit 0 sha b91ef12b36b515d7
+python3 -I -O -B certify.py 61 exit 0 sha 599a798ac0ea14b7
+python3 -I -B -W error build_codes.py exit 0 sha b91ef12b36b515d7
+python3 -I -B -W error certify.py 61 exit 0 sha 599a798ac0ea14b7
+g++ -O3 -Wall -Wextra -Werror: OK
