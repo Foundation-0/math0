@@ -1076,8 +1076,8 @@ theorem sylvester_of_quad3_pos {a b c d e f : Int}
     exact hQ
   exact ⟨ha, hp, Int.pos_of_mul_pos_right hmul hp⟩
 
-/-- Coupled 3×3 symmetric energy: strict coercivity is the Schur chain of leading minors. -/
-theorem quad3_mhd_boussinesq_coercive_iff (a b c d e f : Int) :
+/-- Generic 3×3 symmetric integer form: strict positivity is equivalent to positive leading principal minors. -/
+theorem quad3_coercive_iff (a b c d e f : Int) :
     (0 < a ∧ 0 < a * b - d * d ∧ 0 < det3 a b c d e f) ↔
       (∀ x y z : Int, x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 → 0 < quad3 a b c d e f x y z) := by
   constructor

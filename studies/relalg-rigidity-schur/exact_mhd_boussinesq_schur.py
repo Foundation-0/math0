@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-# Exact rational certificate for 3D viscous MHD, Hall-MHD, and Boussinesq
-# glide-monodromy blocks, and for the block-Schur coercivity of the coupled
-# fluid-magnetic / fluid-buoyancy symbol.
+# Exact rational checks for supplied matrices and algebraic model coefficients.
+# Their derivation from fluid PDEs is not established here.
 #
 # Arithmetic is int and fractions.Fraction only. There is no float literal,
 # no math import, and no bare assert. Positive-definiteness is the sign
@@ -10,7 +9,6 @@
 # and its discriminant, not by a spectral-radius approximation.
 
 import ast
-import hashlib
 import sys
 from fractions import Fraction
 
@@ -1158,7 +1156,8 @@ def check_stepanov():
     expect("hermite_separated_snf", separated_ok, str(factors_s))
 
 
-def theorem_lines():
+def static_summary_lines():
+    """Human-readable model/identity summary; not computed evidence."""
     return [
         "complex_block=[[1/2,-4/5],[4/5,1/2]]",
         "complex_det=89/100",
@@ -1200,12 +1199,8 @@ def main():
     check_snf_pillar()
     check_sylvester_schur()
     check_stepanov()
-    lines = theorem_lines()
-    blob = ("\n".join(lines) + "\n").encode("utf-8")
-    digest = hashlib.sha256(blob).hexdigest()
-    for line in lines:
-        sys.stdout.write("THEOREM %s\n" % line)
-    sys.stdout.write("THEOREM_SHA256 %s\n" % digest)
+    for line in static_summary_lines():
+        sys.stdout.write("STATIC_MODEL_SUMMARY %s\n" % line)
     sys.stdout.write("DONE exact_mhd_boussinesq_schur\n")
 
 

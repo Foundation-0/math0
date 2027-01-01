@@ -25,6 +25,7 @@ def load_lean():
 
 
 def scan_lean(text):
+    """Source inventory only. This does not compile Lean or validate theorem statements."""
     require(text.startswith("import Init\n"), "lean import is not Init")
     for line in text.splitlines():
         stripped = line.strip()
@@ -56,7 +57,7 @@ def scan_lean(text):
         "fin_twin_free_necessary",
         "quad2_strict_coercive_iff",
         "schur2_congruence",
-        "quad3_mhd_boussinesq_coercive_iff",
+        "quad3_coercive_iff",
         "schur3_reduce",
     )
     for name in required:
@@ -295,7 +296,8 @@ def main():
         "\n".join(
             (
                 "RELALG_SCHUR_VERIFY",
-                "lean_banned_tokens=0",
+                "lean_source_text_scan=pass",
+                "lean_proof_check=not_run",
                 "nor_boolean=pass",
                 "twin_span_size=" + str(twin_n),
                 "twin_free_span_size=" + str(twin_free_n),
