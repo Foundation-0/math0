@@ -1,13 +1,15 @@
 import Init
 
 /-!
-Signed-tree Schur inertia and finite-rank coercivity defect, in pure `Init`.
+Signed-square elimination chains and finite-rank coercivity criteria, in pure `Init`.
 
 Quadratic forms take values in `Rat`. A scalar elimination step is the congruence
-`Pᵀ A P` by the shear `P = [1, -c/p; 0, 1]`, and a signed tree packages a full
-sequence of nonzero pivots (scalar or 2×2). Inertia is the sign count of those
-pivots. Dimension obstructions are kernels of rational linear systems with more
-unknowns than equations.
+`Pᵀ A P` by the shear `P = [1, -c/p; 0, 1]`, and the type `ETree` packages one
+chain of nonzero pivots (scalar or 2×2), not a branching tree. Its sign counters
+count the defined pivots; independence of the resulting linear forms and general
+index equalities are not shown. Dimension obstructions are kernels of rational
+linear systems with more unknowns than equations. The explicit diagonal index
+bounds concern the specific form in the final section.
 -/
 
 set_option maxHeartbeats 2000000
@@ -797,7 +799,7 @@ theorem exists_kernel (n : Nat) :
         rw [hback, hdotM] at hd
         exact hd
 
-/-! ### Signed elimination trees -/
+/-! ### Signed elimination chains (legacy ETree name) -/
 
 inductive ETree : Nat → Type where
   | one : (p : Rat) → p ≠ 0 → ETree 1
@@ -912,6 +914,7 @@ theorem inertia_additive_grow {n : Nat} (p : Rat) (hp : p ≠ 0) (c : List Rat) 
       nNeg (ETree.grow p hp c hc rest) = (if p < 0 then 1 else 0) + nNeg rest := by
   simp [nPos, nNeg]
 
+/-- Counts pivot signs; no equality with the form’s inertia is asserted. -/
 theorem inertia_covers {n : Nat} (t : ETree n) : nPos t + nNeg t = n := by
   induction t with
   | one p hp =>
