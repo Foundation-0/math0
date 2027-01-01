@@ -229,8 +229,9 @@ def verify_suite2_charp_operators():
 
 
 def verify_suite3_sft_2adic_lte():
-    """Verify the SFT k >= 3 2-adic LTE theorem components, exhaustive search over all
-    coprime rational candidates (positive, zero, and negative!), and exact 2-adic LTE identities."""
+    """Finite sanity checks for SFT and exact 2-adic LTE identities.
+    Rational-grid checks use k=3..14, d=1..30 and n=-3d..3d,
+    including all signs and non-coprime pairs; generality rests on Lean."""
     # 1. Verify exact 2-adic LTE formula for all odd 1 <= b < a <= 49, even k = 2..20
     lte_checks = 0
     for a in range(3, 50, 2):
@@ -247,15 +248,15 @@ def verify_suite3_sft_2adic_lte():
     for k in range(4, 101):
         check(2 ** (2 * k - 1) > 3 * k * k, f"2^(2k-1) <= 3k^2 at k={k}")
 
-    # 3. Exhaustive exact rational check (including negative, zero, and positive n!)
-    #    For every k in 3..14 and every d | k (and also all d in 1..40), verify NO n in [-40*d, 40*d]
-    #    satisfies (n + d)^k - n^k == 2^(k-1) * d^k.
+    # 3. Finite rational-grid check (including all signs of n).
+    #    For k=3..14, d=1..30, and n=-3d..3d, check that
+    #    (n + d)^k - n^k != 2^(k-1) * d^k.
     pairs_tested = 0
     for k in range(3, 15):
         rhs_factor = 2 ** (k - 1)
         for d in range(1, 31):
             rhs = rhs_factor * (d ** k)
-            # Only n where |(n+d)^k - n^k| could be near rhs (always check [-3*d, 3*d])
+            # Finite interval only; no exclusion outside it is asserted here.
             for n in range(-3 * d, 3 * d + 1):
                 lhs = (n + d) ** k - n ** k
                 check(lhs != rhs, f"COUNTEREXAMPLE FOUND at k={k}, n={n}, d={d}")

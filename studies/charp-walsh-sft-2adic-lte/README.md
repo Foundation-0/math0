@@ -1,6 +1,6 @@
 # Characteristic-p Walsh Divided-Power Obstruction and 2-Adic LTE Theorem
 
-This study provides a standalone Lean 4.37.1 proof file (38 public theorems, zero external imports) and an exact Python standard library verifier. Together they prove two universal results: no rational number satisfies `(y + 1)^k - y^k = 2^(k - 1)` for `k >= 3`, and no polynomial in the summed deletion operator `D_-` can compute the degree-`p` divided-power pass modulo `p^e`.
+This study provides a standalone Lean 4.37.1 proof file (38 public theorems, zero external imports) and an exact Python standard library verifier. The Lean file proves two universal results; the Python verifier performs finite independent arithmetic checks: no rational number satisfies `(y + 1)^k - y^k = 2^(k - 1)` for `k >= 3`, and no polynomial in the summed deletion operator `D_-` can compute the degree-`p` divided-power pass modulo `p^e`.
 
 ## Contents
 
@@ -16,11 +16,15 @@ This study provides a standalone Lean 4.37.1 proof file (38 public theorems, zer
 
 - `check_axioms.lean`: 40 lines, prints `#print axioms` for all 38 public theorems in `CharPWalshSftLte`.
 
-- `verify_charp_sft_lte.py`: 348 lines, exact integer and `fractions.Fraction` verifier using only the Python standard library, with zero bare `assert` statements. Checks 500 integer thresholds, 768 full `2^a` matrix identities, 800 Legendre valuations, 2,400 prime-power factorial checks, 3,000 2-adic LTE identities, and 33,840 signed rational pairs.
+- `verify_charp_sft_lte.py`: 349 lines, exact integer and `fractions.Fraction` verifier using only the Python standard library, with zero bare `assert` statements. Checks 500 integer thresholds, 768 full `2^a` matrix identities, 800 Legendre valuations, 2,400 prime-power factorial checks, 3,000 2-adic LTE identities, and 33,840 signed rational pairs on the finite grid k=3..14, d=1..30 and n=-3d..3d (including non-coprime pairs). The general result is proved by Lean, not inferred from this finite grid.
+
+  The Python verifier also contains an ancillary audit-errata suite: an exact qutrit rational inequality and a finite weighted-shift Kreiss witness norm-versus-squared-norm check. Those are retained for reproducibility of the archived receipt; they concern separate studies and are not evidence for either headline result here.
 
 - `SHA256SUMS.txt`: SHA-256 checksums for the four verified files in this directory.
 
 ## Scope Limits
+
+The threshold theorem proves the stated formula reaches the threshold and its predecessor does not. Monotonicity of u is not separately formalized in this file, so the theorem name alone does not establish global firstness.
 
 The characteristic-`p` obstruction proves that no polynomial in the summed operator `D_-` (including Frobenius powers, Lucas reweightings, or lifts to `Z / p^e Z`) computes `D_-^{[p]}` or `E_+(D_-; u(a))` once `u(a) >= p`. It does not rule out arbitrary `F_p`-linear circuits for the Walsh-Hadamard transform `H_n`; whether fixed odd characteristic admits `o(N log N)` `F_p`-linear circuits stays open.
 
