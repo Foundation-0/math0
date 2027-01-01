@@ -1,14 +1,13 @@
 /-
-Zero-import Lean 4.37.1 formalization of exact algebraic obstructions and
-verified identities from continuous-kinetic numerical methods:
+Zero-import Lean 4.37.1 arithmetic checks motivated by continuous-kinetic numerical methods. The Jacobi count is cited; no rotor iteration, derivative, map, PDE, CFL number or dynamical theorem is formalized:
   Section 1: SO(3) Hurwitz 5^k shell counts (Jacobi r_4(5^k) = 2*(5^(k+1) - 1)),
              even-shell identity-gap separation vs global minimum separation,
              odd-power non-square obstruction (5^(2k+1) never a square),
              Hurwitz 2-factor cancellation, Cayley pole at modulus 5,
              and exponential 5^T denominator growth / RNS aliasing bounds;
-  Section 2: Inviscid Burgers characteristic condition number vs physical slope
-             (cond(Phi') = (1+t)/(1-t) > 1/(1-t) = max |u_x|), area-preserving
-             SDiff shear normal-CFL contraction (det = 1 yet a < 1/a), and
+  Section 2: Arithmetic comparison of supplied Burgers characteristic ratios
+             (cond(Phi') = (1+t)/(1-t) > 1/(1-t) = max |u_x|), arithmetic motivated by area-preserving
+             SDiff normal spacing (det = 1 yet a < 1/a), and
              Whitney cubic fold vs quadratic non-divisibility;
   Section 3: Exact discrete telescoping conservation law for endpoint-matched
              monotone positional phase warps (increasing near-boundary resolution
@@ -34,7 +33,7 @@ theorem geomSum5_closed (k : Nat) : 4 * geomSum5 k + 1 = 5 ^ (k + 1) := by
       omega
     omega
 
-/-- Jacobi four-square shell count `r_4(5^k) = 8 * sum_{j=0}^k 5^j = 2 * (5^(k+1) - 1)`. -/
+/-- Sequence defined from the cited Jacobi four-square shell-count formula (not a formalized lattice-point count) `r_4(5^k) = 8 * sum_{j=0}^k 5^j = 2 * (5^(k+1) - 1)`. -/
 def r4Shell5 (k : Nat) : Nat := 8 * geomSum5 k
 
 theorem r4Shell5_closed (k : Nat) : r4Shell5 k + 2 = 2 * 5 ^ (k + 1) := by
@@ -152,11 +151,11 @@ theorem hurwitz_prime2_cancellation :
     (a * a - b * b - c * c + d * d) % 4 = 0 := by
   decide
 
-/-- Cayley chart pole obstruction at modulus 5: `w = (2, 0, 0)` has `1 + ||w||^2 = 5`,
+/-- Arithmetic witness motivated by the Cayley chart at modulus 5: `w = (2, 0, 0)` has `1 + ||w||^2 = 5`,
     making the denominator non-invertible in any RNS channel containing modulus `5`. -/
 theorem cayley_pole_mod5 : (1 + 2 * 2 + 0 * 0 + 0 * 0 : Int) % 5 = 0 := by decide
 
-/-- Exponential denominator bit-growth lower bound for fixed norm-5 rotor iteration:
+/-- Elementary power comparison motivated by a fixed norm-5 rotor iteration (no iteration or reduced denominator is defined):
     `4^T <= 5^T` for all `T` (so `>= 2*T` bits at step `T`). -/
 theorem norm5_exp_growth (T : Nat) : 4 ^ T ≤ 5 ^ T := by
   induction T with
