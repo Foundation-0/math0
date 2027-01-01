@@ -1,0 +1,77 @@
+name: belyi-syzygy-master-criterion-ci
+
+on:
+  pull_request:
+    paths:
+      - 'studies/belyi-syzygy-master-criterion/**'
+      - '.github/workflows/belyi-syzygy-master-criterion-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/belyi-syzygy-master-criterion/**'
+      - '.github/workflows/belyi-syzygy-master-criterion-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Checksums
+        run: cd studies/belyi-syzygy-master-criterion && sha256sum -c SHA256SUMS
+      - name: Replay the oracle in three isolated modes and compare with expected_output.txt
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/belyi-syzygy-master-criterion
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode verify_belyi_syzygy.py | cmp - expected_output.txt
+          done
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: studies/belyi-syzygy-master-criterion
+          use-github-cache: false
+          build: false
+      - name: Build
+        working-directory: studies/belyi-syzygy-master-criterion
+        run: lake build
+      - name: Replay with leanchecker
+        working-directory: studies/belyi-syzygy-master-criterion
+        run: |
+          set -euo pipefail
+          lake env leanchecker -v BelyiSyzygyMaster
+          lake env leanchecker --fresh BelyiSyzygyMaster
+      - name: Axiom audit (no sorryAx, ofReduceBool or custom axioms)
+        working-directory: studies/belyi-syzygy-master-criterion
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true CheckAxioms.lean | tee axioms_now.txt
+          diff axioms_now.txt axioms_audit.txt
+          test "$(grep -c "depends on axioms\|does not depend on any axioms" axioms_now.txt)" -eq 60
+          if grep -v "axioms: \[propext, Classical.choice, Quot.sound\]$\|does not depend on any axioms$" axioms_now.txt; then
+            echo "unexpected axioms"; exit 1
+          fi
+          rm -f axioms_now.txt
