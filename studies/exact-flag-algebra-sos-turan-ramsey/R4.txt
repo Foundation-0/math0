@@ -1,0 +1,227 @@
+Exact offline verification
+m3 n=3 H=4 blocks=1 c=1/4 zero_slacks=4
+claw n=4 H=11 blocks=1 c=1/2 zero_slacks=5
+pentagon n=5 H=14 blocks=4 c=24/625 zero_slacks=10
+f5 n=5 H=7 blocks=3 c=2/9 zero_slacks=3
+tetra n=5 H=23 blocks=3 c=859614326653/1500000000000 zero_slacks=1
+tetra n=6 H=964 blocks=6 c=56166560183/100000000000 zero_slacks=1
+minus n=6 H=106 blocks=5 c=372243787/1250000000 zero_slacks=1
+minus n=7 H=8157 blocks=18 c=7378663803/25000000000 zero_slacks=1
+tight5 n=6 H=835 blocks=7 c=46828663633/100000000000 zero_slacks=1
+c5 n=7 H=1044 blocks=39 c=2423142927761/63000000000000 zero_slacks=1
+m4 n=7 H=1044 blocks=39 c=7354547556457/252000000000000 zero_slacks=1
+m5 n=7 H=1044 blocks=39 c=3524124013/2400000000000 zero_slacks=1
+p4 n=7 H=1044 blocks=39 c=5205405093389/25200000000000 zero_slacks=1
+ch n=5 H=317 blocks=7 weights=105 c=344359/1000000 margin=12367344913/150000000000000000 zero_slacks=1
+weighted K5 blocks=512 q=301369313392/976855355423 density=96144405791983584037447557597716233003485180060852073930726694245851520379671/58312472725181566034611985197504656875957949520407903289008103224866967855824896 polynomial=verified
+R(3, 10) >= 40 forbidden=[0, 0]
+R(3, 11) >= 47 forbidden=[0, 0]
+R(3, 12) >= 53 forbidden=[0, 0]
+R(3, 3, 3, 3) >= 51 forbidden=[0, 0, 0, 0]
+R(3, 3, 4) >= 30 forbidden=[0, 0, 0]
+R(4, 6) >= 36 forbidden=[0, 0]
+R(4, 7) >= 49 forbidden=[0, 0]
+R(4, 8) >= 59 forbidden=[0, 0]
+R(5, 5) >= 43 forbidden=[0, 0]
+R(5, 6) >= 59 forbidden=[0, 0]
+ex(25,C4) >= 63 forbidden=0
+ex(26,C4) >= 67 forbidden=0
+ex(27,C4) >= 71 forbidden=0
+ex(28,C4) >= 76 forbidden=0
+ex(29,C4) >= 80 forbidden=0
+ex(30,C4) >= 85 forbidden=0
+ex(31,C4) >= 90 forbidden=0
+ex(32,C4) >= 92 forbidden=0
+ex(33,C4) >= 96 forbidden=0
+ex(34,C4) >= 102 forbidden=0
+ex(35,C4) >= 106 forbidden=0
+ex(36,C4) >= 110 forbidden=0
+ex(37,C4) >= 113 forbidden=0
+ex(38,C4) >= 117 forbidden=0
+ex(39,C4) >= 122 forbidden=0
+ex(40,C4) >= 127 forbidden=0
+ex(41,C4) >= 132 forbidden=0
+ex(42,C4) >= 137 forbidden=0
+ex(43,C4) >= 142 forbidden=0
+ex(44,C4) >= 148 forbidden=0
+ex(45,C4) >= 154 forbidden=0
+ex(46,C4) >= 157 forbidden=0
+ex(47,C4) >= 163 forbidden=0
+ex(48,C4) >= 168 forbidden=0
+ex(49,C4) >= 174 forbidden=0
+ex(50,C4) >= 181 forbidden=0
+ex(51,C4) >= 185 forbidden=0
+ex(52,C4) >= 191 forbidden=0
+ex(53,C4) >= 197 forbidden=0
+ex(54,C4) >= 204 forbidden=0
+ex(55,C4) >= 210 forbidden=0
+ex(56,C4) >= 217 forbidden=0
+ex(57,C4) >= 224 forbidden=0
+ex(58,C4) >= 226 forbidden=0
+ex(59,C4) >= 229 forbidden=0
+ex(60,C4) >= 233 forbidden=0
+ex(61,C4) >= 239 forbidden=0
+ex(62,C4) >= 246 forbidden=0
+ex(63,C4) >= 252 forbidden=0
+ex(64,C4) >= 259 forbidden=0
+ex(65,C4) >= 266 forbidden=0
+ex(25,C6) >= 61 forbidden=0
+ex(26,C6) >= 64 forbidden=0
+ex(27,C6) >= 67 forbidden=0
+ex(28,C6) >= 70 forbidden=0
+ex(29,C6) >= 72 forbidden=0
+ex(30,C6) >= 76 forbidden=0
+ex(31,C6) >= 78 forbidden=0
+ex(32,C6) >= 80 forbidden=0
+ex(33,C6) >= 84 forbidden=0
+ex(34,C6) >= 87 forbidden=0
+ex(35,C6) >= 89 forbidden=0
+ex(36,C6) >= 92 forbidden=0
+ex(37,C6) >= 95 forbidden=0
+ex(38,C6) >= 98 forbidden=0
+ex(39,C6) >= 101 forbidden=0
+ex(40,C6) >= 105 forbidden=0
+ex(41,C6) >= 108 forbidden=0
+ex(42,C6) >= 112 forbidden=0
+ex(43,C6) >= 115 forbidden=0
+ex(44,C6) >= 119 forbidden=0
+ex(45,C6) >= 122 forbidden=0
+ex(46,C6) >= 125 forbidden=0
+ex(47,C6) >= 128 forbidden=0
+ex(48,C6) >= 130 forbidden=0
+ex(49,C6) >= 135 forbidden=0
+ex(50,C6) >= 136 forbidden=0
+ex(51,C6) >= 141 forbidden=0
+ex(52,C6) >= 145 forbidden=0
+ex(53,C6) >= 147 forbidden=0
+ex(54,C6) >= 150 forbidden=0
+ex(55,C6) >= 153 forbidden=0
+ex(56,C6) >= 155 forbidden=0
+ex(57,C6) >= 158 forbidden=0
+ex(58,C6) >= 161 forbidden=0
+ex(59,C6) >= 165 forbidden=0
+ex(60,C6) >= 169 forbidden=0
+ex(61,C6) >= 170 forbidden=0
+ex(62,C6) >= 174 forbidden=0
+ex(63,C6) >= 178 forbidden=0
+ex(64,C6) >= 180 forbidden=0
+ex(65,C6) >= 183 forbidden=0
+ex(25,K23) >= 84 forbidden=0
+ex(26,K23) >= 89 forbidden=0
+ex(27,K23) >= 95 forbidden=0
+ex(28,K23) >= 100 forbidden=0
+ex(29,K23) >= 106 forbidden=0
+ex(30,K23) >= 113 forbidden=0
+ex(31,K23) >= 120 forbidden=0
+ex(32,K23) >= 126 forbidden=0
+ex(33,K23) >= 132 forbidden=0
+ex(34,K23) >= 139 forbidden=0
+ex(35,K23) >= 146 forbidden=0
+ex(36,K23) >= 154 forbidden=0
+ex(37,K23) >= 162 forbidden=0
+ex(38,K23) >= 165 forbidden=0
+ex(39,K23) >= 169 forbidden=0
+ex(40,K23) >= 176 forbidden=0
+ex(41,K23) >= 180 forbidden=0
+ex(42,K23) >= 185 forbidden=0
+ex(43,K23) >= 191 forbidden=0
+ex(44,K23) >= 201 forbidden=0
+ex(45,K23) >= 209 forbidden=0
+ex(46,K23) >= 217 forbidden=0
+ex(47,K23) >= 225 forbidden=0
+ex(48,K23) >= 233 forbidden=0
+ex(49,K23) >= 241 forbidden=0
+ex(50,K23) >= 249 forbidden=0
+ex(51,K23) >= 258 forbidden=0
+ex(52,K23) >= 268 forbidden=0
+ex(53,K23) >= 276 forbidden=0
+ex(54,K23) >= 285 forbidden=0
+ex(55,K23) >= 294 forbidden=0
+ex(56,K23) >= 304 forbidden=0
+ex(57,K23) >= 307 forbidden=0
+ex(58,K23) >= 311 forbidden=0
+ex(59,K23) >= 315 forbidden=0
+ex(60,K23) >= 325 forbidden=0
+ex(61,K23) >= 330 forbidden=0
+ex(62,K23) >= 336 forbidden=0
+ex(63,K23) >= 343 forbidden=0
+ex(64,K23) >= 351 forbidden=0
+ex(65,K23) >= 357 forbidden=0
+ex(25,K33) >= 118 forbidden=0
+ex(26,K33) >= 126 forbidden=0
+ex(27,K33) >= 135 forbidden=0
+ex(28,K33) >= 143 forbidden=0
+ex(29,K33) >= 152 forbidden=0
+ex(30,K33) >= 161 forbidden=0
+ex(31,K33) >= 171 forbidden=0
+ex(32,K33) >= 181 forbidden=0
+ex(33,K33) >= 192 forbidden=0
+ex(34,K33) >= 200 forbidden=0
+ex(35,K33) >= 209 forbidden=0
+ex(36,K33) >= 219 forbidden=0
+ex(37,K33) >= 229 forbidden=0
+ex(38,K33) >= 240 forbidden=0
+ex(39,K33) >= 251 forbidden=0
+ex(40,K33) >= 262 forbidden=0
+ex(41,K33) >= 274 forbidden=0
+ex(42,K33) >= 286 forbidden=0
+ex(43,K33) >= 298 forbidden=0
+ex(44,K33) >= 311 forbidden=0
+ex(45,K33) >= 323 forbidden=0
+ex(46,K33) >= 336 forbidden=0
+ex(47,K33) >= 349 forbidden=0
+ex(48,K33) >= 363 forbidden=0
+ex(49,K33) >= 377 forbidden=0
+ex(50,K33) >= 392 forbidden=0
+ex(51,K33) >= 408 forbidden=0
+ex(52,K33) >= 412 forbidden=0
+ex(53,K33) >= 419 forbidden=0
+ex(54,K33) >= 427 forbidden=0
+ex(55,K33) >= 434 forbidden=0
+ex(56,K33) >= 442 forbidden=0
+ex(57,K33) >= 454 forbidden=0
+ex(58,K33) >= 456 forbidden=0
+ex(59,K33) >= 468 forbidden=0
+ex(60,K33) >= 475 forbidden=0
+ex(61,K33) >= 484 forbidden=0
+ex(62,K33) >= 492 forbidden=0
+ex(63,K33) >= 501 forbidden=0
+ex(64,K33) >= 509 forbidden=0
+ex(65,K33) >= 519 forbidden=0
+56-point biplane reconstruction: trace 8, common intersections 2
+Rejected 34/34 planted faults
+REJECT negative-D
+REJECT zero-D
+REJECT nonunit-L
+REJECT wrong-L
+REJECT asymmetry-Q
+REJECT scale
+REJECT bound-minus-1e-12
+REJECT slack
+REJECT negative-slack
+REJECT host
+REJECT catalog
+REJECT basis
+REJECT product
+REJECT denominator
+REJECT root
+REJECT omit-block
+REJECT lower-plus-1e-12
+REJECT ch-weight
+REJECT ch-degree
+REJECT K5-polynomial
+REJECT ramsey_3_10_39
+REJECT ramsey_3_11_46
+REJECT ramsey_3_12_52
+REJECT ramsey_3_3_3_3_50
+REJECT ramsey_3_3_4_29
+REJECT ramsey_4_6_35
+REJECT ramsey_4_7_48
+REJECT ramsey_4_8_58
+REJECT ramsey_5_5_42
+REJECT ramsey_5_6_58
+REJECT turan_C4_56
+REJECT turan_C6_56
+REJECT turan_K23_56
+REJECT turan_K33_56
+PASS certificates=14 Ramsey=10 Turan=164 weighted=1
