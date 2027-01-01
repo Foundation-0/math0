@@ -1,0 +1,110 @@
+{
+  "bundle": "welch_sic_d6_schmidt_and_tao_mod11_butson_obstructions",
+  "version": "1.0.0",
+  "description": "Exact certificates for Weyl-Heisenberg SICs, Schmidt rigidity, the Tao Butson matrix, mod-11 field obstruction, and Zauner multiplicities.",
+  "certificates": {
+    "sic_d6_overlaps": {
+      "dimension": 6,
+      "nonidentity_checks": 35,
+      "squared_overlap": "1/7",
+      "status": "verified"
+    },
+    "sic_d6_minimal_polynomial": {
+      "coordinate_index": 3,
+      "degree": 24,
+      "form": "P(T^3)",
+      "P_coefficients_ascending": [4096, 13312, 20224, 3904, 7504, -488, 316, -26, 1],
+      "P_degree": 8,
+      "noncube_modulus": 79,
+      "noncube_root": 9,
+      "noncube_derivative": 33,
+      "noncube_power_check": "9^26 = 55 mod 79",
+      "cube_root_of_unity": "23^3 = 1 mod 79",
+      "status": "verified"
+    },
+    "schmidt_elimination": {
+      "description": "Rational elimination for WH SIC fiducials in dimension 6 without Zauner hypothesis",
+      "rank_total": 201,
+      "rank_restricted_degree_16": 134,
+      "rank_full_total": 206,
+      "rank_full_restricted": 139,
+      "column_count": 227,
+      "column_count_degree_16": 151,
+      "row_counts": [122, 103, 59, 1],
+      "extra_rows_full": 139,
+      "product_reduction": "prod_i(378 - h_i) = 0",
+      "moment_sums": [756, 190512, 60011280, 21171979584],
+      "forced_values": [378, 126, 126, 126],
+      "status": "verified"
+    },
+    "tao_mod11": {
+      "description": "Field obstruction for common unbiased rays over Q(zeta_12)",
+      "prime": 11,
+      "residue_field_size": 121,
+      "prime_element": "1 - 2*sqrt(3)",
+      "norm_of_prime": -11,
+      "generator": "3 + 5*I",
+      "generator_order": 12,
+      "candidates_enumerated": 248832,
+      "candidates_passing": 90,
+      "orthogonal_pairs": 0,
+      "pair_histogram": [0, 360, 180, 360, 0, 720, 1125, 720, 360, 180, 0],
+      "total_pairs": 4005,
+      "status": "verified"
+    },
+    "butson_classification": {
+      "description": "Dephased 6x6 Butson-type matrices with entries in mu_3",
+      "matrix": "Tao matrix H with H H* = 6I",
+      "haagerup_set": "mu_3",
+      "dephased_rows": 30,
+      "row_sets": 12,
+      "ordered_matrices": 1440,
+      "equivalence_classes": 1,
+      "tangent_rank": 25,
+      "deformation_defect": 0,
+      "status": "verified"
+    },
+    "zauner_multiplicities": {
+      "description": "Zauner order-3 symmetry multiplicities at eigenvalues 1, omega, omega^2",
+      "dimensions_checked": "2..15",
+      "multiplicities": {
+        "2": [1, 1, 0],
+        "3": [2, 1, 0],
+        "4": [2, 1, 1],
+        "5": [2, 2, 1],
+        "6": [3, 2, 1],
+        "7": [3, 2, 2],
+        "8": [3, 3, 2],
+        "9": [4, 3, 2],
+        "10": [4, 3, 3],
+        "11": [4, 4, 3],
+        "12": [5, 4, 3],
+        "13": [5, 4, 4],
+        "14": [5, 5, 4],
+        "15": [6, 5, 4]
+      },
+      "status": "verified"
+    },
+    "small_dimension_sics": {
+      "d2": {"nonidentity": 3, "squared": "1/3", "status": "verified"},
+      "d3": {"nonidentity": 8, "squared": "1/4", "status": "verified"},
+      "d4": {"nonidentity": 15, "squared": "1/5", "status": "verified"}
+    },
+    "welch_bounds": {
+      "description": "Welch bound equality at N = d^2",
+      "values": {
+        "2": "1/3", "3": "1/4", "4": "1/5", "5": "1/6", "6": "1/7", "12": "1/13"
+      },
+      "status": "verified"
+    }
+  },
+  "verification": {
+    "main_verifier": "verify_welch_sic_butson.py",
+    "independent_oracle": "independent_oracle.py",
+    "mutation_suite": "mutate_welch_sic_butson.py",
+    "bundle_checker": "verify_bundle.py",
+    "arithmetic": "exact stdlib int and Fraction only",
+    "float_operations": 0,
+    "bare_asserts": 0
+  }
+}
