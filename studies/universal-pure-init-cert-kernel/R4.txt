@@ -1,0 +1,227 @@
+{
+  "mutation_count": 39,
+  "passed": {
+    "circuit": "pass",
+    "clock": "pass",
+    "corpus": {
+      "code_lines": 5483,
+      "lines": 6812,
+      "private": 53,
+      "proofs": 528
+    },
+    "cosine": "pass",
+    "examples": {
+      "certifiedForm": 2,
+      "clockCap": 5,
+      "cosineLower": 4,
+      "oddOrbit": 6,
+      "pdeTest": 4,
+      "periodicShift": 4,
+      "retain": 7,
+      "tensorBudget": 6,
+      "traceBound": 3,
+      "wiener": 3
+    },
+    "finite_sums": "empty and lengths one through seven",
+    "frames": "pass",
+    "golay": "pass",
+    "gram": "pass",
+    "intervals": "pass",
+    "kernel": {
+      "lines": 664,
+      "proofs": 64,
+      "sha256": "470719400a995105cb45f50400e97bb712ad676c3d00543b583ca8a16a7eaa89"
+    },
+    "minor": "pass",
+    "moore": "pass",
+    "radii": "1/2",
+    "residues": "pass",
+    "risk": "pass",
+    "rows27": {
+      "ceiling": 380750,
+      "rows": 25
+    },
+    "rows410": {
+      "ceiling": 35031,
+      "rows": 11
+    },
+    "rows48": {
+      "ceiling": 2737,
+      "rows": 8
+    },
+    "sparse223": {
+      "coefficients": 144,
+      "support": 52,
+      "terms": 11
+    },
+    "sparse335": {
+      "coefficients": 2025,
+      "support": 259,
+      "terms": 36
+    },
+    "strassen": {
+      "coefficients": 64,
+      "support": 36,
+      "terms": 7
+    },
+    "symmetry": "pass"
+  },
+  "rejected": [
+    [
+      "source sorry",
+      "prohibited declaration or escape"
+    ],
+    [
+      "source axiom",
+      "prohibited declaration or escape"
+    ],
+    [
+      "source native_decide",
+      "prohibited declaration or escape"
+    ],
+    [
+      "source admit",
+      "prohibited declaration or escape"
+    ],
+    [
+      "source import Std",
+      "imports"
+    ],
+    [
+      "source /-",
+      "unterminated comment or string"
+    ],
+    [
+      "strassen sign",
+      "tensor coefficient"
+    ],
+    [
+      "strassen width",
+      "shape"
+    ],
+    [
+      "sparse223 sign",
+      "tensor coefficient"
+    ],
+    [
+      "sparse223 width",
+      "shape"
+    ],
+    [
+      "sparse335 sign",
+      "tensor coefficient"
+    ],
+    [
+      "sparse335 width",
+      "shape"
+    ],
+    [
+      "27 ceiling",
+      "integer ceiling"
+    ],
+    [
+      "27 weight",
+      "dual weights or width"
+    ],
+    [
+      "27 coefficient",
+      "dual cancellation"
+    ],
+    [
+      "48 ceiling",
+      "integer ceiling"
+    ],
+    [
+      "48 weight",
+      "dual weights or width"
+    ],
+    [
+      "48 coefficient",
+      "dual cancellation"
+    ],
+    [
+      "410 ceiling",
+      "integer ceiling"
+    ],
+    [
+      "410 weight",
+      "dual weights or width"
+    ],
+    [
+      "410 coefficient",
+      "dual cancellation"
+    ],
+    [
+      "clock",
+      "clock equality"
+    ],
+    [
+      "risk",
+      "Wiener square"
+    ],
+    [
+      "frames",
+      "tetrahedron Gram"
+    ],
+    [
+      "minor",
+      "inverse minor"
+    ],
+    [
+      "golay",
+      "Golay shift"
+    ],
+    [
+      "moore",
+      "diameter-two equality"
+    ],
+    [
+      "symmetry",
+      "translation"
+    ],
+    [
+      "circuit",
+      "symplectic gate"
+    ],
+    [
+      "cosine",
+      "correlation square"
+    ],
+    [
+      "residues",
+      "residue branches"
+    ],
+    [
+      "gram",
+      "factorization"
+    ],
+    [
+      "intervals",
+      "quotient hull"
+    ],
+    [
+      "radii",
+      "derivative margin"
+    ],
+    [
+      "zero interval",
+      "interval domain"
+    ],
+    [
+      "zero endpoint",
+      "interval domain"
+    ],
+    [
+      "negative pivot",
+      "negative pivot"
+    ],
+    [
+      "strict boundary",
+      "self map"
+    ],
+    [
+      "unit derivative",
+      "derivative margin"
+    ]
+  ]
+}

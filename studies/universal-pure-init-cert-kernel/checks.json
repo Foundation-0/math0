@@ -1,0 +1,619 @@
+{
+  "commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "core": {
+    "compile": {
+      "maxrss_KiB": 407796,
+      "rss_stop": false,
+      "source": "470719400a995105cb45f50400e97bb712ad676c3d00543b583ca8a16a7eaa89",
+      "status": 0,
+      "wall_ms": 7374
+    },
+    "dependencies": {
+      "maxrss_KiB": 314764,
+      "output": [
+        "'CoreCert.Box.div_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.fubini' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.psd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.Poly.horner_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.Poly.fejer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.weakDuality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.conicDuality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.splitBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.Metric.newton' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.Metric.krawczyk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.Metric.banach' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CoreCert.reflect' does not depend on any axioms",
+        "'CoreCert.Examples.certifiedForm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "rss_stop": false,
+      "source": "470719400a995105cb45f50400e97bb712ad676c3d00543b583ca8a16a7eaa89",
+      "status": 0,
+      "wall_ms": 942
+    },
+    "fresh": {
+      "maxrss_KiB": 629144,
+      "output": [
+        "replaying CoreCertKernel with --fresh"
+      ],
+      "rss_stop": false,
+      "source": "470719400a995105cb45f50400e97bb712ad676c3d00543b583ca8a16a7eaa89",
+      "status": 0,
+      "wall_ms": 149768
+    }
+  },
+  "modules": {
+    "ClockWallObstructions": {
+      "original": {
+        "maxrss_KiB": 362768,
+        "rss_stop": false,
+        "sha256": "cd2f12cd5074de67be93a8a4521cb80605c3fbd9d5f31e028ac47f3534e7193e",
+        "status": 0,
+        "wall_ms": 6119
+      }
+    },
+    "EquiangularFrames": {
+      "original": {
+        "diagnostics": [
+          [
+            113,
+            14,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            114,
+            13,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            115,
+            10,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            224,
+            16,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            225,
+            8,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            244,
+            18,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            244,
+            6,
+            "Type mismatch: After simplification, term"
+          ],
+          [
+            245,
+            10,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            254,
+            51,
+            "`Int.ofNat_zero_le` has been deprecated: Use `Int.natCast_nonneg` instead"
+          ],
+          [
+            342,
+            23,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            323,
+            82,
+            "unsolved goals"
+          ],
+          [
+            412,
+            10,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            414,
+            10,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ]
+        ],
+        "maxrss_KiB": 457724,
+        "rss_stop": false,
+        "sha256": "d6da7715c94ee7c2a1ac39400a09cbcac1fea064b60615025b09db4037c8c5b0",
+        "status": 1,
+        "wall_ms": 4817
+      },
+      "revised": {
+        "maxrss_KiB": 453688,
+        "rss_stop": false,
+        "sha256": "972cd11dc339e247531c82c5ac5d75d6b74966845c5e8751b0464235a76f2c26",
+        "status": 0,
+        "wall_ms": 3449
+      }
+    },
+    "ExplicitZetaPolynomials": {
+      "original": {
+        "maxrss_KiB": 394348,
+        "rss_stop": false,
+        "sha256": "eb0e9af65828421d075132a1f561bf0361c20300b24155a7425b1747d08653e1",
+        "status": 0,
+        "wall_ms": 3720
+      }
+    },
+    "FastMatMulCert": {
+      "original": {
+        "maxrss_KiB": 928248,
+        "rss_stop": true,
+        "sha256": "3c28a24fc81e4e87c396c44e685bb8c313c6c4cea1111a24813b1469fc88974f",
+        "status": 247,
+        "wall_ms": 5367
+      },
+      "revised": {
+        "maxrss_KiB": 501652,
+        "rss_stop": false,
+        "sha256": "a8f17d814770f31bd419a00608d35f831dd3836f966702fd820f4aec4fe06b35",
+        "status": 0,
+        "wall_ms": 22811
+      }
+    },
+    "FaultTolerantCircuit": {
+      "original": {
+        "maxrss_KiB": 373220,
+        "rss_stop": false,
+        "sha256": "60ed8e46e28eff9857eb3d8c1210e78598a6ed4a44d0355a25f14970eb98de3e",
+        "status": 0,
+        "wall_ms": 2459
+      }
+    },
+    "MooreBounds": {
+      "original": {
+        "maxrss_KiB": 377684,
+        "rss_stop": false,
+        "sha256": "6dfe778c5d300d86abf70a016ee90bb3617755fe44cb1c6fa56a2438c66826c4",
+        "status": 0,
+        "wall_ms": 2719
+      }
+    },
+    "ObserverFlockOperators": {
+      "original": {
+        "maxrss_KiB": 343064,
+        "rss_stop": false,
+        "sha256": "69b5e4eadc6125244afd89780932574582706fb4991481db0a9f7d99518f3248",
+        "status": 0,
+        "wall_ms": 1705
+      }
+    },
+    "OrthogonalDesigns": {
+      "original": {
+        "diagnostics": [
+          [
+            158,
+            12,
+            "`simp` made no progress"
+          ],
+          [
+            248,
+            8,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            251,
+            6,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            327,
+            72,
+            "This simp argument is unused:"
+          ],
+          [
+            330,
+            72,
+            "This simp argument is unused:"
+          ],
+          [
+            336,
+            39,
+            "This simp argument is unused:"
+          ],
+          [
+            346,
+            62,
+            "This simp argument is unused:"
+          ],
+          [
+            385,
+            6,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            409,
+            45,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            415,
+            6,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ]
+        ],
+        "maxrss_KiB": 388368,
+        "rss_stop": false,
+        "sha256": "42813961954f5ed163d401ac2bb3385072a4488cc2d79317726249700f220742",
+        "status": 1,
+        "wall_ms": 5418
+      },
+      "revised": {
+        "maxrss_KiB": 388448,
+        "rss_stop": false,
+        "sha256": "ae0509b229c3f462cf9e782a9b87225cfb09bdf841dd3da0c781484e572eb022",
+        "status": 0,
+        "wall_ms": 5865
+      }
+    },
+    "RadiiPolynomial": {
+      "original": {
+        "diagnostics": [
+          [
+            39,
+            39,
+            "Tactic `decide` failed to reduce"
+          ],
+          [
+            58,
+            26,
+            "This simp argument is unused:"
+          ],
+          [
+            143,
+            32,
+            "This simp argument is unused:"
+          ]
+        ],
+        "maxrss_KiB": 338872,
+        "rss_stop": false,
+        "sha256": "fc632cb239a2e8fcc189122e1e690901c199a6fefd2c39caaa93798c36074fcb",
+        "status": 1,
+        "wall_ms": 1136
+      },
+      "revised": {
+        "maxrss_KiB": 344220,
+        "rss_stop": false,
+        "sha256": "a91ec7ec75d4091f660962c934145b4b04187dd11709ad7b9d4e7fed96df8235",
+        "status": 0,
+        "wall_ms": 1653
+      }
+    },
+    "RationalAbsIntSoundness": {
+      "original": {
+        "diagnostics": [
+          [
+            38,
+            11,
+            "Variable name `b` is not explicitly referenced."
+          ],
+          [
+            400,
+            57,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            436,
+            10,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            438,
+            17,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ]
+        ],
+        "maxrss_KiB": 355128,
+        "rss_stop": false,
+        "sha256": "3a4b42a1617b80a6141d6596a29043deb33cc125d4a7ce4aff90326293dd21a2",
+        "status": 1,
+        "wall_ms": 1361
+      },
+      "revised": {
+        "maxrss_KiB": 352332,
+        "rss_stop": false,
+        "sha256": "c04b3be568439e3ee439a3511eabbee167d71cdf1b9dbd297c8f46d9481e1e96",
+        "status": 0,
+        "wall_ms": 1695
+      }
+    },
+    "SphericalDesignsCert": {
+      "original": {
+        "maxrss_KiB": 413972,
+        "rss_stop": false,
+        "sha256": "74365a14ae29ee01371ccdab558244f22eb76162fa2b430537c3438cd6c83bba",
+        "status": 0,
+        "wall_ms": 3302
+      }
+    },
+    "SubspaceCoveringBounds": {
+      "original": {
+        "diagnostics": [
+          [
+            702,
+            37,
+            "No goals to be solved"
+          ],
+          [
+            702,
+            4,
+            "unsolved goals"
+          ],
+          [
+            704,
+            38,
+            "No goals to be solved"
+          ],
+          [
+            704,
+            6,
+            "unsolved goals"
+          ],
+          [
+            706,
+            40,
+            "No goals to be solved"
+          ],
+          [
+            707,
+            39,
+            "No goals to be solved"
+          ],
+          [
+            706,
+            8,
+            "unsolved goals"
+          ],
+          [
+            708,
+            40,
+            "No goals to be solved"
+          ],
+          [
+            709,
+            39,
+            "No goals to be solved"
+          ],
+          [
+            708,
+            8,
+            "unsolved goals"
+          ],
+          [
+            712,
+            37,
+            "No goals to be solved"
+          ],
+          [
+            712,
+            4,
+            "unsolved goals"
+          ],
+          [
+            714,
+            38,
+            "No goals to be solved"
+          ],
+          [
+            714,
+            6,
+            "unsolved goals"
+          ],
+          [
+            716,
+            40,
+            "No goals to be solved"
+          ],
+          [
+            717,
+            39,
+            "No goals to be solved"
+          ],
+          [
+            716,
+            8,
+            "unsolved goals"
+          ],
+          [
+            719,
+            42,
+            "No goals to be solved"
+          ],
+          [
+            720,
+            41,
+            "No goals to be solved"
+          ],
+          [
+            719,
+            10,
+            "unsolved goals"
+          ],
+          [
+            721,
+            42,
+            "No goals to be solved"
+          ],
+          [
+            722,
+            42,
+            "No goals to be solved"
+          ],
+          [
+            721,
+            10,
+            "unsolved goals"
+          ],
+          [
+            725,
+            37,
+            "No goals to be solved"
+          ],
+          [
+            725,
+            4,
+            "unsolved goals"
+          ],
+          [
+            727,
+            38,
+            "No goals to be solved"
+          ],
+          [
+            727,
+            6,
+            "unsolved goals"
+          ],
+          [
+            729,
+            40,
+            "No goals to be solved"
+          ],
+          [
+            730,
+            40,
+            "No goals to be solved"
+          ],
+          [
+            729,
+            8,
+            "unsolved goals"
+          ],
+          [
+            732,
+            42,
+            "No goals to be solved"
+          ],
+          [
+            733,
+            42,
+            "No goals to be solved"
+          ],
+          [
+            732,
+            10,
+            "unsolved goals"
+          ],
+          [
+            735,
+            44,
+            "No goals to be solved"
+          ],
+          [
+            736,
+            44,
+            "No goals to be solved"
+          ],
+          [
+            735,
+            12,
+            "unsolved goals"
+          ],
+          [
+            737,
+            44,
+            "No goals to be solved"
+          ],
+          [
+            738,
+            44,
+            "No goals to be solved"
+          ],
+          [
+            737,
+            12,
+            "unsolved goals"
+          ]
+        ],
+        "maxrss_KiB": 453816,
+        "rss_stop": false,
+        "sha256": "8c77c7af024b394c270208bc25a13404e807b686c09683ab3e74cdcbf418ada9",
+        "status": 1,
+        "wall_ms": 14244
+      },
+      "revised": {
+        "maxrss_KiB": 452264,
+        "rss_stop": false,
+        "sha256": "be32f8b1d5c84b6d11d98abada2f71d8c570dd44ea8edd38607bcd15f28c59f6",
+        "status": 0,
+        "wall_ms": 8198
+      }
+    },
+    "TensorLowerBounds": {
+      "original": {
+        "diagnostics": [
+          [
+            40,
+            4,
+            "Type mismatch: After simplification, term"
+          ],
+          [
+            43,
+            4,
+            "Type mismatch: After simplification, term"
+          ],
+          [
+            67,
+            4,
+            "Type mismatch: After simplification, term"
+          ],
+          [
+            92,
+            4,
+            "`simp` made no progress"
+          ],
+          [
+            122,
+            6,
+            "Type mismatch: After simplification, term"
+          ],
+          [
+            172,
+            17,
+            "`if_pos` has been deprecated: Use `ite_eq_left` instead"
+          ],
+          [
+            183,
+            16,
+            "`if_neg` has been deprecated: Use `ite_eq_right` instead"
+          ],
+          [
+            262,
+            26,
+            "This simp argument is unused:"
+          ]
+        ],
+        "maxrss_KiB": 384764,
+        "rss_stop": false,
+        "sha256": "6b4b482849d483a33712b7f98f18ce56c8410e74e5fa9e3008ce5a6394cdb76b",
+        "status": 1,
+        "wall_ms": 3072
+      },
+      "revised": {
+        "maxrss_KiB": 385296,
+        "rss_stop": false,
+        "sha256": "731c9c08961dbabc06b34dce90e34b52a6870872b541991e81e0c90714f54319",
+        "status": 0,
+        "wall_ms": 5740
+      }
+    }
+  },
+  "object": "ba0e350d0f7c5417a205e9319512cff7d32de7458d10062cd9e58d7681c702f9",
+  "options": [
+    "-j1",
+    "-M",
+    "1500",
+    "-DwarningAsError=true"
+  ],
+  "version": "4.37.1"
+}

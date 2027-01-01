@@ -1,0 +1,4846 @@
+{
+  "coding_report": {
+    "scope": "Ten Python replays. Rank-nullity bridge remains external.",
+    "sha256": "65887e16d0862494169fdc1e2454e3a8535927a968d0785a6b89cfc863c7cbb3",
+    "status": "uncompiled_source"
+  },
+  "modules": {
+    "ClockWallObstructions": {
+      "bytes": 10674,
+      "code_lines": 182,
+      "decide_terms": 0,
+      "declarations": {
+        "def": 6,
+        "theorem": 25
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 273,
+      "patterns": {
+        "boolean": 0,
+        "field": 9,
+        "finite_fold": 27,
+        "finite_index": 0,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 61,
+        "permutation": 4,
+        "rational": 0,
+        "simp_only": 2,
+        "square": 40
+      },
+      "private": 0,
+      "proof_index": [
+        [
+          27,
+          "static_gravity_iff",
+          ""
+        ],
+        [
+          47,
+          "rn_inner_gravity_pos",
+          ""
+        ],
+        [
+          58,
+          "twist_threshold",
+          ""
+        ],
+        [
+          67,
+          "charged_twist_threshold",
+          ""
+        ],
+        [
+          76,
+          "second_derivative_iff",
+          ""
+        ],
+        [
+          91,
+          "hard_tail",
+          ""
+        ],
+        [
+          96,
+          "expansion_cap",
+          ""
+        ],
+        [
+          104,
+          "charge_floor",
+          ""
+        ],
+        [
+          113,
+          "translation_spacelike",
+          ""
+        ],
+        [
+          132,
+          "matter_conditions",
+          ""
+        ],
+        [
+          138,
+          "clock_stress_bound",
+          ""
+        ],
+        [
+          146,
+          "effective_nec",
+          ""
+        ],
+        [
+          152,
+          "effective_sec",
+          ""
+        ],
+        [
+          159,
+          "effective_dec_iff",
+          ""
+        ],
+        [
+          165,
+          "nec_failure_without_streams",
+          ""
+        ],
+        [
+          171,
+          "peak_violation",
+          ""
+        ],
+        [
+          180,
+          "sec_trace_negative",
+          ""
+        ],
+        [
+          199,
+          "score_perm",
+          ""
+        ],
+        [
+          206,
+          "block_gap",
+          ""
+        ],
+        [
+          228,
+          "reversible_change",
+          ""
+        ],
+        [
+          237,
+          "refined_change",
+          ""
+        ],
+        [
+          247,
+          "fisher_remainder",
+          ""
+        ],
+        [
+          252,
+          "bohm_edge",
+          ""
+        ],
+        [
+          257,
+          "fisher_bound",
+          ""
+        ],
+        [
+          265,
+          "apparent_change_bounds",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [],
+        "decision": [],
+        "extensional": [],
+        "grind_or_grobner": [
+          27,
+          47,
+          58,
+          67,
+          76,
+          91,
+          96,
+          104,
+          132,
+          138,
+          146,
+          152,
+          159,
+          165,
+          171,
+          180,
+          199,
+          206,
+          228,
+          237,
+          247,
+          252,
+          257,
+          265
+        ],
+        "induction": [
+          206
+        ],
+        "kernel_decision": [],
+        "omega": [],
+        "rewrite_or_simplify": [
+          27,
+          47,
+          67,
+          76,
+          113,
+          132,
+          146,
+          152,
+          159,
+          165,
+          171,
+          199,
+          206,
+          228,
+          237,
+          257
+        ]
+      },
+      "proofs": 25,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "expansion_cap",
+        "external": "Differential equations, geometry, entropy interpretation",
+        "formal": "Ordered-field cap given the clock law"
+      },
+      "sha256": "cd2f12cd5074de67be93a8a4521cb80605c3fbd9d5f31e028ac47f3534e7193e",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 3,
+        "calc": 1,
+        "constructor": 2,
+        "exact": 1,
+        "grind": 38,
+        "have": 25,
+        "induction": 1,
+        "intro": 6,
+        "rw": 15,
+        "simp": 2,
+        "unfold": 7
+      }
+    },
+    "EquiangularFrames": {
+      "bytes": 24813,
+      "code_lines": 501,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 3,
+        "def": 25,
+        "theorem": 39
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 616,
+      "patterns": {
+        "boolean": 0,
+        "field": 0,
+        "finite_fold": 225,
+        "finite_index": 5,
+        "integer": 113,
+        "kernel_decision": 5,
+        "modular": 14,
+        "order": 69,
+        "permutation": 0,
+        "rational": 23,
+        "simp_only": 15,
+        "square": 0
+      },
+      "private": 0,
+      "proof_index": [
+        [
+          25,
+          "total_succ",
+          ""
+        ],
+        [
+          28,
+          "total_congr",
+          ""
+        ],
+        [
+          36,
+          "total_le",
+          ""
+        ],
+        [
+          44,
+          "total_const",
+          ""
+        ],
+        [
+          50,
+          "total_zero",
+          ""
+        ],
+        [
+          56,
+          "total_nonneg",
+          ""
+        ],
+        [
+          62,
+          "total_add",
+          ""
+        ],
+        [
+          68,
+          "total_sub",
+          ""
+        ],
+        [
+          74,
+          "total_lmul",
+          ""
+        ],
+        [
+          80,
+          "total_rmul",
+          ""
+        ],
+        [
+          86,
+          "total_swap",
+          ""
+        ],
+        [
+          94,
+          "total_rotate",
+          ""
+        ],
+        [
+          102,
+          "total_pick",
+          ""
+        ],
+        [
+          118,
+          "one_exception",
+          ""
+        ],
+        [
+          129,
+          "square_nonneg",
+          ""
+        ],
+        [
+          136,
+          "cauchy_trace",
+          ""
+        ],
+        [
+          162,
+          "dot_square",
+          ""
+        ],
+        [
+          176,
+          "evaluate_moment",
+          ""
+        ],
+        [
+          187,
+          "trace_moment",
+          ""
+        ],
+        [
+          198,
+          "trace_square",
+          ""
+        ],
+        [
+          214,
+          "diagonal_le_energy",
+          ""
+        ],
+        [
+          229,
+          "welch",
+          ""
+        ],
+        [
+          265,
+          "fraction_le",
+          ""
+        ],
+        [
+          277,
+          "welch_rational",
+          ""
+        ],
+        [
+          295,
+          "independent_length",
+          ""
+        ],
+        [
+          358,
+          "triangle_length",
+          ""
+        ],
+        [
+          365,
+          "triangle_mem",
+          ""
+        ],
+        [
+          377,
+          "projectors_independent",
+          ""
+        ],
+        [
+          420,
+          "gerzon",
+          ""
+        ],
+        [
+          435,
+          "shift_square",
+          ""
+        ],
+        [
+          451,
+          "seidel_iff",
+          ""
+        ],
+        [
+          479,
+          "weyl_product",
+          ""
+        ],
+        [
+          487,
+          "weyl_projective_commutation",
+          ""
+        ],
+        [
+          516,
+          "design_iff_zero_moments",
+          ""
+        ],
+        [
+          555,
+          "icosa_conference",
+          ""
+        ],
+        [
+          565,
+          "tetra_etf",
+          ""
+        ],
+        [
+          579,
+          "clebsch_etf",
+          ""
+        ],
+        [
+          597,
+          "hesse_sic",
+          ""
+        ],
+        [
+          610,
+          "octahedron_design",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          102,
+          118,
+          129,
+          214,
+          229,
+          295,
+          365,
+          377,
+          435,
+          451
+        ],
+        "decision": [
+          555,
+          565,
+          579,
+          597,
+          610
+        ],
+        "extensional": [],
+        "grind_or_grobner": [
+          118,
+          136,
+          162,
+          229,
+          295,
+          358,
+          377,
+          435,
+          451,
+          479,
+          487,
+          516
+        ],
+        "induction": [
+          28,
+          36,
+          44,
+          62,
+          68,
+          74,
+          80,
+          86,
+          102,
+          295,
+          358,
+          365
+        ],
+        "kernel_decision": [
+          555,
+          565,
+          579,
+          597,
+          610
+        ],
+        "omega": [
+          62,
+          68,
+          102,
+          136,
+          277,
+          295,
+          365,
+          377,
+          451,
+          479,
+          487
+        ],
+        "rewrite_or_simplify": [
+          28,
+          44,
+          50,
+          56,
+          62,
+          68,
+          74,
+          80,
+          86,
+          94,
+          102,
+          118,
+          129,
+          136,
+          162,
+          176,
+          187,
+          198,
+          214,
+          229,
+          265,
+          295,
+          358,
+          365,
+          377,
+          420,
+          435,
+          451,
+          516
+        ]
+      },
+      "proofs": 39,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [
+          254
+        ],
+        "function_simp_candidates": [],
+        "if_neg": [
+          113,
+          115,
+          225,
+          245,
+          342,
+          414
+        ],
+        "if_pos": [
+          114,
+          224,
+          244,
+          412
+        ],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "welch",
+        "external": "Real normalization, general harmonic interpretation",
+        "formal": "Integer Gram bounds and finite examples"
+      },
+      "sha256": "d6da7715c94ee7c2a1ac39400a09cbcac1fea064b60615025b09db4037c8c5b0",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 32,
+        "by_cases": 10,
+        "calc": 5,
+        "change": 5,
+        "constructor": 1,
+        "decide": 5,
+        "exact": 26,
+        "grind": 13,
+        "have": 41,
+        "induction": 12,
+        "intro": 37,
+        "let": 8,
+        "obtain": 2,
+        "omega": 16,
+        "rcases": 4,
+        "refine": 2,
+        "rw": 55,
+        "simp": 19,
+        "simpa": 8,
+        "subst": 7,
+        "unfold": 8
+      }
+    },
+    "ExplicitZetaPolynomials": {
+      "bytes": 20631,
+      "code_lines": 387,
+      "decide_terms": 0,
+      "declarations": {
+        "def": 17,
+        "structure": 1,
+        "theorem": 34
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 489,
+      "patterns": {
+        "boolean": 0,
+        "field": 26,
+        "finite_fold": 43,
+        "finite_index": 0,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 129,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 15,
+        "square": 91
+      },
+      "private": 3,
+      "proof_index": [
+        [
+          25,
+          "T_zero",
+          ""
+        ],
+        [
+          26,
+          "T_one",
+          ""
+        ],
+        [
+          27,
+          "T_step",
+          ""
+        ],
+        [
+          35,
+          "dot_step",
+          ""
+        ],
+        [
+          52,
+          "horner_real",
+          ""
+        ],
+        [
+          68,
+          "corr_norm",
+          ""
+        ],
+        [
+          77,
+          "corr_abs_square",
+          ""
+        ],
+        [
+          98,
+          "dot_affine",
+          ""
+        ],
+        [
+          104,
+          "dot_const",
+          ""
+        ],
+        [
+          110,
+          "lin_affine",
+          ""
+        ],
+        [
+          119,
+          "moment_pairing",
+          ""
+        ],
+        [
+          138,
+          "integrate_nonneg",
+          ""
+        ],
+        [
+          150,
+          "corr_nonneg",
+          ""
+        ],
+        [
+          158,
+          "fejer_riesz",
+          ""
+        ],
+        [
+          169,
+          "lin_nonneg",
+          ""
+        ],
+        [
+          177,
+          "dot_mono",
+          ""
+        ],
+        [
+          193,
+          "lin_le",
+          ""
+        ],
+        [
+          217,
+          "pole_identity",
+          ""
+        ],
+        [
+          226,
+          "stechkin_identity",
+          ""
+        ],
+        [
+          234,
+          "optimal_shift",
+          ""
+        ],
+        [
+          244,
+          "remainder_le",
+          ""
+        ],
+        [
+          257,
+          "stechkin_bound",
+          ""
+        ],
+        [
+          287,
+          "dual_affine",
+          ""
+        ],
+        [
+          298,
+          "weak_duality",
+          ""
+        ],
+        [
+          313,
+          "dual_interval",
+          ""
+        ],
+        [
+          331,
+          "le_of_sq_le",
+          "private"
+        ],
+        [
+          339,
+          "sq_mono",
+          "private"
+        ],
+        [
+          347,
+          "dual_first",
+          ""
+        ],
+        [
+          360,
+          "ratio_floor",
+          ""
+        ],
+        [
+          390,
+          "rational_comparison",
+          ""
+        ],
+        [
+          433,
+          "pivot_step",
+          "private"
+        ],
+        [
+          440,
+          "adjacent_le",
+          ""
+        ],
+        [
+          468,
+          "sos_first_bound",
+          ""
+        ],
+        [
+          484,
+          "universal_pivots",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          119,
+          138,
+          390,
+          440,
+          468
+        ],
+        "decision": [],
+        "extensional": [],
+        "grind_or_grobner": [
+          35,
+          52,
+          68,
+          77,
+          98,
+          104,
+          110,
+          119,
+          138,
+          150,
+          217,
+          226,
+          234,
+          244,
+          257,
+          287,
+          313,
+          331,
+          339,
+          347,
+          360,
+          390,
+          433,
+          440,
+          468,
+          484
+        ],
+        "induction": [
+          35,
+          52,
+          68,
+          98,
+          104,
+          119,
+          138,
+          177,
+          440,
+          468
+        ],
+        "kernel_decision": [],
+        "omega": [
+          177,
+          287,
+          440
+        ],
+        "rewrite_or_simplify": [
+          25,
+          26,
+          27,
+          35,
+          52,
+          68,
+          77,
+          98,
+          104,
+          110,
+          119,
+          138,
+          150,
+          158,
+          169,
+          177,
+          193,
+          226,
+          234,
+          244,
+          257,
+          287,
+          298,
+          347,
+          360,
+          390,
+          440,
+          468,
+          484
+        ]
+      },
+      "proofs": 34,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "fejer_riesz",
+        "external": "Analytic input on zeros, convergence and witness generation",
+        "formal": "Correlation positivity and conditional dual bounds"
+      },
+      "sha256": "eb0e9af65828421d075132a1f561bf0361c20300b24155a7425b1747d08653e1",
+      "source_reports_uncompiled": false,
+      "tactic_tokens": {
+        "apply": 9,
+        "cases": 3,
+        "change": 2,
+        "constructor": 2,
+        "exact": 13,
+        "grind": 52,
+        "have": 63,
+        "induction": 10,
+        "intro": 5,
+        "let": 1,
+        "obtain": 4,
+        "omega": 7,
+        "rcases": 4,
+        "rw": 35,
+        "show": 8,
+        "simp": 21,
+        "simpa": 1,
+        "unfold": 12
+      }
+    },
+    "FastMatMulCert": {
+      "bytes": 21738,
+      "code_lines": 387,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 5,
+        "def": 23,
+        "example": 3,
+        "structure": 1,
+        "theorem": 44
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 499,
+      "patterns": {
+        "boolean": 1,
+        "field": 0,
+        "finite_fold": 74,
+        "finite_index": 23,
+        "integer": 13,
+        "kernel_decision": 6,
+        "modular": 0,
+        "order": 9,
+        "permutation": 1,
+        "rational": 1,
+        "simp_only": 27,
+        "square": 0
+      },
+      "private": 2,
+      "proof_index": [
+        [
+          41,
+          "total_append",
+          ""
+        ],
+        [
+          47,
+          "total_map",
+          ""
+        ],
+        [
+          51,
+          "total_zero",
+          ""
+        ],
+        [
+          54,
+          "total_add",
+          ""
+        ],
+        [
+          62,
+          "total_mul",
+          ""
+        ],
+        [
+          66,
+          "mul_total",
+          ""
+        ],
+        [
+          81,
+          "value_append",
+          ""
+        ],
+        [
+          86,
+          "RankLE.add",
+          ""
+        ],
+        [
+          93,
+          "flip_invariant",
+          ""
+        ],
+        [
+          105,
+          "plus_transition",
+          ""
+        ],
+        [
+          117,
+          "least",
+          "private"
+        ],
+        [
+          130,
+          "rank_witness",
+          ""
+        ],
+        [
+          133,
+          "rank_min",
+          ""
+        ],
+        [
+          137,
+          "Representable.add",
+          ""
+        ],
+        [
+          141,
+          "rank_subadditive",
+          ""
+        ],
+        [
+          164,
+          "product_length",
+          ""
+        ],
+        [
+          173,
+          "product_value",
+          ""
+        ],
+        [
+          186,
+          "RankLE.kron",
+          ""
+        ],
+        [
+          194,
+          "Representable.kron",
+          ""
+        ],
+        [
+          198,
+          "rank_submultiplicative",
+          ""
+        ],
+        [
+          221,
+          "run_eq_contract",
+          ""
+        ],
+        [
+          250,
+          "extend_central",
+          ""
+        ],
+        [
+          255,
+          "extend_value",
+          ""
+        ],
+        [
+          260,
+          "total_pairs",
+          ""
+        ],
+        [
+          265,
+          "sum_select",
+          "private"
+        ],
+        [
+          277,
+          "select",
+          ""
+        ],
+        [
+          282,
+          "finite_representable",
+          ""
+        ],
+        [
+          314,
+          "contract_mm",
+          ""
+        ],
+        [
+          331,
+          "extend_mm",
+          ""
+        ],
+        [
+          338,
+          "RankLE.extend_mm",
+          ""
+        ],
+        [
+          346,
+          "matrix_identity",
+          ""
+        ],
+        [
+          363,
+          "exhaustive",
+          ""
+        ],
+        [
+          393,
+          "strassen_exact",
+          ""
+        ],
+        [
+          397,
+          "strassen_rank",
+          ""
+        ],
+        [
+          400,
+          "strassen_cost",
+          ""
+        ],
+        [
+          403,
+          "strassen_identity",
+          ""
+        ],
+        [
+          426,
+          "sparse223_exact",
+          ""
+        ],
+        [
+          430,
+          "sparse223_rank",
+          ""
+        ],
+        [
+          433,
+          "sparse223_cost",
+          ""
+        ],
+        [
+          437,
+          "sparse223_identity",
+          ""
+        ],
+        [
+          482,
+          "sparse335_exact",
+          ""
+        ],
+        [
+          486,
+          "sparse335_rank",
+          ""
+        ],
+        [
+          490,
+          "sparse335_cost",
+          ""
+        ],
+        [
+          494,
+          "sparse335_identity",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          117,
+          221,
+          265,
+          282,
+          314,
+          331
+        ],
+        "decision": [
+          393,
+          397,
+          400,
+          426,
+          430,
+          433,
+          482,
+          486,
+          490
+        ],
+        "extensional": [
+          81,
+          93,
+          105,
+          173,
+          221,
+          282,
+          331,
+          363
+        ],
+        "grind_or_grobner": [],
+        "induction": [
+          41,
+          47,
+          51,
+          54,
+          62,
+          66,
+          117,
+          164,
+          173,
+          221,
+          255,
+          260,
+          265
+        ],
+        "kernel_decision": [
+          393,
+          400,
+          426,
+          433,
+          482,
+          490
+        ],
+        "omega": [],
+        "rewrite_or_simplify": [
+          41,
+          47,
+          51,
+          54,
+          62,
+          66,
+          93,
+          105,
+          164,
+          173,
+          186,
+          221,
+          255,
+          260,
+          265,
+          277,
+          282,
+          314,
+          331,
+          338,
+          346
+        ]
+      },
+      "proofs": 44,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "sparse335_exact",
+        "external": "Search, novelty and optimality",
+        "formal": "Integer coefficient equality and transport to rings"
+      },
+      "sha256": "3c28a24fc81e4e87c396c44e685bb8c313c6c4cea1111a24813b1469fc88974f",
+      "source_reports_uncompiled": false,
+      "tactic_tokens": {
+        "apply": 3,
+        "by_cases": 8,
+        "cases": 1,
+        "congr": 4,
+        "decide": 12,
+        "exact": 7,
+        "funext": 9,
+        "have": 5,
+        "induction": 13,
+        "intro": 1,
+        "let": 2,
+        "obtain": 9,
+        "refine": 4,
+        "rw": 15,
+        "show": 1,
+        "simp": 28,
+        "simp_all": 6,
+        "simpa": 1,
+        "split": 1,
+        "subst": 1,
+        "unfold": 2
+      }
+    },
+    "FaultTolerantCircuit": {
+      "bytes": 25106,
+      "code_lines": 559,
+      "decide_terms": 4,
+      "declarations": {
+        "abbrev": 2,
+        "def": 31,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 53
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 688,
+      "patterns": {
+        "boolean": 67,
+        "field": 0,
+        "finite_fold": 13,
+        "finite_index": 0,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 6,
+        "order": 8,
+        "permutation": 12,
+        "rational": 0,
+        "simp_only": 27,
+        "square": 0
+      },
+      "private": 4,
+      "proof_index": [
+        [
+          22,
+          "add_zero",
+          ""
+        ],
+        [
+          26,
+          "add_self",
+          ""
+        ],
+        [
+          30,
+          "add_comm",
+          ""
+        ],
+        [
+          34,
+          "add_assoc",
+          ""
+        ],
+        [
+          38,
+          "toggle_false",
+          ""
+        ],
+        [
+          43,
+          "toggle_true",
+          ""
+        ],
+        [
+          48,
+          "toggle_comm",
+          ""
+        ],
+        [
+          53,
+          "toggle_twice",
+          ""
+        ],
+        [
+          60,
+          "parity_add",
+          ""
+        ],
+        [
+          66,
+          "parity_false",
+          ""
+        ],
+        [
+          73,
+          "sum_add",
+          ""
+        ],
+        [
+          81,
+          "sum_unit",
+          ""
+        ],
+        [
+          89,
+          "count_one",
+          ""
+        ],
+        [
+          110,
+          "symp_add",
+          ""
+        ],
+        [
+          119,
+          "symp_comm",
+          ""
+        ],
+        [
+          127,
+          "symp_self",
+          ""
+        ],
+        [
+          142,
+          "cnot_Xc",
+          ""
+        ],
+        [
+          145,
+          "cnot_Zt",
+          ""
+        ],
+        [
+          148,
+          "cnot_Xt",
+          ""
+        ],
+        [
+          151,
+          "cnot_Zc",
+          ""
+        ],
+        [
+          154,
+          "cnot_involutive",
+          ""
+        ],
+        [
+          158,
+          "cnot_linear",
+          ""
+        ],
+        [
+          165,
+          "local_change",
+          "private"
+        ],
+        [
+          183,
+          "cnot_symplectic",
+          ""
+        ],
+        [
+          231,
+          "zSites_dual",
+          ""
+        ],
+        [
+          239,
+          "zSites_append",
+          ""
+        ],
+        [
+          248,
+          "zSites_mem",
+          ""
+        ],
+        [
+          286,
+          "overlap_cons",
+          "private"
+        ],
+        [
+          298,
+          "two_orders",
+          ""
+        ],
+        [
+          315,
+          "data_response",
+          ""
+        ],
+        [
+          333,
+          "source_response",
+          ""
+        ],
+        [
+          349,
+          "quiet_controls",
+          "private"
+        ],
+        [
+          360,
+          "quiet_if_even",
+          "private"
+        ],
+        [
+          389,
+          "extracts_iff",
+          ""
+        ],
+        [
+          420,
+          "ordered_append",
+          ""
+        ],
+        [
+          433,
+          "no_ties",
+          ""
+        ],
+        [
+          446,
+          "earlier_eq_ordered",
+          ""
+        ],
+        [
+          458,
+          "css_ticks",
+          ""
+        ],
+        [
+          480,
+          "weight_zero",
+          ""
+        ],
+        [
+          483,
+          "weight_add",
+          ""
+        ],
+        [
+          492,
+          "weight_disjoint",
+          ""
+        ],
+        [
+          508,
+          "mask_cons",
+          ""
+        ],
+        [
+          516,
+          "mask_append",
+          ""
+        ],
+        [
+          520,
+          "weight_unit",
+          ""
+        ],
+        [
+          525,
+          "weight_mask",
+          ""
+        ],
+        [
+          542,
+          "hook_weights",
+          ""
+        ],
+        [
+          555,
+          "hook_bound",
+          ""
+        ],
+        [
+          571,
+          "hook_suffix",
+          ""
+        ],
+        [
+          586,
+          "cnot_hook",
+          ""
+        ],
+        [
+          623,
+          "class_sum",
+          ""
+        ],
+        [
+          636,
+          "distance_mono",
+          ""
+        ],
+        [
+          646,
+          "equivalent_bounds",
+          ""
+        ],
+        [
+          657,
+          "hook_distance",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          60,
+          81,
+          89,
+          165,
+          183,
+          231,
+          239,
+          248,
+          286,
+          298,
+          315,
+          333,
+          349,
+          360,
+          420,
+          433,
+          483,
+          492,
+          508,
+          555,
+          571,
+          586,
+          623
+        ],
+        "decision": [
+          60
+        ],
+        "extensional": [
+          22,
+          26,
+          30,
+          34,
+          38,
+          43,
+          48,
+          53,
+          110,
+          119,
+          158,
+          165,
+          508,
+          516
+        ],
+        "grind_or_grobner": [],
+        "induction": [
+          73,
+          81,
+          89,
+          127,
+          183,
+          231,
+          239,
+          248,
+          286,
+          298,
+          315,
+          333,
+          349,
+          360,
+          420,
+          433,
+          446,
+          483,
+          492,
+          525,
+          571,
+          623,
+          657
+        ],
+        "kernel_decision": [],
+        "omega": [
+          286,
+          298,
+          420,
+          458,
+          483,
+          555,
+          657
+        ],
+        "rewrite_or_simplify": [
+          22,
+          26,
+          38,
+          43,
+          53,
+          60,
+          66,
+          73,
+          81,
+          89,
+          110,
+          119,
+          127,
+          142,
+          145,
+          148,
+          151,
+          154,
+          158,
+          165,
+          183,
+          231,
+          239,
+          248,
+          286,
+          298,
+          315,
+          333,
+          349,
+          360,
+          389,
+          420,
+          433,
+          446,
+          458,
+          480,
+          483,
+          492,
+          508,
+          516,
+          520,
+          525,
+          542,
+          555,
+          571,
+          586,
+          623,
+          636,
+          657
+        ]
+      },
+      "proofs": 53,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "css_ticks",
+        "external": "Actual schedules, noise and fault catalogue completeness",
+        "formal": "Binary propagation, order criterion and distance transfer"
+      },
+      "sha256": "60ed8e46e28eff9857eb3d8c1210e78598a6ed4a44d0355a25f14970eb98de3e",
+      "source_reports_uncompiled": false,
+      "tactic_tokens": {
+        "apply": 6,
+        "by_cases": 21,
+        "cases": 15,
+        "change": 4,
+        "clear": 1,
+        "congr": 2,
+        "constructor": 4,
+        "decide": 1,
+        "exact": 26,
+        "funext": 14,
+        "have": 15,
+        "induction": 23,
+        "intro": 12,
+        "let": 1,
+        "obtain": 6,
+        "omega": 10,
+        "rcases": 3,
+        "refine": 3,
+        "rw": 35,
+        "show": 1,
+        "simp": 72,
+        "simp_all": 1,
+        "simpa": 5,
+        "subst": 8,
+        "unfold": 7
+      }
+    },
+    "MooreBounds": {
+      "bytes": 27046,
+      "code_lines": 587,
+      "decide_terms": 0,
+      "declarations": {
+        "def": 10,
+        "inductive": 2,
+        "structure": 1,
+        "theorem": 44
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 705,
+      "patterns": {
+        "boolean": 3,
+        "field": 0,
+        "finite_fold": 5,
+        "finite_index": 1,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 17,
+        "order": 47,
+        "permutation": 12,
+        "rational": 0,
+        "simp_only": 1,
+        "square": 0
+      },
+      "private": 23,
+      "proof_index": [
+        [
+          20,
+          "geom_step",
+          ""
+        ],
+        [
+          72,
+          "walkZero",
+          "private"
+        ],
+        [
+          76,
+          "walkSucc",
+          "private"
+        ],
+        [
+          81,
+          "forwardZero",
+          "private"
+        ],
+        [
+          85,
+          "forwardSucc",
+          "private"
+        ],
+        [
+          91,
+          "geodesic",
+          ""
+        ],
+        [
+          109,
+          "sameColor",
+          "private"
+        ],
+        [
+          120,
+          "meeting",
+          ""
+        ],
+        [
+          139,
+          "flatBound",
+          "private"
+        ],
+        [
+          150,
+          "flatExact",
+          "private"
+        ],
+        [
+          160,
+          "flatDistinct",
+          "private"
+        ],
+        [
+          181,
+          "flatSum",
+          "private"
+        ],
+        [
+          195,
+          "coveredLength",
+          "private"
+        ],
+        [
+          225,
+          "inLayer",
+          ""
+        ],
+        [
+          235,
+          "inBall",
+          ""
+        ],
+        [
+          251,
+          "fromBall",
+          ""
+        ],
+        [
+          271,
+          "ballStep",
+          ""
+        ],
+        [
+          289,
+          "directedLayer",
+          "private"
+        ],
+        [
+          298,
+          "edgeLayer",
+          "private"
+        ],
+        [
+          312,
+          "rootLayer",
+          "private"
+        ],
+        [
+          321,
+          "shellBound",
+          ""
+        ],
+        [
+          328,
+          "edgeBall",
+          "private"
+        ],
+        [
+          337,
+          "diameterCover",
+          "private"
+        ],
+        [
+          345,
+          "directedMoore",
+          ""
+        ],
+        [
+          356,
+          "moore",
+          ""
+        ],
+        [
+          370,
+          "bipartiteMoore",
+          ""
+        ],
+        [
+          398,
+          "distinctBall",
+          ""
+        ],
+        [
+          427,
+          "edgeExact",
+          "private"
+        ],
+        [
+          438,
+          "rootExact",
+          "private"
+        ],
+        [
+          449,
+          "cageOdd",
+          ""
+        ],
+        [
+          457,
+          "cageEven",
+          ""
+        ],
+        [
+          477,
+          "geomTwo",
+          "private"
+        ],
+        [
+          483,
+          "cageFive",
+          ""
+        ],
+        [
+          489,
+          "cageSix",
+          ""
+        ],
+        [
+          500,
+          "fullCover",
+          "private"
+        ],
+        [
+          537,
+          "sameBranch",
+          "private"
+        ],
+        [
+          562,
+          "equalityRegular",
+          ""
+        ],
+        [
+          580,
+          "equalityPairs",
+          ""
+        ],
+        [
+          633,
+          "squareResidue",
+          "private"
+        ],
+        [
+          643,
+          "residue",
+          "private"
+        ],
+        [
+          658,
+          "discriminantDivides",
+          ""
+        ],
+        [
+          669,
+          "smallDivisors",
+          "private"
+        ],
+        [
+          675,
+          "hoffmanSingleton",
+          ""
+        ],
+        [
+          695,
+          "multiplicityObstruction",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          72,
+          76,
+          81,
+          85,
+          235,
+          251,
+          370,
+          438,
+          457,
+          500,
+          537,
+          675
+        ],
+        "decision": [
+          489,
+          669,
+          675
+        ],
+        "extensional": [
+          271
+        ],
+        "grind_or_grobner": [],
+        "induction": [
+          20,
+          91,
+          109,
+          120,
+          139,
+          150,
+          160,
+          181,
+          195,
+          225,
+          235,
+          251,
+          271,
+          289,
+          298,
+          328,
+          345,
+          356,
+          398,
+          427,
+          500,
+          537
+        ],
+        "kernel_decision": [],
+        "omega": [
+          120,
+          181,
+          195,
+          235,
+          271,
+          370,
+          398,
+          449,
+          457,
+          477,
+          500,
+          562,
+          643,
+          675
+        ],
+        "rewrite_or_simplify": [
+          20,
+          109,
+          120,
+          139,
+          150,
+          160,
+          181,
+          195,
+          225,
+          235,
+          251,
+          271,
+          289,
+          298,
+          312,
+          328,
+          345,
+          356,
+          370,
+          398,
+          427,
+          438,
+          449,
+          457,
+          477,
+          483,
+          489,
+          500,
+          537,
+          562,
+          580,
+          633,
+          643,
+          658,
+          695
+        ]
+      },
+      "proofs": 44,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "multiplicityObstruction",
+        "external": "Spectral trace premises and graph datasets",
+        "formal": "Walk counting and conditional degree list"
+      },
+      "sha256": "6dfe778c5d300d86abf70a016ee90bb3617755fe44cb1c6fa56a2438c66826c4",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 5,
+        "by_cases": 3,
+        "calc": 1,
+        "cases": 15,
+        "change": 6,
+        "clear": 2,
+        "constructor": 2,
+        "decide": 3,
+        "exact": 67,
+        "funext": 1,
+        "have": 74,
+        "induction": 22,
+        "intro": 28,
+        "let": 1,
+        "obtain": 26,
+        "omega": 26,
+        "refine": 8,
+        "rw": 55,
+        "simp": 8,
+        "subst": 21,
+        "unfold": 1
+      }
+    },
+    "ObserverFlockOperators": {
+      "bytes": 7364,
+      "code_lines": 147,
+      "decide_terms": 0,
+      "declarations": {
+        "def": 8,
+        "theorem": 25
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 227,
+      "patterns": {
+        "boolean": 0,
+        "field": 0,
+        "finite_fold": 0,
+        "finite_index": 0,
+        "integer": 83,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 21,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 0,
+        "square": 75
+      },
+      "private": 1,
+      "proof_index": [
+        [
+          16,
+          "square_pos",
+          "private"
+        ],
+        [
+          32,
+          "wiener_identity",
+          ""
+        ],
+        [
+          38,
+          "wiener_risk_bound",
+          ""
+        ],
+        [
+          44,
+          "wiener_attains",
+          ""
+        ],
+        [
+          49,
+          "wiener_strict",
+          ""
+        ],
+        [
+          55,
+          "raw_excess",
+          ""
+        ],
+        [
+          64,
+          "channel_schur",
+          ""
+        ],
+        [
+          72,
+          "inverse_wall",
+          ""
+        ],
+        [
+          86,
+          "damping_discriminant",
+          ""
+        ],
+        [
+          91,
+          "critical_mode",
+          ""
+        ],
+        [
+          97,
+          "energy_derivative",
+          ""
+        ],
+        [
+          101,
+          "dissipative",
+          ""
+        ],
+        [
+          116,
+          "hb_endpoints",
+          ""
+        ],
+        [
+          126,
+          "hb_discriminant",
+          ""
+        ],
+        [
+          131,
+          "hb_band",
+          ""
+        ],
+        [
+          141,
+          "acceleration_identity",
+          ""
+        ],
+        [
+          146,
+          "acceleration_strict",
+          ""
+        ],
+        [
+          165,
+          "step_discriminant",
+          ""
+        ],
+        [
+          172,
+          "continuous_critical_step",
+          ""
+        ],
+        [
+          177,
+          "hb_step",
+          ""
+        ],
+        [
+          186,
+          "energy_split",
+          ""
+        ],
+        [
+          192,
+          "energy_nonneg",
+          ""
+        ],
+        [
+          201,
+          "energy_positive",
+          ""
+        ],
+        [
+          214,
+          "energy_balance",
+          ""
+        ],
+        [
+          220,
+          "energy_monotone",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          16,
+          201
+        ],
+        "decision": [
+          131,
+          146
+        ],
+        "extensional": [],
+        "grind_or_grobner": [
+          32,
+          44,
+          55,
+          64,
+          72,
+          86,
+          91,
+          97,
+          116,
+          126,
+          141,
+          165,
+          172,
+          177,
+          186,
+          214
+        ],
+        "induction": [],
+        "kernel_decision": [],
+        "omega": [
+          49,
+          192,
+          201
+        ],
+        "rewrite_or_simplify": [
+          16,
+          32,
+          38,
+          44,
+          49,
+          55,
+          72,
+          86,
+          91,
+          101,
+          116,
+          126,
+          131,
+          146,
+          165,
+          172,
+          177,
+          186,
+          192,
+          201,
+          214,
+          220
+        ]
+      },
+      "proofs": 25,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "energy_monotone",
+        "external": "Covariance model, eigenmodes, interpretation of scales",
+        "formal": "Cleared integer risk and energy identities"
+      },
+      "sha256": "69b5e4eadc6125244afd89780932574582706fb4991481db0a9f7d99518f3248",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 4,
+        "by_cases": 1,
+        "cases": 1,
+        "constructor": 2,
+        "decide": 2,
+        "exact": 11,
+        "grind": 16,
+        "have": 2,
+        "omega": 6,
+        "rw": 11,
+        "unfold": 12
+      }
+    },
+    "OrthogonalDesigns": {
+      "bytes": 18056,
+      "code_lines": 406,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 1,
+        "def": 28,
+        "inductive": 1,
+        "structure": 3,
+        "theorem": 38
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 486,
+      "patterns": {
+        "boolean": 0,
+        "field": 0,
+        "finite_fold": 86,
+        "finite_index": 9,
+        "integer": 126,
+        "kernel_decision": 0,
+        "modular": 19,
+        "order": 16,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 19,
+        "square": 0
+      },
+      "private": 0,
+      "proof_index": [
+        [
+          9,
+          "sign_mul",
+          ""
+        ],
+        [
+          12,
+          "sign_neg",
+          ""
+        ],
+        [
+          15,
+          "sign_sq",
+          ""
+        ],
+        [
+          18,
+          "ternary_mul",
+          ""
+        ],
+        [
+          30,
+          "total_add",
+          ""
+        ],
+        [
+          36,
+          "total_neg",
+          ""
+        ],
+        [
+          42,
+          "total_one",
+          ""
+        ],
+        [
+          94,
+          "tensor_gram",
+          ""
+        ],
+        [
+          110,
+          "weighing_tensor",
+          ""
+        ],
+        [
+          120,
+          "hadamard_tensor",
+          ""
+        ],
+        [
+          130,
+          "kronecker_closed",
+          ""
+        ],
+        [
+          146,
+          "telescope",
+          ""
+        ],
+        [
+          155,
+          "shifted",
+          ""
+        ],
+        [
+          172,
+          "reversed",
+          ""
+        ],
+        [
+          185,
+          "dot_comm",
+          ""
+        ],
+        [
+          188,
+          "dot_rev",
+          ""
+        ],
+        [
+          192,
+          "dot_sq",
+          ""
+        ],
+        [
+          197,
+          "dot_shift",
+          ""
+        ],
+        [
+          211,
+          "cross",
+          ""
+        ],
+        [
+          243,
+          "legendre_dot",
+          ""
+        ],
+        [
+          274,
+          "prod_comm",
+          ""
+        ],
+        [
+          281,
+          "dot_minus_l",
+          ""
+        ],
+        [
+          284,
+          "dot_minus_r",
+          ""
+        ],
+        [
+          287,
+          "dot_unit",
+          ""
+        ],
+        [
+          300,
+          "border_binary",
+          ""
+        ],
+        [
+          311,
+          "border_cross",
+          ""
+        ],
+        [
+          320,
+          "legendre_hadamard",
+          ""
+        ],
+        [
+          367,
+          "power_ac",
+          ""
+        ],
+        [
+          371,
+          "ac_zero",
+          ""
+        ],
+        [
+          379,
+          "golay_parseval",
+          ""
+        ],
+        [
+          397,
+          "golay_spectrum",
+          ""
+        ],
+        [
+          420,
+          "total_parity",
+          ""
+        ],
+        [
+          428,
+          "ac_parity",
+          ""
+        ],
+        [
+          433,
+          "square_mod_four",
+          ""
+        ],
+        [
+          438,
+          "square_nonneg",
+          ""
+        ],
+        [
+          450,
+          "partial_energy_law",
+          ""
+        ],
+        [
+          473,
+          "energy_law",
+          ""
+        ],
+        [
+          481,
+          "energy_lower",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          9,
+          12,
+          15,
+          18,
+          110,
+          243,
+          300,
+          320,
+          367,
+          379,
+          420,
+          433,
+          438
+        ],
+        "decision": [
+          15
+        ],
+        "extensional": [
+          94,
+          155,
+          172,
+          192,
+          197,
+          211
+        ],
+        "grind_or_grobner": [],
+        "induction": [
+          30,
+          36,
+          42,
+          146,
+          155,
+          172,
+          397,
+          420,
+          450
+        ],
+        "kernel_decision": [],
+        "omega": [
+          30,
+          36,
+          42,
+          146,
+          155,
+          172,
+          197,
+          211,
+          243,
+          311,
+          320,
+          379,
+          397,
+          420,
+          433,
+          438,
+          450,
+          473,
+          481
+        ],
+        "rewrite_or_simplify": [
+          9,
+          12,
+          15,
+          18,
+          30,
+          36,
+          42,
+          94,
+          110,
+          130,
+          146,
+          155,
+          172,
+          185,
+          192,
+          197,
+          211,
+          243,
+          274,
+          281,
+          284,
+          287,
+          311,
+          320,
+          367,
+          371,
+          379,
+          397,
+          420,
+          433,
+          450,
+          473
+        ]
+      },
+      "proofs": 38,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [
+          158,
+          207,
+          223,
+          228
+        ],
+        "if_neg": [
+          251,
+          385,
+          409
+        ],
+        "if_pos": [
+          248,
+          415
+        ],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "legendre_hadamard",
+        "external": "Construction search and external candidate tables",
+        "formal": "Conditional Gram, correlation and parity identities"
+      },
+      "sha256": "42813961954f5ed163d401ac2bb3385072a4488cc2d79317726249700f220742",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 1,
+        "by_cases": 10,
+        "cases": 6,
+        "change": 2,
+        "constructor": 1,
+        "decide": 1,
+        "exact": 21,
+        "funext": 7,
+        "have": 44,
+        "induction": 11,
+        "intro": 3,
+        "let": 2,
+        "omega": 46,
+        "rcases": 8,
+        "refine": 4,
+        "rintro": 1,
+        "rw": 37,
+        "simp": 35,
+        "simpa": 3,
+        "subst": 2,
+        "unfold": 8
+      }
+    },
+    "RadiiPolynomial": {
+      "bytes": 8284,
+      "code_lines": 144,
+      "decide_terms": 0,
+      "declarations": {
+        "def": 4,
+        "theorem": 12
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 181,
+      "patterns": {
+        "boolean": 0,
+        "field": 0,
+        "finite_fold": 34,
+        "finite_index": 0,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 50,
+        "permutation": 0,
+        "rational": 114,
+        "simp_only": 5,
+        "square": 6
+      },
+      "private": 1,
+      "proof_index": [
+        [
+          14,
+          "square",
+          "private"
+        ],
+        [
+          17,
+          "selfMap",
+          ""
+        ],
+        [
+          29,
+          "radiiPolynomial",
+          ""
+        ],
+        [
+          53,
+          "totalAdd",
+          ""
+        ],
+        [
+          60,
+          "totalScale",
+          ""
+        ],
+        [
+          66,
+          "totalMono",
+          ""
+        ],
+        [
+          79,
+          "anderson",
+          ""
+        ],
+        [
+          105,
+          "knabeFactorIdentity",
+          ""
+        ],
+        [
+          116,
+          "knabe",
+          ""
+        ],
+        [
+          153,
+          "gapOfSquare",
+          ""
+        ],
+        [
+          161,
+          "thermodynamic",
+          ""
+        ],
+        [
+          168,
+          "smallerRadius",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [],
+        "decision": [
+          29
+        ],
+        "extensional": [
+          79
+        ],
+        "grind_or_grobner": [],
+        "induction": [
+          53,
+          60,
+          66
+        ],
+        "kernel_decision": [],
+        "omega": [],
+        "rewrite_or_simplify": [
+          17,
+          29,
+          53,
+          60,
+          79,
+          105,
+          116,
+          153,
+          168
+        ]
+      },
+      "proofs": 12,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "radiiPolynomial",
+        "external": "Analytic estimates, distant-pair positivity and window counts",
+        "formal": "Two scalar margins and conditional expectation bounds"
+      },
+      "sha256": "fc632cb239a2e8fcc189122e1e690901c199a6fefd2c39caaa93798c36074fcb",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 6,
+        "change": 3,
+        "constructor": 1,
+        "decide": 2,
+        "exact": 15,
+        "funext": 1,
+        "have": 12,
+        "induction": 3,
+        "intro": 3,
+        "refine": 3,
+        "rw": 20,
+        "show": 1,
+        "simp": 5,
+        "unfold": 1
+      }
+    },
+    "RationalAbsIntSoundness": {
+      "bytes": 18707,
+      "code_lines": 410,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 2,
+        "def": 35,
+        "structure": 3,
+        "theorem": 53
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 517,
+      "patterns": {
+        "boolean": 0,
+        "field": 0,
+        "finite_fold": 0,
+        "finite_index": 0,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 31,
+        "permutation": 0,
+        "rational": 203,
+        "simp_only": 6,
+        "square": 0
+      },
+      "private": 11,
+      "proof_index": [
+        [
+          37,
+          "extensive",
+          ""
+        ],
+        [
+          40,
+          "adjunction",
+          ""
+        ],
+        [
+          54,
+          "join_le",
+          ""
+        ],
+        [
+          61,
+          "le_meet",
+          ""
+        ],
+        [
+          66,
+          "join_mono",
+          ""
+        ],
+        [
+          72,
+          "meet_mono",
+          ""
+        ],
+        [
+          80,
+          "widen_old",
+          ""
+        ],
+        [
+          83,
+          "widen_next",
+          ""
+        ],
+        [
+          90,
+          "widen_stable",
+          ""
+        ],
+        [
+          96,
+          "widen_escape",
+          ""
+        ],
+        [
+          102,
+          "narrow_sound",
+          ""
+        ],
+        [
+          107,
+          "min_l",
+          "private"
+        ],
+        [
+          114,
+          "min_r",
+          "private"
+        ],
+        [
+          120,
+          "max_l",
+          "private"
+        ],
+        [
+          126,
+          "max_r",
+          "private"
+        ],
+        [
+          133,
+          "le_minimum",
+          "private"
+        ],
+        [
+          138,
+          "maximum_le",
+          "private"
+        ],
+        [
+          143,
+          "plus_mono",
+          "private"
+        ],
+        [
+          154,
+          "at_point",
+          ""
+        ],
+        [
+          156,
+          "cover_left",
+          ""
+        ],
+        [
+          159,
+          "cover_right",
+          ""
+        ],
+        [
+          163,
+          "cover_exact",
+          ""
+        ],
+        [
+          177,
+          "cut_exact",
+          ""
+        ],
+        [
+          190,
+          "add_sound",
+          ""
+        ],
+        [
+          194,
+          "neg_sound",
+          ""
+        ],
+        [
+          198,
+          "sub_sound",
+          ""
+        ],
+        [
+          203,
+          "line",
+          "private"
+        ],
+        [
+          215,
+          "corners",
+          ""
+        ],
+        [
+          228,
+          "mul_sound",
+          ""
+        ],
+        [
+          241,
+          "signs",
+          "private"
+        ],
+        [
+          246,
+          "nonzero",
+          ""
+        ],
+        [
+          250,
+          "inv_rev",
+          "private"
+        ],
+        [
+          267,
+          "inv_sound",
+          ""
+        ],
+        [
+          272,
+          "div_sound",
+          ""
+        ],
+        [
+          281,
+          "newton_retains",
+          ""
+        ],
+        [
+          299,
+          "nonneg",
+          ""
+        ],
+        [
+          303,
+          "upper",
+          ""
+        ],
+        [
+          308,
+          "lower",
+          ""
+        ],
+        [
+          311,
+          "abs_bound",
+          ""
+        ],
+        [
+          324,
+          "plus",
+          ""
+        ],
+        [
+          330,
+          "times",
+          ""
+        ],
+        [
+          347,
+          "factor",
+          ""
+        ],
+        [
+          370,
+          "put_ok",
+          ""
+        ],
+        [
+          394,
+          "unchanged",
+          ""
+        ],
+        [
+          403,
+          "enclosure",
+          ""
+        ],
+        [
+          416,
+          "scale_value",
+          ""
+        ],
+        [
+          429,
+          "insert_value",
+          ""
+        ],
+        [
+          445,
+          "merge_value",
+          ""
+        ],
+        [
+          466,
+          "range_sound",
+          ""
+        ],
+        [
+          478,
+          "plus_exact",
+          ""
+        ],
+        [
+          485,
+          "smul_exact",
+          ""
+        ],
+        [
+          494,
+          "expand",
+          "private"
+        ],
+        [
+          500,
+          "product_sound",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          83,
+          107,
+          114,
+          120,
+          126,
+          133,
+          138,
+          203,
+          250,
+          311,
+          347,
+          370,
+          429
+        ],
+        "decision": [
+          347
+        ],
+        "extensional": [],
+        "grind_or_grobner": [],
+        "induction": [
+          394,
+          403,
+          416,
+          429,
+          445
+        ],
+        "kernel_decision": [],
+        "omega": [],
+        "rewrite_or_simplify": [
+          54,
+          107,
+          114,
+          120,
+          126,
+          133,
+          138,
+          198,
+          203,
+          215,
+          228,
+          250,
+          272,
+          281,
+          303,
+          311,
+          324,
+          330,
+          347,
+          370,
+          394,
+          403,
+          416,
+          429,
+          445,
+          466,
+          478,
+          485,
+          494,
+          500
+        ]
+      },
+      "proofs": 53,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [
+          400,
+          438
+        ],
+        "if_pos": [
+          436
+        ],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "newton_retains",
+        "external": "Parsing, analytic existence, actual divided differences",
+        "formal": "Rational transfer and conditional root retention"
+      },
+      "sha256": "3a4b42a1617b80a6141d6596a29043deb33cc125d4a7ce4aff90326293dd21a2",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 3,
+        "assumption": 4,
+        "by_cases": 3,
+        "cases": 3,
+        "change": 4,
+        "constructor": 3,
+        "decide": 1,
+        "exact": 50,
+        "have": 33,
+        "induction": 5,
+        "intro": 7,
+        "obtain": 1,
+        "refine": 5,
+        "rename_i": 2,
+        "rw": 37,
+        "simp": 7,
+        "split": 7,
+        "subst": 1,
+        "unfold": 4
+      }
+    },
+    "SphericalDesignsCert": {
+      "bytes": 22985,
+      "code_lines": 506,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 2,
+        "def": 23,
+        "structure": 4,
+        "theorem": 58
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 623,
+      "patterns": {
+        "boolean": 0,
+        "field": 6,
+        "finite_fold": 105,
+        "finite_index": 24,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 18,
+        "order": 75,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 32,
+        "square": 19
+      },
+      "private": 0,
+      "proof_index": [
+        [
+          22,
+          "total_add",
+          ""
+        ],
+        [
+          28,
+          "total_sub",
+          ""
+        ],
+        [
+          34,
+          "total_scale",
+          ""
+        ],
+        [
+          40,
+          "total_right",
+          ""
+        ],
+        [
+          46,
+          "total_const",
+          ""
+        ],
+        [
+          52,
+          "total_swap",
+          ""
+        ],
+        [
+          64,
+          "total_le",
+          ""
+        ],
+        [
+          74,
+          "total_nonneg",
+          ""
+        ],
+        [
+          91,
+          "mag_nonneg",
+          ""
+        ],
+        [
+          93,
+          "mag_triangle",
+          ""
+        ],
+        [
+          97,
+          "mag_neg",
+          ""
+        ],
+        [
+          101,
+          "mag_mul",
+          ""
+        ],
+        [
+          114,
+          "peak_le",
+          ""
+        ],
+        [
+          124,
+          "peak_nonneg",
+          ""
+        ],
+        [
+          129,
+          "le_peak",
+          ""
+        ],
+        [
+          139,
+          "mag_total",
+          ""
+        ],
+        [
+          156,
+          "norm_nonneg",
+          ""
+        ],
+        [
+          157,
+          "op_nonneg",
+          ""
+        ],
+        [
+          158,
+          "mag_le_norm",
+          ""
+        ],
+        [
+          160,
+          "rowsum_le",
+          ""
+        ],
+        [
+          163,
+          "norm_triangle",
+          ""
+        ],
+        [
+          172,
+          "op_triangle",
+          ""
+        ],
+        [
+          185,
+          "mv_bound",
+          ""
+        ],
+        [
+          198,
+          "mm_bound",
+          ""
+        ],
+        [
+          218,
+          "perturbation",
+          ""
+        ],
+        [
+          238,
+          "strict_factor",
+          ""
+        ],
+        [
+          250,
+          "strict_inclusion",
+          ""
+        ],
+        [
+          268,
+          "dist_separates",
+          ""
+        ],
+        [
+          275,
+          "slope_contraction",
+          ""
+        ],
+        [
+          287,
+          "fixed_unique",
+          ""
+        ],
+        [
+          303,
+          "scaled_step",
+          ""
+        ],
+        [
+          316,
+          "append_sum",
+          ""
+        ],
+        [
+          322,
+          "one_power",
+          ""
+        ],
+        [
+          327,
+          "power_mul",
+          ""
+        ],
+        [
+          332,
+          "power_swap",
+          ""
+        ],
+        [
+          335,
+          "geometric",
+          ""
+        ],
+        [
+          347,
+          "character_zero",
+          ""
+        ],
+        [
+          362,
+          "odd_sign",
+          ""
+        ],
+        [
+          366,
+          "odd_vanish",
+          ""
+        ],
+        [
+          381,
+          "ih_odd",
+          ""
+        ],
+        [
+          385,
+          "cyclic_odd",
+          ""
+        ],
+        [
+          394,
+          "circle_zero",
+          ""
+        ],
+        [
+          401,
+          "cyclic_nonmultiple",
+          ""
+        ],
+        [
+          409,
+          "ih_nonmultiple",
+          ""
+        ],
+        [
+          415,
+          "inverse_primitive",
+          ""
+        ],
+        [
+          423,
+          "phase_index",
+          ""
+        ],
+        [
+          441,
+          "mixed_zero",
+          ""
+        ],
+        [
+          469,
+          "paired_mixed_zero",
+          ""
+        ],
+        [
+          505,
+          "identity2",
+          ""
+        ],
+        [
+          518,
+          "identity3",
+          ""
+        ],
+        [
+          530,
+          "identity4",
+          ""
+        ],
+        [
+          546,
+          "identity5",
+          ""
+        ],
+        [
+          565,
+          "diagonal",
+          ""
+        ],
+        [
+          579,
+          "cancel_positive",
+          ""
+        ],
+        [
+          585,
+          "bound2",
+          ""
+        ],
+        [
+          593,
+          "bound3",
+          ""
+        ],
+        [
+          602,
+          "bound4",
+          ""
+        ],
+        [
+          611,
+          "bound5",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          91,
+          93,
+          97,
+          101,
+          114,
+          124,
+          129,
+          238,
+          268,
+          287,
+          441,
+          565,
+          579
+        ],
+        "decision": [],
+        "extensional": [
+          218,
+          268,
+          505,
+          518,
+          530,
+          546
+        ],
+        "grind_or_grobner": [
+          22,
+          28,
+          34,
+          40,
+          46,
+          64,
+          91,
+          93,
+          97,
+          101,
+          124,
+          129,
+          139,
+          163,
+          172,
+          218,
+          238,
+          250,
+          268,
+          287,
+          316,
+          335,
+          347,
+          362,
+          366,
+          415,
+          423,
+          441,
+          505,
+          518,
+          530,
+          546,
+          565,
+          579,
+          585,
+          593,
+          602,
+          611
+        ],
+        "induction": [
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          64,
+          114,
+          124,
+          129,
+          139,
+          316,
+          322,
+          327,
+          335,
+          366,
+          565
+        ],
+        "kernel_decision": [],
+        "omega": [
+          303
+        ],
+        "rewrite_or_simplify": [
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          64,
+          74,
+          91,
+          93,
+          97,
+          101,
+          114,
+          124,
+          129,
+          139,
+          172,
+          185,
+          198,
+          218,
+          250,
+          268,
+          275,
+          287,
+          316,
+          322,
+          327,
+          332,
+          335,
+          347,
+          362,
+          366,
+          394,
+          401,
+          409,
+          415,
+          423,
+          441,
+          469,
+          505,
+          518,
+          530,
+          546,
+          565,
+          585,
+          593,
+          602,
+          611
+        ]
+      },
+      "proofs": 58,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "fixed_unique",
+        "external": "Specific enclosures, completeness and derivative estimates",
+        "formal": "Matrix bounds, uniqueness, moments and characters"
+      },
+      "sha256": "74365a14ae29ee01371ccdab558244f22eb76162fa2b430537c3438cd6c83bba",
+      "source_reports_uncompiled": false,
+      "tactic_tokens": {
+        "apply": 17,
+        "assumption": 1,
+        "by_cases": 3,
+        "calc": 1,
+        "congr": 1,
+        "exact": 12,
+        "funext": 7,
+        "grind": 59,
+        "have": 89,
+        "induction": 17,
+        "intro": 7,
+        "let": 2,
+        "obtain": 1,
+        "omega": 2,
+        "rcases": 3,
+        "refine": 1,
+        "rw": 42,
+        "simp": 39,
+        "simpa": 1,
+        "split": 14,
+        "unfold": 26
+      }
+    },
+    "SubspaceCoveringBounds": {
+      "bytes": 44429,
+      "code_lines": 833,
+      "decide_terms": 2,
+      "declarations": {
+        "abbrev": 1,
+        "def": 31,
+        "structure": 6,
+        "theorem": 61
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 959,
+      "patterns": {
+        "boolean": 2,
+        "field": 0,
+        "finite_fold": 141,
+        "finite_index": 0,
+        "integer": 325,
+        "kernel_decision": 16,
+        "modular": 0,
+        "order": 309,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 16,
+        "square": 34
+      },
+      "private": 8,
+      "proof_index": [
+        [
+          16,
+          "total_nil",
+          ""
+        ],
+        [
+          17,
+          "total_cons",
+          ""
+        ],
+        [
+          20,
+          "total_congr",
+          ""
+        ],
+        [
+          24,
+          "total_le",
+          ""
+        ],
+        [
+          31,
+          "total_add",
+          ""
+        ],
+        [
+          37,
+          "total_mul",
+          ""
+        ],
+        [
+          43,
+          "total_const",
+          ""
+        ],
+        [
+          51,
+          "total_nonneg",
+          ""
+        ],
+        [
+          56,
+          "total_comm",
+          ""
+        ],
+        [
+          63,
+          "johnson",
+          ""
+        ],
+        [
+          76,
+          "neighboring",
+          ""
+        ],
+        [
+          81,
+          "lattice",
+          ""
+        ],
+        [
+          90,
+          "conditionalVariance",
+          ""
+        ],
+        [
+          100,
+          "maximumDeficit",
+          ""
+        ],
+        [
+          110,
+          "covarianceBound",
+          ""
+        ],
+        [
+          119,
+          "conditionalExclusion",
+          ""
+        ],
+        [
+          133,
+          "localCubic",
+          ""
+        ],
+        [
+          147,
+          "cubicUncovered",
+          ""
+        ],
+        [
+          164,
+          "lineSum",
+          ""
+        ],
+        [
+          175,
+          "sectionMoment",
+          ""
+        ],
+        [
+          189,
+          "squareBound",
+          ""
+        ],
+        [
+          240,
+          "horner_nonneg",
+          "private"
+        ],
+        [
+          258,
+          "trial_identity",
+          "private"
+        ],
+        [
+          264,
+          "gap_identity",
+          "private"
+        ],
+        [
+          271,
+          "impossible",
+          ""
+        ],
+        [
+          288,
+          "ceiling",
+          ""
+        ],
+        [
+          322,
+          "supportCap",
+          ""
+        ],
+        [
+          340,
+          "ceiling",
+          ""
+        ],
+        [
+          358,
+          "strictKK",
+          ""
+        ],
+        [
+          389,
+          "inRange",
+          "private"
+        ],
+        [
+          413,
+          "chord",
+          "private"
+        ],
+        [
+          442,
+          "cut",
+          "private"
+        ],
+        [
+          479,
+          "eliminate",
+          ""
+        ],
+        [
+          500,
+          "ceiling",
+          ""
+        ],
+        [
+          507,
+          "A2_10_6_4",
+          ""
+        ],
+        [
+          513,
+          "A3_10_6_4",
+          ""
+        ],
+        [
+          519,
+          "A4_10_6_4",
+          ""
+        ],
+        [
+          525,
+          "A5_10_6_4",
+          ""
+        ],
+        [
+          531,
+          "A7_10_6_4",
+          ""
+        ],
+        [
+          537,
+          "A8_10_6_4",
+          ""
+        ],
+        [
+          543,
+          "A9_10_6_4",
+          ""
+        ],
+        [
+          549,
+          "A11_10_6_4",
+          ""
+        ],
+        [
+          555,
+          "A13_10_6_4",
+          ""
+        ],
+        [
+          561,
+          "A16_10_6_4",
+          ""
+        ],
+        [
+          586,
+          "disjointSupports",
+          ""
+        ],
+        [
+          592,
+          "demandBound",
+          "private"
+        ],
+        [
+          597,
+          "local27",
+          ""
+        ],
+        [
+          635,
+          "tightCharge",
+          ""
+        ],
+        [
+          651,
+          "parityRow",
+          ""
+        ],
+        [
+          663,
+          "local48",
+          ""
+        ],
+        [
+          740,
+          "local410",
+          ""
+        ],
+        [
+          771,
+          "dot_axpy",
+          ""
+        ],
+        [
+          781,
+          "dualCertificate",
+          ""
+        ],
+        [
+          823,
+          "K2_27_2",
+          ""
+        ],
+        [
+          843,
+          "K4_8_1",
+          ""
+        ],
+        [
+          866,
+          "K4_10_1",
+          ""
+        ],
+        [
+          875,
+          "addFirst",
+          "private"
+        ],
+        [
+          883,
+          "binary27",
+          ""
+        ],
+        [
+          893,
+          "waveOne",
+          ""
+        ],
+        [
+          909,
+          "quaternary8",
+          ""
+        ],
+        [
+          937,
+          "quaternary10",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          76,
+          389,
+          413,
+          442,
+          479,
+          500,
+          597,
+          663,
+          740,
+          771,
+          875
+        ],
+        "decision": [
+          189,
+          271,
+          288,
+          442,
+          507,
+          513,
+          519,
+          525,
+          531,
+          537,
+          543,
+          549,
+          555,
+          561,
+          597,
+          663,
+          823,
+          843,
+          866
+        ],
+        "extensional": [],
+        "grind_or_grobner": [
+          81,
+          133,
+          147,
+          164,
+          175,
+          189,
+          258,
+          264,
+          322,
+          340,
+          389,
+          442,
+          479,
+          740,
+          771,
+          937
+        ],
+        "induction": [
+          24,
+          31,
+          37,
+          43,
+          56,
+          240,
+          771,
+          781
+        ],
+        "kernel_decision": [
+          507,
+          513,
+          519,
+          525,
+          531,
+          537,
+          543,
+          549,
+          555,
+          561,
+          823,
+          843,
+          866
+        ],
+        "omega": [
+          31,
+          43,
+          76,
+          81,
+          110,
+          119,
+          133,
+          147,
+          164,
+          322,
+          340,
+          358,
+          389,
+          413,
+          442,
+          479,
+          500,
+          586,
+          592,
+          597,
+          635,
+          651,
+          663,
+          740,
+          823,
+          843,
+          866,
+          883,
+          893,
+          909,
+          937
+        ],
+        "rewrite_or_simplify": [
+          24,
+          31,
+          37,
+          43,
+          51,
+          56,
+          63,
+          81,
+          90,
+          110,
+          133,
+          147,
+          164,
+          175,
+          189,
+          240,
+          258,
+          264,
+          271,
+          288,
+          322,
+          340,
+          358,
+          389,
+          442,
+          479,
+          507,
+          513,
+          519,
+          525,
+          531,
+          537,
+          543,
+          549,
+          555,
+          561,
+          651,
+          740,
+          771,
+          781,
+          823,
+          843,
+          866,
+          883,
+          909,
+          937
+        ]
+      },
+      "proofs": 61,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [],
+        "if_neg": [],
+        "if_pos": [],
+        "nested_by_sequence": [
+          702,
+          704,
+          704,
+          706,
+          707,
+          708,
+          709,
+          712,
+          714,
+          714,
+          716,
+          717,
+          719,
+          720,
+          721,
+          722,
+          725,
+          727,
+          727,
+          729,
+          730,
+          732,
+          733,
+          735,
+          736,
+          737,
+          738
+        ]
+      },
+      "scope": {
+        "anchor": "dualCertificate",
+        "external": "Incidence realizability and translation of geometric constraints",
+        "formal": "Incidence implications and embedded dual rows"
+      },
+      "sha256": "8c77c7af024b394c270208bc25a13404e807b686c09683ab3e74cdcbf418ada9",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 6,
+        "by_cases": 33,
+        "cases": 1,
+        "change": 5,
+        "constructor": 1,
+        "decide": 60,
+        "exact": 43,
+        "grobner": 22,
+        "have": 165,
+        "induction": 8,
+        "intro": 7,
+        "obtain": 11,
+        "omega": 164,
+        "rcases": 3,
+        "refine": 15,
+        "rw": 38,
+        "show": 19,
+        "simp": 22,
+        "simpa": 1,
+        "subst": 19,
+        "unfold": 25
+      }
+    },
+    "TensorLowerBounds": {
+      "bytes": 20403,
+      "code_lines": 434,
+      "decide_terms": 0,
+      "declarations": {
+        "abbrev": 3,
+        "def": 21,
+        "inductive": 2,
+        "theorem": 42
+      },
+      "imports": [
+        "Init"
+      ],
+      "lines": 549,
+      "patterns": {
+        "boolean": 3,
+        "field": 9,
+        "finite_fold": 51,
+        "finite_index": 57,
+        "integer": 0,
+        "kernel_decision": 0,
+        "modular": 0,
+        "order": 23,
+        "permutation": 0,
+        "rational": 0,
+        "simp_only": 30,
+        "square": 0
+      },
+      "private": 0,
+      "proof_index": [
+        [
+          36,
+          "subadditive",
+          ""
+        ],
+        [
+          46,
+          "flatten_cost",
+          ""
+        ],
+        [
+          63,
+          "ordinary_cost",
+          ""
+        ],
+        [
+          70,
+          "ordinary_lower",
+          ""
+        ],
+        [
+          80,
+          "shear_step",
+          ""
+        ],
+        [
+          88,
+          "shear_cost",
+          ""
+        ],
+        [
+          100,
+          "substitution",
+          ""
+        ],
+        [
+          133,
+          "total_succ",
+          ""
+        ],
+        [
+          136,
+          "total_zero",
+          ""
+        ],
+        [
+          144,
+          "independent_substitution",
+          ""
+        ],
+        [
+          160,
+          "dual_bound",
+          ""
+        ],
+        [
+          187,
+          "dot_shear",
+          ""
+        ],
+        [
+          200,
+          "minor_lower",
+          ""
+        ],
+        [
+          214,
+          "unit_minor",
+          ""
+        ],
+        [
+          245,
+          "two_terms",
+          ""
+        ],
+        [
+          269,
+          "matrix_zero",
+          ""
+        ],
+        [
+          276,
+          "matrix_add",
+          ""
+        ],
+        [
+          283,
+          "matrix_one",
+          ""
+        ],
+        [
+          305,
+          "matrix_cost",
+          ""
+        ],
+        [
+          322,
+          "restrict_cost",
+          ""
+        ],
+        [
+          352,
+          "dual_zero",
+          ""
+        ],
+        [
+          356,
+          "dual_shear",
+          ""
+        ],
+        [
+          362,
+          "inverse_columns",
+          ""
+        ],
+        [
+          387,
+          "index_eq",
+          ""
+        ],
+        [
+          389,
+          "full_minor",
+          ""
+        ],
+        [
+          398,
+          "mm_lower",
+          ""
+        ],
+        [
+          414,
+          "negacyclic_lower",
+          ""
+        ],
+        [
+          435,
+          "cdSign_zero",
+          ""
+        ],
+        [
+          441,
+          "cayleyDickson_lower",
+          ""
+        ],
+        [
+          446,
+          "quaternion_lower",
+          ""
+        ],
+        [
+          449,
+          "octonion_lower",
+          ""
+        ],
+        [
+          466,
+          "sum_succ",
+          ""
+        ],
+        [
+          469,
+          "sum_zero",
+          ""
+        ],
+        [
+          474,
+          "sum_mono",
+          ""
+        ],
+        [
+          481,
+          "sum_add",
+          ""
+        ],
+        [
+          489,
+          "sum_scale",
+          ""
+        ],
+        [
+          496,
+          "sum_const",
+          ""
+        ],
+        [
+          502,
+          "sum_swap",
+          ""
+        ],
+        [
+          512,
+          "local_bound",
+          ""
+        ],
+        [
+          519,
+          "aggregate",
+          ""
+        ],
+        [
+          533,
+          "height_rank",
+          ""
+        ],
+        [
+          539,
+          "weighted_height_rank",
+          ""
+        ]
+      ],
+      "proof_style_lines": {
+        "case_split": [
+          100,
+          245,
+          269,
+          276,
+          283,
+          322,
+          352,
+          356,
+          362
+        ],
+        "decision": [
+          387
+        ],
+        "extensional": [
+          80,
+          100,
+          269,
+          276,
+          283,
+          322
+        ],
+        "grind_or_grobner": [
+          80,
+          187,
+          245,
+          276,
+          283,
+          322,
+          352,
+          356
+        ],
+        "induction": [
+          36,
+          46,
+          63,
+          88,
+          100,
+          136,
+          160,
+          187,
+          322,
+          435,
+          469,
+          474,
+          481,
+          489,
+          496,
+          502
+        ],
+        "kernel_decision": [],
+        "omega": [
+          36,
+          398,
+          481,
+          512,
+          533
+        ],
+        "rewrite_or_simplify": [
+          36,
+          46,
+          63,
+          80,
+          88,
+          100,
+          136,
+          144,
+          160,
+          187,
+          200,
+          245,
+          269,
+          276,
+          283,
+          322,
+          352,
+          356,
+          362,
+          389,
+          414,
+          435,
+          441,
+          469,
+          474,
+          481,
+          489,
+          496,
+          502,
+          519
+        ]
+      },
+      "proofs": 42,
+      "risk_lines": {
+        "Int.ofNat_zero_le": [],
+        "function_simp_candidates": [
+          40,
+          43,
+          67,
+          85,
+          92,
+          111,
+          122,
+          281,
+          298,
+          300,
+          337
+        ],
+        "if_neg": [
+          183
+        ],
+        "if_pos": [
+          172
+        ],
+        "nested_by_sequence": []
+      },
+      "scope": {
+        "anchor": "mm_lower",
+        "external": "Other search outputs, border rank and limiting arguments",
+        "formal": "Decomposition cost and a concrete minor"
+      },
+      "sha256": "6b4b482849d483a33712b7f98f18ce56c8410e74e5fa9e3008ce5a6394cdb76b",
+      "source_reports_uncompiled": true,
+      "tactic_tokens": {
+        "apply": 5,
+        "by_cases": 2,
+        "cases": 20,
+        "change": 2,
+        "decide": 1,
+        "exact": 25,
+        "funext": 8,
+        "grind": 10,
+        "have": 18,
+        "induction": 16,
+        "intro": 17,
+        "let": 9,
+        "obtain": 13,
+        "omega": 5,
+        "refine": 7,
+        "rw": 28,
+        "show": 2,
+        "simp": 26,
+        "simpa": 5
+      }
+    }
+  },
+  "proof_styles": {
+    "case_split": 117,
+    "decision": 43,
+    "extensional": 42,
+    "grind_or_grobner": 140,
+    "induction": 139,
+    "kernel_decision": 24,
+    "omega": 94,
+    "rewrite_or_simplify": 396
+  },
+  "tokens": {
+    "apply": 100,
+    "assumption": 5,
+    "by_cases": 94,
+    "calc": 8,
+    "cases": 65,
+    "change": 33,
+    "clear": 3,
+    "congr": 7,
+    "constructor": 19,
+    "decide": 88,
+    "exact": 317,
+    "funext": 47,
+    "grind": 188,
+    "grobner": 22,
+    "have": 586,
+    "induction": 141,
+    "intro": 133,
+    "let": 26,
+    "obtain": 73,
+    "omega": 282,
+    "rcases": 25,
+    "refine": 52,
+    "rename_i": 2,
+    "rintro": 1,
+    "rw": 423,
+    "show": 32,
+    "simp": 284,
+    "simp_all": 7,
+    "simpa": 25,
+    "split": 22,
+    "subst": 59,
+    "unfold": 113
+  },
+  "total": {
+    "code_lines": 5483,
+    "lines": 6812,
+    "private": 53,
+    "proofs": 528
+  }
+}
