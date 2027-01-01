@@ -2,7 +2,7 @@
 
 Zero-import Lean 4.37.1 formalization of Zorn's split-octonion vector-matrix algebra over `Int`, paired with a deterministic Python Coxeter `E_8` integral octonion engine.
 
-Zorn's algebra represents an octonion as two scalars and two 3-vectors, turning octonion multiplication into dot products and cross products. Over finite rings modulo odd primes and powers of two, this representation maps octonion matrix products onto 32 real modular GEMMs instead of 64 schoolbook products.
+Zorn's algebra represents an octonion as two scalars and two 3-vectors, turning octonion multiplication into dot products and cross products. The Zorn-coordinate formulas have a hand-count of 32 real modular block products versus 64 in the coordinate-schoolbook count. This is not a verified GEMM schedule, a performance result, or an improvement over structured alternatives. For powers of two the formulas apply to data already in Zorn coordinates; the odd-prime Cayley-Dickson conversion does not extend to modulus 4.
 
 ## Contents
 
@@ -10,7 +10,7 @@ Zorn's algebra represents an octonion as two scalars and two 3-vectors, turning 
 
   - Proves composition norm multiplicativity (`norm_mul`), conjugation anti-homomorphism (`conj_mul`), quadratic characteristic identity (`quadratic_char`), left/right alternative and flexible laws, all three Moufang identities (`left_moufang`, `right_moufang`, `middle_moufang`), and explicit non-associativity (`zorn_not_associative`).
 
-  - Proves Lagrange two-square solvability modulo every odd prime (`odd_prime_sum_two_squares`), Cayley-Dickson to Zorn split isomorphism at every odd prime (`twist_div_iso`, `odd_prime_split_iso`), pairwise-coprime CRT matrix multiplication soundness (`crt_matMul_sound`, `crt_matMul_odd_primes`), and the 32-vs-64 GEMM collapse (`gemm_collapse`, `fused_gemm_count`, `gemm_collapse_rect`).
+  - Proves Lagrange two-square solvability modulo every odd prime (`odd_prime_sum_two_squares`), multiplicativity of the Cayley-Dickson to Zorn split map at every odd prime (the historical theorem names contain iso; neither inverse nor bijectivity is formalized) (`twist_div_iso`, `odd_prime_split_iso`), pairwise-coprime CRT matrix multiplication soundness (`crt_matMul_sound`, `crt_matMul_odd_primes`), and arithmetic count identities for the coordinate-schoolbook 32-vs-64 comparison (not a verified block schedule) (`gemm_collapse`, `fused_gemm_count`, `gemm_collapse_rect`).
 
   - Proves quadratic Artin-Hensel idempotent lifting (`artin_hensel_step`, `artin_hensel_sq`, `artin_hensel_mod256`, `artin_hensel_mod65536`, `artin_hensel_mod_2_32`) and constructive 8-case simplicity of `Zorn(F_2)` (`zorn_f2_simple`, `zorn_unit_of_odd_norm`).
 
