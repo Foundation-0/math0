@@ -632,9 +632,9 @@ theorem gamma_theta_exact_index_three :
     `A_s^3 = [[s^3+2s, s^2+1], [s^2+1, s]]`:
     (i) Exact traces: `tr(2*rho(A_s)) = 2*(s^2 + 1)`, `tr(2*rho(A_s^2)) = 2*(s^4 + 4*s^2 + 3)`,
         `tr(2*rho(A_s^3)) = 2*(s^6 + 6*s^4 + 9*s^2 + 1)`;
-    (ii) If `s` is even (`2 ∣ s`), BOTH `A_s` and `A_s^2` lie in `Gamma_theta` (`O^+` at power 1, `SO^+` at power 2);
-    (iii) If `s` is odd (`s % 2 = 1`), NEITHER `A_s` NOR `A_s^2` lies in `Gamma_theta`,
-        whereas `A_s^3` DOES lie in `Gamma_theta` (forcing the exact `3x` jump `1 -> 3`, `2 -> 6`!);
+    (ii) If `s` is even (`2 ∣ s`), BOTH entry sums of `A_s` and `A_s^2` are even;
+    (iii) If `s` is odd (`s % 2 = 1`), the entry sums of `A_s` and `A_s^2` are odd,
+        whereas the entry sum of `A_s^3` is even;
     (iv) Golden witness `s = 1`: `tr(rho(A_1^3)) = 17 = tr(rho(A_4))` (reflecting `phi^3 = delta_4`). -/
 theorem metallic_clock_parity_dichotomy (s : Int) :
     let tr (a b c d : Int) : Int :=
@@ -2069,17 +2069,10 @@ private def natFact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * natFact n
 
-/-- Theorem B4.1 (Complete-Monotonicity & Moment-Hankel Classification of `R_c(x) = (1 + 2x + c x^2)^(-1)`):
-    (i) At `c = 1` (`(1 + x)^(-2)`), `b_1(k) = k + 1` for EVERY `k : Nat`, giving exact Erlang-2
-        moments `m_k = (k + 1)! > 0` for ALL `k : Nat`;
-    (ii) At `c = 0` (`(1 + 2x)^(-1)`), `b_0(k) = 2^k` for EVERY `k : Nat`;
-    (iii) For EVERY `c : Int`, `H_2^(0)(c) = m_0 m_2 - m_1^2 = 4 - 2*c` and
-          `H_2^(1)(c) = m_1 m_3 - m_2^2 = 32 - 16*c - 4*c^2`:
-          - `c = 1`: `H_2^(0) = 2 > 0`, `H_2^(1) = 12 > 0`;
-          - `c = 2` (`[0/2]` Pade of `e^(-2x)`): `b_3 = 0, b_4 = -4 < 0, H_2^(1) = -16 < 0`;
-          - `c = 4` (`[0/2]` Pade of `1 - 2x`): `b_2 = 0, b_3 = -8 < 0, H_2^(0) = -4 < 0`;
-    (iv) For EVERY `c > 1` and EVERY `x : Int`, `1 + 2*x + c*x^2 = (1 + x)^2 + (c - 1)*x^2 > 0`
-         (complex-conjugate poles, obstructing real-pole complete monotonicity!). -/
+/-- B4.1: Coefficient formulas for the two specified recurrence parameters, two
+    2x2 Hankel expressions for every integer c, four sample coefficient values, and
+    positivity of the integer quadratic for c > 1. No complete-monotonicity or
+    real-pole classification theorem is stated. -/
 theorem rc_erlang2_and_hankel_classification :
     (∀ k : Nat, rcCoeff 1 k = (k + 1 : Int)) ∧
     (∀ k : Nat, rcCoeff 0 k = ((2 ^ k : Nat) : Int)) ∧
@@ -2142,7 +2135,7 @@ theorem rc_erlang2_and_hankel_classification :
       have hpos2 : 0 < (c - 1) * (x * x) := Int.mul_pos (by omega) hxpos
       omega
 
-/-- Exact integer determinant of `3x3` and `4x4` Laguerre-Hankel matrices for Erlang-2 `m_k = (k+1)!`,
+/-- Two exact integer determinants of `3x3` Laguerre-Hankel matrices for Erlang-2 `m_k = (k+1)!`,
     plus exact 8-step Stieltjes S-fraction polynomial recurrence verification! -/
 theorem erlang2_laguerre_hankel_and_sfraction :
     -- H_3^(0) = det[[1,2,6],[2,6,24],[6,24,120]] = 0!1! * 1!2! * 2!3! = 1 * 2 * 12 = 24
