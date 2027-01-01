@@ -1,0 +1,8 @@
+10 schedules, 62852 exact coefficient checks
+27 input factorizations passed
+4x4x5 F2 60 products, 817 direct sums, 6400 coefficients
+58 distinct source hashes with odd numerator and even denominator
+33 intermediate schedules verified
+Reproduced walks, circuits and both reduced entries
+21 independent Jacobian checks, 43 mutations rejected
+All requested replay checks passed.

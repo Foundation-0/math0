@@ -1,0 +1,23 @@
+Verifying 1 exact Characteristic-0 FMM scheme(s)...
+  [PASS] 9x11x11_m702_dyadic.json.gz          < 9x11x11: R=  702> | EXACT Q PROVED (1 CRT primes, prod>4.94e+04, D=16) (0.22s)
+
+SUMMARY: 1/1 schemes 100% verified over exact Q (Characteristic 0).
+2x6x8_m75_cr301_cn914_ZT_reduced.json [2, 6, 8] 75
+3x8x8_m146_cr485_cn1862_ZT_reduced.json [3, 8, 8] 146
+9x11x11_m702_Q.json parsed [9, 11, 11] 702
+Original readers reproduced 8 sparse-input and 5 rational-parity failures.
+Patched readers
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+Verifying 1 exact Characteristic-0 FMM scheme(s)...
+  [PASS] 9x11x11_m702_dyadic.json.gz          < 9x11x11: R=  702> | EXACT Q PROVED (1 CRT primes, prod>4.94e+04, D=16) (0.22s)
+
+SUMMARY: 1/1 schemes 100% verified over exact Q (Characteristic 0).
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,75 @@
+--- a/src/schemes/scheme.py
++++ b/src/schemes/scheme.py
+@@ -16,6 +16,12 @@
+ from src.utils.utils import pretty_matrix
+ 
+ 
++def _mod_two(value: Union[int, Fraction]) -> int:
++    if value.denominator % 2 == 0:
++        raise ValueError("Cannot reduce a coefficient with even denominator modulo two")
++    return value.numerator % 2
++
++
+ class Scheme:
+     def __init__(self, n1: int, n2: int, n3: int, m: int, u: List[List[Union[int, Fraction]]], v: List[List[Union[int, Fraction]]], w: List[List[Union[int, Fraction]]], z2: bool, validate: bool = True) -> None:
+         self.n = [n1, n2, n3]
+@@ -24,9 +30,9 @@
+         self.z2 = z2
+ 
+         assert len(u) == len(v) == len(w) == m
+-        self.u = [[abs(u[index][i]) % 2 if z2 else u[index][i] for i in range(self.nn[0])] for index in range(self.m)]
+-        self.v = [[abs(v[index][i]) % 2 if z2 else v[index][i] for i in range(self.nn[1])] for index in range(self.m)]
+-        self.w = [[abs(w[index][i]) % 2 if z2 else w[index][i] for i in range(self.nn[2])] for index in range(self.m)]
++        self.u = [[_mod_two(u[index][i]) if z2 else u[index][i] for i in range(self.nn[0])] for index in range(self.m)]
++        self.v = [[_mod_two(v[index][i]) if z2 else v[index][i] for i in range(self.nn[1])] for index in range(self.m)]
++        self.w = [[_mod_two(w[index][i]) if z2 else w[index][i] for i in range(self.nn[2])] for index in range(self.m)]
+ 
+         if validate:
+             assert self.validate()
+@@ -445,10 +451,9 @@
+         if den % 2 == 0:
+             raise ValueError("den must be odd")
+ 
+-        u = [[abs(int(self.u[index][i] * den)) % 2 for i in range(self.nn[0])] for index in range(self.m)]
+-        v = [[abs(int(self.v[index][i] * den)) % 2 for i in range(self.nn[1])] for index in range(self.m)]
+-        w = [[abs(int(self.w[index][i] * den)) % 2 for i in range(self.nn[2])] for index in range(self.m)]
+-        return Scheme(n1=self.n[0], n2=self.n[1], n3=self.n[2], m=self.m, u=u, v=v, w=w, z2=True, validate=validate)
++        # Any odd scale is one modulo two. Reduce each fraction directly.
++        return Scheme(n1=self.n[0], n2=self.n[1], n3=self.n[2], m=self.m,
++                      u=self.u, v=self.v, w=self.w, z2=True, validate=validate)
+ 
+     def show(self) -> None:
+         print(f"n: {self.n[0]}{self.n[1]}{self.n[2]}, m: {self.m}")
+--- /dev/null
++++ b/tests/test_mod_two.py
+@@ -0,0 +1,30 @@
++from fractions import Fraction
++import unittest
++
++from src.schemes.scheme import Scheme
++
++
++class TestModTwo(unittest.TestCase):
++    def test_odd_denominator(self):
++        for x in (Fraction(1, 3), Fraction(-3, 5), Fraction(3, 1)):
++            s = Scheme(1, 1, 1, 1, [[x]], [[1 / x]], [[1]], z2=False)
++            for den in (1, 3, -5):
++                with self.subTest(x=x, den=den):
++                    t = s.to_z2(den=den)
++                    self.assertEqual((t.u, t.v, t.w), ([[1]], [[1]], [[1]]))
++                    self.assertTrue(t.validate())
++
++    def test_even_denominator(self):
++        s = Scheme(1, 1, 1, 1, [[Fraction(1, 2)]], [[2]], [[1]], z2=False)
++        with self.assertRaises(ValueError):
++            s.to_z2(validate=False)
++        with self.assertRaises(ValueError):
++            Scheme(1, 1, 1, 1, s.u, s.v, s.w, z2=True, validate=False)
++
++    def test_even_den(self):
++        with self.assertRaises(ValueError):
++            Scheme.naive(2, 3, 4).to_z2(den=2)
++
++
++if __name__ == "__main__":
++    unittest.main()

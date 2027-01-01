@@ -1,0 +1,165 @@
+import Init
+
+namespace Rectangles
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 30000
+set_option Elab.async false
+
+-- Two bits per entry. The positive bit contributes one and the negative bit subtracts one.
+def entry (mask i : Nat) : Int :=
+  (if mask.testBit (2*i) then 1 else 0) - (if mask.testBit (2*i+1) then 1 else 0)
+
+abbrev Term := Nat × Nat × Nat
+
+def coefficient (i j k : Nat) : List Term → Int
+  | [] => 0
+  | (u,v,w) :: rest => entry u i * entry v j * entry w k + coefficient i j k rest
+
+def target (a b c i j k : Nat) : Int :=
+  if i / b < a ∧ i % b = j / c ∧ i / b * c + j % c = k then 1 else 0
+
+-- Ascending powers of base b starting at position s.
+def horner (b : Int) (f : Nat → Int) : Nat → Nat → Int
+  | 0, _ => 0
+  | n + 1, s => f s + b * horner b f n (s + 1)
+
+theorem horner_sum (b α β : Int) (f g : Nat → Int) (n s : Nat) :
+    horner b (fun i => α * f i * β + g i) n s =
+      α * horner b f n s * β + horner b g n s := by
+  induction n generalizing s with
+  | zero => simp [horner]
+  | succ n ih =>
+    simp only [horner, ih, Int.mul_add, Int.add_mul]
+    rw [← Int.mul_assoc b, Int.mul_left_comm b α]
+    omega
+
+theorem horner_zero (b : Int) (n s : Nat) :
+    horner b (fun _ => 0) n s = 0 := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih => simp [horner, ih]
+
+def close (b : Int) (f g : Nat → Int) (n s : Nat) : Prop :=
+  ∀ i, i < n → -b < f (s+i) - g (s+i) ∧ f (s+i) - g (s+i) < b
+
+theorem close_tail {b f g n s} (h : close b f g (n+1) s) :
+    close b f g n (s+1) := by
+  intro i hi
+  rw [Nat.add_assoc, Nat.add_comm 1]
+  exact h (i+1) (by omega)
+
+theorem horner_bound {b f g n s} (hb : 0 < b) (h : close b f g n s) :
+    -b^n < horner b f n s - horner b g n s ∧ horner b f n s - horner b g n s < b^n := by
+  induction n generalizing s with
+  | zero => simp [horner]
+  | succ n ih =>
+    have t := ih (close_tail h)
+    have a := h 0 (by omega)
+    simp only [Nat.add_zero] at a
+    rw [horner, horner, Int.pow_succ, Int.mul_comm _ b]
+    generalize hd : horner b f n (s+1) - horner b g n (s+1) = d at t
+    have x := Int.mul_le_mul_of_nonneg_left (show 1-b^n ≤ d by omega) (Int.le_of_lt hb)
+    have y := Int.mul_le_mul_of_nonneg_left (show d ≤ b^n-1 by omega) (Int.le_of_lt hb)
+    rw [Int.mul_sub, Int.mul_one] at x y
+    rw [← hd, Int.mul_sub] at x y
+    omega
+
+theorem horner_unique {b f g n s} (hb : 0 < b) (h : close b f g n s)
+    (e : horner b f n s = horner b g n s) :
+    ∀ i, i < n → f (s+i) = g (s+i) := by
+  induction n generalizing s with
+  | zero => intro i hi; omega
+  | succ n ih =>
+    have a := h 0 (by omega)
+    simp only [Nat.add_zero] at a
+    rw [horner, horner] at e
+    have tails : horner b f n (s+1) = horner b g n (s+1) := by
+      generalize horner b f n (s+1) = x at e ⊢
+      generalize horner b g n (s+1) = y at e ⊢
+      have step (v w : Int) (hvw : v < w) : b*v + b ≤ b*w := by
+        have hh := Int.mul_le_mul_of_nonneg_left (show v+1 ≤ w by omega) (Int.le_of_lt hb)
+        rwa [Int.mul_add, Int.mul_one] at hh
+      rcases Int.lt_trichotomy x y with lt|eq|gt
+      · have := step x y lt; omega
+      · exact eq
+      · have := step y x gt; omega
+    intro i hi
+    cases i with
+    | zero => simpa only [tails, Int.add_left_inj, Nat.add_zero] using e
+    | succ i =>
+      rw [show s+i.succ = s+1+i by omega]
+      exact ih (close_tail h) tails i (by omega)
+
+def base : Int := 512
+
+def image (x y k : Nat) : List Term → Int
+  | [] => 0
+  | (u,v,w) :: rest =>
+    let t := entry w k
+    let z := image x y k rest
+    if t == 0 then z else horner (base^y) (entry u) x 0 * horner base (entry v) y 0 * t + z
+
+def tile (x y : Nat) (f : Nat → Nat → Int) : Int :=
+  horner (base^y) (fun i => horner base (f i) y 0) x 0
+
+theorem image_eq (x y k : Nat) (terms : List Term) :
+    tile x y (fun i j => coefficient i j k terms) = image x y k terms := by
+  induction terms with
+  | nil => simp [tile, coefficient, image, horner_zero]
+  | cons t ts ih =>
+    rcases t with ⟨u,v,w⟩
+    unfold tile at *
+    simp only [coefficient, horner_sum]
+    rw [show (fun i => entry u i * horner base (entry v) y 0 * entry w k +
+          horner base (fun j => coefficient i j k ts) y 0) =
+         (fun i => 1 * entry u i * (horner base (entry v) y 0 * entry w k) +
+          horner base (fun j => coefficient i j k ts) y 0) by
+          funext i; simp [Int.mul_assoc]]
+    rw [horner_sum, Int.one_mul, ← Int.mul_assoc, ih, image]
+    simp only
+    split
+    · rename_i ht
+      simp [beq_iff_eq.mp ht]
+    · rfl
+
+theorem coefficient_bound (i j k : Nat) (ts : List Term) :
+    (coefficient i j k ts).natAbs ≤ ts.length := by
+  have he (t u : Nat) : (entry t u).natAbs ≤ 1 := by
+    unfold entry
+    split <;> split <;> decide
+  induction ts with
+  | nil => simp [coefficient]
+  | cons t ts ih =>
+    rcases t with ⟨u,v,w⟩
+    rw [coefficient, List.length_cons]
+    apply Nat.le_trans (Int.natAbs_add_le _ _)
+    rw [Int.natAbs_mul, Int.natAbs_mul]
+    have := Nat.mul_le_mul (Nat.mul_le_mul (he u i) (he v j)) (he w k)
+    omega
+
+def checked (a b c : Nat) (ts : List Term) : Bool :=
+  (List.range (a*c)).all fun k =>
+    image (a*b) (b*c) k ts == tile (a*b) (b*c) (fun i j => target a b c i j k)
+
+theorem sound {a b c : Nat} {ts : List Term}
+    (size : ts.length ≤ 510) (verified : checked a b c ts = true) :
+    ∀ i j k, i < a*b → j < b*c → k < a*c →
+      coefficient i j k ts = target a b c i j k := by
+  intro i j k hi hj hk
+  have hb : 0 < base := by decide
+  have hv := beq_iff_eq.mp (List.all_eq_true.mp verified k (List.mem_range.mpr hk))
+  rw [← image_eq] at hv
+  have small (s : Nat) : close base (fun l => coefficient s l k ts)
+      (fun l => target a b c s l k) (b*c) 0 := by
+    intro l _
+    have h := coefficient_bound s (0+l) k ts
+    unfold base target
+    simp only
+    split <;> omega
+  have large : close (base^(b*c))
+      (fun s => horner base (fun l => coefficient s l k ts) (b*c) 0)
+      (fun s => horner base (fun l => target a b c s l k) (b*c) 0) (a*b) 0 :=
+    fun s _ => horner_bound hb (small (0+s))
+  have row := horner_unique (Int.pow_pos hb) large hv i hi
+  simp only [Nat.zero_add] at row
+  simpa only [Nat.zero_add] using horner_unique hb (small i) row j hj
