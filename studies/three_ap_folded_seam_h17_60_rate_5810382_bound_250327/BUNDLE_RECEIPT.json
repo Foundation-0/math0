@@ -1,0 +1,16 @@
+{
+ "bundle": "three-ap-folded-seam-h17-60-rate-5810382-bound-250327",
+ "format": "folded-seam-bundle-receipt-1",
+ "result": "C < 2.50326998790 at H = 17/60 with rho in [0.5810382, 0.5810384]; companion H = 0.2821 with rho in [0.5810360, 0.5810363]",
+ "gates": {
+  "files": 9,
+  "sha256sums": "8/8 OK",
+  "prose_gate": "0 failure(s), 0 warning(s) on README.md and MANUSCRIPT.md with --dupes --strict",
+  "verifier": "PASS: 5199 cells and 21 levels per chart, 38 paths per chart, 4 carry triples, 5 coefficient enclosures",
+  "oracle": "ORACLE PASS: independent recomputation of core inequalities, slack bounds, carry checks, path semantics and coefficient enclosures",
+  "mutations": "killed=10/10 crash_as_kill=0 wrong_scorer=0 under both -I -B and -I -O -B",
+  "leaks": 0
+ },
+ "verifier_stdout_sha256": "6624f2e4f615e94d894cb005662af0083ae6e6d3c9c366f2cb2fabb520895f2d",
+ "oracle_stdout_sha256": "ba7cf44ccb916ce28443bd607fa60a1d86e635b764b8ca4876d39b87783c120b"
+}
