@@ -1,6 +1,6 @@
 # Witt carry block merging, polarization rank, and centralizer obstructions for characteristic-p Walsh ladders
 
-This study proves in Lean 4 that neither divided-power rewriting nor Witt-vector lifting preserves the fast complex Walsh-Hadamard ladder in a fixed prime characteristic `p`. It extends `Foundation-0/math0#667`, which showed that no univariate polynomial in `D_-` represents the `p`-th divided power `D_-^{[p]}` modulo `p^e`.
+This study formalizes divided-power algebra, squarefree polynomial representations and conditional factorial precision bounds. No Walsh-Hadamard ladder algorithm or gate-work bound is formalized. It extends `Foundation-0/math0#667`, which showed that no univariate polynomial in `D_-` represents the `p`-th divided power `D_-^{[p]}` modulo `p^e`.
 
 All proofs run standalone in pure `Init` Lean 4.37.1 with zero external imports, zero custom axioms, and an independent exact Python verifier.
 
@@ -8,7 +8,7 @@ All proofs run standalone in pure `Init` Lean 4.37.1 with zero external imports,
 
 Over the complex numbers, the fast Walsh-Hadamard circuit compresses `a` commuting square-zero deletion operators `B_1, ..., B_a` into one sparse sum `D_- = B_1 + ... + B_a` and expands `D_-^k / k!`.
 
-In a fixed prime characteristic `p`, `D_-^p = 0` while the `p`-th divided power `D_-^{[p]}` (the sum of `p`-fold products of distinct `B_i`) stays nonzero for every `a >= p`. Four groups of theorems close the natural rescue attempts.
+In a fixed prime characteristic `p`, `D_-^p = 0` while the `p`-th divided power `D_-^{[p]}` (the sum of `p`-fold products of distinct `B_i`) stays nonzero for every `a >= p`. Four groups of theorems establish the following algebraic properties.
 
 ### 1. Exact length-2 Witt carry law for block merging
 
@@ -26,6 +26,8 @@ Explicit sharp witnesses cover characteristic 2 (`a / 2` terms via `hasMultiline
 
 ### 2. Universal field-independent lower bounds on product rank
 
+The model `HasMultilinearRep` uses scalar-coefficient linear forms over a commutative ring and equality of squarefree coefficients modulo `x_i^2`. It does not model arbitrary circuits or operator-valued coefficients.
+
 Using a standalone Steinitz dimension bound (`linIndep_length_le_dim`) and greedy basis extraction (`exists_basis_of_subset`), the lower bounds hold over every field `K` of characteristic `p`, including algebraic closures.
 
 Over every characteristic-2 field `K`, the minimum number of bilinear products equals `a / 2` identically (`exact_multilinear_rank_char2`).
@@ -38,15 +40,15 @@ At `a = p` for `p = 2` and `p = 3`, explicit involutions `G_2` (4x4 over `F_2`) 
 
 The conjugated family satisfies `D_-' = D_-` and `(D_-')^{[2]} = D_-^{[2]}` (at `p = 3`), yet differs on `(D_-')^{[p]}` at `(0, 2^p - 1)`. Therefore no function of `D_-` alone, or of `(D_-, D_-^{[2]})` at `p = 3`, can recover `D_-^{[p]}` (`no_function_recovers_divpow_p2`, `no_function_recovers_divpow_p3`).
 
-### 4. Witt-length conservation law
+### 4. Conditional factorial precision and length inequalities
 
-Lifting `D_-` to truncated Witt vectors `W_e(F_p) = Z / p^e Z` and shifting out `p^{v_p(s!)}` recovers `D_-^{[s]}` algebraically without inverting `s!`, but surviving degree `s` forces `e >= 1 + v_p(s!)` (`vpFact_exact_valuation`, `witt_lift_precision_lb`).
+Under the hypothesis `hsurv` that `s!` is nonzero modulo `p^e`, the valuation theorem proves the precision floor `e >= 1 + v_p(s!)`. This is a condition on recovery using `D_-^s = s! D_-^{[s]}`, not a statement about every lift algorithm.
 
-From Legendre's identity `(p - 1) * v_p(s!) + s_p(s) = s` (`legendre_exact_identity`), at the Chebyshev window `s = isqrt(a) + 1` any surviving lift obeys `a < p * (s * e)` and `a + s * (p - 1) < (p - 1) * (s * e) + s * s_p(s)` (`witt_length_conservation_chebyshev`). Across `N = 2^a` entries, total `F_p`-gate work returns to order `N * log N / (p - 1)`.
+From Legendre's identity `(p - 1) * v_p(s!) + s_p(s) = s` (`legendre_exact_identity`), at the Chebyshev window `s = isqrt(a) + 1` any surviving lift obeys `a < p * (s * e)` and `a + s * (p - 1) < (p - 1) * (s * e) + s * s_p(s)` (`witt_length_conservation_chebyshev`). These are conditional arithmetic inequalities, not a circuit or gate-work theorem.
 
 ## Scope and open question
 
-These theorems obstruct single-ladder Taylor or Horner expansions, direct multilinear polarization of `D_-^{[p]}` over any field of characteristic `p`, and `W_e(F_p)` Witt-vector lifts of the three-pass ladder in fixed characteristic `p`.
+The results concern the formal-polynomial representation model, the explicit centralizer examples, and the precision floor under the factorial non-vanishing hypothesis. They do not establish the premise for arbitrary lift algorithms or a gate-work lower bound for an actual three-pass ladder.
 
 They do not rule out arbitrary non-Taylor `F_p`-linear circuits for the Walsh-Hadamard matrix `H_n` in fixed odd characteristic `p`, which remains open.
 

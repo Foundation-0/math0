@@ -1,9 +1,8 @@
 /-!
-# WittCarryPolarizationCore: Fixed-Characteristic-p Walsh Triple-Lock Bundle
+# WittCarryPolarizationCore: Divided-Power Algebra and Conditional Factorial Precision Bounds
 
 Standalone pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero external imports,
-zero `sorry`, zero `native_decide`, zero custom axioms) proving all four pillars of the
-Fixed-Characteristic-`p` Walsh Divided-Power & Witt-Lift Obstruction:
+zero `sorry`, zero `native_decide`, zero custom axioms) establishing the following algebraic and conditional arithmetic statements:
 
 1. **Exact `W_2(F_p)` Witt-Carry Block-Merge Homomorphism & Universal Upper Bounds:**
    - Pure-`Init` Euclid's lemma, modular inverses, Wilson's theorem `(p-1)! ≡ -1 (mod p)`,
@@ -31,10 +30,10 @@ Fixed-Characteristic-`p` Walsh Divided-Power & Witt-Lift Obstruction:
      `(D_-')^{[2]} = D_-^{[2]}` while breaking `(D_-')^{[p]} ≠ D_-^{[p]}`, proving NO
      set-theoretic function `f(D_-)` (or `f(D_-, D_-^{[2]})`) recovers `D_-^{[p]}`.
 
-4. **Witt-Length Conservation Law (`p`-Adic Morgenstern Twin):**
+4. **Conditional factorial precision and length inequalities:**
    - Exact Legendre identity `(p - 1) * v_p(s!) + s_p(s) = s`, exact `p`-adic divisibility
      `p^{v_p(s!)} ∣ s! ∧ ¬ p^{v_p(s!)+1} ∣ s!`, precision floor `e ≥ 1 + v_p(s!)`, and exact
-     `F_p`-gate work bounds at both the Chebyshev window `s = ⌊√a⌋ + 1` and Alman's full
+     arithmetic length inequalities under factorial non-divisibility at the Chebyshev window `s = ⌊√a⌋ + 1` and Alman's full
      band `u(a) = min a ((a + ⌊√(4a)⌋) / 2)`.
    - Honest scope boundary: arbitrary non-Taylor `F_p`-linear circuits for `H_n` remain OPEN.
 -/
@@ -1590,7 +1589,8 @@ theorem perm_const_cols {R : Type} [CommRing R] {n : Nat} (v : Fin n → R) :
   exact h
 
 /-- A multilinear product representation of degree `p` on `a` variables using `M` product terms
-modulo `(x_i^2)` over a commutative ring `K`. -/
+modulo `(x_i^2)` over a commutative ring `K`: scalar coefficients and
+squarefree coefficient equality only, not an arbitrary circuit model. -/
 def HasMultilinearRep (K : Type) [CommRing K] (p a M : Nat) : Prop :=
   ∃ c : Fin M → Fin p → Fin a → K,
     ∀ idx : Fin p → Fin a, (∀ i j, idx i = idx j → i = j) →
@@ -3309,7 +3309,7 @@ theorem no_function_recovers_divpow_p3 :
   rw [hw.2.2.1, hw.2.2.2] at h07
   exact Nat.one_ne_zero h07
 
-/-! ## Section 6: Pillar (d) — Witt-Length Conservation Law (`p`-Adic Morgenstern Twin) -/
+/-! ## Section 6: Conditional factorial precision and length inequalities -/
 
 /-- Exact Legendre `p`-adic valuation `v_p(s!) = ∑_{h≥1} ⌊s / p^h⌋` for `p ≥ 2`. -/
 def vpFact (p : Nat) : Nat → Nat
@@ -3587,7 +3587,7 @@ theorem vpFact_exact_valuation {p : Nat} (hp : IsPrime p) (s : Nat) :
   exact vpNat_spec hp (fact s) (fact_pos s)
 
 /-- **Witt-Lift Precision Floor:** Any `W_e(F_p) ≅ Z / p^e Z` lift where `s! ≢ 0 (mod p^e)`
-(required so `D_-^s = s! D_-^{[s]} ≢ 0 mod p^e`) must satisfy `1 + v_p(s!) ≤ e`. -/
+(an explicit hypothesis, not established for arbitrary algorithms) must satisfy `1 + v_p(s!) ≤ e`. -/
 theorem witt_lift_precision_lb {p s e : Nat} (hp : IsPrime p) (hsurv : ¬ p ^ e ∣ fact s) :
     1 + vpFact p s ≤ e := by
   apply Classical.byContradiction; intro hlt
@@ -3598,7 +3598,7 @@ theorem witt_lift_precision_lb {p s e : Nat} (hp : IsPrime p) (hsurv : ¬ p ^ e 
   rw [hsub, Nat.pow_add] at hdvd
   exact Nat.dvd_trans (Nat.dvd_mul_right _ _) hdvd
 
-/-- **Exact Sharp Witt-Length Conservation Law (Legendre Form):**
+/-- **Conditional factorial length inequality (Legendre form):**
 For every prime `p`, step count `s`, and Witt length `e` surviving degree `s` (`¬ p^e ∣ s!`):
 `(p - 1) * s * e + s * s_p(s) ≥ s^2 + s * (p - 1)`. -/
 theorem witt_length_conservation_exact {p s e : Nat} (hp : IsPrime p)
@@ -3618,11 +3618,11 @@ theorem witt_length_conservation_exact {p s e : Nat} (hp : IsPrime p)
   rw [hrw] at h4
   exact h4
 
-/-- **Unconditional Chebyshev-Window Witt-Length Conservation Law (`p`-Adic Morgenstern Twin):**
+/-- **Conditional Chebyshev-window factorial length inequalities:**
 At Chebyshev window `s = ⌊√a⌋ + 1` (so `s^2 > a`), ANY Witt length `e` surviving `s!` forces
-BOTH the unconditional lower bound `a < p * (s * e)` AND the sharp Legendre bound
+both the arithmetic lower bound `a < p * (s * e)` and the Legendre bound
 `a + s * (p - 1) < (p - 1) * (s * e) + s * s_p(s)`.
-Multiplying by `N = 2^a` recovers `Ω(N log N / (p - 1))` `F_p`-gate work. -/
+No circuit cost is modeled or proved. -/
 theorem witt_length_conservation_chebyshev {p a e : Nat} (hp : IsPrime p)
     (hsurv : ¬ p ^ e ∣ fact (Nat.sqrt a + 1)) :
     a < p * ((Nat.sqrt a + 1) * e) ∧
@@ -3651,9 +3651,9 @@ theorem witt_length_conservation_chebyshev {p a e : Nat} (hp : IsPrime p)
 def uBand (a : Nat) : Nat :=
   min a ((a + Nat.sqrt (4 * a)) / 2)
 
-/-- **Full-Band Witt-Length Conservation Law:**
+/-- **Conditional full-band factorial length inequality:**
 At Alman's full band `u = uBand a`, `2 * u ≥ a` for all `a`, so any Witt length `e` surviving `u!`
-forces `a^2 + 4 u (p - 1) ≤ 4 (p - 1) (u * e) + 4 u s_p(u)` (per-copy work `Ω(a^2 / (4(p-1)))`). -/
+forces `a^2 + 4 u (p - 1) ≤ 4 (p - 1) (u * e) + 4 u s_p(u)`. -/
 theorem witt_length_conservation_full_band {p a e : Nat} (hp : IsPrime p)
     (hsurv : ¬ p ^ e ∣ fact (uBand a)) :
     a * a + 4 * uBand a * (p - 1) ≤
