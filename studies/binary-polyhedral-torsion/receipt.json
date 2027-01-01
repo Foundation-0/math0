@@ -1,0 +1,157 @@
+{
+ "2O_min_polys": {
+  "ord3_even": "S(S+3)",
+  "ord3_odd": "S(S+3)",
+  "ord4_even": "S(S+4)",
+  "ord4_odd": "S+2",
+  "ord6_even": "S(S+3)",
+  "ord6_odd": "(S+1)(S+4)",
+  "ord8_even": "S(S+2)(S+4)",
+  "ord8_odd": "S^2+4S+2"
+ },
+ "2O_order8": {
+  "A_1_to_10": [
+   1,
+   3,
+   5,
+   17,
+   29,
+   99,
+   169,
+   577,
+   985,
+   3363
+  ],
+  "B_1_to_10": [
+   8,
+   50,
+   296,
+   1730,
+   10088,
+   58802,
+   342728,
+   1997570,
+   11642696,
+   67858610
+  ],
+  "classes_checked": 2,
+  "even_half_pair_1": "odd torsion 2^(n+1)-1 (x3, one copy times 3)",
+  "even_half_pair_2": "odd torsion 2^(n+1)+1 (x3, one copy times 3)",
+  "n_range": "1..10",
+  "odd_half_pair_1": "3*2^k*A(n), A(n)=P_n (n odd) or H_n (n even), multiplicity 8",
+  "odd_half_pair_2": "3*2^k*B(n)/2, B(n)=3*H_(2n)-1, multiplicity 4"
+ },
+ "2T_min_polys": {
+  "ord3_even": "S(S+3)",
+  "ord3_odd": "S(S+3)",
+  "ord4_even": "S(S+4)",
+  "ord4_odd": "S+2",
+  "ord6_even": "S(S+3)",
+  "ord6_odd": "(S+1)(S+4)"
+ },
+ "2T_order6_odd_half": {
+  "mixed_pair_Phi6(2^(2n+1))/3": [
+   19,
+   331,
+   5419,
+   87211,
+   1397419,
+   22366891
+  ],
+  "same_pair_odd_torsion_2^(2n+1)+1": [
+   9,
+   33,
+   129,
+   513,
+   2049,
+   8193
+  ]
+ },
+ "S4_order4": {
+  "b": "(0 1 2 3)",
+  "minimal_polynomial": "S(S+2)(S+4)",
+  "opp_pair_odd_torsion": "[2^n-1]^3, n=1..8",
+  "same_pair_odd_torsion": "[2^n+1]^3, n=1..8"
+ },
+ "arithmetic": {
+  "A_hit_primes_lt_100": [
+   5,
+   11,
+   13,
+   17,
+   19,
+   29,
+   37,
+   43,
+   53,
+   59,
+   61,
+   67,
+   73,
+   83,
+   89,
+   97
+  ],
+  "A_never_divisible_by_p_7mod8": true,
+  "B_hit_primes_lt_100": [
+   5,
+   13,
+   37,
+   53,
+   61,
+   73,
+   97
+  ],
+  "B_never_divisible_by_p_3mod4": true,
+  "every_odd_prime_hit_by_even_half": true,
+  "odd_half_excluded_7mod8_count_lt_1000": 43,
+  "odd_half_excluded_count_lt_1000": 50,
+  "odd_half_excluded_not_7mod8_lt_1000": [
+   41,
+   313,
+   353,
+   409,
+   457,
+   761,
+   809
+  ],
+  "odd_half_excluded_primes_lt_200": [
+   7,
+   23,
+   31,
+   41,
+   47,
+   71,
+   79,
+   103,
+   127,
+   151,
+   167,
+   191,
+   199
+  ],
+  "primes_checked": "5..997"
+ },
+ "checks_passed": 13786,
+ "groups": {
+  "2O_classes": 8,
+  "2O_order": 48,
+  "2O_order_census": {
+   "1": 1,
+   "2": 1,
+   "3": 8,
+   "4": 18,
+   "6": 8,
+   "8": 12
+  },
+  "2T_order": 24,
+  "S4_order": 24
+ },
+ "verdict": {
+  "2O_ord8_even_half": "all odd primes (C1+C2+C3 hold, S_4 copy)",
+  "2O_ord8_odd_half": "infinitely many primes, all p = 7 mod 8 excluded forever (C1+C2 hold, C3 fails)",
+  "2T_ord3_ord4": "no primes > 3 (minimal polynomial makes S^n a scalar multiple on each half)",
+  "2T_ord6": "infinitely many primes, 7 excluded forever",
+  "fourth_obstruction": false
+ }
+}
