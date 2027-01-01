@@ -1,0 +1,6 @@
+OEIS A078933  https://oeis.org/A078933/b078933.txt
+232016d92de8f98800b1a76f60f8dc7a4aef6837f2d674cddfeae41abc836ad3  b078933.txt
+2309a1fdc70cf8c7b568fdbe42eb19da31dd9c40f23e7460826276e21dbb148b  hall_slack.tsv
+PASS  Indices 1..54. Exactly 54 distinct x values in each file.
+PASS  Sorted x columns match entrywise. Missing 0, extra 0.
+Table order uses increasing d^2/x.
