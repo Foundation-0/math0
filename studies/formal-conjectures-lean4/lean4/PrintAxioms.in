@@ -1,0 +1,22 @@
+import Continuants
+import BinaryCertificate
+import FranelValuations
+import PolygonalScreening
+
+#print axioms Mathoverflow487169.integer_slope
+#print axioms Mathoverflow487169.mathoverflow_487169
+#print axioms Mathoverflow487169.even_period
+#print axioms Mathoverflow487169.mathoverflow_487169.variants.even_indices
+#print axioms Mathoverflow487169.full_period_of_eight_dvd
+#print axioms Mathoverflow487169.even_indices_dvd_half_of_eight_dvd
+#print axioms BinaryCertificate.checks
+#print axioms FranelValuations.F_one
+#print axioms FranelValuations.odd_prime
+#print axioms FranelValuations.binary_difference
+#print axioms FranelValuations.binary_resonance
+#print axioms FranelValuations.binary_stable
+#print axioms FranelValuations.alt_prefix
+#print axioms FranelValuations.alt_full
+#print axioms FranelValuations.alt_tail
+#print axioms PolygonalScreening.optimum_5
+#print axioms PolygonalScreening.optimum_7

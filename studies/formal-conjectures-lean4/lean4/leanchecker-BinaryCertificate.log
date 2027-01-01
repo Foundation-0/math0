@@ -1,0 +1,2 @@
+lake env "$HOME/.local/bin/leanchecker" --fresh BinaryCertificate
+exit status 0

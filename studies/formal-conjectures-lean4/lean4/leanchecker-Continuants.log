@@ -1,0 +1,2 @@
+lake env "$HOME/.local/bin/leanchecker" --fresh Continuants
+exit status 0
