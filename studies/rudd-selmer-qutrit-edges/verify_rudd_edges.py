@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Standalone exact Python verifier for the Sym^5(176c2) l=29 Selmer/Sha
-dimension forcing ledger and qutrit AME(4,3) leakage barriers.
+conditional arithmetic ledger and qutrit-motivated finite examples.
 
 Properties:
   - Python 3 standard library only (fractions.Fraction and int; no floats).
@@ -194,7 +194,7 @@ def rank_fraction(rows: list[list[Fraction]]) -> int:
 
 
 # ============================================================================
-# 3. Verification A: Qutrit AME(4,3) exact 8/27 minimax and >127/500 barrier
+# 3. Verification A: Qutrit finite phase and supplied constant arithmetic
 # ============================================================================
 def verify_qutrit_ame_and_edges() -> dict:
     choi = [(x, y, (x + y) % 3, (x - y) % 3) for x in range(3) for y in range(3)]
@@ -230,8 +230,6 @@ def verify_qutrit_ame_and_edges() -> dict:
     peak_diag = Fraction(1) - Fraction(hist[0] - hist[9] - hist[-9], 27)
     require(peak_diag == Fraction(8, 27), f"diagonal peak {peak_diag} != 8/27")
 
-    min_diag_lower = Fraction(1) - Fraction(1 + 9 + 9, 27)
-    require(min_diag_lower == Fraction(8, 27), "SU(3) lower bound mismatch")
 
     even_perms = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]
     odd_perms = [(0, 2, 1), (2, 1, 0), (1, 0, 2)]
@@ -278,8 +276,6 @@ def verify_qutrit_ame_and_edges() -> dict:
     require(lower_exact == Fraction(9148459, 36000000), f"exact lower bound {lower_exact} mismatch")
     require(Fraction(1, 4) < Fraction(127, 500) < lower_exact < Fraction(8, 27), "chain inequality failed")
 
-    eta_ref = Fraction(1, 42)
-    require((21 * eta_ref) ** 2 == Fraction(1, 4) < Fraction(127, 500), "polar threshold check failed")
 
     def projective_lie_dim(q: int, code_words: list[dict[tuple[int, ...], int]]) -> int:
         n = len(next(iter(code_words[0])))
@@ -350,15 +346,15 @@ def verify_qutrit_ame_and_edges() -> dict:
         lie_dims[name] = got
 
     return {
-        "diagonal_minimax": str(peak_diag),
-        "unrestricted_lower_exact": str(lower_exact),
+        "finite_phase_histogram_evaluation": str(peak_diag),
+        "conditional_arithmetic_lower_value": str(lower_exact),
         "strict_chain": "1/4 < 127/500 < 9148459/36000000 < 8/27",
         "projective_lie_dims": lie_dims,
     }
 
 
 # ============================================================================
-# 4. Verification B: Local duality (58, 0) model and F_29 tail decomposition
+# 4. Verification B: Finite skew-graph intersection checks and F_29 tail decomposition
 # ============================================================================
 def verify_local_duality_and_tail() -> dict:
     p = 29
@@ -453,7 +449,7 @@ def verify_local_duality_and_tail() -> dict:
 
     return {
         "skew_graphs_checked": p,
-        "duality_model": {"n5": 58, "n3": 0, "dim_P": 56, "c": 0, "h": 0, "v": 0},
+        "imported_unverified_duality_tuple": {"n5": 58, "n3": 0, "dim_P": 56, "c": 0, "h": 0, "v": 0},
         "R_multipliers": mults,
         "tail_counts": counts,
     }

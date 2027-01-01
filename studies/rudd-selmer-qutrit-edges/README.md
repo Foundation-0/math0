@@ -1,6 +1,6 @@
-# Selmer Dimension Forcing and Qutrit Transversal Leakage Barriers
+# Conditional Selmer arithmetic and finite qutrit identities
 
-This study provides a standalone Lean 4.37.1 proof module and an exact Python verifier for two algebraic obstruction problems. It proves dimension forcing rules for the 29-adic symmetric fifth power Selmer group of the elliptic curve `176c2`, and proves exact leakage barriers for continuous product gates on four-party qutrit absolutely maximally entangled (AME) codes.
+This study provides a standalone Lean 4.37.1 proof module and an exact Python verifier for two algebraic obstruction problems. It checks conditional integer implications related to the 29-adic symmetric fifth power Selmer group of 176c2 and finite algebraic identities motivated by qutrit AME codes. The underlying number-theoretic and continuous quantum-information reductions are not formalized.
 
 ## Summary of results
 
@@ -12,23 +12,23 @@ Tavis Rudd's preprint on Fano surfaces of cubic threefolds proves a conditional 
 
 - **Discrete 3-isogeny forcing:** Equality at 58 forces the 3-isogeny index exponent `t` into `{54, 60}` and forces the new 3-primary Tate-Shafarevich group of `A = E^{(29)}` over `F` to be elementary of dimension `144 - 2t` in `{36, 24}`, while that of its 3-isogenous quotient `A'` vanishes. The Cassels 3-isogeny ratio stays fixed at `(144 - t) - (60 - t) = 84`.
 
-- **Unconditional torsion closure:** Both 7-torsion and 3-torsion vanish over `F`. At 29, `#A(F_{29^f}) = 29^f + 1 = 2 (mod 7)` for `f in {1, 7}`. The 3-isogeny characters cut out `Q(sqrt(87))` and `Q(sqrt(-29))`, neither of which lies in the Galois closure of `F` (whose unique quadratic subfield is `Q(sqrt(29))`).
+- **Prose-only torsion argument (not checked by Lean or Python):** Both 7-torsion and 3-torsion vanish over `F`. At 29, `#A(F_{29^f}) = 29^f + 1 = 2 (mod 7)` for `f in {1, 7}`. The 3-isogeny characters cut out `Q(sqrt(87))` and `Q(sqrt(-29))`, neither of which lies in the Galois closure of `F` (whose unique quadratic subfield is `Q(sqrt(29))`).
 
-- **Local duality and inverse tail:** In the 10-dimensional symmetric local Tate space over `F_29`, all 29 skew-graph Lagrangians admit `(n_5, n_3, dim P, c, h, v) = (58, 0, 56, 0, 0, 0)`, so local duality alone cannot lower 58. When `(a_1, a_2, a_28)` vanish, the reverse transform multiplies `(a_29, a_30)` by `(-4, 6)` mod 29, separating the cubic part via `a_29 - a_30` and the quintic part via `2*a_29 + 3*a_30`.
+- **Local duality and inverse tail:** In the 10-dimensional symmetric local Tate space over `F_29`, the Python verifier checks 29 skew-graph Lagrangians and specified intersection dimensions. The tuple (58,0,56,0,0,0) is imported, not calculated or verified; no conclusion about the Selmer ceiling from that tuple follows here. When `(a_1, a_2, a_28)` vanish, the reverse transform multiplies `(a_29, a_30)` by `(-4, 6)` mod 29, separating the cubic part via `a_29 - a_30` and the quintic part via `2*a_29 + 3*a_30`.
 
-### Part 2: Qutrit AME(4,3) leakage barriers and spin-chain edge control
+### Part 2: Finite qutrit algebra
 
-Comparing local edge unitary synthesis in gapped 1D open spin chains (Stefan Teufel, `arXiv:2612.48330v1`, Corollary 8.5) with continuous product-gate leakage bounds for stabilizer AME codes (Tavis Rudd, `ame-lu`, Section 8) shows that counting spatial boundaries alone does not decide whether logical product gates are continuous or discrete:
+- The Python rank calculation checks six supplied finite code examples. No spin-chain theorem is present.
+- The proposed diagonal minimax 8/27 is conditional on a real-trace bound and a path reduction, neither proved here. Lean checks an assumed discriminant inequality, a linear inequality from assumed bounds, finite phase sums and a literal peak-value calculation. Python computes the finite phase histogram and its arithmetic value 8/27; it does not establish minimax over continuous paths.
+- The proposed unrestricted bound 9148459/36000000 rests on the unproved endpoint constraints and reference-test duality reduction. The verified pieces are integer cyclic-frame and Heron identities, a conditional scalar inequality and rational comparisons. The numerical chain does not prove a leakage theorem.
 
-- **Projective logical Lie algebra:** Across six finite code benchmarks (including two 4-qubit codes with equal block count and logical dimension 4), the projective logical Lie dimension separates continuous control (`2` for repetition pairs) from rigid discreteness (`0` for the `[[4,2,2]]` code and the 3-output `AME(4,3)` encoder).
+## Scope
 
-- **Exact diagonal minimax `8/27`:** For the qutrit encoder `V|x> = 3^{-1/2} sum_y |y, x+y, x-y>`, every continuous diagonal product path from the identity to a nontrivial logical gate hits peak leakage at least `8/27` via the `SU(3)` real-trace bound `-1 <= t <= 3`. The phase vector `f = (1, 1, -2)` reaches logical `diag(1, omega, 1)` with exact peak `8/27`.
-
-- **Unrestricted product-path bound `> 127/500`:** Combining the pairwise-independence endpoint bound (`s^2 <= 1/3`), the `S_3` parity frame identity (`2 * sum (u . P_sigma v)^2 = 3 * ||u||^2 * ||v||^2` for all zero-sum triples), Heron's quartic inequality, and reference-test duality gives `1/4 < 127/500 < 9148459/36000000 < 8/27` for every `AME(4,3)` Choi encoder.
+Selmer and Tate-Shafarevich arithmetic is conditional on the preprint's analytic/BSD and dimension hypotheses and imported constants. The sources and torsion arguments have not been independently audited. The small-prime power lemma checks only three literal powers and a comparison, not a minimum over all primes. Finite skew-graph rank/intersection checks do not compute the imported six-component tuple. The qutrit identities do not establish SU(3) trace bounds, the continuous path/endpoint conditions, the duality reduction or quantum minimax. No spin-chain argument is checked.
 
 ## Contents
 
-- `RuddEdgesCore.lean`: 341 lines, 27 public theorems, zero imports (prelude only), complete kernel-checked proofs.
+- `RuddEdgesCore.lean`: 27 public theorems, zero imports (prelude only), complete kernel-checked proofs.
 
 - `check_axioms.lean`: Prints the axiom dependencies of all 27 public theorems in `RuddEdgesCore`.
 
@@ -56,7 +56,7 @@ python3 -I -O -B verify_rudd_edges.py
 python3 -I -B -W error verify_rudd_edges.py
 ```
 
-All three modes produce byte-identical JSON output with empty stderr and stdout SHA-256 `4dcd2c63ac42e477d387bc8f0fef48ac4fdb2138bd297f650ece96826a38f214`.
+All three modes produce byte-identical JSON output with empty stderr and stdout SHA-256 `d5b73d4bba9168cede9fb920559e88cf1907b4a9762fb317a1b3608ebabb1ab8`.
 
 Check file integrity:
 

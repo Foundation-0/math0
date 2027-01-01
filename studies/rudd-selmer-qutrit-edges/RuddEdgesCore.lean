@@ -1,39 +1,8 @@
 /-!
-# Selmer/Sha Dimension Forcing for Sym^5(176c2) at l = 29 and Qutrit AME(4,3) Leakage Barriers
-
-Standalone Lean 4.37.1 formalization (zero external dependencies, prelude only,
-complete kernel-checked proofs, standard axioms only).
-
-Formalizes the exact algebraic, arithmetic, and combinatorial cores for two
-results:
-
-1. **Part I (7-Selmer and 3-Isogeny Sha Dimension Forcing):**
-   - Exact nonnegativity, absolute-value lower bound (`e >= |u - m|`), parity
-     (`2 | e`), and zero-equality rigidity (`e = 0 <-> j = rK /\ b = 0 /\ k + rK = m`,
-     forcing `u = m`) for the relative 7-primary BSD extra exponent
-     `e = m + rK - 2*j + b - k`.
-   - Parity amplification (`u != m -> e >= 2`) and conditional ceiling drop
-     (`dim Sel_7 != 10 -> n5 + n3 <= 57`).
-   - Discrete 3-isogeny obstruction (`49 <= t <= 60 /\ 6 | t ->
-     (t = 54 /\ 144 - 2*t = 36) \/ (t = 60 /\ 144 - 2*t = 24)`), Cassels
-     3-isogeny ratio invariance `(144 - t) - (60 - t) = 84`, and `ord_7(2) = 3`,
-     `ord_7(3) = 6`, `ord_7(5) = 6` prime-to-7*29 Sha lower bound.
-   - Exact F_29 inverse-tail decomposition (`R(-4u, 6v)` into quintic `2(2u+3v)/5`
-     and cubic `12(v-u)/5` modulo 29).
-
-2. **Part II (Qutrit AME(4,3) and Open Spin-Chain Edge Leakage Barriers):**
-   - SU(3) real-trace bound (`(d - t)^2 <= 4 d^2 /\ t <= 0 -> -d <= t /\ t^2 <= d^2`)
-     and exact diagonal minimax lower bound (`8/27`), plus exact Fin 3 phase
-     cancellation for the attaining diagonal path `f = (1, 1, -2)`.
-   - Universal integer cyclic-orbit frame identity (`2 * sum_{sigma} (u . P_sigma v)^2
-     = 3 * ||u||^2 * ||v||^2` for all zero-sum integer triples `u, v`) and
-     Heron's quartic identity (`2(a^4+b^4+c^4) <= (a^2+b^2+c^2)^2`).
-   - Pairwise-independence endpoint bound (`q^4 >= p^4 + 4 p^2 (q^2 - p^2) /\ p^2 < q^2
-     -> 3 p^2 <= q^2`).
-   - Complete cleared-integer enclosure chain proving the unrestricted
-     AME(4,3) barrier `1/4 < 127/500 < 9148459/36000000 < 8/27`, exact
-     monotonicity of `x^2 - r^2 (x - A)_+^2` on `[0, D]`, and the `21 * eta`
-     polar-comparison threshold.
+Conditional integer arithmetic for Selmer/Sha dimension hypotheses and
+finite qutrit identities. No Selmer groups, torsion fields, continuous
+product paths, SU(3) matrices or quantum leakage minimax are formalized.
+The imported analytic and quantum-information premises remain unverified.
 -/
 
 namespace RuddEdgesCore
@@ -151,8 +120,8 @@ theorem ord7_small_primes :
     (5 ^ 1 % 7 ≠ 1 ∧ 5 ^ 2 % 7 ≠ 1 ∧ 5 ^ 3 % 7 ≠ 1 ∧ 5 ^ 6 % 7 = 1) := by
   decide
 
-/-- Minimal nontrivial `sqrt(Z)` across all primes `ell != 7, 29` is `2^3 = 8`. -/
-theorem min_nontrivial_sqrt_Z_ge_8 :
+/-- Three concrete powers and a comparison with 11; no minimum over primes or sqrt(Z) is formalized. -/
+theorem three_small_prime_powers :
     2 ^ 3 = 8 ∧ 3 ^ 6 = 729 ∧ 5 ^ 6 = 15625 ∧ 8 ≤ 11 := by
   decide
 
@@ -180,11 +149,11 @@ theorem inverse_log_n5_drop {n5 n3 dimY beta c h v d3 : Int}
   omega
 
 
-/-! ## Part II: Qutrit AME(4,3) and Edge-Control Leakage Barriers -/
+/-! ## Part II: Finite qutrit-motivated scalar identities -/
 
-/-- SU(3) real-trace bound (scaled by positive denominator `d > 0`):
+/-- Conditional scalar inequality assuming the discriminant bound (not derived from SU(3)):
     if `(d - t)^2 <= 4 d^2` and `t <= 0`, then `-d <= t <= 0` and `t^2 <= d^2`. -/
-theorem su3_real_trace_bound {t d : Int} (hd : 0 < d) (ht0 : t ≤ 0)
+theorem scalar_discriminant_implication {t d : Int} (hd : 0 < d) (ht0 : t ≤ 0)
     (hdisc : (d - t) * (d - t) ≤ 4 * d * d) :
     -d ≤ t ∧ t * t ≤ d * d := by
   have hge : -d ≤ t := by
@@ -201,9 +170,9 @@ theorem su3_real_trace_bound {t d : Int} (hd : 0 < d) (ht0 : t ≤ 0)
     omega
   exact ⟨hge, hsq⟩
 
-/-- Exact diagonal minimax lower bound (scaled by denominator `q > 0`):
+/-- Conditional linear arithmetic from three supplied bounds; no path or minimax is defined:
     if `s0 <= q`, `s1 <= 9*q`, `s2 <= 9*q`, then `27*q - (s0 + s1 + s2) >= 8*q`. -/
-theorem qutrit_diagonal_minimax_lower {s0 s1 s2 q : Int}
+theorem three_scalar_upper_bounds_imply_sum_bound {s0 s1 s2 q : Int}
     (hs0 : s0 ≤ q) (hs1 : s1 ≤ 9 * q) (hs2 : s2 ≤ 9 * q) :
     8 * q ≤ 27 * q - (s0 + s1 + s2) := by
   omega
@@ -225,8 +194,8 @@ theorem qutrit_diagonal_path_exact (x y : Fin 3) :
   revert x y
   decide
 
-/-- Exact diagonal peak leakage at `t = pi/3`: `(27 - (23 - 4)) / 27 = 8 / 27`. -/
-theorem qutrit_diagonal_peak_exact :
+/-- Literal arithmetic identity motivated by a proposed phase-path value: `(27 - (23 - 4)) / 27 = 8 / 27`. -/
+theorem diagonal_peak_literal_identity :
     27 - (23 - 4) = 8 := rfl
 
 /-- Universal integer cyclic-orbit frame identity for BOTH `A_3` (even) and
@@ -321,9 +290,9 @@ theorem reference_duality_quadratic_monotonicity {n M : Int}
         (1515 * M - 2000 * n) * (90243 * M - 55 * (2000 * n)) := by grind
     omega
 
-/-- Complete cleared-integer enclosure chain for the unrestricted `AME(4,3)`
-    product-path barrier `1/4 < 127/500 < 9148459/36000000 < 8/27`, plus all
-    intermediate analytic enclosures (`H=581/1000`, `k=42/100`, `D=303/400`,
+/-- Cleared-integer comparisons of supplied constants, not an unrestricted product-path barrier.
+    Numerical chain `1/4 < 127/500 < 9148459/36000000 < 8/27`, plus all
+    intermediate arithmetic comparisons (`H=581/1000`, `k=42/100`, `D=303/400`,
     `r=8/3`, `A=339/500`, `B^2=125/576`) and the `21 * eta` comparison check. -/
 theorem qutrit_unrestricted_enclosure_chain :
     (27 * 1000 * 1000 < 80 * 581 * 581) ∧

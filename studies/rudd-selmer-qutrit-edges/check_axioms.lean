@@ -14,13 +14,13 @@ import RuddEdgesCore
 #print axioms RuddEdgesCore.cassels_3isogeny_ratio_invariant
 #print axioms RuddEdgesCore.isogeny3_new_sel3_dims
 #print axioms RuddEdgesCore.ord7_small_primes
-#print axioms RuddEdgesCore.min_nontrivial_sqrt_Z_ge_8
+#print axioms RuddEdgesCore.three_small_prime_powers
 #print axioms RuddEdgesCore.inverse_tail_mod29_decomp
 #print axioms RuddEdgesCore.inverse_log_n5_drop
-#print axioms RuddEdgesCore.su3_real_trace_bound
-#print axioms RuddEdgesCore.qutrit_diagonal_minimax_lower
+#print axioms RuddEdgesCore.scalar_discriminant_implication
+#print axioms RuddEdgesCore.three_scalar_upper_bounds_imply_sum_bound
 #print axioms RuddEdgesCore.qutrit_diagonal_path_exact
-#print axioms RuddEdgesCore.qutrit_diagonal_peak_exact
+#print axioms RuddEdgesCore.diagonal_peak_literal_identity
 #print axioms RuddEdgesCore.qutrit_cyclic_frame_identity
 #print axioms RuddEdgesCore.heron_quartic_identity
 #print axioms RuddEdgesCore.heron_quartic_bound
