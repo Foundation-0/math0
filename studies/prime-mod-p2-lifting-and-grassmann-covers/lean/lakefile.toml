@@ -1,0 +1,10 @@
+name = "PrimeModP2Lifting"
+version = "0.1.0"
+defaultTargets = ["PrimeModP2Lifting"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "PrimeModP2Lifting"
