@@ -1,0 +1,18 @@
+Lean 4.37.1: 67 theorems, 83 definitions, import Init only, 0 forbidden constructs
+Pre-computed leaves: 26 files, SHA256 012e0a44a1bfa96b... OK
+Bare asserts in staged .py files: 0
+126-12-10: n=126 k=12 d=10 w=6 deg=6 depth=7 dem_ticks=9 OK
+132-2-14: n=132 k=2 d=14 w=5 deg=5 depth=6 dem_ticks=8 OK
+140-20-9: n=140 k=20 d=9 w=6 deg=6 depth=7 dem_ticks=9 OK
+144-12-12: n=144 k=12 d=12 w=6 deg=6 depth=7 dem_ticks=9 OK
+144-12-12-r: n=144 k=12 d=12 w=6 deg=6 depth=7 dem_ticks=9 OK
+144-18-10: n=144 k=18 d=10 w=6 deg=6 depth=7 dem_ticks=9 OK
+150-30-11: n=150 k=30 d=11 w=8 deg=7 depth=9 dem_ticks=11 OK
+154-6-11: n=154 k=6 d=11 w=5 deg=5 depth=6 dem_ticks=8 OK
+160-32-10: n=160 k=32 d=10 w=7 deg=6 depth=8 dem_ticks=10 OK
+168-4-14: n=168 k=4 d=14 w=5 deg=5 depth=6 dem_ticks=8 OK
+180-12-12: n=180 k=12 d=12 w=6 deg=6 depth=7 dem_ticks=9 OK
+180-12-12-b: n=180 k=12 d=12 w=6 deg=6 depth=7 dem_ticks=9 OK
+180-4-14: n=180 k=4 d=14 w=5 deg=5 depth=5 dem_ticks=7 OK
+Metacyclic group: 45 elements, closure+commutation OK
+PASS: 13 codes, 13 schedules, all saved witnesses verified
