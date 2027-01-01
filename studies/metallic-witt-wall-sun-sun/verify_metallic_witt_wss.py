@@ -10,13 +10,13 @@ Verifies three suites:
   2. Suite 2: Universal Metallic-Clock Witt-Carry Matrix Law mod p^2 (both
      split eps=+1 and inert eps=-1 sectors), exact 4-way Wall-Sun-Sun
      equivalence, exact Pisano period-lift dichotomy pi_m(p^2) in {pi_m(p),
-     p * pi_m(p)} for p <= 59, all 10 generalized Wall-Sun-Sun hits in
-     m = 1..12, p < 200 (incl. Pell p = 13, 31), and universal refutation of
+     p * pi_m(p)} for p <= 59, finite census of 10 generalized Wall-Sun-Sun hits in
+     m = 1..12, p < 200 (incl. Pell p = 13, 31), and finite checks of the refutation of
      the naive (M_m - I)^p / p lift.
   3. Suite 3: Split/inert companion (Mersenne primes 2^r - 1 for r = 2..31)
      never Gaussian-split (p == 3 mod 4), vs Fermat-shift primes p | 2^{2k}+1
      having exact power-of-2 shift roots a = 2^k and p == 1 mod 4 (incl.
-     16/24 Tier-A primes <= 256 and p = 241, a = 64 = 2^6).
+     21 of 24 primes congruent to 1 modulo 4 up to 256 and p = 241, a = 64 = 2^6).
 """
 
 from __future__ import annotations
