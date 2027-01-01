@@ -1,0 +1,17 @@
+graphs N=4 all_graphs=11 checked_pairs=2 equality_P3=0 violations=0 lower_bounds_over_256: 1:256
+graphs N=5 all_graphs=34 checked_pairs=26 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:194
+graphs N=6 all_graphs=156 checked_pairs=200 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:194
+graphs N=7 all_graphs=1044 checked_pairs=2640 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:186 3:194
+graphs N=8 all_graphs=12346 checked_pairs=35367 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:179 3:186
+graphs N=9 all_graphs=274668 checked_pairs=1089780 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:175 3:179 4:186
+graphs N=10 all_graphs=12005168 checked_pairs=47977608 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:172 3:175 4:179
+limits N=2 all_graphs=2 checked_pairs=2 equality_P3=0 violations=0 lower_bounds_over_256: 1:256 2:1024
+limits N=3 all_graphs=4 checked_pairs=15 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:324 3:1279
+limits N=4 all_graphs=11 checked_pairs=80 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:178 3:368 4:1535
+limits N=5 all_graphs=34 checked_pairs=340 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:167 3:195 4:396 5:1791
+limits N=6 all_graphs=156 checked_pairs=1650 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:162 3:178 4:206 5:416 6:2047
+limits N=7 all_graphs=1044 checked_pairs=10255 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:158 3:169 4:185 5:214 6:430 7:2303
+limits N=8 all_graphs=12346 checked_pairs=112128 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:156 3:165 4:175 5:179 6:220 7:441 8:2559
+limits N=9 all_graphs=274668 checked_pairs=2540997 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:155 3:161 4:169 5:179 6:175 7:224 8:449 9:2815
+limits N=10 all_graphs=12005168 checked_pairs=120474270 equality_P3=1 violations=0 lower_bounds_over_256: 1:149 2:154 3:159 4:165 5:172 6:175 7:172 8:227 9:456 10:3071
+COMPLETE
