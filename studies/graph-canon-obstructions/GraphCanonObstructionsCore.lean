@@ -7,35 +7,29 @@ Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero `sorry`
 zero `admit`, zero `native_decide`, zero `maxHeartbeats`) proving three
 self-contained mathematical pillars:
 
-1. Universal Gram Isotropic Rank-Drop Family `A_h` and Exact Incidence-Moment Threshold:
-   - Parametric family `A_h = {empty, {1}, ..., {h}, [h]}` of `h + 2` subsets of `[h]`
+1. Universal Gram Isotropic Rank-Drop Family `A_h` and Incidence-Moment Ingredients:
+   - Parametric family `A_h = {empty, {1}, ..., {h}, [h]}` with `h + 2` displayed rows (allowing coincident sets in degenerate dimensions) of `[h]`
      has lower-unitriangular `(h + 1) x (h + 1)` first-order incidence submatrix `B1`
      with exact integer inverse `B1_inv` (`B1 * B1_inv = I`, unimodular over `Z`,
      full rank `h + 1` over every field `F_p`).
-   - Its second-order Gram matrix `M2(h) = B1^T B1` satisfies the universal closed form
+   - The Gram matrix `M2(h)` of the full rectangular (h+2) by (h+1) incidence matrix (including the [h] row), not the square block B1, satisfies the universal closed form
      and universal exact integer adjugate identity
      `M2(h) * AdjM2(h) = (h^2 - h + 2) * I_{h+1}` for ALL `h : Nat`,
      along with exact kernel congruence `M2(h) * (h + 1, -2, ..., -2)^T = (h^2 - h + 2, 0, ..., 0)^T`,
      universal determinant formula `det(a*I_k + b*J_k) = a^{k-1}(a + kb)` giving `det(I_h + J_h) = h + 1`,
      universal parity `2 | (h^2 - h + 2)` (with odd-`h` mod-2 kernel `(0, 1, ..., 1)^T`),
      direct `5x5` det `14` vs `1` for `A_4`, and quadratic bad-prime witnesses (`7, 11, 29, 67, 137`).
-   - Universal lower-bound and upper-bound proofs of the exact incidence-moment
-     separation threshold `l = 1 + floor(log_2 min(r, 2^h - r))` over every field
-     including `F_2` and `Z`.
+   - Parity-moment and halving-isolation lemmas are ingredients for the informal
+     threshold `l = 1 + floor(log_2 min(r, 2^h - r))`; that threshold is not a Lean theorem here.
 
-2. Strongly Regular Graph Refinement-Threshold Plateau vs Cycle-Power / Cubic Collapse:
-   - Universal equitable-partition theorem proving that for EVERY nontrivial strongly
-     regular graph `SRG(n, k, lam, mu)` with `2 * k + 1 <= n`, uniform coloring is stable
-     (`b(G) = k`, zero complement toggle) and from ANY root `r`, the 3-class distance
-     partition `{r}, N(r), M(r)` is 1-WL equitable with nonsingleton class sizes
-     `k` and `n - 1 - k >= k`, blocking simultaneous `<= t` splitting for all `t < k`.
-   - Concrete verified certificates for `Rook 4x4` and `Shrikhande` (both `SRG(16, 6, 2, 2)`,
-     separated by exact `N(0)` ordered triangle count `12` vs `0`) and `Petersen` (`SRG(10, 3, 0, 1)`).
-   - Universal proof for ALL `m >= 1` that the cycle power `C_{4m+1}^{(m)}` has
-     `Delta = b = 2 * m` yet exact common-neighbor separation into `2 * m` pairs of size `2`,
-     collapsing its threshold to `t = 2`, plus concrete cubic `t = 2 < Delta = 3` witnesses
-     (`Prism_5` 10v and strictly 3-regular `CFI(K_4)` 40v, both verified to discretize at `t = 2`
-     and stabilize non-discretely at `t = 1`).
+2. Strongly Regular Graph Equitable Partitions and Finite Refinement Examples:
+   - Universal rooted three-class equitable partition with the listed counts and
+     sizes k and n-1-k >= k; no general splitting threshold or equality t(G)=k is formalized.
+   - Concrete SRG and neighborhood triangle certificates for Rook 4x4, Shrikhande, Petersen.
+   - Cycle-power root degree and decreasing common-neighbor counts on each positive
+     distance interval; reflection pairing and a general split/discretization theorem are not proved.
+   - Explicit finite refinement runs: Prism_5 root 0 and CFI(K_4) roots 0 and 16;
+     the t=2 run is discrete from Prism root 0 and CFI root 16.
 
 3. Sharp `4x` Sylow Pair-Orbit Eigenvalue Order Bound (`floor(b^2 / 4)` vs `b^2`) and
    `s^{3/4}` Recurrence Geometric-Sum Bound:
@@ -261,7 +255,7 @@ theorem b1_sub_unimodular_inverse (h i j : Nat) (hi : i ≤ h) (hj : j ≤ h) :
         · have hji : j ≠ i := by omega
           simp [hi_lt, hij, hji]
 
-/-- Second-order incidence Gram matrix `M_2(A_h) = B_1(A_h)^T B_1(A_h)` (`(h + 1) x (h + 1)`). -/
+/-- Gram of the full rectangular incidence matrix `M_2(A_h) = B_1(A_h)^T B_1(A_h)` (`(h + 1) x (h + 1)`). -/
 def m2Gram (h i j : Nat) : Int :=
   sumInt (fun r => b1Entry h r i * b1Entry h r j) (h + 2)
 
@@ -273,7 +267,7 @@ def m2Closed (h i j : Nat) : Int :=
   else if i = j then 2
   else 1
 
-/-- Universal Closed Form of `M_2(A_h) = B_1^T B_1` for ALL `h : Nat` and ALL `i, j <= h`. -/
+/-- Universal closed form of the Gram of the full rectangular incidence matrix for ALL `h : Nat` and ALL `i, j <= h`. -/
 theorem m2_gram_eq_closed_universal (h i j : Nat) (hi : i ≤ h) (hj : j ≤ h) :
     m2Gram h i j = m2Closed h i j := by
   unfold m2Gram m2Closed
@@ -1065,15 +1059,14 @@ private theorem countBelow_false : ∀ n : Nat, countBelow n (fun _ => false) = 
   | 0 => rfl
   | n + 1 => by simp [countBelow, countBelow_false n]
 
-/-- Universal SRG 1-WL Equitable Distance-Partition & Plateau Theorem:
+/-- Universal SRG rooted equitable distance-partition theorem:
 for EVERY nontrivial `SRG(n, k, lam, mu)` with `2 * k + 1 <= n` and EVERY root `r < n`:
-1. The uniform color-valence parameter satisfies `min(k, n - 1 - k) = k` (`b(G) = k`, no complement toggle).
+1. The uniform color-valence parameter satisfies `min(k, n - 1 - k) = k` (arithmetic minimum only).
 2. The 3-class rooted partition `{r}`, `N(r)`, `M(r) = V \ ({r} u N(r))` has exact sizes
    `1`, `k`, and `n - 1 - k >= k`.
 3. Every `v in N(r)` has constant neighbor counts `(1, lam, k - 1 - lam)` into `({r}, N(r), M(r))`,
    and every `v in M(r)` has constant neighbor counts `(0, mu, k - mu)` into `({r}, N(r), M(r))`.
-4. Consequently, for EVERY threshold `t < k`, BOTH nonsingleton classes have size `> t`, so
-   1-WL + simultaneous `<= t` splitting stabilizes IMMEDIATELY at 3 classes (`t(G) >= k`, hence `t(G) = b(G) = k`)! -/
+4. For every t<k, both nonsingleton sizes exceed t. No refinement procedure or threshold is defined in this theorem. -/
 theorem srg_universal_rooted_equitable_plateau
     (n k lam mu : Nat) (adj : Nat → Nat → Bool) (hsrg : IsSRG n k lam mu adj)
     (hk : 0 < k) (hdense : 2 * k + 1 ≤ n) (r : Nat) (hr : r < n) :
@@ -1260,7 +1253,7 @@ def countOrderedTrianglesInNbr (n : Nat) (adj : Nat → Nat → Bool) (r : Nat) 
         else 0) n
     else 0) n
 
-/-- Verified `Rook 4x4` and `Shrikhande` `SRG(16, 6, 2, 2)` certificates (both hit plateau `t = b = 6`)
+/-- Verified `Rook 4x4` and `Shrikhande` `SRG(16, 6, 2, 2)` certificates (concrete SRG parameters)
 PLUS exact separation via ordered triangles inside `N(0)` (`12` in `Rook 4x4` vs `0` in `Shrikhande`). -/
 theorem rook4x4_and_shrikhande_srg_plateau_and_separation :
     IsSRG 16 6 2 2 rook4x4Adj ∧
@@ -1271,7 +1264,7 @@ theorem rook4x4_and_shrikhande_srg_plateau_and_separation :
    isSRG_of_checkSRGBool 16 6 2 2 shrikhandeAdj (by decide),
    by decide, by decide⟩
 
-/-- Verified `Petersen` `SRG(10, 3, 0, 1)` certificate (hits plateau `t = b = 3`). -/
+/-- Verified `Petersen` `SRG(10, 3, 0, 1)` certificate (concrete SRG parameters). -/
 theorem petersen_srg_10_3_0_1 : IsSRG 10 3 0 1 petersenAdj :=
   isSRG_of_checkSRGBool 10 3 0 1 petersenAdj (by decide)
 
@@ -1312,13 +1305,11 @@ private theorem cyclePowerAdj_zero_iff (m w : Nat) (hw : w < 4 * m + 1) :
   omega
 
 /-- Universal Cycle-Power Degree and Common-Neighbor Formula for ALL `m >= 1`:
-1. Every vertex (by cyclic symmetry, root `0`) has exact degree `2 * m` and exact non-neighbor
-   count `2 * m`, so `Delta = b = 2 * m` grows linearly with `m`.
+1. Root 0 has exact degree and non-neighbor count 2*m.
 2. From root `0`, the exact number of common neighbors with vertex `j` (`1 <= j <= 2 * m`)
    equals `2 * m - j - 1` (`1 <= j <= m`) and `2 * m + 1 - j` (`m < j <= 2 * m`).
 3. Within each half `1..m` (neighbors of `0`) and `m+1..2m` (non-neighbors of `0`), the
-   common-neighbor counts are STRICTLY DECREASING, separating all `2 * m` pairs `{j, 4m+1-j}`
-   into size-2 classes so `t = 2` suffices for ALL `m >= 1`! -/
+   common-neighbor counts are strictly decreasing. No general reflection-pair or split/discretization theorem is stated. -/
 theorem cycle_power_universal_degree_and_separation (m : Nat) (hm : 1 ≤ m) :
     countBelow (4 * m + 1) (fun w => cyclePowerAdj m 0 w) = 2 * m ∧
       (4 * m + 1) - 1 - 2 * m = 2 * m ∧
@@ -1624,7 +1615,7 @@ theorem prism5_cubic_exact_t2_witness :
 
 /-- Verified Cubic `t = 2 < Delta = 3` Witness #2 (`CFI(K_4)`, 40v):
 1. Strictly simple 3-regular (`b = Delta = 3`).
-2. From BOTH vertex orbits (inner root `0` and port root `16`), 1-WL alone (`t = 1`) stabilizes
+2. From the two specified roots (inner root `0` and port root `16`), 1-WL alone (`t = 1`) stabilizes
    at a non-discrete equitable partition (`t >= 2`), while a SINGLE simultaneous `<= 2` split + 1-WL
    from port root `16` discretizes ALL 40 vertices (`t = 2 < 3 = Delta`)! -/
 theorem cfi_k4_3reg_exact_t2_witness :

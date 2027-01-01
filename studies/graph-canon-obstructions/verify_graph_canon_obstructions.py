@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
 """Independent zero-shared-code exact rational and integer verifier for
 GraphCanonObstructionsCore:
-  Suite 1: Universal Gram Isotropic Rank-Drop Family A_h (unimodular B_1,
-           exact det(M_2) = h^2 - h + 2, universal adjugate M_2 * Adj = (h^2-h+2)I,
-           universal kernel congruence, odd-h mod-2 kernel, and exact F_2/Z
-           incidence-moment separation threshold l = 1 + floor(log2 min(r, 2^h-r))).
-  Suite 2: SRG 1-WL rooted equitable plateau t(G) = b(G) = k (Rook 4x4, Shrikhande,
-           Petersen, Latin(5) 25v, STS(13) 26v, Paley 29v) vs cycle powers
-           C_{4m+1}^{(m)} (Delta = b = 2m, t = 2) and cubic t = 2 witnesses
-           (Prism_5, CFI(K_4) 40v, Miyazaki P_3 60v).
+  Suite 1: Full rectangular incidence Gram and square unimodular block;
+           finite parity-moment checks and matrix arithmetic.
+  Suite 2: Finite rooted SRG, cycle-power and cubic refinement examples;
+           no general threshold theorem is checked by enumeration.
   Suite 3: Sharp 4x Sylow pair-orbit bound floor(b^2/4) vs b^2, coprime sharpness
            for odd b = 2k+1 and b = 4k, and s^{3/4} geometric-sum recurrence bound.
 
