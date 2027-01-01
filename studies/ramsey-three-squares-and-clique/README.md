@@ -31,3 +31,7 @@ The script checks the file hashes, regenerates the matrix and compares every byt
 | [SquareClique.lean](SquareClique.lean) | Lower bound and its extension to joins of copies |
 
 The expected edge counts are 84, 84, 84 and 378. All four violation counts must be zero. The main theorem is `SquareClique.ramsey_lower_bound`.
+
+## Earlier local witness: extension obstruction
+
+The [35-vertex supplement](earlier-35/README.md) preserves the analysis of the earlier witness in #404. It is not another record; the present 36-vertex certificate determines the stronger lower bound of 37.
