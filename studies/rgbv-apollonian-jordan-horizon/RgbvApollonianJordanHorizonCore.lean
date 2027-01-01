@@ -1,55 +1,9 @@
 import Init
 
 /-!
-# Characteristic-2 Stokes Integrality, Apollonian Hadamard Reflections,
-  Hopf-Instanton Non-Quantization, Hurwitz-Jordan `J_3(A)` Phase-Locking,
-  and Conformal Horizon-Ratio Uniqueness
-
-Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero `sorry`,
-zero `admit`, zero `native_decide`, zero custom axioms) proving four algebraic pillars:
-
-- **Pillar B1 (Mueller-Lorentz `Gamma_theta`, Metallic-Clock `3x` Parity, &
-  Walsh-Hadamard Apollonian `O^+(3,1; Z)`):**
-  Exact Mueller-Lorentz boost parametrization over any commutative ring `CR R`;
-  universal `O(2,1)` preservation of the spinor-to-Mueller representation `2 * rho(M)`;
-  exact index-3 `Gamma_theta` integrality theorem (`rho(M)` integral iff
-  `2 | (a + b + c + d)`); universal metallic-clock `A_s` parity jump (`1/2` for even `s`
-  vs `3/6` for odd `s`, golden `Tr(rho(A_1^3)) = 17 = Tr(rho(A_4))`); universal `CR R`
-  Walsh-Hadamard identity `G^2 - B^2 - R^2 - V^2 = 2 * Q_3(b)`; integer conjugation of
-  all four Apollonian Vieta reflections into norm-`(-2)` hyperbolic root reflections in
-  `O^+(3,1; Z)` with ideal regular tetrahedron Gram matrix; universal `Z^4` `D_4`-parity
-  image characterization; and `k = 1` Gaussian spinor lift identities and witnesses.
-- **Pillar B2 (Hopf-Instanton Non-Quantization `D = 2, 4, 8` & Pythagorean Dichotomy):**
-  Universal irrationality of `sqrt(s^2 + 4)` and complete `Q[x]` irreducibility of
-  `x^4 + s^2 x^2 - s^2` for ALL integers `s >= 1`; universal `CR R` polynomial reductions
-  of the round instanton cap polynomials `P_1`, `P_3`, `P_7` modulo `x^4 + u x^2 - u`;
-  unconditional algebraic proof that `gamma_B(s)/pi` (`S^3 -> S^2`), BPST `CS_4(s)`
-  (`S^7 -> S^4`), and `Spin(8)` `CS_8(s)` (`S^15 -> S^8`) are NEVER rational for ANY
-  integer `s >= 1`; and exact universal Pythagorean rationality equivalence (`delta_s in Q`
-  mutually exclusive with irrational `delta_s`).
-- **Pillar B3 (Hurwitz-Jordan `J_3(A)` Uniform Phase-Lock Dichotomy & Odd-Prime
-  Quaternionic Plucker Split):**
-  Universal `sqrt(D) in Z` dichotomy (`D in {1, 4}` only); exhaustive `D = 2` zero-uniform
-  spectrum; `D = 4` Hurwitz `D_4` exact `128 : 128` uniform/axis split and explicit rank-1
-  Freudenthal `M^# = 0` witness in `J_3(H)`; universal Cayley-Dickson proofs of quaternion
-  associativity, octonion left-alternativity, Degen 8-square norm multiplicativity, mod-4
-  coordinate parity law `(x * y)_k == 2 - 2*(wt(x) + wt(y)) (mod 4)`, universal
-  non-uniformity of `J_3(O)`, and exact `16 + 112 + 128 = 256` Hamming `[8,4,4]` / Fano /
-  even-parity `3:1` structural theorem for ALL `65,536` pairs in `{-1, +1}^8 x {-1, +1}^8`;
-  universal pigeonhole proof that EVERY odd prime `p` splits `a^2 + b^2 + 1 == 0 (mod p)`
-  while `p = 2` ramifies mod 4; and exact homomorphism + quaternionic Hopf-to-Plucker
-  quadric `G^2 - B^2 == det(2 * adj(X) * Y) (mod p)`.
-- **Pillar B4 (Horizon `(1 + alpha)^(-2)` Complete-Monotonicity Uniqueness, Legendre
-  Convexity Wall, & Relativistic `A`-`B` No-Go Triangle):**
-  Exact Taylor recurrence and moment Hankel classification for `(1 + 2a + c a^2)^(-1)`
-  (`c = 1` Erlang-2 moments `(k+1)!`, exact Laguerre-Hankel determinants through `k = 5`,
-  Stieltjes S-fraction through degree 8, vs `c > 1` complex-pole and `c = 2, 4` Hankel
-  obstructions); universal Cauchy-Schwarz degree-`n` curvature floor `4 + 4/n` and
-  pointwise degree-2 AM-GM lower-envelope uniqueness of `(1 + alpha)^(-2)`; MiHsC
-  Cauchy-Schwarz violation and Legendre singularity at `alpha = 1/2`; universal
-  relativistic static-metric identity `(m_i/m_0)*(c_eff/c)^2 = E_0/(m_0 c^2) = A` and
-  three-vertex no-go triangle; and universal conformal scalar-field Noether momentum
-  balance with exact rational witness.
+Standalone algebraic identities and exact arithmetic certificates.
+The historical theorem names are identifiers, not claims of physical applicability.
+No physical action, field equations, static-metric observation or gate-work model is proved.
 -/
 
 namespace RgbvApollonianJordanHorizonCore
@@ -503,12 +457,7 @@ private theorem prime_dvd_mul_nat {p a b : Nat} (hp : IsPrimeNat p) (h : p ∣ a
                Walsh-Hadamard Apollonian `O^+(3,1; Z)` Embedding
     ========================================================================= -/
 
-/-- Theorem B1.1 (Exact Mueller-Lorentz Boost Parametrization over ANY `CR R`):
-    Whenever `delta^2 = s * delta + 1` in `CR R` (`gamma = cosh(chi) = delta`),
-    setting `G^2 = s * delta`, `B^2 = s^2`, and clearing `R^2 * delta = s`:
-    (i) `delta^2 - 1 = s * delta` (`sinh^2(chi) = G^2`);
-    (ii) `delta * (G^2 - B^2) = s` (cleared null cone `G^2 = B^2 + R^2`);
-    (iii) `R^2_cleared * G^2 = delta * s^2` (cleared `(R*G)^2 = s^2`). -/
+/-- B1.1: Three ring identities under delta² = s*delta+1; no matrix determinant or trace claim -/
 theorem mueller_lorentz_boost_identities {R : Type} [CR R] (delta s : R)
     (hmin : CR.sq delta = CR.add (CR.mul s delta) CR.one) :
     let G2 := CR.mul s delta
@@ -912,7 +861,7 @@ theorem apollonian_k1_gaussian_spinor_witnesses :
   decide
 
 /-! =========================================================================
-    PILLAR B2: Hopf-Instanton Non-Quantization (`D = 2, 4, 8`) &
+    PILLAR B2: Polynomial and Rational Arithmetic (`D = 2, 4, 8`) &
                Exact Pythagorean Rationality Dichotomy
     ========================================================================= -/
 
@@ -1121,17 +1070,7 @@ theorem hopf_instanton_exact_poly_reductions {R : Type} [CR R] (x u : R) :
   let Qp := Poly4.add (.mul (Poly4.add (.const 21) (.mul (.const 5) U)) X) (.neg (.mul (.const 5) X3))
   exact poly4_eq_of_norm v P7 (.add (.add (.mul C1 X) (.neg (.mul C3 X3))) (.mul Qp Mp)) (by decide)
 
-/-- Theorem B2.4 (Unified Hopf-Instanton Non-Quantization for `D = 2, 4, 8` and ALL Integers `s >= 1`):
-    Let `s >= 1`, `u = s^2`, and suppose a ring/field element `x` (over any ordered/rational extension;
-    expressed via cleared rational-square reduction in `Z`) obeys `x^4 + u x^2 - u = 0` AND
-    `c_1 * x + c_3 * x^3 = r` with `c_1 > 0`, `c_3 <= 0` (`c_1, c_3 ∈ Z`, `r = p / q ∈ Q`).
-    Squaring yields `(c_1^2 - 2 u c_1 c_3 + u(1+u) c_3^2) * x^2 = r^2 - (2 u c_1 c_3 - u^2 c_3^2)`
-    with STRICTLY POSITIVE coefficient `A = c_1^2 - 2 u c_1 c_3 + u(1+u) c_3^2 > 0`,
-    which forces `x^2 ∈ Q` and hence `(2*num + u*den)^2 = (s^2+4)*(s*den)^2`, IMPOSSIBLE for all `s >= 1`!
-    Applies directly to:
-    - `D = 2` (Dirac Berry phase `gamma_B/pi`): `c_1 = 1, c_3 = 0`;
-    - `D = 4` (BPST `SU(2)` Chern-Simons `CS_4`): `c_1 = 3, c_3 = -1`;
-    - `D = 8` (`Spin(8)` octonionic `CS_8`): `c_1 = 35 + 21 u + 5 u^2, c_3 = -(35 + 26 u + 5 u^2)`. -/
+/-- B2.4: Ring square reduction and arithmetic coefficient and quadratic facts; no physical non-quantization theorem -/
 theorem odd_cubic_square_reduction_ring {R : Type} [CR R] (x u c1 c3 : R) :
     let x2 := CR.sq x
     let x3 := CR.mul x2 x
@@ -1829,13 +1768,7 @@ def quatPhi (a b : Int) (q : Quat) : Mat2 :=
   ⟨q.q0 + a * q.q1 + b * q.q3, b * q.q1 - q.q2 - a * q.q3,
    b * q.q1 + q.q2 - a * q.q3, q.q0 - a * q.q1 - b * q.q3⟩
 
-/-- Theorem B3.5 (Universal Quaternionic Splitting `H(F_p) ~= M_2(F_p)` & Hopf-to-Plucker Quadric):
-    For EVERY modulus `p : Int` and EVERY `a, b : Int` satisfying `p ∣ (a^2 + b^2 + 1)`:
-    (i) `phi(conj(q)) = adj(phi(q))` holds IDENTICALLY over `Z`;
-    (ii) `det(phi(q)) == qNorm(q) (mod p)` for ALL `q ∈ H(Z)`;
-    (iii) `phi(x * y) == phi(x) * phi(y) (mod p)` in all 4 entries for ALL `x, y ∈ H(Z)`;
-    (iv) Quaternionic Hopf-to-Plucker quadric: with `G = N(x) + N(y)` and `B = N(x) - N(y)`,
-         `G^2 - B^2 == det(2 * adj(phi(x)) * phi(y)) (mod p)`! -/
+/-- B3.5: Quaternion conjugation, determinant, modular multiplicativity and quadric identity under the stated divisibility hypothesis; no bijectivity or rank claim, including modulo 2 -/
 theorem quat_split_and_hopf_plucker_universal (p a b : Int) (hsplit : p ∣ (a * a + b * b + 1)) :
     (∀ q : Quat, quatPhi a b (qConj q) = m2Adj (quatPhi a b q)) ∧
     (∀ q : Quat, p ∣ (m2Det (quatPhi a b q) - qNorm q)) ∧
@@ -2123,8 +2056,7 @@ theorem char2_ramification_no_split_mod4 (a b : Int) :
   rcases ha with ha0 | ha1 <;> rcases hb with hb0 | hb1 <;> omega
 
 /-! =========================================================================
-    PILLAR B4: Horizon `(1 + alpha)^(-2)` Complete-Monotonicity Uniqueness,
-               Legendre Convexity Wall, & Relativistic `A`-`B` No-Go Triangle
+    PILLAR B4: Finite Moment and Conditional Algebraic Identities
     ========================================================================= -/
 
 /-- Signed Taylor recurrence `b_c(k)` of `R_c(x) = (1 + 2x + c x^2)^(-1) = sum (-1)^k b_c(k) x^k`. -/
@@ -2237,14 +2169,7 @@ private def finSumInt : ∀ {n : Nat}, (Fin n → Int) → Int
   | 0, _ => 0
   | _ + 1, f => finSumInt (fun i => f i.castSucc) + f ⟨_, Nat.lt_succ_self _⟩
 
-/-- Theorem B4.2 (Universal Cauchy-Schwarz Degree-`n` Curvature Floor & Degree-2 AM-GM Uniqueness):
-    (i) For EVERY `n : Nat` and EVERY `r : Fin n → Int`,
-        `(sum r_j)^2 <= n * sum (r_j^2)` with equality IFF `∀ j, n * r_j = sum r`!
-        (Applied to `sum r_j = 2`: degree-`n` curvature `2*a_2 = 4 + sum r_j^2 >= 4 + 4/n`,
-         uniquely minimized at `r_j = 2/n`, selecting `(1 + alpha)^(-2)` at `n = 2`!)
-    (ii) Pointwise degree-2 AM-GM lower-envelope uniqueness: for ALL `r1 + r2 = 2*q` (`q > 0`)
-         and ALL `alpha >= 0`, `(q + r1*alpha)*(q + r2*alpha) <= (q + q*alpha)^2`,
-         with STRICT inequality whenever `r1 ≠ q` and `alpha > 0`! -/
+/-- B4.2: Finite unweighted integer Cauchy-Schwarz, equality iff n*r_j = sum r for all j, and a degree-two integer product identity. No measure or point-mass theorem -/
 theorem cauchy_schwarz_degree_n_and_deg2_uniqueness :
     (∀ (n : Nat) (r : Fin n → Int),
       let S := finSumInt r
@@ -2369,13 +2294,7 @@ theorem cauchy_schwarz_degree_n_and_deg2_uniqueness :
       · exact Int.mul_pos_of_neg_of_neg h h
     omega
 
-/-- Theorem B4.3 (MiHsC Cauchy-Schwarz Failure & Legendre Convexity Wall at `alpha = 1/2`):
-    (i) For ANY finite positive Laplace mixture (`w_i >= 0, sum w_i = W > 0`, rates `t_i`),
-        if `sum w_i t_i = 2 * W`, then `sum w_i t_i^2 >= 4 * W` (so `[alpha^2] >= 2`),
-        violated by MiHsC `1 - 2*alpha` (`[alpha^2] = 0 < 2`);
-    (ii) For `alpha = p/q` (`q > 0`), `d^2 L_MiHsC / dv^2 = m_0*(1 - 2p/q)` vanishes at `2p = q`
-         (`alpha = 1/2`), whereas `d^2 L_Ham / dv^2 = m_0 * q^2 / (q + p)^2 > 0` for all `p + q > 0`
-         and equals `4/9 * m_0` at `2p = q`! -/
+/-- B4.3: Finite weighted integer Cauchy-Schwarz and cleared rational identities, not a physical model -/
 theorem mihsc_cauchy_schwarz_and_legendre_wall :
     (∀ (n : Nat) (w t : Fin n → Int),
       (∀ i, 0 ≤ w i) →
@@ -2474,18 +2393,7 @@ theorem mihsc_cauchy_schwarz_and_legendre_wall :
     · intro hqp
       exact ⟨Int.mul_pos hm0 (Int.mul_pos hq hq), Int.mul_pos hqp hqp⟩
 
-/-- Theorem B4.4 (Exact Relativistic Static-Metric Identity & Three-Vertex No-Go Triangle):
-    For ANY static metric `ds^2 = A^2 c^2 dt^2 - B^2 dx^2` (`A, B > 0`):
-    (i) Universal `CR R` cleared identity: `(B^2) * (A^2) = A * (A * B^2)` (expressing
-        `(m_i/m_0) * (c_eff/c)^2 = (B^2/A) * (A/B)^2 = A = E_0/(m_0 c^2)`);
-    (ii) Exact 3-way no-go for EVERY `alpha = p/q > 0` (`p, q > 0`) when imposing
-         `m_i/m_0 = B^2/A = q^2/(q + p)^2` (cleared: `B_n^2 * A_d * (q+p)^2 = A_n * B_d^2 * q^2`):
-         - Impossible to have BOTH `c_eff = c` (`A_n * B_d = B_n * A_d`) AND `E_0 = m_0 c^2` (`A_n = A_d`);
-         - Vertex R1 (`A = 1`): forces `B = q/(q+p)` => `c_eff/c = (q+p)/q > 1` (strictly superluminal)
-           AND zero stationary redshift (`A = 1`);
-         - Vertex R2 (`c_eff = c`, i.e. `A = B`): forces `A = B = q^2/(q+p)^2 < q/(q+p) < 1`
-           (quadratic rest-energy/frequency shift `(1+alpha)^(-2)`, NOT `(1+alpha)^(-1)`);
-         - Vertex R3 (`B = 1`): forces `A = (q+p)^2/q^2 > 1` (breaks both luminality and rest energy). -/
+/-- B4.4: A ring rearrangement and a positive rational algebraic system under B²/A = q²/(q+p)²; A=B and A=1 cannot both hold. No statement about observational gravitational conditions -/
 theorem relativistic_static_metric_nogo_triangle :
     (∀ {R : Type} [CR R] (A B : R),
       CR.mul (CR.sq B) (CR.sq A) = CR.mul A (CR.mul A (CR.sq B))) ∧
@@ -2611,11 +2519,7 @@ theorem relativistic_static_metric_nogo_triangle :
           rw [Int.sub_mul] at this; omega
       exact ⟨hquad, hgt⟩
 
-/-- Theorem B4.5 (Conformal Scalar-Field Noether Momentum Conservation over ANY `CR R` & Witness):
-    Promoting `alpha` to a dynamical conformal scalar field restores exact total momentum conservation
-    `dP_particles/dt + dP_field/dt = 0` identically over ANY commutative ring `CR R` when internal
-    potential forces obey `F1V + F2V = 0` and field momentum receives the conformal source
-    `-(m1*om1*om1'*v1^2 + m2*om2*om2'*v2^2)` (exact rational witness `dP_particles = -66/25 = -dP_field`). -/
+/-- B4.5: Bookkeeping identity: the internal-force sum is assumed zero and the added field term is defined as the negative sum of the two conformal terms. No action, field equation or Noether derivation -/
 theorem aqual_scalar_noether_momentum_conservation {R : Type} [CR R]
     (F1V F2V m1 om1 om1' v1 m2 om2 om2' v2 : R) (h3rd : CR.add F1V F2V = CR.zero) :
     let F1c := CR.mul (CR.mul (CR.mul m1 om1) om1') (CR.sq v1)
