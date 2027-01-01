@@ -26,18 +26,15 @@ At width 3, Lean takes the integer logarithm of zero to be zero, so H(3) is 2. T
 
 ## Reproduce the checks
 
-Run these commands from this directory with Lean 4.37.1 and Python 3.9 or later. The Lean file imports only `Init`. Set `GUARD` to the path of `host_resource_guard.py` for the guarded build.
+Run these commands from this directory with Lean 4.37.1 and Python 3.9 or later. The Lean file imports only `Init`. The following plain commands do not require a resource guard.
 
 ```bash
 set -eu
 sha256sum -c SHA256SUMS.txt
 ISODIR=$(mktemp -d /tmp/lean_carry_iso.XXXXXX)
 trap 'rm -rf "$ISODIR"' EXIT
-guarded_lean() {
-  ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 python3 -I -B "$GUARD" --pool lean --exec -- "$@"
-}
-guarded_lean lean -DwarningAsError=true -o "$ISODIR/CarryWordTransducerHorizon.olean" CarryWordTransducerHorizon.lean
-LEAN_PATH="$ISODIR" guarded_lean leanchecker --fresh CarryWordTransducerHorizon
+lean -DwarningAsError=true -o "$ISODIR/CarryWordTransducerHorizon.olean" CarryWordTransducerHorizon.lean
+LEAN_PATH="$ISODIR" leanchecker --fresh CarryWordTransducerHorizon
 python3 -I -B verify_carry_horizon.py > "$ISODIR/default"
 python3 -I -O -B verify_carry_horizon.py > "$ISODIR/optimised"
 python3 -I -B -W error verify_carry_horizon.py > "$ISODIR/warnings"
@@ -45,5 +42,7 @@ cmp "$ISODIR/default" "$ISODIR/optimised"
 cmp "$ISODIR/default" "$ISODIR/warnings"
 cat "$ISODIR/default"
 ```
+
+A local `host_resource_guard.py`, if available, can optionally wrap the two Lean commands. It is not included in the repository and is not required for the direct replay.
 
 The verifier checks every word at widths 3 to 16. It follows both starting values at 144 widths up to 4099 bits. It also uses a binary decision diagram to track sets of words at widths 3, 11 and 19. The optional `--obdd` flag extends this last check to selected widths up to 131 bits.
