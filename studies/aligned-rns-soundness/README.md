@@ -6,11 +6,11 @@ Pure-`Init` Lean 4.37.1 formalization proving correctness of aligned Chinese Rem
 
 - `AlignedRnsSoundness.lean`: 1,048 lines, 71 theorems, importing only `Init` (no Mathlib, no `sorry`, no `admit`, no custom axioms, no `native_decide`).
 
-  - Proves `crt_recovers`: unique balanced reconstruction inside `(-P/2, P/2]` from pairwise coprime moduli.
+  - Proves `crt_recovers`: exact reconstruction from pairwise coprime moduli when `2|S| < P` (strictly inside `(-P/2, P/2)`). The centered representative range is `[-P/2, P/2)`, not a guarantee of recovery at the positive half-period endpoint.
 
-  - Proves `dot_crt_exact`: modular inner products reconstruct exact signed integer dot products under a Cauchy-Schwarz norm gate.
+  - Proves `dot_crt_exact`: modular inner products reconstruct exact signed integer dot products under entrywise bounds `|a_k| <= A`, `|b_k| <= B` and strict capacity `2 n A B < P`.
 
-  - Proves `aligned_rns_sign_certificate`: the reconstructed integer sign matches the exact dot sign whenever the aligned residue window covers the dot magnitude.
+  - Proves `aligned_rns_sign_certificate`: sign agreement for a dyadic sum, with strict residue capacity and a dominance margin `ts.length < |alignedSum|`. Capacity alone does not imply sign agreement.
 
   - Separates aligned fixed-point scaling from unaligned dyadic sums and includes Gaussian splitting and quaternion noncommutativity facts.
 
