@@ -1,0 +1,12 @@
+name = "statementsOnly"
+defaultTargets = ["StatementsOnly"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# One library whose roots are the 41 statement files, so `lake build` elaborates each of them.
+[[lean_lib]]
+name = "StatementsOnly"
+roots = ["AbcInequalityFields", "AbcInequalityRationals", "AbcInequalityRelative", "ArtinHolomorphy", "BogomolovMiyaokaYau", "BombieriLangConjecture", "BombieriLangHeights", "BombieriLangHypersurface", "ClassGroupsAndFields", "DedekindConjecture", "EffectiveFaltings", "EffectiveFaltingsCosets", "EffectiveMordell", "EffectiveMordellSharp", "EffectiveRidout", "EffectiveRoth", "EffectiveShafarevich", "EffectiveSubspace", "ErdosSzemeredi", "ExtendedRiemannHypothesis", "FourTermEquation", "FueterPolyaConjecture", "FueterPolyaExplicit", "HeightConjecture", "LangSilvermanConjecture", "MordellPlaneCurves", "PolynomialValues", "SerreUniformityQuestion", "ShafarevichVarieties", "SharpMordellConjecture", "SkolemPositivity", "SkolemProblem", "SzpiroConjecture", "SzpiroConjectureSharp", "TorsionConjecture", "UniformBombieriLang", "UniformMordellCount", "UniformMordellCountSharp", "VojtaConjecture", "ZilberPinkConjecture", "ZilberPinkHeights"]
