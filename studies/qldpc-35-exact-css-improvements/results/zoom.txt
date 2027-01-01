@@ -1,0 +1,9 @@
+period 20 w 8 target 8 paired 1988763 girth6 28058 pass 0
+hit 138 46 8 8 | 8 14 | 2 | 20 | 16 | 22 | 19 5 | 3 | 6 | 0 10 | 21 4 | 13 | 21
+hit 138 46 8 8 | 3 | 21 9 | 12 | 15 8 | 12 | 17 | 9 | 12 | 14 2 | 8 | 10 | 5 22
+period 23 w 8 target 8 paired 647874 girth6 18596 pass 2
+period 19 w 8 target 8 paired 1977617 girth6 28289 pass 0
+period 18 w 8 target 8 paired 1966687 girth6 17163 pass 0
+period 17 w 8 target 8 paired 1955247 girth6 16809 pass 0
+period 16 w 8 target 8 paired 1941669 girth6 8994 pass 0
+period 14 w 8 target 7 paired 1909701 girth6 3447 pass 0

@@ -1,0 +1,14 @@
+160-8-14-w6 X supports 840 sets 160 520 0 Z supports 840 sets 160 520 0
+candidate 160-8-14-w6 156 8 13 6 | 21 63 | 12 81
+168-10-14 X supports 2352 sets 168 42 0 Z supports 2352 sets 168 42 0
+candidate 168-10-14 164 10 13 6 | 131 141 | 43 63
+192-12-14 X supports 768 sets 192 2388 1728 0 Z supports 768 sets 192 2388 1728 0
+candidate 192-12-14 186 12 13 6 | 46 81 94 | 6 31 83
+168-14-14 X supports 546 sets 168 2016 0 Z supports 546 sets 168 2016 0
+candidate 168-14-14 164 14 13 7 | 48 79 | 120 163
+146-18-14 X supports 2482 sets 146 73 0 Z supports 2482 sets 146 73 0
+candidate 146-18-14 142 18 13 8 | 21 58 | 94 131
+168-20-14 X supports 264 sets 168 3948 10500 0 Z supports 264 sets 168 3948 10500 0
+candidate 168-20-14 162 20 13 8 | 24 29 92 | 132 147 158
+180-22-14 X supports 360 sets 180 4095 4770 0 Z supports 360 sets 180 4095 4770 0
+candidate 180-22-14 174 22 13 8 | 17 68 83 | 98 121 143
