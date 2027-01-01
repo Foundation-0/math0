@@ -1,0 +1,10 @@
+name = "Delta3Lifting"
+version = "0.1.0"
+defaultTargets = ["Delta3Lifting"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Delta3Lifting"
