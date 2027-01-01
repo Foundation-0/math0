@@ -8,7 +8,7 @@ This standalone study contains 95 Lean declarations and finite exact Python chec
 
 - `check_axioms.lean`: `#print axioms` audit covering all 95 public theorems (14 zero-axiom, 9 `[propext, Classical.choice]`, 72 `[propext, Classical.choice, Quot.sound]`, zero custom or compiler axioms).
 
-- `verify_pal_lorentzian_aklt_hankel_cf.py`: self-contained Python 3 standard-library verifier using `int` and `fractions.Fraction` across 11 checks (1,334 lines; zero floats, zero bare `assert` statements).
+- `verify_pal_lorentzian_aklt_hankel_cf.py`: self-contained Python 3 standard-library verifier using `int` and `fractions.Fraction` across 11 checks (1,329 lines; zero floats, zero bare `assert` statements).
 
 - `SHA256SUMS.txt`: SHA-256 manifest sealing the study files.
 
@@ -43,4 +43,13 @@ sha256sum -c SHA256SUMS.txt
 
 ## Attribution
 
-The study uses classical Legendre, Kummer and Wallis arithmetic, not a claim of priority. Other names and identifiers in the original material (including Brändén–Huh, Paper I, SFT, kernels#134, Ogata, Pickett–Coleman and numbered corollaries) are not independently sourced here. They are withdrawn as attributions or verified external statements; legacy declaration identifiers may remain. This release claims only the stated arithmetic and finite tests. No Ising, Lorentzian-polynomial, physical spin-chain or spectral-gap theorem is formalized.
+The study uses classical Legendre, Kummer and Wallis arithmetic, not a claim of priority. The following are antecedents named in the original study or verifier. The two arXiv listings and public PR listing were checked for identity; the mathematical correspondence to these sources has not been verified here.
+
+- Petter Brändén and June Huh, [Lorentzian polynomials](https://annals.math.princeton.edu/2020/192-3/p04), Annals of Mathematics 192 (2020), 821–891. Background for Pillar 1's original terminology; actual source version and graph-to-coefficient reduction are not established.
+- Jinzheng Li, Yuqi Li, Yidi Qi and Hao-Yu Sun, [Differential Transcendence and Non-Holonomicity of the Three-Dimensional Ising Model, arXiv:2612.02396v1](https://arxiv.org/abs/2612.02396v1), identified as Paper I in the verifier, with references to Theorems 3.1, 4.5 and 6.4. The cited statements and their relationship to the finite checks are not independently verified.
+- The verifier identifies its SFT antecedent as [Zenodo record 25639992](https://zenodo.org/records/25639992), with references to Theorems 18, 23–27, 35–36 and others. The record could not be retrieved in this correction; title, author, version and theorem correspondence remain unverified.
+- Stefan Teufel, [Edge spins and the low-energy spectrum of open quantum spin chains, arXiv:2612.48330v1](https://arxiv.org/abs/2612.48330v1), named in the verifier for Pillar 3 (Corollaries 4.4, 4.5, 7.8, 8.5 and Proposition 6.2). Neither these numbered statements nor the all-length physical correspondence of the closed forms checked here is independently verified.
+- [Moissanite-Labs/kernels #134](https://github.com/Moissanite-Labs/kernels/pull/134), an original identifier for the Hankel/valuation antecedent; the exact source commit used is unknown and its claims are not verified in this package.
+- The original Ogata and Pickett–Coleman labels do not specify a unique source or version. Their exact sources could not be identified from the study. These names are retained as historical identifiers, not verified attributions or claims that their results have been reproduced.
+
+This release claims only the stated arithmetic and finite tests. No Ising, Lorentzian-polynomial, physical spin-chain or spectral-gap theorem is formalized.
