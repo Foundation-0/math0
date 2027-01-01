@@ -1,0 +1,17 @@
+Sharp iterated expansion, stratified subspace descent, and unilateral Case-4 Mobius expansion
+(Lean 4 modules and a Python oracle).
+
+This study builds on lsernau/abc-lean (https://github.com/lsernau/abc-lean), revision
+6b1a33c1a32933e35fb9584b09ac00f74f4eea16, Copyright 2026 Anthropic, PBC, licensed under the Apache License,
+Version 2.0 (see LICENSE). It imports modules of that repository (Lib.*, New.*, Definitions.*, Theorems.*)
+and is not part of it; abc-lean is itself a rewriting of the public Lean proof in the release of Alpoge et al.
+(https://math.mit.edu/~drew/alpoge-anon-claude/). abc-lean is fetched by the build tool at the pinned
+revision (lakefile.toml, lake-manifest.json); it is not included here.
+
+vendored/generic-many-term-abc-and-expansion/ contains nine Lean modules copied verbatim from the math0 pull
+request #202 (branch feat/generic-many-term-abc-and-expansion, commit
+89edf01ae1e777518403e4fde7a6a530e4ecec5e), together with that study's LICENSE and NOTICE, which
+describe their own attribution to abc-lean.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0.
