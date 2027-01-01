@@ -397,8 +397,8 @@ def certify():
         require(left > 0 if j == k else right < 0, "cutoff orientation")
         bounds = floor(left*10**21), ceil(right*10**21)
         require(bounds == expected, "scaled determinant bounds")
-        print(f"PASS 128 steps at {j}/10^18, 10^21 F in [{bounds[0]}, {bounds[1]}]")
-    print(f"PASS {k}/10^18 < theta_* < {k+1}/10^18")
+        print(f"PASS 128 steps at {j}/10^18, propagated 10^21 F interval [{bounds[0]}, {bounds[1]}]")
+    print(f"PASS candidate crossing bracket {k}/10^18 < theta_* < {k+1}/10^18 (conditional on analytic premises)")
     return low, high
 
 
@@ -419,7 +419,7 @@ def dimensions(low, high):
         require(len(included) == n-1-2*k, "strict dimension count")
         counts.append(len(included))
     require(counts == [1, 2, 3, 2, 3, 4, 5, 6], "dimension table")
-    print("PASS H^2 dimensions for n=2..9", counts)
+    print("PASS conditional residue counts for n=2..9", counts)
 
 
 def challenge(low, high):

@@ -872,17 +872,17 @@ set_option maxHeartbeats 400000 in
 theorem upper_sign : bound right false (-2756) = true ∧ bound right true (-2751) = true := by
   decide +kernel
 
-/-- Nonzero residues, with one growing mode in each. -/
+/-- Nonzero residues; assigning one growing mode to each is an unproved analytic premise. -/
 def residues (n : Nat) := List.range' 1 (n-1)
 
 theorem index_three_halves (n : Nat) : (residues n).length = n - 1 :=
   List.length_range'
 
-/-- For a fixed n, beyond r tests whether r > n theta. -/
+/-- Abstract cutoff predicate; its spectral interpretation is not formalized. -/
 def survivors (n : Nat) (beyond : Nat → Bool) : List Nat :=
   (residues n).filter (fun r => beyond r && beyond (n-r))
 
-/-- The characterisation of q as the floor of n theta includes integral n theta. -/
+/-- Conditional residue count given the floor property of beyond, including integral n theta. -/
 theorem index_two (n q : Nat) (beyond : Nat → Bool)
     (floor : ∀ r, beyond r = true ↔ q < r) :
     (survivors n beyond).length = n - 1 - 2*q := by
@@ -929,7 +929,7 @@ theorem rational_index_two (n p d : Nat) (hd : 0 < d) :
   intro r
   rw [decide_eq_true_eq, Nat.div_lt_iff_lt_mul hd]
 
-/-- Agreement of the endpoint floors suffices to count from the enclosure. -/
+/-- Conditional count from a supplied enclosure of the abstract predicate; not a spectral theorem. -/
 theorem enclosed_indices (n : Nat) (beyond : Nat → Bool)
     (bounds : ∀ r, (n*right < r*scale → beyond r = true) ∧
       (beyond r = true → n*left < r*scale))
