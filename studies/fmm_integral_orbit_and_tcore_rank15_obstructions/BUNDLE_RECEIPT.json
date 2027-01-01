@@ -1,0 +1,96 @@
+{
+  "certificate_sha256": "47bf9de0dedd3a983bbe7d955455c6e88868ba4e4dcbd9069a88ecf1d2604064",
+  "check_stdout_sha256": "211ecc9e8b4c56664b8d208f43e738a5013ad9957617067ee47828bc4f1d70f2",
+  "controls": {
+    "certificate_cases": 14,
+    "certificate_crash_controls": 12,
+    "certificate_rejections": 28,
+    "certificate_stage_bypasses": 2,
+    "crash_as_kill": 0,
+    "crash_selfcheck": 2,
+    "math_crash_controls": 12,
+    "semantic_crashes": 0,
+    "semantic_kills": 28,
+    "semantic_mutants": 28,
+    "semantic_pairs": 14,
+    "semantic_survivors": 0
+  },
+  "core": {
+    "annihilator": [
+      19,
+      167,
+      180
+    ],
+    "eligible_first_factors": 89,
+    "invertible_slices": 72,
+    "lower_bound": 15,
+    "passing_first_factors": 41,
+    "rings": [
+      "F_2",
+      "Z"
+    ],
+    "spaces": 16,
+    "survivor_rank": 6,
+    "target": 19,
+    "tight_slices": 52,
+    "triples": 6216
+  },
+  "guards": {
+    "ast": 23,
+    "manifest": 9,
+    "path": 36
+  },
+  "manifest_entries": 8,
+  "orbit": {
+    "components": [
+      {
+        "a_maxima": [
+          10,
+          8,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "forbidden": [
+          384,
+          256,
+          0
+        ],
+        "words": [
+          576,
+          576,
+          0
+        ]
+      },
+      {
+        "a_maxima": [
+          10,
+          8,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "forbidden": [
+          384,
+          256,
+          0
+        ],
+        "words": [
+          576,
+          576,
+          0
+        ]
+      }
+    ],
+    "mixed_cap": 12,
+    "pair_witnesses": 256
+  },
+  "pycache": 0,
+  "schema": 1
+}
