@@ -1,0 +1,10 @@
+import Delta2SegreTangent.Arith
+import Delta2SegreTangent.Defs
+import Delta2SegreTangent.Main
+import Delta2SegreTangent.Mod4
+import Delta2SegreTangent.Invariance
+import Delta2SegreTangent.Flattening
+import Delta2SegreTangent.Core222
+import Delta2SegreTangent.Criterion
+import Delta2SegreTangent.Census
+import Delta2SegreTangent.Axioms
