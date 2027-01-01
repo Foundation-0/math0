@@ -5,24 +5,10 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 
 /-!
-Exact rational certificate for the forced gCLM `H²` cliff and the universal
-2D `α`-SQG `Π₂` Hopf obstruction. Pure `Init`. No Mathlib.
-
-`Rat.add`, `Rat.mul`, and `Rat.sub` are irreducible, so concrete identities are
-proved by rewriting to `mkRat` and clearing denominators. The depth-700 Laurent
-tail, the 35 curvature rectangles, and the Rouché discs are exact `Fraction`
-computations in `verify_gclm_sqg_hopf.py`.
-
-Guillotine corrections enforced here:
-
-* `A < a*_{H²} < A + 10⁻⁴⁰`, with the 40-digit rational `A` below;
-* class 0 counts `⌊⌈ρ₊⌉ / 2⌋` positive roots, which at `a = 3/5` (`ρ₊ = 3`) is 1,
-  while `⌊(ρ₊ + 1) / 2⌋` is 2, and the three-site polynomial is `z (z² − 38/9)`;
-* `a = +1` is the only positive rational Blaschke double root;
-* the central weight `9/4` is maximal, and the bracket sits in the rectangle slab
-  `1 < t < 3/2`;
-* `m² + μ² > 0` for every real rational `m` and every `μ ≠ 0`, for every
-  `α = 2 − 2p` with `p ∈ (0, 1]`, including 2D SQG at `α = 1`.
+Auxiliary rational arithmetic for candidate forced gCLM and 2D alpha-SQG
+spectral calculations. No PDE operator, threshold, spectral theorem or
+Hopf theorem is defined or proved here. Literal interval comparisons
+are consistency checks; the Python verifier checks finite rational recurrences.
 
 A shared 25-term continued-fraction prefix of two distinct rationals does not
 prove irrationality.
@@ -107,7 +93,7 @@ theorem rat_sq_nonneg (a : Rat) : 0 ≤ a * a := by
     rw [hneg]
     exact Rat.mul_nonneg h h
 
-/-! ### Class-0 half-index law -/
+/-! ### Odd integer count -/
 
 def oddCount : Nat → Nat
   | 0 => 0
@@ -146,7 +132,7 @@ theorem half_index_three_fifths :
     oddCount 3 = 3 / 2 ∧ (3 + 1) / 2 = 2 ∧ oddCount 3 + 1 = (3 + 1) / 2 :=
   ⟨rfl, rfl, rfl⟩
 
-/-! ### 40-digit bracket -/
+/-! ### Literal 40-digit interval consistency -/
 
 def ANum : Int := 10689464687299591909715673570615821497662
 
@@ -180,42 +166,42 @@ def cfGo : Nat → Int → Nat → List Nat
 def cfPrefix25 : List Nat :=
   [1, 14, 1, 1, 61, 1, 9, 1, 1, 2, 2, 9, 1, 5, 2, 30, 27, 6, 1, 3, 3, 1, 1, 1, 3]
 
-theorem bracket_lower : lower19 < A := by
+theorem literal_bracket_lower : lower19 < A := by
   unfold lower19 A
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem bracket_width : A < A + width40 := by
+theorem literal_bracket_width : A < A + width40 := by
   unfold A width40
   rw [mkRat_add_mkRat ANum 1 (by decide) (by decide)]
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem bracket_upper : A + width40 < upper19 := by
+theorem literal_bracket_upper : A + width40 < upper19 := by
   unfold A width40 upper19
   rw [mkRat_add_mkRat ANum 1 (by decide) (by decide)]
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem falsified_below : printed35 + ulp35 < A := by
+theorem earlier_literal_below : printed35 + ulp35 < A := by
   unfold printed35 ulp35 A
   rw [mkRat_add_mkRat printedNum 1 (by decide) (by decide)]
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem bracket_above_one : (1 : Rat) < A := by
+theorem literal_bracket_above_one : (1 : Rat) < A := by
   unfold A
   have h1 : (1 : Rat) = mkRat 1 1 := rat_nat 1
   rw [h1]
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem bracket_below_four_thirds : A + width40 < (4 : Rat) / 3 := by
+theorem literal_bracket_below_four_thirds : A + width40 < (4 : Rat) / 3 := by
   have h4 : (4 : Rat) / 3 = mkRat 4 3 := of_div 4 3
   unfold A width40
   rw [mkRat_add_mkRat ANum 1 (by decide) (by decide), h4]
   exact q_lt (by decide) (by decide) (by decide)
 
-theorem bracket_nests :
+theorem literal_bracket_nests :
     lower19 < A ∧ A < A + width40 ∧ A + width40 < upper19 ∧
     printed35 + ulp35 < A ∧ (1 : Rat) < A ∧ A + width40 < (4 : Rat) / 3 :=
-  ⟨bracket_lower, bracket_width, bracket_upper, falsified_below, bracket_above_one,
-    bracket_below_four_thirds⟩
+  ⟨literal_bracket_lower, literal_bracket_width, literal_bracket_upper, earlier_literal_below, literal_bracket_above_one,
+    literal_bracket_below_four_thirds⟩
 
 theorem cf_low : cfGo 25 ANum (10 ^ 40) = cfPrefix25 := by
   decide
@@ -232,7 +218,7 @@ theorem prefix_does_not_separate :
     A ≠ A + width40 := by
   refine ⟨?_, ?_⟩
   · rw [cf_low, cf_high]
-  · exact Rat.ne_of_lt bracket_width
+  · exact Rat.ne_of_lt literal_bracket_width
 
 /-! ### `a = 3/5` characteristic polynomial -/
 
@@ -354,19 +340,19 @@ theorem at_most_one_positive (x y : Rat) (hx : 0 < x) (hy : 0 < y)
     rw [hyx] at hy
     exact False.elim ((Rat.not_lt.2 (Rat.le_of_lt hxneg)) hy)
 
-/-! ### Blaschke / Pringsheim uniqueness of `a = +1` -/
+/-! ### Difference-of-squares and removable-link algebra -/
 
 theorem diff_of_squares (p q : Int) : q * q - p * p = (q - p) * (q + p) := by
   grind
 
-theorem blaschke_unique (p q : Nat) (h : p * p = q * q) : p = q :=
+theorem nat_square_injective (p q : Nat) (h : p * p = q * q) : p = q :=
   Nat.mul_self_inj.mp h
 
-theorem pringsheim (p q : Nat) (hp : p < q) : p * p < q * q :=
+theorem nat_square_strict_mono (p q : Nat) (hp : p < q) : p * p < q * q :=
   Nat.mul_self_lt_mul_self hp
 
-theorem pringsheim_gap (p q : Nat) (hp : p < q) : 0 < q * q - p * p := by
-  have h := pringsheim p q hp
+theorem nat_square_gap_pos (p q : Nat) (hp : p < q) : 0 < q * q - p * p := by
+  have h := nat_square_strict_mono p q hp
   omega
 
 theorem link_numerator_pos (p q : Nat) (hp : p < q) :
@@ -495,19 +481,19 @@ theorem t_strict_mono (a b : Rat) (ha : 0 < a) (hab : a < b) :
   exact hshift
 
 theorem zero_lt_upper : (0 : Rat) < A + width40 :=
-  rat_lt_trans (rat_lt_trans zero_lt_one bracket_above_one) bracket_width
+  rat_lt_trans (rat_lt_trans zero_lt_one literal_bracket_above_one) literal_bracket_width
 
 theorem zero_lt_four_thirds : (0 : Rat) < (4 : Rat) / 3 :=
-  rat_lt_trans zero_lt_upper bracket_below_four_thirds
+  rat_lt_trans zero_lt_upper literal_bracket_below_four_thirds
 
 theorem rectangle_slab :
     (1 : Rat) < 3 - 2 / (A + width40) ∧
     3 - 2 / (A + width40) < 3 / 2 := by
   have hpos1 : (0 : Rat) < 1 := zero_lt_one
-  have hA : (1 : Rat) < A + width40 := rat_lt_trans bracket_above_one bracket_width
+  have hA : (1 : Rat) < A + width40 := rat_lt_trans literal_bracket_above_one literal_bracket_width
   have hlow := t_strict_mono 1 (A + width40) hpos1 hA
   rw [trace_at_one] at hlow
-  have hhigh := t_strict_mono (A + width40) ((4 : Rat) / 3) zero_lt_upper bracket_below_four_thirds
+  have hhigh := t_strict_mono (A + width40) ((4 : Rat) / 3) zero_lt_upper literal_bracket_below_four_thirds
   rw [trace_at_four_thirds] at hhigh
   exact ⟨hlow, hhigh⟩
 
@@ -516,9 +502,9 @@ theorem bracket_times_in_slab :
     3 - 2 / A < 3 - 2 / (A + width40) ∧
     3 - 2 / (A + width40) < 3 / 2 := by
   have hpos1 : (0 : Rat) < 1 := zero_lt_one
-  have hApos : (0 : Rat) < A := rat_lt_trans zero_lt_one bracket_above_one
-  have h1 := t_strict_mono 1 A hpos1 bracket_above_one
-  have h2 := t_strict_mono A (A + width40) hApos bracket_width
+  have hApos : (0 : Rat) < A := rat_lt_trans zero_lt_one literal_bracket_above_one
+  have h1 := t_strict_mono 1 A hpos1 literal_bracket_above_one
+  have h2 := t_strict_mono A (A + width40) hApos literal_bracket_width
   rw [trace_at_one] at h1
   exact ⟨h1, h2, rectangle_slab.2⟩
 
@@ -536,23 +522,23 @@ theorem odd_class (n : Nat) (hn : 0 < n) (ho : n % 2 = 1) :
   have hcast : (n : Rat) = 2 * ((n / 2 : Nat) : Rat) + 1 := by exact_mod_cast hmul
   grind
 
-/-! ### Universal `Π₂` Hopf identity -/
+/-! ### Sum-of-squares identities and parameter arithmetic -/
 
 def alpha (p : Rat) : Rat := 2 - 2 * p
 
-theorem hopf_pos (m μ : Rat) (hμ : μ ≠ 0) : 0 < m ^ 2 + μ ^ 2 := by
+theorem sum_squares_pos_of_second_ne_zero (m μ : Rat) (hμ : μ ≠ 0) : 0 < m ^ 2 + μ ^ 2 := by
   have hm : 0 ≤ m ^ 2 := Lean.Grind.OrderedRing.sq_nonneg (a := m)
   have hμ2 : 0 < μ ^ 2 := Lean.Grind.OrderedRing.sq_pos (a := μ) hμ
   grind
 
-/-- Cleared one-step symmetric `Π₂` determinant `(z m − μ γ)² + (μ m)²`. -/
-theorem pi2_dispersion_pos (z m c μ : Rat) (h : μ * m ≠ 0) :
+/-- Positive affine sum of squares; no identification with a spectral determinant. -/
+theorem affine_sum_squares_pos (z m c μ : Rat) (h : μ * m ≠ 0) :
     0 < (z * m - c) ^ 2 + (μ * m) ^ 2 :=
-  hopf_pos (z * m - c) (μ * m) h
+  sum_squares_pos_of_second_ne_zero (z * m - c) (μ * m) h
 
-theorem pi2_no_real_root (z m c μ : Rat) (h : μ * m ≠ 0) :
+theorem affine_sum_squares_ne_zero (z m c μ : Rat) (h : μ * m ≠ 0) :
     (z * m - c) ^ 2 + (μ * m) ^ 2 ≠ 0 :=
-  Rat.ne_of_gt (pi2_dispersion_pos z m c μ h)
+  Rat.ne_of_gt (affine_sum_squares_pos z m c μ h)
 
 theorem euler_alpha : alpha 1 = 0 := by
   unfold alpha
@@ -644,7 +630,7 @@ theorem euler_quartic_pos (u : Rat) : 0 < 25 * u * u - 5 * u + 9 := by
 
 theorem euler_one_step_positive (z : Rat) (hz : z ≠ 0) :
     0 < (z * z - 3 / 5) ^ 2 + (1 * z) ^ 2 :=
-  pi2_dispersion_pos z z (3 / 5) 1 (by simpa using hz)
+  affine_sum_squares_pos z z (3 / 5) 1 (by simpa using hz)
 
 /-- `β² + s² − 1` at the `Π₂` sites: negative on `±1/2`, positive on `±3/2`. -/
 theorem pi2_site_half : (1 : Rat) / 4 + (1 / 2) * (1 / 2) < 1 := by grind
@@ -657,7 +643,7 @@ theorem pi2_site_minus_three_half : (1 : Rat) < 1 / 4 + (1 / 2 - 2) * (1 / 2 - 2
 
 theorem pi2_beta_gap : (1 : Rat) / 4 < 3 / 4 := by grind
 
-theorem pi2_index_two :
+theorem four_site_sign_checks :
     ((1 : Rat) / 4 + (1 / 2) * (1 / 2) < 1) ∧
     ((1 : Rat) / 4 + (1 / 2 - 1) * (1 / 2 - 1) < 1) ∧
     ((1 : Rat) < 1 / 4 + (1 / 2 + 1) * (1 / 2 + 1)) ∧
@@ -665,7 +651,7 @@ theorem pi2_index_two :
     ((1 : Rat) / 4 < 3 / 4) :=
   ⟨pi2_site_half, pi2_site_minus_half, pi2_site_three_half, pi2_site_minus_three_half, pi2_beta_gap⟩
 
-/-! ### Class-0 root bracket, proved on the ordered field -/
+/-! ### Rational polynomial root bounds -/
 
 theorem sq_sub_sq (a b : Rat) : a ^ 2 - b ^ 2 = (a - b) * (a + b) := by
   grind
@@ -744,7 +730,7 @@ theorem eval_class0 (z : Rat) :
   simp [evalPoly, Rat.add_zero, Rat.zero_add, Rat.mul_zero]
   grind
 
-theorem class0_half_index_bracket :
+theorem three_site_polynomial_arithmetic :
     oddCount 3 = 1 ∧ (3 + 1) / 2 = 2 ∧
       (∀ x : Rat, 0 < x → 9 * x ^ 2 = 38 → (2 : Rat) < x ∧ x < 3) ∧
       (∀ x y : Rat, 0 < x → 0 < y → 9 * x ^ 2 = 38 → 9 * y ^ 2 = 38 → x = y) :=
@@ -876,7 +862,7 @@ end ForcedGCLMSQGHopf
 
 #print axioms ForcedGCLMSQGHopf.oddCount_eq_half
 #print axioms ForcedGCLMSQGHopf.half_index_three_fifths
-#print axioms ForcedGCLMSQGHopf.bracket_nests
+#print axioms ForcedGCLMSQGHopf.literal_bracket_nests
 #print axioms ForcedGCLMSQGHopf.cf_prefix
 #print axioms ForcedGCLMSQGHopf.prefix_does_not_separate
 #print axioms ForcedGCLMSQGHopf.a_three_fifths
@@ -885,8 +871,8 @@ end ForcedGCLMSQGHopf
 #print axioms ForcedGCLMSQGHopf.three_fifths_characteristic
 #print axioms ForcedGCLMSQGHopf.three_fifths_sign_change
 #print axioms ForcedGCLMSQGHopf.at_most_one_positive
-#print axioms ForcedGCLMSQGHopf.blaschke_unique
-#print axioms ForcedGCLMSQGHopf.pringsheim_gap
+#print axioms ForcedGCLMSQGHopf.nat_square_injective
+#print axioms ForcedGCLMSQGHopf.nat_square_gap_pos
 #print axioms ForcedGCLMSQGHopf.link_vanishes_iff
 #print axioms ForcedGCLMSQGHopf.removable_at_one
 #print axioms ForcedGCLMSQGHopf.not_removable_at_three_fifths
@@ -897,12 +883,12 @@ end ForcedGCLMSQGHopf
 #print axioms ForcedGCLMSQGHopf.rectangle_slab
 #print axioms ForcedGCLMSQGHopf.even_class
 #print axioms ForcedGCLMSQGHopf.odd_class
-#print axioms ForcedGCLMSQGHopf.hopf_pos
-#print axioms ForcedGCLMSQGHopf.pi2_no_real_root
+#print axioms ForcedGCLMSQGHopf.sum_squares_pos_of_second_ne_zero
+#print axioms ForcedGCLMSQGHopf.affine_sum_squares_ne_zero
 #print axioms ForcedGCLMSQGHopf.sqg_alpha
 #print axioms ForcedGCLMSQGHopf.alpha_interval
-#print axioms ForcedGCLMSQGHopf.pi2_index_two
+#print axioms ForcedGCLMSQGHopf.four_site_sign_checks
 #print axioms ForcedGCLMSQGHopf.euler_quartic_pos
 #print axioms ForcedGCLMSQGHopf.euler_one_step_positive
-#print axioms ForcedGCLMSQGHopf.class0_half_index_bracket
+#print axioms ForcedGCLMSQGHopf.three_site_polynomial_arithmetic
 #print axioms ForcedGCLMSQGHopf.barrier_certificate

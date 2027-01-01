@@ -1,17 +1,7 @@
-"""Exact rational certificate for the forced gCLM H^2 cliff and 2D alpha-SQG Hopf law.
+"""Finite exact rational arithmetic and interval tests for candidate gCLM/SQG reductions.
 
-Guillotine corrections enforced here:
-- a*_H2 lies strictly between A and A + 10^{-40}
-  (A = 1.0689464687299591909715673570615821497662), not at the falsified 35-digit decimal.
-- Class-0 half-index is floor(ceil(rho_+)/2). At a = 3/5, rho_+ = 3 and the count is 1,
-  while floor((rho_+ + 1)/2) is 2.
-- a = +1 is the unique positive rational with a double Blaschke root and a removable s = 1 link.
-- Rectangle jets plus the central-fibre barrier give zero H^2 growing modes for every n >= 2
-  above the threshold.
-- The Pi_2 determinant m^2 + mu^2 has no real root, and each listed alpha in [0, 2),
-  including 2D SQG at alpha = 1, has a simple first-quadrant Hopf disc of radius 10^{-12}.
-
-Integer and Fraction arithmetic only. No assert statements.
+The recurrence, terminal boxes, spectral interpretation and infinite-tail
+enclosures are not proved here. See README.md for scope.
 """
 
 from fractions import Fraction
@@ -256,7 +246,7 @@ def at_cut(a, x=HALF, depth=160, order=8, width=64, start=5, grid=10**42):
 
 
 def h2_cliff():
-    """40-digit bracket, nested 19-digit enclosure, and the falsified 35-digit decimal."""
+    """Propagated endpoint signs and consistency of supplied decimal intervals."""
     for numerator, low, high in (
         (10689464687299591909, -14154, -14107),
         (10689464687299591910, 5590, 5638),
@@ -387,8 +377,8 @@ def weight_of(x):
     return 2 + x * (ONE - x)
 
 
-def no_growing_modes(low, high, centre):
-    """Above A + 10^{-40} every class of every n >= 2 is past the H^2 cliff."""
+def finite_weight_checks(low, high, centre):
+    """Check candidate endpoint and weight arithmetic for n=2..48."""
     weight_polynomials()
     need(centre is not None and not centre.bad, "upper-endpoint interval")
     delta = centre.l - Fraction(3, 2)
@@ -605,7 +595,7 @@ def class0_half_index():
 
 
 def blaschke_unique_one():
-    """a = +1 is the only positive rational with a double root and a vanishing s = 1 link."""
+    """Difference-of-squares and vanishing-link algebra on rational inputs."""
     pvar = zvar(0, 2)
     qvar = zvar(1, 2)
     disc = qvar * qvar + -(pvar * pvar)
@@ -727,7 +717,7 @@ def root_test(p, depth, real_text, imag_text):
 
 
 def pi2_index():
-    """Negative Pontryagin count at beta = x = 1/2 is 2 for every alpha."""
+    """Four-site sign checks at beta = x = 1/2."""
     beta2 = Fraction(1, 4)
     need(beta2 + HALF * HALF < 1, "site +1/2 is negative")
     need(beta2 + (HALF - 1) * (HALF - 1) < 1, "site -1/2 is negative")
@@ -832,18 +822,18 @@ def main():
     blaschke_unique_one()
     rectangles = h2_rectangles()
     low, high, gaps, centre = h2_cliff()
-    no_growing_modes(low, high, centre)
+    finite_weight_checks(low, high, centre)
     roots = sqg_hopf()
     print("CLASS0 counts %s" % " ".join(str(c) for c in counts))
     print("CLASS0 a=3/5 half-index 1 old-floor 2 poly z(z^2-38/9)")
-    print("BLASCHKE a=+1 unique removable double root")
+    print("ALGEBRA a=+1 zero discriminant and removable-link checks")
     print("H2 rectangles %s" % rectangles)
     print("H2 A=10689464687299591909715673570615821497662/10^40")
-    print("H2 bracket A < a* < A+10^{-40}")
+    print("RECURRENCE candidate bracket A to A+10^{-40}, endpoint sign checks")
     print("H2 signed-gap>= %s %s" % (gaps[0], gaps[1]))
-    print("H2 zero growing modes for n>=2 above A+10^{-40}")
-    print("SQG rows %s" % len(roots))
-    print("SQG alpha=1 p=1/2 disc-radius 10^{-12}")
+    print("WEIGHT arithmetic checked for n=2..48; no spectral count established")
+    print("SQG candidate disc checks, rows %s" % len(roots))
+    print("SQG candidate alpha=1 p=1/2 disc-radius 10^{-12}")
     print("GCLM_SQG_HOPF_VERIFY=ALL_PASS")
 
 
