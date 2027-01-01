@@ -19,6 +19,9 @@ import QgkGdnSkiCore
 #print axioms QgkGdnSkiCore.gdn_pythagorean_value_supremum_attained
 #print axioms QgkGdnSkiCore.twoPathWeight_symm
 #print axioms QgkGdnSkiCore.twoPathWeight_endpoints_dominate
+#print axioms QgkGdnSkiCore.unprotectedS_F
+#print axioms QgkGdnSkiCore.unprotectedS_S
+#print axioms QgkGdnSkiCore.unprotectedS_X2
 #print axioms QgkGdnSkiCore.unprotectedS_app_le
 #print axioms QgkGdnSkiCore.unprotectedS_app_of_ne_X2
 #print axioms QgkGdnSkiCore.isX2Tree_unprotectedS_zero

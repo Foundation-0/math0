@@ -5,7 +5,7 @@ Standalone Lean 4.37.1 formalization using only the `Init` prelude (zero externa
 zero `sorry`, zero `admit`, zero `native_decide`, zero `maxHeartbeats` overrides, zero warnings).
 
 1. **Part I (`SU(2^n)` and `Spin(6) = SU(4)` Orbit Rank, Resonance Collapse, and Active-Spectrum Counterexample):**
-   - Stabilizer orbit dimension formula `N^2 - sum m_j^2` (`2N - 2` for a pure state versus
+   - Arithmetic evaluation of the supplied stabilizer orbit dimension formula `N^2 - sum m_j^2` (`2N - 2` for a pure state versus
      `N(N - 1)` for a simple spectrum, giving an `N / 2` rank factor) and `N = 4` (`Spin(6) = SU(4)`)
      Hopf dimensions (`6/15` pure, `9` null, `12/15` simple),
    - Exact `4 x 4` Gaussian-integer commutator check of `12 -> 0` simple-spectrum collapse
@@ -26,11 +26,11 @@ zero `sorry`, zero `admit`, zero `native_decide`, zero `maxHeartbeats` overrides
    - Structural induction proof that the unprotected-`S` leaf count `unprotectedS t = 0` is preserved
      by every `{S, F}` reduction step when splitting `X2 = S * F` is disabled (`SFStep false`),
      so `S` cannot be reached from any binary tree of `X2` leaves without splitting `X2`,
-   - Constructive `X2`-only reductions reaching `S` (`10` copies, `10` steps) and `F` (`13` copies, `15` steps),
+   - Executable `X2`-only reduction examples reaching `S` (`10` copies, `10` steps) and `F` (`13` copies, `15` steps),
      full `{S, F}` reductions reaching `F` (`8` copies, `7` steps) and `S` (`23` steps),
      confluence failure on `F (F S S F) F F` when dropping head-exposure gating, strict leaf-count
      decrease for `{F}`-only steps, and `(S K S, S K K)` size separation versus identical identity action.
-4. **Part IV (3D Mirror Distance Invariance, Lagrange 1-Bit Orientation, and Pauli Triple Trace):**
+4. **Part IV (3D Mirror Distance Invariance, Lagrange Determinant, and Pauli Triple Trace):**
    - Reflection invariance of all 3D squared distances `distSq3 (-u) (-v) = distSq3 u v` paired
      with affine signed-volume negation `orientVol (-p0) (-p1) (-p2) (-p3) = -orientVol p0 p1 p2 p3`,
    - Edge inner-product polarization and Lagrange Gram-determinant identity `(det3 u v w)^2 = gramDet3 u v w`,
@@ -48,7 +48,7 @@ def sumSq : List Nat → Nat
   | [] => 0
   | m :: ms => m * m + sumSq ms
 
-/-- Real dimension `N^2 - sum m_j^2` of the `SU(N)` adjoint orbit through a density matrix. -/
+/-- Arithmetic definition of the supplied orbit dimension formula; no manifold dimension theorem is formalized. -/
 def orbitDim (N : Nat) (mults : List Nat) : Nat :=
   N * N - sumSq mults
 
@@ -661,7 +661,7 @@ theorem stepFOnly_strict_lyapunov {t u : SFTerm} (h : StepFOnly t u) :
       simp [sfSize]
       omega
 
-/-! ## Part IV: 3D Mirror Distance Invariance, Lagrange 1-Bit Orientation, and Pauli Triple Trace -/
+/-! ## Part IV: 3D Mirror Distance Invariance, Lagrange Determinant, and Pauli Triple Trace -/
 
 structure Vec3 where
   x : Int
