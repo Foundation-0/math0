@@ -164,7 +164,7 @@ def sona_walk_pv(m: int, n: int, mask: int) -> dict | None:
 
 
 def verify_pillar_1() -> dict:
-    # 1. All 43 coprime bare grids 1 <= m < n <= 12: 4x torus law + CRT + divisibility
+    # 1. 43 coprime bare grids 1 <= m <= 9, m < n <= 12: 4x torus law + CRT + divisibility
     bare43 = 0
     max_c = 0
     for m in range(1, 10):

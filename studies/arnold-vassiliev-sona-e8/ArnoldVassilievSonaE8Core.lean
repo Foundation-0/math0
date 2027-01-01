@@ -1,23 +1,8 @@
 import Init
 
 /-!
-# Arnold-Vassiliev 4-Way Convergence: Chokwe Sona Vassiliev Laws,
-  SDiff(T^2) & Zeitlin su(3) Curvature Sign-Inversion, Arnold Coxeter Foldings
-  with Exact W_8/4 E_8 Isometry, and Khayyam-Vassiliev Discriminant Strata
-
-Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero `sorry`,
-zero `admit`, zero `native_decide`, zero custom axioms) proving 27 theorems
-across four structural pillars:
-
-- **Pillar 1 (Chokwe Sona x Vassiliev `4x` Torus Law, Universal Bare-Grid
-  Lagrangian `Arf = 0`, Mod-16 Kirchhoff Congruence, & `2x5` `Theta_{1,5,5}`
-  `Arf = 1` Obstruction):** 7 theorems.
-- **Pillar 2 (`SDiff(T^2)` Curvature Collapse, Minimal Positive Island `+17/468`,
-  Zeitlin `su(3)` `5/6` Positive Sign-Inversion, & Fjortoft `E * Omega` Triad):** 8 theorems.
-- **Pillar 3 (Arnold Boundary-Singularity Coxeter Foldings & Exact Integer `W_8/4`
-  Isometry `E_8 = D_8^+ <-> Lambda(H_8)`):** 6 theorems.
-- **Pillar 4 (Khayyam `{r_4 = 0}` Stratum, Arnold `A_{N-1}` Cusp Discriminant, &
-  Vassiliev Legendre-Witt Composite Drop):** 6 theorems.
+Exact algebraic identities and finite examples. Historical names in identifiers
+are labels, not verified source attribution or novelty claims.
 -/
 
 namespace ArnoldVassilievSonaE8Core
@@ -553,8 +538,7 @@ def qDiv (a b : Q) : Q :=
   else qNorm (-a.num * (b.den : Int)) (a.den * b.num.natAbs)
 
 /-! =========================================================================
-    PILLAR 1: Chokwe Sona x Vassiliev 4x Torus Law, Universal Bare-Grid
-    Lagrangian Arf = 0, Mod-16 Kirchhoff Theorem, & 2x5 Theta_{1,5,5}
+    PILLAR 1: Grid Arithmetic, Finite Walk Examples and Quadratic Forms
     ========================================================================= -/
 
 def sonaBareV2 (m n : Nat) : Nat := ((m * m - 1) * (n * n - 1)) / 6
@@ -578,7 +562,7 @@ private theorem not_div3_sq_sub_one_mod3 (k : Nat) (hk : k % 3 ≠ 0) : (k * k -
   have h1 : (k * k) % 3 = 1 := by rcases hr with h | h <;> rw [hmul, h]
   omega
 
-/-- **Theorem 1.1 (Universal Bare-Grid Sona `4x` Torus-Knot Divisibility & Odd-Odd `32 | v_2`):** -/
+/-- **Theorem 1.1 (Arithmetic divisibility of the defined formulas; not a universal walk theorem):** -/
 theorem coprime_grid_v2_div_four_and_thirtytwo (m n : Nat) (hg : Nat.gcd m n = 1) :
     24 ∣ (m * m - 1) * (n * n - 1) ∧
     6 * sonaBareV2 m n = (m * m - 1) * (n * n - 1) ∧
@@ -628,8 +612,7 @@ def conwayAt2i : List Int → Int
   | [] => 0
   | a :: rest => a + (-4) * conwayAt2i rest
 
-/-- **Theorem 1.2 (Universal Levine-Conway `Arf = v_2 mod 2 = (det^2 - 1)/8 mod 2`
-    & Mod-16 Kirchhoff Spanning-Tree Congruence):** -/
+/-- Theorem 1.2: Arithmetic identity for the integer coefficient list and signed value; knot and spanning-tree identifications are not part of the theorem -/
 theorem conway_arf_and_mod16_kirchhoff_universal (a2 : Int) (rest : List Int) (g : Nat) :
     let D := conwayAt2i (1 :: a2 :: rest)
     let tau := if g % 2 = 0 then D else -D
@@ -664,7 +647,7 @@ theorem conway_arf_and_mod16_kirchhoff_universal (a2 : Int) (rest : List Int) (g
     refine ⟨hD16, ?_⟩
     simp only [tau]; split <;> omega
 
--- Universal F_2 Bipartite-Lagrangian Arf = 0 Zero-Count Theorem (for ALL g >= 1, ZERO Classical!)
+-- F_2 quadratic-form zero-count theorem (for ALL g >= 1, ZERO Classical!)
 def finCons {k : Nat} (b : Bool) (v : Fin k → Bool) : Fin (k + 1) → Bool :=
   fun i => if h : i.val = 0 then b else v ⟨i.val - 1, by omega⟩
 
@@ -1045,7 +1028,7 @@ def detIntQ (M : List (List Int)) : Int :=
 def jones74Coeffs : List (Int × Int) :=
   [(1, 1), (2, -2), (3, 3), (4, -2), (5, 3), (6, -2), (7, 1), (8, -1)]
 
-/-- **Theorem 1.4 (Exact `K(G_{2x3}) = LH(7_4)` Refuting Torus-Knot `T(2,3)` Folklore):** -/
+/-- Theorem 1.4: Finite grid walk, separate hand-entered matrix and coefficient list checks; no knot-type identification -/
 theorem sona_2x3_is_lh_7_4_refutes_trefoil_folklore :
     let res := sonaAnalyze 2 3 (fun _ => true)
     let L23 : List (List Int) := [
@@ -1098,8 +1081,7 @@ theorem sona_small_grid_exhaustive_arf_zero_trap :
     (knots23.all fun r => r.v2 % 2 == 0 && r.writhe == -(r.crossings : Int)) = true := by
   decide
 
-/-- **Theorem 1.7 (Minimal 2-Mirror `Arf = 1` Obstructions: `2x5` `Theta_{1,5,5}`
-    and `3x4` Column-1 Cut):** -/
+/-- Theorem 1.7: Two finite cut-grid examples, with separately stated arithmetic; no minimality theorem -/
 theorem sona_2x5_theta_155_minimal_arf1_obstruction :
     let res25 := sonaAnalyze 2 5 (fun i => i != 9 && i != 11)
     let res34 := sonaAnalyze 3 4 (fun i => i != 10 && i != 14)
@@ -1118,11 +1100,11 @@ theorem sona_2x5_theta_155_minimal_arf1_obstruction :
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 /-! =========================================================================
-    PILLAR 2: Arnold SDiff(T^2) Curvature Collapse, Minimal Positive Island
+    PILLAR 2: Arnold SDiff(T^2) Curvature Collapse, Positive Example
     +17/468, Zeitlin su(3) 5/6 Positive Sign-Inversion, & Fjortoft Triad
     ========================================================================= -/
 
-/-- **Theorem 2.1 (Universal `CR R` Arnold `SDiff(T^2)` Curvature Algebraic Collapse):** -/
+/-- **Theorem 2.1 (Ring algebraic identity):** -/
 theorem arnold_sdiff_algebraic_collapse_ring {R : Type} [CR R] (k1 k2 l1 l2 : R) :
     let a := CR.add (CR.sq k1) (CR.sq k2)
     let b := CR.add (CR.sq l1) (CR.sq l2)
@@ -1185,7 +1167,7 @@ theorem arnold_sdiff_algebraic_collapse_ring {R : Type} [CR R] (k1 k2 l1 l2 : R)
       (.mul (.const (-4)) (.mul (.mul xq xq) xS)) (by decide)
   exact ⟨h1, h2, h3⟩
 
-/-- **Theorem 2.2 (Universal Non-Positivity of All Single-Mode `SDiff(T^2)` Curvatures):** -/
+/-- Theorem 2.2: Sign of the stated integer numerator and denominator under the explicit wavevector hypotheses, not a universal sdiffK curvature formula -/
 theorem arnold_sdiff_two_mode_nonpositive_int (k1 k2 l1 l2 : Int)
     (hk : k1 ≠ 0 ∨ k2 ≠ 0) (hl : l1 ≠ 0 ∨ l2 ≠ 0)
     (hplus : k1 + l1 ≠ 0 ∨ k2 + l2 ≠ 0) (hminus : k1 - l1 ≠ 0 ∨ k2 - l2 ≠ 0) :
@@ -1313,8 +1295,7 @@ def sdiffK (u v : SVec) : Q :=
   let den := qSub (qMul (svecInner u u) (svecInner v v)) (qMul (svecInner u v) (svecInner u v))
   qDiv num den
 
-/-- **Theorem 2.3 (Exact Untruncated `SDiff(T^2)` Levi-Civita Curvatures & Minimal
-    Multi-Mode Positive-Curvature Island `K = +17/468 > 0`):** -/
+/-- Theorem 2.3: Explicit finite-mode curvature checks and one positive example +17/468; not a minimality claim -/
 theorem arnold_sdiff_positive_curvature_island_17_468 :
     let uPos : SVec := [((1, 0), qInt 1), ((1, 1), qInt 1)]
     let vPos : SVec := [((2, 0), qInt 1), ((2, 1), qInt 1)]
@@ -1328,7 +1309,7 @@ theorem arnold_sdiff_positive_curvature_island_17_468 :
     sdiffK [((1, 0), qInt 1)] [((1, 1), qInt 1)] = qNorm (-3) 20 ∧
     sdiffK [((1, 1), qInt 1)] [((1, -1), qInt 1)] = qNorm (-1) 2 ∧
     sdiffK [((3, 1), qInt 1)] [((1, 2), qInt 1)] = qNorm (-3) 4 ∧
-    -- Minimal multi-mode positive-curvature island:
+    -- One multi-mode positive-curvature example:
     sdiffK uPos vPos = qNorm 17 468 ∧
     (sdiffK uPos vPos).num > 0 := by
   decide
@@ -1773,7 +1754,7 @@ def z3KQ (u v : Vec4 Q) : Q :=
     1. `z3NablaQ` is torsion-free and metric-compatible on ALL `64` basis triples;
     2. Exact coordinate 2-plane curvatures are `-1/3` on `(1,0)-(0,1)`, `+3/16` on all
        four `{3,6}` planes, and `+5/24` on `(1,1)-(1,2)` — flipping `5/6` planes strictly
-       positive in contrast to `SDiff(T^2)`'s universal `K <= 0`! -/
+       positive in these particular finite checks. -/
 theorem zeitlin_su3_five_of_six_positive_curvature_flips :
     let b0 := z3Basis ⟨0, by decide⟩
     let b1 := z3Basis ⟨1, by decide⟩
@@ -2528,7 +2509,7 @@ private theorem w8_mul_div_int (v : Vec8 Int) (d : Int) (hd : d ≠ 0)
        into `D_8^+`;
     3. Universal two-sided inverse: `G (F v) = v` for ALL `v` with `4 | W_8 v`, and
        `F (G u) = u` for ALL `u` with `2 | W_8 u` (hence exact bijection on all `240` roots!);
-    4. Exact Euclidean inner-product preservation: `2 * dot8 (F v1) (F v2) = dot8 v1 v2`! -/
+    4. Inner-product scaling in stored coordinates (D8+ roots stored doubled, Lambda(H8) unscaled): `2 * dot8 (F v1) (F v2) = dot8 v1 v2`! -/
 theorem walsh_hadamard_W8_div4_isometry_D8plus_to_Lambda_H8 :
     countD8Roots (fun _ => true) = 112 ∧
     sumBits8 (fun x => if bits8Weight x % 2 == 0 then 1 else 0) = 128 ∧
@@ -2610,7 +2591,7 @@ def discCubic {R : Type} [CR R] (a b c : R) : R :=
     (CR.add (CR.mul (CR.ofInt 4) (CR.mul (CR.cube a) c))
             (CR.mul (CR.ofInt 27) (CR.sq c)))
 
-/-- **Theorem 4.1 (Universal `CR R` Khayyam Conic-Pencil = Shifted Ferrari Resolvent of `x * f(x)`
+/-- **Theorem 4.1 (Modern polynomial identity: conic pencil and shifted Ferrari resolvent of `x * f(x)`
     & Spurious `{r_4 = 0}` Tangential Stratum):** -/
 theorem khayyam_resolvent_eq_ferrari_of_x_mul_f {R : Type} [CR R] (a b c r1 r2 r3 u : R) :
     let aR := CR.neg (CR.add (CR.add r1 r2) r3)
@@ -2946,7 +2927,7 @@ def isPrimePower64 (N : Nat) : Bool :=
 /-- **Theorem 4.6 (Strict Composite Separation at `N = 6` & Certified Prime-Power Iff `2 <= N <= 64`):**
     At composite `N = 6`, Arnold `A_5` discriminant order `5` (`disc(x^6 - 2) = 1,492,992`)
     and Newton power-sum blindness (`p_1 = ... = p_5 = 0, p_6 = 12`) remain at full degree `5 = N - 1`,
-    while Vassiliev's topological branching lower bound strictly drops to `vassilievTC64 6 = 4 < 5`
+    while the defined arithmetic quantity strictly drops to `vassilievTC64 6 = 4 < 5`
     (`s_2(6) = s_3(6) = s_5(6) = 2`). Across all `2 <= N <= 64`, `vassilievTC64 N = N - 1`
     iff `N` is a prime power! -/
 theorem vassiliev_composite_N6_strict_separation :
