@@ -22,7 +22,7 @@ def check(cond, msg):
 
 
 # =============================================================================
-# PILLAR 1: Universal Dyadic-Partition Impossibility & Record-Compact
+# PILLAR 1: Universal Dyadic-Partition Impossibility & Explicit
 #           m = 16 Symmetric Graham Counterexamples (D=67/N=69731 & D=53/N=7412)
 # =============================================================================
 
@@ -41,7 +41,7 @@ def verify_pillar1():
         check(all(d[i] >= d[i + 1] for i in range(len(d) - 1)), "Degree sequence not nonincreasing")
         check(sum(d) <= k * b, f"Dyadic partition bound violated at k={k}")
 
-    # 1B. Sharp m = 16 symmetric 0-1 incidence matrix M16 (33 cells, b = 8, 4*8 = 32 < 33)
+    # 1B. Specified m = 16 symmetric 0-1 incidence matrix M16 (33 cells, b = 8, 4*8 = 32 < 33)
     m16_cells = [
         (0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7),
         (1, 0), (1, 1), (1, 8), (1, 9), (1, 10), (1, 11),
@@ -186,7 +186,7 @@ def verify_pillar1():
     check(N_cmp * N_cmp < (1 << (L_cmp - 1)), "Compressed N^2 < 2^(L-1) failed")
     check(4 * len(m16_cells) <= (1 << L_cmp), "Compressed 4|M| <= 2^L failed")
 
-    # Information-theoretic floor: >= 266 masks, locking L = 27, D = 53 as minimal
+    # Arithmetic expression and conditional size-test check; not a proved covering floor.
     floor_masks = 1 + math.comb(9, 2) + math.comb(9, 4) + math.comb(9, 6) + math.comb(9, 8) + 5 + 5
     check(floor_masks == 266, "Mask floor must be 266")
     for L_try in range(3, 27):
@@ -198,6 +198,8 @@ def verify_pillar1():
     ratio_int = n_prev // N_cmp
     check(ratio_int == 78733580827, f"Unexpected reduction ratio {ratio_int}")
 
+    # Legacy JSON keys below retain the archived receipt; mask_lower_bound and
+    # min_diameter_locked are not theorems of lower bound or optimality.
     return {
         "m16_cells": len(m16_cells),
         "b": 8,

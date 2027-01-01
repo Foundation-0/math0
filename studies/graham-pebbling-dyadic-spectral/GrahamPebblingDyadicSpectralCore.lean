@@ -1,5 +1,5 @@
 /-!
-# Graham Pebbling Dyadic Impossibility, Record-Compact Counterexamples,
+# Graham Pebbling Dyadic Impossibility, Explicit Counterexamples,
 # q-Pochhammer DAG Contraction, Cyclotomic-Star Spectral Blindness,
 # and Comb-Scan Order Statistics (`GrahamPebblingDyadicSpectralCore.lean`)
 
@@ -7,20 +7,20 @@ Zero-dependency pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero `sorry
 zero `native_decide` / `ofReduceBool` / `trustCompiler`).
 
 Four Pillars:
-1. **Universal Dyadic-Partition Impossibility & Record-Compact Graham Refutations:**
+1. **Universal Dyadic-Partition Impossibility & Explicit Graham Refutations:**
    - Proves universally that any monotone half-covering incidence system on `m ≤ 2^k - 1`
      active arms satisfies `|M| ≤ k * b` (`m ≤ 15` can never beat `4 * b`).
    - Proves end-to-end `FactorSystem.refutes_graham`: any `FactorSystem` with `4 * b < |M|`
      gives a finite simple connected graph `J` with exact pebbling number `π(J) = 2^D`
      whose Cartesian square `J □ J` fails at `(s, s)` with exact budget `(2^D)^2`,
      refuting universal Graham's conjecture (`¬ UniversalGraham`).
-   - Instantiates the sharp `m = 16` symmetric 0-1 incidence matrix `M16` (`|M16| = 33, b = 8`)
+   - Instantiates the specified `m = 16` symmetric 0-1 incidence matrix `M16` (`|M16| = 33, b = 8`)
      with TWO verified `FactorSystem` counterexamples:
      - Canonical maximal masks (`2,096` masks): **`D = 67, N = 69,731`**.
      - Pure-algebraic compressed cover (`268` masks, pigeonhole-proved, zero brute force):
        **`D = 53, N = 7,412`** (`78.73 billion ×` smaller than `D = 199, N = 583,573,301,090,804`),
-       plus the information-theoretic `≥ 266`-mask floor locking `D = 53` as minimal for `m = 16`.
-2. **Erdős–Ulam #1183(i) Exact `q`-Pochhammer Sharp Constant & Automatic-Word Blow-Ups:**
+       The arithmetic size-test lemma is conditional, not a covering lower bound or optimality theorem.
+2. **Finite `q`-Pochhammer Sharp Constant & Automatic-Word Blow-Ups:**
    - Proves the affine Lyapunov dichotomy (`α > 1 + ρ_max` iff affine works, optimal `7/5 < 2` at `α = 4`),
      the exact finite-depth `q`-Pochhammer DAG bound for ALL `α > 1, ρ_max > 0`, exact extremal
      chain attainment, and exact superlinear obstructions for Thue–Morse (`(n+1)^{5/4}`) and
@@ -457,7 +457,7 @@ theorem fact_dvd_factorial : ∀ {a b : Nat}, a ≤ b → fact a ∣ fact b
 
 /-! ============================================================================
     SECTION 1 (PILLAR 1 — FLAGSHIP):
-    Universal Dyadic-Partition Impossibility & Record-Compact Graham Refutations
+    Universal Dyadic-Partition Impossibility & Explicit Graham Refutations
     ============================================================================ -/
 
 section Pillar1_DyadicImpossibility
@@ -750,7 +750,7 @@ theorem dyadic_partition_impossibility (d : Nat → Nat) (k b : Nat)
 /-- **COROLLARY (`m ≤ 15` Cannot Beat `4 * b`):**
     For ANY `m ≤ 15` active arms with nonincreasing row degrees `d` satisfying half-cover cap `b`,
     the total incidence size satisfies `∑_{i < m} d(i) ≤ 4 * b`.
-    Therefore `m = 16` is the EXACT global minimum number of active arms required for `|M| > 4 * b`! -/
+    Thus the stated half-cover criterion cannot yield `|M| > 4 * b` for at most 15 active arms. -/
 theorem arms_le_15_cannot_beat_4b (d : Nat → Nat) (m b : Nat) (hm : m ≤ 15)
     (hanti : ∀ i j, i ≤ j → d j ≤ d i)
     (hcov : ∀ r, r < 4 →
@@ -1009,7 +1009,7 @@ theorem hasUpperPrice_of_exact {V : Type} [DecidableEq V] {G : Graph V} {P : Nat
   rcases trim_board G B P hge with ⟨A, hAB, hAm⟩
   exact solves_mono G hAB (h A t hAm)
 
-/-- Abstract layered weighted-incidence factor system. -/
+/-- Abstract layered weighted-incidence factor system from Sulaiman Appozai, Cartesian squares violating Graham’s pebbling inequality, Paper B (December 2026), Appozai/Graph-Pebbling at 834ba555884a4e38f516cab622b033887e21a4c6. This module instantiates the framework with M16. See Appozai-LICENSE.txt for upstream terms. -/
 structure FactorSystem where
   Arm : Type
   Mask : Type
@@ -3757,7 +3757,7 @@ theorem factor_exact_price : HasExactPrice F.JGraph (2 ^ F.D) := by
 /-- **MASTER ABSTRACT THEOREM (`FactorSystem.refutes_graham`):**
     ANY `FactorSystem F` with `4 * F.b < F.M.length` yields an end-to-end counterexample
     to Graham's pebbling conjecture on the Cartesian square `J(F) □ J(F)` with exact
-    order `F.N`, exact diameter `F.D = 2*F.L - 1`, exact factor pebbling number `2^F.D`,
+    order `F.N`, parameter `F.D = 2*F.L - 1` (diameter argued outside this module), exact factor pebbling number `2^F.D`,
     an exact-budget `(2^F.D)^2` losing board on `J(F) □ J(F)`, and `¬ UniversalGraham`! -/
 theorem refutes_graham (hgap : 4 * F.b < F.M.length) :
     Connected F.JGraph ∧
@@ -3796,13 +3796,13 @@ end Pillar1_GraphPebblingModel
 
 
 /-! ============================================================================
-    SECTION 1C: Sharp `m = 16` Symmetric `0-1` Incidence Matrix `M16` (`|M| = 33, b = 8`)
-    & Record-Compact Graham Refutations (`D = 67, N = 69,731` AND `D = 53, N = 7,412`)
+    SECTION 1C: Specified `m = 16` Symmetric `0-1` Incidence Matrix `M16` (`|M| = 33, b = 8`)
+    & Explicit Graham Refutations (`D = 67, N = 69,731` AND `D = 53, N = 7,412`)
     ============================================================================ -/
 
 section Pillar1_SharpM16Counterexamples
 
-/-- Exact degree weights of our LP-optimal `16`-active-arm (+ `1` isolated `topArm = 16`) system:
+/-- Exact degree weights of the specified `16`-active-arm (+ `1` isolated `topArm = 16`) system:
     `d = [8, 6, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]`, sum = `33 > 32 = 4 * 8`. -/
 def w16 (i : Nat) : Nat :=
   if i == 0 then 8
@@ -6155,8 +6155,7 @@ def F16_Canonical : FactorSystem where
     rw [List.length_finRange, List.length_attach, maxMasks16_length]
     decide
 
-/-- **Concrete `FactorSystem` B (Pure-Algebraic Compressed Cover: `268` masks, `L = 27, D = 53, N = 7,412`):**
-    `78.73 BILLION ×` fewer vertices and `3.755 ×` smaller diameter than `D = 199, N = 583,573,301,090,804`! -/
+/-- Concrete 268-mask system at L=27, D=53, N=7412; compare with Appozai Paper B’s compact D=199 example -/
 def F16_Compressed : FactorSystem where
   Arm := Fin 17
   Mask := MaskCmp268
@@ -6195,9 +6194,7 @@ def F16_Compressed : FactorSystem where
     rw [List.length_finRange, List.length_attach, masks268_length]
     decide
 
-/-- **FLAGSHIP THEOREM 1A (`graham_disproof_D67_N69731` — Canonical `2,096`-Mask Record):**
-    Zero-search canonical maximal-mask Graham counterexample of exact order `69,731`,
-    diameter `67`, exact pebbling number `2^67`, and exact-budget `(2^67)^2` square failure! -/
+/-- Canonical 2096-mask example of order 69731 with parameter D=67 and exact pebbling number 2^67, with square failure -/
 theorem graham_disproof_D67_N69731 :
     F16_Canonical.D = 67 ∧
     F16_Canonical.N = 69731 ∧
@@ -6219,10 +6216,7 @@ theorem graham_disproof_D67_N69731 :
   rw [hD] at hprice hsq; rw [hN] at hord
   exact ⟨hD, hN, hconn, hord, hprice, hsq, hnotG⟩
 
-/-- **FLAGSHIP THEOREM 1B (`graham_disproof_D53_N7412` — `78.73 BILLION ×` Smaller Record!):**
-    Pure-algebraic `268`-mask Graham counterexample of exact order `7,412`, diameter `53`,
-    exact pebbling number `2^53`, exact-budget `(2^53)^2` square failure, and `¬ UniversalGraham`!
-    Slashes the `D = 199, N = 583,573,301,090,804` record by `3.755×` in diameter and `78.73B×` in order! -/
+/-- Compressed 268-mask example of order 7412 with parameter D=53 and exact pebbling number 2^53, with square failure -/
 theorem graham_disproof_D53_N7412 :
     F16_Compressed.D = 53 ∧
     F16_Compressed.N = 7412 ∧
@@ -6245,12 +6239,7 @@ theorem graham_disproof_D53_N7412 :
   rw [hD] at hprice hsq; rw [hN] at hord
   exact ⟨hD, hN, hconn, hord, hprice, hsq, hnotSq, hnotG⟩
 
-/-- **INFORMATION-THEORETIC FLOOR (`m16_mask_lower_bound_and_D53_optimality`):**
-    Any valid `M16` half-covering mask family `ℱ` (weight `≤ 8`) MUST contain at least
-    `1 + C(9,2) + C(9,4) + C(9,6) + C(9,8) = 256` masks from the `{0}` and `G_3`-even-subset strata
-    (plus `≥ 10` masks containing arm `1` for `{0,1,x}` = `266` total), and for EVERY `|masks| ≥ 256`,
-    `L ≤ 26` fails `(2 + (L - 1) * (17 + |masks|))^2 < 2^(L - 1)` — locking **`L = 27, D = 53`**
-    as the EXACT MINIMUM POSSIBLE DIAMETER of any `m = 16, b = 8` `FactorSystem`! -/
+/-- Arithmetic expression evaluates to 266, and the sufficient size inequality fails for L<=26 if at least 256 masks are assumed. No lower bound on cover size or optimality follows -/
 theorem m16_mask_lower_bound_and_D53_optimality :
     1 + nChoose 9 2 + nChoose 9 4 + nChoose 9 6 + nChoose 9 8 + 5 + 5 = 266 ∧
     (∀ L : Nat, 3 ≤ L → L ≤ 26 → ∀ M_cnt : Nat, 256 ≤ M_cnt →
@@ -6273,7 +6262,7 @@ end Pillar1_SharpM16Counterexamples
 
 /-! ============================================================================
     SECTION 2 (PILLAR 2):
-    Erdős–Ulam #1183(i) Exact `q`-Pochhammer Sharp Constant, Affine Wall &
+    Finite `q`-Pochhammer Sharp Constant, Affine Wall &
     Automatic-Word Superlinear Obstructions (Thue–Morse & Rudin–Shapiro)
     ============================================================================ -/
 
