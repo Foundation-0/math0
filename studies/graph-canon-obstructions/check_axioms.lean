@@ -1,0 +1,27 @@
+import GraphCanonObstructionsCore
+
+open GraphCanonObstructionsCore
+
+#print axioms b1_sub_unimodular_inverse
+#print axioms m2_gram_eq_closed_universal
+#print axioms m2_universal_kernel_congruence
+#print axioms m2_universal_adjugate_identity
+#print axioms m2_det_always_even_and_odd_h_mod2_kernel
+#print axioms m2_quadratic_bad_prime_witnesses
+#print axioms a4_exact_5x5_det_14_vs_unimodular_1
+#print axioms symBlockDet_closed_form
+#print axioms identity_plus_allones_det_h_plus_1
+#print axioms incidence_moment_even_odd_exact_threshold
+#print axioms incidence_moment_halving_isolation
+#print axioms srg_universal_rooted_equitable_plateau
+#print axioms rook4x4_and_shrikhande_srg_plateau_and_separation
+#print axioms petersen_srg_10_3_0_1
+#print axioms cycle_power_universal_degree_and_separation
+#print axioms prism5_cubic_exact_t2_witness
+#print axioms cfi_k4_3reg_exact_t2_witness
+#print axioms int_partition_product_le_quarter_sq
+#print axioms int_partition_product_sharp_attained
+#print axioms sylow_pair_orbit_lcm_le_quarter_sq
+#print axioms sylow_pair_orbit_coprime_sharpness
+#print axioms recurrence_three_quarter_geometric_sum
+#print axioms am_gm_short_domain_bound
