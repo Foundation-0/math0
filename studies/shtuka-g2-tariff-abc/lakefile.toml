@@ -1,0 +1,10 @@
+name = "ShtukaG2"
+version = "1.0.0"
+defaultTargets = ["ShtukaG2"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "ShtukaG2"
