@@ -1,0 +1,6 @@
+name = "mixedLinearReciprocalRado"
+defaultTargets = ["MixedLinearReciprocalRado"]
+
+[[lean_lib]]
+name = "MixedLinearReciprocalRado"
+moreLeanArgs = ["-DwarningAsError=true"]

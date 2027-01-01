@@ -1,0 +1,21 @@
+'Mixed.copies' does not depend on any axioms
+'Mixed.join' does not depend on any axioms
+'Mixed.fill' depends on axioms: [propext, Quot.sound]
+'Mixed.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.forceR' does not depend on any axioms
+'Mixed.forceB' does not depend on any axioms
+'Mixed.center' depends on axioms: [propext]
+'Mixed.sides' depends on axioms: [propext, Quot.sound]
+'Mixed.splitBan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.room' depends on axioms: [propext, Quot.sound]
+'Mixed.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
