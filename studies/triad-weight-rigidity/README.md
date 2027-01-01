@@ -1,6 +1,6 @@
 # Triad Weight Rigidity
 
-Zero-import Lean 4.37.1 formalization of the width-3 cyclic product field, the chirality wall for quadratic energy conservation, diagonal weight rigidity, and the mod-6 invariant dimension formula, paired with a deterministic Python verifier.
+Zero-import Lean 4.37.1 formalization of the width-3 cyclic product field, the chirality wall for quadratic energy conservation, diagonal weight rigidity, and a proposed mod-6 invariant dimension formula, paired with a deterministic Python verifier.
 
 ## Contents
 
@@ -10,11 +10,13 @@ Zero-import Lean 4.37.1 formalization of the width-3 cyclic product field, the c
 
   - Proves diagonal weight telescoping and rigidity (`weighted_energy_telescopes`, `constant_weight_conserves`, `weight_rigidity_iff`).
 
-  - Proves the mod-6 dimension formula, period-3 linear integrals, and coset charge quadratic integrals (`dimQ2_mod6`, `dimQ2_certified_lengths`, `period3_linear_integral`, `coset_flux_zero`, `charge_square_integral`, `charge_cross_integral`).
+  - Evaluates the explicitly defined arithmetic dimension formula, and proves period-3 linear integrals and coset charge quadratic integrals (`dimQ2_mod6`, `dimQ2_certified_lengths`, `period3_linear_integral`, `coset_flux_zero`, `charge_square_integral`, `charge_cross_integral`).
 
 - `verify_triad_rigidity.py`: 410 lines, standalone Python standard library verifier with zero bare `assert` statements and deterministic output.
 
 - `SHA256SUMS.txt`: Checksums for the verified files in this directory.
+
+The Lean module proves the listed invariant constructions, not linear independence or spanning. It does not define an invariant vector space or prove its dimension. The Python wall-nullity calculation checks the proposed formula for N=4..10; an independent reviewer additionally checked agreement modulo a large prime for N=4..30. Neither finite calculation proves the general dimension formula.
 
 ## Verification
 
