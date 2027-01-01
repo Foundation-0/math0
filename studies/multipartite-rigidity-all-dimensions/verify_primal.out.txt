@@ -1,0 +1,11 @@
+verify_primal: modulus 2^61-1, mode default
+P1 every partition of N, 2 <= N <= 12, every dimension 1 <= d <= N+2
+  P1: graphs 3185 mismatches 0 digest 2ae295b2ccbb877d bigpart=929 flexible=66 rigid=1110 small=1080
+P2 ranks printed in the earlier studies
+  P2: graphs 8 mismatches 0 digest c3a6645e675f1fb0
+P3 regime open before this study (d >= 17, parts in [2, d], k >= 4)
+  P3: graphs 20 mismatches 0 digest 272a93b3e5bab272 flexible=13 rigid=7
+P4 Theorem Q from point evaluations, m <= 7, at most 4 subspaces
+  P4: graphs 784 mismatches 0 digest 12d12ec421f65ace
+verify_primal: checks 3997 failures 0
+VERIFY_PRIMAL: PASS

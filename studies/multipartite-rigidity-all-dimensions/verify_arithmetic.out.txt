@@ -1,0 +1,25 @@
+verify_arithmetic: exact integer checks of the proof arithmetic
+Inequality (INEQ), 2 <= m <= 16, every minimal tuple, every rank
+  C1 INEQ: checks 1281949 failures 0 digest 2b0398b69a1fe698 tuples=89014
+Stratum codimensions, m <= 40
+  C2 strata: checks 230310 failures 0 digest 5fbe3ac0b2d2b66d
+Case analysis vs uniform formula vs CCG Theorem 4.3, m <= 12, s <= 7
+  C3 cases: checks 251914 failures 0 digest 44358931f9d1a3f4 B1=55410 B2=8696 B3a=4339 B3b=286 disjoint=6839 full=50387
+Star and triangle lower bounds below the uniform formula, m <= 10, s <= 6
+  C4 lower bounds: checks 391886 failures 0
+Subset maximum equals closed form, m <= 9, k <= 7
+  C5 subset maximum: checks 24300 failures 0 digest 7844de9c85a1a272 positive=19470 zero=4830
+Theorem 1 of #520 where it applies, m <= 12, k <= 6
+  C6 Theorem 1 of #520: checks 5430 failures 0 applications=5430
+Singleton invariance, m <= 12, k <= 6
+  C7 singleton: checks 50375 failures 0
+Family (9j-1, 6^j), d = 6j-2, 1 <= j <= 60
+  C8 family of #541: checks 180 failures 0
+Dataset of #520, d = 2..20
+  C9 dataset of #520: checks 24473 failures 0 digest dd40a0c800e0b6cd bases=4166 exceptions=6769 exceptions_in_open_regime=288
+Reduced form of Corollary C, m <= 12, k <= 6
+  C10 reduced form: checks 930043 failures 0
+Two parts against the classical bipartite theorem, sides 2..70, d <= 40
+  C11 bipartite: checks 96600 failures 0 flexible=74527 rigid=22073
+verify_arithmetic: checks 3287460 failures 0
+VERIFY_ARITHMETIC: PASS
