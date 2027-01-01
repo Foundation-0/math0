@@ -1,57 +1,45 @@
 import Init
 
 /-!
-# Coordinate-Free 3×3 Symmetric Plebanski Perfect-Square Theorem, 2PN Komar-Gauss Loophole,
-# Half-Spin Clifford S₅/Degree-16 Cliff, Adaptive-Survey Gray-Code Farkas Duality,
-# Weight-3 Period-Scale 6-Jet Collision, and Congruent-Number E₅ → Lukewarm Kottler Bridge
+# Integer matrix identities and finite arithmetic certificates
 
-Pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero Std, zero axioms beyond standard
-Lean kernel axioms, zero unsafe decision tactics, zero heartbeat or recursion overrides).
+Pure-Init Lean 4.37.1; 122 public theorems. The statements concern the specified integer,
+rational-representation and finite-list objects, not physical models.
 
-Three pillars:
-  Part 1 (`Part1_PlebanskiAndGrqc0304`):
-    Universal 9-variable coordinate-free 3×3 symmetric Plebanski matrix factorization
-    `[v]_× adj(K) [v]_× = (Kv)(Kv)ᵀ - (vᵀKv) K` and determinant perfect-square theorem
-    `det([v]_× adj(K) [v]_× + det(K) K) = det(K)² (det(K) - vᵀKv)²` over `ℤ[a,b,c,d,e,f,vx,vy,vz]`,
-    diagonal and isotropic specializations, sharp non-symmetric birefringence counterexample
-    (`det K_ns = 35`, cleared `det M = 35² · 1476`, unconditional proof that `1476` is not a
-    rational square via `41`-adic descent), exact 1-parameter 2PN loophole family
-    `α_c(u) = √(1 - 2u + c u³)` preserving `β_PPN = 1` for all `c` while violating Komar-Gauss
-    constancy at `O(u²)`, Lovelock linear-ansatz gap and 4D Minkowski null-cone linear algebra
-    characterization, golden-ratio scalar shadow `60500 > 34596`, photon-sphere `(3/4)(27/4) = (3/2)⁴`,
-    Buchdahl spurious root `36 < 1008`, universal discrete CKN Hölder `(1/4, 3/4)` inequality,
-    Oppenheim CQ Schur bound, and 2×2 Peres-Horodecki PPT criterion.
+Part 1: symmetric integer 3×3 adjugate/cross-product and determinant identities;
+one nonsymmetric numerical example and an integer nonsquare proof;
+scalar polynomial substitutions, linear combinations of assumed zeros, null-vector
+linear algebra, specific numerical comparisons, a sufficient integer quadratic-form
+bound, square nonnegativity, and classical weighted AM-GM/Young on integer lists.
 
-  Part 2 (`Part2_RuddHalfSpinFarkasPeriodMachines`):
-    Explicit `2^{n-1} × 2^{n-1}` half-spin Clifford entropy-production operator `T_k` on
-    `Λ^even(ℝⁿ)` (`n = 2..5`), universal `n = 2` and `n = 3, 4, 5` Gallavotti-Cohen transposition
-    `T_kᵀ = T_{1-k}`, exact shifted Newton moments and cubic Pfaffian `tr(M³) = 24 det(A)`,
-    detailed-balance symmetric collapse and `n = 4` block-diagonal splitting, exact 5×5
-    Hamiltonian determinant verification `det(3(A₅ᵀA₅ - r²I) + r(A₅ᵀ - A₅)) = -3 Q₅(r²)` (`r = 0..5`),
-    exact `𝔽_p[x]` distinct-degree factorization and Krylov companion-matrix conjugacy certifying
-    ALL 7 `S₅` Frobenius cycle types of `Q₅(u)` (`p ∈ {5,7,11,13,19,31,41}`) and 3-prime
-    `ℚ`-irreducibility (`p ∈ {7,11,13}`, cycle types `[1,5,5,5]`, `[2]⁸`, `[4,12]`) of the
-    degree-16 characteristic polynomial of `3 T₅(1/3)`; universal weak Farkas duality for signed
-    joint measures, Gray-code adaptive surveys attaining exact negative mass `2^e - 1` and diameter
-    `2^{e+1} - 1` (`e = 1..5`) with optimal integer dual `|y_p + y_r| ≤ 1`, static CHSH PR-box
-    `1/2` gap, 3-bit non-tree pinwheel; weight-3 `(1,1,1,1)` period-scale `C ∈ {2, 9}` polynomial
-    identity, exact bivariate Goursat `ℚ(√2)[[z,w]]` 28-monomial 6-jet collision and exact degree-7
-    split `(-735/4, 875/16)√2`, critical-point degree-6 split `-1/48`; and `machines-never-certain`
-    2-generator invariant cone `{(4,3), (1,2)}` with synchronizing word `"0"` vs `(2/3)^k` decay.
+Part 2: symbolic n=2 tuple transposition and separate affine endpoint lemma;
+for n=3,4,5, fixed matrices at k=0 and 1/3 (odd parity only at 1/3).
+The cubic moment is the one scaled value 24·27·32 at n=3, k=1/3.
+The symmetric control checks column-zero entries at two tilts only.
+Finite matrix and polynomial computations include DDF routine outputs and three
+literal factor-degree subset-sum lists; no rational irreducibility or Galois group
+theorem is formalized. Weak LP duality inequalities and finite adaptive survey checks
+for e=1..4; the e=5 path check does not verify primal marginals or negative mass.
+The full simple path has 2^(e+1) edges; 2^(e+1)-1 is target-endpoint distance.
+Finite coefficient and cone computations concern the stated inputs only.
 
-  Part 3 (`Part3_HerbertE5KottlerBridgeAndPeelB`):
-    Universal algebraic congruent-number bridge mapping ANY rational non-2-torsion point `(x, y)`
-    on `E_n : y² = x³ - n² x` to a 4-rational-horizon lukewarm Kottler spacetime
-    `H = n y² / (x² + n²)², q = 1` with universal pairwise surface-gravity residue cancellation;
-    full 2-torsion coset of Herbert's `E₅` generator `P = (-4, 6)` (`x ∈ {-4, 25/4, -5/9, 45}`,
-    naive heights `[4, 25, 9, 45]`) collapsing to `2P = (1681/144, -62279/1728)`, area-5
-    triangle `(3/2, 20/3, 41/6)`, and exact Kottler horizons `r ∈ {41/36, 41/5, 41/45, -41/4}`
-    (`H = 180/1681`); Peel B odd-rank real skew determinant vanishing (`r = 1, 3, 5`) and
-    universal two-sided PSD vanishing of linear crossing velocity; CM `E₅` (`13/23` zero traces
-    for `p ≤ 97`) vs non-CM `37a1` (`2/24` zero traces) prime trace census; and both manuscript
-    tightening certificates (`p ≡ 3 (mod 8)` class `d = p` obstruction and real cutoff `P = 29/10`
-    refutation `169/108 > 40/29`).
+Part 3: integer square-AP identities under the stated integer curve equation.
+The integer H,q,U,A,B factorization hypotheses allow only degenerate cases
+(Hq=0 when U≠0, A=B=0 when U=0); no composition with arbitrary rational curve
+points or physical horizon theorem is proved. The separate RatQ example at
+H=180/1681 checks specified rational roots. Remaining skew-determinant, PSD,
+prime trace and quartic checks are scoped to their stated hypotheses or finite
+inputs (prime census and quartic check bounded by 97). The last statement is
+a rational comparison 40/29 < 169/108.
+
+Classical antecedents include adjugate and cross-product identities, LP weak
+duality, AM-GM/Young, Hasse bounds and CM supersingular traces, congruent-number
+curves and square arithmetic progressions. Legacy identifiers referencing Rudd,
+grqc0304, relay, Herbert TeX, Peel B and machines-never-certain retain historical
+names for compatibility; exact source versions were not identified in the supplied
+artifacts. No new-result priority, source refutation or external physical claim.
 -/
+
 
 namespace PlebanskiHalfSpinFarkasE5
 
@@ -589,9 +577,7 @@ theorem no_nat_sq_1476 : ∀ q p : Nat, 0 < q → 1476 * (q * q) ≠ p * p := by
       exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 41) h2
     exact ih q' hq'_lt p' hq'_pos hnext
 
-/-- **Sharp Converse (Non-Symmetric Birefringence Break):**
-`35 · det([v]_× K_ns⁻¹ [v]_× + K_ns) = 1476` is NOT a rational square, proving symmetry `K = Kᵀ`
-is algebraically necessary for Plebanski zero vacuum birefringence! -/
+/-- Integer nonsquare certificate: 1476 q² ≠ p² when q ≠ 0. -/
 theorem plebanski_nonsym_birefringence_break (p q : Int) (hq : q ≠ 0) :
     1476 * (q * q) ≠ p * p := by
   intro heq
@@ -601,9 +587,7 @@ theorem plebanski_nonsym_birefringence_break (p q : Int) (hq : q ≠ 0) :
     exact h1
   exact no_nat_sq_1476 q.natAbs p.natAbs (Int.natAbs_pos.mpr hq) hna
 
-/-- **Exact 2PN Loophole Refuting `04/GaussAndRelay.lean:596` (`komar_gauss_uniquely_selects_profile1`):**
-For ANY `c ∈ ℤ`, substituting isotropic `u = U - U²` into `g₀₀(u) = 1 - 2u + c u³` yields
-`1 - 2U + 2U² + c U³(1 - 3U + 3U² - U³)`, preserving `β_PPN = 1` identically at 1PN! -/
+/-- Integer polynomial substitution u = U - U². -/
 theorem relay_2pn_isotropic_expansion (U c : Int) :
     let u := U - U * U
     1 - 2 * u + c * (u * u * u) =
@@ -612,14 +596,13 @@ theorem relay_2pn_isotropic_expansion (U c : Int) :
   dsimp only
   int_ring
 
-/-- Specialization at `c = 0` recovers the exact Schwarzschild isotropic 1PN expansion `1 - 2U + 2U²`. -/
+/-- Scalar polynomial identity for u = U - U². -/
 theorem relay_2pn_c0_recovers_schwarzschild (U : Int) :
     let u := U - U * U
     1 - 2 * u = 1 - 2 * U + 2 * (U * U) := by
   dsimp only; int_ring
 
-/-- Exact Komar-Gauss deviation of `α_c(u) = √(1 - 2u + c u³)`:
-`-2 α_c α_c' = -(g₀₀'(u)) = 2 - 3 c u²`, which equals `2` iff `c = 0` or `u = 0`. -/
+/-- Scalar inequality 2 - 3 c u² ≠ 2 for nonzero integers c,u. -/
 theorem relay_2pn_komar_flux_deviation (u c : Int) (hu : u ≠ 0) (hc : c ≠ 0) :
     2 - 3 * c * (u * u) ≠ 2 := by
   intro h
@@ -630,9 +613,7 @@ theorem relay_2pn_komar_flux_deviation (u c : Int) (hu : u ≠ 0) (hc : c ≠ 0)
     · exact hc hc0
   · rcases Int.mul_eq_zero.mp hu2 with hu0 | hu0 <;> exact hu hu0
 
-/-- Disguised-hypothesis audit of `03/ScalarNoGoAndLovelock.lean:324`:
-Any divergence-free Bach/Weyl² term `γ B` (`divB = 0`) preserves `∇·(a G + Λ g + γ B) = 0`
-for ALL `γ ≠ 0`, outside the 3-term linear ansatz hardcoded in `lovelock_4d_uniqueness`. -/
+/-- A linear combination of three integers assumed zero is zero; no divergence or tensor theorem. -/
 theorem lovelock_4d_linear_ansatz_gap (a lam gam divG divg divB : Int)
     (hG : divG = 0) (hg : divg = 0) (hB : divB = 0) :
     a * divG + lam * divg + gam * divB = 0 := by
@@ -654,9 +635,7 @@ def Sym4.quad (M : Sym4) (k0 k1 k2 k3 : Int) : Int :=
   M.m00*k0*k0 + M.m11*k1*k1 + M.m22*k2*k2 + M.m33*k3*k3 +
   2*(M.m01*k0*k1 + M.m02*k0*k2 + M.m03*k0*k3 + M.m12*k1*k2 + M.m13*k1*k3 + M.m23*k2*k3)
 
-/-- Disguised-hypothesis audit of `03/BandwidthGravity.lean:558`:
-Vanishing of `kᵀ M k` on 9 Minkowski null vectors (`e₀ ± e_i` and Pythagorean `(5,3,4,0)` permutations)
-algebraically forces `M = (-M₀₀) η` — pure null-cone linear algebra, not a bandwidth derivation of GR! -/
+/-- Integer symmetric-matrix characterization under the listed null-vector constraints. -/
 theorem null_cone_symmetric_matrix_proportional_minkowski (M : Sym4)
     (h1p : M.quad 1 1 0 0 = 0) (h1m : M.quad 1 (-1) 0 0 = 0)
     (h2p : M.quad 1 0 1 0 = 0) (h2m : M.quad 1 0 (-1) 0 = 0)
@@ -667,28 +646,25 @@ theorem null_cone_symmetric_matrix_proportional_minkowski (M : Sym4)
   unfold Sym4.quad at *
   omega
 
-/-- Verified `03/BandwidthGravity.lean:2381` golden-ratio scalar shadow exceeds GR `3√3`:
-`((11 + 5√5)/4 > 3√3)` via `110² · 5 = 60500 > 34596 = 186²`. -/
+/-- Exact integer comparison 60500 > 34596. -/
 theorem golden_ratio_scalar_shadow_exceeds_gr :
     110 * 110 * 5 = 60500 ∧ 186 * 186 = 34596 ∧ 34596 < 60500 := by decide
 
-/-- Verified `04/CosmologyAndRadiative.lean:349` strong-field photon-sphere CKN product `(3/4)(27/4) = (3/2)⁴`. -/
+/-- Specified rational product identity. -/
 theorem photon_sphere_ckn_product :
     RatQ.eqv (RatQ.mul (RatQ.mkQ 3 4) (RatQ.mkQ 27 4))
              (RatQ.mul (RatQ.sq (RatQ.mkQ 3 2)) (RatQ.sq (RatQ.mkQ 3 2))) := by decide
 
-/-- Verified `04/CosmologyAndRadiative.lean:610` Buchdahl quadratic `81 x² - 104 x + 32 = 0` in `ℤ[√7]`. -/
+/-- Two exact integer coefficient identities. -/
 theorem buchdahl_quadratic_roots_zsqrt7 :
     ((52 * 52 + 16 * 7 : Int) - 104 * 52 + 32 * 81 = 0) ∧
     ((2 * 52 * 4 : Int) - 104 * 4 = 0) := by decide
 
-/-- Verified `04/CosmologyAndRadiative.lean:610` Buchdahl spurious root sign `6² = 36 < 1008 = 12² · 7`. -/
+/-- Numerical square comparison 36 < 1008. -/
 theorem buchdahl_spurious_root_negative :
     6 * 6 = 36 ∧ 12 * 12 * 7 = 1008 ∧ 36 < 1008 := by decide
 
-/-- Verified `03/SelfDualAndRadiative.lean:562` Oppenheim CQ diffusion-decoherence Schur bound:
-For `D₀ > 0`, `2 D₂ · D₀ ≥ c²` holds iff the 2×2 Hermitian quadratic form `2 D₂ x² + 2 c x y + D₀ y² ≥ 0`
-for all `x, y : Int`! -/
+/-- Sufficient condition for nonnegative integer quadratic form under stated inequalities. -/
 theorem oppenheim_cq_schur_psd_of_det_nonneg (D2 D0 c x y : Int)
     (hD0 : 0 < D0) (hschur : c * c ≤ 2 * D2 * D0) :
     0 ≤ (2 * D2) * (x * x) + 2 * c * x * y + D0 * (y * y) := by
@@ -701,8 +677,7 @@ theorem oppenheim_cq_schur_psd_of_det_nonneg (D2 D0 c x y : Int)
     rw [Int.mul_comm, hid]; omega
   exact int_le_of_mul_le_mul_right (by rw [Int.zero_mul]; exact hprod) hD0
 
-/-- Verified `03/SelfDualAndRadiative.lean:1092` 2×2 Peres-Horodecki PPT criterion on pure product states:
-Partial transposition `(v ⊗ w)(v ⊗ w)ᵀ` preserves positive semidefiniteness for EVERY real vector! -/
+/-- Nonnegativity of an integer square; legacy name does not denote a PPT theorem. -/
 theorem peres_horodecki_2x2_product_ppt (a0 a1 b0 b1 u00 u01 u10 u11 : Int) :
     -- For product state |a><a| ⊗ |b><b|, partial transpose on B leaves real symmetric |b><b| invariant,
     -- hence quadratic form equals (a0 b0 u00 + a0 b1 u01 + a1 b0 u10 + a1 b1 u11)^2 >= 0!
@@ -759,9 +734,7 @@ theorem sumPow4_nonneg (xs : List Int) : 0 ≤ sumPow4 xs := by
       exact Int.mul_nonneg h2 h2
     omega
 
-/-- **Universal Discrete CKN Hölder `(1/4, 3/4)` Core Bound** (`04/HorizonThermodynamics.lean:661`):
-For ALL finite integer lists `a, b` and integer scalings `u, v`,
-`4 · u · v³ · (∑ a_j b_j³) ≤ u⁴ · (∑ a_j⁴) + 3 v⁴ · (∑ b_j⁴)`. -/
+/-- Classical weighted AM-GM (Young) summed over integer lists, with paired product truncated to the shorter list. -/
 theorem ckn_holder_weighted_am_gm (a b : List Int) (u v : Int) :
     4 * u * (v * v * v) * sumProd13 a b ≤
       (u*u*u*u) * sumPow4 a + 3 * (v*v*v*v) * sumPow4 b := by
@@ -805,7 +778,7 @@ theorem ckn_holder_weighted_am_gm (a b : List Int) (u v : Int) :
       rw [hmulL, hmulR]
       omega
 
-/-- Exact integer CKN Hölder `(1/4, 3/4)` inequality on 4 canonical test families. -/
+/-- Four finite integer-list arithmetic checks. -/
 theorem ckn_holder_integer_witnesses :
     let chk (a b : List Int) : Bool :=
       let s := sumProd13 a b
@@ -962,21 +935,21 @@ def A5_drift : List (List Int) := [
 def A3_sym : List (List Int) := [[2, 1, 0], [1, 3, 1], [0, 1, 4]]
 def A4_blk : List (List Int) := [[2, 1, 0, 0], [-1, 3, 0, 0], [0, 0, 4, 2], [0, 0, -2, 5]]
 
-/-- Gallavotti-Cohen transposition `T_0ᵀ = T_1` and `T_{1/3}ᵀ = T_{2/3}` for `n = 3` (both parities). -/
+/-- Fixed A3_drift transposition checks at k=0 and 1/3 (odd parity only at 1/3). -/
 theorem halfspin_transpose_sym_n3 :
     matTranspose (buildScaledHalfSpinTk A3_drift 0 1 0) = buildScaledHalfSpinTk A3_drift 1 1 0 ∧
     matTranspose (buildScaledHalfSpinTk A3_drift 1 3 0) = buildScaledHalfSpinTk A3_drift 2 3 0 ∧
     matTranspose (buildScaledHalfSpinTk A3_drift 1 3 1) = buildScaledHalfSpinTk A3_drift 2 3 1 := by
   decide
 
-/-- Gallavotti-Cohen transposition `T_0ᵀ = T_1` and `T_{1/3}ᵀ = T_{2/3}` for `n = 4` (both parities). -/
+/-- Fixed A4_drift transposition checks at k=0 and 1/3 (odd parity only at 1/3). -/
 theorem halfspin_transpose_sym_n4 :
     matTranspose (buildScaledHalfSpinTk A4_drift 0 1 0) = buildScaledHalfSpinTk A4_drift 1 1 0 ∧
     matTranspose (buildScaledHalfSpinTk A4_drift 1 3 0) = buildScaledHalfSpinTk A4_drift 2 3 0 ∧
     matTranspose (buildScaledHalfSpinTk A4_drift 1 3 1) = buildScaledHalfSpinTk A4_drift 2 3 1 := by
   decide
 
-/-- Gallavotti-Cohen transposition `T_0ᵀ = T_1` and `T_{1/3}ᵀ = T_{2/3}` for `n = 5` (both parities, `16×16`!). -/
+/-- Fixed A5_drift transposition checks at k=0 and 1/3 (odd parity only at 1/3). -/
 theorem halfspin_transpose_sym_n5 :
     matTranspose (buildScaledHalfSpinTk A5_drift 0 1 0) = buildScaledHalfSpinTk A5_drift 1 1 0 ∧
     matTranspose (buildScaledHalfSpinTk A5_drift 1 3 0) = buildScaledHalfSpinTk A5_drift 2 3 0 ∧
@@ -987,7 +960,7 @@ theorem halfspin_transpose_sym_n5 :
 theorem halfspin_n3_shifted_trace_zero :
     matTrace (shiftedOpM A3_drift 1 3) = 0 := by decide
 
-/-- Exact cubic Pfaffian identity `tr(M₃³) = 24 · 3³ · det(A₃)` (`det(A₃) = 32`, `24 · 27 · 32 = 20736`). -/
+/-- One numerical cubic moment 24·27·32 for A3_drift at k=1/3. -/
 theorem halfspin_n3_cubic_pfaffian_identity :
     let M := shiftedOpM A3_drift 1 3
     let M2 := matMulInt M M
@@ -1004,8 +977,7 @@ theorem halfspin_n5_shifted_trace_and_second_moment :
     let M5 := shiftedOpM A5_drift 1 3
     matTrace M5 = 0 ∧ matTrace (matMulInt M5 M5) = 16 * 1387 := by decide
 
-/-- Detailed-balance degeneracy collapse: for symmetric `A₃ = A₃ᵀ`, column 0 of `T_k` is identically zero
-(forcing `det(T_k) = 0` across all tilts `k`). -/
+/-- Checks the four column-zero entries of A3_sym at k=1/3 and 5/7. -/
 theorem halfspin_symmetric_collapse_n3 :
     let T1 := buildScaledHalfSpinTk A3_sym 1 3 0
     let T2 := buildScaledHalfSpinTk A3_sym 5 7 0
@@ -1168,7 +1140,7 @@ def ddfCycleType (f : List Nat) (p : Nat) : Option (List Nat) :=
 def polyIntModP (f : List Int) (p : Nat) : List Nat :=
   f.map (fun c => ((c % (p : Int) + (p : Int)) % (p : Int)).toNat)
 
--- ALL 7 `S₅` Frobenius cycle types of `Q₅(u)` certified individually over `𝔽_p[x]`!
+-- Seven finite DDF routine outputs, not a formal Galois group assertion.
 theorem q5_mod5_cycle_1_4 : ddfCycleType (polyIntModP Q5_int 5) 5 = some [1, 4] := by decide
 theorem q5_mod7_irreducible_5_cycle : ddfCycleType (polyIntModP Q5_int 7) 7 = some [5] := by decide
 theorem q5_mod11_splits_all_ones : ddfCycleType (polyIntModP Q5_int 11) 11 = some [1, 1, 1, 1, 1] := by decide
@@ -1431,7 +1403,7 @@ theorem halfspin_n5_deg16_mod7_krylov_conjugacy :
     let T5 := buildScaledHalfSpinTk A5_drift 1 3 0
     verifyKrylovCompanionModP (matIntModP T5 7) t5_W7 t5_f7 7 = true := by decide
 
-/-- **CROWN JEWEL (1b) — Complete Mod-`7` Irreducible Factorization of `χ_{3 T₅(1/3)}`: `[1, 5, 5, 5]`:** -/
+/-- Finite polynomial routine outputs and product checks modulo 7; reported degrees 1,5,5,5. No verified general factorization routine. -/
 theorem halfspin_n5_deg16_mod7_cycle_1_5_5_5 :
     let g1 : List Nat := [4, 1]
     let q1 : List Nat := [3, 6, 3, 5, 1, 1]
@@ -1447,7 +1419,7 @@ theorem halfspin_n5_deg16_mod11_krylov_conjugacy :
     let T5 := buildScaledHalfSpinTk A5_drift 1 3 0
     verifyKrylovCompanionModP (matIntModP T5 11) t5_W11 t5_f11 11 = true := by decide
 
-/-- **CROWN JEWEL (2b) — Complete Mod-`11` Irreducible Factorization of `χ_{3 T₅(1/3)}`: `[2]⁸`:** -/
+/-- Finite polynomial routine outputs and product checks modulo 11; reported degrees 2 repeated eight times. No verified general factorization routine. -/
 theorem halfspin_n5_deg16_mod11_cycle_eight_2s :
     let qs : List (List Nat) :=
       [[3, 0, 1], [4, 1, 1], [1, 6, 1], [5, 7, 1], [6, 8, 1], [2, 9, 1], [4, 9, 1], [6, 10, 1]]
@@ -1459,7 +1431,7 @@ theorem halfspin_n5_deg16_mod13_krylov_conjugacy :
     let T5 := buildScaledHalfSpinTk A5_drift 1 3 0
     verifyKrylovCompanionModP (matIntModP T5 13) t5_W13 t5_f13 13 = true := by decide
 
-/-- **CROWN JEWEL (3b) — Complete Mod-`13` Irreducible Factorization of `χ_{3 T₅(1/3)}`: `[4, 12]`:** -/
+/-- Finite polynomial routine outputs and product checks modulo 13; reported degrees 4,12. No verified general factorization routine. -/
 theorem halfspin_n5_deg16_mod13_cycle_4_12 :
     let h4 : List Nat := [8, 6, 7, 7, 1]
     let h12 : List Nat := [11, 11, 5, 6, 9, 11, 9, 8, 11, 2, 7, 8, 1]
@@ -1473,9 +1445,7 @@ def subsetSums : List Nat → List Nat
     let rest := subsetSums xs
     rest ++ rest.map (· + x)
 
-/-- **Universal Dedekind Degree-16 Irreducibility Obstruction:**
-NO degree `d ∈ {1, ..., 15}` is simultaneously a subset sum of `[1, 5, 5, 5]`, `[2]⁸`, and `[4, 12]`,
-certifying that `χ_{3 T₅(1/3)} ∈ ℤ[x]` has NO proper factor over `ℚ`! -/
+/-- Three literal factor-degree lists have no common proper positive subset sum; supports an external argument, not formal Q-irreducibility. -/
 theorem deg16_subset_sum_obstruction :
     ∀ d : Fin 16, 1 ≤ d.val →
       ¬ (d.val ∈ subsetSums [1, 5, 5, 5] ∧
@@ -1565,9 +1535,7 @@ def dedupNat (xs : List Nat) : List Nat :=
 def dedupPairs (xs : List (Nat × Nat)) : List (Nat × Nat) :=
   xs.foldl (fun acc x => if acc.contains x then acc else x :: acc) []
 
-/-- Certifies that Rudd's Gray-code survey pair `(P_e, R_e)` forms a single simple path of
-diameter `2^{e+1} - 1`, attains exact negative mass `2^e - 1`, and admits an explicit optimal
-integer Farkas dual `|y_p + y_r| ≤ 1` with dual objective `2^{e+1} - 1`. -/
+/-- Finite routine used at e=1..4 checks primal and dual arithmetic; target endpoint distance is 2^(e+1)-1, path diameter 2^(e+1). -/
 def verifyRuddGraySurvey (e : Nat) : Bool :=
   let allBits := List.range (1 <<< (e + 1))
   let pNodes := dedupNat (allBits.map (ruddPKey e))
@@ -1647,10 +1615,7 @@ def grayPath5 : List (Bool × Nat) := [
   (false, 224)
 ]
 
-/-- Direct zero-walk verifier for Rudd Gray-code adaptive survey `e = 5` (`65`-node path, diam `63`, `N⁻ = 31`):
-verifies exact bijection between the 64 survey bitstrings and the 64 consecutive path edges,
-all 65 path nodes distinct, alternating `±1` primal marginals with `N⁻ = 31`, and optimal integer
-Farkas dual `y(path[i]) = (-1)^i (63 - i)` satisfying `|y_p + y_r| ≤ 1` and dual objective `63`! -/
+/-- At e=5 checks path/edge correspondence and index-based arithmetic; no primal marginals or negative mass computed. -/
 def verifyRuddGraySurveyPath (e : Nat) (path : List (Bool × Nat)) : Bool :=
   let nEdges := 1 <<< (e + 1)
   let diam := nEdges - 1
@@ -2023,11 +1988,7 @@ end Part2_RuddHalfSpinFarkasPeriodMachines
 
 namespace Part3_HerbertE5KottlerBridgeAndPeelB
 
-/-- **CROWN JEWEL — Universal Algebraic Congruent-Number `E_n` → Kottler Square-AP Bridge:**
-For EVERY integer `(n, x, y)` on ANY congruent-number curve `y² = x(x² - n²)`, setting
-`U = x² + n²`, `A = x² - n² - 2nx`, `B = x² - n² + 2nx` satisfies
-`A² + 4 n y² = U²` and `B² - 4 n y² = U²`, giving a rational square AP with step
-`4 H q = 4 n y² / (x² + n²)²` and 4 exact rational lukewarm Kottler horizons! -/
+/-- Integer square identities under the stated curve equation; no arbitrary rational-point or physical conclusion. -/
 theorem congruent_curve_universal_kottler_square_ap (n x y : Int)
     (hcurve : y * y = x * (x * x - n * n)) :
     let U := x * x + n * n
@@ -2039,7 +2000,7 @@ theorem congruent_curve_universal_kottler_square_ap (n x y : Int)
   dsimp only
   constructor <;> int_ring
 
-/-- Universal 4-rational-horizon Kottler factorization from `(A/U)² = 1 - 4Hq` and `(B/U)² = 1 + 4Hq`. -/
+/-- Integer polynomial implication; hypotheses force Hq=0 for U≠0 and A=B=0 for U=0, so no distinct four-root assertion. -/
 theorem kottler_four_horizons_from_square_ap (H q U A B : Int)
     (hA : A * A = U * U - 4 * H * q * (U * U))
     (hB : B * B = U * U + 4 * H * q * (U * U)) :
@@ -2058,9 +2019,7 @@ theorem kottler_four_horizons_from_square_ap (H q U A B : Int)
   rw [h1, h2, h3, h4, hA, hB]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> int_ring
 
-/-- Universal pairwise surface-gravity residue cancellation on both Kottler quadratic factors:
-For roots `r₊ = (U - A)/(2HU), r_c = (U + A)/(2HU)` and `r₋ = (-U + B)/(2HU), r_{--} = (-U - B)/(2HU)`,
-the derivative sums `P₁'(r₊) + P₁'(r_c)` and `P₂'(r₋) + P₂'(r_{--})` vanish identically! -/
+/-- Integer pairwise sum cancellation identities, not a physical residue theorem. -/
 theorem kottler_pairwise_residue_cancellation_universal (U A B : Int) :
     ((U - A) - U) + ((U + A) - U) = 0 ∧
     ((-U + B) + U) + ((-U - B) + U) = 0 := by
@@ -2074,7 +2033,7 @@ def dupX_E5 (x : RatQ) : RatQ :=
   let den := RatQ.mul (RatQ.ofInt 4) (RatQ.mul x (RatQ.sub (RatQ.sq x) (RatQ.ofInt 25)))
   if h : den.num ≠ 0 then RatQ.div num den h else RatQ.zero
 
-/-- Full 2-torsion coset of Herbert's `E₅` generator `P = (-4, 6)` lies on `E₅ : y² = x³ - 25x`
+/-- Specified points labelled as the 2-torsion coset of `E₅` generator `P = (-4, 6)` lies on `E₅ : y² = x³ - 25x`
 (naive heights `[4, 25, 9, 45]`, explaining why box `|u|, v ≤ 39` finds the first 3 and misses `45`)! -/
 theorem e5_coset_four_points_on_curve :
     onE5 (RatQ.ofInt (-4)) (RatQ.ofInt 6) ∧
@@ -2239,9 +2198,7 @@ theorem non_cm_37a1_hasse_and_2_of_24_zero_traces_le_97 :
     c37Primes.all (fun p => let a := trace37a1 p; a * a ≤ 4 * (p : Int)) = true ∧
     c37Primes.filter (fun p => trace37a1 p == 0) = [17, 19] := by decide
 
-/-- Herbert TeX tightening #1 (lines 185–190): for every `p ≤ 97` with `p ≡ 3 (mod 8)`,
-`t⁴ + 4 ≡ 0 (mod p)` has NO solution `t ∈ 𝔽_p` (hence by homogeneity `U⁴ + 4 V⁴ ≡ 0 (mod p)`
-has NO primitive solution, ruling out class `d = p`!). -/
+/-- Finite exhaustive residue check used for seven primes at most 97. -/
 def noQuarticPlus4Mod (p : Nat) : Bool :=
   let rec go : Nat → Bool
     | 0 => true
@@ -2252,8 +2209,7 @@ theorem herbert_tex_L190_p_mod_8_eq_3_obstruction :
     let ps := primesLe97.filter (fun p => p % 8 == 3)
     ps = [3, 11, 19, 43, 59, 67, 83] ∧ ps.all noQuarticPlus4Mod = true := by decide
 
-/-- Herbert TeX tightening #2 (lines 398–400): for real cutoff `P = 29/10`, the trapezoid lower bound
-`13/(6√3)` satisfies `(13/(6√3))² = 169/108 > 40/29 = (2/√(29/10))²`, requiring integer `P ≥ 2`! -/
+/-- Exact rational comparison 40/29 < 169/108; no cutoff assertion. -/
 theorem herbert_tex_L398_real_cutoff_29_10_refutation :
     RatQ.lt (RatQ.mkQ 40 29) (RatQ.mkQ 169 108) ∧
     169 * 29 = 4901 ∧ 40 * 108 = 4320 ∧ 4320 < 4901 := by decide

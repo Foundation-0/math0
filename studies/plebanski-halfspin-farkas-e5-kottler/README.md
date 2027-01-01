@@ -1,17 +1,16 @@
-# Coordinate-Free Plebanski Factorization, Half-Spin Clifford S_5 Cliff, Adaptive-Survey Farkas Duality, Period-Scale 6-Jet Collision, and E_5 to Kottler Bridge
+# Integer matrix identities and finite arithmetic certificates
 
-This study provides `122` machine-checked theorems in Lean 4.37.1 using only the core `Init` library, paired with an independent zero-float Python verifier (`561` exact checks and `6/6` mutation traps). Every proof compiles with `-DwarningAsError=true`, passes `leanchecker --fresh`, and uses only standard Lean kernel axioms (`0` sorry, `0` custom axioms, `0` unsafe decision tactics).
+122 public pure-Init Lean 4.37.1 theorems and a separate exact Python verifier (561 checks, 6/6 mutation traps on the original head).
 
-## What this study proves
+## Scope
 
-The module `PlebanskiHalfSpinFarkasE5Core.lean` (`2,263` lines, `122` public theorems) covers four parts:
+- **Foundation and Part 1:** classical integer cancellation, rational-representation identities, quadratic norm multiplicativity, symmetric integer 3×3 adjugate/cross-product and determinant factorizations, one nonsymmetric numerical example and proof that 1476 is not a rational square; scalar substitutions and comparisons, null-vector matrix algebra, an integer quadratic-form sufficient bound, integer square nonnegativity and weighted AM-GM/Young on lists (paired product truncated to the shorter list). No metric, PPN, Lovelock, birefringence, PPT, or CKN norm theorem is formalized.
+- **Part 2:** symbolic n=2 tuple transposition and separate affine endpoint lemma; for n=3,4,5 checks are on one fixed matrix each at k=0 and 1/3 (odd parity only at 1/3). The scaled cubic trace is the single value 24·27·32; the symmetric control checks four column-zero entries at two tilts. Finite matrix and polynomial routine outputs include seven reported degree patterns and three literal subset-sum lists; these are certificates for an external argument, not a formally proved Q-irreducibility or Galois group result. Weak LP duality; e=1..4 adaptive-survey primal/dual checks; e=5 path/edge and index-based arithmetic only (not primal marginals or negative mass). The full path has 2^(e+1) edges (diameters 4,8,16,32,64); 3,7,15,31,63 are chosen endpoint distances, despite the legacy Python key named adaptive_surveys_e1_to_e5_diameters. Finite coefficient and cone checks concern the stated inputs only.
+- **Part 3:** integer identities for points satisfying the stated integer congruent-number equation. The integer H,q,U,A,B factorization hypotheses force Hq=0 for U≠0 and A=B=0 for U=0; no distinct four-horizon or arbitrary rational-point bridge follows. A separate RatQ example checks specified roots at H=180/1681. Remaining skew-determinant, PSD, trace and quartic checks concern stated hypotheses and finite inputs; prime trace census and quartic exclusion are bounded by 97. The final comparison is simply 40/29 < 169/108, not a source refutation.
 
-| Section | Theorems | Key formalized results |
-|---|---:|---|
-| Exact foundation | `24` | Integer cancellation and sign lemmas, exact `RatQ` equivalence and order proofs, and `QSqrt2` arithmetic including Brahmagupta-Pell norm multiplicativity in `Z[sqrt(2)]`. |
-| Part 1: Plebanski and gravity audits | `34` | Universal 9-variable symmetric matrix factorization `[v]_x adj(K) [v]_x = (Kv)(Kv)^T - (v^T K v) K` and determinant perfect-square theorem `det([v]_x adj(K) [v]_x + det(K) K) = det(K)^2 (det(K) - v^T K v)^2`; non-symmetric birefringence break (`det K_ns = 35`, cleared determinant `35^2 * 1476`, unconditional `41`-adic proof `1476` is not a rational square); 2PN loophole `alpha_c(u) = sqrt(1 - 2u + c u^3)` keeping `beta_PPN = 1` for all `c`; Lovelock linear-ansatz gap; 4D Minkowski null-cone algebra; golden-ratio shadow (`60500 > 34596`); photon-sphere `(3/4)(27/4) = (3/2)^4`; Buchdahl roots and sign (`36 < 1008`); Oppenheim CQ Schur bound; 2x2 Peres-Horodecki PPT; universal discrete CKN Holder `(1/4, 3/4)`. |
-| Part 2: Half-spin, Farkas, period scale, and state cones | `46` | Explicit `2^(n-1) x 2^(n-1)` half-spin Clifford operator `T_k` (`n = 2..5`), Gallavotti-Cohen transposition `T_k^T = T_(1-k)`, shifted moments and cubic Pfaffian `tr(M^3) = 24 det(A)`, symmetric collapse, `n = 4` block-diagonal splitting into degree `<= 2` factors mod `11, 13, 17`; `n = 5` exact 5x5 Hamiltonian determinant at `r = 0..5`, all `7` cycle types of `S_5` on `Q_5(u)` (`p in {5, 7, 11, 13, 19, 31, 41}`), and degree-16 `Q`-irreducibility of `chi(3 T_5(1/3))` via Krylov conjugacy, explicit factorizations, zero-division Frobenius Bezout test, and Dedekind subset-sum exclusion across `p in {7, 11, 13}` (`[1,5,5,5]`, `[2]^8`, `[4,12]`); universal weak Farkas duality; Gray-code adaptive surveys for `e = 1..5` (diameters `3..63`, negative mass `2^e - 1`, optimal integer dual `|y_p + y_r| <= 1`); CHSH PR-box `1/2`; 3-bit pinwheel; period-scale `C in {2, 9}` identities, `S = 1440` `Z[sqrt(2)]` bivariate Goursat PDE verification of `28`-monomial 6-jet collision and degree-7 split `(-735/4, 875/16) sqrt(2)`, critical-point degree-6 split `-1/48`; `reset-swap` cone `{(4,3), (1,2)}` vs `(2/3)^k` decay. |
-| Part 3: `E_5` to lukewarm Kottler bridge and prime traces | `18` | Universal algebraic congruent-number bridge from any rational non-2-torsion point `(x, y)` on `E_n : y^2 = x^3 - n^2 x` to a 4-rational-horizon lukewarm Kottler spacetime `H = n y^2 / (x^2 + n^2)^2, q = 1` with pairwise residue cancellation; full 2-torsion coset of `P = (-4, 6)` on `E_5` (`x in {-4, 25/4, -5/9, 45}`) collapsing to `2P = (1681/144, -62279/1728)`, area-5 triangle `(3/2, 20/3, 41/6)`, and horizons `{41/36, 41/5, 41/45, -41/4}` at `H = 180/1681`; odd-rank real skew determinant vanishing (`r = 1, 3, 5`) and universal two-sided PSD linear-term vanishing; prime Hasse bounds and trace census up to `p = 97` contrasting CM `E_5` (`13/23` zero traces) with non-CM `37a1` (`2/24` zero traces at `p = 17, 19`); exact `p = 3 (mod 8)` quartic exclusion and `P = 29/10` cutoff refutation (`169/108 > 40/29`). |
+## Attribution
+
+Classical antecedents include adjugate and cross-product matrix identities, LP weak duality, weighted AM-GM/Young, Hasse bounds and CM supersingular traces, congruent-number curves and square arithmetic progressions. Legacy identifiers mentioning Rudd/tavisrudd, grqc0304, relay, Herbert TeX line labels, Peel B and machines-never-certain retain historical names for compatibility. Exact external source versions are not identified by the supplied artifacts; these labels are not verified external attribution. No priority, refutation of those sources or physical interpretation is claimed.
 
 ## File layout
 
@@ -19,7 +18,7 @@ The module `PlebanskiHalfSpinFarkasE5Core.lean` (`2,263` lines, `122` public the
 |---|---|
 | `PlebanskiHalfSpinFarkasE5Core.lean` | Standalone pure-`Init` Lean 4.37.1 proof module (`122` public theorems) |
 | `check_axioms.lean` | Prints axiom dependencies for all `122` public theorems |
-| `verify_plebanski_halfspin_farkas_e5.py` | Independent zero-float Python stdlib verifier (`561` checks, `6/6` mutation traps) |
+| `verify_plebanski_halfspin_farkas_e5.py` | Separate exact Python stdlib verifier (`561` checks, `6/6` mutation traps) |
 | `lean-toolchain` | Pins `leanprover/lean4:v4.37.1` |
 | `SHA256SUMS.txt` | SHA-256 manifest for the study files |
 
@@ -38,7 +37,9 @@ python3 -I -B -W error verify_plebanski_halfspin_farkas_e5.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-## Verification summary
+## Original-head verification summary (26311480)
+
+Independent review reproduced compile, checker, axiom output, Python and original manifest. The uncached audit below is author-reported only (script not supplied). This documentation revision does not change executable mathematics or rerun those checks.
 
 | Check | Result |
 |---|---|
