@@ -1,0 +1,47 @@
+literal_LD=AVX512F max_m=28
+audit m=1 PASS
+audit m=2 PASS
+audit m=3 PASS
+audit m=4 PASS
+audit m=5 PASS
+audit m=6 PASS
+audit m=7 PASS
+audit m=8 PASS
+audit m=9 PASS
+audit m=10 PASS
+audit m=11 PASS
+audit m=12 PASS
+audit m=13 PASS
+audit m=14 PASS
+audit m=15 PASS
+audit m=16 PASS
+width=1 p=1 cells=3 max=2 splits=2 PASS
+width=2 p=2 cells=9 max=4 splits=4 PASS
+width=3 p=4 cells=27 max=8 splits=8 PASS
+width=4 p=4 cells=73 max=14 splits=12 PASS
+width=5 p=8 cells=203 max=24 splits=16 PASS
+width=6 p=8 cells=513 max=38 splits=24 PASS
+width=7 p=8 cells=1259 max=58 splits=28 PASS
+width=8 p=8 cells=2937 max=84 splits=36 PASS
+width=9 p=16 cells=6991 max=120 splits=32 PASS
+width=10 p=16 cells=15965 max=166 splits=48 PASS
+width=11 p=16 cells=36079 max=226 splits=56 PASS
+width=12 p=16 cells=79485 max=300 splits=72 PASS
+width=13 p=16 cells=177495 max=394 splits=60 PASS
+width=14 p=16 cells=387229 max=508 splits=84 PASS
+width=15 p=16 cells=840471 max=648 splits=84 PASS
+width=16 p=16 cells=1795877 max=814 splits=100 PASS
+width=17 p=16 cells=3890071 max=1016 splits=64 PASS
+width=18 p=16 cells=8303421 max=1254 splits=96 PASS
+width=19 p=16 cells=17692015 max=1538 splits=112 PASS
+width=20 p=16 cells=37292701 max=1868 splits=144 PASS
+width=21 p=16 cells=79387503 max=2258 splits=120 PASS
+width=22 p=16 cells=167112709 max=2708 splits=168 PASS
+width=23 p=16 cells=351261327 max=3232 splits=168 PASS
+width=24 p=16 cells=732146973 max=3830 splits=200 PASS
+width=25 p=16 cells=1540770731 max=4522 splits=124 PASS
+width=26 p=16 cells=3215336169 max=5308 splits=180 PASS
+width=27 p=16 cells=6707353787 max=6208 splits=196 PASS
+width=28 p=16 cells=13900466569 max=7222 splits=244 PASS
+argv ./laver_engine 28
+exit=0 elapsed_s=73.212 user_s=71.930 maxrss_KiB=1057744 AS_limit_bytes=1342177280

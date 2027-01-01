@@ -1,0 +1,26 @@
+m=9 distinct_blocks=1 period=16 total=6991 PASS
+m=10 distinct_blocks=2 period=16 total=15965 PASS
+m=11 distinct_blocks=3 period=16 total=36079 PASS
+m=12 distinct_blocks=5 period=16 total=79485 PASS
+m=13 distinct_blocks=7 period=16 total=177495 PASS
+m=14 distinct_blocks=11 period=16 total=387229 PASS
+m=15 distinct_blocks=15 period=16 total=840471 PASS
+m=16 distinct_blocks=20 period=16 total=1795877 PASS
+m=17 distinct_blocks=24 period=16 total=3890071 PASS
+m=18 distinct_blocks=31 period=16 total=8303421 PASS
+m=19 distinct_blocks=35 period=16 total=17692015 PASS
+m=20 distinct_blocks=41 period=16 total=37292701 PASS
+m=21 distinct_blocks=46 period=16 total=79387503 PASS
+m=22 distinct_blocks=53 period=16 total=167112709 PASS
+m=23 distinct_blocks=57 period=16 total=351261327 PASS
+m=24 distinct_blocks=63 period=16 total=732146973 PASS
+m=25 distinct_blocks=70 period=16 total=1540770731 PASS
+m=26 distinct_blocks=76 period=16 total=3215336169 PASS
+m=27 distinct_blocks=80 period=16 total=6707353787 PASS
+m=28 distinct_blocks=86 period=16 total=13900466569 PASS
+m=29 distinct_blocks=91 period=16 total=29022573491 PASS
+m=30 distinct_blocks=97 period=16 total=60166617177 PASS
+m=31 distinct_blocks=101 period=16 total=124669848179 PASS
+m=32 distinct_blocks=107 period=16 total=256883870337 PASS
+argv ./tower32
+exit=0 elapsed_s=119.349 user_s=119.031 maxrss_KiB=17996 AS_limit_bytes=1342177280

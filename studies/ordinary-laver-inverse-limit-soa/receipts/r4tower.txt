@@ -1,0 +1,6 @@
+f5c027d40af34b03e73ed01ff5fe450f74f56ab6d4e24d1b9cbd01c6a5743e85  receipts/verify_tower.IB.txt
+f5c027d40af34b03e73ed01ff5fe450f74f56ab6d4e24d1b9cbd01c6a5743e85  receipts/verify_tower.IBWerror.txt
+f5c027d40af34b03e73ed01ff5fe450f74f56ab6d4e24d1b9cbd01c6a5743e85  receipts/verify_tower.IOB.txt
+PASS verify_tower.py 3/3
+argv ./run_r4.sh verify_tower.py
+exit=0 elapsed_s=12.542 user_s=12.481 maxrss_KiB=38424 AS_limit_bytes=1342177280

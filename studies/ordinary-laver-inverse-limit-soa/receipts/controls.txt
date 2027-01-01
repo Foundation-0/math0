@@ -1,0 +1,39 @@
+gcc (GCC) 16.2.1 20260810
+Python 3.14.8
+Architecture:                            x86_64
+Byte Order:                              Little Endian
+Model name:                              11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz
+CUDA_VISIBLE_DEVICES=''
+    375a:	62 f2 7d 4a 90 04 89 	vpgatherdd (%rcx,%zmm1,4),%zmm0{%k2}
+    3761:	62 d2 7d 4b 90 0c 91 	vpgatherdd (%r9,%zmm2,4),%zmm1{%k3}
+    3a36:	62 d2 7d 4c 90 14 89 	vpgatherdd (%r9,%zmm1,4),%zmm2{%k4}
+    3a58:	62 f2 7d 48 36 c1    	vpermd %zmm1,%zmm0,%zmm0
+literal_LD=scalar max_m=10
+audit m=1 PASS
+audit m=2 PASS
+audit m=3 PASS
+audit m=4 PASS
+audit m=5 PASS
+audit m=6 PASS
+audit m=7 PASS
+audit m=8 PASS
+audit m=9 PASS
+audit m=10 PASS
+width=1 p=1 cells=3 max=2 splits=2 PASS
+width=2 p=2 cells=9 max=4 splits=4 PASS
+width=3 p=4 cells=27 max=8 splits=8 PASS
+width=4 p=4 cells=73 max=14 splits=12 PASS
+width=5 p=8 cells=203 max=24 splits=16 PASS
+width=6 p=8 cells=513 max=38 splits=24 PASS
+width=7 p=8 cells=1259 max=58 splits=28 PASS
+width=8 p=8 cells=2937 max=84 splits=36 PASS
+width=9 p=16 cells=6991 max=120 splits=32 PASS
+width=10 p=16 cells=15965 max=166 splits=48 PASS
+scalar + UBSan comparison through A10 PASS
+no bare asserts measured.py
+no bare asserts verify_laver_limit.py
+no bare asserts verify_extended.py
+no bare asserts verify_logic.py
+no bare asserts verify_tower.py
+ValueError: ('table mismatch', PosixPath('check/smoke/cert/A08.bin'), 'row, column', (6, 48))
+altered wire data rejected PASS

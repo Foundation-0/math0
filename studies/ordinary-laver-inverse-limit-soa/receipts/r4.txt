@@ -1,0 +1,14 @@
+3dd2ef1410f8dc9ee36789a14d4ea659cd838379354f8068e9c0f3ce6c64c377  receipts/verify_laver_limit.IB.txt
+3dd2ef1410f8dc9ee36789a14d4ea659cd838379354f8068e9c0f3ce6c64c377  receipts/verify_laver_limit.IBWerror.txt
+3dd2ef1410f8dc9ee36789a14d4ea659cd838379354f8068e9c0f3ce6c64c377  receipts/verify_laver_limit.IOB.txt
+PASS verify_laver_limit.py 3/3
+b338179599a8eb7e0991b29d3066577c4bdcd76bab40aff096b94072af2f77a6  receipts/verify_logic.IB.txt
+b338179599a8eb7e0991b29d3066577c4bdcd76bab40aff096b94072af2f77a6  receipts/verify_logic.IBWerror.txt
+b338179599a8eb7e0991b29d3066577c4bdcd76bab40aff096b94072af2f77a6  receipts/verify_logic.IOB.txt
+PASS verify_logic.py 3/3
+9cbd1673bbb7bb83df1df58cf4c616aa519900720f4511f844f2c4fabcd12201  receipts/verify_extended.IB.txt
+9cbd1673bbb7bb83df1df58cf4c616aa519900720f4511f844f2c4fabcd12201  receipts/verify_extended.IBWerror.txt
+9cbd1673bbb7bb83df1df58cf4c616aa519900720f4511f844f2c4fabcd12201  receipts/verify_extended.IOB.txt
+PASS verify_extended.py 3/3
+argv ./run_r4.sh verify_laver_limit.py verify_logic.py verify_extended.py
+exit=0 elapsed_s=91.126 user_s=89.821 maxrss_KiB=110676 AS_limit_bytes=1342177280
