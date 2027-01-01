@@ -1,6 +1,6 @@
 # Lucas and Fibonacci SNF Torsion
 
-Pure-`Init` Lean 4.37.1 formalization of exact Fibonacci, Lucas, and 2x2 transfer-matrix Smith normal form (SNF) reductions for odd and even indices, including Cassini identities, determinant laws, and explicit unimodular factors.
+Pure-`Init` Lean 4.37.1 formalization of exact Fibonacci, Lucas, and 2x2 transfer-matrix odd-index Smith normal form (SNF) reduction and even-index scalar factorization, including Cassini identities, determinant laws, and explicit unimodular factors.
 
 ## Contents
 
@@ -10,9 +10,11 @@ Pure-`Init` Lean 4.37.1 formalization of exact Fibonacci, Lucas, and 2x2 transfe
 
   - Proves closed-form powers and determinants of the transfer matrix (`transferPow_closed`, `transferPow_det`, `pres_det`).
 
-  - Proves explicit odd-index unimodular inverses and diagonal SNF reduction (`odd_right_inv`, `odd_left_inv`, `pres_snf_odd`), alongside base even-index reductions (`v0_inv_right`, `uEven_inv`, `mEven_reduce`, `basis_neg1`, `vbase_det`).
+  - Proves explicit odd-index unimodular inverses and diagonal SNF reduction (`odd_right_inv`, `odd_left_inv`, `pres_snf_odd`), alongside even-index scalar factorization (`pres_even`) and base constant-matrix identities (`v0_inv_right`, `uEven_inv`, `mEven_reduce`, `basis_neg1`, `vbase_det`).
 
 - `SHA256SUMS.txt`: Checksums for the verified files in this directory.
+
+No even-index Smith form is proved: the full unimodular reduction to diag(F_n, 5 F_n) remains open in this module. The theorem odd_div is reflexive divisibility only and adds no matrix result.
 
 ## Verification
 
