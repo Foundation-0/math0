@@ -1,0 +1,398 @@
+{
+  "receipts": [
+    {
+      "bytes": 214,
+      "sha256": "7dc8d2d4f5cf1be6d62729bd48772c678245bfc707d3eed05e8012c6e78909d7",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/branches?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:21+00:00"
+    },
+    {
+      "bytes": 18376,
+      "sha256": "7c9da4212d06e087c6a0bd021bad5c52eafd5ff020d7c37ae837a221809d0615",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/pulls?state=open&per_page=100&page=1",
+      "utc": "2026-12-29T18:43:21+00:00"
+    },
+    {
+      "bytes": 161,
+      "sha256": "70ff3a33cb3b154d76c2c75e48f173f096f2ed463b19bd614007c2e345cd9124",
+      "url": "https://github.com/heht24-cyber/fmm-oblique-records.git",
+      "utc": "2026-12-29T18:43:22+00:00"
+    },
+    {
+      "bytes": 5161,
+      "sha256": "82cabae1c3cd41111e24b92a0049d7fa664349bad3879e96bebe75903b4df1fa",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/pulls/1/files?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:22+00:00"
+    },
+    {
+      "bytes": 1234,
+      "sha256": "907eddc0e00dbb180262a2645d4e45e9eb23788765e89b68c0ca92047472ea4d",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/git/commits/cdd2b39a41561503a2c460d25b6c4b3c7d7ac0e0",
+      "utc": "2026-12-29T18:43:23+00:00"
+    },
+    {
+      "bytes": 1282,
+      "sha256": "cc9e4d9c15a814c6d45652ff10eb85adc2d404f0fd2c74fdee4d8956ae63e968",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/git/commits/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+      "utc": "2026-12-29T18:43:23+00:00"
+    },
+    {
+      "bytes": 221,
+      "sha256": "383a195a16a11c4f20df6696a16fe6d37b55dfba189eff4439a693af56a63044",
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/branches?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:23+00:00"
+    },
+    {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/pulls?state=open&per_page=100&page=1",
+      "utc": "2026-12-29T18:43:24+00:00"
+    },
+    {
+      "bytes": 1278,
+      "sha256": "74bc97a3897f9c4bc0c7dec8d8b621e704e10e980c6313518502c950da2ef3b0",
+      "url": "https://github.com/dronperminov/FastMatrixMultiplication.git",
+      "utc": "2026-12-29T18:43:24+00:00"
+    },
+    {
+      "bytes": 1253,
+      "sha256": "4b1acfb4d82855c6b7344c286bb68e32f4041dfa736e4195a0b1afa36b956bb5",
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/git/commits/28f5876c6f31eef50c03b5f72991104df2bd1dbb",
+      "utc": "2026-12-29T18:43:24+00:00"
+    },
+    {
+      "bytes": 205,
+      "sha256": "3e8a24e709c6810073755cf671b67941c56c8e7b38c435c72e5a78f144e899f6",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/branches?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:25+00:00"
+    },
+    {
+      "bytes": 51221,
+      "sha256": "accd64ac39798d0657d1ec459ce951ea8d29d26ee8c31d7b10912d7085f3ff03",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/pulls?state=open&per_page=100&page=1",
+      "utc": "2026-12-29T18:43:26+00:00"
+    },
+    {
+      "bytes": 279,
+      "sha256": "464ab842e9d83545d67e0cf8c369140c46f380a04f2a6ef6bca1a9a2265c9fba",
+      "url": "https://github.com/sedoglavic/fmm_digest.git",
+      "utc": "2026-12-29T18:43:26+00:00"
+    },
+    {
+      "bytes": 14306,
+      "sha256": "1713eddccc932cd02eb3a122fd38db76d803d4bf4651c138498a6ae27e4fe3da",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/pulls/3/files?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:26+00:00"
+    },
+    {
+      "bytes": 1436,
+      "sha256": "3959ff6b586a91ffad71799aada25f3e7cfe17fcfbe68936779ba41eb9f30c4a",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/git/commits/c25d400fc23719d3f32ba81dcce40dbbe4bb7484",
+      "utc": "2026-12-29T18:43:27+00:00"
+    },
+    {
+      "bytes": 507,
+      "sha256": "5af88ed63cbf1773840f3b344070dacd68d967292a052f01ab0ca4e81020f6eb",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/pulls/2/files?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:27+00:00"
+    },
+    {
+      "bytes": 1219,
+      "sha256": "b29ab92221535b1a2f95a29b1819b21fe89af815cb6e3d77e53bf106c5565ef5",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/git/commits/700fcc3fc41b5f891e92bd49c3c111eb36ee03b1",
+      "utc": "2026-12-29T18:43:28+00:00"
+    },
+    {
+      "bytes": 508,
+      "sha256": "0bb32c70ee76e42914c7c9ddae4bfd441555af04493ac0bb35b04073b0d230b1",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/pulls/1/files?per_page=100&page=1",
+      "utc": "2026-12-29T18:43:28+00:00"
+    },
+    {
+      "bytes": 1114,
+      "sha256": "2197500e0b5d14f5466ab16ac889236aff7474df7cab59abcc49457af333101a",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/git/commits/bfaa3ffbb272e850223ae78b901e1c80fe56a808",
+      "utc": "2026-12-29T18:43:29+00:00"
+    },
+    {
+      "bytes": 1164,
+      "sha256": "b250907ed6c51b3173c22fd248c99855ba6551d63d2f51473ce8a20a47d9c858",
+      "url": "https://api.github.com/repos/sedoglavic/fmm_digest/git/commits/292ac448da19ffbcaa4df8a9a425dc78834e2d5a",
+      "utc": "2026-12-29T18:43:29+00:00"
+    }
+  ],
+  "repositories": {
+    "dronperminov/FastMatrixMultiplication": {
+      "branches": {
+        "master": "28f5876c6f31eef50c03b5f72991104df2bd1dbb"
+      },
+      "commit_utc": "2026-12-29T18:28:11Z",
+      "head": "28f5876c6f31eef50c03b5f72991104df2bd1dbb",
+      "open": {}
+    },
+    "heht24-cyber/fmm-oblique-records": {
+      "branches": {
+        "main": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd"
+      },
+      "commit_utc": "2026-11-24T10:23:42Z",
+      "head": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+      "open": {
+        "1": {
+          "base": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+          "body_sha256": "922d86ad5eab8af30fbc8b89774e23450dbb13bb249f43098a44e86dfa341f6d",
+          "branch": "fix/sparse-reader-validation",
+          "changed_files": [
+            {
+              "additions": 38,
+              "deletions": 0,
+              "name": "test_load_scheme.py",
+              "status": "added"
+            },
+            {
+              "additions": 30,
+              "deletions": 10,
+              "name": "verify_all.py",
+              "status": "modified"
+            }
+          ],
+          "commit_utc": "2026-12-28T17:57:44Z",
+          "head": "cdd2b39a41561503a2c460d25b6c4b3c7d7ac0e0",
+          "head_repo": "ahrazzle/fmm-oblique-records",
+          "title": "Harden scheme JSON parsing against malformed input in verify_all.py",
+          "updated_utc": "2026-12-28T17:57:51Z",
+          "url": "https://github.com/heht24-cyber/fmm-oblique-records/pull/1"
+        }
+      }
+    },
+    "sedoglavic/fmm_digest": {
+      "branches": {
+        "master": "292ac448da19ffbcaa4df8a9a425dc78834e2d5a"
+      },
+      "commit_utc": "2026-12-16T22:26:14Z",
+      "head": "292ac448da19ffbcaa4df8a9a425dc78834e2d5a",
+      "open": {
+        "1": {
+          "base": "a849789de55446d8ad69516d86f2fd9305b00001",
+          "body_sha256": "0e66405c9d6ff0557e6a7131379809381850e55aa3979750dc56f9c0fbf79bfe",
+          "branch": "serendipitous_product_up_to_32",
+          "changed_files": [
+            {
+              "additions": 949,
+              "deletions": 949,
+              "name": "fmm_sota.json",
+              "status": "modified"
+            }
+          ],
+          "commit_utc": "2026-11-09T18:38:13Z",
+          "head": "bfaa3ffbb272e850223ae78b901e1c80fe56a808",
+          "head_repo": "dronperminov/fmm_digest",
+          "title": "<feature> add serendiputous product ranks for large formats",
+          "updated_utc": "2026-11-09T18:38:28Z",
+          "url": "https://github.com/sedoglavic/fmm_digest/pull/1"
+        },
+        "2": {
+          "base": "a804c27726cea38dbaf87c7da19c7af16b87b6fc",
+          "body_sha256": "bb794513532f3e8277cb195d39436781a7fad644d5fafc97059f71d8972dc634",
+          "branch": "zortex-certified-bounds",
+          "changed_files": [
+            {
+              "additions": 366,
+              "deletions": 366,
+              "name": "fmm_sota.json",
+              "status": "modified"
+            }
+          ],
+          "commit_utc": "2026-12-08T20:21:26Z",
+          "head": "700fcc3fc41b5f891e92bd49c3c111eb36ee03b1",
+          "head_repo": "TsangKwunHei/fmm_digest",
+          "title": "Lower 366 matrix multiplication rank bounds with explicit certificates",
+          "updated_utc": "2026-12-13T00:02:52Z",
+          "url": "https://github.com/sedoglavic/fmm_digest/pull/2"
+        },
+        "3": {
+          "base": "292ac448da19ffbcaa4df8a9a425dc78834e2d5a",
+          "body_sha256": "ce88ad2706db65a6a2a4d1356a92802cc048f787159616997a7e0e4dffca8249",
+          "branch": "flip-walk-25-bounds",
+          "changed_files": [
+            {
+              "additions": 25,
+              "deletions": 25,
+              "name": "fmm_sota.json",
+              "status": "modified"
+            }
+          ],
+          "commit_utc": "2026-12-28T08:32:01Z",
+          "head": "c25d400fc23719d3f32ba81dcce40dbbe4bb7484",
+          "head_repo": "kjhq/fmm_digest",
+          "title": "Update 25 ranks (flip walk on Sidebottom's schemes)",
+          "updated_utc": "2026-12-28T08:32:18Z",
+          "url": "https://github.com/sedoglavic/fmm_digest/pull/3"
+        }
+      }
+    }
+  },
+  "sources": {
+    "additions": {
+      "bytes": 22336,
+      "sha256": "4ae15d74ee61457731a72f822db45cd5c313db594ddff5bb02cb6f2ccc7dd4ee",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/docs/additions.md",
+      "utc": "2026-12-29T18:43:33+00:00"
+    },
+    "base1": {
+      "bytes": 343798,
+      "sha256": "e605fd767ce2ba03d81d6022bfdbf642437278e669f15f12873c3f6b5a148934",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/a849789de55446d8ad69516d86f2fd9305b00001/fmm_sota.json",
+      "utc": "2026-12-29T18:43:35+00:00"
+    },
+    "base2": {
+      "bytes": 343798,
+      "sha256": "d02947a0312886b82ccd552539a70c2f0354cbe1c6fc5c0e39c38fa6df64e92e",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/a804c27726cea38dbaf87c7da19c7af16b87b6fc/fmm_sota.json",
+      "utc": "2026-12-29T18:43:35+00:00"
+    },
+    "binary_lift": {
+      "bytes": 4633,
+      "sha256": "234c81414344bcebcce2dd9af9d050d7b74b8a96b500e5be0e5ae76d906a7cc6",
+      "url": "https://raw.githubusercontent.com/dronperminov/ternary_flip_graph/1ab814b34a592ee8fd4a7dac1ac174c1d8baca69/src/lift/binary_lifter.cpp",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "digest": {
+      "bytes": 343791,
+      "sha256": "64312c7db688ea084b446eade64a13953d83494409d58bef0a34955343730e46",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "grouping": {
+      "bytes": 15601,
+      "sha256": "635c2d13c3fdfd09bea4434bd9f894d762af8c9fc9a46cc2b6999c1dc0c40122",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/src/entities/serendipitous_product_builder.py",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "he": {
+      "bytes": 31908,
+      "sha256": "40396e5b30e154c0e26faa85d9195570a185ee5ac4a2a51dbb247e664483eb7b",
+      "url": "https://raw.githubusercontent.com/heht24-cyber/fmm-oblique-records/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/results_summary.json",
+      "utc": "2026-12-29T18:43:31+00:00"
+    },
+    "he_paper": {
+      "bytes": 16690,
+      "sha256": "303baf874e9d5b007ba827a6bac5a681704b34f9043429e19ed9de5a69a20a2b",
+      "url": "https://raw.githubusercontent.com/heht24-cyber/fmm-oblique-records/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/paper.tex",
+      "utc": "2026-12-29T18:43:31+00:00"
+    },
+    "he_pr1": {
+      "bytes": 31908,
+      "sha256": "40396e5b30e154c0e26faa85d9195570a185ee5ac4a2a51dbb247e664483eb7b",
+      "url": "https://raw.githubusercontent.com/heht24-cyber/fmm-oblique-records/cdd2b39a41561503a2c460d25b6c4b3c7d7ac0e0/results_summary.json",
+      "utc": "2026-12-29T18:43:31+00:00"
+    },
+    "he_tree": {
+      "bytes": 17759,
+      "sha256": "05c4567e8f0dfdb9f646df7a588d57b718c300e8ad9aa2f7e6335d255f6b847d",
+      "url": "https://api.github.com/repos/heht24-cyber/fmm-oblique-records/git/trees/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd?recursive=1",
+      "utc": "2026-12-29T18:43:31+00:00"
+    },
+    "kjhq": {
+      "bytes": 5751,
+      "sha256": "19732a6d924cfac2b120466330c3597089fc877551d581636e5bfe30ad98ad2b",
+      "url": "https://raw.githubusercontent.com/kjhq/fmm-flip-records/610bd511a8fc3a25fd211d89ee2ceb70c70fc617/records.tsv",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "kjhq_z": {
+      "bytes": 55933,
+      "sha256": "5921ce01867816b0338dc0247cedd1b67cf5c33ad5b162c0155cb98e9dd92350",
+      "url": "https://raw.githubusercontent.com/kjhq/fmm-flip-records/610bd511a8fc3a25fd211d89ee2ceb70c70fc617/schemes/6x16x23_m1350_Q.json.gz",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "lille": {
+      "bytes": 3472981,
+      "last_modified": "Fri, 18 Dec 2026 09:08:27 GMT",
+      "sha256": "9cfa357e2d950285c24540e8dce6f9f1b325156af1280ed7a41f3691dc4e297b",
+      "url": "https://fmm.univ-lille.fr/",
+      "utc": "2026-12-29T18:43:31+00:00",
+      "version": "310e308547a55f7a353e3b294162f22e95ea7fa3"
+    },
+    "packed": {
+      "bytes": 12030,
+      "sha256": "4dc78977a936bd18d8fad0e36945e6a8f0edb782286a0b6452c4f13fa61fe3f0",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/src/schemes/scheme_bit_packed.py",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "perminov": {
+      "bytes": 46064,
+      "sha256": "d9f5a5fb51406e25a6e5815d98a7263e524ef629d8ac9e6bb0f6944ba5527346",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/docs/ranks.md",
+      "utc": "2026-12-29T18:43:31+00:00"
+    },
+    "perminov_tree": {
+      "bytes": 2180937,
+      "sha256": "2152e914fc5b0858fdcb240ddac9e7b62c33fdfd16d50f3b4eb94defe465eb0d",
+      "url": "https://api.github.com/repos/dronperminov/FastMatrixMultiplication/git/trees/28f5876c6f31eef50c03b5f72991104df2bd1dbb?recursive=1",
+      "utc": "2026-12-29T18:43:33+00:00"
+    },
+    "pr1": {
+      "bytes": 343769,
+      "sha256": "939255343e3fc36d64a46c83fc1b3ee07c95e38cbfe6a87d77c240283821afe1",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/bfaa3ffbb272e850223ae78b901e1c80fe56a808/fmm_sota.json",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "pr2": {
+      "bytes": 343798,
+      "sha256": "83f185b98e84fce9d921dc1ca7f29bb5ba9eb5206a0c3bccb0503089ff69ca60",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/700fcc3fc41b5f891e92bd49c3c111eb36ee03b1/fmm_sota.json",
+      "utc": "2026-12-29T18:43:35+00:00"
+    },
+    "pr3": {
+      "bytes": 343791,
+      "sha256": "a3840dac52f9dfcdb73072b0cd37d582c1da16446ce3315cabac525a8dbfac9f",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/c25d400fc23719d3f32ba81dcce40dbbe4bb7484/fmm_sota.json",
+      "utc": "2026-12-29T18:43:35+00:00"
+    },
+    "sandwich": {
+      "bytes": 20215,
+      "sha256": "f63350a6b6752b773839acf9db419466577cd1465ac068ffa91a899b7df82606",
+      "url": "https://raw.githubusercontent.com/dronperminov/ternary_flip_graph/1ab814b34a592ee8fd4a7dac1ac174c1d8baca69/src/sandwich_flip_optimizer.cpp",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "status": {
+      "bytes": 13275681,
+      "sha256": "0ce8180ae0d34ef9e8d2e44ae61e8db976b0bf62798b0d0f07a6bd18924f82d9",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/status.json",
+      "utc": "2026-12-29T18:43:32+00:00"
+    },
+    "ternary": {
+      "bytes": 4342,
+      "sha256": "2f3283be3d5b7ff427f44fde0fcf6e255fa205467b51f144d9a8e50c7e1b884d",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/28f5876c6f31eef50c03b5f72991104df2bd1dbb/src/lifting/ternary_solver.py",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "zortex": {
+      "bytes": 235013,
+      "sha256": "56d60f81db68dcf401cb13573847ea8b8cc06a9e36dffea07234d53135225088",
+      "url": "https://raw.githubusercontent.com/ZortexHQ/fast-matrix-multiplication-certificates/143c205c9b583a75407a618b272f5ed58002829a/all_438_certified_manifest.json",
+      "utc": "2026-12-29T18:43:34+00:00"
+    },
+    "zortex_files": {
+      "bytes": 64012,
+      "sha256": "dfecbc35b261183681af1efef7f1b19c6d7f138ef2a4ba384e5f73449074e812",
+      "url": "https://raw.githubusercontent.com/ZortexHQ/fast-matrix-multiplication-certificates/143c205c9b583a75407a618b272f5ed58002829a/MANIFEST_SHA256.json",
+      "utc": "2026-12-29T18:43:34+00:00"
+    }
+  },
+  "statistics": {
+    "labelled_results": 5067,
+    "perminov_file_count": 7829,
+    "pr1_vs_digest": 835,
+    "pr1_vs_pr_base": 900,
+    "pr2_vs_digest": 318,
+    "pr2_vs_pr_base": 366,
+    "pr3_vs_digest": 25,
+    "pr3_vs_pr_base": 25,
+    "status_schemes": 5294
+  },
+  "tables_sha256_uncompressed": {
+    "additions.csv": "1e82bcb7ae75a9af5d8e52b7149d71d21c1097a92108e42942bea30c05a198c9",
+    "ranks.csv": "22a2c2c0a0f2b0e3ee9ccdbffdf422e2a32666a978af5418f99e42ab7743c2cf",
+    "ranks32.csv.gz": "06aa6df1a9611b5cb745196e93e1f2c4524efa536ec1ef50baa5edd554b456ed"
+  }
+}

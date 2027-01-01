@@ -1,0 +1,11 @@
+block,variables,pivots_seen,result,max_abs_residual_if_solved
+224T,72,38,exact T,0
+233T,94,57,exact T,0
+234T,130,82,exact T,0
+244T,190,125,exact T,0
+345T,386,277,exact T,0
+348G,842,642,exact T,0
+444F,450,328,inconsistent mod 4,
+445F,957,613,inconsistent mod 4,
+455F,1932,1366,inconsistent mod 4,
+456F,1756,1054,inconsistent mod 4,

@@ -1,0 +1,112 @@
+{
+  "commits": {
+    "MerlijnW70/fmm-schemes": "e4c499ff6bd5ac7d7d58d35eccce9947c56888ec",
+    "arhancanli/quantavane-fmm-records": "ba3d7eb364d293c5db5c8b86f065aa835e960524",
+    "avivorly/matmul-explicit-schemes": "5409bc96ac7af970e59cacd66c7bc1a17c6e843f",
+    "compxed/fmm-4x4x6": "bb89c263f8e9908cbdce665dfc9e29af4e238a76",
+    "dronperminov/FastMatrixMultiplication": "9ba3be6133e66af6b6525135516a3768f25a1938",
+    "gsidebottom/mat_mul": "a39a5b6cb900de9a6f461277a1b99b5418b37bcd",
+    "heht24-cyber/fmm-oblique-records": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+    "khoruzhii/lita": "1486ce42b393f689f509ecd79717f8bc98a9d57b",
+    "sedoglavic/fmm_digest": "292ac448da19ffbcaa4df8a9a425dc78834e2d5a",
+    "solven-eu/matmulcatalog": "4a2c28a23cfc21edb018258c8e644712aeb53c48",
+    "waydelyle/fmm-ternary-records": "6c40c11b583eb8cf668a392a6bb04e80383ead52",
+    "ybkim95/world1-math-records-2026": "0f484535c52c639a727c41d66408d54c3058c300"
+  },
+  "fetched_utc": "2026-12-29T17:19:18+00:00",
+  "sources": {
+    "canli": {
+      "bytes": 5008,
+      "sha256": "e0f755982cd8c397ff1c8f93bc9d402dabd90f456f52849e017e716ea7e9e515",
+      "url": "https://raw.githubusercontent.com/arhancanli/quantavane-fmm-records/ba3d7eb364d293c5db5c8b86f065aa835e960524/records.json"
+    },
+    "compxed": {
+      "bytes": 200700,
+      "sha256": "86bb5449b84f08ed0ec471baf62b585e54d6eef99d0547349f5f0857964a1d55",
+      "url": "https://raw.githubusercontent.com/compxed/fmm-4x4x6/bb89c263f8e9908cbdce665dfc9e29af4e238a76/matmulcatalog-index.json"
+    },
+    "digest": {
+      "bytes": 343791,
+      "sha256": "64312c7db688ea084b446eade64a13953d83494409d58bef0a34955343730e46",
+      "url": "https://raw.githubusercontent.com/sedoglavic/fmm_digest/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json"
+    },
+    "he": {
+      "bytes": 31908,
+      "sha256": "40396e5b30e154c0e26faa85d9195570a185ee5ac4a2a51dbb247e664483eb7b",
+      "url": "https://raw.githubusercontent.com/heht24-cyber/fmm-oblique-records/8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd/results_summary.json"
+    },
+    "kim": {
+      "bytes": 11348,
+      "sha256": "e2f4bf10a38e5da91c4490670ea359017ae20e11f49899ed937065fcf20072f6",
+      "url": "https://raw.githubusercontent.com/ybkim95/world1-math-records-2026/0f484535c52c639a727c41d66408d54c3058c300/matmulcatalog-index.json"
+    },
+    "lille": {
+      "bytes": 3472981,
+      "last_modified": "Fri, 18 Dec 2026 09:08:27 GMT",
+      "page_version": "310e308547a55f7a353e3b294162f22e95ea7fa3",
+      "sha256": "9cfa357e2d950285c24540e8dce6f9f1b325156af1280ed7a41f3691dc4e297b",
+      "url": "https://fmm.univ-lille.fr/"
+    },
+    "lille_target": {
+      "bytes": 48444,
+      "last_modified": "Mon, 01 Jun 2026 22:26:01 GMT",
+      "sha256": "c5edf8e9839da0670bb1049ce6bf885615bbc19ac8fc6f36ee67d78acbd45fc5",
+      "url": "https://fmm.univ-lille.fr/9x13x16.html"
+    },
+    "lita": {
+      "bytes": 6237,
+      "sha256": "8dbfb2022e5fd4526ee0a6b095b33a5156f823dc642767072f721e6ebe86dcd8",
+      "url": "https://raw.githubusercontent.com/khoruzhii/lita/1486ce42b393f689f509ecd79717f8bc98a9d57b/README.md"
+    },
+    "mmc_C": {
+      "bytes": 799069,
+      "sha256": "09c8c21ea45571e692c7a63c63466707b57aa409bfb2bf8ec565f1fb71021816",
+      "url": "https://raw.githubusercontent.com/solven-eu/matmulcatalog/4a2c28a23cfc21edb018258c8e644712aeb53c48/docs/comparison/us-vs-fmm-vs-perminov-C.json"
+    },
+    "mmc_F2": {
+      "bytes": 158599,
+      "sha256": "2befadd90c8ccec631299ef3d52585bf52efaf617aa6e84b87bd367d6c5131f1",
+      "url": "https://raw.githubusercontent.com/solven-eu/matmulcatalog/4a2c28a23cfc21edb018258c8e644712aeb53c48/docs/comparison/us-vs-fmm-vs-perminov-F2.json"
+    },
+    "mmc_Q": {
+      "bytes": 799069,
+      "sha256": "996cb19d0719d484b45b946ce685314d1ff9831c49d0910348a38e53308624e1",
+      "url": "https://raw.githubusercontent.com/solven-eu/matmulcatalog/4a2c28a23cfc21edb018258c8e644712aeb53c48/docs/comparison/us-vs-fmm-vs-perminov-Q.json"
+    },
+    "mmc_Z": {
+      "bytes": 158547,
+      "sha256": "5d0a88456c4f4db92452e90508ae946ff034765f45b85657ab2283cd06063f54",
+      "url": "https://raw.githubusercontent.com/solven-eu/matmulcatalog/4a2c28a23cfc21edb018258c8e644712aeb53c48/docs/comparison/us-vs-fmm-vs-perminov-Z.json"
+    },
+    "orly": {
+      "bytes": 718357,
+      "sha256": "5d373e3832df6924426b8b580e44b235ff0cd64e635a0e38464f41502d938d0e",
+      "url": "https://raw.githubusercontent.com/avivorly/matmul-explicit-schemes/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/matmulcatalog-index.json"
+    },
+    "perminov": {
+      "bytes": 46064,
+      "sha256": "9fb197cfd90271a54623d62b60d41e58ca9b749d5b493e2484cbd2e4540aa4bb",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/docs/ranks.md"
+    },
+    "sidebottom": {
+      "bytes": 103390,
+      "sha256": "1467d7bbe494fad19b542f7c4f0b46ba8ac054fd6041f25ff9426398fc468435",
+      "url": "https://raw.githubusercontent.com/gsidebottom/mat_mul/a39a5b6cb900de9a6f461277a1b99b5418b37bcd/README.md"
+    },
+    "status": {
+      "bytes": 13219609,
+      "sha256": "70644fced622d0783d5c2c1befb220a7452fae01e694b16fbc984ef7399269f2",
+      "url": "https://raw.githubusercontent.com/dronperminov/FastMatrixMultiplication/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/status.json"
+    },
+    "waydelyle": {
+      "bytes": 384,
+      "sha256": "f34f6f0c2f8ce2e48b86ce91759e948fb241cc0d9ff76ad00f4a2a4a696d00e4",
+      "url": "https://raw.githubusercontent.com/waydelyle/fmm-ternary-records/6c40c11b583eb8cf668a392a6bb04e80383ead52/SHA256SUMS"
+    },
+    "witteveen": {
+      "bytes": 2697,
+      "sha256": "6ef17ff86e9a74b710e4e6173f67187b735ecdef760d2634a16d33bdf73b904b",
+      "url": "https://raw.githubusercontent.com/MerlijnW70/fmm-schemes/e4c499ff6bd5ac7d7d58d35eccce9947c56888ec/README.md"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "compxed_PR1": {
+    "body_sha256": "b8363e3053bdbbb450e16ff2355fb9b06c4a696e70c17ef58cd7af1c7ce377b3",
+    "claims": [
+      {
+        "field": "ZT",
+        "format": "3x8x17",
+        "matching_path_blob": "bd8ce16800f837152e29e06d7ce55d73368ac7d9",
+        "rank": 296
+      },
+      {
+        "field": "Q",
+        "format": "3x8x31",
+        "matching_path_blob": null,
+        "rank": 546
+      },
+      {
+        "field": "ZT",
+        "format": "3x10x23",
+        "matching_path_blob": "d076d01887ef409e6275beef27772a7b1b9f85b4",
+        "rank": 492
+      },
+      {
+        "field": "ZT",
+        "format": "3x11x23",
+        "matching_path_blob": null,
+        "rank": 547
+      },
+      {
+        "field": "ZT",
+        "format": "3x14x31",
+        "matching_path_blob": "499feae43722d693f6e0298739187671526885be",
+        "rank": 912
+      },
+      {
+        "field": "ZT",
+        "format": "3x15x31",
+        "matching_path_blob": null,
+        "rank": 987
+      },
+      {
+        "field": "ZT",
+        "format": "4x8x19",
+        "matching_path_blob": "baa72a47f4ad96ceb619a1d8422cd57b00512600",
+        "rank": 419
+      },
+      {
+        "field": "ZT",
+        "format": "4x10x21",
+        "matching_path_blob": "b603270598c02529420e23fc8fc9890fcbc23151",
+        "rank": 570
+      },
+      {
+        "field": "ZT",
+        "format": "5x10x23",
+        "matching_path_blob": "26e68697e87d7071d642b82c834d6d4439ab6313",
+        "rank": 754
+      },
+      {
+        "field": "ZT",
+        "format": "5x11x23",
+        "matching_path_blob": null,
+        "rank": 831
+      },
+      {
+        "field": "ZT",
+        "format": "5x12x25",
+        "matching_path_blob": "4c23577b7dd2f491fd0d3134b1b57c3fc289bc51",
+        "rank": 972
+      },
+      {
+        "field": "ZT",
+        "format": "5x13x26",
+        "matching_path_blob": "5c21dc18f1cba7a200114fe3b1437f45d5c6e61b",
+        "rank": 1114
+      },
+      {
+        "field": "ZT",
+        "format": "7x8x17",
+        "matching_path_blob": "a6dde133b11158bc6e69bb00e0f2e7e1617b28a3",
+        "rank": 616
+      },
+      {
+        "field": "Q",
+        "format": "7x11x12",
+        "matching_path_blob": null,
+        "rank": 616
+      },
+      {
+        "field": "ZT",
+        "format": "7x14x31",
+        "matching_path_blob": "a529c26092103380fe43e08189fc1d8e96a5501d",
+        "rank": 1868
+      },
+      {
+        "field": "ZT",
+        "format": "9x10x21",
+        "matching_path_blob": "a6d07b5d83f6f5d7f6cdde89256e7f8e85934e9d",
+        "rank": 1170
+      },
+      {
+        "field": "ZT",
+        "format": "10x11x23",
+        "matching_path_blob": "dc697fc74f50b368725d2e1e62c0f08393f0b754",
+        "rank": 1540
+      },
+      {
+        "field": "ZT",
+        "format": "11x11x23",
+        "matching_path_blob": "b1ea9a2165aa235d96543cebcd911da845390520",
+        "rank": 1683
+      },
+      {
+        "field": "ZT",
+        "format": "13x13x27",
+        "matching_path_blob": "913e751816ffede254dff7b5b0b57859e2b830d5",
+        "rank": 2691
+      },
+      {
+        "field": "ZT",
+        "format": "13x14x29",
+        "matching_path_blob": "9e681f6945632f2b15ec6ee66f8f1bbcef3b391e",
+        "rank": 3094
+      }
+    ],
+    "fetched_utc": "2026-12-29T18:45:34+00:00",
+    "head": "fbae6549e7cdde8c2efa20493c1f3db1f7b7944c",
+    "updated_at": "2026-12-29T15:12:59Z",
+    "url": "https://github.com/compxed/fmm-4x4x6/pull/1"
+  },
+  "github_queries": [
+    {
+      "fetched_utc": "2026-12-29T18:45:31+00:00",
+      "query": "\"matrix multiplication\" \"rank\" pushed:>2026-12-15",
+      "repositories": [
+        "joshnunley/weighted-matrix-multiplication-border-rank",
+        "Wangzhonghan311/matrix-multiplication-overlap",
+        "Justus42/matmul-rank-n2m",
+        "mmz-001/fast-matmul",
+        "hipotures/tensor-rank-lower-bounds",
+        "Park-Ju-Hyeok/sym-matmul-rank40",
+        "NicholasWierenga/matmul-rank-4x4-lower-40",
+        "drakestapleton/omega-fmm",
+        "Myles-Li/matmul-4x4-rank-41",
+        "waydelyle/fmm-ternary-records",
+        "sriputumbaka/fmm-4x5x6-lifting",
+        "riorio3/fmm-records-2026",
+        "vishnueibil-design/Exact-GCT-Border-Apolarity-Atlas-for-3-3-Matrix-Multiplication-langle-3-3-3-rangle-at-r-17-",
+        "sriputumbaka/fmm-verified-table",
+        "AIV5/mmfield",
+        "muse-science-researcher/tensor-geometry-333",
+        "Kisketch/mmrank22-all-fields",
+        "Park-Ju-Hyeok/matmul4x4-total-cost",
+        "nfz/math",
+        "lclarko/beyond-the-reach-of-ordinary-flips",
+        "daedalus/mm94",
+        "vishnueibil-design/border-apolarity-333-r17-r18"
+      ],
+      "sha256": "e9d8bc97731e0bd69855454a2cb725575e716ab85573f5a31609b19e8130b833",
+      "total": 22
+    },
+    {
+      "fetched_utc": "2026-12-29T18:45:31+00:00",
+      "query": "fmm matrix records",
+      "repositories": [
+        "heht24-cyber/fmm-oblique-records",
+        "waydelyle/fmm-ternary-records",
+        "kjhq/fmm-flip-records",
+        "riorio3/fmm-records-2026",
+        "arhancanli/quantavane-fmm-records"
+      ],
+      "sha256": "ceffdeb952bc820165ea06daceb0082ee062b0e5c5448ffe31cca9859d1cfd6b",
+      "total": 5
+    },
+    {
+      "fetched_utc": "2026-12-29T18:45:33+00:00",
+      "query": "\"matrix multiplication\" \"schemes\" pushed:>2026-11-01",
+      "repositories": [
+        "dronperminov/FastMatrixMultiplication",
+        "aviv-stack/matmul-explicit-schemes",
+        "paradigma-inc/matmul",
+        "solven-eu/matmulcatalog",
+        "DzialoC/fmm-schemes",
+        "gsidebottom/mat_mul",
+        "Justus42/matmul-rank-n2m",
+        "avecvu/matmul-integer-schemes",
+        "randsley/BilinearSchemes.jl",
+        "AntoineTilloy/explicit-matmul-schemes",
+        "verifyhash/fmm-6x16x19-rank1152",
+        "verifyhash/fmm-6x8x24-6x12x17-basis-change",
+        "alboumKW/structured-matrix-multiplication-certificates-6x6",
+        "verifyhash/fmm-5x7x25-rank617",
+        "verifyhash/fmm-4x17x22-rank981",
+        "verifyhash/fmm-4x12x17-rank554",
+        "verifyhash/fmm-7x7x22-rank736",
+        "chrispbsmolen/fmmjson",
+        "edsonphx/brent-47-48-schemes",
+        "serhattunaatalay1/structured-matmul-schemes",
+        "jeffchen006/tensor-rank-4x4",
+        "sriputumbaka/fmm-integer-gauge",
+        "lclarko/smrt-fmm-schemes",
+        "sriputumbaka/fmm-2xmxn-designs",
+        "kjhq/fmm-flip-records",
+        "ramuza0113-sketch/stmm-block-recursion-lean4",
+        "taiwancapex/ternary-flip-walk",
+        "arhancanli/quantavane-fmm-records",
+        "continua-ai/fmm-hardware-roofline",
+        "vpriyad1/algorithms-for-bioinformatics",
+        "lclarko/three-and-four-term-grafts",
+        "dronperminov/rank23_3x3_dataset",
+        "dronperminov/linear-expressions-optimization",
+        "gsidebottom/ai_accel",
+        "sriputumbaka/fmm-4x5x6-lifting",
+        "sriputumbaka/fmm-verified-table",
+        "RakTikoo/matmul-333-tensor-rank"
+      ],
+      "sha256": "ea42a0b2a85b7a87a4c5d3bc2a44cc3275eddf929c47661fda54bdc53e86c661",
+      "total": 37
+    }
+  ],
+  "zer0_branches": {
+    "astra-research-results": "09a79b1ea27a156ec61f34401584575800710618",
+    "main": "6c4bb0a15098237cb03c33c539af1177f1c672de"
+  },
+  "zer0_open_pr_count": 0
+}

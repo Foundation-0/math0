@@ -1,0 +1,4 @@
+PASS F2 ordered shapes 32768 strict comparisons including permutations 726
+PASS Z ordered shapes 32768 strict comparisons including permutations 162
+PASS T ordered shapes 32768 strict comparisons including permutations 198
+PASS Q ordered shapes 32768 strict comparisons including permutations 378
