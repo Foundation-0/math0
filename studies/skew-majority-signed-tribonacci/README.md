@@ -33,7 +33,16 @@ python3 -I -O -B verify_skew_tribonacci.py
 python3 -I -B -W error verify_skew_tribonacci.py
 ```
 
-For the guarded build, set `GUARD` to the local path of `host_resource_guard.py`.
+Build and replay directly (the guard is not needed):
+
+```sh
+export LEAN_PATH="$(mktemp -d)"
+module=SkewMajoritySignedTribonacci
+lean -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "$module.lean"
+leanchecker --fresh "$module"
+```
+
+Alternatively, if the local resource guard is available, set `GUARD` to its path and run the following. The guard is not included in this repository.
 
 ```sh
 export LEAN_PATH="$(mktemp -d)"
