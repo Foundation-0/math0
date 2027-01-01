@@ -1,0 +1,15 @@
+name = "Q2Sub87AndKreinHierarchy"
+version = "0.1.0"
+defaultTargets = ["Q2Sub87AndKreinHierarchy"]
+# The files are written without Lean's module system.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+[[lean_lib]]
+name = "Q2Sub87AndKreinHierarchy"
+srcDir = "."
+roots = ["Q2Sub100Record", "GeneralDimensionKreinHierarchy"]
