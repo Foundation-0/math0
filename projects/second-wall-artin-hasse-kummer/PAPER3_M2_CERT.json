@@ -1,0 +1,3237 @@
+{
+ "QMAX": 20,
+ "all_checks_passed": true,
+ "primes": [
+  5,
+  7,
+  11,
+  13,
+  17,
+  19
+ ],
+ "results": {
+  "11": {
+   "M1": 5,
+   "M2": 10,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 4,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 5,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 6,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 7,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 8,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 9,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 10,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 11,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 12,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 13,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 14,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 15,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 16,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 17,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 18,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 19,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 20,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 11,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 4,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 5,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 6,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 7,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 8,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 9,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 10,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 11,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 12,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 13,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 14,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 15,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 16,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 17,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 18,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 19,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 20,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": true,
+    "dim_S_weight_2p_minus_2": 1,
+    "dim_S_weight_p_minus_1": 0,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": 2,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 1,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 3
+   },
+   "third_wall": {
+    "M3": 15,
+    "M3_row": {
+     "m": 15,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 20,
+    "M4_row": {
+     "m": 20,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 10,
+     "-2": 15,
+     "-3": 20,
+     "0": 5,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_10": {
+      "first_fail_order_le_K": 10,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_15": {
+      "first_fail_order_le_K": 15,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_20": {
+      "first_fail_order_le_K": 20,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "13": {
+   "M1": 6,
+   "M2": 12,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 4,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 5,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 6,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 7,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 8,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 9,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 10,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 11,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 12,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 13,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 14,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 15,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 16,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 17,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 18,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 19,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 20,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 21,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 22,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 23,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 24,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 13,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 4,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 5,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 6,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 7,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 8,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 9,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 10,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 11,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 12,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 13,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 14,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 15,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 16,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 17,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 18,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 19,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 20,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 21,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 22,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 23,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 24,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": true,
+    "dim_S_weight_2p_minus_2": 2,
+    "dim_S_weight_p_minus_1": 1,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": 2,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 1,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 3
+   },
+   "third_wall": {
+    "M3": 18,
+    "M3_row": {
+     "m": 18,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 24,
+    "M4_row": {
+     "m": 24,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 12,
+     "-2": 18,
+     "-3": 24,
+     "0": 6,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_12": {
+      "first_fail_order_le_K": 12,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_18": {
+      "first_fail_order_le_K": 18,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_24": {
+      "first_fail_order_le_K": 24,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "17": {
+   "M1": 8,
+   "M2": 16,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 4,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 5,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 6,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 7,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 8,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 9,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 10,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 11,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 12,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 13,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 14,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 15,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 16,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 17,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 18,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 19,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 20,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 21,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 22,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 23,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 24,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 25,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 26,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 27,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 28,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 29,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 30,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 31,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 32,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 17,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 4,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 5,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 6,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 7,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 8,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 9,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 10,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 11,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 12,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 13,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 14,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 15,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 16,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 17,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 18,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 19,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 20,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 21,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 22,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 23,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 24,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 25,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 26,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 27,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 28,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 29,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 30,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 31,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 32,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": true,
+    "dim_S_weight_2p_minus_2": 2,
+    "dim_S_weight_p_minus_1": 1,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": 2,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 2,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 3
+   },
+   "third_wall": {
+    "M3": 24,
+    "M3_row": {
+     "m": 24,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 32,
+    "M4_row": {
+     "m": 32,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 16,
+     "-2": 24,
+     "-3": 32,
+     "0": 8,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_16": {
+      "first_fail_order_le_K": 16,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_24": {
+      "first_fail_order_le_K": 24,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_32": {
+      "first_fail_order_le_K": 32,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  "19": {
+   "M1": 9,
+   "M2": 18,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 4,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 5,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 6,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 7,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 8,
+     "v_Psi": 1,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 9,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 10,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 11,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 12,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 13,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 14,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 15,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 16,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 17,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 18,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 19,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 20,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 21,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 22,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 23,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 24,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 25,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 26,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 27,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 28,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 29,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 30,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 31,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 32,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 33,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 34,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 35,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 36,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 19,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 4,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 5,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 6,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 7,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 8,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 9,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 10,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 11,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 12,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 13,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 14,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 15,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 16,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 17,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 18,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 19,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 20,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 21,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 22,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 23,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 24,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 25,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 26,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 27,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 28,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 29,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 30,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 31,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 32,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 33,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 34,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 35,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 36,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": true,
+    "dim_S_weight_2p_minus_2": 3,
+    "dim_S_weight_p_minus_1": 1,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": 2,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 1,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 3
+   },
+   "third_wall": {
+    "M3": 27,
+    "M3_row": {
+     "m": 27,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 36,
+    "M4_row": {
+     "m": 36,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 18,
+     "-2": 27,
+     "-3": 36,
+     "0": 9,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_18": {
+      "first_fail_order_le_K": 18,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_27": {
+      "first_fail_order_le_K": 27,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_36": {
+      "first_fail_order_le_K": 36,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   }
+  },
+  "5": {
+   "M1": 2,
+   "M2": 4,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 0,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 4,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 5,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 6,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 7,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 8,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 5,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 4,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 5,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 6,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 7,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 8,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": false,
+    "dim_S_weight_2p_minus_2": 0,
+    "dim_S_weight_p_minus_1": 0,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": null,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 1,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 4
+   },
+   "third_wall": {
+    "M3": 6,
+    "M3_row": {
+     "m": 6,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 8,
+    "M4_row": {
+     "m": 8,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 4,
+     "-2": 6,
+     "-3": 8,
+     "0": 2,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_4": {
+      "first_fail_order_le_K": 4,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_6": {
+      "first_fail_order_le_K": 6,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_8": {
+      "first_fail_order_le_K": 8,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "7": {
+   "M1": 3,
+   "M2": 6,
+   "candidate_rows": [
+    {
+     "m": 1,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": null,
+     "v_err_wall_sublattice_exp": null
+    },
+    {
+     "m": 2,
+     "v_Psi": 1,
+     "v_err_k_le_2": null,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 3,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": null,
+     "v_err_k_le_4": null,
+     "v_err_linear": 2,
+     "v_err_wall_sublattice_exp": 2
+    },
+    {
+     "m": 4,
+     "v_Psi": 0,
+     "v_err_k_le_2": 3,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": null,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 5,
+     "v_Psi": 0,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 4,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 1,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 6,
+     "v_Psi": -1,
+     "v_err_k_le_2": 2,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 5,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 1
+    },
+    {
+     "m": 7,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 3,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 8,
+     "v_Psi": -1,
+     "v_err_k_le_2": 1,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 4,
+     "v_err_linear": 0,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 9,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    {
+     "m": 10,
+     "v_Psi": -1,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 11,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 1,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": -1
+    },
+    {
+     "m": 12,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    }
+   ],
+   "p": 7,
+   "parallel_shift_all_m": true,
+   "profile": [
+    {
+     "m": 1,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 2,
+     "v_L": 0,
+     "v_Psi": 1,
+     "v_Psi_q0": 1,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 3,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 1
+    },
+    {
+     "m": 4,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 5,
+     "v_L": -1,
+     "v_Psi": 0,
+     "v_Psi_q0": 0,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 6,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": 0
+    },
+    {
+     "m": 7,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 8,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 9,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 10,
+     "v_L": -2,
+     "v_Psi": -1,
+     "v_Psi_q0": -1,
+     "v_Psi_qge1": -1
+    },
+    {
+     "m": 11,
+     "v_L": -3,
+     "v_Psi": -2,
+     "v_Psi_q0": -2,
+     "v_Psi_qge1": -2
+    },
+    {
+     "m": 12,
+     "v_L": -4,
+     "v_Psi": -3,
+     "v_Psi_q0": -3,
+     "v_Psi_qge1": -2
+    }
+   ],
+   "second_wall": {
+    "E_pm1_sq_minus_E_2pm2_is_nonzero_cusp_form": true,
+    "dim_S_weight_2p_minus_2": 1,
+    "dim_S_weight_p_minus_1": 0,
+    "v_L_M1": -1,
+    "v_L_M2": -2,
+    "v_Psi_M2": -1,
+    "v_Psi_M2_q0": -1,
+    "v_Psi_M2_qge1": 0,
+    "v_cross_terms_p2_LiLj_i_ne_j": 1,
+    "v_cubic_k3": 2,
+    "v_cusp_E_pm1_sq_minus_E_2pm2": 2,
+    "v_err_linear_only": 0,
+    "v_err_linear_only_q0": 0,
+    "v_err_linear_only_qge1": 1,
+    "v_err_linear_plus_half_p2_LM1_sq": 1,
+    "v_err_quad_q0": 1,
+    "v_err_quad_qge1": 1,
+    "v_k_ge_4_rest": 3
+   },
+   "third_wall": {
+    "M3": 9,
+    "M3_row": {
+     "m": 9,
+     "v_Psi": -2,
+     "v_err_k_le_2": 0,
+     "v_err_k_le_3": 2,
+     "v_err_k_le_4": 3,
+     "v_err_linear": -1,
+     "v_err_wall_sublattice_exp": 0
+    },
+    "M4": 12,
+    "M4_row": {
+     "m": 12,
+     "v_Psi": -3,
+     "v_err_k_le_2": -1,
+     "v_err_k_le_3": 0,
+     "v_err_k_le_4": 2,
+     "v_err_linear": -2,
+     "v_err_wall_sublattice_exp": -1
+    },
+    "first_m_with_v_Psi": {
+     "-1": 6,
+     "-2": 9,
+     "-3": 12,
+     "0": 3,
+     "1": 1
+    },
+    "k_le_2_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "k_le_3_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "k_le_4_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "v_Psi_M3": -2,
+    "v_err_M3_cubic_wall_formula": 0,
+    "wall_law_kth_wall_at_k_times_M1": {
+     "wall_2_at_m_6": {
+      "first_fail_order_le_K": 6,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_3_at_m_9": {
+      "first_fail_order_le_K": 9,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     },
+     "wall_4_at_m_12": {
+      "first_fail_order_le_K": 12,
+      "v_err_order_le_K": 0,
+      "v_err_order_le_K_plus_1": 2
+     }
+    },
+    "wall_sublattice_law_holds_mod_p_at_m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ },
+ "schema": "PAPER3-M2_CERT_V1",
+ "summary": {
+  "11": {
+   "first_m_with_v_Psi": {
+    "-1": 10,
+    "-2": 15,
+    "-3": 20,
+    "0": 5,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_10": {
+     "first_fail_order_le_K": 10,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_15": {
+     "first_fail_order_le_K": 15,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_20": {
+     "first_fail_order_le_K": 20,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  },
+  "13": {
+   "first_m_with_v_Psi": {
+    "-1": 12,
+    "-2": 18,
+    "-3": 24,
+    "0": 6,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_12": {
+     "first_fail_order_le_K": 12,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_18": {
+     "first_fail_order_le_K": 18,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_24": {
+     "first_fail_order_le_K": 24,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  },
+  "17": {
+   "first_m_with_v_Psi": {
+    "-1": 16,
+    "-2": 24,
+    "-3": 32,
+    "0": 8,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_16": {
+     "first_fail_order_le_K": 16,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_24": {
+     "first_fail_order_le_K": 24,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_32": {
+     "first_fail_order_le_K": 32,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  },
+  "19": {
+   "first_m_with_v_Psi": {
+    "-1": 18,
+    "-2": 27,
+    "-3": 36,
+    "0": 9,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_18": {
+     "first_fail_order_le_K": 18,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_27": {
+     "first_fail_order_le_K": 27,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_36": {
+     "first_fail_order_le_K": 36,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  },
+  "5": {
+   "first_m_with_v_Psi": {
+    "-1": 4,
+    "-2": 6,
+    "-3": 8,
+    "0": 2,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_4": {
+     "first_fail_order_le_K": 4,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_6": {
+     "first_fail_order_le_K": 6,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_8": {
+     "first_fail_order_le_K": 8,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  },
+  "7": {
+   "first_m_with_v_Psi": {
+    "-1": 6,
+    "-2": 9,
+    "-3": 12,
+    "0": 3,
+    "1": 1
+   },
+   "v_err_M3_cubic": 0,
+   "v_err_lin": 0,
+   "v_err_quad": 1,
+   "wall_law": {
+    "wall_2_at_m_6": {
+     "first_fail_order_le_K": 6,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_3_at_m_9": {
+     "first_fail_order_le_K": 9,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    },
+    "wall_4_at_m_12": {
+     "first_fail_order_le_K": 12,
+     "v_err_order_le_K": 0,
+     "v_err_order_le_K_plus_1": 2
+    }
+   }
+  }
+ },
+ "verifier_sha256": "0930d1e37b0c35ae59d9c6d290569c91c9620676cdbee207b4fe29e98d5648df"
+}
