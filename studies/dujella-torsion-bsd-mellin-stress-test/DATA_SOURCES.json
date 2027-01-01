@@ -1,0 +1,18 @@
+{
+  "icarm_curve_5641.html": {
+    "sha256": "cf181f79f30ecb6bb9e8789c48f7d52116f4e94cafeccfa3b9c789badf95bf97",
+    "url": "https://elliptic-rank.icarm.cloud/curve/5641"
+  },
+  "rankhist.html": {
+    "sha256": "4cc1f2d0ae0b6f337627883ac362bb5bb33fa8bef780d09e1997317da3833a6d",
+    "url": "https://dujella.github.io/tors/rankhist.html"
+  },
+  "tors.html": {
+    "sha256": "67cb080e8c35a74e6f18c1c6504b4fcfbe83388504b28346ab95b510b68aca87",
+    "url": "https://dujella.github.io/tors/tors.html"
+  },
+  "torsquad.html": {
+    "sha256": "1f892a4d1da6cce50b91f6132bcf7d9ddd7a9f56944dd78eb6eab29b65eac0aa",
+    "url": "https://dujella.github.io/tors/torsquad.html"
+  }
+}

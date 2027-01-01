@@ -1,0 +1,12 @@
+{
+  "Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026.tex": {
+    "label": "c:spanning",
+    "sha256": "1365ce044c69c6e21c1a6bf1f04b5b98850cac75a5b281a5fb5262a23d38b27a",
+    "url": "https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex"
+  },
+  "The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026.tex": {
+    "label": "lem:additive-coefficient",
+    "sha256": "aed04b659489a61b29f60468dd783f064006a3be8a8d4d2bfd4723ada09a34dd",
+    "url": "https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex"
+  }
+}
