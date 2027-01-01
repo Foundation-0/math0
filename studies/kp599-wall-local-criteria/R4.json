@@ -1,0 +1,71 @@
+{
+ "passed": 9,
+ "python": "3.14.8",
+ "runs": [
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "verify_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "40f3523fe2f9c5db8a27bec574ba5961880b0cfc2d03361966670ff590668a6d"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "verify_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "40f3523fe2f9c5db8a27bec574ba5961880b0cfc2d03361966670ff590668a6d"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "verify_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "40f3523fe2f9c5db8a27bec574ba5961880b0cfc2d03361966670ff590668a6d"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "70189c6781b84136d76fc382d624d31b600085454303ee12f00b832c3782802f"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "70189c6781b84136d76fc382d624d31b600085454303ee12f00b832c3782802f"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "independent_recheck.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "70189c6781b84136d76fc382d624d31b600085454303ee12f00b832c3782802f"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B",
+   "script": "mutate_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7fce25ce7872263374f0339945c36aec08a5d842a417311ae9ec251051ee3355"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -O -B",
+   "script": "mutate_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7fce25ce7872263374f0339945c36aec08a5d842a417311ae9ec251051ee3355"
+  },
+  {
+   "exit": 0,
+   "mode": "-I -B -W error",
+   "script": "mutate_kp599.py",
+   "stderr_bytes": 0,
+   "stdout_sha256": "7fce25ce7872263374f0339945c36aec08a5d842a417311ae9ec251051ee3355"
+  }
+ ],
+ "stdout_parity": true,
+ "total": 9
+}
