@@ -5,7 +5,7 @@ import Init
 
 Standalone `import Init` Lean `4.37.1` formalization (zero Mathlib, zero `sorry`,
 zero `admit`, zero `native_decide`, zero `maxHeartbeats`) proving three linked
-arithmetic-dynamical pillars from scratch:
+arithmetic-dynamical pillars (classical period-lift results are credited in README; no novelty claim):
 
 1. Universal Companion-Matrix Lucas & `W_2(Z/pZ)` Witt-Carry Harmonics:
    - Exact `2x2` integer matrix algebra for `M_m = [[m, 1], [1, 0]]`, universal
@@ -35,8 +35,7 @@ arithmetic-dynamical pillars from scratch:
      AND for any minimal mod-`p` period `k` (`M_m^k == I (mod p)`, `k | 2(p - eps)`),
      `M_m^k == I (mod p^2) <-> p^2 | (L_p(m) - m)` (else exact period mod `p^2` is `p * k`)!
    - Universal refutation of the naive `(M_m - I)^p / p` lift (`det(M_m - I) = -m`, so
-     `p ∤ m -> (M_m - I)^p` is NEVER divisible by `p`), plus certified witnesses for all
-     10 generalized Wall-Sun-Sun hits (`m = 1..12, p < 200`, incl. Pell `p = 13, 31`).
+     `p ∤ m -> (M_m - I)^p` is NEVER divisible by `p`), plus nine certified witness pairs including Pell p=13,31. The Python census finds ten hits (m=1..12, p<200), including (6,191), not certified by the Lean witness theorem.
 
 3. Split/Inert Companion (Mersenne Prime Inertness vs Fermat-Shift Moduli):
    - Universal proof that every Mersenne number `2^r - 1` (`r >= 2`) satisfies `(2^r - 1) % 4 = 3`,
@@ -1754,7 +1753,7 @@ and let `n = if eps = 1 then p - 1 else p + 1`. For ANY period `k` dividing `2 *
    `M_m^k == I (mod p^2) <-> p | (fermatQuo m p + wittS1Eigen m p)`!
 2. **Exact `p`-Fold Period Lift:**
    `M_m^{k * p} == I (mod p^2)` ALWAYS holds, and if `¬ (p | (fermatQuo m p + wittS1Eigen m p))`
-   then `M_m^{k * r} != I (mod p^2)` for EVERY `1 <= r < p` (exact period lift `pi_m(p^2) = p * pi_m(p)`)! -/
+   then `M_m^{k * r} != I (mod p^2)` for EVERY `1 <= r < p` (when k is the minimal period modulo p, this gives the exact minimal period p*k modulo p^2; otherwise the statement is only about the listed multiples of k). -/
 theorem pisano_period_lift_exact_equivalence
     (m : Int) (p : Nat) (hp : IsPrime p) (hodd : p % 2 = 1)
     (hnd : ¬ Int.ofNat p ∣ (m * m + 4))
@@ -2310,8 +2309,8 @@ theorem pell_wall_sun_sun_13_inert_and_31_split_witness :
       matPowModNat 2 961 30 = ⟨1, 0, 0, 1⟩ := by
   decide
 
-/-- Verified Additional Generalized Wall-Sun-Sun Witnesses across `m in {4, 5, 6, 7, 9, 12}`
-(matching all remaining hits in `m = 1..12, p < 200` across both split and inert sectors!). -/
+/-- Seven explicit generalized Wall-Sun-Sun witness pairs with m in {4,5,7,9,12}.
+The (6,191) hit and census completeness are Python-only, not checked by this statement. -/
 theorem generalized_wall_sun_sun_witnesses_m4_to_12 :
     -- (m=4, p=3, eps=-1), (m=5, p=3, eps=-1), (m=5, p=11, eps=-1), (m=7, p=5, eps=-1), (m=9, p=3, eps=+1), (m=12, p=7, eps=+1), (m=12, p=89, eps=-1)
     lucasLModNat 4 9 3 = 4 ∧ matPowModNat 4 9 4 = ⟨8, 0, 0, 8⟩ ∧
