@@ -1,0 +1,10 @@
+name = "WittCarryBorderRank"
+version = "0.1.0"
+defaultTargets = ["WittCarryBorderRank"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "WittCarryBorderRank"
