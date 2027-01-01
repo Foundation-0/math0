@@ -7,13 +7,13 @@
     P1: Kreiss tridiagonal 2-adic resonance wall at n = 32, continuum Volterra
         operator L_b Hardy & Pochhammer laws, and sharp Kreiss C*(n) / K_0(n)
         norm separation at K = 3/2.
-    P2: Rudd adjacent-odd-descent Teichmuller-Radon R S = p I (mod p^2),
+    P2: finite Teichmuller-Radon matrix checks at (5,1), (7,1), (7,2),
         S_5 Pentagon exact Smith Normal Form [1^6, 2^3, 10^3] & a = 1 rank drop,
         PG(2, 37) non-square-5 / 5 nmid |PGL_3(37)| & octahedral S_4 6-arc,
         Chess d in [1/3, 1/2) non-Lorentzian Schur-concavity, and Two-Coin
         det(tI - P) = t^3(t - 1) & P^2 = J/4 index-2 nilpotent Jordan block.
     P3: Exceptional-Cases Papers 01 (I_2(6) Casimir 9 != 0 & E_7 280 < 512),
-        02 (42 dim-4 symplectic quotients & Phi_120 reduction), 05 (E_7 sole
+        02 (finite divisibility list and literal count arithmetic & Phi_120 reduction), 05 (E_7 sole
         exceptional triple 56-orbit, 8-step minuscule path & 63-refl w_0 = -I),
         and 09 (G_2 slope-2/3 long vs short centralizer defect 8 vs 6).
     P4: Ordinal Determinacy x Laver tables A_1..A_4 unique upper-half
@@ -221,8 +221,8 @@ def natPowMod (base exp mod : Nat) : Nat :=
 -- PILLAR 1: KREISS TRIDIAGONAL 2-ADIC RESONANCE (n=32), VOLTERRA L_b, C*(n)
 -- ============================================================================
 
-/-- Cleared-denominator integer sequence `A_n = 48^n * n! * D_n` for the Kreiss
-    tridiagonal positivity certificate `H_Kreiss(b=2/3, d=1/2, s=1/2)`.
+/-- Integer recurrence `A_n`; the link to matrix minor `D_n` is Python-checked for n <= 40,
+    not defined or proved in Lean.
     Satisfies `A_0 = 1`, `A_1 = 179`,
     `A_n = (147 n + 32) A_{n-1} - 1728 n (3n - 1) A_{n-2}`. -/
 def kreissAPair : Nat → Int × Int
@@ -299,7 +299,7 @@ theorem kreiss_diag_resonance_at_32 :
     147 * 32 + 32 = 2 ^ 7 * (2 * 18 + 1) ∧ hasV2 (147 * 32 + 32) 7 := by
   refine ⟨by decide, ⟨18, by decide⟩⟩
 
-/-- Exact strict positivity and `v_2(A_n) = v_2(n!)` (hence `v_2(D_n) = -4n`)
+/-- Exact strict positivity and `v_2(A_n) = v_2(n!)` (the corresponding matrix interpretation is Python-only)
     for every `1 ≤ n ≤ 31`. -/
 theorem kreiss_tridiag_ultrametric_1_to_31 :
     ∀ n, n < 32 → 1 ≤ n →
@@ -319,7 +319,7 @@ theorem kreiss_tridiag_ultrametric_1_to_31 :
   exact ⟨hk.1.1, hasV2_of_div (kreissA n) (v2Fact n) hk.1.2 hk.2⟩
 
 /-- Exact 2-adic resonance break at `n = 32`: `A_32 > 0` and
-    `v_2(A_32) = v_2(32!) + 2 = 33`, shifting `v_2(D_32)` from `-128` to `-126`. -/
+    `v_2(A_32) = v_2(32!) + 2 = 33`, with the corresponding matrix valuation checked only in Python. -/
 theorem kreiss_tridiag_resonance_wall_32 :
     0 < kreissAInt 32 ∧
     v2Fact 32 = 31 ∧
@@ -335,7 +335,7 @@ theorem kreiss_tridiag_resonance_wall_32 :
   omega
 
 /-- Exact post-resonance stabilization at `n = 33, 34, 35`: `v_2(A_n) = v_2(n!) + 4`,
-    yielding `v_2(D_n) = -4n + 4` (`-128, -132, -136`). -/
+    the D_n interpretation is Python-only. -/
 theorem kreiss_tridiag_post_resonance_33_to_35 :
     0 < kreissAInt 33 ∧ hasV2 (kreissA 33) (v2Fact 33 + 4) ∧
     0 < kreissAInt 34 ∧ hasV2 (kreissA 34) (v2Fact 34 + 4) ∧
@@ -392,6 +392,7 @@ def pochDen89 : Nat → Nat
   | 0 => 1
   | k + 1 => pochDen89 k * ((18 * k + 10) * (18 * k + 10))
 
+/-- Compares k=5 and k=6 only; first exceedance is checked in Python. -/
 theorem pochhammer_b_8_9_exact_first_exceed_k6 :
     9 * pochNum89 5 < 25 * pochDen89 5 ∧
     25 * pochDen89 6 < 9 * pochNum89 6 := by
@@ -505,9 +506,8 @@ theorem continuous_kreiss_strict_gap_2_to_6 :
               71 * 32 * n * cStarNum n)) = true := by
   decide
 
-/-- Exact classical Hilbert-Hankel determinant 2-adic valuations (`n = 1..5`)
-    contrasted with the Kreiss `-4n` tridiagonal regime: `det(H_n) = 1 / h_n`
-    with `v_2(h_n) = 0, 2, 4, 8, 10`. -/
+/-- Valuation checks for five supplied integers, not a matrix determinant theorem.
+    The Hilbert-Hankel determinant comparison is computed only in Python. -/
 theorem hilbert_hankel_v2_contrast :
     hasV2 1 0 ∧
     hasV2 12 2 ∧
@@ -555,8 +555,8 @@ theorem teichmuller_radon_RS_eq_pI_p5_k1 : checkTeichRadon 5 1 = true := by deci
 theorem teichmuller_radon_RS_eq_pI_p7_k1 : checkTeichRadon 7 1 = true := by decide
 theorem teichmuller_radon_RS_eq_pI_p7_k2 : checkTeichRadon 7 2 = true := by decide
 
-/-- Universal diagonal identity for Teichmuller-Radon: on `p + 1` points of `P^1(F_p)`,
-    excluding the single zero diagonal term leaves `p` unit terms summing to `p`. -/
+/-- The elementary identity that summing a list of p ones gives p.
+    This does not formalize the diagonal of a Teichmuller-Radon transform. -/
 theorem teichmuller_radon_diagonal_universal (p : Nat) :
     (List.replicate p (1 : Nat)).foldl (· + ·) 0 = p := by
   have hfold : ∀ (a : Nat) (xs : List Nat),
@@ -773,6 +773,7 @@ def det3Int (a b c : Int × Int × Int) : Int :=
   a.2.1 * (b.1 * c.2.2 - b.2.2 * c.1) +
   a.2.2 * (b.1 * c.2.1 - b.2.1 * c.1)
 
+/-- Checks the 20 triple determinants and supplied numeral sums; legal seventh points and actual orbits are Python-only. -/
 theorem pg2_37_octahedral_6arc_and_orbits :
     allRange 6 (fun i =>
       allRange 6 (fun j =>
@@ -932,7 +933,7 @@ theorem paper01_I2_6_omega_exact_diagonalization :
 
 /-- Paper 01 §6.3 Type `E_7` parity-of-`-1` Bellamy-Thiel obstruction:
     universal eigenspace ceiling lemma + concrete `W(E_6) ⊂ W(E_7)` witness
-    `280 < 512` barring both cuspidal characters `phi_{512, 11}, phi_{512, 12}`. -/
+    `280 < 512` is numeral arithmetic. No representation or character obstruction is formalized. -/
 theorem paper01_involution_trace_zero_ceiling_universal (dPos dNeg dIrrep : Nat)
     (htr : dPos = dNeg) (hlt : dPos < dIrrep) :
     ¬ (dIrrep ≤ dPos) ∧ ¬ (dIrrep ≤ dNeg) := by
@@ -962,6 +963,7 @@ def paper02Counts : Nat × Nat × Nat :=
       else (a.1, a.2.1, a.2.2 + 1)) acc) (0, 0, 0)
   (base.1 + 3, base.2.1, base.2.2)
 
+/-- Checks divisibility on 33 listed cases; the extra 3 and 6 are literal additions without group data. No 42-group partition is established. -/
 theorem paper02_42_groups_divisibility_and_counts :
     paper02Cases.all (fun c =>
       let L := c.1
