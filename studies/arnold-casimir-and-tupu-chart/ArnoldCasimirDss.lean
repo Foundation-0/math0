@@ -3,10 +3,9 @@ import Init
 /-!
 Arnold energy-Casimir algebraic core over the exact rational field `Q = Rat`.
 
-Pure `Init`. Binder-quantified theorems, no concrete-only stubs:
+Pure `Init`. Includes general algebraic identities and concrete/scalar checks:
 skew Lie-Poisson conservation and Casimir invariance; LDL positivity and
-Schur inertia additivity in dimensions 2, 3, and 4; Casimir-fiber restriction
-with a universal indefinite ambient family; dissipative Lyapunov decrease on a
+Schur congruence and positivity in dimensions 2, 3, and 4; selected coordinate checks for ambient and fiber signs; dissipative Lyapunov decrease on a
 preserved fiber; and the Krechetnikov-Marsden Routh-Hurwitz sign flip.
 -/
 
@@ -718,7 +717,7 @@ theorem dissipation_preserves_casimir_fiber (n : Nat)
   grind
 
 /-- Diagonal damping `diag(d₀,d₁,d₂)` at `e₀` changes the quadratic Casimir
-`1/2 ‖x‖²` at rate `-d₀`. Positive damping leaves the Casimir leaf. -/
+`1/2 ‖x‖²` at rate `-d₀`. A coordinate-vector arithmetic witness; no general dynamical counterexample is formalized here. -/
 theorem dissipation_can_break_casimir_leaf (d0 d1 d2 : Q) (hd0 : 0 < d0) :
     (1 : Q) * (-(d0 * (1 : Q))) + (0 : Q) * (-(d1 * 0)) + (0 : Q) * (-(d2 * 0)) = -d0 ∧
       -d0 < 0 := by
@@ -782,7 +781,7 @@ theorem ldl2_pos_def_iff (a b c : Q) :
       exact q_pos_of_mul_pos_left (q_sq_pos a (q_ne_of_pos ha)) hmul
     exact ⟨ha, hdet⟩
 
-/-- Exact 2x2 Schur complement inertia additivity across all pivot signs. -/
+/-- Unfolding of scalar sign counts for a and s; not matrix inertia additivity. -/
 theorem schur2_inertia_add (a s : Q) :
     npos a + npos s = (if 0 < a then 1 else 0) + (if 0 < s then 1 else 0) ∧
     nzero a + nzero s = (if a = 0 then 1 else 0) + (if s = 0 then 1 else 0) ∧

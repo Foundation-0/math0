@@ -11,7 +11,7 @@ Zero-import Lean 4.37.1 formalization of:
   4. Exact Mobius + Tupu (1 - t = v^2) denominator coercivity D(v) >= 1/2 and
      Bernstein ellipse pole identity for fractional decay (1 + r^2)^(-1/4).
 
-Prelude only (no imports). Exact Int arithmetic throughout.
+Prelude only (no imports). Exact Int arithmetic throughout. Schwarzian assertions use supplied derivative values; the fractional-power and polar-secant declarations are arithmetic checks only, not analytic results.
 -/
 
 /-! ## Section 1: Universal PSL(2, R) cross-ratio invariance -/
@@ -258,7 +258,7 @@ theorem bernstein_rho_mobius_bounds :
 
 /-- Exact algebraic desingularization of fractional decay (1 + r^2)^(-1/4) under MT (1 - t = v^2):
     r = (d^2 - n^2) / n^2 => (1 + r^2) * n^4 = (d^2 - n^2)^2 + n^4,
-    so the 4th power of (v / D(v)^(1/4)) equals n^4 / ((d^2 - n^2)^2 + n^4) = 1 / (1 + r^2). -/
+    Motivating identity only: the theorem below checks reordering of the summands, not the fractional-power substitution. -/
 theorem mt_fractional_fourth_power (n d : Int) :
     n ^ 4 * (n ^ 4 + (d ^ 2 - n ^ 2) ^ 2) =
       n ^ 4 * ((d ^ 2 - n ^ 2) ^ 2 + n ^ 4) := by
@@ -269,7 +269,7 @@ theorem mt_fractional_fourth_power (n d : Int) :
 /-- Exact polar secant blowup for Q(x) = sqrt(1 - x^2) near x = 1:
     for ANY proposed rational Lipschitz / Markov bound M = a / b (b != 0),
     taking h = b^2 / (a^2 + b^2) gives (Q(1 - h) / h)^2 = (2 - h) / h = (2*a^2 + b^2) / b^2 > (a/b)^2.
-    Cleared of b^2 > 0: 2*(a^2 + b^2) - b^2 = 2*a^2 + b^2 and a^2 < 2*a^2 + b^2. -/
+    The theorem below checks only the cleared integer identities; no actual secant or limit is defined. -/
 theorem polar_x_secant_blowup (a b : Int) (hb : b ≠ 0) :
     2 * (a ^ 2 + b ^ 2) - b ^ 2 = 2 * a ^ 2 + b ^ 2 ∧
     a ^ 2 < 2 * a ^ 2 + b ^ 2 := by
@@ -301,7 +301,7 @@ theorem polar_x_secant_step_in_unit (a b : Int) (ha : 0 < a) (hb : 0 < b) :
   exact ⟨hb2, by omega⟩
 
 /-- Contrast in Tupu u-coordinates (x = 1 - u^2): (Q(u) / u)^2 = 2 - u^2 <= 2
-    for every rational u = n / d (cleared by d^2: 2*d^2 - n^2 <= 2*d^2). -/
+    The theorem below checks only the integer inequality 2*d^2 - n^2 <= 2*d^2, not a function bound. -/
 theorem polar_u_secant_bounded (n d : Int) :
     2 * d ^ 2 - n ^ 2 ≤ 2 * d ^ 2 := by
   have hn2 : 0 ≤ n ^ 2 := by
