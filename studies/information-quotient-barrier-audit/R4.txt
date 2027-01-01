@@ -1,0 +1,20 @@
+Memory (1, 252, 4) (2, 444, 0)
+Cyclic support counts and dimension survivors [(24, 0), (276, 0), (2024, 0), (25, 1), (300, 0), (2300, 12), (26, 2), (325, 10), (2600, 48)]
+Icosahedral moments 56 pole bands [2157, 2080, 2009, 1943, 1882, 1825, 1774, 1726, 1683, 1643, 1606, 1572, 1540, 1511, 1484, 1459, 1436, 1414, 1393, 1374, 1356, 1339, 1324, 1309, 1295, 1281]
+Tensor (8, 7)
+Degree 156 Landau [34.48812211044,34.488145977)
+Binding coordinate 57365117111196962411535504420551171898022002863909109760/33012140122416190683520760455728880072567656104829629871
+Switches rounded down in 10^-13 units [10000000000000, 13029662752144, 16374870898572, 17220985386159, 17364467407710, 17374699539892, 17376976136195, 17379197323213, 17732893715049, 20000000000000]
+Angle in quadrillionths 1132686566782373
+Circuit counts [2, 6, 14, 14, 16] 0110
+Norm zeros and difference cap (1, 21)
+Pairs 147 195
+Weighing [171, 173, 175, 179]
+Fourier extrema (0, 84)
+Extension ([1141, 1172], 1251)
+Repair classes [((16, 3), 20), ((18, 3), 128), ((19, 3), 192), ((20, 3), 192), ((22, 3), 512), ((22, 4), 192)]
+Flag cells and quotient sizes (64, 128, 256)
+Ordered transitions and query classes 2048 256
+Rejected archive bit edits and separate controls (229568, 824)
+PASS
+Three isolated modes agree. Output SHA256 dcaa9af12dc9fdc0368dfd868e26b37042f8b8c59ac9e6505e556927a7ad570c

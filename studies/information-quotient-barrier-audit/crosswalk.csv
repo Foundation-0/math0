@@ -1,0 +1,206 @@
+study,source_line,label,occurrences,class,status,finding,intervention_or_decision,appendix,start
+"Finite sites, saturation and shtuka legs",3,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",21,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",61,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",63,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",371,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",375,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",377,obstruction,1,Arithmetic,limit,A single denominator cannot realize all arities,Refine the grid with arity and test independence separately,origins.md,5
+"Finite sites, saturation and shtuka legs",11,obstruction,1,Order,example,A modification need not preserve a section,Track the ordered pair and the intermediate pole,origins.md,5
+"Finite sites, saturation and shtuka legs",299,obstruction,1,Order,example,A modification need not preserve a section,Track the ordered pair and the intermediate pole,origins.md,5
+"Finite crossing, prices and isolated graph updates",80,obstruction,1,Order,escape,The bond cost depends on the cut,Regroup alternating legs to obtain an outer product,origins.md,19
+"Finite crossing, prices and isolated graph updates",213,obstruction,1,Objective,limit,Scaling preserves a strict separating price,Change the allowed stock conversions,origins.md,19
+Extremal rigidity and dilation legs,132,obstruction,2,Arithmetic,limit,Unit norm one obstructs a nontrivial idempotent under the stated norm axioms,Vary the normalization and test products again,origins.md,27
+Extremal rigidity and dilation legs,237,obstruction,1,Arithmetic,example,Balanced spectra can fail integral path closure,Retain legal intermediate profiles,origins.md,27
+Extremal rigidity and dilation legs,277,obstruction,1,Arithmetic,example,Balanced spectra can fail integral path closure,Retain legal intermediate profiles,origins.md,27
+Axiomatic shtuka constructions,22,obstruction,1,Arithmetic,context,Spectrum does not encode a feasible jet matching,Test the union of integer matching cones,origins.md,33
+Axiomatic shtuka constructions,38,obstruction,1,Arithmetic,context,Spectrum does not encode a feasible jet matching,Test the union of integer matching cones,origins.md,33
+Real isocrystals and Kramers parity,3,obstruction,1,Arithmetic,limit,Rational-scale divisibility and finite rank obstruct the identification,Test a cyclic subgroup separately,origins.md,39
+Real isocrystals and Kramers parity,38,obstruction,1,Arithmetic,limit,Rational-scale divisibility and finite rank obstruct the identification,Test a cyclic subgroup separately,origins.md,39
+Real isocrystals and Kramers parity,49,obstruction,1,Arithmetic,limit,Rational-scale divisibility and finite rank obstruct the identification,Test a cyclic subgroup separately,origins.md,39
+Real isocrystals and Kramers parity,104,obstruction,1,Transfer,example,Preserving norm and squaring to minus one fail to imply pairing preservation,Require additivity before polarization,origins.md,39
+Real isocrystals and Kramers parity,141,obstruction,1,Order,limit,Strictly ordered legs exclude coincidence,Replace simultaneous labels with a framed modification,origins.md,39
+Real isocrystals and Kramers parity,155,obstruction,1,Order,limit,Strictly ordered legs exclude coincidence,Replace simultaneous labels with a framed modification,origins.md,39
+Cross-repository arithmetic and cone comparisons,22,obstruction,1,Transfer,context,Definition of the source label,Check types before using any comparison,origins.md,45
+Cross-repository arithmetic and cone comparisons,87,obstruction,1,Transfer,limit,A fixed exponent or binary argument lacks the required index or many-term hypotheses,Match the index and the lifting step,origins.md,45
+Cross-repository arithmetic and cone comparisons,121,obstruction,1,Transfer,limit,A fixed exponent or binary argument lacks the required index or many-term hypotheses,Match the index and the lifting step,origins.md,45
+Cross-repository arithmetic and cone comparisons,139,obstruction,1,Quotient,limit,Hilbert polarization loses the cone defect,Retain the defect term,origins.md,45
+Cross-repository arithmetic and cone comparisons,162,obstruction,1,Arithmetic,limit,A fixed finite grid cannot pack every rank,Permit a directed family of grids,origins.md,45
+Cross-repository arithmetic and cone comparisons,166,obstruction,1,Arithmetic,limit,A fixed finite grid cannot pack every rank,Permit a directed family of grids,origins.md,45
+Cross-repository arithmetic and cone comparisons,193,obstruction,1,Transfer,limit,A different algorithm or crossing convention changes the claim,Fix the operator and boundary order,origins.md,45
+Cross-repository arithmetic and cone comparisons,217,obstruction,1,Transfer,limit,A different algorithm or crossing convention changes the claim,Fix the operator and boundary order,origins.md,45
+Cross-repository arithmetic and cone comparisons,223,obstruction,1,Transfer,context,A proposal or a merge cannot establish a mathematical implication,Inspect the exact result and correction,origins.md,45
+Cross-repository arithmetic and cone comparisons,224,obstruction,1,Transfer,context,A proposal or a merge cannot establish a mathematical implication,Inspect the exact result and correction,origins.md,45
+Cross-repository arithmetic and cone comparisons,226,obstruction,1,Transfer,context,A proposal or a merge cannot establish a mathematical implication,Inspect the exact result and correction,origins.md,45
+Cross-repository arithmetic and cone comparisons,236,obstruction,1,Quotient,limit,A height or covariance omits the required signed functional,Supply its action on test functions,origins.md,45
+Cross-repository arithmetic and cone comparisons,246,obstruction,1,Transfer,limit,A zero location alone lacks localized weighted prime control,Prove the test and error bounds,origins.md,45
+Cross-repository arithmetic and cone comparisons,247,obstruction,1,Transfer,limit,Different comparison fields and cohomology objects are being equated,Construct the required compatible map in the named category,origins.md,45
+Cross-repository arithmetic and cone comparisons,249,obstruction,1,Transfer,limit,Different comparison fields and cohomology objects are being equated,Construct the required compatible map in the named category,origins.md,45
+Cross-repository arithmetic and cone comparisons,250,obstruction,1,Transfer,limit,Different comparison fields and cohomology objects are being equated,Construct the required compatible map in the named category,origins.md,45
+Cross-repository arithmetic and cone comparisons,251,obstruction,1,Transfer,limit,Different comparison fields and cohomology objects are being equated,Construct the required compatible map in the named category,origins.md,45
+Cross-repository arithmetic and cone comparisons,255,obstruction,1,Transfer,limit,Different comparison fields and cohomology objects are being equated,Construct the required compatible map in the named category,origins.md,45
+Cross-repository arithmetic and cone comparisons,263,obstruction,1,Quotient,example,Common latent mixing preserves observed agreement,Observe an independent calibration direction,origins.md,45
+Log determinant selection and the compact Fano three-form,77,obstruction,1,Transfer,limit,An indefinite form need not admit the stated minimum,Return to positive definite weights,origins.md,65
+Log determinant selection and the compact Fano three-form,79,obstruction,1,Transfer,limit,An indefinite form need not admit the stated minimum,Return to positive definite weights,origins.md,65
+Log determinant selection and the compact Fano three-form,157,falsified,1,Symmetry,refutation,"Invariant normalization, diagonal classification at rank two and strict metric separation overreach",Use the corrected cone and retain signed data,origins.md,65
+Visibility of extension classes in a single lattice,311,obstruction,1,Transfer,repair,An untwisted dual loses the extension comparison,Insert the required twist,origins.md,71
+Visibility of extension classes in a single lattice,325,obstruction,1,Order,limit,A commuting lift has a cup constraint,Retain the central corner and test the commutator,origins.md,71
+Visibility of extension classes in a single lattice,344,obstruction,1,Order,limit,A commuting lift has a cup constraint,Retain the central corner and test the commutator,origins.md,71
+Visibility of extension classes in a single lattice,438,obstruction,1,Order,limit,A commuting lift has a cup constraint,Retain the central corner and test the commutator,origins.md,71
+"Classification, trace duality and extension data",39,obstruction,1,Quantifiers,limit,Simultaneous coordinate dilations eliminate the proposed walls,Specify the dilation subgroup and continuity convention,origins.md,79
+"Effective rational abc, Hall gaps and one-digit rigidity",9,obstruction,1,Transfer,limit,The projected price cannot discount the projective range theorem,Prove a new range inequality before discounting,origins.md,97
+"Effective rational abc, Hall gaps and one-digit rigidity",165,obstruction,3,Transfer,limit,The projected price cannot discount the projective range theorem,Prove a new range inequality before discounting,origins.md,97
+"Effective rational abc, Hall gaps and one-digit rigidity",10,falsified,1,Quotient,refutation,A single nonzero digit can have zero energy,Retain the joint law,origins.md,97
+Split three-forms and finite tomography,184,obstruction,1,Quotient,limit,Pairing recovery discards three-form orientation,Read separating triples,bridges.md,5
+Three-step extensions and absolute height,12,obstruction,1,Order,reference,Strictly ordered legs exclude coincidence,Track a framed corner,bridges.md,11
+Three-step extensions and absolute height,298,obstruction,1,Order,reference,Strictly ordered legs exclude coincidence,Track a framed corner,bridges.md,11
+Three-step extensions and absolute height,13,obstruction,1,Transfer,reference,Indefinite and positive definite optimization differ,Check the positivity hypothesis,bridges.md,11
+Three-step extensions and absolute height,42,obstruction,1,Quotient,limit,A finite height and product formula omit real metric information,Add a normalized local real metric,bridges.md,11
+Three-step extensions and absolute height,164,obstruction,1,Quotient,limit,A finite height and product formula omit real metric information,Add a normalized local real metric,bridges.md,11
+Three-step extensions and absolute height,369,obstruction,1,Quotient,limit,A finite height and product formula omit real metric information,Add a normalized local real metric,bridges.md,11
+Three-step extensions and absolute height,48,falsified,1,Quotient,refutation,A fixed locus loses the unit of a framed ratio,Keep the ratio before valuation,bridges.md,11
+Sparse Fano messages and fixed forcing,79,falsified,1,Objective,refutation,Scrambled triples tie the intended sparse geometry,Retest against matched generic triples,bridges.md,17
+Exceptional Cartan scalars,218,obstruction,1,Arithmetic,limit,Degree rh forces a factorial even with mixed labels in this method,Vary the universal class or lower its degree and justify applicability,bridges.md,23
+Exceptional Cartan scalars,224,obstruction,1,Arithmetic,limit,Degree rh forces a factorial even with mixed labels in this method,Vary the universal class or lower its degree and justify applicability,bridges.md,23
+Exceptional Cartan scalars,226,obstruction,1,Arithmetic,limit,Degree rh forces a factorial even with mixed labels in this method,Vary the universal class or lower its degree and justify applicability,bridges.md,23
+Exceptional Cartan scalars,313,obstruction,2,Arithmetic,limit,Degree rh forces a factorial even with mixed labels in this method,Vary the universal class or lower its degree and justify applicability,bridges.md,23
+Arithmetic tensor prices and signed cancellation,10,falsified,1,Objective,refutation,Union size misprices signed summands,Check the signed contraction,bridges.md,29
+Arithmetic tensor prices and signed cancellation,12,falsified,1,Quotient,refutation,Factor cubics and separate Grams lose pairings,Keep indexed mixed traces and retest their support collisions,bridges.md,29
+Arithmetic tensor prices and signed cancellation,14,obstruction,1,Symmetry,scope,No unrestricted lower bound or length-eighteen witness follows,Change the invariant summand multiset,bridges.md,29
+Arithmetic tensor prices and signed cancellation,444,obstruction,1,Symmetry,scope,No unrestricted lower bound or length-eighteen witness follows,Change the invariant summand multiset,bridges.md,29
+Integral scalar classification in all ranks,267,obstruction,1,Transfer,scope,A scalar divisibility statement imposes no universal torsion conclusion,Prove an implication for the actual geometric operation,bridges.md,49
+Extension visibility in apartment models,15,obstruction,1,Quotient,limit,Trace erases a strict upper-triangular extension,Mark the lift and use the full generated algebra,bridges.md,55
+Extension visibility in apartment models,130,obstruction,1,Quotient,limit,Trace erases a strict upper-triangular extension,Mark the lift and use the full generated algebra,bridges.md,55
+Extension visibility in apartment models,132,obstruction,1,Quotient,limit,Trace erases a strict upper-triangular extension,Mark the lift and use the full generated algebra,bridges.md,55
+Real twistor boundary and coincident legs,13,obstruction,1,Order,repair,A coincident pair requires intermediate information,Keep its framed integral corner,bridges.md,67
+Real twistor boundary and coincident legs,55,obstruction,3,Order,repair,A coincident pair requires intermediate information,Keep its framed integral corner,bridges.md,67
+Real twistor boundary and coincident legs,195,obstruction,1,Order,repair,A coincident pair requires intermediate information,Keep its framed integral corner,bridges.md,67
+Real twistor boundary and coincident legs,42,obstruction,1,Quotient,limit,A real coefficient is canonical only up to scale,Fix the real metric,bridges.md,67
+Real twistor boundary and coincident legs,107,obstruction,1,Quotient,limit,A real coefficient is canonical only up to scale,Fix the real metric,bridges.md,67
+Real twistor boundary and coincident legs,246,obstruction,1,Quotient,limit,A real coefficient is canonical only up to scale,Fix the real metric,bridges.md,67
+Real twistor boundary and coincident legs,44,obstruction,2,Arithmetic,limit,A self-dual corner requires a half-integral correction at two,Keep divided powers and test parity,bridges.md,67
+Real twistor boundary and coincident legs,199,obstruction,1,Arithmetic,limit,A self-dual corner requires a half-integral correction at two,Keep divided powers and test parity,bridges.md,67
+Real twistor boundary and coincident legs,240,obstruction,1,Arithmetic,limit,A self-dual corner requires a half-integral correction at two,Keep divided powers and test parity,bridges.md,67
+Real twistor boundary and coincident legs,194,obstruction,1,Order,scope,The cup test and higher associativity ask different questions,Test higher data separately,bridges.md,67
+Real twistor boundary and coincident legs,237,obstruction,2,Order,scope,The cup test and higher associativity ask different questions,Test higher data separately,bridges.md,67
+Bilinear algorithms for octonions and the Fano cross product,26,obstruction,1,Locality,limit,The specified short replacements cannot reduce these lists,Permit a larger support exchange or equal-length detour,bridges.md,75
+Bilinear algorithms for octonions and the Fano cross product,139,obstruction,1,Locality,limit,The specified short replacements cannot reduce these lists,Permit a larger support exchange or equal-length detour,bridges.md,75
+Contractive quaternion observer with an exact graph and algebraic co-processor,2775,falsified,1,Objective,refutation,A calibrated dense receiver can tie the observer,Match the channel and the available calibration,early.md,5
+What actually transfers into absolute shtukas?,9,obstruction,1,Locality,reference,Equality fails simultaneously on the four-space test,Couple the three-plane conditions and substitute,early.md,13
+What actually transfers into absolute shtukas?,224,obstruction,1,Locality,reference,Equality fails simultaneously on the four-space test,Couple the three-plane conditions and substitute,early.md,13
+What actually transfers into absolute shtukas?,46,obstruction,1,Transfer,context,Scope convention or table header,Read the comparison in its own row,early.md,13
+What actually transfers into absolute shtukas?,166,obstruction,1,Transfer,context,Scope convention or table header,Read the comparison in its own row,early.md,13
+What actually transfers into absolute shtukas?,95,obstruction,1,Quotient,example,A Gram matrix and determinant lose integral kernels and orientation,Use a modular kernel or a signed triple,early.md,13
+What actually transfers into absolute shtukas?,97,obstruction,1,Quotient,example,A Gram matrix and determinant lose integral kernels and orientation,Use a modular kernel or a signed triple,early.md,13
+What actually transfers into absolute shtukas?,119,obstruction,1,Quotient,limit,Branching violates a Hilbert Gram condition,Keep the cone defect,early.md,13
+What actually transfers into absolute shtukas?,187,obstruction,1,Arithmetic,limit,Rational-scale halving kills the proposed integer weight,Change the scale subgroup,early.md,13
+What actually transfers into absolute shtukas?,197,obstruction,1,Arithmetic,limit,The fused corner can lose integrality at two,Track parity and the duality swap,early.md,13
+What actually transfers into absolute shtukas?,225,obstruction,1,Arithmetic,limit,The fused corner can lose integrality at two,Track parity and the duality swap,early.md,13
+Six CSS frontier candidates,80,obstruction,1,Locality,scope,A universal label schedule is a restricted circuit class,Choose incidence times individually,early.md,37
+Rank-two integral comparison inside ShtukaOf,97,obstruction,1,Arithmetic,limit,Ambient division is obstructed at the specified residue primes,Conjugate in the integral image,early.md,55
+Rank-two integral comparison inside ShtukaOf,184,obstruction,1,Arithmetic,limit,Ambient division is obstructed at the specified residue primes,Conjugate in the integral image,early.md,55
+Rank-two integral comparison inside ShtukaOf,262,obstruction,1,Order,context,Input and output ports have distinct associative and integral constraints,Verify the two-sided products in their stated order,early.md,55
+Rank-two integral comparison inside ShtukaOf,272,obstruction,1,Order,context,Input and output ports have distinct associative and integral constraints,Verify the two-sided products in their stated order,early.md,55
+Rank-two integral comparison inside ShtukaOf,286,obstruction,1,Order,context,Input and output ports have distinct associative and integral constraints,Verify the two-sided products in their stated order,early.md,55
+Rectangular matrix multiplication over the rationals,82,obstruction,1,Arithmetic,limit,An integer gauge faces an invariant trace,Permit rational factors but keep the output field fixed,early.md,63
+Ternary linear codes,206,obstruction,1,Arithmetic,repair,A surviving weight prevents the displayed polynomial exclusion,Remove the weight by an independent residual theorem,early.md,83
+Ternary linear codes,227,obstruction,2,Arithmetic,repair,A surviving weight prevents the displayed polynomial exclusion,Remove the weight by an independent residual theorem,early.md,83
+Arithmetic in the ordinary Laver inverse limit,194,obstruction,1,Quantifiers,limit,A fixed-width definition need not be uniform,Check the unbounded-width marked pairs,early.md,109
+Arithmetic in the ordinary Laver inverse limit,248,obstruction,1,Quantifiers,limit,A fixed-width definition need not be uniform,Check the unbounded-width marked pairs,early.md,109
+Integral functoriality and generic flag comparison,380,obstruction,1,Order,limit,The commutator forces a border bound,Keep noncommuting directions when transporting the operator,middle.md,41
+Integral functoriality and generic flag comparison,398,obstruction,1,Order,limit,The commutator forces a border bound,Keep noncommuting directions when transporting the operator,middle.md,41
+"Charged interiors, rotation and observation",36,obstruction,1,Transfer,reference,The cited wave and twist objections have specified actions,Check the actual perturbation action,middle.md,67
+"Charged interiors, rotation and observation",300,obstruction,1,Transfer,reference,The cited wave and twist objections have specified actions,Check the actual perturbation action,middle.md,67
+"Charged interiors, rotation and observation",362,obstruction,1,Transfer,limit,A rotating metric fails the active-source trace or pole test,Change the source or continuation and recheck the shell,middle.md,67
+"Charged interiors, rotation and observation",409,obstruction,1,Transfer,limit,A rotating metric fails the active-source trace or pole test,Change the source or continuation and recheck the shell,middle.md,67
+"Charged interiors, rotation and observation",452,obstruction,1,Transfer,limit,A rotating metric fails the active-source trace or pole test,Change the source or continuation and recheck the shell,middle.md,67
+"Charged interiors, rotation and observation",640,obstruction,2,Transfer,limit,A rotating metric fails the active-source trace or pole test,Change the source or continuation and recheck the shell,middle.md,67
+"Charged interiors, rotation and observation",647,obstruction,1,Transfer,limit,A rotating metric fails the active-source trace or pole test,Change the source or continuation and recheck the shell,middle.md,67
+"Charged interiors, rotation and observation",670,obstruction,1,Transfer,reference,Replay lines for homogeneous conservation and clock tests,Separate the hypothesis of each test,middle.md,67
+"Charged interiors, rotation and observation",671,obstruction,1,Transfer,reference,Replay lines for homogeneous conservation and clock tests,Separate the hypothesis of each test,middle.md,67
+Extremal graphs and Ramsey colorings,7,obstruction,1,Arithmetic,limit,A symmetric design completion fails a spectral congruence,Permit a noncompletable graph and retain codegrees,late.md,17
+Signal correction and graph consensus,178,obstruction,1,Arithmetic,limit,A lattice can exclude the exact mean,Retain the residual or refine the denominator,late.md,25
+"Equiangular lines, quantum frames and spherical designs",5,obstruction,1,Transfer,context,Source label definition,Separate exact exclusions and search outcomes,late.md,33
+"Equiangular lines, quantum frames and spherical designs",21,obstruction,1,Symmetry,limit,Four equal parallel layers fail the design test,Vary their multiplicities,late.md,33
+"Equiangular lines, quantum frames and spherical designs",45,obstruction,1,Arithmetic,limit,The indicated equiangular parameters fail the spectral test,Change dimension or angle before retrying,late.md,33
+"Equiangular lines, quantum frames and spherical designs",47,obstruction,1,Symmetry,limit,Maxima are internal to the given Taylor frame,Allow lines outside the frame,late.md,33
+"Equiangular lines, quantum frames and spherical designs",88,obstruction,1,Arithmetic,limit,The real basis maxima are dimension dependent,Changing the scalar field changes the question,late.md,33
+"Equiangular lines, quantum frames and spherical designs",89,obstruction,1,Arithmetic,limit,The real basis maxima are dimension dependent,Changing the scalar field changes the question,late.md,33
+"Equiangular lines, quantum frames and spherical designs",90,obstruction,1,Locality,limit,The ordinary Fourier pair and the unrestricted moment test have different limits,Free the pair or increase the moment order as appropriate,late.md,33
+"Equiangular lines, quantum frames and spherical designs",91,obstruction,1,Locality,limit,The ordinary Fourier pair and the unrestricted moment test have different limits,Free the pair or increase the moment order as appropriate,late.md,33
+"Function fields, circuit counting and exact transfer tests",3,obstruction,2,Arithmetic,limit,The uniform factor is sharp at one,Fix a field before seeking a stronger factor,late.md,41
+"Function fields, circuit counting and exact transfer tests",5,obstruction,1,Transfer,context,Label and unavailable-source conventions,Require actual mathematical content,late.md,41
+"Function fields, circuit counting and exact transfer tests",11,obstruction,1,Transfer,refutation,Integer factor counts and lattice geometry are different operators from those in the sources,Use evaluation at places and Boolean prefix selection respectively,late.md,41
+"Function fields, circuit counting and exact transfer tests",35,obstruction,1,Transfer,refutation,Integer factor counts and lattice geometry are different operators from those in the sources,Use evaluation at places and Boolean prefix selection respectively,late.md,41
+"Function fields, circuit counting and exact transfer tests",31,obstruction,1,Quantifiers,limit,The designed parameter fails at dimension one,Preserve the lower dimension hypothesis,late.md,41
+"Function fields, circuit counting and exact transfer tests",49,obstruction,1,Transfer,limit,Fixed poles defeat global strict contraction,Prove the stated restricted-region estimate,late.md,41
+Tensor lower bounds and flags,5,obstruction,1,Locality,limit,Single Koszul projections stop at six and sixteen,Impose joint apolarity,late.md,49
+Tensor lower bounds and flags,51,obstruction,1,Locality,limit,Single Koszul projections stop at six and sixteen,Impose joint apolarity,late.md,49
+"Determinants, orthogonal designs and binary sequences",15,obstruction,1,Transfer,context,A miss is distinct from a proof,Require a finite covering argument,late.md,57
+"Determinants, orthogonal designs and binary sequences",32,obstruction,1,Symmetry,escape,Eight even cyclic words fail at high odd weights,Cancel skew products in pairs,late.md,57
+"Determinants, orthogonal designs and binary sequences",48,obstruction,1,Locality,limit,Two replacements or the named Hamming shells cannot improve the saved centers,Move beyond the proved neighborhood,late.md,57
+"Determinants, orthogonal designs and binary sequences",90,obstruction,1,Locality,limit,Two replacements or the named Hamming shells cannot improve the saved centers,Move beyond the proved neighborhood,late.md,57
+"Determinants, orthogonal designs and binary sequences",49,obstruction,1,Symmetry,limit,Partition Grams and regularity can exclude a strict improvement,Remove the specified Gram or sum restriction,late.md,57
+"Determinants, orthogonal designs and binary sequences",50,obstruction,1,Symmetry,limit,Partition Grams and regularity can exclude a strict improvement,Remove the specified Gram or sum restriction,late.md,57
+"Determinants, orthogonal designs and binary sequences",65,obstruction,2,Symmetry,limit,Thirty common multiplier jobs fail,Permit noninvariant rows,late.md,57
+"Determinants, orthogonal designs and binary sequences",73,obstruction,1,Arithmetic,limit,The determinant norm has impossible valuation,End the fixed-parameter search,late.md,57
+"Degree, diameter, cages and spectral bounds",46,obstruction,1,Symmetry,limit,Split groups and opposite-center smoothing are restricted,Vary the action or the deletion graph,late.md,80
+"Degree, diameter, cages and spectral bounds",78,obstruction,1,Arithmetic,limit,Diameter-two Moore equality forces an integral trace condition,Search below equality at excluded degrees,late.md,80
+"Degree, diameter, cages and spectral bounds",80,obstruction,2,Arithmetic,limit,Diameter-two Moore equality forces an integral trace condition,Search below equality at excluded degrees,late.md,80
+"Fourier equilibria, energies and spectral gaps",3,obstruction,1,Transfer,context,File counts or proof index,Separate equilibrium and finite patch tests,late.md,88
+"Fourier equilibria, energies and spectral gaps",225,obstruction,1,Transfer,context,File counts or proof index,Separate equilibrium and finite patch tests,late.md,88
+"Fourier equilibria, energies and spectral gaps",9,obstruction,2,Locality,escape,Highest Fourier modes force a nonlinear tail,Bound the tail in a weighted norm,late.md,88
+"Fourier equilibria, energies and spectral gaps",86,obstruction,1,Locality,escape,Highest Fourier modes force a nonlinear tail,Bound the tail in a weighted norm,late.md,88
+"Fourier equilibria, energies and spectral gaps",238,obstruction,1,Locality,limit,Small patches fail the specified inequality,Enlarge the patch or change the window weights,late.md,88
+"Fourier equilibria, energies and spectral gaps",252,obstruction,1,Locality,limit,Small patches fail the specified inequality,Enlarge the patch or change the window weights,late.md,88
+Higher moments for subspace and covering codes,16,obstruction,1,Locality,limit,Scalar witnesses remain at the submitted ceilings,Couple more section incidences,late.md,96
+Higher moments for subspace and covering codes,70,obstruction,2,Locality,limit,Scalar witnesses remain at the submitted ceilings,Couple more section incidences,late.md,96
+Equal-weight spherical designs and algebraic quantum frames,5,obstruction,1,Transfer,context,Definition and introduction to two exclusions,Distinguish derivative rank and height positivity,late.md,104
+Equal-weight spherical designs and algebraic quantum frames,59,obstruction,1,Transfer,context,Definition and introduction to two exclusions,Distinguish derivative rank and height positivity,late.md,104
+Equal-weight spherical designs and algebraic quantum frames,62,obstruction,1,Symmetry,limit,The equal-height kernel remains valid at singular zeros,Vary orbit multiplicities then recompute the measure,late.md,104
+Equal-weight spherical designs and algebraic quantum frames,83,obstruction,1,Arithmetic,limit,Higher-sphere lower bounds do not assume symmetry,Check attainable sizes above the proved floor,late.md,104
+Single-cycle fault distances and the Gross comparison,36,obstruction,1,Locality,limit,Six ticks are infeasible on the specified incidence graph,Allow the seventh tick,late.md,119
+Single-cycle fault distances and the Gross comparison,37,obstruction,2,Locality,limit,Minimum-depth boundary hooks force a logical in the stated model,Change a check or monitor the hook,late.md,119
+Single-cycle fault distances and the Gross comparison,38,obstruction,2,Locality,limit,Minimum-depth boundary hooks force a logical in the stated model,Change a check or monitor the hook,late.md,119
+Single-cycle fault distances and the Gross comparison,40,obstruction,1,Locality,limit,Minimum-depth boundary hooks force a logical in the stated model,Change a check or monitor the hook,late.md,119
+Single-cycle fault distances and the Gross comparison,50,obstruction,1,Symmetry,limit,One layer fails and translation may also obstruct two,Relax the common action and supply rotations,late.md,119
+Extremal cosine polynomials and explicit zero-free bounds,15,obstruction,1,Locality,limit,A harmonic cap and a global measure constrain different objectives,Increase degree for the ratio or use the upper envelope for the total,late.md,133
+Extremal cosine polynomials and explicit zero-free bounds,24,obstruction,1,Locality,limit,A harmonic cap and a global measure constrain different objectives,Increase degree for the ratio or use the upper envelope for the total,late.md,133
+Extremal cosine polynomials and explicit zero-free bounds,34,obstruction,1,Locality,limit,A harmonic cap and a global measure constrain different objectives,Increase degree for the ratio or use the upper envelope for the total,late.md,133
+Extremal cosine polynomials and explicit zero-free bounds,54,obstruction,1,Arithmetic,limit,The integer shift family has cost at least 24,Recheck pole accounting for any alternative weights,late.md,133
+Extremal cosine polynomials and explicit zero-free bounds,66,obstruction,1,Arithmetic,limit,Conjugate contacts defeat rational exact attainment,Accept a rigorously bounded rational excess,late.md,133
+Vertex-transitive interconnects and a smaller graph of girth seven,93,obstruction,1,Locality,limit,Two-cross deletion and fixed-edge repairs stop in the named families,Change matching or permit old edge changes,late.md,151
+Vertex-transitive interconnects and a smaller graph of girth seven,99,obstruction,1,Locality,limit,Two-cross deletion and fixed-edge repairs stop in the named families,Change matching or permit old edge changes,late.md,151
+Vertex-transitive interconnects and a smaller graph of girth seven,100,obstruction,1,Locality,limit,Two-cross deletion and fixed-edge repairs stop in the named families,Change matching or permit old edge changes,late.md,151
+Vertex-transitive interconnects and a smaller graph of girth seven,101,obstruction,1,Symmetry,limit,Specified regular covers fail the cubic cells,Change the deck or base graph,late.md,151
+Vertex-transitive interconnects and a smaller graph of girth seven,103,obstruction,1,Transfer,scope,Trial counts do not exclude larger classes,Demand proof of search coverage,late.md,151
+Nonsymmetric weighing matrices and multiplier restrictions,67,obstruction,1,Symmetry,escape,The former even-word exclusion is crossed,Check the aggregate skew condition,late.md,159
+Nonsymmetric weighing matrices and multiplier restrictions,77,obstruction,1,Symmetry,limit,Common signed multipliers are restricted in the listed dense cases,Break the common multiplier,late.md,159
+Retained matrix multiplication claims,36,obstruction,1,Transfer,unavailable,No numerical payload or failure diagnostics were retained,Exclude the claims from verified gains,additions.md,3
+Positivity after projection and integral lifts,23,obstruction,1,Transfer,scope,A gain against a formula does not establish a new record,Check all applicable specialized comparisons,concurrent.md,5
+Positivity after projection and integral lifts,182,obstruction,1,Arithmetic,example,Continuous radii need not lie on an integer grid,Use ray positivity instead,concurrent.md,5
+Positivity after projection and integral lifts,216,obstruction,1,Locality,scope,A lower-bound obstruction gives no attaining configuration,Certify a root in a controlled box,concurrent.md,5
+Positivity after projection and integral lifts,256,obstruction,1,Arithmetic,limit,A fractional distance distribution overstates commuting shell size,Enforce incidence and commutation,concurrent.md,5
+Positivity after projection and integral lifts,362,obstruction,1,Arithmetic,escape,The polynomial method permits 73 nodes on the four-sphere,Add antipodality and parity,concurrent.md,5
+When syndrome extraction preserves quantum distance,10,obstruction,1,Locality,limit,One hook at an end can align with a logical support,Separate the axes and retain every readout,concurrent.md,9
+When syndrome extraction preserves quantum distance,107,obstruction,1,Locality,limit,One hook at an end can align with a logical support,Separate the axes and retain every readout,concurrent.md,9
+When syndrome extraction preserves quantum distance,146,obstruction,1,Locality,limit,One hook at an end can align with a logical support,Separate the axes and retain every readout,concurrent.md,9
+When syndrome extraction preserves quantum distance,66,obstruction,1,Order,limit,Commutation without scheduling does not fix ideal time-ordered transfer,Count paths by displacement and tick order,concurrent.md,9
+"Generic uniqueness, arithmetic filtrations and tensor rank",132,obstruction,1,Quantifiers,limit,Separate representatives can fail global compatibility,Require a common fixed point of transported cycle maps,concurrent.md,13
+"Generic uniqueness, arithmetic filtrations and tensor rank",259,obstruction,1,Arithmetic,limit,A linear system of sections has a rational-place degree constraint,Track poles under evaluation,concurrent.md,13
+"Generic uniqueness, arithmetic filtrations and tensor rank",316,obstruction,1,Quotient,limit,A generic comparison or total degree does not determine the requested legs,Mark the full ordered increment list,concurrent.md,13
+"Generic uniqueness, arithmetic filtrations and tensor rank",427,obstruction,1,Locality,reference,Lower-bound certificate scope,Keep the rank witness attached to its test,concurrent.md,13
+"Finite resolution, entropy and charged clock interiors",164,obstruction,1,Transfer,limit,A nonnegative reconstruction has a necessary weighted error,Charge the negative part of the true coefficient,concurrent.md,21
+"Finite resolution, entropy and charged clock interiors",189,obstruction,1,Transfer,limit,The active clock cubic obstructs rotating realizations with only the specified sources,Test additional matter or different branches,concurrent.md,21
+"Finite resolution, entropy and charged clock interiors",197,obstruction,1,Transfer,limit,The active clock cubic obstructs rotating realizations with only the specified sources,Test additional matter or different branches,concurrent.md,21
+"Finite resolution, entropy and charged clock interiors",412,obstruction,1,Transfer,reference,File inventory and conditional algebraic implications,Verify field equations and global assumptions separately,concurrent.md,21
+"Finite resolution, entropy and charged clock interiors",460,obstruction,1,Transfer,reference,File inventory and conditional algebraic implications,Verify field equations and global assumptions separately,concurrent.md,21
+"Finite resolution, entropy and charged clock interiors",464,obstruction,2,Transfer,reference,File inventory and conditional algebraic implications,Verify field equations and global assumptions separately,concurrent.md,21
+"Flat Fourier spectra, frames and Cayley graphs",14,obstruction,1,Quotient,limit,Injective projection excludes the stated lifts,Allow support collisions and recheck properness,concurrent.md,25
+"Flat Fourier spectra, frames and Cayley graphs",98,obstruction,1,Arithmetic,limit,The tested algebraic phases fail the root-of-unity test,Retain the algebraic number field,concurrent.md,25
+Exact certificate library and proof scope,25,obstruction,1,Transfer,reference,The proof count measures the scope of a module,Verify the unformalized interpretation separately,concurrent.md,29
+Exact certificate library and proof scope,48,obstruction,1,Transfer,reference,The proof count measures the scope of a module,Verify the unformalized interpretation separately,concurrent.md,29
+Exact certificate library and proof scope,142,obstruction,1,Transfer,reference,The proof count measures the scope of a module,Verify the unformalized interpretation separately,concurrent.md,29
+Independent portfolio review,18,obstruction,3,Transfer,context,Occurrences include references and repetitions,Deduplicate by mathematical conclusion,concurrent.md,33
+Independent portfolio review,38,obstruction,2,Quantifiers,limit,No growing uniform factor in the divisor question,Restrict the field,concurrent.md,33
+Independent portfolio review,100,obstruction,1,Locality,limit,Finite Fourier support excludes the proposed equilibria,Certify a tail bound,concurrent.md,33

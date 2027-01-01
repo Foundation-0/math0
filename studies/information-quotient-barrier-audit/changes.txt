@@ -1,0 +1,87 @@
+Arithmetic,Quantifiers|Replace one atom denominator with a refining family and retain independence
+Quantifiers,Transfer|Expand proof dependencies and expose uniformity in the conclusion
+Arithmetic,Quotient|Keep the decoder grid and track affine residual dimensions
+Transfer,Locality|Test products on triples after enforcing pairwise duality
+Arithmetic,Order|Replace spectral feasibility by a path through integral matchings
+Arithmetic,Quantifiers|Retain the real structure and distinguish one index from a limit
+Locality,Transfer|Track two-step history and check every transported hypothesis
+Objective,Arithmetic|Price the projected complement and certify attainment
+Quotient,Transfer|Retain the orientation in the reversible state
+Quotient,Symmetry|Supply the signed three-form in addition to the pairing
+Quotient,Order|Keep the marked frame and twist before dualizing
+Quantifiers,Quotient|Require the one-sided limit and compare intrinsic extension data
+Locality,Objective|Check complementary saturation before eliminating variables
+Transfer,Quantifiers|Keep coefficient and sheaf hypotheses attached to each comparison
+Quotient,Transfer|Test joint energy in addition to marginal energy and match the proof inputs
+Quotient,Symmetry|Recover signed triples and integral kernel sizes
+Quotient,Transfer|Add real metric data to the finite valuation record
+Quotient,Order|Keep role orientation and control the forcing map
+Arithmetic,Symmetry|Polarize with mixed labels and retain the common factorial
+Symmetry,Objective|Release invariance of the summand multiset at fixed tensor and field
+Quotient,Locality|Account for retained observations as well as transmitted bits
+Transfer,Quantifiers|Separate the coupled charge estimate from continuation
+Arithmetic,Symmetry|Vary labels before taking the integral gcd
+Quotient,Symmetry|Mark the extension in the apartment model
+Objective,Transfer|Check real workloads and preserve the expansion interface
+Order,Transfer|Track framing through a coincident modification
+Symmetry,Locality|Restart outside the invariant orbit and permit deletion
+Order,Objective|Retain signed ordered transport and charge the whole scan
+Order,Quotient,Objective|Augment scalar summaries with signed state and a typed executor
+Transfer,Quantifiers|Transport only the operations with identified source and target
+Objective,Quotient|Charge all wires and bytes for the tied representation
+Transfer|Replay the unchanged statements after repairing normalization
+Quotient,Objective|Retain calibrated uncertainty and score the matched receiver
+Locality,Objective|Vary checks and compare schedules at the same resource cap
+Locality,Order|Carry dependencies across legal boundaries
+Symmetry,Locality|Change orbit families and compare primal and dual bounds separately
+Arithmetic,Quotient|Reduce modulo intrinsic lattice multiples
+Objective,Arithmetic|Separate ordered products from field change and wire counts
+Objective,Arithmetic|Prove the range for delayed reductions then measure execution
+Locality,Transfer|Distinguish finite-step preservation from continuum transfer
+Arithmetic,Locality|Condition weight distributions on residues and residual codes
+Order,Quotient|Retain the ordered prefix and compare fixed grammar execution
+Locality,Objective|Keep the readouts of individual flags through closure
+Symmetry,Locality|Mix shells while retaining all cross-shell constraints
+Quantifiers,Order|Distinguish a fixed-width lookup from a uniform definition
+Arithmetic,Locality|Split weight enumerators by residue restrictions
+Order,Objective|Compare signed transport and typed execution under the same cache conditions
+Objective,Symmetry|Change the factor basis and verify the coefficient tensor
+Locality,Order|Enforce row-space dependencies when moving phases
+Arithmetic,Locality|Impose shadow and integrality inequalities
+Arithmetic,Locality|Apply projective incidence and field-specific cuts
+Quantifiers,Arithmetic|Use generic comparison with explicit truncations and shortness
+Transfer,Arithmetic|Replay exact recurrences and check tabulated counts
+Objective,Arithmetic|Bind delayed arithmetic to its actual operand range
+Locality,Arithmetic|Count intersections on the restricted support
+Transfer,Quantifiers|Track optical behavior as well as curvature and specify the continuation
+Locality,Symmetry|Test joint incidence beyond the two-point law
+Objective,Locality|Reset the new cohort clock and separately measure loss
+Symmetry,Objective|Permit edited parents and certify distance after expansion
+Locality,Transfer|Demand exact sign on a ray and distinguish optimization from packing
+Quantifiers,Transfer|Separate search scope and independent lower witnesses from upper bounds
+Arithmetic,Locality|Use conditional sections and count rooted incidences
+Locality,Symmetry|Couple degree defects to codegrees and check individual extensions
+Quotient,Order|Retain common noise origins and ordered observations
+Symmetry,Locality|Permit unequal orbit sizes and test all moments
+Uniformity,Transfer|Count functions modulo gate labels and keep the selection cost
+Locality,Arithmetic|Combine projection tests before extracting the rank bound
+Symmetry,Arithmetic|Replace individual evenness by cancellation of paired skew products
+Symmetry,Arithmetic|Vary the group action but retain spectral multiplicity constraints
+Locality,Quantifiers|Test tail control beyond the finite Fourier sector
+Arithmetic,Locality|Insert consecutive integer products and tight-root counts
+Symmetry,Locality|Allow exceptional orbits then reprice the squared-height measure
+Locality,Objective|Expose the hook readout and charge the extra incidence budget
+Objective,Symmetry|Permit a length change separately from a basis change
+Locality,Objective|Smooth on the full circle and optimize the envelope across ratios
+Symmetry,Locality|Allow intransitive cages and independently chosen inversion matchings
+Symmetry,Arithmetic|Pair opposite holes and enforce aggregate skew cancellation
+Transfer,Objective|Recover the full tensor payload before accepting a summary
+Arithmetic,Locality|Use weight residues to exclude feasible fractional spectra
+Locality,Arithmetic|Refine the pair relaxation by integral consistency and reassign lines at crossings
+Symmetry,Locality|Keep checks on separate cyclic axes and test contractions after every fault
+Quotient,Quantifiers|Require full gluing transport and framed jump data
+Quotient,Objective|Check the source version and the cost of the complete request
+Transfer,Quotient|Test the angular sign and the observation fibers
+Arithmetic,Quotient|Permit collisions in projected cyclic supports
+Transfer,Locality|Split large decision proofs while preserving all statements
+Transfer,Objective|Reconstruct multiplicities and separate evidence from priority
