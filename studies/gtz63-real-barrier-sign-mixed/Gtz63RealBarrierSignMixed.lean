@@ -4,8 +4,7 @@ import Init
 # GTZ(6,3) Real-vs-Complex Algebraic Barriers, Sign-Mixed Covering Obstruction,
 # and Ferromagnetic Ising K_{1,3} Cumulant Obstruction
 
-Standalone pure-`Init` Lean 4.37.1 formalization covering four verified algebraic and
-combinatorial obstruction results:
+Standalone pure-`Init` Lean 4.37.1 module covering algebraic identities and finite computations, alongside Python checks. Trine/icosahedron/Ising graph connections are Python evidence, not formalized; the sign census assumes nonzero overlaps and uses cited Rankin and gauge reduction inputs.
 1. Universal real-frame identities in `Z^3` (zero Bargmann phase defect `T^2 = m_ab m_bc m_ca`,
    exact 3x3 `det(Gram - s I)` expansion, universal 5-vector Grassmann-Plucker 3-term identity
    and zero Heron defect) contrasted with exact `trineDesign` determinants (`det K = 279936`,
@@ -177,7 +176,7 @@ theorem trineG7_unit_and_raw_reconcile :
     detBareiss trineG7Scaled * 729 = 256 * (9 ^ 7) ∧
     (9 ^ 6 : Int) * 256 = 186624 * 729 := by decide
 
-/-- Exact `trineDesign` mixed-triple `(0,1,3)` tie-leg gap:
+/-- Supplied constants for `trineDesign` mixed-triple `(0,1,3)` tie-leg gap:
     `discriminantMinorSum = 7`, `Re T = 0 -> discriminantTie = -2`, while real positive pin `+2 sqrt(3)`
     exceeds `2` (`(2 sqrt(3))^2 = 12 > 4`). -/
 theorem trine_mixed_triple_tie_gap :
@@ -436,7 +435,7 @@ theorem split_tetra_pin_dichotomy :
     det3m 2 (-1) (-1) (-1) 2 (-1) (-1) (-1) 2 = 0 ∧
     det3m 2 1 1 1 2 1 1 1 2 = 4 := by decide
 
-/-- Icosahedron positive-pin domination vs negative-pin non-domination (`10` in `T_+`, `0` in `T_-`):
+/-- Scalar inequalities used by the Python icosahedron positive-pin domination vs negative-pin non-domination check (`10` in `T_+`, `0` in `T_-`):
     `(15 - 3 sqrt 5)/5 > 1` (`100 > 45`) and `(15 - 6 sqrt 5)/5 < 1` (`100 < 180`). -/
 theorem icosahedron_T_plus_dom_T_minus_fail :
     (15 - 5 : Int) ^ 2 > 9 * 5 ∧ (15 - 5 : Int) ^ 2 < 36 * 5 := by decide
