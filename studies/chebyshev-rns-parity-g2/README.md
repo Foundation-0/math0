@@ -8,7 +8,7 @@ It also formalizes the mod-2 Cartan ramification split between `D_4` and `E_8`, 
 
 ## Contents
 
-- `ChebyshevRnsParityG2.lean`: 722 lines, 56 public theorems (60 total with 4 private helpers), `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, zero `maxHeartbeats` or `exponentiation.threshold` overrides.
+- `ChebyshevRnsParityG2.lean`: 723 lines, 56 public theorems (60 total with 4 private helpers), `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, zero `maxHeartbeats` or `exponentiation.threshold` overrides.
 
   - Section 1 (Chebyshev single-byte RNS ceiling): proves `chebyshevPool256_len` (54 channels), bit brackets `[2^333, 2^334)`, `[2^341, 2^342)`, and `[2^362, 2^363)`, exact gain `2,027,025x` (`chebyshev_exact_lift_factor`), pairwise coprimality, coprimality to 8, balanced signed `int8` residues (`<= 125`), universal LCM optimality (`chebyshev_single_byte_rns_optimal`), and `s32_accum_limits`.
 

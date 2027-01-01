@@ -11,10 +11,10 @@ structural laws:
    residues `<= 125` on all 53 odd prime-power channels).
 2. `p = 2` Cartan ramification dichotomy (`det C_{D_4} = 4` with 2-bit
    `F_2` radical vs `det C_{E_8} = 1` unimodular over `F_2`).
-3. al-Kishnawi modular affine SRAM swizzle: universal `p = 2` lower bound
-   on 32 banks (`(1, 1, 4, 2)` at `a = 3` vs XOR 32-way diagonal crash)
-   and universal 4-axis conflict freedom `(1, 1, 1, 1)` at `a = 2` for
-   every bank count `N` coprime to `6` (instantiated at `N = 31`).
+3. al-Kishnawi modular affine bank indices: odd-slope gcd inequalities
+   for 32 banks, slope-3 row/column injectivity and diagonal gcd values,
+   XOR main-diagonal collapse, and slope-2 four-axis injectivity for
+   bank counts coprime to 6; multiplicity tuples are Python grid checks.
 4. Exact infinite-order `G_2(Q)` Pythagorean automorphism `g2Rot5`
    (`3/5, 4/5`) on cyclic-Fano octonions preserving `octMul`, `octNormSq`,
    `Re`, and the associative 3-form `phi3`, plus `phi3` chiral separation
@@ -350,8 +350,8 @@ theorem allFinB_sound {n : Nat} (p : Fin n → Bool) :
       · exact h.1
       · exact ih (fun k => p k.succ) h.2 j
 
-/-- On 32 SRAM banks, every odd affine slope `a` suffers diagonal/anti-diagonal
-gcd product `>= 8` and max conflict `>= 4`. -/
+/-- For odd slopes modulo 32, the two gcds have product at least 8
+and at least one gcd is at least 4. No bank multiplicity bound is stated. -/
 theorem bank32_affine_lower_bound (a : Fin 32) (hodd : a.val % 2 = 1) :
     8 ≤ Nat.gcd (a.val + 31) 32 * Nat.gcd (a.val + 1) 32 ∧
       (4 ≤ Nat.gcd (a.val + 31) 32 ∨ 4 ≤ Nat.gcd (a.val + 1) 32) := by
@@ -368,8 +368,8 @@ theorem bank32_affine_lower_bound (a : Fin 32) (hodd : a.val % 2 = 1) :
 theorem bank32_xor_diag_crash (r : Fin 32) : (r.val ^^^ r.val) % 32 = 0 := by
   simp [Nat.xor_self]
 
-/-- al-Kishnawi `a = 3` on 32 banks attains the sharp Pareto optimum `(1, 1, 4, 2)`:
-row-bijective, column-bijective, 4-way diagonal, 2-way anti-diagonal. -/
+/-- Slope 3 on 32 banks: row injectivity. The following lemmas separately
+state column injectivity and diagonal gcd values, not collision counts. -/
 theorem bank32_kishnawi3_row_bijective (r c1 c2 : Fin 32)
     (h : (c1.val + 3 * r.val) % 32 = (c2.val + 3 * r.val) % 32) : c1 = c2 := by
   apply Fin.ext
@@ -651,7 +651,8 @@ theorem phi3_chiral_separation :
       phi3 e1 e2 e4 = 1 ∧ phi3 e1 e2 negE4 = -1 ∧ phi3 e1 e2 e4 ≠ phi3 e1 e2 negE4 := by
   decide
 
-/-- `S4M-03` orbit-quotient dimensions: `dim(S^7/G_2) = 1` vs `dim(S^7/Spin(6)) = 0`. -/
+/-- Recorded dimension bookkeeping: literal subtraction identities only;
+no group action, orbit structure or quotient geometry is established. -/
 theorem s4m03_quotient_dimensions :
     14 - 8 = 6 ∧ 7 - 6 = 1 ∧ 15 - 8 = 7 ∧ 7 - 7 = 0 := by decide
 
