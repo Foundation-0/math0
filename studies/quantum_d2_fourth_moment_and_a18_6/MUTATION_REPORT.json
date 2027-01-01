@@ -1,0 +1,1183 @@
+{
+  "boundary_probes": {
+    "invalid_triple_anchor": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "unlisted cut index",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "cut inventory",
+        "status": "killed"
+      }
+    },
+    "matrix_alias": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "complete signed block inventory",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "matrix inventory",
+        "status": "killed"
+      }
+    },
+    "missing_zero_blocks": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "complete signed block inventory",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "matrix inventory",
+        "status": "killed"
+      }
+    },
+    "swapped_classical_files": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "classical filename and theorem disagree",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "filename theorem binding",
+        "status": "killed"
+      }
+    },
+    "witness": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "classical tag or empty witness policy",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "empty witness required",
+        "status": "killed"
+      }
+    },
+    "zero_weight_cut": {
+      "oracle": {
+        "exception": "CertificateRejected",
+        "reason": "unlisted cut index",
+        "status": "killed"
+      },
+      "primary": {
+        "exception": "CertificateRejected",
+        "reason": "cut inventory",
+        "status": "killed"
+      }
+    }
+  },
+  "crash_controls": {
+    "KeyError": {
+      "oracle": {
+        "exception": "KeyError",
+        "reason": "'injected classifier control'",
+        "status": "crash"
+      },
+      "primary": {
+        "exception": "KeyError",
+        "reason": "'injected classifier control'",
+        "status": "crash"
+      }
+    },
+    "RuntimeError": {
+      "oracle": {
+        "exception": "RuntimeError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      },
+      "primary": {
+        "exception": "RuntimeError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      }
+    },
+    "TypeError": {
+      "oracle": {
+        "exception": "TypeError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      },
+      "primary": {
+        "exception": "TypeError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      }
+    },
+    "ValueError": {
+      "oracle": {
+        "exception": "ValueError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      },
+      "primary": {
+        "exception": "ValueError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      }
+    },
+    "ZeroDivisionError": {
+      "oracle": {
+        "exception": "ZeroDivisionError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      },
+      "primary": {
+        "exception": "ZeroDivisionError",
+        "reason": "injected classifier control",
+        "status": "crash"
+      }
+    }
+  },
+  "kind": "mutation_report",
+  "mutants": [
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 shell price1 coefficient +1",
+      "id": "m01",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 shell energy weight +1",
+      "id": "m02",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 shell edge weight +1",
+      "id": "m03",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 even rate bound +1",
+      "id": "m04",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "affine budget domination",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "budget multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 odd rate bound +1",
+      "id": "m05",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "affine budget domination",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "budget multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 Young weight p +1",
+      "id": "m06",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D5 gap positive",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "no strict contradiction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 Young weight r +1",
+      "id": "m07",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "nonnegative square scales",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Young weights",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 lambda multiplier +1",
+      "id": "m08",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "affine budget domination",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "budget multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 tangent L +1",
+      "id": "m09",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "affine budget domination",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "budget multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 cubic tangent scale +1",
+      "id": "m10",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "affine budget domination",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "budget multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 quartic tangent scale +1",
+      "id": "m11",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "positive pairing factor",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "moment lower bound",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 lower square root +1",
+      "id": "m12",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D5 gap positive",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "lower square root",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 budget multiplier +1",
+      "id": "m13",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D5 gap positive",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "no strict contradiction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 spin multiplier +1",
+      "id": "m14",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "shadow price match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "spin multiplier",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "quantum n19 excluded dimension K +1",
+      "id": "m15",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "theorem header",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "theorem header",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "quantum n19 concluded ceiling U -1",
+      "id": "m16",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "U conclusion",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "conclusion U",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "quantum n19 recorded D5 gap numerator +1 before reduction",
+      "id": "m17",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D5 computed gap differs from record",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "D5 numerical gap mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 Gram block diagonal entry +1",
+      "id": "m18",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 Gram block off-diagonal entry +1",
+      "id": "m19",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n19 Young square off-diagonal entry +1",
+      "id": "m20",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n21 shell price5 coefficient +1",
+      "id": "m21",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n23 shell energy weight +1",
+      "id": "m22",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "gram reconstruction",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "Gram reconstruction",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "quantum n25 zero price24 coefficient +1",
+      "id": "m23",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "summed shadow inequality",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "shell slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "quantum n25 certificate distance parameter d 2->3",
+      "id": "m24",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "theorem header",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "theorem header",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "refinement n19 first excluded K +1",
+      "id": "m25",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "row K",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement K",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 recorded D4 gap +1",
+      "id": "m26",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D4 gap match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement gap",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 recomputed root +1",
+      "id": "m27",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "full refined dual match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 recomputed budget +1",
+      "id": "m28",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "full refined dual match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 recomputed odd bound +1",
+      "id": "m29",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "full refined dual match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 inherited price3 +1",
+      "id": "m30",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "full refined dual match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n19 scaled gap floor +1",
+      "id": "m31",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "floor",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "scaled gap floor",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "refinement n21 first excluded K +1",
+      "id": "m32",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "row K",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement K",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n23 recorded D4 gap +1",
+      "id": "m33",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "D4 gap match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement gap",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "refinement n25 tangent L +1",
+      "id": "m34",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "refined exclusion",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n25 scaled gap floor +1",
+      "id": "m35",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "floor",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "scaled gap floor",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "refinement n21 even rate bound +1",
+      "id": "m36",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "full refined dual match",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "refinement dual mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 coupled PSD diagonal entry +1",
+      "id": "m37",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical dual constant",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "dual constant",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 PSD matrix off-diagonal entry +1",
+      "id": "m38",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "negative spectral coefficient",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative pivot",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 common denominator +1",
+      "id": "m39",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 Krawtchouk LP primal coefficient +1",
+      "id": "m40",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "LP primal row",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "LP primal",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 Krawtchouk LP dual coefficient +1",
+      "id": "m41",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "LP dual column",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "LP dual",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "classical H2-18-6 claimed upper bound +1",
+      "id": "m42",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical objective or integer bound",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "claimed floor",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "classical H2-18-6 dual bound constant +1",
+      "id": "m43",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical objective or integer bound",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "claimed floor",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "classical H2-18-6 recorded slack +1",
+      "id": "m44",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical H2-18-6 LP row multiplier 0->1",
+      "id": "m45",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "classical H2-18-6 length parameter n 18->19",
+      "id": "m46",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical filename and theorem disagree",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "filename theorem binding",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd parity cut O.1 weight +1",
+      "id": "m47",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd parity cut O.2 weight +1",
+      "id": "m48",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd singleton cut S.14 weight +1",
+      "id": "m49",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd Terwilliger triple cut weight +1",
+      "id": "m50",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd coupled PSD diagonal entry +1",
+      "id": "m51",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical dual constant",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "dual constant",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd PSD matrix off-diagonal entry +1",
+      "id": "m52",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "classical odd claimed upper bound 340->341",
+      "id": "m53",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical objective or integer bound",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "claimed floor",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd common denominator +1",
+      "id": "m54",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "negative slack",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd Krawtchouk LP dual coefficient +1",
+      "id": "m55",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "LP dual column",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "LP dual",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "recorded_consistency",
+      "description": "classical odd recorded slack +1",
+      "id": "m56",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd parity cut O.13 weight +1",
+      "id": "m57",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical contracted slack",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "slack mismatch",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "classical odd certificate level odd->base",
+      "id": "m58",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical filename and theorem disagree",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "filename theorem binding",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "theorem_binding",
+      "description": "classical odd length parameter n 17->18",
+      "id": "m59",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "classical filename and theorem disagree",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "filename theorem binding",
+          "status": "killed"
+        }
+      }
+    },
+    {
+      "category": "mathematical_input",
+      "description": "classical odd Krawtchouk LP primal coefficient +1",
+      "id": "m60",
+      "routes": {
+        "oracle": {
+          "exception": "CertificateRejected",
+          "reason": "LP primal row",
+          "status": "killed"
+        },
+        "primary": {
+          "exception": "CertificateRejected",
+          "reason": "LP primal",
+          "status": "killed"
+        }
+      }
+    }
+  ],
+  "schema": "QD4-RECORDS-v1",
+  "stdout_sha256": "bf7dba9ba8e4c2af1278b7c99044f005f5884144416ea3b659b3ecd43a85f603",
+  "summary": {
+    "baseline": {
+      "oracle": "ok",
+      "primary": "ok"
+    },
+    "boundary_semantic_kills": 12,
+    "category_totals": {
+      "mathematical_input": 37,
+      "recorded_consistency": 16,
+      "theorem_binding": 7
+    },
+    "crash_as_kill": 0,
+    "crashes": 0,
+    "injected_crashes": 10,
+    "mutants": 60,
+    "oracle_semantic_kills": 60,
+    "oracle_survivors": 0,
+    "primary_semantic_kills": 60,
+    "primary_survivors": 0
+  }
+}
