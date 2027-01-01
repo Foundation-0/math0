@@ -1,0 +1,3 @@
+law,seed_mse,new_mse,seed_minus_new,paired_se
+gaussian,0.75127023,0.75100369,0.00026653,0.00010458
+laplace,0.75874481,0.75860364,0.00014117,0.00009973

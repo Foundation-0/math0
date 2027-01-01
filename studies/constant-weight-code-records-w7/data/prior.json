@@ -1,0 +1,66 @@
+{
+  "source": "https://aeb.win.tue.nl/codes/Andw.html",
+  "read_utc": "2026-12-27T19:45:50Z",
+  "modified_utc": "2026-12-27T17:55:02Z",
+  "sha256": "46334a0c8d9c17beb9a6aa587c0fefa4d794090b2bb1becccc5122ca12eeee71",
+  "d": 8,
+  "w": 7,
+  "cells": [
+    {
+      "n": 37,
+      "lower": 918,
+      "upper": 1776,
+      "credit": "Ban",
+      "file": "cwc/d8/a37.8.7.918H",
+      "sha256": "05aa8080bca38f8a1a7fc13e275002c1c3c86324db53c1c5ae0ffb30c2195122"
+    },
+    {
+      "n": 38,
+      "lower": 1080,
+      "upper": 1905,
+      "credit": "Ata",
+      "file": "cwc/d8/a38.8.7.1080H",
+      "sha256": "8e02fd6e3823d452db5e2736a60a55198bdceb62e4100f6ecfe29fcffb0856b5"
+    },
+    {
+      "n": 39,
+      "lower": 1266,
+      "upper": 2289,
+      "credit": "Ata",
+      "file": "cwc/d8/a39.8.7.1266H",
+      "sha256": "983b66699af394a4f05847f5a5743257ef3c132d619af99a67e34d3c3e744bf2"
+    },
+    {
+      "n": 40,
+      "lower": 1512,
+      "upper": 2525,
+      "credit": "Por",
+      "file": "cwc/d8/a40.8.7.1512H",
+      "sha256": "e087065a290a8c514cf5aa42c6fc79e0685c1ead38bbf0c73325b6a17d237335"
+    },
+    {
+      "n": 41,
+      "lower": 1851,
+      "upper": 2729,
+      "credit": "Ata",
+      "file": "cwc/d8/a41.8.7.1851H",
+      "sha256": "53420c7bdd7253827e057332fe347d7924c2a38a46073be64f0b5cacb56af463"
+    },
+    {
+      "n": 42,
+      "lower": 2109,
+      "upper": 2952,
+      "credit": "Ata",
+      "file": "cwc/d8/a42.8.7.2109H",
+      "sha256": "6d9806dbc7b397a94ee6abd98ca40d2b8f8e39ba9ea95c9885a4dbe065e02925"
+    },
+    {
+      "n": 43,
+      "lower": 2250,
+      "upper": 3526,
+      "credit": "Por",
+      "file": "cwc/d8/a43.8.7.2250H",
+      "sha256": "08d5a9972fb787c057d0352d0bdd161417fe6dbac91e8c786008c0a19851b26d"
+    }
+  ]
+}
