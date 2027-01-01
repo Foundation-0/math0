@@ -1,55 +1,12 @@
 /-!
-# Pal_n Lorentzian Obstructions, 3D Ising Char-2 Hasse-Frobenius Bridge,
-# AKLT Finite-L & Marshall No-Go, and Tangent-Hankel 2-Adic Wallis Brackets
+# Finite graph examples, characteristic-two identities, spin-motivated arithmetic, and Wallis formulas
 
-Pure `Init` Lean 4.37.1 formalization (zero Mathlib, zero `Std`, zero `sorry`,
-zero `native_decide`, zero `ofReduceBool`).
-
-Four mathematical pillars:
-1. Pillar 1 (`Pal_n` Lorentzianity & General-Graph Log-Concavity Dichotomy):
-   - Universal ULC / Branden-Huh Lorentzian failure on every `2d`-regular graph
-     with `|V| >= n + 2` (`(n+1)/(n+3)` for `d = 2`, `((d-1)n-1)/((d-1)(n+1))`
-     for `d >= 3`), plus the exact finite-volume complement shift on `K_5` at
-     `n = 4` (`a_2: 294 -> 290`, exact ratio `21/29 < 1`).
-   - Universal `n = 1` Degree-Tail Survival telescope identity and degree-gap
-     plateau refutation of general-graph ordinary log-concavity (denormalized
-     Lorentzianity), with exact witnesses `Windmill W_3`, `K_{2,6}`,
-     `Weighted K_3(1,1,5)`, `Star K_{1,m}` (`m >= 3`), and gapless controls
-     `Bowtie W_2`, `K_{2,4}`.
-   - Universal `n = 2` regular-graph exact ramp division identity and strict
-     log-concavity margins (`+9`, `+(12d-3)`, `+1`) for all `d >= 2`.
-2. Pillar 2 (3D Ising Paper I Low-T Isoperimetry & Char-2 Frobenius-Hasse Tower):
-   - Universal `d(m) = m^2 / 4` rectangle-area maximality, exact even/odd parity
-     (`1` vs `2`), strict superadditivity, capped-convexity jump `floor(N/2)`,
-     and mod-2 Jacobi-theta lacunary skeleton.
-   - Universal characteristic-2 Hasse-Frobenius jet silence (`4 \nmid j`) and
-     intertwining (`partial^{[4j]}(f^4) = (partial^{[j]} f)^4`) over `Nat -> Bool`,
-     plus first-principles 3D cubic-walk `cubicPhi` integrality and exact mod-2
-     walk-to-modular-eta identity `(1+z^2)^3 Phi_bar(z/(1+z^2)) = J(s(z))^8`,
-     weighted-span transport bounds (`W_U`, `W_J`, `W_G`), and universal LTE
-     3-adic odometer law `3^(n+1) | 2^(2*3^n) - 1`.
-3. Pillar 3 (`arXiv:2612.48330v1` AKLT Exact Finite-L & Marshall/Stoquastic No-Go):
-   - Exact finite-L AKLT site magnetization sum conservation (`sum = 1` for all
-     `L >= 2`), palindrome symmetry, exact `L = 2, 3, 4` ground-state profiles,
-     exact finite-L singlet/triplet end-to-end correlators, universal `L = 2 -> 3`
-     triplet sign flip (`-1 -> +6/7`, strictly positive for all `L >= 3`), and
-     exact closed-form exponential error to `-4/3` and `+4/9`.
-   - Universal Marshall/stoquastic no-go (`|S + 2*k*S| >= S` for all `S >= 1`,
-     `k : Int`), universal 1-site vs 2-site Clebsch-Gordan singlet threshold
-     (unique singlet at range 2 iff `S` is even), exact Ogata pi-rotation
-     commutators (`-I_2` for `s = 1/2`, `+I_3` for `s = 1`), `Cor 7.8` dimer gap
-     universal SOS rational floor `> 8/17`, and `Cor 8.5` Halmos Pythagorean law.
-4. Pillar 4 (Pickett-Coleman Tangent S-Fraction, 2-Adic Hankel & `O(1/m^2)` Bracket):
-   - Universal binary carry identity `s2 (m + 1) + v2 (m + 1) = s2 m + 1`,
-     universal Legendre theorem `v2 (fact n) + s2 n = n`, universal Kummer
-     central-binomial valuation `v2 (choose (2m) m) = s2 m`, and universal
-     reduced Wallis 2-adic valuation `v2(W_{2m}) = 4m - 2 s2 m >= 2m` (proving
-     2-adic convergence to `0` while odd denominator `v2 = 0`).
-   - Exact Pickett-Coleman = Tangent S-fraction = Wallis convergents, exact
-     Tangent-number Hankel determinants and universal mod-2 singularity
-     (`v2(H_n^(0)) >= 2`, `v2(H_n^(1)) >= 5` for all `n >= 2`), and exact
-     universal positive-polynomial `O(1/m^2)` Wallis bracket acceleration
-     (`-1` and `3m + 4` identities, exact speedup `> 16m` for all `m >= 1`).
+Pure Lean 4.37.1 Init formalization. The 95 declarations concern integer,
+rational, list, finite-series and closed-form arithmetic. Finite Python
+experiments accompany them. No general graph/Lorentzian-polynomial theorem,
+Ising theorem, Hamiltonian, physical spin-chain, spectral-gap or all-order
+Hankel determinant formula is established here. Legacy names are identifiers,
+not independent source attributions or guarantees.
 -/
 
 namespace PalLorentzianAkltHankelCf
@@ -123,10 +80,7 @@ def isLogConcaveNat (cs : List Nat) : Bool :=
 -- PILLAR 1: Pal_n Lorentzian (ULC) & General-Graph Log-Concavity Dichotomy
 -- =============================================================================
 
-/-- T1.1: Universal `d >= 3` k=1 ULC exact ratio identity across every `2d`-regular
-    graph (`|V| >= n + 2`):
-    `((d-1)n - 1) * a1^2 * ((d-1)*(n+1)) = (2 * ((d-1)n) * a0 * a2) * ((d-1)n - 1)`
-    simplifies with `a1 = n * a0` and `2 * a2 = n * (n + 1) * a0`. -/
+/-- T1.1: Scalar cleared-denominator ratio identity; does not define a graph. -/
 theorem pal_ulc_d_ge_3_exact_ratio (d n a0 a2 : Nat)
     (hd : 3 ≤ d) (hn : 1 ≤ n) (ha2 : 2 * a2 = n * (n + 1) * a0) :
     ((d - 1) * n - 1) * (n * a0) * (n * a0) * ((d - 1) * (n + 1)) =
@@ -148,8 +102,7 @@ theorem pal_ulc_d_ge_3_deficit (d n : Nat) (hd : 3 ≤ d) (hn : 1 ≤ n) :
       _ ≤ (d - 1) * n := Nat.mul_le_mul h1 hn
   grind
 
-/-- T1.3: Universal Branden-Huh Lorentzianity / ULC failure for ALL `d >= 3`,
-    ALL `n >= 1`, and ALL positive leading scale `a0 > 0`. -/
+/-- T1.3: Conditional scalar inequality with the supplied coefficient relation. No graph-to-coefficient reduction is proved. -/
 theorem pal_ulc_d_ge_3_fails_all (d n a0 a2 : Nat)
     (hd : 3 ≤ d) (hn : 1 ≤ n) (ha0 : 0 < a0) (ha2 : 2 * a2 = n * (n + 1) * a0) :
     ((d - 1) * n - 1) * (n * a0) * (n * a0) < 2 * ((d - 1) * n) * a0 * a2 := by
@@ -174,8 +127,7 @@ theorem pal_ulc_d_ge_3_fails_all (d n a0 a2 : Nat)
     grind
   exact Nat.lt_trans hstep1 hstep2
 
-/-- T1.4: Universal `d = 2` (4-regular) k=1 ULC exact ratio identity `(n+1)/(n+3)`
-    for ALL `n : Nat`. -/
+/-- T1.4: Scalar ratio identity for the d=2 arithmetic model. -/
 theorem pal_ulc_d2_exact_ratio (n a0 a2 : Nat)
     (ha2 : 2 * (n + 1) * a2 = n * (n - 1) * (n + 3) * a0) :
     ((n - 1) * (n * a0) * (n * a0)) * (n + 3) = (2 * n * a0 * a2) * (n + 1) := by
@@ -183,8 +135,7 @@ theorem pal_ulc_d2_exact_ratio (n a0 a2 : Nat)
   rw [h1, ha2]
   grind
 
-/-- T1.5: Universal Branden-Huh Lorentzianity / ULC failure for `d = 2` and ALL
-    `n >= 2` (`(n+1)/(n+3) < 1`). -/
+/-- T1.5: Conditional scalar inequality, not a Lorentzian-polynomial theorem. -/
 theorem pal_ulc_d2_fails_all (n a0 a2 : Nat)
     (hn : 2 ≤ n) (ha0 : 0 < a0) (ha2 : 2 * (n + 1) * a2 = n * (n - 1) * (n + 3) * a0) :
     (n - 1) * (n * a0) * (n * a0) < 2 * n * a0 * a2 := by
@@ -239,8 +190,7 @@ theorem beq_nat_false_of_ne {a b : Nat} (h : a ≠ b) : (a == b) = false := by
   · rfl
   · exact absurd (beq_iff_eq.mp heq) h
 
-/-- T1.8: Universal `n = 2` division identity `(1 - y)^2 * Pal_2^G(y) = C_2^G(y)`
-    for EVERY `d >= 2` and EVERY degree `k : Nat`. -/
+/-- T1.8: Integer ramp division identity; a general graph interpretation is not established. -/
 theorem pal2_reg_div_identity (d k : Nat) (hd : 2 ≤ d) :
     pal2RegMulOneMinusYSq d k = c2RegTarget d k := by
   unfold pal2RegMulOneMinusYSq pal2RegCoeff c2RegTarget
@@ -372,8 +322,7 @@ theorem pal2_reg_lc_margin_descending (d k : Nat) (hd : 2 ≤ d) (hk1 : d ≤ k)
     simp [h0, hle, hm1, hm2, hp1, hk2]
     grind
 
-/-- T1.12: Unified universal `n = 2` strict log-concavity (denormalized Lorentzianity)
-    on EVERY `2d`-regular graph (`d >= 2`, all interior `1 <= k <= 2d - 3`). -/
+/-- T1.12: Strict arithmetic margins for the specified ramp, not a general graph theorem. -/
 theorem pal2_reg_strict_lc_all (d k : Nat) (hd : 2 ≤ d) (hk1 : 1 ≤ k) (hk2 : k + 1 ≤ 2 * d - 2) :
     pal2RegCoeff d (k - 1) * pal2RegCoeff d (k + 1) < pal2RegCoeff d k * pal2RegCoeff d k := by
   by_cases hlt : k + 1 < d
@@ -440,9 +389,7 @@ theorem star_K1m_n1_lc_fails (m : Nat) (hm : 3 ≤ m) :
     1 * 1 < (m + 1) * 1 := by
   omega
 
-/-- T1.16: Minimal simple unweighted connected all-even-degree counterexample
-    `Windmill W_3` (`degs = [3,1,1,1,1,1,1]` in `y`): `Pal_1 = [7,1,1]/7` fails LC
-    at exact ratio `1/7`, and `Pal_2..Pal_4` fail LC at `16/35`, `168/205`, `1369/1750`. -/
+/-- T1.16: Finite integer example associated with W3; minimality is not established. -/
 theorem windmill_W3_lc_refutation :
     tailCount [3, 1, 1, 1, 1, 1, 1] 0 = 7 ∧
     tailCount [3, 1, 1, 1, 1, 1, 1] 1 = 1 ∧
@@ -456,8 +403,7 @@ theorem windmill_W3_lc_refutation :
     444 * 444 * 1750 = 800 * 315 * 1369 := by
   decide
 
-/-- T1.17: Minimal simple unweighted bipartite all-even-degree counterexample `K_{2,6}`
-    (`degs = [3,3,1,1,1,1,1,1]`): fails LC at `n = 1` (`1/4`) and `n = 2` (`4/5`). -/
+/-- T1.17: Finite example associated with K2,6; minimality is not established. -/
 theorem bipartite_K26_lc_refutation :
     tailCount [3, 3, 1, 1, 1, 1, 1, 1] 0 = 8 ∧
     tailCount [3, 3, 1, 1, 1, 1, 1, 1] 1 = 2 ∧
@@ -467,8 +413,7 @@ theorem bipartite_K26_lc_refutation :
     12 * 12 * 5 = 12 * 15 * 4 := by
   decide
 
-/-- T1.18: Minimal 3-vertex weighted even-degree counterexample `K_3(1,1,5)`
-    (`degs = [3,3,1]`): fails LC at `n = 1` (`2/3`) yet recovers LC at `n = 2` (`[9,12,16,8,4]/3`). -/
+/-- T1.18: Finite example associated with a weighted 3-vertex graph; minimality is not established. -/
 theorem weighted_K3_115_n1_fail_n2_recover :
     tailCount [3, 3, 1] 0 = 3 ∧
     tailCount [3, 3, 1] 1 = 2 ∧
@@ -502,10 +447,10 @@ theorem star_K13_all_n1_to_4_fail_lc :
   decide
 
 -- =============================================================================
--- PILLAR 2: 3D Ising Paper I Low-T Isoperimetry & Char-2 Hasse-Frobenius Bridge
+-- PILLAR 2: RECTANGLE AND CHAR-2 COEFFICIENT ARITHMETIC
 -- =============================================================================
 
-/-- Paper I low-temperature extremal longitudinal exponent `d(m) = floor(m^2 / 4)`. -/
+/-- Defined rectangle-area function floor(m^2/4); not an Ising theorem. -/
 def lowTd (m : Nat) : Nat := (m * m) / 4
 
 /-- T2.1: Exact even formula `d(2k) = k^2`. -/
@@ -603,8 +548,7 @@ theorem rect_extremal_odd_iff (k r c : Nat) (hsum : r + c = 2 * k + 1) :
     · rfl
     · grind
 
-/-- T2.6: Universal strict superadditivity of `d(m) = floor(m^2 / 4)` for all `m1, m2 >= 2`
-    (excludes all multi-slice and multi-polymer clusters at extremal longitudinal degree). -/
+/-- T2.6: Strict superadditivity of the rectangle-area function for m1,m2 >= 2. -/
 theorem lowTd_strict_superadditive (m1 m2 : Nat) (h1 : 2 ≤ m1) (h2 : 2 ≤ m2) :
     lowTd m1 + lowTd m2 < lowTd (m1 + m2) := by
   unfold lowTd
@@ -736,9 +680,7 @@ def frob4Series (f : Nat → Bool) (n : Nat) : Bool :=
 def hasseF2 (f : Nat → Bool) (j n : Nat) : Bool :=
   bitSubset j (n + j) && f (n + j)
 
-/-- T2.13: Universal Frobenius-4 Hasse-jet silence (`Paper I` `W_G(N)` silence for `4 \nmid j`):
-    for EVERY `f : Nat -> Bool`, every `j` not divisible by `4`, and every `n`,
-    `partial^{[j]}(f^4) = 0`. -/
+/-- T2.13: Characteristic-two coefficientwise Frobenius/Hasse identity. -/
 theorem hasseF2_frob4_silent (f : Nat → Bool) (j n : Nat) (hj : j % 4 ≠ 0) :
     hasseF2 (frob4Series f) j n = false := by
   unfold hasseF2 frob4Series
@@ -970,10 +912,7 @@ theorem bulkModTwo_frobenius_walk_eq_eta_deg16 :
     rhs = Js8 := by
   decide
 
-/-- T2.18: Verified unsaturated `F_2`-dimension transport inequalities (`N = 0..8`,
-    `dim W_U = [1,3,7,13,22,35,53,75,103]`, `dim W_J = [1,3,7,14,26,44,72,107,150]`,
-    `dim W_G = [1,2,3,4,6,8,10,12,16]`): linear Frobenius-4 silence on `N <= 3` and
-    sharp factor-4/factor-16 transport inclusions. -/
+/-- T2.18: Compares literal integer lists. Dimensions are computed by finite Python rank tests N=0..8, truncation 160; no Lean span or transport theorem. -/
 theorem paperI_weight_span_transport_bounds :
     let wU := [1, 3, 7, 13, 22, 35, 53, 75, 103]
     let wJ := [1, 3, 7, 14, 26, 44, 72, 107, 150]
@@ -983,8 +922,7 @@ theorem paperI_weight_span_transport_bounds :
     wJ[1]! ≤ wG[4]! ∧ wJ[2]! ≤ wG[8]! := by
   decide
 
-/-- T2.19: Universal Lifting-The-Exponent (LTE) 3-adic odometer law (SFT Thm 18):
-    `3^(n + 1) ∣ 2^(2 * 3^n) - 1` (i.e. `2^(2 * 3^n) % 3^(n + 1) = 1`) for ALL `n : Nat`. -/
+/-- T2.19: Integer 3-adic divisibility identity; legacy source-number label unverified. -/
 theorem sft_thm18_3adic_odometer_universal (n : Nat) :
     2 ^ (2 * 3 ^ n) % 3 ^ (n + 1) = 1 := by
   induction n with
@@ -1035,7 +973,7 @@ theorem sft_thm18_3adic_odometer_universal (n : Nat) :
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hgt1]
 
 -- =============================================================================
--- PILLAR 3: arXiv:2612.48330v1 (Stefan Teufel) AKLT Finite-L & Marshall No-Go
+-- PILLAR 3: CLOSED-FORM AND FINITE MATRIX ARITHMETIC
 -- =============================================================================
 
 /-- Alternating sign `(-1)^k : Int`. -/
@@ -1128,8 +1066,7 @@ theorem sumRange_aklt_split (L k : Nat) :
     unfold akltMagNum
     grind
 
-/-- T3.1: Universal AKLT total triplet magnetization conservation (`sum_{j=0}^{L-1} <S_j^z>_L = 1`)
-    for EVERY chain length `L >= 1` (in exact cleared integer arithmetic: `sum = 3^L - (-1)^L`). -/
+/-- T3.1: Sum identity for the defined integer numerator and denominator. No all-L Hamiltonian or ground-state correspondence is proved. -/
 theorem aklt_mag_sum_eq_one_universal (L : Nat) :
     sumRange (akltMagNum L) L = akltMagDen L := by
   rw [sumRange_aklt_split]
@@ -1143,7 +1080,7 @@ theorem aklt_mag_sum_eq_one_universal (L : Nat) :
   unfold akltMagDen
   omega
 
-/-- T3.2: Universal AKLT site-magnetization reflection symmetry `<S_j^z>_L = <S_{L-1-j}^z>_L`. -/
+/-- T3.2: Reflection identity for the defined closed-form numerator. -/
 theorem aklt_mag_palindromic (L j : Nat) (hj : j < L) :
     akltMagNum L j = akltMagNum L (L - 1 - j) := by
   unfold akltMagNum
@@ -1151,8 +1088,7 @@ theorem aklt_mag_palindromic (L j : Nat) (hj : j < L) :
   rw [hinv]
   grind
 
-/-- T3.3: Exact finite-L AKLT site magnetizations matching exact `ker H_AKLT` at `L = 2, 3, 4`:
-    `L=2: (1/2, 1/2)`, `L=3: (5/7, -3/7, 5/7)`, `L=4: (13/20, -3/20, -3/20, 13/20)`. -/
+/-- T3.3: Closed-form evaluations for L=2,3,4; Python separately checks finite nullspaces. -/
 theorem aklt_mag_exact_L2_L3_L4 :
     akltMagNum 2 0 * 2 = akltMagDen 2 * 1 ∧
     akltMagNum 3 0 * 7 = akltMagDen 3 * 5 ∧
@@ -1169,8 +1105,7 @@ def akltSingDen (L : Nat) : Int := 3 * ((3 ^ L : Int) + 3 * altSign L)
 def akltTripNum (L : Nat) : Int := 4 * ((3 ^ L : Int) - 27 * altSign L)
 def akltTripDen (L : Nat) : Int := 9 * ((3 ^ L : Int) - altSign L)
 
-/-- T3.4: Exact finite-L AKLT singlet and triplet end-to-end correlators at `L = 2, 3, 4`:
-    singlet `(-2, -1, -10/7)`, triplet `(-1, +6/7, +3/10)`. -/
+/-- T3.4: Closed-form evaluations for L=2,3,4. -/
 theorem aklt_end_to_end_corr_L2_L3_L4 :
     akltSingNum 2 = akltSingDen 2 * (-2) ∧
     akltSingNum 3 = akltSingDen 3 * (-1) ∧
@@ -1202,8 +1137,7 @@ theorem pow3_ge_81 (L : Nat) (hL : 4 ≤ L) : (81 : Int) ≤ (3 ^ L : Int) := by
         simp [Nat.pow_succ]; omega
   exact Int.ofNat_le.mpr hnat
 
-/-- T3.5: Universal AKLT triplet end-to-end sign flip: negative at `L = 2` (`-1`),
-    strictly positive for EVERY `L >= 3` (`akltTripNum L > 0` and `akltTripDen L > 0`). -/
+/-- T3.5: Sign of defined closed-form integers; all-L physical correspondence is not proved. -/
 theorem aklt_triplet_sign_flip_universal :
     (akltTripNum 2 < 0 ∧ 0 < akltTripDen 2) ∧
     (∀ L : Nat, 3 ≤ L → 0 < akltTripNum L ∧ 0 < akltTripDen L) := by
@@ -1214,25 +1148,19 @@ theorem aklt_triplet_sign_flip_universal :
     unfold akltTripNum akltTripDen altSign
     split <;> omega
 
-/-- T3.6: Universal exact finite-L deviation of AKLT singlet correlator from Teufel's
-    `Cor 4.4` asymptote `-4/3`: `3 * num + 4 * den = -72 * (-1)^L` (exact `O(3^{-L})` error). -/
+/-- T3.6: Closed-form integer identity; physical asymptote not established. -/
 theorem aklt_singlet_asymptote_error (L : Nat) :
     3 * akltSingNum L + 4 * akltSingDen L = -72 * altSign L := by
   unfold akltSingNum akltSingDen
   grind
 
-/-- T3.7: Universal exact finite-L deviation of AKLT triplet correlator from Teufel's
-    `Cor 4.4` asymptote `+4/9`: `9 * num - 4 * den = -936 * (-1)^L` (exact `O(3^{-L})` error). -/
+/-- T3.7: Closed-form integer identity; physical asymptote not established. -/
 theorem aklt_triplet_asymptote_error (L : Nat) :
     9 * akltTripNum L - 4 * akltTripDen L = -936 * altSign L := by
   unfold akltTripNum akltTripDen
   grind
 
-/-- T3.8: Universal Marshall / Stoquastic No-Go (`Cor 4.5` x `Prop 6.2`):
-    for EVERY bulk integer spin `S >= 1` and EVERY signed bipartite Marshall shift
-    `k : Int`, the residual edge spin `t = |S/2 + k*S|` satisfies `2*t = |S + 2*k*S| >= S`,
-    so NO unfrustrated Marshall-consistent bulk spin-`S` cluster of any size or strength
-    can ever collapse the `(S + 1)^2` edge degeneracy. -/
+/-- T3.8: Integer absolute-value inequality only; no Marshall rule, Hamiltonian or degeneracy theorem is proved. -/
 theorem marshall_stoquastic_nogo (S : Nat) (k : Int) :
     (S : Int) ≤ Int.natAbs ((S : Int) + 2 * k * (S : Int)) := by
   have hfac : (S : Int) + 2 * k * (S : Int) = (1 + 2 * k) * (S : Int) := by grind
@@ -1244,8 +1172,7 @@ theorem marshall_stoquastic_nogo (S : Nat) (k : Int) :
   simp only [Int.natAbs_natCast, Nat.one_mul] at hmul ⊢
   exact Int.ofNat_le.mpr hmul
 
-/-- T3.9: Corollary of `marshall_stoquastic_nogo`: nonzero residual edge spin and
-    preserved `(S + 1)^2` degeneracy floor for every `S >= 1`, `k : Int`. -/
+/-- T3.9: Arithmetic consequence of the absolute-value inequality, not a degeneracy theorem. -/
 theorem marshall_degeneracy_floor (S : Nat) (hS : 1 ≤ S) (k : Int) :
     ((S : Int) + 2 * k * (S : Int) ≠ 0) ∧
     (S + 1) * (S + 1) ≤ (Int.natAbs ((S : Int) + 2 * k * (S : Int)) + 1) *
@@ -1258,16 +1185,13 @@ theorem marshall_degeneracy_floor (S : Nat) (hS : 1 ≤ S) (k : Int) :
 def cgContains (j1 j2 target : Nat) : Prop :=
   target ≤ j1 + j2 ∧ j2 ≤ target + j1 ∧ j1 ≤ target + j2 ∧ (j1 + j2 + target) % 2 = 0
 
-/-- T3.10: Universal 1-site bulk-boundary screening obstruction: for EVERY `S >= 1`,
-    a single bulk spin-`S` site NEVER screens edge spin `S/2` to a singlet. -/
+/-- T3.10: Integer arithmetic only, not a physical screening obstruction. -/
 theorem one_site_never_screens_universal (S : Nat) (hS : 1 ≤ S) :
     ¬ cgContains (2 * S) S 0 := by
   unfold cgContains
   omega
 
-/-- T3.11: Universal 2-site non-stoquastic threshold: two bulk spin-`S` sites can
-    couple to edge spin `S/2` to form an `SO(3)` singlet IF AND ONLY IF `S` is even,
-    and when `S` is even the intermediate spin `J = S/2` (`twice-spin = S`) is unique. -/
+/-- T3.11: Integer parity criterion only, not a representation or spin-chain theorem. -/
 theorem two_site_screens_iff_even_universal (S : Nat) (hS : 1 ≤ S) :
     (∃ J : Nat, cgContains (2 * S) (2 * S) J ∧ cgContains J S 0) ↔ S % 2 = 0 := by
   unfold cgContains
@@ -1279,13 +1203,13 @@ theorem two_site_screens_iff_even_universal (S : Nat) (hS : 1 ≤ S) :
   · intro heven
     refine ⟨S, ?_, ?_⟩ <;> omega
 
-/-- T3.12: Uniqueness of the intermediate singlet channel (`multiplicity = 1`) for even `S`. -/
+/-- T3.12: Arithmetic uniqueness for the stated equations. -/
 theorem two_site_singlet_channel_unique (S J : Nat)
     (h1 : cgContains (2 * S) (2 * S) J) (h2 : cgContains J S 0) : J = S := by
   unfold cgContains at h1 h2
   omega
 
-/-- Exact Gaussian-integer matrix multiplication for small Ogata rotation matrices. -/
+/-- Gaussian-integer matrix multiplication for concrete matrices. -/
 def cMatMul (A B : List (List (Int × Int))) : List (List (Int × Int)) :=
   let n := A.length
   (List.range n).map fun i =>
@@ -1297,8 +1221,7 @@ def cMatMul (A B : List (List (Int × Int))) : List (List (Int × Int)) :=
           (acc.1 + (a * c - b * d), acc.2 + (a * d + b * c)))
         (0, 0)
 
-/-- T3.13: Exact Ogata `Z_2 x Z_2` pi-rotation commutator for `S = 1` (`s = 1/2`):
-    `R_x R_z R_x^{-1} R_z^{-1} = -I_2` (index `-1`, forcing even degeneracy). -/
+/-- T3.13: Concrete matrix product identity; no physical degeneracy claim. -/
 theorem ogata_spin_half_index_minus1 :
     let Rx : List (List (Int × Int)) := [[(0, 0), (0, -1)], [(0, -1), (0, 0)]]
     let Rz : List (List (Int × Int)) := [[(0, -1), (0, 0)], [(0, 0), (0, 1)]]
@@ -1307,8 +1230,7 @@ theorem ogata_spin_half_index_minus1 :
     cMatMul (cMatMul Rx Rz) (cMatMul Rxi Rzi) = [[(-1, 0), (0, 0)], [(0, 0), (-1, 0)]] := by
   decide
 
-/-- T3.14: Exact Ogata `Z_2 x Z_2` pi-rotation commutator for `S = 2` (`s = 1`):
-    `R_x R_z = R_z R_x` and `R_x R_z R_x R_z = +I_3` (index `+1`). -/
+/-- T3.14: Concrete matrix product identity. -/
 theorem ogata_spin_one_index_plus1 :
     let Rx : List (List (Int × Int)) :=
       [[(0, 0), (0, 0), (-1, 0)], [(0, 0), (-1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)]]
@@ -1325,15 +1247,12 @@ theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
   | ofNat n => exact Int.natCast_nonneg (n * n)
   | negSucc n => exact Int.natCast_nonneg ((n + 1) * (n + 1))
 
-/-- T3.15: `Corollary 7.8` dimer-gap exact polynomial square completion for all `p, q : Int`:
-    `17 * (17 p^2 - 22 p q + 9 q^2) = (17 p - 11 q)^2 + 32 q^2` (pinning global minimum
-    `(8*sqrt(2) - 3) / 17` at `t* = (11 - sqrt(2)) / 17`). -/
+/-- T3.15: Polynomial square completion in p,q; no spectral gap is defined. -/
 theorem cor78_dimer_poly_completion (p q : Int) :
     17 * (17 * p * p - 22 * p * q + 9 * q * q) = (17 * p - 11 * q) * (17 * p - 11 * q) + 32 * q * q := by
   grind
 
-/-- T3.16: `Corollary 7.8` universal strict rational floor `Delta(p/q) > 8/17` for ALL
-    `p, q : Int` with `q > 0` via exact sum-of-squares identity (`disc = -550256 < 0`). -/
+/-- T3.16: Strict polynomial inequality with q positive, not a spectral-gap theorem. -/
 theorem cor78_dimer_gap_gt_8_17_universal (p q : Int) (hq : 0 < q) :
     (33 * q - 17 * p) * (33 * q - 17 * p) < 289 * (17 * p * p - 22 * p * q + 9 * q * q) := by
   have hsos :
@@ -1345,14 +1264,12 @@ theorem cor78_dimer_gap_gt_8_17_universal (p q : Int) (hq : 0 < q) :
   have hq2 : 0 < q * q := Int.mul_pos hq hq
   omega
 
-/-- T3.17: `Corollary 8.5` universal Halmos unitary-dilation norm identity:
-    whenever `a^2 + b^2 = r^2` (`|A|^2 + (1 - |A|^2) = 1`),
-    `((a - r)^2 + b^2) + ((a - r)^2 + (-b)^2) = 4 r^2 - 4 r a`. -/
+/-- T3.17: Scalar Pythagorean identity under the stated assumption, not an operator-dilation theorem. -/
 theorem cor85_halmos_dilation_norm_identity (a b r : Int) (hpyth : a * a + b * b = r * r) :
     ((a - r) * (a - r) + b * b) + ((a - r) * (a - r) + (-b) * (-b)) = 4 * r * r - 4 * r * a := by
   grind
 
-/-- T3.18: Concrete Pythagorean contraction witness `diag(3/5, 4/5)` for `Corollary 8.5`. -/
+/-- T3.18: Concrete Pythagorean arithmetic witness. -/
 theorem cor85_halmos_pythagorean_witness :
     (3 : Int) * 3 + 4 * 4 = 5 * 5 ∧
     ((3 - 5) * (3 - 5) + 4 * 4) + ((3 - 5) * (3 - 5) + (-4) * (-4)) = 40 ∧
@@ -1360,7 +1277,7 @@ theorem cor85_halmos_pythagorean_witness :
   omega
 
 -- =============================================================================
--- PILLAR 4: Pickett-Coleman Tangent S-Fraction, 2-Adic Hankel & O(1/m^2) Bracket
+-- PILLAR 4: FINITE HANKEL AND WALLIS ARITHMETIC
 -- =============================================================================
 
 theorem v2Aux_eq_of_le (f1 f2 n : Nat) (h1 : n ≤ f1) (h2 : n ≤ f2) :
@@ -1683,7 +1600,7 @@ def eulerZigzag (n : Nat) : List Nat :=
       arr ++ [s / 2])
     [1, 1]
 
-/-- Exact Tangent-number Hankel `v2` closed forms (`H_n^(0)` and `H_n^(1)`). -/
+/-- Defined integer closed form; general determinant correspondence is not proved. -/
 def v2TangentH0 (n : Nat) : Nat :=
   (List.range (n - 1)).foldl
     (fun acc idx =>
@@ -1698,7 +1615,7 @@ def v2TangentH1 (n : Nat) : Nat :=
       acc + (n - k) * (2 + v2 k + v2 (k + 1)))
     0
 
-/-- Exact Pickett-Coleman / Euler-Wallis closed-form numerator and denominator `P_k, Q_k`. -/
+/-- Defined closed-form Wallis numerator and denominator. -/
 def wallisP (k : Nat) : Nat := 2 ^ k * fact (k / 2) * fact ((k + 1) / 2)
 def wallisQ (k : Nat) : Nat := doubleFact (2 * ((k + 1) / 2) - 1) * doubleFact (2 * (k / 2) + 1)
 
@@ -1716,9 +1633,7 @@ theorem tangent_numbers_and_wallis_PQ_exact :
 def det3 (a b c d e f g h i : Int) : Int :=
   a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
 
-/-- T4.7: Exact Tangent-number Hankel determinants (`n = 1, 2, 3`) and exact 2-adic
-    valuation sequences `v2(H_n^(0)) = [0,2,8,16,30,46]` and
-    `v2(H_n^(1)) = [1,5,12,23,38,56]` for `n = 1..6` (direct `kernels#134` contrast). -/
+/-- T4.7: Finite determinant evaluations n=1,2,3; remaining valuation sequence conjuncts evaluate defined closed forms n=1..6. No general Hankel product formula. -/
 theorem tangent_hankel_dets_and_v2_sequences :
     det3 1 2 16 2 16 272 16 272 7936 = 34560 ∧
     det3 2 16 272 16 272 7936 272 7936 353792 = 24883200 ∧
@@ -1753,8 +1668,7 @@ theorem foldl_add_ge {α : Type} (l : List α) (f : α → Nat) (init : Nat) :
     simp only [List.foldl]
     exact Nat.le_trans (Nat.le_add_right init (f x)) (ih (init + f x))
 
-/-- T4.9: Universal mod-2 singularity of Tangent Hankel matrices (`kernels#134` Dixon
-    2-adic obstruction): for EVERY `n >= 2`, `v2TangentH0 n >= 2` and `v2TangentH1 n >= 5`. -/
+/-- T4.9: Lower bounds on defined closed-form functions for n>=2; not a universal determinant singularity theorem. -/
 theorem tangent_hankel_mod2_singular_universal (n : Nat) (hn : 2 ≤ n) :
     2 ≤ v2TangentH0 n ∧ 5 ≤ v2TangentH1 n := by
   have hr : List.range (n - 1) = 0 :: (List.range (n - 2)).map (· + 1) := by
@@ -1792,14 +1706,14 @@ theorem tangent_hankel_mod2_singular_universal (n : Nat) (hn : 2 ≤ n) :
     rw [hv1, hv2] at hge ⊢
     omega
 
-/-- T4.10: Universal Pickett-Coleman / Wallis upper envelope `U_m = W_{2m}*(4m+2)/(4m+1)`
+/-- T4.10: Universal Wallis upper envelope `U_m = W_{2m}*(4m+2)/(4m+1)`
     strictly decreases for ALL `m >= 1` via exact polynomial identity `num - den = -1`. -/
 theorem wallis_U_monotone_poly_identity (m : Nat) :
     (2 * m + 1) * (2 * m + 1) * (4 * m + 5) =
       (2 * m + 2) * (2 * m + 2) * (4 * m + 1) + 1 := by
   grind
 
-/-- T4.11: Universal Pickett-Coleman / Wallis lower envelope
+/-- T4.11: Universal Wallis lower envelope
     `L_m = W_{2m}*(32m^2+16m)/(32m^2+8m+1)` strictly increases for ALL `m >= 1` via
     exact polynomial identity `num - den = 3m + 4`. -/
 theorem wallis_L_monotone_poly_identity (m : Nat) :
@@ -1831,7 +1745,7 @@ theorem wallis_bracket_exact_width_identity (m : Nat) :
       (32 * m * m + 16 * m) * (4 * m + 1) + 2 * (2 * m + 1) := by
   grind
 
-/-- T4.14: Universal `> 16m`-fold width collapse over raw Pickett-Coleman convergents
+/-- T4.14: Universal `> 16m`-fold width collapse over raw Wallis values
     `W_{2m-1} - W_{2m} = W_{2m} / (2m)` for EVERY `m >= 1`. -/
 theorem wallis_bracket_speedup_gt_16m (m : Nat) (hm : 1 ≤ m) :
     16 * m * (4 * m * (2 * m + 1)) < (4 * m + 1) * (32 * m * m + 8 * m + 1) := by
@@ -1840,9 +1754,7 @@ theorem wallis_bracket_speedup_gt_16m (m : Nat) (hm : 1 ≤ m) :
         16 * m * (4 * m * (2 * m + 1)) + (12 * m + 1) := by grind
   omega
 
-/-- T4.15: Exact Pickett-Coleman harmonic CF vs Tangent S-fraction vs Wallis product
-    agreement at `k = 1..6` (`W_1 = 2`, `W_2 = 4/3`, `W_3 = 16/9`, `W_4 = 64/45`,
-    `W_5 = 256/225` wait: `P_5 = 32*2*6 = 384, Q_5 = 5!!*5!! = 225 -> 128/75`, `W_6 = 256/175`). -/
+/-- T4.15: Values of the defined closed-form numerator/denominator at k=1..6; continued-fraction comparison is Python-only at finite depth. -/
 theorem pickett_coleman_wallis_convergents_k1_to_6 :
     wallisP 1 = 2 ∧ wallisQ 1 = 1 ∧
     wallisP 2 = 4 ∧ wallisQ 2 = 3 ∧
