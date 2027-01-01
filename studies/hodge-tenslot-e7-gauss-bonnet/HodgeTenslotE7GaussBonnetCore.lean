@@ -1,48 +1,10 @@
 import Init
 
 /-!
-# HodgeTenslotE7GaussBonnetCore
-
-Pure-`Init` Lean 4 formalization of four independent mathematical pillars:
-1. **Ten-Slot Integral Hodge Problem (`m = 5, C_5 = 42`) and Principal Minors:**
-   exact `m = 5` variety-dimension wall (`dim P(ker ev) = 25 > 16 = (m - 1)^2`,
-   universal for all `m >= 5`), universal DVR symmetric/skew principal-minor
-   collapse vs. universal cyclic-shift balancing impossibility, exhaustive
-   `m = 2` Bruhat-Tits `H/P` quotients (`p = 2` trivalent and `p = 3` 4-star),
-   exact 6-pin evaluation rank `16` (`dim ker = 26`) with explicit `P_3`-kernel
-   abelian fivefold witness, and the `p = 2` ten-leaf Bruhat-Tits
-   `1 -> 36 -> 41 -> 42` staircase closed by a single tree-aligned twisted
-   quartic separating word `w = 51` (while the unaligned quartic fails mod `2^19`).
-2. **Plucker-SWAP Identity, `O(n^2 4^n)` Kronecker Polynomial Butterfly, and
-   Rank-`R` Retrieval Wall:**
-   universal `CR R` 1-qubit and `n`-bit Plucker-SWAP identity
-   `sum_i A_i = (I - E)^{otimes n} = SWAP^{otimes n}` (`total = Tr(W1 W2)`),
-   universal `n`-stage Kronecker polynomial butterfly equivalence, universal
-   complexity collapse `n(n+1) 4^n < 2^n 16^n` (`6,241x` at `n = 6`,
-   `233,016x` at `n = 8`), bilinear projection collapse with constant-value
-   cancellation, and universal fraction-free rank-`R` factorization wall
-   (`A B != d I_{R+1}` for `d != 0`, specialized to `R = 16 -> N = 17`).
-3. **Exceptional `E_7` / Minuscule `56` Anatomy under `W_8/4`, Universal
-   `sigma`-Hermitian Toeplitz `det_Z = 0`, and `F_3^2` Caps:**
-   exact `W_8/4 : 2 D_8^+ -> Lambda(H_8)` image of `E_7` (`126 = 8 + 118`),
-   minuscule `56` (`4 + 52`), and the 8 Serre II perpendicular subsystems
-   (`4` even-parity `A_1^4` with `0` axes vs. `4` odd-parity `D_4` splitting
-   `1 + 3`), universal Leibniz determinant transpose invariance and Galois
-   `im(det M) = 0` for all `n` and all `sigma`-Hermitian Toeplitz matrices,
-   KNS `E_7/E_8` leading exponents, and exhaustive `F_3^2` `54`-cap / signed
-   Sidon ceiling `4`.
-4. **Combinatorial Myers-Gauss-Bonnet `(p, d)` Phase Transition and
-   Center-Block `B = J_{2k} - P_{2k}` Spectrum:**
-   universal Euler / double-counting bounds (`p = 3, 4` finite, `p = 5`
-   unique flatness wall `d = 12`, sharp `S^2` ceilings `V <= 72` at `d = 10`
-   and `V <= 156` at `d = 11`), universal rational angle-window equivalence
-   `d < 12`, explicit `140`-triangle stellated truncated dodecahedron
-   (`V = 72, E = 210, F = 140, chi = 2`), explicit `L = 3` stellated
-   `(3.12.12)` flat torus (`V = 63, E = 189, F = 126, chi = 0`) plus
-   universal `L`-family, and universal `B_k = J_{2k} - P_{2k}` spectrum
-   forcing `k = 1` over `Int`.
-
-Pure-`Init` Lean 4 formalization with standard axioms only and no external dependencies.
+Four groups of arithmetic identities, finite data checks and conditional algebraic
+statements. Historical names in identifiers are labels, not verified attribution.
+No integral Hodge conjecture, geometric topology certification, performance
+or neural-network theorem is established.
 -/
 
 namespace HodgeTenslotE7GaussBonnet
@@ -368,7 +330,7 @@ def detQ (m : List (List QFrac)) : QFrac :=
   detQAux m.length m (qOfInt 1)
 
 -- ============================================================================
--- PILLAR 1: Ten-Slot Integral Hodge Problem (m = 5, C_5 = 42) & Principal Minors
+-- PILLAR 1: Finite Ten-Slot Arithmetic (m = 5, C_5 = 42) & Principal Minors
 -- ============================================================================
 
 -- Exact Catalan numbers via Segner convolution recurrence (fuel-indexed, structural)
@@ -1149,12 +1111,7 @@ private theorem pi28_group_ok_9 : checkPi28GroupIntegral 9 = true := by decide
 private theorem pi46_items_ok : (List.range 5).all checkPi46ItemIntegral = true := by decide
 private theorem staircase_ranks_w51_ok : checkStaircaseRanksAndW51 = true := by decide
 
-/-- **Theorem 1.7 (Ten-Slot `p = 2` `1 -> 36 -> 41 -> 42` Staircase & Full Closure).**
-    On `p2_10leaf_bin`, all `10` `(2+8)` groups (`36` generators) and all `5` `(4+6)` items are
-    certified integral on every single word of both factors (`2^2, 2^8, 2^4, 2^6`), span exact
-    mod-2 ranks `36` and `41` (`inv36Sparse` and `inv41Sparse`) while vanishing mod `2` at
-    `w = 51`; together with Theorem 1.6 (`prim_al[51] = 1 mod 2`), the single tree-aligned
-    twisted quartic closes the `42 x 42` mod-2 block triangular matrix to full rank `42/42`. -/
+/-- Theorem 1.7: finite integrality and mod-2 ranks 36 and 41, with vanishing at word 51. The combined rank-42 block argument is not a theorem here -/
 theorem ten_slots_p2_staircase_1_36_41_42_closure :
     ((List.range 10).all checkPi28GroupIntegral = true) ∧
     ((List.range 5).all checkPi46ItemIntegral = true) ∧
@@ -1717,10 +1674,7 @@ theorem kronecker_butterfly_eq_slices_universal :
 
 end Pillar2
 
-/-- **Theorem 2.4 (Universal Complexity Collapse `n(n+1) 4^n < 2^n 16^n` & Certified Speedup Ratios).**
-    For ALL `n >= 1`, the Kronecker polynomial butterfly cost `n(n+1) 4^n` is strictly smaller
-    than the 4-tensor precomputation cost `2^n 16^n`, achieving certified speedup floors
-    `6,241x` at `n = 6` and `233,016x` at `n = 8`. -/
+/-- Theorem 2.4: inequality and numerical ratios of two explicit formulas; not operation counts or measured speedups -/
 theorem kronecker_butterfly_complexity_collapse :
     (∀ n : Nat, 1 ≤ n → n * (n + 1) * 4 ^ n < 2 ^ n * 16 ^ n) ∧
     ((2 ^ 6 * 16 ^ 6) / (6 * 7 * 4 ^ 6) = 6241) ∧
@@ -2121,7 +2075,7 @@ def checkSerreIIW8Dichotomy : Bool :=
       | false => (tot == 24) && (ax == 0) && (wt4 == 24) && (nsupp == 6))
   (stats.length == 8) && evenOk && oddOk
 
-/-- **Theorem 3.2 (Serre II `8`-Triple `D_4` vs. `A_1^4` Dichotomy & `1 + 3` Axis Split under `W_8/4`).**
+/-- **Theorem 3.2 (Finite `8`-Triple `D_4` vs. `A_1^4` Dichotomy & `1 + 3` Axis Split under `W_8/4`).**
     Across all `8` perpendicular subsystems of `E_7` parameterized by `(s_0, s_1, s_2) in {-1, +1}^3`:
     - All `4` even-parity triples (`s_0 s_1 s_2 = 1`) give `A_1^4` (`8` roots), mapping under
       `W_8/4` to `0` axes + `8` weight-4 vectors on `2` supports.
@@ -3042,7 +2996,7 @@ theorem quad_ext_hermitian_det_conj_fixed_universal :
   have him : - (detMat n M).im = (detMat n M).im := congrArg QuadExt.im hfix
   omega
 
--- Universal Toeplitz corollary & concrete j = 1..6 + KNS leading exponents
+-- Universal Toeplitz corollary and finite formula self-check
 def toeplitzQuad (a d : Nat → Int) (i j : Nat) : QuadExt Int :=
   if j ≤ i then ⟨a (i - j), d (i - j)⟩ else ⟨a (j - i), -d (j - i)⟩
 
@@ -3078,11 +3032,7 @@ def checkKnsConcrete : Bool :=
   let e8Exp := [1, 2, 3, 4, 5, 6].map (fun j => 2 * j * (58 - j + 1) / 4)
   detsOk && (e7Exp == [27, 52, 75, 96, 115]) && (e8Exp == [29, 57, 84, 110, 135, 159])
 
-/-- **Theorem 3.4 (Universal Galois-Conjugate Toeplitz `det_Z = 0` & KNS `E_7/E_8` Leading Exponents).**
-    For ALL `n : Nat`, ANY `P : Int`, and ANY sequences `a, d : Nat -> Int` with `d 0 = 0`, the
-    Toeplitz matrix `T_{i,j} = a_{|i-j|} + sgn(i - j) d_{|i-j|} Z` is `sigma`-Hermitian, so
-    `(detMat n T).im = 0` universally. In addition, the KNS `E_7` and `E_8` leading exponent
-    sequences equal `[27, 52, 75, 96, 115]` and `[29, 57, 84, 110, 135, 159]`. -/
+/-- Theorem 3.4: determinant imaginary part vanishes for the specified Toeplitz inputs. The finite check compares two supplied arithmetic formulas with literals and checks determinant imaginary parts on one sample; no exponent or asymptotic theorem -/
 theorem kns_toeplitz_z_cancellation_and_leading_exponents :
     (∀ (P : Int) (n : Nat) (a d : Nat → Int), d 0 = 0 →
       letI := quadExtCR P
@@ -3409,17 +3359,13 @@ def buildStellatedTruncDodecChunks : List (List (Nat × Nat × Nat)) :=
           | _ => none))
   [tris555] ++ intraChunks ++ interChunks
 
-/-- **Theorem 4.3 (Sharp `d = 10` Sphere: Stellated Truncated Dodecahedron `V = 72, E = 210, F = 140, chi = 2`).**
-    The explicit `140`-triangle stellated truncated dodecahedron is a closed triangulated 2-manifold
-    with `V = 72` (`60` valence-5 + `12` valence-10), `E = 210`, `F = 140`, `chi = 2`, zero adjacent
-    10-valent vertices, and every 5-valent vertex having exactly `2` non-adjacent 10-valent neighbors,
-    saturating the Theorem 4.1 `S^2` ceiling `V <= 72`. -/
+/-- Theorem 4.3: finite triangle-list length, local degree and neighbour checks and Euler arithmetic on literals; no connectedness, vertex-link-cycle or manifold certification -/
 theorem sharp_d10_sphere_stellated_truncated_dodecahedron :
     sumChunkLengths buildStellatedTruncDodecChunks = 140 ∧ (72 : Int) - 210 + 140 = 2 ∧
     checkSharpTriChunks 72 12 10 buildStellatedTruncDodecChunks = true := by
   decide
 
--- Explicit L = 3 stellated (3.12.12) flat torus (V=63, E=189, F=126, chi=0)
+-- Explicit L = 3 triangle list (V=63, E=189, F=126, chi=0)
 def buildTorusL3Chunks : List (List (Nat × Nat × Nat)) :=
   let vid (x y : Nat) : Nat := 3 * (x % 3) + (y % 3)
   let baseFaces : List (Nat × Nat × Nat) :=
@@ -3466,12 +3412,7 @@ def buildTorusL3Chunks : List (List (Nat × Nat × Nat)) :=
           | _ => none))
   [tris555] ++ intraChunks ++ interChunks
 
-/-- **Theorem 4.4 (Sharp `d = 12` Flat Torus: Stellated `(3.12.12)` Torus `chi = 0` & Universal `L`-Family).**
-    The explicit `L = 3` stellated `(3.12.12)` triangulation is a closed 2-manifold with
-    `V = 63` (`54` valence-5 + `9` valence-12), `E = 189`, `F = 126`, `chi = 0`, zero adjacent
-    12-valent vertices, and every 5-valent vertex having exactly `2` non-adjacent 12-valent
-    neighbors. Universally for ALL `L >= 1`, `V = 7 L^2, E = 21 L^2, F = 14 L^2` satisfies
-    `chi = 0`, `2 E = 3 F`, `2 E = 5 (6 L^2) + 12 (L^2)`, and `12 V_12 = 2 V_5`. -/
+/-- Theorem 4.4: finite triangle-list and local checks and arithmetic formulas for L>=1. These do not certify a torus or a manifold -/
 theorem sharp_d12_flat_torus_stellated_3_12_12 :
     (sumChunkLengths buildTorusL3Chunks = 126 ∧ (63 : Int) - 189 + 126 = 0 ∧
      checkSharpTriChunks 63 9 12 buildTorusL3Chunks = true) ∧
