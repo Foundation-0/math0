@@ -9,8 +9,8 @@
       universal finite positive-measure reciprocal-resolvent concavity (`chordDefect >= 0` with
       exact nonnegative sum-of-squares decomposition, vanishing on single-shift mixtures and
       strictly positive on distinct-shift witnesses), universal signed-measure counterexample
-      (`mu = 2 delta_1 - delta_3`: `R > 0`, `R' < 0`, `R'' > 0` for all `s >= 0`, yet
-      `1/R(s) = s - 1 + 8/(s+5)` is strictly convex for all `0 <= u < v < w`, with exact witnesses
+      (`mu = 2 delta_1 - delta_3`: `R > 0`, `R' < 0`, `R'' > 0` for all nonnegative integer `s`, yet
+      `1/R(s) = s - 1 + 8/(s+5)` is strictly convex for all integer `0 <= u < v < w`, with exact witnesses
       `Delta_3(0,1,2) = -8/105` and `Delta_3(0,4,10) = -128/45`), universal 1-shift and 2-shift
       Pick-Cauchy Gram determinant identities (`0`, `64/11025`, `-1/72`, `589824/1716909675481`),
       and non-commuting 2x2 SPD matrix-resolvent Loewner concavity gap (`det = 1323/7964800 > 0`).
@@ -33,22 +33,14 @@
       (`det = beta - 1`, `tr = beta(2p - 1)`, Schur-Jury strict contractivity on `(0, 2) x (0, 1)`,
       unitary corner at `beta = 2`, blowup for `beta > 2`, and `p = 1/4` Hopf bracket `(107/100, 108/100)`).
 
-    Pillar 4: Folded-Seam Perron-Frobenius Monotonicity, `C_4c <= 2.5048` Bound, and PF Spectral Barrier.
-      Universal abstract positive-operator Perron-Frobenius subsolution and supersolution induction
-      (both 1-step and 3-step delayed folded-seam recursions), universal finite-state subsolution <=
-      supersolution spectral separation theorem, exact Section 1-4 folded-seam geometric identities
-      (shear cancellation `2x_0 + 2c_0 - 4/3 = -2 kappa`, Sheet-0 `L_0`, Sheet-1 `P_* = 253/360`),
-      exact 2x2 positive-matrix PF sandwich witness, and exact alternating-tail rational logarithm
-      brackets certifying `2.5047625 < C_lim(290331/500000) < 2.5047627 < 2.5048` (with `s = 10^6`
-      prefactor absorption) alongside the supersolution barrier `C_lim(290333/500000) > 2.5047467`.
-
-    Pillar 5: Cyclic Fuglede `a | 720` Upgrade (`N < 49|B| \ {30, 360/11, 40, 45}`) and `106/120` Closure.
-      Universal prime `p >= 7` descent lemma (`a < 49b -> a/p^{d+1} < 7b <= pb` and `< 30b`),
-      universal 5-smooth exponent ceilings (`2^4`, `3^2`, `5^1` forcing `a | 720`), exhaustive kernel
-      classification proving 0 obstructed reduced ratios below 30 and exactly 4 below 49
-      (`{30/1, 360/11, 40/1, 45/1}`), uniqueness of `360/11` among non-integer ratios `< 49`
-      (contrasted with `360/13`), certification of all 16 newly closed integers in `(30, 49)`, and
-      sound recursive integer-index closure closing `106/120` integers in `[1, 120]`.
+    Pillar 4: Abstract positive-operator induction and rational inequalities.
+      Finite algebraic identities and a matrix sandwich witness; no C_4c or C_lim
+      is defined, no transfer to a continuum bound, and the series-to-log
+      enclosure and prefactor are not formalized.
+    Pillar 5: Divisibility arithmetic and finite Boolean predicates.
+      Exponent ceilings under stated hypotheses and finite predicate counts.
+      No Fuglede, spectral set or tiling theorem is established; correspondence
+      depends on external lemmas not shipped or cited here.
 -/
 
 namespace TweedieKottlerE8Fuglede
@@ -805,7 +797,7 @@ theorem signedResp_inv_partial_fraction_int (s : Int) :
     (s + 1) * (s + 3) = (s - 1) * (s + 5) + 8 := by
   grind
 
-/-- Universal strict convexity of `1/R_sgn(s)` for ALL `0 <= u < v < w` (opposite sign to positive-measure concavity):
+/-- Universal strict convexity of `1/R_sgn(s)` for all integer `0 <= u < v < w` (opposite sign to positive-measure concavity):
     `(w-u)/R_sgn(v) - (w-v)/R_sgn(u) - (v-u)/R_sgn(w) = -8 (v-u)(w-v)(w-u) / ((u+5)(v+5)(w+5)) < 0`. -/
 theorem signedResp_chord_defect_neg_int (u v w : Int) (_hu : 0 ≤ u) (huv : u < v) (hvw : v < w) :
     let invR := fun s => (s + 1) * (s + 3)
@@ -1440,7 +1432,7 @@ end Pillar3_E8CoxeterGDN2
 
 -- ============================================================================
 -- SECTION 4 (PILLAR 4): ERDŐS-142 FOLDED-SEAM PERRON-FROBENIUS MONOTONICITY,
--- `C_4c <= 2.5048` UPGRADE, & EXACT PF SPECTRAL BARRIER
+-- RATIONAL INEQUALITIES
 -- ============================================================================
 
 namespace Pillar4_FoldedSeamPF
@@ -1643,7 +1635,7 @@ theorem folded_seam_challenge_v111_gates :
     lt (mkPos 320 51) (mul (mkPos 25049 10000) (mkPos 25049 10000)) := by
   decide
 
--- Exact rational logarithm brackets: `C_4c <= 2.5048` bound and PF barrier
+-- Rational series-expression comparisons; no real logarithm or continuum bound
 
 /-- Exact 6-term odd-series lower bound for `ln((1+z)/(1-z))` with `z = a / b` (`0 < a < b`),
     computed with a single shared denominator `3465 * b^11` (`lcm(1,3,5,7,9,11) = 3465`):
@@ -1703,33 +1695,31 @@ theorem lnOdd6_sound_one_third :
                 (mkPos 2 177147)) (mkPos 2 1948617)) := by
   decide
 
-/-- Certified lower enclosure: `2.5047625^2 < 8 * log_2(500000/290331)`. -/
+/-- Rational lower comparison involving lnSubLo6 and ln2Hi8; no real logarithm enclosure is formalized. -/
 theorem folded_seam_sub_c_lim_lower :
     lt (mul (mkPos 25047625 10000000) (mkPos 25047625 10000000))
        (div (mul (ofInt 8) lnSubLo6) ln2Hi8) := by
   decide
 
-/-- Certified upper enclosure: `8 * log_2(500000/290331) < 2.5047627^2`. -/
+/-- Rational upper comparison involving lnSubHi6 and ln2Lo8; no C_lim is defined. -/
 theorem folded_seam_sub_c_lim_upper :
     lt (div (mul (ofInt 8) lnSubHi6) ln2Lo8)
        (mul (mkPos 25047627 10000000) (mkPos 25047627 10000000)) := by
   decide
 
-/-- Certified finite-block `s = 10^6` prefactor gate for the strict `C_4c <= 2.5048` upgrade:
-    `8 * (log_2(500000/290331) + 14 / 10^6) < (25048 / 10000)^2`. -/
+/-- Rational inequality with literal additive term 14/10^6. No C_4c definition, prefactor derivation or transfer is supplied. -/
 theorem folded_seam_eventual_25048_gate :
     lt (mul (ofInt 8) (add (div lnSubHi6 ln2Lo8) (mkPos 14 1000000)))
        (mul (mkPos 25048 10000) (mkPos 25048 10000)) := by
   decide
 
-/-- Certified Perron-Frobenius supersolution barrier:
-    `(2.5047467)^2 < 8 * log_2(500000/290333)`. -/
+/-- Rational comparison involving lnSupLo6 and ln2Hi8, not a physical or continuum barrier. -/
 theorem folded_seam_sup_barrier_lower :
     lt (mul (mkPos 25047467 10000000) (mkPos 25047467 10000000))
        (div (mul (ofInt 8) lnSupLo6) ln2Hi8) := by
   decide
 
-/-- Complete strict ordering chain from PF barrier through `2.5048` upgrade to v1.1.1 (`2.5049`). -/
+/-- Ordering of explicit rational constants; cited external version not established. -/
 theorem folded_seam_ordering_chain :
     lt (mkPos 25047467 10000000) (mkPos 25047625 10000000) ∧
     lt (mkPos 25047625 10000000) (mkPos 25047627 10000000) ∧
@@ -1916,8 +1906,7 @@ theorem divs720_complete (a : Nat) (h1 : 1 ≤ a) (h2 : a ≤ 720) :
     have hm := (h0.mpr hmem).2
     exact Nat.dvd_of_mod_eq_zero hm
 
-/-- Exact obstruction predicate for reduced pair `(a, b)` under the 3 cyclic Fuglede lemmas
-    (`small_prime_two`, `small_prime_three`, `odd_prime_reduction` at `p = 2, 3, 5`). -/
+/-- Encoded Boolean predicate, not spectral or tiling obstruction; correspondence to external uncited lemmas is unverified. -/
 def isObstructed5Smooth (a b : Nat) : Bool :=
   let ok2 := (a % 2 != 0) || (3 * b < a / Nat.gcd a 16)
   let x3 := a / Nat.gcd a 9
@@ -2016,7 +2005,7 @@ def stripPFuel : Nat → Nat → Nat → Nat
 def oddPrimesLe120 : List Nat :=
   [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113]
 
-/-- Recursive integer-index closure checker using ONLY the 3 proved cyclic Fuglede lemmas. -/
+/-- Recursive Boolean test on integers. Any spectral/tiling interpretation is conditional on unspecified external results not verified here. -/
 def fugledeIntClosed : Nat → Nat → Bool
   | 0, q => q == 1
   | fuel + 1, q =>
@@ -2040,7 +2029,7 @@ theorem fuglede_new_16_integers_closed :
 def obstructedIntsLe120 : List Nat :=
   [30, 40, 45, 56, 60, 63, 70, 72, 80, 84, 90, 105, 112, 120]
 
-/-- Exact `106 / 120` recursive closure on `[1..120]` and exact `14` obstructed integers
+/-- Finite Boolean count: 106/120 true and 14 false on `[1..120]`
     (chunked in four blocks of 30 for fast kernel checking). -/
 theorem fuglede_closure_106_of_120 :
     let b1 := (List.range 30).map (· + 1)
@@ -2056,7 +2045,7 @@ theorem fuglede_closure_106_of_120 :
     closedCnt = 106 ∧ obsList = obstructedIntsLe120 ∧ obstructedIntsLe120.length = 14 := by
   decide
 
-/-- Infinite family corollary: EVERY prime `p` reduces in one step (`p | p`, `strip = 1 < p`). -/
+/-- For natural p≥3, the literal identity p=p^1*1 and 1<p. This is not a group-index reduction. -/
 theorem fuglede_every_odd_prime_reduces {p : Nat} (hp : 3 ≤ p) : 1 < p ∧ p = p ^ 1 * 1 := by
   rw [Nat.pow_one, Nat.mul_one]
   exact ⟨by omega, rfl⟩
