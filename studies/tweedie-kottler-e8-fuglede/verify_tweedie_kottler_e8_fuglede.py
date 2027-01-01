@@ -14,13 +14,11 @@ Verifies all five pillars in pure Python standard library arithmetic (`int` and
   3. E_8 Coxeter separation (`reflect o flip` order 6 vs `reflect o signed_swap`
      order 3 A_2 Coxeter element in W^+(E_8)), universal E_8 preservation, and
      GatedDeltaNet-2 `(beta, p)` Schur-Jury stability & Hopf boundary.
-  4. Folded-seam Perron-Frobenius exact rational bracket: full 3,526-knot
-     verification of `sub_580662.json` (`290331/500000 -> C_4c <= 2.5048`) and
-     `sup_580666.json` (`290333/500000 -> PF barrier > 2.5047467`), plus a
-     corrupted-table negative control.
-  5. Cyclic Fuglede `a | 720` drop-in classification below `49`
-     (`{30/1, 360/11, 40/1, 45/1}`), unique non-integer obstruction `360/11`,
-     16 newly closed integers in `(30, 49)`, and `106/120` recursive closure.
+  4. Exact rational inequalities, knot-wise checks on two 3,526-knot JSON
+     tables (3,525 adjacent cells each), and corrupted-table negative control.
+     No C_4c or C_lim correspondence or prefactor derivation is supplied.
+  5. Finite divisibility and Boolean predicate checks. Fuglede interpretation
+     requires external results not shipped or cited; no spectral or tiling claim.
 """
 
 from bisect import bisect_right
