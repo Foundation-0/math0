@@ -1,0 +1,28 @@
+'ConnectedK4.connected_k4_reduces_to_phi_le_one' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.connected_k4_strict_of_sub_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.d4_edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.d4_edge_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.ind_edge_identity' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.ind_with_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.ind_with_lower_bound_deg_le_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.phi_bridge_exact_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.k6_exact_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.k6_bridge_collapses' does not depend on any axioms
+'ConnectedK4.pendant_k6_key_ineq' does not depend on any axioms
+'ConnectedK4.pendant_k6_quad_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.pendant_k6_algebraic_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.pendant_k6_open_window_constants' does not depend on any axioms
+'ConnectedK4.k6e_cell_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.k6e_all_m_insertion_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.k6e_insertion_witnesses' does not depend on any axioms
+'ConnectedK4.ti_k6e_cayley_hamilton' does not depend on any axioms
+'ConnectedK4.td_k6e_cayley_hamilton' does not depend on any axioms
+'ConnectedK4.mat2Trace_ti_eq_trI' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.mat3Trace_td_eq_trD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.ring_k6e_all_m_phi_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.ring_k6e_concrete_and_rational_pinch' does not depend on any axioms
+'ConnectedK4.ring_k6_bridge_all_m_phi_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedK4.density_wall_phi_lt_one' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.sssz_vertex_weight_neg_outside_456' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.sssz_min_deg_7_phi_lt_one' depends on axioms: [propext, Quot.sound]
+'ConnectedK4.bethe_uniqueness_and_extremal_witnesses' does not depend on any axioms
