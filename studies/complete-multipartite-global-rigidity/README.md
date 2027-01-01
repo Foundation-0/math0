@@ -8,6 +8,10 @@ Sort the part sizes from largest to smallest. Write $N$ for their sum and $m=N-d
 
 An equilibrium stress assigns weights to the edges so the forces at each vertex balance. Its matrix can have rank at most $m$ when $m>0$. For parts of sizes 12, 9, 6 and 2 in dimension 13, the star and triangle scores tie. The triangle gives rank 4. Using the star alone would give 6.
 
+## Attribution and scope
+
+The earlier local study [Math0 #625](https://github.com/Foundation-0/math0/pull/625) already states the generic rigidity-rank deficiency formula `delta = max(0, mu, sigma, theta)` in all dimensions and for any number of parts. This study also derives the dimension bound, and its proposed additional contributions concern maximum stress rank, global rigidity, coloops and the Hendrickson classification. The geometric arguments remain claims for review, without any claim of priority between the studies.
+
 ## Evidence
 
 The manuscript proves the geometric claims and identifies every edge whose weight vanishes in every stress. The formal file checks the integer decisions and seven modular matrix certificates. The geometric argument remains a paper proof.
