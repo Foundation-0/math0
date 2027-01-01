@@ -10,7 +10,7 @@ Checks all four study pillars using only the Python 3 standard library
      Chess d in [1/3, 1/2) non-Lorentzian Schur-concavity, and Two-Coin
      det(tI - P) = t^3(t - 1), P^2 = J/4, 3:1 flux, and IID marginals (T = 6).
   3. Exceptional-Cases Papers 01 (I_2(6) Casimir 9 != 0 & E_7 280 < 512),
-     02 (42 dim-4 symplectic quotients & Phi_120 reduction), 05 (E_7 sole
+     02 (33 listed divisibility cases, 3 axis pairs, and Phi_120 reduction), 05 (E_7 sole
      exceptional triple 56-orbit, 8-step minuscule path & 63-refl w_0 = -I),
      and 09 (G_2 slope-2/3 long vs short centralizer defect 8 vs 6).
   4. Ordinal Determinacy x Laver tables A_1..A_4 unique upper-half LD-section
@@ -566,7 +566,7 @@ def verify_pillar_3_exceptional():
         check(d == (t ** 4) * (t * t - 9), "I_2(6) Omega_c charpoly t^4(t^2-9)")
     check(2903040 // 51840 == 56 and 56 * 10 // 2 == 280 < 512, "E_7 280 < 512")
 
-    # 3B. Paper 02: 42 dim-4 symplectic quotients & Phi_120
+    # 3B. Paper 02: 33 listed cases plus 3 axis pairs; historical 42 total is a literal, not verified; Phi_120
     cases_02 = [
         (12, [6, 12], (2, 3, 3)),
         (24, [8, 12, 16, 24, 48, 72, 96], (2, 3, 4)),
