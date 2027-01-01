@@ -1,0 +1,36 @@
+Init only | source checks passed | 8 harness mutations rejected
+Proof source SHA256 daa139a55b6a11c41a5f8dc914b200d1c8121616cdcaa4e4a3f35888bde34d55
+Verifier source SHA256 b2662784972a9309fd6dd9ad4d6d48566392ec3e93e0e656cbf5173a748f5805
+-I -B | stdout SHA256 6000401f6a24122a7bea9f0d1556e5d1410c55cd89838825e59dea97982ddc5c
+-I -O -B | stdout SHA256 6000401f6a24122a7bea9f0d1556e5d1410c55cd89838825e59dea97982ddc5c
+-I -B -W error | stdout SHA256 6000401f6a24122a7bea9f0d1556e5d1410c55cd89838825e59dea97982ddc5c
+split algebra, 5 subspaces, 10 presentations, 2 selected
+equal regular trace pairings, 729 two-term formulas, ranks 2 and 3
+split filtrations over Q and F_3(t), trace tested on polynomial samples
+392 thinning checks, 8 cycle signs, rational dilation endpoints
+rank-one perturbations over three fields, exact rational puncturing
+seven products, support 36 and 44, exterior rank 12
+finite frame (source, projection, new information) [(5, 2, 0), (8, 4, 1)]
+opposition, common lifts, constrained lengths [[6, 5, 4], [12, 11, 8]]
+30 pole profiles through degree q, affine product ranks, polynomial multiplication
+1266 reversible gap checks
+shelf widths 1..5, substitution bounds [2, 5, 12, 27, 58], width two rank 5
+rejected binary coefficient = 16
+rejected budget violation = 6
+rejected cap = 2
+rejected deleted losses = 1
+rejected dropped product = 7
+rejected integral atom = 92
+rejected mark = 3
+rejected pole weight = 90
+rejected repeated evaluation row = 19
+rejected shelf entry = 1364
+rejected shelf factor = 40
+rejected shelf length = 5
+rejected shelf upper = 1
+rejected ternary coefficient = 168
+rejected tower census = 120
+rejected trace = 4
+rejected zero gap = 1
+PASS | rejected mutations = 1939
+PASS | three byte-identical runs | empty stderr

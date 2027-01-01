@@ -1,0 +1,15 @@
+Lean 4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36)
+Compiler input ShtukaTensorBedrock.lean
+Compiler options -j1 -M 1500 -DwarningAsError=true
+Resource guard --exec --pool lean --min-mem-gib 8 --timeout-seconds 600
+One logical CPU allowed by affinity, OMP_NUM_THREADS=1, CUDA_VISIBLE_DEVICES=""
+Exit 0, no compiler diagnostics
+Largest child maximum RSS 375544 KiB
+Largest sampled RSS including guard 402092 KiB
+Import Init
+Theorem declarations 42
+daa139a55b6a11c41a5f8dc914b200d1c8121616cdcaa4e4a3f35888bde34d55  ShtukaTensorBedrock.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+Three runner modes each replayed three verifier modes.
+Largest replay child maximum RSS 22524 KiB
+39621928bc106b20f8e398e084f8354fd0f8573ab34bdb67e2a18aa35d701964  R4.txt
