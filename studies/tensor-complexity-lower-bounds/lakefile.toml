@@ -1,0 +1,6 @@
+name = "tensor-complexity-lower-bounds"
+version = "1.0.0"
+defaultTargets = ["TensorLowerBounds"]
+
+[[lean_lib]]
+name = "TensorLowerBounds"

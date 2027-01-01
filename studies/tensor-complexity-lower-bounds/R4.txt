@@ -1,0 +1,30 @@
+CPU only | CUDA_VISIBLE_DEVICES='' | 9 Python sources | 0 bare asserts | 0 float literals
+TensorLowerBounds.lean | import Init | verified Lean 4.37.1 | lake build RC=0, leanchecker --fresh RC=0, 48 theorems
+python -I -B verify_shtuka_tensor_height_exact.py
+PASS Shtuka finite model: 26 exact constrained ranks, 96 invertible output minors, 16 common charts, 8 covector frames, 22 negative tests
+python -I -B verify_strong_exact.py
+PASS all-field rank, 35 formats, 9 matching integral schemes, 6 unimodular witnesses, 8 mutations rejected
+python -I -B verify_tensor_lower_bounds_exact.py
+PASS 210/120 blocks and 333: 8 survivors, 8 tests at 220, 512 tests at 111, max nullity 11
+PASS 35 MM cases and 9 matching schemes, MM333 border >= 17 rank >= 20
+PASS double MM222: 8 border triples and 9680 ordinary triples
+PASS 91 rows, 11327 minor entries, 43 mutations rejected
+python -I -O -B verify_shtuka_tensor_height_exact.py
+PASS Shtuka finite model: 26 exact constrained ranks, 96 invertible output minors, 16 common charts, 8 covector frames, 22 negative tests
+python -I -O -B verify_strong_exact.py
+PASS all-field rank, 35 formats, 9 matching integral schemes, 6 unimodular witnesses, 8 mutations rejected
+python -I -O -B verify_tensor_lower_bounds_exact.py
+PASS 210/120 blocks and 333: 8 survivors, 8 tests at 220, 512 tests at 111, max nullity 11
+PASS 35 MM cases and 9 matching schemes, MM333 border >= 17 rank >= 20
+PASS double MM222: 8 border triples and 9680 ordinary triples
+PASS 91 rows, 11327 minor entries, 43 mutations rejected
+python -I -B -W error verify_shtuka_tensor_height_exact.py
+PASS Shtuka finite model: 26 exact constrained ranks, 96 invertible output minors, 16 common charts, 8 covector frames, 22 negative tests
+python -I -B -W error verify_strong_exact.py
+PASS all-field rank, 35 formats, 9 matching integral schemes, 6 unimodular witnesses, 8 mutations rejected
+python -I -B -W error verify_tensor_lower_bounds_exact.py
+PASS 210/120 blocks and 333: 8 survivors, 8 tests at 220, 512 tests at 111, max nullity 11
+PASS 35 MM cases and 9 matching schemes, MM333 border >= 17 rank >= 20
+PASS double MM222: 8 border triples and 9680 ordinary triples
+PASS 91 rows, 11327 minor entries, 43 mutations rejected
+PASS all 9 processes | identical stdout in all three modes
