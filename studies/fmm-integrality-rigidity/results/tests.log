@@ -1,0 +1,42 @@
+test_duals (__main__.Audit.test_duals) ... ok
+test_inputs (__main__.Audit.test_inputs) ... ok
+test_lattices (__main__.Audit.test_lattices) ... ok
+test_lean_emitter (__main__.Audit.test_lean_emitter) ... ok
+test_mutations (__main__.Audit.test_mutations) ... ok
+test_rectangles (__main__.Audit.test_rectangles) ... ok
+test_square (__main__.Audit.test_square) ... ok
+test_traces (__main__.Audit.test_traces) ... ok
+test_walk (__main__.Audit.test_walk) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 37.273s
+
+OK
+test_duals (__main__.Audit.test_duals) ... ok
+test_inputs (__main__.Audit.test_inputs) ... ok
+test_lattices (__main__.Audit.test_lattices) ... ok
+test_lean_emitter (__main__.Audit.test_lean_emitter) ... ok
+test_mutations (__main__.Audit.test_mutations) ... ok
+test_rectangles (__main__.Audit.test_rectangles) ... ok
+test_square (__main__.Audit.test_square) ... ok
+test_traces (__main__.Audit.test_traces) ... ok
+test_walk (__main__.Audit.test_walk) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 36.853s
+
+OK
+test_duals (__main__.Audit.test_duals) ... ok
+test_inputs (__main__.Audit.test_inputs) ... ok
+test_lattices (__main__.Audit.test_lattices) ... ok
+test_lean_emitter (__main__.Audit.test_lean_emitter) ... ok
+test_mutations (__main__.Audit.test_mutations) ... ok
+test_rectangles (__main__.Audit.test_rectangles) ... ok
+test_square (__main__.Audit.test_square) ... ok
+test_traces (__main__.Audit.test_traces) ... ok
+test_walk (__main__.Audit.test_walk) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 34.983s
+
+OK

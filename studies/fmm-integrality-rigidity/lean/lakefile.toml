@@ -1,0 +1,10 @@
+name = "fmm_rigidity"
+version = "1.0.0"
+defaultTargets = ["FmmRigidity"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "FmmRigidity"
