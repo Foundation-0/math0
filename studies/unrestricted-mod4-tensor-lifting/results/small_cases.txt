@@ -1,0 +1,4 @@
+(a) F2 tensor rank of W = 3 (not a sum of <= 2 rank-1 tensors)
+(b) (1,0)(x)(1,0)(x)(1,0) + (3,2)(x)(1,2)(x)(1,2) = 2W (mod 4)
+(c) 460 distinct rank-1 tensors over Z/4Z; pair halves = rank<=2 (190) U tangent (136): 244 tensors, 54 of rank 3
+    total 2x2x2 tensors over F2: 256; rank<=3: 256

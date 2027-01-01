@@ -1,0 +1,55 @@
+== f444 mode 1
+OK coset membership: E + b = J_D(d) with |d| = 211 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 23  rank_F2 flatten_1/2/3 = 2 5 5
+mode-1 nonzero slices: [3, 4, 7, 11]
+== c3 mode 2
+OK coset membership: E + b = J_D(d) with |d| = 762 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 45  rank_F2 flatten_1/2/3 = 6 2 7
+mode-1 nonzero slices: [0, 1, 2, 3, 4, 5, 7]
+== optf445 mode 1
+OK coset membership: E + b = J_D(d) with |d| = 383 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 6400 entries
+E weight 34  rank_F2 flatten_1/2/3 = 2 7 8
+mode-1 nonzero slices: [0, 15]
+== f444 mode 2
+OK coset membership: E + b = J_D(d) with |d| = 360 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 69  rank_F2 flatten_1/2/3 = 9 2 8
+mode-1 nonzero slices: [0, 2, 3, 4, 5, 6, 7, 8, 10]
+== path47 mode 1
+OK coset membership: E + b = J_D(d) with |d| = 469 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 109  rank_F2 flatten_1/2/3 = 2 10 11
+mode-1 nonzero slices: [0, 12, 14, 15]
+== path47 mode 3
+OK coset membership: E + b = J_D(d) with |d| = 494 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 61  rank_F2 flatten_1/2/3 = 5 5 2
+mode-1 nonzero slices: [1, 5, 8, 9, 12]
+== optf444 mode 1
+OK coset membership: E + b = J_D(d) with |d| = 383 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 79  rank_F2 flatten_1/2/3 = 2 7 8
+mode-1 nonzero slices: [3, 4, 7, 11]
+== optf444 mode 2
+OK coset membership: E + b = J_D(d) with |d| = 389 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 51  rank_F2 flatten_1/2/3 = 7 2 7
+mode-1 nonzero slices: [0, 2, 3, 4, 5, 6, 7, 8, 10]
+== optf444 mode 3
+OK coset membership: E + b = J_D(d) with |d| = 311 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 36  rank_F2 flatten_1/2/3 = 6 6 2
+mode-1 nonzero slices: [0, 1, 2, 4, 5, 6]
+== atgl mode 1
+OK coset membership: E + b = J_D(d) with |d| = 422 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 55  rank_F2 flatten_1/2/3 = 2 6 6
+mode-1 nonzero slices: [0, 2, 10]
+== atgl mode 2
+OK coset membership: E + b = J_D(d) with |d| = 628 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 87  rank_F2 flatten_1/2/3 = 7 2 7
+mode-1 nonzero slices: [0, 1, 2, 4, 5, 6, 9, 10, 14]

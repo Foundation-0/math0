@@ -1,0 +1,4 @@
+OK coset membership: E + b = J_D(d) with |d| = 211 nonzero perturbation entries
+OK integer identity: sum_r (u+2du)(x)(v+2dv)(x)(w+2dw) + 2E == T (mod 4) at all 4096 entries
+E weight 23  rank_F2 flatten_1/2/3 = 2 5 5
+mode-1 nonzero slices: [3, 4, 7, 11]

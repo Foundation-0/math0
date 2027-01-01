@@ -1,0 +1,38 @@
+f444: FEASIBLE mode 2 p1=2 p2=28674
+f444: FEASIBLE mode 2 p1=2 p2=28672
+f444: FEASIBLE mode 2 p1=8 p2=53256
+f444: scan mode 2 weight1_p1_completed 6/16 pairs_tested 430067 filter_hits 6 exact_feasible 6 seconds 30.1 TIMEOUT
+f444: scan mode 3 weight1_p1_completed 5/16 pairs_tested 385013 filter_hits 0 exact_feasible 0 seconds 30.0 TIMEOUT
+path47: FEASIBLE mode 1 p1=1 p2=53249
+path47: FEASIBLE mode 1 p1=1 p2=53248
+path47: FEASIBLE mode 1 p1=2 p2=57346
+path47: scan mode 1 weight1_p1_completed 6/16 pairs_tested 397299 filter_hits 6 exact_feasible 6 seconds 30.3 TIMEOUT
+path47: scan mode 2 weight1_p1_completed 5/16 pairs_tested 389109 filter_hits 0 exact_feasible 0 seconds 30.2 TIMEOUT
+path47: FEASIBLE mode 3 p1=4 p2=28676
+path47: FEASIBLE mode 3 p1=4 p2=28672
+path47: FEASIBLE mode 3 p1=8 p2=45064
+path47: scan mode 3 weight1_p1_completed 6/16 pairs_tested 405491 filter_hits 6 exact_feasible 6 seconds 30.1 TIMEOUT
+optf444: FEASIBLE mode 1 p1=16 p2=2184
+optf444: FEASIBLE mode 1 p1=16 p2=2200
+optf444: scan mode 1 weight1_p1_completed 5/16 pairs_tested 380917 filter_hits 2 exact_feasible 2 seconds 30.1 TIMEOUT
+optf444: FEASIBLE mode 2 p1=1 p2=20480
+optf444: FEASIBLE mode 2 p1=1 p2=20481
+optf444: FEASIBLE mode 2 p1=2 p2=24576
+optf444: scan mode 2 weight1_p1_completed 5/16 pairs_tested 360437 filter_hits 5 exact_feasible 5 seconds 30.3 TIMEOUT
+optf444: FEASIBLE mode 3 p1=8 p2=4128
+optf444: FEASIBLE mode 3 p1=8 p2=4136
+optf444: scan mode 3 weight1_p1_completed 5/16 pairs_tested 385013 filter_hits 2 exact_feasible 2 seconds 30.1 TIMEOUT
+atgl: FEASIBLE mode 1 p1=1 p2=1028
+atgl: FEASIBLE mode 1 p1=1 p2=1029
+atgl: scan mode 1 first_p1 0 weight1_p1_completed 6/16 pairs_tested 397299 filter_hits 2 exact_feasible 2 seconds 30.1 TIMEOUT
+atgl: FEASIBLE mode 2 p1=1 p2=26112
+atgl: FEASIBLE mode 2 p1=1 p2=26113
+atgl: scan mode 2 first_p1 0 weight1_p1_completed 5/16 pairs_tested 385013 filter_hits 2 exact_feasible 2 seconds 30.0 TIMEOUT
+atgl: scan mode 3 first_p1 0 weight1_p1_completed 6/16 pairs_tested 401395 filter_hits 0 exact_feasible 0 seconds 30.2 TIMEOUT
+c3: scan mode 1 first_p1 0 weight1_p1_completed 6/16 pairs_tested 421875 filter_hits 0 exact_feasible 0 seconds 30.2 TIMEOUT
+c3: scan mode 3 first_p1 0 weight1_p1_completed 6/16 pairs_tested 405491 filter_hits 0 exact_feasible 0 seconds 30.1 TIMEOUT
+f445: scan mode 1 first_p1 0 weight1_p1_completed 0/16 pairs_tested 28671 filter_hits 28591 exact_feasible 0 seconds 30.3 TIMEOUT
+f445: scan mode 2 first_p1 0 weight1_p1_completed 0/20 pairs_tested 266239 filter_hits 0 exact_feasible 0 seconds 30.4 TIMEOUT
+f445: scan mode 3 first_p1 0 weight1_p1_completed 0/20 pairs_tested 278527 filter_hits 0 exact_feasible 0 seconds 30.3 TIMEOUT
+optf445: scan mode 2 first_p1 0 weight1_p1_completed 0/20 pairs_tested 274431 filter_hits 0 exact_feasible 0 seconds 30.1 TIMEOUT
+optf445: scan mode 3 first_p1 0 weight1_p1_completed 0/20 pairs_tested 262143 filter_hits 0 exact_feasible 0 seconds 30.3 TIMEOUT

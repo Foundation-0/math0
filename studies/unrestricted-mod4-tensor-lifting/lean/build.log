@@ -1,0 +1,25 @@
+✔ [3/15] Built Mod4Lifting.Core (493ms)
+✔ [5/15] Built Mod4Lifting.Rank1 (340ms)
+✔ [7/15] Built Mod4Lifting.Matrix (358ms)
+✔ [9/15] Built Mod4Lifting.Lift (281ms)
+ℹ [11/15] Built Mod4Lifting.Axioms (102ms)
+info: Mod4Lifting/Axioms.lean:6:0: 'Mod4Lifting.rank1_unique_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:7:0: 'Mod4Lifting.rank1_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:8:0: 'Mod4Lifting.even_sum_halves_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:9:0: 'Mod4Lifting.extra_terms_flat1_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:10:0: 'Mod4Lifting.extra_terms_flat2_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:11:0: 'Mod4Lifting.extra_terms_flat3_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:12:0: 'Mod4Lifting.lift_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:13:0: 'Mod4Lifting.unrestricted_lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:14:0: 'Mod4Lifting.no_lift_of_mu_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:15:0: 'Mod4Lifting.no_unrestricted_lift_R_plus_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:16:0: 'Mod4Lifting.no_unrestricted_lift_R_plus_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:17:0: 'Mod4Lifting.delta2_paired_odd_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:18:0: 'Mod4Lifting.delta2_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mod4Lifting/Axioms.lean:19:0: 'Mod4Lifting.delta_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [13/15] Built Mod4Lifting (99ms)
+Build completed successfully (15 jobs).
+
+real	0m1.447s
+user	0m1.753s
+sys	0m0.712s

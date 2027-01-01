@@ -1,0 +1,10 @@
+name = "Mod4Lifting"
+version = "0.1.0"
+defaultTargets = ["Mod4Lifting"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Mod4Lifting"
