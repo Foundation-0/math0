@@ -1,4 +1,4 @@
-# Tweedie Resolvent, Lukewarm Kottler, E8 Coxeter, Folded-Seam PF, and Cyclic Fuglede Study
+# Algebraic identities, rational inequalities and finite divisibility checks
 
 This standalone study checks exact algebraic identities, spectral inequalities, finite witness tables, and divisibility reductions in Lean 4.37.1 (`Init` only) and standard-library Python. Physical and model names in identifiers label algebraic formulas; no continuous physical theory, field equation, or PDE theorem is established.
 
@@ -40,20 +40,19 @@ sha256sum -c SHA256SUMS.txt
 
 ## Certified Mathematical Statements
 
-- **Tweedie reciprocal resolvents (35 theorems):** Cleared-denominator square identity and universal three-point reciprocal chord nonnegativity for all finite positive rational mixtures. Covers isotropic zero and anisotropic positive witnesses, universal strict convexity on `2 delta_1 - delta_3` (`Delta_3(0,1,2) = -8/105`), Pick-Cauchy Gram determinants, and a 2x2 SPD gap (`det = 1323/7964800`).
+- **Tweedie reciprocal resolvents (35 theorems):** Cleared-denominator square identity and universal three-point reciprocal chord nonnegativity for all finite positive rational mixtures. Covers isotropic zero and anisotropic positive witnesses, strict convexity at integer points on `2 delta_1 - delta_3` (`Delta_3(0,1,2) = -8/105`), Pick-Cauchy Gram determinants, and a 2x2 SPD gap (`det = 1323/7964800`).
 
 - **Lukewarm charged Kottler (17 theorems):** Commutative-ring and integer quartic factorization `r^2 f(r) = -(Hr^2 - r + q)(Hr^2 + r - q)` at `M = q`, equal-and-opposite surface-gravity sum `f'(r_+) + f'(r_c) = 0`, squared magnitude `4H^2(1 - 4Hq)`, radial mass derivative, cubic discriminant `4H^2(1 - 27H^2 M^2)`, rational witness (`H = 1/5, M = q = 4/5`), and `P_mod * beta_bar = 2`.
 
 - **E8 Coxeter and GatedDeltaNet-2 (27 theorems):** Spinor norm equivalence (`n = 8`), E8 lattice and norm preservation on all `2 E_8`, exact cube law `(4 M_flip)^3` equal to `64` times the `(0, 1)` swap (order 6, `det = -1`) versus order 3 (`det = +1`) for `C_swap = R_8 S_{01}`, cyclotomic trace classification, and 2x2 Schur contractivity on `(0, 2) x (0, 1)` with `beta = 2` unitary corner.
 
-- **Folded-seam PF and log brackets (15 theorems):** Abstract positive-operator subsolution and supersolution induction (1-step and 3-step delayed), spectral separation `lam_sub <= lam_sup`, Section 1 to 4 folded-seam identities, a 2x2 PF sandwich witness, and rational log brackets certifying `2.5047625 < C_lim(290331/500000) < 2.5047627 < 2.5048` and `C_lim(290333/500000) > 2.5047467`.
-
-- **Cyclic Fuglede `a | 720` below 49 (18 theorems):** Universal prime `p >= 7` descent (`a < 49b` forces `a / p^{d+1} < 7b <= pb` and `< 30b`), 5-smooth ceilings `2^4, 3^2, 5^1` forcing `a | 720`, depth-2 verification giving 0 obstructions below 30 and 4 below 49 (`30/1`, `360/11`, `40/1`, `45/1`), uniqueness of `360/11`, closure of 16 new integers in `(30, 49)`, and `106/120` closure.
+- **Abstract positive-operator induction and rational comparisons:** Abstract one- and three-step induction, finite identities and matrix witness. Lean checks rational series-expression inequalities against the stated constants. C_4c and C_lim are not defined; no real logarithm enclosure or prefactor derivation is formalized, nor any transfer theorem. The earlier C_4c bound is withdrawn.
+- **Divisibility and finite predicates:** Divisibility/exponent implications under stated hypotheses and finite counts for the encoded Boolean predicates: four flagged reduced ratios below 49 in the specified divisor domain, 16 true entries in the specified list and 106/120 true over the evaluated range. No Fuglede, spectral or tiling statement is defined. Any correspondence would be conditional on external lemmas not shipped or cited; no closure theorem is claimed.
 
 ## Scope and Limits
 
 Pillar 1 formalizes finite positive rational mixtures in Lean; no continuous measure-theoretic Stieltjes or Pick representation theorem is proved. Pillar 2 proves algebraic polynomial, derivative, and rational scaling identities; no Einstein-Maxwell field-equation derivation or quantum thermal derivation is claimed.
 
-Pillar 4 proves abstract positive-operator induction, finite folded-seam algebraic identities, and rational log brackets in Lean, while full 2,265-cell JSON grid replay and a negative corruption check run in exact rational Python; no continuous transfer-operator existence theorem is claimed.
+Pillar 4 proves abstract positive-operator induction, finite folded-seam algebraic identities, and rational log brackets in Lean, while knot-wise replay of both JSON tables (3,526 knots, 3,525 adjacent cells per table) and a negative corruption check run in exact rational Python; no continuous transfer-operator existence or bound is claimed. The folded-seam source and version v1.1.1 are unpinned; no correspondence is established.
 
-Pillar 5 proves the finite divisibility reduction, `a | 720` obstruction classification, and recursive index-closure arithmetic; the full spectral-set equivalence on cyclic groups is not formalized here. Classical algebraic identities carry no novelty or priority claim.
+Pillar 5 checks divisibility arithmetic and finite Boolean counts only; the three external Fuglede lemmas and #4014 reference are unpinned, not stated or established here. No classification or closure of actual cyclic Fuglede cases follows. The full uncached axiom audit was author-reported; its script is not shipped. Classical algebraic identities carry no novelty or priority claim.
