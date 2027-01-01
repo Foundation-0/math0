@@ -1,0 +1,22 @@
+import Chromatic7FiniteCore
+
+#print axioms Chromatic7FiniteCore.prop446_center_le_twelve
+#print axioms Chromatic7FiniteCore.prop446_valence10_bound
+#print axioms Chromatic7FiniteCore.prop446_valence11_bound
+#print axioms Chromatic7FiniteCore.orbit_euler_counts
+#print axioms Chromatic7FiniteCore.ico_const_face_sums_eq
+#print axioms Chromatic7FiniteCore.orbit_odd_degree_dichotomy
+#print axioms Chromatic7FiniteCore.orbit_degree_six_impossible
+#print axioms Chromatic7FiniteCore.orbit_sparse_spectrum
+#print axioms Chromatic7FiniteCore.region_cap_sound
+#print axioms Chromatic7FiniteCore.fejerWeightedSq_mono
+#print axioms Chromatic7FiniteCore.fejer_leaf_contradiction
+#print axioms Chromatic7FiniteCore.interval_partition_covers
+#print axioms Chromatic7FiniteCore.a7_effective_edge_threshold
+#print axioms Chromatic7FiniteCore.a7_native_degree_bounds
+#print axioms Chromatic7FiniteCore.a7_all_49_leaves_certified
+#print axioms Chromatic7FiniteCore.isbell_norm_mod_three
+#print axioms Chromatic7FiniteCore.isbell_norm_ne_two
+#print axioms Chromatic7FiniteCore.isbell_voronoi_separation
+#print axioms Chromatic7FiniteCore.b3_premature_cache_drops_choice
+#print axioms Chromatic7FiniteCore.fixpoint_axiom_closure_sound
