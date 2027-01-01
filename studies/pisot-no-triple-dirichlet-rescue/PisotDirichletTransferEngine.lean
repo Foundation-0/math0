@@ -1,51 +1,16 @@
 /-!
-# Pisot Clique-Transfer Engine and Universal Dirichlet-Unit Window Rescue
+# Pisot finite-core certificates and conditional Dirichlet log-window arithmetic
 
-Standalone Lean 4.37.1 formalisation (pure `Init` prelude, zero imports, zero Mathlib,
-zero custom axioms, zero `sorry`, zero `native_decide`, zero `bv_decide`). Every theorem
-is proved structurally over arbitrary commutative / ordered commutative rings or by
-bounded small-kernel `decide`.
-
-## Overview of the Three Structural Theorem Families
-
-1. **Theorem Family 1 — Plastic Pisot No-Triple & Closed-Form Unsigned Fixed Defect:**
-   - Algebraic Parry identity `(\beta^3 - \beta - 1)(\beta^2 - \beta + 1) = \beta^5 - \beta^4 - 1`
-     and polymorphic root enclosure `1324717 < 10^6 * \beta < 1324718`.
-   - Exact 9-step telescopic contraction identity in `\mathbb{Z}[\beta]` proving that ANY
-     periodic gap orbit of ANY period `n >= 1` with `|\iota(g_t)| <= 1` satisfies
-     `|b_t| <= 8` and `|c_t| <= 8` for all `t`.
-   - Exact closure and strong connectivity of the 26-state ordered pair core `plasticCore26`
-     (13 unordered pair states, 14 edges) and the all-age 3-strand obstruction
-     `plastic_no_triple_all_ages` proving every periodic 3-strand walk is forced onto the
-     excluded `(10000)^\infty` cycle (`5 * #1 = n`), so `f_c(n) <= 2` at all ages `n >= 1`.
-   - Fiberwise and class-sum defect law `|f - 1| = 2 * C(f, 2) - (f - 1)`, formal
-     generating-function logarithmic-derivative theorem for `L_n(1 \mp z^4 - z^5)` at all
-     `n >= 1`, 13x13 Cayley-Hamilton recurrence, verified base values `n = 1 .. 35` and `52`
-     (including single-age total cancellation `E_29 = 0` vs `U_29 = 58`), and the signed
-     denominator factorization `(1 - z + z^2)(1 + z - z^3) = 1 + z^4 - z^5` proving why
-     signed cancellation collapses `a_\beta \in (0.550, 16/29)` to `1/2`.
-
-2. **Theorem Family 2 — Exact Multiplicity Dichotomy Across Cubic & Quartic Pisots:**
-   - Universal degree-`d` multinacci identity `\beta^d (2 - \beta) = 1` and bit-shift
-     congruence `\beta^{j+1} - \beta^j = \beta^j (2 - \beta)(\beta^d - 1)` for all `d, j`.
-   - Tribonacci rotating triple witness (`001, 010, 100`, `f = 3` inside `|H_3| = 2`) and
-     Tetranacci age-4 six-lift witness (`|H_4| = 3`, 11 admissible words split as `1 + 4 + 6`).
-   - General multilinear alternating column-Laplace determinant (`colDet` invariance under
-     elementary row shears and lower-unitriangular left factors), proving universally over
-     every `CommRing R` and `z : R` that the 26-node / 38-edge Tetranacci unordered
-     pair-transfer matrix `A` satisfies
-     `colDet (I_{26} - z A) = evalZPoly z [1, -1, -3, 3, -2, 0, 14, -8, -12, 6, 3, -1, -1, 1]`,
-     together with Collatz-Wielandt spectral certificates `\rho^d < \beta^{d-1}` for all
-     three bases.
-
-3. **Theorem Family 3 — Universal Dirichlet-Unit Window Rescue:**
-   - General rank-`m` (`m = r_1 + r_2 - 1`) simultaneous contracting log-window bound and
-     expanding-window `d * log q` conservation law over any `OrderedCommRing R`, plus the
-     `2 x 2` opposite-sign log-determinant full-rank theorem.
-   - Algebraic norm certification `|N(\beta + 1)| = 1` (explicit ring inverse and 4x4
-     companion `colDet`), polymorphic root enclosures, opposite contraction/expansion and
-     isotropic single-power barrier `\beta (-t)^3 < 1`, and exact rational certification of
-     the `(k = 156, l = -10)` contraction witness at `q = 10^6` on `X^4 - X^3 - 1`.
+Pure Init Lean formalisation of the displayed algebraic statements and small
+matrix/core certificates. It does not define greedy periodic lifts or the
+classes H_n. In particular, the reduction from periodic admissible streams to
+plasticCore26 is not formalised: the no-triple result assumes all three
+pairwise gap-memory walks already belong to the core. The collision-count
+identification of the closed formulas and the identification of the displayed
+matrices with the full transfer systems are separate mathematical steps.
+Trace comparison is finite (ages 1..35). The Dirichlet window inequalities
+assume the log-coordinate data, a solution x, and the unit-norm relation;
+neither the existence of independent units nor solvability is established here.
 -/
 
 namespace PisotDirichlet
@@ -772,7 +737,7 @@ theorem plastic_periodic_coeff_bound {R : Type} [OrderedCommRing R] (β : R)
       omega
   exact fun t => ⟨Nat.le_trans (hAllB t) hMle8, Nat.le_trans (hAllC t) hMle8⟩
 
-/-! ### Plastic 26-State Ordered Pair Core & All-Age No-Triple Theorem (`f_c(n) <= 2`) -/
+/-! ### Plastic 26-State Ordered Pair Core & Conditional All-Period Obstruction -/
 
 def plasticCore26 : List (ZPlastic × Nat × Nat) :=
   [((-2, -1, 2), 1, 2), ((-2, 0, 1), 1, 0), ((-2, 0, 1), 4, 0), ((-2, 0, 1), 4, 2),
@@ -808,8 +773,8 @@ def negZP (x : ZPlastic) : ZPlastic := (-x.1, -x.2.1, -x.2.2)
 /-- Structural certificate on `plasticCore26`:
     26 states, every gap strictly inside `(-1, 1) \setminus \{0\}`, closed under strand
     reversal `(g, m1, m2) <-> (-g, m2, m1)` (giving 13 unordered pair states), total
-    directed edge count `28` (14 unordered edges), and positive in-degree & out-degree
-    at every state. -/
+    directed edge count `28` (14 unordered edges). It does not certify positive degree,
+    strong connectivity, or membership of all periodic trajectories. -/
 theorem plasticCore26_structural_cert :
     (plasticCore26.length = 26) ∧
     (plasticCore26.Nodup) ∧
@@ -875,7 +840,7 @@ theorem endpoint_cycle_five_ones_eq_len (m : Nat → Nat) (u : Nat → Int) (n :
   rw [hmn] at heqn
   omega
 
-/-- **Plastic All-Age No-Triple Theorem (`f_c(n) <= 2` for all `n >= 1`):**
+/-- **Conditional finite-core obstruction (all positive periods):**
     No three periodic cooldown-4 streams of any period `n >= 1` whose pairwise
     gap-memory trajectories lie in `plasticCore26` can satisfy strict greedy admissibility
     `5 * sumDigits u1 n < n`. -/
@@ -2365,7 +2330,7 @@ theorem eval_pcolDet4 {R : Type} [CommRing R] (z : R) (m : Nat → Nat → ZPoly
       evalZPoly_mul, evalZPoly_mul, evalZPoly_mul, evalZPoly_mul]
   grind
 
-/-- **Main 26-Node / 38-Edge Tetranacci Pair-Transfer Determinant Theorem:**
+/-- **Determinant identity for the supplied 26-node / 38-edge matrix:**
     Universally over ANY commutative ring `R` and ANY `z : R`, the column-Laplace
     determinant `colDet (I_{26} - z A_{T4})` equals
     `evalZPoly z [1, -1, -3, 3, -2, 0, 14, -8, -12, 6, 3, -1, -1, 1]`. -/

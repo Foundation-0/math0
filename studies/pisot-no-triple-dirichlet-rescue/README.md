@@ -1,7 +1,7 @@
-# Pisot clique-transfer engine and Dirichlet unit window rescue
+# Pisot finite-core certificates and conditional Dirichlet log-window arithmetic
 
-This package formalises exact collision counts for greedy Pisot expansions and a
-Dirichlet unit window method for degree-four and higher Pisot bases. It accompanies
+This package studies collision counts through finite-core certificates and a
+conditional Dirichlet unit window calculation for Pisot bases. It accompanies
 [pull request 622](https://github.com/Foundation-0/math0/pull/622) in `Foundation-0/math0`,
 addressing its Section 9 Question 1 upper-bound and multiplicity structure.
 
@@ -10,18 +10,35 @@ each class `c` in `H_n = (b^n - 1)^-1 R / R` has `f_c(n)` fixed lifts. At Plasti
 `n = 29` (`|H_29| = 3481`), 29 missing classes and 29 double classes cancel to
 `E_29 = 0`, whereas the unsigned defect `U_n = sum_c |f_c(n) - 1|` is `58`.
 
-## Main results
+## Evidence boundaries
 
-### 1. Plastic no-triple theorem and closed-form unsigned defect (`b^3 = b + 1`)
+Lean proves the algebraic identities and the conditional obstruction for walks
+already in the displayed core. It does not define the classes H_n or greedy
+periodic lifts, and it does not derive core membership from periodicity and the
+gap bound. The reduction and collision formulas below are a mathematical
+interpretation, supported by direct finite censuses (Plastic ages 1..35,
+Tribonacci 1..15, Tetranacci 1..12) and the Plastic recurrence check through
+age 52; this is not an all-age Lean proof. The Lean trace comparison concerns
+the supplied 13x13 matrix through age 35. The determinant and
+Collatz-Wielandt certificates concern supplied matrices, not a formal identification
+with full transfer graphs. The structural core certificate checks size,
+distinctness, interval bounds, reversal and edge count, not positive degree or
+strong connectivity. The Dirichlet inequalities assume the data, a solution of
+the log system, and the unit relation; existence of independent units and
+solvability are not formalised.
+
+## Results and conditional interpretations
+
+### 1. Plastic finite-core obstruction and proposed unsigned defect law (`b^3 = b + 1`)
 
 - A 9-step telescopic ring identity bounds every periodic gap orbit in `Z[b]` with
   `|delta_t| <= 1` to `|b_t| <= 8` and `|c_t| <= 8` at every age `n >= 1`.
 
-- Ranking and reachability reduce periodic two-strand walks to 26 ordered states (13
-  unordered pair states, 14 edges). Every periodic three-strand walk is forced onto the
-  excluded `(10000)^inf` cycle (`5 * #ones = n`), so `f_c(n) <= 2` for all `n >= 1`.
+- The proposed ranking and reachability reduction is to 26 ordered states (13
+  unordered pair states, 14 edges). Conditional on all pairwise trajectories already lying in that core, every periodic three-strand walk is forced onto the
+  excluded `(10000)^inf` cycle (`5 * #ones = n`), which would imply `f_c(n) <= 2` for all `n >= 1` if the reduction is established.
 
-- Because `f_c(n) <= 2`, `|f_c - 1| = 2 * C(f_c, 2) - (f_c - 1)`. The 13-node pair
+- Under the no-triple hypothesis, `|f_c - 1| = 2 * C(f_c, 2) - (f_c - 1)`. The 13-node pair
   operator gives `U_n = L_n(1 - z^4 - z^5) - 5[5 | n]` and
   `E_n = L_n(1 + z^4 - z^5) - 5[5 | n]`, where `L_n(F) = [z^n](-z F'(z) / F(z))`.
 
@@ -36,7 +53,7 @@ each class `c` in `H_n = (b^n - 1)^-1 R / R` has `f_c(n)` fixed lifts. At Plasti
   length-`d` words of weight `k <= d - 2` into one class of size `C(d, k)`.
 
 - Tribonacci (`d = 3`) attains `f = 3` at `n = 3` via the rotating triple
-  `001, 010, 100`, giving `U_n = D_n - [3 does not divide n]`.
+  `001, 010, 100`, with the proposed law `U_n = D_n - [3 does not divide n]` (checked through age 15).
 
 - Tetranacci (`d = 4`) splits all 11 greedy-admissible length-4 words across `|H_4| = 3`
   into fiber sizes `1 + 4 + 6 = 11`. Its 26-node, 38-edge unordered pair matrix `A` has
@@ -46,7 +63,7 @@ each class `c` in `H_n = (b^n - 1)^-1 R / R` has `f_c(n)` fixed lifts. At Plasti
   `861505/615769`, and `1723383959/1056328023`, proving `rho^d < b^(d-1)`
   (`omega(b) < d - 1`) for Plastic, Tribonacci, and Tetranacci.
 
-### 3. Universal Dirichlet unit window rescue (`d >= 4`)
+### 3. Conditional Dirichlet unit window arithmetic (`d >= 4`)
 
 - Single-power `b^k` rescaling fails at `d * h` depth whenever `b * |t|^3 < 1`. On
   `X^4 - X^3 - 1` at `q = 10^6`, single-power rescaling leaves `q * |alpha|^86 > 5084`
@@ -97,9 +114,11 @@ Dirichlet's unit theorem, Parry's greedy admissibility criterion, and boundary p
 automata for Pisot substitutions are classical (`N0`). The signed Lefschetz clock
 classification belongs to zero-aska.
 
-This package contributes standalone Lean 4.37.1 proofs of the all-age Plastic no-triple
-obstruction and `L_n(1 - z^4 - z^5) - 5[5 | n]` law, the exponent-collapse split, the
-`26 x 26` Tetranacci LU determinant proof, and the rank-`m` Dirichlet window theorem.
+The package supplies Lean finite-core and closed-form arithmetic certificates, a
+conditional no-triple obstruction for all periods within that core, and
+conditional log-window inequalities. The full periodic-lift reduction and the
+all-age identification with collision counts are not formalised. No global
+novelty claim is made.
 
 The exact scalar limsup constant and non-unit Pisot bases (`|N(b)| >= 2`, where `b` is
 not invertible in `Z[b]`) remain open.
