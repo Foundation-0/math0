@@ -1,0 +1,70 @@
+import CllcRigidityHurwitzHopfCore
+
+open CllcRigidityHurwitzHopfCore
+
+-- Commutative ring core (15)
+#print axioms CllcRigidityHurwitzHopfCore.CR.add_zero
+#print axioms CllcRigidityHurwitzHopfCore.CR.mul_one
+#print axioms CllcRigidityHurwitzHopfCore.CR.right_distrib
+#print axioms CllcRigidityHurwitzHopfCore.CR.neg_add
+#print axioms CllcRigidityHurwitzHopfCore.CR.mul_zero
+#print axioms CllcRigidityHurwitzHopfCore.CR.zero_mul
+#print axioms CllcRigidityHurwitzHopfCore.CR.neg_mul
+#print axioms CllcRigidityHurwitzHopfCore.CR.mul_neg
+#print axioms CllcRigidityHurwitzHopfCore.CR.neg_neg
+#print axioms CllcRigidityHurwitzHopfCore.CR.neg_add_distrib
+#print axioms CllcRigidityHurwitzHopfCore.CR.neg_zero
+#print axioms CllcRigidityHurwitzHopfCore.CR.ofNat_add
+#print axioms CllcRigidityHurwitzHopfCore.CR.ofNat_mul
+#print axioms CllcRigidityHurwitzHopfCore.CR.ofInt_add
+#print axioms CllcRigidityHurwitzHopfCore.CR.ofInt_mul
+
+-- Pillar A: PGL_n Char-p CLLC Quadruple Rigidity (19)
+#print axioms CllcRigidityHurwitzHopfCore.koszul_cup_square_zero_of_two_inv
+#print axioms CllcRigidityHurwitzHopfCore.koszul_odd_prime_cup_square_zero
+#print axioms CllcRigidityHurwitzHopfCore.koszul_char2_escape
+#print axioms CllcRigidityHurwitzHopfCore.matMul_assoc
+#print axioms CllcRigidityHurwitzHopfCore.matMul_add_left
+#print axioms CllcRigidityHurwitzHopfCore.matMul_sub_left
+#print axioms CllcRigidityHurwitzHopfCore.matMul_sub_right
+#print axioms CllcRigidityHurwitzHopfCore.matMul_id_right
+#print axioms CllcRigidityHurwitzHopfCore.universal_matrix_cocycle_telescoping
+#print axioms CllcRigidityHurwitzHopfCore.zCocycle_trace_zero
+#print axioms CllcRigidityHurwitzHopfCore.psl_dim_eq_frobenius_twist_iff_two
+#print axioms CllcRigidityHurwitzHopfCore.unipotent_fixes_psl_iff_n2_char2
+#print axioms CllcRigidityHurwitzHopfCore.sl_n_ge3_e12_in_ad_image
+#print axioms CllcRigidityHurwitzHopfCore.sl4_mod2_unipotent_obstruction_witness
+#print axioms CllcRigidityHurwitzHopfCore.sl2_char2_nilpotent_and_frobenius
+#print axioms CllcRigidityHurwitzHopfCore.nilpotent_cone_codim_char_p
+#print axioms CllcRigidityHurwitzHopfCore.lemma41_fails_for_all_q_mod4_3
+#print axioms CllcRigidityHurwitzHopfCore.lemma41_sl2_iff_q_mod4_1
+#print axioms CllcRigidityHurwitzHopfCore.lemma41_sl4_sl6_sharp_thresholds
+
+-- Pillar B: Hurwitz-Hopf Scale-Invariant Metallic Lock & su(3) Phase-Lock (17)
+#print axioms CllcRigidityHurwitzHopfCore.rgbv_null_cone_universal
+#print axioms CllcRigidityHurwitzHopfCore.real_slice_metallic_elimination
+#print axioms CllcRigidityHurwitzHopfCore.lame_squircle_and_gb_identities
+#print axioms CllcRigidityHurwitzHopfCore.bloch_m2_n1_exact_integer_collapse
+#print axioms CllcRigidityHurwitzHopfCore.symmetric_triple_bloch_impossible
+#print axioms CllcRigidityHurwitzHopfCore.hurwitz_hopf_energy_floor
+#print axioms CllcRigidityHurwitzHopfCore.amgm_pair_lock
+#print axioms CllcRigidityHurwitzHopfCore.hurwitz_metallic_mean_minimal_poly
+#print axioms CllcRigidityHurwitzHopfCore.hurwitz_four_algebras_metallic_identities
+#print axioms CllcRigidityHurwitzHopfCore.euler_four_square_identity
+#print axioms CllcRigidityHurwitzHopfCore.quat_hopf_null_cone
+#print axioms CllcRigidityHurwitzHopfCore.su3_coupling_re_im
+#print axioms CllcRigidityHurwitzHopfCore.su3_gell_mann_phase_lock_identity
+#print axioms CllcRigidityHurwitzHopfCore.su3_equal_offdiag_forces_zero
+#print axioms CllcRigidityHurwitzHopfCore.su3_equal_pair_norms_cartan_collapse
+#print axioms CllcRigidityHurwitzHopfCore.su3_s7_purity_identity
+#print axioms CllcRigidityHurwitzHopfCore.su3_phase_lock_witness
+
+-- Pillar C: Conformal Gordon / MiHsC beta=1/2 BTFR Uniqueness & 2-Body Obstruction (8)
+#print axioms CllcRigidityHurwitzHopfCore.hamiltonian_minus_mihsc_ring_identity
+#print axioms CllcRigidityHurwitzHopfCore.hamiltonian_dominates_mihsc_rational
+#print axioms CllcRigidityHurwitzHopfCore.silver_half_mass_exact
+#print axioms CllcRigidityHurwitzHopfCore.btfr_flat_curve_iff_beta_half
+#print axioms CllcRigidityHurwitzHopfCore.two_body_linear_alpha_momentum_obstruction
+#print axioms CllcRigidityHurwitzHopfCore.two_body_sqrt_alpha_momentum_obstruction
+#print axioms CllcRigidityHurwitzHopfCore.two_body_violation_witnesses
+#print axioms CllcRigidityHurwitzHopfCore.conformal_hamiltonian_energy_conservation
