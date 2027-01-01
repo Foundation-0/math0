@@ -1,0 +1,88 @@
+[PASS] F01 b=6 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F02 b=6 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F03 b=6 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F04 b=10 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F05 b=10 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F06 b=10 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F07 b=12 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F08 b=12 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F09 b=12 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F10 b=14 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F11 b=14 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F12 b=14 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F13 b=15 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F14 b=15 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F15 b=15 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F16 b=18 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F17 b=18 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F18 b=18 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F19 b=20 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F20 b=20 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F21 b=20 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F22 b=24 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F23 b=24 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F24 b=24 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F25 b=30 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F26 b=30 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F27 b=30 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F28 b=36 n=2*b^j, k=2, s=4 (j=0..4)
+[PASS] F29 b=36 n=(b^m+1)*b^j, k=2, s=4 (m=1..5, j=0..2)
+[PASS] F30 b=36 n=(b^a+b^c), k=2, s=4 (a=1..6, c<a)
+[PASS] F31 b=12 n=42*12^j, k=2, s=4
+[PASS] F32 b=15 n=26*15^j, k=2, s=4
+[PASS] F33 b=6 n=3*6^j, k=2, s=4
+[PASS] F34 b=36 n=12*36^j, k=2, s=4
+[PASS] F35 b=12 n=5*12^j, k=2, s=3
+[PASS] F36 b=12 n=6*12^j, k=2, s=3
+[PASS] F37 b=14 n=4*14^j, k=2, s=3
+[PASS] F38 b=24 n=7*24^j, k=2, s=3
+[PASS] F39 b=15 n=4*15^j, k=2, s=2
+[PASS] F40 b=18 n=6*18^j, k=2, s=2
+[PASS] F41 b=24 n=5*24^j, k=2, s=2
+[PASS] F42 b=12 n=4*12^j, k=2, s=5
+[PASS] F43 b=12 n=7*12^j, k=2, s=5
+[PASS] F44 b=12 n=(6*12^m+1)*12^j, k=2, s=5
+[PASS] F45 b=12 n=(12^m+6)*12^j, k=2, s=5
+[PASS] F46 b=20 n=9*20^j, k=2, s=5
+[PASS] F47 b=20 n=10*20^j, k=2, s=5
+[PASS] F48 b=30 n=11*30^j, k=2, s=5
+[PASS] F49 b=20 n=5*20^j, k=2, s=6
+[PASS] F50 b=30 n=8*30^j, k=2, s=6
+[PASS] F51 b=6 n=2*6^j, k=3, s=3
+[PASS] F52 b=6 n=20*6^j, k=3, s=5
+[PASS] F53 b=6 n=25*6^j, k=3, s=5
+[PASS] F54 b=10 n=2*10^j, k=5, s=5
+[PASS] F55 b=12 n=3*12^j, k=3, s=5
+[PASS] F56 b=12 n=2*12^j, k=4, s=5
+[PASS] F57 b=12 n=6*12^j, k=6, s=5
+[PASS] F58 b=14 n=2*14^j, k=5, s=6
+[PASS] F59 b=15 n=2*15^j, k=4, s=2
+[PASS] F60 b=15 n=4*15^j, k=4, s=4
+[PASS] F61 b=15 n=2*15^j, k=5, s=4
+[PASS] F62 b=15 n=3*15^j, k=5, s=5
+[PASS] F63 b=18 n=7*18^j, k=3, s=3
+[PASS] F64 b=18 n=6*18^j, k=4, s=4
+[PASS] F65 b=20 n=3*20^j, k=4, s=5
+[PASS] F66 b=20 n=10*20^j, k=4, s=6
+[PASS] F67 b=24 n=3*24^j, k=3, s=4
+[PASS] F68 b=24 n=5*24^j, k=4, s=4
+[PASS] F69 b=24 n=12*24^j, k=3, s=3
+[PASS] F70 b=24 n=12*24^j, k=9, s=4
+[PASS] F71 b=30 n=2*30^j, k=5, s=3
+[PASS] F72 b=30 n=4*30^j, k=3, s=6
+[PASS] F73 b=30 n=2*30^j, k=6, s=6
+[PASS] F74 b=36 n=6*36^j, k odd in {3,5,7,9,11,13}, s=6
+[PASS] F75 b=12, k=2: s in {2,6} impossible (mod 11)
+[PASS] F76 b=12, 5|k: s in {2..6} impossible (mod 11)
+[PASS] F77 b=10, 3|k: s in {2..6} impossible (mod 9)
+[PASS] F78 b=20, 3|k: s in {2..6} impossible (mod 19)
+[PASS] F79 b=30, k in {4,7,8,12}: s in {2..6} impossible (mod 29)
+[PASS] F80 b=36, k in {4,6,8,12}: s in {2..6} impossible (mod 35)
+[PASS] F81 b=14, k in {6,12}: s in {2..6} impossible (mod 13)
+[PASS] F82 b=15, k in {6,12}: s in {2..6} impossible (mod 14)
+[PASS] F83 b=24, k=11: s in {2..6} impossible (mod 23)
+[PASS] F84 b=18, k=8: s in {2..6} impossible (mod 17)
+[PASS] F9a ord_p(12) for P3 = [6,9,3,18,9]; ord_157(12)=3 not in paper's {6,9,18}
+[PASS] F9b load-bearing claim ord_p(12) | M=18 holds for all P3 primes
+[PASS] F9c ord_p(12) for P4 = [4,2,4,8,8], all in paper's {2,4,8}
+== SUMMARY: 87 checks, 87 pass, 0 fail ==
