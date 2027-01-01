@@ -1,0 +1,12 @@
+name = "bilinear_rank_and_coxeter"
+version = "0.1.0"
+defaultTargets = ["BilinearRankAndCoxeter", "AxiomAudit"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BilinearRankAndCoxeter"
+
+[[lean_lib]]
+name = "AxiomAudit"
