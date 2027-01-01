@@ -1,0 +1,46 @@
+import RgbvApollonianJordanHorizonCore
+
+open RgbvApollonianJordanHorizonCore
+
+-- Pillar B1: Mueller-Lorentz Gamma_theta, Metallic Clock, & Hadamard-Apollonian O^+(3,1; Z) (11)
+#print axioms RgbvApollonianJordanHorizonCore.mueller_lorentz_boost_identities
+#print axioms RgbvApollonianJordanHorizonCore.mueller_rep_preserves_lorentz_form
+#print axioms RgbvApollonianJordanHorizonCore.gamma_theta_stokes_integrality_iff
+#print axioms RgbvApollonianJordanHorizonCore.gamma_theta_exact_index_three
+#print axioms RgbvApollonianJordanHorizonCore.metallic_clock_parity_dichotomy
+#print axioms RgbvApollonianJordanHorizonCore.golden_clock_cube_trace_eq_silver4
+#print axioms RgbvApollonianJordanHorizonCore.walsh_hadamard_apollonian_quadratic_identity
+#print axioms RgbvApollonianJordanHorizonCore.hadamard_apollonian_vieta_conjugation
+#print axioms RgbvApollonianJordanHorizonCore.hadamard_d4_lattice_characterization
+#print axioms RgbvApollonianJordanHorizonCore.hadamard_mod4_index_sixteen
+#print axioms RgbvApollonianJordanHorizonCore.apollonian_k1_gaussian_spinor_witnesses
+
+-- Pillar B2: Hopf-Instanton Non-Quantization (D=2,4,8) & Pythagorean Dichotomy (8)
+#print axioms RgbvApollonianJordanHorizonCore.metallic_discriminant_not_square
+#print axioms RgbvApollonianJordanHorizonCore.sqrt_metallic_discriminant_irrational
+#print axioms RgbvApollonianJordanHorizonCore.sqrt_metallic_discriminant_irrational_int
+#print axioms RgbvApollonianJordanHorizonCore.crossing_quartic_irreducible_over_Q
+#print axioms RgbvApollonianJordanHorizonCore.hopf_instanton_exact_poly_reductions
+#print axioms RgbvApollonianJordanHorizonCore.odd_cubic_square_reduction_ring
+#print axioms RgbvApollonianJordanHorizonCore.hopf_instanton_non_quantization_D2_D4_D8
+#print axioms RgbvApollonianJordanHorizonCore.pythagorean_rational_berry_dichotomy
+
+-- Pillar B3: Hurwitz-Jordan J_3(A) Uniform Dichotomy, J_3(O) 16+112+128, & Odd-Prime Plucker Split (9)
+#print axioms RgbvApollonianJordanHorizonCore.hurwitz_uniform_dichotomy_sqrt_int
+#print axioms RgbvApollonianJordanHorizonCore.quat_mul_assoc
+#print axioms RgbvApollonianJordanHorizonCore.octonion_left_alternativity_and_norm
+#print axioms RgbvApollonianJordanHorizonCore.j3_d2_and_d4_hurwitz_spectra_and_witness
+#print axioms RgbvApollonianJordanHorizonCore.octonion_universal_parity_and_axis_bijection
+#print axioms RgbvApollonianJordanHorizonCore.octonion_hamming_e8_base_ones_spectrum
+#print axioms RgbvApollonianJordanHorizonCore.quat_split_and_hopf_plucker_universal
+#print axioms RgbvApollonianJordanHorizonCore.odd_prime_has_split_pair
+#print axioms RgbvApollonianJordanHorizonCore.char2_ramification_no_split_mod4
+
+-- Pillar B4: Horizon (1+alpha)^(-2) CM Uniqueness, Legendre Wall, & Relativistic A-B No-Go Triangle (7)
+#print axioms RgbvApollonianJordanHorizonCore.rc_erlang2_and_hankel_classification
+#print axioms RgbvApollonianJordanHorizonCore.erlang2_laguerre_hankel_and_sfraction
+#print axioms RgbvApollonianJordanHorizonCore.cauchy_schwarz_degree_n_and_deg2_uniqueness
+#print axioms RgbvApollonianJordanHorizonCore.mihsc_cauchy_schwarz_and_legendre_wall
+#print axioms RgbvApollonianJordanHorizonCore.relativistic_static_metric_nogo_triangle
+#print axioms RgbvApollonianJordanHorizonCore.aqual_scalar_noether_momentum_conservation
+#print axioms RgbvApollonianJordanHorizonCore.aqual_noether_rational_witness
