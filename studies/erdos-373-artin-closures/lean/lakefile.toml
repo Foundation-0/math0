@@ -1,0 +1,67 @@
+name = "Erdos373ArtinClosures"
+version = "0.1.0"
+# Default target: the one module that needs only Mathlib and the Erdos373Abc package.
+defaultTargets = ["Erdos373Conditional"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" # tag v4.36.0
+
+# Upstream proofs of abc and of the extended Riemann hypothesis. Large: Theorems.Abc is
+# 597 modules, Theorems.Riemann adds 52.
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+
+# Erdős 373 from abc. MIT licence. Same Lean and Mathlib as above.
+[[require]]
+name = "Erdos373Abc"
+git = "https://github.com/markprizmic1-source/erdos373-abc-lean"
+rev = "7645045cff72e79a51639cb6081b43ac8bf2e939"
+
+# Hooley's theorem under Hooley's hypothesis. Apache-2.0. Written for Lean 4.35.0; it needs
+# patches/hooley-lean-4.36.patch before it builds here (see README).
+[[require]]
+name = "FormalConjecturesProofs"
+git = "https://github.com/ChironTheCentaur/formal-conjectures-proofs"
+rev = "4f4dc23aefc93e4b4aa5cd95af74f59c34de425b"
+
+# Group 1: Mathlib and Erdos373Abc only. Built by plain `lake build`, and by CI.
+[[lean_lib]]
+name = "Erdos373Conditional"
+roots = ["Erdos373Conditional"]
+
+# Group 2: needs upstream Theorems.Abc.
+[[lean_lib]]
+name = "Erdos373Closure"
+roots = ["Erdos373Closure"]
+
+# Group 3: needs upstream Theorems.Riemann.
+[[lean_lib]]
+name = "HooleyFromErh"
+roots = ["HooleyFromErh"]
+
+# Group 4: needs Theorems.Riemann and the patched FormalConjecturesProofs package.
+[[lean_lib]]
+name = "ArtinClosure"
+roots = ["ArtinClosure"]
+
+# Group 5: needs upstream Theorems.PerfectPowers (Theorems.Abc plus 7 modules).
+[[lean_lib]]
+name = "PillaiClosure"
+roots = ["PillaiClosure"]
+
+# Group 6: the weighted Pillai bound of the sibling study `abc-improved`, read in place
+# (not copied), and the Formal Conjectures form of Pillai's conjecture derived from it.
+# Needs upstream Theorems.Abc.
+[[lean_lib]]
+name = "SiblingEffective"
+srcDir = "../../abc-improved/lean"
+roots = ["Effective.HallPillai"]
+
+[[lean_lib]]
+name = "PillaiEffective"
+roots = ["PillaiEffective"]
