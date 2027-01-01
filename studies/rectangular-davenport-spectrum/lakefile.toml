@@ -1,0 +1,6 @@
+name = "RectangularDavenportSpectrum"
+version = "0.1.0"
+defaultTargets = ["RectangularDavenportSpectrum"]
+
+[[lean_lib]]
+name = "RectangularDavenportSpectrum"
