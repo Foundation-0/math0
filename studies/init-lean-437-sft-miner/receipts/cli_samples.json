@@ -1,0 +1,154 @@
+[
+  {
+    "diagnostic_sha256": "3b11d38f5c60b934a7036bc5cce9d520ca562180651d3233a8f764843acf0b9d",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Archive/Eim1.Archive.width_equation/proof_repair/546-631",
+    "mutation": "reverse_rewrite",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "e0ba05427787309f1a24a69a43c9ec8bf15365606b0fafbbbad7153950d1bc93",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Archive/Eim1.Archive.picture_entropy/proof_repair/2008-2093",
+    "mutation": "misspell_lemma",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "769388d764d1b9cb6d458a0e360d3fb1d3dbb75b3e7abe88f90c6bced1306601",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Archive/Eim1.Archive.bin_top/proof_repair/3829-4076",
+    "mutation": "omit_rewrite",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "f14e48a436595aa6840f687101919823ba26a576abc7c7055002f5bff138767f",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Arith/Eim1.mmul_den/proof_repair/3844-3966",
+    "mutation": "omit_argument",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "371eb53204df2b09408509681ef5031dd3e4ecf36fa25a15c7b99de7a986a5c7",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Arith/Eim1.Sat.app/proof_repair/12749-12815",
+    "mutation": "wrong_case_proof",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "e27655dacd08a9be01e3935032eb92552e1bbc6b0dbc0d028d6eddad2b49f8e6",
+    "fail_rc": 1,
+    "id": "Eim1Cert.BurstLogs/Eim1.Burst.last_append/proof_repair/3584-3666",
+    "mutation": "omit_tactic",
+    "repair_rc": 0,
+    "split": "train"
+  },
+  {
+    "diagnostic_sha256": "6f5974c023d48ee4b718fc5198d5fa2ce9226795eb043a17d4fe8becf73a2fb9",
+    "fail_rc": 1,
+    "id": "Eim1Cert.CodeTrees/Eim1.CodeTrees.gap_identity/proof_repair/601-700",
+    "mutation": "omit_rewrite",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "1f4d361ac23169d71f5748f6a5b37355aebcdfd3f9dec8da411591b8caba796b",
+    "fail_rc": 1,
+    "id": "Eim1Cert.CodeTrees/Eim1.CodeTrees.below_root/proof_repair/1051-2094",
+    "mutation": "omit_argument",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "b201f845e71fb05cf49a1d9ee4d3eea527b66f20647cfc3a60a4b762e1e5f6c3",
+    "fail_rc": 1,
+    "id": "Eim1Cert.CodeTrees/Eim1.CodeTrees.leaves_pos/proof_repair/2681-2780",
+    "mutation": "misspell_lemma",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "7bb8f2e8b7bf0c568e2e74b93a9bed8187edbdd36b5a286cfc63ed677d4453e5",
+    "fail_rc": 1,
+    "id": "Eim1Cert.CodeTrees/Eim1.CodeTrees.tree_upper/proof_repair/3112-5159",
+    "mutation": "reverse_rewrite",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "257d8d65cdc4bc605f35527dcd92b4f3eff1dc9223dae55f55e26479302b62de",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Lear/Eim1.Lear.fin4/proof_repair/950-1025",
+    "mutation": "wrong_case_proof",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "da029314197ead51c8db1c50ebb1bf79da70631782cfb7703cd00970f9e8065a",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Lear/Eim1.Lear.ext_up/proof_repair/2275-2334",
+    "mutation": "drop_final_case",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "fc8858ca32df1cd205a0972004cb6a23dcddf834bdf23478e7ea46fbe0d93028",
+    "fail_rc": 1,
+    "id": "Eim1Cert.Lear/Eim1.Lear.ext_even/proof_repair/2398-2535",
+    "mutation": "omit_tactic",
+    "repair_rc": 0,
+    "split": "validation"
+  },
+  {
+    "diagnostic_sha256": "974400447334ca7f84e1110534d16a91b3e553fea180354f8b51b347ecf8c3a4",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Arith/LubellRigidity.lin_slack/proof_repair/430-450",
+    "mutation": "reverse_rewrite",
+    "repair_rc": 0,
+    "split": "test"
+  },
+  {
+    "diagnostic_sha256": "c2c97d43a701941d8a497d2abdd8cd95e0473e7525830f08386bc432ed760f17",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Arith/LubellRigidity.fact_pos/proof_repair/1969-2042",
+    "mutation": "misspell_lemma",
+    "repair_rc": 0,
+    "split": "test"
+  },
+  {
+    "diagnostic_sha256": "24e5c8fde9d18fb01d12c1fb16d9ec81e0db947f49f9083c4444cbc0429742e1",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Arith/LubellRigidity.choose_pos/proof_repair/4114-4298",
+    "mutation": "omit_rewrite",
+    "repair_rc": 0,
+    "split": "test"
+  },
+  {
+    "diagnostic_sha256": "42593b37335c4c958c56fc6bce324b6cb937171c9050c8d05855cfe1904b4b8b",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Arith/LubellRigidity.layer_raise/proof_repair/8667-9746",
+    "mutation": "omit_argument",
+    "repair_rc": 0,
+    "split": "test"
+  },
+  {
+    "diagnostic_sha256": "450151d39fe52b00e5753d8a93b4b04a3f34aeb329e34b9e893a6e13b64d3c8f",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Layers/LubellRigidity.noTriple_of/proof_repair/1233-1533",
+    "mutation": "omit_tactic",
+    "repair_rc": 0,
+    "split": "test"
+  },
+  {
+    "diagnostic_sha256": "8678d466ffe649e48fc85445a5c97c5d8ccb33557fc305888f90fa2521795a99",
+    "fail_rc": 1,
+    "id": "LubellRigidity.Layers/LubellRigidity.Legal.good/proof_repair/1707-1850",
+    "mutation": "omit_field",
+    "repair_rc": 0,
+    "split": "test"
+  }
+]

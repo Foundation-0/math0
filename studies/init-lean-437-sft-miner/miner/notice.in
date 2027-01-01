@@ -1,0 +1,15 @@
+The included Lean material comes from two Foundation-0/math0 studies.
+The repository uses Apache License 2.0. See LICENSE.
+
+LubellRigidity is from studies/lubell-forbidden-triple-rigidity at
+f8dc5e401f850b96ea20ad095d327e1253dafb0a. Its library files match
+the source manifest at that revision.
+
+Eim1Cert is original project material prepared for the same repository.
+The local source manifest has SHA-256
+5fc123daf70baf80a43c6b57326f6eb0f927df7dadb7d52c47a884abdcd52ace.
+There is no separate upstream revision for this snapshot in the dataset.
+
+The source files are unchanged. The dataset adds exercise fields, proof
+gaps, deliberate errors and compiler messages. The broken proofs are
+modified excerpts and are identified by the mutation field.

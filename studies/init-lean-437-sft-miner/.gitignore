@@ -1,0 +1,4 @@
+work/
+.lake/
+__pycache__/
+*.pyc
