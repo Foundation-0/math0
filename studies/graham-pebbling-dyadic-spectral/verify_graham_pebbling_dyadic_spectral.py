@@ -220,7 +220,7 @@ def verify_pillar1():
 
 
 # =============================================================================
-# PILLAR 2: Erdős-Ulam #1183(i) Exact q-Pochhammer Sharp Constant, Affine Wall
+# PILLAR 2: Finite q-Pochhammer Sharp Constant, Affine Wall
 #           & Automatic-Word Superlinear Obstructions
 # =============================================================================
 
@@ -396,7 +396,7 @@ def verify_pillar3():
         else:
             check(sr - 4 * (lam0 ** 4) == 4 * (eta ** 4), "N=4 Delta b_4 mismatch")
 
-    # 3C. Universal Algebraic Newton-Recursion Majorant & M=12 dominance over Stone
+    # 3C. Universal Algebraic Newton-Recursion Majorant & M=12 comparison with the explicit expression
     def compute_majorant(M, C_frac):
         q = [Fraction(0)] * (M + 1)
         q[0] = Fraction(1)
@@ -454,7 +454,7 @@ def verify_pillar3():
         maj_poly += mk * (R ** k)
     check(err_poly <= maj_poly, "Polynomial majorant failed")
 
-    # Exact dominance over Stone's lower bound eps * (27/10) * 4^13 (zero floats!)
+    # Exact comparison with the explicit expression's lower bound eps * (27/10) * 4^13 (zero floats!)
     stone_lower = eps * Fraction(27, 10) * (4 ** 13)
     improvement_floor = int(stone_lower // maj_poly)
     check(10000 * maj_poly < stone_lower, "Majorant must beat Stone by > 10,000x at M=12")

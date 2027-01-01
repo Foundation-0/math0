@@ -1,3 +1,10 @@
+/-
+Portions of Section 1 are adapted and modified from IncidenceSquare.lean in
+Sulaiman Appozai, Appozai/Graph-Pebbling, commit 834ba555884a4e38f516cab622b033887e21a4c6,
+results/incidence-squares/verification/IncidenceSquare.lean (Apache-2.0).
+See Appozai-LICENSE.txt. This file changes the framework instantiation and includes additional proofs.
+-/
+
 /-!
 # Graham Pebbling Dyadic Impossibility, Explicit Counterexamples,
 # q-Pochhammer DAG Contraction, Cyclotomic-Star Spectral Blindness,
@@ -6420,7 +6427,7 @@ theorem qSum_map_ite_eq_eqv {α : Type} [DecidableEq α] (l : List α) (hnd : l.
         · exact ht
       exact qEqv_trans (qAdd_zero_left _) (ih hnd.2 hot)
 
-/-! ### 2A: Exact Affine Lyapunov Dichotomy & Budnitz Optimal `7/5 < 2` -/
+/-! ### 2A: Exact Affine Lyapunov Dichotomy & Numerical comparison `7/5 < 2` -/
 
 /-- Cleared-subtraction conditions for an affine Lyapunov potential `B(ρ) = C - β ρ` on `[0, rmax]`
     under contraction factor `α`:
@@ -6431,7 +6438,7 @@ def AffineLyapunov (α rmax C β : QNN) : Prop :=
   QNN.le (QNN.add (QNN.add (QNN.ofNat 1) C) β) (QNN.mul β α)
 
 /-- **Step Contraction Theorem:** Any `AffineLyapunov` pair `(C, β)` satisfies the exact cleared
-    Budnitz step inequality `ρ + (C - β α ρ)(1 + ρ) ≤ C - β ρ` for EVERY nonnegative `ρ : QNN`. -/
+    The affine step inequality `ρ + (C - β α ρ)(1 + ρ) ≤ C - β ρ` for EVERY nonnegative `ρ : QNN`. -/
 theorem affine_lyapunov_step_ineq {α rmax C β : QNN} (h : AffineLyapunov α rmax C β) (ρ : QNN) :
     QNN.le
       (QNN.add (QNN.add ρ (QNN.mul C (QNN.add (QNN.ofNat 1) ρ))) (QNN.mul β ρ))
@@ -6670,9 +6677,9 @@ theorem affine_lyapunov_lower_bound {α rmax C β : QNN} (h : AffineLyapunov α 
   exact qLe_of_eqv_left hLHS (qLe_of_eqv_right hstep3 hRHS)
 
 /-- **PILLAR 2 THEOREM 2C (`budnitz_optimal_affine_7_5`):**
-    At Budnitz's parameters `(α = 4, rmax = 1/2)`:
+    At the specified parameters `(α = 4, rmax = 1/2)`:
     1. `(C = 7/5, β = 4/5)` is a valid `AffineLyapunov` potential;
-    2. `7/5 < 2` (strictly beating Budnitz's constant `2` by `30%`);
+    2. `7/5 < 2` (comparison with the number 2);
     3. Every valid `AffineLyapunov` pair `(C, β)` satisfies `7/5 ≤ C`;
     4. At `α = 3/2` and `α = 5/4` (`rmax = 1/2`), NO affine Lyapunov potential exists! -/
 theorem budnitz_optimal_affine_7_5 :
@@ -6728,7 +6735,7 @@ def qPochProd (α rmax : QNN) (hα : 0 < α.num) : Nat → QNN
     QNN.mul (qPochProd α rmax hα m) (QNN.add (QNN.ofNat 1) rm)
 
 /-- Exact sharp `q`-Pochhammer potential constant `c_K = 2 * ∏_{m=1}^K (1 + rmax / α^m) - 1`,
-    defined subtraction-free by the exact Budnitz step recurrence! -/
+    defined subtraction-free by the stated step recurrence! -/
 def qPochC (α rmax : QNN) (hα : 0 < α.num) : Nat → QNN
   | 0 => QNN.ofNat 1
   | k + 1 =>
@@ -6789,7 +6796,7 @@ theorem qPochC_mono (α rmax : QNN) (hα : 0 < α.num) {k₁ k₂ : Nat} (hle : 
   | refl => exact QNN.le_refl _
   | step _ ih => exact QNN.le_trans ih (qPochC_step_le α rmax hα _)
 
-/-- Abstract finite branching hazard DAG (Budnitz Lemma 10 for ANY contraction `α > 0`,
+/-- Abstract finite branching hazard DAG (for the stated contraction `α > 0`,
     ANY `rmax`, ANY depth `K`, ANY branching matrix `A`). -/
 structure HazardDAG where
   n : Nat
@@ -7460,10 +7467,10 @@ theorem cyclotomic_star_blindness {R : Type} [CR R] {N : Nat} {lam0 η ζ : R}
     rw [hζsum (j + 1) (by omega) (by omega), CR.mul_zero, CR.nsmul_zero_right]
   rw [hz, CR.add_zero, CR.sub_self]
 
-/-- **PILLAR 3 THEOREM 3B (`cyclotomic_star_first_nonzero` — Exact Minimax Leading Moment):**
+/-- **PILLAR 3 THEOREM 3B (`cyclotomic_star_first_nonzero` — Degree-N moment identity):**
     Under `ζ^N = 1` and `∑_{k<N} ζ^{jk} = 0` (`1 ≤ j < N`), at `n = N ≥ 1`:
       `Δ b_N = N • η^N`!
-    Forcing spectral splitting minimax lower bound `|η| = (|Δ b_N| / N)^{1/N}`! -/
+    No minimax, absolute-value or splitting bound is stated. -/
 theorem cyclotomic_star_first_nonzero {R : Type} [CR R] {N : Nat} (hN : 1 ≤ N) {lam0 η ζ : R}
     (hζN : CR.npow ζ N = CR.one)
     (hζsum : ∀ j : Nat, 1 ≤ j → j < N →
@@ -8105,8 +8112,8 @@ theorem majorantQ_eqv_nat (c d : Nat) (hd : 0 < d) :
 
 /-- **PILLAR 3 THEOREM 3F (`newton_majorant_beats_stone_M12`):**
     At `M = 12, B = 1, R = 2, ε = 1/1000` (using `27/10 < e`), our exact algebraic Newton
-    majorant `∑_{k=2}^{12} (q̂_k - q_k) * 2^k` strictly beats Stone's perturbation term
-    `ε * (27/10) * (2R)^{13}` by **more than `10,000×`** (exact `> 28,000×`, `4.46` orders of magnitude)! -/
+    majorant `∑_{k=2}^{12} (q̂_k - q_k) * 2^k` is compared with the explicit expression
+    `ε * (27/10) * (2R)^{13}` by **more than `10,000×`** (the theorem states only this threshold). -/
 theorem newton_majorant_beats_stone_M12 :
     let B : QNN := QNN.ofNat 1
     let ε : QNN := QNN.mkPos 1 1000 (by decide)
@@ -8350,7 +8357,7 @@ theorem comb_3sol_same_wave_sum (N : Nat) :
 
 /-- **PILLAR 4 THEOREM 4B (`comb_3sol_shrink_and_N8_exact`):**
     1. For EVERY `N ≥ 2`, the 3-solution shrinkage factor `(3N + 1) / (4N)` is strictly `< 1`!
-    2. At Hanke's GeForce 9600 GT (`N = 8` waves, `T = 2048` threads):
+    2. At the numerical example (`N = 8` waves, `T = 2048` threads):
        - Exact shrinkage factor is `25 / 32`,
        - `sameWaveSum3 8 = 100` (`E[same-wave | 3-sol] = 25 / 128`),
        - Expected total same-wave pairs across `384` (2-sol) + `8` (3-sol) chunks = `793 / 16` (`49.5625`),
@@ -8438,7 +8445,7 @@ theorem sm_skew_partition_and_asymmetry {R : Type} [CR R] (d : R) :
     `E[X | X ≥ C] = C + τ` (independent of `U(0, W)`). Over ANY commutative ring `CR R`,
     from `2 E_untrunc = W + 2 τ` and `E_untrunc = (1 - S) E_trunc + S (C + τ)`:
       `2 (1 - S) (E_untrunc - E_trunc) = (2 C - W) S`!
-    The unknown rate `τ` cancels IDENTICALLY! At Hanke's `C = 1494, W = 1200`, `2 C - W = 2 * 894`. -/
+    The unknown rate `τ` cancels IDENTICALLY! At the specified `C = 1494, W = 1200`, `2 C - W = 2 * 894`. -/
 theorem memorylessness_truncation_bias_identity {R : Type} [CR R]
     (W C τ S E_untrunc E_trunc : R)
     (h_untrunc : CR.nsmul 2 E_untrunc = CR.add W (CR.nsmul 2 τ))
@@ -8474,7 +8481,7 @@ theorem memorylessness_truncation_bias_identity {R : Type} [CR R]
         ← CR.add_assoc (CR.nsmul 2 τ), CR.add_right_neg, CR.zero_add]
   rw [hstep1, ← CR.mul_nsmul, hstep2, CR.mul_comm]
 
-/-- Exact Hanke §3.1 cutoff coefficient: at `C = 1800 - 306 = 1494`, `W = 1200`, `2*C - W = 2*894`. -/
+/-- Exact arithmetic cutoff coefficient: at `C = 1800 - 306 = 1494`, `W = 1200`, `2*C - W = 2*894`. -/
 theorem hanke_sec3_truncation_coefficient_894 :
     let C : Int := 1800 - 306
     let W : Int := 1200
