@@ -1,0 +1,34 @@
+import HorologyCovectorDualityCore
+
+open HorologyCovectorDualityCore
+
+#print axioms nat_gcd_mul_dvd_split
+#print axioms gcd_extract_factors_universal
+#print axioms pinion_floor_one_multiplier_zero_rescue
+#print axioms factors2_below_sq_impossible
+#print axioms pinion_floor_6_8_ratio_14_9_unique_c4
+#print axioms pinion_floor_6_12_ratio_45_28_unique_c2
+#print axioms pinion_floor_6_12_ratio_8_5_rescued_only_at_12_or_18
+#print axioms pinion_floor_6_12_kills_81_50_all_c
+#print axioms off_convergent_81_50_beats_8_5_by_9_17x
+#print axioms prime_factor_blocks_all_multipliers
+#print axioms primeDivProp_29
+#print axioms primeDivProp_233
+#print axioms prime_numerator_29_18_and_233_144_impossible_all_w_all_c
+#print axioms grid144_true_optima_5_3_and_77_48
+#print axioms pontryagin_costate_iff_I_minus_J_transpose
+#print axioms discrete_adjoint_telescoping_duality
+#print axioms general_dag_adjoint_transpose_identity
+#print axioms nonautonomous_hamiltonian_not_conserved_witness
+#print axioms kamm_lagrange_identity
+#print axioms kamm_circle_cauchy_schwarz_optimality
+#print axioms kamm_binary_corner_overload_2R2
+#print axioms kamm_pythagorean_3_4_5_witness
+#print axioms quad_segment_exact_sos_identity
+#print axioms quad_segment_binary_lower_bound
+#print axioms list_cauchy_schwarz_sq
+#print axioms list_chebyshev_cube_bound
+#print axioms list_cubic_power_mean
+#print axioms ternary_optimal_cost_one_sixth
+#print axioms binary_sawtooth_exact_chattering_gap
+#print axioms binary_arbitrary_M_piece_unconditional_floor
