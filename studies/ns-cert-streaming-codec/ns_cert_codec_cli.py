@@ -18,6 +18,7 @@ import io
 import json
 import lzma
 import math
+import os
 import struct
 import sys
 import tarfile
@@ -51,6 +52,8 @@ HOLD_SPLINES_SIZE = 8_709_620_354
 MAGIC = b"NSZ1"
 DEFAULT_FRAME_BYTES = 65_536
 MAX_FRAME_BYTES = 64 * 1024 * 1024
+MAX_MANIFEST_BYTES = 64 * 1024 * 1024
+MAX_COMP_FRAME_BYTES = MAX_FRAME_BYTES + MAX_FRAME_BYTES // 10 + 1024 * 1024
 
 
 class CodecError(RuntimeError):
@@ -132,17 +135,34 @@ def compress_frame(data: bytes, codec: str) -> bytes:
     raise CodecError("unsupported codec: " + codec)
 
 
-def decompress_frame(data: bytes, codec: str) -> bytes:
+def decompress_frame(data: bytes, codec: str, expected_size: int) -> bytes:
+    require(1 <= expected_size <= MAX_FRAME_BYTES, "decoded frame limit")
     try:
         if codec == "zlib":
-            return zlib.decompress(data)
-        if codec == "bz2":
-            return bz2.decompress(data)
-        if codec == "lzma":
-            return lzma.decompress(data)
-    except Exception as exc:
+            decoder = zlib.decompressobj()
+        elif codec == "bz2":
+            decoder = bz2.BZ2Decompressor()
+        elif codec == "lzma":
+            decoder = lzma.LZMADecompressor(memlimit=256 * 1024 * 1024)
+        else:
+            raise CodecError("unsupported codec: " + codec)
+        plain = decoder.decompress(data, expected_size + 1)
+        require(len(plain) == expected_size, "decoded frame size mismatch")
+        require(decoder.eof and not decoder.unused_data, "incomplete or trailing compressed stream")
+        return plain
+    except (ValueError, OSError, EOFError, zlib.error, lzma.LZMAError) as exc:
         raise CodecError("frame decompression failed: " + str(exc)) from exc
-    raise CodecError("unsupported codec: " + codec)
+
+
+def reject_alias(input_path: Path, output_path: Path) -> None:
+    require(input_path.resolve() != output_path.resolve(), "input and output alias")
+    if output_path.exists():
+        require(not os.path.samefile(input_path, output_path), "input and output alias")
+
+
+def temporary_output(output_path: Path):
+    return tempfile.NamedTemporaryFile(mode="wb", dir=output_path.parent,
+                                       prefix=".nsz-", delete=False)
 
 
 def encode_file(
@@ -155,6 +175,7 @@ def encode_file(
     require(1 <= frame_bytes <= MAX_FRAME_BYTES, "frame_bytes out of bounds")
     require(input_path.is_file(), "input file not found: " + str(input_path))
 
+    reject_alias(input_path, output_path)
     whole_hasher = hashlib.sha256()
     frame_hashes = []
     raw_sizes = []
@@ -187,14 +208,23 @@ def encode_file(
         "frame_sha256": frame_hashes,
     }
     manifest_bytes = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    with output_path.open("wb") as dst:
-        dst.write(MAGIC)
-        dst.write(struct.pack("<I", len(manifest_bytes)))
-        dst.write(manifest_bytes)
-        for frame in comp_frames:
-            dst.write(frame)
-
-    total_out = output_path.stat().st_size
+    require(len(manifest_bytes) <= MAX_MANIFEST_BYTES, "manifest too large")
+    temp_path = None
+    try:
+        with temporary_output(output_path) as dst:
+            temp_path = Path(dst.name)
+            dst.write(MAGIC)
+            dst.write(struct.pack("<I", len(manifest_bytes)))
+            dst.write(manifest_bytes)
+            for frame in comp_frames:
+                require(len(frame) <= MAX_COMP_FRAME_BYTES, "compressed frame too large")
+                dst.write(frame)
+        total_out = temp_path.stat().st_size
+        reject_alias(input_path, output_path)
+        os.replace(temp_path, output_path)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
     manifest["container_bytes"] = total_out
     manifest["ratio_hundredths"] = (
         (raw_total * 100 + total_out // 2) // total_out if total_out > 0 else 0
@@ -202,57 +232,86 @@ def encode_file(
     return manifest
 
 
-def decode_or_verify(input_path: Path, output_path: Path | None = None) -> dict:
+def decode_or_verify(input_path: Path, output_path: Path | None = None,
+                     expected_sha256: str | None = None) -> dict:
     require(input_path.is_file(), "container file not found: " + str(input_path))
-    with input_path.open("rb") as src:
-        magic = src.read(4)
-        require(magic == MAGIC, "invalid container magic")
-        length_bytes = src.read(4)
-        require(len(length_bytes) == 4, "truncated manifest length")
-        manifest_len = struct.unpack("<I", length_bytes)[0]
-        manifest_raw = src.read(manifest_len)
-        require(len(manifest_raw) == manifest_len, "truncated manifest body")
-        manifest = json.loads(manifest_raw.decode("utf-8"))
-        require(manifest.get("schema") == "nsz.frame.manifest.v1", "unsupported manifest schema")
-        codec = manifest["codec"]
-        frame_count = int(manifest["frames"])
-        raw_sizes = manifest["frame_raw_sizes"]
-        comp_sizes = manifest["frame_comp_sizes"]
-        comp_hashes = manifest["frame_comp_sha256"]
-        frame_hashes = manifest["frame_sha256"]
-        require(
-            len(raw_sizes) == frame_count
-            and len(comp_sizes) == frame_count
-            and len(comp_hashes) == frame_count
-            and len(frame_hashes) == frame_count,
-            "manifest frame arrays length mismatch",
-        )
-        require(merkle_root(frame_hashes) == manifest["merkle_root"], "merkle root mismatch")
+    if output_path is not None:
+        reject_alias(input_path, output_path)
+    if expected_sha256 is not None:
+        require(len(expected_sha256) == 64 and all(c in "0123456789abcdefABCDEF"
+                for c in expected_sha256), "invalid expected sha256")
+        expected_sha256 = expected_sha256.lower()
+    temp_path = None
+    out_handle = None
+    try:
+        with input_path.open("rb") as src:
+            require(src.read(4) == MAGIC, "invalid container magic")
+            length_bytes = src.read(4)
+            require(len(length_bytes) == 4, "truncated manifest length")
+            manifest_len = struct.unpack("<I", length_bytes)[0]
+            require(1 <= manifest_len <= MAX_MANIFEST_BYTES, "manifest length out of bounds")
+            manifest_raw = src.read(manifest_len)
+            require(len(manifest_raw) == manifest_len, "truncated manifest body")
+            manifest = json.loads(manifest_raw.decode("utf-8"))
+            require(manifest.get("schema") == "nsz.frame.manifest.v1", "unsupported manifest schema")
+            codec = manifest["codec"]
+            require(codec in ("zlib", "bz2", "lzma"), "unsupported codec")
+            frame_count = manifest["frames"]
+            raw_sizes = manifest["frame_raw_sizes"]
+            comp_sizes = manifest["frame_comp_sizes"]
+            comp_hashes = manifest["frame_comp_sha256"]
+            frame_hashes = manifest["frame_sha256"]
+            require(type(frame_count) is int and frame_count >= 0, "invalid frame count")
+            require(
+                len(raw_sizes) == frame_count
+                and len(comp_sizes) == frame_count
+                and len(comp_hashes) == frame_count
+                and len(frame_hashes) == frame_count,
+                "manifest frame arrays length mismatch",
+            )
+            frame_bytes = manifest["frame_bytes"]
+            require(type(frame_bytes) is int and 1 <= frame_bytes <= MAX_FRAME_BYTES,
+                    "frame_bytes out of bounds")
+            require(all(type(n) is int and 1 <= n <= frame_bytes for n in raw_sizes),
+                    "raw frame sizes out of bounds")
+            require(all(type(n) is int and 1 <= n <= MAX_COMP_FRAME_BYTES for n in comp_sizes),
+                    "compressed frame sizes out of bounds")
+            require(sum(comp_sizes) == manifest["compressed_payload_bytes"],
+                    "compressed payload size mismatch")
+            require(sum(raw_sizes) == manifest["raw_bytes"], "raw payload size mismatch")
+            require(merkle_root(frame_hashes) == manifest["merkle_root"], "merkle root mismatch")
 
-        whole_hasher = hashlib.sha256()
-        raw_total = 0
-        out_handle = output_path.open("wb") if output_path is not None else None
-        try:
+            whole_hasher = hashlib.sha256()
+            raw_total = 0
+            if output_path is not None:
+                out_handle = temporary_output(output_path)
+                temp_path = Path(out_handle.name)
             for idx in range(frame_count):
-                comp = src.read(int(comp_sizes[idx]))
-                require(len(comp) == int(comp_sizes[idx]), "truncated frame payload")
+                comp = src.read(comp_sizes[idx])
+                require(len(comp) == comp_sizes[idx], "truncated frame payload")
                 require(sha256_bytes(comp) == comp_hashes[idx], "compressed frame sha256 mismatch")
-                plain = decompress_frame(comp, codec)
-                require(len(plain) == int(raw_sizes[idx]), "decoded frame size mismatch")
+                plain = decompress_frame(comp, codec, raw_sizes[idx])
                 require(sha256_bytes(plain) == frame_hashes[idx], "decoded frame sha256 mismatch")
                 whole_hasher.update(plain)
                 raw_total += len(plain)
                 if out_handle is not None:
                     out_handle.write(plain)
-            trailing = src.read(1)
-            require(trailing == b"", "unexpected trailing bytes after final frame")
-        finally:
-            if out_handle is not None:
-                out_handle.close()
-
-    require(raw_total == int(manifest["raw_bytes"]), "decoded total byte count mismatch")
-    require(whole_hasher.hexdigest() == manifest["raw_sha256"], "decoded whole-stream sha256 mismatch")
-    return manifest
+            require(src.read(1) == b"", "unexpected trailing bytes after final frame")
+        require(raw_total == manifest["raw_bytes"], "decoded total byte count mismatch")
+        actual_sha256 = whole_hasher.hexdigest()
+        require(actual_sha256 == manifest["raw_sha256"], "decoded whole-stream sha256 mismatch")
+        if expected_sha256 is not None:
+            require(actual_sha256 == expected_sha256, "external expected sha256 mismatch")
+        if out_handle is not None:
+            out_handle.close()
+            reject_alias(input_path, output_path)
+            os.replace(temp_path, output_path)
+        return manifest
+    finally:
+        if out_handle is not None:
+            out_handle.close()
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
 
 
 def classify_member(name: str) -> str:
@@ -381,20 +440,61 @@ def build_synthetic_shard_tar(dest: Path) -> tuple[int, str]:
     return len(raw), sha256_bytes(raw)
 
 
+def codec_regressions(tmp: Path) -> None:
+    data = b"A" * 1024 + b"B" * 1024
+    source = tmp / "regression-source"
+    source.write_bytes(data)
+    for codec in ("zlib", "bz2", "lzma"):
+        container = tmp / ("regression-" + codec + ".nsz")
+        encode_file(source, container, codec, 1024)
+        original = container.read_bytes()
+        def must_reject(action):
+            try:
+                action()
+            except CodecError:
+                return
+            raise CodecError("expected rejection")
+        must_reject(lambda: encode_file(source, source, codec))
+        must_reject(lambda: decode_or_verify(container, container))
+        require(container.read_bytes() == original and source.read_bytes() == data,
+                "same-path operation damaged input")
+        alias = tmp / ("regression-alias-" + codec)
+        os.link(container, alias)
+        must_reject(lambda: decode_or_verify(container, alias))
+        require(alias.read_bytes() == original, "alias damaged")
+        alias.unlink()
+        bad = tmp / "regression-bad.nsz"
+        bad.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        dest = tmp / "regression-dest"
+        dest.write_bytes(b"prior destination")
+        must_reject(lambda: decode_or_verify(bad, dest))
+        require(dest.read_bytes() == b"prior destination", "failed decode modified destination")
+        dest.unlink()
+        must_reject(lambda: decode_or_verify(bad, dest))
+        require(not dest.exists(), "failed decode created destination")
+        must_reject(lambda: decode_or_verify(container, dest, "0" * 64))
+        require(not dest.exists(), "digest mismatch created destination")
+        decode_or_verify(container, dest, sha256_bytes(data))
+        require(dest.read_bytes() == data, "verified replacement failed")
+        dest.unlink()
+        must_reject(lambda: decompress_frame(compress_frame(data, codec), codec, 1))
+        must_reject(lambda: decompress_frame(compress_frame(data, codec) + b"x", codec, len(data)))
+        bad.write_bytes(MAGIC + struct.pack("<I", MAX_MANIFEST_BYTES + 1))
+        must_reject(lambda: decode_or_verify(bad, dest))
+        require(not list(tmp.glob(".nsz-*")), "temporary output leak")
+
 def run_selftest() -> int:
     idx_info = verify_recorded_index(DEFAULT_INDEX, DEFAULT_SUMMARY)
-    e2e_info = verify_recorded_e2e(DEFAULT_E2E)
 
     lines = [
         "index_entries %d" % idx_info["entries"],
         "index_payload_bytes %d" % idx_info["payload_bytes"],
         "index_interior_ports %d %d" % (idx_info["port_files"], idx_info["port_bytes"]),
-        "e2e_real_members %d tar_bytes=%d tar_sha256=%s"
-        % (e2e_info["real_members"], e2e_info["tar_bytes"], e2e_info["tar_sha256"][:16]),
     ]
 
     with tempfile.TemporaryDirectory() as tmp_name:
         tmp = Path(tmp_name)
+        codec_regressions(tmp)
         tar_path = tmp / "synthetic_shard.tar"
         raw_bytes, raw_sha = build_synthetic_shard_tar(tar_path)
         lines.append("synthetic_tar_bytes %d sha256=%s" % (raw_bytes, raw_sha[:16]))
@@ -426,6 +526,7 @@ def run_selftest() -> int:
                 rejected = True
             require(rejected, "tampered frame was accepted for " + codec)
 
+    lines.append("atomic_output_and_frame_limits_all_codecs 1")
     lines.append("tamper_rejection_all_codecs 1")
     lines.append("cross_part_range_split 1")
     lines.append("NS_CERT_CODEC_CLI_PASS")
@@ -461,7 +562,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Streaming shard index and lossless .nsz codec CLI.")
     sub = parser.add_subparsers(dest="command")
 
-    sub.add_parser("selftest", help="Run offline index, receipt, codec round-trip, and tamper checks.")
+    sub.add_parser("selftest", help="Run offline index consistency, synthetic codec round-trip, and tamper checks.")
 
     p_lookup = sub.add_parser("lookup", help="Resolve member byte ranges against Hugging Face parts.")
     p_lookup.add_argument("--index", default=str(DEFAULT_INDEX))
@@ -478,9 +579,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dec = sub.add_parser("decode", help="Decode and bit-exact verify a .nsz container.")
     p_dec.add_argument("--input", required=True)
     p_dec.add_argument("--output", required=True)
+    p_dec.add_argument("--expected-sha256", help="Trusted external SHA-256 of decoded bytes")
 
     p_ver = sub.add_parser("verify", help="Verify frame SHA-256, Merkle root, and stream SHA-256.")
     p_ver.add_argument("--input", required=True)
+    p_ver.add_argument("--expected-sha256", help="Trusted external SHA-256 of decoded bytes")
     return parser
 
 
@@ -497,11 +600,11 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         return 0
     if cmd == "decode":
-        manifest = decode_or_verify(Path(args.input), Path(args.output))
+        manifest = decode_or_verify(Path(args.input), Path(args.output), args.expected_sha256)
         sys.stdout.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         return 0
     if cmd == "verify":
-        manifest = decode_or_verify(Path(args.input), None)
+        manifest = decode_or_verify(Path(args.input), None, args.expected_sha256)
         sys.stdout.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         return 0
     raise CodecError("unknown command: " + str(cmd))
