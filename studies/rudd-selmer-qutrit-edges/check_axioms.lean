@@ -1,0 +1,29 @@
+import RuddEdgesCore
+
+#print axioms RuddEdgesCore.extraExp_decomp
+#print axioms RuddEdgesCore.extraExp_nonneg
+#print axioms RuddEdgesCore.extraExp_ge_u_sub_m
+#print axioms RuddEdgesCore.extraExp_ge_m_sub_u
+#print axioms RuddEdgesCore.extraExp_ge_abs_diff
+#print axioms RuddEdgesCore.extraExp_even
+#print axioms RuddEdgesCore.extraExp_eq_zero_rigidity
+#print axioms RuddEdgesCore.extraExp_eq_zero_of_rigidity
+#print axioms RuddEdgesCore.selmer7_discrepancy_forces_extra_ge_two
+#print axioms RuddEdgesCore.selmer7_neq_ten_forces_le_57
+#print axioms RuddEdgesCore.isogeny3_equality_forces_t_and_sha3
+#print axioms RuddEdgesCore.cassels_3isogeny_ratio_invariant
+#print axioms RuddEdgesCore.isogeny3_new_sel3_dims
+#print axioms RuddEdgesCore.ord7_small_primes
+#print axioms RuddEdgesCore.min_nontrivial_sqrt_Z_ge_8
+#print axioms RuddEdgesCore.inverse_tail_mod29_decomp
+#print axioms RuddEdgesCore.inverse_log_n5_drop
+#print axioms RuddEdgesCore.su3_real_trace_bound
+#print axioms RuddEdgesCore.qutrit_diagonal_minimax_lower
+#print axioms RuddEdgesCore.qutrit_diagonal_path_exact
+#print axioms RuddEdgesCore.qutrit_diagonal_peak_exact
+#print axioms RuddEdgesCore.qutrit_cyclic_frame_identity
+#print axioms RuddEdgesCore.heron_quartic_identity
+#print axioms RuddEdgesCore.heron_quartic_bound
+#print axioms RuddEdgesCore.pairwise_indep_s_sq_le_one_third
+#print axioms RuddEdgesCore.reference_duality_quadratic_monotonicity
+#print axioms RuddEdgesCore.qutrit_unrestricted_enclosure_chain
