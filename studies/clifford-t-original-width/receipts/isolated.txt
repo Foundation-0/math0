@@ -1,0 +1,117 @@
+CUDA_VISIBLE_DEVICES="" python3 -I -B verify_tcount.py
+CPU only, Python 3.14.8 optimize 0 isolated 1 no bytecode True warnings []
+qcla_adder_10 Counter({'cx': 232, 't': 40, 'tdg': 39, 'h': 20})
+qcla_com_7 Counter({'cx': 125, 't': 34, 'tdg': 33, 'h': 27, 'x': 15})
+qcla_adder_10 n=36 T=79 (T 40, Tdg 39) CX=232 H=20
+qc 41fe457384e4c02c552d0d6842f6a989842c1be7af1baabe52b51023734f2db0 qasm f8716edc8494fdb2655a4610930ff699be2afb6a60984a73f4a33b9013f8d4e4
+fixed signature {'slice_rank': 39, 'unrestricted_parity_floor': 79}
+Adder signature slice span rank 39, exact fixed polynomial T=79
+All 68719476736 columns, 10 H pairs, 8522 ANF monomials, phase 0, 1048576 packed logical/basis inputs PASS
+qcla_adder_10 DD PASS, 36 unrestricted inputs, 28110 nodes, phase 0
+REJECT drop T (residual phase)
+REJECT conjugate T (residual phase)
+REJECT retarget T (residual phase)
+REJECT retarget CX (wire 33 mismatch)
+REJECT leak into work wire (wire 15 mismatch)
+REJECT dirty input only (wire 15 mismatch)
+REJECT remove CCZ cubic (wire 2 mismatch)
+REJECT wrong relative sign (residual phase)
+REJECT global minus sign (residual phase)
+REJECT open Fourier frame (odd number of H gates on a wire)
+REJECT wrong bit-9 sum (wire 30 mismatch)
+REJECT hidden Fourier bit
+12/12 semantic corruption tests passed
+qcla_com_7 n=24 T=67 (T 34, Tdg 33) CX=125 H=27
+qc d5365bb057509e92c62521f284cb500765e02a0fcfcea9d02396d3195479d015 qasm c6975c0df01a176ce6ff49516e90a7d9b666f39aa9f776efaeab7673e80719fe
+fixed signature {'slice_rank': 26, 'unrestricted_parity_floor': 53, 'conditional_ranks': [2, 2, 2, 4, 2, 4, 4, 4, 2, 4, 2, 2, 2], 'remaining_rank': 4, 'one_selector_floor': 67}
+All 16777216 columns, 13 H pairs, 4155 ANF monomials, phase 0, 32768 packed logical/basis inputs PASS
+qcla_com_7 DD PASS, 24 unrestricted inputs, 12513 nodes, phase 0
+13 1771 315
+found 39 [96, 128, 224, 1049, 1067, 1108, 1151, 1219, 1242, 1593, 1611, 1683, 1706, 1716, 1791, 2106, 2127, 2201, 2211, 2235, 2292, 2835, 2852, 2911, 2939, 3018, 3033, 3635, 3652, 3738, 3753, 3775, 3835, 3866, 3887, 3931, 3956, 4041, 4051]
+gf2^8_mult Counter({'cx': 805, 't': 114, 'sdg': 46, 'h': 16, 's': 7, 'z': 5, 'tdg': 1})
+gf2^16_mult Counter({'cx': 3915, 't': 267, 'sdg': 188, 'h': 32, 'z': 15, 's': 8})
+gf2^8_mult n=24 T=115 (T 114, Tdg 1) CX=805 H=16
+qc 232503e4ce1e36750125e4c11a6c99d2d74f07d38a893365831053232c070c4f qasm 8914a12adf5f7bccac8dfa7b097b0fe8035601916a554c1562b8f5b9eb53377f
+gf2^8_mult all 16777216 columns and phase PASS
+gf2^16_mult n=48 T=267 (T 267, Tdg 0) CX=3915 H=32
+qc 76d0cacfa76a3d8431a5d214521f9a007ad013ade129b257b8bd4a3174061f6e qasm 0d37815a6203cd3e1da1ea90ae79e93adabde6704c032bdb21b240f3cb52a44e
+gf2^16_mult all 281474976710656 columns and phase PASS
+gf2^8_mult PASS wires=24 T=115 CX=805 H=16 points=2325 exact=2^24 inputs including phase, rejected=3/3
+QC   SHA256 232503e4ce1e36750125e4c11a6c99d2d74f07d38a893365831053232c070c4f
+QASM SHA256 8914a12adf5f7bccac8dfa7b097b0fe8035601916a554c1562b8f5b9eb53377f
+gf2^16_mult PASS wires=48 T=267 CX=3915 H=32 points=18473 exact=2^48 inputs including phase, rejected=3/3
+QC   SHA256 76d0cacfa76a3d8431a5d214521f9a007ad013ade129b257b8bd4a3174061f6e
+QASM SHA256 0d37815a6203cd3e1da1ea90ae79e93adabde6704c032bdb21b240f3cb52a44e
+ham15-high {'h': 674, 't': 824, 'cx': 1569, 'tdg': 763}
+mod_mult_55 {'cx': 37, 'h': 6, 'tdg': 9, 't': 8, 'x': 1}
+rc_adder_6 {'cx': 73, 'h': 22, 't': 24, 'tdg': 23, 'x': 8}
+ham15-med {'z': 3, 's': 74, 'cx': 330, 'sdg': 53, 'h': 86, 't': 92, 'tdg': 88, 'x': 2}
+ham15-low {'s': 50, 'cx': 218, 'sdg': 34, 'z': 1, 'h': 40, 't': 43, 'tdg': 42}
+qcla_mod_7 {'cx': 334, 'h': 70, 't': 94, 'tdg': 93, 'x': 7}
+adder_8 {'cx': 136, 'h': 30, 't': 40, 'tdg': 39}
+csla_mux_3 {'cx': 86, 'h': 14, 't': 20, 'tdg': 19}
+ham15-high n=20 T=1587 (T 824, Tdg 763) CX=1569 H=674
+qc 3f6444ad872efade9b5093779f2fe97eb187f80b50b7bb02a47dd0e4b6f5b9e4 qasm 303f3d71a192908ca271db4263433abc2499ac98dfb443c59aa6604c6f779bdf
+High Hamming packed formal path check PASS
+mod_mult_55 n=9 T=17 (T 8, Tdg 9) CX=37 H=6
+qc 82688e686b545fbf3664d07cab9a1b2a7c5f68a470e86819ec50bdf0efda3437 qasm 9e13d09e13a7242603989c8b64dd4f0e6da5120ea06409fc8f3b8f35de4e919b
+fixed signature {'slice_rank': 8, 'unrestricted_parity_floor': 17, 'conditional_ranks': [2, 2, 4], 'remaining_rank': 2, 'one_selector_floor': 17}
+mod_mult_55 DD PASS, 9 unrestricted inputs, 559 nodes, phase 0
+rc_adder_6 n=14 T=47 (T 24, Tdg 23) CX=73 H=22
+qc a041b1353ccc031ef7c752da594a1279ed90f1463bac46e53d752e48d3a3857f qasm 087c9be1f91680d2eaf65de75c9656e21920c9163c79c3b4f51fa87071de90f7
+fixed signature {'slice_rank': 18, 'unrestricted_parity_floor': 37, 'conditional_ranks': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'remaining_rank': 2, 'one_selector_floor': 47}
+rc_adder_6 DD PASS, 14 unrestricted inputs, 3142 nodes, phase 0
+ham15-med n=17 T=180 (T 92, Tdg 88) CX=330 H=86
+qc dda2cf509d7539312bc7f2f6d7c37de89c4a18210dec3699e52b6d418aa41167 qasm ff47cfaa1bb4372863610de6c36d49ed73a77182361897555fd58c65a790bebe
+ham15-med DD PASS, 17 unrestricted inputs, 122819 nodes, phase 0
+ham15-low n=17 T=85 (T 43, Tdg 42) CX=218 H=40
+qc 501924cfe59f4dbd8ed95fff5c9e4204ead99a3972ea5ed1234a553b0ef4bea2 qasm 040acd87102bbefc1a96804caef5c1921f2cfc6f2474cae2fc1b9ca4f821851d
+ham15-low DD PASS, 17 unrestricted inputs, 4219 nodes, phase 0
+qcla_mod_7 n=26 T=187 (T 94, Tdg 93) CX=334 H=70
+qc f60e952b95824a8391cad6337098cfb426037c8588c9338865149fabe8b07e0c qasm f5a5a4f4c5148ca44c605d353e1a603686e114adb5f6f4d5d04372f1e326d106
+fixed signature {'slice_rank': 54, 'unrestricted_parity_floor': 109, 'conditional_ranks': [2, 2, 2, 4, 2, 4, 4, 4, 2, 4, 2, 2, 2, 4, 2, 6, 2, 4, 2, 6, 2, 4, 2, 2, 2, 4, 2, 4, 4, 4, 2, 4, 2, 2, 2], 'remaining_rank': 10, 'one_selector_floor': 185}
+qcla_mod_7 DD PASS, 26 unrestricted inputs, 741188 nodes, phase 0
+adder_8 n=24 T=79 (T 40, Tdg 39) CX=136 H=30
+qc ff98050bc179a1eacae02b3bc44db1d228725c77e325da63f7266bfdae4c0b61 qasm 584b1a3ffbb8e320eae519bd6131f149858a8c5adff350ecde2f90d9dcc6e1e7
+fixed signature {'slice_rank': 31, 'unrestricted_parity_floor': 63, 'conditional_ranks': [2, 2, 2, 4, 2, 4, 2, 6, 2, 4, 2, 4, 2, 2, 2], 'remaining_rank': 6, 'one_selector_floor': 79}
+adder_8 DD PASS, 24 unrestricted inputs, 19398 nodes, phase 0
+csla_mux_3 n=15 T=39 (T 20, Tdg 19) CX=86 H=14
+qc 16ac06ad3d85705ddfa04f5e210ec3c6046730ff7e2a76292088a619d8067655 qasm e4cfc08deaac5516836955ddc3b44f3b145e91c28c7e049565de88eb1c02c029
+fixed signature {'slice_rank': 19, 'unrestricted_parity_floor': 39}
+csla_mux_3 DD PASS, 15 unrestricted inputs, 5154 nodes, phase 0
+ham15-high n=20 T=1587 CX=1569 EXACT permutation and phase on 1048576 states
+qc 3f6444ad872efade9b5093779f2fe97eb187f80b50b7bb02a47dd0e4b6f5b9e4 qasm 303f3d71a192908ca271db4263433abc2499ac98dfb443c59aa6604c6f779bdf
+mod_mult_55 n=9 T=17 CX=37 EXACT permutation and phase on 512 states
+qc 82688e686b545fbf3664d07cab9a1b2a7c5f68a470e86819ec50bdf0efda3437 qasm 9e13d09e13a7242603989c8b64dd4f0e6da5120ea06409fc8f3b8f35de4e919b
+rc_adder_6 n=14 T=47 CX=73 EXACT permutation and phase on 16384 states
+qc a041b1353ccc031ef7c752da594a1279ed90f1463bac46e53d752e48d3a3857f qasm 087c9be1f91680d2eaf65de75c9656e21920c9163c79c3b4f51fa87071de90f7
+ham15-med n=17 T=180 CX=330 EXACT permutation and phase on 131072 states
+qc dda2cf509d7539312bc7f2f6d7c37de89c4a18210dec3699e52b6d418aa41167 qasm ff47cfaa1bb4372863610de6c36d49ed73a77182361897555fd58c65a790bebe
+ham15-low n=17 T=85 CX=218 EXACT permutation and phase on 131072 states
+qc 501924cfe59f4dbd8ed95fff5c9e4204ead99a3972ea5ed1234a553b0ef4bea2 qasm 040acd87102bbefc1a96804caef5c1921f2cfc6f2474cae2fc1b9ca4f821851d
+qcla_mod_7 n=26 T=187 CX=334 EXACT permutation and phase on 67108864 states
+qc f60e952b95824a8391cad6337098cfb426037c8588c9338865149fabe8b07e0c qasm f5a5a4f4c5148ca44c605d353e1a603686e114adb5f6f4d5d04372f1e326d106
+csla_mux_3 n=15 T=39 CX=86 EXACT permutation and phase on 32768 states
+qc 16ac06ad3d85705ddfa04f5e210ec3c6046730ff7e2a76292088a619d8067655 qasm e4cfc08deaac5516836955ddc3b44f3b145e91c28c7e049565de88eb1c02c029
+adder_8 n=24 T=79 CX=136 EXACT permutation and phase on 16777216 states
+qc ff98050bc179a1eacae02b3bc44db1d228725c77e325da63f7266bfdae4c0b61 qasm 584b1a3ffbb8e320eae519bd6131f149858a8c5adff350ecde2f90d9dcc6e1e7
+Clifford sign rank 69
+minimum number of exact CCX in this family 5
+exact [2, 6, 8, 10, 12] signs [(2, 5, 5), (6, 1, 3), (11, 1, 3), (18, 0, 5), (18, 2, 4), (21, 5, 6), (24, 1, 1), (30, 3, 5), (39, 3, 4), (42, 5, 5), (44, 0, 0), (44, 0, 3), (53, 3, 3)]
+Counter({'cx': 102, 'h': 42, 't': 36, 'tdg': 31, 'x': 8, 'sdg': 8, 's': 8, 'z': 5})
+hwb6 n=7 T=67 (T 36, Tdg 31) CX=102 H=42
+qc f50c209ab6343003e8119355ffacdfba4ea78066cedb200fbb95359b8f1c08db qasm 480274c2e07966ef0db2c7cedb92d730d0dd4eae935c380d17647f9d2ebb669c
+HWB all-column path check PASS
+hwb6 wires=7 T=67 CX=102 H=42 exact all 128 columns PASS d25c212f08434476465b0e0534ee541574e6a0595b23914a04f46d9d7901a50d f50c209ab6343003e8119355ffacdfba4ea78066cedb200fbb95359b8f1c08db 480274c2e07966ef0db2c7cedb92d730d0dd4eae935c380d17647f9d2ebb669c
+A8 wires=8 T=21 CX=108 exact=256 inputs SHA256 ef8d31d14877fc0233dff66eb55f46fbf05c31146e87896088c47680f364602d dcde729e96627f96018b804f7622c665f21c686effc34f619ae6861af081bc0e
+B8 wires=8 T=21 CX=96 exact=256 inputs SHA256 1a9f216578d4e41109dd70edd91fda155a3f23a0ca7e0aa7897e6a2df051d13b cc94daa31b760699577a72ed079a3bba1334a60fe8af1d10c7aad0a4f1d74485
+C8 wires=8 T=21 CX=98 exact=256 inputs SHA256 98a408827c1caa64434fa91ccd7d4ff6df24feb3f6cea4e93171cedc7f748502 b11c0daabadf63c316416913416848f5943d6a71819ee2736cbc48f4dc957842
+D9 wires=9 T=23 CX=140 exact=512 inputs SHA256 3e7987afa2f0d93c2b262fa4727e2549755548cfecddb75b6f1d8d060017b6d1 15a9548f82f64bc902e9d642fc5ce4b6997b1fa8f04b893c5a6c70554ca1cb87
+E10 wires=10 T=23 CX=164 exact=1024 inputs SHA256 a2b1140bf6ec466ed4bbf482aa0c1d6c286b7117b05c3006db556b2910946e6b 61d4fe832bc34741f92aa346c0a41acf1cf0fa84cdd3a2caadf7952aa880982e
+ccz5 wires=5 T=35 CX=98 exact=32 inputs SHA256 fae1afe57c56b0a8b039b3d30cea9198e3d1dec5a6539eea534c6044383baf86 db68eab7d6adefe084c89320fbdf9fda92ced2a8524008b33c1cb411074ef6b8
+ccz19 wires=7 T=133 CX=678 exact=128 inputs SHA256 017e22f2cc3ed35d2788321e3a4b7dc5c7e38aba482763cd5f6d823d165e7195 aa465366ad65e3e8b7675c908bb57ff1870342d1ca4d6935713a0cea7d740007
+ccz23 wires=7 T=161 CX=806 exact=128 inputs SHA256 c3366840e0ff38a2d9949163b4eef778dd51d05c55dace5b599c3b17200889c7 96d9906cb54fde514e3605f958a82ef299eba7c333014a9331d5e1b07f9681d0
+t15 wires=4 T=15 CX=34 exact=16 inputs SHA256 e7ae55f696a92288b079c41e1116836a3b88efdfc1ee1e7a76a901f757024862 697e3d75fde0bd4c90dc6be105fd68456f9abab19c960b606fbe4d1661928a42
+t23 wires=6 T=23 CX=82 exact=64 inputs SHA256 9f21204d7e9f8a4cafb46dcc7a1e3eabd6b0cb04e7d59272a1bcd066a82035c2 22fd2a63427870905b01b316424f76703bc0880f7d4455c3fa320c188501b9ba
+PASS algebra: 5 optima, 5 irreducible cycles, dropped cubic rejected
+ALL EXACT CHECKS PASS
