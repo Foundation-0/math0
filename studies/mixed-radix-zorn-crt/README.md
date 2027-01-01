@@ -8,7 +8,7 @@ This study contains a pure `Init` Lean 4.37.1 proof module and three standalone 
 
 - Proves coprimality of `2^k` with every odd modulus, Garner mixed-radix reconstruction, balanced representative recovery, and bitmask equivalence (`x & 0xFF = x mod 256`).
 
-- Proves the Hurwitz `O_{D_4}/(2)` nilpotent sandwich obstruction ruling out `F_4` and `M_2(F_2)`, Zorn norm multiplicativity, simplicity of `Zorn(F_2)`, the Artin-Hensel lift `3e^2 - 2e^3`, and the sharp INT32 cutoff (`131056 * 128^2 < 2^31` versus `131072 * 128^2 = 2^31`).
+- Proves the Hurwitz `O_{D_4}/(2)` nilpotent sandwich obstruction establishing non-isomorphism to `F_4` and `M_2(F_2)` (not ruling out quotient maps), Zorn norm multiplicativity, simplicity of `Zorn(F_2)`, the Artin-Hensel lift `3e^2 - 2e^3`, and two INT32 endpoint checks (`131056 * 128^2 < 2^31` versus `131072 * 128^2 = 2^31`). The exact integer cutoff for K satisfying this inequality is 131071, computed by division; 131056 is the largest multiple of 16 within it. The Lean checks are endpoint inequalities, not a proof of sharpness. The split-rank table uses aligned example values and its conservation identity is arithmetic only, not a maximality theorem.
 
 - `verify_mixed_radix_crt.py`: standalone Python verifier with zero bare `assert` statements checking `F_4` reducedness, Zorn norm multiplicativity, mod-2 and mod-256 homomorphisms, Artin-Hensel lifting, and INT32 accumulator bounds.
 
