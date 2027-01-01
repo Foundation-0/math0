@@ -1,0 +1,190 @@
+{
+ "all_pass": true,
+ "deep": {
+  "verify_gale.py": {
+   "mode": "-I -B --deep",
+   "rc": 0,
+   "stderr_bytes": 0,
+   "stdout_bytes": 861,
+   "stdout_sha256": "212279e1e9aa42260242d43ed1ea00f42335fdef797f4a83bca7c259c1882972",
+   "tail": [
+    "verify_gale: checks 56280 failures 0",
+    "VERIFY_GALE: PASS"
+   ]
+  },
+  "verify_primal.py": {
+   "mode": "-I -B --deep",
+   "rc": 0,
+   "stderr_bytes": 0,
+   "stdout_bytes": 625,
+   "stdout_sha256": "c0697ad5dadc64cf1b0a0e655194e2ea91a127b190f248b18e713c9983ed6e47",
+   "tail": [
+    "verify_primal: checks 9894 failures 0",
+    "VERIFY_PRIMAL: PASS"
+   ]
+  }
+ },
+ "inputs_sha256": {
+  "multipartite_rigidity_data.json (study multipartite-d-rigidity)": "258df7f6485c4c23e780a35128955d5be0da6199b7c532fe9b98f2880dafafe4",
+  "mutate_all_dimensions.py": "54375c7c136ba78a606e00ba53b1cfc4a4de1b2eae53a014f5c525e3ffb43e47",
+  "verify_arithmetic.py": "0d40835bf4b55abba1bf3d5bb0c28d655041cdbf3fff77529b30d5cafc42c94c",
+  "verify_gale.py": "1b1d7abb28aa2248294caaa355849f238547b1e7b7bdc25a6e0930e96aa1782d",
+  "verify_primal.py": "1c3f4563d24a779368eaa4f097c0eea919bf731dce94f5b845f1984282e475da"
+ },
+ "inputs_unchanged": true,
+ "programs": {
+  "mutate_all_dimensions.py": {
+   "parity": true,
+   "runs": [
+    {
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 4391,
+     "stdout_sha256": "a1d0f9623a7984cb2eb76d9185c9f4c6d85c854059dec9739abfacf45a5c0c54",
+     "tail": [
+      "mutants: 53 killed: 53 survived: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    },
+    {
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 4391,
+     "stdout_sha256": "a1d0f9623a7984cb2eb76d9185c9f4c6d85c854059dec9739abfacf45a5c0c54",
+     "tail": [
+      "mutants: 53 killed: 53 survived: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    },
+    {
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 4391,
+     "stdout_sha256": "a1d0f9623a7984cb2eb76d9185c9f4c6d85c854059dec9739abfacf45a5c0c54",
+     "tail": [
+      "mutants: 53 killed: 53 survived: 0",
+      "MUTATION: PASS (100% kill)"
+     ]
+    }
+   ]
+  },
+  "verify_arithmetic.py": {
+   "parity": true,
+   "runs": [
+    {
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 1480,
+     "stdout_sha256": "14533e45df5f697180b5316fe07f8ac0c34fb638c1b7421438e409eb208d3660",
+     "tail": [
+      "verify_arithmetic: checks 3287460 failures 0",
+      "VERIFY_ARITHMETIC: PASS"
+     ]
+    },
+    {
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 1480,
+     "stdout_sha256": "14533e45df5f697180b5316fe07f8ac0c34fb638c1b7421438e409eb208d3660",
+     "tail": [
+      "verify_arithmetic: checks 3287460 failures 0",
+      "VERIFY_ARITHMETIC: PASS"
+     ]
+    },
+    {
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 1480,
+     "stdout_sha256": "14533e45df5f697180b5316fe07f8ac0c34fb638c1b7421438e409eb208d3660",
+     "tail": [
+      "verify_arithmetic: checks 3287460 failures 0",
+      "VERIFY_ARITHMETIC: PASS"
+     ]
+    }
+   ]
+  },
+  "verify_gale.py": {
+   "parity": true,
+   "runs": [
+    {
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 855,
+     "stdout_sha256": "760a2737caca97c07c9365f87e3d3a72373db6d5856b62279dab1e057e81530f",
+     "tail": [
+      "verify_gale: checks 24200 failures 0",
+      "VERIFY_GALE: PASS"
+     ]
+    },
+    {
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 855,
+     "stdout_sha256": "760a2737caca97c07c9365f87e3d3a72373db6d5856b62279dab1e057e81530f",
+     "tail": [
+      "verify_gale: checks 24200 failures 0",
+      "VERIFY_GALE: PASS"
+     ]
+    },
+    {
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 855,
+     "stdout_sha256": "760a2737caca97c07c9365f87e3d3a72373db6d5856b62279dab1e057e81530f",
+     "tail": [
+      "verify_gale: checks 24200 failures 0",
+      "VERIFY_GALE: PASS"
+     ]
+    }
+   ]
+  },
+  "verify_primal.py": {
+   "parity": true,
+   "runs": [
+    {
+     "mode": "-I -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 624,
+     "stdout_sha256": "ee0a250a02567168713e746e9e27ea7c5db4150be7575d2526b15d05ae18ee31",
+     "tail": [
+      "verify_primal: checks 3997 failures 0",
+      "VERIFY_PRIMAL: PASS"
+     ]
+    },
+    {
+     "mode": "-I -O -B",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 624,
+     "stdout_sha256": "ee0a250a02567168713e746e9e27ea7c5db4150be7575d2526b15d05ae18ee31",
+     "tail": [
+      "verify_primal: checks 3997 failures 0",
+      "VERIFY_PRIMAL: PASS"
+     ]
+    },
+    {
+     "mode": "-I -B -W error",
+     "rc": 0,
+     "stderr_bytes": 0,
+     "stdout_bytes": 624,
+     "stdout_sha256": "ee0a250a02567168713e746e9e27ea7c5db4150be7575d2526b15d05ae18ee31",
+     "tail": [
+      "verify_primal: checks 3997 failures 0",
+      "VERIFY_PRIMAL: PASS"
+     ]
+    }
+   ]
+  }
+ },
+ "python": "3.13.18"
+}

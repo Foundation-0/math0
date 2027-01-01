@@ -1,0 +1,58 @@
+controls (no mutation): mismatches 0
+control  d_star_largest_centre_only               mismatches      0  (equivalent form, must be 0)
+control  d_triangle_top_three_only                mismatches      0  (equivalent form, must be 0)
+formula  d_no_maxwell                             mismatches    687  killed
+formula  d_no_star                                mismatches     11  killed
+formula  d_no_triangle                            mismatches      1  killed
+formula  d_star_without_inner_floor               mismatches      7  killed
+formula  d_star_untruncated                       mismatches   2390  killed
+formula  d_star_two_terms                         mismatches      4  killed
+formula  d_star_one_term                          mismatches      4  killed
+formula  d_triangle_without_correction            mismatches     43  killed
+formula  d_triangle_untruncated_correction        mismatches      1  killed
+formula  d_m_plus_one                             mismatches    826  killed
+formula  d_m_minus_one                            mismatches   2508  killed
+formula  d_maxwell_with_squares                   mismatches   3292  killed
+formula  d_one_less                               mismatches    826  killed
+formula  d_one_more_when_positive                 mismatches    826  killed
+formula  d_sum_of_excesses                        mismatches    137  killed
+formula  d_no_floor                               mismatches   2419  killed
+formula  d_maxwell_only                           mismatches     16  killed
+formula  k_no_maxwell                             mismatches    378  killed
+formula  k_no_maxwell/points                      mismatches    141  killed
+formula  k_no_star                                mismatches     23  killed
+formula  k_no_star/points                         mismatches     23  killed
+formula  k_no_triangle                            mismatches      1  killed
+formula  k_no_triangle/points                     mismatches      1  killed
+formula  k_star_second_centre                     mismatches      1  killed
+formula  k_star_second_centre/points              mismatches      1  killed
+formula  k_star_two_terms                         mismatches      1  killed
+formula  k_star_two_terms/points                  mismatches      1  killed
+formula  k_triangle_without_correction            mismatches     25  killed
+formula  k_triangle_without_correction/points     mismatches    155  killed
+formula  k_maxwell_off_by_one                     mismatches    595  killed
+formula  k_maxwell_off_by_one/points              mismatches    536  killed
+formula  k_sum                                    mismatches    395  killed
+formula  k_sum/points                             mismatches    554  killed
+formula  r_ignore_big_part_rule                   mismatches    266  killed
+formula  r_ignore_small_graph_rule                mismatches     34  killed
+formula  r_wrong_motion_count                     mismatches    465  killed
+formula  r_maxwell_only                           mismatches     17  killed
+formula  r_no_triangle                            mismatches      4  killed
+formula  r_no_star                                mismatches      8  killed
+formula  r_star_two_terms                         mismatches      3  killed
+formula  r_target_off_by_one                      mismatches    465  killed
+formula  r_edges_capped_by_target                 mismatches     17  killed
+oracle   o_dep_with_squares                       mismatches   1338  killed
+oracle   o_dep_flat_vectors                       mismatches   1035  killed
+oracle   o_dep_shared_vector                      mismatches   1257  killed
+oracle   o_dep_rank_too_small                     mismatches   1446  killed
+oracle   o_kernel_without_squares                 guard: rank did not grow along a chain of subspaces  killed
+oracle   o_kernel_nested_subspaces                guard: rank did not grow along a chain of subspaces  killed
+oracle   o_rigidity_collinear                     mismatches    396  killed
+oracle   o_rigidity_complete_graph                mismatches    358  killed
+oracle   o_rigidity_one_dimension_lower           mismatches    190  killed
+oracle   o_rigidity_merged_parts                  mismatches    451  killed
+oracle   o_quadrics_too_few_points                mismatches     37  killed
+mutants: 53 killed: 53 survived: 0
+MUTATION: PASS (100% kill)
