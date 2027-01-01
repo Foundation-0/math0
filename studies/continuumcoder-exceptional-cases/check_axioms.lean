@@ -1,0 +1,30 @@
+import ExceptionalCasesCore
+
+open ExceptionalCasesCore
+
+#print axioms e8_e7_spin6_branching_counts
+#print axioms d4_cartan_det_and_coroot_index
+#print axioms e7_perp_systems_4d4_4a14
+#print axioms serre_ii_lemma22_pfister_identity
+#print axioms serre_ii_amer_brumer_reflection
+#print axioms serre_ii_amer_brumer_degree_drop
+#print axioms serre_ii_prop23_universal_norm_and_J_sq
+#print axioms serre_ii_prop23_witness
+#print axioms serre_ii_prop42_three_step_chain
+#print axioms f3_cramer_solve
+#print axioms f3_parallel_eq_or_neg
+#print axioms linePt3_cases
+#print axioms f3_line_eq_of_cramer
+#print axioms f3_odd_collision_of_parallel
+#print axioms ag23_no_two_two_signed_sidon
+#print axioms ag25_two_two_signed_sidon_witness
+#print axioms ag23_four_cap_count_54
+#print axioms e8_level2_qsystem_exact_zsqrt2
+#print axioms e7_level2_qsystem_exact_zphisqrt2
+#print axioms e6_level2_qsystem_exact_zhept
+#print axioms hodge_chain_complex_exact
+#print axioms hodge_harmonic_kernel_3_8
+#print axioms hodge_mst_zero_harmonic
+#print axioms hodge_exact_orthogonal_split_3_8
+#print axioms fuguemax_fig6_impossibility
+#print axioms fuguemax_fig7_unique_order
