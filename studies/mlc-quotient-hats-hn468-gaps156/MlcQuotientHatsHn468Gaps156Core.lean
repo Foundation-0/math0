@@ -1,42 +1,18 @@
 /-!
-# Mandelbrot External-Angle `q = 2` Quotient Law, Finite Hat-Guessing
-# Combinatorics, Planar `K_{2,3}`-Free `468`/`87` Cliffs, `gaps156` Rational
-# Interpolation, and Shared Controller Halt-Gate Invariants
+# Modular arithmetic, finite combinatorics, numerical inequalities and rational interpolation
 
-Pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero `sorry`, zero
-`native_decide`, zero `ofReduceBool`, zero floating-point arithmetic).
-
-Three unified parts (85 public theorems):
-  * Part 1 (`mlc-audit` exact rational operators & new `q = 2` quotient law):
-    universal divisor non-drop and quotient-order tie theorems, exhaustive
-    `2,047 / 2,047` bi-implication `parentOk <-> childStrict` across `n = 2..12`
-    (`379` valid, `1,658` strictly smaller min `(4, 16, 5)`, `10` tie-only min
-    `(3, 8, 3)`), refutation of naive `D | (2^n + 1)` via `n = 12, D = 723 =
-    3 * 241` (`4097 = 17 * 241`), universal `D > (2^n + 1) / 3` failure, `E01`
-    Milnor `c = -7/8` (`1/2` vs `49/128`), universal all-depth `E12` Kap25
-    signed continued-fraction impossibility of `-2/5`, Period-3 exact rational
-    brackets, satellite gaps, and `RI29` refutation.
-  * Part 2 (Hat-guessing combinatorics & Schanuel tower): universal circle-
-    tiling unique-guess, exact `floor(E/L)` / `ceil(E/L)` score law, tiling
-    conservation, discrete averaging minimax optimality, universal even/odd XOR
-    antipodal-free code theorem + `2^(n - 1)` extremal ceiling (`64 = 2^6` for
-    `4 + 3 = 7`), kernel-checked `Q_8 -> Z_2^2` 256-vertex octet witness with
-    surplus `{1/4..2} >= r/64 + 1/8`, signed-permutation cofactor balance +
-    multiplicity-3 witnesses, and Schanuel `t_0..t_3` rational floors.
-  * Part 3 (Planar `K_{2,3}`-free `hn-468`/`hn-87`, `gaps156`, & `LT164`/`R225`):
-    universal `K_{2,3}`-free tangent identity and sum bound, `hn-468` `89`
-    vertex prices, `j <= 16` cap absorption witness, sharp `467` vs `468` iff
-    threshold (`9999499523517 / 2e12 < 5 < 10020039845517 / 2e12`), `hn-87`
-    full `n = 3..86` pincer (`+14137/15000` vs `-324182/5625` & `-178119/625`),
-    `gaps156` Bernstein-Lagrange Lebesgue constants (`13/4`, `2047/378`,
-    `1373761/161700`), `256` shifted-Legendre derivative identities, net margin
-    `> 1/20000`, universal unique-halt-gate TM theorem, `LT164`/`R225` shared
-    halt gate `(44, 0)`, and classical Laver tables `A_1..A_5` (`1, 2, 4, 4, 8`).
+Pure-Init Lean 4.37.1 formalization (85 public theorems). Legacy source labels
+and declaration names are retained for reproducibility; they do not establish
+geometric interpretations or attribution. The three parts contain modular and
+continued-fraction identities, finite combinatorial and count-formula results,
+conditional arithmetic inequalities, Bernstein coefficient bounds, abstract
+halt-gate implications and finite Laver-table checks. No Mandelbrot local
+connectivity, concrete graph, machine shared-gate, or Schanuel tower is modeled.
 -/
 
 namespace MlcQuotientHatsHn468Gaps156
 
-/-! ## Part 1: `mlc-audit` Exact Rational Operators & New `q = 2` Quotient Law -/
+/-! ## Part 1: Modular Doubling and Exact Rational Operators -/
 
 def parentOk (n D : Nat) : Bool :=
   let m := (1 <<< n) - 1
@@ -495,7 +471,7 @@ theorem e12_kap25_relaxed_neg_two_fifths_valid :
     (-2 : Int) * (2 * 2 + 1) = (-1) * 2 * 5 := by
   decide
 
-/-- Exact rational (`Int / Nat`) arithmetic for `gaps156` Lebesgue constants. -/
+/-- Exact rational arithmetic for the Bernstein-coefficient expression, not a Lebesgue constant. -/
 structure RatQ where
   num : Int
   den : Nat
@@ -614,6 +590,7 @@ def satGapLeast (n q D : Nat) : Nat :=
       let w := diff / (X - 1)
       min cur w) best) W
 
+/-- Finite arithmetic sample n=2..5, q=3..5, not a geometric satellite theorem. -/
 theorem t14_satellite_gaps_sample_exact :
     (List.range 4).all (fun i =>
       let n := i + 2
@@ -628,7 +605,7 @@ theorem t14_satellite_gaps_sample_exact :
 theorem ri29_refutation (B : Nat) (hB : 3 ≤ B) : ¬ (B + 2 ≤ 2 * 2) := by
   omega
 
-/-! ## Part 2: `astra-6-3-math` Hat-Guessing Combinatorics & Schanuel Tower -/
+/-! ## Part 2: Finite Combinatorics and Two Numeric Bracket Inequalities -/
 
 /-- Exact number of translates `s + k * L < E` (`k >= 0`). -/
 def countModHits (L E s : Nat) : Nat :=
@@ -676,7 +653,7 @@ private theorem sumNat_countModHits_aux (L E : Nat) :
       rw [Nat.add_mul, Nat.one_mul]
       omega
 
-/-- Universal circle-tiling conservation: summing `countModHits L E s` over all
+/-- Conservation for the defined count formula: summing `countModHits L E s` over all
     `L` residue classes `s = 0..L-1` recovers `E` identically. -/
 theorem circleHat_sum_over_residues_eq_E (L E : Nat) (hL : 0 < L) :
     sumNat L (countModHits L E) = E := by
@@ -717,7 +694,7 @@ theorem discrete_averaging_minimax_bound (N M : Nat) (hN : 0 < N) (score : Fin N
     rw [Nat.mul_add, Nat.mul_one] at hge
     omega
 
-/-- Universal unique-guess theorem for Corollary 13.1 circle-tiling hat guessing:
+/-- Unique-guess statement of the local combinatorial model:
     for any `D >= 1, w >= 1, L = D * w`, visible sum `vis`, and arc start `left`,
     there exists a unique `r < D` landing `(vis + r * w) mod L` in `[left, left + w) mod L`. -/
 theorem circleHat_unique_guess_universal (D w vis left : Nat) (hD : 0 < D) (hw : 0 < w) :
@@ -1188,6 +1165,7 @@ theorem cofactor_mult3_witnesses :
     (u2.getD 0 0 + u2.getD 2 0 + u2.getD 4 0).natAbs = 1 := by
   decide
 
+/-- Numeric inequalities only; no sequence recurrence or floor theorem. -/
 theorem schanuel_t2_exact_bracket :
     1837117307 * 1837117307 * 8 < 27 * (10 ^ 18) ∧
     27 * (10 ^ 18) < 1837117308 * 1837117308 * 8 ∧
@@ -1199,7 +1177,7 @@ theorem schanuel_t3_exact_bracket :
     (2 ^ 5) * (2 ^ 9) < 3 ^ 9 ∧ 3 ^ 2 < 3 * (2 ^ 2) := by
   decide
 
-/-! ## Part 3: Planar `K_{2,3}`-Free `hn-468`/`hn-87`, `gaps156`, & `LT164`/`R225` -/
+/-! ## Part 3: Conditional Degree Arithmetic, Interpolation Expressions, and Abstract Transition Implications -/
 
 theorem int_consec_prod_nonneg (z : Int) : 0 ≤ z * (z - 1) := by
   by_cases h1 : 1 ≤ z
@@ -1211,7 +1189,7 @@ theorem int_consec_prod_nonneg (z : Int) : 0 ≤ z * (z - 1) := by
       rwa [Int.neg_mul_neg] at hmul
     · omega
 
-/-- Universal planar `K_{2,3}`-free tangent-envelope identity:
+/-- Integer tangent-envelope identity:
     `k*(k - 1) + j*(j + 1) - 2*j*k = (k - j)*(k - j - 1)`. -/
 theorem k23_tangent_envelope_identity (k j : Int) :
     k * (k - 1) + j * (j + 1) - 2 * j * k = (k - j) * (k - j - 1) := by
@@ -1242,7 +1220,7 @@ private theorem sumFinInt_k23_aux : ∀ (n : Nat) (d : Fin n → Int) (j : Int),
     have hpt := k23_tangent_inequality (d ⟨n, Nat.lt_succ_self n⟩) j
     omega
 
-/-- Universal `K_{2,3}`-free degree-sum cap: if `∑_v d(v)(d(v)-1) ≤ 2*r*(r-1)`, then
+/-- Conditional degree-sum inequality for supplied integers: if `∑_v d(v)(d(v)-1) ≤ 2*r*(r-1)`, then
     `2*j*(∑_v d(v)) ≤ 2*r*(r-1) + n*j*(j+1)` for every `j : Int`. -/
 theorem k23_degree_cap_sum_bound (n : Nat) (d : Fin n → Int) (r j : Int)
     (hk23 : sumFinInt n (fun v => d v * (d v - 1)) ≤ 2 * r * (r - 1)) :
@@ -1395,6 +1373,8 @@ def bernsteinNormIntScaled (M : Int) (us : List Int) (t : Int) : RatQ :=
     max best val.natAbs) 0
   ratNorm (maxNum : Int) (den.natAbs * kFact)
 
+/-- Legacy name: 1 plus the sum of maximum absolute Bernstein coefficients on [0,1],
+    related to an upper bound for 1 + Lambda; no exact Lebesgue constant or symmetry bridge is proved. -/
 def lebesgueConstantIntScaled (M : Int) (us : List Int) : RatQ :=
   us.foldl (fun acc t => ratAdd acc (bernsteinNormIntScaled M us t)) ⟨1, 1⟩
 
@@ -1482,6 +1462,7 @@ theorem tm_unique_halt_gate_prefix_safe (M : BinaryTM) (sH : Nat) (rH : Bool)
       | inr h2 => exact h2 hr
     omega
 
+/-- Numeral arithmetic only; no concrete transition table or shared halt gate is established. -/
 theorem lt164_r225_shared_halt_gate_44_0 :
     let lt164States := 164
     let r225States := 225

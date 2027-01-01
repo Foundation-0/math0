@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone R4 3/3 exact verifier for Mandelbrot q=2 quotient law, finite
-hat-guessing combinatorics, planar K_{2,3}-free 468/87 cliffs, gaps156 rational
-interpolation, and LT164/R225 shared halt-gate / Laver A_1..A_9 invariants.
+"""Standalone exact-arithmetic verifier for modular doubling, finite combinatorics,
+conditional inequalities, Bernstein-coefficient expressions and finite Laver checks.
+Legacy output keys and literals are not evidence of the geometric/source labels.
 
 Strict hygiene invariants:
   - Zero floating-point literals or float() conversions
@@ -324,7 +324,7 @@ def verify_part2_hats_schanuel() -> dict:
         checked += 1
     require(checked == 16384 and mult3_cancels == 8505, "cofactor 16384 / 8505")
 
-    # Schanuel tower t_0..t_3 exact rational floors.
+    # Two numeric bracket checks; historical output floors are literal, not computed.
     lo_t2 = Fraction(1837117307, 10 ** 9)
     hi_t2 = Fraction(1837117308, 10 ** 9)
     require(lo_t2 * lo_t2 < Fraction(27, 8) < hi_t2 * hi_t2, "t2 bracket")
@@ -398,7 +398,7 @@ def _laver_period(n: int) -> int:
 
 
 def verify_part3_hn468_gaps156_laver() -> dict:
-    # 1. Universal K_{2,3}-free tangent identity.
+    # 1. Integer tangent identity; no graph hypothesis is checked.
     for j in range(1, 26):
         for k in range(0, 80):
             lhs = k * (k - 1) // 2 + (j + 1) * j // 2 - j * k
@@ -451,7 +451,7 @@ def verify_part3_hn468_gaps156_laver() -> dict:
     require(least_gap == Fraction(14137, 15000), "least excess 14137/15000")
     require(g86_467 == Fraction(-324182, 5625) and g87_473 == Fraction(-178119, 625), "sharpness")
 
-    # 4. gaps156 Bernstein-Lagrange & shifted-Legendre derivatives.
+    # 4. Bernstein coefficient expression (not Lebesgue constant) and shifted-Legendre derivatives.
     def bernstein_norm(a: list[Fraction]) -> Fraction:
         k = len(a) - 1
         return max(
@@ -491,7 +491,7 @@ def verify_part3_hn468_gaps156_laver() -> dict:
     margin156 = Fraction(72944011408252 - 10000000000000, 10 ** 18)
     require(margin156 > Fraction(1, 20000), "gaps156 net margin")
 
-    # 5. Laver A_1..A_9 periods & shared halt gate (44, 0).
+    # 5. Finite Laver periods and numeral comparisons; no concrete shared halt gate.
     periods = [_laver_period(n) for n in range(1, 10)]
     require(periods == [1, 2, 4, 4, 8, 8, 8, 8, 16], "Laver periods A1..A9")
     q_wit = [min(n for n in range(1, 10) if periods[n - 1] >= (1 << k)) for k in range(5)]
