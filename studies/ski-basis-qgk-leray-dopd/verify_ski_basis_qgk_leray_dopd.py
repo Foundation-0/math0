@@ -11,8 +11,8 @@ Verifies four pillars independently using strictly int and fractions.Fraction:
      universal ToChurch in 120n+9 steps, #W = 3 -> 4 conservation breaking).
   3. Quantum Generator Kernels (arXiv:2602.00361v2): exact Jacobsthal factorization,
      Cartan stabilizer split and exact Q-ranks 2, 6, 14 (nullities 1, 9, 49) at
-     eta = 1, 2, 3, Eq. (35) empty-interval contradiction, two-sided Theorem F.5
-     refutation, and classical 2^eta-dim quadratic kernel dominance on Table 5.
+     eta = 1, 2, 3; local rational scale inequality, samples of an unbounded local proxy,
+     and arithmetic on supplied Table 5 values. No paper refutation or correspondence is asserted.
   4. Fluid-operator and recurrent-distillation obstructions: 3D Kolmogorov k^(-5/3)
      UV-enstrophy vs IR-energy split, 3D Helmholtz-Hodge Leray idempotence and 1/3
      off-diagonal ceiling, DOPD zero-sum and 160x suppression vs SFT, Theorem A.2
@@ -601,7 +601,7 @@ def verify_pillar3():
         check(rk == 2 * N - 2 and nullity == (N - 1) ** 2, f"exact Q-rank at eta={eta}")
         exact_ranks.append({"eta": eta, "rank": rk, "nullity": nullity})
 
-    # Eq.(35) empty-interval contradiction + negative control (s=1 does not invert for c1'=1, c2'=100)
+    # Local scale inequality and negative control for the supplied constants.
     c1_p, c2_p = Fraction(1), Fraction(100)
     eta4_r, eta4_g, eta4_G = 256, 51, 5
     s_small = Fraction(1, 6528002)
@@ -612,7 +612,7 @@ def verify_pillar3():
     neg_ctrl_p3 = lhs_35 < rhs_35_unit
     check(neg_ctrl_p3, "P3 negative control: s=1 has LHS < RHS")
 
-    # Theorem F.5 refutations (lower bound: K = I_2; upper bound: e^2 < 8 => ln 2 > 2/3, unbounded growth)
+    # Finite rational comparison and samples of the locally defined proxy; no link to E_act.
     e_up = sum(Fraction(1, fact_int(k)) for k in range(7)) + Fraction(2, fact_int(7))
     check(e_up == Fraction(13701, 5040) and e_up * e_up < Fraction(8), "exact e^2 < 8")
     ub_witnesses = []
