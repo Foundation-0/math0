@@ -1,0 +1,4 @@
+toolchain: leanprover/lean4:v4.37.1
+lake build --wfail: exit 0, 31 jobs, 0 warnings
+leanchecker --fresh -v DiophantineReciprocity: exit 0
+altered verdict in Mutants2: build rejected

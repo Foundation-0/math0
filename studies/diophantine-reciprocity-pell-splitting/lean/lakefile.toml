@@ -1,0 +1,10 @@
+name = "diophantine_reciprocity"
+version = "1.0.0"
+defaultTargets = ["DiophantineReciprocity"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "DiophantineReciprocity"

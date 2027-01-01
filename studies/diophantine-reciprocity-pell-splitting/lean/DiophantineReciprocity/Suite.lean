@@ -1,0 +1,176 @@
+import DiophantineReciprocity.Certificates
+
+/-!
+# The stored certificates
+
+Written by `src/verify.py --write`. Each row is a certificate and the verdict of the Python
+checker. The theorem below fails to compile if the Lean checker disagrees on any row.
+-/
+
+namespace DiophantineReciprocity
+
+def suite : List (Certificate × Option Fault) := [
+  (⟨.cfConvergent, [.ints [3, 7, 15, 1], .int 355, .int 113, .int 1]⟩, none),
+  (⟨.cfConvergent, [.ints [5], .int 5, .int 1, .int (-1)]⟩, none),
+  (⟨.cfConvergent, [.ints [-2, 3, 4], .int (-22), .int 13, .int (-1)]⟩, none),
+  (⟨.cfConvergent, [.ints [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], .int 10946, .int 6765, .int 1]⟩, none),
+  (⟨.cfConvergent, [.ints [2, 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8], .int 23225, .int 8544, .int 1]⟩, none),
+  (⟨.cfConvergent, [.ints [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], .int 19601, .int 13860, .int 1]⟩, none),
+  (⟨.cfConvergent, [.ints [7, 1, 4, 3, 1, 2, 2, 1, 3, 4, 1], .int 29718, .int 3805, .int (-1)]⟩, none),
+  (⟨.cfConvergent, [.ints [7, 1, 4, 3, 1, 2, 2, 1, 3, 4, 1, 14, 1, 4, 3, 1, 2, 2, 1, 3, 4, 1], .int 1766319049, .int 226153980, .int 1]⟩, none),
+  (⟨.cfConvergent, [.ints [0, 1, 2], .int 2, .int 3, .int (-1)]⟩, none),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 1, .int 3, .int 2]⟩, none),
+  (⟨.pellPositive, [.int 3, .int 2, .int 1, .int 1, .int 2, .int 1]⟩, none),
+  (⟨.pellPositive, [.int 5, .int 9, .int 4, .int 1, .int 9, .int 4]⟩, none),
+  (⟨.pellPositive, [.int 6, .int 5, .int 2, .int 1, .int 5, .int 2]⟩, none),
+  (⟨.pellPositive, [.int 7, .int 8, .int 3, .int 1, .int 8, .int 3]⟩, none),
+  (⟨.pellPositive, [.int 10, .int 19, .int 6, .int 1, .int 19, .int 6]⟩, none),
+  (⟨.pellPositive, [.int 11, .int 10, .int 3, .int 1, .int 10, .int 3]⟩, none),
+  (⟨.pellPositive, [.int 13, .int 649, .int 180, .int 1, .int 649, .int 180]⟩, none),
+  (⟨.pellPositive, [.int 14, .int 15, .int 4, .int 1, .int 15, .int 4]⟩, none),
+  (⟨.pellPositive, [.int 17, .int 33, .int 8, .int 1, .int 33, .int 8]⟩, none),
+  (⟨.pellPositive, [.int 19, .int 170, .int 39, .int 1, .int 170, .int 39]⟩, none),
+  (⟨.pellPositive, [.int 21, .int 55, .int 12, .int 1, .int 55, .int 12]⟩, none),
+  (⟨.pellPositive, [.int 29, .int 9801, .int 1820, .int 1, .int 9801, .int 1820]⟩, none),
+  (⟨.pellPositive, [.int 41, .int 2049, .int 320, .int 1, .int 2049, .int 320]⟩, none),
+  (⟨.pellPositive, [.int 46, .int 24335, .int 3588, .int 1, .int 24335, .int 3588]⟩, none),
+  (⟨.pellPositive, [.int 53, .int 66249, .int 9100, .int 1, .int 66249, .int 9100]⟩, none),
+  (⟨.pellPositive, [.int 61, .int 1766319049, .int 226153980, .int 1, .int 1766319049, .int 226153980]⟩, none),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 5, .int 3363, .int 2378]⟩, none),
+  (⟨.pellNegative, [.int 2, .int 1, .int 1, .int 1, .int 1, .int 1]⟩, none),
+  (⟨.pellNegative, [.int 5, .int 2, .int 1, .int 1, .int 2, .int 1]⟩, none),
+  (⟨.pellNegative, [.int 10, .int 3, .int 1, .int 1, .int 3, .int 1]⟩, none),
+  (⟨.pellNegative, [.int 13, .int 18, .int 5, .int 1, .int 18, .int 5]⟩, none),
+  (⟨.pellNegative, [.int 17, .int 4, .int 1, .int 1, .int 4, .int 1]⟩, none),
+  (⟨.pellNegative, [.int 29, .int 70, .int 13, .int 1, .int 70, .int 13]⟩, none),
+  (⟨.pellNegative, [.int 41, .int 32, .int 5, .int 1, .int 32, .int 5]⟩, none),
+  (⟨.pellNegative, [.int 53, .int 182, .int 25, .int 1, .int 182, .int 25]⟩, none),
+  (⟨.pellNegative, [.int 61, .int 29718, .int 3805, .int 1, .int 29718, .int 3805]⟩, none),
+  (⟨.pellNegative, [.int 13, .int 18, .int 5, .int 3, .int 23382, .int 6485]⟩, none),
+  (⟨.negPellObstruction, [.int 4, .int 0, .int 1, .int 0]⟩, none),
+  (⟨.negPellObstruction, [.int 8, .int 0, .int 2, .int 0]⟩, none),
+  (⟨.negPellObstruction, [.int 20, .int 0, .int 5, .int 0]⟩, none),
+  (⟨.negPellObstruction, [.int 52, .int 0, .int 13, .int 0]⟩, none),
+  (⟨.negPellObstruction, [.int 100, .int 0, .int 25, .int 0]⟩, none),
+  (⟨.negPellObstruction, [.int 3, .int 1, .int 3, .int 1]⟩, none),
+  (⟨.negPellObstruction, [.int 6, .int 1, .int 3, .int 1]⟩, none),
+  (⟨.negPellObstruction, [.int 7, .int 1, .int 7, .int 2]⟩, none),
+  (⟨.negPellObstruction, [.int 21, .int 1, .int 7, .int 2]⟩, none),
+  (⟨.negPellObstruction, [.int 46, .int 1, .int 23, .int 4]⟩, none),
+  (⟨.negPellObstruction, [.int 1955, .int 1, .int 23, .int 4]⟩, none),
+  (⟨.negPellObstruction, [.int 2134, .int 1, .int 11, .int 3]⟩, none),
+  (⟨.reciprocity, [.int 3, .int 1, .int 5, .int 2, .int (-1), .int (-1), .int 1, .int 1]⟩, none),
+  (⟨.reciprocity, [.int 3, .int 1, .int 7, .int 2, .int (-1), .int 1, .int 2, .int 1]⟩, none),
+  (⟨.reciprocity, [.int 5, .int 2, .int 7, .int 2, .int (-1), .int (-1), .int 3, .int 3]⟩, none),
+  (⟨.reciprocity, [.int 5, .int 2, .int 11, .int 3, .int 1, .int 1, .int 6, .int 4]⟩, none),
+  (⟨.reciprocity, [.int 7, .int 2, .int 11, .int 3, .int (-1), .int 1, .int 8, .int 7]⟩, none),
+  (⟨.reciprocity, [.int 13, .int 3, .int 17, .int 4, .int 1, .int 1, .int 24, .int 24]⟩, none),
+  (⟨.reciprocity, [.int 19, .int 4, .int 23, .int 4, .int (-1), .int 1, .int 50, .int 49]⟩, none),
+  (⟨.reciprocity, [.int 61, .int 7, .int 53, .int 7, .int (-1), .int (-1), .int 389, .int 391]⟩, none),
+  (⟨.reciprocity, [.int 101, .int 10, .int 103, .int 10, .int (-1), .int (-1), .int 1275, .int 1275]⟩, none),
+  (⟨.reciprocity, [.int 199, .int 14, .int 197, .int 14, .int (-1), .int (-1), .int 4851, .int 4851]⟩, none),
+  (⟨.gaussianSplit, [.int 2, .int 1, .int 1, .int 1]⟩, none),
+  (⟨.gaussianSplit, [.int 5, .int 2, .int 1, .int 2]⟩, none),
+  (⟨.gaussianSplit, [.int 13, .int 3, .int 2, .int 3]⟩, none),
+  (⟨.gaussianSplit, [.int 17, .int 4, .int 1, .int 4]⟩, none),
+  (⟨.gaussianSplit, [.int 29, .int 5, .int 2, .int 5]⟩, none),
+  (⟨.gaussianSplit, [.int 61, .int 7, .int 5, .int 6]⟩, none),
+  (⟨.gaussianSplit, [.int 1009, .int 31, .int 15, .int 28]⟩, none),
+  (⟨.gaussianSplit, [.int 10009, .int 100, .int 3, .int 100]⟩, none),
+  (⟨.eisensteinSplit, [.int 3, .int 1, .int 1, .int 1]⟩, none),
+  (⟨.eisensteinSplit, [.int 7, .int 2, .int 1, .int 2]⟩, none),
+  (⟨.eisensteinSplit, [.int 13, .int 3, .int 1, .int 3]⟩, none),
+  (⟨.eisensteinSplit, [.int 19, .int 4, .int 2, .int 3]⟩, none),
+  (⟨.eisensteinSplit, [.int 31, .int 5, .int 1, .int 5]⟩, none),
+  (⟨.eisensteinSplit, [.int 61, .int 7, .int 4, .int 5]⟩, none),
+  (⟨.eisensteinSplit, [.int 1009, .int 31, .int 8, .int 27]⟩, none),
+  (⟨.eisensteinSplit, [.int 10009, .int 100, .int 48, .int 67]⟩, none),
+  (⟨.squaresObstruction, [.int 3, .int 2, .int 0, .int 0]⟩, none),
+  (⟨.squaresObstruction, [.int 7, .int 2, .int 1, .int 0]⟩, none),
+  (⟨.squaresObstruction, [.int 1003, .int 2, .int 250, .int 0]⟩, none),
+  (⟨.squaresObstruction, [.int 7, .int 3, .int 0, .int 0]⟩, none),
+  (⟨.squaresObstruction, [.int 15, .int 3, .int 0, .int 1]⟩, none),
+  (⟨.squaresObstruction, [.int 28, .int 3, .int 1, .int 0]⟩, none),
+  (⟨.squaresObstruction, [.int 496, .int 3, .int 2, .int 3]⟩, none),
+  (⟨.squaresObstruction, [.int 49283072, .int 3, .int 10, .int 5]⟩, none),
+  (⟨.cfConvergent, [.ints [], .int 1, .int 0, .int 1]⟩, some .cfLength),
+  (⟨.cfConvergent, [.ints [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], .int 1, .int 1, .int (-1)]⟩, some .cfLength),
+  (⟨.cfConvergent, [.ints [3, 0, 15], .int 3, .int 1, .int (-1)]⟩, some .cfQuotient),
+  (⟨.cfConvergent, [.ints [3, 7, -1], .int 1, .int 1, .int (-1)]⟩, some .cfQuotient),
+  (⟨.cfConvergent, [.ints [3, 7, 15, 1], .int 356, .int 113, .int 1]⟩, some .cfNumerator),
+  (⟨.cfConvergent, [.ints [3, 7, 15, 1], .int 355, .int 114, .int 1]⟩, some .cfDenominator),
+  (⟨.cfConvergent, [.ints [3, 7, 15, 1], .int 355, .int 113, .int (-1)]⟩, some .cfSign),
+  (⟨.pellPositive, [.int 1, .int 2, .int 1, .int 1, .int 2, .int 1]⟩, some .pellDiscriminant),
+  (⟨.pellPositive, [.int (-61), .int 1, .int 0, .int 1, .int 1, .int 0]⟩, some .pellDiscriminant),
+  (⟨.pellPositive, [.int 61, .int 1, .int 0, .int 1, .int 1, .int 0]⟩, some .pellBase),
+  (⟨.pellPositive, [.int 61, .int 1766319049, .int 226153981, .int 1, .int 1766319049, .int 226153981]⟩, some .pellBase),
+  (⟨.pellPositive, [.int 9, .int 3, .int 1, .int 1, .int 3, .int 1]⟩, some .pellBase),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 0, .int 1, .int 0]⟩, some .pellExponent),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 65, .int 1, .int 0]⟩, some .pellExponent),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 2, .int 17, .int 13]⟩, some .pellPower),
+  (⟨.pellPositive, [.int 2, .int 3, .int 2, .int 1, .int 3, .int (-2)]⟩, some .pellPower),
+  (⟨.pellNegative, [.int 1, .int 0, .int 1, .int 1, .int 0, .int 1]⟩, some .pellDiscriminant),
+  (⟨.pellNegative, [.int 61, .int 1766319049, .int 226153980, .int 1, .int 1766319049, .int 226153980]⟩, some .pellBase),
+  (⟨.pellNegative, [.int 2, .int 1, .int 1, .int 2, .int 3, .int 2]⟩, some .pellParity),
+  (⟨.pellNegative, [.int 2, .int 1, .int 1, .int 3, .int 7, .int 6]⟩, some .pellPower),
+  (⟨.negPellObstruction, [.int 12, .int 2, .int 3, .int 0]⟩, some .badMode),
+  (⟨.negPellObstruction, [.int 14, .int 0, .int 3, .int 0]⟩, some .obstructionFactor),
+  (⟨.negPellObstruction, [.int 12, .int 0, .int 3, .int 1]⟩, some .unusedField),
+  (⟨.negPellObstruction, [.int 34, .int 1, .int 17, .int 4]⟩, some .obstructionResidue),
+  (⟨.negPellObstruction, [.int 34, .int 1, .int 7, .int 2]⟩, some .obstructionDivisor),
+  (⟨.negPellObstruction, [.int 30, .int 1, .int 15, .int 3]⟩, some .notPrime),
+  (⟨.negPellObstruction, [.int 78, .int 1, .int 39, .int 6]⟩, some .notPrime),
+  (⟨.negPellObstruction, [.int 78, .int 1, .int 39, .int 2]⟩, some .trialBound),
+  (⟨.negPellObstruction, [.int 7, .int 1, .int 1, .int 0]⟩, some .notPrime),
+  (⟨.reciprocity, [.int 2003, .int 44, .int 3, .int 1, .int 1, .int 1, .int 0, .int 0]⟩, some .primeTooLarge),
+  (⟨.reciprocity, [.int 15, .int 3, .int 7, .int 2, .int 1, .int 1, .int 0, .int 0]⟩, some .notPrime),
+  (⟨.reciprocity, [.int 13, .int 2, .int 7, .int 2, .int 1, .int 1, .int 0, .int 0]⟩, some .trialBound),
+  (⟨.reciprocity, [.int 2, .int 1, .int 7, .int 2, .int 1, .int 1, .int 3, .int 0]⟩, some .evenPrime),
+  (⟨.reciprocity, [.int 7, .int 2, .int 7, .int 2, .int 0, .int 0, .int 3, .int 3]⟩, some .equalPrimes),
+  (⟨.reciprocity, [.int 3, .int 1, .int 5, .int 2, .int (-1), .int (-1), .int 2, .int 1]⟩, some .latticeSumFirst),
+  (⟨.reciprocity, [.int 3, .int 1, .int 5, .int 2, .int (-1), .int (-1), .int 1, .int 0]⟩, some .latticeSumSecond),
+  (⟨.reciprocity, [.int 3, .int 1, .int 5, .int 2, .int 1, .int (-1), .int 1, .int 1]⟩, some .symbolFirst),
+  (⟨.reciprocity, [.int 3, .int 1, .int 5, .int 2, .int (-1), .int 1, .int 1, .int 1]⟩, some .symbolSecond),
+  (⟨.gaussianSplit, [.int 13, .int 3, .int 2, .int 4]⟩, some .splitNorm),
+  (⟨.gaussianSplit, [.int 7, .int 2, .int 2, .int 1]⟩, some .splitNorm),
+  (⟨.gaussianSplit, [.int 25, .int 5, .int 3, .int 4]⟩, some .notPrime),
+  (⟨.eisensteinSplit, [.int 7, .int 2, .int 2, .int 2]⟩, some .splitNorm),
+  (⟨.eisensteinSplit, [.int 7, .int 2, .int 1, .int (-2)]⟩, some .splitNorm),
+  (⟨.eisensteinSplit, [.int 49, .int 7, .int 3, .int 5]⟩, some .notPrime),
+  (⟨.squaresObstruction, [.int 5, .int 2, .int 1, .int 0]⟩, some .obstructionResidue),
+  (⟨.squaresObstruction, [.int 7, .int 2, .int 1, .int 1]⟩, some .unusedField),
+  (⟨.squaresObstruction, [.int 7, .int 4, .int 1, .int 0]⟩, some .badMode),
+  (⟨.squaresObstruction, [.int 7, .int 3, .int (-1), .int 0]⟩, some .formExponent),
+  (⟨.squaresObstruction, [.int 6, .int 3, .int 0, .int 0]⟩, some .formValue),
+  (⟨.unknown, [.int 2, .int 3, .int 2]⟩, some .unknownKind),
+  (⟨.unknown, []⟩, some .unknownKind),
+  (⟨.gaussianSplit, [.int 13, .int 3, .int 2]⟩, some .fieldCount),
+  (⟨.gaussianSplit, [.int 13, .int 3, .int 2, .int 3, .int 0]⟩, some .fieldCount),
+  (⟨.reciprocity, []⟩, some .fieldCount),
+  (⟨.gaussianSplit, [.other, .int 3, .int 2, .int 3]⟩, some .fieldType),
+  (⟨.eisensteinSplit, [.int 7, .other, .int 1, .int 2]⟩, some .fieldType),
+  (⟨.squaresObstruction, [.int 7, .int 2, .other, .int 0]⟩, some .fieldType),
+  (⟨.cfConvergent, [.int 3, .int 3, .int 1, .int (-1)]⟩, some .fieldType),
+  (⟨.pellPositive, [.ints [2], .int 3, .int 2, .int 1, .int 3, .int 2]⟩, some .fieldType),
+  (⟨.cfConvergent, [.other, .int 22, .int 7, .int 1]⟩, some .fieldType)
+]
+
+/-- The kernel evaluates `check` on every row and finds the stated verdict. -/
+theorem suite_agree : agrees suite = true := by decide +kernel
+
+theorem suite_length : suite.length = 143 := by decide +kernel
+
+/-- Every accepted row proves its claim. -/
+theorem suite_claims {c : Certificate} (h : (c, none) ∈ suite) : Claim c :=
+  claims_of_agrees suite_agree h
+
+/-- A verdict that differs from the given one. -/
+def otherVerdict : Option Fault → Option Fault
+  | none => some .unknownKind
+  | some _ => none
+
+/-- Control: after every expected verdict is changed, no row agrees. -/
+theorem suite_control : (suite.all fun e => !decide (check e.1 = otherVerdict e.2)) = true := by
+  decide +kernel
+
+end DiophantineReciprocity

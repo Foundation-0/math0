@@ -1,0 +1,11 @@
+stored certificates: 143 accepted: 83
+random mutants: 1200 accepted: 82 fault codes hit: 29 of 30
+Lean files match the Python verdicts: 7
+reciprocity: 45 odd primes, 1980 ordered pairs
+best approximation: 81728 comparisons, barrier attained 526 times
+Pell: nonsquare d < 200: 37 solvable, 144 obstructed, neither: [34, 146, 178, 194]
+least solutions: 17 discriminants
+forms: n <= 2000: 619 two-square, 519 Loeschian, 332 not three-square
+division: largest N(r)/N(b): Gaussian 1/2, Eisenstein 49/75
+lean files sha256: 223d03bc5fd0cf67da2e841ff52c2c68ce476821dcca571d420f8ac19fbe1822
+all checks passed
