@@ -1,0 +1,30 @@
+python3 -I -B tests/check.py
+1 1 UNSAT
+1 1 UNSAT
+1 1 UNSAT
+2 5 UNSAT
+six product controls passed
+rectangle controls passed
+weight-19 control passed
+sparse and dense exports passed
+PASS
+python3 -I -O -B tests/check.py
+1 1 UNSAT
+1 1 UNSAT
+1 1 UNSAT
+2 5 UNSAT
+six product controls passed
+rectangle controls passed
+weight-19 control passed
+sparse and dense exports passed
+PASS
+python3 -I -B -W error tests/check.py
+1 1 UNSAT
+1 1 UNSAT
+1 1 UNSAT
+2 5 UNSAT
+six product controls passed
+rectangle controls passed
+weight-19 control passed
+sparse and dense exports passed
+PASS
