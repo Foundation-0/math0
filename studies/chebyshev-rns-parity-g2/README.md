@@ -4,7 +4,7 @@ Standalone Lean 4.37.1 (`import Init` only) formalization and exact Python verif
 
 This study proves that replacing the five smallest odd primes in an 8-bit residue number system with maximal prime powers below 256 raises capacity from 341.88 to 362.83 bits with zero extra channels, equals `lcm(1..256)`, and bounds every pairwise-coprime single-byte pool.
 
-It also formalizes the mod-2 Cartan ramification split between `D_4` and `E_8`, proves shared-memory bank-conflict laws for modular affine swizzling on 32 and coprime-6 bank counts, and constructs an infinite-order rational `G_2` octonion automorphism preserving the associative 3-form.
+It also formalizes the mod-2 Cartan ramification split between `D_4` and `E_8`, proves modular arithmetic and injectivity lemmas for affine bank maps, and checks concrete bank-multiplicity grids in the independent Python engine, and constructs an infinite-order rational `G_2` octonion automorphism preserving the associative 3-form.
 
 ## Contents
 
@@ -14,9 +14,9 @@ It also formalizes the mod-2 Cartan ramification split between `D_4` and `E_8`, 
 
   - Section 2 (Mod-2 Cartan ramification): proves `det_cD4` (`4`), `det_cE8` (`1`), `cartan_mod2_dichotomy`, `e8_left_inverse`, `e8_right_inverse`, `e8_radical_trivial`, `d4_radical_two_bits`, and `d4_radical_nontrivial`.
 
-  - Section 2b (Affine SRAM swizzle): proves `even_bank_odd_slope_obstruction`, `bank32_affine_lower_bound` (diagonal conflict `>= 4`, product `>= 8`), `bank32_xor_diag_crash` (32-way crash), sharp `(1, 1, 4, 2)` attainment at `a = 3`, universal 4-axis injectivity at `a = 2` for every `N` coprime to 6, and `kishnawi_31_all_four_axes` (`(1, 1, 1, 1)` on 31 banks).
+  - Section 2b (Affine SRAM swizzle): proves `even_bank_odd_slope_obstruction`, `bank32_affine_lower_bound` (odd-slope gcd maximum `>= 4`, product `>= 8`), `bank32_xor_diag_crash` (all diagonal indices map to zero), the `a = 3` row/column injectivity and gcd identities (4 and 2), universal 4-axis injectivity at `a = 2` for every `N` coprime to 6, and `kishnawi_31_all_four_axes`. The actual `(1,1,4,2)` multiplicities for slope 3 and `(1,1,1,1)` for 31 banks are concrete Python grid checks, not Lean conflict-count optimality theorems. No hardware performance or conflict timing is claimed.
 
-  - Section 3 (Infinite-order `G_2(Q)` automorphism and `S4M-03`): proves `g2Rot5_mul_hom`, `g2Rot5_normSq`, `g2Rot5_re_invariant`, `g2Rot5_phi3_invariant`, `g2Shift_mul_hom`, the mod-5 induction (`g2Rot5Pow_mod5`) yielding `g2Rot5_infinite_order`, `phi3_chiral_separation`, `s4m03_quotient_dimensions`, and `SU(4)` norm preservation.
+  - Section 3 (Infinite-order `G_2(Q)` automorphism and `S4M-03`): proves `g2Rot5_mul_hom`, `g2Rot5_normSq`, `g2Rot5_re_invariant`, `g2Rot5_phi3_invariant`, `g2Shift_mul_hom`, the mod-5 induction (`g2Rot5Pow_mod5`) yielding `g2Rot5_infinite_order`, `phi3_chiral_separation`, and norm preservation for the implemented unitary generators. `s4m03_quotient_dimensions` checks subtraction on literal dimension values only; no group action, orbit or quotient dimension is proved by that lemma.
 
 - `check_axioms.lean`: 58 lines, standalone axiom audit printing axioms for all 56 public theorems without modifying the main Lean file.
 
