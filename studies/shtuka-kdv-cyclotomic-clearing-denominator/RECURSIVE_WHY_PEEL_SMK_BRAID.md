@@ -1,0 +1,20 @@
+# Four tests for an exact transfer
+
+The longer companion develops each question recursively. Here each row keeps the witness fixed until the stated perturbation. A failed stronger claim and an open boundary have different outcomes.
+
+* **T1 prototype/bug split.** Compute a positive case and the smallest nearby failure. A wrong sign, endpoint or missing hypothesis is a bug in the inference.
+* **T2 basis/metric swap.** Transport all maps through a basis change. Then change the metric or the test while retaining the operator. Record which conclusion survives.
+* **T3 dual/quotient inversion.** Pass to the dual or the visible quotient. Try to recover the original data and exhibit the exact kernel or obstruction.
+* **T4 explicit true-bedrock certificate or FALSE_BEDROCK_SUSPECT open boundary.** Accept a transfer only with the stated hypotheses and a proof or exact witness. The open label marks a missing implication, never a proof of its negation.
+
+| Question | T1 prototype/bug split | T2 basis/metric swap | T3 dual/quotient inversion | T4 certificate or open boundary |
+|---|---|---|---|---|
+| Does shortness select a self-dual line? | Multiplication by \(1+x\) fixes \((x)\). At tolerance one every line passes. | Keep the operator and swap residue for the identity Gram. The line stays fixed but ceases to be self-dual. | Orthogonal reversal negates both-flag position. With a radical the inverse test sees only the quotient. | **TRUE_BEDROCK** under the allocation, cyclicity, plateau and adjoint criteria of Theorem A. |
+| Can one recover the generator of a modified moment functional? | \(X-z\) acts by a shift minus a scalar. A zero of \(g(z)\) destroys full rank. | Replace coordinates by the residue dual basis. The trace matrix becomes multiplication by \(g'\) up to a unit basis map. | The invisible ideal is \(\ker M_{g'}\). A functional outside its integral trace image gives a cokernel class. | **TRUE_BEDROCK** by the universal coefficient identity of Theorem B. |
+| Does a Wronskian imply KdV? | Paired roots pass. The row with roots 1 and 2 in Theorem B has residual \(-4\). | Invertible constant row operations scale the determinant by a constant, leaving its logarithmic derivative unchanged. | Divide by the monic row annihilator. A nonzero remainder measures failure of invariance under the second derivative. | **TRUE_BEDROCK** for the invariant span where the Wronskian is invertible. **NO_FORCED_LINK** to a global curve. |
+| Can the determinant price an inverse phase? | At \(m=5\) the same determinant gives denominators 1 and 5. | Pass from the power Gram to the inverse-power Gram and then to local uniformizer coordinates. | Modulo \(g'A\) the phase class has integer order \(D\), detected by all dual tests at the largest Smith exponent. | **TRUE_BEDROCK** by Theorems C and D. The least \(D>0\) satisfies \(m\mid24jD^2\). |
+| Do finite lifts recover an integral functional? | Equal total Smith lengths can have different last exponents. | Smith coordinates preserve image size at every width. Rank alone loses these data. | A separate projection at each width lifts a common residue on the profinite example. All integral continuous tests vanish. | **TRUE_BEDROCK** for finite torsion by Theorem D. Unrestricted separate liftability is refuted. |
+| Can a two-site price or an arithmetic bound force a global statement? | Equal-rank matrices have equal two-site prices. Scalar seeds on opposite sides of the cut have identical phases. | Replace the rank statistic by the truncated index, or a signed sum by its absolute majorant. These change the tests. | The scalar image has perfect trace but misses rank-one projectors. The phase array forgets scalar weight. | **FALSE_BEDROCK_SUSPECT** for global fullness and sharpness of \(3a/8\) from these inputs. **NO_FORCED_LINK** without categorical or analytic hypotheses. |
+
+The stopping point is the last reversible operation or the displayed obstruction to reversing it. Exhaustive enumeration certifies the finite instances. The universal claims use the proofs in the report.
+
