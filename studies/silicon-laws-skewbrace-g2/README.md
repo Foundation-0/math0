@@ -1,6 +1,6 @@
-# Silicon Conservation Laws, Non-Abelian Skew Braces, and Spin(6) / G_2 Quotient Walls
+# Silicon Conservation Laws, Non-Abelian Skew Braces, and Finite Symmetry Witnesses
 
-Standalone Lean 4.37.1 (`import Init` only) formalization (484 public theorems across three modules) and two exact Python verifiers covering mod-2 Cartan ramification, signed `int32` and RNS norm conservation, non-abelian skew-brace Yang-Baxter solutions, and `S^7 / G_2` and `S^7 / Spin(6)` orbit-collapse theorems.
+Standalone Lean 4.37.1 (`import Init` only) formalization (484 public theorems across three modules) and two exact Python verifiers covering mod-2 Cartan ramification, signed `int32` and RNS norm conservation, non-abelian skew-brace Yang-Baxter solutions, and finite signed-permutation symmetry witnesses on integer octonions and Gaussian-coordinate vectors. No full sphere orbit-collapse theorem is established.
 
 ## Contents
 
@@ -20,9 +20,9 @@ Standalone Lean 4.37.1 (`import Init` only) formalization (484 public theorems a
 
 - `Spin6G2QuotientWall.lean`: 2,022 lines, 242 public theorems, `import Init` only, zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, zero `maxHeartbeats` overrides.
 
-  - Octonion Fano algebra and `G_2` automorphisms: proves `fano_pair`, `fano_multiplication_table`, `octonion_nonassociative`, `G_2` invariance of `Re(x)` and associative 3-form `phi`, and chiral 3-form separation invisible to pairwise dot products.
+  - Octonion Fano algebra and `G_2` automorphisms: proves `fano_pair`, `fano_multiplication_table`, `octonion_nonassociative`, preservation of real part, product, dot product and associative 3-form `phi` by the six explicit octonion maps `so3`, `to4`, `to5`, `to6`, `to7`, `sign1`, and chiral 3-form separation invisible to pairwise dot products.
 
-  - `Spin(6) ~= SU(4)` collapse: proves `spin6_diagonal_quadratic_is_norm`, `spin6_quadratic_constant_on_sphere`, `spin6_plane_cross_term_vanishes`, `spin6_no_linear_invariant`, `spin6_router_blind_on_axes`, and `spin6_pair_herm_not_norm`.
+  - Finite monomial subgroup invariants (not transitivity of `Spin(6)` or `SU(4)`): proves `spin6_diagonal_quadratic_is_norm`, `spin6_quadratic_constant_on_sphere`, `spin6_plane_cross_term_vanishes`, `spin6_no_linear_invariant`, `spin6_router_blind_on_axes`, and `spin6_pair_herm_not_norm`. The hypotheses use four specific signed-permutation generators; the conclusions concern diagonal quadratics, linear forms, selected cross terms and axis points, not arbitrary invariant functions on the sphere. For example the sum of fourth powers of coordinate moduli is invariant under the monomial generators but is 1 at `(1,0,0,0)` and `337/625` at `(3/5,4/5,0,0)`. `g2_integer_unit_factored_by_real` covers only 16 integer unit octonions, not the real unit sphere. `dim_g2_orbit` and `dim_spin6_orbit` check arithmetic on specified dimension constants only.
 
 - `check_axioms.lean`: 488 lines, prints axioms for all 484 public theorems across all three modules.
 
