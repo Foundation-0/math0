@@ -1,0 +1,10 @@
+name = "laver_tables_tower"
+version = "1.0.0"
+defaultTargets = ["LaverTablesTower"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "LaverTablesTower"
