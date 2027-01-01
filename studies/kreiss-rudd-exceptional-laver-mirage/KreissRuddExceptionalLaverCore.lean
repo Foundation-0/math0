@@ -997,11 +997,9 @@ theorem paper02_phi120_divides_x60_plus_1 :
       prod == target) = true := by
   decide
 
-/-- Sparse single-exponent reduction of `X^e (mod Phi_120)` evaluated directly on
-    exponents `e % 60`: certifies `T (k=11), O (k=23), I (k=59)` coincidences and
-    a non-vanishing control (`k=1, t=30`, residue `2(zeta^60 + 1 - 1 - zeta^60)`? No,
-    `2(zeta^60 + 1) - 2(1 + zeta^60)` vanishes at `t=30`, whereas `k=1, t=20` gives
-    `2(zeta^40 + 1 - 1 - zeta^80) = 2(zeta^40 + zeta^20) = 2 != 0`)! -/
+/-- Finite exponent-congruence checks modulo 120 for the listed T, O and I
+    witnesses. The control at k=1, t=20 checks that residues 40 and 80 differ;
+    this statement does not evaluate a cyclotomic polynomial residue. -/
 theorem paper02_phi120_coincidence_witnesses :
     -- T (L=12, k=11): (k+1)*t ≡ 0 (mod 120) and (k-1)*t ≡ 120 - 2t (mod 120)
     [30, 20, 20].all (fun t => ((12 * t) % 120 == 0) && ((10 * t) % 120 == (120 - 2 * t) % 120)) = true ∧
