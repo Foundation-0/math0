@@ -1,0 +1,19 @@
+2x2x2 p=2 all                      duals=256      max|S|=27     maxdimK=19     dimK>0=28       xchk=85     hits=0
+2x2x3 p=2 all                      duals=4096     max|S|=63     maxdimK=51     dimK>0=736      xchk=280    hits=0
+2x3x3 p=2 slices                   duals=2110     max|S|=147    maxdimK=129    dimK>0=676      xchk=20     hits=0
+3x3x3 p=2 slices                   duals=831982   max|S|=343    maxdimK=316    dimK>0=154190   xchk=427    hits=0
+3x4x4 p=2 structured               duals=10005    max|S|=1575   maxdimK=1527   dimK>0=7282     xchk=2030   hits=0
+4x4x4 p=2 structured               duals=30007    max|S|=3375   maxdimK=3311   dimK>0=21081    xchk=4322   hits=0
+4x4x5 p=2 structured               duals=8005     max|S|=6975   maxdimK=6895   dimK>0=5640     xchk=1039   hits=0
+5x5x5 p=2 structured               duals=4005     max|S|=29791  maxdimK=29666  dimK>0=2589     xchk=95     hits=0
+2x2x2x2 p=2 all                    duals=65536    max|S|=81     maxdimK=65     dimK>0=9136     xchk=206    hits=0
+2x2x2x3 p=2 slices                 duals=108206   max|S|=189    maxdimK=165    dimK>0=27598    xchk=71     hits=0
+2x2x3x3 p=2 structured             duals=20005    max|S|=441    maxdimK=405    dimK>0=14851    xchk=5004   hits=0
+3x3x3x3 p=2 structured             duals=8005     max|S|=2401   maxdimK=2320   dimK>0=5484     xchk=1041   hits=0
+2x2x2 p=3 all                      duals=6561     max|S|=64     maxdimK=56     dimK>0=705      xchk=100    hits=0
+2x2x3 p=3 slices                   duals=211      max|S|=208    maxdimK=196    dimK>0=81       xchk=24     hits=0
+2x3x3 p=3 slices                   duals=45256    max|S|=676    maxdimK=658    dimK>0=7792     xchk=282    hits=0
+3x3x3 p=3 structured               duals=20005    max|S|=2197   maxdimK=2170   dimK>0=11779    xchk=3824   hits=0
+2x2x2x2 p=3 slices                 duals=899541   max|S|=256    maxdimK=240    dimK>0=33921    xchk=99     hits=0
+2x2x2 p=5 slices                   duals=963      max|S|=216    maxdimK=208    dimK>0=169      xchk=75     hits=0
+TOTAL HITS 0
