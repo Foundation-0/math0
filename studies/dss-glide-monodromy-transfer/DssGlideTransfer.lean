@@ -1,5 +1,7 @@
 /-
-Exact DSS scaling, glide-monodromy parity, and smooth-weight coercivity.
+Exact exponent arithmetic, glide parity, and coefficient inequalities.
+No PDE, function space, profile, differential operator or coercivity estimate
+is formalised. Any PDE-to-coefficient identification is a modelling assumption.
 
 Pure Init. No imports, no `sorry`, no `admit`, no custom `axiom`, no `native_decide`.
 Exponents are integer fraction pairs. Every statement is quantified in the dimension `d`,
@@ -14,7 +16,7 @@ equations.
 Drift convention. On the weighted profile, `∂_s = -p - μ y·∇` has exterior abscissa
 `λ = -p + μ (d/2 + w)`. The `(1/2) y·∇` normalization rescales `c₀ = p / (2μ)`, and the
 brief coefficient `κ = 2 c₀ - (d + 2w)/2` then satisfies `κ = -2 λ` up to a positive
-denominator factor. Exterior coercivity is `κ > 0`, equivalently `λ < 0`.
+denominator factor. The coefficient sign condition is `κ > 0`, equivalently `λ < 0`; operator coercivity is not proved.
 -/
 
 namespace DssGlideTransfer

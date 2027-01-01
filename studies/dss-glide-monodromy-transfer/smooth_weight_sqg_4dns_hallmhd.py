@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact boundary of the DSS weighted-coercivity machine.
+"""Coefficient arithmetic and exploratory radial spectral checks.
 
-Four regimes, all checked in rational arithmetic plus one radial spectral test:
+Four model-dependent coefficient regimes, with rational checks and floating-point radial FEM evidence:
 
 1. 2D modified SQG at (beta, alpha) = (3/2, 5/8), smooth weight <y>^{2w}.
 2. 4D Navier-Stokes at alpha = 1, polynomial weight and smooth weight.
@@ -1079,7 +1079,7 @@ def spectral_window() -> dict[str, float]:
 
 
 # ---------------------------------------------------------------------------
-# Planted defects
+# Failure-path controls (not mutation tests)
 # ---------------------------------------------------------------------------
 
 def _expect_failure(fn, msg: str) -> None:
@@ -1087,10 +1087,11 @@ def _expect_failure(fn, msg: str) -> None:
         fn()
     except CheckFailure:
         return
-    raise CheckFailure("planted defect was not caught: " + msg)
+    raise CheckFailure("failure-path control was not caught: " + msg)
 
 
-def planted_defects() -> int:
+def failure_path_controls() -> int:
+    """Check that intentionally false comparisons raise, not checker sensitivity."""
     caught = 0
 
     def bad_dil():
@@ -1166,7 +1167,7 @@ def main() -> int:
     hall = check_hall()
     poly = check_polytope()
     spec = spectral_window()
-    caught = planted_defects()
+    caught = failure_path_controls()
 
     den = 10 ** 8
     j_lo_s = floor_denom(smooth["J_lower"], den)
@@ -1207,7 +1208,7 @@ def main() -> int:
         "hall_lorentz_deficit": str(hall["lorentz_deficit_when_hall_balanced"]),
         "boussinesq_lambda_-1/2": str(poly["boussinesq_lambda_at_ns_weight"]),
         "polytope_length_d_ge_2": str(poly["length_d_ge_2"]),
-        "planted_caught": str(caught),
+        "false_comparison_controls_caught": str(caught),
         "spec_w-2.0": f"{spec['-2.0']:.8f}",
         "spec_w-4.0": f"{spec['-4.0']:.8f}",
         "spec_w-3.2": f"{spec['-3.2']:.8f}",
