@@ -1,7 +1,9 @@
 /-
 Pure-`Init` Lean 4.37.1 formalization of the width-3 cyclic product field,
 the (a,b) chirality wall for the quadratic energy, diagonal weight rigidity,
-and the mod-6 count `dim Q_2(N) = g(g+1)/2 + gcd(2,N)`.
+with invariant constructions and arithmetic evaluations of the proposed mod-6
+dimension formula `g(g+1)/2 + gcd(2,N)`. No invariant space, independence,
+spanning, or dimension theorem is formalized here.
 
 No Mathlib, no `sorry`, no custom `axiom`, no `native_decide`.
 -/
@@ -892,7 +894,7 @@ theorem weight_rigidity_iff {N : Nat} (w : Nat → Int) (hN : 4 ≤ N) :
       cycle_constant_of_steps w (by omega) hdiff
     exact constant_weight_conserves w u (w 0) (by omega) hconst
 
--- Dimension formula. `g = gcd(N, 3)`, `p2 = gcd(N, 2)`.
+-- Proposed dimension formula (arithmetic definition only). `g = gcd(N, 3)`, `p2 = gcd(N, 2)`.
 
 def g3 (N : Nat) : Nat := Nat.gcd N 3
 def p2 (N : Nat) : Nat := Nat.gcd N 2
@@ -927,7 +929,7 @@ theorem mod_three_of_mod_six (N : Nat) : N % 3 = (N % 6) % 3 := by
   rw [hleft, Nat.add_mod, h6, Nat.zero_add, Nat.mod_mod]
 
 /-- For every `N`, the quadratic-count formula equals the residue table
-`8, 2, 3, 7, 3, 2` at `N mod 6`. The exhaustion theorem uses this for `N ≥ 4`. -/
+`8, 2, 3, 7, 3, 2` at `N mod 6`. This evaluates the proposed formula, not the dimension of an invariant space. -/
 theorem dimQ2_mod6 (N : Nat) : dimQ2 N = mod6Dim (N % 6) := by
   have h2 : Nat.gcd N 2 = Nat.gcd ((N % 6) % 2) 2 := by
     rw [gcd_mod_self, mod_two_of_mod_six]
@@ -957,7 +959,7 @@ theorem dimQ2_certified_lengths :
 
 def symDim (N : Nat) : Nat := N * (N + 1) / 2
 
-/-- `N = 3` is outside Theorem W3: `P ≡ 0`, and the formula returns 7 against ambient dimension 6. -/
+/-- The proposed formula is restricted to `N ≥ 4`: at `N = 3`, `P ≡ 0`, and the formula returns 7 against ambient dimension 6. -/
 theorem n3_formula_exceeds_ambient :
     dimQ2 3 = 7 ∧ symDim 3 = 6 ∧ symDim 3 < dimQ2 3 := by
   decide

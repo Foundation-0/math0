@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Exact R4 certificate for the width-3 triad, the chirality wall, and Theorem W3.
+"""Exact R4 finite checks for the width-3 triad and chirality wall.
+The wall-nullity checks compare the proposed dimension formula for N=4..10;
+these finite checks do not prove a general invariant-space dimension theorem.
 
 Stdlib only. Integer and Fraction arithmetic. No bare asserts.
 """
