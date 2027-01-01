@@ -7,9 +7,8 @@ import Init
 Standalone pure-`Init` Lean 4.37.1 formalization covering four cross-tradition exact results:
 1. Vicarious equant Fourier-logarithm jet through `O(e^5)` and universal cubic curve obstruction
    against Kepler's equation of center (refuting bisection `O(e^2)` cancellation and proving
-   neither `e^3` harmonic is attainable at any rational parameter, nor simultaneously over `R`).
-2. al-Kishnawi affine shared-memory bank swizzle `(c + a * r) mod N`: universal four-way
-   conflict-free equivalence with `gcd(N, 6) = 1` (ruling out `N = 32`, certifying `N = 31, a = 2`).
+   neither `e^3` harmonic is attainable at any rational parameter; the series itself is derived in Python).
+2. al-Kishnawi affine shared-memory bank swizzle `(c + a * r) mod N`: coprime-stride existence equivalence with `gcd(N, 6) = 1` and sufficient four-way injectivity lemmas (ruling out `N = 32`, certifying `N = 31, a = 2`).
 3. Babylonian prime-5 vs prime-3 exact orthogonal-group dichotomy: universal collapse of
    `SO(2, Z[1/6])` to `C_4`, infinite-order `(3/5, 4/5)` rotation in `SO(2, Z[1/5])`, exact
    `SO(3, Z[1/25])` frame, and universal rational Cayley `SO(3, Q)` orthogonality and determinant.
@@ -114,25 +113,12 @@ def keplerE5Sin1 : RatQ := RatQ.frac 5 96
 def keplerE5Sin3 : RatQ := RatQ.frac (-43) 64
 def keplerE5Sin5 : RatQ := RatQ.frac 1097 960
 
-/--
-Direct algebraic Fourier-logarithm series reversion through `O(e^3)` derived from
-`M(psi) = psi - b e sin(psi) + (b^2/2) e^2 sin(2 psi) - (b^3/3) e^3 sin(3 psi) + O(e^4)`
-and `theta(psi) = psi + a e sin(psi) + (a^2/2) e^2 sin(2 psi) + (a^3/3) e^3 sin(3 psi) + O(e^4)`
-with `b = 2 - a` (cleared denominator over `Int`, zero recursion depth):
-- `delta_1(M) = b sin M`,
-- `delta_2(M) = -(b^2/2) sin 2M - b cos(M) delta_1(M) = -b^2 sin 2M` (wait: `b sin M cos M = (b/2) sin 2M`,
-  giving `delta_2(M) = (b^2/2 - b^2/2) sin 2M = 0`! Because `M = psi - b e sin psi + (b^2/2) e^2 sin 2psi`
-  gives `delta_1 = +b sin M`, and `M(M + b e sin M) = M + b e sin M - b e (sin M + b e sin M cos M) + (b^2/2) e^2 sin 2M = M + O(e^3)`!),
-- `delta_3(M)`: from `-b e [-(1/2) delta_1^2 sin M] + (b^2/2) e^2 [2 delta_1 cos 2M] - (b^3/3) e^3 sin 3M`,
-  yielding `delta_3(M) = (b^3/8) sin M - (b^3/24) sin 3M`!
-We verify BOTH the exact cancellation `delta_2 = 0` and the exact `e^1, e^2, e^3` equant formulas
-universally for ALL `a, b : Int` (after scaling by `q` for `a = p / q`).
--/
+/-- Cancellation of opposite integer terms. The surrounding Fourier-logarithm series reversion is derived in the Python verifier, not formalized here. -/
 theorem equant_reversion_delta2_zero (b : Int) :
     -- In `M(M + b e sin M)`: `sin M cos M = (1/2) sin 2M`, so `e^2 sin 2M` coeff is `-b*(b/2) + b^2/2 = 0`
     -(b * b) + b * b = 0 := by omega
 
-/-- Universal algebraic derivation of `e^1`, `e^2`, and `e^3` equant coefficients for arbitrary `(a, b)`
+/-- Cleared polynomial identities for supplied `e^1`, `e^2`, and `e^3` equant coefficients for arbitrary `(a, b)`
     (with `a = p/q`, `b = (2q - p)/q`, cleared denominators):
     - `e^1 sin M`: `b + a = 2`
     - `e^2 sin 2M`: `(a^2)/2 + a * b / 2 = a(a+b)/2 = a`
@@ -238,7 +224,7 @@ def keplerE3Sin1Poly (p q : Int) : Int := 5 * p * p - 12 * p * q + 5 * q * q
 def keplerE3Sin3Poly (p q : Int) : Int := 3 * p * p + 12 * p * q - 17 * q * q
 
 /-- Universal Sylvester curve obstruction: NO `(p, q)` with `q ≠ 0` satisfies both `e^3` Kepler
-    equations simultaneously (and the same linear elimination forbids any real root pair). -/
+    equations simultaneously over integer numerator/denominator pairs. -/
 theorem equant_cubic_curve_obstruction_universal (p q : Int) (hq : q ≠ 0) :
     ¬ (keplerE3Sin1Poly p q = 0 ∧ keplerE3Sin3Poly p q = 0) := by
   intro ⟨h1, h3⟩
