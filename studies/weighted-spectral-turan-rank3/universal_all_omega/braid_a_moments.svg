@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 520" role="img" aria-labelledby="tt dd">
+<title id="tt">Trace-one moments and distance to the upper arc</title>
+<desc id="dd">All supplied points are interior. The sharp fourteen-vertex frame is closest to the upper boundary. The heptagon sits exactly on it.</desc>
+<rect width="1190" height="520" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="15" fill="#152D3B">
+<text x="34" y="36" font-size="21" text-anchor="start" fill="#152D3B" font-weight="700">Second moments</text>
+<text x="34" y="64" font-size="15" text-anchor="start" fill="#465F70" font-weight="400">The shaded region is feasible. The dashed line is H = 0.</text>
+<text x="630" y="36" font-size="21" text-anchor="start" fill="#152D3B" font-weight="700">Euclidean distance to the upper arc</text>
+<text x="630" y="64" font-size="15" text-anchor="start" fill="#465F70" font-weight="400">Smaller distances lie to the right. The scale is logarithmic.</text>
+<path d="M605 20V492" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<path d="M80 430.0H560" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="69" y="435.0" font-size="14" text-anchor="end" fill="#465F70" font-weight="400">0.00</text>
+<path d="M80 343.6H560" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="69" y="348.6" font-size="14" text-anchor="end" fill="#465F70" font-weight="400">0.01</text>
+<path d="M80 257.2H560" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="69" y="262.2" font-size="14" text-anchor="end" fill="#465F70" font-weight="400">0.02</text>
+<path d="M80 170.79999999999995H560" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="69" y="175.79999999999995" font-size="14" text-anchor="end" fill="#465F70" font-weight="400">0.03</text>
+<path d="M80 84.39999999999998H560" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="69" y="89.39999999999998" font-size="14" text-anchor="end" fill="#465F70" font-weight="400">0.04</text>
+<path d="M80 85V430" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="80" y="454" font-size="14" text-anchor="middle" fill="#465F70" font-weight="400">0.0</text>
+<path d="M224 85V430" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="224" y="454" font-size="14" text-anchor="middle" fill="#465F70" font-weight="400">0.1</text>
+<path d="M368 85V430" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="368" y="454" font-size="14" text-anchor="middle" fill="#465F70" font-weight="400">0.2</text>
+<path d="M512 85V430" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="512" y="454" font-size="14" text-anchor="middle" fill="#465F70" font-weight="400">0.3</text>
+<path d="M560.000,110.000 559.995,110.011 559.979,110.042 559.952,110.095 559.915,110.169 559.867,110.264 559.808,110.379 559.739,110.515 559.659,110.671 559.568,110.847 559.467,111.043 559.355,111.259 559.232,111.495 559.099,111.751 558.955,112.026 558.800,112.320 558.635,112.634 558.459,112.966 558.272,113.318 558.075,113.688 557.867,114.077 557.648,114.484 557.419,114.910 557.179,115.354 556.928,115.816 556.667,116.296 556.395,116.794 556.112,117.309 555.819,117.842 555.515,118.393 555.200,118.960 554.875,119.545 554.539,120.146 554.192,120.764 553.835,121.399 553.467,122.050 553.088,122.718 552.699,123.402 552.299,124.102 551.888,124.818 551.467,125.550 551.035,126.297 550.592,127.060 550.139,127.838 549.675,128.631 549.200,129.440 548.715,130.263 548.219,131.102 547.712,131.955 547.195,132.822 546.667,133.704 546.128,134.600 545.579,135.510 545.019,136.434 544.448,137.372 543.867,138.323 543.275,139.288 542.672,140.266 542.059,141.258 541.435,142.262 540.800,143.280 540.155,144.310 539.499,145.353 538.832,146.409 538.155,147.477 537.467,148.557 536.768,149.649 536.059,150.753 535.339,151.869 534.608,152.997 533.867,154.136 533.115,155.287 532.352,156.449 531.579,157.622 530.795,158.805 530.000,160.000 529.195,161.205 528.379,162.421 527.552,163.647 526.715,164.884 525.867,166.130 525.008,167.387 524.139,168.653 523.259,169.929 522.368,171.215 521.467,172.510 520.555,173.814 519.632,175.127 518.699,176.449 517.755,177.780 516.800,179.120 515.835,180.468 514.859,181.825 513.872,183.190 512.875,184.563 511.867,185.944 510.848,187.332 509.819,188.729 508.779,190.133 507.728,191.544 506.667,192.963 505.595,194.389 504.512,195.821 503.419,197.261 502.315,198.707 501.200,200.160 500.075,201.619 498.939,203.085 497.792,204.556 496.635,206.034 495.467,207.517 494.288,209.006 493.099,210.501 491.899,212.001 490.688,213.506 489.467,215.016 488.235,216.532 486.992,218.052 485.739,219.577 484.475,221.106 483.200,222.640 481.915,224.178 480.619,225.720 479.312,227.267 477.995,228.817 476.667,230.370 475.328,231.928 473.979,233.488 472.619,235.052 471.248,236.620 469.867,238.190 468.475,239.763 467.072,241.338 465.659,242.916 464.235,244.497 462.800,246.080 461.355,247.665 459.899,249.252 458.432,250.841 456.955,252.432 455.467,254.024 453.968,255.617 452.459,257.212 450.939,258.808 449.408,260.405 447.867,262.003 446.315,263.602 444.752,265.201 443.179,266.800 441.595,268.400 440.000,270.000 438.395,271.600 436.779,273.200 435.152,274.799 433.515,276.398 431.867,277.997 430.208,279.595 428.539,281.192 426.859,282.788 425.168,284.383 423.467,285.976 421.755,287.568 420.032,289.159 418.299,290.748 416.555,292.335 414.800,293.920 413.035,295.503 411.259,297.084 409.472,298.662 407.675,300.237 405.867,301.810 404.048,303.380 402.219,304.948 400.379,306.512 398.528,308.072 396.667,309.630 394.795,311.183 392.912,312.733 391.019,314.280 389.115,315.822 387.200,317.360 385.275,318.894 383.339,320.423 381.392,321.948 379.435,323.468 377.467,324.984 375.488,326.494 373.499,327.999 371.499,329.499 369.488,330.994 367.467,332.483 365.435,333.966 363.392,335.444 361.339,336.915 359.275,338.381 357.200,339.840 355.115,341.293 353.019,342.739 350.912,344.179 348.795,345.611 346.667,347.037 344.528,348.456 342.379,349.867 340.219,351.271 338.048,352.668 335.867,354.056 333.675,355.437 331.472,356.810 329.259,358.175 327.035,359.532 324.800,360.880 322.555,362.220 320.299,363.551 318.032,364.873 315.755,366.186 313.467,367.490 311.168,368.785 308.859,370.071 306.539,371.347 304.208,372.613 301.867,373.870 299.515,375.116 297.152,376.353 294.779,377.579 292.395,378.795 290.000,380.000 287.595,381.195 285.179,382.378 282.752,383.551 280.315,384.713 277.867,385.864 275.408,387.003 272.939,388.131 270.459,389.247 267.968,390.351 265.467,391.443 262.955,392.523 260.432,393.591 257.899,394.647 255.355,395.690 252.800,396.720 250.235,397.738 247.659,398.742 245.072,399.734 242.475,400.712 239.867,401.677 237.248,402.628 234.619,403.566 231.979,404.490 229.328,405.400 226.667,406.296 223.995,407.178 221.312,408.045 218.619,408.898 215.915,409.737 213.200,410.560 210.475,411.369 207.739,412.162 204.992,412.940 202.235,413.703 199.467,414.450 196.688,415.182 193.899,415.898 191.099,416.598 188.288,417.282 185.467,417.950 182.635,418.601 179.792,419.236 176.939,419.854 174.075,420.455 171.200,421.040 168.315,421.607 165.419,422.158 162.512,422.691 159.595,423.206 156.667,423.704 153.728,424.184 150.779,424.646 147.819,425.090 144.848,425.516 141.867,425.923 138.875,426.312 135.872,426.682 132.859,427.034 129.835,427.366 126.800,427.680 123.755,427.974 120.699,428.249 117.632,428.505 114.555,428.741 111.467,428.957 108.368,429.153 105.259,429.329 102.139,429.485 99.008,429.621 95.867,429.736 92.715,429.831 89.552,429.905 86.379,429.958 83.195,429.989 80.000,430.000L440,430 L440.000,430.000 441.595,425.221 443.179,420.485 444.752,415.791 446.315,411.140 447.867,406.530 449.408,401.963 450.939,397.437 452.459,392.953 453.968,388.511 455.467,384.110 456.955,379.750 458.432,375.431 459.899,371.153 461.355,366.916 462.800,362.720 464.235,358.564 465.659,354.449 467.072,350.374 468.475,346.339 469.867,342.344 471.248,338.388 472.619,334.473 473.979,330.597 475.328,326.760 476.667,322.963 477.995,319.205 479.312,315.485 480.619,311.805 481.915,308.163 483.200,304.560 484.475,300.995 485.739,297.469 486.992,293.980 488.235,290.530 489.467,287.117 490.688,283.742 491.899,280.405 493.099,277.105 494.288,273.842 495.467,270.616 496.635,267.428 497.792,264.276 498.939,261.161 500.075,258.082 501.200,255.040 502.315,252.034 503.419,249.064 504.512,246.131 505.595,243.233 506.667,240.370 507.728,237.544 508.779,234.752 509.819,231.996 510.848,229.276 511.867,226.590 512.875,223.939 513.872,221.322 514.859,218.740 515.835,216.193 516.800,213.680 517.755,211.201 518.699,208.756 519.632,206.345 520.555,203.968 521.467,201.624 522.368,199.313 523.259,197.036 524.139,194.792 525.008,192.581 525.867,190.403 526.715,188.258 527.552,186.145 528.379,184.064 529.195,182.016 530.000,180.000 530.795,178.016 531.579,176.064 532.352,174.143 533.115,172.254 533.867,170.397 534.608,168.571 535.339,166.776 536.059,165.012 536.768,163.279 537.467,161.576 538.155,159.904 538.832,158.263 539.499,156.652 540.155,155.071 540.800,153.520 541.435,151.999 542.059,150.508 542.672,149.046 543.275,147.613 543.867,146.210 544.448,144.836 545.019,143.492 545.579,142.176 546.128,140.888 546.667,139.630 547.195,138.399 547.712,137.197 548.219,136.024 548.715,134.878 549.200,133.760 549.675,132.670 550.139,131.607 550.592,130.572 551.035,129.564 551.467,128.584 551.888,127.630 552.299,126.703 552.699,125.803 553.088,124.930 553.467,124.083 553.835,123.262 554.192,122.468 554.539,121.699 554.875,120.957 555.200,120.240 555.515,119.549 555.819,118.883 556.112,118.243 556.395,117.627 556.667,117.037 556.928,116.472 557.179,115.931 557.419,115.415 557.648,114.924 557.867,114.456 558.075,114.013 558.272,113.594 558.459,113.199 558.635,112.828 558.800,112.480 558.955,112.156 559.099,111.855 559.232,111.577 559.355,111.322 559.467,111.090 559.568,110.881 559.659,110.695 559.739,110.531 559.808,110.389 559.867,110.270 559.915,110.172 559.952,110.097 559.979,110.043 559.995,110.011 560.000,110.000Z" fill="#E4F4F0" stroke="#83BBAE" stroke-width="1.6" />
+<path d="M400,430 L560,110" fill="none" stroke="#465F70" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="16" y="92" font-size="17" text-anchor="start" fill="#152D3B" font-weight="700">F</text>
+<text x="554" y="454" font-size="17" text-anchor="start" fill="#152D3B" font-weight="700">E</text>
+<text x="80" y="491" font-size="14" text-anchor="start" fill="#465F70" font-weight="400">Markers near the upper arc overlap at this scale.</text>
+<circle cx="466.363" cy="310.522" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="465.365" cy="312.958" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="421.980" cy="375.366" r="5" fill="#AB4425" stroke="white" stroke-width="1"/>
+<circle cx="539.024" cy="146.253" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="541.794" cy="141.712" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="532.274" cy="156.780" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="538.551" cy="146.997" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="540.499" cy="144.490" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="542.071" cy="141.239" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="533.090" cy="155.575" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="539.050" cy="146.124" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="537.705" cy="148.416" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="539.954" cy="144.633" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<path d="M530 153 l7 7 -7 7 -7 -7 Z" fill="#152D3B" stroke="#152D3B" stroke-width="1.5" />
+<text x="312" y="143" font-size="15" text-anchor="start" fill="#152D3B" font-weight="700">Heptagon</text>
+<path d="M409 138H482L521 157" fill="none" stroke="#152D3B" stroke-width="1.3" />
+<text x="181" y="393" font-size="15" text-anchor="start" fill="#AB4425" font-weight="700">Positive 9-vertex seed</text>
+<path d="M380 387H400L417 380" fill="none" stroke="#AB4425" stroke-width="1.3" />
+<text x="98" y="234" font-size="15" text-anchor="start" fill="#007F72" font-weight="700">Other 9-vertex frames</text>
+<path d="M298 229H347L455 304" fill="none" stroke="#007F72" stroke-width="1.3" />
+<text x="399" y="102" font-size="15" text-anchor="start" fill="#007F72" font-weight="700">10 to 22 vertices</text>
+<path d="M537 98H551L542 134" fill="none" stroke="#007F72" stroke-width="1.3" />
+<circle cx="640" cy="96" r="5" fill="#007F72" stroke="white" stroke-width="1"/>
+<text x="652" y="101" font-size="14" text-anchor="start" fill="#152D3B" font-weight="700">S</text>
+<circle cx="698" cy="96" r="5" fill="#4464AC" stroke="white" stroke-width="1"/>
+<text x="710" y="101" font-size="14" text-anchor="start" fill="#152D3B" font-weight="700">M</text>
+<circle cx="756" cy="96" r="5" fill="#AB4425" stroke="white" stroke-width="1"/>
+<text x="768" y="101" font-size="14" text-anchor="start" fill="#152D3B" font-weight="700">S_A</text>
+<path d="M832 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="832" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻¹</text>
+<path d="M867 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="867" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻²</text>
+<path d="M902 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="902" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻³</text>
+<path d="M937 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="937" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁴</text>
+<path d="M972 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="972" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁵</text>
+<path d="M1007 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="1007" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁶</text>
+<path d="M1042 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="1042" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁷</text>
+<path d="M1077 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="1077" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁸</text>
+<path d="M1112 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="1112" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻⁹</text>
+<path d="M1147 123V470" fill="none" stroke="#DBE4EB" stroke-width="1" />
+<text x="1147" y="110" font-size="13" text-anchor="middle" fill="#465F70" font-weight="400">10⁻¹⁰</text>
+<path d="M630 150H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="142" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">9   small</text>
+<circle cx="870.81" cy="131" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="866.79" cy="137" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="866.79" cy="143" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 176H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="168" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">9   sharp</text>
+<circle cx="870.52" cy="157" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="866.72" cy="163" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="866.72" cy="169" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 202H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="194" font-size="14" text-anchor="start" fill="#152D3B" font-weight="700">9   positive</text>
+<circle cx="866.90" cy="183" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="873.29" cy="189" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="873.28" cy="195" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 228H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="220" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">10   small</text>
+<circle cx="964.31" cy="209" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="941.89" cy="215" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="946.29" cy="221" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 254H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="246" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">10   sharp</text>
+<circle cx="990.22" cy="235" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="966.89" cy="241" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="966.78" cy="247" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 280H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="272" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">13   small</text>
+<circle cx="958.75" cy="261" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="938.50" cy="267" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="937.13" cy="273" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 306H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="298" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">13   sharp</text>
+<circle cx="964.73" cy="287" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="942.47" cy="293" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="942.38" cy="299" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 332H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="324" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">14   small</text>
+<circle cx="940.11" cy="313" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="917.18" cy="319" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="917.07" cy="325" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 358H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="350" font-size="14" text-anchor="start" fill="#152D3B" font-weight="700">14   sharp</text>
+<circle cx="1113.04" cy="339" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="1089.61" cy="345" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="1093.63" cy="351" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 384H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="376" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">16   small</text>
+<circle cx="956.28" cy="365" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="935.77" cy="371" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="936.42" cy="377" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 410H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="402" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">16   sharp</text>
+<circle cx="978.29" cy="391" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="955.87" cy="397" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="955.78" cy="403" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 436H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="428" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">22   small</text>
+<circle cx="957.45" cy="417" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="935.47" cy="423" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="937.79" cy="429" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<path d="M630 462H1163" fill="none" stroke="#DBE4EB" stroke-width="0.7" />
+<text x="634" y="454" font-size="14" text-anchor="start" fill="#152D3B" font-weight="400">22   sharp</text>
+<circle cx="1026.93" cy="443" r="4" fill="#007F72" stroke="white" stroke-width="1"/>
+<circle cx="1004.22" cy="449" r="4" fill="#4464AC" stroke="white" stroke-width="1"/>
+<circle cx="1004.06" cy="455" r="4" fill="#AB4425" stroke="white" stroke-width="1"/>
+<text x="630" y="496" font-size="14" text-anchor="start" fill="#465F70" font-weight="400">Rows give vertex count and version of the supplied witness.</text>
+</g></svg>
