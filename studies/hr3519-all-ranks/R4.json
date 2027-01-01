@@ -1,0 +1,189 @@
+{
+  "directory": "0555",
+  "files": "0444",
+  "paired_passes": 9,
+  "runs": [
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "repetition": 1
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "repetition": 1
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "repetition": 1
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "repetition": 2
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "repetition": 2
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "repetition": 2
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "repetition": 3
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "repetition": 3
+    },
+    {
+      "checks": {
+        "independent_recheck.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        },
+        "verify_hr3519.py": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "04e8e7372ce11f7099abca38597d3c9872e6b6726fef40aaf2d35e5e93415d89"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "repetition": 3
+    }
+  ],
+  "stdout": "PASS HR3519 | thresholds 4 8 11 13 | 594 ranks 5..598 | 6 log bounds | witnesses 3 4 5 7 | sweeps 3964 8532\n",
+  "unchanged": true
+}
