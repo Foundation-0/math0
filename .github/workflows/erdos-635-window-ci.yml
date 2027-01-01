@@ -1,0 +1,98 @@
+name: Erdos 635 window CI
+
+# Replays the exact integer verifier (three interpreter modes, compared byte for byte with
+# logs/verify.txt) and the Lean 4.36.0 core-only development (lake build with warnings as
+# errors, forbidden-token scan, axiom audit, leanchecker -v) of studies/erdos-635-window.
+# leanchecker --fresh (several minutes per module) is not run here; see logs/leanchecker.txt.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/erdos-635-window/**"
+      - ".github/workflows/erdos-635-window-ci.yml"
+  pull_request:
+    paths:
+      - "studies/erdos-635-window/**"
+      - ".github/workflows/erdos-635-window-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-python:
+    name: Exact verifier, three modes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Replay verify.py and compare with the committed log
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        working-directory: studies/erdos-635-window
+        run: |
+          set -euo pipefail
+          for mode in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $mode verify.py | cmp - logs/verify.txt
+          done
+          if find . -name __pycache__ -o -name '*.pyc' | grep -q .; then exit 1; fi
+
+  verify-lean:
+    name: Lean 4.36.0 build, axiom audit, leanchecker
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run replay.sh (verifier, lake build, axiom audit, leanchecker -v)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd studies/erdos-635-window/lean
+          elan toolchain install "$(cat lean-toolchain)"
+          cd ..
+          sh replay.sh
+
+      - name: Compare axiom audit with the committed log
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd studies/erdos-635-window/lean
+          LEAN_PATH="$PWD/.lake/build/lib/lean" lean -DwarningAsError=true CheckAxioms.lean | diff - ../logs/axioms.txt
+
+      - name: No stray files after the runs
+        run: |
+          set -euo pipefail
+          if git status --porcelain --untracked-files=all | grep -q .; then
+            git status --porcelain --untracked-files=all
+            exit 1
+          fi

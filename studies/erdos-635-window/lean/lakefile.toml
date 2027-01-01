@@ -1,0 +1,7 @@
+name = "erdos635window"
+version = "0.1.0"
+defaultTargets = ["Erdos635Window"]
+
+[[lean_lib]]
+name = "Erdos635Window"
+leanOptions = { warningAsError = true }

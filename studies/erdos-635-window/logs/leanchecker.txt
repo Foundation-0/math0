@@ -1,0 +1,14 @@
+# Lean 4.36.0, run from lean/ after `lake build`; each command exited with status 0.
+# leanchecker -v prints one "replaying" line per module; --fresh prints nothing on success.
+$ lake env leanchecker -v Erdos635Window.Basic < /dev/null
+replaying Erdos635Window.Basic
+$ lake env leanchecker -v Erdos635Window.Upper < /dev/null
+replaying Erdos635Window.Upper
+$ lake env leanchecker -v Erdos635Window.Lower < /dev/null
+replaying Erdos635Window.Lower
+$ lake env leanchecker -v Erdos635Window.Main < /dev/null
+replaying Erdos635Window.Main
+$ lake env leanchecker --fresh Erdos635Window.Basic < /dev/null
+$ lake env leanchecker --fresh Erdos635Window.Upper < /dev/null
+$ lake env leanchecker --fresh Erdos635Window.Lower < /dev/null
+$ lake env leanchecker --fresh Erdos635Window.Main < /dev/null
