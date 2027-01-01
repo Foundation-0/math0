@@ -1,25 +1,21 @@
 # Hadwiger-Nelson Finite Cores and Cyclic Axiom Closure
 
-This study provides standalone Lean 4.37.1 proofs (`Init` only, 46 theorems) and a pure standard-library Python verifier. It covers four finite results from the Hadwiger-Nelson plane coloring problem and multi-kernel proof auditing.
+This study provides standalone Lean 4.37.1 proofs (`Init` only, 46 theorems) and a pure standard-library Python verifier. It covers finite arithmetic implications, supplied-table consistency, selected constructions and a toy bit-propagation audit.
 
 ## What is proved
 
 | Component | Lean theorems (`Chromatic7FiniteCore.lean`) | Python verifier (`verify_chromatic7_becker.py`) |
 | --- | --- | --- |
 | **Triangulated curvature ceiling** | `prop446_center_le_twelve`, `prop446_valence10_bound` (`V <= 72`), `prop446_valence11_bound` (`V <= 84`) | 6 exact rational spherical cosine brackets (Machin pi and alternating Taylor enclosures) and local boundary depth bounds (`<= 10`, center `<= 9`) |
-| **Sparse icosahedral orbit spectrum** | `orbit_euler_counts`, `ico_const_face_sums_eq`, `orbit_odd_degree_dichotomy`, `orbit_degree_six_impossible`, `orbit_sparse_spectrum` (`d in {1, 2, 4, 7}`, orbit sizes `{60, 120, 240, 420}`) | Feasible branch-vector counts `{1:1, 2:36, 3:0, 4:210, 5:0, 6:36, 7:1}`, explicit surface construction and BFS diameters for all 6 isomorphism classes (max diameter 6 at `d = 7`, `V = 72`), and all 10 `V = 84` valence-11 variants |
-| **Two-region Fejer edge bound (`<= 245,622`)** | `region_cap_sound`, `fejerWeightedSq_mono`, `fejer_leaf_contradiction`, `interval_partition_covers`, `a7_effective_edge_threshold`, `a7_native_degree_bounds`, `a7_all_49_leaves_certified` | Independent check of all 49 interval margins (8 + 18 + 23 leaves covering `[0, 11720]`, `[0, 11387]`, `[0, 10006]`), all 7,840 integer cap values in `a7_49leaf_witness.json`, all 6 exact native-degree fractions (`d = 24..29`), and `245622 * eff < 1 <= 245623 * eff` |
-| **Isbell separation and cyclic axiom closure** | `isbell_norm_mod_three`, `isbell_norm_ne_two`, `isbell_voronoi_separation`, `b3_premature_cache_drops_choice`, `fixpoint_axiom_closure_sound` | Exact Eisenstein-lattice separation (`|v - p|^2 = 7/4`, max off-vertex supporting dot `-1/4`) and exhaustive 32,768 labeled 3-node graph check (13,368 premature-cache DFS failures vs 0 uncached fixed-point failures) |
+| **Conditional icosahedral orbit arithmetic** | Euler and face-sum identities; the spectrum d in {1,2,4,7} assumes an extra degree-6 triangle hypothesis not derived from the cover data | Feasible vector counts {1:1,2:36,3:0,4:210,5:0,6:36,7:1}; selected surface constructions and BFS diameters, largest checked diameter 6 at d=7. No completeness or isomorphism classification. |
+| **Conditional Fejer threshold** | General arithmetic cap/monotonicity lemmas, supplied margin table arithmetic, and final integer comparison | 49 interval covers, consistency/range checks of 7,840 supplied caps and comparisons of supplied native-degree fractions. No derivation of caps or graph-level composition. |
+| **Isbell separation and cyclic closure** | Exact lattice identities, three-node fixture fixed point, conditional fixed-point closure soundness | 512 directed graphs × 64 own-bit assignments = 32,768 cases; 13,368 premature-cache differences and 0 fixed-point differences against BFS. The DFS itself is executed only in Python. |
 
 ## Scope and boundaries
 
-The 245,622-edge six-colorability lower bound improves the 245,510-edge baseline by 112 edges. It takes the pinned wave profile and height-slice quadrature bound `p_E <= 2038573446989 / 500000000000000000` (`charlieoneill11/maths-releases` at `df499d7f102b99d02b0d596fc01eeff966f0b902`) as its geometric input.
+The 245,622 arithmetic threshold is explicitly conditional on the geometric wave profile, height-slice quadrature bound p_E, regional cap validity, supplied native-degree fractions and the correspondence to the target graph. None of those inputs or the reported 245,510 baseline has been independently established here. The JSON caps are range-checked and checked against stored weighted sums and slacks, not certified bounds on actual power sums. The Lean 49-leaf theorem checks stored margin values, not the caps; it does not conclude six-colorability of graphs. No record claim is made.
 
-The two-region 160-frequency Fejer split, all 49 interval covers, all 7,840 integer cap values, and the exact final edge margin are checked directly here.
-
-The cyclic axiom closure proof explains why premature DFS memoization drops transitive axioms on mutual or nested inductive cycles. This matches the 118 and 121 incomplete cached masks in `SerafimBatzoglou/ordinal-determinacy` (`945131d4bd17d50454a94099e61a6e927960883f`), including 4 roots omitting `Classical.choice`.
-
-Passing `--upstream-b3-dir` to `verify_chromatic7_becker.py` replays those upstream TSV tables directly when present.
+The d=6 branch-vector feasibility count is 36. The additional triangle hypothesis in the Lean theorem is unproved for covers; no complete classification or degree-6 obstruction is established. The three-node DFS example is not minimal; Lean proves only the supplied fixture's fixed-point result and a conditional reachability implication, and Python executes the DFS. No upstream mask result is claimed from the default replay; optional --upstream-b3-dir compares supplied tables only.
 
 ## Files
 

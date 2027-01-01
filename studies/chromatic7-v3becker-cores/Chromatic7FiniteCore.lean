@@ -4,14 +4,14 @@
   Zero Mathlib, zero `sorry`, zero custom axioms, zero `native_decide`.
   Proves:
     Section 1: Prop 44.6 Parity-Euler Curvature Ceiling (C ≤ 12, V ≤ 72 / V ≤ 84).
-    Section 2: Exact Sparse Admissible Orbit Spectrum on the 20-Face Icosahedron
-               (d ∈ {1, 2, 4, 7}; orbit sizes ∈ {60, 120, 240, 420}; d ∈ {3, 5, 6} killed).
+    Section 2: Conditional Sparse Orbit Arithmetic on the 20-Face Icosahedron
+               (d ∈ {1, 2, 4, 7}; orbit sizes ∈ {60, 120, 240, 420}; d = 6 excluded only under an extra unproved triangle hypothesis).
     Section 3: Two-Region Fejer Interval-Margin Soundness (general rational cap,
                Fejér contradiction, contiguous interval covering) + Concrete 49-Leaf
-               Exact Certificate & 245,622-Edge Six-Colorability Bound.
+               Stored Margin Arithmetic & Conditional 245,622-Edge Threshold.
     Section 4: Exact Isbell Z[omega] Separation (Q mod 3 != 2, |v - p|^2 = 7/4,
                supporting dot products <= -1/4) and Premature-Cache Axiom Closure
-               Counterexample + General Fixed-Point Axiom Closure Soundness.
+               Fixture + Conditional Fixed-Point Axiom Closure Soundness.
 -/
 
 namespace Chromatic7FiniteCore
@@ -56,7 +56,7 @@ theorem prop446_valence11_bound
   omega
 
 -- ============================================================================
--- Section 2: Exact Sparse Admissible Orbit Spectrum on the Icosahedron
+-- Section 2: Conditional Sparse Orbit Arithmetic on the Icosahedron
 -- ============================================================================
 
 /-- Exact Euler/incidence counts for a d-sheeted oriented spherical branched cover
@@ -292,7 +292,7 @@ theorem sum12_ge_three_of_three_distinct
   have h3 := sumList_ge_add_erase y c ((allFin12.erase a).erase b) hc2
   omega
 
-/-- Degree 6 exclusion: because sum12 y = 2*(7 - d) = 2 at d = 6,
+/-- Conditional degree 6 exclusion (triangle hypothesis not derived from cover data): because sum12 y = 2*(7 - d) = 2 at d = 6,
     the existence of an all-normal triangle whose 3 distinct projected vertices
     all have y ≥ 1 is impossible. -/
 theorem orbit_degree_six_impossible
@@ -306,8 +306,8 @@ theorem orbit_degree_six_impossible
   have h3 := sum12_ge_three_of_three_distinct y a b c hab hac hbc ha hb hc
   omega
 
-/-- Combined Sparse Admissible Orbit Spectrum Theorem:
-    every admissible sheet degree d satisfies d ∈ {1, 2, 4, 7}, and every
+/-- Conditional arithmetic spectrum: the extra hDeg6Tri is not proved for covers here.
+    Under all listed hypotheses the sheet degree d satisfies d ∈ {1, 2, 4, 7}, and every
     full lifted-gate orbit size 60*d lies in {60, 120, 240, 420}. -/
 theorem orbit_sparse_spectrum
     (d : Nat) (x y : Fin 12 → Nat)
@@ -509,7 +509,7 @@ theorem a7_effective_edge_threshold :
     500000000000000000 ≤ 245623 * 2035643446989 := by
   decide
 
-/-- Exact native-degree rational lower bounds (cross-multiplied exact integers):
+/-- Arithmetic comparison of supplied native-degree fractions (cross-multiplied exact integers):
     d=24 ≥ 333/10^12, d=25 ≥ 1714/10^12, d=29 > 11720/10^12. -/
 theorem a7_native_degree_bounds :
     333 * 554206616164200000 ≤ 184767143 * 1000000000000 ∧
@@ -584,26 +584,16 @@ def toyOwn (u : Fin 3) : Nat :=
 def fixpointPass {n : Nat} (adj : Fin n → List (Fin n)) (m : Fin n → Nat) : Fin n → Nat :=
   fun u => (adj u).foldl (fun acc w => acc ||| m w) (m u)
 
-/-- Premature DFS on the 3-node cyclic witness starting at root 0:
-    0 sets cache[0]=0 -> visits 1 -> sets cache[1]=0 -> sees cached 0 (=0!) -> caches cache[1]=0 ->
-    returns to 0 -> visits 2 (=2) -> caches cache[0]=2! Node 1 permanently loses bit 2! -/
-def prematureWitnessResult : Fin 3 → Nat
-  | ⟨0, _⟩ => 2
-  | ⟨1, _⟩ => 0
-  | ⟨2, _⟩ => 2
-
 def fixpointWitnessResult : Fin 3 → Nat :=
   fixpointPass toyEdges (fixpointPass toyEdges toyOwn)
 
-/-- Minimal 3-node cyclic counterexample: premature DFS drops bit 2 at node 1,
-    while 2 passes of uncached fixed-point propagation reach the exact fixed point [2, 2, 2]. -/
-theorem b3_premature_cache_drops_choice :
-    prematureWitnessResult ⟨1, by decide⟩ = 0 ∧
+/-- Two passes of uncached propagation on the displayed 3-node fixture give the fixed point [2, 2, 2]. The DFS result is checked in Python only. -/
+theorem b3_fixture_fixed_point :
     fixpointWitnessResult ⟨0, by decide⟩ = 2 ∧
     fixpointWitnessResult ⟨1, by decide⟩ = 2 ∧
     fixpointWitnessResult ⟨2, by decide⟩ = 2 ∧
     fixpointPass toyEdges fixpointWitnessResult = fixpointWitnessResult := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+  refine ⟨rfl, rfl, rfl, ?_⟩
   funext u
   rcases u with ⟨k, hk⟩
   match k, hk with
@@ -753,7 +743,7 @@ theorem a7LeavesD28_covers : CoversInterval 0 10006 (a7LeavesD28.map fun x => (x
 theorem a7LeavesD28_all_margins_exact : a7LeavesD28.all (checkMargin 28) = true := rfl
 theorem a7LeavesD28_min_slack_ge : a7LeavesD28.all (fun x => decide (243945829526594048 ≤ x.2.2.2)) = true := rfl
 
-/-- Master 49-leaf finite-graph certificate theorem: all 8 + 18 + 23 = 49 closed
+/-- Arithmetic check of supplied 49-leaf margin table (caps not derived): all 8 + 18 + 23 = 49 closed
     intervals tile [0, 11720], [0, 11387], [0, 10006] with zero gaps and satisfy the
     exact positive integer Fejér slack identity for K = 160, T = 10^8. -/
 theorem a7_all_49_leaves_certified :

@@ -3,21 +3,20 @@
 
 Checks in exact Fraction/int arithmetic (zero bare asserts; passes `-I -B`,
 `-I -O -B`, and `-I -B -W error`):
-  1. Two-region 160-frequency Fejer finite-graph certificate: all 49 interval
+  1. Two-region 160-frequency supplied Fejer table arithmetic: all 49 interval
      margins (8 + 18 + 23 leaves tiling [0, 11720], [0, 11387], [0, 10006]),
-     all 7,840 integer cap values from `a7_49leaf_witness.json`, all 6 exact
-     native-degree lower bounds (d = 24..29), and the 245,622-edge six-colorability
+     range and consistency of all 7,840 supplied integer caps from `a7_49leaf_witness.json`, comparisons of 6 supplied
+     native-degree fractions (d = 24..29), and the conditional 245,622-edge arithmetic
      threshold.
   2. Exact rational spherical curvature brackets (Machin pi + alternating Taylor
      enclosures for 6 test points), local boundary depth bounds (<= 10 from any
      vertex, <= 9 from any center), and exact Eisenstein-lattice Isbell Voronoi
      separation |v - p|^2 = 7/4 with max off-vertex supporting dot product -1/4.
-  3. Exact icosahedral branched-cover enumeration confirming admissible sheet
-     degrees d in {1, 2, 4, 7} (orbit sizes {60, 120, 240, 420}), explicit
-     surface construction and BFS diameter verification for all 6 isomorphism
-     classes (maximum diameter 6 at d = 7, V = 72), plus all 10 degree-11
+  3. Feasible branch-vector count including d=6; conditional arithmetic
+     spectrum under the extra triangle hypothesis, and selected surface
+     construction and BFS diameter verification (maximum diameter 6 at d = 7, V = 72), plus all 10 degree-11
      84-vertex variants.
-  4. Exhaustive 32,768 labeled 3-node directed graph audit comparing premature
+  4. Exhaustive 512 directed graphs times 64 own-label assignments (32,768 cases) comparing premature
      DFS caching (13,368 failures) against uncached fixed-point closure
      (0 failures). Optional `--upstream-b3-dir` replays external exported
      `differences.tsv` / `roots.tsv` tables.
@@ -124,7 +123,7 @@ def verify_fejer_certificate() -> Dict[str, object]:
         "total_leaves": total_leaves,
         "total_cap_entries": total_caps,
         "min_slacks": min_slacks,
-        "six_colorable_through": m_max,
+        "conditional_edge_threshold": m_max,
         "effective": str(eff),
     }
 
@@ -498,8 +497,8 @@ def verify_sparse_orbits() -> Dict[str, object]:
 
     return {
         "feasible_counts": feasible_counts,
-        "admissible_degrees": [1, 2, 4, 7],
-        "orbit_sizes": [60, 120, 240, 420],
+        "conditional_degrees_assuming_triangle": [1, 2, 4, 7],
+        "conditional_orbit_sizes": [60, 120, 240, 420],
         "d2_diameters": [d2_anti, d2_d2],
         "d4_types": {f"ecc={k[0]},diam={k[1]}": v for k, v in d4_types.items()},
         "d7_ecc_diam": [ce7, diam7],
@@ -508,7 +507,7 @@ def verify_sparse_orbits() -> Dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# 4. Cyclic Premature-Cache Axiom Audit (32,768 Graphs + Optional TSV Replay)
+# 4. Cyclic Premature-Cache Axiom Audit (32,768 Graph/Label Cases + Optional TSV Replay)
 # ---------------------------------------------------------------------------
 
 def verify_cyclic_axiom_closure(upstream_dir: Optional[Path] = None) -> Dict[str, object]:
@@ -557,8 +556,8 @@ def verify_cyclic_axiom_closure(upstream_dir: Optional[Path] = None) -> Dict[str
 
         return [go(i) for i in range(len(adj_list))]
 
-    require(premature_dfs([[1, 2], [0], []], [0, 0, 2]) == [2, 0, 2], "Minimal premature witness failed")
-    require(uncached_fixpoint([[1, 2], [0], []], [0, 0, 2]) == [2, 2, 2], "Minimal fixpoint witness failed")
+    require(premature_dfs([[1, 2], [0], []], [0, 0, 2]) == [2, 0, 2], "Three-node premature witness failed")
+    require(uncached_fixpoint([[1, 2], [0], []], [0, 0, 2]) == [2, 2, 2], "Three-node fixpoint witness failed")
 
     premature_fails = 0
     total_cases = 0

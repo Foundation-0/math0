@@ -18,5 +18,5 @@ import Chromatic7FiniteCore
 #print axioms Chromatic7FiniteCore.isbell_norm_mod_three
 #print axioms Chromatic7FiniteCore.isbell_norm_ne_two
 #print axioms Chromatic7FiniteCore.isbell_voronoi_separation
-#print axioms Chromatic7FiniteCore.b3_premature_cache_drops_choice
+#print axioms Chromatic7FiniteCore.b3_fixture_fixed_point
 #print axioms Chromatic7FiniteCore.fixpoint_axiom_closure_sound
