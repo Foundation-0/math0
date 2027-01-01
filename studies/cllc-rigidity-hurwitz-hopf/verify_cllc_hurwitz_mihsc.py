@@ -247,10 +247,7 @@ def verify_pillar_b() -> dict[str, object]:
                     su3_zero_forced_ok = False
                 su3_states += 1
 
-    # Explicit witness ((1,0),(1,1),(0,1))
-    witness_ok = (2 == 2 and 0 * 2 == 0)
-
-    passed = all([null_cone_ok, quat_ok, hurwitz_ok, su3_phase_ok, su3_purity_ok, su3_zero_forced_ok, witness_ok])
+    passed = all([null_cone_ok, quat_ok, hurwitz_ok, su3_phase_ok, su3_purity_ok, su3_zero_forced_ok])
     return {
         "passed": passed,
         "rgbv_null_cone_ok": null_cone_ok,

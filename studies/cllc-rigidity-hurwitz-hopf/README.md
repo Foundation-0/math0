@@ -1,6 +1,6 @@
 # Characteristic-p PGL_n Rigidity, Hurwitz Hopf Metallic Locks, and Conformal Inertia Obstructions
 
-This standalone study uses exact integer arithmetic, commutative-ring identities, and pure `Init` Lean 4.37.1 proofs to establish three algebraic obstructions. It isolates `PGL_2` in characteristic 2, derives metallic energy floors across the four Hurwitz division algebras plus a pure `su(3)` phase lock, and fixes the conformal inertia exponent at `1/2` while breaking bare two-body momentum conservation.
+This standalone study packages finite integer identities, commutative-ring polynomial identities, conditional arithmetic inequalities, and exact finite fixtures. It does not establish geometric representation theory or a physical model.
 
 ## Contents
 
@@ -14,7 +14,7 @@ This standalone study uses exact integer arithmetic, commutative-ring identities
 
 ## How to Replay
 
-Run the exact Python verifier across all three interpreter modes. All three runs exit 0 with byte-identical stdout SHA-256 `d4cd04c5f7fce4d638dbdb4eb858b1617a9c3bb892c9788200c9a141b841af57`:
+Run the exact Python verifier across all three interpreter modes and compare stdout hashes:
 
 ```bash
 python3 -I -B verify_cllc_hurwitz_mihsc.py > out_ib.json
@@ -34,14 +34,12 @@ rm -f "$TMPD/CllcRigidityHurwitzHopfCore.olean" && rmdir "$TMPD"
 sha256sum -c SHA256SUMS.txt
 ```
 
-## Certified Results
+## Mathematical scope
 
-| Pillar | Exact theorems and witnesses proved |
+| Collection | What the artifacts establish |
 |---|---|
-| Characteristic-p `PGL_n` rigidity (19 theorems) | Odd-modulus Koszul graded commutativity forces `p | c` from `p | 2*c` for every odd `p` (and kills cup squares whenever `2` is invertible), while characteristic 2 permits `2 | (1 + 1)` with `2` not dividing `1`. The universal matrix 1-cocycle `z(g) = g E g^{-1} - E` satisfies exact telescoping and `tr(z(g)) = 0` for all `n`. The Frobenius-twist dimension match `n^2 - 2 = n` holds only at `n = 2`. Unipotent commutator fixing mod `m >= 2` holds only at `n = 2` and `m = 2`, while every `n >= 3` has traceless `D = E_{11} - E_{33}` with `[E_{12}, D]_{12} = -1` (plus an explicit `SL_4` mod 2 witness). Every prime `p` divides `C(p, k)` for `1 <= k < p`, so the coadjoint nilpotent cone codimension `p - 1` equals `1` only at `p = 2`. The 2-adic threshold `2^k >= n^2` fails for all `q = 3 (mod 4)` and `n >= 2`, holds for `SL_2` iff `q = 1 (mod 4)`, and hits sharp prime floors `q = 17` (`SL_4`) and `q = 193` (`SL_6`). |
-| Hurwitz Hopf metallic locks and `su(3)` phase lock (17 theorems) | Over any commutative ring `R`, the four quadratic Stokes/Hopf forms satisfy `R^2 + B^2 + V^2 = G^2`, real-slice elimination `G^2(R^2 + B^2 - G^2) = (RG)^2 + (BG)^2 - G^4`, the Lame squircle `2(x^4 + y^4) = (x^2 + y^2)^2 + (x^2 - y^2)^2`, and `G*B = x^4 - y^4`. The `(2, 1, 1)` crossing collapses to `G^2 = 2`, while `|B*G| = |B*V| = s > 0` on the null cone is impossible (ruling out symmetric triples). Any Hopf cone with `|B*G| = s` and off-diagonal norm sum `S_R >= D*s` obeys `G^4 >= D*s*G^2 + s^2`, paired with AM-GM locks, exact metallic minimal polynomials for all four Hurwitz dimensions `D in {1, 2, 4, 8}` (including `delta_4 = phi^3`), Euler's 4-square identity, and the quaternionic Hopf null cone `S^7 -> S^4`. Over any commutative ring, pure `su(3)` Gell-Mann coordinates obey `4*|y|^4*v_4*v_5 = v_1*v_2*(v_6^2 - v_7^2) + v_6*v_7*(v_1^2 - v_2^2)`, forcing `v_4 = 0` or `v_5 = 0` when `v_1^2 = v_2^2`, `v_6^2 = v_7^2`, and `y != 0`; equal positive pair norms kill both Cartan coordinates `v_3` and `sqrt(3)*v_8`; and the `S^7` purity sphere identity and witness are certified. |
-| Conformal inertia exponent and two-body obstruction (8 theorems) | Over any commutative ring `R`, `1 - (1 - 2*a)*(1 + a)^2 = 3*a^2 + 2*a^3`. Cleared rational arithmetic proves `(1 + p/q)^(-2) > 1 - 2*(p/q)` for all `p, q > 0`, and exact `Q(sqrt(2))` arithmetic fixes the half-mass point at `a = sqrt(2) - 1`. Under `m_i/m_0 = (1 + (a_*/a)^(u/w))^(-2)`, flat rotation curves and baryonic Tully-Fisher scaling `v^4 ~ M` hold iff `2*u = w` (`beta = 1/2`), whereas `beta = 1` forces `v^6 ~ M`. Under Newton's third law with unequal masses `m_1 != m_2`, bare momentum conservation `m_1*a_1 = m_2*a_2` is impossible for every positive acceleration under both `beta = 1` and `beta = 1/2` (with exact integer witnesses giving net drift `-14` and `-28`). A spatial conformal Hamiltonian preserves energy identically over any commutative ring. |
+| Integer congruences and matrices | Odd-modulus divisibility, integer-matrix cocycle telescoping and trace identity, arithmetic n²-2=n iff n=2 for n>=2, stated integer commutator obstructions, and four mod-2 entries of (M-sI)² under the trace/determinant hypotheses. No conjugation formula. Binomial divisibility p divides C(p,k) for prime p and 0<k<p; no cone/codimension theorem. 2-adic arithmetic thresholds; q=17 and 193 divisibility examples in Lean, finite prime search only in Python. |
+| Ring identities and conditional integer bounds | Polynomial RGBV/null-cone identities, integer inequalities under displayed hypotheses (including S_R>=D*s assumed, equality when S_R=D*s), separate pair inequality, integer coefficient identities for the four listed radical expressions and quaternionic polynomial identity. The universal scale ratio and multicomponent AM-GM composition are not formalized. The Gell-Mann polynomial identity is over the ring interface CR; zero-factor implication is over Int only. Other integer-coordinate witnesses and finite quadratic-field samples are separate checks. |
+| Cleared arithmetic | Rational-comparison remainder and strict positivity with p,q>0; supplied exponent numerator comparison in Nat, not a rotation-curve or mass-law theorem. Conditional product non-equalities on positive natural-number inputs, with square restriction in the second theorem; no extension to all positive real values. The final ring cancellation is xy+y(-x)=0, not a dynamical energy-conservation theorem. |
 
-## Scope and Limits
-
-The Lean proofs and Python checks certify the algebraic, cohomology-obstruction, Hopf-cone, `su(3)` polynomial, and dynamical identities listed above. They do not formalize full geometric Langlands categories, non-associative octonionic manifolds beyond the metallic minimal polynomial, or cosmological field equations beyond the stated conformal Hamiltonian and two-body identities.
+The legacy filenames and declaration names refer to motivating drafts. No identifiable primary source for CLLC, Lemma 4.1, MiHsC or conformal Gordon was supplied, so no external attribution, physical interpretation, empirical scaling law or geometric claim is asserted. The shipped default verifier only checks its explicit finite arithmetic fixtures; it neither audits external sources nor validates a model. The previously reported external uncached axiom-walk tool is not included; the reproducible audit here is check_axioms.lean.

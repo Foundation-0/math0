@@ -2,21 +2,14 @@
   CllcRigidityHurwitzHopfCore.lean
   Standalone Pure-`Init` Lean 4.37.1 Formalization (zero Mathlib, zero external imports).
 
-  Three self-contained universal theorem pillars:
-  - Pillar A: PGL_n Char-p CLLC Quadruple Rigidity & Koszul Sign Extinction
-      (universal 1-cocycle telescoping over all rings, odd-prime Koszul cup-square vanishing,
-       n >= 3 unipotent ad-obstruction & Frobenius-twist dimension lock, SL_4 mod 2 witness,
-       char-p nilpotent cone codimension p - 1, Lemma 4.1 2-adic threshold 2^{v_2(q-1)} >= n^2).
-  - Pillar B: Universal Hurwitz-Hopf Scale-Invariant Metallic Lock & su(3) Pure-State Phase-Lock
-      (RGBV null cone over any commutative ring, mixed-degree sphere law, empty symmetric triple,
-       Hurwitz division-algebra dimensions D in {1, 2, 4, 8} -> metallic means {phi, 1+sqrt(2), phi^3, 4+sqrt(17)},
-       quaternionic norm multiplicativity, universal su(3) pure-state phase-lock polynomial identity
-       4|y|^4 v4*v5 = v1*v2*(v6^2 - v7^2) + v6*v7*(v1^2 - v2^2), and Cartan-collapse rigidity).
-  - Pillar C: Conformal Gordon / MiHsC beta = 1/2 BTFR Uniqueness & Two-Body Momentum Obstruction
-      (exact rational dominance (1+a)^(-2) - (1-2a) = (3a^2 + 2a^3)/(1+a)^2 >= 0, silver half-mass,
-       flat rotation curve & Baryonic Tully-Fisher v^4 ~ M iff beta = 1/2 vs beta = 1 -> v^6 ~ M,
-       universal unequal-mass 2-body bare-momentum violation for both beta = 1 and beta = 1/2,
-       and exact conformal Hamiltonian Poisson-bracket energy conservation over any CR R).
+  Three finite algebraic collections:
+  A: integer-matrix cocycle and commutator identities, binomial divisibility and
+     arithmetic threshold conditions; no geometric representation-theory result.
+  B: commutative-ring polynomial identities, conditional integer inequalities,
+     radical coefficient identities, and integer-coordinate witnesses.
+  C: cleared arithmetic inequalities, supplied exponent comparisons, conditional
+     natural-number identities and ring cancellation; no physical model is proved.
+  Legacy names refer to motivating drafts, not verified external source statements.
 -/
 
 namespace CllcRigidityHurwitzHopfCore
@@ -451,7 +444,7 @@ private theorem cr_ofInt_int (z : Int) : CR.ofInt (R := Int) z = z := by
     rw [hnat (n + 1), Int.negSucc_eq]; omega
 
 /-! =========================================================================
-    PILLAR A: PGL_n Char-p CLLC Quadruple Rigidity & Koszul Sign Extinction
+    PILLAR A: Integer matrix and divisibility identities
     ========================================================================= -/
 
 def IsPrimeNat (p : Nat) : Prop :=
@@ -687,8 +680,7 @@ theorem zCocycle_trace_zero {n : Nat} (E g ginv : Mat n) (hig : matMul ginv g = 
     rw [htr_cyc, ← matMul_assoc, hig, htr_cyc, matMul_id_right]
   omega
 
-/-- Theorem A3 (Frobenius-Twist Dimension Lock):
-    `dim(psl_n) = n^2 - 2` equals `dim(V^(1)) = n` IF AND ONLY IF `n = 2`! -/
+/-- Theorem A3: arithmetic n² - 2 = n iff n = 2 for n >= 2; the dimension interpretation is not formalized. -/
 theorem psl_dim_eq_frobenius_twist_iff_two (n : Nat) (hn : 2 ≤ n) :
     n * n - 2 = n ↔ n = 2 := by
   constructor
@@ -886,9 +878,7 @@ theorem sl4_mod2_unipotent_obstruction_witness :
     matTrace D = 0 ∧ matComm (matE i0 i1) D i0 i1 % 2 ≠ 0 := by
   decide
 
-/-- Theorem A5a (Char-2 `SL_2` Coadjoint Nilpotent Criterion & Frobenius Twist):
-    Over char 2, `tr(M) = 0 ∧ s^2 ≡ det(M) (mod 2)` forces `(M - s I_2)^2 ≡ 0 (mod 2)`,
-    and `g E_{12} g^{-1} ≡ a^2 E_{12} + c^2 E_{21} + ac I_2 (mod 2)` for all `ad - bc = 1`. -/
+/-- Theorem A5a: integer entry congruences for (M-sI)^2 given the stated trace and determinant congruences; no conjugation formula. -/
 theorem sl2_char2_nilpotent_and_frobenius (a b c d s : Int)
     (htr : (2 : Int) ∣ (a + d)) (hdet : (2 : Int) ∣ (s * s - (a * d - b * c))) :
     (2 : Int) ∣ ((a - s) * (a - s) + b * c) ∧
@@ -923,9 +913,7 @@ theorem sl2_char2_nilpotent_and_frobenius (a b c d s : Int)
   · rw [h4, h4', hk, hm]; refine ⟨d * k - d * s + m, ?_⟩
     simp only [Int.mul_add, Int.mul_sub, Int.mul_left_comm]
 
-/-- Theorem A5b (Char-p Coadjoint Nilpotent Cone Codimension = `p - 1`, Linear Iff `p = 2`):
-    In characteristic `p`, `charpoly(M) = (T - c)^p = T^p - c^p` kills the `p - 1` elementary
-    symmetric invariants `e_1, ..., e_{p-1}`. Its codimension `p - 1` equals `1` iff `p = 2`! -/
+/-- Factorial helper for the binomial divisibility theorem. No geometric codimension is formalized. -/
 private def natFact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * natFact n
@@ -1011,9 +999,9 @@ theorem nilpotent_cone_codim_char_p {p : Nat} (hp : IsPrimeNat p) :
     · exact absurd hfk (prime_not_dvd_fact hp hkp)
   · exact absurd h2 (prime_not_dvd_fact hp (by omega))
 
-/-- Theorem A6a (Lemma 4.1 Universal 2-Adic Obstruction at `q ≡ 3 (mod 4)`):
+/-- Theorem A6a (Arithmetic 2-adic obstruction at `q ≡ 3 (mod 4)`):
     If `q ≡ 3 (mod 4)`, then `4 ∤ (q - 1)`, so EVERY `2^k ∣ (q - 1)` satisfies `2^k ≤ 2 < n^2`
-    for ALL `n ≥ 2`, unconditionally obstructing Lemma 4.1 (`p_{1-q}^*(J) ⊂ J^{n^2}`)! -/
+    for all n >= 2. No geometric implication is formalized. -/
 theorem lemma41_fails_for_all_q_mod4_3 (q n k : Nat)
     (hq : q % 4 = 3) (hn : 2 ≤ n) (hdvd : 2 ^ k ∣ (q - 1)) :
     2 ^ k < n * n := by
@@ -1033,9 +1021,9 @@ theorem lemma41_fails_for_all_q_mod4_3 (q n k : Nat)
   have hn2 : 4 ≤ n * n := Nat.mul_le_mul hn hn
   omega
 
-/-- Theorem A6b (Exact `SL_2` Lemma 4.1 Equivalence & `SL_4`/`SL_6` Sharp Prime Thresholds):
+/-- Theorem A6b (Arithmetic threshold equivalence and examples):
     For `SL_2` (`dim = 3`), `∃ k, 2^k ∣ (q - 1) ∧ 2^k > 3 ↔ q % 4 = 1` (for `q ≥ 1`).
-    For `SL_4` (`dim = 15`), smallest `2^k > 15` is `16` (`q = 17`); for `SL_6` (`dim = 35`), `64` (`q = 193`). -/
+    The following separate arithmetic fixture compares powers against 15 and 35 and divisibility at q=17 and 193; primality/minimality is not proved in Lean. -/
 theorem lemma41_sl2_iff_q_mod4_1 (q : Nat) (hq : 1 ≤ q) :
     (∃ k, 2 ^ k ∣ (q - 1) ∧ 3 < 2 ^ k) ↔ q % 4 = 1 := by
   constructor
@@ -1180,9 +1168,7 @@ theorem symmetric_triple_bloch_impossible (G B R V s : Int)
 
 /-- Theorem B4a (Universal Hurwitz-Hopf Scale-Invariant Energy Floor & AM-GM Lock):
     On ANY Hopf null cone `B^2 + S_R = G^2` with `|B*G| = s` (`B^2 * G^2 = s^2`) and `S_R ≥ D * s`:
-    `G^4 ≥ D * s * G^2 + s^2`, with equality iff `S_R = D * s`!
-    Moreover, paired AM-GM proves `S_R ≥ D * s` whenever `D ∈ {1, 2, 4, 8}` off-diagonal components
-    obey the homogeneous degree-4 lock `|R_{2j-1} * R_{2j}| = s` (`D = 2, 4, 8`) or `R_1^2 = s` (`D = 1`)! -/
+    `G^4 ≥ D * s * G^2 + s^2`, with equality if S_R = D*s. The lower bound on S_R is assumed; the separate pair lemma is not composed into a multi-component theorem. -/
 theorem hurwitz_hopf_energy_floor (G B S_R s D : Int)
     (hcone : B * B + S_R = G * G)
     (hBG : B * B * (G * G) = s * s)
@@ -1229,7 +1215,7 @@ theorem hurwitz_metallic_mean_minimal_poly (D : Int) :
     - `D = 2` (`ℂ`): `δ_2 = 1 + √2` (`x^2 - 2x - 1 = 0`, disc `8`)
     - `D = 4` (`ℍ`): `δ_4 = 2 + √5 = φ^3` (`x^2 - 4x - 1 = 0`, disc `20`, exact cube of `φ`!)
     - `D = 8` (`𝕆`): `δ_8 = 4 + √17` (`x^2 - 8x - 1 = 0`, disc `68`)
-    AND scale-invariant Hopf ratio `(s / G^2)^2 = δ_D^(-2)` holds for ALL `s > 0`! -/
+    These are integer coefficient identities, not a universal assertion about scale or ratios. -/
 theorem hurwitz_four_algebras_metallic_identities :
     -- D = 1: ((1 + √5)/2)^2 = (1 + √5)/2 + 1  (cleared by 4: 1 + 5 = 2 + 4, 2 = 2)
     (1 * 1 + 1 * 1 * 5 = 2 * 1 + 4 ∧ 2 * 1 * 1 = 2 * 1) ∧
@@ -1687,8 +1673,7 @@ theorem su3_phase_lock_witness :
   decide
 
 /-! =========================================================================
-    PILLAR C: Conformal Gordon / MiHsC `β = 1/2` BTFR Uniqueness &
-              Universal Two-Body Momentum Violation
+    PILLAR C: Cleared arithmetic and conditional product identities
     ========================================================================= -/
 
 /-- Theorem C1a (Universal Ring Positivity Remainder Identity):
@@ -1707,8 +1692,7 @@ theorem hamiltonian_minus_mihsc_ring_identity {R : Type} [CR R] (alpha : R) :
     (by decide)
 
 /-- Theorem C1b (Cleared-Rational Strict Dominance `(1 + p/q)^{-2} > 1 - 2(p/q)` for ALL `p, q > 0`):
-    `q^3 - (q - 2p)(q + p)^2 = 3 p^2 q + 2 p^3 > 0`, plus exact evaluations at `α = 1/2` (`4/9` vs `0`)
-    and `α = 1` (`1/4` vs `-1`). -/
+    Cleared identity and nonnegativity; strict positivity for p>0. -/
 theorem hamiltonian_dominates_mihsc_rational (p q : Int) (hp : 0 ≤ p) (hq : 0 < q) :
     q * q * q - (q - 2 * p) * ((q + p) * (q + p)) = 3 * (p * p * q) + 2 * (p * p * p) ∧
     0 ≤ q * q * q - (q - 2 * p) * ((q + p) * (q + p)) ∧
@@ -1744,20 +1728,15 @@ theorem silver_half_mass_exact :
      (1 - 2 * (-1) = (-1) * (-1) + 1 * 1 * 2 ∧ -2 * 1 = 2 * (-1) * 1)) := by
   decide
 
-/-- Theorem C3 (Deep-MOND Flat Rotation Curve & BTFR Uniqueness `β = 1/2` vs `β = 1`):
-    Under `m_i/m_0 = (1 + (a_*/a)^β)^{-2}` with rational `β = u/w` (`u, w > 0`):
-    - Rotation curve `v^2 ∝ r^{(2u - w)/(w + 2u)}` is flat (`2u - w = 0`) IFF `2u = w` (`β = 1/2`);
-    - Tully-Fisher power `2(w + 2u)/w = 4` (`v^4 ∝ M`) IFF `2u = w` (`β = 1/2`);
-    - Linear MiHsC `β = 1` (`u = w`) gives rising `v^2 ∝ r^{1/3}` and falsified `v^6 ∝ M`! -/
+/-- Arithmetic comparison of supplied exponent numerators in Nat, with w > 0.
+    No mass law, rotation curve, or empirical scaling is formalized. -/
 theorem btfr_flat_curve_iff_beta_half (u w : Nat) (hw : 0 < w) :
     (2 * u = w ↔ 2 * (w + 2 * u) = 4 * w) ∧
     (u = w → 2 * u - w = w ∧ w + 2 * u = 3 * w ∧ 2 * (w + 2 * u) = 6 * w) := by
   omega
 
-/-- Theorem C4a (Universal Two-Body Bare-Momentum Violation for Linear MiHsC `β = 1`):
-    For EVERY positive `m1, m2, a1, a2, a_* > 0`, if Newton's 3rd law holds under
-    `m_i(a) = m_0 / (1 + a_*/a)^2` (cleared: `m1 * a1^3 * (a2 + a_*)^2 = m2 * a2^3 * (a1 + a_*)^2`)
-    AND `m1 ≠ m2`, then bare momentum conservation `m1 * a1 = m2 * a2` is IMPOSSIBLE! -/
+/-- Conditional natural-number non-equality under the displayed cleared product equality,
+    positive variables as stated, and unequal m1,m2. No physical law is established. -/
 theorem two_body_linear_alpha_momentum_obstruction (m1 m2 a1 a2 a_star : Nat)
     (hm1 : 0 < m1) (ha1 : 0 < a1) (ha2 : 0 < a2) (has : 0 < a_star)
     (hF : m1 * (a1 * a1 * a1) * ((a2 + a_star) * (a2 + a_star)) =
@@ -1797,9 +1776,8 @@ theorem two_body_linear_alpha_momentum_obstruction (m1 m2 a1 a2 a_star : Nat)
   subst ha_eq
   exact hne (Nat.eq_of_mul_eq_mul_right ha1 hP)
 
-/-- Theorem C4b (Universal Two-Body Bare-Momentum Violation for MOND-Matching `β = 1/2`):
-    With `a1 = s1^2, a2 = s2^2, a_* = s_*^2` (`s1, s2, s_* > 0`), Newton's 3rd law
-    `m1 * s1^4 * (s2 + s_*)^2 = m2 * s2^4 * (s1 + s_*)^2` AND `m1 ≠ m2` STILL forbid `m1 * s1^2 = m2 * s2^2`! -/
+/-- Conditional natural-number non-equality for acceleration inputs restricted
+    to positive integer squares, with the displayed product hypothesis. -/
 theorem two_body_sqrt_alpha_momentum_obstruction (m1 m2 s1 s2 s_star : Nat)
     (hm1 : 0 < m1) (hs1 : 0 < s1) (hs2 : 0 < s2) (hss : 0 < s_star)
     (hF : m1 * (s1 * s1 * s1 * s1) * ((s2 + s_star) * (s2 + s_star)) =
@@ -1840,9 +1818,8 @@ theorem two_body_violation_witnesses :
      (9 : Int) * 4 - 64 * 1 = -28) := by
   decide
 
-/-- Theorem C5 (Exact Conformal Hamiltonian Energy Conservation over Any Commutative Ring `CR R`):
-    For a spatial conformal metric `H = Ω(x)^2 p^2 / (2 m_0) + V(x)` (`Ω = (1 + α(x))^{-1}`),
-    the Poisson-bracket time derivative `∂_x H * ∂_p H + ∂_p H * (-∂_x H)` vanishes identically! -/
+/-- Ring cancellation xy + y(-x) = 0 for the displayed algebraic expressions;
+    no derivative or dynamical solution is formalized. -/
 theorem conformal_hamiltonian_energy_conservation {R : Type} [CR R]
     (p om om' v' : R) :
     let dH_dx := CR.add (CR.mul (CR.mul om om') (CR.sq p)) v'
