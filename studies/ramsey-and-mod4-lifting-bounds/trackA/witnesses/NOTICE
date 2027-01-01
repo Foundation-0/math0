@@ -1,0 +1,16 @@
+Witness provenance and terms
+
+The JSON and TXT witnesses were contributed in the original study commit
+8b60d55797f797edbf02351f75a25c568641b512 under the repository's Apache-2.0
+LICENSE (../../../../LICENSE from this directory). No separate third-party
+license or origin is recorded in the supplied witness metadata. This notice
+does not certify upstream authorship or any unrecorded third-party rights.
+
+The metadata reports 32-thread PAWS-ProbSAT for R_4_4_4_3_n101 and
+32-thread Warmstart ProbSAT for R_6_6_5_n86. The search code and its original
+provenance record are not included. The recorded solver timings and method
+names are historical reports, not independently reproduced search results.
+The included to_txt.py and hverify.cpp reproduce the witness conversion and
+verify the claimed colourings, respectively; they do not reproduce discovery.
+If an external source exists, its attribution and any applicable terms need
+confirmation by the contributor before external redistribution.

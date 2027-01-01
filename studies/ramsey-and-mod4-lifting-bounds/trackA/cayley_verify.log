@@ -1,0 +1,12 @@
+13:Z13 (s,t)=(3,5) classes=6 prunes(with explicit clique)=27 leaves_covered=64/64 feasible=3
+17:Z17 (s,t)=(3,6) classes=8 prunes(with explicit clique)=75 leaves_covered=256/256 feasible=0
+35:Z35 (s,t)=(4,6) classes=17 prunes(with explicit clique)=7728 leaves_covered=131072/131072 feasible=0
+39:Z39 (s,t)=(3,10) classes=19 prunes(with explicit clique)=4575 leaves_covered=524288/524288 feasible=0
+39:Z13:Z3 (Frobenius F39) (s,t)=(3,10) classes=19 prunes(with explicit clique)=196 leaves_covered=524288/524288 feasible=0
+43:Z43 (s,t)=(5,5) classes=21 prunes(with explicit clique)=79088 leaves_covered=2097152/2097152 feasible=0
+42:Z42 (s,t)=(5,5) classes=21 prunes(with explicit clique)=66154 leaves_covered=2097152/2097152 feasible=0
+42:Z7:Z6 = AGL(1,7) (F42) (s,t)=(5,5) classes=24 prunes(with explicit clique)=97646 leaves_covered=16777216/16777216 feasible=0
+42:Z2 x F21 (s,t)=(5,5) classes=21 prunes(with explicit clique)=29280 leaves_covered=2097152/2097152 feasible=0
+42:Z3 x D7 (s,t)=(5,5) classes=24 prunes(with explicit clique)=173478 leaves_covered=16777216/16777216 feasible=0
+42:Z7 x S3 (s,t)=(5,5) classes=22 prunes(with explicit clique)=91288 leaves_covered=4194304/4194304 feasible=0
+Terminated                 timeout 7000 python3 -I -B cayley_verify.py "$k" $st

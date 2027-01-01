@@ -1,0 +1,42 @@
+f444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+f444: mode 1 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_1 >= 2
+f444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+f444: mode 2 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_2 >= 2
+f444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+f444: mode 3 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[167,209] => mu_3 >= 2
+path47: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+path47: mode 1 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_1 >= 2
+path47: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+path47: mode 2 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[167,209] => mu_2 >= 2
+path47: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+path47: mode 3 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_3 >= 2
+optf444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+optf444: mode 1 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_1 >= 2
+optf444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+optf444: mode 2 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_2 >= 2
+optf444: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+optf444: mode 3 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[167,209] => mu_3 >= 2
+atgl: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+atgl: mode 1 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_1 >= 2
+atgl: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+atgl: mode 2 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[170,209] => mu_2 >= 2
+atgl: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+atgl: mode 3 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[167,209] => mu_3 >= 2
+c3: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+c3: mode 1 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[172,209] => mu_1 >= 2
+c3: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+c3: mode 2 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[173,209] => mu_2 >= 2
+c3: tensor 16x16x16 rank 47 equations 4096 variables 2256 rankJ 2117 leftkernel 1979 sigma_nonzero 1 (mu>=1: yes)
+c3: mode 3 dim 16 rest 256 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[172,209] => mu_3 >= 2
+f445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3163 leftkernel 3237 sigma_nonzero 1 (mu>=1: yes)
+f445: mode 1 dim 16 rest 400 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[262,340] => mu_1 >= 2
+f445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3163 leftkernel 3237 sigma_nonzero 1 (mu>=1: yes)
+f445: mode 2 dim 20 rest 320 tested 1048575 feasible 0 excluded 1048575 syndrome_span_rank[min,max]=[162,260] => mu_2 >= 2
+f445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3163 leftkernel 3237 sigma_nonzero 1 (mu>=1: yes)
+f445: mode 3 dim 20 rest 320 tested 1048575 feasible 0 excluded 1048575 syndrome_span_rank[min,max]=[213,260] => mu_3 >= 2
+optf445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3158 leftkernel 3242 sigma_nonzero 1 (mu>=1: yes)
+optf445: mode 1 dim 16 rest 400 tested 65535 feasible 0 excluded 65535 syndrome_span_rank[min,max]=[257,340] => mu_1 >= 2
+optf445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3158 leftkernel 3242 sigma_nonzero 1 (mu>=1: yes)
+optf445: mode 2 dim 20 rest 320 tested 1048575 feasible 0 excluded 1048575 syndrome_span_rank[min,max]=[160,260] => mu_2 >= 2
+optf445: tensor 16x20x20 rank 60 equations 6400 variables 3360 rankJ 3158 leftkernel 3242 sigma_nonzero 1 (mu>=1: yes)
+optf445: mode 3 dim 20 rest 320 tested 1048575 feasible 0 excluded 1048575 syndrome_span_rank[min,max]=[196,260] => mu_3 >= 2
