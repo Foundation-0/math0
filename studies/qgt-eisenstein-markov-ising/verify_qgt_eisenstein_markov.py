@@ -648,7 +648,7 @@ def verify_v3_teloscope():
         d_ko_own = (s_other - Fraction(0)) / (s_other + Fraction(0))
         check(d_ko_own == 1 and d_ko_own - thresh == Fraction(197, 200) > 0, "own-KO runaway")
 
-    # 6. so2.py Gram-Plucker syzygies & so2_velocity.py exact radial-disk Jacobian (d=1, 2)
+    # 6. so2.py Gram-Plucker syzygies & so2_velocity.py radial-disk Jacobian (d=2, three sample points)
     vecs = [(Fraction(3), Fraction(4)), (Fraction(-5), Fraction(12)), (Fraction(8), Fraction(15)), (Fraction(7), Fraction(-24))]
     for i in range(4):
         for j in range(i + 1, 4):

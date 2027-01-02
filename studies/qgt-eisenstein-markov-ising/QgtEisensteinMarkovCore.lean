@@ -489,7 +489,7 @@ theorem bin_infimum_holds : binInfTheorem = true := by decide
 theorem eq26_pxpxp_ne_cov : (3 : Int) * 3 ≠ 2 * 2 := by decide   -- 9 != 4
 theorem eq26_true_identity : (2 : Int) * 2 = (3 * 3 + 2 * 2) - 3 * 3 := by decide
 
--- ---- 2-band rank-1 det Q = 0 via Lagrange/Cauchy-Binet in 3D ----
+-- ---- Finite 3D vector identities (Lagrange/Cauchy-Binet) ----
 def dot3' (u v : Int × Int × Int) : Int := u.1 * v.1 + u.2.1 * v.2.1 + u.2.2 * v.2.2
 def cross3 (u v : Int × Int × Int) : Int × Int × Int :=
   (u.2.1 * v.2.2 - u.2.2 * v.2.1,
