@@ -1,0 +1,498 @@
+{
+  "checks": {
+    "C01_b59_from_scratch_brandt_and_ogg_monster": {
+      "M2_F11_rns_split_16of16": true,
+      "W_weights_self_adjoint_and_commute": [
+        [
+          3,
+          6,
+          6,
+          2,
+          6,
+          6
+        ],
+        true,
+        true
+      ],
+      "disc_O0_3481_h6_units_mass": [
+        3481,
+        6,
+        [
+          4,
+          2,
+          2,
+          6,
+          2,
+          2
+        ],
+        "29/12"
+      ],
+      "ogg_monster_prime_B59_eq_I6": true,
+      "passed": true
+    },
+    "C02_b59_quintic_s5_hecke_field_and_maximal_order": {
+      "all_4_irreducible_unsolvable_S5_by_dedekind": true,
+      "exact_maximal_order_DK_138136": [
+        138136,
+        2,
+        "2^3 * 31 * 557"
+      ],
+      "passed": true,
+      "quintics_ell_2_3_5_7": {
+        "2": {
+          "P5": [
+            -8,
+            16,
+            2,
+            -9,
+            0,
+            1
+          ],
+          "disc": 8840704,
+          "disc_over_DK": 64,
+          "frob_r3_r7_r13": [
+            [
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "galois": "S_5"
+        },
+        "3": {
+          "P5": [
+            -1,
+            13,
+            -11,
+            -8,
+            2,
+            1
+          ],
+          "disc": 8840704,
+          "disc_over_DK": 64,
+          "frob_r3_r7_r13": [
+            [
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "galois": "S_5"
+        },
+        "5": {
+          "P5": [
+            1,
+            19,
+            23,
+            -14,
+            -2,
+            1
+          ],
+          "disc": 1169183104,
+          "disc_over_DK": 8464,
+          "frob_r3_r7_r13": [
+            [
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "galois": "S_5"
+        },
+        "7": {
+          "P5": [
+            -71,
+            13,
+            43,
+            -16,
+            -2,
+            1
+          ],
+          "disc": 2210176,
+          "disc_over_DK": 16,
+          "frob_r3_r7_r13": [
+            [
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "galois": "S_5"
+        }
+      }
+    },
+    "C03_b59_zero_float_sturm_ramanujan_and_quintic_hankel": {
+      "combined_20root_hankel_d0_to_5_pos": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "per_prime_quintic_hankel_d0_to_4_pos_and_rank5": true,
+      "sturm_20of20_quintic_roots_strict_RP": true,
+      "sturm_details": {
+        "2": {
+          "sturm_real": 5,
+          "sturm_y_in_0_4ell": 5
+        },
+        "3": {
+          "sturm_real": 5,
+          "sturm_y_in_0_4ell": 5
+        },
+        "5": {
+          "sturm_real": 5,
+          "sturm_y_in_0_4ell": 5
+        },
+        "7": {
+          "sturm_real": 5,
+          "sturm_y_in_0_4ell": 5
+        }
+      }
+    },
+    "C04_b59_degree10_palindromic_ihara_graph_zeta_rh": {
+      "b59_deg10_ihara_rh_ell_2_3_5": true,
+      "ihara_deg10_factors": {
+        "ell_2": {
+          "cusp_deg10_Z_u": [
+            1,
+            0,
+            1,
+            2,
+            2,
+            0,
+            4,
+            8,
+            8,
+            0,
+            32
+          ],
+          "exact_match": true,
+          "palindromic": true
+        },
+        "ell_3": {
+          "cusp_deg10_Z_u": [
+            1,
+            2,
+            7,
+            13,
+            31,
+            41,
+            93,
+            117,
+            189,
+            162,
+            243
+          ],
+          "exact_match": true,
+          "palindromic": true
+        },
+        "ell_5": {
+          "cusp_deg10_Z_u": [
+            1,
+            -2,
+            11,
+            -17,
+            59,
+            -69,
+            295,
+            -425,
+            1375,
+            -1250,
+            3125
+          ],
+          "exact_match": true,
+          "palindromic": true
+        }
+      },
+      "passed": true
+    },
+    "C05_cfi_k5_explicit_short_two_op_nor_term_witness": {
+      "cfi0_all_1600_pairs_true": 0,
+      "cfi1_all_1600_pairs_true_and_cards": [
+        640,
+        [
+          12
+        ]
+      ],
+      "formula_witness": "Phi(A,U,V) = (D_S ; A ; D_C ; A ; D_S) & NOR(A,I) & (J;U;A;V;J)",
+      "identity_eq_NOT_A_comp_NOT_A": true,
+      "passed": true,
+      "perm_invariance_edges_cfi0_vs_cfi1": [
+        0,
+        640
+      ]
+    },
+    "C06_paley25_k3_rigidity_closure": {
+      "k3_hits_full_rigidity_625": true,
+      "paley25_k0_to_k3_progression": [
+        3,
+        33,
+        325,
+        625
+      ],
+      "passed": true
+    },
+    "C07_all_10_srg26_from_4_two_graphs_and_rigidity_partition": {
+      "bare_all_10_collapse_to_3": true,
+      "complement_srg26_15_8_9_spectrum_invariant": true,
+      "graphs_by_two_graph_1_2_2_5": {
+        "CycSTS13": 2,
+        "L35_nc": 2,
+        "NonCycSTS13": 5,
+        "Paley25": 1
+      },
+      "k1_rigid_8_of_10_and_8_distinct_spectra": [
+        8,
+        8,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "k2_all_10_of_10_hit_676_non1rigid_lift": [
+        [
+          "Paley25",
+          132,
+          676
+        ],
+        [
+          "CycSTS13",
+          228,
+          676
+        ]
+      ],
+      "passed": true,
+      "srg26_count_10_and_all_valid": [
+        10,
+        true
+      ],
+      "switching_sets_by_two_graph": {
+        "CycSTS13": 14,
+        "L35_nc": 30,
+        "NonCycSTS13": 14,
+        "Paley25": 130
+      }
+    },
+    "C08_b41_b53_dk148_explicit_tschirnhaus_ring_isomorphism": {
+      "disc_B53_and_B41_both_148": [
+        148,
+        148
+      ],
+      "forward_y_eq_x2_plus_x_minus_2": true,
+      "inverse_x_eq_y2_plus_y_minus_3": true,
+      "passed": true,
+      "two_sided_Z_algebra_composition_identity": true,
+      "unit_relation_x_eq_inv_y_minus_1": true
+    },
+    "C09_b47_gross_waldspurger_inert_census": {
+      "all_15_exact_gross_sum_4h_over_w": true,
+      "b47_inert_fund_disc_count_below_100": 15,
+      "orthogonal_to_4D_S4_space_count": 0,
+      "passed": true,
+      "sample_eD": {
+        "-24": {
+          "cusp_height_sq": "176/23",
+          "e_D": [
+            "0",
+            "0",
+            "2",
+            "0",
+            "2"
+          ],
+          "h": 2,
+          "sum": "4"
+        },
+        "-3": {
+          "cusp_height_sq": "56/23",
+          "e_D": [
+            "0",
+            "0",
+            "0",
+            "2/3",
+            "0"
+          ],
+          "h": 1,
+          "sum": "2/3"
+        },
+        "-4": {
+          "cusp_height_sq": "80/23",
+          "e_D": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "h": 1,
+          "sum": "1"
+        },
+        "-7": {
+          "cusp_height_sq": "136/23",
+          "e_D": [
+            "0",
+            "2",
+            "0",
+            "0",
+            "0"
+          ],
+          "h": 1,
+          "sum": "2"
+        },
+        "-8": {
+          "cusp_height_sq": "136/23",
+          "e_D": [
+            "0",
+            "0",
+            "2",
+            "0",
+            "0"
+          ],
+          "h": 1,
+          "sum": "2"
+        },
+        "-95": {
+          "cusp_height_sq": "608/23",
+          "e_D": [
+            "4",
+            "4",
+            "4",
+            "0",
+            "4"
+          ],
+          "h": 8,
+          "sum": "16"
+        }
+      }
+    },
+    "C10_unified_tower_and_registry": {
+      "arithmetic_bridges": "B53_B41_Z_isom_DK148_and_B47_GW_15of15_nonvanishing",
+      "counting_free_graph_separation": "CFI_K5_short_NOR_witness_0v640_Paley25_k3_625_SRG26_all10_8of10_k1_10of10_k2",
+      "ogg_monster_galois_tower": "deg1_S1 -> deg2_S2_B23 -> deg3_S3_B41 -> deg4_S4_B47 -> deg5_S5_B59_unsolvable",
+      "passed": true,
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "637b1c56ac72",
+  "study": "From-Scratch B_{59,inf} Quintic S_5 Hecke Field, Short (NOR, ;) CFI(K_5) Formula Witness, All 10 SRG(26), B_{41}<->B_{53} Tschirnhaus, & B_{47} GW Census",
+  "traps": {
+    "T01_b59_unweighted_asymmetry_and_ramified_radical_trap": {
+      "B59_2_unweighted_asymmetric": true,
+      "ell59_rank2_and_I59_sq_zero": true,
+      "fired": true
+    },
+    "T02_fake_totally_real_quintic_evades_B0_caught_by_sturm_and_H1_trap": {
+      "B0_positive_yet_detH1_negative": [
+        "37/20",
+        "-831/200"
+      ],
+      "fired": true,
+      "sturm_R_vs_RP_0_8": [
+        5,
+        4
+      ]
+    },
+    "T03_solvable_C5_square_disc_vs_b59_unsolvable_S5_trap": {
+      "C5_disc_11_pow4_square": [
+        14641,
+        true
+      ],
+      "C5_frob_patterns_no_2_3": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "fired": true
+    },
+    "T04_wrong_sign_quintic_ihara_breaks_eisenstein_pole_trap": {
+      "det_at_u1_right_vs_wrong": [
+        0,
+        56
+      ],
+      "fired": true
+    },
+    "T05_corrupted_cfi5_witness_loses_separation_trap": {
+      "dropping_D_C_collapses_both_true": [
+        true,
+        true
+      ],
+      "fired": true,
+      "zero_delta_v_collapses_both_false": [
+        false,
+        false
+      ]
+    },
+    "T06_srg26_local_tfp_and_scalar_spectrum_blindness_trap": {
+      "fired": true,
+      "k4_zero_pair_same_tfp_yet_diff_1indiv_spec": true,
+      "scalar_spectrum_collisions_distinct_k4": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    "T07_wrong_tschirnhaus_constant_breaks_isomorphism_trap": {
+      "fired": true,
+      "wrong_psi_remainder_mod_f53": [
+        6,
+        3,
+        0
+      ]
+    },
+    "T08_b47_split_discriminant_m11_vanishes_trap": {
+      "e_m11_sum_zero_vs_2h_eq_2": [
+        0,
+        2
+      ],
+      "fired": true,
+      "legendre_m11_over_47": 1
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
