@@ -1,0 +1,248 @@
+{
+  "checks": [
+    {
+      "check_id": "C01",
+      "exact_q": {
+        "extension_counts_and_total_42": [
+          {
+            "axis": 27,
+            "scalar": 6,
+            "terminal": 3
+          },
+          42
+        ],
+        "phi120_exact_primitive_divisor_and_at_2": [
+          true,
+          4562284561
+        ],
+        "trap_x60_minus_1_rem_and_affine_m6_sum": [
+          [
+            -2
+          ],
+          "1/1"
+        ]
+      },
+      "pass": true,
+      "title": "Paper 02: 42-Group Symplectic Resolution Partition & Exact Phi_120(x) Evaluation",
+      "traps": {
+        "T01_phi120_half_turn_sign_and_affine_236_spherical_wall": true
+      }
+    },
+    {
+      "check_id": "C02",
+      "exact_q": {
+        "e6_e7_e8_summary": {
+          "E6": {
+            "coxeter_h": 12,
+            "det_cartan": 3,
+            "lie_dim": 78,
+            "marks": [
+              1,
+              2,
+              2,
+              3,
+              2,
+              1
+            ],
+            "pos_roots": 36,
+            "tot_roots_coadjoint_len": 72
+          },
+          "E7": {
+            "coxeter_h": 18,
+            "det_cartan": 2,
+            "lie_dim": 133,
+            "marks": [
+              2,
+              2,
+              3,
+              4,
+              3,
+              2,
+              1
+            ],
+            "pos_roots": 63,
+            "tot_roots_coadjoint_len": 126
+          },
+          "E8": {
+            "coxeter_h": 30,
+            "det_cartan": 1,
+            "lie_dim": 248,
+            "marks": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "pos_roots": 120,
+            "tot_roots_coadjoint_len": 240
+          }
+        },
+        "trap_affine_E8_det_and_null_sum_h30": [
+          0,
+          true,
+          30
+        ]
+      },
+      "pass": true,
+      "title": "Papers 04-06/10: Exact E_6/E_7/E_8 Root Systems, Coadjoint Lengths (126,240) & Affine E_8~ Wall",
+      "traps": {
+        "T02_affine_E8_det_zero_and_marks_null_vector_stops_finite_type": true
+      }
+    },
+    {
+      "check_id": "C03",
+      "exact_q": {
+        "level2_A2_golden_phi_and_A3_sqrt3_2_ok": [
+          true,
+          true
+        ],
+        "paper09_all_14_typeE_even_coadjoint_orbit_dims": true,
+        "trap_negative_and_degenerate_Qsystem_branches_exist": [
+          true,
+          true
+        ]
+      },
+      "pass": true,
+      "title": "Papers 09-10: Level-2 ADE Restricted Q-Systems (phi, sqrt(3)) & 14 Type-E Symplectic Orbits",
+      "traps": {
+        "T03_algebraic_Qsystem_admits_negative_and_zero_branches_without_KNS_positivity": true
+      }
+    },
+    {
+      "check_id": "C04",
+      "exact_q": {
+        "audit_status_external_dependencies": "CONDITIONAL_ON_EXTERNAL_REFS_OZ_AND_XXIX",
+        "odd_index_functional_eq_cancellation_m1_to_8": true,
+        "remark56_rank_formula_5_cases": true,
+        "trap_multi_orbit_rank_collapse_d1_2full_3full_d2_2full": [
+          3,
+          4,
+          2
+        ],
+        "u1_to_u5": [
+          "1/1",
+          "2/5",
+          "8/35",
+          "24/175",
+          "32/385"
+        ],
+        "v1_to_v4": [
+          "24/1",
+          "-48/1",
+          "192/5",
+          "-576/35"
+        ]
+      },
+      "pass": true,
+      "title": "Zenodo 25865933 (Le Blanc): Stirling-Ramanujan Ideal (u_m, v_m), Remark 5.6 Rank & Conditional Audit",
+      "traps": {
+        "T04_deg1_multi_orbit_rank_collapse_and_conditional_dependency_flagged": true
+      }
+    },
+    {
+      "check_id": "C05",
+      "exact_q": {
+        "fig1_forward_merged_all3_orders": [
+          true,
+          "eggsbread"
+        ],
+        "fig2_backward_merged_all_orders": [
+          true,
+          [
+            "Fruit:",
+            "apples",
+            "bananas",
+            "Bakery:",
+            "bread",
+            "cake"
+          ]
+        ],
+        "trap_sec32_escapes_of_24_and_fig6_unique_forced_order": [
+          0,
+          [
+            "AXBC"
+          ]
+        ]
+      },
+      "pass": true,
+      "title": "arXiv:2305.00583 (Fugue CRDT): Exact Convergence, Non-Interleaving & Impossibility Proofs",
+      "traps": {
+        "T05_naive_noninterleaving_0of24_and_fig6_forces_AXBC_uniquely": true
+      }
+    },
+    {
+      "check_id": "C06",
+      "exact_q": {
+        "chunk_frac_and_exact_outside_ratio": [
+          "625/16384",
+          "13259/625"
+        ],
+        "expected_inversions_of_400": 25,
+        "tau_exact_duty_cycle_and_varZ": [
+          "3021/50",
+          "1/16",
+          123600
+        ],
+        "trap_rounded_21_2_debias_error_and_4blue_prob": [
+          "45/1405454",
+          "1/16"
+        ]
+      },
+      "pass": true,
+      "title": "arXiv:2612.50696 (Timo Hanke): Exact Chunk/CUDA Factorization, Shifted-U+Exp Moments & Bias/Lockstep Traps",
+      "traps": {
+        "T06_rounded_21_2_systematic_bias_and_lockstep_falsified_by_4_exceptions": true
+      }
+    },
+    {
+      "check_id": "C07",
+      "exact_q": {
+        "exact_Q_hermitian_zero_imag_trace": true,
+        "exact_v0_eq_3cxs_neg_half_eigenvector_all_delta": true,
+        "trap_96_vs_60deg_exact_sq_diff": "-95/1024"
+      },
+      "pass": true,
+      "title": "Zenodo 25867383 (Duda LdGS): Exact -1/2 Eigenvalue Lock via c x s & 96-vs-60deg Incompatibility",
+      "traps": {
+        "T07_count_96_and_60deg_angle_strictly_incompatible_neg95_1024": true
+      }
+    },
+    {
+      "check_id": "C08",
+      "exact_q": {
+        "mdl_ratio_total_yukawa_and_v": [
+          "538/165",
+          "10/3",
+          "15/2"
+        ],
+        "net_mdl_compression_bits": -373,
+        "study5_disposition": "NEGATIVE_RESULT_29_PARAMETER_CLAIM_NOT_SUPPORTED",
+        "trap_look_elsewhere_z_and_md_rel_err": [
+          "37/19",
+          "13/235",
+          "9/2"
+        ]
+      },
+      "pass": true,
+      "title": "Zenodo 25867383 (Duda): Anti-Numerology MDL Bill (3.26x Loss) & Light-Quark / Look-Elsewhere Falsification",
+      "traps": {
+        "T08_mdl_3_26x_loss_look_elsewhere_z_lt_2_and_quark_pulls_refute_zero_param_claim": true
+      }
+    }
+  ],
+  "mission": "exceptional_rep_stirling_fugue_miner_exact",
+  "payload_sha256_12": "745a97fc8a11",
+  "rubric": {
+    "R_HBoK": "1/1",
+    "R_trap": "1/1",
+    "all_zero_float": true,
+    "checks_passed": "8/8",
+    "schema": "exact-rational-checks-v1",
+    "traps_passed": "8/8",
+    "verdict": "8/8 exact checks and 8/8 adversarial traps pass; the 29-parameter Standard Model fit is refuted by exact MDL accounting (538/165 coding loss) and light-quark tensions, and the Stirling-Ramanujan main theorem remains conditional on external cited works"
+  }
+}
