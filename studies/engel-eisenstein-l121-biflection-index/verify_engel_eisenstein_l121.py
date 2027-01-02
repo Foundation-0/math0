@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact-arithmetic verifier for the Engel Eisenstein L121 biflection index study.
+"""Exact-arithmetic checker for Eisenstein arithmetic and finite examples.
 
-Independent mirror of the Lean formalization in EngelEisensteinBiflectionCore.lean.
+Finite arithmetic cross-checks of the Lean module, plus separate sampled reflection, braid and lattice calculations; no index theorem.
 E = Z[omega] with omega^2 + omega + 1 = 0; elements are pairs (a, b) meaning
 a + b*omega. Python standard library only; exact int and fractions.Fraction
 arithmetic; no floats, no asserts, no randomness, no timestamps, no paths in
@@ -186,7 +186,7 @@ def section1():
 
 
 # --------------------------------------------------------------------------
-# Section 2: Hermitian biflection algebra over E (2D concrete model V = E x E)
+# Section 2: Finite Hermitian reflection and braid samples (V = E x E)
 # --------------------------------------------------------------------------
 
 def vadd(x, y):
@@ -292,7 +292,7 @@ def section2():
 
 
 # --------------------------------------------------------------------------
-# Section 3: D12+ lattice model in E^13 with J = (1^12, -1), C = diag(omega*I_12, 1)
+# Section 3: Fixed lattice-model samples in E^13 with J = (1^12, -1), C = diag(omega*I_12, 1)
 # --------------------------------------------------------------------------
 
 def h13(x, y):

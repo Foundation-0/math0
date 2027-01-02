@@ -1,29 +1,17 @@
 import Init
 
 /-!
-# Engel Eisenstein Biflection Core
+# Eisenstein integer arithmetic
 
-Standalone Lean 4.37.1 (`Init` only) formalization of the algebraic core of
-Engel's biflection index study in signature (12,1):
+Standalone Lean 4.37.1 (`Init` only) formalization of integer arithmetic
+helpers and the ring `E = Z[ω]` (`ω² + ω + 1 = 0`) as integer pairs, with
+conjugation, norm, the ramification element `θ = 1 + 2ω`, and the exact
+characterization of the six units `μ₆ = {±1, ±ω, ±ω²}`.
 
-1. The Eisenstein ring `E = Z[ω]` (`ω² + ω + 1 = 0`) as integer pairs, with
-   conjugation, norm, the ramification element `θ = 1 + 2ω`, and the exact
-   characterization of the six units `μ₆ = {±1, ±ω, ±ω²}`.
-2. An abstract Hermitian module over `E` with norm-2 biflections
-   `s_r(v) = v - h(v,r) r`: involution, isometry, root-line eigenvalue `-1`,
-   fixed perpendicular hyperplane, commutation for orthogonal roots, the braid
-   relation `(s_r s_t)³ = 1` for unit-paired roots, and the orthogonal
-   unit-interchange theorem.
-3. Abstract group-theoretic decision cores: characters constant on cosets,
-   six distinct cosets from a surjective `Z/6Z` character, the orbit criterion
-   `C ∈ W ↔ ∃ b ∈ W, b·v = C·v` under a stabilizer hypothesis, the commutator
-   obstruction to scalar characters, and the order-3 coset trichotomy.
-4. Exact integer lattice and dimension identities: trace determinant `3¹³`,
-   Figure-1 relation count `C(14,2) = 91`, Lagrangian Grassmannian dimension
-   `dim LG(6,12) = C(7,2) = 21` with projective quotient `21 - 9 = 12`, and the
-   integral `A₂` cusp relations for `θ`.
-
-The development uses only `Init`, with no placeholders or additional assumptions.
+No reflection, braid, Hermitian module, index or coset theorem is formalized.
+The namespace retains a legacy name; no specific external source has been
+identified in the supplied study. The development uses only `Init`, with no
+placeholders or additional assumptions.
 -/
 
 namespace EngelEisensteinBiflectionCore
