@@ -324,8 +324,8 @@ theorem nu_sq_eq_450 :
 end QSqrt2
 
 -- ============================================================================
--- PART 1: UNIVERSAL 9-VARIABLE 3×3 SYMMETRIC PLEBANSKI PERFECT-SQUARE THEOREM,
---         NON-SYMMETRIC BIREFRINGENCE BREAK, 2PN LOOPHOLE, AND GR-QC 03–04
+-- PART 1: SYMMETRIC INTEGER 3×3 MATRIX IDENTITIES, SCALAR COMPARISONS,
+--         QUADRATIC FORMS AND ARITHMETIC INEQUALITIES
 -- ============================================================================
 
 namespace Part1_PlebanskiAndGrqc0304
@@ -445,7 +445,7 @@ theorem plebanski_sym_matrix_identity (a b c d e f : Int) (v : Vec3) :
   dsimp only
   congr 1 <;> int_ring
 
-/-- Universal factored form of the cleared Plebanski Fresnel operator for EVERY symmetric 3×3 `K`:
+/-- Universal factored form of the cleared polynomial matrix for every symmetric 3×3 `K`:
 `[v]_× adj(K) [v]_× + det(K) K = K · ((det(K) - vᵀKv) I₃ + v (Kv)ᵀ)`. -/
 theorem plebanski_sym_factored_form (a b c d e f : Int) (v : Vec3) :
     let K := Mat3.sym a b c d e f
@@ -459,9 +459,9 @@ theorem plebanski_sym_factored_form (a b c d e f : Int) (v : Vec3) :
     Mat3.det, Mat3.mul, Mat3.rank1Update]
   congr 1 <;> int_ring
 
-/-- **CROWN JEWEL — Universal 9-Variable Coordinate-Free 3×3 Symmetric Plebanski Perfect-Square Theorem:**
-For EVERY symmetric 3×3 constitutive matrix `K = sym(a,b,c,d,e,f)` and EVERY wavevector `v = (vx,vy,vz)`
-over `ℤ`, the cleared Fresnel determinant is an exact square:
+/-- Universal integer determinant identity.
+For every symmetric integer 3×3 matrix `K = sym(a,b,c,d,e,f)` and integer vector `v`,
+the cleared matrix determinant is an exact square:
 `det([v]_× adj(K) [v]_× + det(K) K) = det(K)² · (det(K) - vᵀKv)²`. -/
 theorem plebanski_universal_3x3_symmetric_perfect_square (a b c d e f : Int) (v : Vec3) :
     let K := Mat3.sym a b c d e f
@@ -479,7 +479,7 @@ theorem plebanski_universal_3x3_symmetric_perfect_square (a b c d e f : Int) (v 
   rw [hdot]
   int_ring
 
-/-- Diagonal optical-metric specialization recovering `03/BandwidthGravity.lean:842,2285`. -/
+/-- Diagonal matrix specialization; `03/BandwidthGravity.lean:842,2285` is an unverified legacy label. -/
 theorem plebanski_diagonal_corollary (a b c : Int) (v : Vec3) :
     let K := Mat3.sym a b c 0 0 0
     let vKv := a * v.x * v.x + b * v.y * v.y + c * v.z * v.z
@@ -495,7 +495,7 @@ theorem plebanski_diagonal_corollary (a b c : Int) (v : Vec3) :
   rw [hdet, hq] at h
   exact h
 
-/-- Isotropic optical-metric specialization `K = n I₃` giving `n⁶ (n³ - n |v|²)²`. -/
+/-- Scalar diagonal matrix specialization `K = n I₃` giving `n⁶ (n³ - n |v|²)²`. -/
 theorem plebanski_isotropic_corollary (n : Int) (v : Vec3) :
     let K := Mat3.sym n n n 0 0 0
     let v2 := v.x * v.x + v.y * v.y + v.z * v.z
@@ -679,8 +679,6 @@ theorem oppenheim_cq_schur_psd_of_det_nonneg (D2 D0 c x y : Int)
 
 /-- Nonnegativity of an integer square; legacy name does not denote a PPT theorem. -/
 theorem peres_horodecki_2x2_product_ppt (a0 a1 b0 b1 u00 u01 u10 u11 : Int) :
-    -- For product state |a><a| ⊗ |b><b|, partial transpose on B leaves real symmetric |b><b| invariant,
-    -- hence quadratic form equals (a0 b0 u00 + a0 b1 u01 + a1 b0 u10 + a1 b1 u11)^2 >= 0!
     0 ≤ (a0*b0*u00 + a0*b1*u01 + a1*b0*u10 + a1*b1*u11) *
         (a0*b0*u00 + a0*b1*u01 + a1*b0*u10 + a1*b1*u11) :=
   int_sq_nonneg _
@@ -1165,8 +1163,8 @@ def krylovVectorsModP (M : List (List Nat)) (p : Nat) : List (List Nat) :=
     | k + 1, v, acc => go k (matVecModP M v p) (v :: acc)
   go (d + 1) e0 []
 
-/-- Structurally-recursive Gaussian elimination over `𝔽_p` solving `V · c = b` (`fuel = d`).
-Returns `some c` iff `V` is invertible over `𝔽_p` (certifying `e₀` is cyclic!). -/
+/-- Structurally-recursive Gaussian elimination routine over `𝔽_p` (`fuel = d`).
+The returned coefficients are computational data; no invertibility/cyclicity soundness theorem is supplied. -/
 def solveLinearModP (cols : List (List Nat)) (rhs : List Nat) (p : Nat) : Option (List Nat) :=
   let d := rhs.length
   let aug0 := (List.range d).map (fun r =>
@@ -1211,10 +1209,9 @@ def krylovCharPolyModP (M : List (List Nat)) (p : Nat) : Option (List Nat) :=
       lhs == 0)
     if ok then some (coeffs ++ [1]) else none
 
-/-- **n = 4 Block-Diagonal Degeneracy Split:**
-For `2×2 ⊕ 2×2` block-diagonal `A₄`, `3 T₄(1/3)` is strictly block-diagonal across `B_ee = [0,1,6,7]`
-and `B_oo = [2,3,4,5]` (all 16 cross-block entries identically `0`), and BOTH 4×4 diagonal subblocks
-have characteristic polynomials splitting into factors of degree `≤ 2` mod `p = 11, 13, 17`! -/
+/-- For the fixed matrix `A4_blk`, checks zero cross-block entries and degree-at-most-two
+outputs of the polynomial routines on the two specified subblocks at primes 11, 13, 17.
+No general characteristic-polynomial factorization theorem is stated. -/
 theorem halfspin_n4_block_diagonal_splits_deg_le_2 :
     let T4 := buildScaledHalfSpinTk A4_blk 1 3 0
     let ee := [0, 1, 6, 7]
@@ -1235,7 +1232,7 @@ theorem halfspin_n4_block_diagonal_splits_deg_le_2 :
 /-- Direct zero-recursion Krylov companion-matrix conjugacy verifier over `𝔽_p`:
 Given `M`, candidate inverse `W` of `V = [e₀, M e₀, ..., M^(d-1) e₀]`, and monic polynomial `f`,
 verifies BOTH `V · W = I_d (mod p)` (invertibility of `V`) AND `M^d e₀ + ∑ f_j M^j e₀ = 0 (mod p)`
-(similarity `V⁻¹ M V = C_f`, certifying `χ_(M mod p) = f`)! -/
+These checks support an external companion-matrix argument; no characteristic-polynomial soundness theorem is supplied. -/
 def verifyKrylovCompanionModP (M : List (List Nat)) (W : List (List Nat)) (f : List Nat) (p : Nat) : Bool :=
   let d := M.length
   let vecs := krylovVectorsModP M p
@@ -1317,7 +1314,7 @@ def t5_f13 : List Nat := [10, 11, 1, 11, 10, 9, 1, 4, 12, 4, 2, 10, 0, 9, 5, 2, 
       (certifying `frobCols[j] = x^{13j} mod h` with ZERO polynomial division!).
   (2) Applies `M_Frob` to `e_1 = x`: verifies `M_Frob^12 e_1 = e_1` (`x^{13^12} ≡ x mod h`).
   (3) Verifies Bézout identities `u_4(v_4 - x) + w_4 h = 1` and `u_6(v_6 - x) + w_6 h = 1` in `𝔽_13[x]`
-      (certifying `gcd(x^{13^4} - x, h) = gcd(x^{13^6} - x, h) = 1`, hence `h` is irreducible of degree 12!). -/
+These finite checks support an external irreducibility argument; no routine-soundness theorem is supplied. -/
 def h12_frobCols : List (List Nat) := [
   [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   [10, 12, 3, 4, 1, 1, 9, 3, 2, 5, 2, 5],
@@ -1598,7 +1595,7 @@ def verifyRuddGraySurvey (e : Nat) : Bool :=
           (negMass signedEdges == (targetNeg : Int)) &&
           (dualObj == (diam : Int))
 
--- Exact Gray-code adaptive survey optimality for `e = 1, 2, 3, 4, 5` (`D = 2..6`):
+-- Finite primal/dual survey checks e=1..4; the separate e=5 check below is path/index arithmetic only.
 theorem rudd_adaptive_survey_e1_exact : verifyRuddGraySurvey 1 = true := by decide
 theorem rudd_adaptive_survey_e2_exact : verifyRuddGraySurvey 2 = true := by decide
 theorem rudd_adaptive_survey_e3_exact : verifyRuddGraySurvey 3 = true := by decide
@@ -1636,20 +1633,15 @@ def verifyRuddGraySurveyPath (e : Nat) (path : List (Bool × Nat)) : Bool :=
       let u := path.getD i (false, 0)
       (u.1 == (i % 2 == 1)) &&
       (List.range path.length).all (fun j => j == i || path.getD j (false, 0) != u))
-    -- 3. Primal signed measure: alternating +1, -1 on first `diam` edges gives N^- = 2^e - 1 and endpoint marginals!
-    --    Since path nodes are distinct and edges alternate P-R-P-...-P, every internal node has exact degree 2
-    --    with incident weights (+1, -1) summing to 0, while targetP = path[0] gets +1 and targetR = path[diam] gets +1!
-    --    Explicitly check every bitstring edge against the Farkas dual y(path[i]) = (-1)^i * (diam - i):
+    -- 3. Check an index-based alternating integer expression; no primal weights, marginals or negative mass computed.
     let dualOfIdx (i : Nat) : Int :=
       let v : Int := (diam : Int) - (i : Int)
       if i % 2 == 0 then v else -v
-    -- For every consecutive edge (path[i], path[i+1]), dualOfIdx i + dualOfIdx (i+1) == (-1)^i in {-1, +1}!
+    -- Check consecutive index sums have absolute value at most one.
     let dualFeas := (List.range nEdges).all (fun i =>
       Int.natAbs (dualOfIdx i + dualOfIdx (i + 1)) ≤ 1)
     let dualObj := dualOfIdx 0 + dualOfIdx (diam - 1)
-    -- Note: path[0] is P_start (index 0, even => +diam), path[diam] is R_end (index diam = 63, odd => 0),
-    -- Wait: in our primal, targetR is path[diam] = path[63]? No, path[63] has index 63 -> dual = -(63-63) = 0,
-    -- so dual(path[0]) + dual(path[63]) = 63 + 0 = 63 == diam!
+    -- Sum the index values at the chosen endpoints, at positions 0 and diam.
     let dualObjExact := dualOfIdx 0 + dualOfIdx diam
     let _ := dualObj
     edgesBiject && nodesDistinct && dualFeas &&
@@ -1679,7 +1671,7 @@ theorem chsh_pr_box_exact_signed_law_half :
     margOk 1 2 false = true ∧ margOk 1 3 true = true := by decide
 
 /-- 3-bit non-tree pinwheel partition `{01*, *01, 1*0, 000, 111}`: partitions all 8 vertices of
-`{0, 1}³` while EVERY coordinate splits exactly 1 block (proving no root decision exists!). -/
+`{0, 1}³` while every coordinate splits exactly one block (finite partition and split-count checks). -/
 def pinwheelBlocks : List (List (Nat × Nat × Nat)) :=
   [[(0,1,0), (0,1,1)], [(0,0,1), (1,0,1)], [(1,0,0), (1,1,0)], [(0,0,0)], [(1,1,1)]]
 
@@ -1982,8 +1974,8 @@ theorem two_thirds_strict_contraction (k : Nat) :
 end Part2_RuddHalfSpinFarkasPeriodMachines
 
 -- ============================================================================
--- PART 3: HERBERT `E₅` → 4-HORIZON LUKEWARM KOTTLER BRIDGE, PEEL B SKEW/PSD,
---         CM `E₅` (`13/23`) VS NON-CM `37a1` (`2/24`), AND TEX TIGHTENINGS
+-- PART 3: INTEGER SQUARE IDENTITIES, FINITE RATIONAL QUADRATIC ROOT CHECKS,
+--         SKEW DETERMINANTS, QUADRATIC INEQUALITIES, AND FINITE PRIME CENSUS
 -- ============================================================================
 
 namespace Part3_HerbertE5KottlerBridgeAndPeelB
@@ -2033,8 +2025,7 @@ def dupX_E5 (x : RatQ) : RatQ :=
   let den := RatQ.mul (RatQ.ofInt 4) (RatQ.mul x (RatQ.sub (RatQ.sq x) (RatQ.ofInt 25)))
   if h : den.num ≠ 0 then RatQ.div num den h else RatQ.zero
 
-/-- Specified points labelled as the 2-torsion coset of `E₅` generator `P = (-4, 6)` lies on `E₅ : y² = x³ - 25x`
-(naive heights `[4, 25, 9, 45]`, explaining why box `|u|, v ≤ 39` finds the first 3 and misses `45`)! -/
+/-- Checks five specified rational points on `E₅ : y² = x³ - 25x`. -/
 theorem e5_coset_four_points_on_curve :
     onE5 (RatQ.ofInt (-4)) (RatQ.ofInt 6) ∧
     onE5 (RatQ.mkQ 25 4) (RatQ.mkQ (-75) 8) ∧
@@ -2066,7 +2057,7 @@ theorem e5_kottler_square_ap_720_1681 :
     RatQ.eqv (RatQ.sq (RatQ.mkQ 31 41)) (RatQ.sub RatQ.one (RatQ.mul (RatQ.ofInt 4) H)) ∧
     RatQ.eqv (RatQ.sq (RatQ.mkQ 49 41)) (RatQ.add RatQ.one (RatQ.mul (RatQ.ofInt 4) H)) := by decide
 
-/-- Exact 4 rational lukewarm Kottler horizons `r ∈ {41/36, 41/5, 41/45, -41/4}` for `H = 180/1681, q = 1`. -/
+/-- Exact root checks for two rational quadratics at `H = 180/1681` and `q = 1`. -/
 theorem e5_kottler_four_rational_horizons :
     let H := RatQ.mkQ 180 1681
     let q := RatQ.one
@@ -2077,7 +2068,7 @@ theorem e5_kottler_four_rational_horizons :
     RatQ.eqv (P2 (RatQ.mkQ 41 45)) RatQ.zero ∧
     RatQ.eqv (P2 (RatQ.mkQ (-41) 4)) RatQ.zero := by decide
 
-/-- Exact pairwise surface-gravity residue cancellation on `E₅` Kottler spacetime `H = 180/1681`. -/
+/-- Exact derivative-sum cancellation at the specified pairs of rational quadratic roots. -/
 theorem e5_kottler_pairwise_residue_cancellation :
     let H := RatQ.mkQ 180 1681
     let dP1 (r : RatQ) := RatQ.sub (RatQ.mul (RatQ.mul (RatQ.ofInt 2) H) r) RatQ.one
@@ -2110,8 +2101,7 @@ theorem peel_b_skew_5x5_det_zero (a b c d e f g h i j : Int) :
   dsimp only [det4, Part1_PlebanskiAndGrqc0304.Mat3.det]
   int_ring
 
-/-- **Universal Peel B Two-Sided PSD Obstruction:**
-If `b · n · d + c · n² ≥ 0` for all `n ∈ ℤ, d > 0`, then `b = 0` identically (forcing even crossing order `≥ 2r`)! -/
+/-- If `b · n · d + c · n² ≥ 0` for all `n ∈ ℤ, d > 0`, then `b = 0`. -/
 theorem peel_b_two_sided_psd_linear_term_zero (b c : Int)
     (hpsd : ∀ n d : Int, 0 < d → 0 ≤ b * n * d + c * (n * n)) :
     b = 0 := by
@@ -2190,8 +2180,8 @@ theorem cm_e5_hasse_and_13_of_23_zero_traces_le_97 :
     e5Primes.all (fun p => p % 4 != 3 || traceE5 p == 0) = true ∧
     (e5Primes.filter (fun p => traceE5 p == 0)).length = 13 := by decide
 
-/-- Non-CM rank-1 `37a1` (`y² + y = x³ - x`, `N = 37`): all 24 good primes `p ≤ 97` satisfy Hasse
-`a_p² ≤ 4p` with ONLY `2/24` zero traces (`p ∈ {17, 19}`), contrasting sharply with CM `E₅`! -/
+/-- Finite trace census for `37a1` (`y² + y = x³ - x`): all 24 listed good primes `p ≤ 97` satisfy
+`a_p² ≤ 4p` with two zero traces (`p ∈ {17, 19}`). -/
 theorem non_cm_37a1_hasse_and_2_of_24_zero_traces_le_97 :
     let c37Primes := primesLe97.filter (fun p => p != 37)
     c37Primes.length = 24 ∧
