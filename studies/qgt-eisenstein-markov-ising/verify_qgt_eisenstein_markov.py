@@ -2,11 +2,10 @@
 """R4 zero-float verification oracle for LPI-515 Ring A study
 `studies/qgt-eisenstein-markov-ising/` (pure-Init Lean 4.37.1, 68 theorems).
 
-Independently re-verifies every finite/exact claim formalized in
-QgtEisensteinMarkovCore.lean across the three N2 pillars:
-  V1: arXiv:2612.49181v1 (Mori-Watanabe-Takagi)  -> Pillar 1 (Markov/Ising)
-  V2: arXiv:1303.4643v2 (Neupert-Chamon-Mudry)   -> Pillar 2 (QGT/hBN)
-  V3: Teloscope / bioRxiv 2026.12.30.777590v1     -> Pillar 3 (Eisenstein/Z^d/so2)
+Finite arithmetic checks motivated by the inherited references below. No source hypotheses were verified and no refutation or physical claim is established.
+  V1: arXiv:2612.49181v1
+  V2: arXiv:1303.4643v2
+  V3: bioRxiv 10.64898/2026.12.30.777590v1
 
 100% pure stdlib int/Fraction arithmetic. Zero floats, zero bare asserts.
 R4: byte-identical stdout across `python3 -I -B`, `-I -O -B`, `-I -B -W error`.
@@ -77,7 +76,7 @@ def verify_v1_mori_2612_49181():
                     check(lhs <= eta_k * prod, f"upper factorization failed at m={m},k={k},l={l}")
                     uf_checks += 1
 
-    # 2. Pure-integer zero-float falsification of Lemma S.13 Eq. (85) at eps = 1/25, alpha = 1/2:
+    # 2. Pure-integer comparisons motivated by Lemma S.13 Eq. (85) at eps = 1/25, alpha = 1/2:
     #    sigma = diag(24/25, 1/25).
     #    T = [[0, 1/5], [2*sqrt(3)/5, sqrt(2)/10]], char poly p(x) = x^2 - (sqrt(2)/10)x - 2*sqrt(3)/25.
     #    Pivot B = 23/50.
@@ -137,7 +136,7 @@ def verify_v1_mori_2612_49181():
                 check(len(seen_images) == (1 << n), f"tau_l not bijective at n={n},l={l}")
                 check(Z_sum == Z_expected, f"partition function mismatch u={u_int},n={n},l={l}")
 
-    # 4. Exact sharp two-sided factorization constant for range-l Ising:
+    # 4. Finite two-sided factorization checks for selected range-l Ising instances:
     #    eta_exact(l, u) = ((1 + u^2) / 2)^l for u = e^J > 1
     #    Verify BOTH upper and lower factorization on n = m*k + l_rem <= 6 for l = 1, 2, u = 2, 3
     ising_fac_checks = 0
@@ -173,7 +172,7 @@ def verify_v1_mori_2612_49181():
                             check(pp <= ek * pn and pn <= ek * pp,
                                   f"sharp Ising factorization failed u={u_int},rng={rng},n={n}")
                             ising_fac_checks += 1
-            # Verify sharpness: on n = rng + 1 (m=rng, k=1, l_rem=1) or n = 2*rng (m=rng, k=1, l_rem=rng),
+            # Check equality on selected instances: on n = rng + 1 (m=rng, k=1, l_rem=1) or n = 2*rng (m=rng, k=1, l_rem=rng),
             # taking alternating spins across all rng cut bonds achieves exact lower ratio (1/eta_ex)!
             bits_anti = tuple(0 if i < rng else 1 for i in range(2 * rng))
             pn_anti = ising_prob(bits_anti)
@@ -548,7 +547,7 @@ def verify_v3_teloscope():
 
     # 2. Universal hypercubic Z^d theorem for d = 1, 2, 3, 4:
     #    Every subset S of {+-e_1, ..., +-e_d} with c antipodal pairs has G(S)^2 = L - 2c,
-    #    and (L, G^2) is 100% injective on all (d+1)(d+2)/2 B_d-orbits!
+    #    finite enumeration of the supplied signatures.
     zd_orbit_counts = {}
     for d in (1, 2, 3, 4):
         seen_orbs = {}
