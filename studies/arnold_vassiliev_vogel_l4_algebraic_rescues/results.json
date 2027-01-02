@@ -1,0 +1,213 @@
+{
+  "checks": [
+    {
+      "B3_vs_C3_exact_L4": [
+        "22/125",
+        "121/512"
+      ],
+      "E6_E7_E8_exact_L4": [
+        "7/64",
+        "8/81",
+        "11/120"
+      ],
+      "exact_closed_form_L4_all_14_points": true,
+      "id": "C01",
+      "pass": true,
+      "title": "Vassiliev-Vogel Ladders L_1..L_4 (14 Points): Universal L_1=0, L_2=1, L_3=-1/4 & Exact L_4 Splits B_3/C_3",
+      "universal_L1_L2_L3_all_14_points": true
+    },
+    {
+      "deligne_cubic_annihilation_all_9": true,
+      "exact_rational_curve_all_9": true,
+      "id": "C02",
+      "offline_residuals_B3_vs_C3": [
+        "-945",
+        "1176"
+      ],
+      "pass": true,
+      "strictly_decreasing_above_1_12": true,
+      "title": "Deligne Cubic Projector Collapse (Y_2(gamma)=0), Curve (6u^2-19u+24)/(72(u-2)^2) & B_3/C_3 Off-Line Split"
+    },
+    {
+      "id": "C03",
+      "pass": true,
+      "sdiff_tradewind_diag_flat_pos": [
+        "-1/4",
+        "-1/2",
+        "0",
+        "17/468"
+      ],
+      "so3_round_and_asym_123": [
+        "1/4",
+        "-1/3",
+        "1/3"
+      ],
+      "title": "Arnold (1966) Exact Curvature: SO(3) (+1/4, -1/3) & SDiff(T^2) (-1/4, -1/2, 0, +17/468 Pocket)"
+    },
+    {
+      "cartan_det_E6_E7_E8": [
+        3,
+        2,
+        1
+      ],
+      "id": "C04",
+      "mckay_orders_and_coxeter_vogel_t": [
+        [
+          24,
+          48,
+          120
+        ],
+        [
+          12,
+          18,
+          30
+        ]
+      ],
+      "pass": true,
+      "title": "Arnold ADE Trinities: Cartan dets (3,2,1), McKay |2T,2O,2I|=(24,48,120) & h==Vogel t=(12,18,30)"
+    },
+    {
+      "id": "C05",
+      "lorentz_isometry_exact": true,
+      "null_cone_preserved": true,
+      "pass": true,
+      "sl2_minkowski_inner_product_invariant": "320",
+      "title": "Exact Hopf Null-Cone G^2=B^2+R^2+V^2 & SL(2,Q(i))->SO^+(1,3;Q) Isometry"
+    },
+    {
+      "id": "C06",
+      "metallic_SL2Z_traces_s1_to_s5": [
+        3,
+        6,
+        11,
+        18,
+        27
+      ],
+      "pade_strict_positivity_identity": true,
+      "pass": true,
+      "title": "Exact Metallic Crossing G^4-s^2G^2-s^2=0 (s=1..5 -> Arnold Cat) & Pade Envelope"
+    },
+    {
+      "Phi_120_at_2_prime_mod_240": 4562284561,
+      "id": "C07",
+      "klein_V4_splitting_primes": [
+        241,
+        409,
+        71,
+        239
+      ],
+      "mobius_order3_and_link_Q_sqrt3": true,
+      "pass": true,
+      "platonic_S_k_3_5_7_11_19": [
+        0,
+        5,
+        28,
+        561,
+        169765
+      ],
+      "title": "Platonic Mirror-Bicone Rescue: S(k), Mobius tau(u)=sigma(-2u), Phi_120(2) Prime & Klein V_4 Split"
+    },
+    {
+      "discriminant_at_c16": -6916,
+      "f16_mod_5_no_roots": [
+        4,
+        1,
+        4,
+        4,
+        2
+      ],
+      "id": "C08",
+      "pass": true,
+      "real_root_bracket_exact": true,
+      "title": "SFT Vassiliev Discriminant Rescue: Delta=-6916<0, Mod-5 Q-Irreducible vs Real Root y* in (0.693843,0.693844)"
+    },
+    {
+      "conductor_order_120_and_14_divs": [
+        120,
+        14
+      ],
+      "id": "C09",
+      "pass": true,
+      "prime_239_splits_Q_sqrt2_3_5": true,
+      "title": "Grand 120 Unification: |2I|(E_8)==Vogel 120/u==Q(sqrt2,sqrt3,sqrt5) Conductor & Prime 239 Splits K"
+    }
+  ],
+  "core_summary": "9/9 PASS",
+  "payload_sha256_12": "fb5f90a5fea4",
+  "study": "Arnold-Vassiliev-Vogel Universal L_4, Arnold (1966) Curvature, ADE Trinities & Exact Algebraic Rescues",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "L4_split": [
+        "22/125",
+        "121/512"
+      ],
+      "fired": true,
+      "id": "T01",
+      "title": "Trap: B_3 vs C_3 (dim=21) identical on L_1..L_3 (0,1,-1/4), first split at deg-4 L_4 (22/125 vs 121/512)"
+    },
+    {
+      "fired": true,
+      "id": "T02",
+      "offline_residuals": [
+        "-945",
+        "1176"
+      ],
+      "title": "Trap: Deligne cubic relation fails off-line with opposite signs (B_3 = -945 vs C_3 = +1176)"
+    },
+    {
+      "K_flat_disk": "-11/10",
+      "fired": true,
+      "id": "T03",
+      "title": "Trap: SO(3) inertia (1,2,5) violates triangle inequality, plunging K(e0,e1) = -11/10 < -1"
+    },
+    {
+      "fired": true,
+      "id": "T04",
+      "single_wave_curvatures": [
+        "-1/4",
+        "-3/20",
+        "-3/10",
+        "-3/100",
+        "-99/260",
+        "-11/1700"
+      ],
+      "title": "Trap: All 6 single-wave non-parallel pairs ((1,0), l) on SDiff(T^2) have K < 0 (Arnold trade-wind wall)"
+    },
+    {
+      "fired": true,
+      "id": "T05",
+      "ip_orig_vs_det2": [
+        "320",
+        "1280"
+      ],
+      "title": "Trap: Non-SL(2) spinor map diag(2,1) (det=2) inflates Minkowski inner product 4x (breaks SO^+(1,3))"
+    },
+    {
+      "fired": true,
+      "id": "T06",
+      "linear_vs_pade_at_3_4": [
+        "-1/2",
+        "16/49"
+      ],
+      "title": "Trap: Linear 1-2*alpha crashes negative (-1/2) at alpha=3/4 while Pade (1+alpha)^{-2} = 16/49 > 0"
+    },
+    {
+      "fired": true,
+      "id": "T07",
+      "legendre_at_p7": [
+        1,
+        -1,
+        -1
+      ],
+      "title": "Trap: Non-kernel prime p=7 gives Legendre (2,3,5)/7 = (+1,-1,-1) (breaks Q(sqrt2,sqrt3,sqrt5) split)"
+    },
+    {
+      "fired": true,
+      "id": "T08",
+      "k2_collision_residual_at_half": "0",
+      "title": "Trap: SFT degree k=2 collides rationally at y=1/2 ((3/2)^2-(1/2)^2=2), contrasting mod-5 Q-protected k=4"
+    }
+  ],
+  "verdict": "ALL_CHECKS_PASS"
+}
