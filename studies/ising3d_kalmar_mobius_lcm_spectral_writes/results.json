@@ -1,0 +1,215 @@
+{
+  "checks": [
+    {
+      "C4_spin_sum_vs_kummer_z0_match": true,
+      "G1_G2_G3_verbatim_match": true,
+      "Pal_1_2_3_exact_integer_coeffs": {
+        "1": [
+          1,
+          1,
+          1
+        ],
+        "2": [
+          3,
+          6,
+          9,
+          8,
+          7
+        ],
+        "3": [
+          10,
+          30,
+          60,
+          85,
+          105,
+          84,
+          64
+        ]
+      },
+      "id": "C01",
+      "kummer_diff_annihilator_dv_2_4_6": true,
+      "pass": true,
+      "title": "2612.31314v1 3D Ising: Table-1 Newton Sums, Exact (1-y)^n Pal_1..3 & Kummer C_4 Extraction"
+    },
+    {
+      "bost_connes_16x16_semigroup_and_dirichlet_inv": true,
+      "id": "C02",
+      "kalmar_f_1_to_12": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        3,
+        1,
+        4,
+        2,
+        3,
+        1,
+        8
+      ],
+      "kalmar_prime_power_2_to_k_minus_1_up_to_256": true,
+      "mobius_and_kalmar_24x24_exact": true,
+      "pass": true,
+      "title": "Kalmar-Mobius 24x24 Resolvent Duality & Bost-Connes Zero-Truncation Dirichlet Inverse"
+    },
+    {
+      "exact_prime_iff_2_to_120": true,
+      "id": "C03",
+      "pass": true,
+      "prime_count_up_to_120": 30,
+      "title": "Method 2 Resonator Phi(n)=0 <=> Prime(n) (n=2..120) & Uniform Composite Gap >= 2",
+      "uniform_composite_gap_min": 2
+    },
+    {
+      "analogy_preserved_P_WA_WB": true,
+      "codebook_rank": 5,
+      "cross_arch_stitched_logits_exact": true,
+      "id": "C04",
+      "pass": true,
+      "softmax_shift_gauge_invariant": true,
+      "title": "Exact Binary Codebook P Analogy, Softmax Gauge Invariance & 0-Error Stitching",
+      "zero_shot_stitch_frob_err_sq": "0"
+    },
+    {
+      "cayley_SO6_exact_orthogonal_det1": true,
+      "id": "C05",
+      "pass": true,
+      "projector_idempotent_complement": true,
+      "protected_drift_and_forgetting_all_zero": true,
+      "recall_write_signal_b1_b2_positive": [
+        true,
+        true
+      ],
+      "title": "High-Mode Spectral Writer over Exact SO(6; Q): 0/1 Protected Drift & 0/1 Batch Forgetting"
+    },
+    {
+      "id": "C06",
+      "pass": true,
+      "ridge_exact_sign_separation_5of5": true,
+      "ridge_kkt_residual_sq": "0",
+      "title": "1D FEM Helmholtz Bound Mode (Rayleigh -1/1500, 1 Neg Pivot) & Exact Ridge (0 KKT)",
+      "waveguide_bound_mode_counts_neu_dir": [
+        1,
+        1
+      ],
+      "waveguide_rayleigh_quotient": "-1/1500"
+    },
+    {
+      "id": "C07",
+      "pal0_eq_rosati_h0_n1_to_6": [
+        1,
+        3,
+        10,
+        35,
+        126,
+        462
+      ],
+      "pass": true,
+      "spectral_and_rank1_projector_identities": true,
+      "title": "Cross-Domain Convergence: 3D Ising Pal_n(0)==Rosati det H_0(R^{n-1} C) & Spectral/Rank-1 Projection Algebra"
+    },
+    {
+      "id": "C08",
+      "lemma_B1_factor_10_over_9_and_contraction": [
+        "10/9",
+        "31250/531441",
+        "1/16"
+      ],
+      "pass": true,
+      "periodic_cube_volumes_L_eq_2n_plus_1": [
+        27,
+        125,
+        343,
+        729,
+        1331
+      ],
+      "title": "Scope Audit: 2612.31314v1 Lemma B.1 Exact (1/32)(10/9)^6 < 1/16 & Honest Volume-Scaling Scope",
+      "zero_field_partial_sum_n6": "29087/61440"
+    }
+  ],
+  "core_summary": "8/8 PASS",
+  "payload_sha256_12": "b77677296993",
+  "study": "Exact cross-domain algebra: 3D Ising arithmetic, Kalmar-Mobius resolvents, binary codebook gauge, SO(6; Q) spectral writes, 1D Helmholtz bound modes",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "fired": true,
+      "id": "T01",
+      "kummer_dv6_eig_at_k7": "1716",
+      "title": "Trap: 3D Ising degree-6 Kummer annihilator fails on z^7 (eigenvalue +1716 != 0), proving C_7 sharp"
+    },
+    {
+      "fired": true,
+      "id": "T02",
+      "nonzero_remainder_at_y1": "3",
+      "title": "Trap: Perturbing Table 1 box weight 10->9 breaks exact (1-y) divisibility of Pal_2 (rem != 0)"
+    },
+    {
+      "f6_vs_f2f3": [
+        3,
+        1
+      ],
+      "f8_f27_vs_3fact": [
+        4,
+        4,
+        6
+      ],
+      "fired": true,
+      "id": "T03",
+      "title": "Trap: Kalmar f(n) is non-multiplicative (f(6)=3 != 1) & refutes f(p^3)=3! (f(8)=f(27)=4 != 6)"
+    },
+    {
+      "fired": true,
+      "id": "T04",
+      "title": "Trap: Stopping Method 2 sieve at floor(sqrt(n))-1 misclassifies all p^2 in {4,9,25,49,121} as prime",
+      "truncated_vs_exact_on_prime_squares": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          5,
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "fired": true,
+      "gram_rank_and_det": [
+        4,
+        "0"
+      ],
+      "id": "T05",
+      "title": "Trap: LCM superposition compression d=4 < K=6 makes M^T M singular (rank 4 < 6, det=0)"
+    },
+    {
+      "fired": true,
+      "id": "T06",
+      "protected_drift_sq_unprojected": "518960/121",
+      "title": "Trap: Omitting P_out (unprojected LoRA write) leaks Frobenius drift^2 > 100 into protected bands"
+    },
+    {
+      "fired": true,
+      "id": "T07",
+      "remaining_projector_frob_sq": "0",
+      "title": "Trap: Rank-saturated sequential keys (rank U_t == d_in=5) collapse right projector I - P_{U_t} == 0"
+    },
+    {
+      "fired": true,
+      "id": "T08",
+      "repulsive_rayleigh_and_all_pivots_pos": [
+        "1/1500",
+        true
+      ],
+      "title": "Trap: Anti-guiding repulsive core V_core=+1/100 makes H_FEM strictly SPD (15/15 pivots > 0, 0 bound modes)"
+    }
+  ],
+  "verdict": "ALL_CHECKS_PASS"
+}
