@@ -607,7 +607,7 @@ theorem ri29_refutation (B : Nat) (hB : 3 ≤ B) : ¬ (B + 2 ≤ 2 * 2) := by
 
 /-! ## Part 2: Finite Combinatorics and Two Numeric Bracket Inequalities -/
 
-/-- Exact number of translates `s + k * L < E` (`k >= 0`). -/
+/-- Count formula intended to represent translates `s + k * L < E` (`k >= 0`); no theorem proves the counting interpretation. -/
 def countModHits (L E s : Nat) : Nat :=
   if s < E % L then E / L + 1 else E / L
 
@@ -1638,17 +1638,17 @@ theorem hnt3_theorem83_size_hierarchy :
     70 < 107 ∧ 107 < 982 ∧ 982 < 1000 ∧ 1000 < 65536 := by
   decide
 
-/-- Master synthesis uniting Parts 1, 2, and 3 into one verified receipt. -/
+/-- A selection of finite numeric checks and the continued-fraction impossibility from the three parts. -/
 theorem master_mlc_hats_hn468_gaps156_synthesis :
-    -- Part 1: mlc-audit q=2 2,047/2,047 bi-implication, D=723 refutation, E01 & E12
+    -- Part 1: tie-list length 10, 4097 not divisible by 723, and -2/5 impossibility.
     q2TieOnlyList10.length = 10 ∧
     4097 % 723 ≠ 0 ∧
     ¬ SignedCFValid (-2) 5 ∧
-    -- Part 2: circle-tiling minimax, 7-bit XOR 64 extremal, Q_8 octet 256, Schanuel
+    -- Part 2: one finite deal-count tuple, XOR mask count 64, octet table size 256.
     checkCircleDeals3 2 3 4 1 = (1, 2, 26) ∧
     countPredChunked (isEvenOddXorMask 4 3) 4 32 = 64 ∧
     octetTableSize = 256 ∧
-    -- Part 3: hn-468 467/468 razor, hn-87 14137/15000, gaps156 13/4 & 256 Legendre, Laver A_5=8
+    -- Part 3: numeric inequality at 467, two hn87Gap90000 comparisons, and one Laver lookup.
     10270161 * 2000 * 467 + 1779531 * 228807 < 5 * 2000000000000 ∧
     hn87Gap90000 86 468 = 84822 ∧
     hn87Gap90000 86 467 < 0 ∧
