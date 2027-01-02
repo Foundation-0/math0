@@ -1,0 +1,51 @@
+import EngelEisensteinBiflectionCore
+
+-- Print the assumptions used by every public theorem.
+
+#print axioms EngelEisensteinBiflectionCore.two_mul'
+#print axioms EngelEisensteinBiflectionCore.mul_two'
+#print axioms EngelEisensteinBiflectionCore.three_mul'
+#print axioms EngelEisensteinBiflectionCore.mul_three'
+#print axioms EngelEisensteinBiflectionCore.four_mul'
+#print axioms EngelEisensteinBiflectionCore.mul_four'
+#print axioms EngelEisensteinBiflectionCore.sq_nonneg
+#print axioms EngelEisensteinBiflectionCore.sq_eq_zero_iff
+#print axioms EngelEisensteinBiflectionCore.sq_le_two_mem
+#print axioms EngelEisensteinBiflectionCore.sq_mod3
+#print axioms EngelEisensteinBiflectionCore.Eis.add_comm
+#print axioms EngelEisensteinBiflectionCore.Eis.add_assoc
+#print axioms EngelEisensteinBiflectionCore.Eis.zero_add
+#print axioms EngelEisensteinBiflectionCore.Eis.add_zero
+#print axioms EngelEisensteinBiflectionCore.Eis.add_neg
+#print axioms EngelEisensteinBiflectionCore.Eis.neg_add
+#print axioms EngelEisensteinBiflectionCore.Eis.sub_eq_add_neg
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_comm
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_assoc
+#print axioms EngelEisensteinBiflectionCore.Eis.one_mul
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_one
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_add
+#print axioms EngelEisensteinBiflectionCore.Eis.add_mul
+#print axioms EngelEisensteinBiflectionCore.Eis.omega_sq_add_omega_add_one
+#print axioms EngelEisensteinBiflectionCore.Eis.omega_cube
+#print axioms EngelEisensteinBiflectionCore.Eis.conj_add
+#print axioms EngelEisensteinBiflectionCore.Eis.conj_mul
+#print axioms EngelEisensteinBiflectionCore.Eis.conj_conj
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_conj_eq_norm
+#print axioms EngelEisensteinBiflectionCore.Eis.mul_middle_interchange
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_mul
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_conj
+#print axioms EngelEisensteinBiflectionCore.Eis.two_norm_identity
+#print axioms EngelEisensteinBiflectionCore.Eis.four_norm_identity
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_identity
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_nonneg
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_eq_zero_iff
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_mod3_ne_two
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_mod3_cases
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_eq_one_iff
+#print axioms EngelEisensteinBiflectionCore.Eis.units_closed_mul
+#print axioms EngelEisensteinBiflectionCore.Eis.add_conj_eq_trace
+#print axioms EngelEisensteinBiflectionCore.Eis.theta_sq
+#print axioms EngelEisensteinBiflectionCore.Eis.theta_conj
+#print axioms EngelEisensteinBiflectionCore.Eis.norm_theta
+#print axioms EngelEisensteinBiflectionCore.Eis.trace_theta
+#print axioms EngelEisensteinBiflectionCore.Eis.theta_mul_conj
