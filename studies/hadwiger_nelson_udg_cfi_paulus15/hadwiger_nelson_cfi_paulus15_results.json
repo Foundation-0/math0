@@ -1,0 +1,522 @@
+{
+  "checks": {
+    "C01_exact_q_sqrt3_sqrt11_udg_ladder": {
+      "Q2_pythagorean_2adic_parity_6_triples": true,
+      "Q_sqrt3_graphs_all_3colorable": {
+        "H19": [
+          19,
+          42,
+          3
+        ],
+        "J31": [
+          31,
+          60,
+          3
+        ],
+        "J55_rot_11_14": [
+          55,
+          120,
+          3
+        ]
+      },
+      "Q_sqrt3_sqrt11_4chromatic_ladder": {
+        "G10_golomb": {
+          "E": 18,
+          "V": 10,
+          "alpha": 4,
+          "chi": 4
+        },
+        "M36_spindle_sum": {
+          "E": 114,
+          "V": 36,
+          "chi": 4
+        },
+        "M7_moser": {
+          "E": 11,
+          "V": 7,
+          "alpha": 2,
+          "chi": 4
+        },
+        "W49_wheel_moser_sum": {
+          "E": 180,
+          "V": 49,
+          "bonus_edges_over_cartesian": 12,
+          "chi": 4
+        }
+      },
+      "passed": true
+    },
+    "C02_exact_rational_chi_f_ladder_exceeding_moser": {
+      "W49_exact_6orbit_certificate": {
+        "exact_mwis": "1",
+        "gain_over_moser": "1/6",
+        "orbits": [
+          {
+            "deg": 6,
+            "size": 6,
+            "weight": "1/27"
+          },
+          {
+            "deg": 6,
+            "size": 12,
+            "weight": "1/18"
+          },
+          {
+            "deg": 7,
+            "size": 12,
+            "weight": "2/27"
+          },
+          {
+            "deg": 8,
+            "size": 6,
+            "weight": "1/9"
+          },
+          {
+            "deg": 9,
+            "size": 12,
+            "weight": "5/54"
+          },
+          {
+            "deg": 12,
+            "size": 1,
+            "weight": "1/9"
+          }
+        ],
+        "primal_Aut_group_order": 24,
+        "primal_active_sets": 6
+      },
+      "chi_f_ladder_exact": {
+        "G10_golomb": {
+          "dec": "3.333333",
+          "exact": "10/3",
+          "primal_dual_certified": true
+        },
+        "M36_spindle_sum": {
+          "dec": "3.615384",
+          "exact": "47/13",
+          "primal_dual_certified": true
+        },
+        "M7_moser": {
+          "dec": "3.500000",
+          "exact": "7/2",
+          "primal_dual_certified": true
+        },
+        "W49_wheel_moser_sum": {
+          "dec": "3.666666",
+          "exact": "11/3",
+          "primal_dual_certified": true
+        }
+      },
+      "moser_max_alpha2_udg_exhaustive_8v_ramsey_proof": {
+        "graphs": [
+          {
+            "E": 18,
+            "has_K23": true,
+            "killed_as_R2_UDG": true,
+            "p4_midpoint_collision_count": 14
+          },
+          {
+            "E": 17,
+            "has_K23": true,
+            "killed_as_R2_UDG": true,
+            "p4_midpoint_collision_count": 4
+          },
+          {
+            "E": 16,
+            "has_K23": false,
+            "killed_as_R2_UDG": true,
+            "p4_midpoint_collision_count": 4
+          }
+        ],
+        "total_8v_K4free_alpha2_graphs": 3,
+        "wagner_comp_K23_free_yet_killed_by_4_p4_midpoint_collisions": true
+      },
+      "passed": true
+    },
+    "C03_zero_float_spectral_barrier_and_eisenstein_norm7": {
+      "disk_lattice_chi_f_upper_bound": {
+        "ceil_dec": "4.410659",
+        "exact_fraction": "1385648/314159",
+        "forced_integrality_gap_for_chi5_gt": "0.5893",
+        "forced_integrality_gap_for_chi7_gt": "2.5893",
+        "strictly_below_5": true
+      },
+      "eisenstein_norm7_hex_7coloring": {
+        "exact_separation_inequality": "81*21 = 1701 > 1444 = 38^2",
+        "hex_diameter_2a": "9/10",
+        "hex_side_a": "9/20",
+        "min_same_color_eisenstein_norm": 7,
+        "mod3_residues": [
+          0,
+          1
+        ],
+        "mod4_even_residues": [
+          0
+        ],
+        "representable_norms_le_10": [
+          1,
+          3,
+          4,
+          7,
+          9
+        ]
+      },
+      "passed": true
+    },
+    "C04_compact_cfi_k4_equals_rook_shrikhande_2wl_vs_3wl": {
+      "CFI0_K4": {
+        "IR_depth": 5,
+        "IR_nodes": 2033,
+        "K4": 8,
+        "aut": 1152,
+        "wl3_classes": 15,
+        "wl3_rounds": 1
+      },
+      "CFI1_K4": {
+        "IR_depth": 3,
+        "IR_nodes": 305,
+        "K4": 0,
+        "aut": 192,
+        "wl3_classes": 31,
+        "wl3_rounds": 3
+      },
+      "L2_4_iso_compact_CFI0_K4": true,
+      "Shrikhande_iso_compact_CFI1_K4": true,
+      "exact_wl_dimension": 3,
+      "passed": true,
+      "wl2_blind": true,
+      "wl3_splits": true
+    },
+    "C05_compact_cfi_k5_3wl_blindness_and_ir_lower_bound": {
+      "K5_count_untwisted_vs_twisted": [
+        64,
+        0
+      ],
+      "V": 40,
+      "aut_CFI0_K5_formula": "2^6 * 5! = 7680",
+      "degree": 16,
+      "exact_wl_dimension": 4,
+      "gauge_shift_4pebble_3wl_blind_edges_verified": "10/10",
+      "ir_depth_to_discrete": 4,
+      "ir_indiv_cell_sizes_0_to_3": [
+        [
+          40
+        ],
+        [
+          1,
+          1,
+          6,
+          16,
+          16
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "passed": true,
+      "vertex_pairs_checked": 7800,
+      "wl2_blind": true,
+      "wl2_classes": 5
+    },
+    "C06_complete_paulus_15_srg25_exact_ir_census": {
+      "asymmetric_aut1_srg_count": 2,
+      "aut_order_histogram": {
+        "1": 2,
+        "2": 4,
+        "3": 2,
+        "6": 4,
+        "600": 1,
+        "72": 2
+      },
+      "census": [
+        {
+          "IR_depth": 3,
+          "IR_nodes": 926,
+          "K4": 75,
+          "aut": 600,
+          "tag": "Paley25"
+        },
+        {
+          "IR_depth": 4,
+          "IR_nodes": 782,
+          "K4": 79,
+          "aut": 72,
+          "tag": "L35_nc"
+        },
+        {
+          "IR_depth": 4,
+          "IR_nodes": 1046,
+          "K4": 79,
+          "aut": 72,
+          "tag": "L35_nc_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 362,
+          "K4": 73,
+          "aut": 6,
+          "tag": "L35_nc"
+        },
+        {
+          "IR_depth": 4,
+          "IR_nodes": 488,
+          "K4": 73,
+          "aut": 6,
+          "tag": "L35_nc_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 434,
+          "K4": 83,
+          "aut": 6,
+          "tag": "NonCycSTS13_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 506,
+          "K4": 83,
+          "aut": 6,
+          "tag": "NonCycSTS13"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 386,
+          "K4": 90,
+          "aut": 3,
+          "tag": "CycSTS13"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 434,
+          "K4": 90,
+          "aut": 3,
+          "tag": "CycSTS13_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 402,
+          "K4": 87,
+          "aut": 2,
+          "tag": "NonCycSTS13"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 410,
+          "K4": 87,
+          "aut": 2,
+          "tag": "NonCycSTS13_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 346,
+          "K4": 89,
+          "aut": 2,
+          "tag": "NonCycSTS13_c"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 418,
+          "K4": 89,
+          "aut": 2,
+          "tag": "NonCycSTS13"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 370,
+          "K4": 89,
+          "aut": 1,
+          "tag": "NonCycSTS13"
+        },
+        {
+          "IR_depth": 3,
+          "IR_nodes": 370,
+          "K4": 89,
+          "aut": 1,
+          "tag": "NonCycSTS13_c"
+        }
+      ],
+      "counts_by_26v_two_graph": {
+        "CycSTS13": 2,
+        "L35_nc": 4,
+        "NonCycSTS13": 8,
+        "Paley25": 1
+      },
+      "distinct_2wl_signatures_across_all_15": 1,
+      "min_max_IR_nodes": [
+        346,
+        1046
+      ],
+      "passed": true,
+      "total_non_isomorphic_paulus_srg25": 15
+    },
+    "C07_paulus_2wl_and_triangle_spectrum_collisions": {
+      "colliding_non_isomorphic_pairs_count": 2,
+      "colliding_pairs": [
+        [
+          {
+            "K4": 90,
+            "aut": 3,
+            "tag": "CycSTS13"
+          },
+          {
+            "K4": 90,
+            "aut": 3,
+            "tag": "CycSTS13_c"
+          }
+        ],
+        [
+          {
+            "K4": 89,
+            "aut": 1,
+            "tag": "NonCycSTS13"
+          },
+          {
+            "K4": 89,
+            "aut": 1,
+            "tag": "NonCycSTS13_c"
+          }
+        ]
+      ],
+      "distinct_1indiv_1wl_quotients_across_15": 1,
+      "distinct_full_triangle_spectra_across_15": 13,
+      "passed": true
+    },
+    "C08_fleet_automorphism_cross_pollination": {
+      "bunkbed_H22_asymmetric_counterexample": {
+        "1wl_immediately_discrete": true,
+        "E": 49,
+        "IR_depth": 0,
+        "IR_nodes": 1,
+        "V": 22,
+        "aut": 1,
+        "wl1_cells": 22
+      },
+      "diwan_K5_join_Kbar3": {
+        "E": 25,
+        "IR_nodes": 1240,
+        "V": 8,
+        "aut": 720
+      },
+      "diwan_K7_minus_e": {
+        "E": 20,
+        "IR_nodes": 413,
+        "V": 7,
+        "aut": 240
+      },
+      "passed": true,
+      "udg_fleet": {
+        "G10_IR_nodes": 10,
+        "G10_aut": 6,
+        "G10_euclid_isom": 6,
+        "G10_wl1_orbits": 4,
+        "M36_IR_nodes": 7,
+        "M36_aut": 4,
+        "M36_wl1_orbits": 13,
+        "M7_IR_nodes": 15,
+        "M7_aut": 8,
+        "M7_euclid_isom": 2,
+        "M7_wl1_orbits": 3,
+        "W49_D6_orbits": 8,
+        "W49_IR_depth": 3,
+        "W49_IR_nodes": 43,
+        "W49_aut": 24,
+        "W49_euclid_D6_isom": 12,
+        "W49_wl1_orbits": 6,
+        "all_4_udgs_aut_orbits_equal_1wl_orbits": true
+      }
+    }
+  },
+  "checks_passed": "8/8",
+  "mission": "Hadwiger-Nelson algebraic unit-distance chromatic ladder and graph canonical labeling CFI/Paulus-15 census",
+  "payload_sha256_12": "bfbc331ec22d",
+  "traps": {
+    "T01_zero_bonus_edge_golomb_sum_trap": {
+      "W49_golomb_3colorable": true,
+      "W49_golomb_edges": 168,
+      "W49_moser_bonus_edges": 12,
+      "fired": true
+    },
+    "T02_eisenstein_field_3color_barrier_trap": {
+      "J55_3colorable": true,
+      "J55_E": 120,
+      "J55_V": 55,
+      "fired": true
+    },
+    "T03_spectral_hoffman_and_fractional_ceiling_trap": {
+      "cannot_certify_chi_ge_5": true,
+      "chi_f_R2_upper_bound": "4.410659",
+      "fired": true
+    },
+    "T04_eisenstein_norm_5_6_impossibility_trap": {
+      "fired": true,
+      "norms_le_10": [
+        1,
+        3,
+        4,
+        7,
+        9
+      ]
+    },
+    "T05_2wl_blindness_on_shrikhande_and_paulus15_trap": {
+      "fired": true,
+      "paulus15_2wl_buckets": 1,
+      "shrikhande_2wl_blind": true
+    },
+    "T06_1_indiv_1wl_and_triangle_spectrum_paulus_trap": {
+      "fired": true,
+      "full_triangle_spectrum_buckets": 13,
+      "quotient_buckets_after_1_indiv": 1
+    },
+    "T07_3wl_blindness_on_cfi_k5_vs_k4_trap": {
+      "CFI_K4_wl3_splits": true,
+      "CFI_K5_3wl_blind_gauge_shifts": "10/10",
+      "fired": true
+    },
+    "T08_asymmetric_srg_aut1_2wl_blindness_trap": {
+      "asymmetric_paulus_srg_count": 2,
+      "fired": true,
+      "indistinguishable_from_Paley25_aut600_under_2wl": true
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
