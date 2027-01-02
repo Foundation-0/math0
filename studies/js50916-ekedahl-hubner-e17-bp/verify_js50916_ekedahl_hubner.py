@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact integer and rational checks for the Js50916Core study."""
+"""Finite integer and rational corroboration for standalone arithmetic statements. Legacy output names do not establish external source correspondence, geometry or an erratum."""
 
 import ast
 import hashlib
