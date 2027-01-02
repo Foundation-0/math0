@@ -1,0 +1,6 @@
+name = "e5_bsd_lean"
+version = "0.1.0"
+defaultTargets = ["E5BsdTierA"]
+
+[[lean_lib]]
+name = "E5BsdTierA"
