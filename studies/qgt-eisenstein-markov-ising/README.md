@@ -26,9 +26,9 @@ Inherited reference identifiers (not independently consulted or matched to speci
 
 ## How to Replay
 
-Run the Python oracle across all three isolated interpreter modes. All three exit 0 with empty stderr and byte-identical stdout SHA-256 `582392a96bc1ac0c4c610395eddbea223f954bc43f3fc1f215b9c352357cb613`.
+Run the Python oracle across all three isolated interpreter modes. All three exit 0 with empty stderr and byte-identical stdout SHA-256 `c9c018e1ec1ab2ac322c2a21c402e965bf8b007f0e9886964d15da3e92fe15fc`.
 
-The payload SHA-256 is `14b6e50db651479671f73ea5e3461144973a362bbf302c829acabfaf32348444`.
+The payload SHA-256 is `6aa9c644512a22da15cfce69d920a0e956eeb47b3b314ee34ef8f7e6069a0b04`.
 
 ```bash
 python3 -I -B verify_qgt_eisenstein_markov.py > out_ib.json
@@ -49,3 +49,5 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 The uncached transitive audit was author-reported; its tool was not shipped or independently replayed.
+
+The Python output uses `scalar_witness_eps` for the scalar example; historical names elsewhere are legacy labels, not source claims. Additional finite rational evaluations in V3 carry no physical or biological interpretation.
