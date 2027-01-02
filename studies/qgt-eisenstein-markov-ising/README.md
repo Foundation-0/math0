@@ -1,8 +1,6 @@
 # QGT-Eisenstein-Markov Pure-Init Lean 4.37.1 Study
 
-This standalone study formalizes 68 theorems in `Init`-only Lean 4.37.1 alongside an independent zero-float Python oracle. It gives machine-checked proofs for three algebraic and combinatorial results across correlated spin chains, Bloch-band quantum geometry, and hexagonal Eisenstein lattice separation.
-
-The three pillars are the Mori-Watanabe-Takagi Markov/Ising factorization falsification, the Neupert-Chamon-Mudry quantum-geometry and hBN refutations, and the Teloscope Eisenstein / `Z^d` / `so2` lattice-separation theorems. No Mathlib and no floating-point arithmetic are used.
+This study contains 68 standalone arithmetic and finite combinatorial Lean theorems alongside finite Python checks. No paper refutation, physical conclusion, or priority claim is established.
 
 ## Contents
 
@@ -14,14 +12,17 @@ The three pillars are the Mori-Watanabe-Takagi Markov/Ising factorization falsif
 
 - `SHA256SUMS.txt`: SHA-256 manifest sealing the study files.
 
-## Certified Results
+## Exact scope
 
-| Section | Certified theorems and witnesses |
-|---|---|
-| Core engine (7 theorems) | Eisenstein norm `N(a+b*z)=a^2+ab+b^2`; termwise mod-3 reduction; a `Q(sqrt3)` ring `QS3` with 2x2 matrix ops; `R^3=I`; `C3` orbit cancellation `I+R+R^2=0`. |
-| Pillar 1: Markov/Ising (24 theorems) | Golden-mean chain `P=[[0,1],[1/2,1/2]]`, `pi=(1/3,2/3)`: stationarity and upper-factorization constant `eta=3/2` (lower factorization fails since `P(0->0)=0`). Pure-integer witness falsifying Lemma S.13 Eq.(85) at `eps=1/25, B=23/50`: radical brackets `7/5<sqrt2<3/2`, `sqrt3<7/4`, `12/5<sqrt6`; bound `p(23/50)>13/5000>0` so `lambda_max<23/50`; and `(2/3)Q>12/25=24/50>23/50`, giving `Q/lambda_max>3/2=eta`. `F2`-linear bijection `tau_l` on `{0,1}^n`; sharp single-exponential Ising bound `eta_exact=((1+u^2)/2)^l`; disconnected-image bin-infimum theorem. |
-| Pillar 2: QGT/hBN (9 theorems) | Universal `C3` Schur lemma over `Q(sqrt3)`: any symmetric `S` commuting with `R` is scalar, proving physical hBN isotropy. Eq.(26) refutation: `PXPXP=diag(9,0)` differs from `PX(1-P)XP=diag(4,0)`, with the true Schur-complement covariance. 2-band rank-1 `det Q=0` via the 3D Lagrange/Cauchy-Binet identity (two tangent-frame instances). Sublattice gauge-shift law `4(g'-g)=[t_mu V_nu+t_nu V_mu]+t_mu t_nu (1-n_z^2)`. |
-| Pillar 3: Eisenstein/`Z^d`/`so2` (28 theorems) | Eisenstein `Z[w]` 2-inert theorem: `a^2+ab+b^2` is never `2 mod 3` for all integers (universal). `13/13` `D6`-orbit `(L,G^2)` injectivity. `32` Link vs `18` Edge separation: Link gives `G^2` in `{0,1}`, Edge gives `G^2` in `{3,4}`. Universal `Z^d` `G^2=L-2c` and orbit-injectivity; orbit counts `3,6,10,15` for `d=1..4`. `C8` collision (masks 19 vs 21) and 3D-FCC collision (distinct dot multisets). Cauchy-Binet, Pluecker 3-term syzygy, and `so2` radial-disk Jacobian `det=(c/(c+|u|))^3`. |
+- Universal Eisenstein norm residue obstruction for all integer a,b, and symmetric C3 commuting matrix lemma over Z[sqrt3]. No proof of inertness or physical hBN tensor invariance.
+- The Markov chain stationarity and factorization numerical checks and radical-bracket scalar comparisons are arithmetic. No transfer-matrix, quantum-information or source Eq.(85) interpretation is proved. The chain has a zero transition; applicability to the source hypotheses is unknown.
+- Tau injectivity is checked in Lean only for (n,l)=(2,1),(3,1),(3,2), without general F2-linearity. Ising Lean statements are closed integer equalities; Python checks u in {2,3}, l in {1,2}, n<=6. Bin-infimum checks one fixed seven-element list at width 3.
+- The projected-position toy witness is two scalar relations in Lean, not a source Eq.(26) counterexample. Python constructs its Eq.(17)-labelled quantity from its own tensor; no independent source equation transcription. Gauge-shift Lean checks one fixed frame and five shifts only, without a BZ average or minimum; other tangent-frame identities are finite.
+- C6 finite results (13 signatures, 32 Link vs 18 Edge), C8 collision in doubled-vector units, and FCC collision data. Z^d formula is checked in dimensions 1,2,3 plus per-axis identity; signature map injective on integer pairs, not complete orbit invariants. Counts for d=1..4 are counts of pairs, not an orbit classification. The determinant-related, Cauchy-Binet, Pluecker, Lagrange and radial-disk checks are finite instances.
+
+## Attribution
+
+Inherited reference identifiers (not independently consulted or matched to specific hypotheses): Mori-Watanabe-Takagi [arXiv:2612.49181v1](https://arxiv.org/abs/2612.49181v1), Neupert-Chamon-Mudry [arXiv:1303.4643v2](https://arxiv.org/abs/1303.4643v2), and Teloscope [bioRxiv 10.64898/2026.12.30.777590v1](https://doi.org/10.64898/2026.12.30.777590). The constructions and computations here are not attributed to those papers. No refutation, strengthening, physical claim, or demonstrated correspondence is claimed.
 
 ## How to Replay
 
@@ -47,18 +48,4 @@ rm -f "$TMPD/QgtEisensteinMarkovCore.olean" && rmdir "$TMPD"
 sha256sum -c SHA256SUMS.txt
 ```
 
-The uncached transitive axiom audit reports `policy_violations=0 cache_underreports=0 kernel_closure_extras=0`.
-
-## Scope Limits
-
-This module certifies finite combinatorial, exact rational/integer, and elementary number-theoretic theorems inside `Init`-only Lean 4.37.1.
-
-The full exhaustive rational Markov-factorization and Ising partition-function checks are carried by the Python oracle. The Lean file certifies the universal mod-3 / `C3`-Schur / `Z^d`-injectivity theorems, the pure-integer Lemma S.13 witness chain, finite `D6`/`D8`/FCC/`Z^d` combinatorial checks, and concrete algebraic-identity instances.
-
-Continuous quantum-information quantities and floating-point training curves remain outside this standalone file.
-
-## Antecedents and scope of attribution
-
-The source works (Mori-Watanabe-Takagi on correlated spin-chain work extraction; Neupert-Chamon-Mudry on measuring Bloch-band quantum geometry; Richman-Elowitz Teloscope on multicellular circuit discovery) provide the primary problem statements analyzed and verified in this study.
-
-No priority, endorsement, or reproduction claim is made against those works. This study formalizes the displayed mathematical statements and exact counterexamples as independent machine-checked artifacts. The uncached transitive audit was replayed locally.
+The uncached transitive audit was author-reported; its tool was not shipped or independently replayed.
