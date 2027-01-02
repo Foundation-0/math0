@@ -1,0 +1,439 @@
+{
+  "auxiliary": {
+    "C5_savings": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "C7_charged": 9,
+    "C7_mass11_checked": 12376,
+    "C7_price": 11,
+    "clean_probability_millionths": 370037,
+    "reduced_HV": false,
+    "reduced_VH": true
+  },
+  "comb": {
+    "aligned_integrals": 240,
+    "blue_below_coefficients": [
+      "3/8",
+      "-3/28"
+    ],
+    "divisors": 80,
+    "ideal_expected_51": [
+      "51/2",
+      "28302093/7000000",
+      "150197907/7000000",
+      "0"
+    ],
+    "ideal_red_400": "2945057/140000",
+    "incompatible_theta_bounds": [
+      "113/500",
+      "203/2500"
+    ],
+    "integer_strict_inversion": "126759277/1600000000",
+    "minimum": [
+      32768,
+      "1280001/2560000"
+    ],
+    "red_off_grid": {
+      "1": 0,
+      "10": 9,
+      "16": 6,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 4,
+      "6": 3,
+      "7": 4,
+      "8": 0,
+      "9": 5
+    }
+  },
+  "hints": {
+    "aligned_P1": [
+      "1/2",
+      "141/197",
+      "113/141",
+      "95/113",
+      "82/95",
+      "36/41",
+      "8/9"
+    ],
+    "any_drop": 3367,
+    "matched": [
+      "1/2",
+      "523/859",
+      "299/411",
+      "125/221",
+      "1/2",
+      "9/11",
+      "8/9"
+    ],
+    "matched_h=2/7": [
+      "3569/4428",
+      "2859/3382",
+      "2261/2560",
+      "729/865",
+      "37/45",
+      "34/37",
+      "16/17"
+    ],
+    "mean_strictly_increasing": true,
+    "signs_++--++": 81,
+    "two_mismatches": [
+      "1/2",
+      "2684/3341",
+      "2122/2217",
+      "9/38",
+      "8/145",
+      "3/8",
+      "2/3"
+    ],
+    "uniform_rival_pairs": 4096
+  },
+  "paper_B": {
+    "alternative": {
+      "F": 140,
+      "b": 8,
+      "excess": 1,
+      "graphs": [
+        {
+          "D": 49,
+          "L": 25,
+          "N": 3770,
+          "N_squared": 14212900,
+          "P0": 316912650057057350374175801311,
+          "degrees": [
+            17,
+            157
+          ],
+          "edges": 241477,
+          "girth": 3,
+          "original_size_test": true,
+          "predecessor_count": 280,
+          "price": 562949953421312,
+          "routing": {
+            "forward_margin": 33553908,
+            "pile_slack": 562936263148966,
+            "reverse_allowance": 16777076,
+            "reverse_far_cap": 0
+          },
+          "square_lower_bound": 316912650057057350374175801345,
+          "threshold": 16777216
+        },
+        {
+          "D": 17,
+          "L": 9,
+          "N": 1258,
+          "N_squared": 1582564,
+          "P0": 17179869151,
+          "degrees": [
+            17,
+            157
+          ],
+          "edges": 81109,
+          "girth": 3,
+          "original_size_test": false,
+          "predecessor_count": 280,
+          "price": 131072,
+          "routing": {
+            "forward_margin": 244,
+            "pile_slack": 40054,
+            "reverse_allowance": 116,
+            "reverse_far_cap": 34
+          },
+          "square_lower_bound": 17179869185,
+          "threshold": 256
+        }
+      ],
+      "marked": 33,
+      "mask_sha256": "36466a95c8704cc37c8582d710d52cb32c609c3ef5bdd94518e9668917fa7eeb",
+      "uncovered_active_and_full": [
+        0,
+        0
+      ]
+    },
+    "baseline": {
+      "D": 199,
+      "F": 5894679808950,
+      "L": 100,
+      "N": 583573301090804,
+      "mask_ratio": "2947339904475/146",
+      "vertex_ratio": "145893325272701/2009"
+    },
+    "dyadic": {
+      "F": 292,
+      "b": 8,
+      "excess": 1,
+      "graphs": [
+        {
+          "D": 53,
+          "L": 27,
+          "N": 8036,
+          "N_squared": 64577296,
+          "P0": 81129638414606681695789005144031,
+          "degrees": [
+            17,
+            309
+          ],
+          "edges": 1118239,
+          "girth": 3,
+          "original_size_test": true,
+          "predecessor_count": 584,
+          "price": 9007199254740992,
+          "routing": {
+            "forward_margin": 134217020,
+            "pile_slack": 9007139930368604,
+            "reverse_allowance": 67108572,
+            "reverse_far_cap": 0
+          },
+          "square_lower_bound": 81129638414606681695789005144065,
+          "threshold": 67108864
+        },
+        {
+          "D": 19,
+          "L": 10,
+          "N": 2783,
+          "N_squared": 7745089,
+          "P0": 274877906911,
+          "degrees": [
+            17,
+            309
+          ],
+          "edges": 388412,
+          "girth": 3,
+          "original_size_test": false,
+          "predecessor_count": 584,
+          "price": 524288,
+          "routing": {
+            "forward_margin": 588,
+            "pile_slack": 320305,
+            "reverse_allowance": 220,
+            "reverse_far_cap": 34
+          },
+          "square_lower_bound": 274877906945,
+          "threshold": 512
+        }
+      ],
+      "marked": 33,
+      "mask_sha256": "2bb99129832f1d56e21b13692249d0e91bf955e7221221504524875f3fb9851c",
+      "uncovered_active_and_full": [
+        0,
+        0
+      ]
+    },
+    "dyadic_packing": {
+      "choices_histogram": {
+        "1": 12,
+        "4": 120,
+        "6": 126
+      },
+      "legal": 4990,
+      "maximal": 1800,
+      "packing": 258
+    },
+    "positive_gap_profiles": [
+      [
+        8,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        8,
+        5,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        8,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        8,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "profile_bounds": {
+      "possible_minimum_L_under_1_1": [
+        24,
+        25
+      ],
+      "ten_unit_lower_bound": 82
+    }
+  },
+  "weyl": {
+    "E6": {
+      "S5_at_weight": "80/27",
+      "dimensions_from_degree_one": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "min_ratios": [
+        "6",
+        "3",
+        "11/4"
+      ],
+      "root_ratios": [
+        "6",
+        "3",
+        "3/2"
+      ],
+      "roots": 72,
+      "sextic_on_min_and_roots": [
+        0,
+        40
+      ],
+      "weights": 27
+    },
+    "E7": {
+      "dimensions_from_degree_one": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2
+      ],
+      "min_ratios": [
+        "12",
+        "6",
+        "7"
+      ],
+      "root_ratios": [
+        "12",
+        "6",
+        "3"
+      ],
+      "roots": 126,
+      "sextic_on_min_and_roots": [
+        0,
+        32
+      ],
+      "weights": 56
+    },
+    "E8": {
+      "dimensions_from_degree_one": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2
+      ],
+      "extra_octic_ratios": [
+        "5110417/167042",
+        "1481/50",
+        "2891859742275868533/91089472590480250"
+      ],
+      "root_ratios": [
+        "60",
+        "36",
+        "30",
+        "39"
+      ],
+      "roots": 240
+    },
+    "isotropic_n_limits": [
+      4,
+      5
+    ],
+    "real_cases": [
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ]
+    ]
+  }
+}
