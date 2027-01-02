@@ -1,18 +1,18 @@
-# Js50916 exact algebra study
-This study proves 47 public theorems in Lean 4.37.1 and checks them with exact Python arithmetic.
-It gives researchers a small record of five algebraic results and the code needed to replay the checks.
+# Js50916 standalone elementary algebra study
+
+The study proves 47 public Lean theorems and supplies finite Python corroboration. It makes no external model, historical correction, or novelty claim.
 
 ## What is proved
 
-1. Modular matrices give Ekedahl relations, nonzero torsion, and noncommuting shears for every natural number `p >= 2`.
+1. For the stipulated matrices F=I, V=d=pI modulo p², the displayed modular equalities, nonzero torsion witness and separate noncommuting shears are checked. The matrices do not establish a Raynaud-ring model: dF ≠ pFd is proved, and no standard Ekedahl relation system is claimed. The two vanishing products are modular arithmetic; shears are separate examples.
+2. Universal factorization and compositeness for the defined sequence p(d)=3·2^(2d−1)·d·d! with d≥1.
+3. The recursively defined product lagCount(n+1)=(2^(n+1)+1)lagCount(n), starting with 1, has initial values 3,15,135,2295, is odd and divisible by 3 for n≥1. No Lagrangian subspace or counting correspondence is defined. The polarization-labelled statements are literal product and square arithmetic (8 and 64), not geometric obstructions.
+4. The Brown-Peterson-labelled floor/degree sums satisfy the stated identity and upper bound for every integer p≥2, not only primes. The truncation-labelled witness compares stipulated literal exponents 3 and 4 only; no printed statement, power chain or erratum is established.
+5. Standalone rational facts under their hypotheses: denominator positivity, substitution, a cleared inequality varying Y1, symmetry under exchanging indices 1 and 2, envelope inequalities, and c≤a1+a2+c for nonnegative a1,a2. No external shape coefficient or estimate is defined.
 
-2. The sequence `p(d) = 3 * 2^(2*d-1) * d * d!` has an exact factorization and is composite for every `d >= 1`.
+## Attribution and scope
 
-3. The Lagrangian counts begin `3, 15, 135, 2295`, are odd, and are divisible by three after the initial term. The polarization product is `8`, while the squared discriminant order is `64`.
-
-4. Brown-Peterson degree sums satisfy the proved identity and strict upper bound. A separate witness separates the printed truncation exponent `3` from the power chain height `4`.
-
-5. Hubner shape coefficient estimates are reduced to rational denominator positivity, substitution, monotonicity, symmetry, envelope, and collapse bounds.
+Ekedahl/Raynaud-ring, Lagrangian/polarization, Brown-Peterson and Hubner labels are inherited identifiers, not verified source citations; the sequence labelled pSeq has no supplied antecedent either. No exact author/title/statement or version is provided, so no source correspondence or priority is claimed. The Python grids are finite arithmetic corroboration only.
 
 ## Files
 
@@ -24,7 +24,7 @@ It gives researchers a small record of five algebraic results and the code neede
 
 ## Validation
 
-The Lean compile, independent olean check, and uncached axiom audit passed. The audit reported zero policy violations, zero cache underreports, and zero kernel closure extras.
+The independent reviewer replayed Lean compilation, fresh checker and the public axiom report at the original head. The uncached transitive audit and prose gate were author-reported and not independently replayed.
 
 The Python checker passed 14,464 checks in all three requested modes. Their standard output was byte-identical with SHA256 `61122983072c95e8369eaab19d353494e7318720d85e868703d95582c34a4592`.
 
