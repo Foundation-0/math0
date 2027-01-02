@@ -1,0 +1,379 @@
+{
+  "checks": [
+    {
+      "check_id": "C01",
+      "exact_q": {
+        "chebyshev_race_mod24_snapshots": {
+          "1000": {
+            "avg_nonsq_mod_24": "152/7",
+            "min_nonsq_mod_24": 20,
+            "pi_1_mod_24": 14,
+            "strict_lag": true
+          },
+          "10000": {
+            "avg_nonsq_mod_24": "1084/7",
+            "min_nonsq_mod_24": 152,
+            "pi_1_mod_24": 143,
+            "strict_lag": true
+          },
+          "50000": {
+            "avg_nonsq_mod_24": "4512/7",
+            "min_nonsq_mod_24": 638,
+            "pi_1_mod_24": 619,
+            "strict_lag": true
+          }
+        },
+        "exponent2_unit_moduli_le_120": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          12,
+          24
+        ],
+        "hadamard_H8_orthogonality_8I": true,
+        "square_vs_nonsquare_classes_mod24": [
+          [
+            1
+          ],
+          [
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23
+          ]
+        ],
+        "trap_mod4_crossing_26861_counts": [
+          1473,
+          1472
+        ],
+        "twin_mod24_and_triplet_mod30_locks": [
+          [
+            5,
+            11,
+            17,
+            23
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            7,
+            13
+          ]
+        ]
+      },
+      "pass": true,
+      "title": "Klein V_4 & (Z/24Z)^x Unique Max Exponent-2 Group, H_8 Orthogonality & Chebyshev Race",
+      "traps": {
+        "T1_chebyshev_bias_crossing_26861_vs_algebraic_mod24_lock": true
+      }
+    },
+    {
+      "check_id": "C02",
+      "exact_q": {
+        "conductors_Qsqrt2_5_vs_K_and_Ih": [
+          40,
+          120,
+          120
+        ],
+        "det_G_A3_B3": [
+          "1/2",
+          "1/4"
+        ],
+        "det_G_H3_eq_inv_4phi2": "(3/8)+(-1/8)*sqrt(5)",
+        "det_affine_A2_and_hyperbolic_54": [
+          "0/1",
+          "(1/8)+(-1/8)*sqrt(5)"
+        ],
+        "exact_dihedral_cosines_5_platonic": [
+          "1/3",
+          "0/1",
+          "-1/3",
+          "(0/1)+(-1/5)*sqrt(5)",
+          "(0/1)+(-1/3)*sqrt(5)"
+        ],
+        "ore_single_commutators_A5_count": [
+          60,
+          60
+        ]
+      },
+      "pass": true,
+      "title": "Exact 3D Coxeter/Wythoff Geometry (A_3,B_3,H_3) over Q(sqrt(5)) & Ore Hom(A_5,(Z/2)^3)={1} Obstruction",
+      "traps": {
+        "T2_nonabelian_Ih_cannot_map_onto_abelian_galois_cube_cond40_vs_120": true
+      }
+    },
+    {
+      "check_id": "C03",
+      "exact_q": {
+        "coset_partition_sizes_18_plus_14x17": [
+          18,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "fips197_sbox_and_H17_order_verified": true,
+        "lemma1_256_of_256_F2_linear_S_and_Sinv": true,
+        "prop1_exact_survivor_sum": "1/1",
+        "theorem2_depth2_tree_mismatches_of_1024": 0,
+        "trap_omit_zero_coverage_loss_and_C0_cube_ratio": [
+          "195841/16777216",
+          "5832/4913"
+        ],
+        "trap_wrong_coset_failures_of_1024": 1021
+      },
+      "pass": true,
+      "title": "Exact AES GF(2^8) Lemma 1 (256/256), Theorem 2 (2-Depth Tree) & Prop 1 Precision Audit",
+      "traps": {
+        "T3_wrong_coset_zero_omission_and_C0_cube_nonuniformity_caught": true
+      }
+    },
+    {
+      "check_id": "C04",
+      "exact_q": {
+        "aes256_pgv_rk0_to_rk9_red_pattern": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "first_active_ks_sbox_word": [
+          36
+        ],
+        "sigma_order4_mod2": true,
+        "trap_N_eq_Sigma_plus_I_nilpotent_index4": true,
+        "trap_char0_Sigma4_row3": [
+          20,
+          10,
+          4,
+          1
+        ]
+      },
+      "pass": true,
+      "title": "AES-256 Prefix-Sum Sigma^4=I_4 Unipotency & 9-Round Zero-KS-S-Box Key Schedule",
+      "traps": {
+        "T4_unipotent_vs_nilpotent_terminology_and_char0_blowup_caught": true
+      }
+    },
+    {
+      "check_id": "C05",
+      "exact_q": {
+        "augmented_map_B_injective": true,
+        "exhaustive_solutions_ExactP_ExactQ_ExactC_in_PE_QS_CH_model": [
+          0,
+          0,
+          0
+        ],
+        "fiber_a_b_y_and_P4_values": [
+          "1/4",
+          "3/4",
+          "1/2",
+          "1/128",
+          "81/128"
+        ]
+      },
+      "pass": true,
+      "title": "Headline Axiom-Contradiction Claim Falsified: Consistent PE+QS+CH Model vs 2-to-1 Pigeonhole",
+      "traps": {
+        "T5_category_error_Axiom_implies_not_Spec_vs_not_Axiom_exposed": true
+      }
+    },
+    {
+      "check_id": "C06",
+      "exact_q": {
+        "k2_unique_rational_collision_y_half": true,
+        "k3_sharpening_golden_ratio_phi_inv_collision": true,
+        "k4_mod5_and_gaussian_norm_obstruction": true,
+        "rational_roots_k2_to_k12": {
+          "2": [
+            "1/2"
+          ],
+          "3": [],
+          "4": [],
+          "5": [],
+          "6": [],
+          "7": [],
+          "8": [],
+          "9": [],
+          "10": [],
+          "11": [],
+          "12": []
+        },
+        "three_adic_lte_n0_to_n8": true,
+        "trap_real_brackets_k3_and_k4": [
+          [
+            "618/1000",
+            "619/1000"
+          ],
+          [
+            "693/1000",
+            "694/1000"
+          ]
+        ],
+        "universal_2adic_lte_ineq_even_k4_to_40": true
+      },
+      "pass": true,
+      "title": "Universal 2-adic LTE Theorem (P_k Separates Q iff k>=3) & 3-adic LTE Extension",
+      "traps": {
+        "T6_universal_real_field_collision_for_all_k_ge_2_via_IVT": true
+      }
+    },
+    {
+      "check_id": "C07",
+      "exact_q": {
+        "articulation_obstruction_same_1ring_bridge_vs_loop": [
+          true,
+          true
+        ],
+        "edge_vs_link_G2_at_L234": [
+          {
+            "2": 3,
+            "3": 4,
+            "4": 3
+          },
+          {
+            "2": [
+              0,
+              1
+            ],
+            "3": [
+              0,
+              1
+            ],
+            "4": [
+              0,
+              1
+            ]
+          }
+        ],
+        "hexagonal_D6_orbits_and_distinct_L_G2": [
+          13,
+          13
+        ],
+        "moore_8neighbor_D4_orbits_vs_distinct_L_G2": [
+          51,
+          36
+        ]
+      },
+      "pass": true,
+      "title": "Hexagonal Z[omega] 13/13 Bijection vs Moore Collapse & Articulation Wall",
+      "traps": {
+        "T7_moore_collision_and_global_articulation_obstruction_certified": true
+      }
+    },
+    {
+      "check_id": "C08",
+      "exact_q": {
+        "biphasic_Qsqrt2_equilibria_and_mutant_rate": [
+          "(3/1)+(2/1)*sqrt(2)",
+          "(3/1)+(-2/1)*sqrt(2)",
+          "-1/2"
+        ],
+        "naive_wt_eq_deriv_and_mutant_rate": [
+          "0/1",
+          "-1/4",
+          "1/2"
+        ],
+        "ratio_control_own_vs_other_mutant_rates": [
+          "1/2",
+          "-1/2",
+          "-1/2"
+        ],
+        "trap_allee_witnesses_u_1_6_vs_1_5": [
+          "-1/98",
+          "1/18"
+        ]
+      },
+      "pass": true,
+      "title": "Rational ODE Biphasic Mutant Suppression & Exact Allee Tradeoff",
+      "traps": {
+        "T8_biphasic_allee_extinction_threshold_tradeoff_exact_Qsqrt2": true
+      }
+    }
+  ],
+  "payload_sha256_12": "6f507becc238",
+  "rubric": {
+    "all_zero_float": true,
+    "checks_passed": "8/8",
+    "checks_passed_fraction": "1/1",
+    "schema": "exact-rational-verification-v1",
+    "traps_passed": "8/8",
+    "traps_passed_fraction": "1/1",
+    "verdict": "ALL_CHECKS_PASS (4 pillars audited: Ore Hom(A_5,(Z/2)^3)={1} + AES 256/256 & Sigma^4 unipotency repair + universal 2-adic LTE k>=3 separation + Z[omega] 13/13 bijection & Allee tradeoff)"
+  },
+  "study": "klein_coxeter_aes_2adic_hex_exact"
+}
