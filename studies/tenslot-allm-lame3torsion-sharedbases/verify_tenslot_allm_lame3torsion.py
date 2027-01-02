@@ -3,9 +3,9 @@ r"""Exact zero-float independent verifier for the shared tenslot / Lamé-3-torsi
 shared-failure-bases study (math0-tenslot-allm-lame3torsion-lean4,
 study tenslot-allm-lame3torsion-sharedbases).
 
-Independence: every check below is re-implemented from the mathematical
-statements in the source documents. No source code is imported, exec'd, or
-shared; source files were treated as data only. All arithmetic is exact
+This file imports no external study code. External antecedents and source
+versions are unidentified in the package; no source reconstruction or
+independence of derivation is claimed. All arithmetic is exact
 stdlib `int` / `fractions.Fraction` /
 `math.comb`: zero floats, zero `/` on ints, zero bare `assert` statements,
 zero randomness (a hand-rolled splitmix64 is used where sampling is needed),
@@ -33,13 +33,14 @@ geometric result is claimed from any of them):
   4. Dyck height/jump arithmetic and Catalan rank-law values for m = 3..10
      (height-capped Dyck DP cross-checked against exhaustive enumeration of
      all noncrossing matchings with nesting-depth histogram), plus an
-     independent exact modular recomputation of the source mask-weight row
+     independent exact modular recomputation of the defined mask-weight row
      filtration for m = 3..6 at two distinct primes (1000003, 1000033).
      ranks[h] is the rank of rows of weight <= h and qranks[h] is the rank
-     of weight-exactly-h rows alone. For m = 7 the codimension certificate
-     and rank profile [1,12,64,196,365,428,429,429] are checked by exact
-     Dyck arithmetic, so the weight-(<=5) rank is 428, the full rank is 429,
-     and the level-2 jump at h=5 is 63. The modular checks also cover term
+     of weight-exactly-h rows alone. For m = 7 the putative rank formula evaluates to
+     [1,12,64,196,365,428,429,429] by exact Dyck arithmetic. These are
+     predictions (428 at h=5, 429 at h=6, jump 63), not matrix ranks.
+     Legacy m=7 check labels and output keys containing rank or codimension
+     denote these arithmetic quantities only. The modular checks also cover term
      counts, mask/column collisions, and every Dyck jump. m = 7..10 are
      combinatorial-only (coverage limit, reported).
   5. Lamé / elliptic exact checks: Delta(y) = (2y-5)(4y-13)(4y-5)(6y-7)
@@ -56,14 +57,14 @@ geometric result is claimed from any of them):
      enumeration over P = I - J/n), validated at n = 3 against the Newton-identity
      constancy sum x_i^4 = p2^2/2 = 9/2 (so all n=3 moments are (3/2)^k) and
      against the closed form E[g2] = 3(n-1)/(n+1) for n = 3..10.
-  6. Both shared-failure pair-scan tightness counterexamples from the report
+  6. Two finite shared-failure pair-scan comparison examples
      (below: f=1, vertex colors (0,1,1), edges (01,02,12) with endpoint-color
      supports, direct failure union {01,02,12} vs sole pair scan {01,02};
      above: f=1, colors (0,0,1,2,3), edges (03,31,04,41,01), direct union
      {03,31,04,41} vs pair scans additionally returning 01), with both
      pair-scan definitions (complement-colors-failed and induced-subgraph)
      cross-checked; a deterministic C = f+2 batch (724 small graphs) where the
-     pair-scan equality DOES hold; and a Kruskal partition-prefix lemma test
+     pair-scan equality holds in those cases; and a Kruskal partition-prefix lemma test
      (after every prefix, the maintained DSU partition equals the components
      of the initial edges plus the whole prefix) on 1884 deterministic small
      colored graphs (6996 prefix checks).
@@ -520,7 +521,7 @@ def part_inclusion():
 
 
 # ---------------------------------------------------------------------------
-# Part 4: Dyck height arithmetic, Catalan rank law, modular full-rank recompute
+# Part 4: DP path counts, predicted rank values, finite modular rank checks
 # ---------------------------------------------------------------------------
 
 
@@ -670,7 +671,7 @@ def matching_terms(M, q):
 
 
 def rank_law_modular(m, q):
-    """Recompute the source mask-weight filtration over exact modular rows.
+    """Compute the defined mask-weight filtration over exact modular rows.
 
     rows[h] are indexed by masks of weight exactly h and by all C_m matching
     columns. ranks[h] is the cumulative rank through weight h. qranks[h]
@@ -1242,6 +1243,8 @@ def prefix_lemma_case(n, edges, order, e0, colors, failed):
 
 
 def part_shared_failure():
+    # Legacy output labels mention a proposition whose source is unidentified;
+    # these checks establish only the specified finite comparisons.
     # --- below-threshold counterexample (C = 2 < f+2 = 3, f = 1)
     below = check_shared_case(
         "below_C_lt_f_plus_2", 3, [0, 1, 1],
@@ -1261,7 +1264,7 @@ def part_shared_failure():
           == {4}, "above: pair scans should add edge id 4 (edge (0,1))")
     check(4 not in above["direct_union_edge_ids"],
           "above: edge id 4 must not be in the direct union")
-    # --- theorem direction: with C = f+2 the pair scan equals the direct union
+    # --- finite C = f+2 cases comparing pair scan with direct union
     batch_cases = 0
     k3 = [(0, 1), (0, 2), (1, 2)]
     for colors in ([0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]):

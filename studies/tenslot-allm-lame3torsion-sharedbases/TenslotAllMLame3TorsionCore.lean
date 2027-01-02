@@ -1,7 +1,10 @@
 import Init
 
 /-!
-Exact algebraic identities and finite examples. Historical names in identifiers
+Exact algebraic identities and finite examples. The all-m claims are DP-defined
+count identities under their stated m hypotheses and the collision-entry zero
+statement at pairA; neither establishes an all-m rank law. m=7 is formula
+arithmetic only, not a rank computation. Historical names in identifiers
 are labels, not verified source attribution or novelty claims.
 -/
 
@@ -894,7 +897,7 @@ theorem filtration_table_m3_through_m10 : filtrationTable = [
   decide
 
 /-! =========================================================================
-    Dyck height bounds, rank law, and the m=7 codimension certificate
+    DP-defined path-count identities and m=7 predicted-rank arithmetic
     ========================================================================= -/
 
 def dyckDpStep (h : Nat) (dp : List Nat) : List Nat :=
@@ -978,6 +981,7 @@ theorem dyckJump_level2 (m : Nat) (hm : 2 ≤ m) : dyckJump m (m - 2) = 2 ^ (m -
   change dyckHeightLE m 2 - dyckHeightLE m 1 = _
   rw [h1, h2]
 
+/-- Equality of DP-defined counts; no dimension or vector-space theorem. -/
 theorem level2_dimension_eq_nonempty_even_count (m : Nat) (hm : 2 ≤ m) :
     dyckJump m (m - 2) = nonemptyEvenCount m := by
   rw [dyckJump_level2 m hm, nonemptyEvenCount_eq m (by omega)]
@@ -990,6 +994,7 @@ def codimOneRank (m : Nat) : Nat :=
 
 theorem catalan_m7 : catalan 7 = 429 := by decide
 
+/-- Values of the putative rank formula at m=7, not a computed matrix rank. -/
 theorem m7_codim_one_certificate :
     catalan 7 = 429 ∧ codimOneRank 7 = 428 ∧ cumulativeRankLaw 7 5 = 428 ∧
       cumulativeRankLaw 7 6 = 429 ∧ dyckHeightLE 7 7 = 429 ∧ dyckHeightLE 7 1 = 1 := by
