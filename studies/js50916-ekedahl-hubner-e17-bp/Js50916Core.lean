@@ -3,12 +3,12 @@
 
 Standalone Lean 4.37.1 proof file using only the `Init` prelude. All universal
 statements are proved by induction, `omega`, `grind`, and `simp`; concrete
-computations are retained as explicit witnesses.
+computations are retained as explicit witnesses. Names in identifiers are legacy labels; no source statement, geometric interpretation, or erratum is established.
 -/
 
 namespace Js50916Core
 
-/-! ## Modular two-by-two matrices -/
+/-! ## Modular two-by-two matrices (not a model of the Raynaud ring) -/
 
 structure Mat2 where
   a00 : Nat
@@ -177,7 +177,7 @@ theorem pSeq_composite {d : Nat} (hd : 1 ≤ d) :
   have hge := pSeq_ge_six hd
   exact ⟨2, b, by omega, by omega, hb.symm⟩
 
-/-! ## Symplectic Lagrangian enumeration and polarization obstruction -/
+/-! ## Recursive integer product and literal arithmetic -/
 
 def lagCount : Nat → Nat
   | 0 => 1
@@ -213,7 +213,7 @@ theorem polarization_squared_product (d1 d2 d3 d4 : Nat)
     (d1 * d2 * d3 * d4) ^ 2 = 64 := by
   rw [h]
 
-/-! ## Brown-Peterson degree bound and truncation erratum -/
+/-! ## Floor-sum arithmetic -/
 
 
 def bpFloorTerm (p n i : Nat) : Nat := (p ^ i - 1) * (n / p ^ (2 * i))
@@ -299,7 +299,7 @@ theorem bpDivSum_lt (p : Nat) (hp : 2 ≤ p) :
               _ ≤ n := hmul
           omega
 
-/-! ## Exact Brown-Peterson degree sum and its universal bound -/
+/-! ## Exact floor-sum identity and universal bound -/
 
 def bpTerm (p n i : Nat) : Nat :=
   2 * (p ^ i - 1) * (p - 1 + n / p ^ (2 * i))
@@ -367,7 +367,7 @@ theorem bpDegree_two_samples :
     bpDegree 2 1 = 0 ∧ bpDegree 2 2 = 2 ∧ bpDegree 2 3 = 8 ∧
     bpDegree 2 4 = 24 ∧ bpDegree 2 5 = 54 := by decide
 
-/-! ## Printed truncation exponent erratum witness -/
+/-! ## Elementary comparisons of stipulated exponents 3 and 4 -/
 
 def rwPrintedExponent : Nat := 3
 def rwPowerChainHeight : Nat := 4
@@ -384,7 +384,7 @@ theorem rw_erratum_witness {p : Nat} (hp : 2 ≤ p) :
   simpa [rwPrintedExponent, rwPowerChainHeight] using (Nat.ne_of_lt hpow)
 
 
-/-! ## Hubner shape coefficient bounds -/
+/-! ## Standalone rational inequalities -/
 
 private theorem rat_sq_nonneg (x : Rat) : 0 ≤ x * x := by
   rcases (Rat.le_total (a := 0) (b := x)) with h | h
