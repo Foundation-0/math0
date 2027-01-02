@@ -1,0 +1,252 @@
+{
+  "adversarial_traps": {
+    "T01_nonabelian_defeats_all_gf235_and_abelianization": {
+      "passed": true,
+      "q8_k4_ranks": [
+        32,
+        27,
+        29
+      ],
+      "s3_k33_ranks": [
+        26,
+        26,
+        26
+      ]
+    },
+    "T02_ca5_11002_atoms_breaks_while_o5_kills": {
+      "ca5_atoms": 11002,
+      "o5_killed_fibers": 8,
+      "passed": true
+    },
+    "T03_nonsimple_bivector_fails_klein_quadric": {
+      "omega": "1",
+      "passed": true
+    },
+    "T04_null_twistor_nilpotent_yet_nonzero_u4_norm": {
+      "passed": true,
+      "rhoD2_zero": true,
+      "u4_norm": "30"
+    },
+    "T05_non_su22_breaks_cayley_phi_preservation": {
+      "passed": true,
+      "phi_preserved": false
+    },
+    "T06_teves_gw170817_refutation_trap": {
+      "passed": true,
+      "teves_cT2": "10000/10201"
+    },
+    "T07_aest_ghost_and_superluminal_traps": {
+      "ghost_cV2": "-1/5",
+      "passed": true,
+      "superluminal_cV2": "3"
+    },
+    "T08_3d_aqual_flux_tamper_breaks_gauss": {
+      "mismatch": "1",
+      "passed": true
+    },
+    "T09_isotropic_gr_quadrupole_fails_3d_efe_all_27_nodes": {
+      "constant_residuals": {
+        "L_e_1": "-4",
+        "L_e_half": "-2"
+      },
+      "passed": true
+    },
+    "T10_s3_k4_sharpness_trap_k33_minimal": {
+      "passed": true,
+      "s3_k4_blind_noniso_hits": 0,
+      "s3_k4_connected_covers": 168,
+      "s3_k4_total_chord_assignments": 216
+    },
+    "T11_cayley_tr_x3_obstruction_u4_not_su4": {
+      "det_U_equals_1": false,
+      "passed": true,
+      "tr_X": "0",
+      "tr_X3_imag": "3",
+      "unitary_U_dag_U_eq_I": true
+    }
+  },
+  "arithmetic_mode": "pure_stdlib_exact_int_Fraction_zero_float",
+  "checks": {
+    "C01_q8_nonabelian_cover_k4": {
+      "N": 32,
+      "abelianization_V4_matches": true,
+      "commutator_holonomy_distinguishes": {
+        "hol_0": "-1 (== [i, j])",
+        "hol_1": "+1"
+      },
+      "gf_2_3_5_ranks_even_odd": [
+        [
+          32,
+          27,
+          29
+        ],
+        [
+          32,
+          27,
+          29
+        ]
+      ],
+      "passed": true,
+      "triangles_even_odd": [
+        0,
+        8
+      ]
+    },
+    "C02_s3_nonabelian_cover_k33": {
+      "N": 36,
+      "abelianization_Z2_matches": true,
+      "commutator_in_A3_nontrivial": 3,
+      "gf_2_3_5_ranks_even_odd": [
+        [
+          26,
+          26,
+          26
+        ],
+        [
+          26,
+          26,
+          26
+        ]
+      ],
+      "passed": true,
+      "tr4_even_odd": [
+        588,
+        636
+      ],
+      "tr6_even_odd": [
+        3708,
+        4356
+      ]
+    },
+    "C03_cak_closed_form_and_k5_live": {
+      "A_k_for_k2_to_5": [
+        8,
+        56,
+        682,
+        11002
+      ],
+      "CA2_direct_atoms": 8,
+      "CA3_direct_atoms": 56,
+      "CA4_n8_4096_tuples_exact_atoms": 682,
+      "CA5_all_10_diagonals_disjoint_from_trade": true,
+      "CA5_all_5_cylindrifications_match_R12_vs_T10": true,
+      "CA5_n10_100k_tuples_exact_atoms": 11002,
+      "closed_form": "A(k) = 2 + sum_{r=1}^k (k)_r * S(k, r) * 2^{k-r}",
+      "passed": true
+    },
+    "C04_s5_coxeter_rigidity_and_o5_kill": {
+      "o5_Q12_idempotent_fibers": 1000,
+      "o5_T10_killed_nonempty_fibers": 8,
+      "o5_kills_n10_ca5_trade_via_Q12_full_5ary": true,
+      "passed": true,
+      "s5_coxeter_generated_count": 120
+    },
+    "C05_twistor_su22_so24_and_klein_quadric": {
+      "hodge_dual_product_zero": true,
+      "klein_quadric_null_ray_omega_zero": true,
+      "lie_brackets_verified": 105,
+      "passed": true,
+      "plucker_signature": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "su22_to_so24_rank": 15
+    },
+    "C06_su22_casimir_tower_trichotomy": {
+      "passed": true,
+      "twistor_trichotomy": {
+        "null_majorana_flagpole": {
+          "S_helicity": "0",
+          "Tr_rhoD_1_to_4": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "nilpotent_rhoD2_zero": true
+        },
+        "spacelike_negative_helicity": {
+          "S_helicity": "-2",
+          "Tr_rhoD_1_to_4": [
+            "-2",
+            "4",
+            "-8",
+            "16"
+          ],
+          "nilpotent_rhoD2_zero": false
+        },
+        "timelike_positive_helicity": {
+          "S_helicity": "2",
+          "Tr_rhoD_1_to_4": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "nilpotent_rhoD2_zero": false
+        }
+      }
+    },
+    "C07_pole_free_cayley_su4_and_su22": {
+      "cayley_det1_criterion": "Tr(X) == 0 and Tr(X^3) == 0",
+      "passed": true,
+      "su22_cayley_phi_unitary_det1_10step_all_3_regimes_exact": true,
+      "su4_cayley_unitary_det1_10step_exact": true
+    },
+    "C08_aest_vs_teves_gw170817_cone": {
+      "aest_benchmark_1": {
+        "cS2": "1/4",
+        "cT2": "1",
+        "cV2": "1/3",
+        "stable_gw170817_safe": true
+      },
+      "aest_benchmark_2": {
+        "cS2": "1/4",
+        "cT2": "1",
+        "cV2": "1",
+        "stable_gw170817_safe": true
+      },
+      "passed": true,
+      "teves_disformal_cT2_refuted": "10000/10201"
+    },
+    "C09_3d_5x5x5_aqual_gauss_law": {
+      "boundary_faces": 54,
+      "exact_boundary_sum": "16362/343",
+      "exact_div_sum": "16362/343",
+      "interior_cells": 27,
+      "lattice": "5x5x5",
+      "passed": true
+    },
+    "C10_3d_5x5x5_efe_quadrupole_mode": {
+      "interior_nodes_verified_per_regime": 27,
+      "passed": true,
+      "regimes": {
+        "AQUAL_p1_deep": {
+          "L_e": "1",
+          "g_par_over_g_perp_sq": "2",
+          "max_interior_residual": "0"
+        },
+        "AQUAL_p1_xe1": {
+          "L_e": "1/2",
+          "g_par_over_g_perp_sq": "3/2",
+          "max_interior_residual": "0"
+        },
+        "nonlinear_p2_deep": {
+          "L_e": "2",
+          "g_par_over_g_perp_sq": "3",
+          "max_interior_residual": "0"
+        }
+      }
+    }
+  },
+  "checks_passed": 10,
+  "checks_total": 10,
+  "payload_sha256_12": "e3ca9dbf4970",
+  "traps_passed": 11,
+  "traps_total": 11,
+  "verdict": "CERTIFIED_EXACT_RECORD"
+}
