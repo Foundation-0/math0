@@ -1,0 +1,291 @@
+{
+  "checks": [
+    {
+      "check_id": "C01",
+      "exact_q": {
+        "crouzeix_2_lt_crouzeix_palencia_1_plus_sqrt2": true,
+        "j2_0_2_exact_K_w_norm2": [
+          "1/1",
+          "1/1",
+          "2/1"
+        ],
+        "sample_d_g_K_triples": [
+          [
+            "1/10",
+            "1/2",
+            "29/20"
+          ],
+          [
+            "1/10",
+            "1/1",
+            "13/5"
+          ],
+          [
+            "1/20",
+            "1/1",
+            "101/20"
+          ],
+          [
+            "3/17",
+            "7/5",
+            "15061/7140"
+          ],
+          [
+            "1/100",
+            "1/1",
+            "2501/100"
+          ]
+        ],
+        "sub_critical_1kreiss_exact_positivity": true,
+        "super_critical_exact_square_and_attainment": true,
+        "trap_j2_9_10_1_5_cube_norm_sq_lb": "1003833/1000000",
+        "trap_j2_half_1_norm_sq_lb": "5/4"
+      },
+      "pass": true,
+      "title": "Exact Closed-Form Hilbert-Kreiss Constant K(J_2(1-d,g)), Perfect-Square Law & Crouzeix-Berger Collision",
+      "traps": {
+        "T1_1kreiss_noncontraction_and_crouzeix_sharp_constant_2": true
+      }
+    },
+    {
+      "check_id": "C02",
+      "exact_q": {
+        "cliff_b_half_4x_prod_lt_2": true,
+        "euler_e_20term_bracket_valid": true,
+        "joined_vs_onesided_shifts": [
+          {
+            "K": "5/4",
+            "N_step": "64->256",
+            "beta": "3/4",
+            "joined_4x_gt_2": true,
+            "onesided_4x_sq_lt_4": true
+          },
+          {
+            "K": "5/3",
+            "N_step": "64->256",
+            "beta": "8/9",
+            "joined_4x_gt_2": true,
+            "onesided_4x_sq_lt_4": true
+          },
+          {
+            "K": "13/5",
+            "N_step": "128->512",
+            "beta": "24/25",
+            "joined_4x_gt_2": true,
+            "onesided_4x_sq_lt_4": true
+          }
+        ],
+        "jordan_N2_to_N15_confined_sqrtN_and_below_spijker": true,
+        "jordan_r2_4_over_e_in_147_148_pct": true,
+        "shields_cliff_d_K2_beta": [
+          "1/3",
+          "9/8",
+          "1/2"
+        ]
+      },
+      "pass": true,
+      "title": "Perturbed-Jordan Theta(sqrt(N)) Ceiling vs Shields Cliff K_*^2=9/8 & Super-sqrt(N) Joined-Shift Separation",
+      "traps": {
+        "T2_onesided_shift_trapped_sub_sqrtN_while_joined_smashes_shields": true
+      }
+    },
+    {
+      "check_id": "C03",
+      "exact_q": {
+        "all_15_F2_slices_even_rank_2_or_4": {
+          "2": 9,
+          "4": 6
+        },
+        "bini_10mult_322_exact_Z_eps_lt_11": true,
+        "bini_5mult_partial_222_exact_Z_eps": true,
+        "strassen_7mult_exact_over_Z_and_F2": true,
+        "strassen_commutator_border_lb_n2_n3": [
+          6,
+          14
+        ],
+        "substitution_lb_partial_222_exact": 6,
+        "winograd_blaser_exact_rank_222_eq_7": true,
+        "winograd_blaser_lb7_gr24_35_subspaces_hist": {
+          "0": 2,
+          "1": 12,
+          "2": 18,
+          "3": 3
+        }
+      },
+      "pass": true,
+      "title": "Strassen <2,2,2> Exact Rank 7 (Winograd/Blaser LB=7) + Exact Bini Border-Rank Gaps (5<6, 10<11)",
+      "traps": {
+        "T3_bini_p3_bug_and_eps0_collapse_caught": true
+      }
+    },
+    {
+      "check_id": "C04",
+      "exact_q": {
+        "F2_ranks_U_V_W_all_9": true,
+        "laderman_23mult_exact_over_Z_and_F2": true,
+        "laderman_drop_one_term_criticality": "23/23",
+        "snf_U_V_W_all_unimodular_1x9": true,
+        "trap_nonunimodular_snf_and_Q_vs_F2_rank": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          9,
+          8
+        ],
+        "trap_published_buggy_c22_error_monomials_and_l1": [
+          17,
+          21
+        ]
+      },
+      "pass": true,
+      "title": "Laderman <3,3,3> Repaired 23-Mult Identity, Exact SNF (U,V,W) & Non-Unimodular Torsion Trap",
+      "traps": {
+        "T4_laderman_c22_published_bug_and_snf_torsion_rank_drop_caught": true
+      }
+    },
+    {
+      "check_id": "C05",
+      "exact_q": {
+        "all_9_exceptional_points_exact_dg_X2_Y2_Y3": true,
+        "d4_so8_triality_line_intersection_dim28": true,
+        "mobius_involution_u_to_4_over_u_swaps_Y2a_Y2b": true,
+        "repaired_Y3_A1_vs_naive_published_bug_and_Sym3": [
+          "7/1",
+          "21/1",
+          "10/1"
+        ],
+        "su4_eq_so6_vogel_projective_identity_dim15": true,
+        "typo_line_neg2_10_8_vs_true_e75_neg2_10_16": [
+          "561/5",
+          "190/1"
+        ],
+        "unique_deligne_algebra_with_X2_eq_Y2a": [
+          "G_2"
+        ]
+      },
+      "pass": true,
+      "title": "Deligne-Vogel Exceptional Series, Palindromic Involution u->4/u & Cross-Pillar Lie Collisions",
+      "traps": {
+        "T5_naive_vogel_Y3_factor3_bug_and_shifted_line_typo_caught": true
+      }
+    },
+    {
+      "check_id": "C06",
+      "exact_q": {
+        "degree2_fractional_poles_u_and_denoms": {
+          "15": [
+            17,
+            17
+          ],
+          "24": [
+            13,
+            13
+          ],
+          "30": [
+            2,
+            2
+          ],
+          "60": [
+            31,
+            31
+          ],
+          "120": [
+            61,
+            61
+          ]
+        },
+        "degree3_impostors_u20_and_u40": {
+          "20": [
+            484,
+            107892,
+            9477,
+            14912073,
+            "-30888/1"
+          ],
+          "40": [
+            1081,
+            559911,
+            24909,
+            185754716,
+            "-13658435/41"
+          ]
+        },
+        "divisors_of_120_ge_3_count": 14,
+        "e6_exact_palindrome_Y0_to_Y5_beta": [
+          1,
+          78,
+          650,
+          650,
+          78,
+          1
+        ],
+        "e75_sextonion_degree4_obstruction": {
+          "Y1_to_Y12_alpha_all_pos_int": true,
+          "Y1_to_Y5_beta": [
+            190,
+            2640,
+            1520,
+            -1045,
+            -57
+          ],
+          "dim_heisenberg_decomp": [
+            133,
+            56,
+            1,
+            190
+          ],
+          "sign_flip_factor_2t_minus_5b": -2
+        },
+        "e7_and_e8_clean_zero_termination_Y1_to_Y5_beta": [
+          [
+            133,
+            1539,
+            1463,
+            0,
+            0
+          ],
+          [
+            248,
+            3875,
+            0,
+            0,
+            0
+          ]
+        ],
+        "simple_integer_u_survivors": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          12
+        ]
+      },
+      "pass": true,
+      "title": "Exhaustive u|120 Pole Classification & Exact Degree-4 E_{7.5} Obstruction Y_4(beta) = -1045 < 0",
+      "traps": {
+        "T6_u20_arithmetic_impostor_killed_by_negative_Y3_beta": true,
+        "T7_e75_survives_deg3_then_shatters_at_Y4_beta_neg1045": true
+      }
+    }
+  ],
+  "mission": "hilbert_kreiss_fast_mm_border_rank_deligne_vogel",
+  "payload_sha256_12": "1564b4fc62bc",
+  "rubric": {
+    "R_HBoK": "1/1",
+    "R_trap": "1/1",
+    "all_zero_float": true,
+    "checks_passed": "6/6",
+    "schema": "exact-Q",
+    "traps_passed": "7/7",
+    "verdict": "ALL_CHECKS_PASS (4 transcription/parameter bugs caught & repaired + exact K(J_2) closed-form perfect-square law + exact Winograd/Blaser R(<2,2,2>)=7 + exact E_{7.5} Y_4(beta)=-1045 obstruction)"
+  }
+}
