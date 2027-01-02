@@ -1,0 +1,810 @@
+{
+  "arithmetic": "exact_int_and_Fraction_only",
+  "checks": {
+    "C01_structural_theorems": {
+      "brute_force_8bit_masks_matched": 128,
+      "length9_words_verified": 256,
+      "opposite_endpoint_exact_cases": 128,
+      "passed": true,
+      "poset_duality_8bit_masks_verified": 64
+    },
+    "C02_exhaustive_F6_36_and_F5_32": {
+      "F_5_at_32": {
+        "e_max": 5,
+        "empty": true,
+        "empty_at_horizon_step": 31,
+        "target_N": 32,
+        "trace_core_sizes": {
+          "18": 5980,
+          "20": 3641,
+          "24": 518,
+          "28": 38,
+          "30": 4,
+          "31": 0
+        }
+      },
+      "F_6_at_36": {
+        "e_max": 6,
+        "empty": true,
+        "empty_at_horizon_step": 34,
+        "target_N": 36,
+        "trace_core_sizes": {
+          "18": 13471,
+          "20": 11788,
+          "24": 3811,
+          "28": 378,
+          "30": 62,
+          "31": 19,
+          "32": 16,
+          "33": 5,
+          "34": 0
+        }
+      },
+      "exact_F_cache_entries": 33269,
+      "lb_F_cache_entries": 5386,
+      "passed": true
+    },
+    "C03_exact_n32_to_n37_and_gamma": {
+      "direct_gamma_lb_n36": "44/37",
+      "direct_gamma_lb_n36_dec": "1.189189",
+      "exact_n32_to_n37": [
+        {
+          "direct_dec": "1.181818",
+          "direct_ratio": "13/11",
+          "excess": 6,
+          "f_rank": 20,
+          "length": 33,
+          "n": 32,
+          "prk": 39,
+          "superadd_dec": "1.187500",
+          "superadd_ratio": "19/16",
+          "v0": 20,
+          "v1": 19,
+          "witness": "000101100111010010001110100101110"
+        },
+        {
+          "direct_dec": "1.176470",
+          "direct_ratio": "20/17",
+          "excess": 6,
+          "f_rank": 20,
+          "length": 34,
+          "n": 33,
+          "prk": 40,
+          "superadd_dec": "1.181818",
+          "superadd_ratio": "13/11",
+          "v0": 20,
+          "v1": 20,
+          "witness": "0010110001001011100010110111001011"
+        },
+        {
+          "direct_dec": "1.171428",
+          "direct_ratio": "41/35",
+          "excess": 6,
+          "f_rank": 21,
+          "length": 35,
+          "n": 34,
+          "prk": 41,
+          "superadd_dec": "1.176470",
+          "superadd_ratio": "20/17",
+          "v0": 21,
+          "v1": 20,
+          "witness": "00100111010010001110100111000101101"
+        },
+        {
+          "direct_dec": "1.166666",
+          "direct_ratio": "7/6",
+          "excess": 6,
+          "f_rank": 21,
+          "length": 36,
+          "n": 35,
+          "prk": 42,
+          "superadd_dec": "1.171428",
+          "superadd_ratio": "41/35",
+          "v0": 21,
+          "v1": 21,
+          "witness": "011010011101001000111011010001101001"
+        },
+        {
+          "direct_dec": "1.189189",
+          "direct_ratio": "44/37",
+          "excess": 7,
+          "f_rank": 22,
+          "length": 37,
+          "n": 36,
+          "prk": 44,
+          "superadd_dec": "1.194444",
+          "superadd_ratio": "43/36",
+          "v0": 22,
+          "v1": 22,
+          "witness": "0101100111010010001110110100011010011"
+        },
+        {
+          "direct_dec": "1.184210",
+          "direct_ratio": "45/38",
+          "excess": 7,
+          "f_rank": 23,
+          "length": 38,
+          "n": 37,
+          "prk": 45,
+          "superadd_dec": "1.189189",
+          "superadd_ratio": "44/37",
+          "v0": 22,
+          "v1": 23,
+          "witness": "01011001110010110100011101101000110010"
+        }
+      ],
+      "excess_jump_dimensions_0_to_37": [
+        11,
+        19,
+        22,
+        25,
+        30,
+        32,
+        36
+      ],
+      "passed": true,
+      "superadd_gamma_lb_n36": "43/36",
+      "superadd_gamma_lb_n36_dec": "1.194444",
+      "superadd_pairs_checked": 666,
+      "w35_self_color_reversal_palindrome": true
+    },
+    "C04_meta_rubric_erdos1183_hillclimb": {
+      "live_hc_n36_final_P": 44,
+      "live_hc_n36_start_P": 49,
+      "live_hc_n36_trajectory": [
+        49,
+        47,
+        44
+      ],
+      "passed": true,
+      "upper_bound_witnesses_38_to_42": [
+        {
+          "excess_ub": 8,
+          "f_rank_ub": 24,
+          "length": 39,
+          "n": 38,
+          "prk_ub": 47,
+          "ratio_ub": "1.205128",
+          "v0": 24,
+          "v1": 23,
+          "witness": "010110011100101101000111011010001100100"
+        },
+        {
+          "excess_ub": 8,
+          "f_rank_ub": 24,
+          "length": 40,
+          "n": 39,
+          "prk_ub": 48,
+          "ratio_ub": "1.200000",
+          "v0": 24,
+          "v1": 24,
+          "witness": "0101100111010010001110100111000101101001"
+        },
+        {
+          "excess_ub": 9,
+          "f_rank_ub": 25,
+          "length": 41,
+          "n": 40,
+          "prk_ub": 50,
+          "ratio_ub": "1.219512",
+          "v0": 25,
+          "v1": 25,
+          "witness": "01011001110100100011101000110101100110010"
+        },
+        {
+          "excess_ub": 10,
+          "f_rank_ub": 27,
+          "length": 43,
+          "n": 42,
+          "prk_ub": 53,
+          "ratio_ub": "1.232558",
+          "v0": 26,
+          "v1": 27,
+          "witness": "0101100111010010001110100011010110011101000"
+        }
+      ]
+    },
+    "C05_pg2q_minimal_complete_arcs": {
+      "arcs": {
+        "11": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              5,
+              6
+            ],
+            [
+              1,
+              9,
+              4
+            ],
+            [
+              1,
+              6,
+              2
+            ]
+          ],
+          "discovered_live": true,
+          "hillclimb_restarts": 0,
+          "hillclimb_steps": 10,
+          "k": 7,
+          "max_external_degree": 3,
+          "plane_points": 133,
+          "q": 11,
+          "sum_d": 210,
+          "sum_d_choose_2": 105,
+          "triples_verified": 35,
+          "uncovered": 0
+        },
+        "13": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              6,
+              7
+            ],
+            [
+              1,
+              3,
+              11
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              1,
+              12,
+              3
+            ]
+          ],
+          "discovered_live": true,
+          "hillclimb_restarts": 0,
+          "hillclimb_steps": 1,
+          "k": 8,
+          "max_external_degree": 4,
+          "plane_points": 183,
+          "q": 13,
+          "sum_d": 336,
+          "sum_d_choose_2": 210,
+          "triples_verified": 56,
+          "uncovered": 0
+        },
+        "17": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              13,
+              5
+            ],
+            [
+              1,
+              15,
+              16
+            ],
+            [
+              1,
+              11,
+              13
+            ],
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              1,
+              12,
+              11
+            ],
+            [
+              1,
+              16,
+              7
+            ]
+          ],
+          "discovered_live": true,
+          "hillclimb_restarts": 0,
+          "hillclimb_steps": 2,
+          "k": 10,
+          "max_external_degree": 5,
+          "plane_points": 307,
+          "q": 17,
+          "sum_d": 720,
+          "sum_d_choose_2": 630,
+          "triples_verified": 120,
+          "uncovered": 0
+        },
+        "19": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              1,
+              15,
+              18
+            ],
+            [
+              1,
+              13,
+              15
+            ],
+            [
+              1,
+              18,
+              3
+            ],
+            [
+              1,
+              6,
+              12
+            ]
+          ],
+          "discovered_live": true,
+          "hillclimb_restarts": 1,
+          "hillclimb_steps": 113,
+          "k": 10,
+          "max_external_degree": 4,
+          "plane_points": 381,
+          "q": 19,
+          "sum_d": 810,
+          "sum_d_choose_2": 630,
+          "triples_verified": 120,
+          "uncovered": 0
+        },
+        "23": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              17,
+              16
+            ],
+            [
+              1,
+              19,
+              9
+            ],
+            [
+              1,
+              16,
+              3
+            ],
+            [
+              1,
+              21,
+              8
+            ],
+            [
+              1,
+              14,
+              5
+            ],
+            [
+              1,
+              8,
+              19
+            ]
+          ],
+          "discovered_live": true,
+          "hillclimb_restarts": 8,
+          "hillclimb_steps": 301,
+          "k": 10,
+          "max_external_degree": 5,
+          "plane_points": 553,
+          "q": 23,
+          "sum_d": 990,
+          "sum_d_choose_2": 630,
+          "triples_verified": 120,
+          "uncovered": 0
+        },
+        "31": {
+          "coords": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              21,
+              30
+            ],
+            [
+              1,
+              29,
+              13
+            ],
+            [
+              1,
+              30,
+              14
+            ],
+            [
+              1,
+              14,
+              19
+            ],
+            [
+              1,
+              2,
+              7
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              1,
+              5,
+              29
+            ],
+            [
+              1,
+              18,
+              22
+            ],
+            [
+              1,
+              19,
+              25
+            ],
+            [
+              1,
+              11,
+              27
+            ]
+          ],
+          "discovered_live": false,
+          "k": 14,
+          "max_external_degree": 6,
+          "plane_points": 993,
+          "q": 31,
+          "sum_d": 2730,
+          "sum_d_choose_2": 3003,
+          "triples_verified": 364,
+          "uncovered": 0
+        }
+      },
+      "live_discovered_planes": [
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "passed": true,
+      "planes_certified": [
+        11,
+        13,
+        17,
+        19,
+        23,
+        31
+      ]
+    },
+    "C06_pg2q_minimality_proofs": {
+      "algebraic_degree_moment_bounds": [
+        {
+          "algebraic_max_coverable": 120,
+          "certified_t2_lb": 7,
+          "external_points_needed": 127,
+          "min_uncovered_lb": 7,
+          "q": 11,
+          "refuted_k": 6
+        },
+        {
+          "algebraic_max_coverable": 266,
+          "certified_t2_lb": 8,
+          "external_points_needed": 300,
+          "min_uncovered_lb": 34,
+          "q": 17,
+          "refuted_k": 7
+        },
+        {
+          "algebraic_max_coverable": 308,
+          "certified_t2_lb": 8,
+          "external_points_needed": 374,
+          "min_uncovered_lb": 66,
+          "q": 19,
+          "refuted_k": 7
+        },
+        {
+          "algebraic_max_coverable": 511,
+          "certified_t2_lb": 9,
+          "external_points_needed": 545,
+          "min_uncovered_lb": 34,
+          "q": 23,
+          "refuted_k": 8
+        },
+        {
+          "algebraic_max_coverable": 891,
+          "certified_t2_lb": 10,
+          "external_points_needed": 984,
+          "min_uncovered_lb": 93,
+          "q": 31,
+          "refuted_k": 9
+        }
+      ],
+      "passed": true,
+      "pg2_11_exact_t2": 7,
+      "pg2_11_exhaustive_6arcs": 1548,
+      "pg2_11_min_uncovered_6arc": 12,
+      "pg2_13_exact_t2": 8,
+      "pg2_13_exhaustive_7arcs": 53960,
+      "pg2_13_min_uncovered_7arc": 14
+    },
+    "C07_turning_codes_n10_feasibility": {
+      "avg_branching_n9_to_n10_dec": "91.50",
+      "base_10_bracket_1e4": [
+        16520,
+        16521
+      ],
+      "base_9_global_bracket_1e4": [
+        16338,
+        16339
+      ],
+      "est_n10_fan_arrays": 112817511,
+      "exhaustive_f_min_10_sub5s_feasible": false,
+      "f_10_certified_ub": 23964,
+      "f_C10_euler_zigzag": 79360,
+      "f_double_chain_10": 40850,
+      "f_min_9_verified": 4374,
+      "f_nested_tri_10": 24358,
+      "fan_arrays_n3_to_n8": [
+        1,
+        2,
+        8,
+        62,
+        908,
+        24698
+      ],
+      "passed": true,
+      "stratified_n10_children": 89947,
+      "stratified_n9_sample": 983,
+      "witness_pts_10": [
+        [
+          0,
+          10000
+        ],
+        [
+          -5605,
+          -2531
+        ],
+        [
+          8660,
+          -5000
+        ],
+        [
+          100,
+          3000
+        ],
+        [
+          -2650,
+          -1450
+        ],
+        [
+          2550,
+          -1550
+        ],
+        [
+          23,
+          800
+        ],
+        [
+          -710,
+          -380
+        ],
+        [
+          3964,
+          -2453
+        ],
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    "C08_turning_codes_n10_live_hillclimb": {
+      "final_f10": 23964,
+      "mid_f10": 24288,
+      "moves_accepted": 2,
+      "passed": true,
+      "start_f10": 24358
+    }
+  },
+  "checks_passed": 8,
+  "checks_total": 8,
+  "suite": "exact_erdos1183_n33plus_pg2q_turning10_oracle",
+  "traps": {
+    "T01_pg2q_all_6_arcs_irredundant": {
+      "caught": true,
+      "min_uncovered_after_single_deletion": {
+        "11": 19,
+        "13": 15,
+        "17": 8,
+        "19": 18,
+        "23": 47,
+        "31": 13
+      }
+    },
+    "T02_pg2q_collinear_extension_rejected": {
+      "caught": true,
+      "zero_determinants": {
+        "11": 0,
+        "13": 0,
+        "17": 0,
+        "19": 0,
+        "23": 0,
+        "31": 0
+      }
+    },
+    "T03_erdos1183_n35_extensions_break_emax6": {
+      "caught": true,
+      "extension_P_values": {
+        "alt+0": 46,
+        "alt+1": 45,
+        "pal+0": 47,
+        "pal+1": 45
+      }
+    },
+    "T04_erdos1183_w36_all_36_flips_respect_44_floor": {
+      "bit1_flip_P": 49,
+      "caught": true,
+      "flips_below_44": 0,
+      "flips_strictly_above_44": 36
+    },
+    "T05_bit_rev36_truncation_corrupts_n36": {
+      "caught": true,
+      "exact_60bit_popcount": 19,
+      "truncated_36bit_popcount": 18
+    },
+    "T06_gamma_hierarchy_below_asymptotic_9_over_7": {
+      "caught": true,
+      "direct_44_37_beats_old_superadd_19_16": true,
+      "strict_chain": [
+        "13/11",
+        "19/16",
+        "44/37",
+        "43/36",
+        "9/7"
+      ],
+      "strictly_below_asymptotic_9_7": true
+    },
+    "T07_turning_n10_collinear_rejected": {
+      "caught": true,
+      "collinear_orient2d": 0
+    },
+    "T08_turning_n10_overclaimed_base_rejected": {
+      "caught": true,
+      "lhs_minus_rhs_positive": true,
+      "overclaimed_base_1e4": 16521
+    }
+  },
+  "traps_caught": 8,
+  "traps_total": 8
+}
