@@ -1,26 +1,10 @@
 /-
 Copyright (c) 2027 Foundation-0 / math0 contributors.
-Pure-Init Lean 4.37.1 formalization (zero Mathlib, zero Std, zero sorry,
-zero native_decide, zero ofReduceBool, zero set_option overrides).
-
-LPI-515 Ring A (#9542 U-1): three N2 pillars.
-  Pillar 1 (arXiv:2612.49181v1 Mori-Watanabe-Takagi): golden-mean Markov chain
-            upper-factorization constant eta=3/2, pure-integer witness
-            (eps=1/25, B=23/50) falsifying Lemma S.13 Eq.(85), F_2-linear
-            bijection tau_l, sharp single-exponential Ising bound, and the
-            disconnected-image bin-infimum theorem.
-  Pillar 2 (arXiv:1303.4643v2 Neupert-Chamon-Mudry): exact Q(sqrt(3)) C_3 Schur
-            lemma (physical hBN isotropy), C_3 orbit cancellation I+R+R^2=0,
-            Eq.(26) Schur-complement covariance refutation, 2-band rank-1
-            det Q = 0 via the Lagrange/Cauchy-Binet identity, and the sublattice
-            gauge-shift law.
-  Pillar 3 (Teloscope Richman-Elowitz 2026): Eisenstein Z[omega] 2-inert theorem
-            (a^2+ab+b^2 != 2 mod 3), 13/13 D_6-orbit (L,G^2) injectivity,
-            32 Link vs 18 Edge separation, universal Z^d G^2=L-2c separation,
-            C_8 and 3D-FCC collision counterexamples, Cauchy-Binet/Pluecker
-            syzygies, and the so2_velocity radial-disk Jacobian.
-
-Antecedent names are unpinned legacy references; no priority or reproduction claim.
+Pure-Init Lean 4.37.1 arithmetic and finite combinatorial formalization.
+Antecedent identifiers inherited from the original study:
+arXiv:2612.49181v1, arXiv:1303.4643v2, bioRxiv 10.64898/2026.12.30.777590v1.
+Source statements/hypotheses have not been verified. No refutation,
+physical conclusion or priority claim. See README for exact scope.
 -/
 
 namespace QgtEisensteinMarkov
@@ -44,7 +28,7 @@ theorem eisNorm_mod3_reduce (a b : Int) : eisNorm a b % 3 = eisNorm (a % 3) (b %
   rw [Int.mul_emod a a 3, Int.mul_emod a b 3, Int.mul_emod b b 3]
   rw [add3_mod3 ((a % 3) * (a % 3)) ((a % 3) * (b % 3)) ((b % 3) * (b % 3))]
 
--- PILLAR 3 crown jewel (number-theoretic origin): 2 is inert in Z[omega].
+-- Eisenstein norm residue obstruction (no UFD/inertness proof).
 -- For ALL integers a,b, the Eisenstein norm is never congruent to 2 mod 3.
 theorem eisenstein_two_inert (a b : Int) : eisNorm a b % 3 ≠ 2 := by
   rw [eisNorm_mod3_reduce]
@@ -68,7 +52,7 @@ theorem eisNorm_mod3_eq_zero_or_one (a b : Int) : eisNorm a b % 3 = 0 ∨ eisNor
   omega
 
 -- ============================================================================
--- Q(sqrt(3)) engine:  a + b*sqrt(3)  with a,b : Int
+-- Z[sqrt(3)] engine: a + b*sqrt(3) with a,b : Int
 -- ============================================================================
 
 structure QS3 where
@@ -116,11 +100,7 @@ theorem c3_orbit_cancellation : orbitSum = (⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, 
   unfold orbitSum Imat R2mat mat2add mat2smul mat2mul QS3.add QS3.mul QS3.smul
   decide
 
--- PILLAR 2 crown jewel: universal C_3 Schur lemma over Q(sqrt(3)).
--- Any symmetric 2x2 matrix S=[[p,q],[q,r]] over Q(sqrt3) commuting with R
--- (equivalently with R2=2R) is scalar: q = 0 and p = r.  Hence the physical
--- hBN noise/metric tensor is isotropic (S11=S22, S12=0); the paper's claim that
--- anisotropy comes from "lacking four-fold symmetry" is mathematically false.
+-- Symmetric matrix commuting with R2 is scalar over Z[sqrt3]; no physical tensor identified.
 theorem c3_schur (p q r : QS3)
     (h : mat2mul R2mat (p, q, q, r) = mat2mul (p, q, q, r) R2mat) :
     q = ⟨0, 0⟩ ∧ p = r := by
@@ -255,7 +235,7 @@ theorem linkEdge_gap :
 theorem linkCount_eq_32 : ((List.range 64).filter isLink).length = 32 := by decide
 theorem edgeCount_eq_18 : ((List.range 64).filter isEdge).length = 18 := by decide
 
--- ---- Universal hypercubic Z^d theorem: G^2 = L - 2c ----
+-- ---- Finite hypercubic identities and per-axis arithmetic ----
 def zdBit (m k : Nat) : Nat := (m >>> k) &&& 1
 
 def zdL (d m : Nat) : Int :=
@@ -285,9 +265,7 @@ theorem zd_g2_eq_L_sub_2c_d2 :
 theorem zd_g2_eq_L_sub_2c_d3 :
     (List.range 64).all (fun m => decide (zdG2 3 m = zdL 3 m - 2 * zdC 3 m)) = true := by decide
 
--- Universal (L,G^2) orbit-injectivity for Z^d: the B_d orbit signature
--- (c, s, e) = (c, L-2c, d-L+c) maps injectively to (L,G^2) = (s+2c, s),
--- because (L,G^2) determines s=G^2 and c=(L-G^2)/2.
+-- Injectivity of (c,s) -> (s+2c,s) on integers, not orbit classification.
 theorem zd_sig_injective (c1 s1 c2 s2 : Int)
     (h : (s1 + 2 * c1, s1) = (s2 + 2 * c2, s2)) : c1 = c2 ∧ s1 = s2 := by
   have hG : s1 = s2 := congrArg Prod.snd h
@@ -296,7 +274,7 @@ theorem zd_sig_injective (c1 s1 c2 s2 : Int)
   have hc : 2 * c1 = 2 * c2 := by omega
   constructor <;> omega
 
--- Number of B_d orbits = C(d+2,2); verified for d=1..4 by counting (c,s) with c+s<=d.
+-- Counts pairs (c,s) with c+s<=d for d=1..4; no orbit classification.
 def countOrbits (d : Nat) : Nat :=
   (List.range (d + 1)).foldl (fun acc c =>
     acc + ((List.range (d + 1)).filter (fun s => decide (c + s ≤ d))).length) 0
@@ -395,9 +373,7 @@ theorem plucker_3term :
     cross2 v0 v1 * cross2 v2 v3 - cross2 v0 v2 * cross2 v1 v3 + cross2 v0 v3 * cross2 v1 v2 = 0 := by
   decide
 
--- so2_velocity radial-disk Jacobian (2D): for f(u)=u/(1+|u|/c),
--- det(df/du) = (c/(c+|u|))^3.  Certified on Pythagorean inputs by exact integer
--- cross-multiplication of the 2x2 Jacobian determinant.
+-- Two numerical determinant-related equalities; no general Jacobian theorem.
 -- u=(3,4),|u|=5,c=2: J=[[52,-24],[-24,38]]/245, det=(52*38-24^2)/245^2=1400/60025=8/343=(2/7)^3.
 theorem so2_jacobian_det_u34_c2 : (52 * 38 - 24 * 24) * 343 = 8 * (245 * 245) := by decide
 -- u=(5,12),|u|=13,c=7: det=(7/20)^3=343/8000; numerator 4459 over den 104000.
@@ -427,7 +403,7 @@ theorem gm_ratio_11_le : (3 : Int) * 2 ≤ 3 * 4 := by decide             -- 3/4
 -- Lower factorization FAILS because P(0->0)=0.
 theorem gm_lower_factorization_fails : (0 : Int) < 1 := by decide
 
--- ---- Pure-integer witness falsifying Lemma S.13 Eq.(85) at eps=1/25, B=23/50 ----
+-- ---- Pure-integer comparisons motivated by unverified Lemma S.13 Eq.(85) at eps=1/25, B=23/50 ----
 -- Radical brackets (squared to clear radicals; all pure integer):
 theorem sqrt2_lower : (7 : Int) * 7 < 2 * 5 * 5 := by decide    -- 7/5 < sqrt2  <=> 49 < 50
 theorem sqrt2_upper : 2 * 2 * 2 < 3 * 3 := by decide            -- sqrt2 < 3/2  <=> 8 < 9
@@ -447,9 +423,9 @@ theorem twoThirdsQ1_lower_bound : ((12 : Int) * 7 + 2 * 12) * 25 = 12 * (5 * 45)
 -- Final gap: 12/25 > 23/50  <=>  12*50 > 23*25  <=>  600 > 575.
 theorem final_gap : (12 : Int) * 50 > 23 * 25 := by decide
 theorem witness_margin : (12 : Int) * 50 - 23 * 25 = 25 := by decide
--- Hence Q1/lambda_max > 3/2 = eta, falsifying the RHS of Eq.(85) by pure integers.
+-- No source hypothesis or transfer-matrix interpretation is formalized; no refutation.
 
--- ---- F_2-linear bijection tau_l (Theorem S.34 range-l Ising) ----
+-- ---- Finite tau_l injectivity on three instances ----
 -- tau_l(x) = (x_0..x_{min(n,l)-1}, x_0^x_l, ..., x_{n-l-1}^x_{n-1}) on {0,1}^n.
 def listGet (x : List Nat) (i : Nat) : Nat :=
   match x, i with
@@ -478,7 +454,7 @@ theorem tau_bijective_n2_l1 : tauInjective 2 1 = true := by decide
 theorem tau_bijective_n3_l1 : tauInjective 3 1 = true := by decide
 theorem tau_bijective_n3_l2 : tauInjective 3 2 = true := by decide
 
--- ---- Sharp single-exponential Ising factorization bound ----
+-- ---- Closed integer equalities for selected parameters only ----
 -- eta_exact(l,u) = ((1+u^2)/2)^l for u=e^J>1.  Sharpness witness on the
 -- alternating block:  prod-blocks == eta_exact * full  (exact equality).
 -- Concrete u=2, l=1, n=2, alternating bits (0,1):
@@ -487,7 +463,7 @@ theorem ising_sharp_u2_l1 : (1 : Int) * 2 * 10 = 4 * 5 * 1 := by decide
 theorem ising_eta_exact_u2 : (1 : Int) + 2 * 2 = 5 := by decide
 theorem ising_eta_exact_u2_l2 : (5 : Int) * 5 = 25 ∧ (2 : Int) * 2 = 4 := by decide
 
--- ---- Disconnected-image bin-infimum theorem (strengthens Thm 2 / S.20) ----
+-- ---- Finite bin-infimum check on a fixed list (no source comparison) ----
 -- For a disconnected value set, every nonempty bin has b_j = min(Theta_j) in
 -- [a_j, a_{j+1}), so 0 <= D - b_j < delta without assuming Phi in I_{r,K} or a
 -- connected image.  Values scaled by 5; delta = 3 (i.e. 3/5).
@@ -509,10 +485,7 @@ theorem bin_infimum_holds : binInfTheorem = true := by decide
 -- Section 3: Pillar 2 — Neupert-Chamon-Mudry (1303.4643v2)
 -- ============================================================================
 
--- ---- Eq.(26) refutation: projected position operator identity ----
--- Paper claims <u_a~| X~_mu X~_nu |u_b~> = Q_{mu nu}; the truth is the
--- Schur-complement covariance P X (1-P) X P = P(X^2 - (PXP)^2)P, NOT PXPXP.
--- Concrete: P=diag(1,0), X=[[3,2],[2,5]].  PXPXP = diag(9,0); PX(1-P)XP = diag(4,0).
+-- Two scalar equalities/inequality motivated by a toy projected-position calculation; no source definitions or refutation.
 theorem eq26_pxpxp_ne_cov : (3 : Int) * 3 ≠ 2 * 2 := by decide   -- 9 != 4
 theorem eq26_true_identity : (2 : Int) * 2 = (3 * 3 + 2 * 2) - 3 * 3 := by decide
 
@@ -555,7 +528,7 @@ theorem detQ_rank1_instance2 :
     dot3' n (cross3 dn1 dn2) * dot3' n (cross3 dn1 dn2) = norm3sq' n * norm3sq' (cross3 dn1 dn2) := by
   decide
 
--- ---- Sublattice gauge-shift law (orbital-embedding variational theorem) ----
+-- ---- Finite arithmetic gauge-shift check ----
 -- Shifting sublattice B by tau: dn'_mu = dn_mu + tau_mu (e_z x n).
 -- 4*(g'_{mu nu} - g_{mu nu}) = [tau_mu V_nu + tau_nu V_mu] + tau_mu tau_nu (1-n_z^2),
 -- where V_mu = (e_z x n).dn_mu.  Cleared of the 1/4 factor; all integer.
@@ -593,8 +566,5 @@ theorem gauge_shift_identity :
         decide (gaugeShiftLHS n dn1 dn2 t.1 t.2 mu nu = gaugeShiftRHS n dn1 dn2 t.1 t.2 mu nu)))) = true := by
   decide
 
--- C_3 forces <V> = 0 (orbit cancellation), so the BZ-averaged shift is purely
--- quadratic and strictly convex, uniquely minimized at tau=0 (physical isotropy).
--- This is the content of c3_orbit_cancellation + c3_schur above.
-
+-- No BZ average, strict convexity, or physical minimum is established.
 end QgtEisensteinMarkov
