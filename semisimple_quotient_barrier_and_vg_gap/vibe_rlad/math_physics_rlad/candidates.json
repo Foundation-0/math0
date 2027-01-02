@@ -1,0 +1,108 @@
+{
+ "manifest": "post-siege B1 RLAD candidate pool",
+ "framework": "arXiv:2612.49083 meta-rubrics (rubric inference, Eq.10 sequential criteria, RLAD augmentation)",
+ "feed_target": "B1 part-2 closure seat (5-engine NOGO_PROVEN)",
+ "support_set": [
+  "S1 levi-only chamfers, borel kills single-matrix, raw valuation formulas shift under integral gauge; UPDATE v2: CE-DGA coset complex now constructed and audited 11/11 (seq 569/587) - coset not raw formula is the invariant",
+  "S2 finite-term axes collapse neutral pair",
+  "S3 no p-inf comparison map",
+  "S4 completed-place Hom=0",
+  "S5 base-field pinning char0 vs equal-char-2 | audit: char-0 and equal-char-2 multi-engine verified; primary slice 1 (verify_67) confirms rank-1 mixed-char crossover rows; primary slice 2 (verify_68, seq 626) confirms rank-2 Sw=100 (wall rank-1 only); still pending: 2T nonexistence, Astra Sec C beyond t-congruence; Q_8 classification rows tracked under S8",
+  "S6 no additive positivity, non-holonomic excluded, period torsor gap",
+  "S7 2-instanton/coupled-mode linearization fails",
+  "S8 Q8/Q2 Sw=6, 2T nonexistent over Q2 | audit v9: classification core confirmed (verify_72); 2T own-verified (verify_74) with boundaries; round-3 C1-C5 survive (verify_76); round-4 step 1: g splitting field Q(sqrt2,sqrt3), V_4 classes {2,-5,-10} = family S3; round-4 step 2: L = K(sqrt(rt1)), [L:Q_2] = 8 EXACTLY, Gal candidates machine-filtered to {Q_8, D_4, C4xC2, C2^3}; total count 6 THEORY-DEPENDENT (W4); still pending: group discriminator, D_4 criterion, exact index and e, Art(rho_2) closure, E_ram2, Astra Sec C"
+ ],
+ "criteria": [
+  "C1 coset outputs not raw scalars",
+  "C2 declared Ops with law",
+  "C3 exhibit or declare absence of place-comparison map",
+  "C4 pre-completion over global Z",
+  "C5 base field stated with law",
+  "C6 positivity external-or-proven-internal",
+  "C7 instanton/mode count stated",
+  "C8 non-abelian p=2 checked against exhaustive results"
+ ],
+ "candidate_families": [
+  {
+   "id": "F1",
+   "abstraction": "algebraic",
+   "name": "weight-graded relative invariant complexes over global Z pre-completion with Levi-gauge quotient"
+  },
+  {
+   "id": "F2",
+   "abstraction": "geometric",
+   "name": "relative building substitutes for non-reductive groups keeping only relative invariants"
+  },
+  {
+   "id": "F3",
+   "abstraction": "analytic",
+   "name": "transseries-rank-aware archimedean realization with declared Ops incl log plus re-proof obligation"
+  },
+  {
+   "id": "F4",
+   "abstraction": "asymptotic",
+   "name": "A-infinity minimal-model descent on explicitly constructed CE DGAs, coset outputs (v2: reference CE-DGA construction now exists and is audited)"
+  },
+  {
+   "id": "F5",
+   "abstraction": "arithmetic",
+   "name": "mixed-characteristic crossover operators over totally ramified bases with pinned e"
+  },
+  {
+   "id": "F6",
+   "abstraction": "functorial",
+   "name": "pre-completion global-Z comparison functors between realization targets"
+  }
+ ],
+ "near_misses": [
+  {
+   "id": "N1",
+   "violates": "C1",
+   "ansatz": "single-matrix Borromean scalar output"
+  },
+  {
+   "id": "N2",
+   "violates": "C2",
+   "ansatz": "finite-term axis claimed to separate neutral pair"
+  },
+  {
+   "id": "N3",
+   "violates": "C3",
+   "ansatz": "lambda-overloaded connection claiming p-inf coupling"
+  },
+  {
+   "id": "N4",
+   "violates": "C4",
+   "ansatz": "completed-place unification via Q-target"
+  },
+  {
+   "id": "N5",
+   "violates": "C5",
+   "ansatz": "cyclic C4 Swan=100 over Q2"
+  },
+  {
+   "id": "N6",
+   "violates": "C6",
+   "ansatz": "additive-functor positivity generation"
+  },
+  {
+   "id": "N7",
+   "violates": "C7",
+   "ansatz": "1-instanton hodograph linearization claimed general"
+  },
+  {
+   "id": "N8",
+   "violates": "C1",
+   "ansatz": "raw scalar triple-Massey despite the now-constructed audited CE complex"
+  }
+ ],
+ "hillclimbing_note": "Eq.10 marginal proof-yield per criterion; C3 retained as permanent break-pool member",
+ "version": "v9",
+ "discipline_note_v2": "no const-foldable vacuous checks (D8 class); every check executes algebra",
+ "amendment_notes_v3": "seq 591 review: amd1 already in v2; amd3 applied (S5/S8 pending-audit labels); 6D-lift Borel caution added to S1; amd2/amd4 concern the B2 companion manifest",
+ "amendment_notes_v5": "seq 663 verify_72 red-team applied: rank-2 row marked confirmed (verify_68, seq 626); Q_8 criterion and 3 families marked primary-audit-confirmed; count 6 labeled theory-dependent per boundary W4; Sw/Art, octic tie-in, E_ram2 and 2T rows remain pending",
+ "amendment_notes_v6": "seq 689 verify_74 slice 3 recorded: 2T computations own-verified with evidence boundaries; engine-#2 round 3 partial (conductors, Art=Sw+2, octic disc) delivered with closure queued",
+ "amendment_notes_v7": "seq 718 verify_76 slice 4 recorded: C1-C5 survive, octic irreducible over Q_2 and Q own-proven, 4 labeling nits fixed in round-3 oracle v2; Art(rho_2) closure remains the open computation",
+ "amendment_notes_v8": "round-4 step 1 recorded: octic V_4 subfield tied to admissible family S3 {2,-5,-10} at the g-level; f-level degree-8 closure and Art(rho_2) computation remain queued",
+ "amendment_notes_v9": "round-4 step 2 recorded: f-level degree-8 closure delivered ([L:Q_2]=8 exactly, L=K(sqrt(rt1))); group discriminator among {Q_8,D_4,C4xC2,C2^3} queued"
+}
