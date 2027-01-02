@@ -123,7 +123,7 @@ theorem c3_schur (p q r : QS3)
   · constructor <;> omega
 
 -- ============================================================================
--- Section 1: Pillar 3 — Teloscope (Eisenstein Z[omega], Z^d, so2)
+-- Section 1: Finite lattice arithmetic
 -- ============================================================================
 
 -- Hexagonal-lattice unit vectors zeta^k in basis (1, zeta), k=0..5.
@@ -155,7 +155,7 @@ def subsetG2 (m : Nat) : Int := eisNorm (subsetA m) (subsetB m)
 def popcount6 (m : Nat) : Nat :=
   bitAt m 0 + bitAt m 1 + bitAt m 2 + bitAt m 3 + bitAt m 4 + bitAt m 5
 
--- Every subset's G^2 is never 2 mod 3 (finite instance of the 2-inert theorem).
+-- Finite subset norm residue check.
 theorem subsetG2_ne_two_mod_three :
     (List.range 64).all (fun m => decide (subsetG2 m % 3 ≠ 2)) = true := by
   decide
@@ -224,7 +224,7 @@ def isEdge (m : Nat) : Bool :=
   let L := popcount6 m
   (decide (2 ≤ L) && decide (L ≤ 4)) && isContig6 m
 
--- Universal Link-vs-Edge spectral gap: Link => G^2 in {0,1}; Edge => G^2 in {3,4}.
+-- Finite 64-mask Link-vs-Edge separation; no spectrum is defined.
 theorem linkEdge_gap :
     (List.range 64).all (fun m =>
       if isLink m then decide (subsetG2 m == 0 || subsetG2 m == 1)
@@ -314,9 +314,9 @@ def c8G2 (m : Nat) : Int × Int :=
 def popcount8 (m : Nat) : Nat :=
   (List.range 8).foldl (fun acc k => acc + bitAt m k) 0
 
--- C_8 collision witness: masks 19 and 21 both have L=3 and G^2=(4,0)=4,
--- yet lie in DIFFERENT D_8 orbits.  This breaks the (L,G^2) orbit-injectivity
--- that held for Z[omega] and Z^d.
+-- C_8 collision witness: masks 19 and 21 have equal L and G^2 in doubled-vector units.
+-- They lie in distinct finite D_8 orbits, unlike the finite C_6 signatures here.
+-- No Z^d orbit-classification statement follows.
 def rot8 (m r : Nat) : Nat := ((m >>> r) ||| (m <<< (8 - r))) &&& 255
 def reflect8 (m : Nat) : Nat :=
   (List.range 8).foldl (fun acc k => acc ||| ((bitAt m k) <<< (7 - k))) 0
@@ -380,7 +380,7 @@ theorem so2_jacobian_det_u34_c2 : (52 * 38 - 24 * 24) * 343 = 8 * (245 * 245) :=
 theorem so2_jacobian_det_u512_c7 : (4459 : Int) * 8000 = 343 * 104000 := by decide
 
 -- ============================================================================
--- Section 2: Pillar 1 — Mori-Watanabe-Takagi (2612.49181v1)
+-- Section 2: Selected Markov/Ising arithmetic
 -- ============================================================================
 
 -- Golden-mean (hard-core) Markov chain P=[[0,1],[1/2,1/2]], stationary pi=(1/3,2/3).
@@ -400,7 +400,7 @@ theorem gm_ratio_00_le : (0 : Int) * 2 ≤ 3 * 1 := by decide
 theorem gm_ratio_01_eq : (1 : Int) * 3 * 2 = 3 * (1 * 2) := by decide   -- 1/(2/3) = 3/2
 theorem gm_ratio_10_eq : (1 : Int) * 3 * 2 = 3 * (1 * 2) := by decide   -- (1/2)/(1/3) = 3/2
 theorem gm_ratio_11_le : (3 : Int) * 2 ≤ 3 * 4 := by decide             -- 3/4 <= 3/2
--- Lower factorization FAILS because P(0->0)=0.
+-- Literal comparison 0<1 only; no lower-factorization theorem.
 theorem gm_lower_factorization_fails : (0 : Int) < 1 := by decide
 
 -- ---- Pure-integer comparisons motivated by unverified Lemma S.13 Eq.(85) at eps=1/25, B=23/50 ----
@@ -410,15 +410,15 @@ theorem sqrt2_upper : 2 * 2 * 2 < 3 * 3 := by decide            -- sqrt2 < 3/2  
 theorem sqrt3_upper : 3 * 4 * 4 < 7 * 7 := by decide            -- sqrt3 < 7/4  <=> 48 < 49
 theorem sqrt6_lower : (12 : Int) * 12 < 6 * 5 * 5 := by decide  -- 12/5 < sqrt6 <=> 144 < 150
 
--- Transfer-matrix char poly p(x)=x^2-(sqrt2/10)x-2 sqrt3/25 at pivot B=23/50.
--- Lower bound p(B) > B^2 - (3/20)B - 7/50 = 13/5000 > 0  =>  lambda_max < 23/50.
+-- Fixed integer comparisons; no transfer matrix is defined.
+-- No eigenvalue bound is stated.
 -- Over common denominator 5000:  529*2 - 69*5 - 7*100 = 1058 - 345 - 700 = 13.
 theorem pB_lower_bound_eq_13 : (23 : Int) * 23 * 2 - 3 * 23 * 5 - 7 * 100 = 13 := by decide
 theorem pB_lower_bound_pos : (0 : Int) < 13 := by decide
--- B is right of the parabola vertex sqrt2/20 (< 3/40): 23/50 > 3/40 <=> 23*40 > 3*50
+-- Literal comparison of rational constants after clearing denominators.
 theorem pB_right_of_vertex : (23 : Int) * 40 > 3 * 50 := by decide
 
--- (2/3) Q_{1/2}(rho_1||sigma_1) = (12 sqrt2 + 2 sqrt6)/45 > (12*(7/5)+2*(12/5))/45 = 12/25.
+-- Literal integer equality only; no quantum-information quantity defined.
 theorem twoThirdsQ1_lower_bound : ((12 : Int) * 7 + 2 * 12) * 25 = 12 * (5 * 45) := by decide
 -- Final gap: 12/25 > 23/50  <=>  12*50 > 23*25  <=>  600 > 575.
 theorem final_gap : (12 : Int) * 50 > 23 * 25 := by decide
@@ -455,8 +455,8 @@ theorem tau_bijective_n3_l1 : tauInjective 3 1 = true := by decide
 theorem tau_bijective_n3_l2 : tauInjective 3 2 = true := by decide
 
 -- ---- Closed integer equalities for selected parameters only ----
--- eta_exact(l,u) = ((1+u^2)/2)^l for u=e^J>1.  Sharpness witness on the
--- alternating block:  prod-blocks == eta_exact * full  (exact equality).
+-- Closed integer equalities only; no general formula or sharpness theorem.
+-- The displayed constants are examples, not a universal factorization result.
 -- Concrete u=2, l=1, n=2, alternating bits (0,1):
 --   full prob = 1/10, block probs = 1/4, eta_exact = 5/2;  1/4 == (5/2)*(1/10).
 theorem ising_sharp_u2_l1 : (1 : Int) * 2 * 10 = 4 * 5 * 1 := by decide
@@ -464,9 +464,9 @@ theorem ising_eta_exact_u2 : (1 : Int) + 2 * 2 = 5 := by decide
 theorem ising_eta_exact_u2_l2 : (5 : Int) * 5 = 25 ∧ (2 : Int) * 2 = 4 := by decide
 
 -- ---- Finite bin-infimum check on a fixed list (no source comparison) ----
--- For a disconnected value set, every nonempty bin has b_j = min(Theta_j) in
--- [a_j, a_{j+1}), so 0 <= D - b_j < delta without assuming Phi in I_{r,K} or a
--- connected image.  Values scaled by 5; delta = 3 (i.e. 3/5).
+-- One fixed seven-element list and bin width 3.
+-- No theorem over arbitrary disconnected sets or source hypotheses.
+-- Values scaled by 5.
 def binVals : List Int := [10, 11, 14, 15, 25, 28, 30]
 
 def binInfTheorem : Bool :=
@@ -482,7 +482,7 @@ def binInfTheorem : Bool :=
 theorem bin_infimum_holds : binInfTheorem = true := by decide
 
 -- ============================================================================
--- Section 3: Pillar 2 — Neupert-Chamon-Mudry (1303.4643v2)
+-- Section 3: Selected matrix arithmetic
 -- ============================================================================
 
 -- Two scalar equalities/inequality motivated by a toy projected-position calculation; no source definitions or refutation.
@@ -505,9 +505,9 @@ theorem lagrange_3d :
               norm3sq' (cross3 a b)))) = true := by
   decide
 
--- det Q = 0 instance: for unit n and tangent dn1,dn2 (both perp n), the 2-band
--- QGT determinant bracket |dn1|^2|dn2|^2-(dn1.dn2)^2-(n.(dn1 x dn2))^2 vanishes
--- (rank-1).  Concrete: n=(1,0,0), dn1=(0,1,0), dn2=(0,0,1).
+-- Fixed integer vector identity in one frame; no QGT matrix is defined.
+-- No determinant theorem is stated.
+-- Concrete vectors n=(1,0,0), dn1=(0,1,0), dn2=(0,0,1).
 theorem detQ_rank1_instance :
     let n : Int × Int × Int := (1, 0, 0)
     let dn1 : Int × Int × Int := (0, 1, 0)
@@ -516,10 +516,10 @@ theorem detQ_rank1_instance :
       dot3' n (cross3 dn1 dn2) * dot3' n (cross3 dn1 dn2) = 0 := by
   decide
 
--- Second det Q = 0 instance with non-axis n=(3,4,0) (|n|^2=25): dn1=(4,-3,0),
--- dn2=(0,0,5) both perp n.  Lagrange gives |dn1|^2|dn2|^2-(dn1.dn2)^2=|dn1xdn2|^2,
--- and (n.(dn1xdn2))^2 = |n|^2 |dn1xdn2|^2 (curvature saturates the bound), so the
--- normalized bracket |dn1xdn2|^2 - (n.(dn1xdn2))^2/|n|^2 = 0 => det Q = 0.
+-- Second fixed integer vector identity with n=(3,4,0).
+-- No general geometric or determinant interpretation is proved.
+-- The statement is an equality for the listed vectors only.
+-- Source correspondence unverified.
 theorem detQ_rank1_instance2 :
     let n : Int × Int × Int := (3, 4, 0)
     let dn1 : Int × Int × Int := (4, -3, 0)
