@@ -1,0 +1,458 @@
+{
+  "checks": {
+    "C01_inductive_all_m_cfi_nor_witness_m4_to_m7": {
+      "all_4_levels_m4_to_m7_separated_zero_counting": true,
+      "cfi6_all_320_of_320_triangles_from_v0_certified": true,
+      "levels": {
+        "m_4": {
+          "CFI0_vs_CFI1_card": [
+            [
+              12
+            ],
+            [
+              0
+            ]
+          ],
+          "cliques_tested_two_op": [
+            1,
+            1
+          ],
+          "identity_exact": true,
+          "inductive_neighborhood_exact": true,
+          "k_deltas": 1,
+          "n_verts": 16,
+          "pebbles": 4
+        },
+        "m_5": {
+          "CFI0_vs_CFI1_card": [
+            [
+              12
+            ],
+            [
+              0
+            ]
+          ],
+          "cliques_tested_two_op": [
+            16,
+            16
+          ],
+          "identity_exact": true,
+          "inductive_neighborhood_exact": true,
+          "k_deltas": 2,
+          "n_verts": 40,
+          "pebbles": 5
+        },
+        "m_6": {
+          "CFI0_vs_CFI1_card": [
+            [
+              12
+            ],
+            [
+              0
+            ]
+          ],
+          "cliques_tested_two_op": [
+            20,
+            20
+          ],
+          "identity_exact": true,
+          "inductive_neighborhood_exact": true,
+          "k_deltas": 3,
+          "n_verts": 96,
+          "pebbles": 6
+        },
+        "m_7": {
+          "CFI0_vs_CFI1_card": [
+            [
+              12
+            ],
+            [
+              0
+            ]
+          ],
+          "cliques_tested_two_op": [
+            8,
+            8
+          ],
+          "identity_exact": true,
+          "inductive_neighborhood_exact": true,
+          "k_deltas": 4,
+          "n_verts": 224,
+          "pebbles": 7
+        }
+      },
+      "passed": true
+    },
+    "C02_cfi_k6_permutation_invariance_and_k2_tightness": {
+      "cfi6_perm_invariance_12_vs_0": true,
+      "k2_tightness_all_3_pair_types_blind": true,
+      "k2_tightness_details": {
+        "adjacent": {
+          "atoms": [
+            332,
+            332
+          ],
+          "identical_canon_table": true
+        },
+        "diff_gadget_nonadj": {
+          "atoms": [
+            332,
+            332
+          ],
+          "identical_canon_table": true
+        },
+        "same_gadget": {
+          "atoms": [
+            184,
+            184
+          ],
+          "identical_canon_table": true
+        }
+      },
+      "passed": true
+    },
+    "C03_symbolic_km_kalman_commutation_and_robin_brownian_bridge": {
+      "commutation_and_O1_robin_bridge_78_qN_pairs": true,
+      "exact_qTT_and_Qodd_from_O1_bridge_78_pairs": true,
+      "passed": true,
+      "symbolic_Zq_tridiagonal_proof_all_N": true
+    },
+    "C04_infinite_paley_p_ramanujan_barbell_family": {
+      "all_5_paley_barbells_exact_ramanujan_and_ihara_rh": true,
+      "all_p_ge_5_algebraic_bound_3p_ge_8": true,
+      "details": {
+        "Paley_13": {
+          "conf_S2_eq_pI_minus_J": true,
+          "ihara_rh_certified": true,
+          "sylvester_inertia_pos2_neg0": true,
+          "verts_deg_q": [
+            26,
+            12,
+            11
+          ]
+        },
+        "Paley_17": {
+          "conf_S2_eq_pI_minus_J": true,
+          "ihara_rh_certified": true,
+          "sylvester_inertia_pos2_neg0": true,
+          "verts_deg_q": [
+            34,
+            16,
+            15
+          ]
+        },
+        "Paley_29": {
+          "conf_S2_eq_pI_minus_J": true,
+          "ihara_rh_certified": true,
+          "sylvester_inertia_pos2_neg0": true,
+          "verts_deg_q": [
+            58,
+            28,
+            27
+          ]
+        },
+        "Paley_37": {
+          "conf_S2_eq_pI_minus_J": true,
+          "ihara_rh_certified": true,
+          "sylvester_inertia_pos2_neg0": true,
+          "verts_deg_q": [
+            74,
+            36,
+            35
+          ]
+        },
+        "Paley_5": {
+          "conf_S2_eq_pI_minus_J": true,
+          "ihara_rh_certified": true,
+          "sylvester_inertia_pos2_neg0": true,
+          "verts_deg_q": [
+            10,
+            4,
+            3
+          ]
+        }
+      },
+      "passed": true
+    },
+    "C05_all_15_paulus_50v_24reg_ramanujan_barbells": {
+      "max_cusp_lam_sq_25_lt_4q_92": true,
+      "passed": true,
+      "paulus_count_15_all_50v_24reg_ramanujan": true,
+      "sylvester_hankel_inertia_pos2_neg0": true
+    },
+    "C06_eichler_congruence_obstruction_and_orders": {
+      "B47_W_prim_sum23": [
+        [
+          3,
+          6,
+          6,
+          2,
+          6
+        ],
+        23,
+        1
+      ],
+      "B59_W_prim_sum29": [
+        [
+          3,
+          6,
+          6,
+          2,
+          6,
+          6
+        ],
+        29,
+        1
+      ],
+      "congruence_obstruction": "For D<-4, e_D has even integer entries => e_D prop W forces 23|h(D) on B_47 & 29|h(D) on B_59",
+      "passed": true
+    },
+    "C07_b59_s5_fivefold_vanishing_twist_discovery_m2231": {
+      "all_592_D_lt_m4_even_integer_entries": true,
+      "all_h_div_29_hits_below_4000": [
+        [
+          -3659,
+          29,
+          [
+            6,
+            12,
+            16,
+            0,
+            12,
+            12
+          ],
+          "128"
+        ],
+        [
+          -2939,
+          29,
+          [
+            4,
+            12,
+            12,
+            6,
+            8,
+            16
+          ],
+          "104"
+        ],
+        [
+          -2287,
+          29,
+          [
+            8,
+            12,
+            8,
+            2,
+            12,
+            16
+          ],
+          "104"
+        ],
+        [
+          -2231,
+          58,
+          [
+            12,
+            24,
+            24,
+            8,
+            24,
+            24
+          ],
+          "0"
+        ]
+      ],
+      "b59_inert_fund_disc_count_below_4000": 594,
+      "passed": true,
+      "unique_vanishing_twist_found": {
+        "D": -2231,
+        "e_D": [
+          12,
+          24,
+          24,
+          8,
+          24,
+          24
+        ],
+        "equals_4_W": true,
+        "factorization": "-23 * 97",
+        "h_D": 58,
+        "left_eisenstein_eigenvector_ell_2_3_5_7_59": true,
+        "predicted_analytic_rank_lower_bound": ">= 2 per conjugate (>= 10 total on 5D S_5 fivefold J_0(59)^(-2231))"
+      }
+    },
+    "C08_b47_s4_fourfold_exhaustive_nonvanishing_below_10000": {
+      "all_1485_D_lt_m4_even_integer_entries": true,
+      "b47_inert_fund_disc_count_below_10000": 1487,
+      "h_div_23_candidates_tested": 24,
+      "passed": true,
+      "sharpest_near_miss": {
+        "D": -3863,
+        "cusp_height_sq": "56/23",
+        "e_D": [
+          16,
+          32,
+          32,
+          10,
+          32
+        ],
+        "h_D": 61,
+        "rel_cusp_ratio": "7/22326"
+      },
+      "vanishing_twists_found": 0
+    },
+    "C09_gross_kohnen_zagier_parity_and_height_table": {
+      "B59_central_value_height_table": {
+        "-19": {
+          "cusp_height_sq": "184/29",
+          "e_D": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0"
+          ]
+        },
+        "-20": {
+          "cusp_height_sq": "272/29",
+          "e_D": [
+            "0",
+            "0",
+            "2",
+            "0",
+            "2",
+            "0"
+          ]
+        },
+        "-2231": {
+          "cusp_height_sq": "0",
+          "e_D": [
+            "12",
+            "24",
+            "24",
+            "8",
+            "24",
+            "24"
+          ]
+        },
+        "-3": {
+          "cusp_height_sq": "72/29",
+          "e_D": [
+            "0",
+            "0",
+            "0",
+            "2/3",
+            "0",
+            "0"
+          ]
+        },
+        "-359": {
+          "cusp_height_sq": "72/29",
+          "e_D": [
+            "4",
+            "8",
+            "8",
+            "2",
+            "8",
+            "8"
+          ]
+        },
+        "-4": {
+          "cusp_height_sq": "104/29",
+          "e_D": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "even_twisted_root_number_eps_plus1_for_both_B47_B59": true,
+      "passed": true
+    },
+    "C10_unified_registry": {
+      "passed": true,
+      "pillar_1_cfi_tower": "Inductive_all_m_Phi_m_m4_to_m7_zero_counting_and_CFI6_k2_tight",
+      "pillar_2_km_paley": "Symbolic_Robin_Brownian_Bridge_78_pairs_and_Paley_p_plus_15_Paulus_Ramanujan",
+      "pillar_3_gw_s4_s5": "B59_S5_first_vanishing_twist_D_m2231_h58_vs_B47_S4_0_of_1487_below_10000",
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "1fa698b9f7e7",
+  "study": "All-m Zero-Counting CFI(K_m) Formula Witness, Symbolic Robin Brownian Bridge & Paley/Paulus Ramanujan Barbells, & B_{59} S_5 Vanishing Twist D=-2231",
+  "traps": {
+    "T01_cfi_k6_k2_tightness_blindness_trap": {
+      "all_3_pair_types_identical_at_k2": true,
+      "fired": true
+    },
+    "T02_cfi_k6_non_clique_and_zero_delta_trap": {
+      "fired": true,
+      "non_clique_gives_empty": true,
+      "zero_delta3_gives_empty": true
+    },
+    "T03_dropping_robin_or_shift_breaks_km_kalman_commutation_trap": {
+      "dirichlet_L_does_not_commute_with_K": true,
+      "fired": true,
+      "unshifted_MK_offdiag_nonzero": "-4/9"
+    },
+    "T04_circulant_q11_barbell_ramanujan_disproof_vs_paley13_trap": {
+      "circulant_q11_rayleigh": "-194/27",
+      "fired": true,
+      "ray_sq_exceeds_4q_44_by": "5560/729"
+    },
+    "T05_paley5_barbell_wrong_ihara_sign_breaks_eisenstein_trap": {
+      "det_at_u1_right_vs_wrong": [
+        0,
+        12
+      ],
+      "fired": true
+    },
+    "T06_b59_non_29_divisible_D_m359_congruence_obstruction_trap": {
+      "D_m359_h19_eD": [
+        4,
+        8,
+        8,
+        2,
+        8,
+        8
+      ],
+      "fired": true,
+      "nonzero_cusp_height_sq": "72/29"
+    },
+    "T07_b59_other_h_div29_discriminants_stay_nonzero_trap": {
+      "fired": true,
+      "nonvanishing_29_divisible_Ds": [
+        [
+          -3659,
+          29,
+          "128"
+        ],
+        [
+          -2939,
+          29,
+          "104"
+        ],
+        [
+          -2287,
+          29,
+          "104"
+        ]
+      ]
+    },
+    "T08_b59_split_discriminant_m11_vanishes_trivially_trap": {
+      "e_m11_sum_zero_vs_2h_eq_2": [
+        0,
+        2
+      ],
+      "fired": true,
+      "legendre_m11_over_59": 1
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
