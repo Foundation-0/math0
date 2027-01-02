@@ -1,0 +1,87 @@
+# Exact Non-Abelian CFI Covers, CA_k/S_5 Rigidity, Penrose Twistor SU(2,2), and AeST / 3D AQUAL
+
+This study certifies, in pure exact rational arithmetic, two pillars of results:
+non-abelian voltage covers that defeat every abelian and finite-field spectral
+invariant, together with an exact closed form for CA_k XOR-trade atoms versus
+unconditional S_5 rigidity; and an exact Penrose twistor SU(2,2) ~= Spin(2,4)
+isomorphism with a Casimir trichotomy, pole-free rational Cayley updates, an
+exact linearized AeST versus TeVeS stability cone, and a live 5x5x5 3D AQUAL
+Gauss law and EFE quadrupole mode.
+
+All computation uses only Python standard-library `int` and
+`fractions.Fraction`. There are no floats, no float or complex calls, no true
+division, no negative integer powers, and no bare asserts. The verifier is
+deterministic: the normal, optimized (`-O`), and warnings-as-errors (`-W error`)
+runs produce byte-identical output and regenerate `results.json` exactly.
+
+## Reproduce
+
+From the repository root:
+
+```sh
+python3 -I -B studies/nonabelian_cfi_cak_twistor_su22_aest/verify_nonabelian_cfi_cak_twistor_aest.py
+```
+
+The script prints a JSON certificate to stdout and writes `results.json` next
+to itself. Expected result: 10/10 checks PASS, 11/11 adversarial traps PASS,
+verdict `CERTIFIED_EXACT_RECORD`.
+
+## Pillar A: Non-Abelian Voltage Covers and Exact CA_k versus (NOR, o_5) Rigidity
+
+- **C01 (Q_8 on K_4, N = 32).** The connected chord covers with voltages
+  `(i, j, k)` and `(i, j, -k)` share the identical abelianization in
+  `Q_8/[Q_8, Q_8] = V_4` and identical GF(2), GF(3), GF(5) adjacency ranks
+  `[32, 27, 29]`, yet are non-isomorphic (0 versus 8 triangles), separated by
+  commutator holonomy `i*k*(-j) = -1 = [i, j]`, not `+1`.
+- **C02 and T10 (S_3 on K_{3,3}, N = 36).** The connected chiral covers
+  `((01),(02),e,(012))` and `((01),(02),e,(021))` share the identical Z_2
+  abelianization and GF(2), GF(3), GF(5) ranks `[26, 26, 26]`, yet split at
+  `Tr(A^4) = 588` versus `636` and `Tr(A^6) = 3708` versus `4356`. An
+  exhaustive check of all 216 spanning-tree-normalized S_3 covers on K_4 (168
+  connected) yields 0 blind non-isomorphic pairs, so K_{3,3} is minimal.
+- **C03 and C04 (CA_k closed form versus S_5 rigidity).** The closed form
+  `A(k) = 2 + sum_{r=1}^k (k)_r S(k, r) 2^{k-r}` gives `[8, 56, 682, 11002]`
+  for `k = 2..5`, verified by direct bitmask closure at `k = 2` (8) and
+  `k = 3` (56), live 4,096-tuple enumeration at `k = 4` (682), and live
+  100,000-tuple `n = 10` enumeration at `k = 5` (11,002 atoms, all 10
+  diagonals fixed, all 5 cylindrifications equal on `R_{10}^{(12)}` versus
+  `T_{10}`). In `(NOR, o_5)`, Coxeter swaps generate all 120/120 elements of
+  S_5, and full 1,000-fiber Q_12 idempotence holds on 1000/1000 fibers for
+  `R_{10}^{(12)}` while failing on all 8/8 nonempty fibers for `T_{10}`.
+
+## Pillar B: Penrose Twistor SU(2,2) ~= Spin(2,4), Rational Cayley, AeST, and 5x5x5 3D AQUAL
+
+- **C05 and C06 (twistor isomorphism and Casimir tower).** An exact
+  `Q(i) -> Q` Plucker isomorphism `su(2, 2) ~= so(2, 4)` is certified at
+  15/15 rank and 105/105 Lie brackets with signature `(+,+,-,-,-,-)`, plus
+  the Klein quadric `Omega(Z ^ W) = 0` and `(Z^W)(*(Z^W)) = 0` (trap T03: a
+  non-simple bivector gives `Omega = 1`). The 16-bilinear operator
+  `rho_D = Z Z^dag Phi` separates timelike (`S = +2`), spacelike (`S = -2`),
+  and null Majorana flagpole (`S = 0`, nilpotent `rho_D^2 = 0` with
+  `Z^dag Z = 30 > 0`, trap T04).
+- **C07 and T11 (pole-free rational Cayley criterion).** The exact 10-step
+  update `U = (I - (h/2)X)^{-1}(I + (h/2)X)` preserves `U^dag U = I` on SU(4)
+  and `U^dag Phi U = Phi` across all 3 helicity regimes on SU(2,2), with
+  `det(U) = 1` if and only if both `Tr(X) = 0` and `Tr(X^3) = 0`. Trap T11
+  certifies that a traceless `X` in su(4) with `Tr(X^3) = 3i` gives `U` in
+  U(4) yet `det(U) != 1` (trap T05: a non-su(2,2) generator breaks Phi
+  preservation).
+- **C08 (linearized AeST versus TeVeS cone).** Rational AeST benchmarks
+  (`c_1 + c_3 = 0`, `0 < K_B <= 1`, `K_2 > 0`) satisfy `c_T^2 = 1` with
+  `c_V^2 = 1/3` or `1` and `c_S^2 = 1/4`, versus the TeVeS disformal value
+  `c_T^2 = 10000/10201 != 1` (trap T06) and AeST ghost/superluminal traps
+  (`K_B = -1/2` gives `-1/5`, `K_B = 3/2` gives `3`, trap T07).
+- **C09 and C10 (live 5x5x5 3D AQUAL).** The nonlinear 3D discrete Gauss law
+  (`mu(g) = 1 + g^2`, 27 interior cells versus 54 faces) holds identically
+  (`16362/343`; tamper trap T08 mismatch 1). The linearized 3D EFE quadrupole
+  `(1 + L_e)(x^2 + y^2) - 2 z^2` has exact residual 0 at all 27/27 interior
+  nodes for `L_e` in `{1/2, 1, 2}`, while isotropic GR `x^2 + y^2 - 2 z^2`
+  fails at all 27/27 nodes with constant residual `-4 L_e` (trap T09).
+
+## Files
+
+- `verify_nonabelian_cfi_cak_twistor_aest.py`: the standalone verifier
+  (standard library only).
+- `results.json`: the certified exact record (10/10 checks, 11/11 traps,
+  verdict `CERTIFIED_EXACT_RECORD`), regenerated byte-identically by the
+  reproduction command above.
