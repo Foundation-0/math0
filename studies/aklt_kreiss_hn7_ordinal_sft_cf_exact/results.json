@@ -1,0 +1,312 @@
+{
+  "checks": {
+    "C01_teufel_aklt_edge_spins_and_ogata_index": {
+      "L3_L4_S1z_polarized_edge_values": [
+        "5/7",
+        "13/20"
+      ],
+      "L3_L4_both_ends_unique_split": [
+        "10/7",
+        "13/10"
+      ],
+      "L4_half_chain_magnetization_polarized": [
+        "1/2",
+        "-1/2"
+      ],
+      "P2_exact_projector_rank5": true,
+      "ogata_Z2_cocycle_spin_half_eq_minus1": true,
+      "open_chain_nullities_L2_L3_L4": [
+        4,
+        4,
+        4
+      ],
+      "passed": true,
+      "periodic_ring_nullities_L3_L4": [
+        1,
+        1
+      ],
+      "tr_S1z_sq_L3_L4_and_halfM_L4": [
+        "262/147",
+        "1067/600",
+        "169/210"
+      ]
+    },
+    "C02_kreiss_exact_exponent_tridiag_minors_and_lemma1": {
+      "all_radii_sturm_poly_minors_8_of_8": true,
+      "cor4_pythagorean_family": [
+        {
+          "4K2_1_minus_b": "25/16",
+          "K": "5/4",
+          "b": "3/4",
+          "q_crit": "8"
+        },
+        {
+          "4K2_1_minus_b": "100/81",
+          "K": "5/3",
+          "b": "8/9",
+          "q_crit": "18"
+        },
+        {
+          "4K2_1_minus_b": "676/625",
+          "K": "13/5",
+          "b": "24/25",
+          "q_crit": "50"
+        },
+        {
+          "4K2_1_minus_b": "2500/2401",
+          "K": "25/7",
+          "b": "48/49",
+          "q_crit": "98"
+        },
+        {
+          "4K2_1_minus_b": "14884/14641",
+          "K": "61/11",
+          "b": "120/121",
+          "q_crit": "242"
+        }
+      ],
+      "lemma1_lemma2_poly_identities_exact": true,
+      "lemma1_sharpness_q_2m_verified": true,
+      "minor_certificates_summary": [
+        {
+          "K": "5/4",
+          "N": 4,
+          "minors_all_pos": true,
+          "top_deg": 8
+        },
+        {
+          "K": "5/4",
+          "N": 8,
+          "minors_all_pos": true,
+          "top_deg": 16
+        },
+        {
+          "K": "5/4",
+          "N": 12,
+          "minors_all_pos": true,
+          "top_deg": 24
+        },
+        {
+          "K": "5/4",
+          "N": 16,
+          "minors_all_pos": true,
+          "top_deg": 32
+        },
+        {
+          "K": "5/3",
+          "N": 4,
+          "minors_all_pos": true,
+          "top_deg": 8
+        },
+        {
+          "K": "5/3",
+          "N": 8,
+          "minors_all_pos": true,
+          "top_deg": 16
+        },
+        {
+          "K": "5/3",
+          "N": 12,
+          "minors_all_pos": true,
+          "top_deg": 24
+        },
+        {
+          "K": "5/3",
+          "N": 16,
+          "minors_all_pos": true,
+          "top_deg": 32
+        }
+      ],
+      "passed": true
+    },
+    "C03_hadwiger_nelson_7_cohomology_isbell_and_payne": {
+      "isbell_eisenstein_norm_and_margin": [
+        7,
+        "112/27",
+        "47/81"
+      ],
+      "passed": true,
+      "payne_primitive_triples_odd_c_odd_sum": [
+        17,
+        true
+      ],
+      "valid_product_squares_all_flat_0": [
+        72,
+        true
+      ],
+      "winding_integral_near_chain_vs_far": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        0
+      ]
+    },
+    "C04_goldberg_batzoglou_canonical_ua_and_core_lattice": {
+      "UA_holds_in_canonical_D_ord": true,
+      "finite_3ply_determinacy_duality_32_of_32": true,
+      "forcing_invariant_core_sizes_I_gHOD_W": [
+        4,
+        8,
+        16
+      ],
+      "outer_W_same_trace_incomparable_pair": true,
+      "passed": true
+    },
+    "C05_sft_ed5_cubic_probe_dichotomy_and_tripling_tower": {
+      "consistent_PE_QS_CH_model_forbids_quotient_decoder": true,
+      "k3_and_k4_injective_on_Q_via_mod2_mod5": [
+        true,
+        true
+      ],
+      "k4_real_collision_approx_6digits": [
+        "693843/1000000",
+        "173461/250000"
+      ],
+      "k4_real_collision_bracket_width_lt_1e12": true,
+      "passed": true,
+      "rational_samples_checked": 200,
+      "tripling_tower_levels_0_to_4": [
+        {
+          "denom": 3,
+          "exact_period": 2,
+          "level": 0
+        },
+        {
+          "denom": 9,
+          "exact_period": 6,
+          "level": 1
+        },
+        {
+          "denom": 27,
+          "exact_period": 18,
+          "level": 2
+        },
+        {
+          "denom": 81,
+          "exact_period": 54,
+          "level": 3
+        },
+        {
+          "denom": 243,
+          "exact_period": 162,
+          "level": 4
+        }
+      ]
+    },
+    "C06_divisbyzero_pickett_coleman_lange_sl2_equivalence": {
+      "lange_first_4_convergents": [
+        "3",
+        "19/6",
+        "47/15",
+        "1321/420"
+      ],
+      "passed": true,
+      "phi_cassini_and_sqrt2_pell_and_e_1264_465": true,
+      "pickett_coleman_integer_gauge_equivalence_exact": true,
+      "regular_CF_355_113_verified": true,
+      "width_ratio_PC12_over_Lange12_gt_300": true
+    },
+    "C07_cross_pillar_quotient_cocycle_and_domain_bridges": {
+      "Q_vs_R_domain_artifact_bridge": true,
+      "canonical_rigidity_vs_outer_extension_bridge": true,
+      "local_vs_global_cocycle_section_bridge": true,
+      "passed": true
+    },
+    "C08_unified_obstruction_registry": {
+      "exact_theorem_coverage": {
+        "goldberg_batzoglou_v3": "canonical_UA_vs_outer_incomp_core_I_strict_gHOD_det32",
+        "hadwiger_nelson_7": "product_square_flatness_72_winding_2_isbell_47_81_payne_2adic",
+        "kreiss_exact_exponent": "all_radii_Q_s_sturm_minors_cor4_qcrit_lemma1_2",
+        "sft_ed5_and_divisbyzero": "cubic_probe_Q_vs_R_tripling_tower_and_SL2_CF_gauge",
+        "teufel_2612_48330": "AKLT_L2_L3_L4_open4_ring1_halfM_1_2_ogata_minus1"
+      },
+      "passed": true,
+      "verified_pillars": "5/5"
+    }
+  },
+  "checks_passed": "8/8",
+  "payload_sha256_12": "8e32abc0ace1",
+  "study": "Open Spin-Chain Edge Spins, Exact Hilbert-Kreiss Exponent, Hadwiger-Nelson 7-Color Cohomology, Canonical Inner Models / Ordinal Determinacy, SFT Ed. 5.0 Probe Dichotomy, and SL(2, Q) Continued Fractions",
+  "traps": {
+    "T01_aklt_periodic_ring_and_spin1_trivial_ogata_trap": {
+      "fired": true,
+      "ring_collapses_4_to_1": true,
+      "spin1_edge_ogata_cocycle_trivial_plus1": true
+    },
+    "T02_kreiss_oversized_b_negative_pivot_and_no_inv_K_gap_trap": {
+      "fired": true,
+      "large_K_1_minus_b_vs_0_1_over_K": [
+        "1/49",
+        "7/250"
+      ],
+      "oversized_b_first_neg_LDL_pivot_lt_0": true
+    },
+    "T03_hn7_product_square_conflict_and_disk_density_trap": {
+      "conflict_square_curvature_defect": 2,
+      "disk_packing_density_exceeds_1_6": [
+        "314159/1600000",
+        "1/6"
+      ],
+      "fired": true
+    },
+    "T04_outer_model_ua_and_cantor_image_incomparability_trap": {
+      "cantor_image_projections_incomparable": true,
+      "fired": true,
+      "outer_W_incomparable_measures_same_trace": true
+    },
+    "T05_sft_real_cubic_collision_and_axiom_scope_fallacy_trap": {
+      "axioms_PE_QS_CH_consistent_with_Fold": true,
+      "fired": true,
+      "k2_collides_on_Q_at_half": true,
+      "k4_collides_on_R_near": [
+        "693843/1000000",
+        "173461/250000"
+      ]
+    },
+    "T06_sft_tripling_tower_global_aperiodicity_trap": {
+      "all_k_1_to_20_fail_at_finite_level": 20,
+      "fired": true,
+      "sample_witnesses_k_n": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "T07_cf_broken_gauge_and_pickett_slow_tail_trap": {
+      "PC10_err_gt_100x_Lange10_err": true,
+      "broken_gauge_2x_value": "4462/1473",
+      "fired": true
+    },
+    "T08_payne_rational_bipartite_vs_irrational_K3_trap": {
+      "K3_valid_2colorings": 0,
+      "fired": true,
+      "irrational_K3_exact_unit_sq_dists": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
