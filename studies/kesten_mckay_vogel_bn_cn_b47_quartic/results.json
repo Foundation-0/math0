@@ -1,0 +1,407 @@
+{
+  "checks": {
+    "C01_lag1_sato_tate_woodbury_brownian_bridge": {
+      "brownian_bridge_inverse_certified_N2_to_16": true,
+      "closed_det_qTT_Qodd_N2_to_16": true,
+      "exact_N2_threshold_4_plus_3_over_w": true,
+      "heq_inv_min_i_j_certified": true,
+      "passed": true,
+      "sharp_sandwich_below_360_over_wN5_N3_to_16": true,
+      "woodbury_2G_eq_Heq_plus_eN_eNT_N2_to_16": true
+    },
+    "C02_finite_q_kesten_mckay_ihara_toeplitz": {
+      "closed_det_qTT_Qodd_all_q_N2_to_12": true,
+      "exact_N2_root_4_plus_3q_minus_1_over_qw": true,
+      "monotone_convergence_to_360_over_wN5": true,
+      "passed": true,
+      "robin_x_ar1_factorization_all_q_N2_to_12": true,
+      "sharp_sandwich_all_180_q_N_w_triples": true,
+      "summary_by_q": {
+        "q_11": {
+          "N12_Q_odd": "14729/18",
+          "asym_coeff_over_N5": "2376/5"
+        },
+        "q_2": {
+          "N12_Q_odd": "29887/90",
+          "asym_coeff_over_N5": "2160"
+        },
+        "q_3": {
+          "N12_Q_odd": "6721/14",
+          "asym_coeff_over_N5": "1080"
+        },
+        "q_4": {
+          "N12_Q_odd": "472901/820",
+          "asym_coeff_over_N5": "800"
+        },
+        "q_5": {
+          "N12_Q_odd": "260689/405",
+          "asym_coeff_over_N5": "675"
+        },
+        "q_7": {
+          "N12_Q_odd": "204347/280",
+          "asym_coeff_over_N5": "560"
+        }
+      }
+    },
+    "C03_live_brandt_vs_barbell_kesten_mckay_collision": {
+      "brandt_and_q3_positive_vs_q4_q5_negative_flip": true,
+      "passed": true,
+      "sign_profiles": {
+        "Barbell_q3_ram": {
+          "km_plus_graph_N2_to_10": "+++++++++",
+          "pure_N2_to_10": "+++++0000"
+        },
+        "Barbell_q4_nonram": {
+          "km_plus_graph_N2_to_10": "+++------",
+          "pure_N2_to_10": "++---0000"
+        },
+        "Barbell_q5_nonram": {
+          "km_plus_graph_N2_to_10": "++-------",
+          "pure_N2_to_10": "+----0000"
+        },
+        "Brandt_B47_5": {
+          "km_plus_graph_N2_to_10": "+++++++++",
+          "pure_N2_to_10": "+++++++00"
+        }
+      }
+    },
+    "C04_vogel_t4_l4_bridge_all_48_simple_lie": {
+      "exact_T1_to_T4_bridge_all_49_points": true,
+      "highlights": {
+        "B_2": {
+          "L_4": "11/36",
+          "T_4": "1691/9",
+          "dim": 10
+        },
+        "B_3": {
+          "L_4": "22/125",
+          "T_4": "34227/125",
+          "dim": 21
+        },
+        "C_2": {
+          "L_4": "11/36",
+          "T_4": "1691/9",
+          "dim": 10
+        },
+        "C_3": {
+          "L_4": "121/512",
+          "T_4": "8793/32",
+          "dim": 21
+        },
+        "E_6": {
+          "L_4": "7/64",
+          "T_4": "2915/4",
+          "dim": 78
+        },
+        "E_7": {
+          "L_4": "8/81",
+          "T_4": "94655/81",
+          "dim": 133
+        },
+        "E_8": {
+          "L_4": "11/120",
+          "T_4": "31327/15",
+          "dim": 248
+        },
+        "F_4": {
+          "L_4": "79/648",
+          "T_4": "42197/81",
+          "dim": 52
+        },
+        "G_2": {
+          "L_4": "41/192",
+          "T_4": "2621/12",
+          "dim": 14
+        }
+      },
+      "passed": true,
+      "points_certified_48_lie_plus_generic": 49,
+      "universal_L1_L2_L3_and_L4_formula": true
+    },
+    "C05_all_rank_bn_lt_cn_symbolic_theorem": {
+      "B2_eq_C2_T4_1691_over_9": true,
+      "passed": true,
+      "shifted_Q_m_plus_3_all_positive_coeffs": [
+        2574,
+        3119,
+        1340,
+        244,
+        16
+      ],
+      "strict_Bn_lt_Cn_certified_all_n_ge_3": true,
+      "symbolic_Z_n_numerator_identity": true
+    },
+    "C06_b47_from_scratch_brandt_and_ogg_monster": {
+      "M2_F11_rns_split_16of16": true,
+      "W_weights_self_adjoint_and_commute": [
+        [
+          3,
+          6,
+          6,
+          2,
+          6
+        ],
+        true,
+        true
+      ],
+      "disc_O0_2209_h5_units_mass": [
+        2209,
+        5,
+        [
+          4,
+          2,
+          2,
+          6,
+          2
+        ],
+        "23/12"
+      ],
+      "ogg_monster_prime_B47_eq_I5": true,
+      "passed": true
+    },
+    "C07_b47_quartic_s4_hecke_field": {
+      "all_4_irreducible_full_S4_in_disc1957_field": true,
+      "disc_factorization_19_x_103": true,
+      "passed": true,
+      "quartics_ell_2_3_5_7": {
+        "2": {
+          "P4": [
+            -1,
+            5,
+            -5,
+            -1,
+            1
+          ],
+          "disc": 1957,
+          "disc_over_1957": 1,
+          "galois": "S_4",
+          "resolvent_cubic": [
+            -4,
+            -1,
+            5,
+            1
+          ]
+        },
+        "3": {
+          "P4": [
+            1,
+            4,
+            -7,
+            0,
+            1
+          ],
+          "disc": 31312,
+          "disc_over_1957": 16,
+          "galois": "S_4",
+          "resolvent_cubic": [
+            -44,
+            -4,
+            7,
+            1
+          ]
+        },
+        "5": {
+          "P4": [
+            48,
+            -16,
+            -16,
+            2,
+            1
+          ],
+          "disc": 8015872,
+          "disc_over_1957": 4096,
+          "galois": "S_4",
+          "resolvent_cubic": [
+            -3520,
+            -224,
+            16,
+            1
+          ]
+        },
+        "7": {
+          "P4": [
+            -43,
+            44,
+            -7,
+            -4,
+            1
+          ],
+          "disc": 31312,
+          "disc_over_1957": 16,
+          "galois": "S_4",
+          "resolvent_cubic": [
+            -44,
+            -4,
+            7,
+            1
+          ]
+        }
+      }
+    },
+    "C08_b47_zero_float_sturm_ramanujan_and_quartic_hankel": {
+      "combined_16root_hankel_d0_to_5_pos": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "per_prime_quartic_hankel_d0_to_3_pos_and_rank4": true,
+      "sturm_16of16_quartic_roots_strict_RP": true,
+      "sturm_details": {
+        "2": {
+          "sturm_real": 4,
+          "sturm_y_in_0_4ell": 4
+        },
+        "3": {
+          "sturm_real": 4,
+          "sturm_y_in_0_4ell": 4
+        },
+        "5": {
+          "sturm_real": 4,
+          "sturm_y_in_0_4ell": 4
+        },
+        "7": {
+          "sturm_real": 4,
+          "sturm_y_in_0_4ell": 4
+        }
+      }
+    },
+    "C09_b47_degree8_palindromic_ihara_graph_zeta_rh": {
+      "b47_deg8_ihara_rh_ell_2_3_5": true,
+      "ihara_deg8_factors": {
+        "ell_2": {
+          "cusp_deg8_Z_u": [
+            1,
+            -1,
+            3,
+            -1,
+            3,
+            -2,
+            12,
+            -8,
+            16
+          ],
+          "exact_match": true,
+          "palindromic": true
+        },
+        "ell_3": {
+          "cusp_deg8_Z_u": [
+            1,
+            0,
+            5,
+            4,
+            13,
+            12,
+            45,
+            0,
+            81
+          ],
+          "exact_match": true,
+          "palindromic": true
+        },
+        "ell_5": {
+          "cusp_deg8_Z_u": [
+            1,
+            2,
+            4,
+            14,
+            38,
+            70,
+            100,
+            250,
+            625
+          ],
+          "exact_match": true,
+          "palindromic": true
+        }
+      },
+      "passed": true
+    },
+    "C10_unified_degree_tower_and_registry": {
+      "passed": true,
+      "pillar_1_toeplitz_unification": "Lag1_ST_360_eq_Woodbury_Heq_eq_q_inf_KestenMcKay_plus_Brandt_vs_Barbell",
+      "pillar_2_vogel_bridge": "T4_eq_8d_plus_103_plus_16L4_all_48_Lie_and_all_rank_Bn_lt_Cn_for_n_ge_3",
+      "pillar_3_degree_tower_4": "B47_Ogg_Monster_I5_disc1957_S4_quartic_Sturm_16of16_deg8_Ihara_RH",
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "a6f6211b00b4",
+  "study": "Lag-1 Sato-Tate / Kesten-McKay Toeplitz Unification, All-Rank Vogel T4(Bn) < T4(Cn), & From-Scratch B_{47,inf} Quartic S_4 Hecke Field",
+  "traps": {
+    "T01_lag2_vs_lag1_sato_tate_4x_defect_trap": {
+      "N12_Q_odd_lag1_vs_lag2": [
+        1001,
+        364
+      ],
+      "N12_ratio": "11/4",
+      "fired": true
+    },
+    "T02_naive_dirichlet_without_robin_breaks_km_trap": {
+      "corner_entry_mismatch_q3_N6": "1/4",
+      "fired": true
+    },
+    "T03_barbell_non_ramanujan_vs_brandt_sign_flip_trap": {
+      "fired": true,
+      "q4_first_neg_N": 5,
+      "q5_first_neg_N": 4
+    },
+    "T04_vogel_degree3_blindness_vs_degree4_bn_cn_split_trap": {
+      "B3_vs_C3_blind_deg_1_to_3": true,
+      "T4_B3_vs_C3": [
+        "34227/125",
+        "8793/32"
+      ],
+      "fired": true
+    },
+    "T05_b47_unweighted_asymmetry_and_ramified_radical_trap": {
+      "B47_2_offdiag_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "ell47_rank2_and_I47_sq_zero": true,
+      "fired": true
+    },
+    "T06_fake_totally_real_quartic_evades_B0_caught_by_sturm_and_H1_trap": {
+      "B0_positive_yet_detH1_negative": [
+        "17/16",
+        "-321/32"
+      ],
+      "fired": true,
+      "sturm_R_vs_RP_0_8": [
+        4,
+        3
+      ]
+    },
+    "T07_dihedral_D4_resolv_root_vs_b47_full_S4_galois_trap": {
+      "D4_resolvent_cubic": [
+        -100,
+        -20,
+        5,
+        1
+      ],
+      "D4_resolvent_rational_roots": [
+        -5
+      ],
+      "fired": true
+    },
+    "T08_wrong_sign_quartic_ihara_breaks_eisenstein_pole_trap": {
+      "det_at_u1_right_vs_wrong": [
+        0,
+        36
+      ],
+      "fired": true
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
