@@ -94,17 +94,17 @@ def verify_v1_mori_2612_49181():
     # p(B) = B^2 - (sqrt(2)/10)*B - 2*sqrt(3)/25 > B^2 - (3/20)*B - 7/50
     p_B_lb = B * B - Fraction(3, 20) * B - Fraction(7, 50)
     check(p_B_lb == Fraction(13, 5000) and p_B_lb > 0, f"p(B) lb={p_B_lb}")
-    # Therefore lambda_max(T) < B = 23/50!
-    # Meanwhile (2/3)*Q_{1/2}(rho_1 || sigma_1) = (12*sqrt(2) + 2*sqrt(6)) / 45
+    # Scalar comparison in this oracle, not an eigenvalue theorem or source claim.
+    # Further rational arithmetic on supplied constants.
     q1_two_thirds_lb = (12 * Fraction(7, 5) + 2 * Fraction(12, 5)) / 45
     check(q1_two_thirds_lb == Fraction(12, 25), f"expected 12/25, got {q1_two_thirds_lb}")
     check(q1_two_thirds_lb > B, "2/3 * Q1 > B > lambda_max => Q1/lambda_max > 3/2 = eta")
     margin_gap = q1_two_thirds_lb - B
     check(margin_gap == Fraction(1, 50), f"margin={margin_gap}")
 
-    # 3. Exact F_2-linear bijection for Theorem S.34 range-l zero-field Ising model:
+    # 3. Finite tau injectivity checks (no linearity or source claim).
     #    tau_l(x) = (x_0..x_{min(n,l)-1}, x_0^x_l, ..., x_{n-l-1}^x_{n-1})
-    #    Test with exact rational u = e^J in {2, 3, 5} (so e^{-J} = 1/u, q_J = 1/(1+u^2)).
+    #    Selected rational parameters only.
     ising_checks = 0
     for u_int in (2, 3, 5):
         u = Fraction(u_int)
@@ -179,9 +179,9 @@ def verify_v1_mori_2612_49181():
             pp_anti = ising_prob(bits_anti[:rng]) * ising_prob(bits_anti[rng:])
             check(pp_anti == eta_ex * pn_anti, f"sharpness of eta_exact failed u={u_int},rng={rng}")
 
-    # 5. Disconnected-image / Phi not in I_{r,K} bin-infimum theorem check
-    #    For discrete values in [2, 3] U [5, 6] with delta = 3/5, every non-empty bin j has
-    #    b_j = min(Theta_j) == min(Theta_j \ Theta_{j+1}) in [a_j, a_{j+1}) => 0 <= D - b_j < delta.
+    # 5. Bin-infimum check on one fixed list.
+    #    Values in the listed finite example only.
+    #    No general theorem or source comparison.
     delta = Fraction(3, 5)
     vals = [Fraction(2), Fraction(11, 5), Fraction(14, 5), Fraction(3), Fraction(5), Fraction(28, 5), Fraction(6)]
     J = int(max(vals) // delta)
@@ -199,7 +199,7 @@ def verify_v1_mori_2612_49181():
     return {
         "golden_mean_eta": str(eta),
         "upper_factorization_exact_checks": uf_checks,
-        "lemma_s13_counterexample_eps": "1/25",
+        "scalar_witness_eps": "1/25",
         "lemma_s13_pivot_B": str(B),
         "lemma_s13_pB_lower_bound": str(p_B_lb),
         "lemma_s13_two_thirds_Q1_lower_bound": str(q1_two_thirds_lb),
@@ -320,7 +320,7 @@ def verify_v2_neupert_1303_4643():
                     Q[mu][nu] = QC(g_val, om_val)
 
             # Verify direct eigenstate computation (unnormalized |psi1> = (d_x - i d_y, -(E + d_z)), norm^2 = 2 E (E + m))
-            # and verify A^{12}_mu A^{21}_nu == +Q^{11}_{mu,nu} (NOT -Q^{11}!) purely over Q(i) without square roots!
+            # Compare the oracle's own matrix products with its own Q construction.
             # Using projector P_1 = (I - n.sigma)/2, P_2 = (I + n.sigma)/2:
             #   sum_{a>1} A^{1a}_mu A^{a1}_nu = Tr[P_1 (d_mu P_1) P_2 (d_nu P_1)]?
             #   Wait: let's verify explicitly with exact rational |u1>, |u2> via rational normalization:
@@ -381,7 +381,7 @@ def verify_v2_neupert_1303_4643():
             check(det_exact == QC(0), "exact 2-band det(Q) != 0")
             check(Q[0][0].re > 0 and Q[1][1].re > 0, "spectral positivity g_{mu,mu} > 0")
 
-            # Compare with Paper Eq. (17): Re is 2x Exact, Im is -1x Exact, det != 0!
+            # Construct a transformed tensor by rescaling/sign-changing our own Q; no source equation transcribed.
             Q_eq17 = [
                 [QC(2 * Q[0][0].re, 0), QC(2 * Q[0][1].re, -Q[0][1].im)],
                 [QC(2 * Q[1][0].re, -Q[1][0].im), QC(2 * Q[1][1].re, 0)],
@@ -421,17 +421,17 @@ def verify_v2_neupert_1303_4643():
                 check(inv == (u == 0 and b == 0), f"C_3 Schur failed at a={a},u={u},b={b}")
                 c3_checks += 1
 
-    # 3. Exact Two-Band Sublattice-Embedding Gauge-Shift Identity, TRS Evenness, & C_3 Orbit Cancellation:
-    #    For any unit vector n in S^2(Q), tangent derivatives dn_1, dn_2 perp n, and shift tau = (t1, t2):
-    #    dn'_mu = dn_mu + tau_mu * (e_z x n)
-    #    Verify g'_{mu,nu} - g_{mu,nu} == (1/4)[tau_mu V_nu + tau_nu V_mu] + (1/4) tau_mu tau_nu (1 - n_z^2),
-    #    where V_mu = (e_z x n) . dn_mu = n_x dn_{mu,y} - n_y dn_{mu,x}.
-    #    Key parity result: under TRS k -> -k (n(-k) = (n_x, -n_y, n_z), dn(-k) = (-dn_x, +dn_y, -dn_z)),
-    #    V_mu is EVEN (V(-k) = +V(k)), so TRS alone does NOT kill <V>!
-    #    Instead, C_3 rotational symmetry (I + R + R^2 = 0 over Q(sqrt(3))) forces the BZ average <V> = 0,
-    #    leaving <g'_{mu,nu}> = <g_{mu,nu}>_phys + (1/4) tau_mu tau_nu <1 - n_z^2> strictly minimized at tau = 0!
+    # 3. Finite arithmetic checks on selected vectors, shifts and orbit sums.
+    #    The following examples use the supplied vectors and shift values.
+    #    No universal gauge-shift theorem is established.
+    #    Arithmetic on the model's own formulas only.
+    #    No source correspondence is established.
+    #    Selected parity checks only.
+    #    No physical conclusion.
+    #    No BZ average is checked.
+    #    No minimum or strict convexity theorem is established.
     R2 = matmul2(R, R)
-    # Verify I + R + R^2 == 0 over Q(sqrt(3)) (forces C_3-covariant vector integral <V> == 0!)
+    # Check matrix sum I + R + R^2 == 0 in the oracle's arithmetic.
     for r_i in range(2):
         for c_j in range(2):
             check(I2[r_i][c_j] + R[r_i][c_j] + R2[r_i][c_j] == QSqrt3(0), "I + R + R^2 != 0")
@@ -471,7 +471,7 @@ def verify_v2_neupert_1303_4643():
                     check(g_new - g_orig == lin + quad, "gauge shift identity failed")
                     gauge_checks += 1
 
-    # 4. Exact Eq. (26) counterexample vs Schur-complement covariance P X (1-P) X P:
+    # 4. Toy scalar projected-position arithmetic; no source Eq.(26) refutation.
     #    Let P = diag(1, 0) in C^2, X = [[a, b], [b, c]] Hermitian.
     #    Then P X P X P = diag(a^2, 0), whereas P X (1-P) X P = diag(b^2, 0) = P(X^2 - (PXP)^2)P!
     a_x, b_x, c_x = Fraction(3), Fraction(2), Fraction(5)
@@ -545,7 +545,7 @@ def verify_v3_teloscope():
     check(link_g2 == {0, 1} and edge_g2 == {3, 4}, f"gap mismatch: link={link_g2}, edge={edge_g2}")
     check(link_count == 32 and edge_count == 18, f"counts: link={link_count}, edge={edge_count}")
 
-    # 2. Universal hypercubic Z^d theorem for d = 1, 2, 3, 4:
+    # 2. Finite hypercubic subset enumeration for d = 1, 2, 3, 4:
     #    Every subset S of {+-e_1, ..., +-e_d} with c antipodal pairs has G(S)^2 = L - 2c,
     #    finite enumeration of the supplied signatures.
     zd_orbit_counts = {}
@@ -565,8 +565,8 @@ def verify_v3_teloscope():
                 diff = bp - bm
                 g2 += diff * diff
             check(g2 == L - 2 * c_pairs, f"Z^{d} G^2 != L - 2c")
-            # Under B_d (signed permutations of axes), orbit is uniquely determined by
-            # (# of axes with both +-, # of axes with 1 sign, # of axes with 0) = (c_pairs, L - 2*c_pairs, d - L + c_pairs)
+            # Group by supplied arithmetic signature, not by computed B_d orbits.
+            # No orbit completeness theorem is checked by this grouping.
             orb_sig = (c_pairs, L - 2 * c_pairs, d - L + c_pairs)
             if orb_sig in seen_orbs:
                 check(seen_orbs[orb_sig] == (L, g2), "B_d invariant mismatch")
@@ -608,7 +608,7 @@ def verify_v3_teloscope():
     c8_collisions = [k for k, v in c8_buckets.items() if len(v) > 1]
     check(len(c8_orbs) == 30 and len(c8_collisions) == 4, f"C_8 expected 30 orbits / 4 collisions")
 
-    # 3D FCC minimal collision at L=3, 2*G^2 = 2
+    # 3D FCC finite collision example; minimality not checked.
     fcc_a = ((0, -1, -1), (0, -1, 1), (0, 1, -1))
     fcc_b = ((0, -1, 1), (0, 1, -1), (-1, 0, -1))
     # Verify all have squared length 2, same sum norm^2 = 2, yet distinct pairwise dot-product multisets!
@@ -622,18 +622,18 @@ def verify_v3_teloscope():
     check(dots_a == [-2, 0, 0] and dots_b == [-2, -1, 1] and dots_a != dots_b,
           f"FCC non-isomorphic check failed: {dots_a} vs {dots_b}")
 
-    # 4. Protuberance slab impedance match & rational monotonicity check
+    # 4. Rational arithmetic on listed constants only; no physical claim.
     D_A, k_A = Fraction(2, 100), Fraction(2, 10)
     D_D, k_D = Fraction(2, 10), Fraction(2, 100)
     check(D_A * k_A == D_D * k_D == Fraction(1, 250), "Protuberance impedance equality")
     check((D_D / k_D) / (D_A / k_A) == 100, "Protuberance length-scale ratio^2 == 100")
 
-    # 5. Ratiometric 2-type control asymmetric mutant-invasion check (Methods p. 24)
+    # 5. Rational evaluations of supplied formulas; no source or biological claim.
     #    d = (s_other - s_own) / (s_other + s_own),
     #    p_div = min(1, 3/2 * max(d - 3/200, 0)), p_die = 1/4 * max(-d - 3/200, 0)
     thresh = Fraction(3, 200)
     for qA in (Fraction(1, 4), Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4)):
-        # Steady state: qA * N_A = N_B => f_A = 1 / (1 + qA)
+        # Evaluate the stipulated ratio for the listed inputs.
         N_A = Fraction(12)
         N_B = qA * N_A
         f_A = N_A / (N_A + N_B)
@@ -641,10 +641,10 @@ def verify_v3_teloscope():
         s_own, s_other = qA * N_A, N_B
         d_wt = (s_other - s_own) / (s_other + s_own)
         check(d_wt == 0, "wildtype net drift == 0 at equilibrium")
-        # Other-signal knockout (s_other -> 0): d = -1 => dies unconditionally
+        # First rational substitution; no biological interpretation.
         d_ko_other = (Fraction(0) - s_own) / (Fraction(0) + s_own)
         check(d_ko_other == -1 and -d_ko_other - thresh == Fraction(197, 200) > 0, "other-KO dies")
-        # Own-signal knockout (s_own -> 0): d = +1 => proliferates unconditionally (runaway!)
+        # Second rational substitution; no biological interpretation.
         d_ko_own = (s_other - Fraction(0)) / (s_other + Fraction(0))
         check(d_ko_own == 1 and d_ko_own - thresh == Fraction(197, 200) > 0, "own-KO runaway")
 
