@@ -1,0 +1,172 @@
+{
+  "checks": [
+    {
+      "associativity_forces_eta_zero_odd_p": true,
+      "id": "C01",
+      "odd_primes_3_5_7_exact": true,
+      "p2_hopf_d2_eq_eta_d_nonzero": true,
+      "pass": true,
+      "title": "2612.50916v1 Art.#13 R_abs: Odd-p Realizations, p*eta=0 Associativity & p=2 Hopf d^2=eta*d"
+    },
+    {
+      "id": "C02",
+      "norm1_order6_orbit_and_unitary": true,
+      "norm2_order2_involution_and_unitary": true,
+      "pass": true,
+      "title": "2612.50916v1 Art.#1 Thm B: Eisenstein I_{2,1}^E Exact Order-6 & Order-2 Unitary Reflections"
+    },
+    {
+      "bracket_6digits_exact": true,
+      "id": "C03",
+      "pass": true,
+      "tail_telescoping_bound_k2_to_300": true,
+      "title": "2701.00794 Thm 1: Zero-Sqrt Exact Clausen Series Bracket 0.260434 < C_* < 0.260435",
+      "width_less_than_2e_7": true
+    },
+    {
+      "id": "C04",
+      "pass": true,
+      "square_Y_S_V_lb": [
+        [
+          "1",
+          "1/4",
+          "1"
+        ],
+        "9/4",
+        "9/8",
+        "1/36"
+      ],
+      "square_mobius_lb_invariant": true,
+      "tetrahedron_and_mobius_V_zero": true,
+      "title": "2701.00794 Conformal Invariance: Regular Tetrahedron V=0 vs Unit Square Gap >= 1/36"
+    },
+    {
+      "R_x_floor": 26,
+      "R_x_gt_26": true,
+      "id": "C05",
+      "p0_p2_p6_p7": [
+        "1/2",
+        "37956264940146048/37956265222947121",
+        "3/46",
+        "8/9"
+      ],
+      "pass": true,
+      "title": "2612.45656 Exact Finite-N Hopfield Non-Monotonicity: Rise (>0.999999) -> Drop (3/46) -> Recovery (8/9)"
+    },
+    {
+      "free_energy_crossing_at_r_half": true,
+      "id": "C06",
+      "lambda_AT_at_r_34_12_14": [
+        "1/2",
+        "0",
+        "-1/2"
+      ],
+      "pass": true,
+      "title": "2612.45656 Eq.(8) Exact AT-Line Sign Flip (+1/2 -> 0 -> -1/2) & Eq.(9) Branch Crossing"
+    },
+    {
+      "const_and_reversed_best_of_k": [
+        "0",
+        "-1"
+      ],
+      "harmonic_best_of_k_oracle_D5": "77/60",
+      "harmonic_ceilings_D2_to_D8": [
+        "1/2",
+        "5/6",
+        "13/12",
+        "77/60",
+        "29/20",
+        "223/140",
+        "481/280"
+      ],
+      "id": "C07",
+      "pass": true,
+      "title": "2612.49083 Meta-Rubrics: Exact Affine Invariance & Harmonic H_D-1 Ceiling for Best-of-K Rewards"
+    },
+    {
+      "dieudonne_R_abs_bridge_p5": true,
+      "id": "C08",
+      "normalized_harmonic_best_of_k_frozen_vs_coadapt": [
+        "-1",
+        "1"
+      ],
+      "pass": true,
+      "title": "Cross-Portal Convergence: R_abs Dieudonne Duality at p = 5 & Harmonic Best-of-K Ranking Contrast"
+    }
+  ],
+  "core_summary": "8/8 PASS",
+  "payload_sha256_12": "88dcc3abd111",
+  "study": "Exact-Rational Multi-Portal Study: 2-Adic Hopf Torsion (2612.50916v1), 4D Ising Clausen Bracket (2701.00794), Hopfield Guided Reasoning (2612.45656), Meta-Rubric Harmonic Surplus (2612.49083)",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "fired": true,
+      "id": "T01",
+      "p3_eta_obstruction_mod2": 1,
+      "title": "Trap: Nonzero Hopf class eta at odd p=3 violates R_abs associativity (3*eta = eta != 0)"
+    },
+    {
+      "fired": true,
+      "id": "T02",
+      "orig_vs_broken_norm": [
+        [
+          9,
+          0
+        ],
+        [
+          18,
+          0
+        ]
+      ],
+      "title": "Trap: Replacing omega by +1 in I_{2,1}^E norm-1 reflection breaks Hermitian norm"
+    },
+    {
+      "fired": true,
+      "id": "T03",
+      "square_V_and_lb": [
+        "9/8",
+        "1/36"
+      ],
+      "title": "Trap: 4D Ising unit square has V = 9/8 > 0 (proved deficit >= 1/36 below tetrahedron)"
+    },
+    {
+      "R_x_exact": "0",
+      "fired": true,
+      "id": "T04",
+      "monotone_curve": true,
+      "title": "Trap: Zero route mismatch (eps=0) eliminates hint-drop completely (monotone, R^x = 0)"
+    },
+    {
+      "fired": true,
+      "id": "T05",
+      "lambda_AT": "-1/2",
+      "title": "Trap: Load alpha=3/4 > alpha_c=1/2 flips Almeida-Thouless lambda_AT = -1/2 < 0 (RSB glass)"
+    },
+    {
+      "fired": true,
+      "harmonic_best_of_k": "77/60",
+      "id": "T06",
+      "mse_reward": "-16291",
+      "title": "Trap: Monotone rescaling 10*r*+100 keeps perfect harmonic Best-of-K = 77/60 yet collapses MSE reward < -10,000"
+    },
+    {
+      "best_of_k_and_harmonic_best_of_k": [
+        "0",
+        "0"
+      ],
+      "fired": true,
+      "id": "T07",
+      "title": "Trap: Constant tied rubric collapses Best-of-K = 0 and harmonic Best-of-K = 0 (zero VG gap)"
+    },
+    {
+      "collinear_V_and_lb": [
+        "17329/10368",
+        "1333/16848"
+      ],
+      "fired": true,
+      "id": "T08",
+      "title": "Trap: Collinear 4-point (0,1,2,3) stability deficit strictly exceeds unit square (> 1/36)"
+    }
+  ],
+  "verdict": "VERIFIED"
+}
